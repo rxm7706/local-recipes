@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/session.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # Work from a fresh clone or a throwaway machine
@@ -25,9 +25,10 @@ folder `pyforge.core.planning_store.execution_dir` names. It holds run output: d
 quarantined runs and the like. It stays where it is and is local to one machine (ruling (ae): 'Stays, add
 fresh-machine Story (Recommended)'). A clone never carries it, so a fresh machine starts with it empty.
 
-Nothing a fresh machine needs lives there. Since the move, a ticket's status is its plan's frontmatter in the program
-tree, which git tracks, so a status travels with a pull or a push. A deferred finding is a `deferred:` entry in its
-plan's frontmatter, which is tracked too.
+Nothing a fresh machine needs lives there. Since the move, a ticket's status is the frontmatter `status` of its plan,
+or of its result file where it has no plan, in the program tree, which git tracks, so a status travels with a pull or a
+push. A deferred finding is tracked too: a `deferred:` entry in a plan's frontmatter, or a row of the initiative's
+`deferred-work-ledger.md`.
 
 ## What a fresh machine needs
 
@@ -65,8 +66,8 @@ Tier 3 goes when the machine goes. So:
 
 - **Post on the pull request the evidence a reviewer needs**: the commands, their exit codes, the failing test ids and
   the proof's record. Paste it as text, never as a path on the machine.
-- **Track what another machine needs**: a ticket's status (`tickets.py mark`, which the landing runs), its plan, and
-  a deferred finding in the plan's frontmatter.
+- **Track what another machine needs**: a ticket's status (`tickets.py mark`, which the landing runs) in its plan or
+  result file, and a deferred finding in a plan's frontmatter or the initiative's ledger.
 - **Leave nothing another machine needs in Tier 3.** What stays there is run output that only that machine reads.
 
 ## Prove it on your checkout
@@ -100,13 +101,13 @@ The proof works on a disposable clone of your `HEAD`, never on your checkout:
    - It asks `marshal factory drain --plan` about the ticket. That check verb launches nothing.
    - It runs marshal's own `factory dispatch` body on the ticket, under the station policy.
    - It lands the ticket and marks it through `tickets.py mark`.
-   - It reads `done` in the ticket's plan on the clone's `main`.
+   - It reads `done` in the ticket's result file on the clone's `main`.
 4. It checks that `git status --porcelain` in the clone is empty, and lists every new ignored path. Each one is under
    a Tier-3 folder or another path that git ignores.
 
 Three parts of the run are doubled, and nothing reaches a model or GitHub:
 
-- **The model session.** A session double writes the plan `built` and commits it.
+- **The model session.** A session double writes the ticket's result file at `built` and commits it.
 - **The detached supervisor.** It is recorded and never started.
 - **GitHub merging the pull request.** A fast-forward push of the dispatch branch to the local `origin` stands in for
   the merge. The mark is marshal's own landing write, `mark_plan_done_on_origin_main`. The landing's other checks

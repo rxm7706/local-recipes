@@ -1,28 +1,16 @@
 ---
 nextStepFile: 'coverage.md'
-feasibilitySchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/references/feasibility-report-schema.md'
-  - '{project-root}/src/shared/references/feasibility-report-schema.md'
-atomicWriteProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-atomic-write.py'
-  - '{project-root}/src/shared/scripts/skf-atomic-write.py'
+feasibilitySchemaHelper: '{project-root}/_bmad/skf/scripts/shared/references/feasibility-report-schema.md'
+atomicWriteHelper: '{project-root}/_bmad/skf/scripts/skf-atomic-write.py'
 outputFile: '{outputFolderPath}/feasibility-report-{project_slug}-{timestamp}.md'
 outputFileLatest: '{outputFolderPath}/feasibility-report-{project_slug}-latest.md'
 inventoryFile: '{run_dir}/skill-inventory.json'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
-enumerateStackSkillsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-enumerate-stack-skills.py'
-  - '{project-root}/src/shared/scripts/skf-enumerate-stack-skills.py'
-validateFeasibilityReportProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-feasibility-report.py'
-  - '{project-root}/src/shared/scripts/skf-validate-feasibility-report.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
+enumerateStackSkillsHelper: '{project-root}/_bmad/skf/scripts/skf-enumerate-stack-skills.py'
+validateFeasibilityReportHelper: '{project-root}/_bmad/skf/scripts/skf-validate-feasibility-report.py'
 previousReportScript: 'scripts/skf-previous-report.py'
 reportUpdateScript: 'scripts/skf-report-update.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Initialize the feasibility report skeleton in {document_output_language}. -->
 
 # Step 1: Initialize Verification
 
@@ -32,26 +20,26 @@ Load all generated skills from the skills output folder, accept the architecture
 
 ## Rules
 
-- Focus only on loading inputs, scanning skills, and creating the report skeleton — do not perform analysis
-- Auto-proceed — halts only on validation errors
+- Focus only on loading inputs, scanning skills, and creating the report skeleton; do not perform analysis
+- Auto-proceed: halts only on validation errors
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>"}`, adding `"report_path": "{outputFile}"` once §4 wrote the report and `"path"` when the halt names one, resolve `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound (first existing path wins), then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>"}`, adding `"report_path": "{outputFile}"` once §4 wrote the report and `"path"` when the halt names one, read `{emitEnvelopeHelper}` from the frontmatter if it is not bound, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-verify-stack --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If no candidate exists, or the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If the emitter is missing, or it exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
 **Pre-flight: run folder and write probe.** Both run before the first prompt. Create the run folder:
 
 ```bash
-mkdir -p "{project-root}/_bmad-output/.skf-run" && mkdir "{run_dir}"
+uv run {emitEnvelopeHelper} claim-run --run-root "{project-root}/_bmad-output/.skf-run" --prefix skf-verify-stack- --stamp "{timestamp}"
 ```
 
-If the command fails, HALT (exit code 4, `halt_reason: "write-failed"`) at phase `init:run-folder`: "Cannot create the run folder `{run_dir}`: {the first stderr line}." With no folder to stage in, a headless run passes the payload to the emitter directly, with `"customization_resolver_unavailable": "<reason>"` added when SKILL.md On Activation step 4 kept one:
+It makes the folder with one `mkdir`, so two runs that start in the same second never share it: when another run already holds `skf-verify-stack-{timestamp}`, it takes the next second's free name. Bind `{timestamp}` ← its `timestamp` and `{run_dir}` ← its `run_dir`, so `{outputFile}` (§4) and the result file named from the run's stamp are this run's alone too. If the command fails, HALT (exit code 4, `halt_reason: "write-failed"`) at phase `init:run-folder`: "Cannot create the run folder `{run_dir}`: {the `message` of its JSON error, else its first stderr line}." With no folder to stage in, a headless run passes the payload to the emitter directly, with `"customization_resolver_unavailable": "<reason>"` added when SKILL.md On Activation step 4 kept one:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-verify-stack --target stderr <<'SKF_VS_HALT'
@@ -61,7 +49,7 @@ SKF_VS_HALT
 
 Once the folder exists and `{customization_resolver_unavailable}` is set (SKILL.md On Activation step 4), record the reason in the run sink: write `customization_resolver_unavailable: {customization_resolver_unavailable}` to `{run_dir}/resolver-warning.txt` with a file write, never `echo` (the reason can hold quotes or `$( )`), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/resolver-warning.txt")"`.
 
-Then check that `forge_data_folder`, which `{outputFolderPath}` names, was resolved from config.yaml and is non-empty. If it is undefined or empty: "**Cannot proceed.** `forge_data_folder` is not configured in config.yaml. Re-run [SF] Setup Forge to initialize." HALT (exit code 3, `halt_reason: "forge-folder-unconfigured"`) at phase `init:forge-data-folder`.
+Then check that `forge_data_folder`, which `{outputFolderPath}` names, was resolved from SKF's config and is non-empty. If it is undefined or empty: "**Cannot proceed.** `forge_data_folder` is not configured. Set it under `[modules.skf]` in `{project-root}/_bmad/custom/config.toml`, or ask the bmad skill to run `bmad setup skf`." HALT (exit code 3, `halt_reason: "forge-folder-unconfigured"`) at phase `init:forge-data-folder`.
 
 Then verify `{outputFolderPath}` is writable: a read-only mount, full disk, or permissions-denied path otherwise only surfaces at §4's atomic write, after the user has gone through the input prompts.
 
@@ -73,19 +61,19 @@ mkdir -p "{outputFolderPath}" && \
 
 On any non-zero exit: HALT (exit code 4, `halt_reason: "write-failed"`) at phase `init:write-probe`, with `"path": "{outputFolderPath}"`.
 
-**Bind `{project_slug}`.** Resolve `{validateFeasibilityReportHelper}` from `{validateFeasibilityReportProbeOrder}`; first existing path wins. Run:
+**Bind `{project_slug}`.** `{validateFeasibilityReportHelper}` is SKF's `skf-validate-feasibility-report.py` helper under the module root. Run:
 
 ```bash
 uv run {validateFeasibilityReportHelper} --locate "{outputFolderPath}" --project-name "{project_name}"
 ```
 
-Bind `{project_slug}` ← `projectSlug`, whatever `status` says: this run needs only the slug, and the helper holds the one slug rule that the consumers of this report apply when they look for it. If no candidate exists, or the command prints no JSON: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:project-slug`.
+Bind `{project_slug}` ← `projectSlug`, whatever `status` says: this run needs only the slug, and the helper holds the one slug rule that the consumers of this report apply when they look for it. If the helper is missing, or the command prints no JSON: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:project-slug`.
 
 **Pre-flight: skills folder existence.**
 - If `{skills_output_folder}` does not exist on disk: HALT (exit code 3, `halt_reason: "skills-folder-missing"`) at phase `init:skills-folder` with "**Cannot proceed.** `{skills_output_folder}` does not exist: run **[SF] Setup Forge** to initialize the forge, then generate skills with [CS] or [QS]."
 - If `{skills_output_folder}` exists but is empty (no subdirectories at all): HALT (exit code 3, `halt_reason: "skills-folder-missing"`) at phase `init:skills-folder` with "**Cannot proceed.** `{skills_output_folder}` contains 0 skills. Generate skills with [CS] Create Skill or [QS] Quick Skill, then re-run [VS]."
 
-**Resolve `{enumerateStackSkillsHelper}`** from `{enumerateStackSkillsProbeOrder}`; first existing path wins. If no candidate exists: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:inventory`.
+`{enumerateStackSkillsHelper}` is SKF's `skf-enumerate-stack-skills.py` helper under the module root. If it is missing: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:inventory`.
 
 **Enumerate the skills with the shared helper:**
 
@@ -95,7 +83,7 @@ uv run {enumerateStackSkillsHelper} enumerate {skills_output_folder} --reliabili
 
 If the command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:inventory`, naming its first stderr line. Read `{inventoryFile}` now: every later stage reads the inventory from it, not from context.
 
-The helper reads only the skills SKF generated (its `--help` says how it picks each package and resolves its exports). The later stages read these fields of each `skills[]` entry: `name` (the folder name), `path` (the package, relative to `{skills_output_folder}`), `exports`, `exports_source`, `confidence` (from the exports source, not metadata's `confidence_tier`), `evidence_tier` (`T1`, `T1-low`, `T2` or `T3`, one scale for every skill type), `confidence_tier`, `metadata_schema_version`, `language` (a string, or a list for a stack), `exports_documented`, `source_repo_basename` and `source_root_basename`, so no stage opens `metadata.json`. `warnings[]` names per-skill problems, each starting `<name>: `. The file is `skill_inventory` (used by the skill-count check below, §4, §5, the coverage and integrations stages, and synthesize's delta and Evidence Sources table), and bind `{not_skf_output}` ← `not_skf_output`, `{inventory_reliable}` ← `inventory_reliable`, `{warning_count}` ← `warning_count`, `{skill_count}` ← `skill_count` and `{inventory_warnings}` ← `warnings`. When `{not_skf_output}` is non-empty, display it once: "Skipped (not SKF output): {not_skf_output}". Those folders, such as a module's own skills in a shared skills folder, are not in `skills[]` and count toward neither `{skill_count}` nor `{warning_count}`.
+The helper reads only the skills SKF generated (its `--help` says how it picks each package and resolves its exports). The later stages read these fields of each `skills[]` entry: `name` (the folder name), `path` (the package, relative to `{skills_output_folder}`), `exports`, `exports_source`, `confidence` (from the exports source, not metadata's `confidence_tier`), `evidence_tier` (`T1`, `T1-low`, `T2` or `T3`, one scale for every skill type), `confidence_tier`, `metadata_schema_version`, `language` (a string, or a list for a stack), `exports_documented`, `skill_type`, `source_repo_basename` and `source_root_basename`, so no stage opens `metadata.json`. `warnings[]` names per-skill problems, each starting `<name>: `. The file is `skill_inventory` (used by the skill-count check below, §4, §5, the coverage and integrations stages, and synthesize's delta and Evidence Sources table), and bind `{not_skf_output}` ← `not_skf_output`, `{inventory_reliable}` ← `inventory_reliable`, `{warning_count}` ← `warning_count`, `{skill_count}` ← `skill_count`, `{analyzable_count}` ← `analyzable_count` (the skills whose `skill_type` is not `stack`: a stack skill is composed from other skills, so `skillsAnalyzed` leaves it out) and `{inventory_warnings}` ← `warnings`. When `{not_skf_output}` is non-empty, display it once: "Skipped (not SKF output): {not_skf_output}". Those folders, such as a module's own skills in a shared skills folder, are not in `skills[]` and count toward neither `{skill_count}` nor `{warning_count}`.
 
 **Failure-budget guard:** If `{inventory_reliable}` is false, HALT (exit code 7, `halt_reason: "inventory-unreliable"`) at phase `init:inventory` with: "Inventory scan unreliable: {warning_count} warning(s) across {skill_count} skill(s) SKF generated: {inventory_warnings}. Fix the skills named there (re-save an unreadable `metadata.json` as plain UTF-8 JSON or restore it from version control, and regenerate a skill whose exports are missing), then re-run [VS]."
 
@@ -103,6 +91,12 @@ The helper reads only the skills SKF generated (its `--help` says how it picks e
 - At least 2 skills SKF generated must exist (`{skill_count}`; a stack requires multiple libraries)
 - If fewer than 2 → "**Cannot proceed.** Only {skill_count} skill(s) SKF generated were found in `{skills_output_folder}`. A stack requires at least 2 skills. Generate more skills with [CS] Create Skill or [QS] Quick Skill, then re-run [VS]." When `{not_skf_output}` is non-empty, append: "Skipped (not SKF output): {not_skf_output}."
 - HALT (exit code 5, `halt_reason: "insufficient-skills"`) at phase `init:skill-count`.
+
+**Warn on fewer than 2 skills besides stack skills.** When the check passes but `{analyzable_count}` is below 2, the run goes on: the integration pairs need two skills that are not stacks, and coverage is still reported. Bind `{few_skills_warning}` ← "Only {analyzable_count} skill(s) besides stack skills: integration pairs need two skills that are not stacks; coverage is still reported." §5 shows it, coverage §6 writes it into the report, and the run's envelope lists it: write `few_library_skills: {analyzable_count}` alone to `{run_dir}/skill-count-warning.txt` with a file write, then run, in every mode:
+
+```bash
+uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/skill-count-warning.txt")"
+```
 
 ### 1. Accept Input Documents
 
@@ -164,19 +158,19 @@ uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_
 
 ### 4. Create Feasibility Report
 
-**Resolve `{atomicWriteHelper}`** from `{atomicWriteProbeOrder}`; first existing path wins. If no candidate exists: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:report`.
+`{atomicWriteHelper}` is SKF's `skf-atomic-write.py` helper under the module root. If it is missing: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:report`.
 
-**Resolve `{feasibilitySchemaRef}`** from `{feasibilitySchemaProbeOrder}`; first existing path wins (installed SKF module path first, dev-checkout `src/` fallback). If no candidate exists: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:report`.
+`{feasibilitySchemaRef}` is `{feasibilitySchemaHelper}`, the module root's `shared/references/feasibility-report-schema.md`. If it is missing: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:report`.
 
 **Filename variables:** `timestamp` was fixed at activation (SKILL.md On Activation §2) and `project_slug` by the Bind block at the top of this step; reuse them, do not re-derive. `{outputFile}` and `{outputFileLatest}` resolve from them per the stage frontmatter template, the latter as a copy, not a symlink (per schema), which only report.md §1 writes.
 
-**Check the template.** If `test -f "{reportTemplatePath}" && test -r "{reportTemplatePath}"` fails, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:report-template`, with `"path": "{reportTemplatePath}"`: "`report_template_path` names `{reportTemplatePath}`, which is not a readable file. Point it at your copy in `{project-root}/_bmad/custom/skf-verify-stack.toml` or `.user.toml`, or re-install SKF when it is the bundled `assets/feasibility-report-template.md`." Nothing is written.
+**Check the template.** If `test -f "{reportTemplatePath}" && test -r "{reportTemplatePath}"` fails, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:report-template`, with `"path": "{reportTemplatePath}"`: "`report_template_path` names `{reportTemplatePath}`, which is not a readable file. Point it at your copy in `{project-root}/_bmad/custom/skf-verify-stack.toml` or `.user.toml`, or, when it is the bundled `assets/feasibility-report-template.md`, add Skill Forge again with the skills CLI at the installed version (`npx skills add armelhbobdad/bmad-module-skill-forge#v<version> --skill "*"`, with -g for a global install; `<version>` is the `version` under `[bmod]` in `bmod-skf/bmod.toml` in your skills folder), then ask the bmad skill to run `bmad setup skf` from the project root." Nothing is written.
 
 **Load** `{reportTemplatePath}` (the customize-aware template path resolved in SKILL.md On Activation §4) and stage the initial content. Substitute the template's `Schema contract:` line `{feasibilitySchemaRef}` placeholder with the resolved schema path so every emitted report cites a path that exists on the running machine.
 
-**Fill the per-run frontmatter keys** and keep every other template value: `projectName` ← `{project_name}`, `projectSlug` ← `{project_slug}`, `generatedAt` ← the ISO-8601 UTC time, `prdAvailable` (§1), `architectureDoc` ← `{architecture_doc_path}`, `prdDoc` ← `{prd_path}` (or `none`), `previousReport` (or empty), `skillsAnalyzed` ← `{skill_count}` and `stepsCompleted: ['init']`. The header lines under the title take the same values, with ` (not found)` after `{prdDoc}` when `prdAvailable` is false and `prdDoc` is not `none`.
+**Fill the per-run frontmatter keys** and keep every other template value: `projectName` ← `{project_name}`, `projectSlug` ← `{project_slug}`, `generatedAt` ← the ISO-8601 UTC time, `prdAvailable` (§1), `architectureDoc` ← `{architecture_doc_path}`, `prdDoc` ← `{prd_path}` (or `none`), `previousReport` (or empty), `skillsAnalyzed` ← `{analyzable_count}` and `stepsCompleted: ['init']`. The header lines under the title take the same values, with ` (not found)` after `{prdDoc}` when `prdAvailable` is false and `prdDoc` is not `none`.
 
-**Atomic write:** Pipe the staged content through `python3 {atomicWriteHelper} write --target {outputFile}`: a plain `rm`+rewrite risks a partial write corrupting the report.
+**Atomic write:** Pipe the staged content through `uv run {atomicWriteHelper} write --target {outputFile}`: a plain `rm`+rewrite risks a partial write corrupting the report.
 
 On a non-zero exit: HALT (exit code 4, `halt_reason: "write-failed"`) at phase `init:report`, with `"path": "{outputFile}"` and no `report_path`: the report was not written.
 
@@ -197,6 +191,7 @@ With no rows on stdin it leaves the template's empty table as it is. On exit 2, 
 | Field | Value |
 |-------|-------|
 | **Skills Loaded** | {skill_count} |
+| **Skills Analyzed** | {analyzable_count}, stack skills left out |
 | **Architecture Doc** | {architecture_doc_path} |
 | **PRD Document** | {prd_path, with ' (not found: requirements pass will be skipped)' after it when prdAvailable is false, or 'Not provided: requirements pass will be skipped'} |
 | **Previous Report** | {previousReport, or 'Not found: no delta comparison' when the path given was not found, or 'Not provided: no delta comparison'} |
@@ -206,6 +201,8 @@ With no rows on stdin it leaves the template's empty table as it is. On exit 2, 
 | Skill | Exports | Exports source | Confidence |
 |-------|---------|----------------|------------|
 | {name} | {number of exports} | {exports_source} | {confidence} |
+
+{IF {few_skills_warning} is bound:} **Warning:** {few_skills_warning}
 
 **Proceeding to coverage analysis...**"
 

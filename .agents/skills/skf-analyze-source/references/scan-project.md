@@ -3,15 +3,9 @@ nextStepFile: 'identify-units.md'
 outputFile: '{forge_data_folder}/analyze-source-report-{project_name}.md'
 heuristicsFile: 'references/unit-detection-heuristics.md'
 scanRootFile: 'references/scan-root.md'
-scanManifestsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-scan-manifests.py'
-  - '{project-root}/src/shared/scripts/skf-scan-manifests.py'
-detectWorkspacesProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-workspaces.py'
-  - '{project-root}/src/shared/scripts/skf-detect-workspaces.py'
+scanManifestsHelper: '{project-root}/_bmad/skf/scripts/skf-scan-manifests.py'
+detectWorkspacesHelper: '{project-root}/_bmad/skf/scripts/skf-detect-workspaces.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 2: Scan Project
 
@@ -21,7 +15,7 @@ To map each project path's structure from its file list, its package manifests a
 
 ## Rules
 
-- Focus only on structural scanning — do not classify units or map exports yet
+- Focus only on structural scanning; do not classify units or map exports yet
 - Read no file contents: the helpers read the manifests
 
 ## MANDATORY SEQUENCE
@@ -45,7 +39,7 @@ Load {heuristicsFile} for reference on detection signals.
 
 ### 2. Scan Directory Structure
 
-**Resolve `{scanManifestsHelper}`** from `{scanManifestsProbeOrder}` and **`{detectWorkspacesHelper}`** from `{detectWorkspacesProbeOrder}`; first existing path wins for each. If one has no candidate, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `scan-project:2`): "`{the missing script}` is missing. Re-install SKF."
+`{scanManifestsHelper}` and `{detectWorkspacesHelper}` are SKF's `skf-scan-manifests.py` and `skf-detect-workspaces.py` helpers under the module root. If one is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `scan-project:2`): "`{the missing script}` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 **The scan root of each project path.** Every helper from here on reads a local folder, the path's **scan root**, which §6 records in `scan_roots` so the later steps read the same files. Load {scanRootFile} and make the scan root of each entry of `project_paths[]` as it says. If a command there fails, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `scan-project:2`, path `{path}`): "{path} could not be fetched: {the first stderr line}."
 

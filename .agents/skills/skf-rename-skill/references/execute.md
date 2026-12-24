@@ -1,41 +1,23 @@
 ---
 nextStepFile: 'report.md'
-# §0 resolves each helper below from its probe order (installed SKF module
-# path first, src/ dev-checkout fallback; the first existing path wins).
+# §0 checks each `*Helper` below, a script under SKF's module root, and
+# halts if one is missing.
 # {atomicWriteHelper}: the §4 `flip-link` and the §6 manifest restore.
-atomicWriteProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-atomic-write.py'
-  - '{project-root}/src/shared/scripts/skf-atomic-write.py'
+atomicWriteHelper: '{project-root}/_bmad/skf/scripts/skf-atomic-write.py'
 # {manifestOpsHelper}: the §6 `get` and re-key.
-manifestOpsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-manifest-ops.py'
-  - '{project-root}/src/shared/scripts/skf-manifest-ops.py'
+manifestOpsHelper: '{project-root}/_bmad/skf/scripts/skf-manifest-ops.py'
 # {rebuildManagedSectionsHelper}: the §7 context-file rebuild.
-rebuildManagedSectionsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-rebuild-managed-sections.py'
-  - '{project-root}/src/shared/scripts/skf-rebuild-managed-sections.py'
+rebuildManagedSectionsHelper: '{project-root}/_bmad/skf/scripts/skf-rebuild-managed-sections.py'
 # {rewriteSkillNameHelper}: the §2 package rename and in-file rewrite, one call.
-rewriteSkillNameProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-rewrite-skill-name.py'
-  - '{project-root}/src/shared/scripts/skf-rewrite-skill-name.py'
+rewriteSkillNameHelper: '{project-root}/_bmad/skf/scripts/skf-rewrite-skill-name.py'
 # {verifyNoTraceHelper}: the §5 no-trace commit gate.
-verifyNoTraceProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-verify-no-trace.py'
-  - '{project-root}/src/shared/scripts/skf-verify-no-trace.py'
+verifyNoTraceHelper: '{project-root}/_bmad/skf/scripts/skf-verify-no-trace.py'
 # {skillInventoryHelper}: the §4 `resolve` and the §8 guarded delete.
-skillInventoryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-skill-inventory.py'
-  - '{project-root}/src/shared/scripts/skf-skill-inventory.py'
+skillInventoryHelper: '{project-root}/_bmad/skf/scripts/skf-skill-inventory.py'
 # {runLockHelper} and {emitEnvelopeHelper}: bound since step 1 §1.
-runLockProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-run-lock.py'
-  - '{project-root}/src/shared/scripts/skf-run-lock.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+runLockHelper: '{project-root}/_bmad/skf/scripts/skf-run-lock.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 2: Execute Rename (Transactional)
 
@@ -45,8 +27,8 @@ Carry out step 1's rename of `{old_name}` to `{new_name}` as a transaction: the 
 
 ## Rules
 
-- Execute sections strictly in order — each section depends on the previous one
-- Do not re-prompt the user — decisions were made in step 1
+- Execute sections strictly in order: each section depends on the previous one
+- Do not re-prompt the user: decisions were made in step 1
 - Report each section's outcome as it completes
 
 **Halt procedure.** Every HALT below names, in parentheses, its exit code, its `halt_reason` and the phase its `emit-halt` reports. After its rollback, when it has one, it runs these, in order, before it stops:
@@ -85,15 +67,15 @@ When `{dry_run}` is true, run nothing in this step: a dry run ends at step 1 §8
 
 **Resolve helpers** in parallel: these are independent file-existence checks that batch into one tool-call message.
 
-- `{atomicWriteHelper}` ← first existing path in `{atomicWriteProbeOrder}` (used in §4 and §6)
-- `{rewriteSkillNameHelper}` ← first existing path in `{rewriteSkillNameProbeOrder}` (used in §2)
-- `{verifyNoTraceHelper}` ← first existing path in `{verifyNoTraceProbeOrder}` (used in §5)
-- `{manifestOpsHelper}` ← first existing path in `{manifestOpsProbeOrder}` (used in §6)
-- `{rebuildManagedSectionsHelper}` ← first existing path in `{rebuildManagedSectionsProbeOrder}` (used in §7)
-- `{skillInventoryHelper}` ← first existing path in `{skillInventoryProbeOrder}` (used in §4 and §8)
-- `{runLockHelper}` and `{emitEnvelopeHelper}`: bound since step 1 §1 (when a binding was lost, ← first existing path in `{runLockProbeOrder}` and `{emitEnvelopeProbeOrder}`)
+- `{atomicWriteHelper}` is SKF's `skf-atomic-write.py` helper under the module root (used in §4 and §6)
+- `{rewriteSkillNameHelper}` is SKF's `skf-rewrite-skill-name.py` helper under the module root (used in §2)
+- `{verifyNoTraceHelper}` is SKF's `skf-verify-no-trace.py` helper under the module root (used in §5)
+- `{manifestOpsHelper}` is SKF's `skf-manifest-ops.py` helper under the module root (used in §6)
+- `{rebuildManagedSectionsHelper}` is SKF's `skf-rebuild-managed-sections.py` helper under the module root (used in §7)
+- `{skillInventoryHelper}` is SKF's `skf-skill-inventory.py` helper under the module root (used in §4 and §8)
+- `{runLockHelper}` and `{emitEnvelopeHelper}`: bound since step 1 §1 (when a binding was lost, read them again from the frontmatter)
 
-If any helper has no existing candidate, HALT (exit code 4, `halt_reason: "write-failed"`, `emit-halt` phase `execute:resolve-helpers`) before anything is copied: no section does a helper's write, transform or check by hand.
+If any helper is missing, HALT (exit code 4, `halt_reason: "write-failed"`, `emit-halt` phase `execute:resolve-helpers`) before anything is copied: no section does a helper's write, transform or check by hand.
 
 ### 1. Copy skill_group and forge_group
 
@@ -193,7 +175,7 @@ The §1 copy carries `{old_skill_group}/active` into `{new_skill_group}` as it f
 
 Report: "**`active` link:** `{new_skill_group}/active` → `{target_version}` ({active_link_kind})." When step 1 skipped this section: "**`active` link:** none in `{old_skill_group}`, nothing to carry over."
 
-### 5. Verify — No Trace of `{old_name}` Inside the New Location
+### 5. Verify: No Trace of `{old_name}` Inside the New Location
 
 This is the commit-point check: if any structural reference to `{old_name}` remains, the rename is not safe to commit. Invoke `{verifyNoTraceHelper}` once:
 
@@ -209,7 +191,7 @@ It scans each renamed version's SKILL.md, metadata.json, context-snippet.md and 
 Read the JSON and decide. An exit code of 2 with no JSON on stdout (the helper refuses an empty `--versions` list) counts as `clean` false: take the rollback below.
 
 - **If `clean` is `true` (empty `hard_matches` AND empty `dir_violations`):** the rename is safe to commit. Set `verification_warnings` = the returned `body_warnings` (informational SKILL.md body mentions of `{old_name}` that are retained). Proceed.
-- **If `clean` is `false`:** this is a hard failure —
+- **If `clean` is `false`:** this is a hard failure.
   - Take the rollback (Transactional boundary).
   - Halt with: "**Verification failed.** `{old_name}` still appears in: {the files from `hard_matches` plus any `dir_violations`}. Rolled back the new directories. Old skill is intact. Where a match is a note an earlier run wrote, or a `context-snippet.md` line such as `|gotchas:`, edit it in the old skill's file, then re-run the rename. Where it names the library or repository the skill is named after (a `description`, an export, a source path), or `{old_name}` is a word of the snippet template itself, such as `api`, `root` or `data`, the skill cannot be renamed: create it again as `{new_name}` with `[BS] Brief Skill` and `[CS] Create Skill`. The troubleshooting guide's `verify-failed` entry has the details." HALT (exit code 5, `halt_reason: "verify-failed"`, `emit-halt` phase `execute:verify`).
 
@@ -271,10 +253,10 @@ Report: "**Manifest updated:** re-keyed `exports.{old_name}` → `exports.{new_n
 
 After §6 re-keys the manifest from `{old_name}` to `{new_name}`, every IDE's context file (`CLAUDE.md`, `.cursorrules`, `AGENTS.md`, etc.) still carries the old name in its managed-section rows. This section rebuilds each one through `{rebuildManagedSectionsHelper}` (resolved in §0), the way export-skill writes it.
 
-**7a. Resolve the context files.** Map the `ides` list of `config.yaml` (an absent key is an empty list) through the IDE mapping export-skill writes the section with:
+**7a. Resolve the context files.** Map the `ides` list of SKF's config (On Activation's `ides`) through the IDE mapping export-skill writes the section with:
 
 ```bash
-python3 {rebuildManagedSectionsHelper} resolve-targets --ides "{ides}"
+uv run {rebuildManagedSectionsHelper} resolve-targets --ides "{ides}"
 ```
 
 `{ides}` is the comma-joined list. Store `targets` as `target_context_files` (one `{context_file, skill_root, ides}` entry per file; an IDE the mapping does not list, and an empty list, resolve to AGENTS.md with `.agents/skills/`), and show each `warnings[]` and `notes[]` line. When the helper exits non-zero, rebuild nothing: leave `context_files_updated` empty, set `context_files_failed` to the one entry `all context files: resolve-targets failed: {error}` (the helper's stderr when stdout holds no JSON), and go to §7c.
@@ -286,7 +268,7 @@ A target's file is `{context_path}`, its `{context_file}` in `{project-root}`, i
 1. **Check the file.**
 
    ```bash
-   python3 {rebuildManagedSectionsHelper} "{context_path}" check
+   uv run {rebuildManagedSectionsHelper} "{context_path}" check
    ```
 
    Its `case` decides. `create` (no file) or `append` (no managed section): skip this file, since there is no section to rebuild (export-skill adds one on its next run). `malformed` or `unreadable`: bind `{context_error}` ← `error` and take item 4. `regenerate`: continue.
@@ -294,18 +276,18 @@ A target's file is `{context_path}`, its `{context_file}` in `{project-root}`, i
 2. **Build the section body.**
 
    ```bash
-   python3 {rebuildManagedSectionsHelper} assemble "{context_path}" \
+   uv run {rebuildManagedSectionsHelper} assemble "{context_path}" \
      --skills-folder "{skills_output_folder}" --skill-root "{target_skill_root}" \
      --renamed {old_name}:{new_name} --orphan-sources {target_paths} \
      [--skill-root-override "{snippet_skill_root_override}"]
    ```
 
-   Add `--skill-root-override` only when `snippet_skill_root_override` is set in `config.yaml`. The helper builds the body export-skill would write for the re-keyed manifest, with the rows of skills the manifest does not know (orphan rows) kept verbatim; `--renamed {old_name}:{new_name}` keeps the renamed skill's old rows from staying as orphan rows. It writes the body to `{context_path}.skf-content` and prints its result as JSON: show each `warnings[]` line and each `skipped_*` entry as a warning. On a non-zero exit, bind `{context_error}` ← `error` and take item 4.
+   Add `--skill-root-override` only when `snippet_skill_root_override` is set in SKF's config. The helper builds the body export-skill would write for the re-keyed manifest, with the rows of skills the manifest does not know (orphan rows) kept verbatim; `--renamed {old_name}:{new_name}` keeps the renamed skill's old rows from staying as orphan rows. It writes the body to `{context_path}.skf-content` and prints its result as JSON: show each `warnings[]` line and each `skipped_*` entry as a warning. On a non-zero exit, bind `{context_error}` ← `error` and take item 4.
 
 3. **Replace the section.** Feed the staged body to the helper on stdin. Never pass the body inline as `--content "…"` or through `echo`: the shell would expand the backticks and `$` the snippets carry.
 
    ```bash
-   python3 {rebuildManagedSectionsHelper} "{context_path}" replace < "{context_path}.skf-content"
+   uv run {rebuildManagedSectionsHelper} "{context_path}" replace < "{context_path}.skf-content"
    ```
 
    Delete `{context_path}.skf-content` once the helper returns, whatever its exit code. It refuses a body that holds a marker of its own, and then leaves the file unchanged. It exits 0 only when the `status` of its JSON is `"ok"`. On a non-zero exit, bind `{context_error}` ← `error`, or the helper's stderr when stdout holds no JSON.
@@ -314,10 +296,10 @@ A target's file is `{context_path}`, its `{context_file}` in `{project-root}`, i
 
 **7c. After the loop**, record:
 
-- `context_files_updated` — list of files successfully rewritten
-- `context_files_failed` — list of any that failed
+- `context_files_updated`: list of files successfully rewritten
+- `context_files_failed`: list of any that failed
 
-Report: `**Rebuilt managed sections in:** {list of updated files}. {if any failed: 'Failed: {list} — re-run [EX] Export Skill to retry.'}` Then proceed to §8.
+Report: `**Rebuilt managed sections in:** {list of updated files}. {if any failed: 'Failed: {list}. Re-run [EX] Export Skill to retry.'}` Then proceed to §8.
 
 ### 8. Delete Old Directories (Point of No Return)
 
@@ -333,11 +315,11 @@ Only when `{forge_move}` is true, add `"{old_forge_group}"` after `"{old_skill_g
 
 **On deletion error:**
 
-- Do NOT attempt any rollback — the new name is already committed and the old name's remnants can be removed manually
+- Do NOT attempt any rollback: the new name is already committed and the old name's remnants can be removed manually
 
-Report: "**Deleted old directories:** `{old_skill_group}`{if forge_move: ' and `{old_forge_group}`'}. {if deletion_errors is non-empty: 'Errors: {list} — remove manually with `rm -rf {path}`.'}"
+Report: "**Deleted old directories:** `{old_skill_group}`{if forge_move: ' and `{old_forge_group}`'}. {if deletion_errors is non-empty: 'Errors: {list}. Remove manually with `rm -rf {path}`.'}"
 
-**Installed copies.** A copy `npx skills add` installed in an IDE skill folder keeps the old name, while §7 pointed the rows at `{new_name}`. When `snippet_skill_root_override` is unset in `config.yaml`, list the copies under the `skill_root` of the `target_context_files` entries:
+**Installed copies.** A copy `npx skills add` installed in an IDE skill folder keeps the old name, while §7 pointed the rows at `{new_name}`. When `snippet_skill_root_override` is unset in SKF's config, list the copies under the `skill_root` of the `target_context_files` entries:
 
 ```bash
 for root in {the skill_root of each target_context_files entry, each quoted}; do

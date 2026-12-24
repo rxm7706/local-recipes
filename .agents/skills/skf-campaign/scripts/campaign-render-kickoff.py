@@ -11,11 +11,12 @@ and risked paraphrasing or cutting the operator's directive.
 
   - From state and brief: campaign name, stage, quality gate, skill identity,
     repo, pin, commit and the dependency-status table.
-  - {{workarounds_list}}: one bullet per workaround the pre-apply helper
-    applied, read from its log (--workarounds-file, the preapply-log.json
-    skf-preapply.py writes): the file it changed, the fingerprint and its
-    fix, and the severity. Without the file, the skill's workarounds_applied
-    from state.
+  - {{workarounds_list}}: one bullet per entry of the skill's
+    workarounds_applied in state. A caller that ran the pre-apply helper
+    itself passes its log instead (--workarounds-file, the preapply-log.json
+    skf-preapply.py writes): one bullet per workaround it applied, with the
+    file it changed, the fingerprint and its fix, and the severity. step-05
+    runs no pre-apply, so it passes no log.
   - {{brief_summary}}: the skill's target entry in the campaign brief, every
     field it carries (a language or scope hint included).
   - {{directive_content}}: the directive file byte for byte, whatever its
@@ -28,7 +29,7 @@ and risked paraphrasing or cutting the operator's directive.
     override drops an entry the team override adds
     (`!file:{project-root}/**/project-context.md`); any other entry is a fact
     sentence. The drop and the glob are the customization helper's own code
-    (shared/scripts/skf-resolve-customization.py, the one every activation
+    (the module root's skf-resolve-customization.py, the one every activation
     runs with `--facts`), so a `**` never enters a hidden folder or a folder
     reached through a directory link, each file is read once, and no file
     under `<project-root>/_bmad-output/.skf-run/` is read.
@@ -69,9 +70,9 @@ Exit codes:
        FACTS_FILE_NOT_FOUND  a `file:` path with no glob character names no
                              file (a glob that matches nothing adds no fact)
        FACTS_UNREADABLE      a facts file cannot be read
-       HELPER_MISSING        a `file:` or `!` entry needs
-                             shared/scripts/skf-resolve-customization.py,
-                             which is not installed
+       HELPER_MISSING        a `file:` or `!` entry needs the module root's
+                             skf-resolve-customization.py, which is not
+                             installed
        DIRECTIVE_UNREADABLE  the directive file cannot be read
 """
 
@@ -89,6 +90,9 @@ from typing import Any, Dict, List, Optional
 
 import yaml
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 NO_DIRECTIVE = "No directive configured"
 NO_FACTS = "None"
 # The key the customization resolver prints for --key workflow.persistent_facts
@@ -96,8 +100,13 @@ NO_FACTS = "None"
 RESOLVER_KEY = "workflow.persistent_facts"
 # The customization helper, whose `!` drop and `file:` expansion load_facts runs.
 RESOLVE_CUSTOMIZATION_SCRIPT = (
-    Path(__file__).resolve().parent.parent.parent / "shared" / "scripts" / "skf-resolve-customization.py"
+    Path(__file__).resolve().parent.parent.parent / "bmod-skf" / "scripts" / "skf-resolve-customization.py"
 )
+# The fix for a file missing from bmod-skf/scripts/ in the skills folder: the skills CLI adds it back at the version
+# of the record bmod-skf/bmod.toml there, then `bmad setup skf` installs the module root again.
+SKF_SKILLS_SOURCE = "armelhbobdad/bmad-module-skill-forge"
+SKF_RECORD = RESOLVE_CUSTOMIZATION_SCRIPT.parent.parent / "bmod.toml"
+VERSION_RE = re.compile(r"\A[0-9A-Za-z][0-9A-Za-z.+-]*\Z")
 # The entries that need the helper; a list of sentences alone, Campaign's empty default included, does not.
 FILE_PREFIX = "file:"
 DROP_PREFIX = "!"
@@ -105,6 +114,27 @@ DROP_PREFIX = "!"
 # follows in the entry's own order.
 BRIEF_FIELDS = ("name", "repo_url", "tier", "pin", "depends_on")
 SLOT_RE = re.compile(r"\{\{[a-z_]+\}\}")
+
+
+def readd_remedy() -> str:
+    """The fix for a file missing from bmod-skf/scripts/ in the skills folder, on one line, as skf-preflight.py's
+    malformed_remedy gives it: the command names the record's [bmod] version when it reads as a version (so nothing
+    else reaches a command the user runs), else `<version>` and where to read it. No backtick, so a step that quotes
+    it in a double-quoted shell argument runs nothing."""
+    version = None
+    try:
+        table = tomllib.loads(SKF_RECORD.read_text(encoding="utf-8-sig")).get("bmod")
+        version = table.get("version") if isinstance(table, dict) else None
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError, RecursionError, ValueError):
+        pass
+    if isinstance(version, str) and VERSION_RE.match(version.strip()):
+        tag, where = f"v{version.strip().removeprefix('v')}", ""
+    else:
+        tag = "v<version>"
+        where = "; <version> is the version under [bmod] in bmod-skf/bmod.toml in your skills folder"
+    return ("add Skill Forge again with the skills CLI at the installed version (npx skills add "
+            f'{SKF_SKILLS_SOURCE}#{tag} --skill "*", -g for a global install{where}), then ask the bmad skill to run '
+            "bmad setup skf from the project root")
 
 
 def _err(message: str, code: str) -> int:
@@ -208,7 +238,7 @@ def _resolve_customization() -> Any:
     if not RESOLVE_CUSTOMIZATION_SCRIPT.is_file():
         raise HelperMissing(
             f"SKF's customization helper is not at {RESOLVE_CUSTOMIZATION_SCRIPT.as_posix()}: a `file:` or `!` "
-            "persistent_facts entry needs it, re-install SKF"
+            f"persistent_facts entry needs it, {readd_remedy()}"
         )
     spec = importlib.util.spec_from_file_location("skf_resolve_customization", RESOLVE_CUSTOMIZATION_SCRIPT)
     module = importlib.util.module_from_spec(spec)

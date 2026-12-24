@@ -11,21 +11,20 @@
 # 164.2, STEWRD-CAP-192): v7 declares neither key, and its renderer
 # no longer HALTs without them.
 
-# skf (bmad-module-skill-forge) install answers, pinned. The 6.12 core update
-# regenerated `_bmad/config.toml`'s [modules.skf] block from module.yaml
-# defaults (and a literal "{project-root}/{value}" for the prompt:false
-# sidecar key); base/user tomls are "regenerated on every install", this file
-# is the pin layer. The skf skills themselves read `_bmad/skf/config.yaml`,
-# which the steward CAP-7 reconcile restores from git after every apply —
-# keep the two in step. Recorded answers: _bmad/_config/skf-manifest.yaml
-# (forge_data_folder, 2026-07-17) and commit d9017e368c (export targets).
-# skills_output_folder is the one real tree, .agents/skills (steward Story
-# 164.13): .claude/skills and .devin/skills hold only links to it. Four
-# files hold the key, and a steward test holds them equal.
+# Skill Forge's settings, pinned (steward Story 173.1). Skill Forge 14 reads `[modules.skf]` through v7's resolver, and
+# this file wins over `_bmad/config.toml`, where setup keeps what an earlier installer wrote (a sidecar path that reads
+# "{project-root}/{value}") and fills in upstream's defaults. The two folders are setup's two questions, so
+# `docs/governance/bmad-setup-answers.toml` holds them too, and a steward test holds the three files equal.
+# skills_output_folder is the one real tree, .agents/skills (steward Story 164.13): .claude/skills and .devin/skills hold
+# only links to it, and the managed section's roots name .claude/skills/, which resolves through the links.
+# `ides` is `other`, which writes the managed section to AGENTS.md: Claude Code loads AGENTS.md beside CLAUDE.md, so
+# `claude-code` would put the same block in every session twice (scribe Story 23.1).
 [modules.skf]
 sidecar_path = "{project-root}/_bmad/_memory/forger-sidecar"
 skills_output_folder = "{project-root}/.agents/skills"
 forge_data_folder = "{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data"
+ides = ["other"]
+snippet_skill_root_override = ".claude/skills/"
 
 [modules.utility-skills]
 provisioned_by = "steward"

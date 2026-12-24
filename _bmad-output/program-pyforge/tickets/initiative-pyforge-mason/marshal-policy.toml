@@ -301,9 +301,8 @@ verify_commands = [
   "tests/scripts/**",
   "tests/packaging/**",
   "docs/reference/container-base-layer-convention.md",
-  "_bmad/skf/shared/scripts/skf-structural-diff.py",
-  "_bmad/skf/shared/scripts/skf-provenance-gap-dispatch.py",
-  "_bmad/skf/shared/scripts/schemas/skill-brief.v1.json",
+  "_bmad/skf/scripts/skf-structural-diff.py",
+  # Story 27.1 also edited two version 12 files under _bmad/skf/shared/scripts/; they were dropped on 2026-12-24.
   ".agents/skills/conda-forge-expert/**",
   "_bmad-output/projects/pyforge-marshal/.sync-baseline.json",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",

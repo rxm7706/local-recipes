@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-12-23"
-source_sha: "d18cf9220bd8c966ee01df921c733b116d3b7737"
+updated: "2026-12-24"
+source_sha: "28494f382aa4b22adde06696b435debfefc784c3"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1225,8 +1225,9 @@ capabilities:
     station: pyforge-doctor
     heading: the specification linter's findings are relayed per station, and each is a failure
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-    mode: B-only
-    note: built 2026-12-12 by Story 83.11 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change
+    mode: rebuild
+    state: planned
+    note: built by doctor Story 83.11 (done); modes.md rule 10
   - id: DOCTOR-CAP-107
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -1290,6 +1291,14 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by doctor Story 87.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
+  - id: DOCTOR-CAP-115
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall read a Story's status from its result file wherever it reads one from a plan
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: rebuild
+    state: planned
+    note: built by doctor Stories 88.1 and 88.2 (done 2026-12-24); modes.md rule 10
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
@@ -4281,6 +4290,14 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by marshal Story 141.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
+  - id: MARSHL-CAP-314
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: rebuild
+    state: planned
+    note: built by marshal Story 142.1 (done 2026-12-24); Stories 142.2 to 142.4 carry the rest; modes.md rule 10
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -5441,8 +5458,8 @@ capabilities:
     station: pyforge-steward
     heading: Channel publish + pixi feature (optional follow-on)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
+    mode: retire
+    note: retired 2026-12-24 by the operator's ruling that the bmad-suite metapackage leaves the lock; steward Story 173.2 removed the feature and the environment bmad-suite-full (modes.md rule 1)
   - id: STEWRD-CAP-44
     spec: pyforge-steward
     station: pyforge-steward
@@ -6659,6 +6676,21 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by steward Story 172.2 (done 2026-12-24); modes.md rule 10
+  - id: STEWRD-CAP-214
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall lock every bmad package from conda-forge, no environment naming one that conda-forge lacks
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: rebuild
+    state: planned
+    note: built by steward Story 173.2 (done 2026-12-24); modes.md rule 10
+  - id: STEWRD-CAP-215
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: no Story that carries it reads done yet; steward Story 179.1 (minted 2026-12-24) carries it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

@@ -55,7 +55,9 @@ Payload (written to --output, UTF-8 JSON):
   {<the envelope fields: status, skill_name, verdict, score, threshold,
     report_path, next_workflow, exit_code, halt_reason, and
     threshold_fallback and original_threshold when the fallback fired>,
-   "warnings": [<each --warning, in order>] (only when one is given),
+   "warnings": [<each --warning, in order>, then `commonjs-names-unchecked`
+     with the count of the ledger's gaps for documented names that the
+     exports read from CommonJS modules lack] (only when there is one),
    "result_contract": {"skill": "skf-test-skill", <the envelope fields>,
      "outputs": [{"type": "report", "path": <report>}],
      "summary": {"score", "threshold", "result", "testMode",
@@ -113,7 +115,13 @@ stdout:
                        weighted score, then the Total row
   ### Result           Score, Threshold, Result (summary.result), Cap (a
                        cap fired), Inconclusive Reasons (INCONCLUSIVE),
-                       then Threshold Source (frontmatter), Weight
+                       Checked (each category the score weighed, Export
+                       Coverage with the surface it was counted against)
+                       and Not checked (what no stage checks: what the
+                       prose says a call does, beyond naive mode's async
+                       or sync check, and examples, never run), then
+                       Threshold Source
+                       (frontmatter), Weight
                        Distribution (`{mode} (full)`, or `(redistributed)`
                        when a category was skipped), Tier Adjustment,
                        External Validators (--external `toolsUsed`),
@@ -149,6 +157,9 @@ import re
 import sys
 from pathlib import Path
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 WORKFLOW = "skf-test-skill"
 # testResult -> (verdict, summary.result, exit_code, next_workflow)
 VERDICTS = {
@@ -171,12 +182,20 @@ CATEGORY_LABELS = {"exportCoverage": "Export Coverage", "signatureAccuracy": "Si
                    "externalValidation": "External Validation"}
 # combine-external-scores.py toolsUsed -> the External Validators line
 EXTERNAL_VALIDATORS = {
-    frozenset({"skill-check", "tessl"}): "skill-check and Tessl Review",
-    frozenset({"skill-check"}): "skill-check only",
+    frozenset({"skill-check", "tessl"}): "SKF Skill Check and Tessl Review",
+    frozenset({"skill-check"}): "SKF Skill Check only",
     frozenset({"tessl"}): "Tessl Review only",
     frozenset(): "none: weight redistributed",
 }
+# read-command-surface.py select's verdict surfaces.
+SURFACES = ("export", "command")
 DRIFT_NOTE = "workspace drift overridden: the PASS is conditional; re-run against the pinned commit before export"
+# The Result block's Checked and Not checked lines: what the score measured, and what no stage of a run checks.
+EXPORT_SURFACE = "against the surface on the Coverage Analysis section's Denominator line"
+NOT_CHECKED = "what the prose says a call does, and whether the examples run (no step runs them)"
+# Naive mode's coherence check 2.5 compares a description's async or sync claim with the examples.
+NOT_CHECKED_NAIVE = ("what the prose says a call does, other than whether it is async or sync (compared with the "
+                     "examples), and whether the examples run (no step runs them)")
 _KEY_RE = re.compile(r"^([A-Za-z_][\w-]*):\s*(.*?)\s*$")
 
 
@@ -316,7 +335,8 @@ def build(report: str, ledger: str, score: str | None = None, health_check: bool
         raise ContextError(f"--report {report} has no frontmatter")
     gl = _sibling("gap-ledger.py", "skf_gap_ledger")
     try:
-        counts = gl.summarize(Path(ledger), gl.load_ledger(Path(ledger)))["counts"]
+        ledger_data = gl.load_ledger(Path(ledger))
+        counts = gl.summarize(Path(ledger), ledger_data)["counts"]
     except gl.LedgerError as exc:
         raise ContextError(f"--ledger {ledger}: {exc}") from exc
 
@@ -401,6 +421,10 @@ def build(report: str, ledger: str, score: str | None = None, health_check: bool
                 "healthCheckDispatched": health_check}
     payload = {**envelope, "result_contract": contract}
     kept = [w.strip() for w in warnings or [] if w and w.strip()]
+    unchecked = sum(str(r.get("title")).endswith(gl.COMMONJS_TITLE) for r in ledger_data["records"])
+    if unchecked:
+        kept.append(f"commonjs-names-unchecked: {unchecked} documented name(s) are missing from the exports read from "
+                    "CommonJS modules without running them; the report lists a gap for each")
     if kept:
         payload["warnings"] = kept
     return payload
@@ -512,7 +536,29 @@ def prior_test_report(report: Path) -> str | None:
     return max(names, key=_report_rank) if names else None
 
 
-def settle(report: str, score: str, external: str) -> tuple[str, str]:
+def _surfaces(choice: str | None, shadow_score: str | None, shadow_coverage: str | None) -> dict | None:
+    """The surface record the Completeness Score section shows beside the verdict (read-command-surface.py
+    select's `choice`, the scoring output on the shadow surface and its coverage result), None without
+    --surface-choice. A shadow file without its choice, or a choice that names a shadow without its scoring
+    output, raises ContextError."""
+    if choice is None:
+        if shadow_score is not None or shadow_coverage is not None:
+            raise ContextError("--shadow-score and --shadow-coverage need --surface-choice")
+        return None
+    picked = _read_json(choice, "--surface-choice")
+    if not isinstance(picked, dict) or picked.get("verdict") not in SURFACES:
+        raise ContextError(f"--surface-choice {choice} is not read-command-surface.py select's result")
+    shadow = picked.get("shadow")
+    if shadow is not None and shadow_score is None:
+        raise ContextError(f"--surface-choice {choice} names the {shadow} surface as the shadow: pass its scoring "
+                           "output with --shadow-score")
+    scored = _scoring_output(shadow_score) if shadow is not None else None
+    coverage = _read_json(shadow_coverage, "--shadow-coverage") if shadow is not None and shadow_coverage else None
+    return {"choice": picked, "scored": scored, "coverage": coverage if isinstance(coverage, dict) else None}
+
+
+def settle(report: str, score: str, external: str, choice: str | None = None, shadow_score: str | None = None,
+           shadow_coverage: str | None = None) -> tuple[str, str]:
     """(the report text with its verdict fields written, the Completeness Score section). Raises ContextError
     (exit 1); writes nothing."""
     try:
@@ -542,11 +588,86 @@ def settle(report: str, score: str, external: str) -> tuple[str, str]:
     except ContextError as exc:
         raise ContextError(f"--report {report} {exc}") from exc
     prior = prior_test_report(Path(report)) if fell_back else None
-    return written, completeness_section(scored, fields, front, validators, prior)
+    surfaces = _surfaces(choice, shadow_score, shadow_coverage)
+    return written, completeness_section(scored, fields, front, validators, prior, surfaces)
+
+
+def _settled(scored: dict) -> str:
+    """A scoring output's settled verdict word: `effectiveResult` when a cap or the fallback engaged, else
+    `result`."""
+    value = scored.get("effectiveResult") or scored.get("result")
+    return value if isinstance(value, str) else "-"
+
+
+def _coverage_count(coverage: dict | None, surface: str) -> str:
+    if not isinstance(coverage, dict):
+        return ""
+    documented, denominator = coverage.get("documented"), coverage.get("denominator")
+    if not (isinstance(documented, int) and isinstance(denominator, int)):
+        return ""
+    return f" ({documented} of {denominator} {'commands' if surface == 'command' else 'exports'})"
+
+
+def surface_lines(scored: dict, surfaces: dict) -> list[str]:
+    """The Command Surface subsection: which surface decides and why, and, with a shadow, both surfaces' coverage,
+    score and verdict side by side, the shadow marked as information only. None for a run the export surface
+    decides with no shadow and no note: a library with no command has nothing to show there."""
+    choice = surfaces["choice"]
+    verdict, shadow = choice["verdict"], choice.get("shadow")
+    notes = [n for n in choice.get("notes") or [] if isinstance(n, str) and n.strip()]
+    if verdict == "export" and (shadow is None or surfaces.get("scored") is None) and not notes:
+        return []
+    why = {"default": "the default",
+           "no-export-surface": "the export surface counts no name, so the run takes the commands the source "
+                                "declares instead of halting `indeterminate-surface`, and skips Signature Accuracy "
+                                "and Type Coverage, as no export was compared",
+           "requested": ("asked for with `--surface=command`" if choice.get("requestedBy") == "flag"
+                         else "asked for by the brief's `scope.coverage_surface`")}.get(choice.get("why"), "")
+    lines = ["", "### Command Surface", "", f"**Verdict Surface:** {verdict} ({why})"]
+    if shadow is not None and surfaces.get("scored") is not None:
+        given = scored["input"].get("scores") if isinstance(scored["input"].get("scores"), dict) else {}
+        other = surfaces["scored"]
+        other_given = other["input"].get("scores") if isinstance(other["input"].get("scores"), dict) else {}
+        lines += ["", "| Surface | Coverage | Score | Result |", "|---------|----------|-------|--------|",
+                  f"| {verdict.capitalize()} (verdict) | {pct(given.get('exportCoverage'))} | "
+                  f"{pct(scored['totalScore'])} | {_settled(scored)} |",
+                  f"| {shadow.capitalize()} (shadow) | {pct(other_given.get('exportCoverage'))}"
+                  f"{_coverage_count(surfaces.get('coverage'), shadow)} | {pct(other['totalScore'])} | "
+                  f"{_settled(other)} |", "",
+                  f"**Shadow:** information only: the verdict, the score and the gap report are the {verdict} "
+                  "surface's."
+                  + (" `--surface=command`, or `scope.coverage_surface: command` in the skill's brief, makes the "
+                     "command surface decide." if shadow == "command" else "")]
+    if notes:
+        lines += ["", f"**Surface Notes:** {'; '.join(notes)}"]
+    return lines
+
+
+def checked_line(categories, skipped: list, weights: dict) -> str:
+    """The Checked line: each category the score weighed (not skipped, a weight above 0), Export Coverage with the
+    surface it was counted against.
+
+    >>> checked_line(["exportCoverage", "signatureAccuracy", "coherence", "externalValidation"], ["coherence"],
+    ...              {"exportCoverage": 40, "signatureAccuracy": 25, "coherence": 0, "externalValidation": 10})
+    "Export Coverage against the surface on the Coverage Analysis section's Denominator line, Signature Accuracy \
+and External Validation"
+    >>> checked_line(["exportCoverage"], [], {"exportCoverage": 100})
+    "Export Coverage against the surface on the Coverage Analysis section's Denominator line"
+    """
+    names = []
+    for cat in categories:
+        weight = weights.get(cat) if isinstance(weights, dict) else None
+        if cat in skipped or not isinstance(weight, (int, float)) or weight <= 0:
+            continue
+        label = CATEGORY_LABELS.get(cat, cat)
+        names.append(f"{label} {EXPORT_SURFACE}" if cat == "exportCoverage" else label)
+    if not names:
+        return "no category"
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
 def completeness_section(scored: dict, fields: dict, front: dict[str, str], validators: str,
-                         prior_report: str | None = None) -> str:
+                         prior_report: str | None = None, surfaces: dict | None = None) -> str:
     """The Completeness Score section score.md §6 writes, from the scoring output, the settled fields, the report
     frontmatter and the External Validators label; after a threshold fallback, `prior_report` is the file name of
     the latest earlier test report beside this one (`prior_test_report`), or None when none was found."""
@@ -564,7 +685,10 @@ def completeness_section(scored: dict, fields: dict, front: dict[str, str], vali
             value = deduction["exportCoverage"]
         else:
             value = given.get(cat)
-        lines.append(f"| {CATEGORY_LABELS.get(cat, cat)} | {pct(value)} | {pct(scored['weights'].get(cat))} "
+        label = CATEGORY_LABELS.get(cat, cat)
+        if cat == "exportCoverage" and surfaces is not None and surfaces["choice"]["verdict"] == "command":
+            label += " (command surface)"
+        lines.append(f"| {label} | {pct(value)} | {pct(scored['weights'].get(cat))} "
                      f"| {pct(scored['weightedScores'].get(cat))} |")
     total = pct(scored["totalScore"])
     lines += [f"| **Total** | | **100%** | **{total}** |", "", "### Result", "",
@@ -577,7 +701,9 @@ def completeness_section(scored: dict, fields: dict, front: dict[str, str], vali
         reasons = scored.get("inconclusiveReasons") if isinstance(scored.get("inconclusiveReasons"), list) else []
         lines.append("**Inconclusive Reasons:**")
         lines += [f"- {reason}" for reason in reasons]
-    lines += ["", f"**Threshold Source:** {front.get('thresholdSource', '')}"]
+    lines += ["", f"**Checked:** {checked_line(categories, skipped, scored['weights'])}",
+              f"**Not checked:** {NOT_CHECKED_NAIVE if inputs.get('mode') == 'naive' else NOT_CHECKED}",
+              "", f"**Threshold Source:** {front.get('thresholdSource', '')}"]
     mode = inputs.get("mode")
     lines += [f"**Weight Distribution:** {mode} ({'redistributed' if skipped else 'full'})",
               "**Tier Adjustment:** " + ("Quick tier: signature and type coverage not scored"
@@ -601,6 +727,8 @@ def completeness_section(scored: dict, fields: dict, front: dict[str, str], vali
                   f"**Threshold Source:** {front.get('thresholdSource', '')}",
                   f"**Prior Test Report:** {prior}",
                   f"**Findings:** the Gap Report lists this run's gaps; address them to reach the {target} target"]
+    if surfaces is not None:
+        lines += surface_lines(scored, surfaces)
     return "\n".join(lines) + "\n"
 
 
@@ -623,9 +751,15 @@ def _settle_main(argv: list[str]) -> int:
     parser.add_argument("--report", required=True, help="the test report whose frontmatter takes the verdict")
     parser.add_argument("--score", required=True, help="compute-score.py's output (score.json)")
     parser.add_argument("--external", required=True, help="combine-external-scores.py's result (external.json)")
+    parser.add_argument("--surface-choice",
+                        help="read-command-surface.py select's result (surface-choice.json): which surface decides")
+    parser.add_argument("--shadow-score", help="compute-score.py's output on the shadow surface (shadow-score.json)")
+    parser.add_argument("--shadow-coverage",
+                        help="reconcile-coverage.py's result on the shadow surface (shadow-coverage.json)")
     args = parser.parse_args(argv)
     try:
-        written, section = settle(args.report, args.score, args.external)
+        written, section = settle(args.report, args.score, args.external, args.surface_choice, args.shadow_score,
+                                  args.shadow_coverage)
         # The report keeps its own line endings, so it is written back as bytes.
         _write_atomic(Path(args.report), written.encode("utf-8"))
     except (ContextError, OSError) as exc:

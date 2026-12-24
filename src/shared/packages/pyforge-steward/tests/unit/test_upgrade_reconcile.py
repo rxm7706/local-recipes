@@ -4,9 +4,9 @@ The 6.x reconcile restored ``_bmad/custom/`` and the estate's resolver from ``.b
 6.x installer overwrote them. v7 writes neither: setup moves a renamed skill's override to the new name and rebuilds
 ``_bmad/scripts/``, from which ``bmad-setup`` restores the scripts ``docs/governance/bmad-estate-scripts.toml`` lists,
 the estate's multi-project layers among them. So after an apply ``_bmad/custom/**`` may differ only by a rename the
-pre-flight named, with its bytes kept; the listed scripts and ``_bmad/skf/**`` keep their bytes; and any other change
-fails the apply, by name (STEWRD-CAP-196). Every program the apply runs is
-``upgrade_testkit.FakeTools``.
+pre-flight named, with its bytes kept; the listed scripts keep their bytes; and any other change of the two fails the
+apply, by name (STEWRD-CAP-196). A module's own scripts under ``_bmad/<code>/scripts/`` are setup's to write, Skill
+Forge's among them (Story 173.1). Every program the apply runs is ``upgrade_testkit.FakeTools``.
 
 It reads ``scripts/skill_lock_check.py`` outside steward's package, so it runs in steward's live-tree half.
 """
@@ -104,15 +104,17 @@ def test_an_estate_script_setup_rewrote_fails_the_apply(tmp_path: Path) -> None:
     assert f"estate scripts: {ESTATE_SCRIPT}" in upgrade.format_apply(report, as_json=False)
 
 
-def test_a_skill_forge_file_the_move_rewrote_fails_the_apply(tmp_path: Path) -> None:
-    report = _apply(tmp_path, setup_writes={"_bmad/skf/config.yaml": "skills_output_folder: regenerated\n"})
+def test_the_scripts_setup_writes_for_skill_forge_do_not_fail_the_apply(tmp_path: Path) -> None:
+    """Story 173.1: Skill Forge is a row of the module set, so setup writes ``_bmad/skf/scripts/`` from its record; the
+    apply held ``_bmad/skf/**`` to its bytes while Skill Forge was laid from a conda package."""
+    report = _apply(tmp_path, setup_writes={"_bmad/skf/scripts/skf-preflight.py": "# from the record\n"})
 
-    assert report.skf_changed == ("_bmad/skf/config.yaml (content changed)",)
-    assert not report.ok
+    assert report.ok, upgrade.format_apply(report, as_json=False)
+    assert (tmp_path / "repo" / "_bmad/skf/scripts/skf-preflight.py").is_file()
 
 
-def test_a_clean_move_changes_none_of_the_three(tmp_path: Path) -> None:
+def test_a_clean_move_changes_neither(tmp_path: Path) -> None:
     report = _apply(tmp_path)
 
-    assert (report.custom_changes, report.estate_scripts_changed, report.skf_changed) == ((), (), ())
+    assert (report.custom_changes, report.estate_scripts_changed) == ((), ())
     assert report.ok

@@ -998,3 +998,10 @@ slug = "epic-marshal-dispatches-builds-to-bmad-agent-dev"
 title = "Marshal dispatches builds to bmad-agent-dev (MARSHL-CAP-313)"
 description = "Minted 2026-12-22 from the station Dream's entry of that date, \"Marshal dispatches a Story's build to `bmad-agent-dev` in auto mode\"."
 covers = ["MARSHL-CAP-313", "MARSHL-CAP-47", "MARSHL-CAP-44", "MARSHL-CAP-159", "MARSHL-CAP-309", "MARSHL-CAP-310", "MARSHL-REQ-260", "MARSHL-REQ-266"]
+
+[[epic]]
+id = 142
+slug = "epic-marshal-reads-the-file-a-v7-3-0-build-writes"
+title = "Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314)"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"Marshal reads the file a v7.3.0 build writes, by the operator's ruling\"."
+covers = ["MARSHL-CAP-314", "MARSHL-REQ-267", "MARSHL-REQ-268", "MARSHL-REQ-269", "MARSHL-REQ-270", "MARSHL-CAP-313"]

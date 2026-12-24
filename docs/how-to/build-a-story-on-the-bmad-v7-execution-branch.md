@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # Build a Story on the BMAD v7 execution branch
@@ -52,7 +52,7 @@ The wave's one pull request into the execution branch carries the releases, the 
 
 The lead session, the one that holds the integration worktree, writes `done` for a Story in the wave's pull request, before the wave's pull request merges. It does so only after that Story's separate review passes.
 
-Since Story 164.3 converted the planning store, a Story's status is its plan's frontmatter, which upstream v7's `tickets.py mark` writes: the lead runs `tickets.py mark <ref> done`, and never writes `done` on a plan by hand (`AGENTS.md` § Policy). A build ends at `built` and marshal marks `done` (`AGENTS.md` § Behavioural guidelines item 6); a Story of the move is built attended, so the lead's `done` is the mark that follows its passed review.
+Since Story 164.3 converted the planning store, a Story's status is the frontmatter `status` of its plan, or of its result file where it has no plan, which upstream v7's `tickets.py mark` writes: the lead runs `tickets.py mark <ref> done`, and never writes `done` by hand (`AGENTS.md` § Policy). A build ends at `built` and marshal marks `done` (`AGENTS.md` § Behavioural guidelines item 6); a Story of the move is built attended, so the lead's `done` is the mark that follows its passed review.
 
 A `blocked` plan is released the same way: the lead session runs `tickets.py mark <ref> ready-for-dev` only on the operator's release, quoted in the plan's notes, never on its own reading.
 

@@ -8,7 +8,7 @@ sources:
   - docs/reference/bmad-v7-agent-card.md
   - docs/reference/bmad-v7-field-guides.md
   - scripts/llms_full_check.py
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # Agent instruction notes
@@ -32,6 +32,8 @@ ticket tree, the status a plan's own `status`. The v7 form of each rule is on `d
 In a section a pointer names, a live pointer names where the move left its target (a skill under `.agents/skills/`, a
 capability as `<PREFIX>-CAP-<n>` by `docs/foundry/capability-id-map.yaml`), and a dated paragraph stays as written,
 fenced by `governance-currency:ignore-start` and `-end`, with a note below it.]
+
+[2026-12-24, BMAD v7.3.0: a Story's status sits in its plan, or in its result file where it has no plan.]
 
 ## Moved from AGENTS.md
 
@@ -245,6 +247,8 @@ Scribe Story 44.6 took off `docs/reference/agents-md-on-trigger.md` and its inde
 
 In v7 a Story's dependency is its entry's `after` list, a status is its plan's own `status` and marshal marks `done`;
 an install or an upgrade of BMAD goes through steward (`pixi run -e pyforge-guild bmad-setup`).
+
+[2026-12-24, BMAD v7.3.0: a Story's status sits in its plan, or in its result file where it has no plan.]
 
 ### 2026-12-18: the planning freeze the move's merge ended
 
@@ -463,7 +467,7 @@ The documents in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marsha
 | `mason-feedstock-platform-expansion` | Mason campaign: refresh feedstock + widen build matrix in one PR (parameterized spec; CFE guide owns timeless procedure) | Platform expansion on a named feedstock; invoke conda-forge-expert first |
 | `mason-feedstock-failure-remediation` | Mason campaign: triage failing feedstock PRs (FLAKE / REAL_FIX / BLOCKED) to merge, push, or defer | Red autotick or maintainer PR remediation; invoke conda-forge-expert first |
 <!-- governance-currency:ignore-start (removed/renamed skills named BECAUSE they were removed) -->
-| `bmad-agent-dev` | Implement story / feature / fix from a spec. Default front door is `marshal factory dispatch` (one story) / `marshal factory spin` (many): journaled, benchmarked, running the substrate/compression layers. Invoking `bmad-agent-dev` bare is sanctioned but unmeasured — no journal entry, no per-harness savings rollup. | Direct implementation requests when the story spec exists |
+| `bmad-agent-dev` | Implement story / feature / fix from a spec. Default front door is `marshal factory dispatch` (one story): journaled, benchmarked, running the substrate/compression layers. `marshal factory spin` (many) is parked (`MRS-SPIN-019`). Invoking `bmad-agent-dev` bare is sanctioned but unmeasured — no journal entry, no per-harness savings rollup. | Direct implementation requests when the story spec exists |
 | `bmad-agent-po` / `bmad-agent-pm` / `bmad-agent-architect` | BMAD planning chain on v7.3.0 | Starting a new product or feature in `_bmad-output/program-pyforge/` |
 | `bmad-project-context` | Verified agent-instructions block in `AGENTS.md`, or a subtree-scoped "child" `AGENTS.md` (own Children rule, all five conditions: subtree-exclusive, substantial, materially reduces the parent block, loading verified for every harness in use, user-approved — e.g. `src/shared/packages/pyforge-atlas/AGENTS.md`) (6.11 replacement for `bmad-document-project` + `bmad-generate-project-context`; does NOT produce brownfield docs) | "Set up / refresh / audit agent instructions"; record observed agent mistakes |
 <!-- governance-currency:ignore-end -->

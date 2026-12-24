@@ -6,16 +6,10 @@ inspectResult: '{run_dir}/inspect.json'
 applyResult: '{run_dir}/apply.json'
 promoteResult: '{run_dir}/promote.json'
 preservationScript: 'scripts/skf-check-preservation.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 # The customization helper §5 binds a lost `{onCompleteCommand}` with.
-resolveCustomizationProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-resolve-customization.py'
-  - '{project-root}/src/shared/scripts/skf-resolve-customization.py'
+resolveCustomizationHelper: '{project-root}/_bmad/skf/scripts/skf-resolve-customization.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Render the user-facing summary in {document_output_language}. -->
 
 # Step 6: Present Report
 
@@ -32,13 +26,13 @@ Present where the refined document is, the skills its evidence came from and the
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "refined_path": "{outputFile}"}` (step 5 promoted it), resolve `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound (first existing path wins), then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "refined_path": "{outputFile}"}` (step 5 promoted it), read `{emitEnvelopeHelper}` from the frontmatter if it is not bound, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-refine-architecture --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If no candidate exists, or the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If the emitter is missing, or it exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
 ### 1. Load the Run's Numbers
 
@@ -93,7 +87,9 @@ Show no count table: the step 5 review showed every count, and a headless run's 
 
 ### 4. Result Contract
 
-The shared emitter writes the result contract (per `shared/references/output-contract-schema.md`, which resolves relative to the SKF module root: `{project-root}/_bmad/skf/` when installed, `{project-root}/src/` during development) and prints the envelope from the payload §1 staged, every count from `{applyResult}`. Run, in every mode:
+**On-complete disclosure.** When `{onCompleteCommand}` is not bound, bind it first as this step's hook does. When it is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
+The shared emitter writes the result contract (per `shared/references/output-contract-schema.md`, which resolves relative to the SKF module root: {project-root}/_bmad/skf/scripts/) and prints the envelope from the payload §1 staged, every count from `{applyResult}`. Run, in every mode:
 
 ```bash
 uv run {emitEnvelopeHelper} emit --workflow skf-refine-architecture --run-dir "{run_dir}" --result-dir "{outputFolderPath}" < "{run_dir}/result-context.json"
@@ -103,10 +99,10 @@ It writes `{outputFolderPath}/refine-architecture-result-{YYYYMMDD-HHmmss}.json`
 
 ### 5. Post-Completion Hook (optional)
 
-When `{onCompleteCommand}` is not bound, bind it to the `workflow.on_complete` value this prints, or to the one in `{skill-root}/customize.toml` when the resolver cannot run (resolve `{resolveCustomizationHelper}` from `{resolveCustomizationProbeOrder}` when it is not bound, first existing path wins):
+When `{onCompleteCommand}` is not bound, bind it to the `workflow.on_complete` value this prints, or to the one in `{skill-root}/customize.toml` when the resolver cannot run (read `{resolveCustomizationHelper}` from the frontmatter when it is not bound):
 
 ```bash
-uv run {resolveCustomizationHelper} --skill {skill-root} --project-root {project-root} --key workflow.on_complete
+uv run {resolveCustomizationHelper} --skill "{skill-root}" --project-root "{project-root}" --key workflow.on_complete
 ```
 
 When `{onCompleteCommand}` is not empty and `{result_path}` is not null, invoke it now from `{project-root}`, after the emitter wrote the per-run record, so a notifier, indexer or chained pipeline sees a complete record:
@@ -116,6 +112,8 @@ When `{onCompleteCommand}` is not empty and `{result_path}` is not null, invoke 
 ```
 
 Run it with a bounded timeout. On success, continue. On a non-zero exit, a timeout or any other failure, display "**Warning:** on_complete failed: {reason}" (for example `exit {N}: {stderr_first_line}`) on its own line of this report, in headless too, and continue: the hook never fails the workflow, since the refined document and its result contract are already written. The warning is in neither the envelope nor the result file: the hook reads the result file, so both are written before it runs. When `{onCompleteCommand}` is empty (bundled default), skip the invocation entirely. When `{result_path}` is null, skip it too, with one line saying no result file was written for the hook to read.
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 ### 6. Hand Off to the Health Check
 

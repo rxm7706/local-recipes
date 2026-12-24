@@ -60,7 +60,6 @@ scripts/offline-build.sh              # air-gapped build entry
 scripts/submit_pr.sh                  # staged-recipes submission helper
 scripts/sync-upstream-conda-forge.sh  # upstream sync helper
 tests/**                 # inherited staged-recipes lint tests (upstream-owned shape)
-_skf-learn/**            # vendored skill-forge learning corpus (upstream module docs)
 azure-pipelines.yml      # inherited staged-recipes CI entry (upstream-owned shape)
 build-locally.py         # inherited staged-recipes build entry (upstream-owned)
 test-recipes.py          # inherited staged-recipes test entry (upstream-owned)

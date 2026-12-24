@@ -14,6 +14,17 @@ absent by the ``lines[0] == "---"`` check -- reached via
 ``cli/dispatch.py``'s harness-done relaunch gate, a real caller reading the
 same tracked spec family this parser's siblings already guard against this
 bug.
+
+Marshal Story 142.1 (MARSHL-CAP-314): the file a BMAD v7.3.0 build writes
+(``<stem>-result.md``, ``.agents/skills/bmad-agent-dev/references/finalize.md``)
+has neither ``## Auto Run Result`` nor ``## Review Triage Log``. A blocked stop
+is its ``blocked_reason`` beside ``status: blocked``; a review is its ``review``
+key (the level that ran) and its ``## Review`` section. v7.3.0 defines no
+verdict words for that section, so one line form alone is a verdict there and
+the section must end with it (``last_review_verdict``), as
+``_bmad/custom/bmad-agent-dev.toml`` tells a build. A file with no ``review``
+key is not read for a verdict. The old headings are still read where a file
+carries them, as they were.
 """
 
 from __future__ import annotations
@@ -22,6 +33,9 @@ import ast
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from itertools import takewhile
+
+import yaml
 
 from . import ticket_status
 from .dispatch_landing import DispatchLandingVerdict
@@ -37,6 +51,8 @@ _BLOCKED_REASON_KEY = "blocked_reason:"
 #: spelling is the status table's (Story 139.11, ``core/ticket_status.py``); this name stays for its importers.
 BUILT_STATUS = ticket_status.BUILT
 _BASELINE_REVISION_KEY = "baseline_revision:"
+#: Marshal Story 142.1: the review level a v7.3.0 build ran (``none``, ``low``, ``medium``, ``high`` or a team's own).
+_REVIEW_LEVEL_KEY = "review:"
 _BARE_TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 _TRUTHY = frozenset({"true", "yes", "1"})
 
@@ -86,23 +102,22 @@ def _strip_trailing_comment(raw: str) -> str:
     return raw
 
 
-def _frontmatter_scalar(text: str, key: str) -> str | None:
-    """Read one inline YAML scalar from the first ``---`` frontmatter block."""
+def _frontmatter_lines(text: str) -> list[str]:
+    """The lines of the first ``---`` frontmatter block; none when the text does not open with a closed one."""
     if not isinstance(text, str):
         raise TypeError(f"text must be a str, got {text!r}")
     lines = _skip_leading_banner(text).splitlines()
     if not lines or lines[0].strip() != _FRONTMATTER_DELIMITER:
-        return None
-    frontmatter: list[str] = []
-    closed = False
-    for line in lines[1:]:
+        return []
+    for index, line in enumerate(lines[1:], start=1):
         if line.strip() == _FRONTMATTER_DELIMITER:
-            closed = True
-            break
-        frontmatter.append(line)
-    if not closed:
-        return None
-    for line in frontmatter:
+            return lines[1:index]
+    return []
+
+
+def _frontmatter_scalar(text: str, key: str) -> str | None:
+    """Read one inline YAML scalar from the first ``---`` frontmatter block."""
+    for line in _frontmatter_lines(text):
         stripped = line.strip()
         if not stripped.startswith(key):
             continue
@@ -120,6 +135,29 @@ def _frontmatter_scalar(text: str, key: str) -> str | None:
         if isinstance(value, int) and not isinstance(value, bool):
             return str(value)
         return None
+    return None
+
+
+def _frontmatter_text(text: str, key: str) -> str | None:
+    """The text of a top-level frontmatter ``key`` as YAML reads it (marshal Story 142.1), its lines joined into one:
+    quoted, plain, or a block of indented lines. ``None`` when the key is absent, and ``""`` when it is empty or YAML's
+    null. A value YAML cannot read, such as a plain sentence that holds a colon and a blank, is read as it is written."""
+    name = key.removesuffix(":")
+    opening = re.compile(rf"""(["']?){re.escape(name)}\1\s*:""")
+    lines = _frontmatter_lines(text)
+    for index, line in enumerate(lines):
+        if (opened := opening.match(line)) is None:
+            continue
+        block = list(takewhile(lambda below: not below.strip() or below[0].isspace(), lines[index + 1 :]))
+        written = "\n".join([_strip_trailing_comment(line[opened.end() :].strip()), *block])
+        try:
+            value = yaml.safe_load("\n".join([line, *block]))[name]
+        except yaml.YAMLError, ValueError, TypeError:
+            value = written
+        if value is None:
+            return ""
+        words = value if isinstance(value, str) else written
+        return " ".join(part.strip() for part in words.splitlines() if part.strip())
     return None
 
 
@@ -336,6 +374,14 @@ def is_followup_review_spec(text: str) -> bool:
     return found is not None and found.count is ticket_status.Count.DONE and followup_review_recommended(text)
 
 
+def parse_blocked_reason(text: str) -> str | None:
+    """The ``blocked_reason:`` a build leaves beside ``status: blocked``, or ``None``.
+
+    ``tickets.py mark --blocked`` writes it quoted (marshal Story 139.2). A v7.3.0 build may also write the key
+    itself (its ``references/verify-review.md``), in any form YAML has for a text."""
+    return _frontmatter_text(text, _BLOCKED_REASON_KEY) or None
+
+
 def parse_blocking_condition(text: str) -> str | None:
     """The spec's own stated reason for ``status: blocked`` (Story 51.4).
 
@@ -347,10 +393,9 @@ def parse_blocking_condition(text: str) -> str | None:
     ``blocked_reason:`` (marshal Story 139.2), which ``tickets.py mark
     --blocked`` writes, is read before both.
     """
-    for key in (_BLOCKED_REASON_KEY, _BLOCKING_CONDITION_KEY):
-        value = _frontmatter_scalar(text, key)
-        if value is not None:
-            return value
+    value = parse_blocked_reason(text) or _frontmatter_scalar(text, _BLOCKING_CONDITION_KEY)
+    if value is not None:
+        return value
     matches = list(_BLOCKING_CONDITION_BODY_RE.finditer(text))
     if not matches:
         return None
@@ -394,7 +439,26 @@ def land_fail_operator_message(
 # or whose latest Review Triage Log entry records a failed review. Which statuses are finished
 # work is the status table's ``land_only`` (Story 139.11: ``in-review``, ``built``, ``done``).
 _REVIEW_TRIAGE_LOG_HEADING_RE = re.compile(r"^##\s+Review Triage Log\s*$")
+
+# Marshal Story 142.1 (MARSHL-CAP-314): v7.3.0 records a "verdict" under ``## Review`` and gives it no words
+# (``references/finalize.md``, "Review Record"). So the gate reads no prose: one exact line is a verdict, it must end
+# the last review section, and a line that only looks like one refuses the file.
+_LEVEL_TWO_HEADING_RE = re.compile(r"^ {0,3}##(?:\s|$)")
+#: The word that makes a level-2 heading a review section's: ``review``, ``re-review``, ``rereview`` or the plural of
+#: one, whole. An underscore is emphasis, no letter.
+_REVIEW_WORD_RE = re.compile(r"(?<![^\W_])(?:re)?reviews?(?![^\W_])", re.IGNORECASE)
+_VERDICT_LINE_RE = re.compile(r"^(?:[-*] )?(\*\*)?Verdict: (PASS|FAIL)(?(1)\*\*)\s*$")
+#: A line whose first word is ``verdict`` and a colon after it. Blanks, list markers, quote marks and emphasis may
+#: stand before the word, and blanks and emphasis before the colon.
+_VERDICT_LOOK_RE = re.compile(r"^(?:[\s>*+_-]|\d+[.)])*verdict[\s*_]*:", re.IGNORECASE)
+_CODE_FENCE_RE = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+)*(`{3,}(?=[^`]*$)|~{3,})")
 _UNCOMMITTED_BLAME_SHA = "0" * 40
+
+#: Story 89.1: the status is not finished work, the file cannot be dated, or its last review failed.
+_LAND_ONLY_REFUSED_CODE = "MRS-DISP-063"
+#: Marshal Story 142.1: no exact line states the review's verdict. The last review section does not end with one, or a
+#: line of a review section only looks like one.
+_REVIEW_VERDICT_UNSTATED_CODE = "MRS-DISP-074"
 
 
 @dataclass(frozen=True)
@@ -411,8 +475,21 @@ class LandOnlySpecGateVerdict:
 
     permitted: bool
     spec_status: str | None
+    #: The failing entry: a ``## Review Triage Log`` heading, or (Story 142.1) a review section's heading and verdict.
     failed_heading: str | None
     unevaluable: bool
+    #: Story 142.1: what the file has where a verdict line must end its last review section, when that alone keeps it
+    #: from landing.
+    unstated_review: str | None = None
+    #: Story 142.1: the last line of the review sections that only looks like a verdict, which refuses the file.
+    malformed_verdict: str | None = None
+
+    @property
+    def refusal_code(self) -> str:
+        """The finding code a refusal carries (Story 142.1)."""
+        if self.failed_heading is None and (self.unstated_review or self.malformed_verdict):
+            return _REVIEW_VERDICT_UNSTATED_CODE
+        return _LAND_ONLY_REFUSED_CODE
 
 
 def review_triage_heading_records_failure(heading: str) -> bool:
@@ -439,6 +516,73 @@ def iter_review_triage_heading_lines(spec_text: str) -> tuple[tuple[int, str], .
         if in_triage and stripped.startswith("### "):
             found.append((index, stripped[4:].strip()))
     return tuple(found)
+
+
+def _review_sections(spec_text: str) -> list[tuple[str, list[str]]]:
+    """The file's review sections (Story 142.1) in order, each as its heading and its lines that are not blank.
+
+    A review section runs from a level-2 heading that holds the word ``_REVIEW_WORD_RE`` reads to the next level-2
+    heading, so a level-3 heading is a line of it; an earlier build's ``## Review Triage Log`` opens none. A code fence
+    is left out with its lines, and one that never closes runs to the end of the file."""
+    sections: list[tuple[str, list[str]]] = []
+    inside = False
+    fence: str | None = None
+    for line in spec_text.splitlines():
+        if fence is not None:
+            mark = line.strip()
+            if mark.startswith(fence) and not mark.strip(fence[0]):
+                fence = None
+            continue
+        opened = _CODE_FENCE_RE.match(line)
+        if opened is not None:
+            fence = opened.group(1)
+        elif _LEVEL_TWO_HEADING_RE.match(line):
+            heading = line.strip()
+            inside = bool(_REVIEW_WORD_RE.search(heading)) and not _REVIEW_TRIAGE_LOG_HEADING_RE.match(heading)
+            if inside:
+                sections.append((heading, []))
+        elif inside and line.strip():
+            sections[-1][1].append(line)
+    return sections
+
+
+def last_review_verdict(spec_text: str) -> tuple[str, bool] | None:
+    """The verdict of the file's last review section (Story 142.1), as ``(entry, failed)``, or ``None`` when the last
+    line of that section is no verdict.
+
+    A verdict is a line that is exactly ``Verdict: PASS`` or ``Verdict: FAIL``, after an optional list marker and
+    within optional ``**``."""
+    sections = _review_sections(spec_text)
+    if not sections or not sections[-1][1]:
+        return None
+    heading, lines = sections[-1]
+    verdict = _VERDICT_LINE_RE.match(lines[-1])
+    return None if verdict is None else (f"{heading}: Verdict: {verdict.group(2)}", verdict.group(2) == "FAIL")
+
+
+def malformed_verdict_line(spec_text: str) -> str | None:
+    """The last line of the file's review sections that only looks like a verdict (Story 142.1), or ``None``: its first
+    word is ``verdict``, in any letter case, a colon follows, and it is no verdict ``last_review_verdict`` reads."""
+    last: str | None = None
+    for _heading, lines in _review_sections(spec_text):
+        for line in lines:
+            if _VERDICT_LOOK_RE.match(line) and not _VERDICT_LINE_RE.match(line):
+                last = line.strip()
+    return last
+
+
+def _unstated_review(spec_text: str, level: str) -> str | None:
+    """What a file whose last review section ends with no verdict line has in its place (Story 142.1), or ``None`` when
+    the file owes no verdict: its ``review`` key names no ``level``, and no line of a review section states one."""
+    sections = _review_sections(spec_text)
+    stated = any(_VERDICT_LINE_RE.match(line) for _heading, lines in sections for line in lines)
+    if level.lower() in ("", "none") and not stated:
+        return None
+    if not sections:
+        return f"its `review` key names a {level!r} review and it has no review section"
+    heading, lines = sections[-1]
+    end = f"ends with the line {lines[-1].strip()!r}" if lines else "holds no line"
+    return f"its last review section, {heading!r}, {end}"
 
 
 def _blame_recency_key(fact: LineBlameFact) -> tuple[int, int]:
@@ -471,7 +615,13 @@ def evaluate_land_only_spec_gate(
     blame: Mapping[int, LineBlameFact] | None,
 ) -> LandOnlySpecGateVerdict:
     """Pure gate: refuse land-only unless the status table's row for the status is ``land_only`` (``in-review``,
-    ``built``, ``done``; Story 139.11) and no failed latest review."""
+    ``built``, ``done``; Story 139.11) and no failed latest review.
+
+    Marshal Story 142.1 (MARSHL-CAP-314): a file may hold a review in two places, and both must permit. The latest
+    heading of a ``## Review Triage Log``, by git blame, is an earlier build's record. The verdict line that ends the
+    last review section (``last_review_verdict``) is a v7.3.0 build's, and it is read in a file with the ``review`` key,
+    which that build writes. There a line that only looks like a verdict (``malformed_verdict_line``) refuses the file,
+    beside a passing line too, and so does the lack of a verdict the file owes (``_unstated_review``)."""
     if blame is None:
         return LandOnlySpecGateVerdict(
             permitted=False,
@@ -495,31 +645,57 @@ def evaluate_land_only_spec_gate(
         if review_triage_heading_records_failure(heading):
             failed_heading = heading
             break
-    if not status_ok or failed_heading is not None:
+    level = _frontmatter_text(spec_text, _REVIEW_LEVEL_KEY)
+    review = None if level is None else last_review_verdict(spec_text)
+    malformed_verdict = None if level is None else malformed_verdict_line(spec_text)
+    if failed_heading is None and malformed_verdict is None and review is not None:
+        entry, failed = review
+        failed_heading = entry if failed else None
+    if not status_ok or failed_heading is not None or malformed_verdict is not None:
         return LandOnlySpecGateVerdict(
             permitted=False,
             spec_status=spec_status,
             failed_heading=failed_heading,
             unevaluable=False,
+            malformed_verdict=malformed_verdict,
         )
+    unstated_review = None if level is None or review is not None else _unstated_review(spec_text, level)
     return LandOnlySpecGateVerdict(
-        permitted=True,
+        permitted=unstated_review is None,
         spec_status=spec_status,
         failed_heading=None,
         unevaluable=False,
+        unstated_review=unstated_review,
     )
 
 
 def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateVerdict) -> str:
-    """Operator-facing ``MRS-DISP-063`` text (Story 89.1)."""
+    """Operator-facing text of the gate's refusal, ``verdict.refusal_code`` (Stories 89.1 and 142.1)."""
     status = verdict.spec_status or "unreadable"
-    heading_part = f", latest review entry {verdict.failed_heading!r}" if verdict.failed_heading is not None else ""
+    land = "or set in-review (or done) once review passes to land finished work"
     if verdict.unevaluable:
-        detail = "the Review Triage Log could not be read from git"
+        detail = "the file's lines could not be read from git, which dates its Review Triage Log"
+    elif verdict.unstated_review is not None:
+        detail = (
+            f"{verdict.unstated_review}, and the last review section must end with a line that is exactly "
+            "`Verdict: PASS` or `Verdict: FAIL`"
+        )
+        land = "or end its last review section with the review's verdict line to land finished work"
     else:
-        detail = f"worktree spec status is {status!r}{heading_part}"
+        detail = f"worktree spec status is {status!r}"
+        steps: list[str] = []
+        if verdict.failed_heading is not None:
+            detail += f", latest review entry {verdict.failed_heading!r}"
+            steps.append("record a review that passed in the same section")
+        if verdict.malformed_verdict is not None:
+            detail += (
+                f", and the line {verdict.malformed_verdict!r} of a review section looks like a verdict and is not "
+                "exactly `Verdict: PASS` or `Verdict: FAIL`"
+            )
+            steps.append("write the review's verdict on that line in one of the two forms")
+        if steps:
+            land = f"or {' and '.join(steps)}, with the status in-review, built or done, to land finished work"
     return (
         f"story {story_key!r} land-only re-dispatch refused ({detail}) — "
-        "set status to ready-for-dev and re-dispatch to resume implementation, "
-        "or set in-review (or done) once review passes to land finished work"
+        f"set status to ready-for-dev and re-dispatch to resume implementation, {land}"
     )

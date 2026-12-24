@@ -11,7 +11,7 @@ sources:
   - scripts/pin_policy_check.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # How to refresh the estate
@@ -50,8 +50,8 @@ journal. The BMAD table has one row per BMAD package in `pixi.toml`:
   read one.
 - **locked** — the ref `skills-lock.json` holds the package's skills at, for the source
   `docs/governance/bmad-module-set.toml` names for it (`bmad-method` is
-  `bmad-code-org/BMAD-METHOD`); `n/a` for a package the module set names no source for, such as
-  Skill Forge, which is outside the lock; `mixed` when its skills are locked at two refs.
+  `bmad-code-org/BMAD-METHOD`); `n/a` for a package the module set names no source for; `mixed`
+  when its skills are locked at two refs.
 - **latest** — upstream's latest release of that source, asked of GitHub and fail-open
   (`unknown` when the ask fails or the module set names no source).
 
@@ -80,7 +80,7 @@ python scripts/pin_policy_check.py --render-command
 
 ## Realization register (`docs/governance/realization-register.yaml`)
 
-Some packages have side effects beyond the pixi environment (BMAD core apply, skf update, caveman
+Some packages have side effects beyond the pixi environment (BMAD core apply, caveman
 hooks, pre-commit, CLIs, services, import-probed platform libraries). Each row declares `class`
 (`installer-tree` | `module` | `harness` | `kit` | `hooks` | `pin-sites` | `cli` | `service` |
 `import`), optional `realize` argv (with `operator_gate: true` when it rewrites installer-owned

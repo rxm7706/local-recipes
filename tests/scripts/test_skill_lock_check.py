@@ -8,9 +8,10 @@ with a top ``SKILL.md`` link and an ``active`` link; a non-skill estate folder; 
 each in ``.claude/skills/``, and a relative link to each skill in ``.devin/skills/``; a lock whose hashes are the CLI's,
 a module set of two sources (one at a release tag, one at a full commit) and an estate list. One record folder carries
 a ``retired.toml``. The fixture passes; each test plants one failure Story 164.1's or Story 164.9's Then lists, or one
-that loosens a rule of the check, and the check exits 1 naming the skill or the path on a finding line. The last test
-runs the check on this repository's own tree, whose lock the real Skills CLI wrote, so the hash this check computes is
-held to the CLI's and the layout rules hold on the live tree.
+that loosens a rule of the check, and the check exits 1 naming the skill or the path on a finding line. Story 173.1's
+tests add the scripts setup lays for a module, and change, add or remove a file there. The last test runs the check on
+this repository's own tree, whose lock the real Skills CLI wrote, so the hash this check computes is held to the CLI's
+and the layout rules hold on the live tree.
 
 Stdlib only, so it runs in ``pyforge-ci`` with the rest of ``tests/scripts``.
 """
@@ -1114,6 +1115,121 @@ def test_a_harness_link_that_resolves_through_an_extra_hop_is_named(
         tree / ".agents/skills" / name
     ).resolve()
     _assert_line(tree, f"[link] {name}:", f"{harness_dir}/{name}", target)
+
+
+# --- the scripts setup lays for a module (Story 173.1) ---------------------------------------------------------------
+
+LAID = "_bmad/mod/scripts"
+
+
+def _with_digest(digest: str | None) -> str:
+    """The fixture's module set with ``scripts_digest`` on the row ``mod`` (``None``: no such line)."""
+    if digest is None:
+        return _module_set()
+    return _module_set().replace(
+        f'commit = "{SHA_A}"\n', f'commit = "{SHA_A}"\nscripts_digest = "{digest}"\n', 1
+    )
+
+
+@pytest.fixture
+def laid(tree: Path) -> Path:
+    """The fixture after a setup that laid three files for the module ``mod``, and the digest the duty recorded."""
+    _write(tree, f"{LAID}/run.py", "print('mod')\n")
+    _write(tree, f"{LAID}/data/metadata.json", "{}\n")
+    _write(tree, f"{LAID}/data/notes.md", "notes\n")
+    _write(tree, m.MODULE_SET, _with_digest(m.scripts_digest(tree / LAID)))
+    _commit(tree, "setup laid the module's scripts")
+    code, out = _run(tree)
+    assert code == 0, out
+    return tree
+
+
+@pytest.mark.parametrize(
+    ("rel", "body"),
+    [
+        ("run.py", b"print('mod');\n"),
+        ("run.py", b"print('mod')\r\n"),
+        ("data/metadata.json", b"[]\n"),
+    ],
+    ids=["a-byte-more", "another-line-ending", "a-file-the-skill-hash-leaves-out"],
+)
+def test_a_changed_byte_in_a_laid_script_is_named(laid: Path, rel: str, body: bytes) -> None:
+    (laid / LAID / rel).write_bytes(body)
+    _commit(laid, "an edit outside the duty")
+    _assert_only_rule(laid, "scripts", LAID)
+
+
+@pytest.mark.parametrize("rel", ["extra.py", "data/extra.json", "metadata.json", ".git-ignored"])
+def test_a_file_added_beside_the_laid_scripts_is_named(laid: Path, rel: str) -> None:
+    _write(laid, ".gitignore", ".git-ignored\n")
+    _write(laid, f"{LAID}/{rel}", "planted\n")
+    _commit(laid, "a file outside the duty")
+    _assert_only_rule(laid, "scripts", LAID)
+
+
+@pytest.mark.parametrize("target", ["run.py", "../../../elsewhere", "data"])
+def test_a_link_added_beside_the_laid_scripts_is_named(laid: Path, target: str) -> None:
+    _link(laid, f"{LAID}/extra", target)
+    _commit(laid, "a link outside the duty")
+    _assert_only_rule(laid, "scripts", LAID)
+
+
+@pytest.mark.parametrize("rel", ["run.py", "data"])
+def test_a_file_removed_from_the_laid_scripts_is_named(laid: Path, rel: str) -> None:
+    _replace(laid, f"{LAID}/{rel}")
+    _commit(laid, "a removal outside the duty")
+    _assert_only_rule(laid, "scripts", LAID)
+
+
+def test_a_file_moved_among_the_laid_scripts_is_named(laid: Path) -> None:
+    (laid / LAID / "run.py").rename(laid / LAID / "other.py")
+    _commit(laid, "a rename outside the duty")
+    _assert_only_rule(laid, "scripts", LAID)
+
+
+def test_a_laid_folder_that_is_gone_is_named(laid: Path) -> None:
+    shutil.rmtree(laid / LAID)
+    _commit(laid, "the folder removed")
+    _assert_only_rule(laid, "scripts", LAID, "is absent")
+
+
+def test_a_laid_folder_that_is_a_link_is_named(laid: Path) -> None:
+    (laid / LAID).rename(laid / "elsewhere")
+    _link(laid, LAID, "../../elsewhere")
+    _commit(laid, "the folder behind a link")
+    _assert_only_rule(laid, "scripts", LAID, "a link")
+
+
+def test_laid_scripts_whose_row_records_no_digest_are_named(laid: Path) -> None:
+    # Taking the line out is not a way past the check.
+    _write(laid, m.MODULE_SET, _with_digest(None))
+    _commit(laid, "the digest line removed")
+    _assert_only_rule(laid, "scripts", LAID, "scripts_digest")
+
+
+def test_what_python_caches_beside_the_laid_scripts_is_not_judged(laid: Path) -> None:
+    _write(laid, f"{LAID}/__pycache__/run.cpython-314.pyc", "cache")
+    _write(laid, f"{LAID}/data/__pycache__/x.pyc", "cache")
+    code, out = _run(laid)
+    assert code == 0, out
+
+
+@pytest.mark.parametrize(
+    "rel",
+    ["__pycache__/run.cpython-314.pyc", "data/__pycache__/x.pyc", "__pycache__/planted.py"],
+)
+def test_a_tracked_file_under_pycache_of_the_laid_scripts_is_named(laid: Path, rel: str) -> None:
+    # The digest does not read ``__pycache__``, so a file the index holds there would reach a checkout unjudged.
+    _write(laid, f"{LAID}/{rel}", "planted\n")
+    _git(laid, "add", "-f", f"{LAID}/{rel}")
+    _assert_only_rule(laid, "scripts", f"{LAID}/{rel}")
+
+
+def test_an_entry_that_is_no_file_among_the_laid_scripts_cannot_be_judged(laid: Path) -> None:
+    os.mkfifo(laid / LAID / "pipe")
+    code, out = _run(laid)
+    assert code == 2, out
+    assert f"{LAID}/pipe" in out, out
 
 
 # --- could not judge: exit 2 -----------------------------------------------------------------------------------------

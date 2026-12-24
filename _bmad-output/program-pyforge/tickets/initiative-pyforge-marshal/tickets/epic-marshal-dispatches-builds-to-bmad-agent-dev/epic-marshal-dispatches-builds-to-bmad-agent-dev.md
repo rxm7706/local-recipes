@@ -6,6 +6,7 @@ covers: [MARSHL-CAP-313, MARSHL-CAP-47, MARSHL-CAP-44, MARSHL-CAP-159, MARSHL-CA
 sources: [docs/dreams/pyforge-marshal.md]
 companions: []
 after: []
+status: done
 risk: medium
 refined: true
 ---

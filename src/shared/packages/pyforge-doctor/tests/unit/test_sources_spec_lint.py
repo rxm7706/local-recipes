@@ -53,6 +53,18 @@ def _atlas(*, body: str = _CLEAN_TICKET, done_story_body: str = "", files: Mappi
     )
 
 
+def _with_result(
+    status: str, *, title: str = "One story", story_body: str = "", result_body: str = ""
+) -> kit.Initiative:
+    """Atlas with one epic of one entry: a story file, no plan, and its status in ``<stem>-result.md``, the file a
+    build of BMAD v7.3.0 writes (doctor Story 88.2)."""
+    stem = f"story-{title.lower().replace(' ', '-')}"
+    result = f"---\ntitle: {title}\nticket: 1\nstatus: {status}\n---\n\n{result_body}\n"
+    entry = kit.Entry(1, title, story={}, body=story_body)
+    epic = kit.Epic(1, "First epic", entries=(entry,), files={f"tickets/{stem}-result.md": result})
+    return kit.Initiative("atlas", body=_CLEAN_TICKET, epics=(epic,))
+
+
 def _build(root: Path, atlas: kit.Initiative) -> Path:
     kit.build_store(root, (atlas, kit.Initiative("guild")))
     return root
@@ -128,6 +140,47 @@ def test_the_argv_names_every_ticket_file_and_no_archive_ledger_research_or_comp
     guild = store.initiative_folder(root, "guild")
     assert guild_argv == [sys.executable, str(linter_path), str(guild / f"{guild.name}.md")]
     assert cwd == linter_path.parent
+
+
+@pytest.mark.parametrize("status", ["done", "dropped"])
+def test_a_finished_result_only_story_is_not_handed_to_the_linter_and_is_listed_as_skipped(
+    tmp_path: Path, linter_path: Path, monkeypatch: pytest.MonkeyPatch, status: str
+) -> None:
+    """Doctor Story 88.2 (DOCTOR-CAP-115): the linter takes a ticket's status from the ticket file or its plan and
+    never from a result file, so the source leaves out a Story whose result file reads ``done`` or ``dropped``. A
+    Story whose plan reads ``done`` is handed as before, for the linter to skip. The second entry's title makes its
+    story file's name end in ``-result.md``: it is handed, and neither result file is."""
+    stems = ("story-one-story", "story-read-a-result")
+    results = {
+        f"tickets/{stem}-result.md": f"---\ntitle: T\nticket: {number}\nstatus: {value}\n---\n"
+        for number, (stem, value) in enumerate(zip(stems, (status, "built"), strict=True), start=1)
+    }
+    entries = (
+        kit.Entry(1, "One story", story={}),
+        kit.Entry(2, "Read a result", story={}),
+        kit.Entry(3, "A planned story", story={}, plan=kit.Plan(status="done")),
+    )
+    atlas = kit.Initiative("atlas", epics=(kit.Epic(1, "First epic", entries=entries, files=results),))
+    root = _build(tmp_path, atlas)
+    folder = store.initiative_folder(root, "atlas")
+    epic = folder / "tickets" / "epic-first-epic"
+    planned = epic / "tickets" / "story-a-planned-story.md"
+    linter = _install(monkeypatch, (0, _report(skipped=(str(planned),)), ""))
+
+    findings = spec_lint.gather(root)
+
+    atlas_argv, _cwd = linter.calls[0]
+    assert atlas_argv[2:] == [
+        str(folder / f"{folder.name}.md"),
+        str(epic / "epic-first-epic.md"),
+        str(planned),
+        str(epic / "tickets" / "story-read-a-result.md"),
+    ]
+    (row,) = _by(findings, "pyforge-atlas")
+    assert sorted(row.evidence["files_skipped"]) == [
+        (epic / "tickets" / name).relative_to(root).as_posix()
+        for name in ("story-a-planned-story.md", "story-one-story.md")
+    ]
 
 
 def test_a_report_with_findings_is_one_fail_led_by_the_initiative_the_total_and_the_count_by_rule(
@@ -358,6 +411,44 @@ def test_the_same_line_in_a_done_storys_ticket_is_skipped_by_the_linter_not_repo
 
     assert (atlas.check, atlas.status) == (_OK, DoctorStatus.OK)
     assert atlas.evidence["files_skipped"] == [done.relative_to(root).as_posix()]
+
+
+@pytest.mark.live_tree
+@pytest.mark.parametrize("status", ["done", "dropped"])
+def test_a_finished_result_only_storys_ticket_is_skipped_as_a_finished_plans_is(tmp_path: Path, status: str) -> None:
+    """Doctor Story 88.2: the same line in the same file is a finding until the result file beside it is finished."""
+    root = _build(tmp_path, _with_result(status, story_body=_VAGUE))
+    story = store.initiative_folder(root, "atlas") / "tickets" / "epic-first-epic" / "tickets" / "story-one-story.md"
+
+    (atlas,) = _by(spec_lint.gather(root), "pyforge-atlas")
+
+    assert (atlas.check, atlas.status) == (_OK, DoctorStatus.OK), atlas.message
+    assert atlas.evidence["files_skipped"] == [story.relative_to(root).as_posix()]
+    assert atlas.evidence["files_checked"] == 2  # the initiative ticket and the epic's
+
+
+@pytest.mark.live_tree
+@pytest.mark.parametrize("status", ["in-review", "built", "blocked"])
+def test_an_unfinished_result_only_storys_ticket_is_still_linted(tmp_path: Path, status: str) -> None:
+    root = _build(tmp_path, _with_result(status, story_body=_VAGUE))
+
+    (atlas,) = _by(spec_lint.gather(root), "pyforge-atlas")
+
+    assert (atlas.check, atlas.evidence["total"]) == (_FINDINGS, 1)
+    assert [Path(path).name for path in atlas.evidence["by_file"]] == ["story-one-story.md"]
+
+
+@pytest.mark.live_tree
+@pytest.mark.parametrize("status", ["built", "blocked"])
+def test_a_result_file_is_not_linted_as_a_spec(tmp_path: Path, status: str) -> None:
+    """Doctor Story 88.2: a result file records a build. The line that is a finding in a ticket is none in it."""
+    root = _build(tmp_path, _with_result(status, result_body=_VAGUE))
+
+    (atlas,) = _by(spec_lint.gather(root), "pyforge-atlas")
+
+    assert (atlas.check, atlas.status) == (_OK, DoctorStatus.OK), atlas.message
+    assert atlas.evidence["files_checked"] == 3  # the initiative ticket, the epic's and the story's
+    assert atlas.evidence["files_skipped"] == []
 
 
 @pytest.mark.live_tree

@@ -4,8 +4,6 @@ refinementRulesData: '{refinementRulesPath}'
 findingStorageData: 'references/finding-storage.md'
 ---
 
-<!-- Config: communicate in {communication_language}. Append improvement findings to the RA state file in {document_output_language}. -->
-
 # Step 4: Improvement Detection
 
 ## STEP GOAL:
@@ -14,8 +12,8 @@ Identify capability expansions: library features documented in the generated ski
 
 ## Rules
 
-- Focus only on capability expansions not leveraged in the architecture — do not repeat gaps (Step 02) or issues (Step 03)
-- Improvements are additive suggestions — they enhance, not contradict, the architecture
+- Focus only on capability expansions not leveraged in the architecture; do not repeat gaps (Step 02) or issues (Step 03)
+- Improvements are additive suggestions: they enhance, not contradict, the architecture
 - Every improvement must include evidence citations from actual skill content
 
 ## MANDATORY SEQUENCE

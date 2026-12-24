@@ -1,11 +1,7 @@
 ---
 nextStepFile: 'health-check.md'
-atomicWriteProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-atomic-write.py'
-  - '{project-root}/src/shared/scripts/skf-atomic-write.py'
+atomicWriteHelper: '{project-root}/_bmad/skf/scripts/skf-atomic-write.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Generated SKILL.md text in {document_output_language}. -->
 
 # Step 6: Finalize
 
@@ -15,11 +11,11 @@ To finalize the skill by creating the active-version pointer, displaying the com
 
 ## Rules
 
-- Do not rewrite deliverables — they were written and validated in step 5
+- Do not rewrite deliverables: they were written and validated in step 5
 - Emit the result envelope and contract through the shared emitter, never by hand; when it is missing or fails twice, say the contract was not written and go on (§3)
 - A HARD HALT prints, after its envelope, this step's `halt` event when `{headless_mode}` is true. Under `--batch` it ends only this target: then return to `references/batch-mode.md` §3, even when the halt reads as the end of the run (`references/halt-contract.md`).
 - A headless gate stages the decision its site gives as `{run_dir}/decision.json` and runs `uv run {emitEnvelopeHelper} record --workflow skf-quick-skill --run-dir "{run_dir}" --decision < "{run_dir}/decision.json"`.
-- Bind each `{<stem>}` or `{<stem>Helper}` this step runs ← `helpers.<stem>` in the `helpers.json` SKILL.md On Activation step 1 wrote: in `{run_dir}`, or under `--batch` in the batch folder that holds it, the parent folder of `{run_dir}`. Take the first existing path in the `<stem>ProbeOrder` array above only when that file holds no `<stem>`. Each step below that resolves a helper from its probe order binds it by this rule; its halt or fallback for a helper with no path still applies, and fires only when neither the file nor the probe order names a path that exists, as when the helper was removed after activation.
+- Bind each `{<stem>}` or `{<stem>Helper}` this step runs ← `helpers.<stem>` in the `helpers.json` SKILL.md On Activation step 1 wrote: in `{run_dir}`, or under `--batch` in the batch folder that holds it, the parent folder of `{run_dir}`. Take the `<stem>Helper` path above only when that file holds no `<stem>`. Each step below that resolves a helper from its frontmatter key binds it by this rule; its halt or fallback for a missing helper still applies, and fires only when neither the file nor the frontmatter key names a path that exists, as when the helper was removed after activation.
 
 ## Steps
 
@@ -29,19 +25,19 @@ To finalize the skill by creating the active-version pointer, displaying the com
 
 `{skill_group}` and `{skill_package}` were computed in step 5 §1 from `{skills_output_folder}`, `{repo_name}`, and `{version}`; `{version}` is the `version` of the `metadata.json` step 5 installed.
 
-When step 5 §1 bound `{prior_active_version}` and it is neither `{version}` nor `active` (a real folder there, which the flip below refuses), bind `{prior_generator}` ← `generated_by` and `{prior_tier}` ← `confidence_tier` of `{skill_group}/{prior_active_version}/{repo_name}/metadata.json` (each null when absent). When `{prior_generator}` is not `quick-skill`, `active` names another workflow's build, so ask before moving it:
+When step 5 §1 bound `{prior_active_version}` and it is neither `{version}` nor `active` (a real folder there, which the flip below refuses), bind `{prior_generator}` ← `generated_by` and `{prior_tier}` ← `confidence_tier` of `{skill_group}/{prior_active_version}/{repo_name}/metadata.json` (each null when absent), and `{prior_active_shown}` ← `{prior_active_version}` with a `v` before it unless it starts with one (a folder an older run named `v2.0.3` shows as `v2.0.3`, not `vv2.0.3`). When `{prior_generator}` is not `quick-skill`, `active` names another workflow's build, so ask before moving it:
 
-"**`{skill_group}/active` points at the `{prior_generator}` build of v{prior_active_version} ({prior_tier}).** Moving it makes this quick skill, v{version}, the version every reader of `active` gets.
+"**`{skill_group}/active` points at the `{prior_generator}` build of {prior_active_shown} ({prior_tier}).** Moving it makes this quick skill, v{version}, the version every reader of `active` gets.
 
 Select: [F] Point it at this quick skill · [K] Keep it" (say "an SKF build" in place of "the `{prior_generator}` build" when `{prior_generator}` is null, and leave out " ({prior_tier})" when `{prior_tier}` is null). The package is already written, so `cancel`, `exit` or `:q` at this question keeps the pointer as **IF K** does.
 
 - **IF F**: go on to the flip below.
-- **IF K**: log "Active pointer: kept on v{prior_active_version}.", leave `{skill_group}/active` as it is and set `{active_pointer}` to `kept-prior-active`. Proceed to §2 with the active-pointer line omitted from the completion summary and the outputs payload.
-- **GATE [default: K]**: if `{headless_mode}` is true, keep it as **IF K** does and record the decision: stage `{"gate": "finalize.active-pointer", "default_action": "K", "taken_action": "K", "reason": "headless: kept active on v{prior_active_version}", "evidence": {"prior_active_version": "{prior_active_version}", "prior_generator": "{prior_generator}"}}` as `{run_dir}/decision.json` (`prior_generator` null when the metadata names none).
+- **IF K**: log "Active pointer: kept on {prior_active_shown}.", leave `{skill_group}/active` as it is and set `{active_pointer}` to `kept-prior-active`. Proceed to §2 with the active-pointer line omitted from the completion summary and the outputs payload.
+- **GATE [default: K]**: if `{headless_mode}` is true, keep it as **IF K** does and record the decision: stage `{"gate": "finalize.active-pointer", "default_action": "K", "taken_action": "K", "reason": "headless: kept active on {prior_active_shown}", "evidence": {"prior_active_version": "{prior_active_version}", "prior_generator": "{prior_generator}"}}` as `{run_dir}/decision.json` (`prior_generator` null when the metadata names none).
 
 Point `{skill_group}/active` at `{version}` with the shared helper.
 
-**Resolve `{atomicWriteHelper}`** from `{atomicWriteProbeOrder}`; first existing path wins. If no candidate exists, skip the flip the same way `--no-active-pointer` does: log "Active pointer: skipped, atomic-write helper unavailable", omit the active-pointer line from the completion summary and outputs, and set `{active_pointer}` to `skipped-helper-missing`, which the result-contract summary (§3) carries so consumers see why the pointer is absent. This branch is reached only when `skf-atomic-write.py` disappeared after step 5, whose metadata.json install halts without it. There is no manual fallback: a hand-rolled `rm` + `ln -s` loses the helper's atomicity and non-link guard, risking a half-flipped pointer or an `rm -rf` into a real directory.
+`{atomicWriteHelper}` is SKF's `skf-atomic-write.py` helper under the module root. If it is missing, skip the flip the same way `--no-active-pointer` does: log "Active pointer: skipped, atomic-write helper unavailable", omit the active-pointer line from the completion summary and outputs, and set `{active_pointer}` to `skipped-helper-missing`, which the result-contract summary (§3) carries so consumers see why the pointer is absent. This branch is reached only when `skf-atomic-write.py` disappeared after step 5, whose metadata.json install halts without it. There is no manual fallback: a hand-rolled `rm` + `ln -s` loses the helper's atomicity and non-link guard, risking a half-flipped pointer or an `rm -rf` into a real directory.
 
 ```bash
 uv run {atomicWriteHelper} flip-link \
@@ -76,7 +72,7 @@ Bind `{exports_documented}` ← `stats.exports_documented` of `{skill_package}/m
 
 {If step 5 §1 set `{replaced_build}`, add:} **Replaced:** the `{replaced_build}` build of v{version}. Its forge data, `{forge_data_folder}/{repo_name}/{version}/`, is left in place: remove it yourself once you no longer need it.
 
-{If §1 set `{active_pointer}` to `kept-prior-active`, add:} **Active:** still points at v{prior_active_version}, the version test-skill and export-skill read; re-run Quick Skill and answer F to move it to v{version}.
+{If §1 set `{active_pointer}` to `kept-prior-active`, add:} **Active:** still points at {prior_active_shown}, the version test-skill and export-skill read; re-run Quick Skill and answer F to move it to v{version}.
 
 **Exports documented:** {exports_documented}
 **Validation:** {pass / N issues (advisory)}
@@ -85,12 +81,14 @@ Bind `{exports_documented}` ← `stats.exports_documented` of `{skill_package}/m
 
 **Recommended next steps:**
 
-1. **test-skill** (advisory) — Run cognitive completeness verification on the generated skill
-2. **export-skill** — Package and distribute the skill with platform-aware context injection
+1. **test-skill** (advisory): Run cognitive completeness verification on the generated skill
+2. **export-skill**: Package and distribute the skill with platform-aware context injection
 
 **Note:** This is a best-effort community skill. For deeper analysis with AST-verified exports and provenance tracking, use the full **create-skill** workflow with a skill brief."
 
 ### 3. Result Envelope and Result Contract
+
+**On-complete disclosure.** When `{onCompleteCommand}` is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
 
 Stage the run's result payload through a quoted heredoc, then run the shared emitter, which prints the success envelope and writes the result contract:
 
@@ -130,7 +128,7 @@ uv run {emitEnvelopeHelper} emit --workflow skf-quick-skill --run-dir "{run_dir}
 
 This list is the summary, once: `skill_name`, `version` (`{skill_package}/metadata.json`'s, §2), `language`, `exports_documented` (that file's `stats.exports_documented`, §2), `quality_score` and `validation_issues` (the two values of `{run_dir}/validation-summary.json`, step 5 §6, copied as they are there: a number or null, and the object `{"skill_md": <n>, "context_snippet": <n>, "metadata": <n>, "security": <n>}`), `security_result` (step 5 §4: `pass`, `warn` or `skipped`), `confidence` and `repo_shape` (step 3, the shape null when it recorded none), `language_resolution` and `detected_languages` (step 1), `zero_exports_rescue` (step 3 §4.5, else null) and `active_pointer` (§1). Write each value as JSON: a string in double quotes with any `"` or `\` escaped, every path absolute with `/`, and `null` for a value the run did not record. Leave the snippet out of both `outputs` under `--skip-snippet`, and `outputs.active_pointer` out when §1 flipped no pointer.
 
-The emitter writes the result contract from `result_contract`, with the payload's own `status` and `summary`, so neither is typed twice (the per-run record `{skill_package}/quick-skill-result-{YYYYMMDD-HHmmss}.json` and its copy `quick-skill-result-latest.json`, the record of the last run whose emitter wrote this copy, at a stable path; a caller reads its own run's `SKF_QUICK_SKILL_RESULT_JSON` line) and prints one line on stdout, `SKF_QUICK_SKILL_RESULT_JSON: {...}`. In a headless single-target run, bind `{result_envelope_line}` ← that line and do not display it here: the shared health check displays it verbatim as the run's last line, so a `claude -p` caller reads the envelope as the final message. Otherwise (an interactive run, or a `--batch` target) display it verbatim as its own line. If it exits non-zero, fix `result-context.json` once (its `message` names the problem) and run it again; if it still fails, or no path resolved for `{emitEnvelopeHelper}`, leave `{result_envelope_line}` empty, say that the result contract was not written and why, and go on.
+The emitter writes the result contract from `result_contract`, with the payload's own `status` and `summary`, so neither is typed twice (the per-run record `{skill_package}/quick-skill-result-{YYYYMMDD-HHmmss}.json` and its copy `quick-skill-result-latest.json`, the record of the last run whose emitter wrote this copy, at a stable path; a caller reads its own run's `SKF_QUICK_SKILL_RESULT_JSON` line) and prints one line on stdout, `SKF_QUICK_SKILL_RESULT_JSON: {...}`. In a headless single-target run, bind `{result_envelope_line}` ← that line and do not display it here: the shared health check displays it verbatim as the run's last line, so a `claude -p` caller reads the envelope as the final message. Otherwise (an interactive run, or a `--batch` target) display it verbatim as its own line. If it exits non-zero, fix `result-context.json` once (its `message` names the problem) and run it again; if it still fails, or `{emitEnvelopeHelper}` is missing, leave `{result_envelope_line}` empty, say that the result contract was not written and why, and go on.
 
 **Post-completion hook (optional).** If `{onCompleteCommand}` is non-empty (resolved at SKILL.md On Activation §3 from `workflow.on_complete`) and the emitter wrote the result contract (the line it printed has a non-null `result_path` and no `result_file_write_failed` warning naming `quick-skill-result-latest.json`), invoke it after the result contract is finalized:
 
@@ -138,12 +136,14 @@ The emitter writes the result contract from `result_contract`, with the payload'
 {onCompleteCommand} --result-path="{skill_package}/quick-skill-result-latest.json"
 ```
 
-When the emitter failed twice, no path resolved for `{emitEnvelopeHelper}`, `result_path` is null, or a `result_file_write_failed` warning names `quick-skill-result-latest.json` (the copy alone failed), skip the hook and say so: "Post-completion hook skipped: `quick-skill-result-latest.json` was not written." The hook never gets a missing file or an earlier run's `-latest` copy. Run it from `{project-root}` with a 60s timeout. Log success or failure, a timeout counting as a failure, but never fail the workflow on a hook error: the skill is already written. The hook runs last so a git-add, registry registration, or notifier sees a complete package. Under `--batch` it runs once per target that reaches this section.
+When the emitter failed twice, `{emitEnvelopeHelper}` is missing, `result_path` is null, or a `result_file_write_failed` warning names `quick-skill-result-latest.json` (the copy alone failed), skip the hook and say so: "Post-completion hook skipped: `quick-skill-result-latest.json` was not written." The hook never gets a missing file or an earlier run's `-latest` copy. Run it from `{project-root}` with a 60s timeout. Log success or failure, a timeout counting as a failure, but never fail the workflow on a hook error: the skill is already written. The hook runs last so a git-add, registry registration, or notifier sees a complete package. Under `--batch` it runs once per target that reaches this section.
 
-In a single-target run, then delete the run folder, which a finished run no longer needs: the files step 3 fetched into it, and the files the steps staged (if `rmdir` reports it is not empty, leave it). The `case` guard deletes nothing unless the path is a quick-skill run folder:
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
+
+In a single-target run, then delete the run folder, which a finished run no longer needs: the files step 3 fetched into it, and the files the steps staged (if `rmdir` reports it is not empty, leave it). The `case` guard deletes nothing unless the path is a quick-skill run folder. `find` picks the files, not a shell glob: zsh, macOS's default shell, refuses a glob that matches nothing, such as `*.jsonl` in a run that recorded no warning, and would stop before `rmdir`:
 
 ```bash
-case "{run_dir}" in */.skf-run/skf-quick-skill-*) rm -rf "{run_dir}/src" && rm -f "{run_dir}"/*.json "{run_dir}"/*.jsonl "{run_dir}"/*.txt "{run_dir}"/*.md && rmdir "{run_dir}" ;; esac
+case "{run_dir}" in */.skf-run/skf-quick-skill-*) rm -rf "{run_dir}/src" && find "{run_dir}" -maxdepth 1 -type f \( -name '*.json' -o -name '*.jsonl' -o -name '*.txt' -o -name '*.md' -o -name '*.stderr' \) -delete && rmdir "{run_dir}" ;; esac
 ```
 
 Under `--batch`, leave it: batch mode §3 records the target from it, then removes it.

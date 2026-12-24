@@ -4,36 +4,16 @@ unitsFile: '{forge_data_folder}/analyze-source-units-{project_name}.json'
 heuristicsFile: 'references/unit-detection-heuristics.md'
 scanRootFile: 'references/scan-root.md'
 unitExportsFile: 'references/map-unit-exports.md'
-scanManifestsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-scan-manifests.py'
-  - '{project-root}/src/shared/scripts/skf-scan-manifests.py'
-disqualifyCandidatesProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-disqualify-candidates.py'
-  - '{project-root}/src/shared/scripts/skf-disqualify-candidates.py'
-skillInventoryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-skill-inventory.py'
-  - '{project-root}/src/shared/scripts/skf-skill-inventory.py'
-detectRegistryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-registry.py'
-  - '{project-root}/src/shared/scripts/skf-detect-registry.py'
-extractPublicApiProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-extract-public-api.py'
-  - '{project-root}/src/shared/scripts/skf-extract-public-api.py'
-checkUnitRecordsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-check-unit-records.py'
-  - '{project-root}/src/shared/scripts/skf-check-unit-records.py'
-countImportsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-count-imports.py'
-  - '{project-root}/src/shared/scripts/skf-count-imports.py'
-findCyclesProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-find-cycles.py'
-  - '{project-root}/src/shared/scripts/skf-find-cycles.py'
-pairIntersectProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-pair-intersect.py'
-  - '{project-root}/src/shared/scripts/skf-pair-intersect.py'
+scanManifestsHelper: '{project-root}/_bmad/skf/scripts/skf-scan-manifests.py'
+disqualifyCandidatesHelper: '{project-root}/_bmad/skf/scripts/skf-disqualify-candidates.py'
+skillInventoryHelper: '{project-root}/_bmad/skf/scripts/skf-skill-inventory.py'
+detectRegistryHelper: '{project-root}/_bmad/skf/scripts/skf-detect-registry.py'
+extractPublicApiHelper: '{project-root}/_bmad/skf/scripts/skf-extract-public-api.py'
+checkUnitRecordsHelper: '{project-root}/_bmad/skf/scripts/skf-check-unit-records.py'
+countImportsHelper: '{project-root}/_bmad/skf/scripts/skf-count-imports.py'
+findCyclesHelper: '{project-root}/_bmad/skf/scripts/skf-find-cycles.py'
+pairIntersectHelper: '{project-root}/_bmad/skf/scripts/skf-pair-intersect.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Discover Additional Source
 
@@ -57,7 +37,7 @@ uv run {emitEnvelopeHelper} emit-halt --workflow skf-analyze-source --run-dir "{
 
 and display the line it prints verbatim. Write the payload as valid JSON: in the halt message and `path`, replace each backslash with / and each double quote with a backtick. If the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
-**Resolve every helper first**, each from its probe order in the frontmatter (first existing path wins): `{scanManifestsHelper}`, `{disqualifyCandidatesHelper}`, `{skillInventoryHelper}`, `{detectRegistryHelper}`, `{extractPublicApiHelper}`, `{checkUnitRecordsHelper}`, `{countImportsHelper}`, `{findCyclesHelper}` and `{pairIntersectHelper}`. If one has no candidate, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `discover-additional-source:0`): "`{the missing script}` is missing. Re-install SKF."
+**Resolve every helper first**, each from its frontmatter key: `{scanManifestsHelper}`, `{disqualifyCandidatesHelper}`, `{skillInventoryHelper}`, `{detectRegistryHelper}`, `{extractPublicApiHelper}`, `{checkUnitRecordsHelper}`, `{countImportsHelper}`, `{findCyclesHelper}` and `{pairIntersectHelper}`. If one is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `discover-additional-source:0`): "`{the missing script}` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 ### 1. Take the New Path
 
@@ -106,7 +86,7 @@ Write each judgment to `{run_dir}/discover-{i}-judgments.json` as identify-units
 uv run {disqualifyCandidatesHelper} units --filter "{run_dir}/filter-{i}.json" --names "{run_dir}/discover-{i}-names.json" --judgments "{run_dir}/discover-{i}-judgments.json" --out "{unitsFile}" --add
 ```
 
-It detects each new unit's language and takes its scope patterns, its brief `include` and `exclude`, from its file list as identify-units §4 says, and prints the new units' rows of the three tables. When a unit's `language_detection.detected_languages` has more than one entry, choose the language the unit documents from its own manifest, or `.source_language` without one, write it in its judgment's `language` (the call passes `unknown` for one outside the helper's choices) and run the call again. On a name a unit of the report already has, or a judgment it cannot place, it exits 1 and writes nothing: correct the judgments and run it again.
+It detects each new unit's language and takes its scope patterns, its brief `include` and `exclude`, from its file list as identify-units §4 says, and prints the new units' rows of the three tables. When a unit's `language_detection.detected_languages` has more than one entry, choose the language the unit documents from its own manifest, or without one `.language` when `.detection_source` says the source files settled manifests side by side (`the language of N of the M source files`), else `.source_language` (the language of the single most common source extension), write it in its judgment's `language` (the call passes `unknown` for one outside the helper's choices) and run the call again. On a name a unit of the report already has, or a judgment it cannot place, it exits 1 and writes nothing: correct the judgments and run it again.
 
 ### 4. Map the New Units
 

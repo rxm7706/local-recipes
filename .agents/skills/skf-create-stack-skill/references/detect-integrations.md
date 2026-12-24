@@ -1,22 +1,14 @@
 ---
 nextStepFile: 'compile-stack.md'
-pairIntersectProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-pair-intersect.py'
-  - '{project-root}/src/shared/scripts/skf-pair-intersect.py'
-renderStackMetadataProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-render-stack-metadata.py'
-  - '{project-root}/src/shared/scripts/skf-render-stack-metadata.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+pairIntersectHelper: '{project-root}/_bmad/skf/scripts/skf-pair-intersect.py'
+renderStackMetadataHelper: '{project-root}/_bmad/skf/scripts/skf-render-stack-metadata.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 bundleFile: '{run_dir}/extraction-bundle.json'
 importCountsFile: '{run_dir}/import-counts.json'
 pairsFile: '{run_dir}/pair-intersect.json'
 # A fixed path: the compose rules are not a customization surface.
-composeModeRulesPath: 'references/compose-mode-rules.md'
+composeModeRulesPath: 'shared/references/compose-mode-rules.md'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 5: Detect Integrations
 
@@ -37,9 +29,9 @@ Find the library pairs whose co-imports show where and how they connect in this 
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-stack-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, resolve it from `{emitEnvelopeProbeOrder}`; if no path exists, or the emitter exits non-zero or prints no line, display the halt message alone.
+Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, read it from the frontmatter; if it is missing, or the emitter exits non-zero or prints no line, display the halt message alone.
 
-**Warnings.** Each `workflow_warnings[]` entry this step appends is recorded at once: write its `[{step}/{severity}] {code}: {message}` line to `{run_dir}/warning.txt` with a file write, never an `echo` (a message can quote backticks or `$( )`, which a shell runs), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, resolving `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound.
+**Warnings.** Each `workflow_warnings[]` entry this step appends is recorded at once: write its `[{step}/{severity}] {code}: {message}` line to `{run_dir}/warning.txt` with a file write, never an `echo` (a message can quote backticks or `$( )`, which a shell runs), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, reading `{emitEnvelopeHelper}` from the frontmatter if it is not bound.
 
 Every library's tier (`per_library_extractions[].confidence`) comes from `{bundleFile}`, which step 4 wrote.
 
@@ -49,7 +41,7 @@ Every library's tier (`per_library_extractions[].confidence`) comes from `{bundl
 
 Of the N*(N-1)/2 pairs of `confirmed_dependencies`, only those whose per-library file lists overlap can integrate. This pass finds them for every N, and their shared files are §2's co-import evidence.
 
-**Compute the intersection deterministically via the shared script.** Resolve `{pairIntersectHelper}` from `{pairIntersectProbeOrder}`; first existing path wins. If no candidate exists, HALT (exit 3, `halt_reason: "helper-missing"`, phase `detect-integrations:pair-intersect`) with "**Cannot proceed.** `skf-pair-intersect.py` is missing, so no library pair can be found. Re-install SKF, then re-run."
+**Compute the intersection deterministically via the shared script.** `{pairIntersectHelper}` is SKF's `skf-pair-intersect.py` helper under the module root. If it is missing, HALT (exit 3, `halt_reason: "helper-missing"`, phase `detect-integrations:pair-intersect`) with "**Cannot proceed.** `skf-pair-intersect.py` is missing, so no library pair can be found. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run."
 
 ```bash
 uv run {pairIntersectHelper} intersect --counts "{importCountsFile}" --only "<names>" > "{pairsFile}"
@@ -69,7 +61,7 @@ The pair's co-import files stay in `{pairsFile}`: each `files[]` entry of a §1 
 
 **CCC Semantic Augmentation (Forge+ and Deep with ccc):**
 
-If `tools.ccc` is true in forge-tier.yaml, augment each qualifying pair with one semantic search, with one exception: when `ccc_index.status` is `"none"` or `"failed"`, setup built no project index and this step builds none, so skip augmentation. Every other status augments: `"fresh"`, `"created"`, `"skipped"` (setup's `--ccc-skip-index` lane still wrote `settings.yml` with the SKF exclusions, so the first refresh search builds the index safely), or a status this SKF does not know, such as a `"stale"` an older SKF recorded.
+If `tools.ccc` is true in forge-tier.yaml, augment each qualifying pair with one semantic search, with one exception: when `ccc_index.status` is `"none"` or `"failed"`, setup built no project index and this step builds none, so skip augmentation. Every other status augments: `"fresh"`, `"created"`, `"skipped"` (setup kept `settings.yml`'s SKF exclusions current, through its `--ccc-skip-index` lane at Forge+ or Deep or a Quick or Forge run that found the file, so the first refresh search builds the index safely), or a status this SKF does not know, such as a `"stale"` an older SKF recorded.
 
 For each pair with 2 or more co-import files, run `ccc_bridge.search("{libA} {libB}", project_root, top_k=10)` (`project_root` from step 1, where setup built the index) to rank the files where the two libraries interact. CCC never changes which pairs qualify: a file that imports both libraries is already in the pair's `files[]`, so a pair below the threshold, or one past the Top-K cap, gains nothing from a search.
 
@@ -87,7 +79,7 @@ Load `{integrationPatternsPath}` for classification rules.
 
 For each qualifying pair, classify the integration type against those pattern types (**in compose mode**: the pairs `references/compose-pairs.md` wrote qualify, with no co-import file threshold; **in code mode**: a pair must have 2+ co-import files).
 
-**Pair tiers.** Resolve `{renderStackMetadataHelper}` from `{renderStackMetadataProbeOrder}`; first existing path wins. It holds the one rule for an integration's tier in both modes, so no step works a tier out by hand. If no candidate exists, HALT (exit 3, `halt_reason: "helper-missing"`, phase `detect-integrations:pair-tiers`) with "**Cannot proceed.** `skf-render-stack-metadata.py` is missing, so no integration tier can be set. Re-install SKF, then re-run."
+**Pair tiers.** `{renderStackMetadataHelper}` is SKF's `skf-render-stack-metadata.py` helper under the module root. It holds the one rule for an integration's tier in both modes, so no step works a tier out by hand. If it is missing, HALT (exit 3, `halt_reason: "helper-missing"`, phase `detect-integrations:pair-tiers`) with "**Cannot proceed.** `skf-render-stack-metadata.py` is missing, so no integration tier can be set. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run."
 
 When at least one pair qualifies, run it once on all of them:
 

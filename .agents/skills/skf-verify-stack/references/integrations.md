@@ -4,31 +4,19 @@ integrationRulesData: 'references/integration-verification-rules.md'
 coverageTallyScript: 'scripts/skf-coverage-tally.py'
 skillSummariesScript: 'scripts/skf-skill-summaries.py'
 reportUpdateScript: 'scripts/skf-report-update.py'
-feasibilitySchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/references/feasibility-report-schema.md'
-  - '{project-root}/src/shared/references/feasibility-report-schema.md'
+feasibilitySchemaHelper: '{project-root}/_bmad/skf/scripts/shared/references/feasibility-report-schema.md'
 # §3 re-enumerates the skills against step 1's inventory (--expect-hashes)
 # to find a skill that changed mid-run.
-enumerateStackSkillsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-enumerate-stack-skills.py'
-  - '{project-root}/src/shared/scripts/skf-enumerate-stack-skills.py'
+enumerateStackSkillsHelper: '{project-root}/_bmad/skf/scripts/skf-enumerate-stack-skills.py'
 # §4 lists the literal citations between the paired skills' SKILL.md
 # (Check 4 evidence and the cycle edges) with its cross-reference mode.
-scanSkillMdStructureProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-scan-skill-md-structure.py'
-  - '{project-root}/src/shared/scripts/skf-scan-skill-md-structure.py'
-cycleFinderProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-find-cycles.py'
-  - '{project-root}/src/shared/scripts/skf-find-cycles.py'
+scanSkillMdStructureHelper: '{project-root}/_bmad/skf/scripts/skf-scan-skill-md-structure.py'
+cycleFinderHelper: '{project-root}/_bmad/skf/scripts/skf-find-cycles.py'
 outputFile: '{outputFolderPath}/feasibility-report-{project_slug}-{timestamp}.md'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 inventoryFile: '{run_dir}/skill-inventory.json'
 docMentionsFile: '{run_dir}/doc-mentions.json'
 ---
-
-<!-- Config: communicate in {communication_language}. Append the Integration Verdicts section to the report in {document_output_language}. -->
 
 # Step 3: Integration Verification
 
@@ -44,15 +32,15 @@ Cross-reference API surfaces between library pairs that the architecture documen
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "report_path": "{outputFile}"}`, adding `"path"` when the halt names one, resolve `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound (first existing path wins), then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "report_path": "{outputFile}"}`, adding `"path"` when the halt names one, read `{emitEnvelopeHelper}` from the frontmatter if it is not bound, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-verify-stack --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If no candidate exists, or the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If the emitter is missing, or it exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
-**Resolve `{feasibilitySchemaRef}`** from `{feasibilitySchemaProbeOrder}`; first existing path wins (installed SKF module path first, dev-checkout `src/` fallback). The append step below uses it.
+`{feasibilitySchemaRef}` is `{feasibilitySchemaHelper}`, the module root's `shared/references/feasibility-report-schema.md`. The append step below uses it.
 
 ### 1. Load Integration Verification Rules
 
@@ -74,7 +62,7 @@ Load `{integrationRulesData}` for the cross-reference verification protocol.
 
 <!-- Subagent delegation: read SKILL.md files in parallel, each writes its compact JSON to a file -->
 
-For every skill step 2 matched to a Covered technology (the Skill Match column), in an integration pair or not, delegate SKILL.md reading to a parallel subagent: step 4 maps requirements from these summaries, so no later stage reads a SKILL.md in this context. Create the folder `{run_dir}/summaries/` first. Launch up to **8 subagents concurrently**, in batches of 8 when more skills need reading (the cap keeps the aggregate token window manageable while still parallelizing typical stack sizes). Each subagent receives one skill's SKILL.md path and its summary file, `{run_dir}/summaries/<skill>.json` named for the skill as `{inventoryFile}` names it, and:
+For every skill step 2 matched to a Covered technology (the Skill Match column), in an integration pair or not, delegate SKILL.md reading to a parallel subagent: step 4 maps requirements from these summaries, so no later stage reads a SKILL.md in this context. Create the folder `{run_dir}/summaries/` first. Launch up to **8 subagents concurrently**, in batches of 8 when more skills need reading (the cap keeps the aggregate token window manageable while still parallelizing typical stack sizes). Launch the next batch, or run the merge below, only once every subagent of the batch has reported its completion result or notification (a launch acknowledgement is no report); one with none within an hour failed, and the merge rejects the summary it did not write. Each subagent receives one skill's SKILL.md path and its summary file, `{run_dir}/summaries/<skill>.json` named for the skill as `{inventoryFile}` names it, and:
 1. Reads the SKILL.md file
 2. Extracts the API surface and what the library can do
 3. Writes only this compact JSON to the summary file, with no prose and no extra commentary, and replies with nothing else:
@@ -100,7 +88,7 @@ For every skill step 2 matched to a Covered technology (the Skill Match column),
 
 **These two lists are inferred from prose, not declared** (no skill's `metadata.json` has `protocols` or `data_formats`), so they are weak evidence: Check 2 reads them as `{integrationRulesData}` says.
 
-**Merge the summaries.** Run the helper with `--skills` naming every skill this section reads and `--subagent-skills` the ones a subagent read, each list comma-separated as `{inventoryFile}` names the skills, and empty when no skill is read; the fallback leaves out `--subagent-skills`:
+**Merge the summaries.** Once every subagent has reported, as above, run the helper with `--skills` naming every skill this section reads and `--subagent-skills` the ones a subagent read, each list comma-separated as `{inventoryFile}` names the skills, and empty when no skill is read; the fallback leaves out `--subagent-skills`:
 
 ```bash
 uv run {skillSummariesScript} merge --dir "{run_dir}/summaries" --inventory "{inventoryFile}" --skills "<every name>" --subagent-skills "<names>" -o "{run_dir}/skill-summaries.json"
@@ -120,13 +108,13 @@ uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning 'skill_summar
 
 A pair with a skill the mid-run check below also names takes that check's rationale instead; record both warnings.
 
-**Mid-run change check.** Resolve `{enumerateStackSkillsHelper}` from `{enumerateStackSkillsProbeOrder}`; first existing path wins. Re-enumerate against the inventory step 1 wrote, which compares each skill's `metadata_hash` with the one recorded then:
+**Mid-run change check.** `{enumerateStackSkillsHelper}` is SKF's `skf-enumerate-stack-skills.py` helper under the module root. Re-enumerate against the inventory step 1 wrote, which compares each skill's `metadata_hash` with the one recorded then:
 
 ```bash
 uv run {enumerateStackSkillsHelper} enumerate {skills_output_folder} --expect-hashes "{inventoryFile}" > "{run_dir}/inventory-recheck.json"
 ```
 
-If no candidate exists, or the command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `integrations:change-check`. Read only its `changed_skills` and `missing_skills`: a pair involving one of those skills is not rated. Its row in every table and in `verdict-rows.json` (§4) carries the verdict `Risky` and the rationale "skill modified mid-run: re-run [VS]", and each such skill is recorded once in the run sink:
+If the helper is missing, or the command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `integrations:change-check`. Read only its `changed_skills` and `missing_skills`: a pair involving one of those skills is not rated. Its row in every table and in `verdict-rows.json` (§4) carries the verdict `Risky` and the rationale "skill modified mid-run: re-run [VS]", and each such skill is recorded once in the run sink:
 
 ```bash
 uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning 'skill_modified_mid_run: <skill>'
@@ -138,13 +126,13 @@ The recheck's `new_skills` appeared after step 1 and are not part of this run.
 
 For each integration pair `{library_a, library_b}`, run the four-check protocol and assign the per-pair verdict per `{integrationRulesData}` (loaded in §1): its Cross-Reference Protocol defines Checks 1 to 4, and its Verdict Definitions define the four verdicts and the Plausible cap. Apply them as written there. Checks 1 to 3 read each skill's record in the `summaries` of `{run_dir}/skill-summaries.json` (§3): its `language`, `exports` and the `protocols_inferred` / `data_formats_inferred` lists.
 
-**Run the citation scan once**, before rating the first pair. Resolve `{scanSkillMdStructureHelper}` from `{scanSkillMdStructureProbeOrder}`; first existing path wins. Then run:
+**Run the citation scan once**, before rating the first pair. `{scanSkillMdStructureHelper}` is SKF's `skf-scan-skill-md-structure.py` helper under the module root. Then run:
 
 ```bash
 uv run {scanSkillMdStructureHelper} cross-reference --skills "{inventoryFile}" --skills-root "{skills_output_folder}" --pairs "{run_dir}/integration-pairs.json" > "{run_dir}/citations.json"
 ```
 
-If no candidate exists, or the command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `integrations:citations`, naming its first stderr line. Check 4 reads each citing direction of `citations[]` in `{run_dir}/citations.json`: `from`, `to` and its `hits[]`, each with its `line`, the `substring` as written and an `excerpt`. Its `warnings[]` name a SKILL.md the scanner could not read, whose skill then cites nothing.
+If the helper is missing, or the command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `integrations:citations`, naming its first stderr line. Check 4 reads each citing direction of `citations[]` in `{run_dir}/citations.json`: `from`, `to` and its `hits[]`, each with its `line`, the `substring` as written and an `excerpt`. Its `warnings[]` name a SKILL.md the scanner could not read, whose skill then cites nothing.
 
 **Each verdict includes:**
 - Which checks passed and which flagged
@@ -155,7 +143,7 @@ If no candidate exists, or the command exits non-zero, HALT (exit code 3, `halt_
 **Cycle detection (after all pairs evaluated):** an edge `A → B` exists when skill A literally cites skill B (Check 4). Two skills that cite each other are not a cycle: their mutual citation is Check 4 evidence for their own pair, and a loop built only from such pairs is no cycle either.
 
 1. **Record the rejected directions:** write `{run_dir}/rejected-edges.json` as `{"edges": [["<from>", "<to>"], ...]}`, one entry per citing direction of `{run_dir}/citations.json` whose every hit Check 4 rejected as a common word, and `{"edges": []}` when it rejected none.
-2. **Resolve `{cycleFinderHelper}`** from `{cycleFinderProbeOrder}`; first existing path wins. If no candidate exists: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `integrations:cycles`. Enumerate cycles deterministically (run `uv run {cycleFinderHelper} find --help` for the contract):
+2. `{cycleFinderHelper}` is SKF's `skf-find-cycles.py` helper under the module root. If it is missing: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `integrations:cycles`. Enumerate cycles deterministically (run `uv run {cycleFinderHelper} find --help` for the contract):
 
    ```bash
    uv run {cycleFinderHelper} find --edges "{run_dir}/citations.json" --exclude-edges "{run_dir}/rejected-edges.json" --skip-mutual > "{run_dir}/cycles.json"
@@ -194,12 +182,12 @@ The Summary line shows the counts of `{run_dir}/verdict-tally.json` (`pairs_risk
 **No integration claims detected in the architecture document prose.** Ensure your architecture document describes relationships between technologies in text form (not exclusively in Mermaid diagrams). Coverage-only analysis was performed.
 
 {IF any Risky:}
-**Risky Integrations — Recommendations:**
+**Risky Integrations (Recommendations):**
 {For each risky pair:}
 - `{lib_a}` ↔ `{lib_b}`: {specific concern}. **Recommendation:** {prescriptive action}
 
 {IF any Blocked:}
-**Blocked Integrations — Action Required:**
+**Blocked Integrations (Action Required):**
 {For each blocked pair:}
 - `{lib_a}` ↔ `{lib_b}`: {fundamental incompatibility}. **Recommendation:** {prescriptive action}"
 

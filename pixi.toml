@@ -761,7 +761,7 @@ uv = ">=0.13.9"  # steward Story 164.16 (STEWRD-CAP-151): the BMAD-native runner
 mcp = ">=2.4.0"  # Story 103.1: marshal-mcp MCPServer; pixi does not rehash path-dep manifests
 pyforge-core = { path = "src/shared/packages/pyforge-core" }  # Story 14.2, CAP-2: fs_local.py/harness_bmadloop.py/cli/config.py's mandatory run-dep (atomic_write*)
 pyforge-testing-kit = { path = "src/shared/packages/pyforge-testing-kit" }  # Story 19.2 / FR-130: seed source re-exports the shared kit (test-time only; not a package run-dep)
-bmad-loop = ">=0.13.2"  # marshal's declared runtime dep (pyproject: bmad-loop>=0.11.0,<0.14 since marshal Story 1.13, 2026-12-06, which verified 0.13.2). The floor stays 0.12.0: conda-forge's 0.13.2 drops textual, pyte, rich, tomlkit and httpx from its run requirements (DW-steward-100-15-3), and here only bmad-loop brings textual and pyte, so the floor moves with bmad-suite 2026.12.6 (DW-steward-100-15-2); a `pixi update` that takes 0.13.2 before then drops the TUI. From conda-forge: bmad-loop-feedstock ships a __unix (tmux) and a __win (uv) noarch variant since 0.12.0 build 1 (feedstock PR #4, 2026-09-26), so no SelfExplainML channel pin is needed. The local-recipes floor below (>=0.13.2, outside solve-group estate) differs from this one on purpose until bmad-suite 2026.12.6 moves this floor.
+bmad-loop = ">=0.13.2"  # marshal's declared runtime dep (pyproject: bmad-loop>=0.11.0,<0.14 since marshal Story 1.13, 2026-12-06, which verified 0.13.2). conda-forge's 0.13.2 names none of textual, pyte, rich, tomlkit and httpx among its run requirements (DW-steward-100-15-3), and the lock gives this environment neither textual nor pyte, which its TUI needs. From conda-forge, with a __unix (tmux) and a __win (uv) noarch variant since 0.12.0 build 1 (2026-09-26). The same floor as the local-recipes line below.
 # Story 12.1 (NFR-C2): Genesis's template engine run-dep -- imported only in
 # seed/engine/copier.py (P-02). Mirrors the member's [package.run-dependencies]
 # and pyproject.toml pin; kept in sync by test_engine_version_range_sync.py.
@@ -997,19 +997,17 @@ sqlite-vec-python = ">=0.1.9"     # the extra's sqlite-vec >=0.1.6 (headroom's m
 ruff = ">=0.17.8"
 mypy = ">=2.5.0"
 pre-commit = ">=4.7.0"
-# The adopted bmad-suite members (adoption-register § 2, spec-bmad-suite-lifecycle AD-2);
-# `marshal seed check` reports each one missing as "referenced dependency is not
-# installed", so the Guild env carries them at the same pins local-recipes does. bmad-method itself
-# comes from the python feature; bmad-loop is pyforge-marshal's run-dep; skill-forge is in the
-# linux-64 table below. Steward Story 164.6 (the move to BMAD v7): the Guild pins only the active
-# members of recipes/bmad-suite/suite-members.yaml. The six that left the suite's active set
-# (bmad-builder, bmad-creative-intelligence-suite, bmad-dashboard, bmad-module-template,
-# bmad-utility-skills, bmad-labs-skills) left this table with it. The three floors below stay at
-# the newest build the workspace channels hold (SelfExplainML) until the 4.10.3, 10.3.0 and 4.0.0
-# builds are uploaded.
+# The active members of recipes/bmad-suite/suite-members.yaml that conda-forge holds, at the pins
+# local-recipes carries: bmad-method comes from the python feature, bmad-loop is pyforge-marshal's
+# run-dep, and bmad-eval-quality is here. No table of
+# this file names a bmad package that conda-forge lacks (steward Story 173.2, operator ruling of
+# 2026-12-24; tests/meta/test_bmad_packages_come_from_conda_forge.py). The skills of the other three
+# active members come without their conda packages: TEA's and Skill Forge's from the module set
+# (docs/governance/bmad-module-set.toml, the `tea` and `skf` rows; Skill Forge's conda package holds
+# its command line and no skill since version 13, steward Story 173.1) and manticore's from the studio's own
+# install (docs/how-to/manticore-studio.md). TEA's commands left with its package, so warden's
+# optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1).
 bmad-eval-quality = ">=10.3.0"
-bmad-method-test-architecture-enterprise = ">=1.27.2"
-bmad-manticore = ">=3.1.0.dev0"
 uv = ">=0.13.9"                  # `uv run scripts/memlog.py` -- every Spec write goes through it
 pyyaml = ">=6.0.5"                # fleet_picture, failure_catalog_check, cfe_rebuild_guard_check, bmad_loop_baseline_drift_check
 "ruamel.yaml" = ">=0.19.1"        # failure_catalog_generator.py behind failure_catalog_check (same reason as feature.detectors)
@@ -1022,7 +1020,6 @@ pptxgenjs-plus = ">=4.4.2"       # Story 32.1 (CAP-57): from conda-forge since 2
 marp-cli = ">=4.2.3"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either: the estate is on nodejs 24 until the finding:nodejs-26-lts items in docs/foundry/upstream-todos.yaml close. Bump both sites together then.
 
 [feature.pyforge-guild.target.linux-64.dependencies]
-bmad-module-skill-forge = ">=12.0.0,<13"  # Story 63.6 (STEWRD-CAP-152): `steward upgrade` re-applies local skill edits from the packaged skf source (release catalog `packaged_source`), and only the Guild env exists at runtime -- mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin (conda-forge now ships every platform, nodejs 24 and 26 variants from build 1 on)
 tmux = ">=3.8a_"                    # bmad-loop's spin multiplexer (see feature.pyforge-marshal.target.linux-64 for the 2026-09-10 incident)
 codegraph = ">=1.6.7"             # Story 77.1 (MARSHL-CAP-282): `marshal factory dispatch` runs in this env and seeds each worktree's `structure-graph` index from the primary checkout's `.codegraph/` (`codegraph sync -q`), or builds one (`codegraph init -y`) when there is no base -- without the binary here the layer the policy enables fleet-wide never engaged on the dispatch path. Mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin; conda-forge, no channel pin. linux-64 only here for now. Its conda build depends on `nodejs >=24.21.0,<25.0a0`, which is why this pin moved nodejs 26.10.0 to 24.21.0 in pyforge-guild, pyforge-foundry-full and pyforge-foundry-full-stack (consistent with the caveman-installer nodejs-24 variant note beside it).
 caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill installer (~65% output-token cut), formerly `caveman` (conda-forge graduated this package under its correct name, confirmed live at 2.7.0, 2026-09-24). `caveman-install` is what `marshal seed kit`'s caveman-skill item probes for (kit.py KIT_ITEMS) and what `MRS-DISP-042` names when absent -- resolved by binary name, not package name, so this rename is transparent to marshal (see detect/kit.py). Previously left off this env on purpose (CAP-5, 2026-09-16: "caveman is a per-harness skill") on the theory the `output` layer's graceful skip made it safe to omit -- but that leaves every `marshal factory dispatch` running unwrapped by default with no local way to get the token savings. linux-64 only here for now. From conda-forge: build 2 (2026-09-25) ships a nodejs-24 variant on every platform, which is what `pyforge-foundry-full` needs -- that env unions pyforge-atlas's dagster/protobuf chain (libabseil 20260107), and conda-forge's nodejs >=26.4 builds link libabseil 20260526.
@@ -1228,15 +1225,6 @@ pyforge-core = { features = ["interpreter", "pyforge-core", "host-tools"], no-de
 # package (Q-26, not pyforge.core.testing) that declares pyforge-core and
 # openfeature-sdk (Story 74.1); no-default-feature keeps it lean.
 pyforge-testing-kit = { features = ["interpreter", "pyforge-testing-kit", "host-tools"], no-default-feature = true, solve-group = "estate" }
-# BMad Method UI dashboards (docs/specs/bmad-loop-adoption.md W4): consumes the
-# LOCALLY-BUILT bmad-dashboard + mybmad-dashboard packages (consume-not-submit
-# mirrors of conda-forge/staged-recipes#33513) from ./build_artifacts/linux64.
-bmad-ui = { features = ["interpreter", "node", "bmad-ui"], no-default-feature = true, solve-group = "estate" }
-# Lean proof env for CAP-4's greenfield one-pin suite install
-# (spec-bmad-suite-metapackage): composes ONLY feature.bmad-suite-full --
-# solver smoke without pulling the fat local-recipes graph. Never composed
-# into local-recipes (see the [feature.bmad-suite-full] comment above).
-bmad-suite-full = { features = ["interpreter", "node", "bmad-suite-full"], no-default-feature = true, solve-group = "estate" }
 # Lean herald env (Story 1.1, warden/atlas mirror): no-default-feature
 # excludes the fat default [dependencies]; carries only the built
 # pyforge-herald package + pytest. Spec:
@@ -1362,10 +1350,6 @@ cmd = "pyforge steward session check"
 description = "Pluggable estate sprint ledger query CLI duty (Story 65.1, STEWRD-CAP-146..149). Reads each initiative's epic breakdown and plan statuses from the ticket tree (Story 165.5); built and dropped are counted apart from done, and each station's counts agree with the converted store's. --format: markdown (default), summary, json, table; flag-gated integrations read the one flagd tree (Story 76.3): sync-matrix/jira-csv/github-json (pyforge.steward.ledger_query_jira_github_matrix), herald-facts (pyforge.steward.ledger_query_herald_facts), atlas-dataset (pyforge.steward.ledger_query_vizro_dataset), static-dossier (pyforge.steward.ledger_query_dossier_export) -- open one with `-- --flag <short-or-tree-key>=true` or flag-overlays.json. stdout carries the payload only; `--output PATH` writes it to that file instead (stdout empty). Writes into no other station's tree by default."
 cmd = "steward ledger-query"
 
-[feature.guild-tasks.tasks.tea-test-review]
-description = "Story 46.3 (spec-bmad-suite-lifecycle CAP-4 half): headless run of TEA's bmad-testarch-test-review skill (steward provision --module tea) against the PR's changed test files -- a Marshal review-lens / Warden-advisory precursor, never this task itself. Default: --base refs/remotes/origin/main --min-score 80 (the full refname: TEA diffs <base>...HEAD, and a short origin/main resolves to a local branch or tag of that name first -- steward Story 70.1). Override or add flags after `--`, e.g. `pixi run -e pyforge-guild tea-test-review -- --min-score 90`. Not a gate: never joins detectors/detectors-ci -- Warden's own PR-gate exit code is unaffected by this task's existence."
-cmd = "tea-test-review --base refs/remotes/origin/main --min-score 80"
-
 [feature.guild-tasks.tasks.tea-playwright-all]
 description = "Story 19.1 / FR-129 (Story 86.6: pyforge-guild home; marshal Story 139.16: the generator runs from scripts/ and reads the ticket tree): regenerate every station's test-architecture.md, in its initiative folder, from its tickets, their declared surfaces and the live test inventory; the guild's initiative gets one once it holds a ticket. TBD in output is a hard fail. Idempotent on an unchanged tree."
 cmd = "python scripts/bmad_tea_playwright.py --all"
@@ -1411,7 +1395,7 @@ description = "steward Story 164.2 (STEWRD-CAP-192): every override in _bmad/cus
 cmd = "python scripts/bmad_override_check.py"
 
 [feature.guild-tasks.tasks.skill-lock-check]
-description = "steward Story 164.1 (STEWRD-CAP-191): the installed BMAD skills are what the committed skills-lock.json says. Holds the lock and .agents/skills/, .claude/skills/ and .devin/skills/ to the module set (docs/governance/bmad-module-set.toml) and the estate's list (docs/governance/estate-skills.toml): the seven harness ids and the three install ids the Skills CLI is given; every ref a release tag or a full commit; each lock entry's source, ref, commit and path equal to its row; each locked skill a real, tracked folder under .agents/skills/ whose hash is the lock's, with a tracked relative link in .claude/skills/ and .devin/skills/; no name a locked retired.toml lists; every entry locked or on the estate's list. Runs no installer and needs no network. Exit 0 pass, 1 findings, 2 cannot judge. Not a detector."
+description = "steward Story 164.1 (STEWRD-CAP-191): the installed BMAD skills are what the committed skills-lock.json says. Holds the lock and .agents/skills/, .claude/skills/ and .devin/skills/ to the module set (docs/governance/bmad-module-set.toml) and the estate's list (docs/governance/estate-skills.toml): the seven harness ids and the three install ids the Skills CLI is given; every ref a release tag or a full commit; each lock entry's source, ref, commit and path equal to its row; each locked skill a real, tracked folder under .agents/skills/ whose hash is the lock's, with a tracked relative link in .claude/skills/ and .devin/skills/; no name a locked retired.toml lists; every entry locked or on the estate's list; the scripts setup lays for a module under _bmad/<row name>/scripts/ equal to the digest the upgrade duty recorded in its row (Story 173.1). Runs no installer and needs no network. Exit 0 pass, 1 findings, 2 cannot judge. Not a detector."
 cmd = "python scripts/skill_lock_check.py"
 
 [feature.guild-tasks.tasks.realization-register-check]
@@ -1694,7 +1678,7 @@ description = "Gate (doctor Stories 83.11 and 84.3, DOCTOR-CAP-105 and DOCTOR-CA
 cmd = "python -m pyforge.doctor.sources ticket-trace"
 
 [feature.guild-tasks.tasks.spec-lint-check]
-description = "Gate (doctor Stories 83.11 and 84.4, DOCTOR-CAP-106 and DOCTOR-CAP-107): runs the specification linter Doctor's package carries (pyforge/doctor/bmad_spec_lint/spec_lint.py: BMAD v7.2.1's, since v7.3.0 ships none; doctor Story 87.1, DOCTOR-CAP-114) over each initiative's ticket files (the initiative ticket and every epic and story ticket, whatever its status; never --fail-on-findings, so the linter's own exit code is not the gate; no plan, archive copy, ledger, research or companion folder) and relays one FAIL per initiative counting every finding by rule and by file, or one OK row with none. The linter skips a done or dropped ticket itself. Nothing is baselined or exempted. A linter or a report it cannot read is the spec-lint-unavailable WARN, a FAIL with -- --fail-unevaluable (the blocking Detectors step's option). A row of detectors-ci and a blocking step of .github/workflows/detectors.yml; not in doctor check or monitor --fleet. Exit 0 clean, 2 on a FAIL."
+description = "Gate (doctor Stories 83.11 and 84.4, DOCTOR-CAP-106 and DOCTOR-CAP-107): runs the specification linter Doctor's package carries (pyforge/doctor/bmad_spec_lint/spec_lint.py: BMAD v7.2.1's, since v7.3.0 ships none; doctor Story 87.1, DOCTOR-CAP-114) over each initiative's ticket files (the initiative ticket and the epic and story tickets; never --fail-on-findings, so the linter's own exit code is not the gate; no plan, archive copy, ledger, research or companion folder) and relays one FAIL per initiative counting every finding by rule and by file, or one OK row with none. The linter skips a done or dropped ticket itself. It takes that status from the ticket file or its plan, not from a result file, so a story, spike or bug ticket whose result file reads done or dropped is not handed to it and is listed as skipped (doctor Story 88.2, DOCTOR-CAP-115). Nothing is baselined or exempted. A linter or a report it cannot read is the spec-lint-unavailable WARN, a FAIL with -- --fail-unevaluable (the blocking Detectors step's option). A row of detectors-ci and a blocking step of .github/workflows/detectors.yml; not in doctor check or monitor --fleet. Exit 0 clean, 2 on a FAIL."
 cmd = "python -m pyforge.doctor.sources spec-lint"
 
 [feature.guild-tasks.tasks.home-path-citations-check]
@@ -1906,8 +1890,8 @@ description = "Story 46.2 (SCRIBE-CAP-40; operator ruling 2026-12-19 (em), 'At s
 cmd = "scribe promotion-lag"
 
 [feature.guild-tasks.tasks.steward-share-tree-test]
-description = "Steward Story 136.6 (STEWRD-CAP-175; DW-steward-cutover-2026-11-10-8, DW-steward-cutover-2026-11-10-12): the steward tests that need the Guild environment, by node id: the one that reads its installed bmad share packages (.pixi/envs/pyforge-guild/share; since Story 164.6 the utility skills' test reads the committed Skills CLI lock and runs in pyforge-steward-live-test) and, since Story 153.1 (STEWRD-CAP-153), the three that run its ruff over a planted src/platform-shaped tree (tests/meta/test_lint_types_platform.py). They skip in pyforge-steward-test, whose environment carries neither, so this task is where they run: -e pyforge-guild, locally and as a step of the lint-types job. scripts/run_named_tests.py fails the run when a named test skips, so a missing share package or ruff is a red step, never a silent pass."
-cmd = "python scripts/run_named_tests.py src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py::test_live_share_skill_names_are_disjoint_across_installer_modules src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_long_line_reds_the_platform_ruff_leg_naming_the_file src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_format_slip_reds_the_platform_ruff_format_leg_naming_the_file src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_clean_platform_tree_passes_both_ruff_legs"
+description = "Steward Story 136.6 (STEWRD-CAP-175; DW-steward-cutover-2026-11-10-8, DW-steward-cutover-2026-11-10-12): the steward tests that need the Guild environment, by node id: the three that run its ruff over a planted src/platform-shaped tree (tests/meta/test_lint_types_platform.py; Story 153.1, STEWRD-CAP-153). They skip in pyforge-steward-test, whose environment carries no ruff, so this task is where they run: -e pyforge-guild, locally and as a step of the lint-types job. scripts/run_named_tests.py fails the run when a named test skips, so a missing ruff is a red step, never a silent pass. The task keeps the name of the test it was made for, which read the bmad share packages installed in that environment and left with them (Story 173.2)."
+cmd = "python scripts/run_named_tests.py src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_long_line_reds_the_platform_ruff_leg_naming_the_file src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_format_slip_reds_the_platform_ruff_format_leg_naming_the_file src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_clean_platform_tree_passes_both_ruff_legs"
 env = { PYTHONPATH = "src/shared/packages/pyforge-steward/src:scripts" }
 
 [feature.guild-tasks.tasks.eval-quality-smoke]
@@ -2426,17 +2410,8 @@ nebi-cli = ">=0.16"               # Local-first workspace management for Pixi
 bmad-method = ">=7.3.0,<8"        # BMAD Method v7 installer/CLI; the same clause as the `python` feature's declaration, and the two move together (pin-policy.yaml, Story 164.5; floor 7.3.0, Story 170.4)
 # tmux lives in the linux-64/osx-arm64 target tables (no win-64 build; bmad-loop is Linux/macOS — Windows via WSL)
 # BMAD-METHOD: Agentic AI‑SDLC: AI Driven Agile Development
-bmad-builder = ">=2.2.2"          # BMAD module builder (2.2.x: uv-run resolver + bmad-eval-runner skill) # PR #33123 # https://github.com/bmad-code-org/bmad-builder
-bmad-creative-intelligence-suite = ">=0.3.2"  # CIS module (0.3.x: uv-run resolver, 6.11-era persistent_facts) # PR #33124 # https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
-bmad-dashboard = ">=1.2.2.dev0"   # VS Code extension installer # PR #33513 # https://github.com/bmad-code-org/bmad-method-ui
-bmad-eval-quality = ">=10.3.0"     # eval-quality CLI (compile/seal/preflight/score — twin-run evaluation grading) # Story 45.1 / mason 14.1 # https://github.com/bmad-code-org/bmad-eval-quality # G115: both variants of 4.3.0 are on SelfExplainML (2026-09-26 — __unix from the local build, __win from the windows-2022 dispatch of .github/workflows/test-windows.yml, run 36222516048); the floor follows the last version with BOTH variants published — re-check before raising it again.
+bmad-eval-quality = ">=10.3.0"     # eval-quality CLI (compile/seal/preflight/score — twin-run evaluation grading) # Story 45.1 / mason 14.1 # https://github.com/bmad-code-org/bmad-eval-quality # From conda-forge, which holds a __unix and a __win variant; the floor follows the last version with BOTH variants published.
 bmad-loop = ">=0.13.2"            # deterministic ralph-loop orchestrator (+TUI); conda-forge ships __unix (tmux) and __win (uv) noarch variants since 0.12.0 build 1; 0.9.0 hardcodes /bmad-dev-auto and stalls unattended on BMAD >=6.11 # https://github.com/bmad-code-org/bmad-loop
-bmad-method-test-architecture-enterprise = ">=1.27.2"  # TEA module (1.20+: working tea-test-review bin; 1.22+: uv-run; 1.25.0 ships review-provenance.js, which needs package.json copied into SHARE; 1.27.2 ships ten tea-* CLIs) external PR #33292 # https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
-bmad-module-template = ">=0.1.0"  # module scaffold # PR #33127 # https://github.com/bmad-code-org/bmad-module-template
-bmad-utility-skills = ">=2.0.0"   # 10 maintainer skills  bumped + v2.0.0 restructure fixes # PR #33129 # https://github.com/bmad-code-org/bmad-utility-skills
-#mybmad-dashboard = ">=0.1.0.dev0" # Next.js web dashboard + Postgres launcher # mirror of PR #33513 # linux/osx only #  https://github.com/bmad-code-org/bmad-method-ui/tree/main/web
-bmad-labs-skills = ">=1.0.0.dev0" # community skills marketplace (22 skills) # https://github.com/bmad-labs/skills
-bmad-manticore = ">=3.1.0.dev0"   # From brain dump to a rendered, graphics-rich video, in your own words (upstream renumbered past 2.0.0; 3.1.0.dev0 = main @ c9bcf759)
 #bmalph = ">=2.11.0"               # BMAD phases + Ralph loop CLI  current # PR #33557 # https://github.com/LarsCowe/bmalph
 #bmad-autopilot = ">=0.1.0"        # community precursor loop w/ PR-lifecycle automation # unix-only (skip: win) # https://github.com/martin-janci/autopilot
 #claude-mem = "*"                  # Persistent context across sessions for coding agents - captures, compresses, and re-injects session memory.
@@ -2672,7 +2647,6 @@ graphviz2drawio = ">=1.2.0"       # Convert Graphviz .dot files to draw.io .draw
 mlx = ">=0.32.4"                  # Apple's array framework (Linux build via libblas/lapack)
 mlx-lm = ">=0.32.2"               # noarch — opt-in alternative LLM runner on Linux, parity with macOS dep set
 tmux = ">=3.8_"                  # terminal multiplexer — bmad-loop spawns coding-agent sessions in tmux (docs/specs/bmad-loop-adoption.md)
-bmad-module-skill-forge = ">=12.0.0,<13"  # Skill Forge npx-wrapper CLI (the skf module itself installs into _bmad via bmad-method). linux-64 only here for now (spec-bmad-suite-channel-product); conda-forge now ships every platform, nodejs 24 and 26 variants from build 1 on
 ocrmypdf = ">=17.15.1"            # OCR text layer for scanned PDFs. linux-64 only here: ocrmypdf itself is
                                   # noarch, but hard-deps pngquant, which conda-forge ships only on
                                   # linux-64/osx-64 (no osx-arm64, no win-64).
@@ -2693,65 +2667,6 @@ headroom-ai = ">=0.37.0"          # Context-optimization layer (headroom CLI + l
 mlx = ">=0.32.4"                  # Apple's array framework (Metal-accelerated on M-series)
 mlx-lm = ">=0.32.2"               # Apple-native LLM runner; deckcraft prefers this on M-series
 tmux = ">=3.8_"                  # terminal multiplexer — bmad-loop spawns coding-agent sessions in tmux (docs/specs/bmad-loop-adoption.md)
-
-# --- bmad-ui: BMad Method UI dashboards (bmad-loop-adoption W4) ---------------
-# Consumes the consume-not-submit mirrors of staged-recipes#33513
-# (recipes/bmad-dashboard + recipes/mybmad-dashboard) from the SelfExplainML
-# channel on anaconda.org.
-# One-time after install: `pixi run bmad-dashboard-install` wires the VS Code
-# extension into your editor; `pixi run mybmad up` starts the web dashboard
-# (provisions a per-user PostgreSQL; default http://localhost:3002).
-[feature.bmad-ui]
-# linux-64 only: mybmad-dashboard skips win upstream and osx would need a Mac
-# build. Widen when #33513 merges to conda-forge.
-#
-# NO local ./build_artifacts channel. It was carried here from the original
-# build-it-yourself bootstrap, but both packages have long resolved from the
-# remote SelfExplainML channel — the lock proved it, with zero packages served
-# from file://. Its only remaining effect was harm: pixi records a channel as an
-# ABSOLUTE path, so pixi.lock carried a machine-specific
-# file:///home/<user>/…/build_artifacts/linux64/ that exists on exactly one
-# machine. Any `pixi …  --locked` on a clean checkout then died with
-#   could not find subdir 'noarch' in channel 'file:///…/build_artifacts/linux64/'
-# reported as the misleading `lock file not up-to-date with the workspace`,
-# which broke two Pages deploys on 2026-07-26.
-platforms = ["linux-64"]
-channels = ["conda-forge", "SelfExplainML"]
-
-[feature.bmad-ui.dependencies]
-bmad-dashboard = ">=1.2.2.dev0"   # VS Code extension bundle + bmad-dashboard-install CLI
-mybmad-dashboard = ">=0.1.0.dev0" # MyBMAD web dashboard (Next.js standalone) + mybmad launcher
-postgresql = ">=17.11,<18"        # Story 67.1: mybmad-dashboard needs postgresql >=14 and would float to 18; the estate holds PostgreSQL 17
-
-[feature.bmad-ui.tasks.bmad-dashboard-install]
-description = "Install the BMAD Dashboard VS Code extension into the local editor (VS Code / Insiders / VSCodium / code-server); --list to confirm, --uninstall to remove"
-cmd = "bmad-dashboard-install"
-
-[feature.bmad-ui.tasks.mybmad]
-description = "MyBMAD web dashboard launcher: `up` starts (local PostgreSQL + web server on :3002), `stop` stops the DB, `promote-admin --email <you>` grants admin"
-cmd = "mybmad"
-
-# --- bmad-suite-full: opt-in one-pin greenfield suite install (CAP-4) --------
-# spec-bmad-suite-metapackage's CAP-4: depends on the published `bmad-suite`
-# metapackage (SelfExplainML) instead of hand-maintaining the ~11 explicit
-# bmad-* pins carried under [feature.local-recipes.dependencies] above. Opt-in
-# only -- `local-recipes` does NOT compose this feature and keeps every
-# explicit member pin (pipeline-truth / doctor drift granularity); never
-# remove those pins in favor of this feature. `feature.bmad-ui` (dashboards)
-# stays separate and untouched. linux-64 only: bmad-suite's run deps include
-# bmad-module-skill-forge, whose SelfExplainML build is linux-64-only (see the
-# [feature.local-recipes.target.linux-64.dependencies] comment above) -- this
-# feature does not duplicate that platform skip per member (the metapackage
-# recipe is the one place that belongs), it simply scopes the whole feature to
-# the platform the metapackage actually solves on, same precedent as
-# feature.bmad-ui. Docs: install-matrix.md's Greenfield one-pin section.
-[feature.bmad-suite-full]
-platforms = ["linux-64"]
-channels = ["conda-forge", "SelfExplainML"]
-
-[feature.bmad-suite-full.dependencies]
-bmad-suite = ">=2026.9.26"        # SelfExplainML metapackage (spec-bmad-suite-metapackage CAP-2) -- the published 2026.9.26 pulls the 13 members of its date; the 2026.12.11 recipe (steward Story 164.6, not yet uploaded) names the six active since the move to BMAD v7, and this floor moves once it is published
-postgresql = ">=17.11,<18"        # Story 67.1: mybmad-dashboard needs postgresql >=14 and would float to 18; the estate holds PostgreSQL 17. The published bmad-suite still pulls mybmad-dashboard, so this stays until the floor above moves past 2026.12.11
 
 [feature.local-recipes.pypi-dependencies]
 #crewai = ">=1.14.7"               # Cutting-edge framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.

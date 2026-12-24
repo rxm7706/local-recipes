@@ -107,7 +107,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-63 (FR-64): A recipe build shall find the conda-forge pinning overlay in the prefix of the environment that runs it. ← STEWRD-CAP-190
 - STEWRD-REQ-64 (FR-65): A tracked lock shall name every installed BMAD skill, its source and its ref, the Skills CLI installing exactly that set. ← STEWRD-CAP-191
 - STEWRD-REQ-65 (FR-66): Steward shall take v7 setup's five answers, the cleaned `_bmad/` and every override from tracked files, so running setup again yields the same `_bmad/`. ← STEWRD-CAP-192
-- STEWRD-REQ-66 (FR-67): Skill Forge shall keep its module tree and sixteen skills equal to the pinned conda package beside v7, so each station skill still validates. ← STEWRD-CAP-193
+- STEWRD-REQ-66 (FR-67): Skill Forge's skills shall equal what its module-set row pins beside v7, so each station skill still validates. ← STEWRD-CAP-193
 - STEWRD-REQ-67 (FR-68): Steward shall keep every station's plan and status in one tracked program tree, `_bmad-output/program-pyforge/`, converted by a tracked script. ← STEWRD-CAP-194
 - STEWRD-REQ-68 (FR-69): Every capability shall keep an id, its Spec's prefix and number, that resolves in every form the estate cited it by before the move. ← STEWRD-CAP-195
 - STEWRD-REQ-69 (FR-70): A BMAD move on v7 shall be one reviewed change of pinned refs and `bmad-method` >=7.3.0,<8, judged before and after it lands. ← STEWRD-CAP-196
@@ -123,6 +123,12 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-79 (FR-80): WHEN the `commit-msg` hook refuses an email, the hook shall list each configuration key that sets an email, as git reports it. ← STEWRD-CAP-212
 - STEWRD-REQ-80 (FR-81): `pixi.lock` shall hold `bmad-method` at 7.3.0 build 1 or later, each record named in the module set's Skills CLI table. ← STEWRD-CAP-196
 - STEWRD-REQ-81 (FR-82): WHEN Steward names agents to the Skills CLI, Steward shall name the module set's install ids and no other id. ← STEWRD-CAP-213
+- STEWRD-REQ-82 (FR-83): `pixi.lock` shall hold no `bmad-*` or `mybmad-*` record from a channel other than conda-forge. ← STEWRD-CAP-214
+- STEWRD-REQ-83 (FR-84): The module set shall hold Skill Forge as a row at a v14 release tag, `skills-lock.json` holding each of its skills at that ref. ← STEWRD-CAP-193
+- STEWRD-REQ-84 (FR-85): Each adoption-register row shall name the version the tree holds and a provisioning command that runs on the tree. ← STEWRD-CAP-30
+- STEWRD-REQ-85 (FR-86): A change to a `.devin/skills` link shall start every CI lane that its `.claude/skills` twin's change starts. ← STEWRD-CAP-191
+- STEWRD-REQ-86 (FR-87): `scripts/bmad_v7_fold.py` shall write a capability's `shipped` marker into the id map on request, refusing one whose covering Stories do not all read `done`. ← STEWRD-CAP-215
+- STEWRD-REQ-87 (FR-88): `steward cutover plan --check` shall fail on a `ready` marker whose covering Stories all read `done`. ← STEWRD-CAP-215
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.
@@ -137,7 +143,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-12: The BMAD upgrade shall enumerate every pin site a release moves and report each as moved or not.
 - STEWRD-CAP-13: The BMAD upgrade shall run the repo's own gates, asking the station that owns the loop homes, and report one verdict.
 - STEWRD-CAP-14: The BMAD apply shall drive the locked Skills CLI deliberately and refuse a run whose installs changed nothing.
-- STEWRD-CAP-15: The BMAD apply shall treat Skill Forge as a custom module outside the lock, keeping its bytes and laying its skill folders under `.agents/skills/`.
+- STEWRD-CAP-15: The BMAD apply shall lay Skill Forge's skill folders under `.agents/skills/` from its module-set row, as it lays every other module's.
 - STEWRD-CAP-16: Before apply, the BMAD upgrade shall list customized installer-owned files, and after apply re-apply each by three-way merge, flagging conflicts.
 - STEWRD-CAP-17: The BMAD apply shall retire every deprecation shim on purpose through `--no-shims`, the pre-flight naming each shim.
 - STEWRD-CAP-18: `steward provision --module` shall drive the named module's own non-interactive install path as a thin subprocess wrap, never reimplementing it.
@@ -145,7 +151,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-20: Every `--module` failure path shall name anything already created in the `DutyResult` and relay the wrapped installer's own stderr to the operator.
 - STEWRD-CAP-21: One command shall report, for each active suite package, its upstream, recipe, channel and installed versions and wired state, naming drift per stage.
 - STEWRD-CAP-22: One command shall take a stale package through autotick, build, test, publish and listing verification, landing as a reviewable PR, never auto-merged.
-- STEWRD-CAP-23: `steward provision --module` shall support `bmb`, `tea`, `cis`, `utility-skills` and `manticore`, each addition manifest-recorded and skill-name-collision-checked.
+- STEWRD-CAP-23: `steward provision --module` shall install any row of the BMAD module set, lock-recorded and collision-checked.
 - STEWRD-CAP-24: The upgrade verification gate shall spot-check one native install path per class against a tracked per-package install matrix, `install-matrix.md`.
 - STEWRD-CAP-25: Doctor's suite-drift surfaces shall show channel-versus-recipe and recipe-versus-upstream drift, the GitHub-releases fallback unblinding the 7 npm-invisible packages.
 - STEWRD-CAP-26: One `bmad-suite` conda metapackage and canonical manifest shall install every active channel product at upstream-aligned pins.
@@ -165,7 +171,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-40: `recipes/bmad-suite/suite-members.yaml` shall list every channel product by conda name, marking `deprecated: true` the packages removed from SelfExplainML.
 - STEWRD-CAP-41: `recipes/bmad-suite/recipe.yaml` shall be a `noarch: generic` metapackage whose `requirements.run` pins each active manifest member at `>=` the resolved upstream version.
 - STEWRD-CAP-42: One command shall resolve each member's upstream latest by registry class, rewrite the metapackage pin block and version stamp and print a diff summary.
-- STEWRD-CAP-43: The estate shall publish `bmad-suite` to SelfExplainML and add an optional `feature.bmad-suite-full` in `pixi.toml` that depends on it.
+- STEWRD-CAP-43: The estate shall publish `bmad-suite` to SelfExplainML and add an optional `feature.bmad-suite-full` in `pixi.toml` that depends on it (retired 2026-12-24).
 - STEWRD-CAP-44: The measure catalog shall be an operator-authored set covering human, agent and team, written as named rows in state `on`, `off` or `archived`.
 - STEWRD-CAP-45: The measure catalog shall add a new already-counted source as a new row and archive a dead source, reserving its id.
 - STEWRD-CAP-46: Herald, Atlas, Marshal and Doctor shall read the measure catalog and cite `on` rows only, minting no stealth metrics.
@@ -315,7 +321,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-190: A recipe build and the recipe tools shall read the conda-forge pinning file from the prefix of the environment they run in.
 - STEWRD-CAP-191: Every BMAD skill in the skill folders shall come from one tracked module set naming each source, its ref, its skills and its harnesses.
 - STEWRD-CAP-192: `_bmad/config.toml` shall be what v7 setup writes from one tracked answers file, `docs/governance/bmad-setup-answers.toml`, holding the five answers of ruling (i).
-- STEWRD-CAP-193: Skill Forge 12 shall keep working on a v7 tree, its module tree `_bmad/skf/` staying outside the lock, and each station skill still validating.
+- STEWRD-CAP-193: Skill Forge shall keep working on a v7 tree as a row of the module set, each station skill still validating.
 - STEWRD-CAP-194: The estate's planning store shall be one tracked program tree, `_bmad-output/program-pyforge/`, with nine initiatives, converted by a tracked script.
 - STEWRD-CAP-195: Every capability shall keep an id, its Spec's prefix and number, that resolves through the fold of each station's Specs into its initiative ticket.
 - STEWRD-CAP-196: The estate shall move BMAD by changing the module set's refs and `bmad-method` >=7.3.0,<8 in one reviewed change, never by an installer choosing versions.
@@ -336,6 +342,8 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-211: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships.
 - STEWRD-CAP-212: Steward's `commit-msg` hook shall refuse a commit whose author or committer email has no domain or sits in a reserved or single-label one.
 - STEWRD-CAP-213: Steward shall install the BMAD module set through the ids `claude-code`, `devin` and `universal`, the module set still naming each served harness.
+- STEWRD-CAP-214: Steward shall lock every bmad package from conda-forge, no environment naming one that conda-forge lacks.
+- STEWRD-CAP-215: Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict.
 - PLTFRM-CAP-1: A cookiecutter-django service with FastAPI integration shall be the platform's one control plane, with `env()`-split settings and health endpoints wired to K8s probes.
 - PLTFRM-CAP-2: Langflow shall join as a pluggable Django application by Pattern A: ASGI mount forwarding `/api/v1/`, `/health` and `/langflow/`, with `langflow_schema` isolation and no local-disk state.
 - PLTFRM-CAP-3: DB-GPT shall integrate through the pattern pap:AD-17's per-engine config switch selects: Pattern A, ASGI-mounted in-process, by default, or Pattern B, a Celery-dispatched sidecar.

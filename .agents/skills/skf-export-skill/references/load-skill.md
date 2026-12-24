@@ -1,14 +1,8 @@
 ---
 nextStepFile: 'generate-snippet.md'
-findTestReportProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-find-test-report.py'
-  - '{project-root}/src/shared/scripts/skf-find-test-report.py'
-atomicWriteProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-atomic-write.py'
-  - '{project-root}/src/shared/scripts/skf-atomic-write.py'
+findTestReportHelper: '{project-root}/_bmad/skf/scripts/skf-find-test-report.py'
+atomicWriteHelper: '{project-root}/_bmad/skf/scripts/skf-atomic-write.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1: Load Skill
 
@@ -18,7 +12,7 @@ To load the target skill's artifacts, validate they meet agentskills.io spec com
 
 ## Rules
 
-- Focus only on loading, validating, and confirming the skill — this is read-only, except the flat-to-versioned migration in §2
+- Focus only on loading, validating, and confirming the skill; this is read-only, except the flat-to-versioned migration in §2
 - Do not write any output files yet: step 3 writes them, after its own gate, or, with passive context off, which skips that gate, after §6's [C]
 - Every HALT names its exit code, `halt_reason` and phase; in headless mode it first emits its envelope as `references/result-envelope.md` states
 
@@ -33,14 +27,14 @@ Determine the skill(s) to export and any flags.
 **Read the export manifest** on every run, through the helper, which returns it in the v2 shape whatever is on disk (an absent file reads as an empty `exports`), so a manifest that does not parse stops the run here, before any later step reads it:
 
 ```bash
-python3 {manifestOpsHelper} {skills_output_folder} read
+uv run {manifestOpsHelper} {skills_output_folder} read
 ```
 
 On `status: "error"` (the file does not parse), HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `load-skill §1`): "**Export manifest is corrupt** at `{skills_output_folder}/.export-manifest.json`: {error}. Fix or remove the file, then re-run."
 
-**With `--version`**, resolve `{atomicWriteHelper}` ← the first existing path in `{atomicWriteProbeOrder}` now, before the skill-selection prompt below, as On Activation resolves the helpers every run needs before any prompt: step 3 §9b runs it, and only a `--version` run needs it. When neither exists, HALT (exit code 4, `halt_reason: "context-rebuild-failed"`, phase `load-skill §1`): "`skf-atomic-write.py` is missing. Nothing was changed. Re-install SKF."
+**With `--version`**, use `{atomicWriteHelper}` (SKF's `skf-atomic-write.py` helper under the module root) now, before the skill-selection prompt below, as On Activation resolves the helpers every run needs before any prompt: step 3 §9b runs it, and only a `--version` run needs it. When it is missing, HALT (exit code 4, `halt_reason: "context-rebuild-failed"`, phase `load-skill §1`): "`skf-atomic-write.py` is missing. Nothing was changed. Ask the bmad skill to run `bmad setup skf` from the project root."
 
-**Skill Path Discovery (version-aware — see `knowledge/version-paths.md`):**
+**Skill Path Discovery (version-aware; see `knowledge/version-paths.md`):**
 - If user provided one or more skill names or paths as arguments, use that list directly
 - **Headless guard:** if no explicit skill and no `--all` were passed and `{headless_mode}` is true, HALT (exit code 2, `halt_reason: "input-missing"`, phase `load-skill §1`): a non-interactive run cannot answer the skill-selection menu; the operator must pass an explicit `skill_name` or `--all`.
 - Otherwise (no explicit skill), list the skills SKF can export through the inventory helper, passing `--all` only when the run's `--all` flag was passed:
@@ -57,7 +51,7 @@ On `status: "error"` (the file does not parse), HALT (exit code 3, `halt_reason:
 - If multiple skills are found, present the list and accept either a single selection or a comma-/space-separated multi-selection (e.g. `1, 2, 3` or `all`)
 - If no skills found (`skills` is empty), HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `load-skill §1`): "No skills found in {skills_output_folder}/. Run create-skill first."
 
-Store the resolved selection as `skill_batch` — a list of one or more skill names. `len(skill_batch) > 1` activates multi-skill mode (see §1c below).
+Store the resolved selection as `skill_batch`: a list of one or more skill names. `len(skill_batch) > 1` activates multi-skill mode (see §1c below).
 
 **Flag Parsing:**
 - `--all` flag: Check if provided. When true and no explicit skill list was given, `skill_batch` is every `skills[].name` of the `exportable --all` call above.
@@ -68,10 +62,10 @@ Store the resolved selection as `skill_batch` — a list of one or more skill na
 
 **Context File Resolution:**
 
-Map the `ides` list of `config.yaml` (an absent key is an empty list) to the context files through the helper, which holds the IDE mapping of `shared/data/ide-context-files.json` and its rules: one target per context file with the first configured IDE's skill root, AGENTS.md with `.agents/skills/` for an IDE the mapping does not list (with a warning) and for an empty list (with a note):
+Map the `ides` list of SKF's config (On Activation's `ides`) to the context files through the helper, which holds the IDE mapping of `shared/data/ide-context-files.json` and its rules: one target per context file with the first configured IDE's skill root, AGENTS.md with `.agents/skills/` for an IDE the mapping does not list (with a warning) and for an empty list (with a note):
 
 ```bash
-python3 {rebuildManagedSectionsHelper} resolve-targets --ides "{ides}"
+uv run {rebuildManagedSectionsHelper} resolve-targets --ides "{ides}"
 ```
 
 `{ides}` is the comma-joined `ides` list. Store `targets` as `target_context_files` (each entry `{context_file, skill_root, ides}`), bind `{other_context_files}` ← `other_context_files` (the known context files no configured IDE maps to, which step 3 §3b checks for a stale section), and display each `warnings[]` and `notes[]` line (a `warnings[]` line under code `unknown_ide`).
@@ -86,7 +80,7 @@ A non-zero exit (an unknown `--context-file` value, or an IDE mapping the helper
 
 ### 1b. Snippet Root
 
-**Skip this if `snippet_skill_root_override` is set in `config.yaml`**: the authoring-repo override already decides every `root:` path (see the override rules in `assets/managed-section-format.md`). Skip it too when `{passive_context}` is false: this run writes no snippet and no managed-section row, so no `root:` path is chosen.
+**Skip this if `snippet_skill_root_override` is set in SKF's config**: the authoring-repo override already decides every `root:` path (see the override rules in `shared/references/managed-section-format.md`). Skip it too when `{passive_context}` is false: this run writes no snippet and no managed-section row, so no `root:` path is chosen.
 
 **Otherwise:** load `references/preflight-snippet-root-probe.md` and follow it. It asks the layout question when no earlier export chose a snippet root, takes the mismatch gate when an earlier export's root differs from the IDE mapping, and states each one's headless default. It returns here on its fast path, after the layout question's [I], or after the mismatch gate's (b) or (d), where (d) binds `{snippet_skill_root_override}` for this run; continue at §1c.
 
@@ -107,7 +101,7 @@ The inventory helper chooses the version to export and binds its paths by the Re
 uv run {skillInventoryHelper} resolve "{skills_output_folder}" --skill {skill-name} --forge-data-folder "{forge_data_folder}" [--version {requested_version}]
 ```
 
-Pass `--version` only when §1 bound `{requested_version}`. Bind from its `resolve` object `{resolved_version}` ← `chosen_version`, `{resolved_skill_package}` ← `skill_package`, `{forge_version}` ← `forge_version` (the version's forge folder), `{forge_evidence_report}` ← `paths.evidence_report.path` (that folder's `evidence-report.md`, else the flat copy an older skill keeps, else null), which step 2 derives the gotchas from, and `{forge_provenance_map}` ← `paths.provenance_map.path` (that folder's `provenance-map.json`, else the flat copy, else null), whose `export_type` gives step 2 the `()` of an api name new to the line. Log each `resolve.errors` entry, and `resolve.manifest_error` when it is set, as an Info note, then act on `reason`:
+Pass `--version` only when §1 bound `{requested_version}`. Bind from its `resolve` object `{resolved_version}` ← `chosen_version`, `{resolved_skill_package}` ← `skill_package`, `{forge_version}` ← `forge_version` (the version's forge folder) and `{forge_provenance_map}` ← `paths.provenance_map.path` (that folder's `provenance-map.json`, else the flat copy, else null), whose entries let step 2's api ranking keep a name metadata.json `exports` does not list, and whose `export_type` gives step 2 the `()` of an api name new to the line. Log each `resolve.errors` entry, and `resolve.manifest_error` when it is set, as an Info note, then act on `reason`:
 
 **`requested`** (a `--version` run): `resolve` takes the version as given, so check it here. Bind `{replaced_version}` ← `symlink_target`, else `active_version`: the version this run makes `{requested_version}` active in place of. When `skill_package_exists` is false, or no `versions` entry of `{requested_version}` has `on_disk` true (`active` and a `.skf-` folder are not version folders), or the `versions` entry of `{requested_version}` has `status` `"deprecated"` (deprecated versions are never exported), HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `load-skill §2`): "**v{requested_version} of `{skill-name}` cannot be made active:** {it has no package at `{resolved_skill_package}` / it is not a version folder of `{skill-name}` / the export manifest marks it deprecated}. Versions it can restore: {restorable}. Re-run with one of them, or without `--version`." `{restorable}` lists the `version` of each `versions` entry whose `on_disk` is true and whose `status` is not `"deprecated"`, comma-joined, else `none`. Otherwise continue, and emit the Info note "Restoring v{requested_version}: step 3 points the `active` link at it and records it as the manifest's active_version, in place of v{replaced_version}.", without its last clause when `{replaced_version}` is null or equals `{requested_version}`.
 
@@ -116,7 +110,7 @@ Pass `--version` only when §1 bound `{requested_version}`. Bind from its `resol
 3. `flat-layout`: fall back to the flat path `{skills_output_folder}/{skill-name}/`, where `SKILL.md` sits at the skill folder root with no version folder yet. Check that SKF generated it before anything moves:
    - Run `uv run {skillInventoryHelper} {skills_output_folder} --skill {skill-name}`, and bind `{group_flat_skf}` ← `skills[0].flat_skf` and `{group_errors}` ← `skills[0].errors`.
    - **`{group_flat_skf}` is true:** if `--dry-run` is set, do not migrate: use the flat folder as the resolved path (the `skill_package` bound above; `{resolved_version}` and `{forge_version}` stay null) and note "would migrate {skill-name} to the versioned layout". Otherwise run `uv run {skillInventoryHelper} migrate "{skills_output_folder}" --skill {skill-name} --forge-data-folder "{forge_data_folder}"` and show its `message` as an Info note, then run the `resolve` command above again and bind its values anew: they now name the version folder. When `migrate` exits 1, HALT as item 5 says, with its `error`.
-   - **Otherwise** (`{group_flat_skf}` is false, the status is not `ok`, or `skills[]` has no entry): do not migrate. HALT before anything moves, with `halt_reason: "not-skf-output"` and this message: "**`{skill-name}` is not SKF output: nothing was moved.** `{skills_output_folder}/{skill-name}/SKILL.md` has no SKF marker in the `metadata.json` beside it, so SKF will not move or export it. A shared `{skills_output_folder}` is supported: SKF leaves the skills it did not generate alone, so manage `{skill-name}` yourself. Only if `{skills_output_folder}` holds a module's own source rather than skills, set `skills_output_folder` in `{project-root}/_bmad/skf/config.yaml` to a folder of its own, move your SKF skills there and re-run `/skf-setup`." When there is another reason, show it in place of the marker sentence: `{group_errors}` when it is non-empty (for example, the folder is a link, which SKF never moves), or the helper's `error` when the status is not `ok`. HALT with exit code 3 and phase `load-skill §2`.
+   - **Otherwise** (`{group_flat_skf}` is false, the status is not `ok`, or `skills[]` has no entry): do not migrate. HALT before anything moves, with `halt_reason: "not-skf-output"` and this message: "**`{skill-name}` is not SKF output: nothing was moved.** `{skills_output_folder}/{skill-name}/SKILL.md` has no SKF marker in the `metadata.json` beside it, so SKF will not move or export it. A shared `{skills_output_folder}` is supported: SKF leaves the skills it did not generate alone, so manage `{skill-name}` yourself. Only if `{skills_output_folder}` holds a module's own source rather than skills, set `skills_output_folder` under `[modules.skf]` in `{project-root}/_bmad/custom/config.toml` to a folder of its own, move your SKF skills there and re-run `/skf-init-forge`." When there is another reason, show it in place of the marker sentence: `{group_errors}` when it is non-empty (for example, the folder is a link, which SKF never moves), or the helper's `error` when the status is not `ok`. HALT with exit code 3 and phase `load-skill §2`.
 4. `missing`, `newest-on-disk`, or the helper stops with `SKILL_NOT_FOUND` or `DIR_NOT_FOUND`: no version named for export is on disk. `newest-on-disk` means version folders exist but neither the export manifest nor a working `active` link names one, and export publishes only a version one of them names. HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `load-skill §2`): "**`{skill-name}` has no version to export.** {the helper's `detail`, or its `error`}. Run create-skill first, or, to export a version folder already on disk, re-run with `--version <version>`, which points `active` at it."
 5. Any other error, or no JSON: HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `load-skill §2`) with the helper's message.
 
@@ -129,7 +123,7 @@ The export gate below reads what §3 and §5 show: `metadata.json` and `SKILL.md
 Run the export gate against the resolved package:
 
 ```bash
-python3 {validateOutputHelper} {resolved_skill_package} --export-gate
+uv run {validateOutputHelper} {resolved_skill_package} --export-gate
 ```
 
 The script emits one JSON verdict. Read `result` (PASS/FAIL), `export_status` (READY/WARNINGS/NOT_READY), the issue arrays under `validation.metadata.{issues,enum_issues,recommended_missing}` and `validation.crossref_7b.{missing,orphans}`, and `validation.crossref_7b.{heading,heading_line}`, the Section 7b heading the gate matched and its line in SKILL.md, and `package`, the metadata fields and the reference count §3 binds. **Retain this JSON as the export verdict**: §5 renders each skill's package status from it without re-deriving the checks.
@@ -158,13 +152,13 @@ Read `{passive_context}`, which SKILL.md's On Activation bound from the preferen
 
 ### 4b. Check Test Report (Quality Gate)
 
-The shared helper finds the newest finished test report of the version §2 chose. Resolve `{findTestReportHelper}` ← first existing path in `{findTestReportProbeOrder}` and run:
+The shared helper finds the newest finished test report of the version §2 chose. Use `{findTestReportHelper}` (SKF's `skf-find-test-report.py` helper under the module root) and run:
 
 ```bash
 uv run {findTestReportHelper} find --forge-data-folder "{forge_data_folder}" --skill-name {skill-name} [--version {resolved_version}]
 ```
 
-Pass `--version` with the `{resolved_version}` §2 chose, never the manifest's `active_version`, which lags a version created or updated since the last export; leave it out when `{resolved_version}` is null (a flat skill in a dry run). Build the message from its JSON (`{score}` reads `n/a` when it is null), and display each `warnings[]` line as it is (code `test_report_warning`):
+Pass `--version` with the `{resolved_version}` §2 chose, never the manifest's `active_version`, which lags a version created or updated since the last export; leave it out when `{resolved_version}` is null (a flat skill in a dry run). Build the message from its JSON, leaving out each `({score}%)` and `(score: {score}%)` clause below when its `score` is null (a report that records no score, as §5's Test column leaves it out), and display each `warnings[]` line as it is (code `test_report_warning`):
 
 - `status: "found"`: name the report the helper picked, the file name of its `path` (for example `test-report-my-base-ui-20260507T050917Z-487606-9b2f.md`), so an operator can open it from the log, with its verdict by `testResult`:
   - `pass`: note "Last test: **PASS** ({score}%)"
@@ -172,15 +166,19 @@ Pass `--version` with the `{resolved_version}` §2 chose, never the manifest's `
   - `pass-with-drift`: warn (code `test_report_pass_with_drift`) "**Warning:** This skill passed its last test only with `--allow-workspace-drift` (score: {score}%), against source that differs from its pinned commit. Re-test it against the pinned commit before export."
   - `inconclusive`: warn (code `test_report_inconclusive`) "**Warning:** This skill's last test was inconclusive (score: {score}%). Review the report before export."
   - no `testResult` (a result file that records no verdict): warn (code `test_report_no_verdict`) "**Note:** This skill's last test report records no verdict. Review the report, or run `@Ferris TS` again, before export."
-- `status: "not-found"`: warn (code `test_report_not_found`) "**Note:** No test report found for this skill. Consider running `@Ferris TS` before export to verify completeness."
+- `status: "not-found"`: warn (code `test_report_not_found`) "**Note:** No test report found for this skill. Consider running `@Ferris TS` before export to verify completeness." When its `skipped[]` is not empty, add to that note "Skipped as unfinished: {the file name of each `skipped[]` entry's `path`}. Open one to check it when you expected a finished report."
 
-If no helper candidate resolves, or the helper exits non-zero, warn (code `test_report_unchecked`) "**Note:** SKF could not check this skill's test report: {reason}." instead.
+If the helper is missing, or it exits non-zero, warn (code `test_report_unchecked`) "**Note:** SKF could not check this skill's test report: {reason}." instead.
+
+Bind `{test_report_path}` ← its `path` when `status` is `"found"`, else null (a helper that is missing or fails included): generate-snippet §3a drops each gotcha a finding of that report shows wrong.
+
+When its `last_halt` is set, the skill's last Test Skill run halted before a verdict (an `indeterminate-surface` halt records itself, and the helper reads it), so a test did run: warn (code `test_report_halted`) "**Note:** This skill's last test halted before a verdict: {last_halt.halt_reason} (at {last_halt.phase}). It said: {last_halt.reason} Fix what it names and run `@Ferris TS` again before export." Put a period after `{last_halt.reason}` when it does not end with one (the library halt's message ends on a list item), so the next sentence does not run on, and leave out its `It said:` sentence when `last_halt.reason` is null. With `status: "not-found"` this note replaces the not-found note's own two sentences and keeps its `skipped[]` addendum after it; with `status: "found"` the halt came after that report, and the note follows its verdict.
 
 Continue to §5 regardless: this is advisory, not blocking.
 
 ### 5. Present Skill Summary
 
-Use the export-gate JSON §2 retained for each skill. Only when it is not in context, run `python3 {validateOutputHelper} {resolved_skill_package} --export-gate` again: the same package gives the same verdict. §2 halts on `NOT_READY`, so `export_status` is `READY` or `WARNINGS` here.
+Use the export-gate JSON §2 retained for each skill. Only when it is not in context, run `uv run {validateOutputHelper} {resolved_skill_package} --export-gate` again: the same package gives the same verdict. §2 halts on `NOT_READY`, so `export_status` is `READY` or `WARNINGS` here.
 
 Display one table, a row per skill in `skill_batch`, then the configuration once and one question:
 
@@ -197,7 +195,7 @@ Display one table, a row per skill in `skill_batch`, then the configuration once
 | Setting | Value |
 |---------|-------|
 | **Context File(s)** | {context-file-list} (skill root: {skill-root-list}) |
-| **Explicit --context-file** | {yes (user-specified) / no (from config.yaml)} |
+| **Explicit --context-file** | {yes (user-specified) / no (from SKF's config)} |
 | **Dry Run** | {yes/no} |
 | **Passive Context** | {enabled/disabled} |
 
@@ -210,16 +208,16 @@ Fill the capitalized cells of each skill's row from its §2 to §4b results:
 - **Confidence:** `{confidence_tier}`, with ` (forge {forge_tier})` when `{forge_tier}` is set.
 - **Exports:** `{exports_count}`, then `{top_exports}`, comma-joined, in parentheses when it names one, as in `42 (z, ZodType, parse, safeParse, infer)`.
 - **References:** `{references_count}`, or `none` when it is 0.
-- **Test:** §4b's verdict: `{testResult} ({score}%)` for a report with a verdict, `{testResult}` alone when its score is null, `no verdict` for one that records none, `none` when no report was found, or `not checked` when §4b could not check.
+- **Test:** §4b's verdict: `{testResult} ({score}%)` for a report with a verdict, `{testResult}` alone when its score is null, `no verdict` for one that records none, `halted ({last_halt.halt_reason})` when no report was found but a test halted, `none` when no report was found, or `not checked` when §4b could not check.
 - **Warnings:** the `field` of each `validation.metadata.recommended_missing` entry, each path in `validation.crossref_7b.orphans`, and the message of each low issue in `validation.metadata.issues`, such as an empty `exports` array or a forge tier in an older stack's `confidence_tier`. Each **Warnings for {name}** line is a warning (code `export_gate_warnings`).
 
 ### 6. Confirmation Gate
 
 Display: "**Select:** [C] Continue to snippet generation | [X] Cancel and exit (or type `cancel` / `exit` / `:q`)", then wait for the reply.
 
-- **[C]** — proceed with the loaded skill data: load, read entirely, and execute `{nextStepFile}`.
+- **[C]**: proceed with the loaded skill data: load, read entirely, and execute `{nextStepFile}`.
 - **[X]** / `cancel` / `exit` / `:q`: display "Cancelled: no snippet or context file writes were performed." and HALT (exit code 6, `halt_reason: "user-cancelled"`, phase `load-skill §6`).
-- **Any other input** — help the user respond, then redisplay this gate.
+- **Any other input**: help the user respond, then redisplay this gate.
 - **GATE [default: C]**: headless, record the decision in the run sink with the command below, log "headless: auto-continue past skill confirmation", then auto-proceed with [C]. If `record` exits non-zero, display its error line and go on: a failed `record` never stops the run.
 
 ```bash
@@ -228,5 +226,5 @@ uv run {emitEnvelopeHelper} record --workflow skf-export-skill --run-dir "{run_d
 SKF_JSON
 ```
 
-`{test_results}` is a JSON array with one `{"skill", "verdict", "score", "report"}` object per skill of the batch, from §4b: `verdict` is its `testResult` (`pass`, `fail`, `pass-with-drift` or `inconclusive`), `no-verdict` for a report that records none, `not-found` or `not-checked`; `score` its score as a number, else null; `report` the file name of its `path`, else null.
+`{test_results}` is a JSON array with one `{"skill", "verdict", "score", "report"}` object per skill of the batch, from §4b: `verdict` is its `testResult` (`pass`, `fail`, `pass-with-drift` or `inconclusive`), `no-verdict` for a report that records none, `not-found` or `not-checked`, but `halted` in place of `not-found` when `last_halt` is set; `score` its score as a number, else null; `report` the file name of its `path`, else null.
 

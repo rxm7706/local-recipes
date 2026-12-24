@@ -80,7 +80,10 @@ def _store(
 
 
 def _set_plan(built: kit.BuiltStore, ref: str, status: str) -> None:
-    path = built.plans[f"doctor:{ref}"]
+    _set_status(built.plans[f"doctor:{ref}"], status)
+
+
+def _set_status(path: Path, status: str) -> None:
     text = path.read_text(encoding="utf-8")
     lines = [f"status: {status}" if line.startswith("status:") else line for line in text.split("\n")]
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -350,3 +353,71 @@ def test_a_status_comment_that_names_a_done_epic_as_backlog_is_the_warn(tmp_path
     assert warned[0].evidence["ledger_key"] == "epic-5"
     assert warned[0].evidence["ledger_project"] == "pyforge-doctor"
     assert warned[0].source is Source.STATUS_BODY_CONSISTENCY
+
+
+# -- a Story whose status sits in a result file (doctor Story 88.1, DOCTOR-REQ-44) ----------------------------------
+
+
+def _result_only(tmp_path: Path, status: str) -> tuple[Path, Path]:
+    """A repository whose one Story has a story file and ``story-<slug>-result.md``, the file a build of BMAD v7.3.0
+    writes, and no plan: ``(repository, result file)``. The kit writes the same frontmatter under a plan's name."""
+    repo = _repo(tmp_path)
+    entry = kit.Entry(id=1, title="Story 1", story={}, plan=kit.Plan(status=status))
+    built = kit.build_store(
+        repo,
+        (
+            kit.Initiative(name="doctor", epics=(kit.Epic(id=5, title="Epic 5", entries=(entry,)),)),
+            kit.Initiative(name="guild"),
+        ),
+    )
+    plan = built.plans["doctor:5.1"]
+    result = plan.rename(plan.with_name(plan.name.removesuffix("-plan.md") + "-result.md"))
+    return repo, result
+
+
+def test_a_story_with_a_result_file_and_no_plan_is_returned_as_one_with_a_plan_is(tmp_path: Path) -> None:
+    repo, result = _result_only(tmp_path, "done")
+    _commit(repo, "a result file at done")
+    row = {"doctor": {"5-1": ("done", result.relative_to(repo).as_posix())}}
+
+    assert ledger.plan_statuses_at(repo, "HEAD") == row
+    assert ledger.plan_statuses_at(repo, None) == row
+
+
+def test_ledger_regression_fails_a_result_file_that_left_done(tmp_path: Path) -> None:
+    repo, result = _result_only(tmp_path, "done")
+    base = _commit(repo, "a result file at done")
+    _git(repo, "update-ref", "refs/remotes/origin/main", base)
+    _set_status(result, "in-progress")
+    _commit(repo, "the result file moves")
+
+    failed = [f for f in ledger.gather(repo) if f.status is DoctorStatus.FAIL]
+
+    rel = result.relative_to(repo).as_posix()
+    assert [f.check for f in failed] == ["done-key-regressed"]
+    assert failed[0].evidence["transitions"] == [{"key": "5-1", "from": "done", "to": "in-progress"}]
+    assert failed[0].evidence["remedy"].endswith(f" -- {rel}")
+
+
+def test_ledger_direction_takes_a_result_file_at_done_as_landing_evidence(tmp_path: Path) -> None:
+    """A done Story that no merge subject names is landed when its result file at the base ref reads ``done``."""
+    repo, _ = _result_only(tmp_path, "done")
+    base = _commit(repo, "a result file at done")
+    _git(repo, "update-ref", "refs/remotes/origin/main", base)
+
+    findings = ledger.gather_direction(repo)
+
+    assert [(f.check, f.status) for f in findings] == [("ledger-direction", DoctorStatus.OK)], findings
+    assert findings[0].evidence["audited"] == 1
+
+
+def test_marshal_durability_fails_a_result_file_that_left_done_in_the_working_tree(tmp_path: Path) -> None:
+    repo, result = _result_only(tmp_path, "done")
+    _commit(repo, "a result file at done")
+    _set_status(result, "in-progress")
+
+    failed = [f for f in marshal.gather(repo) if f.check == "marshal-durability-regression"]
+
+    assert [f.status for f in failed] == [DoctorStatus.FAIL]
+    assert failed[0].evidence["keys"] == ["5-1"]
+    assert failed[0].evidence["remedy"] == f"git checkout HEAD -- {result.relative_to(repo).as_posix()}"

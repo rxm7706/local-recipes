@@ -13,7 +13,6 @@ from pathlib import Path
 import pytest
 
 from pyforge.steward.cli import INSTALL_CLASS_PLAYBOOK, build_parser
-from pyforge.steward.provision import _SKIPPED_MODULES, _SUPPORTED_MODULES
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
@@ -118,18 +117,11 @@ def test_playbook_cites_install_matrix_and_lists_six_classes():
             assert fragment in matrix, f"{piece}: invented native fragment {fragment!r} is not in install-matrix.md"
 
 
-def test_supported_modules_unchanged_skf_not_a_module(capsys):
-    assert set(_SUPPORTED_MODULES) == {
-        "bmb",
-        "cis",
-        "manticore",
-        "tea",
-        "utility-skills",
-    }
-    assert "skf" not in _SUPPORTED_MODULES
-    assert "wds" in _SKIPPED_MODULES
+def test_the_module_help_points_at_the_module_set_and_names_no_module(capsys):
+    """A module is its row in the module set (Story 165.3), so the help names the file and not a list that ages."""
     with pytest.raises(SystemExit):
         build_parser().parse_args(["provision", "--help"])
-    help_text = capsys.readouterr().out
+    help_text = " ".join(capsys.readouterr().out.split())
+    assert "by the name of its row in docs/governance/bmad-module-set.toml" in help_text
     assert "skf" not in help_text
-    assert "WDS" in help_text or "wds" in help_text.lower()
+    assert "utility-skills" not in help_text

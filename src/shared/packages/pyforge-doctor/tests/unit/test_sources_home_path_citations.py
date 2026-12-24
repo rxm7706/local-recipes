@@ -356,6 +356,9 @@ def _record_files() -> dict[str, str]:
         "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/tickets/epic-a/tickets/story-a-plan.md": (
             "---\ntitle: A\nstatus: done\n---\n\n" + cite
         ),
+        "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/tickets/epic-a/tickets/story-b-result.md": (
+            "---\ntitle: B\nticket: 2\nstatus: done\n---\n\n" + cite
+        ),
     }
 
 
@@ -367,15 +370,28 @@ def test_a_citation_in_a_record_is_counted_and_not_judged(tmp_path: Path) -> Non
     assert _fails(findings) == [], [f.message for f in findings]
     summary = _summary(findings)
     assert summary.status is DoctorStatus.OK
-    # Each of the five records holds two citations (the home path and the wiki link).
-    assert summary.evidence["records_counted"] == 10
+    # Each of the six records holds two citations (the home path and the wiki link).
+    assert summary.evidence["records_counted"] == 12
     assert summary.evidence["records_by_class"] == {
         "archive": 4,
         "memlog": 2,
         "dated-dream-entry": 2,
-        "done-plan": 2,
+        "done-plan": 4,  # the plan's two and the result file's two (doctor Story 88.1)
     }
-    assert "10 citation" in summary.message
+    assert "12 citation" in summary.message
+
+
+def test_a_done_story_file_whose_slug_ends_in_result_is_judged(tmp_path: Path) -> None:
+    """A result file names its Story by ``ticket``, as ``store.plans_at_revision`` tells the two apart. A Story file
+    whose own slug ends in ``-result`` names none, so its ``done`` makes it no done record (Story 88.1's review)."""
+    rel = "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/tickets/epic-a/tickets/story-read-a-result.md"
+    cite = f"A note in {_TILDE}notes/plan.md.\n"
+    repo = _repo(tmp_path, {rel: "---\nid: 1\ntype: story\ntitle: A\nstatus: done\n---\n\n" + cite})
+
+    findings = home_path_citations.gather(repo)
+
+    assert [(f.evidence["path"], f.evidence["line"]) for f in _fails(findings)] == [(rel, 8)]
+    assert "done-plan" not in _summary(findings).evidence["records_by_class"]
 
 
 def test_the_same_citation_outside_a_record_is_judged(tmp_path: Path) -> None:
@@ -387,6 +403,9 @@ def test_the_same_citation_outside_a_record_is_judged(tmp_path: Path) -> None:
         "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/tickets/epic-a/tickets/story-b-plan.md": (
             "---\ntitle: B\nstatus: in-review\n---\n\n" + cite
         ),
+        "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/tickets/epic-a/tickets/story-c-result.md": (
+            "---\ntitle: C\nticket: 3\nstatus: built\n---\n\n" + cite
+        ),
         "docs/dreams/pyforge-x.md": "---\ntitle: X\n---\n\n# X\n\n" + cite + "\n## 2026-12-19 — An entry\n\nNothing.\n",
         "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/deferred-work-ledger.md": cite,
     }
@@ -394,7 +413,7 @@ def test_the_same_citation_outside_a_record_is_judged(tmp_path: Path) -> None:
 
     fails = _fails(home_path_citations.gather(repo))
 
-    assert len(fails) == 4
+    assert len(fails) == 5
     assert _summary(home_path_citations.gather(repo)).evidence["records_counted"] == 0
 
 

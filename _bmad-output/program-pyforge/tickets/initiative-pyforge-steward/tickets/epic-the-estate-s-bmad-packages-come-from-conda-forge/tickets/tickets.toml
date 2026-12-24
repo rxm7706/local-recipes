@@ -1,0 +1,49 @@
+# The entries of Epic 173, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Skill Forge 14 is a row of the module set, and its skills are laid from it"
+description = "Skill Forge joins `docs/governance/bmad-module-set.toml` as a row at a v14 release tag, its source the module's own repository, and `skills-lock.json` holds each of its skills at that ref. Its skills are laid through the Skills CLI as every other module's are, and v7's own setup and migration bring its settings and what was under `_bmad/skf/` to the v14 form. Steward's step that laid the skills from the conda package is retired, the pin policy's row follows the operator's ruling of 2026-12-24, and the Story says, with the callers it found, whether any environment still needs the conda package's command line. Each of the eight compiled station skills still validates, by the validators v14 ships."
+verify = "a test that reads the module set and `skills-lock.json` fails while no Skill Forge row exists and passes after, each locked Skill Forge skill at the row's ref; `skill-lock-check` exits 0; `steward provision --list-modules` names the row; no `skf-*` folder under `.agents/skills/` differs from what the lock pins; each of the eight `pyforge-*` station skills passes v14's validator; `pixi lock --check` exits 0 with the pinned pixi; no test passes by skipping because the conda package has no skill folder"
+covers = ["STEWRD-REQ-83", "STEWRD-CAP-193", "STEWRD-REQ-66", "STEWRD-CAP-15"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the bmad packages only SelfExplainML holds leave the lock"
+description = "TEA's command-line package, `bmad-manticore`, `bmad-suite` and the seven deprecated members leave every dependency table, and the environment `bmad-suite-full` leaves with its feature. The `tea-test-review` lens runs the skill `bmad-tea-test-review` itself, and the pixi task of that name is removed; the provisioning backends that call the removed packages' installers are retired. The roster and every recipe stay."
+verify = "a test that reads `pixi.lock` fails while a `bmad-*` or `mybmad-*` record comes from a channel other than conda-forge and passes after; `pixi lock --check` exits 0 with the pinned pixi; `bmad-estate-check` exits 0 on the regenerated estate page; `steward provision --list-modules` exits 0; the lens file names no command the lock no longer carries"
+covers = ["STEWRD-CAP-214", "STEWRD-REQ-82"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the adoption register and the install texts say what the tree does"
+description = "The register's six rows name the versions the lock and the skills lock hold, and provisioning commands that run. Its rows 12 and 13, which speak of the environment `bmad-ui` that Story 173.2 removed, say what is so. The install playbook, the install matrix, the fresh-clone check, the upgrade duty's native-path checks and the `--module` help move with them, since each requires the others' text."
+verify = "a test fails on a register row whose version differs from the tree's and passes after; `test_fresh_clone_class_path.py` and `test_upgrade_native_path_spot_checks.py` pass against commands that run on the tree; `bmad-estate-check` exits 0 and the estate page's table of sources that disagree names none of the six members; the `--module` help names only rows the module set holds"
+covers = ["STEWRD-REQ-84", "STEWRD-CAP-30"]
+after = [1, 2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "a `.devin/skills` link starts the lanes its `.claude/skills` twin starts"
+description = "The workflows' path filters name `.devin/skills` wherever they name `.claude/skills`, and steward's filter test holds the two equal."
+verify = "`test_skill_path_filters.py` fails on a filter that names `.claude/skills` without its `.devin/skills` twin and passes after; `test_station_tests_trigger_map.py` passes; the local preflight selects the same lanes for a `.devin/skills` link as for its `.claude/skills` twin"
+covers = ["STEWRD-REQ-85", "STEWRD-CAP-191"]
+after = []
+hitl = false
+risk = "low"
+refine = true

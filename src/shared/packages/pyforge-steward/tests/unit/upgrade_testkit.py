@@ -3,10 +3,9 @@
 ``v7_repo`` builds a committed repository laid the way the estate is after Stories 164.1, 164.2 and 164.9: a module set
 with two BMAD-METHOD rows and one row of another repository, a lock the Skills CLI 1.9.1 would write for it, each locked
 skill a real folder under ``.agents/skills/`` with its two harness links, the module's records (``bmod.toml``, its
-migrations), the tracked setup answers, the estate's scripts list, two team overrides and a Skill Forge config, and
-this repository's own layout check (``scripts/skill_lock_check.py``) copied in. ``target_tree`` builds a checkout of
-BMAD-METHOD at the next ref: one skill renamed, one removed, one added, the module's records moved on.
-``skill_forge_estate`` adds Skill Forge to such a repository: its conda package and the folders laid from it.
+migrations), the tracked setup answers, the estate's scripts list and two team overrides, and this repository's own
+layout check (``scripts/skill_lock_check.py``) copied in. ``target_tree`` builds a checkout of BMAD-METHOD at the next
+ref: one skill renamed, one removed, one added, the module's records moved on.
 
 ``FakeTools`` stands in for every program the apply runs, so no test runs the Skills CLI, setup, the override check
 or the network: it writes what the CLI would write (the skill folders from the target, their links and the lock
@@ -63,16 +62,6 @@ MIGRATION_2 = '[migration]\nmodule = "method"\nfrom = "7.2.1"\nto = "7.3.0"\ntit
 RETIRED = (
     'renamed = [\n  { from = "bmad-beta", to = "bmad-gamma" },\n]\nremoved = ["bmad-old", "bmad-never-installed"]\n'
 )
-# Skill Forge's conda package as the fixture lays it: two skills, the two folders beside them, and a file (no folder).
-SKF_SOURCE = ".pixi/envs/pyforge-guild/lib/node_modules/bmad-module-skill-forge/src"
-SKF_PACKAGE = {
-    "skf-alpha/SKILL.md": "# skf-alpha\n",
-    "skf-alpha/steps/step-01.md": "alpha step\n",
-    "skf-campaign/SKILL.md": "# skf-campaign\n",
-    "knowledge/index.md": "knowledge\n",
-    "shared/helpers.md": "shared\n",
-    "module.yaml": "code: skf\n",
-}
 
 
 def isolate_git(monkeypatch) -> None:
@@ -188,7 +177,6 @@ def v7_repo(root: Path, *, branch: str = "work") -> Path:
             "_bmad/custom/bmad-alpha.toml": '[agent]\npersona = "the estate\'s alpha"\n',
             "_bmad/custom/bmad-beta.toml": '[agent]\npersona = "the estate\'s beta"\n',
             "_bmad/custom/config.toml": '[modules.method]\nrepo_topology = "monorepo"\n',
-            "_bmad/skf/config.yaml": "skills_output_folder: skills\n",
             ".gitignore": ".pixi/\n",
         },
     )
@@ -203,25 +191,6 @@ def v7_repo(root: Path, *, branch: str = "work") -> Path:
     )
     git(root, "add", "-A")
     git(root, "commit", "-q", "-m", "a v7 estate")
-    return root
-
-
-def skill_forge_estate(root: Path) -> Path:
-    """Skill Forge in a ``v7_repo`` as the apply leaves it: its package under the ignored ``.pixi/``, and each folder of
-    the package a real copy under ``.agents/skills/``, equal to it, linked from ``.claude/skills/`` (and, for a skill,
-    from ``.devin/skills/``), on the estate's list; committed."""
-    write(root, {f"{SKF_SOURCE}/{rel}": body for rel, body in SKF_PACKAGE.items()})
-    names = sorted({rel.split("/", 1)[0] for rel in SKF_PACKAGE if "/" in rel})
-    for name in names:
-        shutil.copytree(root / SKF_SOURCE / name, root / skill_tree.CANONICAL / name)
-        is_skill = (root / skill_tree.CANONICAL / name / "SKILL.md").is_file()
-        for folder in skill_tree.HARNESS_FOLDERS if is_skill else skill_tree.HARNESS_FOLDERS[:1]:
-            (root / folder).mkdir(parents=True, exist_ok=True)
-            (root / folder / name).symlink_to(skill_tree.link_text(name))
-    listed = ", ".join(f'"{name}"' for name in names)
-    write(root, {"docs/governance/estate-skills.toml": f"schema = 1\n\n[groups]\nestate = [{listed}]\n"})
-    git(root, "add", "-A")
-    git(root, "commit", "-q", "-m", "Skill Forge laid from its package")
     return root
 
 
