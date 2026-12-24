@@ -25,14 +25,14 @@ Ranked. Each is proposed unless it says applied; none is applied in this run.
 4. **Tool economy: `estate reconcile` hides why its stamp failed and rewrites a recipe.** Run after the manifest edits, it printed one line, "scoped stamp failed for doctor/pyforge-doctor (exit 1)", and not the stamp's own list of paths; it also rewrote `recipes/bmad-suite/recipe.yaml` from a generator that asks the network for the newest member versions (the 180.1 result file, its Notes). Proposed: reconcile passes the stamp's output through, and does not run the suite generator unless a suite member's floor moved.
 5. **Reviewer guidance: a statement about the lock names the environment and the platform it was read on.** "The estate locks typer 0.27.2" stood in three records and was true of two platforms; osx-arm64-min locks 0.29.2 (the 180.1 result file, `## Review`, first review's note). No `REVIEW.md` exists at the repository root. Proposed: one line in `docs/reference/agent-brief-template.md`, the page a brief is built from.
 6. **Navigation: what makes a locked record move.** Four places said a later lock would take a newer `dagster` once upstream lifts its cap, although the same Dream entry says a lock keeps a record its spec allows (the first review's fourth finding; corrected in `01c91e41`). Applied in `530251c6`: the team record `a-member-package-s-floors-in-src-shared-packages-pyforge-sta.md`, listed on the hub `pixi-envs`, ends with that rule.
-7. **Navigation: a Spec that holds another change's drift.** `spec-surface-check` exited 0 on main with 689 presumed-drift findings, and a scoped stamp of each governing Spec refused on paths this change did not touch (the 180.1 result file, the row "the Spec surface"). Applied in `530251c6`: the team record `a-scoped-spec-surface-stamp-refuses-the-whole-stamp-exit-1-w.md`, on the hub `spec-surface`.
+7. **Navigation: a Spec that holds another change's drift.** `spec-surface-check` exited 0 on the change's branch with 689 presumed-drift findings, counted before the change's paths were named, and a scoped stamp of each governing Spec refused on paths this change did not touch (the 180.1 result file, the row "the Spec surface"). Applied in `530251c6`: the team record `a-scoped-spec-surface-stamp-refuses-the-whole-stamp-exit-1-w.md`, on the hub `spec-surface`.
 8. **Tool economy: one full gate at a time is kept by messages.** Three sessions shared the machine; each gate and whole suite was asked for and answered by hand, and one builder's two suites still ran through a whole gate because they had started before the hold (the sessions' messages of 2026-12-24, session files). The gate passed. Proposed: `pr-preflight` and the station suite tasks take one machine-wide advisory lock, so a second run waits and says what it waits for.
 
 No line of `AGENTS.md` was found stale by this epic's work, and none is proposed for it.
 
 ## Optional code follow-ups
 
-- `local-recipes`, the operator's lab environment, locks `kedro-telemetry` 0.8.0 beside `kedro` 1.9.0: the floor of Story 180.1 sits in the atlas feature, which the lab does not compose (read in `pixi.lock` on 2026-12-24 by the session of pull request 21).
+- `local-recipes`, the operator's lab environment, locks `kedro-telemetry` 0.8.0 beside `kedro` 1.9.0, and `dagster` 1.13.28 beside `typer` 0.27.3: the floor of Story 180.1 sits in the atlas feature, which the lab does not compose (read in `pixi.lock` and `pixi.toml` at `ce7a8767`).
 - `test_atlas_environments_lock.py` holds `KNOWN_ENVIRONMENTS` as a floor on the derived set; an environment that drops the atlas feature on purpose needs the constant edited.
 
 ## Verdict
@@ -43,7 +43,7 @@ What stays open past the close:
 
 - `dagster` is at 1.13.28, not conda-forge's 1.13.35, until its command-line packages accept the estate's `typer` (item `dagster-dg-typer-cap`).
 - `kedro-mcp` 0.1.2 does not import beside `fastmcp` 4 and stays declared in the lab feature (item `kedro-mcp-fastmcp-4-import`); removing it is the operator's call.
-- The epic's touch point: the four knowledge bases' lines on atlas's versions are corrected by the django-kedro change (pull request 21), which lands after this one, by agreement recorded in the 180.2 result file.
+- The epic's touch point: the four knowledge bases' lines on atlas's versions are corrected by the django-kedro planning change, which lands after this one, by agreement recorded in the 180.2 result file; the files are not on `main` at this close.
 - Atlas's other member floors are below conda-forge's newest; the Dream entry names them for the operator to rule on.
 
 ## Assumptions

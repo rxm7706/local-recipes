@@ -32,7 +32,7 @@ No line of `AGENTS.md` at the repository root was found stale by this epic's wor
 
 ## Optional code follow-ups
 
-- `DW-AD23-2`, residual 1: drop `run_result` from `AtlasObservabilityHooks.after_pipeline_run`, which does not read it, so the Dagster-plane span closes; ten positional call sites in `tests/unit/observability/` and the pinned test in `tests/unit/test_admission.py` follow.
+- `DW-AD23-2`, residual 1: drop `run_result` from `AtlasObservabilityHooks.after_pipeline_run`, which does not read it, so the Dagster-plane span closes; fourteen positional call sites (thirteen in `tests/unit/observability/test_observability_fixtures.py`, one in `tests/unit/pipelines/derived_artifacts/test_derived_artifacts_e2e.py`) and the pinned test in `tests/unit/test_admission.py` follow.
 - `kedro-skills` 0.3.0 ships a `kedro-catalog-config` text that atlas has not audited; the tracked copy is the 0.1.1 text, and `test_kedro_skills_tasks.py` holds its heading and recorded version, not its body.
 
 ## Verdict
@@ -41,7 +41,7 @@ No line of `AGENTS.md` at the repository root was found stale by this epic's wor
 
 What stays open past the close:
 
-- On the Dagster plane the pipeline span carries the run's name and is not closed (`DW-AD23-2`, residual 1), as the Dream entry says.
+- On the Dagster plane the pipeline span carries the run's name, and `after_pipeline_run` raises there, so the span is not closed; by a reading of `kedro-dagster`'s after-op, which has no handler, the op fails (`DW-AD23-2`, residual 1, open since before this epic; no Dagster job was run to see it).
 - The gate does not run filter and reset callbacks (item 2).
 - The four screenshots are session files under `~/.cache/atlas-kedro-newest/screenshots/`; no tracked file holds them.
 
