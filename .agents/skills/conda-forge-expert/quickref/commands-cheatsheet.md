@@ -451,10 +451,11 @@ pixi run -e cfe license-check recipes/<name>/recipe.yaml
 # Scaffold a new recipe from PyPI / template / GitHub
 pixi run -e cfe generate-recipe <pypi-name>
 
-# Per-source recipe scaffolders
+# Per-source recipe scaffolders. CRAN, CPAN and LuaRocks write
+# recipes/<conda-name>/ and keep an earlier recipe.yaml there as recipe.yaml.bak.
 pixi run -e cfe generate-cran <r-package>          # CRAN
 pixi run -e cfe generate-cpan <perl-module>        # CPAN
-pixi run -e cfe generate-luarocks <lua-rock>       # LuaRocks
+pixi run -e cfe generate-luarocks <lua-rock>       # LuaRocks; needs `lua` on PATH (the cfe env has none)
 pixi run -e cfe generate-npm <npm-package>         # npm registry
 
 # Grayskull-based scaffolding (alternative entrypoint, separate env)

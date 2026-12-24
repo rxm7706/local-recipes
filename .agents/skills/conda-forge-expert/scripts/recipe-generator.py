@@ -27,6 +27,7 @@ from typing import Optional, Union
 # Sibling helper — universal conda-forge.yml pre-seed (shared with submit_pr.py).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _cfy_template import render_conda_forge_yml  # noqa: E402
+from _path_guard import validate_recipe_name  # noqa: E402
 
 # Inject OS trust store before requests import so corporate CA roots are
 # honored on PyPI calls in air-gapped JFrog environments. Idempotent.
@@ -2669,17 +2670,52 @@ def _run_preflight_validation(recipe_dir: Path) -> None:
             print(f"  [{label}]\n{tail}", file=sys.stderr)
 
 
-def _run_rattler_generate(ecosystem: str, args: list[str], output_dir: Path) -> Path:
-    """Invoke ``rattler-build generate-recipe <ecosystem> ...`` in output_dir.
+def _printed_recipe_name(text: str) -> Optional[str]:
+    """Return the package name of a recipe rattler-build printed, else None.
 
-    Returns the path to the generated recipe.yaml. Raises on failure.
+    ``package.name`` is returned as written, except that the plain reference
+    ``${{ name }}`` is replaced by ``context.name`` when the recipe has one.
+    The caller decides whether the name is safe to use as a folder name.
+    """
+    import yaml
 
-    rattler-build's generate-recipe writes to ``<conda-name>/recipe.yaml``
-    relative to the current working directory; we cd into output_dir so the
-    user-visible artifact lands where they asked.
+    try:
+        doc = yaml.safe_load(text)
+    except yaml.YAMLError:
+        return None
+    if not isinstance(doc, dict) or not isinstance(doc.get("package"), dict):
+        return None
+    name = doc["package"].get("name")
+    context = doc.get("context")
+    if (
+        isinstance(name, str)
+        and re.fullmatch(r"\$\{\{\s*name\s*\}\}", name.strip())
+        and isinstance(context, dict)
+        and isinstance(context.get("name"), str)
+    ):
+        name = context["name"]
+    return name if isinstance(name, str) and name else None
+
+
+def _run_rattler_generate(
+    ecosystem: str, args: list[str], output_dir: Path
+) -> list[Path]:
+    """Run ``rattler-build generate-recipe <ecosystem> ...`` and install its recipes.
+
+    Returns the ``recipe.yaml`` paths this run produced under ``output_dir``,
+    sorted. Raises when the tool fails or produces no recipe.
+
+    The tool runs in an empty folder of its own, never in ``output_dir``, so the
+    only recipes this function touches are the ones that run produced. It writes
+    ``<conda-name>/recipe.yaml`` under its working directory (CRAN and CPAN with
+    ``-w``, several with ``--tree``) or prints one recipe to stdout (LuaRocks by
+    default). Each one is installed as ``<output_dir>/<conda-name>/recipe.yaml``;
+    a recipe already there is kept beside it as ``recipe.yaml.bak``, as
+    rattler-build does when it overwrites one.
     """
     import shutil
     import subprocess
+    import tempfile
 
     rattler = shutil.which("rattler-build")
     if not rattler:
@@ -2687,40 +2723,57 @@ def _run_rattler_generate(ecosystem: str, args: list[str], output_dir: Path) -> 
             "rattler-build is not on PATH. Run via the cfe pixi env (pixi run -e cfe ...)."
         )
 
-    output_dir.mkdir(parents=True, exist_ok=True)
-    proc = subprocess.run(
-        [rattler, "generate-recipe", ecosystem, *args],
-        cwd=str(output_dir),
-        capture_output=True,
-        text=True,
-        timeout=180,
-    )
-    if proc.returncode != 0:
-        raise RuntimeError(
-            f"rattler-build generate-recipe {ecosystem} failed:\n{proc.stderr}"
+    with tempfile.TemporaryDirectory(prefix="cfe-generate-recipe-") as staging:
+        proc = subprocess.run(
+            [rattler, "generate-recipe", ecosystem, *args],
+            cwd=staging,
+            capture_output=True,
+            text=True,
+            timeout=180,
         )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"rattler-build generate-recipe {ecosystem} failed:\n{proc.stderr}"
+            )
+        produced = {
+            path.parent.name: path.read_text(encoding="utf-8")
+            for path in sorted(Path(staging).glob("*/recipe.yaml"))
+        }
 
-    # rattler-build prints the path it wrote to in stderr / stdout
-    candidates = sorted(output_dir.glob("*/recipe.yaml"))
-    if not candidates:
+    if not produced:
+        printed_name = _printed_recipe_name(proc.stdout)
+        if printed_name:
+            produced = {printed_name: proc.stdout}
+    if not produced:
         raise RuntimeError(
-            f"rattler-build did not produce a recipe.yaml in {output_dir}.\n"
+            f"rattler-build generate-recipe {ecosystem} did not produce a recipe.\n"
             f"stdout: {proc.stdout}\nstderr: {proc.stderr}"
         )
-    # Newest match — handles re-runs in same dir
-    recipe_path = max(candidates, key=lambda p: p.stat().st_mtime)
-    _ensure_yaml_language_server_header(recipe_path)
+    # A name comes from upstream metadata; it must be one folder under output_dir.
+    for name in produced:
+        validate_recipe_name(name)
 
-    # Universal conda-forge.yml pre-seed (G83). CRAN/CPAN/LuaRocks commonly
-    # ship compiled code → ARM block unless the generated recipe is noarch.
-    is_noarch = "noarch:" in recipe_path.read_text(encoding="utf-8")
-    (recipe_path.parent / "conda-forge.yml").write_text(
-        render_conda_forge_yml(
-            compiled=not is_noarch, noarch_python=False, python_wheel=False,
-        ),
-        encoding="utf-8",
-    )
-    return recipe_path
+    recipe_paths = []
+    for name, text in produced.items():
+        recipe_path = output_dir / name / "recipe.yaml"
+        recipe_path.parent.mkdir(parents=True, exist_ok=True)
+        if recipe_path.exists():
+            recipe_path.replace(recipe_path.with_name("recipe.yaml.bak"))
+        recipe_path.write_text(text, encoding="utf-8")
+        _ensure_yaml_language_server_header(recipe_path)
+
+        # Universal conda-forge.yml pre-seed (G83). CRAN/CPAN/LuaRocks commonly
+        # ship compiled code → ARM block unless the generated recipe is noarch.
+        (recipe_path.parent / "conda-forge.yml").write_text(
+            render_conda_forge_yml(
+                compiled="noarch:" not in text,
+                noarch_python=False,
+                python_wheel=False,
+            ),
+            encoding="utf-8",
+        )
+        recipe_paths.append(recipe_path)
+    return recipe_paths
 
 
 _YAML_LS_HEADER = (
@@ -2972,8 +3025,8 @@ Examples:
                 extra += ["--tree"]
             extra += [args.package]
             output_dir = args.output or Path("recipes")
-            path = _run_rattler_generate("cran", extra, output_dir)
-            print(f"Generated: {path}")
+            for path in _run_rattler_generate("cran", extra, output_dir):
+                print(f"Generated: {path}")
 
         elif args.source == "cpan":
             extra = ["-w"]
@@ -2983,15 +3036,16 @@ Examples:
                 extra += ["--tree"]
             extra += [args.package]
             output_dir = args.output or Path("recipes")
-            path = _run_rattler_generate("cpan", extra, output_dir)
-            print(f"Generated: {path}")
+            for path in _run_rattler_generate("cpan", extra, output_dir):
+                print(f"Generated: {path}")
 
         elif args.source == "luarocks":
-            # luarocks subcommand uses --write-to instead of -w
+            # The luarocks subcommand prints the recipe unless `--write-to` names
+            # something other than `.`; _run_rattler_generate writes a printed
+            # recipe under its package name.
             output_dir = args.output or Path("recipes")
-            extra = ["--write-to", ".", args.rock]
-            path = _run_rattler_generate("luarocks", extra, output_dir)
-            print(f"Generated: {path}")
+            for path in _run_rattler_generate("luarocks", [args.rock], output_dir):
+                print(f"Generated: {path}")
 
         elif args.source == "npm":
             # Parse name@version. Care: scoped packages start with `@scope/name`,
