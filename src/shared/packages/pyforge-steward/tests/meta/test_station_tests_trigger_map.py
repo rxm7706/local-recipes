@@ -1741,8 +1741,18 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "the test-architecture generator's live-tree smoke reads every station's initiative and tests (marshal 139.16)",
     ),
     "ADOPTION_PIPELINE": (
-        (*_PLAN, "recipes/bmad-suite/**", ".claude/skills/**", "_bmad/**", "pixi.toml"),
-        "build_pipeline_truth_report walks the suite roster, installed skills and planning records",
+        (
+            *_PLAN,
+            "recipes/bmad-suite/**",
+            ".claude/skills/**",
+            "_bmad/**",
+            "pixi.toml",
+            "pixi.lock",
+            "skills-lock.json",
+            "docs/governance/bmad-module-set.toml",
+        ),
+        "build_pipeline_truth_report walks the suite roster, installed skills and planning records, and the register's "
+        "version cells are compared with the pixi lock, the skills lock and the module set (Story 173.3)",
     ),
     "BOOTSTRAP_INPUTS": (
         ("pixi.toml", ".pre-commit-config.yaml", ".github/workflows/*.yml", "docs/governance/machine-readiness.yaml"),
@@ -3044,6 +3054,16 @@ def _declared_globs(job: str) -> list[str]:
 )
 def test_the_minimum_declarations_are_present(job: str, sample: str) -> None:
     assert preflight_ci.filter_matches(_declared_globs(job), sample), f"{job} declares nothing that matches {sample}"
+
+
+@pytest.mark.parametrize("source", ["pixi.lock", "skills-lock.json", "docs/governance/bmad-module-set.toml"])
+def test_the_register_test_declares_each_source_of_its_version_cells(source: str) -> None:
+    """Story 173.3: the adoption register's version cells are compared with these three files, so an edit of one of them
+    runs the comparison. A declaration of another test does not stand in for the register test's own."""
+    globs, _reason = ROOT_HANDOFF_INPUTS["steward_live"][
+        f"{PACKAGES}/pyforge-steward/tests/meta/test_adoption_register.py"
+    ]
+    assert preflight_ci.filter_matches(globs, source)
 
 
 def test_every_declared_glob_has_a_tracked_representative() -> None:
