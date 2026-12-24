@@ -2963,3 +2963,26 @@ DW-steward-165-6.
 
 No harness session and no `blocked` key was touched.
 Owner `spec-pyforge-atlas` (Epic 54; ATLAS-CAP-8, ATLAS-CAP-69).
+
+## 2026-12-24 — Atlas runs on Vizro 1.0.1 and Kedro 1.9.0
+
+The operator ruled on 2026-12-24, while reviewing the planning set of the django-kedro product: "we want to make sure we are always using the most current version of libraries ... we need to make sure we start with the latest versions we can get from conda-forge -- for all libraries". Of the environments that carry atlas the operator then wrote: "yes, move atlas environments to newest as a separate effort". Steward owns the floors and the lock (the entry of the same date on `docs/dreams/pyforge-steward.md`, Epic 180). This entry is what the newer libraries ask of atlas's own code.
+
+**Found on 2026-12-24**, on a trial lock outside the repository that holds `kedro` 1.9.0, `vizro` 1.0.1, `kedro-telemetry` 0.9.0, `flask-caching` 2.4.1 and `pandas` 3.0.6 on Python 3.14, with atlas's package tests run against a copy of the tree:
+
+- With the code as it stands, 38 tests failed and 40 errored, all in the dashboard's five test modules. 73 of them raise `AttributeError: module 'vizro.models' has no attribute 'AgGrid'`; the five browser tests fail because the dashboard server exits on the same error. Vizro 1.0 removed `vm.AgGrid`: a grid is now `vm.Table` with the same `dash_ag_grid` figure. Atlas names `vm.AgGrid` on 22 lines: six in `dashboard/app.py`, one in `dashboard/static_export.py`, fifteen in six test modules.
+- With those 22 names changed and nothing else, the same tests pass: 3105 passed and 24 skipped, the browser tests among them. No other name that Vizro 1.0 removed (`vm.RangeSlider`, `vm.Layout`, `set_control`, `@capture("table")`) stands in atlas.
+- Vizro 1.0 answers a failing chart, filter or page load with HTTP 200 and an error notification, where 0.1.60 answered 500 (the Vizro knowledge base of 2026-12-24, section 12.6, as run by its writer). None of atlas's dashboard tests opens a page's data the way a browser does and looks for that notification, so a page whose loader raises would pass them.
+- No Kedro test failed on 1.9.0. Atlas's MCP runner still calls `session.run(pipeline_name=...)`, which Kedro has deprecated since 1.2 in favour of `pipeline_names`, and `observability.py` reads `run_params.get("pipeline_name")` for a span attribute. Atlas has no `conf/logging.yml` and names no `ParallelRunner`, so the two refusals Kedro 1.7 and 1.8 added do not reach it.
+- `kedro-skills` 0.3.0 ships seven skills, each id starting `kedro-`. The pixi task `kedro-skills-install` passes `catalog-config`, an id 0.3.0 does not have, and `kedro-skills-audit`'s description says the registry holds one skill. Atlas's tracked copy of the skill is the text version 0.1.1 wrote, with an added section of Atlas overrides.
+- `kedro-telemetry` 0.9.0 lets plugins send events and is on unless refused. Atlas's project tracks `.telemetry` with `consent: false`, and its tests set `KEDRO_DISABLE_TELEMETRY` and `DO_NOT_TRACK`.
+
+So:
+
+- **The dashboard builds and renders on the Vizro the lock holds** (ATLAS-REQ-79). The 22 names change. A test opens each page's data as a browser does and fails on an error notification, and it is shown red first on a page whose loader raises. The dashboard is rendered headless under Vizro 1.0.1 and a screenshot is kept as evidence.
+- **The pipelines and the MCP runner run on the Kedro the lock holds, with no deprecated Kedro call** (ATLAS-REQ-80). The runner passes `pipeline_names`, the span attribute reads the key Kedro 1.9.0 writes, and atlas's tests run with Kedro's deprecation warning as an error.
+- **The kedro-skills tasks name what 0.3.0 ships.** This falls under ATLAS-CAP-70 as written: no text of 0.3.0 lands in atlas's skill folders until it is audited, so the tracked copy keeps the audited 0.1.1 text and its Atlas overrides, and the tasks and the library catalog say seven skills and the new ids.
+
+Out of scope: `kedro-datasets` 10.0.0, which conda-forge does not have; `dagster` beyond 1.13.28, which steward's entry holds; the six other skills `kedro-skills` 0.3.0 ships, until an audit asks for one; `vizro-e2e-flow`, a plugin of the operator's lab environment.
+
+Owner `spec-pyforge-atlas` (Epic 59; ATLAS-REQ-79, ATLAS-REQ-80; ATLAS-CAP-8, ATLAS-CAP-9 and ATLAS-CAP-70 stand as written).

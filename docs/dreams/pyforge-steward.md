@@ -13230,3 +13230,26 @@ Two more answers of the same day are recorded where they apply: "Set all seven (
 Out of scope: `recipes/bmad-method`, which follows the feedstock's text once the conda-forge-expert change of the other session has merged; the suite members' pins and the adoption register; a session-hook rule against a bare install, since the lock check already fails on what such an install leaves.
 
 Owner `spec-pyforge-steward` (Epic 172; STEWRD-CAP-213, STEWRD-REQ-80, STEWRD-REQ-81; STEWRD-CAP-196 stands as written).
+
+## 2026-12-24 — The atlas-family environments lock the newest Kedro and Vizro, and dagster waits for typer
+
+The operator ruled on 2026-12-24, while reviewing the planning set of the django-kedro product: "we want to make sure we are always using the most current version of libraries ... we need to make sure we start with the latest versions we can get from conda-forge -- for all libraries". Of the environments that carry atlas the operator then wrote: "yes, move atlas environments to newest as a separate effort". This entry is the estate's half of that effort. Atlas's code half is the entry of the same date on `docs/dreams/pyforge-atlas.md`.
+
+**Found on 2026-12-24.**
+
+- `pixi.lock` held `kedro` 1.6.0, `vizro` 0.1.60, `kedro-telemetry` 0.8.0, `dagster` 1.13.28 and `flask-caching` 2.5.1 in `pyforge-atlas`, `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack`. conda-forge's newest that day were `kedro` 1.9.0, `vizro` 1.0.1, `kedro-telemetry` 0.9.0 and `dagster` 1.13.35. The same four environments already held the newest `kedro-datasets` (9.6.0), `kedro-dagster` (0.8.1), `kedro-viz` (12.6.0), `python-duckdb` (2.0.1) and `ibis-framework` (12.0.0).
+- No conflict held the old versions. The atlas member's `pixi.toml` and `pyproject.toml` floor `kedro >=1.5.0` and `vizro >=0.1.59`, and a lock keeps a record while it satisfies its spec. The estate refresh moves the floors the root `pixi.toml` declares; a floor a member package declares in its own manifests is not among them. The operator's lab environment, whose floors the root `pixi.toml` holds, already locked `kedro` 1.9.0 and `vizro` 1.0.1.
+- A trial lock, on a copy of the manifests outside the repository and under the pinned pixi 0.85.0, with the member's floors at `kedro >=1.9.0`, `kedro-datasets >=9.6.0`, `kedro-dagster >=0.8.1`, `duckdb >=2.0.1` and `vizro >=1.0.1` and a floor `kedro-telemetry >=0.9.0` in the atlas feature, moved four packages in those four environments and no other record: `kedro` to 1.9.0, `vizro` to 1.0.1, `kedro-telemetry` to 0.9.0, and `flask-caching` back to 2.4.1, since `vizro` 1.0.1 asks for `flask-caching` below 2.5.
+- `dagster` 1.13.35 does not solve. The same trial with `dagster >=1.13.35` failed on `osx-arm64-min`: `kedro-dagster` 0.8.1 needs `dagster-dg-cli`, and conda-forge's `dagster-dg-cli` and `dagster-dg-core` 1.13.29 to 1.13.35 require `typer <0.26`, where the estate locks `typer` 0.27.2 and scribe's package floors `typer >=0.27.0`. 1.13.28 is the last release without that requirement.
+- `kedro-mcp` 0.1.2 does not import beside `fastmcp` 4.2.11: `ModuleNotFoundError: No module named 'fastmcp.prompts.prompt'`, in a scratch conda-forge environment on Python 3.14. The lab feature declares both packages, and the comment beside `kedro-mcp` says only that they resolve.
+
+So:
+
+- **The atlas member's floors name the newest that solves, and the lock holds it** (STEWRD-REQ-88). The member's two manifests floor `kedro` at 1.9.0, `vizro` at 1.0.1, `kedro-datasets` at 9.6.0, `kedro-dagster` at 0.8.1, `duckdb` at 2.0.1 and `dagster` at 1.13.28; the atlas feature floors `kedro-telemetry` at 0.9.0, a package the environment gets through `kedro-viz` and atlas never imports. The lock is written with the pinned pixi, and `environment.yaml` is regenerated in the same change.
+- **A test reads the lock.** It holds the four environments, on each platform they lock, to `kedro` 1.9.0, `vizro` 1.0.1 and `kedro-telemetry` 0.9.0 or later, and holds the member's two manifests to one floor for each library they both name. It fails on the lock as it stood.
+- **dagster stays at 1.13.28.** This is this session's decision, not the operator's words: taking 1.13.35 would move `typer` back below 0.26 for every station in the solve group, a wider step backwards than seven patch releases of one library. The floor reads `>=1.13.28` and no cap is written, so the first lock after upstream lifts the requirement takes the newer release. The upstream to-do list gains the item.
+- **kedro-mcp stays declared, and the list says it does not import.** Also this session's decision. Nothing in the estate loads it: atlas's MCP face is the official SDK, and atlas's own test holds `kedro_mcp` out of its code. A cap on `fastmcp` would hold a library back for a package nobody loads, and taking a package out of the operator's lab is the operator's call. The comment beside it says what was measured, and the upstream to-do list gains the item.
+
+Out of scope: the floors the other member packages declare in their own manifests, which the estate refresh does not move either; the lab environment's own floors; `recipes/`; any cap on `typer` or `fastmcp`.
+
+Owner `spec-pyforge-steward` (Epic 180; STEWRD-REQ-88; STEWRD-CAP-167 stands as written).

@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: b811a66327f622da
-story_count: 683
+source_fingerprint: 9456e87e55933cb8
+story_count: 685
 test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 683
-- **Epics parsed:** 172
+- **Stories parsed:** 685
+- **Epics parsed:** 173
 - **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `b811a66327f622da`
+- **Source fingerprint:** `9456e87e55933cb8`
 
 ## Risk Assessment
 
@@ -195,6 +195,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-196, STEWRD-CAP-209, STEWRD-CAP-210, STEWRD-CAP-211)
 - Epic 171: A commit under a fixture identity is refused (STEWRD-CAP-212)
 - Epic 172: Build 1 of bmad-method, and three install ids (STEWRD-CAP-213)
+- Epic 180: Atlas's environments lock the newest Kedro and Vizro (STEWRD-REQ-88)
 
 ### Low-risk epics
 
@@ -1117,6 +1118,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 172.1 | the lock holds bmad-method 7.3.0 build 1, and the module set names the locked... | none observed |
 | 172.2 | the Skills CLI is given the module set's install ids | none observed |
 | 172.3 | the upstream to-do list names what bmad-loop must release | none observed |
+| 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
+| 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
 
 ## Quality Gates
 

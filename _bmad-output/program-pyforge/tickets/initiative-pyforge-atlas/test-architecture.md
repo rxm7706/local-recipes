@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: ccc7cf1cc08622ce
-story_count: 183
+source_fingerprint: 23bf13e3581c1fe1
+story_count: 185
 test_file_count: 192
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 183
-- **Epics parsed:** 57
+- **Stories parsed:** 185
+- **Epics parsed:** 58
 - **Test files inventoried:** 192 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `ccc7cf1cc08622ce`
+- **Source fingerprint:** `23bf13e3581c1fe1`
 
 ## Risk Assessment
 
@@ -90,6 +90,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 56: The deferral burn-down closes what is done and fixes what is small
 - Epic 57: The kedro-viz prototype mirror retires
 - Epic 58: Atlas's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
+- Epic 59: Atlas runs on Vizro 1.0.1 and Kedro 1.9.0 (ATLAS-REQ-79, ATLAS-REQ-80)
 
 ### Low-risk epics
 
@@ -479,6 +480,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 57.1 | the kedro-viz prototype mirror is deleted with every reference that keeps it ... | none observed |
 | 58.1 | atlas's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 58.2 | atlas's plans and entries pass the ticket trace | none observed |
+| 59.1 | the dashboard builds and renders on Vizro 1.0.1, and a failing page load fail... | none observed |
+| 59.2 | atlas makes no deprecated Kedro call, and the kedro-skills tasks name 0.3.0's... | none observed |
 
 ## Quality Gates
 
