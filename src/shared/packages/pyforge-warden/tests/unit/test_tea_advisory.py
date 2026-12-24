@@ -13,6 +13,10 @@ A test either injects a fake ``runner`` that never shells out, or names a
 stand-in runner: a few lines of Python written to ``tmp_path`` and run by this
 interpreter. ``conftest.py`` clears ``WARDEN_TEA_REVIEW_RUNNER`` before each
 test, because the operator's own shell may name a real one.
+
+The repository's own flag tree has ``pyforge.warden.tea_test_review`` off
+(Story 40.2), so ``_flag_on`` gives each test a tree of its own that has it on;
+the tests of the flag replace that tree.
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ from typing import Any
 
 import pytest
 from pyforge.core.hooks import PluginRegistry
+from pyforge.testing_kit.flags import flagd_tree
 
 from pyforge.warden import engines, tea_advisory
 from pyforge.warden.hooks import PR_GATE_SCAN, invoke_pr_gate
@@ -37,6 +42,18 @@ from pyforge.warden.tea_advisory import (
     TeaRosterMissingError,
     run_tea_test_review,
 )
+
+_FLAG = "pyforge.warden.tea_test_review"
+# The two other flags a scan reads, as the repository's tree renders them in dev.
+_OTHER_FLAGS = {"pyforge.warden.non_python_ecosystems": "on", "pyforge.warden.pypi_manifests": "on"}
+
+
+@pytest.fixture(autouse=True)
+def _flag_on(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every test starts with the flag on, in a tree outside ``tmp_path``, which some tests scan."""
+    monkeypatch.delenv("PYFORGE_ENVIRONMENT", raising=False)
+    tree = flagd_tree(tmp_path_factory.mktemp("flag-on"), {_FLAG: "on", **_OTHER_FLAGS})
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
 
 
 def _write_tea_roster(target: Path) -> None:
@@ -1366,6 +1383,90 @@ def test_an_output_file_that_is_too_large_or_not_a_file_is_a_skip_record(
     scanned = _scan(monkeypatch, capsys, project)
 
     assert expected in _skip_reason(scanned[1])
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+# --- warden Story 40.2 (WARDEN-REQ-52): nothing starts while the flag is off ----
+
+
+@pytest.fixture
+def flag_off(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> Path:
+    tree = flagd_tree(tmp_path_factory.mktemp("flag-off"), {_FLAG: "off", **_OTHER_FLAGS})
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+    return tree
+
+
+@pytest.mark.parametrize("scanned_project", ["project", "blocked"])
+def test_with_the_flag_off_a_named_runner_does_not_start_and_the_report_says_why(
+    monkeypatch, capsys, tmp_path, request, flag_off, scanned_project
+):
+    """The scan equals the one with the scanner off but for one skip record that names the flag, on a project with
+    nothing to assess and on one that blocks (exit 1), and it starts no command the other scan did not."""
+    target = request.getfixturevalue(scanned_project)
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+    commands: list[str] = []
+    run = subprocess.run
+    monkeypatch.setattr(subprocess, "run", lambda argv, **kwargs: (commands.append(argv[0]), run(argv, **kwargs))[1])
+
+    baseline = _scan(monkeypatch, capsys, target, enabled=False)
+    started_without_the_scanner = set(commands)
+    commands.clear()
+    scanned = _scan(monkeypatch, capsys, target)
+
+    assert not (tmp_path / "runner" / "ran.json").exists()
+    assert set(commands) <= started_without_the_scanner
+    reason = _skip_reason(scanned[1])
+    assert f"the flag {_FLAG} is off" in reason
+    assert reason.endswith("PYFORGE_FLAGS_PATH"), "the reason was cut before it says how to turn the flag on"
+    _assert_only_the_advisory_differs(baseline, scanned)
+    assert baseline[0] == (1 if scanned_project == "blocked" else 0)
+
+
+def test_with_the_flag_off_a_project_without_the_roster_entry_is_not_refused(monkeypatch, capsys, tmp_path, flag_off):
+    """With the flag on this project is refused and the scan exits 2; off, the exit code is that of the scan with the
+    scanner off."""
+    target = tmp_path / "project"
+    target.mkdir()
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+
+    scanned = _scan(monkeypatch, capsys, target)
+
+    assert not (tmp_path / "runner" / "ran.json").exists()
+    assert _FLAG in _skip_reason(scanned[1])
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, target, enabled=False), scanned)
+
+
+def test_with_the_flag_off_and_no_runner_named_the_one_record_names_the_flag(monkeypatch, capsys, project, flag_off):
+    reason = _skip_reason(_scan(monkeypatch, capsys, project)[1])
+
+    assert _FLAG in reason
+    assert _RUNNER_SETTING not in reason
+
+
+def _without_the_key(tree: Path) -> None:
+    flagd_tree(tree.parent, _OTHER_FLAGS)
+
+
+def _killed(tree: Path) -> None:
+    document = json.loads(flagd_tree(tree.parent, {_FLAG: "on", **_OTHER_FLAGS}).read_text(encoding="utf-8"))
+    document["flags"][_FLAG]["state"] = "DISABLED"
+    tree.write_text(json.dumps(document), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [Path.unlink, lambda tree: tree.write_text("{", encoding="utf-8"), _without_the_key, _killed],
+    ids=["no-tree", "unreadable", "no-key", "disabled"],
+)
+def test_a_flag_tree_that_does_not_say_on_starts_no_runner(monkeypatch, capsys, tmp_path, project, flag_off, change):
+    change(flag_off)
+    monkeypatch.chdir(tmp_path)  # else the walk up from the working directory finds the repository's tree
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert not (tmp_path / "runner" / "ran.json").exists()
+    assert _FLAG in _skip_reason(scanned[1])
     _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
 
 

@@ -409,8 +409,8 @@ def _currency_ambient_feed_env(_feed_cache_root: Path) -> None:
 #
 # ``WARDEN_TEA_REVIEW_RUNNER`` names a command that starts a harness session.
 # An operator who exported it, with ``WARDEN_OPTIONAL_SCANNERS``, and then ran
-# this suite would have in-process scans start one. A test that needs either
-# variable sets it itself.
+# this suite would have the in-process scans that turn its flag on (Story 40.2)
+# start one. A test that needs either variable sets it itself.
 
 
 @pytest.fixture(autouse=True)

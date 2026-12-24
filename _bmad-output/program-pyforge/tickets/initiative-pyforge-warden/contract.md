@@ -169,7 +169,7 @@ report. The schema is frozen at 1.1.0 (operator ruling 2026-11-10): no story wid
 
 ## 4. Feature flags
 
-The ten `pyforge.warden.*` keys: the value of each in `src/platform/config/flags.json` (its `defaultVariant`) and, per
+The eleven `pyforge.warden.*` keys: the value of each in `src/platform/config/flags.json` (its `defaultVariant`) and, per
 environment, as `src/platform/config/flag-overlays.json` composes it; the modules that read it; what flag-off does.
 
 | Key | flags.json | dev | staging | production | Reader | Flag-off behaviour |
@@ -178,6 +178,7 @@ environment, as `src/platform/config/flag-overlays.json` composes it; the module
 | `pyforge.warden.fix_manifest_edit` | off | on | on | off | `pyforge/warden/actuator.py` | The fix pull request carries no manifest diff (WARDEN-CAP-24). |
 | `pyforge.warden.fix_draft_pr_estate` | off | on | on | off | `pyforge/warden/actuator.py` | No draft pull request opens on an estate repo (WARDEN-CAP-24). |
 | `pyforge.warden.sast_opengrep` | off | on | on | off | `pyforge/warden/cli.py`, `pyforge/warden/sast.py` | `opengrep` is not a selectable optional scanner, even when `WARDEN_OPTIONAL_SCANNERS` names it (WARDEN-CAP-25). |
+| `pyforge.warden.tea_test_review` | off | off | off | off | `pyforge/warden/engines.py` | An enabled `tea-test-review` starts nothing and does not read the `tea` roster entry; the report's `advisory` holds one skip record that names the flag (WARDEN-CAP-23). |
 | `pyforge.warden.non_python_ecosystems` | off | on | on | off | `pyforge/warden/cli.py`, `pyforge/warden/discovery.py` | Non-Python lockfiles (npm, Go, Cargo and the other ecosystems osv-scanner parses natively) are not discovered (WARDEN-CAP-26), and `discovered_manifest_names()` leaves their names out, so the compliance upload refuses them. |
 | `pyforge.warden.pypi_manifests` | on | on | on | on | `pyforge/warden/cli.py`, `pyforge/warden/discovery.py` | `requirements.txt` and the PyPI lockfiles osv-scanner parses natively (`poetry.lock`, `pdm.lock`, `uv.lock`, `Pipfile.lock`, `pylock.toml`) are not discovered, and `discovered_manifest_names()` leaves their names out, so the compliance upload refuses them (WARDEN-CAP-2; a kill switch, warden Story 36.1). |
 | `pyforge.warden.fleet_inventory` | off | on | on | off | `django_warden_fabric/management/commands/warden_fleet_inventory.py`, `django_warden_fabric/views.py` | The portal action refuses (HTTP 403) and `warden_fleet_inventory` is listed as disabled and exits 2 (WARDEN-CAP-29). |
@@ -185,8 +186,9 @@ environment, as `src/platform/config/flag-overlays.json` composes it; the module
 | `pyforge.warden.fleet_fix_proposals` | off | on | on | off | `django_warden_fabric/management/commands/warden_fleet_approve.py`, `django_warden_fabric/proposals.py`, `django_warden_fabric/views.py` | A fleet scan queues no proposal, an approve is refused (the portal action with HTTP 403), and `warden_fleet_approve` is listed as disabled and exits 2 (WARDEN-CAP-29). |
 | `pyforge.warden.fleet_project_items` | off | on | on | off | `django_warden_fabric/management/commands/warden_fleet_project_items.py`, `django_warden_fabric/views.py` | The portal action refuses (HTTP 403) and `warden_fleet_project_items` is listed as disabled and exits 2 (WARDEN-CAP-29). |
 
-`PYFORGE_ENVIRONMENT` unset means dev, so a run in this repository reads all ten on; staging reads them on;
-production reads `pyforge.warden.pypi_manifests` on, a kill switch, and the other nine off. Every reader passes default False, so a run that resolves no flag tree reads them off, with one named
+`PYFORGE_ENVIRONMENT` unset means dev, so a run in this repository reads ten of the eleven on, and staging reads the same ten on;
+production reads `pyforge.warden.pypi_manifests` on, a kill switch, and the other ten off.
+`pyforge.warden.tea_test_review` is off in the three environments, because its runner starts an agent session. Every reader passes default False, so a run that resolves no flag tree reads them off, with one named
 WARN on stderr. Flags are read through `pyforge.core.flags.read_boolean`, whose contract (pyforge-core's) names
 `PYFORGE_FLAGS_PATH` and `PYFORGE_ENVIRONMENT`: the management commands reach it through `require` and `disabled_help`,
 and `proposals.py` calls it directly; the portal views evaluate the same composed tree through
@@ -215,7 +217,7 @@ names the reason and `PixiSourceBuildRefusedError` carries it into the run's fai
 | `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` | kernel | read | `pyforge/warden/vuln.py` | WARDEN-CAP-11: the offline OSV database root; unset means no database and an `indeterminate` vulnerability axis |
 | `PYFORGE_WARDEN_FEED_CACHE_DIR` | kernel | read | `pyforge/warden/feeds.py` | WARDEN-CAP-11: the KEV, EPSS and end-of-life cache root; no default |
 | `WARDEN_OPTIONAL_SCANNERS` | kernel | read | `pyforge/warden/scanner_plugins.py` | WARDEN-CAP-27: comma-separated optional scanner ids to enable (WARDEN-CAP-23, WARDEN-CAP-25) |
-| `WARDEN_TEA_REVIEW_RUNNER` | kernel | read | `pyforge/warden/engines.py` | WARDEN-CAP-23: the command line of the runner the operator names for the TEA advisory, its first word an absolute path; no default, and warden reads none from a configuration key or a file (section 10.1) |
+| `WARDEN_TEA_REVIEW_RUNNER` | kernel | read | `pyforge/warden/engines.py` | WARDEN-CAP-23: the command line of the runner the operator names for the TEA advisory, its first word an absolute path; read while the flag `pyforge.warden.tea_test_review` is on (section 4), and by `--self-check`; no default, and warden reads none from a configuration key or a file (section 10.1) |
 | `NO_COLOR` | kernel | set for engine | `pyforge/warden/engines.py` | WARDEN-CAP-10: `1` for every engine subprocess, through the single subprocess helper |
 | `SEMGREP_SEND_METRICS` | kernel | set for engine | `pyforge/warden/engines.py` | WARDEN-CAP-25: `off` for opengrep |
 | `OPENGREP_ENABLE_VERSION_CHECK` | kernel | set for engine | `pyforge/warden/engines.py` | WARDEN-CAP-25: `0` for opengrep |
@@ -320,7 +322,7 @@ row's entry points (`none` when there is none) and plugin class.
 | `ghas` | `warden-ghas` | `GhasScanPlugin` | Stub: no vendor SDK; the SAST slot `opengrep` sits beside it. | WARDEN-CAP-27 |
 | `profile-local` | `warden-profile-local` | `ProfileLocalScanPlugin` | Stub. | WARDEN-CAP-27 |
 | `opengrep` | none | `OpengrepScanPlugin` | Runs the `opengrep` engine (section 10.1) with the bundled `sast-rules/`; selectable only while the flag `pyforge.warden.sast_opengrep` is on (section 4). | WARDEN-CAP-25 |
-| `tea-test-review` | none | `TeaAdvisoryScanPlugin` | Runs BMAD TEA's skill `bmad-tea-test-review` through the runner `WARDEN_TEA_REVIEW_RUNNER` names (section 10.1), after the verdict is composed, and starts nothing when it names none; refuses with `config-validation` when the `suite:AD-9` module roster (steward's spine) has no `tea` entry. | WARDEN-CAP-23 |
+| `tea-test-review` | none | `TeaAdvisoryScanPlugin` | Runs BMAD TEA's skill `bmad-tea-test-review` through the runner `WARDEN_TEA_REVIEW_RUNNER` names (section 10.1), after the verdict is composed. Starts nothing when it names none, or while the flag `pyforge.warden.tea_test_review` is off (section 4). With the flag on, refuses with `config-validation` when the `suite:AD-9` module roster (steward's spine) has no `tea` entry. | WARDEN-CAP-23 |
 
 ## 9. The report's open slots
 
@@ -335,7 +337,7 @@ keys (present only when set) and that its builder cell names a module that exist
 |---|---|---|---|
 | `advisory[] (opengrep)` | `tool`, `rule_id`, `path`, `line`, `severity`, `summary` | none | `pyforge/warden/sast.py`: `OpengrepAdvisoryNote.to_dict` (WARDEN-CAP-25) |
 | `advisory[] (tea-test-review)` | `tool`, `score`, `recommendation`, `summary` | none | `pyforge/warden/tea_advisory.py`: `TeaAdvisoryScanPlugin`, a run with a trusted verdict (WARDEN-CAP-23) |
-| `advisory[] (tea-test-review, skipped)` | `tool`, `skipped`, `reason`, `summary` | none | `pyforge/warden/tea_advisory.py`: `TeaAdvisoryScanPlugin`, a review that was not made: no usable runner is named, or its run gave no trusted verdict (WARDEN-CAP-23) |
+| `advisory[] (tea-test-review, skipped)` | `tool`, `skipped`, `reason`, `summary` | none | `pyforge/warden/tea_advisory.py`: `TeaAdvisoryScanPlugin`, a review that was not made: its flag is off, no usable runner is named, or its run gave no trusted verdict (WARDEN-CAP-23) |
 | `actuation` | `dry_run`, `outcomes` | none | `pyforge/warden/actuator.py`: `Actuation.to_json_dict` (WARDEN-CAP-12, WARDEN-CAP-24) |
 | `actuation.outcomes[]` | `finding_id`, `action`, `subject`, `status`, `pr_url`, `detail` | `fix_resolution`, `manifest_fix`, `ecosystem` | `pyforge/warden/actuator.py`: one per proposal, sorted by `finding_id`; `status` is `planned`, `opened`, `skipped` or `failed` (WARDEN-CAP-12, WARDEN-CAP-24, WARDEN-CAP-26) |
 | `actuation.outcomes[].fix_resolution` | `target`, `candidates`, `attempts`, `solver`, `failure_detail` | none | `pyforge/warden/fix_solver.py`: `FixTargetResolution.to_json_dict` (WARDEN-CAP-24) |
@@ -358,7 +360,7 @@ tested range, not a pin (NFR-C1): an engine outside it is `engine-unavailable` (
 | `osv-scanner` | `>=2.4.0,<2.5` | conda-forge, a run-dependency of the package's own `pixi.toml` at the same range; reads the offline database (section 5). | WARDEN-CAP-4, WARDEN-CAP-11 |
 | `pixi` | `>=0.85.0,<0.86` | The workspace's pixi; the floor is the root `pixi.toml`'s `requires-pixi`. The fix-target solver runs `pixi lock` on a throwaway copy. | WARDEN-CAP-24 |
 | `opengrep` | `>=1.30.2,<1.31` | The estate `SelfExplainML` channel, linux-64 only, a run-dependency of the package's `pixi.toml` at the same range. | WARDEN-CAP-25 |
-| `tea-test-review` | none | The command `WARDEN_TEA_REVIEW_RUNNER` names (section 5), which runs the skill `bmad-tea-test-review`: the operator's own words, then `--skill bmad-tea-test-review --project-root <dir> --base refs/remotes/origin/main --json <file>`, in an empty folder and without the two settings that enabled it, under a 1800 s budget. Warden ships no runner and does not look for one. It reads the JSON object in `<file>` on exit 0 or 1, and on no other code, and bounds and cleans what it reads; the whole contract is the docstring of `pyforge/warden/tea_advisory.py`. Needs the `tea` roster entry (`spec-pyforge-steward:STEWRD-CAP-33`). | WARDEN-CAP-23 |
+| `tea-test-review` | none | The command `WARDEN_TEA_REVIEW_RUNNER` names (section 5), which runs the skill `bmad-tea-test-review`: the operator's own words, then `--skill bmad-tea-test-review --project-root <dir> --base refs/remotes/origin/main --json <file>`, in an empty folder and without the two settings that enabled it, under a 1800 s budget. Warden ships no runner and does not look for one. It reads the JSON object in `<file>` on exit 0 or 1, and on no other code, and bounds and cleans what it reads; the whole contract is the docstring of `pyforge/warden/tea_advisory.py`. Needs the flag `pyforge.warden.tea_test_review` on (section 4) and the `tea` roster entry (`spec-pyforge-steward:STEWRD-CAP-33`). | WARDEN-CAP-23 |
 
 ### 10.2 Bundled data
 

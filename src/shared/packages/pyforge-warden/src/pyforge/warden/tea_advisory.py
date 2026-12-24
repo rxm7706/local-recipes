@@ -5,14 +5,18 @@ Warden's compliance gate: the score and findings are surfaced, but they do not
 move a rung, the composed status, or the exit code (suite:AD-4: advisory
 lenses never gate). The scanner is optional -- registered in
 ``scanner_plugins.OPTIONAL_SCANNER_IDS``, enabled only via
-``WARDEN_OPTIONAL_SCANNERS=tea-test-review``.
+``WARDEN_OPTIONAL_SCANNERS=tea-test-review`` -- and sits behind the flag
+``pyforge.warden.tea_test_review``, off by default (Story 40.2,
+WARDEN-REQ-52). While the flag is off an enabled scanner reads neither the
+roster nor the runner setting, starts nothing, and leaves one skip record that
+names the flag.
 
 The review is the skill ``bmad-tea-test-review`` (Story 40.1,
 WARDEN-REQ-51), and a skill is run by a harness session. No such session
 starts without the operator's explicit ask, so warden ships no runner and does
 not look for one: it runs the command the operator names in
 ``WARDEN_TEA_REVIEW_RUNNER`` (``engines.tea_review_runner``), once the operator
-has also enabled the scanner.
+has also enabled the scanner and the flag is on.
 
 What the operator takes on
 --------------------------
@@ -39,8 +43,8 @@ The runner starts after the verdict
 ----------------------------------
 
 The runner can write to the scanned project, so it starts after the verdict:
-``TeaAdvisoryScanPlugin`` reads the roster at the point ``around``, with the
-scan's other reads of the project, and starts the runner at the point
+``TeaAdvisoryScanPlugin`` reads the flag and the roster at the point ``around``,
+with the scan's other reads of the project, and starts the runner at the point
 ``after``, which ``cli.py`` calls once ``assemble_report`` has returned the
 frozen report and its status is published. What the review returns fills that
 report's ``advisory`` slot. The next scan reads the project as the session
@@ -98,7 +102,8 @@ Fail-CLOSED exception -- ``TeaRosterMissingError`` (suite:AD-10, resolved
 2026-09-07, DW-FU-11-2): "31.1 / 11.2 refuse when the suite:AD-9 roster lacks
 tea" is architecture-mandated and distinct in KIND from the fail-open cases
 above. When the scanner is explicitly enabled
-(``WARDEN_OPTIONAL_SCANNERS=tea-test-review``) but the suite:AD-9 module roster
+(``WARDEN_OPTIONAL_SCANNERS=tea-test-review``) and its flag is on, but the
+suite:AD-9 module roster
 (``target/_bmad/custom/config.toml``'s ``[modules.tea]`` table) has no
 ``tea`` entry at all, that is not an environmental blip -- it means
 ``steward provision --module tea`` never ran here, i.e. this station never
@@ -118,8 +123,8 @@ code. A roster entry that DOES name ``tea``, with no runner named, is
 fail-open: suite:AD-10 governs the roster only.
 
 Testing seam: ``TeaAdvisoryScanPlugin``'s ``runner`` parameter replaces the
-ENTIRE default-resolution path -- the suite:AD-9 roster check and the reading
-of ``WARDEN_TEA_REVIEW_RUNNER`` both run only when ``runner is None``. The
+ENTIRE default-resolution path -- the flag, the suite:AD-9 roster check and the
+reading of ``WARDEN_TEA_REVIEW_RUNNER`` run only when ``runner is None``. The
 tests of that path name a stand-in script as the runner.
 """
 
@@ -139,7 +144,12 @@ from typing import Any, Protocol
 
 from pyforge.core.errors import PyforgeError
 
-from .engines import WARDEN_TEA_REVIEW_RUNNER_ENV, run_tea_test_review_engine, tea_review_runner
+from .engines import (
+    WARDEN_TEA_REVIEW_RUNNER_ENV,
+    run_tea_test_review_engine,
+    tea_review_flag_off,
+    tea_review_runner,
+)
 from .hooks import PR_GATE_SCAN
 from .models import ErrorKind
 
@@ -152,7 +162,8 @@ TEA_SCANNER_ID = "tea-test-review"
 RUNNER_TEXT_LIMIT = 300
 _VIOLATIONS_LIMIT = 1_000_000
 
-# The context key by which the plugin tells itself, at ``after``, which project it accepted at ``around``.
+# The context key by which the plugin tells itself, at ``after``, which project it accepted at ``around`` and why the
+# flag stops the review, if it does.
 _REVIEW_DUE = "tea_review_due"
 
 # What a terminal reads as one instruction: a control sequence (ESC [ or its one-character form), a string command
@@ -286,8 +297,8 @@ def run_tea_test_review(
     runner: TeaRunner | None = None,
 ) -> TeaAdvisoryResult:
     """Run the TEA review and read its verdict -- fail-open for an
-    environmental problem. The caller has checked the roster
-    (``require_tea_roster``).
+    environmental problem. The caller has checked the flag
+    (``engines.tea_review_flag_off``) and the roster (``require_tea_roster``).
 
     No ``runner`` injected (the real default-resolution path):
     ``WARDEN_TEA_REVIEW_RUNNER`` is read; with
@@ -380,18 +391,19 @@ class TeaAdvisoryScanPlugin:
     enabled only via ``WARDEN_OPTIONAL_SCANNERS=tea-test-review``.
 
     It acts at two points (Story 40.1). At ``around``, with the other
-    scanners, it reads the project's roster and lets
-    ``TeaRosterMissingError`` through (suite:AD-10, DW-FU-11-2): an
-    unprovisioned suite:AD-9 roster is a tool-misconfiguration refusal, not a
-    scored finding, so ``cli.py`` records it as a ``CONFIG_VALIDATION`` error
-    (a real ERROR rung). That is the only path by which this plugin's own
+    scanners, it reads its flag (Story 40.2). While the flag is on it reads
+    the project's roster too and lets ``TeaRosterMissingError`` through
+    (suite:AD-10, DW-FU-11-2): an unprovisioned suite:AD-9 roster is a
+    tool-misconfiguration refusal, not a scored finding, so ``cli.py``
+    records it as a ``CONFIG_VALIDATION`` error (a real ERROR rung). That is the only path by which this plugin's own
     state can reach the exit code. At ``after``, which ``cli.py`` calls once
-    the verdict is composed, it runs the review, if ``around`` let it.
+    the verdict is composed, it runs the review, if ``around`` let it, or
+    reports that the flag is off.
 
     ``runner`` (defaults to ``None``, forwarded verbatim to
     ``run_tea_test_review``) is the sole test-injection seam -- production
-    code never supplies one, so a shipped scan always reads the real
-    suite:AD-9 roster and the operator's runner setting."""
+    code never supplies one, so a shipped scan always reads the flag and, while
+    it is on, the real suite:AD-9 roster and the operator's runner setting."""
 
     hook_spec: str = PR_GATE_SCAN.name
     owner: str = TEA_SCANNER_ID
@@ -408,24 +420,26 @@ class TeaAdvisoryScanPlugin:
                 enabled = (enabled,)
             target = context.get("target")
             if self.scanner_id in enabled and isinstance(target, Path):
-                if self._runner is None:
+                flag_off = tea_review_flag_off() if self._runner is None else None
+                if self._runner is None and flag_off is None:
                     require_tea_roster(target)
-                context[_REVIEW_DUE] = target
+                context[_REVIEW_DUE] = (target, flag_off)
             nxt = context.get("next")
             if callable(nxt):
                 return nxt(context)
         elif point == "after" and _REVIEW_DUE in context:
-            self._contribute(context, context.pop(_REVIEW_DUE))
+            self._contribute(context, *context.pop(_REVIEW_DUE))
         return context
 
-    def _contribute(self, context: MutableMapping[str, Any], target: Path) -> None:
-        """Run the review and put its one record first in ``advisory_notes``.
+    def _contribute(self, context: MutableMapping[str, Any], target: Path, flag_off: str | None) -> None:
+        """Run the review, unless ``flag_off`` says why the flag stops it, and
+        put its one record first in ``advisory_notes``.
         Fail-open at the plugin boundary too (belt-and-suspenders): a defect
         in the review is a skip record, not an exception.
 
-        Stories 13.2 and 40.1 (WARDEN-CAP-23): an enabled review that
-        gave no trusted verdict (no runner named, a non-0/1 exit such as
-        one on a missing ``--base`` ref, a runner error, an unparsable or
+        Stories 13.2, 40.1 and 40.2 (WARDEN-CAP-23): an enabled review that
+        gave no trusted verdict (the flag off, no runner named, a non-0/1
+        exit such as one on a missing ``--base`` ref, a runner error, an unparsable or
         non-object verdict, or the skill's own skip) appends one skip
         record -- ``tool``, ``skipped: True``, ``reason`` and a
         ``summary`` for the text renderer, with no score and no
@@ -433,7 +447,7 @@ class TeaAdvisoryScanPlugin:
         with TEA not enabled. A skip record is advisory like a scored note:
         it is not in ``plugin_findings`` and moves no rung or exit code."""
         try:
-            result = run_tea_test_review(target, runner=self._runner)
+            result = run_tea_test_review(target, runner=self._runner) if flag_off is None else _did_not_run(flag_off)
         except Exception as exc:  # noqa: BLE001 -- fail-open: the verdict is composed, and this must not replace it
             result = _did_not_run(f"tea-test-review run failed: {type(exc).__name__}")
         record: dict[str, object] = {"tool": self.scanner_id}
