@@ -232,6 +232,7 @@ jobs:
       steward_live: ${{ steps.filter.outputs.steward_live }}
       warden: ${{ steps.filter.outputs.warden }}
       warden_live: ${{ steps.filter.outputs.warden_live }}
+      guild_image: ${{ steps.filter.outputs.guild_image }}
       atlas_groups: ${{ steps.filter.outputs.atlas_groups }}
       atlas_live_groups: ${{ steps.filter.outputs.atlas_live_groups }}
       doctor_live_groups: ${{ steps.filter.outputs.doctor_live_groups }}
@@ -577,6 +578,7 @@ jobs:
             .cursor/mcp.json
             .gemini/settings.json
             .github/workflows
+            .dockerignore
             .gitignore
             .pre-commit-config.yaml
             AGENTS.md
@@ -779,6 +781,15 @@ jobs:
             fi
             echo "${suite}_groups=[$(seq -s, 1 "$count")]" >> "$GITHUB_OUTPUT"
           done
+          # Doctor Story 89.1: '**/*.py' starts this workflow for the roster-copy scan in doctor's live-tree half.
+          # The root image holds the checkout less what .dockerignore drops (Containerfile: `COPY . /pyforge`), so a
+          # push that changes nothing but Python files under tests/ folders (`**/tests/`) builds no image. Written
+          # after the shard section: this output starts no station job.
+          GUILD_IMAGE_CHANGED=false
+          if ! git diff --quiet "$BASE"...HEAD -- . ':(exclude,glob)**/tests/**/*.py' 2>/dev/null; then
+            GUILD_IMAGE_CHANGED=true
+          fi
+          echo "guild_image=$GUILD_IMAGE_CHANGED" >> "$GITHUB_OUTPUT"
 
   # Story 52.2 (CORE-CAP-8): until this job, NO workflow invoked
   # the `pyforge-core-test` pixi task -- `pyforge-core/**` appeared above only
@@ -2000,7 +2011,10 @@ jobs:
     # Story 117.6 (STEWRD-CAP-175, ruling D1): the two image builds (263 s + 150 s, after 110-170 s of
     # freeing the runner's disk) ran on every pull_request of this workflow with no path gate. They run on
     # push-to-main and nightly in ci-canary.yml (registry row station-tests.guild-container, trigger: main).
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && vars.PAUSE_CONTAINER_BUILDS != 'true' && (github.event_name != 'pull_request')) }}
+    # Doctor Story 89.1: a push builds unless `changes` says it holds nothing the image takes. `!= 'false'`, so a
+    # push that step did not judge still builds.
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && vars.PAUSE_CONTAINER_BUILDS != 'true' && (github.event_name != 'pull_request' && needs.changes.outputs.guild_image != 'false')) }}
+    needs: changes
     strategy:
       fail-fast: false
       matrix:
