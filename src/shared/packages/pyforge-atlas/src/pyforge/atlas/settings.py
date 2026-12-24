@@ -38,7 +38,7 @@ from pyforge.atlas.hooks import ProjectHooks
 
 # Story E2 (FR-12, AD-6/AD-23): observability instrumentation declared ONCE here
 # so EVERY entry point inherits it — a `kedro run` picks up settings HOOKS
-# natively, and a Dagster run picks them up too. NOT because the translator "runs
+# natively, and a Dagster run picks up the node hooks too. NOT because the translator "runs
 # each node through KedroSession.run" — it does not; kedro-dagster calls
 # `Node.run()` directly and fires the hooks itself from dedicated ops. What every
 # entry point actually shares is the kedro HOOK MANAGER, which is what these

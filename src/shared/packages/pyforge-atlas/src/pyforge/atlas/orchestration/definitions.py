@@ -44,8 +44,8 @@ ran), and release on this plane is process-local (``DW-AD23-2``).
 
 Dagster's own run queue is not wasted by this. Once ``DW-C1-1``'s daemon lands,
 ``QueuedRunCoordinator`` remains a complementary nicety for Dagster-originated runs;
-the hook-level lock stays the actual safety property, because it is the only one that
-also covers MCP and CLI triggers.
+the hook-level lock stays the actual safety property for MCP and CLI triggers, and for a
+Dagster run from the day a job holds the hook ops (``DW-atlas-6-3``).
 
 **Offline / dryrun**: building these definitions performs NO network IO — the
 Kedro catalog datasets take injected fetchers that default to offline (Wave B),
