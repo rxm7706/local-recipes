@@ -87,6 +87,7 @@ MODULE_ALIASES: dict[str, frozenset[str]] = {
     "cyclonedx": frozenset({"cyclonedx-python-lib"}),
     "google": frozenset({"protobuf"}),
     "ibis": frozenset({"ibis-framework"}),
+    "markdown_it": frozenset({"markdown-it-py"}),
     "openlineage": frozenset({"openlineage-python"}),
     "opentelemetry": frozenset({"opentelemetry-api", "opentelemetry-sdk"}),
     "packageurl": frozenset({"packageurl-python"}),

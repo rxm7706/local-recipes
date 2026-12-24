@@ -47,6 +47,8 @@ dependencies = [
     "packaging>=24.0",
     # Story 103.1: official MCP SDK for marshal-mcp (MCPServer stdio surface).
     "mcp>=2.2.0",
+    # Story 142.5: the land gate reads a result file's sections with it.
+    "markdown-it-py>=4.2,<5",
 ]
 
 [project.scripts]

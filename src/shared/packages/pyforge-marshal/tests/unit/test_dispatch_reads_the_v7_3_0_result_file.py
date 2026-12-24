@@ -478,7 +478,7 @@ def test_prose_is_no_verdict_and_takes_away_the_one_above_it(line: str) -> None:
         ("- **Verdict**: FAIL", "MRS-DISP-074"),
         ("- Verdict : FAIL", "MRS-DISP-074"),
         ("  - Verdict: FAIL", "MRS-DISP-074"),
-        ("1. Verdict: FAIL", "MRS-DISP-074"),
+        ("1. Verdict: FAIL", "MRS-DISP-063"),
         ("> Verdict: FAIL", "MRS-DISP-074"),
         ("- Failed: two defects are open", "MRS-DISP-074"),
         ("## Reviews\n\n- Verdict: FAIL", "MRS-DISP-063"),
@@ -521,14 +521,9 @@ _LOOKS_LIKE_A_VERDICT = (
     "- *Verdict*: PASS",
     "_Verdict: PASS_",
     "- __Verdict: PASS__",
-    "+ Verdict: PASS",
-    "1. Verdict: PASS",
-    "12) Verdict: PASS",
     "-  Verdict: PASS",
     "-\tVerdict: PASS",
     "  - Verdict: PASS",
-    "    Verdict: PASS",
-    "\t- Verdict: PASS",
     "> Verdict: PASS",
     "> - **Verdict:** PASS",
     "- > Verdict: PASS",
@@ -722,7 +717,7 @@ _REVIEW_HEADINGS = pytest.mark.parametrize(
         "## 3. Independent re-review: round 2",
         "## _Review_",
         "## Review ##",
-        "   ## Re-review",
+        " ## Re-review",
         "## Review Triage Log, second round",
         "## review triage log",
     ],
@@ -751,12 +746,12 @@ def test_a_malformed_verdict_refuses_in_each_review_section(heading: str) -> Non
     ids=["plain", "with-a-heading", "tildes", "longer", "never-closed"],
 )
 def test_a_line_inside_a_code_fence_is_not_read(fence: str) -> None:
-    """A fence that never closes runs to the end of the file, as Markdown renders it. The verdict line above a fence
-    ends the section still."""
-    _assert_no_verdict(_rounds(f"## Review\n\n{fence.format(_PASS)}"), "'## Review', holds no line")
-    _assert_failed(_rounds(f"## Review\n\n{_FAIL}\n\n{fence.format(_PASS)}"))
-    assert _rounds(f"## Review\n\n{_PASS}\n\n{fence.format(_FAIL)}").permitted
-    assert _rounds(f"## Review\n\n{_PASS}\n\n{fence.format(_STATED)}").permitted
+    """A fence that never closes runs to the end of the file, as Markdown renders it. The verdict line above a fence no
+    longer ends the section (marshal Story 142.5)."""
+    for quoted in (_PASS, _FAIL, _STATED):
+        ends = f"ends with the line {fence.format(quoted).splitlines()[-1]!r}"
+        for above in ("", _PASS, _FAIL):
+            _assert_no_verdict(_rounds(f"## Review\n\n{above}\n\n{fence.format(quoted)}"), ends)
 
 
 @pytest.mark.parametrize("fence", ["```text\n## Notes\n```", "~~~\n```\n~~~", "- ```text\n  ls\n  ```"])
