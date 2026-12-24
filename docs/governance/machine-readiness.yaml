@@ -353,7 +353,7 @@ checks:
       miss_note: "the studio root ($PYFORGE_STUDIO_ROOT, default ~/pyforge-studio) holds no `_bmad/` beside an `mc-*` skill"
       timeout_s: 120
     remedy:
-      command: pixi run -e pyforge-guild bmad-method install --directory "$HOME/pyforge-studio" --modules core-tools --yes --tools claude-code
+      command: pixi run -e pyforge-guild bmad-method install --directory "$HOME/pyforge-studio" --modules core-tools#v7.3.0 --yes --tools claude-code
       who: operator
       note: "that is step 2 of the page below; steps 3 and 4 add the `mc-*` skills and set up `_bmad/`. The studio machine needs uv, node and git"
       doc: docs/how-to/manticore-studio.md

@@ -1051,8 +1051,7 @@ def _run_list_modules(ns: argparse.Namespace) -> DutyResult:
 _PROVISION_HELP = (
     "available flags: --list-modules [--json] | --module <name> [--json] | "
     "--plugin labs --skill <name> [--json] | "
-    "--prove-class-path [--json] | --env <name> | --runner bmad-loop --env <name> | "
-    "--list [--json] | --verify"
+    "--prove-class-path [--json] | --env <name> | --list [--json] | --verify"
 )
 
 

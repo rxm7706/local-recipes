@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -58,7 +59,6 @@ def test_provision_help_names_prove_class_path_without_inventing_natives(capsys)
     assert "install-class-playbook.md" in out
     assert "npx " not in out
     assert "uv tool install" not in out
-    assert "skf" not in out
 
 
 def test_fresh_clone_native_commands_are_cited_from_matrix():
@@ -68,11 +68,22 @@ def test_fresh_clone_native_commands_are_cited_from_matrix():
     assert fragments, "CAP-29 section must cite native commands"
     for fragment in fragments:
         assert fragment in matrix, f"invented native fragment {fragment!r}"
-    assert "npx bmad-method install" in section
-    assert "npx bmad-module-skill-forge install" in section
-    assert "npx skills add bmad-labs/skills" in section
-    assert "corepack prepare pnpm@10.26.2" in section
-    assert "steward provision --runner bmad-loop" in section
+    assert any(f.startswith("uv tool install ") for f in fragments)
+    # The method rows of a clone come from the module set; the installer's own form is for another project, so the
+    # section gives none (the review of Story 173.3).
+    assert not any(f.startswith("bmad-method install") for f in fragments)
+    assert "pyforge steward provision --module <row>" in section
+    assert "pyforge steward upgrade bmad-core --target <ref> --apply" in section
+    # A dashboard is built by its recipe: `build.sh` alone and the upstream's own build have no source to build here.
+    for name in ("bmad-dashboard", "mybmad-dashboard"):
+        assert f"pixi run -e cfe recipe-build recipes/{name}" in fragments
+    manifest = tomllib.loads((_repo_root() / "pixi.toml").read_text(encoding="utf-8"))
+    assert "recipe-build" in manifest["feature"]["cfe-tasks"]["tasks"]
+    assert "cfe-tasks" in manifest["environments"]["cfe"]["features"]
+    assert "npx " not in section
+    assert "marshal init" in section
+    assert "steward provision --module skf" in section
+    assert "steward provision --plugin labs --skill" in section
     # Atlas Story 30.1: Kedro-Viz publishes as a workflow artifact, not through `steward deploy dashboard`.
     assert "kedro-viz-export" in section
     assert "viz-publish-stage" in section
@@ -88,12 +99,57 @@ def test_fresh_clone_path_rejects_improvised_npm_installer():
     assert _IMPROVISED_INSTALLER.search(poisoned)
 
 
-def test_fresh_clone_path_does_not_drive_module_skill_forge():
-    section = _section()
-    assert "provision --module skf" not in section
-    # Story 173.1: Skill Forge is a row of the module set, so the hint names it; the section's own text on Skill Forge
-    # is Story 173.3's to rewrite.
-    assert module_provision_hint("skf", cwd=_repo_root()) == "steward provision --module skf"
+def test_the_class_path_provisions_skill_forge_as_the_module_set_says():
+    """Story 173.3: the section names the command the hint derives from the module set, whose row Skill Forge is."""
+    command = module_provision_hint("skf", cwd=_repo_root())
+    assert command is not None
+    assert command in _section()
+
+
+_CLASS_PATH_COMMANDS = "`marshal init <slug>`, `pyforge steward provision --module skf`, `kedro-viz-export`"
+
+
+@pytest.mark.parametrize(
+    ("section", "reason"),
+    [
+        ("`steward provision --module bmb`", "provisions 'bmb', and docs/governance/bmad-module-set.toml holds no row"),
+        ("`steward provision --plugin plans`", "provisions 'plans', and docs/governance/bmad-module-set.toml holds"),
+        ("`steward provision --runner bmad-loop --env x`", "runs the retired provision --runner"),
+        ("`npx bmad-module-skill-forge install`", "invented native fragment 'npx bmad-module-skill-forge install'"),
+        ("`bmad-method install --custom-source x`", "invented native fragment 'bmad-method install --custom-source x'"),
+        ("`steward provision --module skf --json`", None),
+    ],
+    ids=["no-such-module", "no-such-plugin", "retired-runner", "package-runner", "uncited-installer", "a-row"],
+)
+def test_prove_names_a_command_the_tree_does_not_hold(tmp_path: Path, section: str, reason: str | None):
+    """Story 173.3, on a tree of its own whose module set holds one row, `skf`."""
+    files = {
+        INSTALL_CLASS_PLAYBOOK_REL: f"{FRESH_CLONE_HEADING}\n\n{_CLASS_PATH_COMMANDS}\n{section}\n",
+        INSTALL_MATRIX_REL: "no native command\n",
+        "docs/governance/bmad-module-set.toml": '[[source]]\nname = "skf"\n',
+    }
+    for relative, text in files.items():
+        (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / relative).write_text(text, encoding="utf-8")
+
+    about_the_section = [f for f in prove(tmp_path).failures if not f.startswith("bmad-")]
+
+    if reason is None:
+        assert about_the_section == []
+    else:
+        (failure,) = about_the_section
+        assert reason in failure
+
+
+def test_prove_asks_for_the_loop_home_and_the_skill_forge_command(tmp_path: Path):
+    playbook = tmp_path / INSTALL_CLASS_PLAYBOOK_REL
+    playbook.parent.mkdir(parents=True)
+    playbook.write_text(f"{FRESH_CLONE_HEADING}\n\nnothing\n", encoding="utf-8")
+
+    failures = prove(tmp_path).failures
+
+    assert any("does not cite marshal init" in f for f in failures)
+    assert any("does not cite steward provision --module skf" in f for f in failures)
 
 
 def test_deleted_guildhall_pixi_tasks_stay_gone():
