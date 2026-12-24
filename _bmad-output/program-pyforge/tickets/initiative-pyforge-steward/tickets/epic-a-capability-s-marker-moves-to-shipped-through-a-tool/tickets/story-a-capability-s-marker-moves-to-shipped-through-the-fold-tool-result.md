@@ -34,20 +34,21 @@ run is of 2026-12-24.
 | Tree | shipped | retired | ready | none | rows |
 |---|---|---|---|---|---|
 | `d1746d98` | 788 | 76 | 80 | 97 | 1041 |
-| this branch | 836 | 76 | 32 | 97 | 1041 |
+| this branch, after the second review | 835 | 76 | 33 | 97 | 1041 |
 
 `.pixi/envs/pyforge-steward/bin/python S/moved_done.py`, exit 0: 1041 rows on both
-sides, no field but `marker` differs; 48 markers moved from ready to shipped, each with a covering Story and none with
-one that is not `done`, the text after the date as it was; 7 stay ready with a qualifier.
+sides, no field but `marker` differs; 47 markers moved from ready to shipped, each with a covering Story and none with
+one that is not `done`, the text after the date as it was; 8 stay ready with a qualifier.
 
 | Capability | Written by hand, by the lead's decision of 2026-12-24 | Row |
 |---|---|---|
 | DOCTOR-CAP-104 | `; not met: the retired-path guard's baseline holds no row, DW-doctor-83-12-2` | open |
-| STEWRD-CAP-195 | `; not met: a citation by a station's bare name resolves, DW-steward-165-13-4` | open |
+| STEWRD-CAP-195 | `; not met: no live file cites a capability in a form of before the move, DW-steward-165-13-4` | open |
 | STEWRD-CAP-191, STEWRD-CAP-193 | `; operator act open, DW-steward-164-7-2` | open |
 | CUTOVR-CAP-11 | `; not met: the three packages' CLI and MCP green on a python-foundry checkout and one marshal dispatch against the foundry remote, DW-steward-121-2` | open |
 | STEWRD-CAP-197 | `; not met: marshal's adapters matrix and models write no path of the v6 store, DW-steward-165-9-7`; back from shipped to its marker at `d1746d98` | open |
 | CORE-CAP-17 | `; not met: no reader of the ticket tree beside pyforge.core.ticket_tree, DW-marshal-139-27`; back from shipped to its marker at `d1746d98` | open |
+| SCRIBE-CAP-38 | `; not met: each live team-memory rule that names a retired planning artifact, DW-scribe-44-9-2`; back from shipped to its marker at `d1746d98` | open |
 
 Story 118.3's entry (`backlog`) gained STEWRD-CAP-177 in its `covers`; `--ship STEWRD-CAP-177` is refused,
 `covering Story not done: steward 118.3 (backlog)`.
@@ -67,7 +68,7 @@ Story 118.3's entry (`backlog`) gained STEWRD-CAP-177 in its `covers`; `--ship S
 - `test_why_not_shipped` and `test_ship_moves_the_markers_the_cutover_check_reports_and_refuses_the_rest` passed in this
   run, since `why_not_shipped` and `covering_stories` were in the file.
 
-`S/red4.py`: the tests of this branch, with `C`, `cutover_ledger.py` and `F` as `77304403` holds them.
+`S/red4.py`: the tests as `2eb1b043` holds them, with `C`, `cutover_ledger.py` and `F` as `77304403` holds them.
 
 - `T/test_cutover_ledger_check.py`: 7 failed, 149 passed, exit 1.
   `test_a_story_that_covers_a_requirement_whose_line_names_the_capability_covers_it`,
@@ -132,8 +133,23 @@ file put back; on commit `60141086`. pytest exits 1 each time.
 
 - No whole suite, no `pr-preflight` and no `spec_surface_check.py`: the lead runs them.
 - `docs/reference/roadmap.md` was not generated again.
-- The success clauses of the 48 moved capabilities were read against the open deferred-work rows, not proved by a run of
+- The success clauses of the 47 moved capabilities were read against the open deferred-work rows, not proved by a run of
   their own checks.
 - DW-steward-179-1-1 is open: a fold of one Spec put back drops the map rows of its initiative's other Specs.
 
 ## Review
+
+Two rounds by one independent reviewer, who did not build the Story. The reports and probes are in the scratch folder `review-179-1` of this effort.
+
+- Round 1 ended with FAIL (code): ten findings. The lead's decisions are the points this file's second round answers.
+- Round 2 read `77304403..b9e70f7f` and ended with FAIL (wording): no fault in the code or the tests, three sentences not true, and one marker for the lead to judge. Under the operator's rule of 2026-12-24 for this effort, the lead corrected the text and closed the review.
+
+| Point of round 2 | What the lead did |
+| --- | --- |
+| 1, the clause of STEWRD-CAP-195 | the marker and the table above take the words of its success line |
+| 2, the second red run's fold count | the sentence on `S/red4.py` names the commit whose tests ran |
+| 3, how-to step 6 | `docs/how-to/one-chain-station-ops.md:55` names the qualifiers the check passes over |
+| SCRIBE-CAP-38 | back to `ready`, with its open row |
+| a requirement trace with a colon, wrapped, or under `*` is not read | no change: 647 lines with an arrow in the store, none of these forms |
+
+- Verdict: PASS
