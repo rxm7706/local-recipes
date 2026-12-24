@@ -66,7 +66,9 @@ session left uncommitted, and its repairs before verification: ruff's fixes, a r
 repeated key in the plan's frontmatter, and conda-forge-expert files as one `retro(cfe):` commit. It pushes the branch
 before it verifies [SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L2284]. When verification fails and the
 switch `pyforge.marshal.verify_fix_loop` is on, it can start one more model session in the worktree to repair it
-[SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L1469]. When a run that made progress ends failed, blocked or
+[SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L1469]; it commits what that session changed, and a memlog line
+and a new stamp for each initiative whose governed files it moved
+[SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L1609]. When a run that made progress ends failed, blocked or
 stopped from outside and `pyforge.marshal.preserve_refs` is on, it tags the worktree under `preserve/` and pushes the
 tag to `origin` [SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L439].
 
@@ -76,8 +78,8 @@ stamp for each initiative that governs them [SRC:src/pyforge/marshal/dispatch_la
 [SRC:src/pyforge/marshal/dispatch_land.py:L783]. It pushes the branch, opens or updates a pull request, waits for its
 checks and merges it, and it deletes the branch where `landing_branch_retirement` is on. It then marks the file `done`
 through the ticket tree (one commit by marshal, pushed to `origin/main`, that changes that file); a file the landing
-could not mark is `MRS-DISP-071`. It fast-forwards the `main` of the primary checkout to `origin/main` when that
-checkout is clean and stands at the tip of its `main`
+could not mark is `MRS-DISP-071`. It fast-forwards the primary checkout to `origin/main` when that checkout is
+clean and its commit is the tip of its `main`; the branch that moves is the one checked out there
 [SRC:src/pyforge/marshal/dispatch_land_finalize/__main__.py:L584]. It writes no feed. Where the landing promotes
 deferred work, or carries or closes a follow-up review row, marshal also pushes the station's
 `deferred-work-ledger.md` to `origin/main` in a commit of its own
@@ -108,7 +110,7 @@ The land gate reads the review. With a `review` key that names a level, the last
 verdict line, `Verdict: PASS`. With any `review` key, a line below that section that is a verdict or looks like one
 refuses the file. The gate reads the sections with a Markdown parser, so a verdict inside a code block does not count.
 A failed review is `MRS-DISP-063`, and a verdict the gate cannot read `MRS-DISP-074`
-[SRC:src/pyforge/marshal/core/dispatch_harness_done.py:L664-L722].
+[SRC:src/pyforge/marshal/core/dispatch_harness_done.py:L688-L750].
 
 `--stories K1,K2,…` chains an ordered sequence on one station through `factory drain`'s campaign machinery, its
 detached campaign supervisor with it (every key must already be eligible on the station's backlog, or the whole
@@ -157,7 +159,7 @@ writes named above: it commits on the story branch and pushes it, then lands the
 
 **Factory checkpoint** (`marshal factory checkpoint <slug>`) [SRC:src/pyforge/marshal/cli/checkpoint.py:L31]: commits
 what is uncommitted in the worktree of the station's latest dispatch run, or in its loop home where it finds no
-dispatch run, as one local `wip:` commit. It pushes nothing and leaves conda-forge-expert files out.
+dispatch run or the latest one recorded no session, as one local `wip:` commit. It pushes nothing and leaves conda-forge-expert files out.
 
 **Factory challenge** (`marshal factory challenge`)
 [AST:src/pyforge/marshal/cli/challenge.py:L140] [SRC:src/pyforge/marshal/cli/challenge.py:L1-L30]:
@@ -203,8 +205,8 @@ no initiative folder is `MRS-CTX-001` (unevaluable). `--project` defaults to
 `BMAD_ACTIVE_PROJECT`; no marker is read.
 
 **Deploy** (`marshal deploy …`) [SRC:src/pyforge/marshal/cli/deploy.py:L259]: three verbs, `land-story` (merge one
-story under the full gate, with `--justification`: one merge commit on the local `main` of the checkout, with no pull
-request and no push; it moves the branch, not the files of a checkout that stands on it), `batch-pr` (open or update a
+story under the full gate, with `--justification`: it merges the loop branch `loop/<slug>`, with every commit it holds,
+in one merge commit on the local `main` of the checkout, with no pull request and no push; it moves the branch, not the files of a checkout that stands on it), `batch-pr` (open or update a
 wave's pull request and add its labels; it neither pushes nor merges) and `reconcile-completions` (mark `done`, with
 one commit for each pushed to `origin/main`, a ticket that landed by a route marshal did not drive, from git and the
 ticket tree alone). `promote`, `recover-spec` and `refresh-feed` are retired.
