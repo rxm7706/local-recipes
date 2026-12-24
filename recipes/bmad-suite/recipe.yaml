@@ -43,15 +43,19 @@ tests:
       # ships bmad-method only, so the test holds across the cap's lift. Since
       # the move to BMAD v7 (steward Story 164.6) the builder and mybmad anchors
       # are gone with their members.
-      - bmad-loop --version
-      - bmad-module-skill-forge --help
+      # On Windows each .bat or .cmd is named with `call`: without it cmd.exe
+      # hands over to that file and the lines after it never run.
       - if: not win
         then:
+          - bmad-loop --version
+          - bmad-module-skill-forge --help
           - bmad-method --help
           - bmad-tea-install --help
         else:
-          - bmad-method.bat --help
-          - bmad-tea-install.bat --help
+          - call bmad-loop --version
+          - call bmad-module-skill-forge --help
+          - call bmad-method.bat --help
+          - call bmad-tea-install.bat --help
 
 about:
   homepage: https://bmadcode.com/
