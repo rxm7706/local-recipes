@@ -142,10 +142,10 @@ extra:
   cfe-last-checked: 2026-12-23T22:01:01Z
   cfe-generated-by-version: 8.110.0
   cfe-generated-at-datetime: 2026-12-16T17:42:21Z
-  cfe-local-build-status: not-attempted
-  cfe-local-build-datetime: none
-  cfe-local-build-platform: none
-  cfe-local-build-tool: none
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2026-12-24T17:59:55Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
