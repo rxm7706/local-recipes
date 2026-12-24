@@ -1,24 +1,24 @@
 ---
 id: 1
 type: story
-title: "Skill Forge 14 is locked, and its skills are laid again"
+title: "Skill Forge 14 is a row of the module set, and its skills are laid from it"
 parent: epic-the-estate-s-bmad-packages-come-from-conda-forge
-covers: [STEWRD-REQ-83, STEWRD-CAP-193]
+covers: [STEWRD-REQ-83, STEWRD-CAP-193, STEWRD-REQ-66, STEWRD-CAP-15]
 after: []
 refined: false
 hitl: false
 risk: medium
 ---
 
-# Skill Forge 14 is locked, and its skills are laid again
+# Skill Forge 14 is a row of the module set, and its skills are laid from it
 
 ## Description
 
-The spec of `bmad-module-skill-forge` moves from `>=12.0.0,<13` to `>=14.0.2,<15` at both sites, the pin policy's cap moves to below 15 on the operator's ruling of 2026-12-24, and the lock moves one record, 12.0.0 to 14.0.2. Steward's own step lays the sixteen `skf-*` folders, `shared` and `knowledge` from the locked package; the module tree `_bmad/skf/` and its manifest follow by Skill Forge's own update; each exported station skill still validates.
+Skill Forge joins `docs/governance/bmad-module-set.toml` as a row at a v14 release tag, its source the module's own repository, and `skills-lock.json` holds each of its skills at that ref. Its skills are laid through the Skills CLI as every other module's are, and v7's own setup and migration bring its settings and what was under `_bmad/skf/` to the v14 form. Steward's step that laid the skills from the conda package is retired, the pin policy's row follows the operator's ruling of 2026-12-24, and the Story says, with the callers it found, whether any environment still needs the conda package's command line. Each of the eight compiled station skills still validates, by the validators v14 ships.
 
 ## Requirements
 
-Verify: a test that reads `pixi.lock` and the pin policy fails on the lock at 12.0.0 and passes after the move; `python -m pyforge.steward.skill_forge verify` exits 0 on the laid tree; `skill-lock-check` exits 0; `pixi lock --check` exits 0 with the pinned pixi; each of the eight `pyforge-*` station skills passes the check it passed before the move
+Verify: a test that reads the module set and `skills-lock.json` fails while no Skill Forge row exists and passes after, each locked Skill Forge skill at the row's ref; `skill-lock-check` exits 0; `steward provision --list-modules` names the row; no `skf-*` folder under `.agents/skills/` differs from what the lock pins; each of the eight `pyforge-*` station skills passes v14's validator; `pixi lock --check` exits 0 with the pinned pixi; no test passes by skipping because the conda package has no skill folder
 
 ## References
 

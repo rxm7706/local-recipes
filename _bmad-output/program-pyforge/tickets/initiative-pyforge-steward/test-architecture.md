@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 637852354a290bec
+source_fingerprint: b489baba413a887d
 story_count: 687
 test_file_count: 215
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `637852354a290bec`
+- **Source fingerprint:** `b489baba413a887d`
 
 ## Risk Assessment
 
@@ -1118,7 +1118,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 172.1 | the lock holds bmad-method 7.3.0 build 1, and the module set names the locked... | none observed |
 | 172.2 | the Skills CLI is given the module set's install ids | none observed |
 | 172.3 | the upstream to-do list names what bmad-loop must release | none observed |
-| 173.1 | Skill Forge 14 is locked, and its skills are laid again | none observed |
+| 173.1 | Skill Forge 14 is a row of the module set, and its skills are laid from it | none observed |
 | 173.2 | the bmad packages only SelfExplainML holds leave the lock | none observed |
 | 173.3 | the adoption register and the install texts say what the tree does | none observed |
 | 173.4 | a `.devin/skills` link starts the lanes its `.claude/skills` twin starts | none observed |

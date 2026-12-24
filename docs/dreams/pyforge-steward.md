@@ -13260,3 +13260,20 @@ Pull request 18 merged on 2026-12-24 (`c8d9f0e1`): the lock at build 1 of `bmad-
 **Left as they are.** The seven packages that are not bmad packages stay on SelfExplainML: each would need a submission to conda-forge, and none is made without the operator's explicit ask. Skill Forge 14.1 waits for the estate's nodejs, which waits for `zstd` 1.6 as Python 3.14.11 does. The live harness runs of Story 168.6 each wait for the operator's ask.
 
 Owner `spec-pyforge-steward` (Epic 173; STEWRD-CAP-214, STEWRD-REQ-82 to STEWRD-REQ-85; STEWRD-CAP-193 no longer names a version of Skill Forge; STEWRD-CAP-30, STEWRD-CAP-167 and STEWRD-CAP-191 stand as written).
+
+## 2026-12-24 — Skill Forge 14 is a row of the module set, by the operator's ruling
+
+The entry above set Skill Forge's move to 14 as a move of its conda pin, with the skills laid again from the locked package. Story 173.1's builder stopped where its brief told it to stop: the conda package of Skill Forge 14.0.2 holds the command line, one docs file and no skill folder, where 12.0.0 holds sixteen `skf-*` folders with `shared` and `knowledge` (read in both packages on 2026-12-24). With 14.0.2 installed, steward's lay step has no source and exits 2, and Skill Forge's own `update` changes nothing: it prints the steps of the new path, which are the Skills CLI at the module's repository and tag, then v7's setup and migration for the module. Upstream's tree at the tag `v14.0.2` holds the skills under `skills/`: a record folder `bmod-skf` and sixteen skills, with `skf-setup` gone and `skf-init-forge` new, and the validators under the record folder where `shared` and `knowledge` were.
+
+So ruling (y) of 2026-12-07, "Outside, from conda package (Recommended)", cannot hold from 13 on. The operator was asked on 2026-12-24 how the estate should hold Skill Forge, with three options: a module-set row at a v14 tag in this effort; staying on 12 for now; or the same module-set row as an effort of its own. The answer: "Module-set row at v14 (Recommended)".
+
+So:
+
+- Skill Forge becomes a row of `docs/governance/bmad-module-set.toml` at a v14 release tag, and `skills-lock.json` holds each of its skills at that ref, as it holds every other module's. Its skills come from the module's own repository at a tag; conda-forge supplies only the command line, if an environment still needs it.
+- Steward's step that lays the skills from the conda package is retired, and the two tests that compare the tree with the package no longer pass by skipping.
+- STEWRD-REQ-83, STEWRD-REQ-66, STEWRD-CAP-193 and STEWRD-CAP-15 are reworded; each capability's companion block keeps the former text.
+- The open rows DW-steward-164-7 and DW-steward-164-7-2 are read again against the v14 layout by the Story that makes the move.
+
+Story 173.2, which removes the ten bmad packages that only SelfExplainML holds, also removed the environment `bmad-ui`: it held the two dashboards among the seven deprecated members, and both its tasks ran commands that left with them.
+
+Owner `spec-pyforge-steward` (Epic 173, Story 173.1; STEWRD-REQ-83, STEWRD-REQ-66, STEWRD-CAP-193, STEWRD-CAP-15).
