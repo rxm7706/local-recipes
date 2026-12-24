@@ -1,7 +1,7 @@
 ---
 title: "Skill Forge 14 is locked, and its skills are laid again"
 ticket: 1
-status: in-progress
+status: in-review
 ---
 
 ## Outcome
@@ -15,7 +15,7 @@ This file's first build stopped before any change; its record is kept at the end
 - **The step that laid from the conda package** is deleted from the apply, with its verification and its tests. The gate that held `_bmad/skf/**` to its bytes went with it, because setup now writes `_bmad/skf/scripts/` from the record. `pyforge.steward.skill_forge` keeps `link` (a skill Skill Forge compiles still needs its harness links) and `lookup` (STEWRD-CAP-193 asks that each skill's customization resolves); `lay`, `verify` and `skf-tree` are gone from it.
 - **Setup and migration.** The apply's setup step wrote `_bmad/skf/scripts/` and four default settings into `[modules.skf]` of `_bmad/config.toml`. Upstream's `migrate`, run from a checkout of the tag with the Node packages of the cached conda package 14.0.2, moved 24 entries out of the tree and restored `ides` and `snippet_skill_root_override` into `_bmad/custom/config.toml`. Skill Forge's own preflight then reports `ok` with no warning.
 - **The two edited files.** `migrate` moved them too; they were checked out again from the commit before it. Skill Forge 14 runs its own copies, which lack mason Story 27.1's edit. The edit of `skf-provenance-gap-dispatch.py` changes no result: version 14's classifier returned the same as the edited one for 7,381 action sequences. The edit of `skill-brief.v1.json` does: version 14's schema neither requires an amendment's `action` nor limits its values.
-- **The conda package.** The realization register named its command (`bmad-module-skill-forge update`, which the first build found changes nothing at 14), and that row left with the pin. What still names the package is text on `npx`, which Story 173.3 rewrites: the playbook, the matrix, the fresh-clone check and `prove-landed`'s advisory spot check `npx bmad-module-skill-forge --help` (`src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:2007`). With the package out of the environment that spot check would have to fetch it from npm; it was not run.
+- **The conda package.** The realization register named its command (`bmad-module-skill-forge update`, which the first build found changes nothing at 14), and that row left with the pin. Four places still speak of it on `npx`, and Story 173.3's entry covers them: the playbook, the matrix, the fresh-clone check and `prove-landed`'s advisory spot check `npx bmad-module-skill-forge --help` (`src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:2007`). With the package out of the environment that spot check would have to fetch it from npm; it was not run.
 - **Other stations.** The station tests run the validators of `bmod-skf`. Scribe's estate page reads an install record when the tree holds one. Marshal's seed check reads Skill Forge's version from its record. Scribe's parity test reads `ides` from `_bmad/custom/config.toml`, and the workflow checks that file out.
 
 ## Verification & AC Proof
