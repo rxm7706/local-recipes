@@ -116,7 +116,7 @@ The findings are those of `/home/rxm7706/.cache/pyforge-w46/review-142-5/report.
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
 | MARSHL-CAP-314, a verdict below the last review section | gate `:640`, `:729`, `:775` | N `:179`, 108 cases; `:87`, 6 cases; `:212`; R `:706`, 9 cases | before: 108, 6, 1 and 9 failed, `assert not True` in the 108; now: passed |
-| MARSHL-CAP-314, one between two review sections, and one in a file with no review section or no `review` key | gate `:580`, `:729` | N `:194`; `:202`, 3 cases | before and now: passed; the mutants "a stray verdict with no review section" and "a stray verdict with no review key": exit 1, each with a failure of `:195` |
+| MARSHL-CAP-314, one between two review sections, and one in a file with no review section or no `review` key | gate `:580`, `:729` | N `:194`; `:202`, 3 cases | before and now: passed; the mutants "a stray verdict with no review section" and "a stray verdict with no review key": exit 1, each with a failure of `:202` |
 | C1, HTML in a review heading | gate `:550` | N `:143`, `## Re-review<br>round 2` and `## Re-review<sup>2</sup>` | before: 2 failed; now: passed |
 | C2, the messages | gate `:477`, `:647`, `:753` | N `:408`, 11 cases; `:430`, 4 cases; `:331`, 3 cases; `:244`, 1 case; R `:608`, case `[J]` | before: 11, 4, 3, 1 and 1 failed; now: passed |
 | C2 and C3, the message of a text nested too deep | gate `:481`, `:647` | N `:479`, 12 of 16 cases | before: 12 failed; now: passed |
@@ -163,11 +163,12 @@ The file is `story-a-landing-reuses-its-verified-verdict-when-only-plan.md`. Bel
 
 ## Review
 
-Three rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder `review-142-5` of this effort.
+Four rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder `review-142-5` of this effort.
 
 - Round 1, on `dfe32077`, ended with FAIL (wording): no blocker or major fault in the code or the tests. A failed round below a new heading could land by the lead's design; four minor code faults and six wordings. The second part of this file answers them.
 - Round 2, on `dfe32077..dc0b3c0e`, passed with four minor findings. The lead answered them in `10f91c5d`, and merged that commit before the reviewer had read it.
-- Round 3 read `10f91c5d` and ended with FAIL (wording): the change of the gate is sound and no refused file lands now; one step of a message did not end the refusal, and six statements of this file, the ledger, the build fact and a test were false. The lead corrected each of them as the report gives it. The reviewer has not read these corrections.
+- Round 3 read `10f91c5d` and ended with FAIL (wording): the change of the gate is sound and no refused file lands now; one step of a message did not end the refusal, and six statements of this file, the ledger, the build fact and a test were false. The lead corrected each of them as the report gives it, in `90c40fa2`.
+- Round 4 read `90c40fa2` and ended with FAIL (wording): the code, the tests and the build fact are sound, and one line number of the proof table was wrong. Under the operator's rule of 2026-12-24 for this effort, the lead corrected it and closed the review; the verdict below is the lead's under that rule, and no reviewer gave it.
 
 | Finding of round 2 | What the lead did |
 | --- | --- |
@@ -178,4 +179,4 @@ Three rounds by one independent reviewer, who did not build the Story. The repor
 
 The build fact in `_bmad/custom/bmad-agent-dev.toml` says the rule on lines below the last review section since the same commit.
 
-- Verdict: FAIL
+- Verdict: PASS
