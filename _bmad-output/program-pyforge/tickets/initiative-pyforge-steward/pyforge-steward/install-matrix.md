@@ -82,8 +82,10 @@ table above for pipeline-truth / doctor drift granularity and does **not**
 compose `bmad-suite-full`.
 
 **Class → gate spot-check candidates (one per class; since steward Story 173.1
-each runs what the environment or the checkout holds, and none runs `npx`,
-which downloads a package it does not find and runs it):**
+none starts a package runner such as `npx`, which downloads a package it does not
+find and runs it. A command named without a path is looked up on PATH, and the
+lock holds no package for `bmad-tea-install`, so that check fails to start unless
+the machine has a copy of its own):**
 npm CLI → `bmad-method --version`, the locked package's own command; bare npm
 CLI (`cli`, eval-quality) → `eval-quality --help`;
 own-npx → Skill Forge's own preflight as setup laid it,

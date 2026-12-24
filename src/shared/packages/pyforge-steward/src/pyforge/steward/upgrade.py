@@ -1125,7 +1125,9 @@ def record_scripts_digests(repo: Path) -> tuple[str, ...]:
 
     Agent sessions run the files setup copies to ``_bmad/<row name>/scripts/`` (Story 173.1). The digest and the
     folder are the lock check's own functions, whose ``scripts`` rule then holds the folder to the row. The apply calls
-    this after setup exits 0, which leaves each folder as the installed skills declare it.
+    this after setup exits 0. Setup compares a folder with the installed skills' scripts leaving ``__pycache__``,
+    ``.pyc`` and ``.pyo`` out on both sides, so a folder that differs in such a file alone reads as current and keeps
+    it. The digest leaves out ``__pycache__`` alone: a ``.pyc`` or ``.pyo`` beside the scripts is recorded with them.
     """
     check = _layout_check(repo)
     notes: list[str] = []
@@ -2039,9 +2041,11 @@ class NativePathClassDef:
 #: Skill Forge's preflight, where setup copies the scripts of its record.
 _SKF_PREFLIGHT = "_bmad/skf/scripts/skf-preflight.py"
 
-# Cited only from install-matrix.md Class → gate spot-check candidates. prove-landed runs these by default, so none is a
-# command that downloads a package and runs it (`npx`, `uvx` and the like): each runs what the environment or the
-# checkout holds (Story 173.1).
+# Cited only from install-matrix.md Class → gate spot-check candidates. prove-landed runs these by default, so none
+# starts a package runner (`npx`, `uvx` and the like), which downloads a package it does not find and runs it (Story
+# 173.1). A command named without a path is looked up on PATH, and the copy found there is what runs:
+# `installer-selection` names `bmad-tea-install`, which the lock holds no package for, so that check fails to start
+# unless the machine has a copy of its own.
 NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
     NativePathClassDef(
         class_id="npm-cli",
