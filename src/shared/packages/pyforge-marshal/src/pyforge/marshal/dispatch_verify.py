@@ -1037,18 +1037,18 @@ def evaluate_dispatch_verification(
         )
 
     if spec_text is not None:
-        declared_commands = spec_binding.parse_success_signal(spec_text)
         # Story 53.1 / 79.2: bind against the SAME widened `commands` the loop
         # above actually ran, not the bare station policy -- the derived
         # S-13.7 guard and `lint-types` are extra `policy_commands` entries no
         # tracked spec has to declare, and `check_spec_binding`'s
         # one-directional comparison already treats an undeclared extra as
-        # implicit, never a finding (see its own docstring). A spec that does
+        # implicit, never a finding (see its own docstring). A plan that does
         # declare one of them still binds: it is among the widened commands.
         # This keeps "what ran" and "what was checked" the same tuple.
-        # Marshal Story 142.4: the file a v7.3.0 build wrote binds by its
-        # proof table instead (`gate.bind_story_file`).
-        proof = spec_binding.read_proof(spec_text, _ticket_file_name(repo_root, project_slug, story_key, worktree))
+        # Marshal Story 142.4: the proof table a v7.3.0 build wrote binds too,
+        # and alone in a `-result.md` (`spec_binding.read_story_file`).
+        file_name = _ticket_file_name(repo_root, project_slug, story_key, worktree)
+        declared_commands, proof = spec_binding.read_story_file(spec_text, file_name)
         binding, binding_findings = gate.bind_story_file(declared_commands, proof, commands)
         findings.extend(binding_findings)
         data["spec_binding"] = {"story": str(story_key), **binding}

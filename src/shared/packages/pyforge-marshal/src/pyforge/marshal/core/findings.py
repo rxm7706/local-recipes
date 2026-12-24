@@ -2087,7 +2087,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # occurrence (ambiguous blame or YAML trial edit failed).
         "MRS-GATE-022",
         # Marshal Story 142.4 (CAP-314): MRS-GATE-023 -- the build marked an item ``NOT VERIFIED`` in the proof table
-        # of its result file. WARN: the policy's own commands ran, and the build says what it left open.
+        # of its result file or plan. WARN: the policy's own commands ran, and the build says what it left open.
         "MRS-GATE-023",
         # Story 34.2 shipped `marshal factory checkpoint` building these three findings
         # without registering them, so every failure path of that command raised

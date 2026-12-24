@@ -83,7 +83,7 @@ def test_a_result_file_a_v7_3_0_build_wrote_verifies(tmp_path: Path, name: str) 
     assert (payload["verdict"], payload["failed_gate"], payload["failed_message"]) == ("verified", None, None)
     blobs = [json.loads(blob.read_text(encoding="utf-8")) for blob in run_dir.glob("blobs/*.json")]
     (binding,) = [part["spec_binding"] for part in (payload, *blobs) if "spec_binding" in part]
-    assert binding["section"] == "## Verification & AC Proof"
+    assert binding["sections"] == ["## Verification & AC Proof"]
     assert binding["proof_rows"] and all(row["verified"] for row in binding["proof_rows"])
     recorded = {command for row in binding["proof_rows"] for command in re.findall(r"`([^`]+)`", row["command"])}
     assert recorded and process.commands

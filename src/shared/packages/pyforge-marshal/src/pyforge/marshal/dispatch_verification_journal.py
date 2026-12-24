@@ -7,7 +7,7 @@ when the worktree was clean, which ``head_sha`` it judged -- the fact a later re
 verdict still describes the branch. A reused OUTCOME names the full verdict it reused and the exempt-file evidence.
 
 Marshal Story 142.4 (MARSHL-REQ-270): the OUTCOME of a full verification carries its ``spec_binding`` record, which says
-which section of the story's file was read and what it holds.
+which sections of the story's file were read and what they hold.
 """
 
 from __future__ import annotations

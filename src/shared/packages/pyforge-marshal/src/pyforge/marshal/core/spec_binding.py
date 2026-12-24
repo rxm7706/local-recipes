@@ -39,13 +39,14 @@ A malformed bullet (a ``- `` list item with no backtick-quoted command) is
 skipped, not treated as the end of the list or a parse failure for the
 whole section -- the I/O matrix's own "degrades gracefully" row.
 
-Marshal Story 142.4 (MARSHL-REQ-270): a BMAD v7.3.0 build writes neither the
-section nor the list. It records what it ran in the third column of the table
-under ``## Verification & AC Proof``, in its result file or in the plan the
-Story already has (``.agents/skills/bmad-agent-dev/references/finalize.md``).
-``read_proof`` says which reading a file takes, and ``parse_proof_table``
-reads the table. A cell of it is a record of the build, often in prose:
-nothing here runs one.
+Marshal Story 142.4 (MARSHL-REQ-270): BMAD v7.3.0's ``bmad-agent-dev`` asks a
+build for no ``**Commands:**`` list. The build records what it ran in the
+third column of the table under ``## Verification & AC Proof``, in its result
+file or in the plan the Story already has
+(``.agents/skills/bmad-agent-dev/references/finalize.md``).
+``read_story_file`` says what a file binds to, and ``parse_proof_table`` reads
+the table. A cell of it is a record of the build, often in prose: nothing here
+runs one.
 """
 
 from __future__ import annotations
@@ -142,8 +143,19 @@ _PROOF_SECTION_RE = re.compile(r"^ {0,3}## Verification & AC Proof[ \t]*$")
 #: A level-1 or level-2 heading ends the section; a deeper one is part of it.
 _SECTION_END_RE = re.compile(r"^ {0,3}##?(?:[ \t]|$)")
 _FENCE_RE = re.compile(r"^ {0,3}(`{3,}(?=[^`]*$)|~{3,})")
-#: What begins another block right below a table: a quote, a list item, a thematic break or a comment.
-_BLOCK_START_RE = re.compile(r"^ {0,3}(?:>|<!--|(?:[-+*]|\d{1,9}[.)])(?:[ \t]|$)|([-*_])(?:[ \t]*\1){2,}[ \t]*$)")
+#: The tags that open an HTML block, or close one, in CommonMark 0.31 (its kind 6).
+_HTML_BLOCK_TAGS = (
+    "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt"
+    "|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu"
+    "|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr"
+    "|track|ul"
+)
+#: What begins another block right below a table: a heading, a quote, a list item, a thematic break or an HTML block.
+_BLOCK_START_RE = re.compile(
+    r"^ {0,3}(?:#{1,6}(?:[ \t]|$)|>|(?:[-+*]|\d{1,9}[.)])(?:[ \t]|$)|([-*_])(?:[ \t]*\1){2,}[ \t]*$"
+    r"|<(?:!--|[?]|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?:[ \t>]|$)"
+    rf"|/?(?i:{_HTML_BLOCK_TAGS})(?:[ \t>]|/>|$)))"
+)
 #: A line of a code block that no fence marks.
 _INDENTED_RE = re.compile(r"^(?: {4}| {0,3}\t)")
 _DELIMITER_CELL_RE = re.compile(r":?-+:?")
@@ -188,16 +200,22 @@ def _is_proof_header(cells: list[str]) -> bool:
     return len(cells) > 2 and re.sub(r"[\s*_`]", "", cells[2]).casefold() == "executedtest/command"
 
 
-def read_proof(text: str, file_name: str | None) -> tuple[bool, tuple[tuple[str, str, str], ...] | None] | None:
-    """The proof of the file a v7.3.0 build wrote: whether it carries ``## Verification & AC Proof``, and the rows of
-    ``parse_proof_table``. ``None`` for any other file, which binds by its ``## Verification``.
+def read_story_file(
+    text: str, file_name: str | None
+) -> tuple[tuple[str, ...] | None, tuple[bool, tuple[tuple[str, str, str], ...] | None] | None]:
+    """What a story's file binds to: ``(declared commands, proof)``. Pure, no I/O.
 
-    A file is one a v7.3.0 build wrote when it is named ``-result.md``, or carries the section outside a code fence, as
-    a plan such a build updated does."""
+    The proof is whether the file carries ``## Verification & AC Proof`` outside a code fence, and the rows of
+    ``parse_proof_table``. It is ``None`` for a file that has no such section and is not named ``-result.md``: that one
+    binds by the commands of its ``## Verification`` (``parse_success_signal``). A ``-result.md`` binds by its proof
+    alone, whatever else it holds, so its declared commands are ``None``. A plan that a v7.3.0 build put its proof in
+    binds by both."""
+    declared = parse_success_signal(text)
+    is_result = file_name is not None and file_name.endswith(_RESULT_FILE_SUFFIX)
     has_section = any(_PROOF_SECTION_RE.match(line) for line in _lines_outside_fences(text))
-    if has_section or (file_name is not None and file_name.endswith(_RESULT_FILE_SUFFIX)):
-        return has_section, parse_proof_table(text)
-    return None
+    if not is_result and not has_section:
+        return declared, None
+    return (None if is_result else declared), (has_section, parse_proof_table(text))
 
 
 def _row_state(command: str, observed: str) -> str:
@@ -215,9 +233,9 @@ def parse_proof_table(text: str) -> tuple[tuple[str, str, str], ...] | None:
     A row is ``(name, command, state)``: its first cell, or ``row <n>`` of its table when that cell is empty; its third
     cell; and ``_row_state`` of that cell and the fourth, with any past it, since a bare pipe splits a cell.
 
-    A table is a header line, a delimiter line with as many cells, and the lines below, up to a blank one or one that
-    begins another block, as in GitHub's Markdown: a line with no pipe is a row with one cell. Another table of the
-    section is passed over."""
+    A table is a header line, a delimiter line with as many cells, and the lines below, up to a blank one, a code
+    fence, or a line that begins a heading, a quote, a list item, a thematic break or an HTML block. Any other line
+    with no pipe is a row with one cell. Another table of the section is passed over."""
     rows: list[tuple[str, str, str]] | None = None
     in_section = in_table = False
     above: list[str] = []

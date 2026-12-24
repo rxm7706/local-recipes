@@ -623,7 +623,7 @@ def test_text_renders_the_spec_binding_fields():
     assert "pytest -q" in text
 
 
-def test_text_renders_the_section_that_was_read_and_each_row_of_a_proof_table():
+def test_text_renders_the_sections_that_were_read_and_each_row_of_a_proof_table():
     """Marshal Story 142.4 (MARSHL-REQ-270)."""
     from pyforge.marshal.cli.gate import _render_text
 
@@ -638,8 +638,8 @@ def test_text_renders_the_section_that_was_read_and_each_row_of_a_proof_table():
                 "story": "2.3",
                 "violations": 0,
                 "has_binding": True,
-                "section": "## Verification & AC Proof",
-                "declared_commands": None,
+                "sections": ["## Verification", "## Verification & AC Proof"],
+                "declared_commands": ["make check"],
                 "proof_rows": [
                     {"id": "REQ-1", "command": "pytest -q", "verified": True},
                     {"id": "REQ-2", "command": "-", "verified": False},
@@ -649,6 +649,6 @@ def test_text_renders_the_section_that_was_read_and_each_row_of_a_proof_table():
         (),
     )
     lines = text.splitlines()
-    assert "  section: ## Verification & AC Proof" in lines
+    assert "  sections: ## Verification, ## Verification & AC Proof" in lines
     assert "  REQ-1: pytest -q" in lines
     assert "  REQ-2: - (NOT VERIFIED)" in lines

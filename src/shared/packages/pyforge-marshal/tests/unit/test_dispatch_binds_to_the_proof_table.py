@@ -1,6 +1,6 @@
 """Marshal's verification reads the proof table a BMAD v7.3.0 build writes (marshal Story 142.4, MARSHL-REQ-270).
 
-``bmad-agent-dev`` writes no ``## Verification`` section with a ``**Commands:**`` list. Its result file carries
+``bmad-agent-dev`` asks a build for no ``**Commands:**`` list. Its result file carries
 ``## Verification & AC Proof`` and a table whose third column holds what it ran
 (``.agents/skills/bmad-agent-dev/references/finalize.md``), and it marks an item it did not run ``NOT VERIFIED``.
 
@@ -33,6 +33,8 @@ _ROW = "| REQ-1 | `src/x.py:1` | `pytest tests/test_x.py` | 3 passed |\n"
 _RESULT_KEYS = 'title: "One"\nticket: 1\nstatus: built\ninteractive: false\nreview: "medium"\n'
 _PLAN_KEYS = "title: 'One'\ntype: chore\nticket: 1\nstatus: built\n"
 _COMMANDS = "## Verification\n\n**Commands:**\n- `true` -- expected: exit 0\n"
+#: A command the policy of ``_verify`` does not run.
+_UNRUN = _COMMANDS.replace("`true`", "`make check`") + "\n"
 
 
 class _Process:
@@ -87,6 +89,9 @@ def _binding(envelope: Envelope) -> list[tuple[str, Severity, str]]:
         _proof(_ROW) + "\n### Checks\n\n| Command | Exit |\n| --- | --- |\n| | |\n",
         _proof(_ROW) + "\n### A later round\n\n" + _HEADER + _ROW,
         _proof(_ROW) + "- A list item ends the table.\n",
+        _proof(_ROW) + "### Checks\n\nText.\n",
+        _proof(_ROW) + "</details>\n",
+        _proof(_ROW) + "<p>Note.</p>\n",
         "## What was built\n\nText.\n\n" + _proof(_ROW) + "\n## Checks\n\n| a | b | c |\n| - | - | - |\n| 1 | 2 | |\n",
         _proof(_ROW, header="ID | Implementation | executed test/command | Observed\n--- | --- | :-: | ---\n"),
     ],
@@ -98,6 +103,9 @@ def _binding(envelope: Envelope) -> list[tuple[str, Severity, str]]:
         "another-table",
         "a-second-proof-table",
         "a-list-below",
+        "a-heading-below",
+        "a-closing-tag-below",
+        "a-paragraph-tag-below",
         "between-other-sections",
         "a-header-in-another-spelling",
     ],
@@ -178,7 +186,9 @@ def test_a_row_with_no_command_refuses_and_names_the_row(tmp_path: Path, cell: s
         (_proof(_ROW, "| | `src/x.py:9` | | passed |\n"), ["row 2"]),
         (_proof("| REQ-2 | a | | b |\n", "| REQ-3 | a | - | b |\n"), ["'REQ-2'", "'REQ-3'"]),
         (_proof(_ROW) + "\n### A later round\n\n" + _HEADER + "| REQ-4 | a | | b |\n", ["'REQ-4'"]),
+        (_proof("| REQ-7 | a | | b |\n") + "\n### A later round\n\n" + _HEADER + _ROW, ["'REQ-7'"]),
         (_proof(_ROW, "a line with no pipe\n", "| REQ-6 | a | | b |\n"), ["'a line with no pipe'", "'REQ-6'"]),
+        (_proof(_ROW, "<code>REQ-8</code> | a | | b\n"), ["'<code>REQ-8</code>'"]),
         (_proof(_ROW) + f"\n## Review\n\nText.\n\n{_proof('| REQ-5 | a | | b |' + chr(10))}", ["'REQ-5'"]),
     ],
     ids=[
@@ -187,7 +197,9 @@ def test_a_row_with_no_command_refuses_and_names_the_row(tmp_path: Path, cell: s
         "no-id",
         "two-rows",
         "a-second-table",
+        "a-first-table",
         "a-line-with-no-pipe",
+        "a-row-that-begins-with-an-inline-tag",
         "a-second-section",
     ],
 )
@@ -235,12 +247,40 @@ def test_a_plan_with_no_proof_section_binds_to_its_commands(tmp_path: Path) -> N
     assert code == "MRS-GATE-010" and "## Verification -> **Commands:** section" in message
 
 
-def test_a_plan_a_v7_3_0_build_put_its_proof_in_is_read_as_a_result_file(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("body", "codes"),
+    [
+        (_UNRUN, ["MRS-GATE-011"]),
+        (_UNRUN + _proof(_ROW), ["MRS-GATE-011"]),
+        (_UNRUN + _proof("| REQ-1 | `src/x.py:1` | I read the diff | fine |\n"), ["MRS-GATE-011"]),
+        (_UNRUN + _proof("| REQ-1 | `src/x.py:1` | - | NOT VERIFIED |\n"), ["MRS-GATE-011", "MRS-GATE-023"]),
+        (_UNRUN + _proof(), ["MRS-GATE-011", "MRS-GATE-010"]),
+        (_COMMANDS + "\n" + _proof(_ROW), []),
+        (_COMMANDS + "\n" + _proof(), ["MRS-GATE-010"]),
+        ("## Verification\n\nBy hand.\n\n" + _proof(_ROW), []),
+        (_proof(_ROW), []),
+        (_proof(), ["MRS-GATE-010"]),
+    ],
+    ids=[
+        "an-unrun-command",
+        "and-a-filled-table",
+        "and-a-table-of-prose",
+        "and-a-row-not-verified",
+        "and-a-table-with-no-row",
+        "a-run-command-and-a-filled-table",
+        "a-run-command-and-a-table-with-no-row",
+        "no-list-and-a-filled-table",
+        "a-filled-table-alone",
+        "a-table-with-no-row-alone",
+    ],
+)
+def test_a_plan_binds_to_its_commands_and_to_its_proof_table(tmp_path: Path, body: str, codes: list[str]) -> None:
     """v7.3.0 updates the ``-plan.md`` a Story already has (``references/finalize.md``, "Path")."""
-    declared = _COMMANDS.replace("`true`", "`make check`")
-    assert _binding(_verify(tmp_path / "a", f"{declared}\n{_proof(_ROW)}", plan=True)[0]) == []
-    ((code, _severity, message),) = _binding(_verify(tmp_path / "b", f"{declared}\n{_proof()}", plan=True)[0])
-    assert code == "MRS-GATE-010" and "no row" in message
+    assert [code for code, _severity, _message in _binding(_verify(tmp_path, body, plan=True)[0])] == codes
+
+
+def test_a_result_file_binds_to_its_proof_table_alone(tmp_path: Path) -> None:
+    assert _binding(_verify(tmp_path, _UNRUN + _proof(_ROW))[0]) == []
 
 
 # -- what the verification records ---------------------------------------------------------------------------------
@@ -264,7 +304,7 @@ def test_the_journal_says_which_section_was_read_and_what_the_table_recorded(tmp
     rows = _ROW, "| REQ-2 | `src/x.py:9` | - | NOT VERIFIED |\n"
     assert _journalled(tmp_path, _verify(tmp_path / "a", _proof(*rows))[0]) == {
         "story": "7.1",
-        "section": "## Verification & AC Proof",
+        "sections": ["## Verification & AC Proof"],
         "has_binding": True,
         "declared_commands": None,
         "proof_rows": [
@@ -275,7 +315,7 @@ def test_the_journal_says_which_section_was_read_and_what_the_table_recorded(tmp
     }
     assert _journalled(tmp_path, _verify(tmp_path / "b", "## Review\n")[0]) == {
         "story": "7.1",
-        "section": None,
+        "sections": [],
         "has_binding": False,
         "declared_commands": None,
         "proof_rows": None,
@@ -283,9 +323,17 @@ def test_the_journal_says_which_section_was_read_and_what_the_table_recorded(tmp
     }
     assert _journalled(tmp_path, _verify(tmp_path / "c", _COMMANDS, plan=True)[0]) == {
         "story": "7.1",
-        "section": "## Verification",
+        "sections": ["## Verification"],
         "has_binding": True,
         "declared_commands": ["true"],
         "proof_rows": None,
         "violations": 0,
+    }
+    assert _journalled(tmp_path, _verify(tmp_path / "d", _UNRUN + _proof(_ROW), plan=True)[0]) == {
+        "story": "7.1",
+        "sections": ["## Verification", "## Verification & AC Proof"],
+        "has_binding": True,
+        "declared_commands": ["make check"],
+        "proof_rows": [{"id": "REQ-1", "command": "`pytest tests/test_x.py`", "verified": True}],
+        "violations": 1,
     }

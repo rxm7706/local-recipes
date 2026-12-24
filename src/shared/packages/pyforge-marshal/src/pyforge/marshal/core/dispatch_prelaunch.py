@@ -54,12 +54,12 @@ def spec_binding_findings(
     that widening because the guard constant lives in an adapter, which core may
     not import (AD-4).
 
-    Marshal Story 142.4: a file a v7.3.0 build wrote (``spec_binding.read_proof``, by ``file_name`` or by its
-    text) binds to nothing before a launch. Its proof table is what an earlier session ran, and the session to come
-    writes it again."""
-    if spec_text is not None and spec_binding.read_proof(spec_text, file_name) is not None:
+    Marshal Story 142.4: a proof table is what an earlier session ran, and the session to come writes it again. So a
+    ``-result.md`` (told by ``file_name``) and a file with a proof section and no declared command bind to nothing
+    before a launch (``spec_binding.read_story_file``)."""
+    declared, proof = spec_binding.read_story_file(spec_text, file_name) if spec_text is not None else (None, None)
+    if proof is not None and declared is None:
         return ()
-    declared = spec_binding.parse_success_signal(spec_text) if spec_text is not None else None
     return gate.check_spec_binding(declared, tuple(policy_commands))
 
 
