@@ -61,4 +61,30 @@ Both runs exit 0. `git grep langchainhub -- tests/scripts` finds no test that na
 
 ### Gates
 
+Each ran with `pixi run --frozen`, red ones first. `detectors-ci` ran on `777beb7b`; the others ran on the code of
+`2c3b8bb7`.
+
+- `detectors-ci` (`pyforge-guild`), exit 1: of 59 selected detectors, three report findings and
+  `platform-policy-suite` measured nothing, as this worktree has no `platform-ci-test` environment.
+  - `spec-surface`: five `drift: fail` lines, one for mason and four for warden, each naming a file under `src/`.
+    `git diff --stat aa0687f5 HEAD -- src` prints nothing for this run's commits.
+  - `docs-currency`: 39 `docs-currency-authored-stale: fail` lines. The page this Story made stale is named below.
+  - `ticket-trace`: one finding, `ticket-trace-plan-missing-id`, for `173.1 STEWRD-CAP-15`. That Story's result file
+    names `STEWRD-CAP-193`, `STEWRD-REQ-66` and `STEWRD-REQ-83`; its entry also covers `STEWRD-CAP-15`.
+    `git diff --stat aa0687f5 HEAD` over that epic's folder prints nothing for this run's commits.
+- `scripts-lib-test` (`pyforge-guild`), exit 1: 1 failed, 1775 passed, 3 skipped. The failure is
+  `test_detectors_blocking_step_is_green_on_this_branch[ticket-trace]`, on the `173.1` finding above and on
+  `timed out waiting for ticket store` for `pyforge-atlas`, with the load average above 40. A re-run of that case alone
+  exits 1 with the `173.1` finding and the timeout for three initiatives. The `detectors-ci` run has no timeout line.
+- `upstream-todos-check` (`pyforge-guild`), exit 0.
+- `lint-types` (`pyforge-guild`), exit 0.
+- `pyforge-doctor-scripts-test` (`pyforge-ci`), exit 0: 2637 passed, 134 skipped. The check's test file skips there
+  (`could not import 'yaml'`); `scripts-lib-test` runs it.
+- `test_station_tests_trigger_map.py` (`pyforge-steward`), exit 0: 69 passed.
+
+`docs-currency` page this Story made stale: `docs/how-to/track-upstream-todos.md`, which lists
+`docs/foundry/upstream-todos.yaml` and `scripts/upstream_todos_check.py` under `sources:`. Its `verified:` date was not
+moved. Not run: the full `pr-preflight`, `spec_surface_check.py` on its own, `pyforge-steward-test` and
+`pyforge-steward-live-test`. The first builder's runs of the last two are in this file as committed at `842f0c21`.
+
 ## Review
