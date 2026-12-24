@@ -13301,3 +13301,18 @@ The operator was asked on 2026-12-24 which rule the list should follow, with two
 So the how-to states that rule, and `refresh-langchainhub-packaging` reads `feedstock`. A third rule the builder had weighed, that any recipe change which alone clears an item makes it `feedstock`, was not put: it would also have turned `node26-dbt-protobuf` on a premise nobody had checked.
 
 Owner `spec-pyforge-steward` (Epic 164, Story 164.19; STEWRD-CAP-167 stands as written).
+
+## 2026-12-24 — A capability's marker moves to shipped through a tool, and a check holds it
+
+The review of doctor Story 89.3 on 2026-12-24 found that the chain standard and `AGENTS.md` item 2 say a capability's line carries `(ready <date>)` and then `(shipped <date>)`, and that the tree does not. Since the move to BMAD v7 the dated marker is the `marker` field of `docs/foundry/capability-id-map.yaml`: 18 of 1,000 capability lines on the nine initiative tickets carry a marker, and none of 685 requirement lines. Nothing moves a marker: STEWRD-CAP-211, STEWRD-CAP-212, STEWRD-CAP-213, DOCTOR-CAP-113, DOCTOR-CAP-114, MARSHL-CAP-313 and SCRIBE-CAP-43 were each built by a Story that reads `done`, and each still reads `(ready …)` in the map. `scripts/bmad_v7_fold.py` has no option that writes `shipped`.
+
+Asked "Under BMAD v7, what moves a capability's marker from ready to shipped?", with the choices "Tool plus check" and "Derive, drop markers", the operator chose on 2026-12-24: "Tool plus check".
+
+What follows is the lead's design under that ruling, not the operator's words:
+
+- The fold tool gains an option that writes a capability's `shipped` marker into the id map, and refuses a capability with a covering Story that does not read `done`.
+- Steward's cutover check, which already reads each capability's covering Stories for its `rebuild-never-built` finding, gains a finding for a `ready` marker whose covering Stories all read `done`.
+- Every marker the new finding reports on the tree is moved through the tool, so the check passes from the day it lands.
+- `AGENTS.md` item 2, the chain standard's section on statuses and the mode rules' section on marker tokens say where the marker is written and what moves it.
+
+Owner `spec-pyforge-steward` (Epic 174, Story 174.1; STEWRD-CAP-215, STEWRD-REQ-86, STEWRD-REQ-87).

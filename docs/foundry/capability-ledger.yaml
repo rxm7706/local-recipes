@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-12-24"
-source_sha: "2bf1467ea2853e5c8cac57de402ee600cf269e20"
+source_sha: "28494f382aa4b22adde06696b435debfefc784c3"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -6683,6 +6683,13 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by steward Story 173.2 (done 2026-12-24); modes.md rule 10
+  - id: STEWRD-CAP-215
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: no Story that carries it reads done yet; steward Story 174.1 (minted 2026-12-24) carries it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

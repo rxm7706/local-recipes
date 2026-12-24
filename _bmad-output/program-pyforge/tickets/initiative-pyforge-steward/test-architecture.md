@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 5e9f570094adb34a
-story_count: 689
+source_fingerprint: 62ac00bc487b7241
+story_count: 690
 test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 689
-- **Epics parsed:** 173
+- **Stories parsed:** 690
+- **Epics parsed:** 174
 - **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `5e9f570094adb34a`
+- **Source fingerprint:** `62ac00bc487b7241`
 
 ## Risk Assessment
 
@@ -196,6 +196,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 171: A commit under a fixture identity is refused (STEWRD-CAP-212)
 - Epic 172: Build 1 of bmad-method, and three install ids (STEWRD-CAP-213)
 - Epic 173: The estate's bmad packages come from conda-forge (STEWRD-CAP-214)
+- Epic 174: A capability's marker moves to shipped through a tool (STEWRD-CAP-215)
 
 ### Low-risk epics
 
@@ -1124,6 +1125,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 173.2 | the bmad packages only SelfExplainML holds leave the lock | none observed |
 | 173.3 | the adoption register and the install texts say what the tree does | none observed |
 | 173.4 | a `.devin/skills` link starts the lanes its `.claude/skills` twin starts | none observed |
+| 174.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
 
 ## Quality Gates
 
