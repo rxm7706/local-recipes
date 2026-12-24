@@ -511,6 +511,30 @@ def test_the_plans_a_revision_holds_are_read_from_one_grep(tmp_path: Path) -> No
     }
 
 
+def test_a_story_file_whose_slug_ends_in_result_is_no_result_file(tmp_path: Path) -> None:
+    """Doctor Story 88.1: a result file is read as a plan is, and it names its ``ticket``. A Story file's slug can end
+    in ``-result`` too (Story 88.1's own does): it names no ``ticket``, so it is no result file, whatever ``status`` it
+    holds, and the result file beside it is the one row."""
+    from pyforge.doctor.cli_bridge import run_git
+
+    entry = kit.Entry(id=1, title="Read the result", story={"status": "ready-for-dev"}, plan=kit.Plan(status="done"))
+    epic = kit.Epic(id=7, title="Seven", entries=(entry,))
+    built = kit.build_store(tmp_path, (kit.Initiative(name="doctor", epics=(epic,)),))
+    plan = built.plans["doctor:7.1"]
+    result = plan.rename(plan.with_name("story-read-the-result-result.md"))
+    assert (result.parent / "story-read-the-result.md").is_file()
+
+    _git(tmp_path, "init", "-q")
+    _commit_all(tmp_path, "one")
+
+    for rev in ("HEAD", None):
+        output = run_git(tmp_path, store.plan_grep_argv(tmp_path, rev), ok_exit_codes=frozenset({0, 1}))
+        plans = store.plans_at_revision(tmp_path, rev, output)
+        assert {name: [(Path(p.path).name, p.status, p.ticket) for p in found] for name, found in plans.items()} == {
+            "doctor": [("story-read-the-result-result.md", "done", "1")]
+        }
+
+
 #: The four patterns each read of the plans handed git before doctor Story 6.14 joined them into one.
 _FOUR_PATTERNS = ("-e", "^---", "-e", "^status:", "-e", "^story:", "-e", "^ticket:")
 

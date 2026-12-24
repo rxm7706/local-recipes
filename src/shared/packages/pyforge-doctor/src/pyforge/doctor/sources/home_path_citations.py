@@ -47,7 +47,8 @@ lock's hash: a one-line edit of it fails the estate's lock checks, so it is outs
 
 Records that are never rewritten are counted, not judged, and the count is reported on the summary row: anything under
 ``archive/`` (or an ``archive-*`` folder), a memlog (``.memlog.md``), a dated entry of a Dream (from the first
-``## YYYY-MM-DD`` heading of a ``docs/dreams/`` file), and a plan at ``done``.
+``## YYYY-MM-DD`` heading of a ``docs/dreams/`` file), and a plan or a result file (doctor Story 88.1) at ``done``,
+both counted as ``done-plan``.
 
 Findings. One FAIL ``home-path-citation`` per judged citation. One OK ``home-path-citations`` summary row, always
 last, whose evidence counts the files read, the citations judged, the citations in records (and by class), and the
@@ -87,7 +88,6 @@ _SCOPE_ROOTS = (
 _SKILLS_PREFIX = f"{SKILLS_ROOT_REL}/"
 _LOCK_REL = "skills-lock.json"
 _DREAMS_ROOT = "docs/dreams/"
-_PLAN_SUFFIX = "-plan.md"
 
 #: ``git ls-files -s`` mode of a symbolic link and of a submodule: neither is a document of this tree.
 _UNREAD_MODES = frozenset({"120000", "160000"})
@@ -222,7 +222,7 @@ def _record_class(rel: str, text: str) -> str | None:
         return "archive"
     if parts[-1] == ".memlog.md":
         return "memlog"
-    if rel.endswith(_PLAN_SUFFIX):
+    if rel.endswith(store.PLAN_SUFFIXES):
         front = _FRONTMATTER_RE.match(text)
         status = _STATUS_RE.search(front.group(1)) if front else None
         if status is not None and status.group(1) == "done":
