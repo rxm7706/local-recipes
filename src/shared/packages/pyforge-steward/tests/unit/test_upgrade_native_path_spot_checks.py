@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ from pyforge.steward.upgrade import (
     NATIVE_PATH_SPOT_CHECK_CATALOG,
     GateResult,
     MarshalLoopHome,
+    NativePathClassDef,
     build_prove_landed_report,
     format_prove_landed,
     run_native_path_spot_checks,
@@ -110,6 +112,32 @@ def test_no_spot_check_downloads_a_package_and_runs_it():
     }
 
     assert fetching == {}
+
+
+def test_a_spot_check_is_started_with_no_input_of_the_callers_to_read(tmp_path: Path):
+    """Story 173.1: a command that asks a question during a spot check reads end of input, not the caller's stdin."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _seed_matrix(repo)
+    reads_stdin = NativePathClassDef(
+        class_id="reads-stdin",
+        mode="executable",
+        argv=(sys.executable, "-c", "import sys; sys.exit(3 if sys.stdin.read() else 0)"),
+        citation="test",
+    )
+    read_end, write_end = os.pipe()
+    os.write(write_end, b"yes\n")
+    os.close(write_end)  # so a command that does read the caller's stdin ends instead of waiting
+    saved = os.dup(0)
+    try:
+        os.dup2(read_end, 0)
+        (result,) = run_native_path_spot_checks(repo, catalog=[reads_stdin])
+    finally:
+        os.dup2(saved, 0)
+        os.close(saved)
+        os.close(read_end)
+
+    assert (result.status, result.exit_code) == ("ok", 0), result.detail
 
 
 def test_catalog_covers_seven_matrix_classes_with_cited_argv():
