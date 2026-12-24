@@ -138,7 +138,12 @@ def _python_run_upper_bound(data: Dict) -> str | None:
 
 
 def _tests_one_python(data: Dict) -> bool:
-    """Whether a python test of the recipe runs on one Python only (no `"*"` entry)."""
+    """Whether a python test of the recipe fails conda-smithy's R1-004 unless `run` caps Python.
+
+    The lint (`_python_tests_cover_latest`, conda-smithy 2026.12.22) wants two distinct
+    `python_version` entries that do not all name `python_min`. A lone `"*"`, a lone
+    `python_check_max` entry and a test with no `python_version` fail it as one version does.
+    """
     tests = data.get("tests") or []
     if not isinstance(tests, list):
         return False
@@ -146,9 +151,9 @@ def _tests_one_python(data: Dict) -> bool:
         block = entry.get("python") if isinstance(entry, dict) else None
         if not isinstance(block, dict):
             continue
-        versions = block.get("python_version")
-        listed = versions if isinstance(versions, list) else [versions]
-        if not any(str(v).strip() == "*" or "python_check_max" in str(v) for v in listed):
+        versions = block.get("python_version") or []
+        listed = _flatten_reqs([versions] if isinstance(versions, str) else list(versions))
+        if len(set(listed)) < 2 or all("python_min" in version for version in listed):
             return True
     return False
 

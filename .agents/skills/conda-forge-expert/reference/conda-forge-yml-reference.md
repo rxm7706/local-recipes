@@ -285,7 +285,7 @@ tune the execution environment without touching the recipe.
 | `azure.max_parallel` | int | `50` | Cap concurrent Azure jobs across the feedstock's matrix. Lower (e.g. `15`) to be a good citizen on the shared Azure pool when the feedstock has a wide matrix (Python × OS × variant) |
 | `workflow_settings.pagefile_size` | int (GiB), or a list of conditional values | none | Override the swap file size. Helps for memory-bound link steps (`ld` OOM on chromium/qt-style recipes). Replaces the deprecated `azure.settings_linux.swapfile_size` |
 | `azure.settings_win.timeoutInMinutes` | int (minutes) | `360` | Per-job timeout override for Windows legs. Raise sparingly; default 6 h is already generous |
-| `azure.settings_win.variables.CONDA_BLD_PATH` | str | (default) | Override the build directory on Windows. Useful when the default path (`C:\bld\...`) hits the Windows MAX_PATH limit on deeply-nested vendor archives |
+| `azure.settings_win.variables.CONDA_BLD_PATH` | str | (default) | Deprecated: conda-smithy 2026.12.22 hints `workflow_settings.build_workspace_dir` in its place (a list of `os:` / `value:` pairs). Override the build directory on Windows. Useful when the default path (`C:\bld\...`) hits the Windows MAX_PATH limit on deeply-nested vendor archives |
 
 Worked example — apache-superset's noarch matrix with Azure tuning:
 

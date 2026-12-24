@@ -300,6 +300,28 @@ class TestDep002SpeculativePython4:
         assert "DEP-002" not in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
         assert "TEST-002" not in [s.code for s in optimizer.analyze_noarch_python_test_matrix(data)]
 
+    @pytest.mark.parametrize("versions", ["*", ["*"], ["${{ python_check_max }}.*"], None])
+    def test_a_cap_is_left_in_run_whenever_the_lint_would_need_it(self, load_module, versions):
+        """R1-004 wants two distinct entries that do not all name `python_min`. A lone `"*"`, a lone
+        `python_check_max` and a test with no `python_version` fail it too, so the cap stays."""
+        optimizer = load_module("recipe_optimizer.py")
+        block = {"imports": ["x"]} if versions is None else {"imports": ["x"], "python_version": versions}
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+            "tests": [{"python": block}],
+        }
+        assert "DEP-002" not in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+
+    def test_a_cap_beside_two_explicit_versions_is_still_moved(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+            "tests": [{"python": {"imports": ["x"], "python_version": ["${{ python_min }}.*", "3.12.*"]}}],
+        }
+        assert "DEP-002" in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+
     def test_a_cap_beside_a_two_python_test_is_still_moved(self, load_module):
         optimizer = load_module("recipe_optimizer.py")
         data = {

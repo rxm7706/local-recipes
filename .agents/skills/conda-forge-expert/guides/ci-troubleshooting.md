@@ -30,6 +30,7 @@ through the analyzer on 2026-12-23). `BAT_SILENT_EXIT` is this guide's name for 
 | `SOURCE` | `sha256 checksum validation failed` | Recalculate with `curl -sL \| sha256sum` |
 | `COMPILER` | `gcc: command not found`, `No CMAKE_C_COMPILER could be found` | Add `${{ compiler("c") }}` to `build:` requirements |
 | `COMPILER` | `missing stdlib('c')` | Add `${{ stdlib("c") }}` alongside every `compiler()` |
+| `RATTLER_SCHEMA` | `Template rendering failed: undefined value: No stdlib found for language: c` | The recipe is right and the variant is missing: pass the platform file, `-m .ci_support/<platform>.yaml`, which sets `c_stdlib` |
 | `LINKER` | `undefined reference to` | Add library to `host:` requirements |
 | `PYTHON` | `ModuleNotFoundError: No module named '...'` | Missing `run:` dep; check `pip_check` output |
 | `TEST_FAILURE` | `FAILED tests/test_x.py::test_y - AssertionError` | Run the tests locally; a test that needs the network is skipped in the recipe's test command |
@@ -242,11 +243,12 @@ The filename or extension is too long
 **Solution:**
 ```yaml
 # conda-forge.yml: a shorter build folder on the Windows agents. A variable under
-# build.script.env does not move the build folder.
-azure:
-  settings_win:
-    variables:
-      CONDA_BLD_PATH: C:\bld
+# build.script.env does not move the build folder, and
+# azure.settings_win.variables.CONDA_BLD_PATH is deprecated for this key.
+workflow_settings:
+  build_workspace_dir:
+    - os: win
+      value: C:\bld
 ```
 
 For a local build pass a short `--output-dir`.

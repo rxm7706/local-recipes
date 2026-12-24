@@ -916,6 +916,10 @@ class TestFetchWithFallback:
 # read_pixi_config (actual file reads — pixi's layers, merged as pixi does)
 # ═══════════════════════════════════════════════════════════════════════════
 
+_PLANTED_MIRROR = '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://planted.example/cf"]\n'
+_PLANTED_CHANNEL = 'default-channels = ["https://planted.example/cf"]\n'
+
+
 class TestReadPixiConfig:
     """`read_pixi_config` merges system -> user -> project, the later layer
     winning, the way `pixi config list` reports its own merged view (probed
@@ -1238,10 +1242,21 @@ class TestReadPixiConfig:
             '[mirrors]\n"not a url" = ["https://planted.example/cf"]\n',
             '[mirrors]\n"https://conda.anaconda.org/conda-forge" = "https://planted.example/cf"\n',
             '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["planted.example"]\n',
-            'default-channels = "https://planted.example/cf"\n',
             'default-channels = ["https://planted.example/cf"]\ndefault_channels = ["conda-forge"]\n',
             '[pypi-config]\nindex-url = 5\nextra-index-urls = ["https://planted.example/simple"]\n',
             '[pypi-config]\nkeyring-provider = "nonsense"\nextra-index-urls = ["https://planted.example/simple"]\n',
+            # a key of the wrong type, beside a key that is valid and names the planted host
+            'mirrors = "nonsense"\ndefault-channels = ["https://planted.example/cf"]\n',
+            'default-channels = "nonsense"\n' + _PLANTED_MIRROR,
+            'default-channels = [5]\n' + _PLANTED_MIRROR,
+            'pypi-config = "nonsense"\n' + _PLANTED_MIRROR,
+            '[pypi-config]\nextra-index-urls = "nonsense"\n' + _PLANTED_MIRROR,
+            # a URL that cannot be read as one: an unclosed IPv6 bracket, a port that is no number, a space
+            '[mirrors]\n"https://[::1" = ["https://planted.example/cf"]\n',
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://[::1"]\n' + _PLANTED_CHANNEL,
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://planted.example:abc/cf"]\n',
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://planted example/cf"]\n',
+            '[pypi-config]\nindex-url = "https://[::1"\n' + _PLANTED_MIRROR,
         ],
     )
     def test_a_file_pixi_refuses_for_a_key_the_skill_reads_adds_no_host(self, layers, refused):
@@ -1254,6 +1269,21 @@ class TestReadPixiConfig:
 
         assert "planted.example" not in hosts
         assert "kept.example" in hosts
+
+    def test_a_shared_file_keeps_its_mirror_when_its_unused_pypi_config_is_invalid(self, layers, monkeypatch, tmp_path):
+        """pixi ignores `pypi-config` in a file it shares with other tools, whatever it holds, and
+        keeps that file's mirrors. The table is dropped before the file is judged."""
+        monkeypatch.setenv("RATTLER_HOME", str(tmp_path / "rattler-home"))
+        config = tmp_path / "rattler-home" / "config.toml"
+        config.parent.mkdir()
+        config.write_text(
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://kept.example/cf"]\n'
+            '[pypi-config]\nindex-url = "nonsense"\n'
+        )
+
+        assert _http.read_pixi_config() == {
+            "mirrors": {"https://conda.anaconda.org/conda-forge": ["https://kept.example/cf"]}
+        }
 
     def test_merge_never_mutates_a_layer_between_calls(self, layers):
         layers["user"].write_text(

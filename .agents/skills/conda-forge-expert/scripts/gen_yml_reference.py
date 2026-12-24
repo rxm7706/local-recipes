@@ -185,6 +185,10 @@ def clean_desc(text: str | None) -> str:
         return ""
     # Upstream writes its descriptions for its own site.
     text = text.replace("](/docs/", "](https://conda-forge.org/docs/")
+    # The schema's own text links an anchor the page renamed (read 2026-12-23).
+    text = text.replace(
+        "infrastructure#output-validation)", "infrastructure#output-validation-and-feedstock-tokens)"
+    )
     return " ".join(text.split()).replace("|", "\\|")
 
 

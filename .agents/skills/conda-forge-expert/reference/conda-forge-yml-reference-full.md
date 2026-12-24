@@ -217,7 +217,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 - **Type**: `boolean` \| `null`
 - **Default**: `false`
-- **Description**: This field must be set to `True` for feedstocks in the `conda-forge` GitHub organization. It enables the required feedstock artifact validation as described in [Output Validation and Feedstock Tokens](https://conda-forge.org/docs/maintainer/infrastructure#output-validation).
+- **Description**: This field must be set to `True` for feedstocks in the `conda-forge` GitHub organization. It enables the required feedstock artifact validation as described in [Output Validation and Feedstock Tokens](https://conda-forge.org/docs/maintainer/infrastructure#output-validation-and-feedstock-tokens).
 
 ---
 

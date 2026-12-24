@@ -745,9 +745,20 @@ def _normalise_mirror_source(url: str) -> str:
 
 
 def _is_url(value: object) -> bool:
+    """Whether pixi would read this value as a URL.
+
+    An unclosed IPv6 bracket and a port that is no number make `urlsplit` raise
+    `ValueError`; pixi refuses both, and a host with a space in it.
+    """
     if not isinstance(value, str):
         return False
-    parts = urlsplit(value)
+    try:
+        parts = urlsplit(value)
+        parts.port  # noqa: B018 - reading it is what validates the port
+    except ValueError:
+        return False
+    if any(char.isspace() for char in parts.netloc):
+        return False
     return bool(parts.scheme) and (bool(parts.netloc) or parts.scheme == "file")
 
 
@@ -905,6 +916,10 @@ def read_pixi_config() -> dict:
         except Exception as e:
             _log(f"_http: skipping malformed pixi config at {p}: {e}")
             continue
+        if shared:
+            # pixi ignores this table in a file it shares with other tools, whatever
+            # it holds, so it is gone before the file is judged.
+            layer.pop("pypi-config", None)
         refusal = _pixi_layer_refusal(layer)
         if refusal:
             _log(f"_http: skipping pixi config at {p}, which pixi refuses: {refusal}")
@@ -913,8 +928,6 @@ def read_pixi_config() -> dict:
             layer["mirrors"] = {
                 _normalise_mirror_source(source): targets for source, targets in layer["mirrors"].items()
             }
-        if shared:
-            layer.pop("pypi-config", None)
         alias = layer.pop("default_channels", None)
         if alias is not None:
             layer.setdefault("default-channels", alias)

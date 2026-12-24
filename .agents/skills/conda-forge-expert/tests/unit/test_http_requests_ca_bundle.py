@@ -79,8 +79,11 @@ def mirror(tmp_path_factory):
 
 def _fetch(mirror, truststore: str, **variables: str) -> subprocess.CompletedProcess[str]:
     url, folder = mirror
-    env = {name: value for name, value in os.environ.items() if name not in _VARIABLES}
-    env.update({name: str(folder / value) for name, value in variables.items()}, NO_PROXY="127.0.0.1")
+    env = {
+        name: value for name, value in os.environ.items()
+        if name not in _VARIABLES and not name.lower().endswith("_proxy")
+    }
+    env.update({name: str(folder / value) for name, value in variables.items()}, NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
     return subprocess.run(
         [sys.executable, "-c", _CLIENT, str(SCRIPTS), url, truststore],
         env=env, capture_output=True, text=True, timeout=60, check=False,
