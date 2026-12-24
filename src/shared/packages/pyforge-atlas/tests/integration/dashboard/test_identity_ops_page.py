@@ -186,7 +186,7 @@ def test_identity_ops_loaders_empty_when_parquet_absent(loader, columns):
 
 def test_identity_ops_page_has_four_panes(dashboard):
     page = next(p for p in dashboard.pages if p.id == "identity-ops")
-    grids = [c for c in page.components if isinstance(c, vm.AgGrid)]
+    grids = [c for c in page.components if isinstance(c, vm.Table)]
     assert len(grids) == 4
     assert {g.id for g in grids} == {
         "identity-ops--priority-grid",

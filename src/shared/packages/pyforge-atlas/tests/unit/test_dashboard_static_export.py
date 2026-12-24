@@ -83,7 +83,7 @@ def _tiny_dashboard(
                     "| Column | Meaning |\n|---|---|\n| name | the <b>package</b> |"
                 ),
             ),
-            vm.AgGrid(id=f"{BOARD}--grid", figure=dash_ag_grid(f"data::{BOARD}")),
+            vm.Table(id=f"{BOARD}--grid", figure=dash_ag_grid(f"data::{BOARD}")),
             vm.Graph(id=f"{BOARD}--chart", figure=figure),
             vm.Card(id=f"{BOARD}--later", text=f"**Build timestamp (AD-17):** `{LATER_STAMP}`"),
             *board_extra,
@@ -100,7 +100,7 @@ def _tiny_dashboard(
             vm.UserInput(id=f"{SCAN}--path", title="Project path"),
             vm.Button(id=f"{SCAN}--submit", text="Run scan"),
             vm.Text(id=f"{SCAN}--status", text="No scan submitted yet in this session."),
-            vm.AgGrid(id=f"{SCAN}--grid", figure=dash_ag_grid(f"data::{SCAN}")),
+            vm.Table(id=f"{SCAN}--grid", figure=dash_ag_grid(f"data::{SCAN}")),
         ],
     )
     return vm.Dashboard(pages=[board, scan])
@@ -193,7 +193,7 @@ def test_a_grid_renders_every_row_and_column_escaped() -> None:
         },
         dtype=object,
     )
-    grid = vm.AgGrid(id="hostile--grid", figure=dash_ag_grid("data::hostile"))
+    grid = vm.Table(id="hostile--grid", figure=dash_ag_grid("data::hostile"))
     table = static_export._render_table(grid, {})
     assert "<script>" not in table and "<img" not in table and "<th>" not in table
     assert '<th scope="col">col&quot;&gt;&lt;img src=x onerror=alert(1)&gt;</th>' in table
@@ -216,8 +216,8 @@ def test_a_cell_shows_its_value_and_a_missing_value_blank(value, shown: str) -> 
 def test_captions_count_rows_and_name_an_honest_empty_frame() -> None:
     data_manager["data::one"] = pd.DataFrame({"a": [1]})
     data_manager["data::none"] = pd.DataFrame({"a": []})
-    one = static_export._render_table(vm.AgGrid(id="one--grid", figure=dash_ag_grid("data::one")), {})
-    none = static_export._render_table(vm.AgGrid(id="none--grid", figure=dash_ag_grid("data::none")), {})
+    one = static_export._render_table(vm.Table(id="one--grid", figure=dash_ag_grid("data::one")), {})
+    none = static_export._render_table(vm.Table(id="none--grid", figure=dash_ag_grid("data::none")), {})
     assert "<caption>1 row</caption>" in one
     assert "<caption>0 rows: the backing dataset holds no rows yet (honest-empty)</caption>" in none
     assert "<tbody>\n\n</tbody>" in none
@@ -233,7 +233,7 @@ def test_a_frame_over_the_cap_keeps_its_largest_rows_by_the_chart_measure(monkey
     data_manager["data::big"] = lambda: BIG
     frames: dict = {}
     table = static_export._render_table(
-        vm.AgGrid(id="big--grid", figure=dash_ag_grid("data::big")), frames, sort_by="count"
+        vm.Table(id="big--grid", figure=dash_ag_grid("data::big")), frames, sort_by="count"
     )
     assert "<caption>3 of 4 rows, the largest count first; the live dashboard holds every row</caption>" in table
     # ties break on the other columns, so the same data always keeps the same rows
@@ -279,7 +279,7 @@ def test_every_table_is_sorted_so_the_export_is_reproducible() -> None:
 def test_without_a_chart_measure_the_cap_keeps_the_first_rows_in_column_order(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(static_export, "STATIC_ROW_CAP", 2)
     data_manager["data::big"] = lambda: BIG.iloc[::-1]
-    table = static_export._render_table(vm.AgGrid(id="big--grid", figure=dash_ag_grid("data::big")), {})
+    table = static_export._render_table(vm.Table(id="big--grid", figure=dash_ag_grid("data::big")), {})
     assert "<caption>2 of 4 rows, the first in column order; the live dashboard holds every row</caption>" in table
     assert "<td>a</td>" in table and "<td>b</td>" in table and "<td>c</td>" not in table
 
@@ -333,7 +333,7 @@ def test_a_loader_that_raises_is_reported_on_its_page_and_read_once() -> None:
         raise OSError("<missing> & gone")
 
     data_manager["data::broken"] = broken
-    grid = vm.AgGrid(id="broken--grid", figure=dash_ag_grid("data::broken"))
+    grid = vm.Table(id="broken--grid", figure=dash_ag_grid("data::broken"))
     chart = vm.Graph(id="broken--chart", figure=px.bar("data::broken", x="a", y="b"))
     frames: dict = {}
     table = static_export._render_table(grid, frames)

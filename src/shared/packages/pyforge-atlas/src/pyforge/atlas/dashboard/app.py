@@ -71,7 +71,7 @@ from . import data as _data
 from . import factory_status as _fs
 from . import scan_submit as _scan
 
-# `UserInput` is Vizro 0.1.60's text-entry component but is not in the default
+# `UserInput` is Vizro's text-entry component but is not in the default
 # `Page.components` union (it is a form component). `add_type` is Vizro's own
 # documented way to widen that union — the two live-scan pages need a free-text
 # path field, which no selector in `SelectorType` provides.
@@ -706,7 +706,7 @@ def _declared_filters(page: PageDef, loader: Callable[[], Any]) -> list[vm.Filte
 
 
 def _data_page(page: PageDef, loader: Callable[[], Any], *, grounded: bool, provenance: ProvenanceInfo) -> vm.Page:
-    """A page = a legibility Card + an AgGrid fed by a lazily-registered BSL data
+    """A page = a legibility Card + an AG Grid table fed by a lazily-registered BSL data
     function, plus whatever filter/chart controls the ``PageDef`` declares."""
     key = f"data::{page.id}"
     build_frame, controls = _declared_filter_bundle(page, loader)
@@ -720,7 +720,7 @@ def _data_page(page: PageDef, loader: Callable[[], Any], *, grounded: bool, prov
         data_manager[key] = loader
     components: list[Any] = [
         _legibility_card(page, grounded=grounded, provenance=provenance),
-        vm.AgGrid(id=f"{page.id}--grid", figure=dash_ag_grid(key)),
+        vm.Table(id=f"{page.id}--grid", figure=dash_ag_grid(key)),
     ]
     chart = _declared_chart(page, key)
     if chart is not None:
@@ -756,8 +756,8 @@ def _scan_action(page: PageDef, data_root: Path) -> vm.Action:
         if submission.frame is None:
             return f"**{submission.status}** — {submission.message}", no_update
         grid_model = model_manager[grid_id]
-        if not isinstance(grid_model, vm.AgGrid):
-            raise TypeError(f"expected AgGrid model at {grid_id!r}, got {type(grid_model).__name__}")
+        if not isinstance(grid_model, vm.Table):
+            raise TypeError(f"expected Table model at {grid_id!r}, got {type(grid_model).__name__}")
         return (
             f"**{submission.status}** — {submission.message}",
             grid_model(data_frame=submission.frame),
@@ -798,7 +798,7 @@ def _scan_page(
             ),
             vm.Button(id=f"{page.id}--submit", text="Run scan", actions=[_scan_action(page, data_root)]),
             vm.Text(id=f"{page.id}--status", text="No scan submitted yet in this session."),
-            vm.AgGrid(id=f"{page.id}--grid", figure=dash_ag_grid(key)),
+            vm.Table(id=f"{page.id}--grid", figure=dash_ag_grid(key)),
         ],
     )
 
@@ -885,7 +885,7 @@ def _identity_workbook_page(
         components=[
             vm.Card(id=f"{page.id}--about", text="\n".join(lines)),
             external_card,
-            vm.AgGrid(id=f"{page.id}--grid", figure=dash_ag_grid(key)),
+            vm.Table(id=f"{page.id}--grid", figure=dash_ag_grid(key)),
         ],
     )
 
@@ -896,7 +896,7 @@ def _identity_ops_page(
     parquet: Path,
     provenance: ProvenanceInfo,
 ) -> vm.Page:
-    """Four-pane identity-ops page — one shared provenance Card + four BSL AgGrids."""
+    """Four-pane identity-ops page — one shared provenance Card + four BSL AG Grid tables."""
     panes: tuple[tuple[str, str, Callable[[], Any]], ...] = (
         ("priority", "Priority (P × Work)", lambda: _data.load_identity_ops_priority(parquet)),
         ("issues", "Issues (packaging-issue gap)", lambda: _data.load_identity_ops_issues(parquet)),
@@ -910,7 +910,7 @@ def _identity_ops_page(
         key = f"data::{page.id}::{pane_id}"
         data_manager[key] = loader
         components.append(vm.Card(id=f"{page.id}--{pane_id}-hdr", text=f"### {heading}"))
-        components.append(vm.AgGrid(id=f"{page.id}--{pane_id}-grid", figure=dash_ag_grid(key)))
+        components.append(vm.Table(id=f"{page.id}--{pane_id}-grid", figure=dash_ag_grid(key)))
     return vm.Page(id=page.id, title=page.title, components=components)
 
 
@@ -947,7 +947,7 @@ def _factory_page(
         title=page.title,
         components=[
             stamp_card,
-            vm.AgGrid(
+            vm.Table(
                 id=f"{page.id}--grid",
                 figure=dash_ag_grid(key, defaultColDef={"cellDataType": "text"}),
             ),
@@ -955,16 +955,15 @@ def _factory_page(
     )
 
 
-#: The container holding Vizro's ``#nav-panel``, by Vizro release (newest last).
-NAV_CONTAINER_IDS = ("nav-control-panel", "left-side-inner")
+#: The container holding Vizro's ``#nav-panel`` (``nav-control-panel`` before Vizro 0.1.62, which the floor rules out).
+NAV_CONTAINER_ID = "left-side-inner"
 
 
 class LandmarkDashboard(vm.Dashboard):
     """``vm.Dashboard`` with the two ARIA landmarks its shipped layout lacks.
 
     Vizro builds the page select into a container beside the controls
-    (``<div id="nav-control-panel">`` in 0.1.60, ``<div id="left-side-inner">``
-    from 0.1.62, the version ``-e local-recipes`` resolves) and the page content
+    (``<div id="left-side-inner">``) and the page content
     into a ``<div id="right-side">``: a browser agent (or a screen reader) gets
     no ``navigation`` and no ``main`` landmark to jump to. This subclass re-tags
     exactly those containers after ``_arrange_page`` has assembled them —
@@ -980,15 +979,7 @@ class LandmarkDashboard(vm.Dashboard):
 
         layout = super()._arrange_page(outer_page=outer_page)
         layout["right-side"].role = "main"
-        nav_container = None
-        for container_id in NAV_CONTAINER_IDS:
-            try:
-                nav_container = layout[container_id]
-            except KeyError:
-                continue
-            break
-        if nav_container is None:
-            raise KeyError(f"no navigation container ({', '.join(NAV_CONTAINER_IDS)}) in the Vizro page layout")
+        nav_container = layout[NAV_CONTAINER_ID]
         aria_nav: dict[str, Any] = {"aria-label": "Dashboard pages"}
         nav_container.children = [
             html.Nav(

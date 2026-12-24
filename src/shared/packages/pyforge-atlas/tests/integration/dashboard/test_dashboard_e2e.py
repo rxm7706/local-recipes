@@ -304,7 +304,7 @@ def test_dashboard_pages_semantic_nav_and_aria(dashboard_server):
         its own href renders a deterministic ``<h2 id="page-title">`` matching that
         page's title, and the page's own legibility Card/stamp Card is present;
       * the page select sits in a ``navigation`` landmark and the page content in a
-        ``main`` landmark, on every page — Vizro 0.1.60 ships neither, so
+        ``main`` landmark, on every page — Vizro ships neither, so
         ``app.LandmarkDashboard`` re-tags its two containers and this is the gate
         on that (Story 27.3, DW-FU-20-5-3).
     """

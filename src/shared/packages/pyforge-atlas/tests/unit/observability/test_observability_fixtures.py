@@ -76,7 +76,7 @@ def captured():
     _register_hooks(hm, (hooks,))
     # KedroSession fires the pipeline hooks around the runner; replicate that so the
     # parent pipeline span exists (runner.run alone does not call pipeline hooks).
-    run_params = {"pipeline_name": "__default__"}
+    run_params = {"pipeline_names": None}  # what KedroSession records for a run of the default pipeline
     hooks.before_pipeline_run(run_params, pipe, catalog)
     SequentialRunner().run(pipe, catalog, hook_manager=hm)
     hooks.after_pipeline_run(run_params, {}, pipe, catalog)
@@ -318,14 +318,59 @@ def test_nested_pipeline_runs_do_not_leak_spans():
     hooks, exporter, events = _direct_hooks()
     n = node(_double, inputs="raw_in", outputs="mid", name="double_it")
     df = pd.DataFrame({"a": [1]})
-    hooks.before_pipeline_run({"pipeline_name": "outer"}, None, None)
-    hooks.before_pipeline_run({"pipeline_name": "inner"}, None, None)
+    hooks.before_pipeline_run({"pipeline_names": ["outer"]}, None, None)
+    hooks.before_pipeline_run({"pipeline_names": ["inner"]}, None, None)
     hooks.before_node_run(n, None, {"raw_in": df}, False, "r1")
     hooks.after_node_run(n, None, {"raw_in": df}, {"mid": df}, False, "r1")
-    hooks.after_pipeline_run({"pipeline_name": "inner"}, {}, None, None)
-    hooks.after_pipeline_run({"pipeline_name": "outer"}, {}, None, None)
+    hooks.after_pipeline_run({"pipeline_names": ["inner"]}, {}, None, None)
+    hooks.after_pipeline_run({"pipeline_names": ["outer"]}, {}, None, None)
     pipeline_spans = [s for s in exporter.get_finished_spans() if s.name == "pipeline_run"]
     assert len(pipeline_spans) == 2  # both frames closed, none leaked
+
+
+@pytest.mark.parametrize(
+    ("run_params", "expected"),
+    [
+        ({"pipeline_names": ["core"]}, "core"),
+        ({"pipeline_names": ["core", "vcs_health"]}, "core,vcs_health"),
+        ({"pipeline_names": None}, "__default__"),
+        ({}, "__default__"),
+        ({"pipeline_name": "vulnerability"}, "vulnerability"),
+        ({"pipeline_names": None, "pipeline_name": "vulnerability"}, "vulnerability"),
+        ({"pipeline_names": ["core"], "pipeline_name": "other"}, "core"),
+    ],
+)
+def test_the_pipeline_span_names_the_pipelines_kedro_ran(run_params, expected):
+    """Story 59.2 (ATLAS-REQ-80): a Kedro session records ``pipeline_names`` in ``run_params`` and no singular key, so a
+    span that read only ``pipeline_name`` called every session run ``__default__``. kedro-dagster builds its own
+    ``run_params`` with ``pipeline_name`` alone, so the span reads that key when the plural one is absent."""
+    hooks, exporter, _ = _direct_hooks()
+    hooks.before_pipeline_run(run_params, None, None)
+    hooks.after_pipeline_run(run_params, {}, None, None)
+    (span,) = [s for s in exporter.get_finished_spans() if s.name == "pipeline_run"]
+    assert span.attributes["pyforge.pipeline"] == expected
+
+
+def test_the_pipeline_span_names_a_run_of_the_dagster_plane():
+    """The ``run_params`` kedro-dagster really builds, not a hand-written copy of them: its translator's resource for
+    one pipeline. They hold ``pipeline_name`` and no ``pipeline_names``; when a release changes that, this test says
+    so and the fallback in ``before_pipeline_run`` can go."""
+    from types import SimpleNamespace
+
+    from kedro_dagster.kedro import KedroRunTranslator
+
+    translator = KedroRunTranslator(
+        context=SimpleNamespace(_hook_manager=None), catalog=None, project_path="/x", env="local", run_id="r1"
+    )
+    run_params = translator.to_dagster(pipeline_name="vulnerability", filter_params={}).run_params
+    assert run_params["pipeline_name"] == "vulnerability"
+    assert "pipeline_names" not in run_params
+
+    hooks, exporter, _ = _direct_hooks()
+    hooks.before_pipeline_run(run_params, None, None)
+    hooks.after_pipeline_run(run_params, {}, None, None)
+    (span,) = [s for s in exporter.get_finished_spans() if s.name == "pipeline_run"]
+    assert span.attributes["pyforge.pipeline"] == "vulnerability"
 
 
 def test_metrics_facet_serializes():

@@ -300,7 +300,7 @@ def test_identity_workbook_both_sides_degrade_honestly_on_same_fixture(tmp_path,
     page = next(p for p in dashboard.pages if p.id == "identity-workbook")
     about = next(c for c in page.components if c.id == "identity-workbook--about")
     assert dash_data.ENTERPRISE_JFROG_CONSUMPTION_PARQUET in about.text
-    assert isinstance(next(c for c in page.components if c.id == "identity-workbook--grid"), vm.AgGrid)
+    assert isinstance(next(c for c in page.components if c.id == "identity-workbook--grid"), vm.Table)
 
 
 def test_empty_corpus_degrades_honestly_on_both_sides(tmp_path, write_parquet, monkeypatch):
