@@ -71,12 +71,8 @@ not the sources, except where a line says *measured*.
 
 ## What is real
 
-**The concept.** `django-kedro` is a private repository the operator began in 2023 as a proof of an idea, for
-one trusted team. It does three things: it creates a Kedro project from a starter template and opens a pull
-request for it, it runs a pipeline of a registered project at a given commit, and it starts Kedro-Viz for a
-project. It set out to do more than it finished: roles and user groups, a data catalog with a record of the
-data each run touched, packaging and publishing a project. The lead session read it on 2026-12-23; what it
-read stays out of this public tree.
+**The concept.** An earlier private proof of this idea exists, and the operator holds the right to build on it
+(ruling 26). Nothing of it is carried into the product, and what it holds stays out of this public tree.
 
 **The estate already carries most of the parts.** *Measured* in `docs/reference/library-llms-full.md` §§ 4, 5,
 7, 11, 13, 13a and 18:
@@ -177,25 +173,6 @@ Each is quoted as written.
     as ordered — Run, Watch, Repeat, Prove; Sofia slices Run first".
 26. **The right to build on the concept.** Asked whether the operator holds it: "Yes, mine".
 
-## What the concept gets right, and what does not transfer
-
-It gets five things right, and they stay. A project is a git repository and a directory in it. A run names the
-commit it runs. The log reaches the browser while the run is still going. The pipeline graph is one click away.
-A new project starts from a template and arrives as a pull request, never as a push to a shared branch.
-
-A proof for one trusted team and a product for strangers are different things, so five things are decided
-afresh.
-
-- **Where a pipeline runs.** The product runs each one somewhere it can do no harm to the service or to its
-  neighbours.
-- **Who is acting.** The product knows who asked, and what they may touch.
-- **What is carried.** No vendored third-party tree, sample project, sample data or hand-kept environment file
-  comes along.
-- **The history.** The product is rebuilt from this seed in a new tree. Nothing is copied from the concept's
-  commits.
-- **The name.** Kedro's marks belong to LF Projects, whose trademark policy says "A trademark should not be
-  used as part of your product name" and allows "<your product name> for <mark>".
-
 ## What it looks like when real
 
 **The console.** One page lists projects, and each project lists its pipelines, runs and datasets. A run form
@@ -261,7 +238,9 @@ An agent may propose a description or a term; a person accepts it, and the recor
   `docs/dreams/pyforge-unifying-strategy.md` already says "Do not import Kedro or Vizro into Django views".
 - A run cannot start until its commit, its environment lock and its parameters are fixed.
 - Every feature is in the open-source edition.
-- The product's name holds no other party's mark.
+- The product's name holds no other party's mark. Kedro's marks belong to LF Projects, whose trademark policy
+  says "A trademark should not be used as part of your product name" and allows "<your product name> for
+  <mark>".
 - No file, credential or commit of the concept repository is carried into the product.
 - Built on the estate, it follows the estate's rules: Dream, Spec and Story before code, each capability
   behind a flag, and the pins the catalog states (Python 3.14, the Django 5.2 line, PostgreSQL below 18).
@@ -334,3 +313,6 @@ An agent may propose a description or a term; a person accepts it, and the recor
   private sources, stay out of this repository. Every document is a draft:
   the name, the OKR bands and the stop rules are open, so no capability line is marked ready, this Dream stays
   `dreamt`, and nothing is built.
+- **2026-12-24, the concept.** An independent review of the landing found that this Dream said more about the
+  private concept than that it exists. Asked how much it should say, the operator chose "Trim to one line",
+  and the two passages were cut to the one sentence under *What is real*.
