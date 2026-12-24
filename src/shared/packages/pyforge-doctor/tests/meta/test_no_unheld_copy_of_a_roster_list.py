@@ -6,8 +6,8 @@ keys of a dict, or one string whose words are the names (``"a b c"``, ``"a,b,c"`
 roster's own top-level lists of two or more strings, so a list added there is scanned for with no edit here.
 
 ``KEPT`` names the copies that stay, by file and list. The two are compared both ways, which is what holds a kept copy
-to the roster: a copy that is changed no longer holds the list's names, so its row matches nothing and fails, and so
-does every row of a list the roster changes.
+to the roster: a copy that gains, loses or renames a name no longer holds the list's names, so its row fails, and so do
+the rows of a list whose names the roster changes.
 
 Not read: a literal with a name missing or one more beside the list's, a list joined with ``+``, ``dict(name=...)``
 keywords, a list of pairs, the members of a class, and a file that is not ``*.py``.
