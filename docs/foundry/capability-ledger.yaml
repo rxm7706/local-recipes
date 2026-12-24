@@ -1289,7 +1289,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    note: built by doctor Story 87.1 (done 2026-12-23); modes.md rule 10
+    note: built by doctor Story 87.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
@@ -4280,7 +4280,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
-    note: built by marshal Story 141.1 (done 2026-12-23); modes.md rule 10
+    note: built by marshal Story 141.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -4904,7 +4904,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: rebuild
     state: planned
-    note: built by scribe Stories 47.1 (done 2026-12-22), 47.2 and 47.3 (done 2026-12-23); modes.md rule 10
+    note: built by scribe Stories 47.1 (done 2026-12-22), 47.2 and 47.3 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
@@ -6618,7 +6618,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: built by steward Story 170.1 (done 2026-12-23); modes.md rule 10
+    note: built by steward Story 170.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
   - id: STEWRD-CAP-210
     spec: pyforge-steward
     station: pyforge-steward
@@ -6626,7 +6626,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: built by steward Stories 170.2 and 170.3 (done 2026-12-23); modes.md rule 10
+    note: built by steward Stories 170.2 and 170.3 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
   - id: STEWRD-CAP-211
     spec: pyforge-steward
     station: pyforge-steward
@@ -6634,7 +6634,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: built by steward Story 170.5 (done 2026-12-23); modes.md rule 10
+    note: built by steward Story 170.5 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
   - id: STEWRD-CAP-212
     spec: pyforge-steward
     station: pyforge-steward
@@ -6642,7 +6642,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: built by steward Story 171.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23
+    note: built by steward Story 171.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

@@ -34,8 +34,8 @@ Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a
 
 - Non-goal: rewriting published history; the fixtures, each of which writes into its own repository when no hook variable reaches it.
 - Not always seen by the hook: git runs a `commit-msg` hook when `git commit` makes a commit and when `git merge` makes a merge commit, unless `--no-verify` is given. `cherry-pick`, `revert`, `rebase`, `am` and `commit-tree` can each make a commit without it, so a fixture's identity is refused at the next `git commit` that runs its hooks, and may pass until then. A clone with no hooks installed refuses nothing (installing them is STEWRD-CAP-154's). A check of the commits a push sends was weighed and left out (the epic's memlog, 2026-12-23).
-- Not refused: an address the hook's list does not hold. "Reserved" in STEWRD-CAP-212 means the names that list holds, which the capability's block names; `internal`, `home.arpa`, `onion` and `alt` are not among them, and an address that looks real, such as `test@test.com`, passes.
-- A worktree runs its own copy of the hook script, so one that is behind `main` refuses nothing until it is refreshed. On 2026-12-23 that was 14 of the clone's 16 worktrees, the eight loop homes among them (the epic's retrospective, item 1).
+- "Reserved" in STEWRD-CAP-212 means the names the hook's list holds, which the capability's block names. `internal`, `home.arpa`, `onion` and `alt` are not on it: measured on 2026-12-23, `t@foo.internal`, `t@x.home.arpa`, `t@abc.onion`, `t@x.alt` and `test@test.com` each pass.
+- A worktree runs its own copy of the hook script. One whose copy predates Story 171.1 has no identity check until it is refreshed: on 2026-12-23 that was 14 of the clone's 16 worktrees, the eight loop homes among them (the epic's retrospective, item 1).
 
 ## References
 
