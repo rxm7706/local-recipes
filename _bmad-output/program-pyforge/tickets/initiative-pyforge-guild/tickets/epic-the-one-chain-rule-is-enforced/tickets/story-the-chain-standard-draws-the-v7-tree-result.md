@@ -45,26 +45,31 @@ not used.
 
 ## Checks
 
-Red first.
+Red first. "First commits" means the two commits that were recommitted with new messages before the hand-back.
 
 | Check | Commit | Exit | What it printed |
 | --- | --- | --- | --- |
-| `detectors-ci` | `3ff574c3` | 1 | 59 detectors selected; `docs-currency` is the one with findings; `platform-policy-suite` measured nothing |
-| `pyforge-doctor-live-test`, first run | the first two commits, before they were recommitted with new messages | 1 | 1 failed, 1657 passed: `test_live_sources_ticket_trace.py`, `timed out waiting for ticket store` |
-| `pyforge-doctor-live-test`, third run | `3ff574c3` | 1 | 1 failed, 1657 passed: the same test and message |
-| steward trigger map, first run | before `0857934f` | 1 | 3 failed, 66 passed: the new module was not in `ROOT_HANDOFF_INPUTS` |
-| `pyforge-doctor-live-test`, last run | `3ff574c3` | 0 | 1658 passed, then 4 passed |
+| `detectors-ci` | `42a8b0ab` | 1 | 59 detectors selected; `docs-currency` is the one with findings; `platform-policy-suite` measured nothing |
+| `detectors-ci` | `5696fdee` | 1 | `docs-currency`, and `ticket-trace`: this file did not name `CHNSTN-CAP-9`. Fixed in `42a8b0ab` |
+| `detectors-ci` | `3ff574c3` | 1 | `docs-currency`; this file was not tracked yet |
+| `pyforge-doctor-live-test` | `5696fdee` | 1 | 1658 passed; then 1 failed, 3 passed: the speed budget test, median 7.92 s of CPU against 5.0 s |
+| `pyforge-doctor-live-test` | `3ff574c3` | 1 | 1 failed, 1657 passed: `test_live_sources_ticket_trace.py`, `timed out waiting for ticket store` |
+| `pyforge-doctor-live-test` | first commits | 1 | 1 failed, 1657 passed: the same test and message |
+| steward trigger map | before `0857934f` | 1 | 3 failed, 66 passed: the new module was not in `ROOT_HANDOFF_INPUTS` |
+| `test_check_speed_budget.py` alone | `42a8b0ab` | 0 | 4 passed |
+| `pyforge-doctor-live-test` | `3ff574c3` | 0 | 1658 passed, then 4 passed |
+| `pyforge-doctor-live-test` | first commits | 0 | 1658 passed, then 4 passed |
+| `test_live_sources_ticket_trace.py` alone | first commits | 0 | 1 passed |
 | `pyforge-doctor-test` | `3ff574c3` | 0 | 3514 passed |
 | steward trigger map | `0857934f` | 0 | 69 passed; `git diff 0857934f 3ff574c3 --stat` names the standard and nothing else |
 | steward `test_cap_citations.py` | `3ff574c3` | 0 | 23 passed |
 | `lint-types` | `3ff574c3` | 0 | the `[lint-types]` ruff, ruff-format and mypy lines read `ok`; `[target-version] ok`; `[precommit-config] ok` |
-| `pyforge-doctor-live-test`, second run | the first two commits, before they were recommitted | 0 | 1658 passed, then 4 passed |
-| `test_live_sources_ticket_trace.py` alone | the first two commits, before they were recommitted | 0 | 1 passed |
 | `deferred-work-check` | before the row's title was reworded | 0 | `every Tier-3 deferral has a tracked twin` |
+| `ticket-trace` | the tree of `42a8b0ab` | 0 | `guild: 30 requirement ids declared` and no gap |
 
-The ticket-trace test passed in the second and last full live runs and when its module ran alone. The
-ticket store lock waits 30 seconds (`_bmad/method/scripts/tickets.py:3152`). During the last run `uptime` read load
-averages from 19 to 38 on 16 cores (`nproc`). I did not run the test at `d0845972`.
+The ticket store lock waits 30 seconds (`_bmad/method/scripts/tickets.py:3152`). `uptime` read load averages from 11 to
+38 on 16 cores (`nproc`) while these runs were going on. Each of the two live-suite tests that failed passed when its
+module ran alone. I did not run them at `d0845972`.
 
 `docs-currency` pages at `3ff574c3` against `d0845972` (6 red at the base, 9 on the branch):
 
