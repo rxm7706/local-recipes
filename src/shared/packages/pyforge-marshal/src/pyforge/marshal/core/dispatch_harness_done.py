@@ -22,8 +22,9 @@ is its ``blocked_reason`` beside ``status: blocked``; a review is its ``review``
 key (the level that ran) and its ``## Review`` section. v7.3.0 defines no
 verdict words for that section, so one line form alone is a verdict there and
 the section must end with it (``last_review_verdict``), as
-``_bmad/custom/bmad-agent-dev.toml`` tells a build. A file with no ``review``
-key is not read for a verdict. The old headings are still read where a file
+``_bmad/custom/bmad-agent-dev.toml`` tells a build. A markdown parser says
+where the section, its text and its code stand (marshal Story 142.5). A file
+with no ``review`` key is not read for a verdict. The old headings are still read where a file
 carries them, as they were.
 """
 
@@ -33,9 +34,12 @@ import ast
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from itertools import takewhile
+from itertools import takewhile, zip_longest
+from pathlib import PurePath
 
 import yaml
+from markdown_it import MarkdownIt
+from markdown_it.tree import SyntaxTreeNode
 
 from . import ticket_status
 from .dispatch_landing import DispatchLandingVerdict
@@ -141,7 +145,7 @@ def _frontmatter_scalar(text: str, key: str) -> str | None:
 def _frontmatter_text(text: str, key: str) -> str | None:
     """The text of a top-level frontmatter ``key`` as YAML reads it (marshal Story 142.1), its lines joined into one:
     quoted, plain, or a block of indented lines. ``None`` when the key is absent, and ``""`` when it is empty or YAML's
-    null. A value YAML cannot read, such as a plain sentence that holds a colon and a blank, is read as it is written."""
+    null. A value YAML cannot give, such as a plain sentence with a colon and a blank in it, is read as written."""
     name = key.removesuffix(":")
     opening = re.compile(rf"""(["']?){re.escape(name)}\1\s*:""")
     lines = _frontmatter_lines(text)
@@ -152,7 +156,7 @@ def _frontmatter_text(text: str, key: str) -> str | None:
         written = "\n".join([_strip_trailing_comment(line[opened.end() :].strip()), *block])
         try:
             value = yaml.safe_load("\n".join([line, *block]))[name]
-        except yaml.YAMLError, ValueError, TypeError:
+        except yaml.YAMLError, ValueError, TypeError, LookupError, AttributeError, RecursionError:
             value = written
         if value is None:
             return ""
@@ -374,15 +378,21 @@ def is_followup_review_spec(text: str) -> bool:
     return found is not None and found.count is ticket_status.Count.DONE and followup_review_recommended(text)
 
 
+def is_result_file(path: PurePath | None) -> bool:
+    """True when ``path`` is named as a v7.3.0 result file, ``<stem>-result.md`` (marshal Story 142.5). A v6 story
+    spec, ``spec-<key>-<title>.md``, is none, though its title may end in that word."""
+    return path is not None and path.name.endswith("-result.md") and not path.name.startswith("spec-")
+
+
 def parse_blocked_reason(text: str) -> str | None:
-    """The ``blocked_reason:`` a build leaves beside ``status: blocked``, or ``None``.
+    """The ``blocked_reason:`` a build leaves beside ``status: blocked`` in a v7.3.0 result file, or ``None``.
 
     ``tickets.py mark --blocked`` writes it quoted (marshal Story 139.2). A v7.3.0 build may also write the key
     itself (its ``references/verify-review.md``), in any form YAML has for a text."""
     return _frontmatter_text(text, _BLOCKED_REASON_KEY) or None
 
 
-def parse_blocking_condition(text: str) -> str | None:
+def parse_blocking_condition(text: str, *, path: PurePath | None = None) -> str | None:
     """The spec's own stated reason for ``status: blocked`` (Story 51.4).
 
     Checked in two forms, since the convention is not universal: a
@@ -391,9 +401,12 @@ def parse_blocking_condition(text: str) -> str | None:
     the value sometimes is). ``None`` when neither is present so callers
     fall back to a generic message rather than inventing one. A v7 plan's
     ``blocked_reason:`` (marshal Story 139.2), which ``tickets.py mark
-    --blocked`` writes, is read before both.
+    --blocked`` writes, is read before both: as a scalar like the other, or,
+    when ``path``, the file ``text`` came from, is a v7.3.0 result file, by
+    ``parse_blocked_reason`` (marshal Story 142.5).
     """
-    value = parse_blocked_reason(text) or _frontmatter_scalar(text, _BLOCKING_CONDITION_KEY)
+    reason = parse_blocked_reason(text) if is_result_file(path) else _frontmatter_scalar(text, _BLOCKED_REASON_KEY)
+    value = reason or _frontmatter_scalar(text, _BLOCKING_CONDITION_KEY)
     if value is not None:
         return value
     matches = list(_BLOCKING_CONDITION_BODY_RE.finditer(text))
@@ -442,23 +455,30 @@ _REVIEW_TRIAGE_LOG_HEADING_RE = re.compile(r"^##\s+Review Triage Log\s*$")
 
 # Marshal Story 142.1 (MARSHL-CAP-314): v7.3.0 records a "verdict" under ``## Review`` and gives it no words
 # (``references/finalize.md``, "Review Record"). So the gate reads no prose: one exact line is a verdict, it must end
-# the last review section, and a line that only looks like one refuses the file.
-_LEVEL_TWO_HEADING_RE = re.compile(r"^ {0,3}##(?:\s|$)")
-#: The word that makes a level-2 heading a review section's: ``review``, ``re-review``, ``rereview`` or the plural of
-#: one, whole. An underscore is emphasis, no letter.
-_REVIEW_WORD_RE = re.compile(r"(?<![^\W_])(?:re)?reviews?(?![^\W_])", re.IGNORECASE)
-_VERDICT_LINE_RE = re.compile(r"^(?:[-*] )?(\*\*)?Verdict: (PASS|FAIL)(?(1)\*\*)\s*$")
+# the last review section, and a line that only looks like one refuses the file. Story 142.5: a markdown parser says
+# what is a heading, a list, code or a comment. GitHub's tables are read too: the line below a row is another row.
+_MARKDOWN = MarkdownIt("commonmark").enable("table")
+#: The word that makes a heading of level 1 or 2 a review section's: ``review``, ``re-review``, ``rereview`` or the
+#: plural of one, whole: ``review_model`` is another word.
+_REVIEW_WORD_RE = re.compile(r"(?<!\w)_*(?:re)?reviews?_*(?!\w)", re.IGNORECASE)
+_VERDICT_LINE_RE = re.compile(r"^(\*\*)?Verdict: (PASS|FAIL)(?(1)\*\*)\s*$")
 #: A line whose first word is ``verdict`` and a colon after it. Blanks, list markers, quote marks and emphasis may
 #: stand before the word, and blanks and emphasis before the colon.
 _VERDICT_LOOK_RE = re.compile(r"^(?:[\s>*+_-]|\d+[.)])*verdict[\s*_]*:", re.IGNORECASE)
-_CODE_FENCE_RE = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+)*(`{3,}(?=[^`]*$)|~{3,})")
 _UNCOMMITTED_BLAME_SHA = "0" * 40
 
 #: Story 89.1: the status is not finished work, the file cannot be dated, or its last review failed.
 _LAND_ONLY_REFUSED_CODE = "MRS-DISP-063"
-#: Marshal Story 142.1: no exact line states the review's verdict. The last review section does not end with one, or a
-#: line of a review section only looks like one.
+#: Marshal Story 142.1: no exact line states the review's verdict. The last review section does not end with one, a
+#: line of a review section only looks like one, or a line below the last one is or looks like one, or the text is
+#: nested too deep to read (Story 142.5).
 _REVIEW_VERDICT_UNSTATED_CODE = "MRS-DISP-074"
+#: What a refusal tells the operator to write (Story 142.5).
+_VERDICT_LINE_RULE = (
+    "a line that is exactly `Verdict: PASS` or `Verdict: FAIL`, not indented, in no code, quote, table or HTML, with a "
+    "blank line above and below it"
+)
+_NESTED_TOO_DEEP = "a list, a quote or emphasis in the file is nested too deep for marshal's markdown parser to read"
 
 
 @dataclass(frozen=True)
@@ -483,11 +503,13 @@ class LandOnlySpecGateVerdict:
     unstated_review: str | None = None
     #: Story 142.1: the last line of the review sections that only looks like a verdict, which refuses the file.
     malformed_verdict: str | None = None
+    #: Story 142.5: the last line below the last review section that is a verdict or looks like one, which refuses too.
+    stray_verdict: str | None = None
 
     @property
     def refusal_code(self) -> str:
         """The finding code a refusal carries (Story 142.1)."""
-        if self.failed_heading is None and (self.unstated_review or self.malformed_verdict):
+        if self.failed_heading is None and (self.unstated_review or self.malformed_verdict or self.stray_verdict):
             return _REVIEW_VERDICT_UNSTATED_CODE
         return _LAND_ONLY_REFUSED_CODE
 
@@ -518,71 +540,126 @@ def iter_review_triage_heading_lines(spec_text: str) -> tuple[tuple[int, str], .
     return tuple(found)
 
 
-def _review_sections(spec_text: str) -> list[tuple[str, list[str]]]:
-    """The file's review sections (Story 142.1) in order, each as its heading and its lines that are not blank.
+def _source_lines(block: SyntaxTreeNode) -> range:
+    return range(*(block.map or (0, 0)))
 
-    A review section runs from a level-2 heading that holds the word ``_REVIEW_WORD_RE`` reads to the next level-2
-    heading, so a level-3 heading is a line of it; an earlier build's ``## Review Triage Log`` opens none. A code fence
-    is left out with its lines, and one that never closes runs to the end of the file."""
-    sections: list[tuple[str, list[str]]] = []
-    inside = False
-    fence: str | None = None
-    for line in spec_text.splitlines():
-        if fence is not None:
-            mark = line.strip()
-            if mark.startswith(fence) and not mark.strip(fence[0]):
-                fence = None
-            continue
-        opened = _CODE_FENCE_RE.match(line)
-        if opened is not None:
-            fence = opened.group(1)
-        elif _LEVEL_TWO_HEADING_RE.match(line):
-            heading = line.strip()
-            inside = bool(_REVIEW_WORD_RE.search(heading)) and not _REVIEW_TRIAGE_LOG_HEADING_RE.match(heading)
-            if inside:
-                sections.append((heading, []))
-        elif inside and line.strip():
-            sections[-1][1].append(line)
-    return sections
+
+def _heading_text(heading: SyntaxTreeNode) -> str:
+    """The words of a heading as a reader sees them, without the marks around them."""
+    return "".join(
+        part.content if part.type in ("text", "code_inline") else " " * part.type.endswith(("break", "html_inline"))
+        for part in heading.walk()
+    )
+
+
+def _readings(page: SyntaxTreeNode, lines: Sequence[str]) -> dict[int, str]:
+    """What the gate reads in a line of ``page``, by its index (Story 142.5): ``PASS`` or ``FAIL`` in a verdict,
+    ``malformed`` in a line that only looks like one, and nothing in code or in an HTML block that is one comment.
+
+    A verdict is a line of a paragraph, or of a paragraph of a list's item, after the item's marker where it has one.
+    That paragraph or list stands on the page itself, in no quote and in no other item. Its line is not indented."""
+    readings: dict[int, str] = {}
+    for block in page.walk(include_self=False):
+        holder = block.parent
+        comment = block.type == "html_block" and not _skip_leading_banner(block.content)
+        if comment or block.type in ("fence", "code_block"):
+            readings.update(dict.fromkeys(_source_lines(block), ""))
+        elif block.type == "heading" and _VERDICT_LOOK_RE.match(_heading_text(block)):
+            readings[_source_lines(block).start] = "malformed"
+        elif block.type == "paragraph" and block.level <= 2 and holder is not None and holder.type != "blockquote":
+            marker = "" if holder.is_root else f"{holder.info}{holder.markup} "
+            for index in _source_lines(block):
+                if (verdict := _VERDICT_LINE_RE.match(lines[index].removeprefix(marker))) is not None:
+                    readings[index] = verdict.group(2)
+    for index, line in enumerate(lines):
+        if _VERDICT_LOOK_RE.match(line):
+            readings.setdefault(index, "malformed")
+    return readings
+
+
+def _review_sections(spec_text: str) -> tuple[list[tuple[str, list[tuple[str, str]]]], list[str]] | None:
+    """The file's review sections (Story 142.1) in order, as markdown reads the text below the frontmatter (Story
+    142.5): each as its heading's line and its lines that are not blank, a line with what ``_readings`` gives for it.
+    Beside them, the lines below the last one that ``_readings`` gives anything for. ``None`` when the text is nested
+    too deep: the parser drops what a list or a quote at its limit holds, and its tree of deep emphasis raises.
+
+    A review section runs from a heading of level 1 or 2 that holds the word ``_REVIEW_WORD_RE`` reads to the next
+    heading of level 1 or 2, and below one of level 1 no line is a verdict. An earlier build's ``## Review Triage Log``
+    opens none. A heading that looks like a verdict, or is one with a ``---`` or ``===`` below it, is a line of the
+    section. A line between two review sections is in neither, and what it says is not read."""
+    below = len(front) + 2 if (front := _frontmatter_lines(spec_text)) else 0
+    body = "".join(_skip_leading_banner(spec_text).splitlines(keepends=True)[below:])
+    lines = re.split(r"\r\n?|\n", body)
+    try:
+        tokens = _MARKDOWN.parse(body)
+        page = SyntaxTreeNode(tokens)
+        readings = _readings(page, lines)
+    except RecursionError:
+        return None
+    if any(token.nesting == 1 and token.level >= _MARKDOWN.options.maxNesting - 1 for token in tokens):
+        return None
+    headings = [b for b in page.children if b.tag in ("h1", "h2") and not any(map(readings.get, _source_lines(b)))]
+    sections: list[tuple[str, list[tuple[str, str]]]] = []
+    end = len(lines)
+    for heading, following in zip_longest(headings, headings[1:]):
+        written = lines[_source_lines(heading).start].strip()
+        if _REVIEW_WORD_RE.search(_heading_text(heading)) and not _REVIEW_TRIAGE_LOG_HEADING_RE.match(written):
+            end = len(lines) if following is None else _source_lines(following).start
+            held = [
+                (lines[i], readings.get(i, "")) for i in range(_source_lines(heading).stop, end) if lines[i].strip()
+            ]
+            if heading.tag == "h1":
+                held = [(line, reading if reading == "malformed" else "") for line, reading in held]
+            sections.append((written, held))
+    return sections, [lines[i].strip() for i in range(end, len(lines)) if readings.get(i)]
 
 
 def last_review_verdict(spec_text: str) -> tuple[str, bool] | None:
     """The verdict of the file's last review section (Story 142.1), as ``(entry, failed)``, or ``None`` when the last
     line of that section is no verdict.
 
-    A verdict is a line that is exactly ``Verdict: PASS`` or ``Verdict: FAIL``, after an optional list marker and
-    within optional ``**``."""
-    sections = _review_sections(spec_text)
+    A verdict is a line of a paragraph, or of a paragraph of a list's item, that stands in the section itself and is
+    exactly ``Verdict: PASS`` or ``Verdict: FAIL``, after an optional list marker and within optional ``**``."""
+    sections, _below = _review_sections(spec_text) or ([], [])
     if not sections or not sections[-1][1]:
         return None
     heading, lines = sections[-1]
-    verdict = _VERDICT_LINE_RE.match(lines[-1])
-    return None if verdict is None else (f"{heading}: Verdict: {verdict.group(2)}", verdict.group(2) == "FAIL")
+    verdict = lines[-1][1]
+    return (f"{heading}: Verdict: {verdict}", verdict == "FAIL") if verdict in ("PASS", "FAIL") else None
 
 
 def malformed_verdict_line(spec_text: str) -> str | None:
-    """The last line of the file's review sections that only looks like a verdict (Story 142.1), or ``None``: its first
-    word is ``verdict``, in any letter case, a colon follows, and it is no verdict ``last_review_verdict`` reads."""
-    last: str | None = None
-    for _heading, lines in _review_sections(spec_text):
-        for line in lines:
-            if _VERDICT_LOOK_RE.match(line) and not _VERDICT_LINE_RE.match(line):
-                last = line.strip()
-    return last
+    """The last line of the file's review sections that only looks like a verdict (Story 142.1), or ``None``: it stands
+    outside code and comments, its first word is ``verdict``, in any letter case, a colon follows, and it is no verdict
+    ``last_review_verdict`` reads."""
+    sections, _below = _review_sections(spec_text) or ([], [])
+    found = [line.strip() for _heading, lines in sections for line, reading in lines if reading == "malformed"]
+    return found[-1] if found else None
+
+
+def stray_verdict_line(spec_text: str) -> str | None:
+    """The last line below the file's last review section that is a verdict or looks like one (marshal Story 142.5), or
+    ``None``: a later round of review whose heading lacks the word may have written it."""
+    _sections, below = _review_sections(spec_text) or ([], [])
+    return below[-1] if below else None
 
 
 def _unstated_review(spec_text: str, level: str) -> str | None:
     """What a file whose last review section ends with no verdict line has in its place (Story 142.1), or ``None`` when
-    the file owes no verdict: its ``review`` key names no ``level``, and no line of a review section states one."""
-    sections = _review_sections(spec_text)
-    stated = any(_VERDICT_LINE_RE.match(line) for _heading, lines in sections for line in lines)
+    the file owes no verdict: its ``review`` key names no ``level``, and no line of a review section states one. A file
+    that ``_review_sections`` cannot read is refused with any ``level``."""
+    if (read := _review_sections(spec_text)) is None:
+        return _NESTED_TOO_DEEP
+    sections, _below = read
+    stated = any(reading in ("PASS", "FAIL") for _heading, lines in sections for _line, reading in lines)
     if level.lower() in ("", "none") and not stated:
         return None
     if not sections:
         return f"its `review` key names a {level!r} review and it has no review section"
     heading, lines = sections[-1]
-    end = f"ends with the line {lines[-1].strip()!r}" if lines else "holds no line"
-    return f"its last review section, {heading!r}, {end}"
+    last = lines[-1][0] if lines else ""
+    end = f"ends with the {'indented ' * last[:1].isspace()}line {last.strip()!r}, which is not read as a verdict"
+    return f"its last review section, {heading!r}, {end if lines else 'holds no line'}"
 
 
 def _blame_recency_key(fact: LineBlameFact) -> tuple[int, int]:
@@ -621,7 +698,8 @@ def evaluate_land_only_spec_gate(
     heading of a ``## Review Triage Log``, by git blame, is an earlier build's record. The verdict line that ends the
     last review section (``last_review_verdict``) is a v7.3.0 build's, and it is read in a file with the ``review`` key,
     which that build writes. There a line that only looks like a verdict (``malformed_verdict_line``) refuses the file,
-    beside a passing line too, and so does the lack of a verdict the file owes (``_unstated_review``)."""
+    beside a passing line too, and so do a verdict below the last review section (``stray_verdict_line``) and the lack
+    of a verdict the file owes (``_unstated_review``)."""
     if blame is None:
         return LandOnlySpecGateVerdict(
             permitted=False,
@@ -648,16 +726,19 @@ def evaluate_land_only_spec_gate(
     level = _frontmatter_text(spec_text, _REVIEW_LEVEL_KEY)
     review = None if level is None else last_review_verdict(spec_text)
     malformed_verdict = None if level is None else malformed_verdict_line(spec_text)
-    if failed_heading is None and malformed_verdict is None and review is not None:
+    stray_verdict = None if level is None else stray_verdict_line(spec_text)
+    unread = malformed_verdict is not None or stray_verdict is not None
+    if failed_heading is None and not unread and review is not None:
         entry, failed = review
         failed_heading = entry if failed else None
-    if not status_ok or failed_heading is not None or malformed_verdict is not None:
+    if not status_ok or failed_heading is not None or unread:
         return LandOnlySpecGateVerdict(
             permitted=False,
             spec_status=spec_status,
             failed_heading=failed_heading,
             unevaluable=False,
             malformed_verdict=malformed_verdict,
+            stray_verdict=stray_verdict,
         )
     unstated_review = None if level is None or review is not None else _unstated_review(spec_text, level)
     return LandOnlySpecGateVerdict(
@@ -676,11 +757,9 @@ def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateV
     if verdict.unevaluable:
         detail = "the file's lines could not be read from git, which dates its Review Triage Log"
     elif verdict.unstated_review is not None:
-        detail = (
-            f"{verdict.unstated_review}, and the last review section must end with a line that is exactly "
-            "`Verdict: PASS` or `Verdict: FAIL`"
-        )
-        land = "or end its last review section with the review's verdict line to land finished work"
+        detail = verdict.unstated_review
+        step = f"give the file a last review section headed `## Review` that ends with {_VERDICT_LINE_RULE},"
+        land = f"or {'nest that text less deep' if detail == _NESTED_TOO_DEEP else step} to land finished work"
     else:
         detail = f"worktree spec status is {status!r}"
         steps: list[str] = []
@@ -690,9 +769,14 @@ def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateV
         if verdict.malformed_verdict is not None:
             detail += (
                 f", and the line {verdict.malformed_verdict!r} of a review section looks like a verdict and is not "
-                "exactly `Verdict: PASS` or `Verdict: FAIL`"
+                "read as one"
             )
-            steps.append("write the review's verdict on that line in one of the two forms")
+            steps.append(f"write its verdict as {_VERDICT_LINE_RULE}, or take the line away")
+        if verdict.stray_verdict is not None:
+            detail += (
+                f", and the line {verdict.stray_verdict!r} stands below the last review section, in no review section"
+            )
+            steps.append("take that line away, or write its verdict at the end of the last review section")
         if steps:
             land = f"or {' and '.join(steps)}, with the status in-review, built or done, to land finished work"
     return (

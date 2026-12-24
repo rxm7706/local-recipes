@@ -2001,8 +2001,9 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-DISP-072",
         "MRS-DISP-073",
         # Marshal Story 142.1 (CAP-314): the land-only re-dispatch of a file with a `review` key where no exact line
-        # states the review's verdict: the last review section does not end with `Verdict: PASS` or `Verdict: FAIL`, or
-        # a line of one only looks like a verdict -- ERROR, exit before verify/land, as MRS-DISP-063 does.
+        # states the review's verdict: the last review section does not end with `Verdict: PASS` or `Verdict: FAIL`, a
+        # line of one only looks like a verdict, or a line below the last one is or looks like one (Story 142.5), or the
+        # text is nested too deep to read -- ERROR, exit before verify/land, as MRS-DISP-063 does.
         "MRS-DISP-074",
         # Story 28.2, the same layer on the OTHER engine: `marshal factory
         # spin` launches `bmad-loop run`, and bmad-loop -- not marshal --

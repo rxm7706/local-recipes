@@ -43,6 +43,7 @@ from ..core.dispatch_harness_done import (
     HOLD_LANDING_PAYLOAD_KEY,
     FollowupReview,
     has_auto_run_result,
+    is_result_file,
     parse_baseline_revision,
     parse_blocked_reason,
     parse_blocking_condition,
@@ -830,7 +831,9 @@ def _spec_land_block_reason(
         )
     ):
         return None
-    return parse_blocking_condition(spec_text) or ("harness produced no changes beyond the tracked spec")
+    ticket_file = _ticket_file(repo_root=repo_root, slug=slug, story_key=story_key, worktree=worktree)
+    reason = parse_blocking_condition(spec_text, path=ticket_file)
+    return reason or "harness produced no changes beyond the tracked spec"
 
 
 def _journal_dispatch_blocked(
@@ -878,13 +881,12 @@ def _journal_dispatch_blocked(
     return counter
 
 
-def _ticket_file_is_a_result(*, repo_root: Path, slug: str, story_key: str, worktree: Path) -> bool:
-    """True when the ticket's file in the worktree is a v7.3.0 result file, ``<stem>-result.md`` (marshal Story
-    142.1), and not a plan or a v6 story spec."""
+def _ticket_file(*, repo_root: Path, slug: str, story_key: str, worktree: Path) -> Path | None:
+    """The ticket's plan or v7.3.0 result file in the worktree, or ``None`` where a v6 story spec stands for it
+    (marshal Story 142.5)."""
     if dispatch_core.ticket_initiative(repo_root, slug) is None:
-        return False
-    ticket_file = dispatch_core.ticket_plan_path(worktree, slug, story_key)
-    return ticket_file is not None and ticket_file.name.endswith("-result.md")
+        return None
+    return dispatch_core.ticket_plan_path(worktree, slug, story_key)
 
 
 def _blocked_halt_reason(
@@ -930,17 +932,16 @@ def _blocked_halt_reason(
     )
     if spec_text is None or parse_spec_status(spec_text) != "blocked":
         return None, False
+    ticket_file = _ticket_file(repo_root=repo_root, slug=slug, story_key=story_key, worktree=worktree)
     if not has_auto_run_result(spec_text):
-        if _ticket_file_is_a_result(repo_root=repo_root, slug=slug, story_key=story_key, worktree=worktree):
-            return parse_blocked_reason(spec_text), False
-        return None, False
+        return (parse_blocked_reason(spec_text) if is_result_file(ticket_file) else None), False
     baseline = parse_baseline_revision(spec_text)
     if baseline is None:
         return None, False
     if baseline != git_facts.baseline_head_sha:
         return None, True
-    reason = parse_blocking_condition(spec_text) or ("harness halted on its own tracked spec's status: blocked")
-    return reason, False
+    reason = parse_blocking_condition(spec_text, path=ticket_file)
+    return reason or "harness halted on its own tracked spec's status: blocked", False
 
 
 def _attempted_change_patch_paths(worktree: Path) -> tuple[Path, ...]:

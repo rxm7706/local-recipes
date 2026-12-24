@@ -41,6 +41,8 @@ jsonschema = ">=4.25"
 # marshal lazily imports still shipped; suite green); DW-marshal-bmad-loop-0-12-cap-2026-09-26.
 # 2026-12-06: cap widened <0.13 -> <0.14 — bmad-loop 0.13.2 verified (Story 1.13).
 bmad-loop = ">=0.11.0,<0.14"
+# Story 142.5: the land gate reads a result file's sections with it.
+markdown-it-py = ">=4.2,<5"
 pyforge-core = { path = "../pyforge-core" }
 # Story 10.1: Genesis's template engine (architecture Stack table, AD-52).
 # Imported nowhere but seed/engine/copier.py (P-02, proven by
