@@ -4,7 +4,7 @@ It moves a throwaway worktree's BMAD-METHOD rows to a prerelease tag in the invo
 runbook documents (``NEXT_REHEARSAL_ARGV``, which ``tests/meta/test_release_cadence_runbook.py`` holds to that
 runbook token for token): the pre-flight and the add form of the apply together, with ``node`` on no PATH but the
 Guild environment's, which the Skills CLI's PATH gains.
-It proves CAP-37's rehearsal, with CAP-14 as amended.
+It proves CAP-37's rehearsal, with CAP-14 and CAP-15 as amended.
 It is report-only fixture proof, never live proof: every program the apply runs is ``upgrade_testkit.FakeTools``,
 and ``tmp_path`` stands in for the throwaway worktree.
 """
