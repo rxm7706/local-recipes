@@ -1526,8 +1526,8 @@ def apply_bmad_core_upgrade(
     if form != "update" and not install_ids:
         raise UpgradeError(
             f"{_MODULE_SET_RELATIVE_PATH.as_posix()} names no usable `install_ids` (a list of agent ids, each of "
-            "lower-case letters, digits and hyphens), the ids the Skills CLI is given: refuse to apply (the harness "
-            "names are not passed in their place)"
+            "lower-case letters, digits and hyphens, a letter or a digit first), the ids the Skills CLI is given: "
+            "refuse to apply (the harness names are not passed in their place)"
         )
     cli = skills_cli or default_skills_cli(repo)
     env = _skills_env(repo)

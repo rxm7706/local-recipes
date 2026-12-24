@@ -1753,7 +1753,7 @@ def test_v7_an_install_id_that_is_no_id_is_refused_and_no_partial_list_is_passed
 
 
 def test_v7_an_install_id_that_is_no_id_does_not_stop_what_only_reads_the_module_set(tmp_path, monkeypatch, capsys):
-    """Story 172.2's second review: the refusal belongs to what installs. A reader that lists or reports names no
+    """Story 172.2's third review: the refusal belongs to what installs. A reader that lists or reports names no
     agent, so an entry that is no id leaves it as it was: the record is read, the list prints, the hint for a module
     stands, and the command steward prints names no agent."""
     from pyforge.steward import provision

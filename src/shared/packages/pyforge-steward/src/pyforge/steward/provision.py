@@ -2172,10 +2172,10 @@ def provision_row(name: str, *, cwd: str | Path, only: tuple[str, ...] | None = 
     if not wanted:
         raise RuntimeError(f"the row {name!r} of {skill_tree.MODULE_SET.as_posix()} names no skill")
     if record.bad_install_ids:
-        # No partial list is passed, and no entry the CLI would read as an option, as every agent or as two ids.
+        # No partial list is passed, and no entry the CLI would read as an option or as every agent.
         raise RuntimeError(
             f"{skill_tree.MODULE_SET.as_posix()}: `install_ids` holds {record.bad_install_ids[0]}, which is no id "
-            "(an id is lower-case letters, digits and hyphens), so nothing is run"
+            "(an id is lower-case letters, digits and hyphens, a letter or a digit first), so nothing is run"
         )
     if not record.install_ids:
         # STEWRD-REQ-81: the harness names the module set still holds are not passed in their place.

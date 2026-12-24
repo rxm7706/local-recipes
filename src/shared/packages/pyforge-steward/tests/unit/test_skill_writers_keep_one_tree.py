@@ -738,3 +738,39 @@ def test_a_harness_link_that_resolves_nowhere_is_replaced(tmp_path: Path) -> Non
     assert notes == ()
     assert os.readlink(entry) == "../../.agents/skills/skf-alpha"
     assert entry.resolve() == (root / CANONICAL / "skf-alpha").resolve()
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["claude-code", "devin", "universal", "github-copilot", "kimi-code-cli", "a1", "1a", "x"],
+)
+def test_an_agent_id_is_an_install_id(value: str) -> None:
+    """Story 172.2: lower-case letters, digits and hyphens, a letter or a digit first."""
+    assert skill_tree.is_install_id(value)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "",
+        " ",
+        "*",
+        "-a",
+        "--global",
+        " --global",
+        "claude-code devin",
+        "Claude-Code",
+        "claude_code",
+        "claude.code",
+        "claude-code\n",
+        "claude/code",
+        5,
+        None,
+        ["claude-code"],
+    ],
+    ids=repr,
+)
+def test_what_is_not_one_agent_id_is_no_install_id(value: object) -> None:
+    """Story 172.2's reviews: a blank, a star, an option, two ids in one string, an upper-case letter, an underscore,
+    a dot, a line end, a separator, and anything that is no string."""
+    assert not skill_tree.is_install_id(value)
