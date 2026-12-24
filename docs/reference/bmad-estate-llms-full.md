@@ -18,7 +18,7 @@
 <!-- bmad-estate-digest: installed=2637bc5a0bb2 -->
 <!-- bmad-estate-digest: skills=aa44e3f4497f -->
 <!-- bmad-estate-digest: phases=1d21fa04d974 -->
-<!-- bmad-estate-digest: suite=f0e1e5ec1e08 -->
+<!-- bmad-estate-digest: suite=f14b686e7a42 -->
 <!-- bmad-estate-digest: pins=93c97b4b8e3a -->
 <!-- bmad-estate-digest: harness=4fb25d48b90d -->
 <!-- bmad-estate-digest: cadence=29ef1a5cd229 -->
@@ -294,12 +294,12 @@ never re-decided) and each member's `recipes/<member>/recipe.yaml`. 6 active mem
 
 | Member | Register version | Install class | Verdict | Wielder | Provisioning path | Hazards | Local recipe |
 |---|---|---|---|---|---|---|---|
-| `bmad-method` | 6.12.0 | installer-tree | wield (substrate) | all stations | steward Epic 14 (`upgrade bmad-core`) | installed-stage caveat: pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml` | 7.3.0 |
-| `bmad-loop` | 0.11.1 | runner-home | wield | marshal (wrap, never absorb) | `steward provision --runner bmad-loop --env …` | npm-invisible; uv-from-git native path | 0.13.2 |
-| `bmad-method-test-architecture-enterprise` | 1.24.0 | module | **wield — full adoption** | marshal (workflows, review lens), warden (advisory) | `steward provision --module tea` | replaces `_bmad/scripts/bmad_tea_playwright.py` + 2 meta-tests (equivalence check first) | 4.10.3 |
-| `bmad-module-skill-forge` | 2.1.0 | own-installer (custom-module registration kept) | wield | all stations (domain skills) | `bmad-module-skill-forge install/update`; `--module skf` refused | never `uninstall` (deletes 121 skill dirs); marketplace.json omits `skf-campaign` | 13.0.1 |
-| `bmad-eval-quality` | 0.2.0.dev0 @3172162f | cli | wield (pilot) | warden, marshal (reviewer measurement) | pixi pin; tasks `eval-quality-smoke` / `-review-twin-run` / `-review-replay` | npm 0.1.0 lacks `score`; exact commit pin load-bearing; `__win` variant missing | 10.3.0 |
-| `bmad-manticore` | 3.1.0.dev0 @c9bcf759 | module (`--custom-source`) | **wield — Herald studio** | herald | native: `npx bmad-method install --directory $PYFORGE_STUDIO_ROOT --custom-source https://github.com/bmad-code-org/bmad-manticore --yes --tools <full tool-id list>` in `$PYFORGE_STUDIO_ROOT` (default `~/pyforge-studio/`, declared once per machine — AD-3); `--directory` and `--yes --tools <ids>` are REQUIRED for a non-interactive run (the bare command hangs on an unanswerable `Installation directory:` prompt, proven across 3 attempts) — full command in `docs/how-to/manticore-studio.md` (this cell cites, never restates) | 3.0 upgrade wipes the studio's `_bmad/` + `_bmad-output/`; G109 renumber (tag 1.0.1 vs 3.1.0.dev0); needs uv, ffmpeg, node, git (ffmpeg confirmed absent on this machine, 46.6); the installed module tracks `main`/`next` (unpinned, floating) — unlike every other custom module in this register (skf pinned v2.1.0, this same package's OWN conda recipe pinned @c9bcf759) — so re-running the sanctioned command later can silently install a different Manticore version with no lockfile or version-check anywhere (review finding, 46.6, recorded as an open reproducibility risk, not resolved here) | 4.0.0 |
+| `bmad-method` | 7.3.0 | installer-tree | wield (substrate) | all stations | `pyforge steward upgrade bmad-core --target <ref>` moves the BMAD-METHOD rows of the module set; `pyforge steward provision --module <row>` installs one row at its ref | a module code without `#<ref>`, and `bmad-install-all`, install branch heads: neither is run against this tree (STEWRD-CAP-196); `bmad-method install` refuses `--custom-source` (exit 2, run 2026-12-24) | 7.3.0 |
+| `bmad-loop` | 0.13.2 | runner-home | wield | marshal (wrap, never absorb) | skills: `pyforge steward provision --module bmad-loop`; a loop home: `marshal init <slug>` | the loop homes are parked (`LOOP_HOMES_PARKED`, marshal Story 139.7), and `marshal factory spin` with them (`MRS-SPIN-019`) | 0.13.2 |
+| `bmad-method-test-architecture-enterprise` | 4.10.3 | module-set row `tea` | **wield — full adoption** | marshal (workflows, review lens), warden (advisory) | `pyforge steward provision --module tea` | no environment holds its command-line tools (`tea-test-review` and the rest), so marshal's lens runs the skill `bmad-tea-test-review`, and warden's advisory runs it through the runner the operator names; `scripts/bmad_tea_playwright.py` stays in use beside it, since the equivalence report of 2026-09-07 passed for none of the eight stations (MARSHL-CAP-45) | 4.10.3 |
+| `bmad-module-skill-forge` | 14.2.0 | module-set row `skf` (`own-installer` is the class the probe reads) | wield | all stations (domain skills) | `pyforge steward provision --module skf` | setup copies its scripts to `_bmad/skf/scripts/`, which the row's `scripts_digest` holds; no environment installs its conda package | 14.2.0 |
+| `bmad-eval-quality` | 10.3.0 | cli | wield (pilot) | warden, marshal (reviewer measurement) | `pyforge steward provision --env pyforge-steward` (`pyforge-guild` holds it too); tasks `eval-quality-smoke` / `-review-twin-run` / `-review-replay` in `pyforge-guild` | `eval-quality-review-twin-run` starts `claude -p` sessions | 10.3.0 |
+| `bmad-manticore` | — | studio module (its skills come by the Skills CLI, into a root outside this repository) | **wield — Herald studio** | herald | `bmad-method install --directory <studio root> --modules core-tools --yes --tools <ids>`, then the Skills CLI's `add` run in the studio root, then `bmad setup`; the full commands are in `docs/how-to/manticore-studio.md` (this cell cites, never restates), and the studio root is `$PYFORGE_STUDIO_ROOT`, by default `~/pyforge-studio` | the skills come from the `main` branch of its repository at no pinned ref, so a later run can install another Manticore (review finding, 46.6; the studio's own `skills-lock.json` names the commit); the render needs `ffmpeg`, which `pixi.toml` does not declare | 4.0.0 |
 
 Deprecated catalog rows (kept for drift completeness, never a metapackage run-dep): `bmad-builder`, `bmad-creative-intelligence-suite`, `bmad-utility-skills`, `bmad-labs-skills`, `bmad-module-template`, `bmad-dashboard`, `mybmad-dashboard`, `bmad-method-wds-expansion`, `bmad-autopilot`, `bmad-dashboard-extension`, `bmalph`.
 
@@ -307,16 +307,7 @@ Deprecated catalog rows (kept for drift completeness, never a metapackage run-de
 
 The register version, the `pixi.toml` floor, the local recipe and the ref `skills-lock.json` pins for the member's repository (a release tag read as its version).
 
-| Member | Source | Source | Source | Source |
-|---|---|---|---|---|
-| `bmad-method` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 7.3.0 | `recipes/bmad-method/recipe.yaml` → 7.3.0 | `skills-lock.json` → 7.3.0 |
-| `bmad-loop` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 0.11.1 | `pixi.toml` → 0.13.2 | `recipes/bmad-loop/recipe.yaml` → 0.13.2 | `skills-lock.json` → 0.13.2 |
-| `bmad-method-test-architecture-enterprise` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 1.24.0 | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml` → 4.10.3 | `skills-lock.json` → 4.10.3 | — |
-| `bmad-module-skill-forge` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 2.1.0 | `recipes/bmad-module-skill-forge/recipe.yaml` → 13.0.1 | `skills-lock.json` → 14.2.0 | — |
-| `bmad-eval-quality` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 0.2.0.dev0 @3172162f | `pixi.toml` → 10.3.0 | `recipes/bmad-eval-quality/recipe.yaml` → 10.3.0 | — |
-| `bmad-manticore` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 3.1.0.dev0 @c9bcf759 | `recipes/bmad-manticore/recipe.yaml` → 4.0.0 | — | — |
-
-Rendered as read; the reconcile is steward's (a deferred-work row), never this generator's.
+None: every active member's register version, `pixi.toml` floor, local recipe and lock ref agree.
 
 ### Skill routing (register § 2 — one wielding station per adopted skill)
 
@@ -328,15 +319,15 @@ Rendered as read; the reconcile is steward's (a deferred-work row), never this g
 | `bmad-os-diataxis`, `bmad-os-audit-file-refs`, `bmad-os-editorial-review-translation` | utility-skills | scribe | scribe 7.1 |
 | `bmad-os-gh-triage` | utility-skills | marshal | marshal 31.6 |
 | `bmad-os-skill-to-bundle` | utility-skills | steward | 46.2 |
-| `bmad-tea`, `bmad-tea-*` (8 workflows), `bmod-tea` | TEA | marshal (workflows, review lens); warden (advisory) | marshal 31.1–31.3, warden 11.2, 164.1 |
-| `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner`, `bmad-bmb-setup` | bmad-builder | steward | 46.4 |
+| `bmad-tea`, `bmad-tea-*` (8 workflows), `bmod-tea` | TEA | marshal (workflows, review lens); warden (advisory) | marshal 31.1–31.3, warden 11.2, 164.1, 173.2 |
+| `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner`, `bmad-bmb-setup` | bmad-builder | steward | 46.4, 164.1 |
 | `mc-*` (15) | manticore | herald (studio only) | herald 18.1 |
 | `mcp-builder` | labs | atlas | atlas 24.1 |
 | `slides-generator` | labs | herald | herald 18.3 |
 | `multi-repo-git-ops` | labs | marshal | marshal 31.6 |
 | `release-please` | labs | steward | 46.5 |
 | `eval-quality` CLI | eval-quality | warden / marshal | 45.2 |
-| `bmad-cis-*` (10) | CIS | herald, scribe | 46.8 |
+| `bmad-cis-*` (10) | CIS | herald, scribe | 46.8, 164.1 |
 | `skf-*` (16) | skf | all stations | — |
 
 ## 5. Pins (`bmad-*` in `pixi.toml`)

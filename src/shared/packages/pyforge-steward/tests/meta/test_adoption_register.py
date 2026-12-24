@@ -9,6 +9,10 @@ live tree:
   key, never a bare lifecycle-status word (`done`, `blocked`, `backlog`,
   `in-progress`, `ready`) -- word-boundary matched so "unblocked" is not a
   false positive.
+- STEWRD-REQ-84 (steward Story 173.3): every § 1 version cell holds the
+  versions the tree has for the member -- its conda records in `pixi.lock`, the
+  refs of its rows in the module set and the refs of its skills in
+  `skills-lock.json` -- and no version for a member none of them names.
 - AD-2 (routing home): for every § 2 skill whose dir currently exists on
   disk, `CLAUDE.md` never mentions it; and when the row names exactly one
   wielding station, that station's persona skill (`bmad-agent-<station>`)
@@ -454,16 +458,136 @@ def test_wired_column_agrees_with_live_pipeline_truth_for_every_row():
     assert len(SUITE_PACKAGES) == 13, "the story's own '13-row register' claim assumes 13 members"
 
 
+# ── § 1 version cells against the tree (Story 173.3) ────────────────────────
+
+LOCK_RELATIVE = "pixi.lock"
+MODULE_SET_RELATIVE = "docs/governance/bmad-module-set.toml"
+SKILLS_LOCK_RELATIVE = "skills-lock.json"
+
+#: What brings the register up to date after a source moved, printed with each stale row.
+_REGISTER_RECONCILE = (
+    f"write that text after the member's name in {REGISTER_RELATIVE} § 1, then run "
+    "`pixi run -e pyforge-guild scribe catalog bmad-estate --write`, whose page reads the register"
+)
+
+
+def _ref_version(ref: str) -> str:
+    """`v7.3.0` -> `7.3.0`; a commit is its own text."""
+    return re.sub(r"^v(?=\d)", "", ref)
+
+
+def _tree_versions(root: Path, member: str, repo: str) -> dict[str, set[str]]:
+    """`{source file: versions}` the tree holds for a member: its conda package's records in `pixi.lock`, and the refs
+    of its repository's rows in the module set and of its repository's skills in `skills-lock.json`."""
+    record = re.compile(
+        rf"^\s*- conda: \S+/{re.escape(member)}-(?P<version>[^-/\s]+)-[^-/\s]+\.(?:conda|tar\.bz2)\s*$", re.MULTILINE
+    )
+    lock_text = (root / LOCK_RELATIVE).read_text(encoding="utf-8")
+    module_set = tomllib.loads((root / MODULE_SET_RELATIVE).read_text(encoding="utf-8"))
+    skills = json.loads((root / SKILLS_LOCK_RELATIVE).read_text(encoding="utf-8"))["skills"]
+    found = {
+        LOCK_RELATIVE: {match["version"] for match in record.finditer(lock_text)},
+        MODULE_SET_RELATIVE: {_ref_version(row["ref"]) for row in module_set["source"] if row["repo"] == repo},
+        SKILLS_LOCK_RELATIVE: {_ref_version(e["ref"]) for e in skills.values() if e.get("source") == repo},
+    }
+    return {source: versions for source, versions in found.items() if versions}
+
+
+def _stale_version_cells(root: Path, repos: dict[str, str]) -> list[str]:
+    """One line for each § 1 row whose version text is not what the tree holds, saying what each side reads.
+
+    The text wanted is the version every source agrees on, or each distinct one joined by ` / ` when they differ, or
+    no text when no source names the member. `repos` maps each member to its GitHub repository."""
+    stale = []
+    for row in _table_rows(_section(_register_text(root), 1))[1:]:
+        cell = re.fullmatch(r"`([^`]+)`(.*)", row[1])
+        assert cell, f"§ 1 'Member (version)' cell does not begin with a backtick-quoted name: {row[1]!r}"
+        member, version = cell[1], cell[2].strip()
+        held = _tree_versions(root, member, repos[member])
+        wanted = " / ".join(sorted(set().union(*held.values())))
+        if version != wanted:
+            sources = "; ".join(f"{source} {', '.join(sorted(v))}" for source, v in held.items())
+            stale.append(
+                f"{member}: the cell reads {version or 'no version'!r}, the tree {wanted or 'no version'!r} "
+                f"({sources or 'in none of the three sources'})"
+            )
+    return stale
+
+
+def test_every_section_1_version_cell_is_the_version_the_tree_holds():
+    """Story 173.3 (STEWRD-REQ-84): both sides are read, so a source that moves reds this test until the row follows."""
+    from pyforge.steward.suite import SUITE_PACKAGES
+
+    repos = {pkg.name: pkg.github_repo for pkg in SUITE_PACKAGES if pkg.github_repo}
+    stale = _stale_version_cells(_repo_root(), repos)
+    assert not stale, (
+        f"{len(stale)} § 1 version cell(s) differ from the tree; for each, {_REGISTER_RECONCILE}:\n" + "\n".join(stale)
+    )
+
+
+def _version_fixture(root: Path, *members: str) -> Path:
+    """A tree whose lock holds `one` 2.0.0 on two platforms, whose module set and skills lock hold `one` and `two` at
+    v2.0.0 and v3.1.0, and whose register's § 1 has a row for each of `members`."""
+    rows = "\n".join(f"| {n} | {member} | c | w |" for n, member in enumerate(members, 1))
+    files = {
+        REGISTER_RELATIVE: f"## 1. Members\n\n| # | Member (version) | Class | Wired |\n|---|---|---|---|\n{rows}\n",
+        LOCK_RELATIVE: (
+            "packages:\n"
+            "- conda: https://conda.example/noarch/one-2.0.0-unix_0.conda\n"
+            "- conda: https://conda.example/noarch/one-2.0.0-win_0.conda\n"
+            "- conda: https://conda.example/noarch/one-extra-9.9.9-0.conda\n"
+        ),
+        MODULE_SET_RELATIVE: (
+            '[[source]]\nname = "one"\nrepo = "org/one"\nref = "v2.0.0"\n'
+            '[[source]]\nname = "two"\nrepo = "org/two"\nref = "v3.1.0"\n'
+        ),
+        SKILLS_LOCK_RELATIVE: json.dumps({"skills": {"two-a": {"source": "org/two", "ref": "v3.1.0"}}}),
+    }
+    for relative, text in files.items():
+        (root / relative).parent.mkdir(parents=True, exist_ok=True)
+        (root / relative).write_text(text, encoding="utf-8")
+    return root
+
+
+_FIXTURE_REPOS = {"one": "org/one", "two": "org/two", "three": "org/three"}
+
+
+def test_a_version_cell_that_differs_from_the_tree_is_named(tmp_path):
+    """The check on trees of its own: the right cells pass; an older version, a suffix, a missing version and a
+    version for a member no source names are each one line; a source that moved alone wants both versions."""
+    assert (
+        _stale_version_cells(_version_fixture(tmp_path, "`one` 2.0.0", "`two` 3.1.0", "`three`"), _FIXTURE_REPOS) == []
+    )
+
+    wrong = _version_fixture(tmp_path, "`one` 1.9.0", "`two` 3.1.0 @abc", "`three` 4.0.0")
+    stale = _stale_version_cells(wrong, _FIXTURE_REPOS)
+    assert [line.partition(":")[0] for line in stale] == ["one", "two", "three"]
+    assert "'1.9.0', the tree '2.0.0'" in stale[0] and LOCK_RELATIVE in stale[0]
+    assert "'3.1.0 @abc', the tree '3.1.0'" in stale[1] and SKILLS_LOCK_RELATIVE in stale[1]
+    assert "'4.0.0', the tree 'no version'" in stale[2]
+    assert _stale_version_cells(_version_fixture(tmp_path, "`one`"), _FIXTURE_REPOS)
+
+    moved = _version_fixture(tmp_path, "`one` 2.0.0")
+    lock = moved / LOCK_RELATIVE
+    lock.write_text(lock.read_text(encoding="utf-8").replace("one-2.0.0", "one-2.0.1"), encoding="utf-8")
+    assert "the tree '2.0.0 / 2.0.1'" in _stale_version_cells(moved, _FIXTURE_REPOS)[0]
+
+
 # ── § 4 the members that left at the move to BMAD v7 (Story 164.6) ─────────
 
 #: A § 4 Wired cell that begins with this word is the value the row held at the move, kept as history; the page says
 #: so once, in § 4's opening paragraph. Every other § 4 Wired cell is what the live wired probe reads.
 _HISTORICAL_WIRED_MARK = "was "
 
+#: What the live wired probe answers for a member it does not find. The mark is for these alone (Story 173.3,
+#: DW-steward-164-6-8): a member the probe still finds has a live value, which its cell gives.
+_WIRED_NOT_FOUND = frozenset({"unwired", "missing"})
+
 
 def _section_4_disagreements(root: Path) -> list[tuple[str, str, str, str]]:
-    """(member, cell, live, detail) for each § 4 Wired cell that neither carries the historical mark nor agrees with
-    the live wired probe; an AssertionError when § 4's members are not the roster's deprecated rows."""
+    """(member, cell, live, detail) for each § 4 Wired cell that does not agree with the live wired probe, but for a
+    cell with the historical mark on a member the probe no longer finds; an AssertionError when § 4's members are not
+    the roster's deprecated rows."""
     from pyforge.steward.suite import SUITE_PACKAGES, probe_wired
 
     rows = _table_rows(_section(_register_text(root), 4))
@@ -481,9 +605,9 @@ def _section_4_disagreements(root: Path) -> list[tuple[str, str, str, str]]:
     )
     disagreements = []
     for name, cell in cells.items():
-        if cell.startswith(_HISTORICAL_WIRED_MARK):
-            continue
         probe = probe_wired(root, deprecated[name])
+        if cell.startswith(_HISTORICAL_WIRED_MARK) and probe.value in _WIRED_NOT_FOUND:
+            continue
         if _wired_base_category(cell) != probe.value:
             disagreements.append((name, cell, probe.value, probe.detail))
     return disagreements
@@ -492,11 +616,13 @@ def _section_4_disagreements(root: Path) -> list[tuple[str, str, str, str]]:
 def test_section_4_holds_the_departed_members_and_each_wired_cell_is_live_or_marked():
     """Since the move to BMAD v7 (Story 164.6) § 4 holds the seven members that left the suite's active set: its rows
     are exactly the roster's `deprecated` rows, and each Wired cell either agrees with the live wired probe (local and
-    offline, like § 1's test) or begins with `was`, the page's mark of the value the row held at the move."""
+    offline, like § 1's test) or begins with `was`, the page's mark of the value the row held at the move, on a member
+    the probe no longer finds."""
     disagreements = _section_4_disagreements(_repo_root())
     assert not disagreements, (
-        "adoption-register.md § 4 'Wired' cell(s) neither agree with the live wired probe nor carry the "
-        f"historical mark {_HISTORICAL_WIRED_MARK.strip()!r} (member, cell, live, detail): {disagreements}"
+        "adoption-register.md § 4 'Wired' cell(s) disagree with the live wired probe; the historical mark "
+        f"{_HISTORICAL_WIRED_MARK.strip()!r} is for a member the probe answers {sorted(_WIRED_NOT_FOUND)} for "
+        f"(member, cell, live, detail): {disagreements}"
     )
 
 
