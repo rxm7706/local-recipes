@@ -1,7 +1,7 @@
 ---
 title: "the upstream to-do check reports a malformed field as a finding, and its rule covers an item either fix would clear"
 ticket: 19
-status: in-review
+status: done
 ---
 
 # 164.19 result
@@ -21,7 +21,7 @@ are the first builder's, and `list_items.py` and `lock_users.py` the finishing b
 | V1: a list in `state`, `decided_by` or `target.kind` gives a finding and exit 1, by a test that fails on the check as it stood | `scripts/upstream_todos_check.py:29`, `:31`, `:32` are tuples, compared at `:144`, `:149`, `:185` | `tests/scripts/test_upstream_todos_check.py:154`, which asserts exit 1 at `:168`. Red: `runs.py`, the test file of this tree with the script as at `d0845972`. Green: `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_upstream_todos_check.py -q -p no:cacheprovider` | red: exit 1, `13 failed, 44 passed`. Six of the failures are this test's six cases, with six `TypeError: cannot use` lines. The other seven are the five cases of `test_a_feedstock_item_whose_target_is_no_conda_forge_recipe_home` and the two of `test_a_pr_close_target_that_is_not_ours`, under the heading on agreement below. Green: exit 0, `57 passed` |
 | V2: each of the three untested findings has a test that fails with the finding removed | `scripts/upstream_todos_check.py:112`, `:124`, `:128`; tests at `tests/scripts/test_upstream_todos_check.py:173`, `:178`, `:185` | `mutate.py` on this tree: it replaces one `findings.append` with `pass` on a copy and runs the three tests | `7 passed, 50 deselected` with the script as written; `3 failed`, `1 failed` and `3 failed` with the findings at `:112`, `:124` and `:128` removed |
 | V2, before the three tests | the same three findings | `mutate_base.py` takes both the test file and the script from `d0845972`; `runs.py` takes the test file from `d0845972` and the script from this tree | `mutate_base.py`: `33 passed` as written and with each of the three removed. `runs.py`: `1 failed, 32 passed` as written and with each of the three removed; the failing case is `test_known_fix_kinds_pass[feedstock]`, which aims a `feedstock` item at `org/repo` |
-| V3: the how-to says which `fix_kind` an item takes when either fix would clear it | `docs/how-to/track-upstream-todos.md:26`-`:39` | `sed -n 26,39p docs/how-to/track-upstream-todos.md` | `:26`, when a change in the project and one to a recipe would both work, name the one that has to come first. `:28`-`:32`, the operator's three cases ("Copied cap = source", `docs/dreams/pyforge-steward.md:13299`). `:34`-`:36`, the page's own reading, marked as not the operator's words. `:38`-`:39`, no rule for a fault in a project's code that a recipe could patch round: that case of this line is open, see Not covered |
+| V3: the how-to states the rule the operator chose on 2026-12-24 for an item whose cap or dependency either fix would clear, and says that it gives no rule for a code fault a recipe could patch round | `docs/how-to/track-upstream-todos.md:26`-`:39` | `sed -n 26,39p docs/how-to/track-upstream-todos.md` | `:26`, when a change in the project and one to a recipe would both work, name the one that has to come first. `:28`-`:32`, the operator's three cases ("Copied cap = source", `docs/dreams/pyforge-steward.md:13299`). `:34`-`:36`, the page's own reading, marked as not the operator's words. `:38`-`:39`, no rule for a fault in a project's code that a recipe could patch round, which the line asks the page to say |
 | V4: the item the review of Story 164.18 named that read `source` follows the rule | `docs/foundry/upstream-todos.yaml:333`-`:336` | `git diff aa0687f5 -- docs/foundry/upstream-todos.yaml` | `refresh-langchainhub-packaging` reads `fix_kind: feedstock`, targets the langflow feedstock in place of the langchainhub feedstock, and carries `verified: 2026-12-24`. The diff's changed lines are those three |
 | V5: `upstream-todos-check` exits 0 | `pixi.toml:1862` | `pixi run --frozen -e pyforge-guild upstream-todos-check` | exit 0, `OK: upstream-todos.yaml matches sbom-gaps upstream rows and draft rules` |
 
@@ -71,8 +71,8 @@ on altered copies of the registry, each a change to the moved item:
 
 ### Not covered
 
-- The `verify` line asks which kind an item takes when either fix would clear it. The operator's ruling names caps and
-  dependencies, and the how-to gives no rule for a fault in a project's code that a recipe could patch round (`:38`).
+- The how-to gives no rule for a fault in a project's code that a recipe could patch round (`:38`); the operator's
+  ruling names caps and dependencies. The `verify` line was narrowed to that on 2026-12-24, after this round's runs.
   Whether such a rule is wanted is the operator's to say.
 - The page's reading at `:34`-`:36` is not the operator's wording.
 - `probe_fields.py` puts a list, then a mapping, in each of 17 fields of one item (two of them inside `target`) and in the registry's
@@ -115,3 +115,13 @@ moved. Not run in this round: `detectors-ci`, `scripts-lib-test`, `pyforge-docto
 builder's runs of the last two are in this file as committed at `842f0c21`.
 
 ## Review
+
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `f5c37de0`: FAIL, on one major finding. The how-to said the check reports an item that breaks either rule of its section, and the check tests only the form of a `feedstock` target's name: the review aimed one item at another package's feedstock and the check passed. Its minor findings: the refusal the finishing builder added also refused a `feedstock` item about a package conda-forge does not hold yet; the page promised a rule for more cases than the operator ruled on; and one sentence stood under the operator's name that was not the operator's. It found the code and the tests sound: every finding and refusal held by a test, and all 16 items of the registry passing for the right reason.
+
+Verdict: FAIL
+
+Second independent review, 2026-12-24, by another session, read-only, on `2d97f2d9`: PASS, with five minor findings. Four are sentences, corrected in `9e2e7f34`: the how-to called a `feedstock` item's target the feedstock that has to change; this file said the finishing round's brief asked for both agreement rules, called seven red cases agreement cases, and counted the registry's `schema_version` among the fields of one item. The fifth is the message of commit `c845a508`, which says the check left an item about a package conda-forge does not hold with no `fix_kind` it could carry; the check accepted `source` and `ours` for such an item, so the message lacks the word "truthfully". A commit's message is not rewritten here. The review found the page's section true of the check and of the operator's ruling, the loosened refusal doing what is said (one test red first, four altered copies of the check each failing a test), and the first review's six findings answered.
+
+The `verify` line was narrowed between the two reviews to what the operator ruled, and the second review judged the page against the narrowed line.
+
+Verdict: PASS

@@ -1,7 +1,7 @@
 ---
 title: "the bmad packages only SelfExplainML holds leave the lock"
 ticket: 2
-status: in-review
+status: done
 deferred:
   - summary: "Warden's optional scanner `tea-test-review` runs a command that no environment holds, so WARDEN-CAP-23 and the Warden half of STEWRD-CAP-33 are not met; the operator ruled \"Run it through the skill\" on 2026-12-24, and the gap stays open until warden Story 40.1 lands."
     evidence: >-

@@ -3,7 +3,7 @@ title: "each upstream to-do says who has to fix it"
 type: chore
 ticket: 18
 created: '2026-12-21'
-status: in-review
+status: done
 story: 164-18-each-upstream-to-do-says-who-has-to-fix-it
 spec: spec-pyforge-steward
 difficulty: 'low'

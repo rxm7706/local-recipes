@@ -1295,8 +1295,9 @@ capabilities:
     station: pyforge-doctor
     heading: Doctor shall read a Story's status from its result file wherever it reads one from a plan
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-    mode: B-only
-    note: no Story that carries it reads done yet; doctor Story 88.1 (minted 2026-12-24) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    note: built by doctor Stories 88.1 and 88.2 (done 2026-12-24); modes.md rule 10
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
@@ -6678,8 +6679,9 @@ capabilities:
     station: pyforge-steward
     heading: Steward shall lock every bmad package from conda-forge, no environment naming one that conda-forge lacks
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: B-only
-    note: no Story that carries it reads done yet; steward Story 173.2 (minted 2026-12-24) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    note: built by steward Story 173.2 (done 2026-12-24); modes.md rule 10
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

@@ -1,7 +1,7 @@
 ---
 title: "spec-lint reads a result-only Story's status"
 ticket: 2
-status: in-review
+status: done
 baseline_revision: "79ff00f530b043477607db9c8a2f9aabda21c6fc"
 ---
 

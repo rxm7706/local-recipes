@@ -1,7 +1,7 @@
 ---
 title: "the ledger checks see a Story whose status sits in a result file"
 ticket: 1
-status: in-review
+status: done
 ---
 
 # 88.1 result
