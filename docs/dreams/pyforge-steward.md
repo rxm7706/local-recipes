@@ -13319,6 +13319,12 @@ What follows is the lead's design under that ruling, not the operator's words:
 - Every marker the new finding reports on the tree is moved through the tool, so the check passes from the day it lands.
 - `AGENTS.md` item 2, the chain standard's section on statuses and the mode rules' section on marker tokens say where the marker is written and what moves it.
 
+Counted later the same day, before the build, with the cutover check's own reading of `covers` on the tree at `35980189`: of 80 markers that read `ready`, 58 belong to a capability whose covering Stories all read `done`, not six. Four of the 58 say `not met` and name what is missing (REGEN-CAP-2 to REGEN-CAP-4 and ATLAS-CAP-43). So, in the lead's design:
+
+- A `ready` marker that carries `not met` or `operator act open` states why it still reads `ready`; the check does not report it, and the tool refuses to move it until that qualifier is gone.
+- A marker with any other text after its date is moved with that text kept; clearing such text is DW-doctor-89-3-6's.
+- Before the tool moves the others, the build looks for an open deferred-work row that says a clause of the capability is unmet, and brings each one to the lead: a finished Story is not proof that the capability's success is met.
+
 Owner `spec-pyforge-steward` (Epic 179, Story 179.1; STEWRD-CAP-215, STEWRD-REQ-86, STEWRD-REQ-87).
 
 ## 2026-12-24 — How the rest of the v7.3.0 effort is built, by the operator's agreement
