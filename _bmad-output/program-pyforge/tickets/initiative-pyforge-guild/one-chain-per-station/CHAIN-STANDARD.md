@@ -221,12 +221,14 @@ capability's row, with the marker its ticket line holds or else `(ready <today>)
 
 `scripts/bmad_v7_fold.py --ship <id>` moves a marker from `(ready <date>` to `(shipped <today>` and keeps the
 text after the date. It reads the capability's covering Stories: the entries of the live ticket tree, of any
-initiative, whose `covers` names it. It refuses, and writes nothing, for a capability with no covering Story, for
+initiative, whose `covers` names it, or names a requirement whose line in an initiative ticket names it after its
+arrow (`← <PREFIX>-CAP-<n>`). It refuses, and writes nothing, for a capability with no covering Story, for
 one with a covering Story that is not `done`, and for a marker that is not `ready` or that says `not met` or
 `operator act open`. `steward cutover plan --check` reports, as `stale-ready-marker`, a marker `--ship` would move.
 A done Story does not prove that the success clause is met, so read the clause before the marker moves; where a part
-of it is unmet, the marker takes the `not met` qualifier instead, which no option of the tool writes
-(`DW-steward-179-1-2`). The tool's `--repair` and a fold leave a marker that already opens with a dated status.
+of it is unmet, the `not met` or `operator act open` qualifier is written into the row's `marker` by hand
+(`docs/how-to/one-chain-station-ops.md` § 2, step 6). The tool's `--repair` and a fold leave a marker that already
+opens with a dated status.
 
 On 2026-12-24 some capabilities carried no marker while others carried remarks the qualifiers above do not allow
 (`DW-doctor-89-3-6`).

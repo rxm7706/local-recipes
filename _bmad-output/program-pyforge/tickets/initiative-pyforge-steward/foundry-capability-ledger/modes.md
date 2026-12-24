@@ -18,7 +18,7 @@ restate none of it. `extract.md` is the inventory those rows derive from.
 | Mode | Meaning |
 |---|---|
 | `rebuild` | B re-derives it from the Dream plus its memlog and the re-derived Spec (a Frame points at them); A is the oracle until `verified-in-foundry` |
-| `retire` | Must not appear on B; A may keep history; the Spec heading carries `(retired <date>[: <reason>])` |
+| `retire` | Must not appear on B; A may keep history; the capability's `marker` in the id map carries `(retired <date>[: <reason>])` |
 | `A-only` | Allowed on A; carries an expiry (§ Expiry) |
 | `B-only` | Named on a live Spec and carried by a live `blocked` or `backlog` Story before `done` |
 | `pending` | A placeholder, not a destination: the row waits on a named operator question (`pending_on`) and B never acts on it |
@@ -208,8 +208,9 @@ retired reads `(retired <date>: never built)`.
 A `(ready` marker of a capability whose covering Stories all read `done` is
 `stale-ready-marker` (steward Story 179.1), unless it says `not met` or
 `operator act open`. A covering Story is an entry of the live ticket tree, of
-any initiative, whose `covers` names the capability; a capability with none is
-not reported, so a folded one keeps the marker its Spec gave it.
+any initiative, whose `covers` names the capability, or names a requirement
+whose line in an initiative ticket names it after its arrow; a capability with
+none is not reported and keeps the marker its row holds.
 
 ## The rules of 2026-11-10
 

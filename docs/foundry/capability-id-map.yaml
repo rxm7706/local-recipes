@@ -1932,7 +1932,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-191"
     cited_as: ["spec-pyforge-steward CAP-191", "spec-pyforge-steward:CAP-191", "pyforge-steward:CAP-191"]
     handle: "the installed BMAD skills are what a tracked lock says"
-    marker: "(ready 2026-12-06; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; operator rulings (c) and (h) of 2026-12-06: 'Tracked Skills CLI (Recommended)' and 'Keep, tracked (Recommended)'; works with CAP-117, CAP-165 and CAP-167; amended 2026-12-07 for operator rulings (w), (x), (z), (aa) and (bd) of that day: 'Story's agent, in its worktree (Recommended)', 'Several harnesses', 'Lock at released tag (Recommended)', 'All seven' and 'One real tree for everything'; amended 2026-12-10, on the other lanes' reports, for where the lock, the links and the unclaimed skills sit for the spec-surface check)"
+    marker: "(ready 2026-12-06; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; operator rulings (c) and (h) of 2026-12-06: 'Tracked Skills CLI (Recommended)' and 'Keep, tracked (Recommended)'; works with CAP-117, CAP-165 and CAP-167; amended 2026-12-07 for operator rulings (w), (x), (z), (aa) and (bd) of that day: 'Story's agent, in its worktree (Recommended)', 'Several harnesses', 'Lock at released tag (Recommended)', 'All seven' and 'One real tree for everything'; amended 2026-12-10, on the other lanes' reports, for where the lock, the links and the unclaimed skills sit for the spec-surface check; operator act open, DW-steward-164-7-2)"
     provenance: "spec-pyforge-steward CAP-191"
   - id: "STEWRD-CAP-192"
     spec: "pyforge-steward"
@@ -1950,7 +1950,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-193"
     cited_as: ["spec-pyforge-steward CAP-193", "spec-pyforge-steward:CAP-193", "pyforge-steward:CAP-193"]
     handle: "Skill Forge runs beside v7, and a station skill still validates"
-    marker: "(ready 2026-12-06; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; the operator's rulings of 2026-12-06 in the second Dream entry of that date: 'Finish Skill Forge 12' and 'Keep <13 (Recommended)'; extends CAP-15; works with CAP-191, CAP-192 and spec-pyforge-unifying-strategy:CAP-15; amended 2026-12-07 for operator rulings (y) and (bd) of that day: 'Outside, from conda package (Recommended)' and 'One real tree for everything')"
+    marker: "(ready 2026-12-06; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; the operator's rulings of 2026-12-06 in the second Dream entry of that date: 'Finish Skill Forge 12' and 'Keep <13 (Recommended)'; extends CAP-15; works with CAP-191, CAP-192 and spec-pyforge-unifying-strategy:CAP-15; amended 2026-12-07 for operator rulings (y) and (bd) of that day: 'Outside, from conda package (Recommended)' and 'One real tree for everything'; operator act open, DW-steward-164-7-2)"
     provenance: "spec-pyforge-steward CAP-193"
   - id: "STEWRD-CAP-194"
     spec: "pyforge-steward"
@@ -1968,7 +1968,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-195"
     cited_as: ["spec-pyforge-steward CAP-195", "spec-pyforge-steward:CAP-195", "pyforge-steward:CAP-195"]
     handle: "every capability keeps an id that resolves, through the fold"
-    marker: "(ready 2026-12-06; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; operator rulings (f) and (j) of 2026-12-06: 'Upstream migration' and 'Fold, then repair'; works with CAP-181, CAP-194, CAP-198, spec-foundry-capability-ledger and spec-pyforge-doctor; amended 2026-12-06 in the same pass and 2026-12-07 on the review of the planning change; rewritten 2026-12-07 for operator rulings (aj) and (be) of that day: 'v7.2 ids everywhere (Recommended)' and 'Prefix every Spec'; amended 2026-12-10, on the other lanes' reports, for where a Spec's companions sit, the map as plain data and the cover of another initiative's capability; amended 2026-12-10, on the independent review of the planning change, for operator ruling (bl) of that day: 'Prefixed REQ ids (Recommended)', and for `daf:CAP-1`; amended 2026-12-10 for operator rulings (bn) and (bo) of that day: 'Add a row at the move (Recommended)' and 'Station Spec's prefix, n kept (Recommended)')"
+    marker: "(ready 2026-12-06; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; operator rulings (f) and (j) of 2026-12-06: 'Upstream migration' and 'Fold, then repair'; works with CAP-181, CAP-194, CAP-198, spec-foundry-capability-ledger and spec-pyforge-doctor; amended 2026-12-06 in the same pass and 2026-12-07 on the review of the planning change; rewritten 2026-12-07 for operator rulings (aj) and (be) of that day: 'v7.2 ids everywhere (Recommended)' and 'Prefix every Spec'; amended 2026-12-10, on the other lanes' reports, for where a Spec's companions sit, the map as plain data and the cover of another initiative's capability; amended 2026-12-10, on the independent review of the planning change, for operator ruling (bl) of that day: 'Prefixed REQ ids (Recommended)', and for `daf:CAP-1`; amended 2026-12-10 for operator rulings (bn) and (bo) of that day: 'Add a row at the move (Recommended)' and 'Station Spec's prefix, n kept (Recommended)'; not met: a citation by a station's bare name resolves, DW-steward-165-13-4)"
     provenance: "spec-pyforge-steward CAP-195"
   - id: "STEWRD-CAP-196"
     spec: "pyforge-steward"
@@ -1986,7 +1986,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-197"
     cited_as: ["spec-pyforge-steward CAP-197", "spec-pyforge-steward:CAP-197", "pyforge-steward:CAP-197"]
     handle: "nothing tracked names a v6 planning path outside dated records"
-    marker: "(shipped 2026-12-24; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; operator rulings (a) and (f) of 2026-12-06: 'Full ticket tree' and 'Upstream migration', whose guide lists a reference outside the store and never edits it; in the kind of CAP-152 and CAP-187; works with CAP-146, CAP-194 and spec-pyforge-marshal; amended 2026-12-07 for operator rulings (ak), (aw) and (bd) of that day: 'Line on the initiative memlog (Recommended)', 'Its own count, never done (Recommended)' and 'One real tree for everything')"
+    marker: "(ready 2026-12-06; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; operator rulings (a) and (f) of 2026-12-06: 'Full ticket tree' and 'Upstream migration', whose guide lists a reference outside the store and never edits it; in the kind of CAP-152 and CAP-187; works with CAP-146, CAP-194 and spec-pyforge-marshal; amended 2026-12-07 for operator rulings (ak), (aw) and (bd) of that day: 'Line on the initiative memlog (Recommended)', 'Its own count, never done (Recommended)' and 'One real tree for everything'; not met: marshal's adapters matrix and models write no path of the v6 store, DW-steward-165-9-7)"
     provenance: "spec-pyforge-steward CAP-197"
   - id: "STEWRD-CAP-198"
     spec: "pyforge-steward"
@@ -2490,7 +2490,7 @@ capabilities:
     ledger: "fnd:CAP-11"
     cited_as: ["spec-python-foundry-cutover CAP-11", "spec-python-foundry-cutover:CAP-11", "python-foundry-cutover:CAP-11", "fnd:CAP-11"]
     handle: "Foundry kernel regenerate."
-    marker: "(ready 2026-11-10)"
+    marker: "(ready 2026-11-10; not met: the three packages' CLI and MCP green on a python-foundry checkout and one marshal dispatch against the foundry remote, DW-steward-121-2)"
     provenance: ""
   - id: "CUTOVR-CAP-10"
     spec: "python-foundry-cutover"
@@ -4542,7 +4542,7 @@ capabilities:
     ledger: "pyforge-doctor:CAP-103"
     cited_as: ["spec-pyforge-doctor CAP-103", "spec-pyforge-doctor:CAP-103", "pyforge-doctor:CAP-103"]
     handle: "a burn-down story reads done only after its independent audit is written"
-    marker: "(ready 2026-11-30)"
+    marker: "(shipped 2026-12-24)"
     provenance: ""
   - id: "DOCTOR-CAP-104"
     spec: "pyforge-doctor"
@@ -4551,7 +4551,7 @@ capabilities:
     ledger: "pyforge-doctor:CAP-104"
     cited_as: ["spec-pyforge-doctor CAP-104", "spec-pyforge-doctor:CAP-104", "pyforge-doctor:CAP-104"]
     handle: "every Doctor source reads the planning store through one adapter, and a retired planning path in Doctor's code is named"
-    marker: "(ready 2026-12-06)"
+    marker: "(ready 2026-12-06; not met: the retired-path guard's baseline holds no row, DW-doctor-83-12-2)"
     provenance: ""
   - id: "DOCTOR-CAP-105"
     spec: "pyforge-doctor"
@@ -8241,7 +8241,7 @@ capabilities:
     ledger: "pyforge-core:CAP-17"
     cited_as: ["spec-pyforge-core CAP-17", "spec-pyforge-core:CAP-17", "pyforge-core:CAP-17"]
     handle: "one reader runs the ticket tree's own script."
-    marker: "(shipped 2026-12-24)"
+    marker: "(ready 2026-12-06; not met: no reader of the ticket tree beside pyforge.core.ticket_tree, DW-marshal-139-27)"
     provenance: ""
   - id: "TEST-CAP-1"
     spec: "pyforge-testing-charter"

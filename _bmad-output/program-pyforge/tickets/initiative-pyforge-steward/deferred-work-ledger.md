@@ -11675,9 +11675,10 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-capability-s-marker-moves-to-shipped-through-a-tool/tickets/story-a-capability-s-marker-moves-to-shipped-through-the-fold-tool-result.md`
   summary: No tool writes the `not met` or the `operator act open` qualifier into a capability's marker
-  evidence: 2026-12-24. Read while building steward Story 179.1. Section 4 of the chain standard gives a marker three qualifiers. `scripts/bmad_v7_fold.py --ship` moves a marker and refuses one that says `not met` or `operator act open` (`why_not_shipped`, src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:363); no option of the tool adds a qualifier or takes one away, so a marker held for an unmet clause is an edit of `docs/foundry/capability-id-map.yaml` by hand, which `docs/how-to/one-chain-station-ops.md` step 2 forbids. Closes when an option writes a qualifier with its deferred-work id and takes it away again, or when the how-to allows the edit.
+  evidence: 2026-12-24. Read while building steward Story 179.1. Section 4 of the chain standard gives a marker three qualifiers. `scripts/bmad_v7_fold.py --ship` moves a marker and refuses one that says `not met` or `operator act open` (`why_not_shipped`, src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:390); no option of the tool adds a qualifier or takes one away, so a marker held for an unmet clause is an edit of `docs/foundry/capability-id-map.yaml` by hand, which `docs/how-to/one-chain-station-ops.md` step 2 forbids. Closes when an option writes a qualifier with its deferred-work id and takes it away again, or when the how-to allows the edit.
   location: scripts/bmad_v7_fold.py:1850
   origin: the build of steward Story 179.1, 2026-12-24
   owner: steward
   severity: low
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — documented: the lead's decision of that date is that no option is built and the qualifier is written and taken out by hand. The how-to says when and in what form (docs/how-to/one-chain-station-ops.md:55), its step 2 names that exception (docs/how-to/one-chain-station-ops.md:51), and section 4 of the chain standard points at it (_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:229)
