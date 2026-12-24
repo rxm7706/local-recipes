@@ -10,7 +10,7 @@ sources:
   - src/shared/packages/django-pyforge/src/django_pyforge/events/constants.py
   - src/shared/packages/django-pyforge/src/django_pyforge/queues.py
   - .github/workflows/platform-deploy.yml
-verified: 2026-12-19
+verified: 2026-12-24
 ---
 
 # Deploying the platform (Story 12.1)

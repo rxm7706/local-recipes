@@ -514,6 +514,8 @@ Any-format → Markdown (LLM ingestion):
   images (w/ OCR), audio → clean Markdown for LLM pipelines. The loaders below back it.
 - **mammoth** (>=1.13.1) — focused, high-fidelity .docx → HTML/Markdown.
 - **markdown** (>=3.11) — Markdown → HTML parser.
+- **markdown-it-py** (>=4.2,<5) — CommonMark parser with a syntax tree (`markdown_it`), a dependency of
+  `pyforge-marshal`: its land gate reads a result file's sections with it.
 - **markdownify** (>=1.2.4) — HTML → Markdown.
 - **beautifulsoup4** (>=4.15.0) — `from bs4 import BeautifulSoup`; forgiving HTML
   parsing/scraping.
