@@ -3,10 +3,10 @@
 ``bmad-agent-dev`` writes neither ``## Auto Run Result`` nor ``## Review Triage Log``. Its result file says a build
 stopped with ``status: blocked`` and ``blocked_reason``, names the review level that ran in ``review``, and records
 the review under ``## Review``. Two readings follow: the supervisor's of a session that exited blocked with nothing
-committed, and the land gate's of a review. v7.3.0 defines no verdict words, so the gate reads one line form only,
-``Verdict: PASS`` or ``Verdict: FAIL``, which ``_bmad/custom/bmad-agent-dev.toml`` tells a build to write. The tests
-that hold the reading of a plan an earlier build wrote are ``test_dispatch_supervisor_blocked_halt.py`` and
-``test_dispatch_land_only_spec_gate_89_1.py``.
+committed, and the land gate's of a review. v7.3.0 defines no verdict words, so a verdict is one exact line, ``Verdict:
+PASS`` or ``Verdict: FAIL``, which ``_bmad/custom/bmad-agent-dev.toml`` tells a build to write; a line that begins as
+one and is not exact refuses the file. The tests that hold the reading of a plan an earlier build wrote are
+``test_dispatch_supervisor_blocked_halt.py`` and ``test_dispatch_land_only_spec_gate_89_1.py``.
 """
 
 from __future__ import annotations
