@@ -1896,6 +1896,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "HOME_PATH_CITATIONS"
         ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_hygiene.py": _H["DOCTOR_PLANNING_AND_DOCS"],
+        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ledger.py": _H["TICKET_STORE"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_live_proof_surfaces.py": _H[
             "LIVE_PROOF_CATALOGUE"
         ],
