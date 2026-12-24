@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import subprocess
+import sys
 from pathlib import Path
 
 from pyforge.steward.upgrade import (
     _BMAD_LOOP_UV_GIT_SPEC,
     _INSTALL_MATRIX_REL,
     _MANTICORE_CUSTOM_SOURCE_URL,
+    _SKF_PREFLIGHT,
+    _SKILLS_CLI_RELATIVE_PATH,
     NATIVE_PATH_SPOT_CHECK_CATALOG,
     GateResult,
     MarshalLoopHome,
@@ -28,17 +31,22 @@ _EXECUTABLE_CLASS_IDS = (
 _DOC_ONLY_CLASS_ID = "build-from-source"
 
 
+#: Commands that download a package the environment does not hold, then run it.
+_FETCHERS = {"npx", "npm", "pnpm", "yarn", "bunx", "uvx", "pipx"}
+_SKILLS_CLI = _SKILLS_CLI_RELATIVE_PATH.as_posix()
+
+
 def _seed_matrix(repo: Path) -> Path:
     matrix = repo / _INSTALL_MATRIX_REL
     matrix.parent.mkdir(parents=True, exist_ok=True)
     matrix.write_text(
         "# Dual-path install matrix — test fixture citation source\n"
         "Class → gate spot-check candidates:\n"
-        "npm CLI → npx bmad-method --version\n"
-        "own-npx → npx bmad-module-skill-forge --help\n"
+        "npm CLI → bmad-method --version\n"
+        f"own-npx → python {_SKF_PREFLIGHT} --project-root . --config-only\n"
         "installer-selection → TEA via bmad-tea-install\n"
         "custom-source → manticore dry-run\n"
-        "plugin-marketplace → labs npx skills add --help\n"
+        f"plugin-marketplace → node {_SKILLS_CLI} add --help\n"
         "uv-from-git → uv tool install --help (native: uv tool install "
         "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v0.11.1)\n"
         "build-from-source → dashboards excluded from the gate (build cost), "
@@ -94,16 +102,25 @@ def _green_gates(loops: Path):
     return lock, override, store, loop_home
 
 
+def test_no_spot_check_downloads_a_package_and_runs_it():
+    """Story 173.1: `prove-landed` runs the spot checks by default. Skill Forge's was ``npx bmad-module-skill-forge
+    --help``, and once the lock held no such package it ran whatever npm served."""
+    fetching = {
+        e.class_id: e.argv for e in NATIVE_PATH_SPOT_CHECK_CATALOG if e.argv and Path(e.argv[0]).name in _FETCHERS
+    }
+
+    assert fetching == {}
+
+
 def test_catalog_covers_seven_matrix_classes_with_cited_argv():
     ids = [e.class_id for e in NATIVE_PATH_SPOT_CHECK_CATALOG]
     assert ids == [*_EXECUTABLE_CLASS_IDS, _DOC_ONLY_CLASS_ID]
     by_id = {e.class_id: e for e in NATIVE_PATH_SPOT_CHECK_CATALOG}
 
-    assert by_id["npm-cli"].argv == ("npx", "bmad-method", "--version")
-    assert by_id["own-npx"].argv == ("npx", "bmad-module-skill-forge", "--help")
+    assert by_id["npm-cli"].argv == ("bmad-method", "--version")
+    assert by_id["own-npx"].argv == (sys.executable, _SKF_PREFLIGHT, "--project-root", ".", "--config-only")
     assert by_id["installer-selection"].argv == ("bmad-tea-install", "--help")
     assert by_id["custom-source"].argv == (
-        "npx",
         "bmad-method",
         "install",
         "--custom-source",
@@ -111,7 +128,7 @@ def test_catalog_covers_seven_matrix_classes_with_cited_argv():
         "--help",
     )
     assert _MANTICORE_CUSTOM_SOURCE_URL == ("https://github.com/bmad-code-org/bmad-manticore")
-    assert by_id["plugin-marketplace"].argv == ("npx", "skills", "add", "--help")
+    assert by_id["plugin-marketplace"].argv == ("node", _SKILLS_CLI, "add", "--help")
     assert by_id["uv-from-git"].argv == ("uv", "tool", "install", "--help")
     assert _BMAD_LOOP_UV_GIT_SPEC in by_id["uv-from-git"].citation
     assert "@v0.11.1" in _BMAD_LOOP_UV_GIT_SPEC
@@ -175,7 +192,7 @@ def test_advisory_fail_does_not_flip_cap5_verdict(tmp_path: Path):
         override_runner=override,
         store_runner=store,
         loop_home_runner=loop_home,
-        command_runner=_fail_one_runner("bmad-module-skill-forge"),
+        command_runner=_fail_one_runner(_SKF_PREFLIGHT),
     )
     assert report.verdict == "pass"
     assert all(g.ok for g in report.gates)
@@ -223,11 +240,11 @@ def test_catalog_argv_cited_in_tracked_install_matrix():
     text = matrix.read_text(encoding="utf-8")
     # Matrix wraps long lines; collapse whitespace for citation matching.
     compact = re.sub(r"\s+", " ", text)
-    assert "npx bmad-method --version" in compact
-    assert "npx bmad-module-skill-forge --help" in compact
+    assert "npm CLI → `bmad-method --version`" in compact
+    assert f"python {_SKF_PREFLIGHT} --project-root . --config-only" in compact
     assert "bmad-tea-install" in compact
     assert "manticore" in compact.lower() or "custom-source" in compact
-    assert "npx skills add --help" in compact
+    assert f"node {_SKILLS_CLI} add --help" in compact
     assert "uv tool install --help" in compact
     # The constant mirrors the matrix's bmad-loop row verbatim (DW-FU-15-4-3).
     assert _BMAD_LOOP_UV_GIT_SPEC in compact
@@ -241,13 +258,13 @@ def test_catalog_argv_cited_in_tracked_install_matrix():
         if entry.class_id == "npm-cli":
             assert "bmad-method" in compact and "--version" in joined
         elif entry.class_id == "own-npx":
-            assert "bmad-module-skill-forge" in compact
+            assert " ".join(entry.argv[1:]) in compact
         elif entry.class_id == "installer-selection":
             assert "bmad-tea-install" in compact
         elif entry.class_id == "custom-source":
             assert _MANTICORE_CUSTOM_SOURCE_URL in compact or "bmad-manticore" in compact
         elif entry.class_id == "plugin-marketplace":
-            assert "skills add" in compact
+            assert joined in compact
         elif entry.class_id == "uv-from-git":
             assert "bmad-loop" in compact and "git+" in compact
 
@@ -275,7 +292,7 @@ def test_advisory_fail_keeps_cli_exit_ok(tmp_path: Path, monkeypatch, capsys):
             override_runner=override,
             store_runner=store,
             loop_home_runner=loop_home,
-            command_runner=_fail_one_runner("bmad-module-skill-forge"),
+            command_runner=_fail_one_runner(_SKF_PREFLIGHT),
         )
 
     monkeypatch.setattr(upgrade_mod, "build_prove_landed_report", fake_build)

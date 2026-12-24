@@ -17,8 +17,9 @@ lock by the frozen form; ``--update`` moves skills by the update form. Each then
 tracked answers and the override check (a render that halts stops it), records in each row the digest of the scripts
 setup laid for its module (Story 173.1), and holds the tree to the lock check, which stops it on a finding, so an
 update that moves a skill to a ref no row names stops there. An apply whose installs change nothing is a refusal
-(trap 12), never a green. ``_bmad/custom/**`` changes only by a rename the pre-flight named; the scripts ``docs/governance/bmad-estate-scripts.toml`` lists, which carry the estate's multi-project layers
-(CAP-11), keep their bytes. Skill Forge is a row like any other (CAP-15; operator ruling 2026-12-24, Story 173.1): the
+(trap 12), never a green. ``_bmad/custom/**`` changes only by a rename the pre-flight named; the scripts
+``docs/governance/bmad-estate-scripts.toml`` lists, which carry the estate's multi-project layers (CAP-11), keep their
+bytes. Skill Forge is a row like any other (CAP-15; operator ruling 2026-12-24, Story 173.1): the
 step that laid its folders from a conda package is retired. The 6.x installer drive, its release catalogs (archived under
 ``data/bmad_core_releases/``, read by no steward code), the local-customization re-apply (STEWRD-CAP-16)
 and the shim retirement (STEWRD-CAP-17) are gone: v7 keeps no manifest, ships no shims, and its package
@@ -2035,19 +2036,26 @@ class NativePathClassDef:
     citation: str
 
 
-# Cited only from install-matrix.md Class → gate spot-check candidates.
+#: Skill Forge's preflight, where setup copies the scripts of its record.
+_SKF_PREFLIGHT = "_bmad/skf/scripts/skf-preflight.py"
+
+# Cited only from install-matrix.md Class → gate spot-check candidates. prove-landed runs these by default, so none is a
+# command that downloads a package and runs it (`npx`, `uvx` and the like): each runs what the environment or the
+# checkout holds (Story 173.1).
 NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
     NativePathClassDef(
         class_id="npm-cli",
         mode="executable",
-        argv=("npx", "bmad-method", "--version"),
-        citation="install-matrix.md Class → gate: npm CLI → npx bmad-method --version",
+        argv=("bmad-method", "--version"),
+        citation="install-matrix.md Class → gate: npm CLI → bmad-method --version (the locked package's command)",
     ),
     NativePathClassDef(
         class_id="own-npx",
         mode="executable",
-        argv=("npx", "bmad-module-skill-forge", "--help"),
-        citation=("install-matrix.md Class → gate: own-npx → npx bmad-module-skill-forge --help"),
+        # Skill Forge's skills come from its module-set row, and no environment holds its npm command. Its own
+        # preflight, as setup laid it, shows that its config resolves; whether the npm command answers is not checked.
+        argv=(sys.executable, _SKF_PREFLIGHT, "--project-root", ".", "--config-only"),
+        citation=(f"install-matrix.md Class → gate: own-npx → python {_SKF_PREFLIGHT} --project-root . --config-only"),
     ),
     NativePathClassDef(
         class_id="installer-selection",
@@ -2061,7 +2069,6 @@ NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
         # Matrix table: npx bmad-method install --custom-source <manticore URL>.
         # --help keeps the citation intact without mutating (dry-run surrogate).
         argv=(
-            "npx",
             "bmad-method",
             "install",
             "--custom-source",
@@ -2076,8 +2083,11 @@ NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
     NativePathClassDef(
         class_id="plugin-marketplace",
         mode="executable",
-        argv=("npx", "skills", "add", "--help"),
-        citation=("install-matrix.md Class → gate: plugin-marketplace → labs npx skills add --help"),
+        argv=("node", _SKILLS_CLI_RELATIVE_PATH.as_posix(), "add", "--help"),
+        citation=(
+            "install-matrix.md Class → gate: plugin-marketplace → labs, by the Skills CLI the locked bmad-method "
+            f"carries: node {_SKILLS_CLI_RELATIVE_PATH.as_posix()} add --help"
+        ),
     ),
     NativePathClassDef(
         class_id="uv-from-git",
@@ -2134,6 +2144,7 @@ def _default_command_runner(argv: Sequence[str], cwd: Path) -> subprocess.Comple
             list(argv),
             cwd=cwd,
             check=False,
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             timeout=_NATIVE_SPOT_CHECK_TIMEOUT_SEC,

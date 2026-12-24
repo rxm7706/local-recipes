@@ -2391,6 +2391,11 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 164.7: skill_forge.lookup_failures runs _bmad/skf's helper and v7's _bmad/scripts resolver on each "
             ".agents/skills/skf-* skill and its _bmad/custom override",
         ),
+        "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_row.py": (
+            ("_bmad/skf/**", "_bmad/scripts/**", "_bmad/config.toml", "_bmad/custom/**"),
+            "Story 173.1: run_native_path_spot_checks runs Skill Forge's laid preflight at the root, which resolves "
+            "[modules.skf] through v7's _bmad/scripts resolver",
+        ),
     },
     "warden_live": {
         # warden Story 26.3 (WARDEN-CAP-28): `git ls-files` at the root, then every tracked text file

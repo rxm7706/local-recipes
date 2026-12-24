@@ -18,6 +18,8 @@ from types import ModuleType
 
 import pytest
 
+from pyforge.steward import upgrade
+
 pytestmark = pytest.mark.live_tree
 
 # tests/unit -> tests -> pyforge-steward -> packages -> shared -> src -> repo root
@@ -110,9 +112,20 @@ def test_the_estates_own_list_names_no_skill_forge_folder() -> None:
     assert [name for name in ("shared", "knowledge") if (CANONICAL / name).exists()] == []
 
 
+def test_the_upgrade_dutys_spot_check_of_skill_forge_runs_the_laid_preflight() -> None:
+    """The conda package's command is in no environment, so ``prove-landed`` checks Skill Forge from the tree: its own
+    preflight resolves ``[modules.skf]`` through v7's resolver."""
+    (entry,) = [item for item in upgrade.NATIVE_PATH_SPOT_CHECK_CATALOG if item.class_id == "own-npx"]
+    assert entry.argv is not None
+    assert (REPO_ROOT / entry.argv[1]).is_file(), entry.argv
+
+    (result,) = upgrade.run_native_path_spot_checks(REPO_ROOT, catalog=[entry])
+
+    assert (result.status, result.exit_code) == ("ok", 0), result.detail
+
+
 def test_no_environment_carries_skill_forges_conda_package() -> None:
-    """The row supplies the skills, and what still runs the package's command does so through ``npx`` (the upgrade duty's
-    advisory spot check, ``upgrade.py``), so neither the manifest, the lock nor the pin policy names the package."""
+    """The row supplies the skills, so neither the manifest, the lock nor the pin policy names the package."""
     named = [
         f"{rel}:{number}"
         for rel in ("pixi.toml", "pixi.lock", "docs/governance/pin-policy.yaml")
