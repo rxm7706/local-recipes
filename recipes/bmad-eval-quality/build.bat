@@ -32,15 +32,16 @@ copy /Y README.md "%INSTALL_DIR%\README.md" >NUL
 copy /Y LICENSE "%INSTALL_DIR%\LICENSE" >NUL
 copy /Y package.json "%INSTALL_DIR%\package.json" >NUL
 
-:: Wrapper .bat per upstream bin entry (no symlinks in a noarch artifact). Keep
-:: in lockstep with package.json "bin" on every version bump (CFE G110):
-:: 4.2.0 added eval-quality-gates (dist\gates\gates-cli.js) beside eval-quality.
+:: Wrapper .bat files (no symlinks in a noarch artifact).
 if not exist "%PREFIX%\Scripts" mkdir "%PREFIX%\Scripts"
 (
   echo @echo off
   echo SET "DIR=%%~dp0.."
   echo node "%%DIR%%\lib\node_modules\eval-quality\dist\cli\main.js" %%*
 ) > "%PREFIX%\Scripts\eval-quality.bat"
+
+:: package.json also declares "eval-quality-gates", an independent
+:: repo-governance CLI built by the same `npm run build` above.
 (
   echo @echo off
   echo SET "DIR=%%~dp0.."

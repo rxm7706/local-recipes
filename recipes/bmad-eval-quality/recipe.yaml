@@ -13,14 +13,14 @@ source:
   sha256: 0c8c7d9209629bda8c670454d67c222559bf931f19c1ee3e0ab3902353ca3633
 
 build:
-  number: 0
+  number: 1
   noarch: generic
 
 requirements:
   host:
-    - nodejs 24.*
+    - nodejs
   run:
-    - nodejs >=22.20.0
+    - nodejs
     - if: unix
       then:
         - __unix
@@ -32,15 +32,15 @@ tests:
   - script:
       - if: not win
         then:
-          - test "$(eval-quality --version)" = "${{ version }}"
+          - test "$(eval-quality --version)" = ${{ version }}
           - eval-quality --help | grep -q "eval-quality score"
           - eval-quality compile --in "${PREFIX}/lib/node_modules/eval-quality/corpus/dev/contracts/satisfied-declarations.json" > /dev/null
           - eval-quality-gates --help | grep -q "eval-quality-gates <gate>"
         else:
-          - eval-quality.bat --version | findstr /C:"${{ version }}"
+          - eval-quality.bat --version
           - eval-quality.bat --help | findstr /C:"eval-quality score"
           - eval-quality.bat compile --in "%PREFIX%\lib\node_modules\eval-quality\corpus\dev\contracts\satisfied-declarations.json" > NUL
-          - eval-quality-gates.bat --help | findstr /C:"eval-quality-gates"
+          - eval-quality-gates.bat --help | findstr /C:"eval-quality-gates <gate>"
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-eval-quality
@@ -58,13 +58,15 @@ about:
     itself: a harness runs the system under test and hands over observations
     and a sealed run record; eval-quality grades the evaluation, not the
     system. Ships the `eval-quality` CLI (compile, seal, preflight, score),
-    the `eval-quality-gates` CLI (eight consumer-configured repository gates),
+    the `eval-quality-gates` CLI for optional repository-governance gates
+    (dependency direction, licences, documentation claims, package boundaries),
     the contract JSON schemas and the development corpus of example contracts.
   repository: https://github.com/bmad-code-org/bmad-eval-quality
 
 extra:
   recipe-maintainers:
     - rxm7706
+    - pb01ka
 
 #### CFE metadata AND comments
 # CFE metadata
@@ -80,17 +82,17 @@ extra:
   cfe-source-kind: github-tag
   cfe-noarch: generic
   cfe-pip-check: "false:not-a-python-package"
-  cfe-on-conda-forge-status: pending-submission-to-conda-forge
-  cfe-on-conda-forge-feedstock: none
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-eval-quality-feedstock
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2026-12-11T00:00:00Z"
+  cfe-last-checked: "2026-12-24T17:45:00Z"
   cfe-generated-by-version: 8.85.2
   cfe-generated-at-datetime: "2026-09-05T13:29:57Z"
-  cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-12T03:51:42Z"
-  cfe-local-build-platform: linux-64
-  cfe-local-build-tool: rattler-build
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
 ####
 # CFE comments
 # Header:
@@ -151,12 +153,18 @@ extra:
 #    # only version + sha256 moved (hashed from the tag archive); build.number 0.
 #    # TEA 4.10.3 names this package's npm name as its optional peer
 #    # (eval-quality >=10.3.0) for tea-evaluate.
+#    # 2026-12-24: mirror synced to the conda-forge feedstock at 10.3.0 build 1
+#    # (commit bbd28a3ffc). recipe.yaml, build.sh and build.bat are the feedstock's
+#    # text. host and run take nodejs unpinned; the mirror had 24.* and >=22.20.0,
+#    # the floor package.json's engines names. build.sh writes the two sh wrappers
+#    # only: the feedstock builds the noarch package on win_64 too, where build.bat
+#    # writes the two .bat files.
 # build:
 #    # dist/ is gitignored upstream; prepack runs tsc, so the build does
 #    # npm ci (devDependencies) + npm run build, then a clean
 #    # npm ci --omit=dev so the shipped node_modules holds only the one prod
 #    # dep (zod, MIT — hence license 'Apache-2.0 AND MIT' + its LICENSE file).
-#    # Wrappers in bin/ (bash) and Scripts/ (.bat), never npm install -g
+#    # Wrappers in bin/ (build.sh) and Scripts/ (build.bat), never npm install -g
 #    # symlinks, per G6/G100 and the bmad-method feedstock pattern.
 # tests:
 #    # --version prints the bare package.json version ('1.4.1'), which now

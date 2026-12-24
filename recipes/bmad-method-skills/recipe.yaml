@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: bmad-method-skills
-  version: "7.2.1"
+  version: "7.3.0"
 
 package:
   name: ${{ name }}
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/bmad-code-org/BMAD-METHOD/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: aaf9ed0cf7e5b132cc3ad81cc236cff67c8f5a00e2df36769db9aea15eb9f8de
+  sha256: 17f012cd10dca0613af68e11f3a8a7c458b989be5eed4adf2d73d0668ca453cd
 
 build:
   number: 0
@@ -21,7 +21,7 @@ requirements:
   run:
     # Runs the install script, and gives `uv run` a local interpreter that
     # meets the skills' requires-python >=3.11 so uv doesn't download one.
-    - python ${{ python_min }}.*
+    - python >=${{ python_min }}
     # `bmad setup` and the skills' helper scripts run through `uv run`.
     - uv >=0.13.4
 
@@ -35,6 +35,12 @@ tests:
         - share/bmad-method-skills/skills/toolsmith/bmod-toolsmith/bmod.toml
         - share/bmad-method-skills/skills/creative/bmad-creative-agent-director/SKILL.md
         - share/bmad-method-skills/skills/founder/bmad-founder-agent-advisor/SKILL.md
+        - etc/conda/activate.d/bmad-method-skills_activate.sh
+        - etc/conda/activate.d/bmad-method-skills_activate.bat
+        - etc/conda/activate.d/bmad-method-skills_activate.ps1
+        - etc/conda/deactivate.d/bmad-method-skills_deactivate.sh
+        - etc/conda/deactivate.d/bmad-method-skills_deactivate.bat
+        - etc/conda/deactivate.d/bmad-method-skills_deactivate.ps1
   - script:
       - if: not win
         then:
@@ -63,6 +69,26 @@ tests:
           - if not exist win-skills\bmad\SKILL.md exit 1
           - if not exist win-skills\bmod-method\bmod.toml exit 1
           - if not exist win-skills\bmad-founder-agent-advisor\SKILL.md exit 1
+  - script:
+      - if: not win
+        then:
+          - test "${BMAD_INSTALLER_SOURCE_OVERRIDE}" = "${CONDA_PREFIX}/share/bmad-method-skills"
+          - bmad-method install -d from-package -m method,toolsmith,creative,founder -t claude-code,devin,universal -y --no-telemetry
+          - test -f from-package/.agents/skills/bmad/SKILL.md
+          - test -f from-package/.agents/skills/bmod-method/bmod.toml
+          - test -f from-package/.agents/skills/bmad-founder-agent-advisor/SKILL.md
+          - test -e from-package/.claude/skills/bmad/SKILL.md
+          - test -e from-package/.devin/skills/bmad/SKILL.md
+          - python -c "import json; skills = json.load(open('from-package/skills-lock.json'))['skills']; assert skills and all(entry['sourceType'] == 'local' for entry in skills.values()), skills"
+      - if: win
+        then:
+          - if not "%BMAD_INSTALLER_SOURCE_OVERRIDE%"=="%CONDA_PREFIX%\share\bmad-method-skills" exit 1
+          - call bmad-method install -d from-package -m method -t universal -y --no-telemetry
+          - if not exist from-package\.agents\skills\bmad\SKILL.md exit 1
+          - python -c "import json; skills = json.load(open('from-package/skills-lock.json'))['skills']; assert skills and all(entry['sourceType'] == 'local' for entry in skills.values()), skills"
+    requirements:
+      run:
+        - bmad-method >=7.3.0
 
 about:
   homepage: https://github.com/bmad-code-org/BMAD-METHOD
@@ -82,6 +108,11 @@ about:
     into ``.claude/skills/`` (``--modules all`` for every module, ``--list`` to
     see them), then ask your agent to run ``bmad setup``.
 
+    With the ``bmad-method`` package in the same environment, its installer
+    reads the modules from this package too: activating the environment sets
+    ``BMAD_INSTALLER_SOURCE_OVERRIDE``, so ``bmad-method install`` needs no
+    access to GitHub for these five modules.
+
 extra:
   recipe-maintainers:
     - killua156
@@ -90,10 +121,10 @@ extra:
 # CFE metadata
   cfe-conda-name: bmad-method-skills
   cfe-upstream-registry: github
-  cfe-upstream-name: BMAD-METHOD
+  cfe-upstream-name: bmad-code-org/BMAD-METHOD
   cfe-purls:
     - pkg:conda/bmad-method-skills@${{ version }}?channel=conda-forge
-    - pkg:github/BMAD-METHOD@${{ version }}
+    - pkg:github/bmad-code-org/BMAD-METHOD@v${{ version }}
   cfe-upstream-repo: https://github.com/bmad-code-org/BMAD-METHOD
   cfe-upstream-homepage: https://github.com/bmad-code-org/BMAD-METHOD
   cfe-import-names: []
@@ -103,8 +134,10 @@ extra:
   cfe-on-conda-forge-status: pending-submission-to-conda-forge
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
-  cfe-forge-blocker-list: []
-  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-forge-blocker-list:
+    - "no build.bat, so the staged-recipes win-64 leg would run an empty build (G102)"
+    - "Windows activation and the win test branch have never run"
+  cfe-last-checked: 2026-12-23T22:01:01Z
   cfe-generated-by-version: 8.110.0
   cfe-generated-at-datetime: 2026-12-16T17:42:21Z
   cfe-local-build-status: not-attempted
@@ -114,4 +147,24 @@ extra:
 ####
 # CFE comments
 # Header:
+#    # 2026-12-23: 7.2.1 to 7.3.0. Built by hand with rattler-build 0.81.0 on
+#    # linux-64: build exit 0, all three tests passed. The cfe-local-build
+#    # fields above are left for the wave driver to write (G124).
+# requirements:
+#  run:
+#    # python was pinned to the floor minor only, which no environment on a
+#    # newer Python could solve. The skills need 3.11 or newer, not 3.11 only.
+# build:
+#  script:
+#    # Activation scripts set BMAD_INSTALLER_SOURCE_OVERRIDE to
+#    # share/bmad-method-skills. The bmad-method installer reads that variable
+#    # and takes core-tools, method, toolsmith, creative and founder from the
+#    # folder, with no git clone. tea and bmad-loop live in other repositories;
+#    # the variable does not cover them.
+# tests:
+#    # The third test runs the real bmad-method installer against this package
+#    # and fails unless every skills-lock.json entry has sourceType local, so a
+#    # silent fallback to GitHub cannot pass on a machine with network.
+#    # Checked by hand with the network cut off (unshare -rn): rc 0, 30 skills
+#    # in .agents/skills, links in .claude/skills and .devin/skills.
 ####

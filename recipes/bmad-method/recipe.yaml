@@ -27,6 +27,11 @@ requirements:
     # `bmad setup` and the skills' helper scripts run through `uv run`.
     # Floor it so an unpinned solve can't backtrack to an old uv.
     - uv >=0.13.4
+    # `uv run` needs an interpreter for those scripts. With none in the
+    # environment it downloads one from GitHub.
+    - python >=3.11
+    # The bundled skills CLI fetches each module with `git clone`.
+    - git
     - if: unix
       then:
         - __unix
@@ -36,25 +41,42 @@ requirements:
 
 tests:
   - script:
-      - if: unix
-        then:
-          - bmad-method --help
-          - bmad-method --version
-          - bmad-install-all --help
-          - bmad-install-all --dry-run
-        else:
-          - call bmad-method --help
-          - call bmad-method --version
-          - call bmad-install-all --help
-          - call bmad-install-all --dry-run
-      - uv --version
+      env:
+        BMAD_EXPECTED_VERSION: ${{ version }}
+      content:
+        - if: unix
+          then:
+            - bmad-method --help
+            - bmad-method --version
+            - bmad-install-all --help
+            - bmad-install-all --dry-run
+          else:
+            - call bmad-method --help
+            - call bmad-method --version
+            - call bmad-install-all --help
+            - call bmad-install-all --dry-run
+        - node --test run_test.mjs
+        - uv --version
+    files:
+      recipe:
+        - run_test.mjs
   - package_contents:
       files:
         - lib/node_modules/bmad-method/bin/bmad-method.js
         - lib/node_modules/bmad-method/bin/bmad-install-all.mjs
+        - lib/node_modules/bmad-method/package.json
         - lib/node_modules/bmad-method/modules.yaml
         - lib/node_modules/bmad-method/agents.json
+        - lib/node_modules/bmad-method/messages.yaml
+        - lib/node_modules/bmad-method/src/cli.js
         - lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs
+        - if: unix
+          then:
+            - bin/bmad-method
+            - bin/bmad-install-all
+          else:
+            - Scripts/bmad-method.bat
+            - Scripts/bmad-install-all.bat
 
 about:
   homepage: https://github.com/bmad-code-org/BMAD-METHOD
@@ -70,6 +92,13 @@ about:
     structured workflows across the full software development lifecycle.
     This package provides the `bmad-method` installer, which installs, updates,
     and checks BMad modules in a project through the bundled skills CLI.
+    It also provides `bmad-install-all`, which installs every BMad module in
+    one run. Pick the coding agents with `-t`, for example
+    `bmad-install-all -t claude-code,devin,universal` (inside a pixi project,
+    prefix it with `pixi run`). `universal` is the `.agents/skills` folder that
+    Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity and other agents
+    share. Without `-t` it installs for every agent that
+    `bmad-method --list-tools` prints.
   documentation: https://docs.bmad-method.org
   repository: https://github.com/bmad-code-org/bmad-installer
 
@@ -94,15 +123,15 @@ extra:
   cfe-pip-check: "false"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-method-feedstock
-  cfe-forge-recipe-updates-needed: [bmad-install-all-wrapper]
+  cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2026-12-23T00:00:00Z"
+  cfe-last-checked: "2026-12-24T17:45:00Z"
   cfe-generated-by-version: 8.81.0
   cfe-generated-at-datetime: 2026-08-18T08:22:37Z
-  cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-23T15:31:25Z"
-  cfe-local-build-platform: linux-64
-  cfe-local-build-tool: rattler-build
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
 ####
 # CFE comments
 # Header:
@@ -133,13 +162,19 @@ extra:
 #    # (G103 would mirror >=22); the mirror keeps the feedstock's line.
 # build:
 #    # number 1 (2026-12-23): same version, new content, the bmad-install-all
-#    # wrapper (G113). The feedstock does not carry the wrapper yet; it is to be
-#    # raised there through the rxm7706 fork. Feedstock main is 7.3.0 build 0,
-#    # whose agents.json and modules.yaml are byte-identical to 7.2.1's.
+#    # wrapper (G113). The feedstock carries it since its 7.3.0 build 1
+#    # (2026-12-23, commit 528b89b15b).
+#    # 2026-12-24: mirror synced to that commit: run gains python >=3.11 and git,
+#    # the test gains run_test.mjs, package_contents gains three lib files and the
+#    # entry points, and the description names bmad-install-all. build.sh,
+#    # build.bat, bmad-install-all.mjs and collect_licenses.mjs were already the
+#    # feedstock's.
 # tests:
 #    # bmad-install-all --help and --dry-run read agents.json and modules.yaml
 #    # from the installed package and exit 0 without a network call; zero agent
 #    # ids exits 1, so a package that lost agents.json fails the test.
+#    # run_test.mjs is the feedstock's; it needs git and python inside the test
+#    # environment, which is why both are run requirements.
 #    # The win branch calls each wrapper: a .bat run without call from the test
 #    # script ends that script. Feedstock run 51250995535 (7.3.0 build 0), job
 #    # win_64_nodejs24: the test ran bmad-method --help and stopped, so
@@ -152,12 +187,11 @@ extra:
 #    # license and ThirdPartyLicenses.txt are the feedstock's: collect_licenses.mjs
 #    # concatenates the license file of every production npm dependency.
 # build.sh:
-#    # The feedstock's build.sh ends before the Windows entry-point block this
-#    # mirror carries (one noarch artifact with both wrappers, skill rule G116);
-#    # the block now points at bin/bmad-method.js and writes bmad-method.bat only.
+#    # The Windows entry-point block (one noarch artifact with both wrappers, skill
+#    # rule G116) points at bin/bmad-method.js; the file is the feedstock's.
 #    # 2026-12-23: local mirror moved to 7.3.0 to match the estate lock. Source is
 #    # bmad-installer v7.3.0; sha256 re-hashed from the tag archive (825b6268...).
-#    # 2026-12-23: the block also writes bmad-install-all.bat, for the same reason.
+#    # 2026-12-23: the block also writes bmad-install-all.bat.
 # bmad-install-all.mjs:
 #    # agents.json and modules.yaml are byte-identical at v7.2.1 and v7.3.0.
 #    # Runs bmad-method install -m <modules> -t <agent ids> -y plus the caller's
