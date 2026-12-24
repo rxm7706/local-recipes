@@ -5,17 +5,17 @@ sources:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-announces-and-slides-with-the-sui/tickets/story-the-first-station-video-renders-from-herald-s-st-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
   - presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # Herald's manticore studio
 
-Use the lock's `bmad-method` installer and the Skills CLI it carries to set up Herald's video studio, `bmad-manticore`, in a studio root outside this repository. Manticore is adopted for one purpose: turning a station deck's speaker notes into a rendered `.mp4`.
+Use the lock's `bmad-method` installer and the Skills CLI it carries to set up Herald's video studio, Manticore (`bmad-code-org/bmad-manticore`), in a studio root outside this repository. Manticore is adopted for one purpose: turning a station deck's speaker notes into a rendered `.mp4`.
 
 ## When to Use This
 
 - You are setting up a machine that will render a station video.
-- `steward suite pipeline-truth` reports `bmad-manticore` as `studio-module | unwired` and you want it wired.
+- The `## bmad-manticore` block of `steward suite pipeline-truth` reads `studio-module | unwired` and you want it wired.
 - You are re-running the install to pick up a newer manticore.
 
 ## When to Skip This
@@ -76,7 +76,7 @@ ls -d "$HOME"/pyforge-studio/_bmad
 pixi run -e pyforge-guild pyforge steward suite pipeline-truth
 ```
 
-The first command lists fifteen `mc-*` directories. In the third, the `bmad-manticore` block reads `wired:            studio-module | wired`.
+The first command lists fifteen `mc-*` directories. In the third, the `## bmad-manticore` block reads `wired:            studio-module | wired`.
 
 Steward reads "wired" when the studio root has a `_bmad/` directory and at least one `mc-*` directory in `.agents/skills/`, `.claude/skills/` or `.devin/skills/` (`probe_wired` in `suite.py`); either one missing reads `unwired`. Run `pipeline-truth` without `--baseline`: that flag replays a recorded matrix, and on 2026-11-18 it still printed `unwired` for a studio the live probe read as wired.
 
@@ -100,7 +100,7 @@ mc-pipeline mc-retro  mc-script    mc-setup    mc-stream-pack
 Step 4 adds `_bmad/`. The 7.x installer writes no `_bmad/_config/manifest.yaml` and no `[modules.manticore]` table of its own.
 
 :::caution[Unpinned]
-The module installs from the `main` branch of its repository. Re-running the command later can install a different manticore; `skills-lock.json` names the commit you got. The conda `bmad-manticore` package is a separate path with its own recipe version.
+The module installs from the `main` branch of its repository. Re-running the command later can install a different manticore; `skills-lock.json` names the commit you got. The conda package of the same name (`recipes/bmad-manticore`) is a separate path with its own recipe version; no environment of this repository installs it (steward Story 173.2).
 :::
 
 ## What the 6.x installer wrote

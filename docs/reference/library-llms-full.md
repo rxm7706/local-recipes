@@ -11,7 +11,7 @@ checked_by: llms-full-check
 >
 > Source of truth: `pixi.toml` (workspace "staged-recipes" v0.2.0). This file is a
 > derived catalog — regenerate it whenever `pixi.toml` changes.
-> Generated: 2026-07-12; last full re-sync **2026-08-25**; version-floor re-sync 2026-09-04 (31 floors caught up to `pixi.toml`, prose untouched); version-floor re-sync 2026-09-05 (18 floors caught up to `pixi.toml` after the 2026-09-05 `pixi upgrade` pass -- incl. `pixi` 0.78.0->0.79.0, `bmad-method` 6.11.0->6.12.0, `bmad-suite` 2026.9.1->2026.9.5, `fastmcp-slim` 4.0.0b5->4.0.3, `conda-forge-metadata` 0.16.1->2026.9.5 -- prose untouched) (restored 18-section catalog after a 64-line stub; `environment.yaml` export; platform-ci-test conda-only; kedro-mcp/kedro-skills/boring-semantic-layer on SelfExplainML conda; psycopg >=3.2 / psycopg2 >=2.9.10; Liquibase + OpenFeature; pyforge-testing-kit env); earlier incremental: incrementally updated 2026-07-18 (pyforge-atlas member env + kedro-viz; pyforge-warden + bmad-ui envs; pin corrections), 2026-07-25 (the pyforge-herald / -doctor / -scribe member envs, then pyforge-mason / -steward / -marshal at Story 1.1 — eight `pyforge` packages, 18 envs), 2026-07-30 (24 version floors re-synced to `pixi.toml`; `bmad-manticore`, `ocrmypdf` and `office2pdf` documented — the three deps the agent-CLI recipe wave added without a catalog entry), 2026-08-01 (25 version floors re-synced to `pixi.toml`, incl. `mcp` 1.x->2.0.0 and `fastmcp` pinned back to 2.14.3), 2026-08-09 (`kedro-skills` documented — pyforge-atlas-only, floor `>=0.1.1` (conda SelfExplainML, atlas + local-recipes), Story 12-1; then a second 2026-08-09 pass re-syncing 12 version floors to `pixi.toml` — incl. `fastmcp` 2.14.3->3.4.5 and `pixi` 0.75.0->0.76.1 — and documenting the two deps the catalog had never carried: `pyyaml` (pyforge-doctor) and `httpx2` (pyforge-herald)) and 2026-08-14 (Story 10.2, CAP-5: the new `python-agent-platform` env — the FIRST env in this catalog pinned off `python 3.14.x` (env-scoped `python = "3.12.*"`) — documented with `langflow`/`dbgpt-serve`/`fastapi`/`django-health-check`/`redis-py`; `pixitainer` uncommented + bumped to `>=0.8.3`, linux-64 only; plus 33 unrelated version floors re-synced to `pixi.toml` and `pyforge-core`'s env row added — the catalog was already drifted on these before this story, `llms-full-check` now exits 0) and 2026-08-20 (Story 11.1: the new `platform-dev` env — composes onto `python-agent-platform` — documented with `postgresql`/`pgvector`/`redis-server`/`kubernetes-helm`/`kubernetes-client`; `python-agent-platform` itself gains `chromadb`/`langchain-chroma`/`elevenlabs`/`psycopg`, four deps `langflow.main.create_app()` hard-imports that the recipe only lists as soft `run_constraints`, discovered live wiring the actual Langflow ASGI mount) and 2026-08-23 (Story 12.1: **copier** documented as the pyforge-marshal/Genesis template engine; pyforge-marshal env row updated; quick-index scaffolding line reconciled with Copier adoption) and 2026-08-27 (atlas Story 20.1, CAP-5: **duckdb-server** documented — pyforge-atlas env, linux-64 only, the CAP-19 query plane's optional HTTP/Arrow face behind the one `query-plane-boot` script; import package `pkg`) and 2026-08-29 (32 version floors re-synced to `pixi.toml` after a `pixi update` pass, incl. `pixi` 0.77.0->0.78.0, `fastmcp` 2.14.3->3.4.7, `mcp` re-pointed to the `local-recipes` env's actual floor 1.28.1 (env-scoped ceiling below the other envs' 2.1.1, per steward 21.2's fastmcp<2.0 constraint), `pnpm` 11.24.0->12.0.0, and `duckdb-server` 0.27.0->0.31.0) and 2026-09-12 (version-floor re-sync: 23 floors caught up to `pixi.toml` after a `pixi update` pass, incl. `uv` 0.12.10->0.12.13, `mcp`/`mcp-types` 2.1.1->2.2.0, `kedro` 1.5.0->1.6.0, `python-slugify` 8.0.4->9.0.0, `bmad-suite` 2026.9.5->2026.9.9, `conda-forge-metadata` 2026.9.5->2026.9.10; plus 6 deps the catalog had never carried documented: `boto3`, `silo`, `garage`, `seaweedfs` (§ 13, `platform-object-storage` S3-compatible backend stack, Story 50.1-50.3) and `apscheduler` (§ 7, `pyforge-scribe` trigger backend, Story 8.1) and `prometheus_client` (§ 13a, `platform-ci-test` + `pyforge-doctor`)) and 2026-09-12
+> Generated: 2026-07-12; last full re-sync **2026-08-25**; version-floor re-sync 2026-09-04 (31 floors caught up to `pixi.toml`, prose untouched); version-floor re-sync 2026-09-05 (18 floors caught up to `pixi.toml` after the 2026-09-05 `pixi upgrade` pass -- incl. `pixi` 0.78.0->0.79.0, `bmad-method` 6.11.0->6.12.0, bmad-suite 2026.9.1->2026.9.5, `fastmcp-slim` 4.0.0b5->4.0.3, `conda-forge-metadata` 0.16.1->2026.9.5 -- prose untouched) (restored 18-section catalog after a 64-line stub; `environment.yaml` export; platform-ci-test conda-only; kedro-mcp/kedro-skills/boring-semantic-layer on SelfExplainML conda; psycopg >=3.2 / psycopg2 >=2.9.10; Liquibase + OpenFeature; pyforge-testing-kit env); earlier incremental: incrementally updated 2026-07-18 (pyforge-atlas member env + kedro-viz; pyforge-warden + bmad-ui envs; pin corrections), 2026-07-25 (the pyforge-herald / -doctor / -scribe member envs, then pyforge-mason / -steward / -marshal at Story 1.1 — eight `pyforge` packages, 18 envs), 2026-07-30 (24 version floors re-synced to `pixi.toml`; bmad-manticore, `ocrmypdf` and `office2pdf` documented — the three deps the agent-CLI recipe wave added without a catalog entry), 2026-08-01 (25 version floors re-synced to `pixi.toml`, incl. `mcp` 1.x->2.0.0 and `fastmcp` pinned back to 2.14.3), 2026-08-09 (`kedro-skills` documented — pyforge-atlas-only, floor `>=0.1.1` (conda SelfExplainML, atlas + local-recipes), Story 12-1; then a second 2026-08-09 pass re-syncing 12 version floors to `pixi.toml` — incl. `fastmcp` 2.14.3->3.4.5 and `pixi` 0.75.0->0.76.1 — and documenting the two deps the catalog had never carried: `pyyaml` (pyforge-doctor) and `httpx2` (pyforge-herald)) and 2026-08-14 (Story 10.2, CAP-5: the new `python-agent-platform` env — the FIRST env in this catalog pinned off `python 3.14.x` (env-scoped `python = "3.12.*"`) — documented with `langflow`/`dbgpt-serve`/`fastapi`/`django-health-check`/`redis-py`; `pixitainer` uncommented + bumped to `>=0.8.3`, linux-64 only; plus 33 unrelated version floors re-synced to `pixi.toml` and `pyforge-core`'s env row added — the catalog was already drifted on these before this story, `llms-full-check` now exits 0) and 2026-08-20 (Story 11.1: the new `platform-dev` env — composes onto `python-agent-platform` — documented with `postgresql`/`pgvector`/`redis-server`/`kubernetes-helm`/`kubernetes-client`; `python-agent-platform` itself gains `chromadb`/`langchain-chroma`/`elevenlabs`/`psycopg`, four deps `langflow.main.create_app()` hard-imports that the recipe only lists as soft `run_constraints`, discovered live wiring the actual Langflow ASGI mount) and 2026-08-23 (Story 12.1: **copier** documented as the pyforge-marshal/Genesis template engine; pyforge-marshal env row updated; quick-index scaffolding line reconciled with Copier adoption) and 2026-08-27 (atlas Story 20.1, CAP-5: **duckdb-server** documented — pyforge-atlas env, linux-64 only, the CAP-19 query plane's optional HTTP/Arrow face behind the one `query-plane-boot` script; import package `pkg`) and 2026-08-29 (32 version floors re-synced to `pixi.toml` after a `pixi update` pass, incl. `pixi` 0.77.0->0.78.0, `fastmcp` 2.14.3->3.4.7, `mcp` re-pointed to the `local-recipes` env's actual floor 1.28.1 (env-scoped ceiling below the other envs' 2.1.1, per steward 21.2's fastmcp<2.0 constraint), `pnpm` 11.24.0->12.0.0, and `duckdb-server` 0.27.0->0.31.0) and 2026-09-12 (version-floor re-sync: 23 floors caught up to `pixi.toml` after a `pixi update` pass, incl. `uv` 0.12.10->0.12.13, `mcp`/`mcp-types` 2.1.1->2.2.0, `kedro` 1.5.0->1.6.0, `python-slugify` 8.0.4->9.0.0, bmad-suite 2026.9.5->2026.9.9, `conda-forge-metadata` 2026.9.5->2026.9.10; plus 6 deps the catalog had never carried documented: `boto3`, `silo`, `garage`, `seaweedfs` (§ 13, `platform-object-storage` S3-compatible backend stack, Story 50.1-50.3) and `apscheduler` (§ 7, `pyforge-scribe` trigger backend, Story 8.1) and `prometheus_client` (§ 13a, `platform-ci-test` + `pyforge-doctor`)) and 2026-09-12
 (`spec-library-catalog-manifest-sync` CAP-1: new § 1a documents `packaging`, `jsonschema`,
 `psutil`, `attrs`, `packageurl-python`, `license-expression` — six deps every affected
 station's own nested `pixi.toml [package.run-dependencies]` already declared, root
@@ -108,8 +108,6 @@ Everything runs through pixi environments. Nothing here is installed globally.
 | `pyforge-marshal`| pyforge-marshal (no-default-feature)                | Lean env for the built `pyforge-marshal` package (`src/shared/packages/pyforge-marshal` path dep -> conda pkg + **copier** + **mcp** (`>=2.2`, Story 103.1 `marshal-mcp` MCPServer) + pytest/hatchling/python-build + **import-linter**). Marshal is the harness/orchestration station and ships Genesis (`marshal seed` verbs) via **copier** (NFR-C2, `>=9.17,<10`); `import-linter` enforces AD-3/AD-4 as build-breaking contracts. Tasks: `pyforge-marshal-test`, `pyforge-marshal-build{,-conda,-dist}`. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` |
 | `python-agent-platform`| python-agent-platform (no-default-feature)     | **`python 3.14.10`, the `interpreter` feature (3.12, with `platform-ci-test` and `dbgpt-sidecar`, until steward Story 43.6).** CAP-5 (Story 10.2, "one factory-sourced environment"): the ONE env that runs the three agentic engines (`langflow`, `dbgpt`, `dbgpt-serve`) alongside `django` on a single conda-forge-sourced interpreter, plus the `fastapi`/`django-health-check`/`psycopg2`/`redis-py` host deps and (Story 11.1) `chromadb`/`langchain-chroma`/`elevenlabs`/`psycopg` — deps `langflow.main.create_app()` hard-imports that the recipe only lists as soft `run_constraints`. `channel-priority = "flexible"` (feature-scoped) lets the solver fall through to a `SelfExplainML`-channel `slowapi` build once conda-forge's own build is ruled out by the `redis-py >=6.0.0` floor. Epic 11's engine-mounting stories and Story 10.3 (container image) both depend on this env existing. Spec: `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-agent-platform/` |
 | `platform-dev` | python-agent-platform + platform-dev (no-default-feature) | AD-16, Story 11.1 + 56.1: composes `platform-dev` (`postgresql`/`pgvector`/`redis-server`/`kubernetes-helm`/`kubernetes-client`/`django-debug-toolbar`) ONTO `python-agent-platform` — one env for the full local Tier-1 baseline including `config.settings.local`, zero containers or managed services. |
-| `bmad-ui`      | bmad-ui (no-default-feature)                          | **linux-64 only.** BMad Method UI dashboards (`archive/docs/specs/bmad-loop-adoption.md` W4). Consumes the locally-built consume-not-submit mirrors `bmad-dashboard` + `mybmad-dashboard` from `./build_artifacts/linux64` + conda-forge. Tasks: `bmad-dashboard-install` (wires the VS Code extension), `mybmad` (Next.js dashboard + local PostgreSQL on :3002) |
-| `bmad-suite-full`| bmad-suite-full (no-default-feature)                | **linux-64 only.** CAP-4 greenfield one-pin proof env (`spec-bmad-suite-metapackage`, story 39.4): composes only `bmad-suite` (>=2026.9.1, SelfExplainML) + a minimal `python` floor — solver smoke without pulling the fat `local-recipes` graph. Not composed into `local-recipes`, which keeps its own 11 explicit `bmad-*` pins for pipeline-truth / doctor drift granularity. Docs: `install-matrix.md`'s Greenfield one-pin section. |
 
 ### Version pins agents must respect (don't fight the resolver)
 
@@ -723,9 +721,13 @@ Agent2Agent (A2A) & ACP:
 
 ## 12. BMAD Method suite (agentic SDLC)
 
-All in `local-recipes` unless noted (bmad-method also in the base `python` feature;
-`mybmad-dashboard` is `bmad-ui`-only). These power the planning/dev workflow documented
-in `CLAUDE.md` and `_bmad-output/`.
+All in `local-recipes` unless noted (bmad-method also in the base `python` feature). Every one comes from
+conda-forge: steward Story 173.2 (operator ruling of 2026-12-24) took the bmad packages that only SelfExplainML
+holds out of the lock. TEA's skills, the utility skills and the four labs skills are in the tree through the module
+set (`docs/governance/bmad-module-set.toml`), and manticore's are in Herald's studio
+(`docs/how-to/manticore-studio.md`); each set of skills is laid without its conda package. TEA's commands left with
+its package, so warden's optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1). These power the
+planning/dev workflow documented in `CLAUDE.md` and `_bmad-output/`.
 
 - **bmad-method** (>=7.3.0, <8) — the v7 installer/CLI (`bmad-method install|update|status`).
   The package carries no skill sources: it installs each module's skills (agents, planning
@@ -735,38 +737,12 @@ in `CLAUDE.md` and `_bmad-output/`.
   coding-agent sessions in tmux (hence tmux below). From conda-forge: a `__unix`
   noarch variant (tmux) and a `__win` one (uv; no multiplexer — psmux is not on
   conda-forge) since 0.12.0 build 1.
-- **bmad-builder** (>=2.2.2) — build custom BMAD modules.
-- **bmad-module-template** (>=0.1.0) — scaffold for new BMAD modules.
-- **bmad-creative-intelligence-suite** (>=0.3.2) — CIS expansion module (creative /
-  ideation workflows).
-- **bmad-method-test-architecture-enterprise** (>=1.27.2) — TEA module: enterprise
-  test-architecture workflows.
 - **bmad-eval-quality** (>=10.3.0) — `eval-quality` CLI: compile / seal / preflight /
-  score Behavioral Evaluation Contracts (twin-run grading: clean vs planted-defect). Commit-pinned
-  0.2.0 line from `main` — npm/tag 0.1.0 lack `score`. Bin is `eval-quality`, not `bmad-eval-quality`.
-  Pinned in the linux-64 / osx-arm64 target tables only: SelfExplainML has just the `__unix`
-  noarch variant (the `__win` one needs a Windows build), so win-64 skips it like skill-forge.
+  score Behavioral Evaluation Contracts (twin-run grading: clean vs planted-defect). Bin is
+  `eval-quality`, not `bmad-eval-quality`. conda-forge holds a `__unix` and a `__win` noarch variant.
   <!-- governance-currency:ignore-start (bmad-method-wds-expansion is quoted because it was retired) -->
   (`bmad-method-wds-expansion` retired 2026-09-05: upstream deprecated, folded into BMM as `bmad-ux`.)
   <!-- governance-currency:ignore-end -->
-- **bmad-utility-skills** (>=2.0.0) — 10 maintainer utility skills.
-- **bmad-labs-skills** (>=1.0.0.dev0) — community skills marketplace (22 skills).
-- **bmad-manticore** (>=3.1.0.dev0) — brain dump → a rendered, graphics-rich video in
-  your own words. `noarch`. Note the version is a `.dev0` pre-release: upstream wrote
-  2.0.0 but never tagged it, so this rides a commit pin until a `v2.0.0` tag appears.
-- **bmad-dashboard** (>=1.2.2.dev0) — VS Code extension installer for the BMAD
-  dashboard UI. Also provisioned in the `bmad-ui` env (from the locally-built
-  consume-not-submit mirror); task `bmad-dashboard-install`.
-- **mybmad-dashboard** (>=0.1.0.dev0) — MyBMAD Next.js web dashboard + `mybmad`
-  launcher (local PostgreSQL on :3002). **`bmad-ui` env only, linux-64 only** —
-  commented out in `local-recipes` (line 681 of `pixi.toml`). Task: `mybmad`.
-- **bmad-suite** (>=2026.9.26) — `noarch: generic` metapackage (CAP-1–4,
-  `spec-bmad-suite-metapackage`) pinning all 13 active suite members
-  (including `bmad-dashboard` + `mybmad-dashboard`) at upstream-aligned
-  floors; one install surface for greenfield operators. **`bmad-suite-full`
-  env only, linux-64 only** — not in `local-recipes`, which keeps its own
-  explicit member pins instead. Docs: `install-matrix.md`'s Greenfield
-  one-pin section.
 - **tmux** (>=3.8) — terminal multiplexer; **linux-64 + osx-arm64 only**; required by
   bmad-loop session spawning.
 - **git** (>=2.56.1) — the `git` every station suite, detector and the preflight run inside `pixi run`;
@@ -1057,12 +1033,11 @@ depending on them without adding them first:
   constraints. (`pixitainer` is NOT parked — it is live, linux-64-only, in
   `local-recipes`; see § 3.)
 - **bmalph, bmad-autopilot** — BMAD-adjacent
-  tools parked (unix-only or superseded by bmad-loop). (`mybmad-dashboard` is NOT
-  parked — it is live in the `bmad-ui` env; see § 12.
+  tools parked (unix-only or superseded by bmad-loop).
   <!-- governance-currency:ignore-start (bmad-story-automator is quoted because it was retired) -->
   `bmad-story-automator` is
   gone entirely: retired upstream in favor of bmad-loop, recipe removed
-  2026-08-21.)
+  2026-08-21.
   <!-- governance-currency:ignore-end -->
 - **claude-mem, aichat** — parked agent-tooling candidates. (caveman, headroom-ai,
   codegraph, and ppt-master are NO LONGER parked — all live; caveman/headroom-ai

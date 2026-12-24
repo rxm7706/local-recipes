@@ -14,7 +14,7 @@ risk: medium
 
 ## Description
 
-The register's six rows name the versions the lock and the skills lock hold, and provisioning commands that run. The install playbook, the install matrix, the fresh-clone check, the upgrade duty's native-path checks and the `--module` help move with them, since each requires the others' text.
+The register's six rows name the versions the lock and the skills lock hold, and provisioning commands that run. Its rows 12 and 13, which speak of the environment `bmad-ui` that Story 173.2 removed, say what is so. The install playbook, the install matrix, the fresh-clone check, the upgrade duty's native-path checks and the `--module` help move with them, since each requires the others' text.
 
 ## Requirements
 

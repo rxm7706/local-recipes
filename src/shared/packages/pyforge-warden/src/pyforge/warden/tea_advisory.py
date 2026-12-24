@@ -1,11 +1,20 @@
 """``tea-test-review`` is a warden advisory finding (Story 11.2, suite:AD-4).
 
-Wraps steward 46.3's ``tea-test-review`` pixi task (TEA's headless
-test-review CLI, ``bmad-method-test-architecture-enterprise``) as a
+Runs the command ``tea-test-review`` (TEA's headless test-review CLI, which
+the conda package ``bmad-method-test-architecture-enterprise`` carries) as a
 fail-open advisory lens beside Warden's compliance gate: the score and
 findings are surfaced, but they NEVER move a rung, the composed status, or
-the exit code (suite:AD-4: advisory lenses never gate). The scanner is optional
--- registered in ``scanner_plugins.OPTIONAL_SCANNER_IDS``, enabled only via
+the exit code (suite:AD-4: advisory lenses never gate).
+
+No environment of this estate holds that command: steward Story 173.2 took
+the package out of the lock on 2026-12-24. Enabled here, the scanner finds no
+binary, starts no run and adds nothing to the report; ``warden scan
+--self-check`` names the absence. Whether the advisory is retired or run
+through the skill ``bmad-tea-test-review`` is an open question for the
+operator (DW-steward-173-2-1).
+
+The scanner is optional -- registered in
+``scanner_plugins.OPTIONAL_SCANNER_IDS``, enabled only via
 ``WARDEN_OPTIONAL_SCANNERS=tea-test-review`` -- because a present
 ``tea-test-review`` binary spawns a real (possibly LLM-backed) review
 process; it must never run in the default bundle or inside this repo's own

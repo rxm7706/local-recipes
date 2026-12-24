@@ -15,7 +15,7 @@ from pyforge.steward.fresh_clone import (
     native_fragments_in_section,
     prove,
 )
-from pyforge.steward.provision import _SKIPPED_MODULES, _SUPPORTED_MODULES
+from pyforge.steward.provision import module_provision_hint
 from pyforge.steward.suite import INSTALL_CLASS_PLAYBOOK_REL, INSTALL_MATRIX_REL, SUITE_PACKAGES, probe_wired
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
@@ -91,7 +91,7 @@ def test_fresh_clone_path_rejects_improvised_npm_installer():
 def test_fresh_clone_path_does_not_drive_module_skill_forge():
     section = _section()
     assert "provision --module skf" not in section
-    assert "skf" not in _SUPPORTED_MODULES
+    assert module_provision_hint("skf", cwd=_repo_root()) is None
 
 
 def test_deleted_guildhall_pixi_tasks_stay_gone():
@@ -191,18 +191,6 @@ def test_prove_fails_when_playbook_improvises_installer(tmp_path: Path):
     report = prove(tmp_path)
     assert not report.ok
     assert any("Installer" in f for f in report.failures)
-
-
-def test_cap3_five_and_wds_untouched():
-    assert set(_SUPPORTED_MODULES) == {
-        "bmb",
-        "tea",
-        "cis",
-        "utility-skills",
-        "manticore",
-    }
-    assert "wds" in _SKIPPED_MODULES
-    assert "skf" not in _SUPPORTED_MODULES
 
 
 def test_cli_prove_class_path_on_live_checkout(capsys):

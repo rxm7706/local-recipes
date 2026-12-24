@@ -363,7 +363,7 @@ def test_bmad_preflight_and_suite_advance_hint(tmp_path: Path) -> None:
     module_payload = {
         "packages": [
             {
-                "name": "bmad-method-test-architecture-enterprise",
+                "name": "bmad-eval-quality",
                 "installed": {"value": "fail"},
                 "wired": {"value": "ok"},
             }
@@ -380,7 +380,7 @@ def test_bmad_preflight_and_suite_advance_hint(tmp_path: Path) -> None:
     run_realize(deps, plan=False, yes=True, all_rows=True, journal_path=journal_path)
     doc = json.loads(journal_path.read_text())
     assert "realize_preflight" in doc.get("bmad", {})
-    assert "suite_advance" in doc["realize"].get("bmad-method-test-architecture-enterprise", {})
+    assert "suite_advance" in doc["realize"].get("bmad-eval-quality", {})
 
 
 def test_compute_realize_due_for_refresh_empty_when_no_register(tmp_path: Path) -> None:

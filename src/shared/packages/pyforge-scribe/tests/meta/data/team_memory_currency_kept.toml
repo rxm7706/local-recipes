@@ -89,11 +89,6 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/a-fix-forward-story-joins-its-done-epic.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/a-full-pr-preflight-measures-only-the-lanes-ci-s-rules-selec.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"

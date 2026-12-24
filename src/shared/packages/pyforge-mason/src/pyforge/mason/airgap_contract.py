@@ -4,7 +4,7 @@ Ships the CONTRACT and an empty backend registry so any external installer
 (Miniforge/constructor or vendor) can register and validate as a SEPARATE
 deliverable. Never builds a distributable here.
 
-Mirrors steward ``provision.py``'s ``_SUPPORTED_MODULES`` one-entry-at-a-time
+Mirrors steward ``provision.py``'s ``_SUPPORTED_PLUGINS`` one-entry-at-a-time
 registry precedent — this registry starts EMPTY by design.
 """
 

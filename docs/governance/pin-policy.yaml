@@ -371,8 +371,6 @@ holds:
   hold: cap
   cap: <18
   features:
-  - bmad-suite-full
-  - bmad-ui
   - platform-dev
   - python-agent-platform
   - scribe-pg

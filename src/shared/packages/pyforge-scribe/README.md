@@ -11,8 +11,9 @@ teammate and every agent session from then on (fixing the duplicated
 
 **Status:** capture, `scribe graph compile`, `scribe recall`, `scribe index`
 and `scribe catalog bmad-estate` are implemented. Since BMAD v7 each story's
-state is its plan's `status` in scribe's initiative of the program store, where
-the Spec `spec-pyforge-scribe` lives too; `pyforge.core.planning_store` finds it.
+state is the `status` of its plan, or of its result file where it has no plan,
+in scribe's initiative of the program store, where the Spec `spec-pyforge-scribe`
+lives too; `pyforge.core.planning_store` finds it.
 
 The durable graph store (`GraphSchemaMissing`, re-exported from `pyforge.scribe`)
 needs Liquibase to have applied the `scribe_schema` changesets. Until that

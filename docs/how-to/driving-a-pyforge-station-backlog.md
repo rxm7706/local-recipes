@@ -25,18 +25,19 @@ A repository that does not have this operating model yet gets it first: see [How
 
 ## How do I check status without spending anything?
 
-Run `pixi run -e pyforge-guild fleet-picture`. It's read-only and never gates anything, so there's no cost to checking before you decide whether a task is even worth dispatching. Cross-reference against the station's own initiative in the ticket tree for exact story keys and current status. A story's status is its plan's `status` (`draft`, `ready-for-dev`, `in-progress`, `in-review`, `built`, `done`, `blocked` or `dropped`), else its story file's, else `backlog`, or `planned` when it has no story file. `built` is not `done`: a build ends at `built` and marshal marks `done` (`AGENTS.md` § *Behavioural guidelines* item 6). There is no tracked sprint ledger any more; the v6 ones sit under each initiative's `archive-v6/`.
+Run `pixi run -e pyforge-guild fleet-picture`. It's read-only and never gates anything, so there's no cost to checking before you decide whether a task is even worth dispatching. Cross-reference against the station's own initiative in the ticket tree for exact story keys and current status. A story's status is the `status` of its plan, or of its result file (`story-<slug>-result.md`) where it has no plan (`draft`, `ready-for-dev`, `in-progress`, `in-review`, `built`, `done`, `blocked` or `dropped`); with neither, it is its story file's `status`, else `backlog`, or `planned` when it has no story file. `built` is not `done`: a build ends at `built` and marshal marks `done` (`AGENTS.md` § *Behavioural guidelines* item 6). There is no tracked sprint ledger any more; the v6 ones sit under each initiative's `archive-v6/`.
 
 Don't assume a story marked `backlog` still needs full work, and don't assume one marked `done` is trustworthy without checking what actually landed. Both directions bite: content can be further along than the ledger admits (local work merged but never pushed to an external system), or a "done" can be a false self-report from an abandoned session that never produced a merged PR.
 
 ## How do I choose a dispatch mechanism?
 
-Three options, picked by story size and blast radius. Whichever you pick, the measured way to launch it is `marshal factory dispatch` (one story) or `marshal factory spin` (several); invoking a skill bare is allowed but leaves no journal entry or benchmark (`AGENTS.md` § *Dream-first workflow* item 3).
+Three options, picked by story size and blast radius. The measured way to launch one story is `marshal factory dispatch`, and several are launched with `marshal factory drain`; `marshal factory spin`, which runs `bmad-loop`, is parked (`MRS-SPIN-019`). Invoking a skill bare is allowed but leaves no journal entry or benchmark (`AGENTS.md` § *Dream-first workflow* item 3).
 
 | Mechanism | Use when |
 |---|---|
 | `bmad-agent-dev` | One hand-picked story. Interactive mode for a low-risk change; auto mode (`--set workflow.interactive=false`) when the story writes outside the repo or needs the review pass. |
-| `bmad-loop` | A genuine unattended multi-story run, when you want a whole epic drained without checking in after each story. |
+| `marshal factory drain` | Several stories from the ticket tree, unattended. Each cycle launches one story per station by default, detached, and a campaign supervisor chains the next once a landing marks the last one `done`. `--mode` is required (`drain_to_zero`, `leave_one` or `skip_on_blocked`), `--station <slug>` keeps it to one station, and `--plan` reports what it would launch and launches nothing. |
+| `bmad-loop` | A genuine unattended multi-story run, when you want a whole epic drained without checking in after each story. Parked with `factory spin`. |
 
 Defaulting to `bmad-agent-dev` in auto mode for anything that writes outside the repo isn't overcaution. A single-line code fix that also proves itself against a live Design project, for instance, still deserves the review pass, because the risk lives in the external write, not the line count.
 
@@ -73,7 +74,7 @@ If you meant to reopen the story, do it as its own commit and mark it through `_
 
 ## How do I land several PRs that touch the same planning files?
 
-Each story's plan is its own file, so two sibling PRs collide only when they move the same story. They usually collide on the files an initiative's stories share, an initiative's `deferred-work-ledger.md` or `.memlog.md`, on adjacent lines, once the first sibling PR lands. Resolve additively: both sides' changes are almost always real and both belong, so keep both rather than picking one. Watch for `main` having moved further than you expect between checks; another concurrent session (a different agent, a teammate, an automated fold) can land a change to the exact plan you're touching, and the right move is usually to accept it and rebase rather than fight it.
+Each story's status sits in a file of its own, its plan or its result file, so two sibling PRs collide only when they move the same story. They usually collide on the files an initiative's stories share, an initiative's `deferred-work-ledger.md` or `.memlog.md`, on adjacent lines, once the first sibling PR lands. Resolve additively: both sides' changes are almost always real and both belong, so keep both rather than picking one. Watch for `main` having moved further than you expect between checks; another concurrent session (a different agent, a teammate, an automated fold) can land a change to the exact plan you're touching, and the right move is usually to accept it and rebase rather than fight it.
 
 `gh pr merge` can report "not mergeable" for a few seconds right after a sibling PR merges, even when the branch is genuinely conflict-free, because GitHub's mergeable-status computation lags the merge itself. Wait a few seconds and retry before assuming there's a real conflict to resolve.
 
