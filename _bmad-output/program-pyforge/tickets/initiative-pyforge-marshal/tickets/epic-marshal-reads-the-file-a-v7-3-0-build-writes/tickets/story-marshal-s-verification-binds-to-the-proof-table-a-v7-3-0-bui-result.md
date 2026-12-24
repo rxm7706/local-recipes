@@ -6,6 +6,8 @@ status: in-review
 
 # 142.4 result
 
+It covers MARSHL-REQ-270 and MARSHL-CAP-314.
+
 The paths are short: `spec_binding.py`, `gate.py`, `dispatch_prelaunch.py`, `findings.py` and `verdict.py` are in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/`; `dispatch_verify.py`, `dispatch_verification_journal.py`, `cli/dispatch.py`, `cli/drain_plan.py`, `cli/gate.py` and `adapters/harness_bmadbuild.py` in the folder above it. In `src/shared/packages/pyforge-marshal/tests/unit/` T is `test_dispatch_binds_to_the_proof_table.py`, L is `test_dispatch_binds_to_the_proof_table_live_tree.py`, R is `test_dispatch_runs_one_ticket.py`, P is `test_dispatch_prelaunch.py`, C is `test_cli.py`, G is `test_gate.py` and H is `test_harness_bmadbuild.py`. "Base" is the source of `52a64752`, and "first round" is the source of `d5be46c3`, before the fixes of the first review.
 
 ## Verification & AC Proof
@@ -186,3 +188,17 @@ The file it refuses is `_bmad-output/program-pyforge/tickets/initiative-pyforge-
 - A dispatched ticket whose worktree holds no plan and no result file is verified with no binding. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039` binds when there is a text to read, and a probe with neither file ends with the verdict `clean`, no finding and no `spec_binding`, so a build that wrote nothing passes this check. Severity: medium
 
 ## Review
+
+Two rounds by one independent reviewer, who did not build the Story. The reports and probes are in the scratch folder `review-142-4` of this effort.
+
+- Round 1 read the build before `d5be46c3` and ended with FAIL (code): five findings. The lead's decisions are the ten points this file's second round answers.
+- Round 2 read `d5be46c3..d5b7f02f` and ended with FAIL (wording): no fault in the code or the tests, four sentences not true. Under the operator's rule of 2026-12-24 for this effort, the lead corrected the text and closed the review.
+
+| Finding of round 2 | Corrected at |
+| --- | --- |
+| A, which file `bind_story_file` refuses | `gate.py:883` |
+| B, when `MRS-GATE-010` is given | `scripts/docs_station_verify.py:58`, and the page it renders |
+| C, what `spec_binding_findings` reads | `dispatch_prelaunch.py:11` |
+| D, which tables pass and prove nothing | `gate.py:844` |
+
+- Verdict: PASS
