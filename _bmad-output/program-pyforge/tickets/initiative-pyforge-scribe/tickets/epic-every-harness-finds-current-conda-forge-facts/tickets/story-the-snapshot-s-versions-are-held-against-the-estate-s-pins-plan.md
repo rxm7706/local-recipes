@@ -3,7 +3,7 @@ title: "48.2: the snapshot's versions are held against the estate's pins"
 type: chore
 ticket: 2
 created: '2026-12-23'
-status: built
+status: done
 story: 48-2-the-snapshot-s-versions-are-held-against-the-estate-s-pins
 spec: spec-pyforge-scribe
 difficulty: easy
