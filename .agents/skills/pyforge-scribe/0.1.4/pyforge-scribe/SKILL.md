@@ -101,7 +101,7 @@ Run from the repository root (never a hardcoded absolute path)
 `scribe catalog` run from the session default environment, `pyforge-guild`,
 which carries the core package; `scribe graph compile` with an extra, `scribe
 index …` and the station suite run in `-e pyforge-scribe`, which adds the heavy
-compile extras [SRC:README.md:L30-L35]:
+compile extras [SRC:README.md:L35-L40]:
 
 ```bash
 pixi run -e pyforge-guild scribe capture --type project --text "..."

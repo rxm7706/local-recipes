@@ -66,9 +66,10 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 - STEWRD-CAP-197: After the conversion, no workflow, pixi task, script, tracked config, test, skill or persona file shall name a path of the v6 store.
 - STEWRD-CAP-198: Each of the nine Frames shall name its seed and what is derived from it by paths that exist after the move.
 - STEWRD-CAP-199: The move shall reach `main` as one pull request under one tracked runbook, the merge ending the planning freeze and retiring its check (DW-steward-165-9).
+- STEWRD-CAP-200: Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline.
 - DOCTOR-CAP-18: Doctor shall render a capability's `verified:` line beside the capability and report a `shipped` or `realized` capability that carries none.
 - DOCTOR-CAP-88: Doctor's `spec-surface` source shall report each Spec `surface:` glob that matches nothing as a `stale-surface` warning naming the Spec and the glob.
-- MARSHL-CAP-310: Marshal shall give each behaviour it added to `bmad-build-auto` by editing its files one named home, because no local edit survives a v7 install
+- MARSHL-CAP-310: Marshal shall give each behaviour it added by editing the build skill's files one named home, because no local edit survives a v7 install
 - STEWRD-REQ-64 (FR-65): A tracked lock shall name every installed BMAD skill, its source and its ref, the Skills CLI installing exactly that set. ← STEWRD-CAP-191
 - STEWRD-REQ-65 (FR-66): Steward shall take v7 setup's five answers, the cleaned `_bmad/` and every override from tracked files, so running setup again yields the same `_bmad/`. ← STEWRD-CAP-192
 - STEWRD-REQ-66 (FR-67): Skill Forge shall keep its module tree and sixteen skills equal to the pinned conda package beside v7, so each station skill still validates. ← STEWRD-CAP-193

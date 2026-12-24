@@ -142,7 +142,7 @@ metered spend source is configured, the only answer v1 gives
 [SRC:src/pyforge/steward/cli.py:L33-L39].
 
 **Estate** (`steward estate plan|refresh|reconcile|verify|realize|status`)
-[SRC:src/pyforge/steward/cli.py:L1479]:
+[SRC:src/pyforge/steward/cli.py:L1534]:
 policy-driven estate pin refresh [SRC:src/pyforge/steward/estate.py:L1-L6]. `plan` is the dry run: with `--due` it exits 1
 when the last journal is older than 30 days or absent (overdue) and 0 within
 cadence, and it exits 3 when its pixi upgrade dry run fails, on every path and
@@ -156,7 +156,7 @@ detached worktree and runs the CI lanes; `realize` re-applies side-effect instal
 `pyforge.steward.estate_refresh`: every estate verb exits 3 while it is off
 [SRC:src/pyforge/steward/estate.py:L27-L28].
 
-**CI** (`steward ci status|vars|pause|resume`) [SRC:src/pyforge/steward/cli.py:L1375]
+**CI** (`steward ci status|vars|pause|resume`) [SRC:src/pyforge/steward/cli.py:L1378]
 [SRC:src/pyforge/steward/ci.py:L1-L4]: CI pause visibility. `status` (`--json`)
 reports the pause state of every CI surface (exit 1 on a partial read, with the
 envelope still printed); `vars` reads or refreshes the gitignored ci-vars snapshot;
@@ -165,7 +165,7 @@ envelope still printed); `vars` reads or refreshes the gitignored ci-vars snapsh
 it is off, or when gh cannot read [SRC:src/pyforge/steward/ci.py:L22]
 [SRC:src/pyforge/steward/ci.py:L31-L32].
 
-**Pages** (`steward pages build|deploy|status`) [SRC:src/pyforge/steward/cli.py:L1415]
+**Pages** (`steward pages build|deploy|status`) [SRC:src/pyforge/steward/cli.py:L1418]
 [SRC:src/pyforge/steward/pages_duty.py:L1-L5]: the one Pages workflow — `build`
 writes the fleet board's input and runs `pages-check`, `deploy` runs `pages.yml`,
 `status` reads the live root and the last run. Behind the flag
@@ -173,7 +173,7 @@ writes the fleet board's input and runs `pages-check`, `deploy` runs `pages.yml`
 [SRC:src/pyforge/steward/pages_duty.py:L42-L43].
 
 **Preflight** (`steward preflight verify-deferred [--since YYYY-MM-DD]`)
-[SRC:src/pyforge/steward/cli.py:L1461] [SRC:src/pyforge/steward/preflight_verify.py:L1-L13]:
+[SRC:src/pyforge/steward/cli.py:L1464] [SRC:src/pyforge/steward/preflight_verify.py:L1-L13]:
 the pre-push preflight's catch-up. Lists every run that left lanes to CI
 (touched scope) and every push that skipped the preflight, then runs the full
 preflight on HEAD: exit 0 green, 1 red, 3 could not run (no `pixi`, or the
@@ -394,7 +394,7 @@ only `main()` acts on it.
 
 **`NullDuty`** [AST:src/pyforge/steward/interfaces.py:L39] — seam for an
 unregistered name; registered duties are real implementations
-[SRC:src/pyforge/steward/cli.py:L2048].
+[SRC:src/pyforge/steward/cli.py:L2061].
 
 ## Architecture at a Glance
 

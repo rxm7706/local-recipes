@@ -8079,7 +8079,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-313"
     cited_as: ["spec-pyforge-marshal CAP-313", "spec-pyforge-marshal:CAP-313", "pyforge-marshal:CAP-313"]
     handle: "Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode"
-    marker: "(ready 2026-12-22)"
+    marker: "(shipped 2026-12-24)"
     provenance: ""
   - id: "MARSHL-CAP-314"
     spec: "pyforge-marshal"
@@ -8088,7 +8088,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-314"
     cited_as: ["spec-pyforge-marshal CAP-314", "spec-pyforge-marshal:CAP-314", "pyforge-marshal:CAP-314"]
     handle: "Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries"
-    marker: "(ready 2026-12-24)"
+    marker: "(shipped 2026-12-24)"
     provenance: ""
   - id: "CORE-CAP-1"
     spec: "pyforge-core"

@@ -78,7 +78,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-154: `marshal watch` shall report on one pinned run, one station's current run or the whole fleet, from gathered ground truth
 - MARSHL-CAP-155: `marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-agent-dev` dispatch record
 - MARSHL-CAP-157: The `bmad-agent-marshal` persona shall offer 'watch a run' as a named menu action that dispatches `pyforge marshal watch` grammar
-- MARSHL-CAP-159: Marshal shall let an operator launch exactly one story on a station as a fresh, worktree-isolated `bmad-build-auto` session under marshal governance
+- MARSHL-CAP-159: Marshal shall let an operator launch exactly one story on a station as a fresh, worktree-isolated `bmad-agent-dev` session under marshal governance
 - MARSHL-CAP-160: The driver shall judge a dispatched session's completion or failure from git facts plus running-process facts, never from harness notifications
 - MARSHL-CAP-161: The driver shall run the story's real verify commands via Epic 2's standalone gate objects and read the diff surface before any landing
 - MARSHL-CAP-162: A verified story shall land through the shipped Epic 4 machinery: `marshal land` semantics, the FR-187 merge subject and Epic 15's ledger promotion
@@ -120,7 +120,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-307: From the cutover to BMAD v7, marshal shall read the stories, their order and their status from a station's initiative in the ticket tree
 - MARSHL-CAP-308: Marshal shall hold back a ticket that depends on a ticket of another initiative, which v7's `after` cannot name
 - MARSHL-CAP-309: From the cutover to BMAD v7, marshal shall launch no bmad-loop run
-- MARSHL-CAP-310: Marshal shall give each behaviour it added to `bmad-build-auto` by editing its files one named home, because no local edit survives a v7 install
+- MARSHL-CAP-310: Marshal shall give each behaviour it added by editing the build skill's files one named home, because no local edit survives a v7 install
 - MARSHL-CAP-311: Marshal shall make a session in a linked dispatch worktree resolve that worktree as its project root, never the main checkout
 - MARSHL-CAP-312: Marshal shall map every v7 plan status and board state to one action in one table
 - UNIFY-CAP-15: Every station shall teach an agent its own work
@@ -148,7 +148,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-REQ-78 (FR-49): Marshal shall compose the effective run policy from ordered layers with defined precedence ← MARSHL-CAP-7
 - MARSHL-CAP-177: Loop-home provisioning shall build and sync the codegraph index and wire the agent integration, so structure questions resolve from the graph
 - MARSHL-CAP-220: Marshal shall classify a story into a review weight mechanically before review runs, from something already true about it
-- MARSHL-REQ-260 (FR-260): Marshal shall give each behaviour it added to `bmad-build-auto` by editing its files one named home, an override or a gate ← MARSHL-CAP-310
+- MARSHL-REQ-260 (FR-260): Marshal shall give each behaviour it added by editing the build skill's files one named home, an override or a gate ← MARSHL-CAP-310
 - MARSHL-REQ-261 (FR-261): Before it launches, marshal shall make sure a session in a dispatch worktree resolves that worktree as its project root ← MARSHL-CAP-311
 - MARSHL-REQ-262 (FR-262): One table in marshal's core shall map each plan status and board state to what marshal does with it, `built` among them ← MARSHL-CAP-312
 - MARSHL-REQ-240 (FR-240): `marshal factory challenge` shall run a fresh-context review of one chain artifact, for one stage of mint, decompose, readiness, drift or rules ← MARSHL-CAP-298
