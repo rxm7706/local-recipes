@@ -8,7 +8,7 @@ story: 164-18-each-upstream-to-do-says-who-has-to-fix-it
 spec: spec-pyforge-steward
 difficulty: 'low'
 review_loop_iteration: 0
-followup_review_recommended: true
+followup_review_recommended: false
 declared_low_risk: false
 surface: ["docs/foundry/upstream-todos.yaml", "scripts/upstream_todos_check.py", "tests/scripts/test_upstream_todos_check.py", "docs/how-to/track-upstream-todos.md", "docs/dreams/pyforge-steward.md"]
 context:

@@ -5399,7 +5399,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-57"
     cited_as: ["spec-pyforge-marshal CAP-57", "spec-pyforge-marshal:CAP-57", "pyforge-marshal:CAP-57", "spec-bmad-loop-governance CAP-1"]
     handle: "gated story loops"
-    marker: "(retired 2026-12-24: the skill these loops drive, `bmad-build-auto`, left the estate in steward Story 170.5, and marshal launches no bmad-loop run, MARSHL-CAP-309)"
+    marker: "(shipped 2026-09-16)"
     provenance: "spec-bmad-loop-governance CAP-1"
   - id: "MARSHL-CAP-58"
     spec: "pyforge-marshal"

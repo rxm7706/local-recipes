@@ -2488,8 +2488,8 @@ capabilities:
     station: pyforge-marshal
     heading: gated story loops
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: retire
-    note: retired 2026-12-24 on the lead's reading (modes.md rule 1); bmad-build-auto, the skill these loops drive, left the estate in steward Story 170.5, and marshal launches no bmad-loop run (MARSHL-CAP-309)
+    mode: rebuild
+    state: planned
   - id: MARSHL-CAP-58
     spec: pyforge-marshal
     station: pyforge-marshal

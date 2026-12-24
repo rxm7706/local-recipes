@@ -149,7 +149,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-20: Every `--module` failure path shall name anything already created in the `DutyResult` and relay the wrapped installer's own stderr to the operator.
 - STEWRD-CAP-21: One command shall report, for each active suite package, its upstream, recipe, channel and installed versions and wired state, naming drift per stage.
 - STEWRD-CAP-22: One command shall take a stale package through autotick, build, test, publish and listing verification, landing as a reviewable PR, never auto-merged.
-- STEWRD-CAP-23: `steward provision --module` shall install the module-set rows `core-tools`, `method`, `toolsmith`, `creative`, `founder`, `tea`, `bmad-loop`, `utility` and `labs`, lock-recorded and collision-checked.
+- STEWRD-CAP-23: `steward provision --module` shall install any row of the BMAD module set, lock-recorded and collision-checked.
 - STEWRD-CAP-24: The upgrade verification gate shall spot-check one native install path per class against a tracked per-package install matrix, `install-matrix.md`.
 - STEWRD-CAP-25: Doctor's suite-drift surfaces shall show channel-versus-recipe and recipe-versus-upstream drift, the GitHub-releases fallback unblinding the 7 npm-invisible packages.
 - STEWRD-CAP-26: One `bmad-suite` conda metapackage and canonical manifest shall install every active channel product at upstream-aligned pins.
