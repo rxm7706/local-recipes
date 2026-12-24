@@ -1,7 +1,7 @@
 ---
 title: "marshal's verification binds to the proof table a v7.3.0 build writes"
 ticket: 4
-status: in-review
+status: done
 ---
 
 # 142.4 result
