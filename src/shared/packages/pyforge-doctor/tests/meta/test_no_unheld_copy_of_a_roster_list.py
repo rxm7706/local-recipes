@@ -9,6 +9,11 @@ roster's own top-level lists of two or more strings, so a list added there is sc
 to the roster: a copy that gains, loses or renames a name no longer holds the list's names, so its row fails, and so do
 the rows of a list whose names the roster changes.
 
+A string's words are its runs of letters, digits, ``_`` and ``-``. A pattern is therefore read when the names are all
+of its runs, as in ``(a|b|c)/`` or ``^(?:a|b|c)$``, and is not read when it holds one more: an escape (``\\d``,
+``\\b``, ``\\s``), a group name, a flag letter, a word such as ``pyforge-``, or a hyphen standing alone
+(``-(a|b|c)``).
+
 Not read: a literal with a name missing or one more beside the list's, a list joined with ``+``, ``dict(name=...)``
 keywords, a list of pairs, the members of a class, and a file that is not ``*.py``.
 """
@@ -183,6 +188,8 @@ _READ: dict[str, Callable[[list[str]], str]] = {
     "words split at run time": lambda names: repr(" ".join(names)) + ".split()",
     "commas split at run time": lambda names: repr(", ".join(names)) + ".split(',')",
     "regex alternation": lambda names: repr("|".join(names)),
+    "pattern, a group before a slash": lambda names: repr(f"({'|'.join(names)})/"),
+    "pattern, a group between anchors": lambda names: repr(f"^(?:{'|'.join(names)})$"),
     "package names": lambda names: repr(tuple(f"pyforge-{name}" for name in names)),
     "the whole list, then more": lambda names: repr(tuple(names)) + " + ('core',)",
 }
@@ -192,6 +199,11 @@ _NOT_READ: dict[str, Callable[[list[str]], str]] = {
     "two halves joined": lambda names: f"{tuple(names[:4])!r} + {tuple(names[4:])!r}",
     "dict keywords": lambda names: f"dict({', '.join(f'{name}=1' for name in names)})",
     "pairs": lambda names: repr([(name, 1) for name in names]),
+    "pattern, a hyphen standing alone": lambda names: repr(f"-({'|'.join(names)})"),
+    "pattern, a word boundary": lambda names: repr(rf"\b(?:{'|'.join(names)})\b"),
+    "pattern, a named group": lambda names: repr(f"(?P<station>{'|'.join(names)})"),
+    "pattern, a word before the group": lambda names: repr(f"dispatch/pyforge-({'|'.join(names)})/"),
+    "pattern, workspace.py's branch form": lambda names: repr(rf"-({'|'.join(names)})-(\d+)-(\d+)"),
     "class members": lambda names: "class S:\n" + "\n".join(f"    {name.upper()} = {name!r}" for name in names),
 }
 
