@@ -7,8 +7,8 @@ metadata:
 
 `conda-smithy recipe-lint --conda-forge` at the pinned `conda-smithy==2026.12.2` (`CFE_CONDA_SMITHY_SPEC`) reds `bot.inspection: update-grayskull` in a recipe-folder `conda-forge.yml` ("is not valid under any of the given schemas"), and `validate` fails on the same lint. `inspection: update` passes.
 
-**Why:** on 2026-12-23 `recipes/bmad-method` failed `validate` and the CI-parity lint on that line alone; conda-forge/bmad-method-feedstock, re-rendered that day with conda-smithy 2026.12.22, carries `inspection: update`, and the mirror now equals it. 2922 of the 3026 `recipes/*/conda-forge.yml` files still carry `update-grayskull` (`recipes/bmad-loop` reds on it too), and `reference/conda-forge-yml-reference.md` in the conda-forge-expert skill still recommends it.
+**Why:** on 2026-12-23 `recipes/bmad-method` failed `validate` and the CI-parity lint on that line alone. The lint reads the bot schema (`cf_tick_schema.json` of regro/cf-scripts) when it runs, whatever conda-smithy version is pinned, and that schema lists `hint`, `update` and `disabled`; `hint-all`, `hint-grayskull`, `update-all` and `update-grayskull` left it. The estate change was made the same day: the 2,999 `recipes/*/conda-forge.yml` files that carried a retired value moved to `update` or `hint`, the skill's renderer (`.agents/skills/conda-forge-expert/scripts/_cfy_template.py`) writes only those two, and the skill's reference names the three.
 
-**How to apply:** when a recipe mirror is touched, diff its `conda-forge.yml` against the feedstock and take the feedstock line. The other recipes and the skill reference are one estate change of their own, not a per-recipe fix; it was not made here.
+**How to apply:** write `update` for a noarch:python recipe and `hint` for any other. When the lint reds a `bot.inspection` value again, compare the vendored schema (`.agents/skills/conda-forge-expert/tests/fixtures/conda_smithy/cf_tick_schema.json`) with the live file first: the schema moves without a conda-smithy release.
 
-Enforcement: prose — conda-forge-expert skill, validate and the CI-parity recipe-lint
+Enforcement: detector — .agents/skills/conda-forge-expert/tests/meta/test_recipe_conda_forge_yml_bot_inspection.py
