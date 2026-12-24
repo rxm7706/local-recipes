@@ -97,6 +97,9 @@ These are non-negotiable rules that override all other guidance.
 ### Never Mix Formats in a Build Run
 `meta.yaml` and `recipe.yaml` **cannot coexist** in the same build run. The tooling will reject it. If both files exist (e.g., after `migrate_to_v1`), remove `meta.yaml` only after validating and successfully building the new `recipe.yaml`.
 
+### No Static Libraries in a Package
+The staged-recipes checklist says a package does not ship static libraries. If consumers need them, follow CFEP-18.
+
 ### `stdlib` is Required for All Compiled Recipes
 **Every** recipe that uses a C-ABI compiler (`c`, `cxx`, `rust`, `fortran`, `cuda`, `go-cgo`) **must** include `stdlib`. Omitting it causes automatic rejection by conda-forge CI.
 
@@ -127,7 +130,7 @@ Go compiler macros (use the correct name — `compiler("go")` is deprecated):
 - ${{ compiler("go-cgo") }}
 ```
 
-**Do not pin compiler versions manually.** Use the `compiler()` macro — the global pins (GCC 14 on Linux, Clang 19 on macOS) resolve automatically. `compiler_stack` is deprecated and should be removed from any existing `conda-forge.yml`.
+**Do not pin compiler versions manually.** Use the `compiler()` macro — the global pins resolve automatically ([Current Compiler Versions](#current-compiler-versions-global-pins) says how to read them). `compiler_stack` is deprecated and should be removed from any existing `conda-forge.yml`.
 
 ### Python Version Floor: `3.11`
 Python 3.10 was dropped from the conda-forge build matrix on **2026-09-02** (`conda-forge-pinning 2026.09.02.08.53.43`); 3.9 went in August 2025. The floor is `3.11`. A package the matrix builds omits `python_min` when it would only repeat that floor. A package whose own range ends below the floor keeps that lower `python_min`. See [Python Version Policy](#python-version-policy) for full rules.
@@ -148,7 +151,7 @@ dynamically from the installed pinning, so it follows the ecosystem on its own; 
 in prose or in a recipe does not.
 
 ### PyPI `source.url` Must Use the Predictable `files.pythonhosted.org/packages/source/...` Pattern
-Recipe `source.url:` for a PyPI sdist is `https://files.pythonhosted.org/packages/source/<letter>/<name>/<sdist>-${{ version }}.tar.gz`. That is the URL current conda-forge docs, the first-recipe tutorial, and grayskull (since 2026-06-25) emit. `https://pypi.org/packages/source/...` is the legacy host: conda-smithy 2026.12.2 lints it (`LegacyPyPIURL`; `UsePyPIOrg` is deprecated) and tells you to switch.
+Recipe `source.url:` for a PyPI sdist is `https://files.pythonhosted.org/packages/source/<letter>/<name>/<sdist>-${{ version }}.tar.gz`. That is the URL current conda-forge docs, the first-recipe tutorial, and grayskull (since 2026-06-25) emit. `https://pypi.org/packages/source/...` is not the documented form. The pinned conda-smithy (`CFE_CONDA_SMITHY_SPEC`) does not flag it: its `LegacyPypiUrl` hint matches only `https://pypi.io/`, so check for `pypi.org` yourself.
 
 Never write the hashed CDN URL `https://files.pythonhosted.org/packages/<2-char>/<2-char>/<long-hash>/...`. That is what PyPI's JSON API returns, and the predictable URL 302s to it. The hash path changes whenever the file is re-uploaded and bypasses a JFrog Artifactory PyPI remote proxy. Store the predictable path and the sha256; let the redirect happen at fetch time.
 
@@ -178,7 +181,7 @@ source:
 source:
   url: https://files.pythonhosted.org/packages/<py-tag>/m/my-package/my-package-${{ version }}-<py-tag>-none-any.whl
 ```
-where `<py-tag>` is the wheel's Python tag (`py3`, `py2.py3`, `cp310`, …). The `<py-tag>` segment is upstream-specific and may change on a version bump — flag this with a recipe comment. The same rule holds: predictable path, never the hashed CDN path. HEAD it. A 404 means that tag is not the path PyPI published. Use the hashed URL only after that HEAD fails, and say so in a comment. A `cpNNN` wheel is not `noarch`: `skip: not match(python, "3.11.*")` (or whichever tag the wheel is) and install that file, not `.`. `pip install .` on a wheel directory fails with "Neither setup.py nor pyproject.toml". License files live inside the wheel; extract them in the build script before rattler copies `license_file`. A `source.file_name` that leaves the `.tar.gz` sitting in the work directory is the same failure: rattler did not unpack it.
+where `<py-tag>` is the wheel's Python tag (`py3`, `py2.py3`, `cp310`, …). The `<py-tag>` segment is upstream-specific and may change on a version bump — flag this with a recipe comment. The same rule holds: predictable path, never the hashed CDN path. HEAD it. A 404 means that tag is not the path PyPI published. Use the hashed URL only after that HEAD fails, and say so in a comment. A `cpNNN` wheel is not `noarch`: `skip: not match(python, "3.11.*")` (or whichever tag the wheel is) and install that file, not `.`. `pip install .` on a wheel directory fails with "Neither setup.py nor pyproject.toml". License files live inside the wheel; extract them in the build script before rattler copies `license_file`. A `source.file_name` that leaves the `.tar.gz` sitting in the work directory is the same failure: rattler did not unpack it. A compiled wheel (`cpNNN` with a platform tag) fails `conda-smithy recipe-lint --conda-forge` (`CompiledWheelsNotAllowed`, "Detected compiled wheel(s) in source"): conda-forge allows a binary only in rare, approved cases. Submit one only with that approval; otherwise keep the recipe local.
 
 **Why fully literal?** The older `${{ name[0] }}` / `${{ name }}` / `${{ name | replace("-", "_") }}` chain was a holdover from `context.name`-style recipes. Now that the distribution name lives only in `package.name`, the URL is just a path — write it as a path. Renames are rare, version bumps are common, and the literal form is more legible and removes a class of jinja-typo bugs.
 
@@ -403,20 +406,20 @@ including the conda-smithy child that `validate_recipe` starts (a
 `PYTHONPATH` sitecustomize, because an in-process-only patch misses that
 child). Runtime lint is unchanged.
 
-**…nor fetch conda-smithy's remote lint data.** conda-smithy's lint (3.62.0)
-also reads two files from raw.githubusercontent.com: conda-forge-pinning's
-`linter_hints/hints.toml` (every recipe) and regro/cf-scripts'
-`cf_tick_schema.json` (any `conda-forge.yml` with a `bot:` block, which every
-generated recipe carries). A DNS failure there failed a local `pr-preflight`
-on 2026-10-22. The same fixture answers the hints lookup with an empty table
-and sets `CONDA_SMITHY_BOT_SCHEMA_URI` (conda-smithy's own override) to the
-vendored `tests/fixtures/conda_smithy/cf_tick_schema.json`, so a malformed
-`bot` block still fails. Do not stub the hints lookup with `None`: that is
-conda-smithy's own failed-fetch answer, and 3.62.0 then raises
-`AttributeError` for any recipe with requirements. A trap must match
-`githubusercontent.com` as well as `github.com`; the first trap matched only
-`github.com` and missed both reads. Prove a fix like this with the network
-blocked (`unshare -rn` around pytest), not by re-running the test online.
+**…nor fetch conda-smithy's remote lint data.** The lint at the pinned
+conda-smithy (`CFE_CONDA_SMITHY_SPEC`) also reads from
+raw.githubusercontent.com: conda-forge-pinning's `linter_hints/hints.toml` and
+global `conda_build_config.yaml`, and conda-forge-bot's `cf_tick_schema.json`
+(any `conda-forge.yml` with a `bot:` block, which every generated recipe
+carries). A DNS failure there failed a local `pr-preflight` on 2026-10-22. The
+same fixture answers the two pinning reads with `None`, conda-smithy's own
+failed-fetch answer, which the pinned version handles, and sets
+`CONDA_SMITHY_BOT_SCHEMA_URI` (conda-smithy's own override) to the vendored
+`tests/fixtures/conda_smithy/cf_tick_schema.json`, so a malformed `bot` block
+still fails. A trap must match `githubusercontent.com` as well as
+`github.com`; the first trap matched only `github.com` and missed both reads.
+Prove a fix like this with the network blocked (`unshare -rn` around pytest),
+not by re-running the test online.
 
 **This gate HAD TWO independent copies elsewhere in this skill** —
 `dependency-checker.py`'s `_auth_headers` (its own implementation, broader alias
@@ -603,7 +606,7 @@ The `# CFE comments` block mirrors the recipe's structure (location keys `build`
 **The 4 identity/decision fields are the cached "hard-won" answers** (added v8.37.0; from the 4-analyst deep-analysis synthesis, 2026-06-19). They sit at the end of the identity/upstream block (after `cfe-upstream-homepage`, before `cfe-on-conda-forge-status`). Each caches a value that authoring would otherwise have to recompute — and that a **regen** (`grayskull` / `recipe-generator.py` re-running over a version bump) would re-guess, possibly *wrong*. Value semantics:
 
 - **`cfe-import-names`** — the **verified** top-level Python import name(s) — the names the CFEP-25 test `imports:` use. This **caches the G7/G10 divergence**: when the import name does NOT match the distribution name (`altk`, `OpenDsStar`, `pymilvus.model`, `ibm_boto3`, `baidubce`, `data_diff`), grayskull re-guesses it wrong on every regen and the import test breaks. With the verified value cached, a regen **restores** the correct import instead of re-deriving it from the sdist. This is the **single highest-frequency authoring recompute**, and is especially load-bearing for the feedstock-refresh effort (256 regens). Non-Python recipes: `[]`.
-- **`cfe-source-kind`** — which artifact the recipe actually sources: `pypi-sdist`, `pypi-wheel`, `github-tag`, `github-commit`, or `github-release-binary` (a prebuilt single-file release binary that is repackaged rather than built — e.g. a self-contained .NET CLI, see [G44](#g44-net--c-cli-tools-have-no-source-build-path-on-conda-forge--repackage-the-self-contained-release-binaries-per-platform)). When a **non-PyPI** source was chosen *deliberately* (because the PyPI sdist re-trips a known gotcha), append the reason: `github-tag:pypi-sdist-strips-headers-G5`. This prevents a version bump from silently reverting to a PyPI sdist that re-trips G4 / G5 / G9 / G16. **Keep this field in sync with the actual `source:` block:** when you switch the source (wheel→sdist/github), UPDATE `cfe-source-kind` — it is the cached decision a regen reads back, and a stale value (e.g. `pypi-wheel` on a recipe already sourcing a GitHub tag) mis-routes the next regen *and* hides the recipe from the G54 retroactive wheel-sweep. Live miss: `pybase62` was switched to a GitHub tag archive but left `cfe-source-kind: pypi-wheel`.
+- **`cfe-source-kind`** — which artifact the recipe actually sources: `pypi-sdist`, `pypi-wheel`, `github-tag`, `github-commit`, or `github-release-binary` (a prebuilt single-file release binary that is repackaged rather than built — e.g. a self-contained .NET CLI, see [G44](#g44-net--c-cli-tools-build-from-source-with-conda-forges-dotnet-sdk-repackaging-release-binaries-needs-approval)). When a **non-PyPI** source was chosen *deliberately* (because the PyPI sdist re-trips a known gotcha), append the reason: `github-tag:pypi-sdist-strips-headers-G5`. This prevents a version bump from silently reverting to a PyPI sdist that re-trips G4 / G5 / G9 / G16. **Keep this field in sync with the actual `source:` block:** when you switch the source (wheel→sdist/github), UPDATE `cfe-source-kind` — it is the cached decision a regen reads back, and a stale value (e.g. `pypi-wheel` on a recipe already sourcing a GitHub tag) mis-routes the next regen *and* hides the recipe from the G54 retroactive wheel-sweep. Live miss: `pybase62` was switched to a GitHub tag archive but left `cfe-source-kind: pypi-wheel`.
 - **`cfe-noarch`** — the build shape: `python` (noarch:python), `generic` (noarch:generic), or `compiled` (a per-arch / per-Python compiled build). Drives the build matrix and the per-Python prerequisite fan-out (G38 / G40). Per G42 it can **flip across versions** — verify the *current* version's artifact shape (e.g. milvus-lite 3.0 went C++-compiled → pure-Python), don't trust the older version's reputation.
 - **`cfe-pip-check`** — whether `pip_check: true` is in effect. When it is intentionally **off**, record `false:<reason-code>` so the temporary external-bug waiver and its **revert obligation** (G24 / G26 / G28 / G36 — e.g. an upstream dep's poisoned wheel METADATA / `dist-info` version) is not silently lost on strip-before-push. The reason code names the blocking package so the waiver can be re-checked and revoked when the upstream is fixed.
 
@@ -849,7 +852,7 @@ When asked to create or update a recipe, execute these steps in order. Each step
 
 2.  **Validate** — `validate_recipe(recipe_path="recipes/<name>")`
     - Success: no schema errors, license found, checksums match
-    - This also runs `rattler-build lint` when available — treat all warnings as failures
+    - This also runs `conda-smithy recipe-lint --conda-forge` when `pixi` is on PATH — treat all warnings as failures
     - > *Skills: [`test-driven-development`] — treat each validation failure as a failing test; fix before advancing; [`code-review-and-quality`] — evaluate correctness and architecture axes.*
 
 3.  **Edit & Refine** — `edit_recipe(...)` for maintainer, SHA256, version, deps
@@ -881,17 +884,17 @@ When asked to create or update a recipe, execute these steps in order. Each step
     - > *Skills: [`ci-cd-and-automation`] — no gate can be skipped; [`planning-and-task-breakdown`] — checkpoint here.*
 
 7b. **Docker build** (opt-in, user-authorized) — `trigger_build(mode="docker", config="linux64")` <br>or `pixi run -e cfe recipe-build-docker linux64`
-    - Runs `python build-locally.py <config>` for full conda-forge CI parity (alma9 sysroot, isolated env, full bot toolchain). Requires Docker daemon access.
+    - Runs `python build-locally.py <config>` for full conda-forge CI parity (the `alma9` build image `.ci_support/linux64.yaml` names, isolated env, full bot toolchain). Requires Docker daemon access.
     - **Always opt-in.** Never invoke automatically — only when the user explicitly asks for "Docker build", "CI-parity check", "full platform coverage", or after a non-host platform failure on the staged-recipes PR.
     - Use 7b after 7a passes when:
       - The recipe is compiled and you want non-host platform verification (osx-64, win-64, linux-aarch64) before submission.
       - 7a passes locally but conda-forge CI fails — Docker reproduces the CI sysroot so you can debug locally.
-    - **Build Failure Protocol distinction**: a host build that *passes* + Docker build that *fails* points strongly at sysroot/CDT mismatch (the host's glibc differs from cos7/alma9). The host build that *fails* points at the recipe itself; fix the recipe first before invoking 7b.
+    - **Build Failure Protocol distinction**: a host build that *passes* + Docker build that *fails* points strongly at sysroot/CDT mismatch (the host is not the `alma9` build image). The host build that *fails* points at the recipe itself; fix the recipe first before invoking 7b.
 
 8.  **Monitor Build** — poll `get_build_summary()` until `status` is `success` or `failed`
     - Success: `status: success`
     - If `status: failed`: proceed to [Build Failure Protocol](#build-failure-protocol)
-    - **False-negative caveat**: `get_build_summary` occasionally returns `status: "unknown"` with the message `"No build summary found — build may have crashed"` even when the build actually succeeded — its summary-file detection is brittle. **Before trusting "crashed," check `build_artifacts/<config>/<subdir>/` for `<name>-<version>-*.conda` files; if they exist with mtime newer than the build start, the build succeeded.** For deeper diagnosis, the per-build log lives at `build_artifacts/<config>/bld/rattler-build_<name>_<id>/work/conda_build.log`.
+    - **False-negative caveat**: `get_build_summary` occasionally returns `status: "unknown"` with the message `"No build summary found — build may have crashed"` even when the build actually succeeded — its summary-file detection is brittle. **Before trusting "crashed," check `build_artifacts/<config>/<subdir>/` for `<name>-<version>-*.conda` files; if they exist with mtime newer than the build start, the build succeeded.** Once the process has ended, a package in `<subdir>/` passed (or skipped) its tests and one in `broken/` failed them; while it is still running, presence proves nothing. For deeper diagnosis, the per-build log lives at `build_artifacts/<config>/bld/rattler-build_<name>_<id>/work/conda_build.log`.
     - > *Skills: [`ci-cd-and-automation`] — a failed build blocks the pipeline; fix before proceeding.*
 
 8b. **Prepare Submission Branch** — `prepare_submission_branch(recipe_name="<name>", dry_run=True)` → verify → `prepare_submission_branch(recipe_name="<name>")`
@@ -1157,6 +1160,8 @@ When `get_build_summary` returns `status: failed`, invoke the six-step triage fr
 5. **Guard** — note the fix type in the PR description to prevent recurrence
 6. **Verify** — return to step 7 (Trigger Build); confirm a clean `get_build_summary`
 
+**Faster loop for a failing build script** (inside `pixi run -e cfe`): `rattler-build debug setup --recipe recipes/<name> -m .ci_support/<config>.yaml -m .pixi/envs/cfe/conda_build_config.yaml` (then `-m` the recipe's own `conda_build_config.yaml`, if it has one) prepares the environments and stops before the script. Edit in `$(rattler-build debug workdir)` and run `rattler-build debug run`. `rattler-build debug create-patch -d <work dir> --name <desc>` then turns the source edits into a patch in the recipe folder (for a `url:` source; for a `path:` source it says "not implemented yet"). Finish with a clean step 7 build.
+
 **Maximum debug loop**: 5 iterations. If the build still fails after 5 cycles, stop and report findings to the user with a diagnosis — don't continue guessing.
 
 ### Diagnostic chain for feedstock CI test failures
@@ -1197,8 +1202,7 @@ When a **full-dependency-graph** test-env solve fails but **each conflicting sub
 Run this checklist from `shipping-and-launch` before calling `submit_pr`:
 
 **Recipe Correctness**
-- [ ] `validate_recipe` passes with zero errors or warnings (fast pass; env conda-smithy is 3.62.0)
-- [ ] **CI-parity lint clean**: `pixi exec --spec "conda-smithy>=2026.6.14" conda-smithy recipe-lint --conda-forge recipes/<name>` — the CURRENT conda-smithy the webservice uses; authoritative, never dismiss its lints ([G65](#g65-local-vs-ci-linter-parity--lint-with-the-current-conda-smithy-via-pixi-exec-and-run-the-linterpy-checks-conda-smithy-doesnt))
+- [ ] **CI-parity lint clean**: `pixi run -e cfe validate recipes/<name>/recipe.yaml` (`validate_recipe`) lints with the pinned conda-smithy (`CFE_CONDA_SMITHY_SPEC`) through `pixi exec`; zero errors or warnings, never dismiss its lints ([G65](#g65-local-vs-ci-linter-parity--lint-with-the-current-conda-smithy-via-pixi-exec-and-run-the-linterpy-checks-conda-smithy-doesnt))
 - [ ] `optimize_recipe` passes with zero check-code warnings
 - [ ] `check_dependencies` resolves all deps on conda-forge; for **compiled** transitive deps, G40 per-subdir repodata check (host-only build won't catch osx/win-only gaps)
 - [ ] `sha256` verified against PyPI or source
@@ -1248,7 +1252,7 @@ Do **not** migrate if:
 
 **Mirror identity before refresh.** Before `refresh-wave`, autotick, or any version bump on `recipes/<dir>/`, confirm the directory's `package.name` (or v0 `{% set name %}`) and `cfe-conda-name` match `<dir>` and the feedstock you intend (`cfe-on-conda-forge-feedstock` or `gh api repos/conda-forge/<dir>-feedstock`). A 2026-08-16 identity snapshot copied `dbt-feedstock`'s `dbt-core` recipe into `recipes/dbt-bigquery`, `recipes/dbt-postgres`, and `recipes/dbt-redshift`; version-only reads looked current while the package was wrong (mason Story 25.16 re-mirror).
 
-**Local-mirror fidelity — keep the feedstock's `meta.yaml` until the feedstock itself migrates.** For a `recipes/<name>/` that mirrors an existing conda-forge feedstock still on v0: **pull the latest `meta.yaml` from the feedstock and KEEP it**, AND **author the v1 `recipe.yaml`** alongside it (our local v1 — built/tested locally, and the proposed migration). **Both files coexist** in `recipes/<name>/`: `meta.yaml` faithfully mirrors what's actually deployed; `recipe.yaml` is the v1 we maintain. **Delete `meta.yaml` only after the feedstock itself completes the v0→v1 switch** (its migration PR merges) — NOT when the local build succeeds. (Leave `meta.yaml` in place — build / test / lint / optimize by pointing explicitly at `recipe.yaml` (`rattler-build --recipe recipes/<name>/recipe.yaml`), which reads only that file and ignores `meta.yaml`. No stashing. `optimize_recipe`'s STD-002 "both meta.yaml and recipe.yaml present" is an expected, harmless warning for a v0-mirror — not a defect; don't delete `meta.yaml` to silence it.) The CFE metadata lives in the `recipe.yaml` (the `meta.yaml` stays a faithful, un-annotated upstream copy): for a still-v0 feedstock mirror the `recipe.yaml` carries `cfe-on-conda-forge-status: confirmed-on-conda-forge` (it IS published, just on v0), `cfe-forge-recipe-updates-needed:` including **`meta-yaml-to-recipe-yaml`** (the feedstock owes the migration), and a correct `cfe-forge-blocker-list:`. New recipes with no feedstock yet are v1 `recipe.yaml` only — nothing to mirror.
+**Local-mirror fidelity — keep the feedstock's `meta.yaml` until the feedstock itself migrates.** For a `recipes/<name>/` that mirrors an existing conda-forge feedstock still on v0: **pull the latest `meta.yaml` from the feedstock and KEEP it**, AND **author the v1 `recipe.yaml`** alongside it (our local v1 — built/tested locally, and the proposed migration). **Both files coexist** in `recipes/<name>/`: `meta.yaml` faithfully mirrors what's actually deployed; `recipe.yaml` is the v1 we maintain. **Delete `meta.yaml` only after the feedstock itself completes the v0→v1 switch** (its migration PR merges) — NOT when the local build succeeds. (Leave `meta.yaml` in place — build / test / lint / optimize by pointing explicitly at `recipe.yaml` (`rattler-build --recipe recipes/<name>/recipe.yaml`), which reads only that file and ignores `meta.yaml`. No stashing. `validate_recipe` lints a temporary copy without the other format's file; a bare `conda-smithy recipe-lint` on the folder stops at "contains both `meta.yaml` and `recipe.yaml`" and reports nothing else. `optimize_recipe`'s STD-002 "both meta.yaml and recipe.yaml present" is an expected, harmless warning for a v0-mirror — not a defect; don't delete `meta.yaml` to silence it.) The CFE metadata lives in the `recipe.yaml` (the `meta.yaml` stays a faithful, un-annotated upstream copy): for a still-v0 feedstock mirror the `recipe.yaml` carries `cfe-on-conda-forge-status: confirmed-on-conda-forge` (it IS published, just on v0), `cfe-forge-recipe-updates-needed:` including **`meta-yaml-to-recipe-yaml`** (the feedstock owes the migration), and a correct `cfe-forge-blocker-list:`. New recipes with no feedstock yet are v1 `recipe.yaml` only — nothing to mirror.
 
 ### Migration Steps (Strangler Pattern)
 
@@ -1304,16 +1308,18 @@ tests:
 ```
 
 ### New `noarch: python` Recipe (meta.yaml v0)
+As in v1, declare nothing at the floor. The first line is shown only to name the override point:
+
 ```yaml
-{% set python_min = "3.11" %}
+{% set python_min = "3.12" %}   # ONLY when upstream python_requires demands above the floor
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
   run:
     - python >={{ python_min }}
 test:
   requires:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
 ```
 
 ### Rules
@@ -1334,6 +1340,8 @@ test:
    ```
 
    The `cfe` pixi env already installs `conda-forge-pinning`; its `conda_build_config.yaml` lands at `.pixi/envs/cfe/conda_build_config.yaml`. Without the second `--variant-config`, recipes referencing `${{ python_min }}` will fail to render with `Template rendering failed: undefined value`.
+
+   **A recipe's own variant file.** rattler-build reads `variants.yaml` beside the recipe, or else `conda_build_config.yaml`, even when `-m` is passed, and ranks it below every `-m` file (0.81.0, rendered 2026-12-23). `recipe-build`, `recipe-build-cross`, `build-local`, `refresh-wave` and a native `trigger_build` pass the recipe's `conda_build_config.yaml` again, after the platform file and the pinning, so it outranks both. They do not pass `variants.yaml`, so the platform file and the pinning outrank that one. Pass it yourself only when the recipe means to override them on the platform you build.
 
 ---
 
@@ -1488,15 +1496,15 @@ Use `using-agent-skills` as the meta-skill to select the right combination for a
 
 ### Platform Assignments
 
-*Defaults below are conda-smithy's `DEFAULT_PROVIDERS` / `DEFAULT_PLATFORMS` (`conda_smithy.configure_feedstock`, read 2026-09-03). They apply at rerender time — a feedstock not rerendered since it was created keeps whatever its `.ci_support`/pipelines were rendered with, which for pre-2026 feedstocks means Azure everywhere.*
+*Defaults below are conda-smithy's `DEFAULT_PROVIDERS` / `DEFAULT_PLATFORMS` (`conda_smithy.configure_feedstock`, read 2026-12-23 at the pinned release, `CFE_CONDA_SMITHY_SPEC`). They apply at rerender time — a feedstock not rerendered since it was created keeps whatever its `.ci_support`/pipelines were rendered with, which for pre-2026 feedstocks means Azure everywhere.*
 
 | Platform | Default CI Provider | Notes |
 |----------|---------------------|-------|
 | Linux x86_64 | **GitHub Actions** | Was Azure until 2026; GA opt-in first arrived with conda-smithy 3.57.1 (March 2026), then became the default |
 | Linux aarch64 (ARM) | GitHub Actions (native arm64 runners) | Cross-compile on `linux_64` still available via `build_platform` |
-| Linux ppc64le / s390x | GitHub Actions (emulated) | Travis is the native-runner provider |
+| Linux ppc64le / s390x | GitHub Actions (emulated) | No extra provider needed |
 | macOS x86_64 | Azure Pipelines | `macOS-15` (Intel) image |
-| macOS arm64 | Azure Pipelines | Native `macOS-15-arm64` image when `build_platform` is left at the identity default; **not enabled by default** — opt in per feedstock with `provider: {osx_arm64: default}` (G82) |
+| macOS arm64 | GitHub Actions (Azure at conda-smithy 2026.12.2) | Native `macos-15` runner when `build_platform` is left at the identity default; **not enabled by default** — opt in per feedstock with `provider: {osx_arm64: default}` (G82) |
 | Windows x86_64 | **GitHub Actions** | Was Azure; per current `DEFAULT_PROVIDERS` |
 | Windows ARM64 | GitHub Actions | Python 3.14 cross-builds added 2025 |
 | Rerendering / automerge | **GitHub Actions** | Always — CI config updates and bot services |
@@ -1512,33 +1520,35 @@ provider:
 
 **Build time limit**: 6 hours on Azure Pipelines (and matching limits on GitHub Actions). Builds exceeding this are killed with no artifacts.
 
+**GitHub Actions rules**: one feedstock runs at most 50 concurrent GHA jobs (move the overflow to Azure with `provider:`). Only the workflows conda-smithy renders are allowed, unmodified; others may be removed without warning.
+
 ### OS Versions (Linux)
 
-Set via `os_version` in `conda-forge.yml`:
+`os_version` in `conda-forge.yml` picks the Linux build image, and only that. The default image is AlmaLinux, not cos7.
 
-| Value | OS | Notes |
-|-------|----|-------|
-| `cos7` | CentOS 7 | Default; glibc 2.17 |
-| `alma8` | AlmaLinux 8 | glibc 2.28 |
-| `alma9` | AlmaLinux 9 | glibc 2.34 (current recommended) |
-| `ubi8` | Red Hat UBI 8 | Enterprise use |
-| `alma10` / `rocky10` | Next-gen | glibc 2.38+ |
+| Value | Image OS |
+|-------|----------|
+| `cos7` | CentOS 7 |
+| `alma8` | AlmaLinux 8 |
+| `alma9` | AlmaLinux 9 |
+| `ubi8` | Red Hat UBI 8 (enterprise use) |
+| `alma10` / `rocky10` | AlmaLinux 10 / Rocky Linux 10 |
+
+The image does not set the glibc floor. The default floor stays 2.17. A newer glibc is `c_stdlib_version` in `recipe/conda_build_config.yaml`, with `${{ stdlib("c") }}` in `requirements.build`:
 
 ```yaml
-# conda-forge.yml — request a newer glibc
-os_version:
-  linux_64: alma9
+# recipe/conda_build_config.yaml — request a newer glibc
+c_stdlib_version:   # [linux]
+  - "2.28"          # [linux]
 ```
 
 ### Current Compiler Versions (Global Pins)
 
-These are resolved by the `compiler()` macro — never pin manually:
+These are resolved by the `compiler()` macro — never pin manually. The numbers move, so read them from the installed pinning:
 
-| Platform | C | C++ | Fortran |
-|----------|---|-----|---------|
-| Linux | GCC 14 | G++ 14 | GFortran 14 |
-| macOS | Clang 19 | Clang++ 19 | GFortran 14 |
-| Windows | MSVC 2022 | MSVC 2022 | Flang |
+```bash
+grep -A6 -E '^(c_compiler|c_compiler_version|cuda_compiler_version):' .pixi/envs/cfe/conda_build_config.yaml
+```
 
 **Deprecated**: `compiler_stack` key in `conda-forge.yml` — remove it from any existing feedstock configs.
 
@@ -1548,9 +1558,11 @@ These are resolved by the `compiler()` macro — never pin manually:
 @conda-forge-admin, please rerender
 @conda-forge-admin, please restart ci
 @conda-forge-admin, please lint
-@conda-forge-admin, please close
+@conda-forge-admin, please convert to v1
 @conda-forge-admin, please add user @username
 ```
+
+`please convert to v1` works in the title of a feedstock issue or in a PR comment; it converts with conda-recipe-manager. Review the result ([G87](#g87-v0v1-feedstock-migration-verify-the-feedstocks-current-version-first-the-local-mirror-can-be-stale--a-silent-downgrade-then-bump-buildnumber-rerender-and-drop-conda_builderror_overlinking), G93) before merging. No admin command closes a PR or archives a feedstock.
 
 ### Bot Version Update Configuration
 
@@ -1567,7 +1579,7 @@ bot:
 ### Package Immutability
 
 conda-forge packages are **immutable** — versions are never edited or deleted after upload. To fix a broken release:
-- Use `conda-forge-admin` to **mark the package as broken** (not deleted)
+- Metadata wrong (deps, constraints): send a repodata patch to `conda-forge-repodata-patches-feedstock`. Contents broken: open a PR to `conda-forge/admin-requests` that marks the files broken (its README, "Mark packages as broken"). No `@conda-forge-admin` command does either.
 - Issue a new release with an incremented build number
 
 ### Community Channels
@@ -1583,30 +1595,41 @@ When asking for help, link the failing PR/feedstock and the rendered build log �
 
 ---
 
-## Ecosystem Updates (May 2026)
+## Ecosystem Updates
 
 Recent conda-forge changes that affect recipe authoring. Cite the relevant entry in PR descriptions when applying these patterns.
 
 ### Build Tooling
+- **rattler-build v0.82.0 (Dec 21, 2026)** — Multichannels; package cache, network, repodata and concurrency settings are read from the configuration file; the bash build script runs with the build environment's `bash`. The estate's `cfe` environment runs 0.81.0 (2026-12-23).
+- **v0.81.0 (Nov 20, 2026)** — `attestations` on a URL source are verified without `--experimental`.
+- **v0.80.2 (Nov 16, 2026)** — `package attest`; `--render-only` honours `--skip-existing`.
+- **v0.79.0 (Oct 26, 2026)** — `generate-recipe cran --staged-recipes`; every generator emits `schema_version: 1`.
+- **v0.78.0 (Oct 23, 2026)** — `build.flags` no longer needs `--v3`.
+- **v0.77.0 (Oct 16, 2026)** — `--parallel-builds` and `--continue-on-failure=skip-dependents`; `generate-recipe cran --tree` generates only the dependencies conda-forge lacks.
+- **v0.76.0 (Sep 8, 2026)** — `files: []` packages nothing; `PATHS_JSON` and `INDEX_JSON` are set at test time.
+- **v0.74.0 (Aug 17, 2026)** — pixi's own config files are no longer read; the shared rattler configuration is.
+- **v0.69.0 (Jul 15, 2026)** — Configuration files are discovered by default; the `split` filter returns a real list.
 - **rattler-build v0.64.1 (May 4, 2026)** — Sharded repodata 501-error handling. Bug fix only.
-- **rattler-build v0.64.0 (Apr 28, 2026)** — Experimental V3 packages behind `--v3` flag: optional dependency `extras:` groups, `when:` conditional dependencies (e.g. `scipy [when="python>=3.10"]`), and variant-selection `flags:`. **Opt-in only**; recipes without `--v3` are unaffected.
+- **rattler-build v0.64.0 (Apr 28, 2026)** — Experimental V3 packages behind `--v3`: selecting an extra (`pkg[extras=[x]]`), `when=` conditions (`scipy [when="python>=3.10"]`) and variant `flags=[..]`. **Opt-in only**. Declaring `requirements.extras` or `build.flags` needs no `--v3` (0.81.0, rendered 2026-12-23).
 - **rattler-build v0.63.0 (Apr 22, 2026)** — Multi-output recipes no longer auto-discover per-output `build.sh`/`build.bat`. Each output that needs a script must declare `script: <name>` explicitly. Top-level (single-output) recipes are unchanged.
 - **rattler-build v0.62.0 (Apr 13, 2026)** — Three-mode `--env-isolation` flag: `strict` (default; remaps `$HOME`), `conda-build`, `none`. Build scripts that rely on inherited env vars must declare them in `build.script.env`.
 - **rattler-build v0.61.0 (Mar 19, 2026)** — `--debug` flag removed; use the dedicated `rattler-build debug` subcommand.
 
 ### Platform & Toolchain
 - **macOS minimum is 11.0** (Feb 2026). `MACOSX_DEPLOYMENT_TARGET=10.x` builds will be rejected.
+- **Above the 11.0 floor** — go needs macOS 12.0 or newer; qt, nodejs, dotnet, zig, libabseil and libprotobuf also require a newer target than 11.0 (conda-forge news of 2026-02-06). Set `c_stdlib_version` to `"12.0"  # [osx]` in `recipe/conda_build_config.yaml` (the `go_macos` migrator does this for go feedstocks).
 - **macOS SDK directory**: `/opt/conda-sdks` since conda-smithy 3.54.0 (Dec 2025). Local builders must export `OSX_SDK_DIR=/opt/conda-sdks`.
 - **macOS Accelerate Framework** (Jul 2025) — new BLAS/LAPACK provider on macOS 13.3+ via shim library; switch with `conda install libblas=*=*_newaccelerate`.
-- **CUDA matrix** — active variants are **12.9** and **13.0** as of May 2026. CUDA 11.8 was removed Jun 2025; the previous opt-back instruction (copy `cuda118.yaml` to `.ci_support/migrations/`) **no longer works** — that file was removed from staged-recipes upstream. New explicit per-CUDA variant configs landed: `.ci_support/linux64_cuda129.yaml` + `linux64_cuda130.yaml`. NVIDIA Tegra (linux-aarch64 SOC) builds are supported on CUDA 12.9; CUDA 13.0+ uses SBSA so Tegra-specific builds are unnecessary.
+- **CUDA matrix** — read the active versions from the pinning (`cuda_compiler_version`, [Current Compiler Versions](#current-compiler-versions-global-pins)). CUDA 11.8 was removed Jun 2025, and the old `cuda118.yaml` opt-back **no longer works** — that file was removed from staged-recipes upstream. Explicit per-CUDA variant configs: `.ci_support/linux64_cuda129.yaml` + `linux64_cuda130.yaml`. NVIDIA Tegra (linux-aarch64 SOC) builds are supported on CUDA 12.9; CUDA 13.0+ uses SBSA so Tegra-specific builds are unnecessary.
 - **`osx-arm64` is now a first-class variant** (May 2026) — new `.ci_support/osx_arm64.yaml` exists alongside `osx_64.yaml`. Use `target_platform: osx-arm64` in recipes that need explicit ARM Mac handling. macOS deployment target remains 11.0.
+- **Python 3.15** — on Windows, site-packages moves to `%PREFIX%\lib\python\site-packages` (extension modules to `lib\python\lib-dynload`, headers to `include\python`), so never hard-code `Lib\site-packages`; use `SP_DIR` / `PREFIX`. `libpython` is its own package: a recipe that embeds Python depends on `libpython` directly. `noarch` and `abi3` packages work (conda-forge blog, 2026-09-03); compiled packages arrive as the `python315` migration rebuilds them.
 - **MPI external label** (Jan 29, 2026) — external MPI builds were moved to `conda-forge/label/mpi-external`. Old external MPI packages on `main` were marked broken.
 
 ### Policy
-- **CFEP-25** — `python_min` floor for `noarch: python` recipes; conda-forge floor is `"3.10"` since Aug 2025 (Python 3.9 dropped).
+- **CFEP-25** — `python_min` floor for `noarch: python` recipes; the floor is conda-forge-pinning's `python_min` (see [Python Version Policy](#python-version-policy)).
 - **CFEP-26** — Guidelines for (re)naming packages (newly accepted). Consult before renaming a package or filing a name dispute.
 - **License identifiers must be SPDX** — case-sensitive (e.g., `Apache-2.0`, not `APACHE 2.0`); compound licenses use SPDX expressions (`Apache-2.0 WITH LLVM-exception`).
-- **A valid SPDX identifier is NOT the same as conda-forge eligibility.** Source-available / non-OSI licenses — **BUSL-1.1** (Business Source License), **SSPL**, **Elastic-2.0** (Elastic License 2.0), and **Commons-Clause**-encumbered licenses — are valid SPDX strings but are **not conda-forge-distributable** (they're not OSI-approved open-source licenses). A clean *local* build does **not** imply cf-eligibility. Flag these at recipe-authoring time as a **submission blocker**: record the reasoning in the `cfe-on-conda-forge-status` field and the bottom `# CFE comments` block (e.g. `cfe-status: local-only-pending-submission-conda-forge` with a note that the license bars submission), and do not open a staged-recipes PR. Real case: ragstack-ai-knowledge-store (BUSL-1.1, Jun 19, 2026) — built clean locally but is not cf-eligible.
+- **A valid SPDX identifier is NOT the same as conda-forge eligibility.** Source-available / non-OSI licenses — **BUSL-1.1** (Business Source License), **SSPL**, **Elastic-2.0** (Elastic License 2.0), and **Commons-Clause**-encumbered licenses — are valid SPDX strings but are **not OSI-approved** open-source licenses. conda-forge's docs do not ask for OSI approval: they ask that the license "allows redistribution", and conda-forge ships non-OSI packages (`mongodb`, SSPL-1.0; `terraform`, BUSL-1.1; api.anaconda.org, 2026-12-23). A clean *local* build does **not** imply cf-eligibility. Flag these at recipe-authoring time as a **submission blocker**: record the reasoning in the `cfe-on-conda-forge-status` field and the bottom `# CFE comments` block (e.g. `cfe-status: local-only-pending-submission-conda-forge` with a note that the license bars submission), and do not open a staged-recipes PR. Real case: ragstack-ai-knowledge-store (BUSL-1.1, Jun 19, 2026) — built clean locally but is not cf-eligible.
 - **Bundled-language licensing** (Rust, Go) — use `cargo-bundle-licenses` / `go-licenses` and ship a `THIRDPARTY.yml` alongside `LICENSE` (already encoded in the maturin and Go templates).
 
 ---
@@ -1661,11 +1684,11 @@ build:
 
 **Case study**: cocoindex PR #33231 (May 2026). The recipe needed `CFLAGS=-D_BSD_SOURCE -D_DEFAULT_SOURCE` to compile tree-sitter under GCC 14 + glibc 2.17 sysroot (`le16toh`/`be16toh` implicit declaration). First attempt put `export` in a separate script entry; it did not reach `pip install`. Fixed by collapsing into one multi-line `then: |` block.
 
-### G2. v0/meta.yaml field names in v1 recipe.yaml are silently ignored
+### G2. v0/meta.yaml field names in v1 recipe.yaml are a parse error
 
-**Symptom**: rattler-build builds the package without warning, but `about.dev_url`, `about.doc_url`, or `about.home` is missing from the resulting metadata. Users see incomplete project links on conda-forge.org.
+**Symptom**: rattler-build refuses the recipe: `invalid value for 'about': unknown field 'home'` (or `dev_url`, `doc_url`).
 
-**Why**: rattler-build's recipe-format schema only recognizes the v1 names (`repository`, `documentation`, `homepage`). Unknown keys under `about:` are accepted but discarded — no schema-validation error.
+**Why**: rattler-build validates the keys of `about:` and accepts the project links only under their v1 names (`repository`, `documentation`, `homepage`).
 
 **Fix**: use the v1 names in any file with `schema_version: 1`. Reference: `reference/recipe-yaml-reference.md` (the complete v1 `about:` set) and the mapping table below. The optimizer's **ABT-002** check flags this in v1 recipes.
 
@@ -1686,7 +1709,7 @@ conda-smithy's `lint_license_family_should_be_valid` fires only when `license_fi
 is *absent* — never on the field's presence. **For modernization, omit it**: it's
 deprecated, and neither the CFE generator (`recipe-generator.py`) nor current
 grayskull emits it; dropping a valid one is safe and more modern, keeping a valid
-one won't fail lint. The complete v1 `about:` set is the 9 fields in
+one won't fail lint. The complete v1 `about:` set is the 8 fields in
 [`reference/recipe-yaml-reference.md`](reference/recipe-yaml-reference.md). (Earlier
 versions of this gotcha wrongly listed `license_family` as "removed.")
 
@@ -1713,16 +1736,7 @@ build:
 
 **Why**: PEP 517 sdists are not required to include a LICENSE. Some build backends (notably maturin, hatchling with non-default config) emit metadata-rich sdists that ship `THIRD_PARTY_NOTICES.html` or similar, but not the project's own LICENSE. conda-forge requires the LICENSE to be packaged.
 
-**Fix**: add a secondary `source:` block fetching the LICENSE from the upstream GitHub tag. See [`guides/sdist-missing-license.md`](guides/sdist-missing-license.md) for the full pattern.
-
-```yaml
-source:
-  - url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-    sha256: <sdist hash>
-  - url: https://raw.githubusercontent.com/<org>/<repo>/v${{ version }}/LICENSE
-    sha256: <license hash>
-    file_name: LICENSE
-```
+**Fix**: put the LICENSE file in `recipes/<name>/` and set `license_file: LICENSE` ([Canonical License-File Placement](#canonical-license-file-placement)); ask upstream to ship it in the sdist. conda-forge's docs name this fix. The non-canonical fallback, a secondary `source:` that fetches the file from the upstream tag, is in [`guides/sdist-missing-license.md`](guides/sdist-missing-license.md).
 
 **Case study**: cocoindex PR #33231 (May 2026). cocoindex's PyPI sdist shipped only `THIRD_PARTY_NOTICES.html`. Fix added a secondary `source:` from `raw.githubusercontent.com`.
 
@@ -1846,7 +1860,7 @@ For `build-system: requires = ["poetry-core"]` keep only `poetry-core` + `pip` i
 
 ### G9. Monorepo upstreams may have no per-language Git tag — pin the LICENSE to a commit hash
 
-**Symptom**: an upstream Python sdist ships no LICENSE (G4 applies, secondary GitHub source needed) **and** the repo's Git tag scheme doesn't match the Python release. The typical `https://raw.githubusercontent.com/<org>/<repo>/v${{ version }}/LICENSE` pattern returns 404 because no `vN.M.K` tag was ever pushed — the project tags only its JavaScript / .NET / Java releases under different names.
+**Symptom**: an upstream Python sdist ships no LICENSE (G4 applies, and you take its secondary-source fallback) **and** the repo's Git tag scheme doesn't match the Python release. The typical `https://raw.githubusercontent.com/<org>/<repo>/v${{ version }}/LICENSE` pattern returns 404 because no `vN.M.K` tag was ever pushed — the project tags only its JavaScript / .NET / Java releases under different names.
 
 **Why**: large polyglot monorepos (Microsoft / Azure SDKs, Google APIs, Apache Foundation projects) often have per-language release pipelines that publish to language-specific registries (PyPI / npm / NuGet / Maven) without crossing into Git tags. Examples:
 
@@ -1956,7 +1970,7 @@ curl -sL "https://files.pythonhosted.org/packages/source/<x>/<name>/<name>-<vers
 ❌ noarch packages can't have selectors. If the selectors are necessary, please remove noarch: python.
 ```
 
-rattler-build itself accepts the selector (`rattler_lint_ran: true` in `validate_recipe` returns clean) — this is purely a conda-smithy lint rule, code `R1-002` (`lint_noarch_selectors`).
+rattler-build itself accepts the selector — this is purely a conda-smithy lint rule, code `R1-002` (`lint_noarch_selectors`).
 
 **Why**: the lint rule exists to catch *build-time* selector mistakes in noarch recipes (selectors in `build.script:`, `build.skip:`, `requirements.host:`, `requirements.build:` produce broken artifacts because there's only one noarch build). But the rule fires on *runtime* selectors in `requirements.run:` too, even though those are evaluated at install time by the conda solver and are semantically correct.
 
@@ -1973,6 +1987,21 @@ noarch_platforms:
 ```
 
 The minimum for the gate flip is 2 platforms. List only what you've verified — adding `win_64` when the recipe has unresolved Windows issues will trigger CI on Windows and produce a different failure.
+
+Each branch also carries its virtual-package guard in `run:`, and every listed platform falls in a branch. Without guards the builds get the same build string with different run deps, and the solver cannot tell them apart ([G111](#g111-a-noarch-recipe-whose-hostrun-deps-carry-if-unix--if-win-selectors-needs-a-per-recipe-conda-forgeyml-with-noarch_platforms--the-lint-noarch-packages-cant-have-selectors-is-asking-for-the-yml-not-for-the-selectors-to-go)).
+
+```yaml
+requirements:
+  run:
+    - if: linux
+      then:
+        - __linux
+        - git-annex
+    - if: osx
+      then: __osx
+    - if: win
+      then: __win
+```
 
 **When NOT to use this**: if your selectors are in build-time fields (`build.script:`, `build.skip:`, `requirements.host:`, `requirements.build:`), the noarch artifact really IS broken on at least one platform — the lint is correctly rejecting your recipe. Either remove `noarch: python` and produce per-platform builds, or restructure so the build is platform-independent.
 
@@ -2109,7 +2138,7 @@ The rebuild produces the same byte-equivalent artifact (modulo timestamp), but t
 
 ### G16. PyPI CDN degradation on the predictable sdist route
 
-**Symptom**: rattler-build's source fetch fails with `HTTP status server error (503 Service Unavailable)` on the predictable sdist URL. First observed >12 min on 2026-06-11 for `lyric-task` 0.1.7 against the then-canonical `https://pypi.org/packages/source/<letter>/<name>/<sdist>` (now the legacy host). The same artifact at `https://files.pythonhosted.org/packages/<2-char>/<2-char>/<long-hash>/<sdist>` returned 200. PyPI's `Retry-After` header was `0`, but the route stayed down.
+**Symptom**: rattler-build's source fetch fails with `HTTP status server error (503 Service Unavailable)` on the predictable sdist URL. First observed >12 min on 2026-06-11 for `lyric-task` 0.1.7 against the then-canonical `https://pypi.org/packages/source/<letter>/<name>/<sdist>` (no longer the form this skill uses). The same artifact at `https://files.pythonhosted.org/packages/<2-char>/<2-char>/<long-hash>/<sdist>` returned 200. PyPI's `Retry-After` header was `0`, but the route stayed down.
 
 **Why**: the predictable `/packages/source/` path is a redirect onto the hashed CDN object. When that edge route is degraded, the hashed URL can still return 200 for the same bytes.
 
@@ -2117,7 +2146,7 @@ The rebuild produces the same byte-equivalent artifact (modulo timestamp), but t
 
 1. Edit `source.url` to the hashed `https://files.pythonhosted.org/packages/<hash>/<sdist>` form. The sha256 stays unchanged (identical bytes).
 2. Build green via `recipe-build`.
-3. **REVERT** `source.url` to the predictable `https://files.pythonhosted.org/packages/source/<letter>/<name>/<sdist>` form before pushing. Do not leave the hash path in the recipe, and do not revert to `pypi.org` (legacy since conda-smithy 2026.12.2).
+3. **REVERT** `source.url` to the predictable `https://files.pythonhosted.org/packages/source/<letter>/<name>/<sdist>` form before pushing. Do not leave the hash path in the recipe, and do not revert to `pypi.org` (the pinned conda-smithy does not flag it, so no lint will catch it).
 4. Re-run `validate_recipe` + `optimize_recipe` post-revert to confirm the recipe is still clean.
 
 **Risk**: forgetting to revert leaves the hashed CDN URL, which changes on re-upload and bypasses a JFrog Artifactory PyPI remote proxy. Always re-validate after the revert.
@@ -2288,10 +2317,10 @@ This is **the canonical Rust+PyO3 conda-forge env block**. Any new Rust+PyO3 rec
 - `requirements.host:` / `requirements.run:` carrying `librdkafka >={{ version }}` → the conda solver parses `>={{ version }}` as a literal version constraint and aborts with `cannot parse spec '>={{ version }}'`.
 - A patches list entry like `- 0001-Fix-setup-for-windows.patch  # [win]` — applies the patch on every platform because the comment selector is silently ignored (this is the cousin trap; see G3 for `py < N` and the `# [win]` selector both being silently ignored by v1).
 
-**Why**: in v1 recipe.yaml, the substitution prefix is `${{ … }}` (minijinja); the bare `{{ … }}` form is the v0 conda-build jinja prefix. The v1 parser treats bare `{{ … }}` as a plain YAML scalar — well-formed YAML, so validators don't object — and emits it verbatim to the shell, the dep spec, or whatever consumer reads the rendered value. `validate_recipe`, `rattler-build lint`, and `conda-smithy lint` all pass; the failure surfaces at build / install time.
+**Why**: in v1 recipe.yaml, the substitution prefix is `${{ … }}` (minijinja); the bare `{{ … }}` form is the v0 conda-build jinja prefix. The v1 parser treats bare `{{ … }}` as a plain YAML scalar — well-formed YAML, so validators don't object — and emits it verbatim to the shell, the dep spec, or whatever consumer reads the rendered value. `validate_recipe` and `conda-smithy recipe-lint` both pass; the failure surfaces at build / install time.
 
-This is the third entry in a class of silent v0→v1 substitution traps:
-- **G2** — v0-only about-field names (`home`, `dev_url`, `doc_url`) silently discarded (`license_family` is NOT one of these — it is a valid, if deprecated, v1 field).
+This is the third entry in a class of v0→v1 substitution traps:
+- **G2** — v0-only about-field names (`home`, `dev_url`, `doc_url`) refused as unknown fields, so not a silent one (`license_family` is NOT one of these — it is a valid, if deprecated, v1 field).
 - **G3** — v0 `py < N` skip selectors and v0 `# [unix]` / `# [win]` comment selectors silently ignored.
 - **G20** — bare `{{ X }}` substitutions silently emitted as literal text.
 
@@ -2535,13 +2564,13 @@ This is idempotent — if upstream ever resumes proper version bumping, the sed 
 
 **Root-cause variant (v8.68.0) — django-style `alpha` VERSION tuple, NOT a placeholder and NOT setuptools_scm.** A third mechanism produces the same label≠dist-info poison: upstream declares `VERSION = (X, Y, 0, "alpha", 0)` in `__init__.py` with `__version__ = django.utils.version.get_version(VERSION)`, and `setup.cfg` reads `version = attr: <pkg>.__version__`. Django's `get_version()` renders an `alpha`/sub-0 tuple as `X.Y.dev<timestamp>` — so **every from-source build of the tag self-identifies as a dev build**, on any build machine, regardless of git metadata (distinguish from G39's setuptools_scm fallback). Fix at the feedstock: a source patch flipping the release segment to `"final"` (cleaner than the sed-the-version form — it fixes `__version__` at runtime too), same version at a bumped build number, plus a version-assert script test (`python -c "from importlib.metadata import version; assert version('<pkg>') == '<ver>'"`) so the regression can't ship silently. Live case: `django-cryptography-django5` 2.2 builds `_0`..`_4` all shipped `Version: 2.2.dev20251005171540` (feedstock issue #6, fixed by PR #7 → `_5`), false-failing django-sql-explorer's upstream-exact `==2.2` pin for the package's entire channel lifetime.
 
-### G25. Conda has no "extras" — flatten every `pkg[extra]` upstream dep into `run:`, and resolve each extra to its *actual* conda packages (which may be renamed)
+### G25. conda-forge consumers cannot install "extras" — flatten every `pkg[extra]` upstream dep into `run:`, and resolve each extra to its *actual* conda packages (which may be renamed)
 
 **Symptom**: a recipe whose upstream `pyproject.toml` declares a dependency with an extras marker — `dbgpt[client,cli,agent,code,...]`, `httpx[socks]`, `uvicorn[standard]`, `celery[redis]` — installs and its **own** `pip_check` passes locally, but imports fail at runtime with `ModuleNotFoundError` for something the extra was supposed to pull, or a **downstream** feedstock's `pip_check` fails with `<pkg> X has requirement <extra-dep>...; not satisfied`. The recipe's `run:` listed only the base package, or a guessed `<pkg>-<extra>` name that isn't on conda-forge.
 
 **Why** (two interlocking facts):
 
-1. **Conda has no extras mechanism.** PEP 508 extras (`pkg[extra]`) are pip-only: installing `pkg[extra]` pulls `pkg` *plus* the deps under `pkg`'s `[project.optional-dependencies].extra`. A conda `pkg` is built **once, without extras**, and the solver cannot activate an extra at install time. So every `pkg[extra]` in an upstream dep list must be **flattened** — the recipe carries `pkg` AND the union of that extra's deps directly in `requirements.run`. This bites hardest in **multi-output** recipes: output B may depend on `A[extra]` where A is a *sibling output in the same recipe*; A is built without extras, so **`${{ pin_subpackage('A', exact=True) }}` does NOT pull A's extra-deps** — B must list them itself.
+1. **conda-forge consumers cannot install extras.** v1 recipes have `requirements.extras`, but selecting one (`pkg[extras=[x]]`) needs the beta `--v3`, which rattler-build says not to use for shared channels. PEP 508 extras (`pkg[extra]`) are pip-only: installing `pkg[extra]` pulls `pkg` *plus* the deps under `pkg`'s `[project.optional-dependencies].extra`. A conda-forge `pkg` is built **once, without extras**, and the solver cannot activate an extra at install time. So every `pkg[extra]` in an upstream dep list must be **flattened** — the recipe carries `pkg` AND the union of that extra's deps directly in `requirements.run`. This bites hardest in **multi-output** recipes: output B may depend on `A[extra]` where A is a *sibling output in the same recipe*; A is built without extras, so **`${{ pin_subpackage('A', exact=True) }}` does NOT pull A's extra-deps** — B must list them itself.
 
 2. **An extra's marker name ≠ the conda package it resolves to.** `httpx[socks]` does **not** pull a package called `httpx-socks` — it pulls whatever `httpx`'s `pyproject.toml` lists under `[project.optional-dependencies].socks`, which is `socksio`. The conda dep is `socksio`. Guessing `<pkg>-<extra>` is wrong twice: that's usually a *different* PyPI project, and it often isn't on conda-forge at all. Read the extra's actual contents, then map each dep to its conda name (G10's four-spelling rule applies).
 
@@ -2682,7 +2711,7 @@ Dropping the offending dependent is the alternative, but if it's pulled via an a
 
 **Why**: both checks read the *top-level* recipe keys (`tests:`, `requirements:`), which a multi-output recipe legitimately lacks (they live under each `outputs[i]`). The checkers don't traverse `outputs[]`. So TEST-001 is a **false positive** and `check_dependencies` is a **silent false-negative** — the dangerous kind, because "0 missing" reads as "all deps verified" when nothing was checked.
 
-**Fix**: (1) **Trust conda-smithy + rattler lint** for multi-output structure — `validate_recipe`'s `conda-smithy lint: passed` + `rattler_lint_ran: true` are the real gates; the TEST-001 warning is noise when each output has tests. (2) To verify deps, **flatten every output's `run:` into a throwaway single-output recipe** and run `check_dependencies` on that:
+**Fix**: (1) **Trust conda-smithy's lint** for multi-output structure — `validate_recipe`'s `conda-smithy lint: passed` + `rattler_lint_ran: true` (the field that records that the conda-smithy lint ran) are the real gates; the TEST-001 warning is noise when each output has tests. (2) To verify deps, **flatten every output's `run:` into a throwaway single-output recipe** and run `check_dependencies` on that:
 
 ```yaml
 # /tmp/depcheck/recipe.yaml
@@ -2693,7 +2722,7 @@ requirements:
   run: [ <every external dep from every output, version-stripped> ]
 ```
 
-`check_dependencies` then resolves them via its batch-repodata path and suggests conda names for misses. In-flight prerequisite recipes from the same effort show as "missing" (not yet on conda-forge) — expected; the local channel covers them at build time. (3) The build's per-output test phase is the ultimate dep check (each test-env solve must succeed).
+`check_dependencies` then resolves them via its batch-repodata path and suggests conda names for misses. In-flight prerequisite recipes from the same effort show as "missing" (not yet on conda-forge) — expected; the local channel covers them at build time. (3) The build's per-output test phase is the ultimate dep check (each test-env solve must succeed). Short of a build, `rattler-build build --render-only --with-solve` with the build's `-m` files solves build and host requirements. It does not solve `run:` or test requirements, and an output that hosts a sibling output fails until the sibling is on a channel.
 
 A follow-up: teach `optimize_recipe`/`check_dependencies` to walk `outputs[]` (tracked as a skill TODO alongside the proposed DEP-005/DEP-006).
 
@@ -2741,27 +2770,27 @@ If it builds green with the stray hidden, the build dep genuinely provides the t
 
 **Case study**: `lyric-py` / staged-recipes #33764 (Jun 17, 2026). `crates/lyric-rpc/build.rs` runs `tonic_build::compile_protos("proto/task.proto")`. The recipe listed `protobuf` in `build:`; CI failed on `linux_64` *and* `osx_64` with `Could not find protoc`. The local build had passed only because `.pixi/envs/local-recipes/bin/protoc` (a relative symlink → `protoc-33.5.0`, owned by `libprotobuf 6.33.5`) leaked onto the build PATH. Fix: `protobuf`→`libprotobuf`. Verified by hiding the stray protoc (`command -v protoc` → none) and rebuilding — all 4 py-variants built green sourcing `protoc` from the `libprotobuf` build dep.
 
-### G31. Overriding `python_min` upward on an existing feedstock — v1 needs a recipe-local `conda_build_config.yaml` (+ rerender); v0 needs `{% set python_min %}`; `context.python_min` is silently ignored in v1
+### G31. Overriding `python_min` upward on an existing feedstock
 
-**Symptom**: an upstream version bump starts requiring a newer Python (e.g. `datetime.UTC` → 3.11+, `tomllib` → 3.11+, or an explicit `requires-python >=3.12`), so the `noarch: python` import/build test fails on the feedstock's default 3.10 floor. You raise `python_min` — and CI *still* builds and tests on 3.10.
+**Symptom**: an upstream version bump starts requiring a newer Python (e.g. `datetime.UTC` → 3.11+, `tomllib` → 3.11+, or an explicit `requires-python >=3.12`), so the `noarch: python` import/build test fails on the feedstock's default floor until `python_min` is raised.
 
-**Why**: on an existing feedstock the build's Python floor comes from the **variant** `python_min` baked into `.ci_support/<cfg>.yaml` (default `3.10` from conda-forge-pinning), NOT from the recipe's `context:`.
-- **v1 (`recipe.yaml`)**: adding `python_min: "3.11"` to `context:` does **not** propagate to `.ci_support` on rerender (verified: `conda-smithy rerender` leaves `.ci_support/*.yaml` `python_min` at `3.10`, empty diff). A local `rattler-build` that bypasses `.ci_support` *does* honor `context.python_min`, which masks the bug — the feedstock CI does not. You must add a recipe-local **`recipe/conda_build_config.yaml`** with `python_min: ["3.11"]`; conda-smithy reads the CBC and writes `3.11` into `.ci_support` on rerender.
-- **v0 (`meta.yaml`)**: the jinja `{% set python_min = "3.11" %}` at the top of the recipe shadows the `.ci_support` variant at render time, so it overrides **directly** — no CBC, no rerender needed (`.ci_support` stays `3.10` but the build/test use 3.11).
+**Why**: an existing feedstock's build takes `python_min` from the variant file `.ci_support/<cfg>.yaml` (conda-forge-pinning's floor) unless the recipe sets its own.
+- **v1 (`recipe.yaml`)**: a `python_min` in `context:` wins over the variant value when the recipe renders, upward and downward (rattler-build 0.81.0, rendered 2026-12-23: context `3.12` over a `3.11` variant gives host `python 3.12.*`). It does not change `.ci_support`: `conda-smithy rerender` leaves the `.ci_support/*.yaml` value at the floor (observed Jun 2026, not re-checked). A recipe-local `recipe/conda_build_config.yaml` with `python_min`, followed by a rerender, also works and writes the value into `.ci_support`.
+- **v0 (`meta.yaml`)**: the jinja `{% set python_min = "3.12" %}` at the top of the recipe shadows the `.ci_support` variant at render time, so it overrides **directly** — no CBC, no rerender needed (`.ci_support` keeps the floor, the build and test use the set value).
 
 **Fix**:
 ```yaml
-# v1: recipe/conda_build_config.yaml  (then `@conda-forge-admin, please rerender`)
-python_min:
-  - "3.11"
+# v1: recipe.yaml
+context:
+  python_min: "3.12"
 ```
 ```jinja
 {# v0: top of recipe/meta.yaml #}
-{% set python_min = "3.11" %}
+{% set python_min = "3.12" %}
 ```
-Keep the `${{ python_min }}` / `{{ python_min }}` references in host/run/test; the override supplies the value. This is the existing-feedstock counterpart to the "declare `python_min` in `context:`" guidance in [Python Version Policy](#python-version-policy) — that context form is for fresh staged-recipes submissions; on a rendered feedstock the variant wins.
+Keep the `${{ python_min }}` / `{{ python_min }}` references in host/run/test; the override supplies the value. The same `context:` form serves a fresh staged-recipes submission ([Python Version Policy](#python-version-policy)).
 
-**Case study**: llms-py-feedstock #39 (Jun 2026) — `llms/main.py` imports `datetime.UTC` (3.11+); the 3.10 floor failed the import test. `context.python_min: "3.11"` left `.ci_support` at 3.10 after rerender; a recipe-local `conda_build_config.yaml` flipped it to 3.11 (built + tested green on 3.11). wagtail-sharing-feedstock #5 (v0) used `{% set python_min = "3.12" %}` for upstream's `requires-python >=3.12` and built on 3.12 with `.ci_support` still at 3.10.
+**Case study**: llms-py-feedstock #39 (Jun 2026) — `llms/main.py` imports `datetime.UTC` (3.11+); the then 3.10 floor failed the import test. `context.python_min: "3.11"` left `.ci_support` at 3.10 after rerender; a recipe-local `conda_build_config.yaml` flipped `.ci_support` to 3.11 (built + tested green on 3.11). wagtail-sharing-feedstock #5 (v0) used `{% set python_min = "3.12" %}` for upstream's `requires-python >=3.12` and built on 3.12 with `.ci_support` still at 3.10.
 
 ### G32. Triaging autotick-bot version-bump PRs (flake vs. real fix) — and pushing the fix to the bot's branch
 
@@ -2943,13 +2972,13 @@ If the floor is **not** covered on some subdir, raise `python_min` to the floor 
 
 **Case study**: langflow recipe `cfe-*` block (Jun 19, 2026) — a trailing `# comment` on an `extra:` list item lint-failed under conda-smithy; relocating it to a full line above cleared the lint.
 
-### G44. .NET / C# CLI tools have NO source-build path on conda-forge — repackage the self-contained release binaries per-platform
+### G44. .NET / C# CLI tools: build from source with conda-forge's `dotnet-sdk`; repackaging release binaries needs approval
 
-**Symptom**: asked to package a .NET (C#) CLI for conda-forge. None of the generators apply (it isn't PyPI / npm / CRAN / CPAN / LuaRocks), so `generate_recipe_from_pypi` & friends are useless. Attempting a from-source build is a dead end: there's no dotnet SDK to invoke, and even if there were, `dotnet restore` is a network operation that conda-forge's hermetic CI forbids.
+**Symptom**: asked to package a .NET (C#) CLI for conda-forge. None of the generators apply (it isn't PyPI / npm / CRAN / CPAN / LuaRocks), so `generate_recipe_from_pypi` & friends are useless; a source build starts at `dotnet restore`.
 
-**Why**: conda-forge has **no `dotnet-sdk` and no `dotnet-runtime` feedstock** (verified 2026-06-20 via `lookup_feedstock` — both `exists=False`), and the NuGet restore step is banned in the offline build sandbox. So a from-source .NET build cannot work on conda-forge today — fundamentally unlike **Rust** / **Go**, which DO have conda-forge toolchains plus a vendored-dependency story. Don't burn cycles trying to make `dotnet build` work; there is no toolchain to drive it.
+**Why**: conda-forge publishes `dotnet-sdk` and `dotnet-runtime` (`pixi search -c conda-forge`, 2026-12-23). A source build needs its NuGet packages to restore in the build (not tried here). A self-contained release binary is a compiled artifact: conda-forge takes one only with explicit approval.
 
-**Fix**: repackage upstream's **self-contained, single-file release binaries** (one per platform/arch). .NET "self-contained" deployment **bundles the runtime into the executable**, so there is **NO run-dep on a dotnet runtime** — the binary runs standalone. This is also how Homebrew distributes these tools. Recipe shape (binary-repackage, NOT noarch):
+**Fix**: build from source; start from [`templates/dotnet/`](templates/dotnet/). Where reviewers approve a repackage, take upstream's **self-contained, single-file release binaries** (one per platform/arch). .NET "self-contained" deployment **bundles the runtime into the executable**, so there is **NO run-dep on a dotnet runtime** — the binary runs standalone. This is also how Homebrew distributes these tools. Recipe shape (binary-repackage, NOT noarch):
 
 ```yaml
 source:
@@ -2981,13 +3010,13 @@ tests:
 Key points: **no `compiler()` / `stdlib()`** (nothing is compiled from source — STD-001 does not apply); **no `requirements`** in the simple case (runtime is bundled); **NOT `noarch`** (each artifact is a per-platform binary → `cfe-noarch: compiled`); **ship LICENSE in-recipe** (the bare binaries carry none — canonical License-File pattern (2)); set `cfe-source-kind: github-release-binary`.
 
 **Caveats**:
-- **Binary repackaging draws conda-forge reviewer scrutiny** (source-build is the standing preference). The "no .NET toolchain on conda-forge" justification is legitimate, but reviewers may still push back — decide **submit vs. local-only up front** with the user (per the "Ask First" boundary), and record the call in `cfe-on-conda-forge-status` + `cfe-forge-blocker-list`.
+- **Binary repackaging needs explicit approval** (conda-forge's guidelines, "Compiled objects"). With `dotnet-sdk` on conda-forge, "no .NET toolchain" is not a reason — decide **submit vs. local-only up front** with the user (per the "Ask First" boundary), and record the call in `cfe-on-conda-forge-status` + `cfe-forge-blocker-list`.
 - **Upstream ships more arches than conda-forge has subdirs for** — `musl`, `linux-arm` (armv7), `win-x86`, `win-arm64` have no standard conda-forge subdir; the matchable set is the **standard 5** (linux-64, linux-aarch64, osx-64, osx-arm64, win-64). State the dropped arches explicitly.
 - **.NET globalization may need system ICU and TLS may need OpenSSL at runtime.** The build host usually has system libs, so `<tool> --version` passes locally, but a clean conda env can fail at startup with `Couldn't find a valid ICU package installed on the system`. If that surfaces, add `icu` (and possibly `openssl`) to `run:`, or document `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`. Leave `run:` minimal until real-world verification beyond the build host demands otherwise.
 - **No upstream checksums file** is typical — compute each sha256 by streaming the asset (`curl -sSL <url> | sha256sum`), don't download-then-hash 5 × ~80 MB to disk.
-- The same approach applies to any **prebuilt-single-binary** upstream where source-build is genuinely unavailable on conda-forge (some Go/Rust releases too) — but for Go/Rust prefer the real source build (toolchains + vendoring exist); reach for binary-repackage only when there's truly no toolchain, which is the *default* state for .NET.
+- The same shape applies to any **prebuilt-single-binary** upstream that reviewers approve for repackaging (some Go/Rust releases too). Prefer the real source build (the toolchains exist); reach for binary-repackage only as the approved exception.
 
-**Case study**: cyclonedx-cli 0.32.0 (Jun 20, 2026) — `CycloneDX/cyclonedx-cli`, an Apache-2.0 **.NET 8** SBOM CLI. `dotnet-sdk` + `dotnet-runtime` both absent from conda-forge → no source path. Repackaged the 5 self-contained release binaries (linux-x64/arm64, osx-x64/arm64, win-x64) as a per-platform recipe with **zero run-deps**; dropped the upstream musl / linux-arm / win-x86 / win-arm64 assets (no cf subdir). linux-64 leg built GREEN and the packaged binary ran `cyclonedx --version` → `0.32.0` (exit 0); the other 4 legs were sha256-verified but not executed locally (cross-platform on a linux-64 host). Kept **local-only** (`cfe-on-conda-forge-status: pending-submission-to-conda-forge`) pending the binary-repackage submission decision.
+**Case study**: cyclonedx-cli 0.32.0 (Jun 20, 2026) — `CycloneDX/cyclonedx-cli`, an Apache-2.0 **.NET 8** SBOM CLI. A lookup on that date found neither `dotnet-sdk` nor `dotnet-runtime`, so no source path was tried. Repackaged the 5 self-contained release binaries (linux-x64/arm64, osx-x64/arm64, win-x64) as a per-platform recipe with **zero run-deps**; dropped the upstream musl / linux-arm / win-x86 / win-arm64 assets (no cf subdir). linux-64 leg built GREEN and the packaged binary ran `cyclonedx --version` → `0.32.0` (exit 0); the other 4 legs were sha256-verified but not executed locally (cross-platform on a linux-64 host). Kept **local-only** (`cfe-on-conda-forge-status: pending-submission-to-conda-forge`) pending the binary-repackage submission decision.
 
 ### G45. A browser SPA (Vue/React/Svelte + Vite) is usually NOT conda-forge-submittable — run the viability gate first, then build local-only as a static-site + launcher
 
@@ -3064,7 +3093,7 @@ pixi run -e cfe recipe-build recipes/<name>     # builds clean against the real 
 mv recipes/<name>/conda_build_config.yaml.bak recipes/<name>/conda_build_config.yaml   # restore for review
 ```
 
-Then **flag the tracked CBC for deletion** in the refresh diff — it should not be committed (the deployed feedstock has none). Keep a recipe-local CBC **only** when it carries genuine recipe-specific keys (e.g. an upward `python_min` override per [G21](#g21-conda-smithy-mis-aligns-the-zip-keyed-is_python_min-flag-when-python_min-is-overridden-upward) / [G31](#g31-overriding-python_min-upward-on-an-existing-feedstock--v1-needs-a-recipe-local-conda_build_configyaml--rerender-v0-needs--set-python_min--contextpython_min-is-silently-ignored-in-v1)); a zero-override copy of the global CBC is always cruft.
+Then **flag the tracked CBC for deletion** in the refresh diff — it should not be committed (the deployed feedstock has none). Keep a recipe-local CBC **only** when it carries genuine recipe-specific keys (e.g. an upward `python_min` override per [G21](#g21-conda-smithy-mis-aligns-the-zip-keyed-is_python_min-flag-when-python_min-is-overridden-upward) / [G31](#g31-overriding-python_min-upward-on-an-existing-feedstock)); a zero-override copy of the global CBC is always cruft.
 
 **Detection**: a recipe-dir `conda_build_config.yaml` whose key set is a superset of (or identical to) the global pinning CBC, with no recipe-unique keys, is the signature. `diff <(sort recipes/<name>/conda_build_config.yaml) <(sort .pixi/envs/cfe/conda_build_config.yaml)` near-empty → cruft.
 
@@ -3345,7 +3374,7 @@ build:
 
 **Why**: BSD/macOS `sed -i` **requires** the backup-suffix as the next token, so `sed -i 'script' file` parses `'script'` as the suffix and `file` as the script → error or wrong result (the G13/G23 bash-vs-BSD class). `noarch: python` recipes build on linux **and osx and win**, so *any* in-build `sed` runs on osx. Beyond portability, a **source patch is auditable** (the reviewer sees exactly what changed) and is the conda-forge-preferred mechanism for source edits.
 
-**Fix**: move the source edit into a `source.patches:` entry — rattler-build applies it at extraction (before the build script), portably on every platform, and the build script reduces to just `pip install`. Generate the patch by applying the **exact** intended edit to the **real pinned source file** and diffing with `a/`,`b/` prefixes (rattler-build applies `-p1`):
+**Fix**: move the source edit into a `source.patches:` entry — rattler-build applies it at extraction (before the build script), portably on every platform, and the build script reduces to just `pip install`. `rattler-build debug create-patch` writes this patch from an edited work directory ([Build Failure Protocol](#build-failure-protocol)). Generate the patch by applying the **exact** intended edit to the **real pinned source file** and diffing with `a/`,`b/` prefixes (rattler-build applies `-p1`):
 ```bash
 cp <file> orig; sed -E '<the edit>' orig > new
 diff -u orig new | sed -e '1s#^--- .*#--- a/<path>#' -e '2s#^+++ .*#+++ b/<path>#' > recipes/<name>/patches/0001-<desc>.patch
@@ -3438,11 +3467,11 @@ Team by recipe language: pure-Python `noarch` → `@conda-forge/help-python`; C/
 **Symptom**: a staged-recipes PR fails the `conda-forge-linter` *webservice* (or the GHA `linter`) on something the local gate "passed" — or the local lint is suspected stale.
 
 **Why** — two parity gaps:
-1. **conda-smithy version skew.** `validate_recipe` runs `conda-smithy recipe-lint --conda-forge` = the *same* linter the webservice uses (so it DOES catch most rules — e.g. it flagged opik's noarch selector). BUT the pixi env pins `conda-smithy >=3.44.6,<4` (→ 3.62.0): conda-smithy went **CalVer** (2026.x) and the `<4` cap freezes it on the old 3.x line, **deliberately** — the CalVer builds hard-depend on the `conda` package, which isn't in this rattler/conda-build pixi env (`pixi update conda-smithy` fails: *"conda-smithy 2026.6.14 would require conda >=4.2 … no candidates"*). So the env linter can lag the CI's ruleset.
+1. **conda-smithy version skew.** `validate_recipe` lints through `pixi exec` at the one pin, `CFE_CONDA_SMITHY_SPEC` in `pixi.toml` (an exact `==`), so it lags the webservice by as much as that pin does. The `cfe` environment does not install conda-smithy (the CalVer line needs the `conda` package).
 2. **`linter.py` does MORE than conda-smithy.** The staged-recipes GHA `.github/workflows/scripts/linter.py` runs `conda_smithy.linter` recipe-lint **plus**: files-outside-`recipes/` (unless a `maintenance` label), feedstock-with-same-name-exists, recipe-exists-in-bioconda (hint), conda-package-name-already-exists. `validate_recipe` runs none of those.
 
 **Fix** — before any staged-recipes submission:
-- **CI-parity lint with the current conda-smithy, ephemerally** (no env change — the `<4` pin stays): `pixi exec --spec "conda-smithy>=2026.6.14" conda-smithy recipe-lint --conda-forge recipes/<name>` — `pixi exec` solves the CalVer conda-smithy + its `conda` dep in a throwaway env, exactly matching the webservice. Treat its output as authoritative; the env's 3.62.0 `validate_recipe` is the fast first pass. **Never dismiss a lint as a "false positive" (e.g. the G12 noarch-selector escape hatch) without confirming against this current-version lint.**
+- **Lint at the pinned conda-smithy:** `pixi run -e cfe validate recipes/<name>/recipe.yaml`. For a release newer than the pin: `pixi exec --force-reinstall --spec "conda-smithy>=<pin version>" conda-smithy recipe-lint --conda-forge recipes/<name>`; without `--force-reinstall`, `pixi exec` reuses the environment it first solved. **Never dismiss a lint as a "false positive" (e.g. the G12 noarch-selector escape hatch) without confirming against this lint.**
 - **Run the `linter.py` extras:** `lookup_feedstock(<name>)` (feedstock-exists, [G58](#g58-lookup_feedstock-before-submitting--a-package-already-on-conda-forge-is-rejected-by-the-gha-linter-feedstock-exists-even-while-the-linting-service-bot-says-excellent)); confirm the conda package name isn't already on conda-forge; confirm all changed files are under `recipes/` (else the linter rejects unless `maintenance`). bioconda-name overlap is a hint, not a blocker.
 - **Per-platform issues need per-platform analysis** — `recipe-build` is **host-only** (linux), so an osx/win-only failure (e.g. opik's osx-64 `litellm→fastuuid` py3.10 gap, [G40](#g40-a-dependency-can-drop-a-python-version-in-a-newer-release--a-noarch-consumers-declared-floor-then-cant-resolve-the-deps-latest-build-refines-g38)) won't surface locally; for compiled transitive deps run the G40 per-subdir repodata check before submitting.
 
@@ -3556,6 +3585,8 @@ tests:
 This removes the gate (no "wait for the sibling PR"), and the suite builds the sibling itself. Versions stay locked in lockstep (autotick bumps the shared tag).
 
 **Caveats**: (a) the sibling **inherits the suite's `python_min` floor** — folding can RAISE it (langflow-sdk 3.10→3.11); flag if it reduces the sibling's standalone usability. (b) **Close the sibling's now-redundant standalone PR** (superseded) and re-stamp its local recipe. (c) **Re-verify cf-resolvability with a clean-channel rebuild** ([G68](#g68-after-an-upstreamfeedstock-skew-resolves-purge-the-obsolete-local-workaround-build--stale-higher-build-artifacts-shadow-the-real-cf-package-under-strict-channel-priority)): purge local copies so the build resolves the sibling via `pin_subpackage` and everything else from cf. (d) the sibling is still an **independently-installable package** (multi-output produces separate packages); only the feedstock/maintenance unit is shared.
+
+On an existing feedstock a new or renamed output is not registered automatically, and upload validation fails. Before merging, request it in `conda-forge/admin-requests` (its README, "Add a package output to a feedstock"). Outputs present at feedstock creation are registered already.
 
 **Case study**: `langflow-sdk` folded into `recipes/langflow-suite/` as a 4th output (`src/sdk`, `sdk_version: 0.2.1`, lfx pins it via `pin_subpackage(exact=True)`), Jun 27 2026 — removed langflow-suite's external dependency on the standalone #33856 (CLOSED, superseded); a clean-channel rebuild then built all 4 outputs GREEN resolving entirely from conda-forge.
 
@@ -3719,7 +3750,7 @@ go-licenses save ./cmd/<name> --save_path "${SRC_DIR}/license-files" --force \
 
 **Detection**: the `F`-level line names the offending packages. If the unknown-map is exactly `github.com/<org>/<repo>/...` (the project itself), it's this gotcha. If it instead names a *dependency*, that dep genuinely has an unrecognized license — investigate the dep, don't blanket-ignore.
 
-**Relationship to the cf-eligibility gate**: a non-OSI license that trips `go-licenses` is *also* a conda-forge **submission blocker** (cf distributes only OSI-approved licenses — same class as BUSL-1.1, the ragstack-ai-knowledge-store precedent). So this fix is most relevant for a **local-only** Go recipe (built for personal use, never submitted). For a genuinely OSI-licensed Go project `go-licenses` won't fatal on the project's own packages at all — if it does, re-check the license, because the package may not be cf-eligible.
+**Relationship to the cf-eligibility gate**: a non-OSI license that trips `go-licenses` is *also* a conda-forge **submission blocker** (same class as BUSL-1.1, the ragstack-ai-knowledge-store precedent). So this fix is most relevant for a **local-only** Go recipe (built for personal use, never submitted). For a genuinely OSI-licensed Go project `go-licenses` won't fatal on the project's own packages at all — if it does, re-check the license, because the package may not be cf-eligible.
 
 **Case study**: wuphf 0.230.0 (`nex-crm/wuphf`, Jun 27 2026) — a pure-Go YC-S26 CLI under the **Sustainable Use License v1.0** (non-OSI; cf-blocked → built local-only). `go build` compiled clean, then `go-licenses save ./cmd/wuphf` fatal'd with an unknown-license map containing only `github.com/nex-crm/wuphf/*`. Adding `--ignore github.com/nex-crm/wuphf` skipped wuphf's own packages and bundled the ~40 third-party dep licenses into `info/licenses/license-files/`; rebuild GREEN, all tests passed. (The recipe also corrected a pre-existing stub that mislabeled the license as `MIT` → `LicenseRef-SustainableUseLicense-1.0`.)
 
@@ -3785,7 +3816,7 @@ requirements:
 **Answer: the staged-recipes PR cannot build osx-arm64 — by design** (deep 3-angle research, 2026-06-28: pipeline code + PR-precedent sample + conda-forge docs, all consistent).
 
 **Why — the PR matrix is hardcoded, NOT recipe-driven:**
-- `.azure-pipelines/azure-pipelines-osx.yml` hardcodes a single macOS matrix cell — `osx_64: { CONFIG: osx64 }` — on `vmImage: macOS-15` (an **Intel** image — Azure also offers a native `macOS-15-arm64` image, which current conda-smithy renders for feedstock `osx_arm64` legs, but staged-recipes' fixed pipeline never uses it). It publishes only `/Users/runner/bld/osx-64/`. linux + win are equally fixed (`linux_64` [+cuda], `win_64`); **no arm64/aarch64 job exists** in any pipeline.
+- `.azure-pipelines/azure-pipelines-osx.yml` hardcodes a single macOS matrix cell — `osx_64: { CONFIG: osx64 }` — on `vmImage: macOS-15` (an **Intel** image — Azure also offers a native `macOS-15-arm64` image, for a feedstock `osx_arm64` leg whose provider is `azure`, but staged-recipes' fixed pipeline never uses it). It publishes only `/Users/runner/bld/osx-64/`. linux + win are equally fixed (`linux_64` [+cuda], `win_64`); **no arm64/aarch64 job exists** in any pipeline.
 - **staged-recipes does NOT `conda-smithy rerender` per recipe.** `.ci_support/build_all.py` reads a recipe's `conda-forge.yml` for **only** `conda_build_tool`; `provider:` / `build_platform:` / `os_version:` are **ignored** for the PR matrix, and the `.ci_support/*.yaml` are static + repo-global. (This is the load-bearing difference from feedstocks, which DO rerender — a `conda-forge.yml` moves the matrix on a *feedstock* but has zero effect on the *staged-recipes-PR* matrix; same fact as the G77/v8.54.1 correction.)
 - No GitHub-Actions build path (the GHA workflows are lint-only).
 - Confirmed by 3 conda-forge core members — carterbox (#29958: *"we don't build for non-x86 in staged-recipes ... only in actual feedstocks"*), xhochy (#26783), jaimergp (#28236). 14/14 sampled PRs (incl. C/C++/Rust) built `osx_64` only; 0 recipes ship a `conda-forge.yml` that produces an arm64 leg.
@@ -3840,7 +3871,7 @@ points and the test commands as sets, and expect equal counts (G90's count-check
 
 **Why**: only the `mode="docker"` path writes `build_summary.json`; the native path runs `rattler-build build` directly and writes no summary. The missing file + leftover pid read as "crashed."
 
-**Fix**: ground-truth a native build from its **artifacts**, not `get_build_summary` — check `build_artifacts/<config>/<subdir>/<name>-<version>-<build>.conda` exists. rattler-build writes the `.conda` **before** the test phase, so artifact-presence alone ≠ tests passed — re-run the test phase authoritatively: `pixi run -e cfe rattler-build test --package-file <pkg>.conda` and look for `✔ all tests passed!`. (This also re-evaluates baked-in conditional tests — e.g. a `python_impl == "cpython"` guard.)
+**Fix**: ground-truth a native build from its **artifacts**, not `get_build_summary` — check `build_artifacts/<config>/<subdir>/<name>-<version>-<build>.conda` exists. rattler-build writes the `.conda` **before** the test phase, so artifact-presence alone ≠ tests passed — re-run the test phase authoritatively: `pixi run -e cfe rattler-build test --package-file <pkg>.conda` and look for `✔ all tests passed!`. (This also re-evaluates baked-in conditional tests — e.g. a `python_impl == "cpython"` guard.) Once the process has ended, a package in `<subdir>/` passed (or skipped) its tests and one in `broken/` failed them; while it is still running, presence proves nothing.
 
 ### G86. Omit `bot.run_deps_from_wheel` when the recipe PATCHES the wheel's dependency metadata — the bot would regenerate run deps from the wheel and DROP your hand-managed dep
 

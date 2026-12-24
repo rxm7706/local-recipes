@@ -4,7 +4,7 @@
 # "Recipe Authoring Gotchas" section. Hand edits are detectably wrong —
 # regenerating overwrites them; see tests/meta/test_failure_catalog_freshness.py.
 schema_version: 1
-source_sha256: "5d18f92e5632d20f37696a1ffa875dfc0506c9074394789d58f0f22f806bec1a"
+source_sha256: "e27cf8399912f351a387b1930321269157d72b93cf5fc3a1feb2dfd70c1b3d52"
 rows:
   - id: G1
     title: "Don't rely on env vars carrying across `script:` list entries — older rattler-build ran each entry in its own shell"
@@ -14,11 +14,11 @@ rows:
       - "CFLAGS"
     enforced_by: null
   - id: G2
-    title: "v0/meta.yaml field names in v1 recipe.yaml are silently ignored"
+    title: "v0/meta.yaml field names in v1 recipe.yaml are a parse error"
     symptom_signature:
-      - "about.dev_url"
-      - "about.doc_url"
-      - "about.home"
+      - "invalid value for 'about': unknown field 'home'"
+      - "dev_url"
+      - "doc_url"
     enforced_by: ".agents/skills/conda-forge-expert/scripts/recipe_optimizer.py:ABT-002"
   - id: G3
     title: "`py < N` skip selectors do nothing in v1 recipe.yaml"
@@ -182,7 +182,7 @@ rows:
       - "<pkg> >=0.7,<0.9"
     enforced_by: null
   - id: G25
-    title: "Conda has no \"extras\" — flatten every `pkg[extra]` upstream dep into `run:`, and resolve each extra to its *actual* conda packages (which may be renamed)"
+    title: "conda-forge consumers cannot install \"extras\" — flatten every `pkg[extra]` upstream dep into `run:`, and resolve each extra to its *actual* conda packages (which may be renamed)"
     symptom_signature:
       - "pyproject.toml"
       - "dbgpt[client,cli,agent,code,...]"
@@ -235,7 +235,7 @@ rows:
       - "PROTOC"
     enforced_by: null
   - id: G31
-    title: "Overriding `python_min` upward on an existing feedstock — v1 needs a recipe-local `conda_build_config.yaml` (+ rerender); v0 needs `{% set python_min %}`; `context.python_min` is silently ignored in v1"
+    title: "Overriding `python_min` upward on an existing feedstock"
     symptom_signature:
       - "datetime.UTC"
       - "tomllib"
@@ -330,7 +330,7 @@ rows:
       - "extra:"
     enforced_by: null
   - id: G44
-    title: ".NET / C# CLI tools have NO source-build path on conda-forge — repackage the self-contained release binaries per-platform"
+    title: ".NET / C# CLI tools: build from source with conda-forge's `dotnet-sdk`; repackaging release binaries needs approval"
     symptom_signature:
       - "generate_recipe_from_pypi"
       - "dotnet restore"
@@ -635,7 +635,7 @@ rows:
       - "vmImage: macOS-15"
       - "macOS-15-arm64"
       - "osx_arm64"
-      - "/Users/runner/bld/osx-64/"
+      - "azure"
     enforced_by: null
   - id: G83
     title: "A staged-recipes per-recipe `conda-forge.yml` is almost entirely INERT during the PR build — `build_all.py` reads ONLY `conda_build_tool`; every other key just SEEDS the post-merge feedstock"
