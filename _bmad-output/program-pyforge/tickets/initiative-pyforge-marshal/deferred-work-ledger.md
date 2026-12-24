@@ -12126,7 +12126,7 @@ status: open
   summary: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
   evidence: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039` binds when there is a text to read, and a probe with neither file ends with the verdict `clean`, no finding and no `spec_binding`, so a build that wrote nothing passes this check. The review of Story 142.4 found more files that are joined to no ticket or are not the one read, and each ended `verified` with no `spec_binding` and no finding: a result file with no readable `ticket:` key, one whose frontmatter never closes, one with no frontmatter, an empty one, and one numbered for another ticket; a ticket with both a plan and a result file, where the result file held a table with no row; and an initiative with one story file the tree reader rejects. Severity: medium
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039
-  origin: spec-deferred edddde0e23c0 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  origin: spec-deferred 2e7a762011a7 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.4
   status: open
