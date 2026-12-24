@@ -43,7 +43,7 @@ deferred:
       backlog, in-review and, for 87-2, dropped. For each of the 17, a made branch `<key>-planted` with a closed pull
       request and the ancestor test stubbed to false read DELETE; the script of `54b200ad`, loaded the same way, gave
       the same 17 keys and the same verdict. Under `--remote --execute` a DELETE row's branch is deleted on origin after
-      `write_and_push_archive_twin` returns no error (`scripts/worktree_sweep.py:1377-1386`), so a wrong DELETE removes
+      `write_and_push_archive_twin` returns no error (`scripts/worktree_sweep.py:1375-1386`), so a wrong DELETE removes
       the branch; the function's docstring says a tag or `origin/main` then holds the tip (read, not run). None of the
       32 local and remote-tracking branch names in this clone names no station and carries one of the 17 keys; branches
       that exist only on GitHub were not listed. A fix would have to decide what a branch that names no station reads
