@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # the dashboard's pages move to the table model Vizro 1.0.1 has; no page is added
 ---
 
 # the dashboard builds and renders on Vizro 1.0.1, and a failing page load fails a test

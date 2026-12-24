@@ -8,6 +8,7 @@ after: [1]
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # the land gate's line rules become a markdown parser; what counts as a verdict stays
 ---
 
 # the land gate reads a result file's sections through a markdown parser

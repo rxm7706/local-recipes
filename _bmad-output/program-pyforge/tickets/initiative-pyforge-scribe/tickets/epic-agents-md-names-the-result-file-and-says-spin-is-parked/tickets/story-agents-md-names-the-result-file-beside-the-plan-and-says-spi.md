@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: low
+flag-exempt: docs-only   # instruction and docs text, and the tests that hold it
 ---
 
 # `AGENTS.md` names the result file beside the plan, and says `spin` is parked

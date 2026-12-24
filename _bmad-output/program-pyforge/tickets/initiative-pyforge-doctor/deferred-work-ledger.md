@@ -5117,7 +5117,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: spec-deferred a8d6795207a5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: steward Story 179.1, the option "Tool plus check" the operator chose. `scripts/bmad_v7_fold.py --ship <id>` moves a marker from ready to shipped (scripts/bmad_v7_fold.py:1327; `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py::test_ship_writes_the_shipped_marker_with_the_text_after_the_date_and_no_other_byte`), `--repair` leaves a marker that opens with a dated status (scripts/bmad_v7_fold.py:1736; `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py::test_the_repair_leaves_a_dated_marker_written_after_the_fold`), and `steward cutover plan --check` reports a ready marker whose covering Stories all read done (src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:603; `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py::test_a_ready_marker_whose_covering_stories_all_read_done_is_a_finding`). The step is written at AGENTS.md:8 and in section 4 of the chain standard (_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:222)
 
 ### DW-doctor-89-3-6: Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers
 
@@ -5205,4 +5206,24 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: spec-deferred e642fec5e2bf — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: high
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-2-1: 110 runtime capabilities have no flag in the flag inventory
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-a-story-built-under-bmad-v7-is-in-the-flag-gate-s-scope-result.md`
+  summary: 110 runtime capabilities have no flag in the flag inventory
+  evidence: 2026-12-24. `pixi run -e pyforge-guild flag-inventory` writes the eight reports under `docs/governance/flag-inventory/`, and `grep -ho "Runtime CAPs with no flag: [0-9]*" docs/governance/flag-inventory/pyforge-*.md | awk '{s+=$NF} END {print s}'` adds their counts up to 110: atlas 5, doctor 3, herald 13, marshal 50, mason 5, scribe 13, steward 19, warden 2. The reports before this Story, read at `812dd9ca`, added up to 102. The inventory is a report and the flag gate does not red on it, so a capability can stay on this list with no finding. The row of such a capability names no flag key of the tree and no exempt retrofit story, and does not say whether the capability needs one. Fix: each station's Smith reads its own list and gives a capability a flag, or a retrofit story with a value of the roster's `flag_retrofit_cover_exemptions`.
+  location: docs/governance/flag-inventory/pyforge-marshal.md:6
+  origin: doctor Story 89.2, written by hand
+  severity: low
+  status: open
+
+### DW-doctor-89-2-2: A launch of a v7 Story is refused with exit 2 when its build plan declares a `surface` and its Story file does not
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-a-story-built-under-bmad-v7-is-in-the-flag-gate-s-scope-result.md`
+  summary: A launch of a v7 Story is refused with exit 2 when its build plan declares a `surface` and its Story file does not
+  evidence: 2026-12-24. Marshal hands the flag gate the file that declares the Story's `surface`: the Story file, else the plan or result file (`ticket_declaring_file`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5599`, called for the gate at `:3211`). The gate judges a v7 Story from its Story file (`scripts/flag_gate_check.py:358`), so for that plan `run_spec` answers that the file is not a story of the planning store. Reproduced in a scratch store with a keyed Story file that declares no `surface`: with a plan that declares one, marshal reads the plan and `flag_gate_check.py --spec <plan>` exits 2; with a plan that declares none, marshal reads the Story file and the gate exits 0. Exit 2 refuses the launch (`MRS-DISP-052`); it does not pass the Story. Tracked Stories in that state: 0. Command, from the root: `PYTHONPATH=scripts:src/shared/packages/pyforge-marshal/src .pixi/envs/pyforge-marshal/bin/python -c "import pathlib, flag_gate_check as g; from pyforge.marshal.cli.dispatch import ticket_declaring_file as d; r=pathlib.Path.cwd(); s=g._store_adapter(); t={x.rel for x in g.subjects(r)}; h=[(n, e.ref, e.status, f[0]==e.plan) for n in s.initiatives(r) for e in s.entries(r, n) if (f:=d(e.story_file, e.plan)) and g.flag_rule.repo_relative(f[0], r) not in t]; print(len([x for x in h if x[3]]), len([x for x in h if not x[3]]), {x[2] for x in h})"`. It prints `0 31 {'done'}`: 0 Stories whose plan or result file is the declaring file and is not what the gate judges; 31 of the opposite kind, where the Story file declares the `surface` and the gate judges the plan; and the statuses of all of them, which is `done`. What writes such a file here: `_bmad/method/scripts/tickets.py` does not hold the word `surface` (`grep -c surface` prints 0), so `mark` and `pull` do not write the key, and `mark` leaves a key that is there. The frontmatter a v7.3.0 build is told to write (`.agents/skills/bmad-agent-dev/references/finalize.md:7`) has no `surface`, and that step updates an existing plan instead of writing a new file. The key reaches a plan by hand, or stands in one written before. Fix: give the gate the Story file of a v7 Story whichever file declares its `surface`, or let `run_spec` answer for the Story a plan or result file belongs to.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5599
+  origin: doctor Story 89.2, written by hand
+  severity: low
   status: open

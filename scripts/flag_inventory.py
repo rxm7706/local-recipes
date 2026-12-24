@@ -40,7 +40,9 @@ For each station the report lists
 
 The header names the SHA the report read and the two counts each Smith's retrofit stories are minted
 against: runtime CAPs with no flag, and warned specs. Nothing in a report is dated or timed, so a second
-run on the same tree is byte-identical. Station code is read as text with ``ast``, never imported.
+run on the same tree is byte-identical. In a git checkout a path of a ``Surface`` counts when git tracks it, so a cache
+or a build in a folder that a ``Surface`` names changes no report (doctor Story 89.2). Station code is read as text with
+``ast``, never imported.
 
 Lives in ``scripts/`` and imports no ``pyforge.<station>`` module but Doctor's own join and, through the gate,
 Doctor's store adapter (Charter section 6).
@@ -172,6 +174,35 @@ def _load_join() -> Join:
 
 
 # --- reading the inputs ---------------------------------------------------------------------------
+
+Tracked = Callable[[Path], bool]
+
+
+def _tracked_filter(root: Path) -> Tracked:
+    """Whether git tracks a path under ``root``: a file it lists, a folder that holds one, or a path that a link it lists
+    leads to one of these by (git lists a link and nothing below it). Outside a git checkout every path passes. Raises
+    ``flag_gate_check.ListingFailed`` (doctor Story 89.2)."""
+    names = flag_gate_check.tracked_names(root, (".",))
+    if names is None:
+        return lambda _path: True
+    held = {"."}
+    for name in names:
+        held.add(name)
+        for parent in PurePosixPath(name).parents:
+            if parent.as_posix() in held:
+                break
+            held.add(parent.as_posix())
+
+    def tracked(path: Path) -> bool:
+        rel = flag_rule.repo_relative(path, root)
+        while rel not in held:
+            nearest = next((p for p in PurePosixPath(rel).parents if p.as_posix() in held), None)
+            if nearest is None or not (root / nearest).is_symlink():
+                return False
+            rel = flag_rule.repo_relative((root / nearest).resolve() / PurePosixPath(rel).relative_to(nearest), root)
+        return True
+
+    return tracked
 
 
 @dataclass(frozen=True)
@@ -305,11 +336,11 @@ def module_names(path: Path) -> dict[str, set[str]]:
     return names
 
 
-def _python_files(path: Path) -> list[Path]:
+def _python_files(path: Path, tracked: Tracked) -> list[Path]:
     if path.is_file():
         return [path] if path.suffix == ".py" else []
     if path.is_dir():
-        return sorted(p for p in path.rglob("*.py") if "__pycache__" not in p.parts)
+        return sorted(p for p in path.rglob("*.py") if "__pycache__" not in p.parts and tracked(p))
     return []
 
 
@@ -332,9 +363,9 @@ class Entry:
         return f"{label} ({self.names})" if self.names else label
 
 
-def _entry(path: Path, rel_parts: tuple[str, ...], kind: str) -> Entry:
+def _entry(path: Path, rel_parts: tuple[str, ...], kind: str, tracked: Tracked) -> Entry:
     collected: set[str] = set()
-    for source in _python_files(path):
+    for source in _python_files(path, tracked):
         collected.update(module_names(source)[kind if kind in {CLI, MCP} else REST])  # a portal view lists its routes
     rel = "/".join(rel_parts) + ("/" if path.is_dir() else "")
     return Entry(kind, rel, _collapse(collected))
@@ -371,6 +402,7 @@ def classify_cap(
     folder: Path,
     cap: str,
     citations: Mapping[str, Sequence[Any]],
+    tracked: Tracked,
 ) -> tuple[str, str]:
     """(class, reach) for one declared capability, from the landed covering story whose ``Surface`` classifies best.
 
@@ -388,7 +420,7 @@ def classify_cap(
         return UNRESOLVED, f"no landed story cites this CAP ({n} citing stor{'y' if n == 1 else 'ies'} not done)"
     best: tuple[str, str] | None = None
     for citation in landed_citations:
-        candidate = _classify_surface(join, root, station, project, folder, citation.surface)
+        candidate = _classify_surface(join, root, station, project, folder, citation.surface, tracked)
         if best is None or _CLASS_RANK[candidate[0]] < _CLASS_RANK[best[0]]:
             best = candidate
         if best[0] == RUNTIME:
@@ -398,10 +430,11 @@ def classify_cap(
 
 
 def _classify_surface(
-    join: Join, root: Path, station: str, project: str, folder: Path, surface: str | None
+    join: Join, root: Path, station: str, project: str, folder: Path, surface: str | None, tracked: Tracked
 ) -> tuple[str, str]:
     """(class, reach) for one story's ``Surface``: precedence runtime, module, planning, unresolved. A fragment
-    resolves as Doctor resolves it, against the root, the station's package and its initiative's ``folder``."""
+    resolves as Doctor resolves it, against the root, the station's package and its initiative's ``folder``; of the
+    paths it names, those git does not track do not count (``_tracked_filter``)."""
     if surface is None:
         return UNRESOLVED, "the citing story carries no `Surface:` line"
     fragments = join.split_surface_fragments(surface)
@@ -414,7 +447,8 @@ def _classify_surface(
     resolved: set[Path] = set()
     absent: list[str] = []
     for fragment in code:
-        paths = join.resolve_surface_paths(root, fragment, project=project, initiative_folder=folder)
+        found = join.resolve_surface_paths(root, fragment, project=project, initiative_folder=folder)
+        paths = [p for p in found if tracked(p)]
         if paths:
             resolved.update(_norm(p) for p in paths)
         else:
@@ -439,7 +473,7 @@ def _classify_surface(
         if kind is None:
             others.append(flag_rule.repo_relative(path, root))
             continue
-        entry = _entry(path, parts, kind)
+        entry = _entry(path, parts, kind, tracked)
         entries[(kind, entry.rel)] = entry
     if entries:
         ordered = sorted(entries.values(), key=lambda e: (_KIND_ORDER[e.kind], e.rel))
@@ -608,6 +642,7 @@ def build_station(
     warned: Sequence[Warned],
     sha: str,
     held: Collection[str],
+    tracked: Tracked,
 ) -> StationInventory:
     """One station's inventory. ``held`` names the initiatives the store holds; a station it does not hold has no open
     Spec. An initiative whose ticket or tickets cannot be read raises the store adapter's ``StoreUnavailable``."""
@@ -632,7 +667,9 @@ def build_station(
         slug = specs.get(prefix, prefix)
         rows = []
         for cap in sorted(caps, key=_cap_number):
-            klass, reach = classify_cap(join, root, station, project, capabilities.folder, cap, capabilities.citations)
+            klass, reach = classify_cap(
+                join, root, station, project, capabilities.folder, cap, capabilities.citations, tracked
+            )
             flag = flag_cell(gating.get(cap, ()), inputs.tree, inputs.retired, covers.get(cap, ()))
             if klass != RUNTIME and flag == NO_FLAG:
                 flag = NOT_APPLICABLE
@@ -714,6 +751,7 @@ def build_reports(root: Path) -> dict[str, str]:
     inputs = flag_gate_check.load_inputs(root)  # roster exemptions, baseline, tree -- in that order
     roster = read_roster(root)
     join = _load_join()
+    tracked = _tracked_filter(root)
     sha = head_sha(root)
 
     stories: dict[str, list[Story]] = {}
@@ -722,7 +760,7 @@ def build_reports(root: Path) -> dict[str, str]:
     env_targets = flag_gate_check.env_default_judge_targets(root, inputs.exemptions, spec_rels)
     for rel in spec_rels:
         station = flag_gate_check.station_of(rel)
-        frontmatter, _why = flag_rule.read_frontmatter(rel, repo_root=root)
+        frontmatter, _why = flag_gate_check.read_story(root, rel)
         status = str(frontmatter.get("status", "")).strip() if frontmatter else ""
         stories.setdefault(station, []).append(
             Story(
@@ -744,7 +782,16 @@ def build_reports(root: Path) -> dict[str, str]:
         for station in roster.stations:
             project = f"pyforge-{station}"
             inventory = build_station(
-                join, root, roster, inputs, station, stories.get(project, []), warned.get(project, []), sha, held
+                join,
+                root,
+                roster,
+                inputs,
+                station,
+                stories.get(project, []),
+                warned.get(project, []),
+                sha,
+                held,
+                tracked,
             )
             reports[f"{project}.md"] = render_station(inventory)
     except store.StoreUnavailable as exc:

@@ -79,7 +79,7 @@ def captured():
     run_params = {"pipeline_names": None}  # what KedroSession records for a run of the default pipeline
     hooks.before_pipeline_run(run_params, pipe, catalog)
     SequentialRunner().run(pipe, catalog, hook_manager=hm)
-    hooks.after_pipeline_run(run_params, {}, pipe, catalog)
+    hooks.after_pipeline_run()
 
     return exporter.get_finished_spans(), events
 
@@ -185,7 +185,7 @@ def test_the_error_facet_carries_the_urn_producer():
     hooks.before_pipeline_run({}, None, None)
     hooks.before_node_run(n, None, {"raw_in": pd.DataFrame({"a": [1]})}, False, "r1")
     hooks.on_node_error(ValueError("boom"), n, None, {"raw_in": None}, False, "r1")
-    hooks.after_pipeline_run({}, {}, None, None)
+    hooks.after_pipeline_run()
     (fail,) = [e for e in events if e.eventType == RunState.FAIL]
     assert json.loads(Serde.to_json(fail))["run"]["facets"]["errorMessage"]["_producer"] == PRODUCER
 
@@ -247,7 +247,7 @@ def test_node_error_emits_fail_and_closes_span():
     hooks.before_pipeline_run({}, None, None)
     hooks.before_node_run(n, None, {"raw_in": pd.DataFrame({"a": [1]})}, False, "r1")
     hooks.on_node_error(ValueError("boom"), n, None, {"raw_in": None}, False, "r1")
-    hooks.after_pipeline_run({}, {}, None, None)
+    hooks.after_pipeline_run()
 
     fail = [e for e in events if e.eventType == RunState.FAIL]
     assert len(fail) == 1
@@ -264,7 +264,7 @@ def test_node_with_no_inputs_or_outputs():
     hooks.before_pipeline_run({}, None, None)
     hooks.before_node_run(n, None, {}, False, "r1")
     hooks.after_node_run(n, None, {}, {"only_out": pd.DataFrame({"a": [1, 2]})}, False, "r1")
-    hooks.after_pipeline_run({}, {}, None, None)
+    hooks.after_pipeline_run()
     complete = next(e for e in events if e.eventType == RunState.COMPLETE)
     assert complete.inputs == []
     assert complete.run.facets["atlasNodeMetrics"].rows == 2
@@ -278,7 +278,7 @@ def test_empty_frame_rows_facet_is_zero():
     empty = pd.DataFrame({"a": []})
     hooks.before_node_run(n, None, {"raw_in": empty}, False, "r1")
     hooks.after_node_run(n, None, {"raw_in": empty}, {"mid": empty}, False, "r1")
-    hooks.after_pipeline_run({}, {}, None, None)
+    hooks.after_pipeline_run()
     complete = next(e for e in events if e.eventType == RunState.COMPLETE)
     assert complete.run.facets["atlasNodeMetrics"].rows == 0
     assert complete.outputs[0].outputFacets["outputStatistics"].rowCount == 0
@@ -291,7 +291,7 @@ def test_non_dataframe_output_degrades_without_crashing():
     hooks.before_node_run(n, None, {"raw_in": 42}, False, "r1")
     # a scalar (non-sized) output must not crash; rowCount facet is simply omitted.
     hooks.after_node_run(n, None, {"raw_in": 42}, {"mid": 42}, False, "r1")
-    hooks.after_pipeline_run({}, {}, None, None)
+    hooks.after_pipeline_run()
     complete = next(e for e in events if e.eventType == RunState.COMPLETE)
     assert "outputStatistics" not in complete.outputs[0].facets
     assert complete.run.facets["atlasNodeMetrics"].rows == 0
@@ -306,7 +306,7 @@ def test_default_path_is_noop_and_does_not_crash():
     hooks.before_pipeline_run({}, None, None)
     hooks.before_node_run(n, None, {"raw_in": df}, False, "r1")
     hooks.after_node_run(n, None, {"raw_in": df}, {"mid": df}, False, "r1")
-    hooks.after_pipeline_run({}, {}, None, None)
+    hooks.after_pipeline_run()
     # error path too
     hooks.before_node_run(n, None, {"raw_in": df}, False, "r2")
     hooks.on_node_error(RuntimeError("x"), n, None, {"raw_in": df}, False, "r2")
@@ -322,8 +322,8 @@ def test_nested_pipeline_runs_do_not_leak_spans():
     hooks.before_pipeline_run({"pipeline_names": ["inner"]}, None, None)
     hooks.before_node_run(n, None, {"raw_in": df}, False, "r1")
     hooks.after_node_run(n, None, {"raw_in": df}, {"mid": df}, False, "r1")
-    hooks.after_pipeline_run({"pipeline_names": ["inner"]}, {}, None, None)
-    hooks.after_pipeline_run({"pipeline_names": ["outer"]}, {}, None, None)
+    hooks.after_pipeline_run()
+    hooks.after_pipeline_run()
     pipeline_spans = [s for s in exporter.get_finished_spans() if s.name == "pipeline_run"]
     assert len(pipeline_spans) == 2  # both frames closed, none leaked
 
@@ -346,7 +346,7 @@ def test_the_pipeline_span_names_the_pipelines_kedro_ran(run_params, expected):
     ``run_params`` with ``pipeline_name`` alone, so the span reads that key when the plural one is absent."""
     hooks, exporter, _ = _direct_hooks()
     hooks.before_pipeline_run(run_params, None, None)
-    hooks.after_pipeline_run(run_params, {}, None, None)
+    hooks.after_pipeline_run()
     (span,) = [s for s in exporter.get_finished_spans() if s.name == "pipeline_run"]
     assert span.attributes["pyforge.pipeline"] == expected
 
@@ -368,7 +368,7 @@ def test_the_pipeline_span_names_a_run_of_the_dagster_plane():
 
     hooks, exporter, _ = _direct_hooks()
     hooks.before_pipeline_run(run_params, None, None)
-    hooks.after_pipeline_run(run_params, {}, None, None)
+    hooks.after_pipeline_run()
     (span,) = [s for s in exporter.get_finished_spans() if s.name == "pipeline_run"]
     assert span.attributes["pyforge.pipeline"] == "vulnerability"
 
@@ -390,7 +390,7 @@ def test_sized_non_dataframe_output_degrades_not_bogus_rowcount():
         hooks.before_pipeline_run({}, None, None)
         hooks.before_node_run(n, None, {"raw_in": pd.DataFrame({"a": [1]})}, False, "r1")
         hooks.after_node_run(n, None, {"raw_in": pd.DataFrame({"a": [1]})}, {"mid": bad}, False, "r1")
-        hooks.after_pipeline_run({}, {}, None, None)
+        hooks.after_pipeline_run()
         complete = [e for e in events if e.eventType == RunState.COMPLETE][-1]
         assert "outputStatistics" not in complete.outputs[0].facets, f"bogus rowCount for {type(bad).__name__}"
 
@@ -427,6 +427,6 @@ def test_deepcopy_preserves_injected_backends_no_otel_ol_asymmetry():
     dup.before_pipeline_run({}, None, None)
     dup.before_node_run(n, None, {"raw_in": pd.DataFrame({"a": [1]})}, False, "r1")
     dup.after_node_run(n, None, {"raw_in": pd.DataFrame({"a": [1]})}, {"mid": pd.DataFrame({"a": [1, 2]})}, False, "r1")
-    dup.after_pipeline_run({}, {}, None, None)
+    dup.after_pipeline_run()
     assert any(e.eventType == RunState.COMPLETE for e in events)  # OL emitted
     assert [s for s in exporter.get_finished_spans() if s.name == "node:dup_node"]  # OTel emitted

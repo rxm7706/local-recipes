@@ -80,6 +80,7 @@ covers-dreams:
 - WARDEN-REQ-49 (FR-49): The platform's promotion gate shall have seen what it ships ← WARDEN-CAP-19, WARDEN-CAP-20, WARDEN-CAP-21, WARDEN-CAP-22
 - WARDEN-REQ-50 (FR-50): WHEN the TEA advisory is enabled, Warden shall report it in the advisory section ← WARDEN-CAP-23
 - WARDEN-REQ-51 (FR-51): WHEN the TEA advisory is enabled, Warden shall run the skill `bmad-tea-test-review` through the runner the operator names, never the removed command ← WARDEN-CAP-23
+- WARDEN-REQ-52 (FR-52): WHILE the flag `pyforge.warden.tea_test_review` is off, Warden shall start no TEA review and report that the flag is off ← WARDEN-CAP-23
 - WARDEN-CAP-1: The tool shall let a pipeline or a developer run the whole multi-axis check as one non-interactive command that gates on one exit code.
 - WARDEN-CAP-2: The tool shall resolve a project's declared dependency set from its source manifests, pre-build and with no installed environment, from PyPI or conda-forge.
 - WARDEN-CAP-3: The tool shall let a consumer tell what was actually assessed from what was merely present.
@@ -102,7 +103,7 @@ covers-dreams:
 - WARDEN-CAP-20: The promotion job shall run with a real, provenance-bearing offline OSV database, so the vulnerability axis assesses every identity-resolved component.
 - WARDEN-CAP-21: The promotion record's assembly shall set `warden_status` to `clean` only when the shipped closure's conda+pypi identity is scanned end to end.
 - WARDEN-CAP-22: `platform-deploy` shall promote a digest only when its recorded verdict is `clean`.
-- WARDEN-CAP-23: WHEN `WARDEN_OPTIONAL_SCANNERS` enables `tea-test-review`, warden shall run BMAD TEA's test review against the diff and report its result as an advisory.
+- WARDEN-CAP-23: WHEN its flag is on and `WARDEN_OPTIONAL_SCANNERS` enables `tea-test-review`, warden shall run BMAD TEA's test review against the diff, reporting its result as an advisory.
 - WARDEN-CAP-24: For a `vuln:` finding, the fix-PR actuator shall resolve a target version the estate's solver accepts and deliver the fix, not a pointer to it.
 - WARDEN-CAP-25: Opengrep shall take the SAST slot on the PR-gate hook book as an optional scanner whose results inform as advisory notes, never publishing a verdict.
 - WARDEN-CAP-26: The warden kernel shall give a fleet run each repo's own `warden scan` verdict, one verdict per repo and no fleet-level pass/fail.

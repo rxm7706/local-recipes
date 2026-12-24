@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # the finding is a change of an existing check, and the option is on `scripts/bmad_v7_fold.py`, a tool the repository runs on itself
 ---
 
 # a capability's marker moves to `shipped` through the fold tool, and the cutover check fails on a stale one

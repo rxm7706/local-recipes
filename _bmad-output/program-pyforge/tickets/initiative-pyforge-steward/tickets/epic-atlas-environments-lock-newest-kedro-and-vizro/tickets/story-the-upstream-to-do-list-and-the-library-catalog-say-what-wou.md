@@ -8,6 +8,7 @@ after: [1]
 refined: false
 hitl: false
 risk: low
+flag-exempt: docs-only   # the upstream to-do list, the library catalog and one comment
 ---
 
 # the upstream to-do list and the library catalog say what would not move

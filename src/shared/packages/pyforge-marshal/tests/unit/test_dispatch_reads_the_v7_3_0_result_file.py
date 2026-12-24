@@ -365,6 +365,17 @@ def _assert_malformed(verdict: LandOnlySpecGateVerdict, line: str) -> None:
     assert verdict.refusal_code == "MRS-DISP-074"
 
 
+def _assert_stray(verdict: LandOnlySpecGateVerdict, line: str) -> None:
+    """The gate refused the file because ``line``, a verdict or one that looks like it, stands below the last review
+    section (marshal Story 142.5)."""
+    assert not verdict.permitted, verdict
+    assert (verdict.failed_heading, verdict.malformed_verdict, verdict.unevaluable) == (None, None, False)
+    message = land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
+    assert f"the line {line.strip()!r} stands below the last review section, in no review section" in message, message
+    assert "take that line away, or write its verdict at the end of the last review section" in message
+    assert verdict.refusal_code == "MRS-DISP-074"
+
+
 def _assert_failed(verdict: LandOnlySpecGateVerdict, entry: str = _FAILED) -> None:
     assert not verdict.permitted
     assert verdict.failed_heading == entry
@@ -552,7 +563,6 @@ def test_the_last_malformed_line_is_the_one_quoted() -> None:
     "line",
     [
         "- `Verdict: PASS`",
-        "### Verdict: PASS",
         "| Verdict: PASS |",
         "- Second reviewer, Verdict: PASS",
         "- Verdicts: PASS and PASS",
@@ -589,7 +599,7 @@ _STATED_FAIL = f"## Review\n\n{_STATED}"
         ),
         (
             ("## Review\n\n- Verdict: PASS\n- Note: the earlier round's\n  FAIL is answered.",),
-            "ends with the line 'FAIL is answered.'",
+            "ends with the indented line 'FAIL is answered.'",
         ),
         (("## Review\n\n### Verdict\n\nfailed",), "ends with the line 'failed'"),
     ],
@@ -694,10 +704,13 @@ def test_git_blame_dates_no_verdict_line(tmp_path: Path) -> None:
     ],
 )
 def test_a_verdict_line_in_another_section_is_not_read(heading: str) -> None:
-    """No heading here holds one of the words. A line under one that looks like a verdict is not read either."""
+    """No heading here holds one of the words. A line under one that looks like a verdict is not read either, but below
+    the last review section each of the two refuses the file (marshal Story 142.5)."""
     _assert_no_verdict(_rounds(f"{heading}\n\n{_PASS}"), "names a 'medium' review and it has no review section")
-    _assert_failed(_rounds(f"## Review\n\n{_FAIL}", f"{heading}\n\n{_PASS}"))
-    assert _rounds(f"## Review\n\n{_PASS}", f"{heading}\n\n{_FAIL}\n{_STATED}").permitted
+    assert _rounds(f"{heading}\n\n{_FAIL}\n{_STATED}", f"## Review\n\n{_PASS}").permitted
+    _assert_failed(_rounds(f"{heading}\n\n{_PASS}", f"## Review\n\n{_FAIL}"))
+    for line in (_PASS, _FAIL, _STATED):
+        _assert_stray(_rounds(f"## Review\n\n{_PASS}", f"{heading}\n\n{line}"), line)
 
 
 _REVIEW_HEADINGS = pytest.mark.parametrize(

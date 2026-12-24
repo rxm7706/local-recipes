@@ -83,6 +83,9 @@ the brief and the contract to the v7 program store, from the source at `83b378d5
 four helpers of the `tmpdir-on-disk` row join the extract in `machine.py` (`read_mounts`, `temporary_directory`,
 `mount_of` and `on_memory_filesystem`, which tell a temporary directory held in memory, tmpfs or ramfs, from one
 on disk), no export moved or was removed, and the contract now cites the v7 ticket tree.
+Re-anchored in place at 0.1.8 on 2026-12-24 after the BMAD v7.3.0 Stories of that date, from the source at
+`2eb1b04391` and the tree as it stands: 6 exports moved in `cli.py` (3 of them 11 lines down, 3 one line up),
+none added or removed, and the citations into `cli.py`, `machine.py` and `preflight_verify.py` follow the source.
 
 ## Description
 
@@ -121,25 +124,25 @@ pixi run -e pyforge-guild pyforge steward preflight verify-deferred --since YYYY
 pixi run -e pyforge-guild pyforge steward cutover plan --check
 ```
 
-**Keys** (`steward keys`) [SRC:src/pyforge/steward/cli.py:L496]:
+**Keys** (`steward keys`) [SRC:src/pyforge/steward/cli.py:L507]:
 encrypt/decrypt/rotate/list/audit/revoke/exec — credential lifecycle. `exec`
 runs a command with a scoped GitHub Enterprise token in its environment (the
 only delivery path), behind the flag `pyforge.steward.ghe_fleet_credentials`
-[SRC:src/pyforge/steward/cli.py:L486-L489]. That flag is off in every
+[SRC:src/pyforge/steward/cli.py:L497-L500]. That flag is off in every
 environment, so `keys exec` refuses until the operator flips it.
 
-**Provision** (`steward provision --list`) [SRC:src/pyforge/steward/cli.py:L1167]:
+**Provision** (`steward provision --list`) [SRC:src/pyforge/steward/cli.py:L1178]:
 list pixi environments; `--list-modules` / `--module` / `--prove-class-path` /
 `--plugin` / `--skill` / `--env` / `--runner` / `--json` / `--verify` are
 flags on the duty, not nested verbs.
 
-**Budget** (`steward budget set|show|check`) [SRC:src/pyforge/steward/cli.py:L1241]:
+**Budget** (`steward budget set|show|check`) [SRC:src/pyforge/steward/cli.py:L1252]:
 machine-readable ceiling; `check` exits 3 (`EXIT_BUDGET_NOT_CONFIGURED`) when no
 metered spend source is configured, the only answer v1 gives
 [SRC:src/pyforge/steward/cli.py:L33-L39].
 
 **Estate** (`steward estate plan|refresh|reconcile|verify|realize|status`)
-[SRC:src/pyforge/steward/cli.py:L1468]:
+[SRC:src/pyforge/steward/cli.py:L1479]:
 policy-driven estate pin refresh [SRC:src/pyforge/steward/estate.py:L1-L6]. `plan` is the dry run: with `--due` it exits 1
 when the last journal is older than 30 days or absent (overdue) and 0 within
 cadence, and it exits 3 when its pixi upgrade dry run fails, on every path and
@@ -153,7 +156,7 @@ detached worktree and runs the CI lanes; `realize` re-applies side-effect instal
 `pyforge.steward.estate_refresh`: every estate verb exits 3 while it is off
 [SRC:src/pyforge/steward/estate.py:L27-L28].
 
-**CI** (`steward ci status|vars|pause|resume`) [SRC:src/pyforge/steward/cli.py:L1364]
+**CI** (`steward ci status|vars|pause|resume`) [SRC:src/pyforge/steward/cli.py:L1375]
 [SRC:src/pyforge/steward/ci.py:L1-L4]: CI pause visibility. `status` (`--json`)
 reports the pause state of every CI surface (exit 1 on a partial read, with the
 envelope still printed); `vars` reads or refreshes the gitignored ci-vars snapshot;
@@ -162,7 +165,7 @@ envelope still printed); `vars` reads or refreshes the gitignored ci-vars snapsh
 it is off, or when gh cannot read [SRC:src/pyforge/steward/ci.py:L22]
 [SRC:src/pyforge/steward/ci.py:L31-L32].
 
-**Pages** (`steward pages build|deploy|status`) [SRC:src/pyforge/steward/cli.py:L1404]
+**Pages** (`steward pages build|deploy|status`) [SRC:src/pyforge/steward/cli.py:L1415]
 [SRC:src/pyforge/steward/pages_duty.py:L1-L5]: the one Pages workflow — `build`
 writes the fleet board's input and runs `pages-check`, `deploy` runs `pages.yml`,
 `status` reads the live root and the last run. Behind the flag
@@ -170,14 +173,14 @@ writes the fleet board's input and runs `pages-check`, `deploy` runs `pages.yml`
 [SRC:src/pyforge/steward/pages_duty.py:L42-L43].
 
 **Preflight** (`steward preflight verify-deferred [--since YYYY-MM-DD]`)
-[SRC:src/pyforge/steward/cli.py:L1450] [SRC:src/pyforge/steward/preflight_verify.py:L1-L13]:
+[SRC:src/pyforge/steward/cli.py:L1461] [SRC:src/pyforge/steward/preflight_verify.py:L1-L13]:
 the pre-push preflight's catch-up. Lists every run that left lanes to CI
 (touched scope) and every push that skipped the preflight, then runs the full
 preflight on HEAD: exit 0 green, 1 red, 3 could not run (no `pixi`, or the
 preflight's configuration error), 130 interrupted
 [SRC:src/pyforge/steward/preflight_verify.py:L33-L34].
 
-**Cutover** (`steward cutover plan|flip`) [SRC:src/pyforge/steward/cli.py:L630-L669]
+**Cutover** (`steward cutover plan|flip`) [SRC:src/pyforge/steward/cli.py:L641-L680]
 [SRC:src/pyforge/steward/cutover.py:L1-L9]: `plan` generates (`--regenerate`,
 `--append`, behind the kill switch `pyforge.steward.cutover_ledger_write`) or
 validates (`--check`, the default: writes nothing, exits 1 on a finding) the
@@ -191,7 +194,7 @@ verb that copied trees into foundry is retired (Story 121.2): the parser has onl
 `plan` and `flip`, and a retired verb is a usage error (exit 2).
 
 **Init** (`steward init [--profile NAME] [--class CLASS] [--deep] [--list] [--repo PATH] [--json]`)
-[SRC:src/pyforge/steward/cli.py:L406-L440] [SRC:src/pyforge/steward/machine.py:L1-L24]:
+[SRC:src/pyforge/steward/cli.py:L417-L451] [SRC:src/pyforge/steward/machine.py:L1-L24]:
 machine readiness, one verdict per profile. The profiles are `desktop` (the
 default), `container`, `pod`, `ocp` and `nkp`, each run with the profiles it
 requires; `--profile` is repeatable and takes `all`. The checks are rows of
@@ -253,9 +256,9 @@ other target is refused before anything runs.
 
 ## Common Workflows
 
-**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L2053] parses with
-`build_parser()` [AST:src/pyforge/steward/cli.py:L338] then
-`resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1911]. A duty
+**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L2064] parses with
+`build_parser()` [AST:src/pyforge/steward/cli.py:L349] then
+`resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1922]. A duty
 returns `DutyResult` and never calls `sys.exit()` [SRC:src/pyforge/steward/interfaces.py:L7-L9].
 
 **Machine readiness:** `pyforge steward init [--profile NAME]` → `InitDuty`
@@ -270,7 +273,7 @@ remedy and who may run it (`agent` or `operator`).
 **Pipeline truth:** `steward suite` (Epic 15).
 
 **Landing worktree:** `pyforge steward workspace start <slug>` / `status` /
-`clean` [SRC:src/pyforge/steward/cli.py:L1291] — preferred over a hand-run
+`clean` [SRC:src/pyforge/steward/cli.py:L1302] — preferred over a hand-run
 `git worktree add`.
 
 **Estate refresh:** `pyforge steward estate plan --due`, then `refresh`, then
@@ -307,7 +310,7 @@ remedy and who may run it (`agent` or `operator`).
 
 Public SKF extract of `cli.py` (Forge tier, ast-grep): `retrofit_help`,
 `retrofit_verb_path`, `require_retrofit_flags`, `build_parser`, `resolve_duty`,
-`main` [AST:src/pyforge/steward/cli.py:L302]. Console script:
+`main` [AST:src/pyforge/steward/cli.py:L301]. Console script:
 `steward = pyforge.steward.cli:main` [SRC:pyproject.toml:L53].
 
 Registered duties [SRC:src/pyforge/steward/cli.py:L75-L104], one line each from
@@ -375,7 +378,7 @@ through.
 
 A verb that takes `--json` also takes `--format json`, and the reverse: the
 parser gains the twin spelling once it is built (pyforge-core's
-`align_json_options`, Story 144.1) [SRC:src/pyforge/steward/cli.py:L482].
+`align_json_options`, Story 144.1) [SRC:src/pyforge/steward/cli.py:L493].
 `ledger-query --format` and `glass export --format` name other formats, so they
 get no twin, nor does `glass --json`; `contract.md` § *CLI verbs and flags* lists
 each verb's flags.
@@ -391,7 +394,7 @@ only `main()` acts on it.
 
 **`NullDuty`** [AST:src/pyforge/steward/interfaces.py:L39] — seam for an
 unregistered name; registered duties are real implementations
-[SRC:src/pyforge/steward/cli.py:L2037].
+[SRC:src/pyforge/steward/cli.py:L2048].
 
 ## Architecture at a Glance
 
@@ -400,7 +403,7 @@ unregistered name; registered duties are real implementations
 - **Duty** — unit of platform work; returns evidence, never exits
   [SRC:src/pyforge/steward/interfaces.py:L1-L9].
 - **Resolve** — lazy imports so `steward --help` does not load keys/sync
-  checkout guards [SRC:src/pyforge/steward/cli.py:L486-L486].
+  checkout guards [SRC:src/pyforge/steward/cli.py:L497-L497].
 
 ## CLI
 

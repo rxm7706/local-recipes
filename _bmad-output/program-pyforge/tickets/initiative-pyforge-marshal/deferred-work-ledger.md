@@ -12097,7 +12097,7 @@ status: open
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-24 — already fixed: marshal Story 142.5. `_readings` and `_review_sections` take the headings, lists, code and comments of a result file from `markdown-it-py` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:546 and :571), and `parse_blocking_condition` reads a `blocked_reason` as YAML reads it for a result file and as the scalar reader does for any other (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:395). The tests of the six forms that the Story's `verify` line names are src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_an_inner_fence_closes_no_outer_one, ::test_a_fence_line_that_is_indented_code_hides_no_later_round, ::test_a_heading_of_level_1_or_2_ends_a_review_section, ::test_a_review_heading_in_a_comment_opens_no_section, ::test_each_list_marker_may_stand_before_a_verdict and ::test_a_heading_that_names_another_word_opens_no_review_section, and the test of the three forms of a plan's reason is ::test_a_plan_s_blocked_reason_reads_as_before_story_142_1; each has cases that fail on the code this row was filed against. An empty or null `review` key still owes nothing, which is the rule marshal's Dream states for it (docs/dreams/pyforge-marshal.md, the entry of 2026-12-24 on the reading of a v7.3.0 result file).
+  resolution: 2026-12-24 — already fixed: marshal Story 142.5. `_readings` and `_review_sections` take the headings, lists, code and comments of a result file from `markdown-it-py` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:554 and :579), and `parse_blocking_condition` reads a `blocked_reason` as YAML reads it for a result file and as the scalar reader does for any other (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:395). The tests of the six forms that the Story's `verify` line names are src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_an_inner_fence_closes_no_outer_one, ::test_a_fence_line_that_is_indented_code_hides_no_later_round, ::test_a_heading_of_level_1_or_2_ends_a_review_section, ::test_a_review_heading_in_a_comment_opens_no_section, ::test_each_list_marker_may_stand_before_a_verdict and ::test_a_heading_that_names_another_word_opens_no_review_section, and the test of the three forms of a plan's reason is ::test_a_plan_s_blocked_reason_reads_as_before_story_142_1; each has cases that fail on the code this row was filed against. An empty or null `review` key still owes no verdict where no line of a review section states one (docs/dreams/pyforge-marshal.md:16216, in the entry "A review's verdict is one exact line, and marshal's verification binds to the proof table").
 
 ### DW-marshal-142-2-1: With no active initiative set, a review's deferred findings go to a file the intake does not read.
 
@@ -12130,4 +12130,15 @@ status: open
   origin: spec-deferred 2e7a762011a7 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.4
+  status: open
+
+### DW-marshal-142-5: A code fence that never closes, below the review section, hides a later round from marshal's land gate.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-the-land-gate-reads-a-result-file-s-sections-through-a-markd-result.md`
+  summary: A code fence that never closes, below the review section, hides a later round from marshal's land gate.
+  evidence: A code fence that never closes, below the review section, hides a later round from marshal's land gate. src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:563 leaves out every line of a fence, and markdown runs an unclosed fence to the end of the file. So a file with a passing review, then `## Follow-ups` with an unclosed fence, then `## Re-review` with a failing line lands on the first review. The base of marshal Story 142.5 reads it the same way. Inside the last review section such a file is refused. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:563
+  origin: spec-deferred ac5478cccaff — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open

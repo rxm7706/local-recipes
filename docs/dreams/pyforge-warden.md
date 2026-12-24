@@ -925,3 +925,11 @@ Asked on 2026-12-24 what should happen to the advisory, with three options (reti
 So the scanner, when the operator enables it, runs the skill `bmad-tea-test-review`, as the `tea-test-review` review lens now does, and never the removed command. A skill is run by a harness session, and no harness session starts without the operator's explicit ask: the scanner stays off by default, starts nothing unless the operator has both enabled it and named the runner, and fails open as it does today. It never runs in the default bundle or in the estate's own tests.
 
 Owner `spec-pyforge-warden` (Epic 40; WARDEN-REQ-51; WARDEN-CAP-23 stands as written).
+
+## 2026-12-24 — The TEA advisory gets its flag
+
+Warden Story 40.1 gave an operator something new to reach at run time: a setting, `WARDEN_TEA_REVIEW_RUNNER`, that names a command which starts a coding-agent session. The flag rule (FTFLAG-CAP-1) asks such a Story for a `flag:` block, and Story 40.1 has none. The lead first read it as a check, which the rule exempts. The independent review of doctor Story 89.2 refused that reading on this date, for two reasons: the advisory never moves the verdict, so it is no check that judges, and opengrep, warden's other scanner that only informs, sits behind `pyforge.warden.sast_opengrep`.
+
+So the advisory goes behind a flag of the one tree, `pyforge.warden.tea_test_review`, off by default. While it is off, an operator who has enabled the scanner and named a runner gets no session, and the report says that the flag is off. This is the lead's reading of the standing rule, not a new ruling of the operator; "Run it through the skill" stands.
+
+Owner `spec-pyforge-warden` (Epic 40; WARDEN-REQ-52; WARDEN-CAP-23, whose line now names the flag).

@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: detector-or-gate   # the reader that the ledger detectors and the home-path check judge from
 ---
 
 # the ledger checks see a Story whose status sits in a result file

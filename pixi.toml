@@ -1005,8 +1005,8 @@ pre-commit = ">=4.7.0"
 # active members come without their conda packages: TEA's and Skill Forge's from the module set
 # (docs/governance/bmad-module-set.toml, the `tea` and `skf` rows; Skill Forge's conda package holds
 # its command line and no skill since version 13, steward Story 173.1) and manticore's from the studio's own
-# install (docs/how-to/manticore-studio.md). TEA's commands left with its package, so warden's
-# optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1).
+# install (docs/how-to/manticore-studio.md). TEA's commands left with its package; warden's
+# optional scanner `tea-test-review` runs the skill instead, through a runner the operator names.
 bmad-eval-quality = ">=10.3.0"
 uv = ">=0.13.9"                  # `uv run scripts/memlog.py` -- every Spec write goes through it
 pyyaml = ">=6.0.5"                # fleet_picture, failure_catalog_check, cfe_rebuild_guard_check, bmad_loop_baseline_drift_check

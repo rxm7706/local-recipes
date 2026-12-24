@@ -13,6 +13,12 @@ import os
 # CWD-relative — a CWD-relative root would silently void admission between two
 # processes writing the same Parquet from different directories).
 #
+# On the Dagster plane this holds for the job kedro-dagster translates, whose two hook ops
+# fire the pipeline hooks. The Kedro jobs atlas itself defines select node ops only
+# (orchestration/definitions.py), so on a Dagster run of one of them the node hooks fire and
+# the pipeline hooks do not: admission takes no lock and no pipeline span opens (measured
+# 2026-12-24, Story 6.3). Tracked as DW-atlas-6-3.
+#
 # Admission is acquired BEFORE every other before_pipeline_run and released BEFORE every
 # other after_pipeline_run — but that comes from the `@hook_impl(tryfirst=True)` markers on
 # RunAdmissionHooks, NOT from its position in this tuple. Kedro registers entry-point plugins
@@ -32,7 +38,7 @@ from pyforge.atlas.hooks import ProjectHooks
 
 # Story E2 (FR-12, AD-6/AD-23): observability instrumentation declared ONCE here
 # so EVERY entry point inherits it — a `kedro run` picks up settings HOOKS
-# natively, and a Dagster run picks them up too. NOT because the translator "runs
+# natively, and a Dagster run picks up the node hooks too. NOT because the translator "runs
 # each node through KedroSession.run" — it does not; kedro-dagster calls
 # `Node.run()` directly and fires the hooks itself from dedicated ops. What every
 # entry point actually shares is the kedro HOOK MANAGER, which is what these

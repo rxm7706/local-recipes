@@ -8,6 +8,13 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag:
+  key: pyforge.warden.tea_test_review
+  provider: openfeature-file
+  default: {production: off, staging: off, dev: off}
+  scope: global
+  fallback: "an enabled tea-test-review scanner starts no runner, and the report's advisory section holds one skip record that names the flag"
+  cleanup: 90 days after ON in every environment (Q4)
 ---
 
 # the TEA advisory runs the skill through a runner the operator names

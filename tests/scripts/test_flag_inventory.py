@@ -687,6 +687,36 @@ def test_the_same_cap_with_its_key_in_the_tree_lists_the_key(tmp_path: Path, cap
     assert _header(report, "Runtime CAPs with no flag") == 0
 
 
+def test_a_v7_storys_key_gates_its_cap_from_the_story_file_a_result_file_stands_beside(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """Doctor Story 89.2: a build of BMAD v7.3.0 writes a result file with no key, and the Story file keeps it."""
+    root = _fixture(tmp_path, tree_keys=[KEY])
+    _spec(root)
+    _entries(root, (1, "`cli.py`"))
+    _code(root, "cli.py", 'sub.add_parser("frobnicate")\n')
+    block = {
+        "key": KEY,
+        "provider": "openfeature-file",
+        "default": "on",
+        "scope": "global",
+        "fallback": "the legacy behaviour",
+        "cleanup": "90 days after ON",
+    }
+    story_file = {"covers": [_cap(1)], "flag": block}  # `tickets.py pull` copies the entry's `covers`
+    flagged = _Ticket(title="flagged", v6_key=None, covers=(_cap(1),), story=story_file)
+    _add_ticket(root, "atlas", flagged, 1, 2)
+    [story] = root.glob("_bmad-output/**/story-flagged.md")
+    story.with_name("story-flagged-result.md").write_text(
+        "---\ntitle: flagged\nticket: 2\nstatus: in-review\n---\n", encoding="utf-8"
+    )
+
+    report = _report(root, tmp_path, capsys)
+
+    assert f"`{KEY}`" in _row(report, 1)
+    assert _header(report, "Runtime CAPs with no flag") == 0
+
+
 def test_a_key_the_tree_lacks_reads_none_naming_the_key_and_still_counts_as_unflagged(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
@@ -1142,6 +1172,24 @@ def test_a_pre_rule_feature_spec_with_neither_block_nor_exemption_is_in_its_stat
     assert "_None._" in warden
 
 
+def test_a_warned_storys_status_is_read_from_the_result_file_beside_its_story_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """Doctor Story 89.2: a Story file carries no status; the result file a build of BMAD v7.3.0 writes does."""
+    root = _fixture(tmp_path)
+    title = "old feature"
+    ticket = _Ticket(title=title, v6_key="3-2-old-feature", story={"v6_type": "feature"})
+    _add_ticket(root, "atlas", ticket, 3, 2)
+    [story] = root.glob("_bmad-output/**/story-old-feature.md")
+    story.with_name("story-old-feature-result.md").write_text(
+        f"---\ntitle: {title}\nticket: 2\nstatus: in-review\n---\n", encoding="utf-8"
+    )
+    rel = story.relative_to(root).as_posix()
+    _baseline(root, [rel])
+
+    assert _warned_rows(_report(root, tmp_path, capsys)) == [("3-2-old-feature", "in-review", rel)]
+
+
 def test_only_the_specs_the_gate_warns_on_are_warned(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     names = {
         "warned": "spec-1-1-warned.md",
@@ -1239,6 +1287,107 @@ def test_in_a_git_checkout_the_header_names_head(tmp_path: Path, capsys: pytest.
     report = _report(root, tmp_path, capsys)
 
     assert f"- Read at SHA: `{head}`" in report
+
+
+# --- what git tracks (doctor Story 89.2) -------------------------------------------------------
+# A Surface that names a folder is resolved on disk, where a checkout also holds caches and builds that git ignores. A
+# report that lists them differs from the report of another checkout at the same commit.
+
+
+def _checkout(root: Path) -> None:
+    for args in (["init", "-q"], ["add", "-A"]):
+        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+
+
+@pytest.mark.skipif(git is None, reason="git is not installed")
+def test_in_a_checkout_a_surface_folder_lists_what_git_tracks_and_not_what_it_ignores(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    _spec(root, caps=(1, 2, 3))
+    _entries(root, (1, "`tools/*`"), (2, "`tools/**`"), (3, "`tools/.cache/`"))
+    _write(root, "tools/kept.py")
+    _write(root, "tools/deep/kept.py")
+    _write(root, "tools/.cache/one.bin")
+    _write(root, ".gitignore", ".cache/\n*.bin\n")
+    everything = _report(root, tmp_path, capsys)
+    assert "`tools/.cache`" in _row(everything, 1)  # no checkout: every path on disk counts
+
+    _checkout(root)
+    before = _report(root, tmp_path, capsys)
+    for n in range(8):
+        _write(root, f"tools/.cache/{n}/stray.bin")
+        _write(root, f"tools/deep/stray-{n}.bin")
+
+    assert _row(before, 1) == (
+        f"| {_cap(1)} | module | code with no entry point: `tools/deep`, `tools/kept.py` | n/a |"
+    )
+    assert _row(before, 2) == (
+        f"| {_cap(2)} | module | code with no entry point: "
+        "`tools`, `tools/deep`, `tools/deep/kept.py`, `tools/kept.py` | n/a |"
+    )
+    assert _row(before, 3) == f"| {_cap(3)} | unresolved | no `Surface:` code path exists: `tools/.cache/` | n/a |"
+    assert _report(root, tmp_path, capsys) == before
+
+
+@pytest.mark.skipif(git is None, reason="git is not installed")
+def test_in_a_checkout_an_entry_folder_names_no_verb_of_a_file_git_ignores(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    _spec(root)
+    _entries(root, (1, "`cli/`"))
+    _code(root, "cli/run.py", 'sub.add_parser("frobnicate")\n')
+    _code(root, "cli/_built.py", 'sub.add_parser("stray")\n')
+    _write(root, ".gitignore", "_built.py\n")
+    _checkout(root)
+
+    assert "CLI `cli/` (frobnicate) |" in _row(_report(root, tmp_path, capsys), 1)
+
+
+@pytest.mark.skipif(git is None, reason="git is not installed")
+def test_in_a_checkout_a_path_below_a_link_counts_when_git_tracks_the_link_and_the_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """The skills under `.claude/skills/` are links to the folders of `.agents/skills/`; git lists the link alone."""
+    root = _fixture(tmp_path)
+    _spec(root, caps=(1, 2, 3))
+    _entries(root, (1, "`links/skill/v1/run.py`"), (2, "`links/skill/v1/run.bin`"), (3, "`links/stray/v1/run.py`"))
+    _write(root, "real/skill/v1/run.py")
+    _write(root, "real/skill/v1/run.bin")
+    (root / "links").mkdir()
+    for name in ("skill", "stray"):
+        (root / "links" / name).symlink_to("../real/skill")
+    _write(root, ".gitignore", "*.bin\nlinks/stray\n")
+    _checkout(root)
+
+    report = _report(root, tmp_path, capsys)
+
+    assert "| module | code with no entry point: `links/skill/v1/run.py` |" in _row(report, 1)
+    assert "| unresolved |" in _row(report, 2)
+    assert "| unresolved |" in _row(report, 3)
+
+
+@pytest.mark.skipif(git is None, reason="git is not installed")
+def test_a_listing_that_fails_for_the_surfaces_alone_exits_2_and_writes_nothing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+):
+    root = _fixture(tmp_path)
+    _checkout(root)
+    real = flag_gate_check.subprocess.run
+
+    def run(cmd, **kwargs):
+        if cmd[3:] == ["ls-files", "-z", "--", "."]:
+            return subprocess.CompletedProcess(cmd, 128, b"", b"fatal: index file corrupt")
+        return real(cmd, **kwargs)
+
+    monkeypatch.setattr(flag_gate_check.subprocess, "run", run)
+
+    rc, _stdout, err = _run(root, tmp_path / "out", capsys)
+
+    assert rc == 2
+    assert "index file corrupt" in err
+    assert not (tmp_path / "out").exists()
 
 
 # --- rerun ----------------------------------------------------------------------------------

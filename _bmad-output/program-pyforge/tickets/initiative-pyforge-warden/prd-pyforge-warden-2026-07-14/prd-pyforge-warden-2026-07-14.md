@@ -1462,6 +1462,6 @@ station Dream's entry of 2026-12-24, "Warden's TEA advisory runs the skill, by t
 advisory is enabled, Warden runs the skill `bmad-tea-test-review` through the runner the operator names, never the
 command that left the estate's lock. FR-50 stands as written.
 
-**ONE FR space, now FR-1..FR-51** (FR-52 = next free id).
+**ONE FR space, now FR-1..FR-52** (FR-53 = next free id).
 
 **Content changed:** this section and the `updated:` stamp. No FR renumbered or removed; no arrow moves.

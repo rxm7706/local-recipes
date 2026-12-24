@@ -1441,9 +1441,20 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-s-tea-advisory-runs-the-skill/tickets/story-the-tea-advisory-runs-the-skill-through-a-runner-the-operato-result.md`
   summary: Warden does not confine the TEA runner: it can write to the terminal and into warden's own output, and it can leave a process behind that writes to the project after the scan.
-  evidence: The runner is started by `subprocess.run` at engines.py:449, called for the runner from engines.py:651, as warden's own user and with warden's environment less `WARDEN_OPTIONAL_SCANNERS` and `WARDEN_TEA_REVIEW_RUNNER`. Stand-in runners through `warden scan` on 2026-12-24, with no session: one wrote a line holding a clean status into warden's standard output through /proc/<ppid>/fd/1 before the real report (exit 1); one wrote that line and killed warden (shell exit 137, that line alone on stdout); one wrote to /dev/tty while warden's stdout and stderr were on /dev/null, and the terminal received the text; one left a process that wrote a file into the project after warden had exited. Confinement would need the runner, and the processes it starts, to be kept from the terminal and from warden's output, to be unable to write to the scanned project, and to be ended when the run ends. This row names the gap and proposes no design.
-  location: src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py:449
+  evidence: The runner is started by `subprocess.run` at engines.py:452, called for the runner from engines.py:671, as warden's own user and with warden's environment less `WARDEN_OPTIONAL_SCANNERS` and `WARDEN_TEA_REVIEW_RUNNER`. Stand-in runners through `warden scan` on 2026-12-24, with no session: one wrote a line holding a clean status into warden's standard output through /proc/<ppid>/fd/1 before the real report (exit 1); one wrote that line and killed warden (shell exit 137, that line alone on stdout); one wrote to /dev/tty while warden's stdout and stderr were on /dev/null, and the terminal received the text; one left a process that wrote a file into the project after warden had exited. Confinement would need the runner, and the processes it starts, to be kept from the terminal and from warden's output, to be unable to write to the scanned project, and to be ended when the run ends. This row names the gap and proposes no design.
+  location: src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py:452
   origin: spec-deferred 8fa9dfbf08bd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-warden-40-2: A scanned project can turn the TEA advisory's flag on for itself.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-s-tea-advisory-runs-the-skill/tickets/story-the-tea-advisory-starts-nothing-while-its-flag-is-off-result.md`
+  summary: A scanned project can turn the TEA advisory's flag on for itself.
+  evidence: A scanned project can turn the TEA advisory's flag on for itself. `resolve_flags_path` at src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py:43 reads the first flag tree it finds from the folder a command starts in, upwards, when `PYFORGE_FLAGS_PATH` is not set and also, without a message, when it names no file. A scan started inside a project that holds its own `src/platform/config/flags.json` reads that tree, so the project decides `pyforge.warden.tea_test_review`; a stand-in runner started that way in the build and in the review of warden Story 40.2. The scanner and the runner still have to be set by the operator, and the how-to says all of this. Severity: medium
+  location: src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py:43
+  origin: spec-deferred 39891fbb3817 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open
