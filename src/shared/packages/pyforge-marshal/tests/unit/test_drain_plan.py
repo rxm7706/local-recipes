@@ -1244,9 +1244,10 @@ def test_a_worktree_spec_done_is_land_only_not_a_refusal(tmp_path: Path, capsys:
         ("- One open defect.\n- Verdict: FAIL", "MRS-DISP-063"),
         ("- Verdict: PASS\n\n## Re-review\n\n- Verdict: FAIL", "MRS-DISP-063"),
         ("- Verdict: PASS\n- Verdict: FAIL, one open defect", "MRS-DISP-074"),
+        ("- Verdict: PASS\n- Failed: one open defect", "MRS-DISP-074"),
         ("- Failed: one open defect\n- Tests: PASS", "MRS-DISP-074"),
     ],
-    ids=["passed", "failed", "re-review", "malformed", "prose"],
+    ids=["passed", "failed", "re-review", "malformed", "prose-below-a-pass", "prose"],
 )
 def test_a_built_result_file_lands_only_when_its_review_passed(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], review: str, code: str | None

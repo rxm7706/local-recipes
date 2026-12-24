@@ -128,7 +128,8 @@ def test_the_five_facts_keep_their_key_in_the_words_this_skill_needs() -> None:
 
 def test_the_verdict_lines_a_session_is_told_to_write_are_the_ones_the_land_gate_reads() -> None:
     """Marshal Story 142.1 (MARSHL-CAP-314): the fact quotes two lines, and marshal's gate reads each as a verdict and
-    neither as a malformed one. It also says how the malformed line that refuses the file begins."""
+    neither as a malformed one. It says the line ends the section, which headings open one, and how the malformed line
+    that refuses the file begins."""
     check = _support()
     facts = check.render_session(_repo_root()).section(check.FACTS)
     (fact,) = [line for line in facts.splitlines() if line.startswith(f"- {check.REVIEW_VERDICT.marker}")]
@@ -138,8 +139,14 @@ def test_the_verdict_lines_a_session_is_told_to_write_are_the_ones_the_land_gate
         ("## Review: Verdict: FAIL", True),
     ]
     assert [malformed_verdict_line(f"## Review\n\n{line}\n") for line in told] == [None, None]
-    assert "Begin no other line of a review section with `Verdict:`" in fact
-    assert malformed_verdict_line("## Review\n\nVerdict: a third wording\n") == "Verdict: a third wording"
+    assert "end the file's `## Review` section with one line that is exactly" in fact
+    assert "Write nothing below it in that section" in fact
+    assert [last_review_verdict(f"## Review\n\n{line}\n- Two findings.\n") for line in told] == [None, None]
+    assert "level-2 heading holds the word `review`, `re-review` or `rereview`, or the plural of one" in fact
+    for word in ("review", "re-review", "rereview", "reviews", "re-reviews", "rereviews"):
+        assert last_review_verdict(f"## {word}\n\n{told[0]}\n") == (f"## {word}: Verdict: PASS", False)
+    assert "Begin no other line of a review section with the word `verdict` and a colon, in any letter case" in fact
+    assert malformed_verdict_line("## Review\n\n- **verdict**: a third wording\n") == "- **verdict**: a third wording"
 
 
 def test_the_one_follow_up_rule_is_no_override_entry() -> None:
