@@ -134,7 +134,7 @@ from .hooks import PR_GATE_SCAN
 from .models import ErrorKind
 
 # The scanner's id and its name in the report, not a command (Story 40.1).
-# What warden hands the runner (--skill, --base, --json, the timeout) lives in
+# What warden hands the runner (its arguments, folder and timeout) lives in
 # ``engines.run_tea_test_review_engine`` (Story 11.3).
 TEA_SCANNER_ID = "tea-test-review"
 
@@ -285,10 +285,10 @@ def run_tea_test_review(
     missing. A runner that errors (an exit code outside ``{0, 1}``, a
     timeout, no or garbled ``--json`` output) ALSO degrades to ``ran=False``
     -- the advisory contract for an environmental problem is "contribute no
-    score, never error", not "assume the tool works". Exit 0 and exit 1 are
-    BOTH trusted (exit 1 is a review that judged the tests poor, never a
-    subprocess failure); only an exit code outside that pair is treated as
-    untrusted, regardless of whatever JSON happens to exist at ``json_path``.
+    score, never error", not "assume the tool works". The verdict is read on
+    exit 0 and on exit 1 (a review that judged the tests poor, never a
+    subprocess failure); an exit code outside that pair is no verdict,
+    regardless of whatever JSON happens to exist at ``json_path``.
     A ``{"skipped": true, ...}`` or ``{"promptOnly": true, ...}`` verdict is
     likewise treated as nothing-to-report, not a failure, and an object with
     a score outside 0 to 100, or with neither a score nor a recommendation, is
@@ -306,7 +306,7 @@ def run_tea_test_review(
             json_path = Path(tmp_dir) / "tea-test-review.json"
             completed = active_runner(target, json_path)
             # The runner's contract: exit 0 = clean pass, exit 1 = a review
-            # that judged the tests poor, carrying a real, trustworthy score
+            # that judged the tests poor and still carries a score
             # -- neither is a subprocess failure. Any OTHER exit code is
             # untrusted (defense in depth, belt-and-suspenders per the module
             # docstring): whatever JSON happens to exist at json_path is not
