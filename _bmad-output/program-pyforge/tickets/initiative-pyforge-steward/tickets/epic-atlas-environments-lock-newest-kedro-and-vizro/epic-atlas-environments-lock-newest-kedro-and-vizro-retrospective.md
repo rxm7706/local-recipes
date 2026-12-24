@@ -19,7 +19,7 @@ headless: true
 
 Ranked. Each is proposed unless it says applied; none is applied in this run.
 
-1. **Automated check: a member package's floor below what the lock holds, or below the newest.** The cause of this epic: `pyforge steward estate refresh` moves the floors the root `pixi.toml` declares, and a member's own floors are not among them, so three days after a refresh the four environments still locked `kedro` 1.6.0 under the member's floor `>=1.5.0` (the Dream entry of 2026-12-24, its second finding). The new test holds three libraries of one member (`test_atlas_environments_lock.py:38`). The same Dream entry lists nine more of atlas's floors below conda-forge's newest, and the other members were not measured. Proposed: the estate refresh, or a check it runs, reports each member-declared floor that sits below the version the lock holds.
+1. **Automated check: a member package's floor below what the lock holds, or below the newest.** The cause of this epic: `pyforge steward estate refresh` moves the floors the root `pixi.toml` declares, and a member's own floors are not among them, so three days after a refresh the four environments still locked `kedro` 1.6.0 under the member's floor `>=1.5.0` (the Dream entry of 2026-12-24, its second finding). The new test holds three libraries of one member (`test_atlas_environments_lock.py:38`). The same Dream entry lists nine more libraries atlas floors that `pyforge-atlas` locks below conda-forge's newest on linux-64, and the other members were not measured. Proposed: the estate refresh, or a check it runs, reports each member-declared floor that sits below the version the lock holds.
 2. **Automated check: the oracle map in the fast lane.** Story 180.1's new test module was named by no row of `oracle-map.md`, and nothing said so until steward's live half ran (the 180.1 result file, the row "lint, detectors and steward's suites": exit 1 on `test_oracle_map.py::test_every_steward_test_module_is_named`; fixed in `41dd43db`). The team record `pre-run-slow-to-find-lanes-before-a-full-preflight.md` already tells a builder to add the row; the rule was known and still missed. Proposed: the pre-commit hook runs `test_oracle_map.py` when a staged file is a new module under `src/shared/packages/pyforge-steward/tests/`.
 3. **Automated check: a citation baseline that follows a line number.** A requirement line added to steward's ticket moved one `file:line` of `scripts/.cap-citation-baseline.json`, twice: at `93eab9f9` and again at the merge of main, `f1ab82ed`. The retrospective of Epic 171 proposed matching a citation by its text (its item 4); this epic met the same failure. Proposed: as there.
 4. **Tool economy: `estate reconcile` hides why its stamp failed and rewrites a recipe.** Run after the manifest edits, it printed one line, "scoped stamp failed for doctor/pyforge-doctor (exit 1)", and not the stamp's own list of paths; it also rewrote `recipes/bmad-suite/recipe.yaml` from a generator that asks the network for the newest member versions (the 180.1 result file, its Notes). Proposed: reconcile passes the stamp's output through, and does not run the suite generator unless a suite member's floor moved.
@@ -32,7 +32,7 @@ No line of `AGENTS.md` was found stale by this epic's work, and none is proposed
 
 ## Optional code follow-ups
 
-- `local-recipes`, the operator's lab environment, locks `kedro-telemetry` 0.8.0 beside `kedro` 1.9.0, and `dagster` 1.13.28 beside `typer` 0.27.3: the floor of Story 180.1 sits in the atlas feature, which the lab does not compose (read in `pixi.lock` and `pixi.toml` at `ce7a8767`).
+- `local-recipes`, the operator's lab environment, locks `kedro-telemetry` 0.8.0 beside `kedro` 1.9.0: the floor of Story 180.1 sits in the atlas feature, which the lab does not compose (read in `pixi.lock` and `pixi.toml` at `ce7a8767`). The lab also locks `dagster` 1.13.28, which it declares itself, beside `typer` 0.27.3, which the newer `dagster-dg` packages do not accept (item `dagster-dg-typer-cap`).
 - `test_atlas_environments_lock.py` holds `KNOWN_ENVIRONMENTS` as a floor on the derived set; an environment that drops the atlas feature on purpose needs the constant edited.
 
 ## Verdict
@@ -44,7 +44,7 @@ What stays open past the close:
 - `dagster` is at 1.13.28, not conda-forge's 1.13.35, until its command-line packages accept the estate's `typer` (item `dagster-dg-typer-cap`).
 - `kedro-mcp` 0.1.2 does not import beside `fastmcp` 4 and stays declared in the lab feature (item `kedro-mcp-fastmcp-4-import`); removing it is the operator's call.
 - Closed before the epic did, and listed here because the epic handed it over: the four knowledge bases' lines on atlas's versions. The django-kedro planning change corrected them, by agreement recorded in the 180.2 result file, and merged as `f41c55f5`; the lines read right against the lock.
-- Atlas's other member floors are below conda-forge's newest; the Dream entry names them for the operator to rule on.
+- Nine libraries atlas floors are below conda-forge's newest in `pyforge-atlas` on linux-64; the Dream entry names them for the operator to rule on.
 
 ## Assumptions
 
