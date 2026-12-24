@@ -3001,16 +3001,34 @@ def test_the_index_text_is_in_neither_agents_md_nor_the_invariants_card() -> Non
 # ---------------------------------------------------------------- Story 49.1: where a status sits, and `spin` parked
 # Story 49.1 (SCRIBE-REQ-29, SCRIBE-CAP-27; operator ruling 2026-12-24, 'Reword both (Recommended)'): a build may
 # record a Story's status in its result file, and `marshal factory spin` refuses while marshal's loop homes are parked
-# (MARSHL-CAP-309). So no live instruction line says a Story has one "only status" without naming the result file, and
-# none names the `spin` verb without saying it is parked. A sentence wraps over lines on the on-trigger page and in
-# `CLAUDE.md`, so each list item, table row or paragraph is read whole. The Story that un-parks the loop homes removes
-# the `spin` clause.
+# (MARSHL-CAP-309). So no live instruction line says a status is the plan's alone without naming the result file, and
+# none names the `spin` verb without saying that the verb is parked. The package READMEs and the team memory are held
+# to the first rule too. No how-to or explanation page is: this module's CI job does not fire on them. A sentence wraps
+# over lines on the on-trigger page and in `CLAUDE.md`, so each list item, table row or paragraph is read whole. The
+# Story that un-parks the loop homes removes the `spin` rule.
 
 PLAN_FILE_NAME = "story-<slug>-plan.md"
 RESULT_FILE_NAME = "story-<slug>-result.md"
 _ONLY_STATUS = re.compile(r"\bonly status\b", re.I)
 _NAMES_RESULT_FILE = re.compile(r"-result\.md|\bresult file\b", re.I)
+#: The other ways a line has said a status is the plan's alone: "a Story's status is its plan's", "... is the `status:`
+#: of its plan", "... kept in its plan", "it moves on the plan". Story 49.1's review found seven live lines like these.
+_STATUS_IS_THE_PLANS = re.compile(
+    r"\b(?:stor(?:y|ies)|ticket)(?:'s|s')?\s+(?:status|state)\s+(?:is\s+kept\s+in|is|kept\s+in|sits\s+in|lives\s+in)\s+"
+    r"(?:the\s+`status:?`?\s+(?:of|in)\s+)?(?:its|the|a)\s+plan\b"
+    r"|\bit\s+moves\s+on\s+(?:its|the)\s+plan\b",
+    re.I,
+)
 _SPIN_VERB = re.compile(r"\bfactory spin\b|`spin`")
+#: "parked" said of the verb itself: right after it (an aside, a "which is" clause or one appositive may stand between),
+#: or "parked with" it. A "parked" that is only near, about another tool or another clause, does not count.
+_SPIN_SAID_PARKED = re.compile(
+    r"(?:\bfactory spin\b|`spin\b)`?"
+    r"(?:\s*\([^()]*\))?"
+    r"(?:,?\s+which\s+(?:is|stays|remains)\s+parked\b|(?:,[^,;.]*,)?\s+(?:is|stays|remains)\s+parked\b)"
+    r"|\bparked\s+with\s+`?(?:marshal\s+)?(?:factory\s+)?spin\b",
+    re.I,
+)
 _BLOCK_OPENER = re.compile(r"^\s*(?:[-*+] |\d+\. |#|\|)")
 
 
@@ -3030,15 +3048,43 @@ def _blocks(numbered: Iterable[tuple[int, str]]) -> list[tuple[int, str]]:
     return [(n, " ".join(lines)) for n, lines in blocks]
 
 
-def status_and_spin_breaks(rel: str, numbered: Iterable[tuple[int, str]]) -> list[str]:
-    """Each block that names an only status without the result file, or the `spin` verb without "parked"."""
+def status_breaks(rel: str, numbered: Iterable[tuple[int, str]]) -> list[str]:
+    """Each block that says where a status sits, the plan alone, and does not name the result file."""
     problems: list[str] = []
     for n, block in _blocks(numbered):
-        if _ONLY_STATUS.search(block) and not _NAMES_RESULT_FILE.search(block):
+        if _NAMES_RESULT_FILE.search(block):
+            continue
+        if _ONLY_STATUS.search(block):
             problems.append(f'{rel}:{n}: says "only status" and does not name the result file')
-        if _SPIN_VERB.search(block) and "parked" not in block.casefold():
+        if _STATUS_IS_THE_PLANS.search(block):
+            problems.append(f"{rel}:{n}: says a status is its plan's and does not name the result file")
+    return problems
+
+
+def status_and_spin_breaks(rel: str, numbered: Iterable[tuple[int, str]]) -> list[str]:
+    """`status_breaks`, then each block that names the `spin` verb and does not say it is parked."""
+    lines = list(numbered)
+    problems = status_breaks(rel, lines)
+    for n, block in _blocks(lines):
+        if _SPIN_VERB.search(block) and not _SPIN_SAID_PARKED.search(block):
             problems.append(f"{rel}:{n}: names the spin verb and does not say it is parked")
     return problems
+
+
+def status_texts(root: Path) -> dict[str, list[tuple[int, str]]]:
+    """The live files outside the instruction surfaces that say where a status sits and that this module's CI job
+    fires on: each package's README and the team memory."""
+    readmes = sorted((root / "src" / "shared" / "packages").glob("pyforge-*/README.md"))
+    texts = {readme.relative_to(root).as_posix(): live_lines(readme.read_text(encoding="utf-8")) for readme in readmes}
+    return texts | memory_texts(root)
+
+
+def test_no_readme_or_memory_record_says_a_status_is_only_its_plans() -> None:
+    texts = status_texts(_repo_root())
+    for prefix in ("src/shared/packages/", ".agents/memory/feedback/"):
+        assert any(rel.startswith(prefix) for rel in texts), prefix
+    problems = [problem for rel, numbered in texts.items() for problem in status_breaks(rel, numbered)]
+    assert problems == [], "\n".join(problems)
 
 
 def test_no_live_instruction_line_names_an_old_status_holder_or_offers_spin() -> None:
@@ -3057,11 +3103,12 @@ def test_dream_first_items_name_the_result_file_and_say_spin_is_parked() -> None
     assert section is not None, "AGENTS.md has no Dream-first workflow section"
     items = dict(_PAGE_ITEM.findall(section))
     assert PLAN_FILE_NAME in items["2"] and RESULT_FILE_NAME in items["2"], items["2"]
-    assert "parked" in items["3"], items["3"]
+    assert _SPIN_SAID_PARKED.search(items["3"]), items["3"]
 
 
 _NO_RESULT = 'says "only status" and does not name the result file'
 _NOT_PARKED = "names the spin verb and does not say it is parked"
+_PLANS_STATUS = "says a status is its plan's and does not name the result file"
 
 
 @pytest.mark.parametrize(
@@ -3074,7 +3121,19 @@ _NOT_PARKED = "names the spin verb and does not say it is parked"
         ("- `marshal factory spin` is\n  parked.", []),
         ("1. Use `spin`.\n2. The loop homes are parked.", [f"f:1: {_NOT_PARKED}"]),
         ("Use `spin`.\n\nThe loop homes are parked.", [f"f:1: {_NOT_PARKED}"]),
+        ("`marshal factory spin` also works; `bmad-loop` is parked.", [f"f:1: {_NOT_PARKED}"]),
+        ("`marshal factory spin` is not parked.", [f"f:1: {_NOT_PARKED}"]),
+        ("`marshal factory spin`, unlike `bmad-loop`, which is parked, works.", [f"f:1: {_NOT_PARKED}"]),
+        ("Run `marshal factory spin`, the multi-story path, is parked.", []),
+        ("`bmad-loop` drains an epic. Parked with `factory spin`.", []),
         ("Its only status sits in its plan, or in `story-<slug>-result.md`.", []),
+        ("A Story's status is the `status:` of its plan, under the station's folder.", [f"f:1: {_PLANS_STATUS}"]),
+        ("a story's status is its plan's `status:` in the tree.", [f"f:1: {_PLANS_STATUS}"]),
+        ("a ticket's status is its plan's frontmatter in the\nprogram tree.", [f"f:1: {_PLANS_STATUS}"]),
+        ("A Story's status is never written there: it moves on the plan in Tier 2.", [f"f:1: {_PLANS_STATUS}"]),
+        ("each story's state is its plan's `status` in the store.", [f"f:1: {_PLANS_STATUS}"]),
+        ("The work is specified, and each story's status kept in its plan.", [f"f:1: {_PLANS_STATUS}"]),
+        ("A Story's status is its plan's, or its result file's where it has no plan.", []),
     ],
     ids=[
         "plan-only",
@@ -3084,7 +3143,19 @@ _NOT_PARKED = "names the spin verb and does not say it is parked"
         "wrapped-parked",
         "parked-in-the-next-item",
         "parked-in-the-next-paragraph",
+        "parked-said-of-another-thing",
+        "not-parked",
+        "parked-said-of-another-verb",
+        "parked-after-an-appositive",
+        "parked-with-spin",
         "result-file-named",
+        "status-of-its-plan",
+        "status-is-its-plans",
+        "wrapped-tickets-status",
+        "moves-on-the-plan",
+        "state-is-its-plans",
+        "status-kept-in-its-plan",
+        "plans-or-result-files",
     ],
 )
 def test_status_and_spin_guard_names_each_break(text: str, expected: list[str]) -> None:
