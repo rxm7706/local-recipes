@@ -1,7 +1,7 @@
 ---
 title: "the chain standard draws the v7 tree"
 ticket: 3
-status: in-review
+status: in-progress
 deferred:
   - summary: "The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station"
     evidence: >-
@@ -56,6 +56,83 @@ deferred:
       `scripts/fleet_picture.py:10` to `:12` says the report is measured from the ticket tree. Fix: name the ticket tree and
       `fleet-picture` in the three places.
     location: docs/dreams/README.md:37
+    severity: low
+  - summary: "Since the move to BMAD v7 no tool and no step moves a capability's marker from `ready` to `shipped`"
+    evidence: >-
+      Measured on 2026-12-24 on branch `w46-guild`. The marker is the `marker` field of
+      `docs/foundry/capability-id-map.yaml` (1,000 rows: 789 shipped, 79 ready, 75 retired, 57 empty). The newest
+      `(shipped <date>)` in it is 2026-12-03, and the move's rulings are dated 2026-12-06. Across the 13 commits that
+      changed the map since this history begins (`ca9c1759`, 2026-12-20) no marker moved from ready to shipped.
+      STEWRD-CAP-211 (steward Story 170.5), STEWRD-CAP-212 (171.1), STEWRD-CAP-213 (172.2), DOCTOR-CAP-113 (doctor
+      59.9), DOCTOR-CAP-114 (87.1) and SCRIBE-CAP-43 (scribe 46.5) each read `(ready <date>)` while every entry whose
+      `covers` names it reads `done`. In all, 55 ready rows have covering entries that all read `done`; a done Story
+      is not by itself proof that a success clause is met. The assignments of a row's `marker` in
+      `scripts/bmad_v7_fold.py` (lines 373, 1204, 1254 and 1676) and `scripts/bmad_v7_fold_guild.py` (line 186) each
+      take it from a Spec's text or a ticket line; `appended_row` writes `(ready <today>)` when the line holds none.
+      `--repair` writes a station row's marker back from its archived v6 Spec: run on a scratch copy of the map and
+      those Specs, it turned MARSHL-CAP-47's `(retired 2026-12-23: ...)` back into `(shipped 2026-09-16)`. `grep -rn
+      capability-id-map` over `_bmad/custom` and `.agents/skills/bmad*` prints nothing. The rule left unmet is at
+      `AGENTS.md:8`, item 2 of `docs/reference/agents-md-on-trigger.md`, and sections 2, 3 (step 7) and 4 of the chain
+      standard. Whether a tool moves the marker or the status is derived from Stories is the operator's to rule.
+    location: scripts/bmad_v7_fold.py:1652
+    severity: medium
+  - summary: "Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers"
+    evidence: >-
+      Measured on 2026-12-24 on `docs/foundry/capability-id-map.yaml`. 57 rows have an empty marker: GLDCHR 8 of 8,
+      GATCOV 3 of 4, FTFLAG 7 of 7, CHNSTN 11 of 11, UNIFY 21 of 21, PLTFRM 6 of 6 and ACCEL 1 of 1; the first is at
+      line 2144. Section 4 says a capability carries exactly one marker. Of the 868 `ready` and `shipped` markers, 186
+      hold text after the date that is none of `not met`, `operator act open` and `superseded by CAP-n` (for example
+      an `amended` note, `extends CAP-5` or a Story number), while section 4 names those three qualifiers and says no
+      other marker exists. Fix: a ruling on each, then give the 57 a marker and either allow the remarks or move them
+      out of the markers.
+    location: docs/foundry/capability-id-map.yaml:2144
+    severity: low
+  - summary: "Names and identifiers the tree writes do not meet sections 5 and 6 of the chain standard: deferred-work ids, station finding ids, open questions, one detector task and marshal's commit subjects"
+    evidence: >-
+      Measured on 2026-12-24. Deferred work: of 2,995 `DW-` headings in the ledgers none has the form
+      `DW-<STATION>-<n>`; 1,236 open with the station in lower case (as `DW-doctor-89-3`, which
+      `scripts/deferred_work_intake.py` minted), 4 are upper case with more parts and 1,755 do not open with a station
+      name. Finding ids: section 6 gives `<STATION>-<n>` such as `MARSHAL-033`; marshal's source holds 348 distinct
+      `MRS-` ids (among them `MRS-STATUS-019`,
+      `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:67`) and no `MARSHAL-<n>` one.
+      Open questions: section 6 gives `OQ-n`, closed in frontmatter; the initiative tickets of doctor, herald,
+      marshal, steward and warden hold `Open question:` lines in their bodies, and `grep -cE 'OQ-[0-9]+'` reads 0 on
+      each of the nine tickets. Detector task: section 5 gives `<noun>-check`, and `scripts/detectors.py --list` names
+      one task without the suffix, `governance-currency`. Commit subjects: section 5 allows `type(scope):` under
+      `recipes/` and the CFE changelog; marshal writes `marshal: ...` subjects
+      (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py:1331`). Fix: a ruling for each form,
+      then change the standard or the tree to match.
+    location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py:1331
+    severity: low
+  - summary: "Capabilities minted since 2026-12-19 are recorded as `decision` memlog entries, not `capability` ones, and some recent success clauses name no exit code"
+    evidence: >-
+      Section 2 of the chain standard says a capability cites its Dream section in a `capability` entry of the
+      initiative's memlog, and that its success names the command or test and the exit code. Measured on 2026-12-24:
+      of the 31 id-map rows marked `(ready <date>)` with a date of 2026-12-19 or later, none has a `(capability ...)`
+      memlog entry that names its id, and each is named by a `decision` entry (for example STEWRD-CAP-211 in steward's
+      memlog, line 3359). Of the 158 capabilities whose ready or shipped marker is dated 2026-11-02 or later, 51 have
+      a success text in the companion without the word `exit`. That counts a word, so a clause that states its result
+      another way is in the 51 too. Fix: write a `capability` entry at the mint and name the exit code in the clause,
+      or rule that the standard changes.
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:3359
+    severity: low
+  - summary: "Section 11 of the chain standard says no other archive location is used, and each of the nine initiatives keeps its v6 records in `archive-v6/`"
+    evidence: >-
+      Read on 2026-12-24. `ls` lists `archive-v6/` under all nine initiative folders: the v6 epic list, sprint ledger
+      and Specs for the eight stations, and the Specs for the guild (marshal and warden hold `retros` too). Section 1
+      of the standard draws the folder, and section 11 says everything the fleet retires goes to `archive/<original
+      path>` and no other archive location is used. Fix: a ruling, either to except `archive-v6/` in the rule or to
+      move the copies.
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:388
+    severity: low
+  - summary: "The architect override still says a Constraint is minted as a capability through `bmad-spec`, a skill that is not installed"
+    evidence: >-
+      Read on 2026-12-24. `_bmad/custom/bmad-agent-architect.toml:13` says a Constraint that promises a visible
+      guarantee is minted as a CAP through `bmad-spec`, and `ls -d .agents/skills/bmad-spec` finds no such folder.
+      Section 12 of the chain standard says the same rule travels in that file, and requirement lines are written
+      through `bmad-agent-po`. `DW-doctor-89-3-2` holds the same name in the pm override. Fix: name `bmad-agent-po`
+      there.
+    location: _bmad/custom/bmad-agent-architect.toml:13
     severity: low
 ---
 
