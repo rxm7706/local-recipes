@@ -4,8 +4,9 @@ Spawned as a subprocess by ``dispatch_land`` so ``dispatch_supervisor`` never
 imports ``cli/`` (AD-9). Marshal Story 139.6 (MARSHL-CAP-229): the landing's one status write is the
 mark of the ticket's plan ``done`` on ``origin/main`` (``dispatch_land.mark_plan_done_on_origin_main``, the ticket
 tree's own ``tickets.py mark``); a failed mark is ``MRS-DISP-071`` and exit 1. Then the primary checkout is
-fast-forwarded when it is a clean ``main``, the landed ticket's recommended follow-up review and its plan's
-``deferred:`` entries reach the initiative's ``deferred-work-ledger.md``, and the run is journaled under
+fast-forwarded when it is a clean ``main``, the landed ticket's recommended follow-up review and the initiative's
+deferrals (a plan's ``deferred:`` entries, a result file's ``## Follow-ups`` bullets and the bullets of its
+``deferred-work.md``) reach its ``deferred-work-ledger.md``, and the run is journaled under
 ``pyforge.core.planning_store.execution_dir``. No sprint ledger, feed, story spec or ``epics.md`` is read or written.
 """
 
@@ -272,7 +273,9 @@ def _run_deferred_work_intake(
     close: _FollowupReviewClose | None = None,
 ) -> Finding | None:
     """Story 53.2 (MARSHL-CAP-261b): promote this landing's
-    story spec's own frontmatter ``deferred:`` entries into the project's
+    story spec's own frontmatter ``deferred:`` entries, and the bullets of
+    a result file's ``## Follow-ups`` and of the initiative's
+    ``deferred-work.md`` (marshal Story 142.2), into the project's
     tracked ``deferred-work-ledger.md`` via ``scripts/deferred_work_intake.py
     --fix`` -- the hand-driven gap that script's own module docstring names
     (bmad-loop's harvest only covers loop runs, never a dispatch land).
@@ -596,7 +599,7 @@ def finalize_dispatch_land(
     )
     # Story 110.26 (spec-feature-flag-governance CAP-7; CAP-275): the kill switch. OFF carries no follow-up
     # review into the deferred-work ledger and closes none -- the recommendation stays in the story spec only --
-    # while the intake itself (Story 53.2: the spec's `deferred:` entries reach the ledger) runs as before.
+    # while the intake itself (Story 53.2: a build's deferrals reach the ledger) runs as before.
     if not followup_review_to_ledger_enabled():
         followup = None
         close = None

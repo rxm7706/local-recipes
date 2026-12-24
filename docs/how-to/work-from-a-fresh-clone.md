@@ -27,8 +27,8 @@ fresh-machine Story (Recommended)'). A clone never carries it, so a fresh machin
 
 Nothing a fresh machine needs lives there. Since the move, a ticket's status is the frontmatter `status` of its plan,
 or of its result file where it has no plan, in the program tree, which git tracks, so a status travels with a pull or a
-push. A deferred finding is tracked too: a `deferred:` entry in a plan's frontmatter, or a row of the initiative's
-`deferred-work-ledger.md`.
+push. A deferred finding is tracked too: a `deferred:` entry in a plan's frontmatter, an item under `## Follow-ups` of
+a result file, or a row of the initiative's `deferred-work-ledger.md`.
 
 ## What a fresh machine needs
 

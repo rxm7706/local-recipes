@@ -38,6 +38,7 @@ from test_dispatch_supervisor_main_loop import (
 
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.adapters.vcs_git import GitVcs, VcsCommandError
+from pyforge.marshal.core import deferred_work
 from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core.dispatch_completion import DispatchGitFacts, DispatchSessionVerdict
 from pyforge.marshal.core.dispatch_harness_done import (
@@ -46,7 +47,9 @@ from pyforge.marshal.core.dispatch_harness_done import (
     evaluate_land_only_spec_gate,
     land_only_spec_refusal_message,
     parse_blocking_condition,
+    plan_followup_review_requested,
 )
+from pyforge.marshal.core.identity import normalize
 from pyforge.marshal.dispatch_supervisor import __main__ as supervisor_main
 
 _REASON = "the ticket contradicts the code: which of the two is right?"
@@ -909,3 +912,19 @@ def test_a_file_git_cannot_date_is_refused_whatever_its_verdict() -> None:
     assert not verdict.permitted and verdict.unevaluable
     assert verdict.refusal_code == "MRS-DISP-063"
     assert "could not be read from git" in land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
+
+
+# -- a result file with no follow-up key (marshal Story 142.2, MARSHL-REQ-268) -------------------------------------
+
+
+@pytest.mark.parametrize(("key", "asked"), [("", False), ("followup_review_recommended: true\n", True)])
+def test_a_result_file_with_no_follow_up_key_asks_for_no_follow_up_review(key: str, asked: bool) -> None:
+    """v7.3.0 writes no ``followup_review_recommended``: the relaunch of a built ticket starts no second review, and a
+    done one leaves no follow-up row. With the key the same file asks for both, so each reader reads the file."""
+    built, done = (
+        _result_file(status, body=_PROOF).replace("interactive: false\n", f"interactive: false\n{key}")
+        for status in ("built", "done")
+    )
+    assert plan_followup_review_requested(built, followup_pass_ran=False) is asked
+    candidate = deferred_work.followup_review_candidate(done, normalize("51.11"), "story-halt-result.md")
+    assert (candidate is not None) is asked

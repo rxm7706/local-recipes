@@ -7,7 +7,8 @@ session is an entry of a tracked override. Marshal Story 141.1 (MARSHL-CAP-313):
 ``_bmad/custom/bmad-agent-dev.toml``. These tests render the skill with the root's own
 ``_bmad/scripts/render_skill.py`` and the tracked overrides, as an unattended session's ``SKILL.md`` command does, and
 hold the printed session to every rule: output compression runs before the session routes its request, the
-structure-graph fact, the retrieval step, each of the five facts and the line a review ends with. On a fixture copy
+structure-graph fact, the retrieval step, each of the five facts, the line a review ends with and the form of a
+problem the build leaves. On a fixture copy
 with one override removed the same check exits 1 naming that override. The check is
 ``tests/_support/build_session_render.py``; it reads the rendered workflow and never a file of the installed skill.
 
@@ -176,6 +177,7 @@ def test_an_unchanged_fixture_copy_exits_0(tmp_path: Path) -> None:
         "the preserve before a revert",
         "frontmatter keys once",
         "the review verdict line",
+        "the follow-up items",
     ],
 )
 def test_a_fixture_copy_with_one_override_removed_exits_1_naming_it(rule_name: str, tmp_path: Path) -> None:
