@@ -1,7 +1,7 @@
 ---
 title: "180.1: the atlas member's floors and the lock hold the newest Kedro and Vizro"
 ticket: 1
-status: in-progress
+status: done
 interactive: true
 review: none
 ---
@@ -21,6 +21,8 @@ review: none
 | dagster would not move | `src/shared/packages/pyforge-atlas/pixi.toml:74` to `:78`, the comment and the floor | a trial lock on a copy of the manifests outside the repository, with `dagster >=1.13.35`, under pixi 0.85.0; `pixi search` of `dagster-dg-cli` and `dagster-dg-core` 1.13.28 to 1.13.35 | the trial failed on `osx-arm64-min`: `kedro-dagster 0.8.1 would require dagster-dg-cli *`, and `dagster-dg-cli 1.13.35 would require typer <0.26, for which no candidates were found`. 1.13.29 to 1.13.35 of both packages require `typer <0.26`; 1.13.28 does not. The estate's solve group locks `typer 0.27.2` on linux-64 and win-64 and `0.29.2` on osx-arm64-min |
 | the export | `environment.yaml` | `pixi exec --spec pixi=0.85.0 -- pixi project export conda-environment -e build`, compared with the file | equal: the `build` environment carries none of the four records |
 | the pin checks | `pixi.toml:1377` `pin-policy-check`, `pixi.toml:1410` `pixi-version-check` | each with `pixi run --frozen -e pyforge-guild` | exit 0 each |
+| lint, detectors and steward's suites | `pixi.toml` tasks `lint-types`, `detectors-ci`, `pyforge-steward-test`, `pyforge-steward-live-test` | each with `pixi run --frozen`, the first two in `pyforge-guild`, the suites in `pyforge-steward`, on `01c91e41` | `lint-types` exit 0; `detectors-ci` exit 0; the package half exit 0 (3025 passed, 3 skipped; 33 passed); the live half exit 1 on one test, `test_oracle_map.py::test_every_steward_test_module_is_named`: the new test module was named by no row of the oracle map. It is named on the STEWRD-CAP-167 row (`41dd43db`), and that test file then passed (15 passed) |
+| the Spec surface | the initiative memlogs of atlas, scribe and steward | `pixi run --frozen -e pyforge-guild spec-surface-check` before and after one Surface reconcile line a Spec | exit 0 both times; 689 presumed-drift findings before, 676 after, none left on a path this change touches. No stamp: a scoped stamp of each governing Spec refuses on paths main changed before this branch (for `steward/pyforge-unifying-strategy`, `src/shared/packages/pyforge-atlas/tests/meta/test_skf_skill_and_persona.py`), and those are another change's to reconcile |
 
 ## Notes
 

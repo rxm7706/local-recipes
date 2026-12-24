@@ -1,7 +1,7 @@
 ---
 title: "180.2: the upstream to-do list and the library catalog say what would not move"
 ticket: 2
-status: in-progress
+status: built
 interactive: true
 review: none
 ---
