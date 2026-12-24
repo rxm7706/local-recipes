@@ -235,17 +235,16 @@ _HELP = {
 }
 
 
-# Story 31.1 / STEWRD-CAP-27: operator path for
-# the six non-module suite pieces. Cited from install-class-playbook.md;
-# native commands live there (and in install-matrix.md), never invented here.
+# Story 31.1 / STEWRD-CAP-27: how each piece of the BMAD suite is installed is in install-class-playbook.md, which this
+# text points at and does not repeat; native commands live there (and in install-matrix.md), never invented here. It
+# names no piece: which are module-set rows changes, and the module set says it (Story 173.3).
 # The companion sits where the fold (Story 164.4) left it: the initiative's ``pyforge-steward/`` folder (Story 165.5).
 INSTALL_CLASS_PLAYBOOK = (
     planning_store.initiative_dir(Path(), "steward") / "pyforge-steward" / "install-class-playbook.md"
 ).as_posix()
 _PROVISION_PLAYBOOK_EPILOG = (
-    "Non-module suite pieces (bmad-method, bmad-loop, skill-forge, labs, "
-    "dashboards, module-template) are not --module targets. Follow the "
-    "class-keyed playbook — pixi path, cited native wire, and steward "
+    "The rows of the module set are the --module targets; --list-modules prints them. How each piece of the BMAD "
+    "suite is installed, a row or not, is in the class-keyed playbook — pixi path, cited native wire, and steward "
     f"verb/task per class: {INSTALL_CLASS_PLAYBOOK}"
 )
 
@@ -1196,7 +1195,7 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
         action="store_true",
         help=(
             "prove the documented fresh-clone class-path (CAP-29): "
-            "method core, loop --runner, skill-forge own installer, labs plugin "
+            "method core installed, loop home script present, Skill Forge's skills present, labs plugin "
             "docs, the Kedro-Viz producer (kedro-viz-export artifact), template N/A"
         ),
     )
@@ -1223,7 +1222,7 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
     provision_parser.add_argument(
         "--runner",
         choices=["bmad-loop"],
-        help="materialize a runner's worktree together with --env (Story 3.2)",
+        help="retired (Story 5.1): it makes no loop home and answers with the marshal init command that does",
     )
     provision_parser.add_argument(
         "--list", action="store_true", help="list every environment in pixi.toml's [environments] table"

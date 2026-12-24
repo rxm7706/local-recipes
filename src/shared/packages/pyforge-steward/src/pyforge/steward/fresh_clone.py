@@ -19,6 +19,8 @@ from pathlib import Path
 
 import yaml
 
+from .provision import _read_module_set
+from .skill_tree import MODULE_SET
 from .suite import (
     INSTALL_CLASS_PLAYBOOK_REL,
     INSTALL_MATRIX_REL,
@@ -31,9 +33,16 @@ from .suite import (
 
 # The fold (Story 164.4) wrote the heading with the prefixed id; Story 165.5 reads it as written.
 FRESH_CLONE_HEADING = "## Fresh-clone class-path (STEWRD-CAP-29)"
-_NATIVE_CMD = re.compile(r"`((?:npx |uv tool install |corepack |pnpm |cd )[^`]+)`")
+#: A native command in a code span: each must be cited in install-matrix.md. The matrix names no package runner, so one
+#: written here is a failure of the proof (steward Story 173.3).
+NATIVE_CMD = re.compile(r"`((?:npx |npm |node |bmad-method |uv tool install |corepack |pnpm |cd )[^`]+)`")
 _IMPROVISED_INSTALLER = re.compile(r"\bnew\s+Installer\b|\bInstaller\s*\(")
-_MODULE_SKF_COMMAND = re.compile(r"steward\s+provision\s+--module\s+skf\b", re.IGNORECASE)
+#: A module or plugin the class-path provisions, by name: each is a row of the module set.
+_PROVISIONED_ROW = re.compile(r"\bprovision\s+--(?:module|plugin)\s+([\w-]+)")
+#: ``provision --runner`` provisions nothing: it answers with ``marshal init`` and a failure (Story 5.1).
+_RETIRED_RUNNER = re.compile(r"\bprovision\s+--runner\b")
+_LOOP_HOME_COMMAND = "marshal init"
+_SKILL_FORGE_COMMAND = "steward provision --module skf"
 _DELETED_DASHBOARD_TASKS = (
     "dashboard-gen",
     "dashboard-watch",
@@ -133,7 +142,16 @@ def fresh_clone_section(playbook_text: str) -> str:
 
 
 def native_fragments_in_section(section: str) -> tuple[str, ...]:
-    return tuple(_NATIVE_CMD.findall(section))
+    return tuple(NATIVE_CMD.findall(section))
+
+
+def _module_set_rows(repo: Path) -> set[str]:
+    """The names of the rows of the checkout's module set; none when it has no module set, or one that does not read."""
+    try:
+        rows = _read_module_set(repo).get("source") or ()
+    except RuntimeError:
+        return set()
+    return {str(row.get("name")) for row in rows if isinstance(row, dict)}
 
 
 def _manifest_task_names(text: str) -> set[str]:
@@ -159,12 +177,16 @@ def _pixi_task_table_present(pixi: str, task: str) -> bool:
     return task in _manifest_task_names(pixi)
 
 
-def _scan_improvised(section: str) -> list[str]:
+def _scan_improvised(section: str, rows: set[str]) -> list[str]:
     failures: list[str] = []
     if _IMPROVISED_INSTALLER.search(section):
         failures.append("improvised npm Installer class in the documented class-path")
-    if _MODULE_SKF_COMMAND.search(section):
-        failures.append("documented class-path drives --module skf (Spec non-goal)")
+    failures.extend(
+        f"documented class-path provisions {name!r}, and {MODULE_SET.as_posix()} holds no row of that name"
+        for name in sorted(set(_PROVISIONED_ROW.findall(section)) - rows)
+    )
+    if _RETIRED_RUNNER.search(section):
+        failures.append(f"documented class-path runs the retired provision --runner ({_LOOP_HOME_COMMAND} replaced it)")
     for task in _DELETED_DASHBOARD_TASKS:
         if re.search(rf"`pixi run {re.escape(task)}`", section):
             failures.append(f"documented class-path runs deleted pixi task {task}")
@@ -261,16 +283,16 @@ def prove(repo: Path | None = None) -> FreshCloneReport:
         except FreshCloneError as exc:
             failures.append(str(exc))
     if section:
-        failures.extend(_scan_improvised(section))
+        failures.extend(_scan_improvised(section, _module_set_rows(root)))
         for fragment in native_fragments_in_section(section):
             if fragment not in matrix_text:
                 failures.append(f"invented native fragment {fragment!r} not in install-matrix.md")
-        if "steward provision --runner bmad-loop" not in section:
-            failures.append("class-path does not cite steward provision --runner bmad-loop")
+        if _LOOP_HOME_COMMAND not in section:
+            failures.append(f"class-path does not cite {_LOOP_HOME_COMMAND} (the bmad-loop runner's home)")
         if _KEDRO_VIZ_ARTIFACT not in section:
             failures.append(f"class-path does not cite the {_KEDRO_VIZ_ARTIFACT} workflow artifact (Kedro-Viz)")
-        if "npx bmad-module-skill-forge install" not in section:
-            failures.append("class-path does not cite skill-forge's own installer")
+        if _SKILL_FORGE_COMMAND not in section:
+            failures.append(f"class-path does not cite {_SKILL_FORGE_COMMAND} (Skill Forge's row)")
 
     pixi_text = (root / "pixi.toml").read_text(encoding="utf-8") if (root / "pixi.toml").is_file() else ""
     by_name = {p.name: p for p in SUITE_PACKAGES}

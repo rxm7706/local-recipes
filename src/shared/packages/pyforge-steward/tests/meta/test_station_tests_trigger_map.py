@@ -1758,8 +1758,16 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "preflight_frames reads the foundry frames, dreams and specs",
     ),
     "CLASS_PATH": (
-        ("pixi.toml", ".claude/skills/**", "_bmad/**", "recipes/bmad-suite/**", ".claude/settings.json"),
-        "probe_wired inspects the suite members' install class on the root",
+        (
+            "pixi.toml",
+            ".claude/skills/**",
+            "_bmad/**",
+            "recipes/bmad-suite/**",
+            ".claude/settings.json",
+            "docs/governance/bmad-module-set.toml",
+        ),
+        "probe_wired inspects the suite members' install class on the root, and the fresh-clone proof reads the rows of "
+        "the module set (Story 173.3)",
     ),
     "PIXI_AND_WORKFLOWS": (
         ("pixi.toml", ".github/workflows/*.yml", ".pre-commit-config.yaml"),
@@ -2419,6 +2427,18 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             ("_bmad/skf/**", "_bmad/scripts/**", "_bmad/config.toml", "_bmad/custom/**"),
             "Story 173.1: run_native_path_spot_checks runs Skill Forge's laid preflight at the root, which resolves "
             "[modules.skf] through v7's _bmad/scripts resolver",
+        ),
+        "src/shared/packages/pyforge-steward/tests/unit/test_native_path_spot_checks_live_tree.py": (
+            (
+                "pixi.lock",
+                "_bmad-output/program-pyforge/**",
+                "_bmad/skf/**",
+                "_bmad/scripts/**",
+                "_bmad/config.toml",
+                "_bmad/custom/**",
+            ),
+            "Story 173.3: run_native_path_spot_checks looks for install-matrix.md under the root, then starts the "
+            "commands of the locked Guild environment there and Skill Forge's laid preflight",
         ),
     },
     "warden_live": {

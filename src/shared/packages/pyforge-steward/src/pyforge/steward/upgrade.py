@@ -99,11 +99,9 @@ _HOME_STATE_PARKED = "parked"
 # The companion sits where the fold (Story 164.4) left it, reached through the resolver (Story 165.5).
 _INSTALL_MATRIX_REL = planning_store.initiative_dir(Path(), "steward") / "pyforge-steward" / "install-matrix.md"
 # Matrix table native URL for bmad-loop (uv-from-git class). Mirrors the
-# install-matrix.md `bmad-loop` row verbatim — the two move together
-# (DW-FU-15-4-3 closed 2026-09-06: v0.11.0 sat here while the matrix said v0.11.1).
-_BMAD_LOOP_UV_GIT_SPEC = "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v0.11.1"
-# Matrix table custom-source URL for bmad-manticore.
-_MANTICORE_CUSTOM_SOURCE_URL = "https://github.com/bmad-code-org/bmad-manticore"
+# install-matrix.md `bmad-loop` row verbatim — the two move together (DW-FU-15-4-3).
+# `<ref>` is the ref of the module set's `bmad-loop` row, so neither names a version (Story 173.3).
+_BMAD_LOOP_UV_GIT_SPEC = "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@<ref>"
 
 # Relative paths for the trap-5 pin fan-out catalog (2026-08-21 session).
 _MARSHAL_PKG = MARSHAL_PACKAGE_DIR
@@ -2043,15 +2041,20 @@ _SKF_PREFLIGHT = "_bmad/skf/scripts/skf-preflight.py"
 
 # Cited only from install-matrix.md Class → gate spot-check candidates. prove-landed runs these by default, so none
 # starts a package runner (`npx`, `uvx` and the like), which downloads a package it does not find and runs it (Story
-# 173.1). A command named without a path is looked up on PATH, and the copy found there is what runs:
-# `installer-selection` names `bmad-tea-install`, which the lock holds no package for, so that check fails to start
-# unless the machine has a copy of its own.
+# 173.1). A command named without a path is looked up on PATH, and the copy found there is what runs. The Guild
+# environment holds each of them (Story 173.3; `test_native_path_spot_checks_live_tree.py` starts them there).
 NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
     NativePathClassDef(
         class_id="npm-cli",
         mode="executable",
         argv=("bmad-method", "--version"),
         citation="install-matrix.md Class → gate: npm CLI → bmad-method --version (the locked package's command)",
+    ),
+    NativePathClassDef(
+        class_id="cli",
+        mode="executable",
+        argv=("eval-quality", "--help"),
+        citation="install-matrix.md Class → gate: bare CLI → eval-quality --help (the locked package's command)",
     ),
     NativePathClassDef(
         class_id="own-npx",
@@ -2064,33 +2067,19 @@ NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
     NativePathClassDef(
         class_id="installer-selection",
         mode="executable",
-        argv=("bmad-tea-install", "--help"),
-        citation=("install-matrix.md Class → gate: installer-selection → TEA via bmad-tea-install (conda parity)"),
-    ),
-    NativePathClassDef(
-        class_id="custom-source",
-        mode="executable",
-        # Matrix table: npx bmad-method install --custom-source <manticore URL>.
-        # --help keeps the citation intact without mutating (dry-run surrogate).
-        argv=(
-            "bmad-method",
-            "install",
-            "--custom-source",
-            _MANTICORE_CUSTOM_SOURCE_URL,
-            "--help",
-        ),
-        citation=(
-            "install-matrix.md Class → gate: custom-source → manticore dry-run "
-            f"(--custom-source {_MANTICORE_CUSTOM_SOURCE_URL})"
-        ),
+        # The installer takes a module by its code (`-m tea#<ref>`); `--help` parses the subcommand and installs nothing.
+        argv=("bmad-method", "install", "--help"),
+        citation="install-matrix.md Class → gate: installer-selection → TEA by its code: bmad-method install --help",
     ),
     NativePathClassDef(
         class_id="plugin-marketplace",
         mode="executable",
+        # Manticore's skills come this way too: `bmad-method` 7.3.0 refuses `--custom-source`, whose class this list
+        # held until Story 173.3.
         argv=("node", _SKILLS_CLI_RELATIVE_PATH.as_posix(), "add", "--help"),
         citation=(
-            "install-matrix.md Class → gate: plugin-marketplace → labs, by the Skills CLI the locked bmad-method "
-            f"carries: node {_SKILLS_CLI_RELATIVE_PATH.as_posix()} add --help"
+            "install-matrix.md Class → gate: plugin-marketplace → labs and manticore, by the Skills CLI the locked "
+            f"bmad-method carries: node {_SKILLS_CLI_RELATIVE_PATH.as_posix()} add --help"
         ),
     ),
     NativePathClassDef(
