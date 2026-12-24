@@ -107,7 +107,8 @@ scope:
     <station>:<epic>.<entry> where one string carries both; factory dispatch
     and drain launch one ticket on v7's build contract and read the result
     from the plan's frontmatter; a landing marks the plan done through the
-    ticket tree and writes no feed or ledger; the loop homes are parked, so
+    ticket tree, writes no feed, and can push the station's deferred-work
+    ledger to origin/main in a commit of its own; the loop homes are parked, so
     factory spin, attach and resume stay listed and refuse with MRS-SPIN-019,
     which names the reason and the condition that ends the park (a released
     bmad-loop whose ticket mode marshal has verified against its harness

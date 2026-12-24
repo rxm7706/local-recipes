@@ -25,9 +25,10 @@ lists every discovered `loop/<slug>` worktree and verifies isolation; each shows
 routes to `scripts/detectors.py` (`--scope repo|runtime|all`, default `all`).
 An advisory detector is read as one INFO note naming its count (`MRS-CHECK-006`), exit 0.
 
-**Seed check** (`marshal seed check`) [SRC:src/pyforge/marshal/cli/seed.py:L1355]:
-read-only Genesis conformance report. Eight verbs total:
-`init`/`adopt`/`check`/`update`/`explain`/`version`/`kit`/`accept`.
+**Seed check** (`marshal seed check`) [SRC:src/pyforge/marshal/cli/seed.py:L1355]: read-only Genesis conformance
+report. Eight verbs total: `init`/`adopt`/`check`/`update`/`explain`/`version`/`kit`/`accept`. `init` runs `git init`
+in a folder that is no repository yet [SRC:src/pyforge/marshal/seed/verbs/init.py:L327]. A seed verb that writes files
+commits none of them.
 
 **Seed accept** (`marshal seed accept <artifact-id>[#<region>]`): records an
 intended edit to a tool-owned file or region as the new baseline, the way
@@ -44,37 +45,64 @@ carve-out, CCR store dir, codegraph index), each gated by its own
 every completed run -- an unavailable instrument skips its layer with a
 named finding and never blocks.
 
-**Factory dispatch** (`marshal factory dispatch <slug> <story>`)
-[AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2953]: provisions a fresh
-isolated worktree from `origin/main` and launches exactly one detached
-`bmad-agent-dev` session in auto mode on one ticket of the station's initiative (v7's build contract), with
-`BMAD_ACTIVE_PROJECT` set per invocation, journals the launch and returns promptly. The measured
-front door for one story. Before any worktree exists the ticket must resolve and the station's
-feed must list it as startable: a reference `tickets.py find` cannot resolve is `MRS-DISP-005`,
-and one the feed does not list is `MRS-DISP-070`, naming why (a prerequisite that is not `done`, a
-`needs:` line waiting on another station's ticket that is not `done`, a story file that declares
-no `surface`, or a ticket the tree lists as ready to refine); a key written before the move
-resolves through the initiative's `v6_key` [AST:src/pyforge/marshal/cli/dispatch.py:L5718]
-[AST:src/pyforge/marshal/cli/dispatch.py:L5672]. The session's result is in the ticket's plan where it has
-one, else in its result file, `story-<slug>-result.md`, in the dispatch worktree: marshal reads the status, the
-`blocked_reason` and the review verdict there and writes no status into it. A file the build leaves `built` goes to
-verification and a landing. The landing pushes the branch, opens a pull request, waits for its checks and merges it,
-and it deletes the branch where `landing_branch_retirement` is on. It then marks the file `done` through the ticket
-tree (one commit by marshal, pushed to `origin/main`, that changes that file) and writes no feed or ledger; a file the
-landing could not mark is `MRS-DISP-071` [SRC:src/pyforge/marshal/cli/dispatch.py:L3610-L3646].
+**Factory dispatch** (`marshal factory dispatch <slug> <story>`) [AST:src/pyforge/marshal/cli/dispatch.py:L272]
+[AST:src/pyforge/marshal/cli/dispatch.py:L2953]: provisions an isolated worktree on the story's own branch, made from
+`origin/main` or reused where it exists, and launches exactly one detached `bmad-agent-dev` session in auto mode on
+one ticket of the station's initiative (v7's build contract), with `BMAD_ACTIVE_PROJECT` set per invocation, journals
+the launch and returns promptly. The measured front door for one story. Before any worktree exists the ticket must
+resolve and the station's feed must list it as startable: a reference `tickets.py find` cannot resolve is
+`MRS-DISP-005`, and one the feed does not list is `MRS-DISP-070`, naming why (a prerequisite that is not `done`, a
+`needs:` line waiting on another station's ticket that is not `done`, a story file that declares no `surface`, or a
+ticket the tree lists as ready to refine); a key written before the move resolves through the initiative's `v6_key`
+[AST:src/pyforge/marshal/cli/dispatch.py:L5718] [AST:src/pyforge/marshal/cli/dispatch.py:L5672]. The session's result
+is in the ticket's plan where it has one, else in its result file, `story-<slug>-result.md`, in the dispatch worktree:
+marshal reads the status, the `blocked_reason` and the review verdict there and writes no status into it
+[SRC:src/pyforge/marshal/cli/dispatch.py:L3610-L3646]. A file the build leaves `built` goes to verification and a
+landing.
 
-Verification binds to the proof table under `## Verification & AC Proof`: a result file with no table, a table with
-no row and a row that names no command are `MRS-GATE-010`, and a row marked `NOT VERIFIED` is the warning
-`MRS-GATE-023`; a plan is held to the commands its `## Verification` declares, and to that table where it has one
+A detached supervisor follows the session [SRC:src/pyforge/marshal/cli/dispatch.py:L4129], and it writes too. On the
+story branch it commits a checkpoint while an idle session leaves the worktree changed, what a finished or blocked
+session left uncommitted, and its repairs before verification: ruff's fixes, a regenerated `environment.yaml`, a
+repeated key in the plan's frontmatter, and conda-forge-expert files as one `retro(cfe):` commit. It pushes the branch
+before it verifies [SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L2284]. When verification fails and the
+switch `pyforge.marshal.verify_fix_loop` is on, it can start one more model session in the worktree to repair it
+[SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L1469]. When a run that made progress ends failed, blocked or
+stopped from outside and `pyforge.marshal.preserve_refs` is on, it tags the worktree under `preserve/` and pushes the
+tag to `origin` [SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L439].
+
+The landing commits on the story branch what it owes there: a follow-up review row in the station's
+`deferred-work-ledger.md`, and, where the branch's own files drifted from a surface stamp, a memlog line and a new
+stamp for each initiative that governs them [SRC:src/pyforge/marshal/dispatch_land.py:L1497]
+[SRC:src/pyforge/marshal/dispatch_land.py:L783]. It pushes the branch, opens or updates a pull request, waits for its
+checks and merges it, and it deletes the branch where `landing_branch_retirement` is on. It then marks the file `done`
+through the ticket tree (one commit by marshal, pushed to `origin/main`, that changes that file); a file the landing
+could not mark is `MRS-DISP-071`. It fast-forwards the `main` of the primary checkout to `origin/main` when that
+checkout is clean and stands at the tip of its `main`
+[SRC:src/pyforge/marshal/dispatch_land_finalize/__main__.py:L584]. It writes no feed. Where the landing promotes
+deferred work, or carries or closes a follow-up review row, marshal also pushes the station's
+`deferred-work-ledger.md` to `origin/main` in a commit of its own
+[SRC:src/pyforge/marshal/dispatch_land_finalize/__main__.py:L412].
+
+When GitHub refuses the merge, the landing tries once more. Where the conflicts are in files marshal joins by itself
+(memlogs, the station's deferred-work ledger, the team-memory index, the surface baseline, the flag registry), it
+merges `origin/main` into the story branch, pushes the branch, waits for its checks and merges the pull request. Where
+git finds no conflict and GitHub still reports one, it merges the story branch into the local `main`, pushes `main` to
+`origin` and closes the pull request [SRC:src/pyforge/marshal/dispatch_land_heal.py:L446-L478]. A conflict in any
+other file is `MRS-DISP-038`.
+
+Verification binds to the proof table under `## Verification & AC Proof`: a result file with no table, a table with no
+row and a row that names no command are `MRS-GATE-010`, and a row marked `NOT VERIFIED` is the warning `MRS-GATE-023`;
+a plan is held to the commands its `## Verification` declares, and to that table where it has one
 [SRC:src/pyforge/marshal/core/spec_binding.py:L203-L218] [SRC:src/pyforge/marshal/core/gate.py:L835-L872]. Before
 verification, and again after a landing, the bullets under a result file's `## Follow-ups` go to the station's
-`deferred-work-ledger.md` [SRC:src/pyforge/marshal/dispatch_verify.py:L518-L531].
+`deferred-work-ledger.md` [SRC:src/pyforge/marshal/dispatch_verify.py:L518-L531]: before, as a commit on the story
+branch; after, in the ledger commit named above.
 
 A dispatch of a ticket whose file in the dispatch worktree reads `built` starts no second session: once the land gate
-passes, it verifies the file and lands it. A file that reads `done` there starts no session either, and its landing is
-refused (`MRS-DISP-072`) unless its last run was a follow-up review. The exception for both is a file, an earlier
-build's plan, that reads `followup_review_recommended: true` and whose last run was no follow-up review: the dispatch
-launches one review session on it.
+passes, it verifies the file and lands it, with the landing's writes named above. A file that reads `done` there starts
+no session either, and its landing is refused (`MRS-DISP-072`) unless its last run was a follow-up review. The
+exception for both is a file, an earlier build's plan, that reads `followup_review_recommended: true` and whose last
+run was no follow-up review: the dispatch launches one review session on it.
 
 The land gate reads the review. With a `review` key that names a level, the last review section must end with the
 verdict line, `Verdict: PASS`. With any `review` key, a line below that section that is a verdict or looks like one
@@ -82,22 +110,24 @@ refuses the file. The gate reads the sections with a Markdown parser, so a verdi
 A failed review is `MRS-DISP-063`, and a verdict the gate cannot read `MRS-DISP-074`
 [SRC:src/pyforge/marshal/core/dispatch_harness_done.py:L664-L722].
 
-`--stories K1,K2,…` chains an ordered sequence on one station through `factory drain`'s
-campaign machinery (every key must already be eligible on the station's backlog, or the whole
-sequence is refused before any worktree); pass exactly one of the `story` argument or
-`--stories` (`MRS-DISP-032`); `--harness` overrides the session-harness preference for this
-invocation; `--hold-landing` opens the PR as a draft and keeps the landing for the operator.
+`--stories K1,K2,…` chains an ordered sequence on one station through `factory drain`'s campaign machinery, its
+detached campaign supervisor with it (every key must already be eligible on the station's backlog, or the whole
+sequence is refused before any worktree); pass exactly one of the `story` argument or `--stories` (`MRS-DISP-032`);
+`--harness` overrides the session-harness preference for this invocation; `--hold-landing` pushes the branch, opens the
+PR as a draft and keeps the merge for the operator.
 
 **Factory drain** (`marshal factory drain --mode …`) [AST:src/pyforge/marshal/cli/dispatch.py:L4580]
 [AST:src/pyforge/marshal/cli/dispatch.py:L6749]: reads each station's ordered backlog from its initiative in the ticket
-tree (plus optional in-repo order overrides), applies the named campaign mode (`--mode` is required:
-`drain_to_zero`, `leave_one` or `skip_on_blocked`), and launches one story per station, detached;
-a detached campaign supervisor re-runs the cycle, so a station's next story is chained once its
-predecessor's landing marks it `done`. A station whose initiative holds no ticket breakdown
-is reported, and no v6 ledger is read in its place [AST:src/pyforge/marshal/cli/dispatch.py:L5556]. `--plan` reports each
-station's next story and every refusal decidable before launch, and launches nothing (exit 4 when a
-station's next story would not dispatch cleanly, 1 when a plan cannot be computed, 0 otherwise);
-`--all-stories` and `--check-env` extend it.
+tree (plus optional in-repo order overrides), applies the named campaign mode (`--mode` is required: `drain_to_zero`,
+`leave_one` or `skip_on_blocked`), and launches one story per station, detached, or up to `--max-in-flight` (else the
+policy's `dispatch.max_parallel`) of them; a detached campaign supervisor re-runs the cycle, so a station's next story
+is chained once its predecessor's landing marks it `done`; `--once` runs one cycle and starts no campaign supervisor.
+Each launch writes, pushes and merges as `factory dispatch` does. A cycle also launches a review session on a landed
+story whose follow-up review row is open, at most the policy's `max_followup_reviews_per_campaign` in one campaign
+[SRC:src/pyforge/marshal/cli/dispatch.py:L5301]. A station whose initiative holds no ticket breakdown is reported, and
+no v6 ledger is read in its place [AST:src/pyforge/marshal/cli/dispatch.py:L5556]. `--plan` reports each station's next
+story and every refusal decidable before launch, and launches nothing (exit 4 when a station's next story would not
+dispatch cleanly, 1 when a plan cannot be computed, 0 otherwise); `--all-stories` and `--check-env` extend it.
 
 **Factory spin, attach and resume are parked.** `factory spin`, `attach` and `resume` stay listed (their
 help starts `[parked]`) and each refuses before any launch with one line on standard error,
@@ -118,10 +148,21 @@ sound home exits 0) in place of the story-feed check
 [SRC:src/pyforge/marshal/cli/config.py:L770-L779].
 `dispatch-attach`, `dispatch-resume`, `drain` and `checkpoint` are the other `factory` verbs.
 
+**Factory dispatch-attach and dispatch-resume** (`marshal factory dispatch-attach <slug>`, `marshal factory
+dispatch-resume <slug>`) [SRC:src/pyforge/marshal/cli/dispatch.py:L4238]: recover the station's latest dispatch run.
+Where the run is live and its supervisor has died, each starts the supervisor again, and that supervisor makes the
+writes named above: it commits on the story branch and pushes it, then lands the story and merges its pull request.
+`dispatch-attach` then follows the session log, and `dispatch-resume` returns at once. Without a live run both refuse
+(`MRS-DISP-023`).
+
+**Factory checkpoint** (`marshal factory checkpoint <slug>`) [SRC:src/pyforge/marshal/cli/checkpoint.py:L31]: commits
+what is uncommitted in the worktree of the station's latest dispatch run, or in its loop home where it finds no
+dispatch run, as one local `wip:` commit. It pushes nothing and leaves conda-forge-expert files out.
+
 **Factory challenge** (`marshal factory challenge`)
 [AST:src/pyforge/marshal/cli/challenge.py:L140] [SRC:src/pyforge/marshal/cli/challenge.py:L1-L30]:
-a fresh-context EGM review of one chain artifact: `--project`, `--stage`
-`mint|decompose|readiness|drift|rules`, `--target`, `--epic` with `drift`. Every stage reads the
+a fresh-context EGM review of one chain artifact, in a paid model session; it writes a report and no commit:
+`--project`, `--stage` `mint|decompose|readiness|drift|rules`, `--target`, `--epic` with `drift`. Every stage reads the
 ticket tree through `pyforge.core.planning_store` and the prefix table of
 `docs/foundry/capability-id-map.yaml`: `mint` reviews an initiative ticket, `decompose` an
 initiative's `tickets.toml` with its epic files, `readiness` a story ticket's plan, `drift` an
@@ -161,15 +202,16 @@ declaration; `bootstrap` / `pack` fetch-or-rebuild and write the shared substrat
 no initiative folder is `MRS-CTX-001` (unevaluable). `--project` defaults to
 `BMAD_ACTIVE_PROJECT`; no marker is read.
 
-**Deploy** (`marshal deploy …`) [SRC:src/pyforge/marshal/cli/deploy.py:L259]: three verbs,
-`land-story` (merge one story under the full gate, with `--justification`), `batch-pr` (open or
-update a wave's pull request) and `reconcile-completions` (mark `done`, with one commit for
-each pushed to `origin/main`, a ticket that landed by a route marshal did not drive, from git and
-the ticket tree alone). `promote`, `recover-spec` and `refresh-feed` are retired.
+**Deploy** (`marshal deploy …`) [SRC:src/pyforge/marshal/cli/deploy.py:L259]: three verbs, `land-story` (merge one
+story under the full gate, with `--justification`: one merge commit on the local `main` of the checkout, with no pull
+request and no push; it moves the branch, not the files of a checkout that stands on it), `batch-pr` (open or update a
+wave's pull request and add its labels; it neither pushes nor merges) and `reconcile-completions` (mark `done`, with
+one commit for each pushed to `origin/main`, a ticket that landed by a route marshal did not drive, from git and the
+ticket tree alone). `promote`, `recover-spec` and `refresh-feed` are retired.
 
-**Init** (`marshal init <slug>`) [AST:src/pyforge/marshal/cli/init.py:L303]: provisions the loop home of one
-project, a worktree on the branch `loop/<slug>` with its own active-project marker and links; a second run over a
-home that is as it should be writes nothing and exits 0.
+**Init** (`marshal init <slug>`) [AST:src/pyforge/marshal/cli/init.py:L303]: provisions the loop home of one project, a
+worktree on the branch `loop/<slug>`, which it creates from the local `main` where there is none, with its own
+active-project marker and links; a second run over a home that is as it should be writes nothing and exits 0.
 
 **Preflight** (`marshal preflight <slug>`) [AST:src/pyforge/marshal/cli/init.py:L1251]: checks a loop home before a
 launch (harness, multiplexer, adapter, verify commands), copies in the adapter's seed files where they are absent and
@@ -178,8 +220,8 @@ token-economy kit and starts each declared MCP server for a handshake. `--check`
 starts no server.
 
 **Refresh** (`marshal refresh`) [SRC:src/pyforge/marshal/cli/refresh.py:L91]: for each attached loop home, or the one
-`--project` names, reports how far it is behind `origin/<base>`, fast-forwards a clean tree and pushes `loop/<slug>`;
-a dirty home is refused by name, and no push is forced.
+`--project` names, reports how far it is behind `origin/<base>`, fast-forwards a clean tree and pushes the
+`loop/<slug>` it moved; a dirty home is refused by name, and no push is forced.
 
 **Teardown** (`marshal teardown <slug>`) [AST:src/pyforge/marshal/cli/init.py:L2124]: removes a loop home's worktree
 and its local `loop/<slug>` branch. It refuses while the home, or a worktree nested in it, has uncommitted changes, or while
@@ -204,13 +246,14 @@ build reviews at its own `workflow.review` level. `--story` also writes the stor
 directory or, with no run, under the loop home's `sessions/`; `MRS-GATE-017` says why none was written.
 `--run RUN_ID` reads a recorded run.
 
-**Land** (`marshal land <slug>`) [SRC:src/pyforge/marshal/cli/land.py:L206]: takes one project's wave from passed
-gates to merged: it opens or updates the wave's pull request, reads each required check once, refuses on a red check
-or on a warning nobody acknowledged, and else merges it. It keeps the `loop/<slug>` branch, also where the policy or
-`--retire-live-branch` asks to delete it (`MRS-LAND-012`) [SRC:src/pyforge/marshal/cli/land.py:L362-L376]. After the
-merge it commits any deferred work it promotes in the root checkout, pushes the `done` marks of the wave's tickets to
-`origin/main`, and fast-forwards the loop home where `landing_resync` is on, the merge strategy is `merge` and no run is
-live. It merges and pushes, so run it when asked.
+**Land** (`marshal land <slug>`) [SRC:src/pyforge/marshal/cli/land.py:L206]: takes one project's wave from passed gates
+to merged: it opens or updates the wave's pull request (it does not push the loop branch first), reads each required
+check once, refuses on a red check or on a warning nobody acknowledged, and else merges it. It keeps the `loop/<slug>`
+branch, also where the policy or `--retire-live-branch` asks to delete it (`MRS-LAND-012`)
+[SRC:src/pyforge/marshal/cli/land.py:L362-L376]. After the merge it commits any deferred work it promotes in the root
+checkout and does not push that commit, pushes the `done` marks of the wave's tickets to `origin/main`, and
+fast-forwards the loop home where `landing_resync` is on, the merge strategy is `merge` and no run is live. A wave that
+is merged already gets the same steps without a merge. It merges and pushes, so run it when asked.
 
 **Watch** (`marshal watch`) [SRC:src/pyforge/marshal/cli/watch.py:L153]: what moved since the last look in one run
 (`--project` with `--run`), one station (`--project`) or the fleet (`--fleet`), and when to look again. It writes no
