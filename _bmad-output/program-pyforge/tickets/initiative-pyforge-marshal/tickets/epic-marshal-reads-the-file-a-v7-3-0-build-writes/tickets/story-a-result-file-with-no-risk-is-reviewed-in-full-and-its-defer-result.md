@@ -1,7 +1,7 @@
 ---
 title: "a result file with no `risk` is reviewed in full, and its deferrals reach the ledger"
 ticket: 2
-status: in-progress
+status: in-review
 ---
 
 # 142.2 result
@@ -21,7 +21,7 @@ The paths are short: `chain.py` and `store.py` are in `src/shared/packages/pyfor
 | the frontmatter `deferred:` list reads as before | `chain.py:4134` | D `:290`, the whole ledger row of a `deferred:` item; `test_sources_chain_deferred_work.py` and the 11 earlier tests of I | this source: passed |
 | a build is told the form | `_bmad/custom/bmad-agent-dev.toml:48`, `docs/governance/bmad-override-dispositions.toml:256` | B `:92`, `:183`, the rendered session | base settings: exit 1, 2 failed; this source: passed |
 | the module text says what v7.3.0 writes | `spec_low_risk.py:4`, `:32`, `gate.py:844` | `git grep -nE "plan template carries\|build step 2\|build's step 2" -- src/shared/packages/pyforge-marshal` | `5e7752a4`: three lines; now: exit 1, no line |
-| marshal's two suites exit 0 | | `pyforge-marshal-test`, `pyforge-marshal-live-test` | not run |
+| marshal's two suites exit 0 | | `pyforge-marshal-test`, `pyforge-marshal-live-test`, on `93494a6a` | exit 0, 14339 passed, 17 skipped and 27 passed, 4 skipped; exit 0, 744 passed |
 
 Red runs, each by `red.sh` in the scratch folder, which runs `python -m pytest -q` on the scratch copy's source:
 
@@ -56,6 +56,10 @@ Gates:
 
 | Command | Exit |
 | --- | --- |
+| `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`, on `93494a6a` | 0 |
+| `pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test`, on `93494a6a` | 0 |
+| `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`, on `93494a6a` | 0, 3569 passed |
+| `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test`, on `93494a6a` | 0, 1698 passed and 4 passed |
 | `pixi run --frozen -e pyforge-guild lint-types` | 0 |
 | `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q` | 0 |
 | `python scripts/bmad_override_check.py` | 0 |
@@ -66,7 +70,6 @@ Gates:
 
 ### Not run or not verified
 
-- `pyforge-marshal-test`, `pyforge-marshal-live-test`, `pyforge-doctor-test` and `pyforge-doctor-live-test`: not run, no go from the lead.
 - `detectors-ci`, `pr-preflight` and `spec_surface_check.py`: not run.
 - No v7.3.0 build was dispatched: the tests write the result file themselves.
 - Forms of markdown the reader takes otherwise than markdown does, from `probe-misread.py` in the scratch folder:
