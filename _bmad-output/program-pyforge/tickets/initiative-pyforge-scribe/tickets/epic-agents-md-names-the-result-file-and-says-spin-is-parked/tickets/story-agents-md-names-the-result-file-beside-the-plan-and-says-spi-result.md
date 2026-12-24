@@ -16,9 +16,10 @@ result file. `_bmad/method/scripts/tickets.py` reads it that way: `plan_path` re
 `MRS-SPIN-019`. `pixi run --frozen -e pyforge-guild marshal factory spin pyforge-scribe` printed that refusal and
 exited 2 on 2026-12-24.
 
-The same two facts are now on the longer forms of items 2, 3 and behavioural guideline 6 in
-`docs/reference/agents-md-on-trigger.md`, in `CLAUDE.md`, in `.cursor/rules/specs.mdc`, on three lines of
-`docs/reference/agent-instruction-notes.md`, and on three pages under `docs/explanation/` and `docs/how-to/`. Two
+The longer forms of items 2 and 3 in `docs/reference/agents-md-on-trigger.md` say the same, and the longer form of
+behavioural guideline 6 there says `spin` is parked where it lists the drivers. `CLAUDE.md`, `.cursor/rules/specs.mdc`,
+three lines of `docs/reference/agent-instruction-notes.md` and three pages under `docs/explanation/` and `docs/how-to/`
+were changed for the same reason. Two
 comments of `test_instruction_surface_parity.py` say the Skills CLI is given three ids for the seven harnesses. The
 invariants card states neither line and is unchanged. No `bmad:context` line changed.
 
