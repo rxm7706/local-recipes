@@ -25,7 +25,8 @@ What it hands a source, for one initiative:
 * ``ticket_files``: every plan and story file of those epics, unread, for a source that judges each file on its own
   (doctor Story 83.6);
 * ``deferred_work_ledger``: the initiative's ledger, when it has one, and ``deferred_work_ledger_path``: where it is,
-  for a writer that creates it (doctor Story 83.7);
+  for a writer that creates it (doctor Story 83.7); ``initiative_deferred_work``: the ``deferred-work.md`` beside it,
+  which ``bmad-code-review`` appends to (marshal Story 142.2);
 * ``initiative_memlog``: where the initiative's ``.memlog.md`` is, which every Spec of the initiative shares (doctor
   Story 83.4);
 * ``tier3_folder``: a station's gitignored Tier-3 folder, which may be absent (operator ruling 2026-12-07 (ae)), and
@@ -119,8 +120,9 @@ _CAPABILITY_ID_MAP = Path("docs") / "foundry" / "capability-id-map.yaml"
 #: A capability's id in the prefixed form (``DOCTOR-CAP-104``) and in the ledger's form (``pyforge-doctor:CAP-104``).
 _PREFIXED_CAPABILITY = re.compile(r"^(?P<prefix>[A-Z][A-Z0-9]{0,5})-CAP-(?P<n>[0-9]+)$")
 _LEDGER_CAPABILITY = re.compile(r"^(?P<prefix>[a-z][a-z0-9-]*):CAP-(?P<n>[0-9]+)$")
-#: The gitignored deferred-work file a station's builds append to, in its Tier-3 folder.
-_TIER3_LEDGER = "deferred-work.md"
+#: The deferred-work file BMAD's skills append to: gitignored in a station's Tier-3 folder, tracked beside an
+#: initiative's ticket.
+_DEFERRED_WORK = "deferred-work.md"
 #: The ninth initiative's name, the one with no station and no Tier-3 folder.
 _GUILD = "guild"
 #: A leaf ticket's ``type``; a file of another type that names a ``ticket`` is that ticket's plan.
@@ -924,10 +926,17 @@ def deferred_work_ledger_path(repo_root: Path, initiative: str) -> Path:
     return initiative_folder(repo_root, initiative) / _LEDGER
 
 
+def initiative_deferred_work(repo_root: Path, initiative: str) -> Path:
+    """Where ``initiative``'s ``deferred-work.md`` is, beside its ticket, whether or not it is there: the file
+    ``bmad-code-review`` appends a deferred finding to, which the intake carries to the ledger (marshal Story 142.2).
+    Raises ``StoreUnavailable`` as ``initiative_folder`` does."""
+    return initiative_folder(repo_root, initiative) / _DEFERRED_WORK
+
+
 def tier3_deferred_work(repo_root: Path, station: str) -> Path:
     """A station's gitignored Tier-3 deferred-work file, in ``tier3_folder``; it may be absent, and a source raises no
     finding for that (doctor Story 83.7). ``guild`` has no Tier-3 folder (``PlanningStoreError``)."""
-    return tier3_folder(repo_root, station) / _TIER3_LEDGER
+    return tier3_folder(repo_root, station) / _DEFERRED_WORK
 
 
 def initiative_names() -> tuple[str, ...]:

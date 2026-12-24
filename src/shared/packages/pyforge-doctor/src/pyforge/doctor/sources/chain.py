@@ -50,7 +50,7 @@ import json
 import os
 import re
 import stat
-from collections.abc import Iterator, Mapping, Sequence, Set
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence, Set
 from dataclasses import dataclass, field, replace
 from datetime import date
 from enum import StrEnum
@@ -82,6 +82,7 @@ __all__ = (
     "slugify_title",
     "mint_story_identity",
     "parse_spec_frontmatter_deferrals",
+    "parse_bullet_deferrals",
     "discover_plan_deferrals",
     "legacy_entry_for_frontmatter_deferral",
     "DeferredWorkHome",
@@ -3800,7 +3801,10 @@ class SpecDeferredFinding:
     are other file names a ledger row's ``source_spec:`` may give the same file by (``spec-<v6_key>.md``, the v6 story
     spec its entry was converted from, which rows written before the move name), and ``story_key`` the
     ``<epic>-<entry>`` an intake id is minted from (``DW-<station>-<story_key>``), or ``None`` to mint from the
-    file's name."""
+    file's name.
+
+    Marshal Story 142.2: ``heading`` is the title of the section a bullet stands in (``parse_bullet_deferrals``), and
+    empty for a ``deferred:`` item."""
 
     summary: str
     evidence: str
@@ -3811,6 +3815,7 @@ class SpecDeferredFinding:
     spec_rel: str
     aliases: tuple[str, ...] = ()
     story_key: str | None = None
+    heading: str = ""
 
 
 def _flatten_deferred_scalar(value: object, limit: int) -> str:
@@ -3936,6 +3941,134 @@ def parse_spec_frontmatter_deferrals(
     return tuple(findings), tuple(malformed)
 
 
+# --- marshal Story 142.2 (MARSHL-REQ-269): a deferral written as a bullet ------------------------------------------
+#
+# BMAD v7.3.0 writes no ``deferred:`` list. A build is told to put a problem it leaves "in the result" and is given no
+# words for it, so ``_bmad/custom/bmad-agent-dev.toml`` gives it the heading ``## Follow-ups``; ``bmad-code-review``
+# appends a bullet under ``## Deferred from: code review (<date>)`` of the initiative's ``deferred-work.md``. One
+# bullet is one finding: its first sentence the summary, the whole bullet the evidence, the first file it names that is
+# in the repository the location, and ``Severity: low``, ``medium`` or ``high`` as its last words the severity.
+#
+# The reader takes sections, bullets and fences by line, with no markdown parser.
+
+_FOLLOW_UPS_TITLE = "follow-ups"
+_DEFERRED_FROM_TITLE = "deferred from:"
+_BULLET_HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))??(?:[ \t]+#+)?[ \t]*$")
+_BULLET_ITEM_RE = re.compile(r"^( *(?:[-*+]|\d{1,9}[.)]))(?:( +)(.*))?$")
+#: A code fence's opening line. A line of three backticks that holds a further backtick is a code span.
+_BULLET_FENCE_RE = re.compile(r"^ *(`{3,}(?=[^`]*$)|~{3,})")
+_CODE_SPAN_RE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
+#: A sentence's end: a stop, any closing marks, then a blank or the end of the bullet; the stop of ``e.g.`` is none.
+_SENTENCE_END_RE = re.compile(r"(?<!\be\.g)(?<!\bi\.e)[.!?][)\]\"'*_]*(?=\s|$)")
+_BULLET_TOKEN_RE = re.compile(r"[^\s`'\"()\[\]{}<>,;|]+")
+#: A path and its line or line range, at the head of a token: ``a.py::name`` and ``a.py#L12`` name ``a.py``.
+_BULLET_PATH_RE = re.compile(r"([\w@+./-]+)(:\d+(?:-\d+)?)?(?=$|[:#])")
+_BULLET_SEVERITY_RE = re.compile(r"\bseverity:\s*(low|medium|high)[.*_\s]*$", re.IGNORECASE)
+
+
+def _section_bullets(lines: Iterable[str], wanted: Callable[[str], bool]) -> list[tuple[str, str]]:
+    """``(heading, text)`` for each top-level bullet of the level-2 sections whose title ``wanted`` accepts, the
+    bullet's lines joined by a blank. A bullet ends at the next one, at a heading, or at an unindented line after a
+    blank one; a nested bullet and a fence inside it are lines of it."""
+    found: list[tuple[str, list[str]]] = []
+    heading, fence = "", ""
+    offset: int | None = None  # where the open bullet's text starts, None with no bullet open
+    after_blank = False
+    for raw in lines:
+        line = raw.expandtabs(4).rstrip()
+        text = line.strip()
+        indent = len(line) - len(line.lstrip())
+        inside = offset is not None and indent >= offset
+        if fence:
+            if text and set(text) == {fence[0]} and len(text) >= len(fence):
+                fence = ""
+        elif opened := _BULLET_FENCE_RE.match(line):
+            fence = opened.group(1)
+            if not inside:
+                offset = None
+        elif not text:
+            after_blank = True
+            continue
+        elif not inside and (title := _BULLET_HEADING_RE.match(line)):
+            offset = None
+            if len(title.group(1)) <= 2:
+                name = (title.group(2) or "").strip()
+                heading = name if len(title.group(1)) == 2 and wanted(name) else ""
+            continue
+        elif not inside and (item := _BULLET_ITEM_RE.match(line)):
+            offset, text = len(item.group(1)) + len(item.group(2) or " "), item.group(3) or ""
+            if heading:
+                found.append((heading, []))
+        elif after_blank and not inside:
+            offset = None
+        after_blank = False
+        if heading and offset is not None:
+            found[-1][1].append(text)
+    return [(title, " ".join(part for part in parts if part)) for title, parts in found]
+
+
+def _first_sentence(text: str) -> str:
+    """``text`` up to its first sentence's end; a stop inside a code span ends nothing."""
+    end = _SENTENCE_END_RE.search(_CODE_SPAN_RE.sub(lambda span: "`" * len(span.group(0)), text))
+    return text[: end.end()] if end is not None else text
+
+
+def _bullet_paths(text: str) -> list[tuple[str, str]]:
+    """``(path, line suffix)`` for each token of ``text`` that can name a file of the repository, in order: relative,
+    with no ``..`` in it."""
+    found = []
+    for token in _BULLET_TOKEN_RE.findall(text):
+        named = _BULLET_PATH_RE.match(token.strip("*").rstrip(".:!?"))
+        if named is None:
+            continue
+        path = PurePosixPath(named.group(1))
+        if not path.is_absolute() and ".." not in path.parts:
+            found.append((path.as_posix(), named.group(2) or ""))
+    return found
+
+
+def parse_bullet_deferrals(path: Path, text: str, *, project_dir: Path) -> tuple[SpecDeferredFinding, ...]:
+    """The deferrals ``path`` (its text ``text``) holds as bullets: under ``## Follow-ups`` of a Story's result file,
+    or under a level-2 heading that starts ``Deferred from:`` of any other file (``discover_plan_deferrals`` hands it
+    the initiative's ``deferred-work.md``). Letter case in a heading is free.
+
+    A bullet that names no file of the repository under ``project_dir`` is returned with an empty ``location``, which
+    ``finding_has_resolvable_location`` refuses. The fingerprint is of the summary and the first path the bullet
+    names, whether or not that file is there, so a row outlives the file it cites."""
+    if path.name.endswith(store.RESULT_SUFFIX):
+        bullets = _section_bullets(_body_lines(text), lambda title: title.casefold() == _FOLLOW_UPS_TITLE)
+    else:
+        bullets = _section_bullets(_body_lines(text), lambda title: title.casefold().startswith(_DEFERRED_FROM_TITLE))
+    findings: list[SpecDeferredFinding] = []
+    for heading, bullet in bullets:
+        if not bullet:
+            continue
+        summary = _flatten_deferred_scalar(_first_sentence(bullet), _SUMMARY_LIMIT)
+        paths = _bullet_paths(bullet)
+        named = next((name + line for name, line in paths if _is_path_token(name)), "")
+        severity = _BULLET_SEVERITY_RE.search(bullet)
+        findings.append(
+            SpecDeferredFinding(
+                summary=summary,
+                evidence=_flatten_deferred_scalar(bullet, _EVIDENCE_LIMIT),
+                location=next((name + line for name, line in paths if os.path.isfile(project_dir / name)), ""),
+                severity=severity.group(1).lower() if severity is not None else "",
+                fingerprint=harvest_fingerprint(summary, named),
+                spec_path=path,
+                spec_rel=path.relative_to(project_dir).as_posix(),
+                heading=heading,
+            )
+        )
+    return tuple(findings)
+
+
+def _body_lines(text: str) -> list[str]:
+    """The lines of ``text`` below its frontmatter, a NUL read as a blank; all of them when it has no closed block."""
+    lines = _fenced_lines(text.replace("\0", " "))
+    split = _split_fenced_block(lines)
+    return split[1] if split is not None and split[2] else lines
+
+
 def _ledger_field_token(raw_value: str) -> str:
     """Text before any ``#`` comment on a ledger field line, stripped."""
     return raw_value.partition("#")[0].strip()
@@ -3998,13 +4131,15 @@ def _is_followup_review_scope(fm: dict, unparseable: bool) -> bool:
 
 
 def discover_plan_deferrals(target: Path, initiative: str) -> tuple[SpecDeferredFinding, ...]:
-    """Every frontmatter deferred finding of ``initiative``'s plans and story files (doctor Story 83.7,
-    ``DOCTOR-CAP-36``): a v7 build writes its deferrals as a ``deferred:`` list in its plan.
+    """Every deferred finding of ``initiative``'s plans, result files and story files (doctor Story 83.7,
+    ``DOCTOR-CAP-36``): the ``deferred:`` list a build before BMAD v7.3.0 wrote in its plan and, since marshal Story
+    142.2, the bullets a v7.3.0 build leaves in its result file and a review leaves in the initiative's
+    ``deferred-work.md`` (``parse_bullet_deferrals``).
 
-    The files are the Markdown files of each listed epic's ``tickets/`` folder (``store.ticket_files``), each
-    finding's ``spec_rel`` its path relative to ``target``. A file that joins an entry carries the entry's
-    ``spec-<v6_key>.md`` as an alias and mints from the entry's reference (``83.7`` mints ``83-7``). Raises
-    ``store.StoreUnavailable`` when the initiative's tree cannot be read."""
+    The files are the Markdown files of each listed epic's ``tickets/`` folder (``store.ticket_files``), then
+    ``store.initiative_deferred_work``, each finding's ``spec_rel`` its path relative to ``target``. A file that joins
+    an entry carries the entry's ``spec-<v6_key>.md`` as an alias and mints from the entry's reference (``83.7`` mints
+    ``83-7``). Raises ``store.StoreUnavailable`` when the initiative's tree cannot be read."""
     joined: dict[Path, tuple[tuple[str, ...], str]] = {}
     for entry in store.entries(target, initiative):
         aliases: tuple[str, ...] = (f"spec-{entry.v6_key}.md",) if entry.v6_key else ()
@@ -4012,15 +4147,18 @@ def discover_plan_deferrals(target: Path, initiative: str) -> tuple[SpecDeferred
             if path is not None:
                 joined[path] = (aliases, entry.ref.replace(".", "-"))
     out: list[SpecDeferredFinding] = []
-    for spec_path in store.ticket_files(target, initiative):
+    notes = store.initiative_deferred_work(target, initiative)
+    for spec_path in (*store.ticket_files(target, initiative), notes):
         try:
             text = spec_path.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
+        findings: tuple[SpecDeferredFinding, ...] = ()
         fenced = _split_fenced_block(_fenced_lines(text))
-        if fenced is None or f"{_DEFERRED_FIELD}:" not in "\n".join(fenced[0]):
-            continue
-        findings, _malformed = parse_spec_frontmatter_deferrals(spec_path, project_dir=target)
+        if fenced is not None and f"{_DEFERRED_FIELD}:" in "\n".join(fenced[0]):
+            findings, _malformed = parse_spec_frontmatter_deferrals(spec_path, project_dir=target)
+        if spec_path == notes or spec_path.name.endswith(store.RESULT_SUFFIX):
+            findings += parse_bullet_deferrals(spec_path, text, project_dir=target)
         aliases, story_key = joined.get(spec_path, ((), None))
         out.extend(replace(finding, aliases=aliases, story_key=story_key) for finding in findings)
     return tuple(out)
@@ -4084,7 +4222,10 @@ _LOCATION_LINE_SUFFIX_RE = re.compile(r":\d+(?:-\d+)?$")
 
 def finding_has_resolvable_location(finding: SpecDeferredFinding) -> bool:
     """True when intake can cite at least one checkable repo path. A ``location:``'s line suffix is no part of the
-    path it names: ``pixi.toml:1248`` names ``pixi.toml`` (doctor Story 84.5)."""
+    path it names: ``pixi.toml:1248`` names ``pixi.toml`` (doctor Story 84.5). A bullet has a location when it names a
+    file that is in the repository (``parse_bullet_deferrals``), and one that has none is refused."""
+    if finding.heading:
+        return bool(finding.location)
     if finding.location:
         loc = _LOCATION_LINE_SUFFIX_RE.sub("", finding.location.strip())
         if _is_path_token(loc) or _text_has_resolvable_path(loc):
@@ -4096,8 +4237,13 @@ def finding_has_resolvable_location(finding: SpecDeferredFinding) -> bool:
 
 
 def format_intake_location_refusal(finding: SpecDeferredFinding) -> str:
-    """Explain why a frontmatter deferral was refused at intake."""
+    """Explain why a deferral was refused at intake, and what its form (a ``deferred:`` item or a bullet) needs."""
     summary_hint = f" ({finding.summary!r})" if finding.summary else ""
+    if finding.heading:
+        return (
+            f"refused {finding.spec_rel!r}{summary_hint}: missing resolvable `location:` — the bullet under "
+            f"`## {finding.heading}` names no file of this repository; name one by its path from the repository root"
+        )
     return (
         f"refused {finding.spec_rel!r}{summary_hint}: missing resolvable "
         f"`location:` — cite a repo file path in `location:` (for example "
@@ -4114,13 +4260,19 @@ def format_frontmatter_intake_entry(
     *,
     promoted_date: date | None = None,
 ) -> str:
-    """One tracked-ledger block for a frontmatter-deferred finding."""
+    """One tracked-ledger block for a deferred finding, its ``origin:`` naming the form it was written in."""
     promoted = promoted_date or date.today()
     origin = f"{HARVEST_ORIGIN} {finding.fingerprint}"
     source_spec = f"`{finding.spec_rel}`"
     sev_line = f"  severity: {finding.severity}\n" if finding.severity else ""
     location = finding.location
     loc_line = f"  location: {location}\n" if location else ""
+    if finding.heading:
+        source, story = f"a bullet under `## {finding.heading}`", "marshal Story 142.2"
+        ingested_from = "a bullet"
+    else:
+        source, story = f"spec frontmatter `{_DEFERRED_FIELD}:`", "hand-driven build-auto; marshal Story 25.6"
+        ingested_from = "spec frontmatter"
     return (
         f"### {new_id}: {finding.summary}\n"
         f"\n"
@@ -4128,11 +4280,9 @@ def format_frontmatter_intake_entry(
         f"  summary: {finding.summary}\n"
         f"  evidence: {finding.evidence}\n"
         f"{loc_line}"
-        f"  origin: {origin} — ingested from spec frontmatter `deferred:` "
-        f"(hand-driven build-auto; marshal Story 25.6)\n"
+        f"  origin: {origin} — ingested from {source} ({story})\n"
         f"{sev_line}"
-        f"  promoted: {promoted.isoformat()} — ingested from spec frontmatter by "
-        f"scripts/deferred_work_intake.py\n"
+        f"  promoted: {promoted.isoformat()} — ingested from {ingested_from} by scripts/deferred_work_intake.py\n"
         f"  status: open\n"
     )
 
@@ -4511,7 +4661,8 @@ def _check_project_deferred_work(
     # ledger without a human relay (loop runs stay on the bmad-loop bridge).
     # `tracked_text` is already read above (shared with the content-
     # comparison exemption). Doctor Story 83.7: a build writes them in its
-    # plan, so every plan and story file of the initiative is read.
+    # plan, so every plan and story file of the initiative is read. Marshal
+    # Story 142.2: a bullet is a finding here as it is to the intake.
     for finding in discover_plan_deferrals(target, home.initiative):
         if frontmatter_deferral_in_tracked(finding, tracked_text):
             continue
@@ -4523,6 +4674,7 @@ def _check_project_deferred_work(
                 "tier3": finding.spec_rel,
                 "tracked": str(tracked_path.relative_to(target)),
                 "summary": finding.summary[:120],
+                "form": f"bullet under `## {finding.heading}`" if finding.heading else "spec-frontmatter",
                 "generic_id": False,
             }
         )
@@ -4687,7 +4839,7 @@ def _deferred_work_message(item: dict) -> str:
         summary = item.get("summary", "")
         hint = f" — {summary!r}" if summary else ""
         return (
-            f"{item['project']}/spec-frontmatter {item['id']}: deferred finding in "
+            f"{item['project']}/{item['form']} {item['id']}: deferred finding in "
             f"{item['tier3']} has no tracked twin in {item['tracked']}"
             f"{hint} — run `python scripts/deferred_work_intake.py --fix` "
             f"(Story 21.8 refuses deferrals with no resolvable repo path)"
