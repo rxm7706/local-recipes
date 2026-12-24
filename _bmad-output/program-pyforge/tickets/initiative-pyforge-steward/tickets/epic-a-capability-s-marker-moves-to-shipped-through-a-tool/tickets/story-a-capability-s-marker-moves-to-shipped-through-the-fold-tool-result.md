@@ -20,7 +20,7 @@ status: in-review
 | `--repair` leaves a dated marker | `F:1736`, `F:1744` | `T/test_bmad_v7_fold.py:2059`, `:2068` | green; red with the guard taken out |
 | A fold leaves a dated marker the map holds | `F:1234` | `T/test_bmad_v7_fold.py:2081`, `:2090` | green; red with the guard taken out |
 | The markers on the tree | `docs/foundry/capability-id-map.yaml` | `F --root . --ship <id>`, 49 ids | exit 0; `git diff --numstat` 49 49; 9 reported ids not moved (below) |
-| `steward cutover plan --check` exits 0 on the tree | | `pyforge steward cutover plan --check` | **not met on the tree: exit 1, 9 findings**, all `stale-ready-marker`, the 9 below |
+| STEWRD-CAP-215, `steward cutover plan --check` exits 0 on the tree | | `pyforge steward cutover plan --check` | **not met on the tree: exit 1, 9 findings**, all `stale-ready-marker`, the 9 below |
 | The same, with the 9 moved | | `S/full_move.py`, on a scratch copy | exit 0, 0 findings, 153 warnings |
 | The documents | `AGENTS.md:8`, `docs/reference/agents-md-on-trigger.md:70`, the chain standard `:222`, `foundry-capability-ledger/modes.md:185`, `docs/how-to/one-chain-station-ops.md:55` | scribe `tests/meta/test_instruction_surface_parity.py`; `wc -c AGENTS.md` | 296 passed, exit 0; 16251 bytes |
 | DW-doctor-89-3-5 | doctor's ledger `:5121` | | `status: resolved` |
