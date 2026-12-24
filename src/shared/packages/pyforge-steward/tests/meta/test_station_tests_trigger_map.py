@@ -1919,7 +1919,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
                 "scripts/**",
                 "src/**",
             ),
-            "guild Story 4.15 (CHNSTN-CAP-9): the module resolves each path, skill and script the chain standard names "
+            "doctor Story 89.3 (CHNSTN-CAP-9): the module resolves each path, skill and script the chain standard names "
             "against the checkout, so it reads whichever of these trees the page points into",
         ),
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_policy_enforcers.py": _H["POLICY_ENFORCERS"],

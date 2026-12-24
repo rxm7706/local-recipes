@@ -1,4 +1,4 @@
-"""Guild Story 4.15 (CHNSTN-CAP-9) -- the paths, skills and scripts the chain standard names resolve here.
+"""Doctor Story 89.3 (CHNSTN-CAP-9) -- the paths, skills and scripts the chain standard names resolve here.
 
 ``CHAIN-STANDARD.md``, a companion of the guild initiative, says it wins over any artifact that disagrees with it, so a
 path, skill or script it names has to exist, and its drawing of the planning tree has to be the tree. These tests read
@@ -37,8 +37,11 @@ _SPAN_RE = re.compile(r"`([^`]+)`")
 _PLACEHOLDER_RE = re.compile(r"<[^<>]*>")
 _SKILL_RE = re.compile(r"(?:bmad|bmod|skf)-[a-z0-9-]+")
 _PIXI_TASK_RE = re.compile(r"^\[(?:feature\.[^.]+\.)?tasks\.([A-Za-z0-9._-]+)\]", re.M)
-_SUFFIXES = (".md", ".py", ".toml", ".json", ".yaml", ".yml", ".lock", ".sh")
-#: A word that holds a ``/`` and is no path: a URL route, a git ref, a repository name, a branch name.
+_SUFFIXES = (".md", ".py", ".toml", ".json", ".yaml", ".yml", ".lock", ".sh", ".cfg", ".txt")
+#: A ``:12`` line number or a ``::name`` after a file name.
+_TAIL_RE = re.compile(r"(::[A-Za-z_]\w*|:\d+)$")
+#: A word that holds a ``/``, starts with one of these and ends in no file suffix is no path: a URL route, a git ref,
+#: a repository name, a branch name.
 _NOT_A_PATH = ("/", "refs/", "rxm7706/", "fold/")
 
 
@@ -75,6 +78,8 @@ def _path_exists(root: Path, word: str) -> bool:
     docs, the scripts or the BMAD install holds. A name that ends in ``/`` is a folder. A file inside an
     ``archive-v6/`` copy counts when the name says ``archive-v6``, and is skipped otherwise."""
     pattern = word.rstrip("/")
+    if pattern.startswith("/"):
+        return False  # an absolute file name is no file of this checkout
 
     def _is_it(hit: Path) -> bool:
         return hit.is_dir() if word.endswith("/") else hit.exists()
@@ -102,12 +107,14 @@ def _gone(root: Path, words: set[str]) -> set[str]:
     tasks = set(_PIXI_TASK_RE.findall((root / "pixi.toml").read_text(encoding="utf-8")))
     gone: set[str] = set()
     for word in words:
-        if word.startswith(_NOT_A_PATH) or "://" in word:
+        path = _TAIL_RE.sub("", word)
+        is_file = path.endswith(_SUFFIXES)
+        if "://" in word or (word.startswith(_NOT_A_PATH) and not is_file):
             continue
         if _SKILL_RE.fullmatch(word):
             if not _skill_exists(root, word, tasks):
                 gone.add(word)
-        elif ("/" in word or word.endswith(_SUFFIXES)) and not _path_exists(root, word):
+        elif ("/" in word or is_file) and not _path_exists(root, path):
             gone.add(word)
     return gone
 
@@ -116,6 +123,14 @@ def test_each_path_skill_and_script_the_standard_names_exists() -> None:
     gone = _gone(_live_root(), _words(_page()))
     assert sorted(gone - set(_HISTORY)) == [], "the chain standard names what the tree does not hold"
     assert sorted(set(_HISTORY) - gone) == [], "a history row the page no longer needs: remove it"
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["nope.cfg", "nope.txt", "/etc/nope.md", "rxm7706/nope.md", "fold/nope.md", "promote_nope.py:12", "nope.py::func"],
+)
+def test_a_planted_name_that_resolves_to_nothing_is_reported(name: str) -> None:
+    assert _gone(_live_root(), _words(f"Probe: `{name}`")) == {name}
 
 
 def test_the_standard_names_no_v6_spec_skill_switch_script_or_prd_override() -> None:
