@@ -14,6 +14,7 @@ import re
 import sys
 import tomllib
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
@@ -40,17 +41,17 @@ def _lock() -> dict[str, dict]:
     return json.loads((REPO_ROOT / "skills-lock.json").read_text(encoding="utf-8"))["skills"]
 
 
-def _folder_hash(folder: Path) -> str:
-    """The lock's content hash of a skill folder, by the lock check's own function."""
+def _lock_check() -> ModuleType:
+    """``scripts/skill_lock_check.py``, whose functions compute the lock's content hash and the row's digest."""
     spec = importlib.util.spec_from_file_location("_skill_lock_check", REPO_ROOT / "scripts" / "skill_lock_check.py")
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module  # its dataclasses resolve their module through sys.modules
     try:
         spec.loader.exec_module(module)
-        return module.skill_folder_hash(folder)
     finally:
         sys.modules.pop(spec.name, None)
+    return module
 
 
 def test_the_module_set_holds_skill_forge_at_a_v14_release_tag() -> None:
@@ -82,9 +83,23 @@ def test_each_skf_folder_is_a_locked_skill_and_equals_what_the_lock_pins() -> No
     folders = {path.name: path for path in CANONICAL.iterdir() if path.name.startswith("skf-") or path.name == RECORD}
 
     assert sorted(folders) == sorted(_row()["skills"])
-    assert {name: _folder_hash(path) for name, path in folders.items()} == {
+    check = _lock_check()
+    assert {name: check.skill_folder_hash(path) for name, path in folders.items()} == {
         name: lock[name]["computedHash"] for name in folders
     }
+
+
+def test_the_scripts_setup_laid_are_the_records_and_the_row_holds_their_digest() -> None:
+    """Agent sessions run ``_bmad/skf/scripts/``, which is setup's copy of the record's ``scripts/``: the lock check
+    holds the record to the lock and the copy to the row's digest, which the upgrade duty writes."""
+    laid = REPO_ROOT / "_bmad" / "skf" / "scripts"
+    check = _lock_check()
+
+    assert (
+        _row().get("scripts_digest")
+        == check.scripts_digest(laid)
+        == check.scripts_digest(CANONICAL / RECORD / "scripts")
+    )
 
 
 def test_the_estates_own_list_names_no_skill_forge_folder() -> None:

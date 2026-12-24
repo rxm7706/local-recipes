@@ -14,10 +14,10 @@ the add form writes the moved rows' ``ref`` and skill names into the module set 
 Skills CLI the locked bmad-method package carries (``DO_NOT_TRACK=1``, stdin closed, the install ids the module
 set names), removes each retired name and writes each row's ``commit`` from the lock; ``--restore`` restores from the
 lock by the frozen form; ``--update`` moves skills by the update form. Each then runs the estate's setup step with the
-tracked answers and the override check (a render that halts stops it), and holds the tree to the lock check, which
-stops it on a finding, so an update that moves a skill to a ref no row names stops there. An apply whose installs
-change nothing is a refusal (trap 12), never a green. ``_bmad/custom/**`` changes only by a rename the pre-flight
-named; the scripts ``docs/governance/bmad-estate-scripts.toml`` lists, which carry the estate's multi-project layers
+tracked answers and the override check (a render that halts stops it), records in each row the digest of the scripts
+setup laid for its module (Story 173.1), and holds the tree to the lock check, which stops it on a finding, so an
+update that moves a skill to a ref no row names stops there. An apply whose installs change nothing is a refusal
+(trap 12), never a green. ``_bmad/custom/**`` changes only by a rename the pre-flight named; the scripts ``docs/governance/bmad-estate-scripts.toml`` lists, which carry the estate's multi-project layers
 (CAP-11), keep their bytes. Skill Forge is a row like any other (CAP-15; operator ruling 2026-12-24, Story 173.1): the
 step that laid its folders from a conda package is retired. The 6.x installer drive, its release catalogs (archived under
 ``data/bmad_core_releases/``, read by no steward code), the local-customization re-apply (STEWRD-CAP-16)
@@ -1046,9 +1046,17 @@ def _toml_string(value: str) -> str:
 
 
 def write_module_set_row(
-    repo: Path, name: str, *, ref: str | None = None, commit: str | None = None, skills: Sequence[str] | None = None
+    repo: Path,
+    name: str,
+    *,
+    ref: str | None = None,
+    commit: str | None = None,
+    skills: Sequence[str] | None = None,
+    scripts_digest: str | None = None,
 ) -> bool:
-    """Rewrite the ``ref``, ``commit`` or ``skills`` line of the row *name* in place; every other byte stays.
+    """Rewrite the ``ref``, ``commit``, ``skills`` or ``scripts_digest`` line of the row *name* in place; every other
+    byte stays. A row with no ``scripts_digest`` line gets one after its ``commit``; an empty *scripts_digest* takes the
+    line away.
 
     Returns whether the file changed. Raises ``UpgradeError`` when the row or one of its lines is not found.
     """
@@ -1081,6 +1089,16 @@ def write_module_set_row(
         replace_scalar("ref", ref)
     if commit is not None:
         replace_scalar("commit", commit)
+    if scripts_digest is not None:
+        text = f"scripts_digest = {_toml_string(scripts_digest)}\n" if scripts_digest else ""
+        held = next((i for i in range(start, end) if re.match(r"\s*scripts_digest\s*=", out[i])), None)
+        after = next((i for i in range(start, end) if re.match(r"\s*commit\s*=", out[i])), None)
+        if held is not None:
+            out[held] = text
+        elif after is None:
+            raise UpgradeError(f"the row {name!r} of {_MODULE_SET_RELATIVE_PATH.as_posix()} has no commit line")
+        elif text:
+            out[after] = out[after].rstrip("\n") + "\n" + text  # one item, so the lines after it keep their numbers
     if skills is not None:
         first = next((i for i in range(start, end) if re.match(r"\s*skills\s*=", out[i])), None)
         if first is None:
@@ -1098,6 +1116,29 @@ def write_module_set_row(
         return False
     path.write_text("".join(out), encoding="utf-8")
     return True
+
+
+def record_scripts_digests(repo: Path) -> tuple[str, ...]:
+    """Write into each row of the module set the digest of the scripts setup laid for its module; a row whose module
+    has none loses the line. Returns a note for each row it changed.
+
+    Agent sessions run the files setup copies to ``_bmad/<row name>/scripts/`` (Story 173.1). The digest and the
+    folder are the lock check's own functions, whose ``scripts`` rule then holds the folder to the row. The apply calls
+    this after setup exits 0, which leaves each folder as the installed skills declare it.
+    """
+    check = _layout_check(repo)
+    notes: list[str] = []
+    for row in read_module_set(repo)[1]:
+        rel = check.laid_scripts(row.name)
+        folder = repo / rel
+        laid = folder.is_dir() and not folder.is_symlink()
+        if write_module_set_row(repo, row.name, scripts_digest=check.scripts_digest(folder) if laid else ""):
+            notes.append(
+                f"row {row.name}: scripts_digest is that of {rel} as setup laid it"
+                if laid
+                else f"row {row.name}: scripts_digest is taken away, since setup lays no {rel}"
+            )
+    return tuple(notes)
 
 
 def _custom_changes(
@@ -1156,8 +1197,8 @@ def apply_bmad_core_upgrade(
     - ``update``: the update form, ``update -p -y``, which can move a skill to a ref no row names.
 
     Each form then runs the estate's setup step with the tracked answers and the override check (a halting render
-    stops it), stages the skill folders, the lock and the module set, and runs the lock check, which stops it on a
-    finding.
+    stops it), records the digest of the scripts setup laid for each module (``record_scripts_digests``), stages the
+    skill folders, the lock and the module set, and runs the lock check, which stops it on a finding.
 
     An apply whose installs change nothing is a refusal (``zero_diff``): what only the apply's own removal of a
     retired skill changed is no install's change. ``_bmad/custom/**`` may change only by a rename the pre-flight
@@ -1295,8 +1336,9 @@ def apply_bmad_core_upgrade(
     lock_findings: tuple[str, ...] = ()
     if stopped is None:
         staged = [p.as_posix() for p in (*_SKILL_ROOTS, _LOCK_RELATIVE_PATH, _MODULE_SET_RELATIVE_PATH)]
-        _git("add", "-A", "--", *(p for p in staged if os.path.lexists(repo / p)), cwd=repo, check=False)
         try:
+            notes.extend(record_scripts_digests(repo))
+            _git("add", "-A", "--", *(p for p in staged if os.path.lexists(repo / p)), cwd=repo, check=False)
             lock_findings = tuple(finding.line() for finding in _layout_check(repo).check(repo))
         except Exception as exc:  # the check's CannotJudge, or a load failure: no verdict is a stop
             lock_findings = (f"skill-lock-check: cannot judge -- {exc}",)

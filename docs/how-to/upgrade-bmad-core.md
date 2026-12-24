@@ -30,7 +30,7 @@ On BMAD v7 a move is a change of pinned refs. `docs/governance/bmad-module-set.t
 - You are moving the estate from BMAD v6 to v7, or back. The order around that merge and the way back from it are [Cut over to BMAD v7, and the way back](cut-over-to-bmad-v7.md).
 
 :::caution
-Do not move BMAD skills by editing `.agents/skills/`, the lock or the module set by hand: the lock check (`pixi run -e pyforge-guild skill-lock-check`) holds the three to each other and reds a hand edit. Skill Forge is a row like any other since steward Story 173.1 (`skf`, from its own repository): move it with `--source skf`.
+Do not move BMAD skills by editing `.agents/skills/`, the lock or the module set by hand: the lock check (`pixi run -e pyforge-guild skill-lock-check`) holds the three to each other and reds a hand edit. It also holds the scripts setup copies to `_bmad/<row name>/scripts/`, which agent sessions run, to the digest the apply recorded in the row: a file changed, added or removed there reds it. Skill Forge is a row like any other since steward Story 173.1 (`skf`, from its own repository): move it with `--source skf`.
 :::
 
 :::note
@@ -98,7 +98,8 @@ The apply refuses, before any branch exists, a ref that is a branch name, a dirt
 3. writes each moved row's `commit` from the lock;
 4. runs the estate's setup step (`scripts/bmad_setup.py`) with the tracked answers, and stops if it fails;
 5. runs the override check (`scripts/bmad_override_check.py`), and stops on a render that halts;
-6. stages the skill folders, the lock and the module set, and runs the lock check with its layout rules, which stops it on any finding.
+6. writes into each row's `scripts_digest` the digest of the scripts setup laid for that module (`_bmad/<row name>/scripts/`), or takes the line away when setup lays none;
+7. stages the skill folders, the lock and the module set, and runs the lock check with its layout rules, which stops it on any finding.
 
 Two more forms take no `--target`, `--source` or `--target-tree`, and refuse each: `--apply --restore` restores the skill folders from the lock by the Skills CLI's frozen form, and `--apply --update` moves skills by its update form, which names no agent to the CLI (its `update` takes no `-a`). An update can move a skill to a ref no row of the module set names; the lock check then stops the apply and names the skill, so the module set is moved on purpose, never by the update.
 
@@ -112,7 +113,7 @@ pixi run -e pyforge-guild pyforge steward upgrade prove-landed --no-init
 
 `prove-landed` (alias `verify`) gives one pass or fail verdict from four rows, in order:
 
-1. `skill-lock-check`: the lock, the module set and the skill folders agree (`scripts/skill_lock_check.py`, with its layout rules).
+1. `skill-lock-check`: the lock, the module set and the skill folders agree, and each module's laid scripts match the digest in its row (`scripts/skill_lock_check.py`, with its layout rules).
 2. `bmad-override-check`: every override renders (`scripts/bmad_override_check.py`). A check that cannot run fails the row: with its exit code when it ends (on a tree where setup has not run, `_bmad/render/.gitignore` is missing and the check exits 2, so run `pixi run -e pyforge-guild bmad-setup` first), and with the reason when it cannot be launched or does not end within 300 seconds.
 3. `ticket-store`: `tickets.py status` answers with no problem, for the program and for each initiative. The row names the folder of each problem.
 4. Each loop home, by marshal's own answer: `marshal homes` lists the homes, and `marshal preflight <slug> --check` judges each one and writes nothing. A failed home's line carries marshal's finding codes. A home marshal passes with warnings passes the gate, and its line says so.

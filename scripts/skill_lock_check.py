@@ -44,6 +44,11 @@ Rules, each finding one line naming the skill or the path:
   (a tool's machine-local output, such as ``.agents/skills/caveman/``) is not judged.
 - ``estate``: no name on the estate's list is a skill the module set names, since the Skills CLI replaces a
   folder by its name alone.
+- ``scripts``: a module's scripts, which v7 setup copies out of its installed skills to ``_bmad/<row name>/scripts/``
+  and agent sessions run there, are what the upgrade duty saw laid: the row's ``scripts_digest``, which the apply
+  writes after setup (steward Story 173.1), equals ``scripts_digest`` of the folder. A file changed, added or removed
+  there is a finding; so is a folder whose row records no digest, a digest with no folder, and a folder that is a
+  link. The digest covers paths and bytes, not modes, and leaves out ``__pycache__``.
 
 Exit 0 when every rule holds, 1 on a finding, 2 when it cannot judge (an input missing or unreadable, or a root
 that is not in a git checkout).
@@ -94,6 +99,9 @@ LOCK_VERSION = 2
 # DW-steward-165-1-6: `\Z`, not `$`, which also matches before a final newline.
 _TAG = re.compile(r"^v?\d+\.\d+\.\d+(?:[-+.][0-9A-Za-z.-]+)?\Z")
 _COMMIT = re.compile(r"^[0-9a-f]{40}\Z")
+
+# The row key that holds the digest of what setup laid for the module (Story 173.1).
+SCRIPTS_KEY = "scripts_digest"
 
 # What the Skills CLI 1.9.1 leaves out of a skill's hash (``dist/_chunks/remove.mjs``, ``EXCLUDE_FILES`` and
 # ``EXCLUDE_DIRS``).
@@ -172,6 +180,55 @@ def skill_folder_hash(folder: Path) -> str:
         digest.update(str(len(content)).encode("ascii"))
         digest.update(b"\0")
         digest.update(content)
+    return digest.hexdigest()
+
+
+# --- the scripts setup lays for a module -------------------------------------------------------------------------------
+
+
+def laid_scripts(name: str) -> str:
+    """Where v7 setup copies the scripts of the module ``name``, the installer's code and its row's name."""
+    return f"_bmad/{name}/scripts"
+
+
+def scripts_digest(folder: Path) -> str:
+    """sha256 over each file below the folder: its path, NUL, its length, NUL and its bytes, in byte order of the paths.
+
+    The upgrade duty records it and the ``scripts`` rule compares it. It differs from ``skill_folder_hash``: no line
+    ending is rewritten, a file of any name counts, and a link counts as a link with its text, never followed. What
+    Python writes under ``__pycache__`` is left out. Raises ``CannotJudge`` on an entry that is no file, and on one
+    that cannot be read."""
+    entries: list[tuple[bytes, bytes, bytes]] = []
+
+    def walk(directory: str, prefix: bytes) -> None:
+        with os.scandir(directory) as scan:
+            for entry in scan:
+                path = prefix + os.fsencode(entry.name)
+                if entry.is_symlink():
+                    entries.append(
+                        (path, b"link ", os.fsencode(os.readlink(entry.path)))
+                    )
+                elif entry.is_dir(follow_symlinks=False):
+                    if entry.name != "__pycache__":
+                        walk(entry.path, path + b"/")
+                elif entry.is_file(follow_symlinks=False):
+                    entries.append((path, b"", Path(entry.path).read_bytes()))
+                else:
+                    raise CannotJudge(
+                        f"{entry.path} is neither a file, a folder nor a link"
+                    )
+
+    try:
+        walk(str(folder), b"")
+    except OSError as exc:
+        raise CannotJudge(
+            f"{exc.filename or folder} cannot be read: {exc.strerror}"
+        ) from None
+    digest = hashlib.sha256()
+    for path, kind, content in sorted(entries):
+        digest.update(
+            path + b"\0" + kind + str(len(content)).encode("ascii") + b"\0" + content
+        )
     return digest.hexdigest()
 
 
@@ -407,6 +464,37 @@ def _check_lock_rows(lock: dict[str, dict], by_skill: dict[str, dict]) -> list[F
                 f"its row {by_skill[skill].get('name')!r} names it, and the lock does not hold it",
             )
         )
+    return findings
+
+
+def _check_scripts(root: Path, module_set: dict) -> list[Finding]:
+    """Each row's laid scripts are what the upgrade duty recorded."""
+    findings: list[Finding] = []
+    rows = module_set.get("source")
+    for row in rows if isinstance(rows, list) else []:
+        name = row.get("name") if isinstance(row, dict) else None
+        if not isinstance(name, str) or not name:
+            continue
+        rel = laid_scripts(name)
+        folder = root / rel
+        recorded = row.get(SCRIPTS_KEY)
+        if not os.path.lexists(folder):
+            message = f"{rel} is absent, and its row records a {SCRIPTS_KEY}"
+            if recorded is None:
+                continue
+        elif folder.is_symlink() or not folder.is_dir():
+            message = f"{rel} is {'a link' if folder.is_symlink() else 'a file'}, not a real folder"
+        elif recorded is None:
+            message = f"{rel} is laid, and its row records no {SCRIPTS_KEY}"
+        else:
+            actual = scripts_digest(folder)
+            if actual == recorded:
+                continue
+            message = (
+                f"{rel} digests to {actual}, its row's {SCRIPTS_KEY} is {recorded!r}: a file there was changed, added "
+                "or removed without the upgrade duty"
+            )
+        findings.append(Finding("scripts", name, message))
     return findings
 
 
@@ -740,6 +828,7 @@ def check(root: Path) -> list[Finding]:
     findings += _check_tree(root, entries, lock, tracked, ignored)
     findings += _check_links(root, entries, lock, tracked, ignored)
     findings += _check_nested_links(root, entries, ignored)
+    findings += _check_scripts(root, module_set)
     findings += _check_entries(
         entries, lock, estate, _retired_names(root, lock), ignored
     )

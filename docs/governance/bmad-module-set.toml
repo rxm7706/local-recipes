@@ -8,6 +8,10 @@
 #
 # A ref is a release tag or a full commit, never a branch. `commit` is the commit the ref resolved to when the set
 # was installed; the check holds each lock entry's `commit` to it, so a moved tag shows.
+#
+# `scripts_digest` is the digest of `_bmad/<row name>/scripts/`, which v7 setup copies out of the module's installed
+# skills and agent sessions run. The upgrade duty writes it after setup (`pyforge steward upgrade bmad-core --apply`,
+# each form); do not type it. The check compares it with the folder (steward Story 173.1).
 
 schema = 1
 
@@ -71,6 +75,7 @@ repo = "bmad-code-org/BMAD-METHOD"
 path = "skills/method"
 ref = "v7.3.0"
 commit = "8ab4695d53138a554fb473030fd11cfb47c6dafc"
+scripts_digest = "e856303ecbf621d3740f5fac5496d70c46905d1878dcfafca69eca280d3f3994"
 skills = [
   "bmad-agent-analyst",
   "bmad-agent-architect",
@@ -183,6 +188,7 @@ repo = "armelhbobdad/bmad-module-skill-forge"
 path = "skills"
 ref = "v14.2.0"
 commit = "d6b0f03e32eb5345af6172f47f6ae2c5c862ff50"
+scripts_digest = "a4de0ec8e6608fb6fae3c2059446635a74bb7a445d73ad66bb0949251bbcf236"
 skills = [
   "bmod-skf",
   "skf-analyze-source",

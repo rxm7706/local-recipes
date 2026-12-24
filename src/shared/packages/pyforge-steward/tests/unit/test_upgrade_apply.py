@@ -397,6 +397,83 @@ def test_setup_or_the_override_check_stops_the_apply(tmp_path: Path, tools: dict
     assert f"NOT {stopped}" in upgrade.format_apply(report, as_json=False)
 
 
+LAID = {"_bmad/method/scripts/run.py": "print('laid')\n", "_bmad/method/scripts/data/a.json": "{}\n"}
+
+
+def test_an_apply_records_the_scripts_setup_laid_and_the_layout_check_holds_them(tmp_path: Path) -> None:
+    """Story 173.1: agent sessions run what setup lays under ``_bmad/<code>/scripts/``, so the apply writes its digest
+    into the module's row, and a file changed, added or removed there without the duty is a finding."""
+    repo, _fake, report = _add_apply(tmp_path, setup_writes=LAID)
+
+    assert report.ok, upgrade.format_apply(report, as_json=False)
+    digests = {name: row.get("scripts_digest") for name, row in _rows(repo).items()}
+    expected = skill_tree._load_layout_check(repo / "scripts/skill_lock_check.py").scripts_digest(
+        repo / "_bmad/method/scripts"
+    )
+    assert digests == {"core-tools": None, "method": expected, "tea": None}
+    assert "row method: scripts_digest is that of _bmad/method/scripts as setup laid it" in report.notes
+    assert _layout_check(repo) == (0, [])
+
+    script = repo / "_bmad/method/scripts/run.py"
+    body = script.read_bytes()
+
+    def finding() -> bool:
+        code, lines = _layout_check(repo)
+        assert all(line.startswith("skill-lock-check: [scripts] method: ") for line in lines), lines
+        return (code, len(lines)) == (1, 1)
+
+    script.write_bytes(body + b"#")
+    assert finding(), "a changed byte passes"
+    script.unlink()
+    assert finding(), "a removed file passes"
+    script.write_bytes(body)
+    write(repo, {"_bmad/method/scripts/extra.py": "planted\n"})
+    assert finding(), "an added file passes"
+    (repo / "_bmad/method/scripts/extra.py").unlink()
+    assert _layout_check(repo) == (0, [])
+
+
+def test_a_later_apply_records_what_setup_lays_then(tmp_path: Path) -> None:
+    repo, _fake, _report = _add_apply(tmp_path, setup_writes=LAID)
+    first = _rows(repo)["method"]["scripts_digest"]
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "the move")
+    fake = FakeTools(repo, setup_writes={"_bmad/method/scripts/run.py": "print('laid again')\n"})
+
+    report = upgrade.apply_bmad_core_upgrade(repo=repo, form="restore", runner=fake, skills_cli=Path("/fake/cli.mjs"))
+
+    assert report.ok, upgrade.format_apply(report, as_json=False)
+    assert _rows(repo)["method"]["scripts_digest"] != first
+    text = (repo / "docs/governance/bmad-module-set.toml").read_text(encoding="utf-8")
+    assert text.count("scripts_digest") == 1
+    assert _layout_check(repo) == (0, [])
+
+
+def test_a_module_whose_scripts_are_gone_loses_its_digest_and_an_unchanged_one_is_not_rewritten(tmp_path: Path) -> None:
+    repo = v7_repo(tmp_path / "repo")
+    path = repo / "docs/governance/bmad-module-set.toml"
+    before = path.read_text(encoding="utf-8")
+    write(repo, LAID)
+
+    assert len(upgrade.record_scripts_digests(repo)) == 1
+    assert upgrade.record_scripts_digests(repo) == ()
+    assert [line for line in path.read_text(encoding="utf-8").splitlines() if line not in before.splitlines()] == [
+        f'scripts_digest = "{_rows(repo)["method"]["scripts_digest"]}"'
+    ]
+    shutil.rmtree(repo / "_bmad/method/scripts")
+    assert upgrade.record_scripts_digests(repo) == (
+        "row method: scripts_digest is taken away, since setup lays no _bmad/method/scripts",
+    )
+    assert path.read_text(encoding="utf-8") == before
+
+
+def test_a_setup_that_fails_records_no_digest(tmp_path: Path) -> None:
+    repo, _fake, report = _add_apply(tmp_path, setup_writes=LAID, setup_exit=1)
+
+    assert report.stopped_at == "setup"
+    assert "scripts_digest" not in _rows(repo)["method"]
+
+
 def test_the_command_runs_the_apply_forms_only_with_apply(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     repo = v7_repo(tmp_path / "repo")
 
