@@ -253,7 +253,7 @@ source = "MARSHL-CAP-313"
 [[row]]
 id = "agent-dev-facts"
 subject = "_bmad/custom/bmad-build-auto.toml workflow.persistent_facts (the front door, the session close, flag governance, the preserve before a revert, frontmatter keys once, the structure graph)"
-rule = "The six facts of a build session: the front door is `marshal factory dispatch`, which launches this skill in auto mode; the preserve covers any revert or discard of the run; the frontmatter rule names the result file and the plan."
+rule = "The six facts of a build session: the front door is `marshal factory dispatch`, which launches this skill in auto mode; the preserve covers any revert or discard of the run; the frontmatter rule names the result file and the plan. A seventh, which no Build skill had, gives the line that ends a review's record: exactly `- Verdict: PASS` or `- Verdict: FAIL` (marshal Story 142.1, MARSHL-CAP-314)."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "agent.persistent_facts"
 source = "MARSHL-CAP-313"

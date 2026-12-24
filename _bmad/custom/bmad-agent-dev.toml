@@ -14,6 +14,9 @@
 #     has neither class: it keeps its edits on a blocked stop. The fact now covers any revert or discard of the run.
 #   - The frontmatter fact names the result file, which a new v7.3.0 build writes, and the plan, which it updates
 #     when one exists.
+#
+# One fact the Build skills did not have (marshal Story 142.1, MARSHL-CAP-314): v7.3.0 asks for a review's verdict and
+# defines no words for it, so the verdict-line fact gives the one line marshal's land gate reads.
 
 [agent]
 
@@ -39,6 +42,7 @@ persistent_facts = [
   "Feature-flag governance (Builder): on a flagged story read the declared flag key only through `pyforge.core` or `django_pyforge.flags` — never Waffle, an environment variable, or a second tree (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` FTFLAG-CAP-6; canopy:AD-11). With the flag OFF the legacy behaviour in the story spec's `flag.fallback` must hold. A CLI verb whose flag is OFF stays listed in `--help`, marked disabled, and refuses with its station's usage exit code and a flag-off message (Q3 in the Guild Spec). The block shape lives in `docs/reference/story-spec-flag-block.md`.",
   "Before you revert or discard a change of this run (a review finding you cannot fix, a conflict with the spec, a blocked stop), run `marshal preserve tag --producer build --story <slug> <N.M> --from .`, cite the returned tag in the result file's `## Review` section, and leave pushing the preserve to the dispatch supervisor or the operator — never push from this session (MARSHL-CAP-287 FR-234). When `pyforge.marshal.preserve_refs` is OFF the command refuses with the flag-off message and the session proceeds as today.",
   "Result-file and plan frontmatter (Story 96.1): each frontmatter key of the result file, or of the existing plan this run updates, appears once — replace the line that holds a key instead of adding a second line, and add a line only when the key is absent. After every frontmatter write, parse the block and confirm no key appears twice.",
+  "Review verdict line (marshal Story 142.1, MARSHL-CAP-314): when a review of any level but `none` ran, end the file's `## Review` section with one line that is exactly `- Verdict: PASS` or exactly `- Verdict: FAIL`, with no other word on it and outside any code fence. Write PASS only when the review is complete and no confirmed finding stays open; write FAIL otherwise. Everything else you say about the verdict goes on the lines above it. A later round of review ends with its own such line, below the earlier one: the last one in the file decides. Marshal's land gate reads no other wording, and does not land a file whose `review` key names a review and that holds no such line (`MRS-DISP-074`).",
   "Structure-graph navigation (marshal Story 28.33): when `.codegraph/codegraph.db` exists in this worktree, prefer querying it (`codegraph context \"<task description>\"` or `codegraph explore \"<query>\"`, from the repo root) over unbounded file reads when you need to locate or understand code for this work — it is a pre-built index of this codebase's own symbols and relationships, and the first place to look for code. When the file does not exist (a dispatch worktree today, or the `structure-graph` layer declared off), navigate as before; it is an additional aid, never a replacement for the planning context.",
 ]
 

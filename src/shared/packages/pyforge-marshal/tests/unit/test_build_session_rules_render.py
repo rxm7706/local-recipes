@@ -7,9 +7,9 @@ session is an entry of a tracked override. Marshal Story 141.1 (MARSHL-CAP-313):
 ``_bmad/custom/bmad-agent-dev.toml``. These tests render the skill with the root's own
 ``_bmad/scripts/render_skill.py`` and the tracked overrides, as an unattended session's ``SKILL.md`` command does, and
 hold the printed session to every rule: output compression runs before the session routes its request, the
-structure-graph fact, the retrieval step and each of the five facts. On a fixture copy with one override removed the
-same check exits 1 naming that override. The check is ``tests/_support/build_session_render.py``; it reads the
-rendered workflow and never a file of the installed skill.
+structure-graph fact, the retrieval step, each of the five facts and the line a review ends with. On a fixture copy
+with one override removed the same check exits 1 naming that override. The check is
+``tests/_support/build_session_render.py``; it reads the rendered workflow and never a file of the installed skill.
 
 The module reads the repository's ``_bmad/`` and ``.agents/skills/``, so it is ``live_tree``. The live tree's render
 snapshot lands under ``_bmad/render/``, which git ignores.
@@ -18,6 +18,7 @@ snapshot lands under ``_bmad/render/``, which git ignores.
 from __future__ import annotations
 
 import importlib.util
+import re
 import shutil
 import subprocess
 import sys
@@ -26,6 +27,8 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
+
+from pyforge.marshal.core.dispatch_harness_done import last_review_verdict
 
 pytestmark = pytest.mark.live_tree
 
@@ -123,6 +126,18 @@ def test_the_five_facts_keep_their_key_in_the_words_this_skill_needs() -> None:
     assert "`marshal factory dispatch`" in facts
 
 
+def test_the_verdict_lines_a_session_is_told_to_write_are_the_ones_the_land_gate_reads() -> None:
+    """Marshal Story 142.1 (MARSHL-CAP-314): the fact quotes two lines, and marshal's gate reads each as a verdict."""
+    check = _support()
+    facts = check.render_session(_repo_root()).section(check.FACTS)
+    (fact,) = [line for line in facts.splitlines() if line.startswith(f"- {check.REVIEW_VERDICT.marker}")]
+    told = re.findall(r"`(- Verdict: [^`]+)`", fact)
+    assert [last_review_verdict(f"## Review\n\n{line}\n") for line in told] == [
+        ("## Review: Verdict: PASS", False),
+        ("## Review: Verdict: FAIL", True),
+    ]
+
+
 def test_the_one_follow_up_rule_is_no_override_entry() -> None:
     """The rule that a ``built`` or ``done`` plan goes back for at most one follow-up review is marshal's relaunch gate's
     alone (``core/dispatch_harness_done.py``): no activation entry of the rendered session carries it."""
@@ -149,6 +164,7 @@ def test_an_unchanged_fixture_copy_exits_0(tmp_path: Path) -> None:
         "flag governance",
         "the preserve before a revert",
         "frontmatter keys once",
+        "the review verdict line",
     ],
 )
 def test_a_fixture_copy_with_one_override_removed_exits_1_naming_it(rule_name: str, tmp_path: Path) -> None:
