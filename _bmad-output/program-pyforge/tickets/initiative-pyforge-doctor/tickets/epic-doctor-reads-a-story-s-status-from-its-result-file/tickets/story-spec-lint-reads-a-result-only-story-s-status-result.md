@@ -7,9 +7,9 @@ baseline_revision: "79ff00f530b043477607db9c8a2f9aabda21c6fc"
 
 # 88.2 result
 
-DOCTOR-CAP-115, for the specification linter. The copy under `bmad_spec_lint/` is not changed: `sources/spec_lint.py`, Doctor's code beside it, supplies the status.
+DOCTOR-CAP-115, for the specification linter. `sources/spec_lint.py`, Doctor's code beside the copy under `bmad_spec_lint/`, supplies the status. `git diff deb12ec2 -- src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint` prints nothing.
 
-In the table, `S/` is `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/` and `T/` is `src/shared/packages/pyforge-doctor/tests/unit/`. "Before" is the new tests run against the sources of the `baseline_revision` above, which differ from `deb12ec2` only by the fix for the first review finding below. Each `pytest` command ran as `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/<module> -q`.
+In the table, `S/` is `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/` and `T/` is `src/shared/packages/pyforge-doctor/tests/unit/`. "Before" is the new tests run against the `src/` tree of the `baseline_revision` above, exported with `git archive` and put first on `PYTHONPATH`. That baseline is one commit after `deb12ec2`, the commit that answers the two findings below (`git log --oneline deb12ec2..79ff00f5`). Each `pytest` command ran as `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/<module> -q`.
 
 ## Verification & AC Proof
 
@@ -17,33 +17,81 @@ In the table, `S/` is `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sou
 | --- | --- | --- | --- |
 | a done Story with a result file and no plan is skipped as a done Story with a plan is | `S/store.py:638` names the tickets whose result file reads `done` or `dropped`; `S/spec_lint.py:101` leaves them out of the files handed to the linter and `:142` lists them under `files_skipped` | `T/test_sources_spec_lint.py:146` (what the linter is handed) and `:418` (the packaged linter), each for `done` and `dropped` | before: `4 failed, 28 passed`, exit 1; the run with the packaged linter reported `pyforge-atlas: 1 lint findings (ste-vague-qualifier 1)`. After: `32 passed`, exit 0 |
 | a Story whose result file reads `in-review`, `built` or `blocked` is still linted | the same | `T/test_sources_spec_lint.py:432` | passed before and after |
-| a result file at `built` or `blocked` is not linted as a spec | `S/store.py:619`, `lint_tickets`, hands the linter the initiative, epic, story, spike and bug files only. This held before this Story; see below | `T/test_sources_spec_lint.py:443` | passed before and after. With the source made to hand over each result file (a pytest plugin outside the tree), `6 failed, 26 passed`, exit 1, both of these cases among them |
-| a Story file whose slug ends in `-result` is judged by the join, not by its name | `S/store.py:638` reads the joined file's name, never the Story's | `T/test_sources_spec_lint.py:146`, its second entry | with a pytest plugin that keeps every `-result.md` name from the linter, `2 failed, 30 passed`, exit 1 |
-| the digest test of the linter's copy passes with the copy unchanged | no file under `bmad_spec_lint/` changed | `T/test_sources_store.py` with `-k byte_for_byte`; `git diff --stat deb12ec2 -- src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint` | `1 passed, 68 deselected`; the diff is empty |
+| a result file at `built` or `blocked` is not linted as a spec | `S/store.py:619`, `lint_tickets`, returns the initiative, epic, story, spike and bug files. This held before this Story; see below | `T/test_sources_spec_lint.py:443` | passed before and after. With the source made to hand over each result file (a pytest plugin outside the tree), `6 failed, 26 passed`, exit 1, both of these cases among them |
+| a Story file whose slug ends in `-result` is judged by the join, not by its name | `S/store.py:648` tests the name of the file core's join gave the Story (`row.plan`), not the Story file's | `T/test_sources_spec_lint.py:146`, its second entry | with a pytest plugin that keeps every `-result.md` name from the linter, `2 failed, 30 passed`, exit 1 |
+| the digest test of the linter's copy passes with the copy unchanged | the `git diff` above prints nothing | `T/test_sources_store.py` with `-k byte_for_byte` | `1 passed, 68 deselected`, exit 0 |
 | `spec-lint` exits 0 on the live tree | the same | `python -m pyforge.doctor.sources spec-lint --fail-unevaluable` in `pyforge-guild` | exit 0, one OK row for each of the nine initiatives. scribe 47.3 and steward 170.4, 172.1, 172.2 and 172.3 are now listed as skipped: scribe reads 9 files where it read 10, steward 25 where it read 29 |
 
-A result file was never among the files the source handed the linter: core's join reads a file that names a `ticket` and has no leaf `type` as that ticket's plan, and `lint_tickets` hands over the ticket's own file. So no test of that half fails on the sources this Story started from. The copy run on its own over a folder does lint a result file at `built` or `blocked`, and a finished result-only Story, because it skips by name and by plan status only. Nothing here changes that: `docs/reference/bmad-v7-agent-card.md:48` gives that command for a check by hand, and `spec-lint` does not use it.
+### Result files and the files handed over
 
-The linter is no longer given a finished result-only Story, so it does not read that file's frontmatter. On a fixture whose Story frontmatter is not valid YAML, `spec-lint` reports `spec-lint-unavailable` when the Story has a done plan and `spec-lint` when it has a done result file; `ticket-trace` on the second fixture reports `ticket-trace-unavailable` and names the file.
+A result file that names a `ticket` and has no leaf `type` is not among the files the source hands the linter, on this head and on `79ff00f5`: core's join (`pyforge.core.ticket_tree`, `_read_folder`) reads it as that ticket's plan, and `lint_tickets` returns the ticket's own file. On the live tree `lint_tickets` returned 752 files over the nine initiatives in both cases. One of them is named `-result.md`, and it is Story 88.1's Story file, whose slug ends in `-result`. So `T/test_sources_spec_lint.py:443` passes on `79ff00f5` too.
 
-The description of the `spec-lint-check` task in `pixi.toml` still says every story ticket is handed over whatever its status, and `docs/how-to/pixi-tasks.md` repeats it. It is not changed here: an edit of `pixi.toml` makes the authored pages that cite it stale, and the Story does not need one.
+### What the copy skips
+
+This was read from a run of the copy itself, `python src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py`, over fixture files in a scratch folder, once given the folder and once given each file by name.
+
+- Both ways, it skipped a file whose own frontmatter `status` or `tracker_status` reads `done` or `dropped`.
+- Both ways, it skipped a file whose plan reads `done` or `dropped`.
+- Both ways, it skipped a file whose `template` is `prfaq`, `pitch`, `narrative`, `brief` or `brand-identity`.
+- Given the folder, it also left out by name `plan.md`, names ending `-plan.md` or `-retrospective.md`, names starting `plan-` or `review-`, names starting `.` and a file in a folder starting `.`, without listing them under `files_skipped`. Given by name, those files were linted, apart from the plan files reading `done` or `dropped`, which it skipped on their own `status`.
+
+A result file that reads `done` or `dropped` does not make the copy skip its Story file: beside one, the Story file was linted. The result file itself was skipped on its own `status`, and a result file reading `built`, `blocked` or `in-review` was linted. The run did not try a status written in another case, or a ticket with both a plan and a result file.
+
+`docs/reference/bmad-v7-agent-card.md:48` gives a command that runs the copy over `<paths>`, for a check by hand. `spec-lint` does not run that command: it names each ticket file (`S/spec_lint.py`, `_argv`). So a run by hand over a folder lints a finished result-only Story, and this Story does not change that.
+
+### A finished result-only Story's frontmatter
+
+The source drops a finished result-only Story before the linter runs (`S/spec_lint.py:102`), so the linter is not given that file. On a fixture whose Story frontmatter is not valid YAML, `spec-lint` reports `spec-lint-unavailable` when the Story has a done plan and an OK `spec-lint` row when it has a done result file. `ticket-trace` on the second fixture reports `ticket-trace-unavailable` and names the file. The two `unavailable` rows were WARN in that run, which did not pass `--fail-unevaluable`.
+
+## The task description
+
+The description of the `spec-lint-check` task in `pixi.toml` said every epic and story ticket is handed over whatever its status. It now says that a story, spike or bug ticket whose result file reads `done` or `dropped` is not handed to the linter and is listed as skipped. It does not say that the linter reads a plan only, because the linter also reads the ticket file's own `status`. `docs/how-to/pixi-tasks.md` is regenerated from it with `pixi run --frozen -e pyforge-guild docs-pixi-tasks`; the same task with `-- --check` then printed `current`.
+
+Two other places still say what the description said, and are left as they are. Both are in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/`:
+
+- `prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md`, lines 1101-1102 and 1880.
+- `capabilities-pyforge-doctor/capabilities-pyforge-doctor.md:437`, the DOCTOR-CAP-106 block, which says the source filters no ticket by status. A capability's text changes through `bmad-agent-po`.
 
 ## The two findings of Story 88.1's review
 
-These answer minor findings 2 and 4 of the review in Story 88.1's result file, which is not edited.
+These answer minor findings 2 and 4 of the review in Story 88.1's result file, which this branch has not edited since `deb12ec2`.
 
-- Finding 2: `home-path-citations` exempted a done Story file whose slug ends in `-result`. `S/home_path_citations.py:232` now exempts a `-result.md` file only when it names a `ticket`. `T/test_sources_home_path_citations.py`, `test_a_done_story_file_whose_slug_ends_in_result_is_judged`, failed on the sources of `deb12ec2` with `1 failed, 81 deselected` (exit 1) and passes after.
-- Finding 4: the docstring at `T/test_live_sources_ledger.py:65` said `ledger-regression` never reads the working tree. It reads the epic ids from it, and the docstring now says so.
+- Finding 2: `home-path-citations` exempted a done Story file whose slug ends in `-result`. `S/home_path_citations.py:232` now exempts a done `-result.md` file when it names a `ticket`, and judges one that names none. `T/test_sources_home_path_citations.py`, `test_a_done_story_file_whose_slug_ends_in_result_is_judged`, run against the `src/` tree of `deb12ec2`, gave `1 failed, 81 deselected` (exit 1). It passes on this head.
+- Finding 4: the docstring at `T/test_live_sources_ledger.py:65` said `ledger-regression` never reads the working tree. It reads the epic ids from it (`S/ledger.py:598`, `epic_ids`), and the docstring now says so.
 
 ## Checks
 
-Each verdict is the command's exit code, in this worktree.
+Each verdict is the command's exit code, in this worktree, on 2026-12-24. A line that does not name a commit was run on `6033b648`, the last commit that changes a file other than this one. The red ones are first.
 
-- `pyforge-doctor-test`: exit 0, 3517 passed. Only a docstring of `S/store.py` changed after this run.
-- Steward's `test_station_tests_trigger_map.py`: exit 0, 69 passed. No test file changed after this run.
-- `lint-types` in `pyforge-guild`: exit 0. An earlier run exited 1 on one mypy error in `S/home_path_citations.py`, which was then fixed.
-- `pyforge-doctor-live-test`: not green. Its main step ran to the end six times: once it passed with 1662 tests, and five times one test failed, `test_live_sources_ticket_trace.py::test_the_source_reads_a_report_for_each_initiative_of_this_repository`, with `timed out waiting for ticket store` in the log. That file run alone passed both times (1 passed). The `ticket-trace` source runs four `tickets.py` calls at a time, and each command takes an exclusive lock on the store with a 30 s wait. A sample taken over one full run of the step saw no other test of this worktree start `tickets.py`, and nothing this Story adds starts it. Other worktrees were loading the machine (load average up to 70 on 16 cores). The suite was not run on the sources of `deb12ec2`, so it is not shown that the test fails there.
-- The task's second step, the speed-budget file, runs only when the main step passes, so it ran inside the task once: 1 failed, 3 passed, on the five-second CPU budget. Run alone it failed at load 24 (median 6.19 s of CPU) and passed at load 11 (4 passed). The budget is unchanged.
-- Not run: the full `pr-preflight`, `spec_surface_check.py` and the roadmap regeneration.
+- `detectors-ci` (`pixi run --frozen -e pyforge-guild detectors-ci`): @@DETECTORS@@
+- `docs-currency` alone (`python -m pyforge.doctor.sources docs-currency --json` in `pyforge-guild`): exit 2, 14 findings, listed below.
+- The live `ticket-trace` test run alone (`test_live_sources_ticket_trace.py` with `-k test_the_source_reads_a_report_for_each_initiative_of_this_repository`): exit 1, at a load average of 47 to 54 on 16 cores, with `timed out waiting for ticket store` for marshal and atlas.
+- `pyforge-doctor-test`: exit 0, 3517 passed.
+- `test_sources_spec_lint.py` and `test_sources_home_path_citations.py`: exit 0, 114 passed.
+- Steward's `test_station_tests_trigger_map.py`: exit 0, 69 passed.
+- `lint-types` in `pyforge-guild`: exit 0.
+- `scripts-lib-test` in `pyforge-guild`: exit 0, 1754 passed, 3 skipped.
+
+`pyforge-doctor-live-test` is not green, and the session that wrote this section did not run it whole. The builder's logs hold six runs of its main step: one passed with 1662 tests, and in five one test failed, the `ticket-trace` test above, with `timed out waiting for ticket store`. That test's file run alone passed twice in the builder's logs. The review report says the reviewer ran that one test once on `32017cd4`, at a load of 39.7 to 42.9, and it passed in 66 s. Run alone for this section it failed once, as listed above. This change starts no ticket script: a spy on `subprocess.Popen` counted no `tickets.py` start in a live `spec-lint` run or in `test_sources_spec_lint.py`, and `git diff deb12ec2` shows no change to `ticket_trace.py` or `tickets.py`. No run on the sources of `deb12ec2` is recorded, so it is not shown that the test fails there.
+
+The live task's second step, the speed-budget file, runs when the main step passes (the task joins the two with `&&`). In the builder's one run that reached it, 1 test failed and 3 passed, on the 5.0 s CPU budget. In the builder's logs that file run alone failed once (median 6.19 s of CPU) and passed once (4 passed). `git diff deb12ec2` does not touch the file.
+
+Not run: the full `pr-preflight`, the roadmap regeneration, and `spec_surface_check.py` by hand (`detectors-ci` runs a `spec-surface` row).
+
+### Pages `docs-currency` lists
+
+No `verified:` date was moved. The lead re-reads and re-dates these pages.
+
+This Story made these stale:
+
+- `docs/how-to/run-and-understand-detectors.md`, whose source `sources/spec_lint.py` this Story changed.
+- Nine pages that cite `pixi.toml` and were not listed before its description was edited: `docs/tutorials/getting-started.md`, `docs/tutorials/onboard-a-machine.md`, `docs/tutorials/local-platform-development.md`, `docs/how-to/ai-engine-operations.md`, `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md`, `docs/how-to/host-nebari.md`, `docs/how-to/run-herald-live-backend-locally.md`, `docs/how-to/troubleshooting-recipe-builds.md` and `docs/how-to/run-and-read-pr-preflight.md`.
+- `docs/how-to/presentation-deck.md`, which cites `pixi.toml` too and was already listed for `docs/foundry/capability-id-map.yaml`.
+
+It also lists three pages for other reasons:
+
+- `docs/how-to/driving-a-pyforge-station-backlog.md`, for `sources/ledger.py`, which Story 88.1 changed.
+- `docs/explanation/the-tier-model-and-data-flow.md`, for `docs/foundry/capability-id-map.yaml`, last changed by `dab3ff93`.
+- `docs/reference/roadmap.md`, stale against its generator. It was listed before the description was edited, and it was not traced to a commit.
 
 ## Review
