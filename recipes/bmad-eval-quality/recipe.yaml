@@ -37,10 +37,10 @@ tests:
           - eval-quality compile --in "${PREFIX}/lib/node_modules/eval-quality/corpus/dev/contracts/satisfied-declarations.json" > /dev/null
           - eval-quality-gates --help | grep -q "eval-quality-gates <gate>"
         else:
-          - eval-quality.bat --version
-          - eval-quality.bat --help | findstr /C:"eval-quality score"
-          - eval-quality.bat compile --in "%PREFIX%\lib\node_modules\eval-quality\corpus\dev\contracts\satisfied-declarations.json" > NUL
-          - eval-quality-gates.bat --help | findstr /C:"eval-quality-gates <gate>"
+          - call eval-quality.bat --version | findstr /C:"${{ version }}"
+          - call eval-quality.bat --help | findstr /C:"eval-quality score"
+          - call eval-quality.bat compile --in "%PREFIX%\lib\node_modules\eval-quality\corpus\dev\contracts\satisfied-declarations.json" > NUL
+          - call eval-quality-gates.bat --help | findstr /C:"eval-quality-gates <gate>"
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-eval-quality
@@ -84,7 +84,7 @@ extra:
   cfe-pip-check: "false:not-a-python-package"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-eval-quality-feedstock
-  cfe-forge-recipe-updates-needed: none
+  cfe-forge-recipe-updates-needed: [windows-test-call, nodejs-floor]
   cfe-forge-blocker-list: []
   cfe-last-checked: "2026-12-24T17:45:00Z"
   cfe-generated-by-version: 8.85.2
@@ -129,7 +129,7 @@ extra:
 #    # build` now runs (tsconfig-gates.json, rootDir scripts/ -> dist/gates/).
 #    # Probed on the extracted archive before wiring: --help exits 0, no gate
 #    # given exits 64. Wired a wrapper + .bat shim + --help smoke test; the
-#    # two build scripts now emit both entry points from one list. engines,
+#    # two build scripts then emitted both entry points from one list. engines,
 #    # the one prod dep (zod) and `files` are unchanged. New OPTIONAL peer dep
 #    # typescript >=5.7.0 is NOT vendored (`npm ci --omit=dev` never installs
 #    # optional peers) — the TypeScript-scanning gates need it on the
@@ -155,8 +155,11 @@ extra:
 #    # (eval-quality >=10.3.0) for tea-evaluate.
 #    # 2026-12-24: mirror synced to the conda-forge feedstock at 10.3.0 build 1
 #    # (commit bbd28a3ffc). recipe.yaml, build.sh and build.bat are the feedstock's
-#    # text. host and run take nodejs unpinned; the mirror had 24.* and >=22.20.0,
-#    # the floor package.json's engines names. build.sh writes the two sh wrappers
+#    # text, but for the Windows test lines (below). host and run take nodejs
+#    # unpinned; the mirror had 24.* and >=22.20.0, the floor package.json's
+#    # engines names, so a solve may now pair the package with an older node.
+#    # The mirror keeps the feedstock's line, because two builds of one number
+#    # with different dependencies would be worse. build.sh writes the two sh wrappers
 #    # only: the feedstock builds the noarch package on win_64 too, where build.bat
 #    # writes the two .bat files.
 # build:
@@ -167,10 +170,13 @@ extra:
 #    # Wrappers in bin/ (build.sh) and Scripts/ (build.bat), never npm install -g
 #    # symlinks, per G6/G100 and the bmad-method feedstock pattern.
 # tests:
-#    # --version prints the bare package.json version ('1.4.1'), which now
+#    # --version prints the bare package.json version, which now
 #    # equals the conda version since the recipe is tag-sourced (under the
 #    # retired commit pin it was '0.2.0' vs conda '0.2.0.dev0' — re-check this
 #    # assertion on every bump, per G110's bin/metadata re-read rule).
 #    # compile takes --in <path> (a positional is 'unknown flag').
+#    # The feedstock's Windows lines name each .bat without `call`, so the first
+#    # one ends the test script and the version is compared with nothing. The
+#    # mirror's lines use `call` and compare it; the package is the same.
 #    # Exit codes (AD-21): 0 ok, 1 CONCERNS under --strict, 2 FAIL, 3 invalid.
 ####

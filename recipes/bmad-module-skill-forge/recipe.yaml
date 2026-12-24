@@ -123,5 +123,5 @@ extra:
 #   had neither. The feedstock builds against an unpinned nodejs, one variant
 #   per major. The mirror kept a floor of 22 and an ignore_run_exports for the
 #   workspace's Node pin until 2026-12-24; no environment of the workspace takes
-#   this package since steward Story 173.2, so both are gone.
+#   this package since steward Story 173.1, so both are gone.
 ####
