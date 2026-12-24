@@ -1,29 +1,31 @@
 ---
 title: "a Story built under BMAD v7 is in the flag gate's scope"
 ticket: 2
-status: done
+status: in-review
 ---
 ## Verification & AC Proof
 
 The commands ran on branch `w46b-doctor-2`, base `3572711b`, on 2026-12-24. The integration branch was merged in at
 `2c9a3246`; a line that says "after the merge" was run on a head that holds it. "Fix round" is the round after the review of
-`543afbf9`; its runs were made at `f441fab4` where the line names no other head. A test command ran from the root as
+`543afbf9`; its runs were made at `f441fab4` where the line names no other head. "Third round" is
+the round on `2205f6fa` for the flag inventory; its runs were made on the scripts of `6273d2f7`. A test command ran from the root as
 `.pixi/envs/<env>/bin/python -m pytest <file> -q`; the environment is `pyforge-guild` where the row names no other.
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| A v7 Story of `type: story` with no key is refused by the gate | `scripts/flag_rule.py:386`, `scripts/flag_gate_check.py:401`, `:809`, `:841` | `tests/scripts/test_flag_gate_check.py:3119` | Red with the base scripts: exit 1, the gate answered `(0, [])`. Green: exit 0 |
-| The key is read from the Story file, not from the plan or the result file beside it | `scripts/flag_gate_check.py:351`, `:603` | `tests/scripts/test_flag_gate_check.py:3214`, `:3279`, `:3423` | Red with the base scripts for the first two: exit 1. The third was added after a changed line passed the other tests; it is red against that line (exit 1, 1 failed) and green on the tree |
-| A Story in scope with no Story file and no plan is refused by name | `scripts/flag_gate_check.py:198`, `:809` | `tests/scripts/test_flag_gate_check.py:3246` | Red with the base scripts: exit 1. Green: exit 0 |
-| A Story file whose `type` is `Story`, `task` or missing is refused by the tree mode and by `--spec` (fix round, F6) | `scripts/flag_rule.py:72`, `scripts/flag_gate_check.py:199`, `:385`, `:794` | `tests/scripts/test_flag_gate_check.py:3445`, `:3478`, `:3506`; `tests/scripts/test_flag_rule.py:561` | Red on `543afbf9`: exit 1, 6 failed; `--spec` exited 0 on the three files. Green: exit 0 |
-| A ticket's kind is read from its Story file, and an unknown kind is judged as a Story (fix round, F4) | `scripts/flag_gate_check.py:345`, `scripts/flag_rule.py:394` | `tests/scripts/test_flag_gate_check.py:3521`, `:3539`; `tests/scripts/test_flag_rule.py:546` | Green on `543afbf9`. Red with the reviewer's change of each line: exit 1, 1 failed; exit 1, 4 failed |
-| The warned list takes a Story's status from the result file beside its Story file (fix round, F4) | `scripts/flag_inventory.py:725` | `tests/scripts/test_flag_inventory.py:1175` | Green on `543afbf9`. Red with the reviewer's change of the line: exit 1, 1 failed |
+| A v7 Story of `type: story` with no key is refused by the gate | `scripts/flag_rule.py:386`, `scripts/flag_gate_check.py:408`, `:817`, `:849` | `tests/scripts/test_flag_gate_check.py:3119` | Red with the base scripts: exit 1, the gate answered `(0, [])`. Green: exit 0 |
+| The key is read from the Story file, not from the plan or the result file beside it | `scripts/flag_gate_check.py:358`, `:610` | `tests/scripts/test_flag_gate_check.py:3214`, `:3279`, `:3423` | Red with the base scripts for the first two: exit 1. The third was added after a changed line passed the other tests; it is red against that line (exit 1, 1 failed) and green on the tree |
+| A Story in scope with no Story file and no plan is refused by name | `scripts/flag_gate_check.py:198`, `:817` | `tests/scripts/test_flag_gate_check.py:3246` | Red with the base scripts: exit 1. Green: exit 0 |
+| A Story file whose `type` is `Story`, `task` or missing is refused by the tree mode and by `--spec` (fix round, F6) | `scripts/flag_rule.py:72`, `scripts/flag_gate_check.py:199`, `:392`, `:801` | `tests/scripts/test_flag_gate_check.py:3445`, `:3478`, `:3506`; `tests/scripts/test_flag_rule.py:561` | Red on `543afbf9`: exit 1, 6 failed; `--spec` exited 0 on the three files. Green: exit 0 |
+| A ticket's kind is read from its Story file, and an unknown kind is judged as a Story (fix round, F4) | `scripts/flag_gate_check.py:352`, `scripts/flag_rule.py:394` | `tests/scripts/test_flag_gate_check.py:3521`, `:3539`; `tests/scripts/test_flag_rule.py:546` | Green on `543afbf9`. Red with the reviewer's change of each line: exit 1, 1 failed; exit 1, 4 failed |
+| The warned list takes a Story's status from the result file beside its Story file (fix round, F4) | `scripts/flag_inventory.py:763` | `tests/scripts/test_flag_inventory.py:1175` | Green on `543afbf9`. Red with the reviewer's change of the line: exit 1, 1 failed |
 | Marshal's dispatch refuses the same Story by the gate's own answer | no change to marshal's source | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_refuses_a_v7_story_with_no_flag_key_live_tree.py:89`, in `pyforge-marshal` | Red with the base scripts: exit 1, 1 failed, 1 passed, the verdict was `pass`. Green: exit 0, 2 passed |
 | A spike, a bug and a Story minted before 2026-12-24 stay out of scope | `scripts/flag_rule.py:73`, `:184`; `scripts/flag_rule_baseline.py:60`, `:128`, `:148`; `docs/governance/flag-rule-baseline.json` | `tests/scripts/test_flag_gate_check.py:3174`; `tests/scripts/test_flag_rule.py:546`, `:790`, `:839`; `python scripts/flag_rule_baseline.py --stamp-v7` | Red with the base scripts: exit 1. Green: exit 0. The stamp: exit 0, 94 Stories at `c8d9f0e1`; a second run exits 1 and refuses |
 | The mandates name the v7 Story | `_bmad/custom/bmad-agent-po.toml:13`, `_bmad/custom/bmad-agent-dev.toml:63` | `src/shared/packages/pyforge-marshal/tests/meta/test_flag_mandate_overrides.py:148`, in `pyforge-marshal` | Red: exit 1, 1 failed, 4 passed. Green: exit 0, 5 passed |
 | The roster holds the sixth value and its meaning | `docs/governance/guild-roster.json:124`, `:137` | `tests/scripts/test_flag_rule.py:87`, `:107` | `:87` red with the base roster: exit 1. Green, both: exit 0. `:107` was not run against the base roster |
 | `flag-gate-check` exits 0 on the live tree | 28 Story files carry a key | `pixi run --frozen -e pyforge-guild flag-gate-check` | Exit 0 after the merge and in the fix round: 2397 judged, 0 fail, 0 warn. Red before the keys: exit 1, 28 fail; with 24 keys: exit 1, 4 fail |
-| The inventory reports equal a fresh run | `docs/governance/flag-inventory/`, `scripts/flag_inventory.py:725` | `python scripts/flag_inventory.py --out-dir <scratch>`, then `diff -r -I '^- Read at SHA'` against the tracked folder; `tests/scripts/test_flag_inventory.py:690` | Exit 0 and exit 0. The line `Read at SHA` was left out of the comparison. The test: red with the base scripts, exit 1; green, exit 0 |
+| The inventory reports equal a fresh run | `docs/governance/flag-inventory/`, `scripts/flag_inventory.py:763` | `python scripts/flag_inventory.py --out-dir <scratch>`, then `diff -r -I '^- Read at SHA'` against the tracked folder; `tests/scripts/test_flag_inventory.py:690` | Exit 0 and exit 0. The line `Read at SHA` was left out of the comparison. The test: red with the base scripts, exit 1; green, exit 0 |
+| In a checkout the reports count what git tracks (third round) | `scripts/flag_inventory.py:181`, `:343`, `:451`; `scripts/flag_gate_check.py:294` | `tests/scripts/test_flag_inventory.py:1303`, `:1334`, `:1349`, `:1372`; `scripts/flag_inventory.py` again with a stray file in `src/shared/packages/pyforge-mason/.mypy_cache/`, which CUTOVR-CAP-4's surface holds, and in a clone; each `diff -r` against the tracked reports | Red on `2205f6fa`: exit 1, 4 failed. Green: exit 0. With the stray file: exit 0. In the clone: exit 0, the line `Read at SHA` left out |
 | The suites of each package touched exit 0 | | See "Suites" | Doctor's first suite, marshal's two: exit 0. Doctor's live suite: exit 1 on one speed-budget test, exit 0 when that file ran alone, twice. The suites of steward, core, scribe, herald and warden: **not run** |
 
 The four Stories that carried no key at `4d358764`. The values are the lead's reading of 2026-12-24. The review refused
@@ -58,10 +60,15 @@ one of them, `detector-or-gate` for warden 40.1, and the lead changed two others
 - Fix round, the reviewer's three changed lines on the scripts of `543afbf9`, one at a time,
   `-k "unknown_kind or tickets_kind or warned_storys or came_from_v6"`: exit 1 each, with 1, 1 and 4 failed.
 
+- Third round, the four new tests of `test_flag_inventory.py`, `-k "in_a_checkout or listing_that_fails"`, on the scripts of
+  `2205f6fa`: exit 1, 4 failed. Five changed lines of the filter, one at a time, with the same selection: exit 1 each.
+- Third round, the former script with the same stray file: the row CUTOVR-CAP-4 moved from `(+135 more)` to `(+138 more)`.
+
 ### Green runs
 
 - `test_flag_gate_check.py`, `test_flag_rule.py`, `test_flag_inventory.py`: exit 0, 550 passed, 1 skipped. At the base:
   exit 0, 523 passed, 1 skipped. After the merge: exit 0, 550 passed, 1 skipped. Fix round: exit 0, 561 passed, 1 skipped.
+  Third round: exit 0, 565 passed, 1 skipped.
 - Marshal's `test_dispatch_flag_gate.py`, the new live-tree test and `test_flag_mandate_overrides.py`: exit 0, 41 passed;
   fix round, the same.
 - Steward's `test_station_tests_trigger_map.py`: exit 0, 72 passed.
@@ -95,14 +102,16 @@ one of them, `detector-or-gate` for warden 40.1, and the lead changed two others
 - Fix round: `flag-gate-check`, `deferred-work-check`, `ticket-trace-check`, `lint-types`, `spec-lint-check`,
   `v6-planning-path-check`, `cap-citation-check`, `story-status-check`, `governance-currency`: exit 0 each.
   `docs-currency-check`: exit 2, the five findings named above. The inventory comparison above: exit 0.
-- `git diff --check 3572711b HEAD`: exit 0; fix round, exit 0.
+- Third round: `flag-gate-check`, `lint-types`, `ticket-trace-check`, `deferred-work-check`, `home-path-citations-check`,
+  `v6-planning-path-check`, `spec-lint-check`, `story-status-check`: exit 0 each.
+- `git diff --check 3572711b HEAD`: exit 0; fix round, exit 0; third round, exit 0.
 - `tickets.py status` for doctor, marshal and steward: exit 0 each. On a scratch copy of the store, `tickets.py mark` of a
   Story that carries a key exits 0, and spec-lint on that copy after it exits 0.
 
 ### Suites
 
-Run after the merge, one after the other, each as
-`~/.cache/pyforge-w46/when-quiet-ends.sh pixi run --frozen -e pyforge-<station> <task>`.
+Run after the merge, one after the other, each as `pixi run --frozen -e pyforge-<station> <task>` behind this effort's wait
+script, which starts a command when no other session's gate runs.
 
 | Task | Exit code | Output |
 | --- | --- | --- |
@@ -130,10 +139,18 @@ fresh run exits 0.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Before, read at `812dd9ca` | 5 | 2 | 13 | 48 | 5 | 12 | 15 | 2 | 102 |
 | After | 5 | 3 | 13 | 50 | 5 | 13 | 19 | 2 | 110 |
+| Third round, read at `6273d2f7` | 5 | 3 | 13 | 50 | 5 | 13 | 19 | 2 | 110 |
+
+Five rows changed in the third round, each in the paths it lists: HERALD-CAP-23 from `(+14149 more)` to `(+360 more)`,
+MASON-CAP-1 from 342 to 335, STEWRD-CAP-202 from 855 to 804, STEWRD-CAP-204 from 13898 to 109 and CUTOVR-CAP-4 from 153 to
+95.
 
 ### Not run or not verified
 
-- The whole suites of steward, core, herald, scribe and warden. In the fix round, no whole suite of any station.
+- The whole suites of steward, core, herald, scribe and warden. In the fix round and
+  the third round, no whole suite of any station.
+- A path of a `Surface` that Doctor's resolver finds at the root as an untracked file, while the package holds a tracked one
+  of that name: the report calls it absent. 0 of the 1270 fragments read on the live tree resolve below the package.
 - `tickets.py move` on a Story of the v7 list. The sentence on the page rests on the review's run (F7).
 - `pr-preflight`, `detectors-ci`, the spec surface check and its stamp, and the regeneration of
   `docs/reference/roadmap.md`.
@@ -157,8 +174,11 @@ Two rounds by one independent reviewer, who did not build the Story. The reports
 | Point of round 2 | What the lead did |
 | --- | --- |
 | G1, the reason for herald 76.2 | the reviewer's text, in the Story file and in the table above |
-| G2, the message of `flag-story-type-unknown` on a note | `scripts/flag_gate_check.py:801` says where a note goes |
+| G2, the message of `flag-story-type-unknown` on a note | `scripts/flag_gate_check.py:809` says where a note goes |
 | G3, the page on a listed Story, a spike and a bug | `docs/reference/story-spec-flag-block.md:63` names them |
 | G4, one word of a commit message | no change |
+
+- After round 2 the lead found that the flag inventory counted files git ignores; the third round of this file, on
+  `2205f6fa`, answers it and waits for its recheck.
 
 - Verdict: PASS
