@@ -5064,13 +5064,13 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: medium
   status: open
 
-### DW-doctor-89-1: Four shipped literals hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+### DW-doctor-89-1: Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
-  summary: Four shipped literals hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
-  evidence: 2026-12-24, an `ast` pass over the tracked `*.py` files outside the test folders and `archive/`, for a literal that holds five or more station names. `src/platform/mcp_host/app.py:79` (`DEFAULT_STATIONS`, with `flags`), `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py:59` (`DEFAULT_TIER`, with five more environments), `scripts/fleet_scan.py:2921` (`PROGRAM_DREAM`, a dict, with `presenton-pixi-image`) and `scripts/cap_citation_rewrite.py:84` (`OWNER_WORDS`, with seven more words). `git grep` for the four names finds one test file, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, and it does not compare the value with the roster. The pass also printed `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py:33`, whose own test holds it to the roster, and a tuple of five stations at `scripts/fleet_scan.py:686`.
+  summary: Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+  evidence: 2026-12-24, an `ast` pass over the tracked `*.py` files outside the test folders and `archive/`, for a tuple, list or set, a dict's keys, or a string that is no docstring, holding all eight station names and at least one entry more. `src/platform/mcp_host/app.py:79` (`DEFAULT_STATIONS`, with `flags`), `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py:59` (`DEFAULT_TIER`, with five more environments), `scripts/fleet_scan.py:2921` (`PROGRAM_DREAM`, a dict, with `presenton-pixi-image`), `scripts/cap_citation_rewrite.py:84` (`OWNER_WORDS`, with seven more words) and `scripts/bmad_v7_fold_guild.py:78` (`OTHER_SPEC_WORD`, a pattern that names `vocabulary` before the stations). `git grep -w` for those five names over the test folders finds one file, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, and it does not compare the value with the roster. The pass also printed `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py:33`, whose own test, `src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py`, holds it to the roster. A tuple of five stations is at `scripts/fleet_scan.py:686`; this pass did not look for fewer than eight.
   location: src/platform/mcp_host/app.py:79
-  origin: spec-deferred af4b52cdee01 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred b1d6db1a03a6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
