@@ -1878,11 +1878,13 @@ def harness_window_breaks(files: Mapping[str, bytes]) -> list[str]:
     return broken
 
 
-#: The seven harnesses the Skills CLI installs the estate's skills for (operator rulings 2026-12-07 (x), 'Several
-#: harnesses', and (aa), 'All seven'), each with the one folder it scans for project skills, as
-#: `docs/governance/bmad-module-set.toml` records them: Claude Code reads `.claude/skills`, Devin `.devin/skills`, and
-#: the other five `.agents/skills`, the one real tree (ruling (bd), 'One real tree for everything'). Every skill is a
-#: real folder there; the other two folders hold one relative link for each (steward Story 164.9). Scribe Story 44.7.
+#: The seven harnesses the module set names (operator rulings 2026-12-07 (x), 'Several harnesses', and (aa), 'All
+#: seven'), each with the one folder it scans for project skills, as `docs/governance/bmad-module-set.toml` records
+#: them: Claude Code reads `.claude/skills`, Devin `.devin/skills`, and the other five `.agents/skills`, the one real
+#: tree (ruling (bd), 'One real tree for everything'). The Skills CLI is given three ids for those three folders,
+#: `claude-code`, `devin` and `universal`, and no id for each harness (STEWRD-CAP-213). Every skill is a real folder
+#: under `.agents/skills`; the other two folders hold one relative link for each (steward Story 164.9). Scribe Story
+#: 44.7.
 SKILL_DIRS: Mapping[str, str] = {
     "claude-code": ".claude/skills",
     "devin": ".devin/skills",
@@ -2763,11 +2765,11 @@ def test_each_recorded_rewording_rewords_a_kept_cell_once() -> None:
 # ---------------------------------------------------------------- Story 46.4: the team-memory index in every harness
 # Story 46.4 (SCRIBE-CAP-42; operator ruling 2026-12-19 (ek), principle P1): the team-memory index reaches each
 # harness through the surface that harness loads without being asked. `scripts/harness_projection.py` holds one row
-# for each of the seven harnesses the Skills CLI installs for (SKILL_DIRS), each naming its surface and the vendor
-# behaviour it rests on, with the level the repository can claim, or the reason it has none (Codex). The generator's
-# own check exits 1 on a copy that is missing, differs from a fresh render or is untracked; these cases hold the
-# table's shape and hold each copy to the same render, so a row with neither a surface nor a reason, or a copy that
-# drifted, reds the scribe suite as well as the generator.
+# for each of the seven harnesses the module set names (SKILL_DIRS; the Skills CLI is given three ids for them,
+# STEWRD-CAP-213), each naming its surface and the vendor behaviour it rests on, with the level the repository can
+# claim, or the reason it has none (Codex). The generator's own check exits 1 on a copy that is missing, differs from a
+# fresh render or is untracked; these cases hold the table's shape and hold each copy to the same render, so a row with
+# neither a surface nor a reason, or a copy that drifted, reds the scribe suite as well as the generator.
 
 INDEX_KINDS = ("import", "rendered-file", "rendered-block", "none")
 INDEX_LEVELS = ("documented", "live-verified")
@@ -2994,3 +2996,96 @@ def test_the_index_text_is_in_neither_agents_md_nor_the_invariants_card() -> Non
         assert [line for line in hub_lines if line in text] == [], rel
     assert len((_repo_root() / "AGENTS.md").read_bytes()) <= DEVIN_FILE_BYTES
     assert len((_repo_root() / INVARIANTS_CARD).read_bytes()) <= CARD_MAX_BYTES
+
+
+# ---------------------------------------------------------------- Story 49.1: where a status sits, and `spin` parked
+# Story 49.1 (SCRIBE-REQ-29, SCRIBE-CAP-27; operator ruling 2026-12-24, 'Reword both (Recommended)'): a build may
+# record a Story's status in its result file, and `marshal factory spin` refuses while marshal's loop homes are parked
+# (MARSHL-CAP-309). So no live instruction line says a Story has one "only status" without naming the result file, and
+# none names the `spin` verb without saying it is parked. A sentence wraps over lines on the on-trigger page and in
+# `CLAUDE.md`, so each list item, table row or paragraph is read whole. The Story that un-parks the loop homes removes
+# the `spin` clause.
+
+PLAN_FILE_NAME = "story-<slug>-plan.md"
+RESULT_FILE_NAME = "story-<slug>-result.md"
+_ONLY_STATUS = re.compile(r"\bonly status\b", re.I)
+_NAMES_RESULT_FILE = re.compile(r"-result\.md|\bresult file\b", re.I)
+_SPIN_VERB = re.compile(r"\bfactory spin\b|`spin`")
+_BLOCK_OPENER = re.compile(r"^\s*(?:[-*+] |\d+\. |#|\|)")
+
+
+def _blocks(numbered: Iterable[tuple[int, str]]) -> list[tuple[int, str]]:
+    """Each list item, table row or paragraph as one line of text, with the number of its first line."""
+    blocks: list[tuple[int, list[str]]] = []
+    last = None
+    for n, line in numbered:
+        if line.strip():
+            # A gap in the numbering is a fenced-off region or the frontmatter: it ends the block too.
+            if last is None or n != last + 1 or _BLOCK_OPENER.match(line):
+                blocks.append((n, []))
+            blocks[-1][1].append(line.strip())
+            last = n
+        else:
+            last = None
+    return [(n, " ".join(lines)) for n, lines in blocks]
+
+
+def status_and_spin_breaks(rel: str, numbered: Iterable[tuple[int, str]]) -> list[str]:
+    """Each block that names an only status without the result file, or the `spin` verb without "parked"."""
+    problems: list[str] = []
+    for n, block in _blocks(numbered):
+        if _ONLY_STATUS.search(block) and not _NAMES_RESULT_FILE.search(block):
+            problems.append(f'{rel}:{n}: says "only status" and does not name the result file')
+        if _SPIN_VERB.search(block) and "parked" not in block.casefold():
+            problems.append(f"{rel}:{n}: names the spin verb and does not say it is parked")
+    return problems
+
+
+def test_no_live_instruction_line_names_an_old_status_holder_or_offers_spin() -> None:
+    root = _repo_root()
+    surfaces = dict.fromkeys((*INSTRUCTION_FILES, *PER_HARNESS_FILES, ON_TRIGGER_PAGE, NOTES_PAGE))
+    problems = [
+        problem
+        for rel in surfaces
+        for problem in status_and_spin_breaks(rel, live_lines((root / rel).read_text(encoding="utf-8")))
+    ]
+    assert problems == [], "\n".join(problems)
+
+
+def test_dream_first_items_name_the_result_file_and_say_spin_is_parked() -> None:
+    section = _section_named(_agents_md().read_text(encoding="utf-8"), "Dream-first workflow")
+    assert section is not None, "AGENTS.md has no Dream-first workflow section"
+    items = dict(_PAGE_ITEM.findall(section))
+    assert PLAN_FILE_NAME in items["2"] and RESULT_FILE_NAME in items["2"], items["2"]
+    assert "parked" in items["3"], items["3"]
+
+
+_NO_RESULT = 'says "only status" and does not name the result file'
+_NOT_PARKED = "names the spin verb and does not say it is parked"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("2. A Story's plan, `story-<slug>-plan.md`, holds its only status.", [f"f:1: {_NO_RESULT}"]),
+        ("  the Story, whose plan's own `status` is the only\n  status.", [f"f:1: {_NO_RESULT}"]),
+        ("3. Run a story with `marshal factory dispatch` or `spin`.", [f"f:1: {_NOT_PARKED}"]),
+        ("`marshal factory spin` drives a whole epic.", [f"f:1: {_NOT_PARKED}"]),
+        ("- `marshal factory spin` is\n  parked.", []),
+        ("1. Use `spin`.\n2. The loop homes are parked.", [f"f:1: {_NOT_PARKED}"]),
+        ("Use `spin`.\n\nThe loop homes are parked.", [f"f:1: {_NOT_PARKED}"]),
+        ("Its only status sits in its plan, or in `story-<slug>-result.md`.", []),
+    ],
+    ids=[
+        "plan-only",
+        "wrapped-only-status",
+        "spin-offered",
+        "factory-spin-offered",
+        "wrapped-parked",
+        "parked-in-the-next-item",
+        "parked-in-the-next-paragraph",
+        "result-file-named",
+    ],
+)
+def test_status_and_spin_guard_names_each_break(text: str, expected: list[str]) -> None:
+    assert status_and_spin_breaks("f", _numbered(text)) == expected
