@@ -329,6 +329,18 @@ def test_git_refuses_a_fixture_author_given_on_the_command_line_and_lists_the_ke
     assert "  author: t@example.com\n" in said
     assert f"  local\tfile:.git/config\tuser.email {A_REAL_ADDRESS}\n" in said
     assert "committer:" not in said
+    assert "`--reset-author`" in said, "an amended or picked fixture commit is refused until its author is reset"
+
+
+def test_git_refuses_the_pair_though_the_name_holds_a_carriage_return(tmp_path: Path) -> None:
+    """Read as text, a carriage return inside the name would break git's line in two, and the address with it."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", "t@example.com")
+    _config(repo, env, "user.name", "a\rb")
+    refused = _commit(repo, env)
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "  author: t@example.com\n" in said and "  committer: t@example.com\n" in said
 
 
 def test_git_lists_every_key_that_sets_an_email_with_the_scope_and_file_git_reports(tmp_path: Path) -> None:

@@ -159,14 +159,13 @@ def is_fixture_email(email: str) -> bool:
 
 def _git_line(*args: str, env: dict[str, str] | None = None) -> str | None:
     """One git command's output, or ``None`` when git is unavailable or the command fails. A name git holds in
-    another encoding is read with its odd bytes replaced: the address is what this hook judges."""
+    another encoding is read with its odd bytes replaced: the address is what this hook judges. The bytes are decoded
+    here and not by ``subprocess``, whose text mode would turn a carriage return inside a name into a line break."""
     try:
-        result = subprocess.run(
-            ["git", *args], capture_output=True, encoding="utf-8", errors="replace", check=False, env=env
-        )
+        result = subprocess.run(["git", *args], capture_output=True, check=False, env=env)
     except OSError:
         return None
-    return result.stdout.rstrip("\n") if result.returncode == 0 else None
+    return result.stdout.decode("utf-8", errors="replace").rstrip("\n") if result.returncode == 0 else None
 
 
 def _commit_identities() -> list[tuple[str, str]]:

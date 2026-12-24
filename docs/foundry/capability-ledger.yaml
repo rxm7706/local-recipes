@@ -6635,7 +6635,7 @@ capabilities:
     heading: Steward's `commit-msg` hook shall refuse a commit whose author or committer email has no domain or sits in a reserved or single-label one
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
-    note: never built; steward Story 171.1 (in-progress, minted 2026-12-23 at the operator's ask) carries it (rule 7)
+    note: built by steward Story 171.1 (done 2026-12-23); modes.md rule 10 now reads `rebuild` for it, and the row keeps `B-only` until the operator sets the mode
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
