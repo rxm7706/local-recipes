@@ -339,6 +339,7 @@ def _land_only_verification_writer_id() -> str:
 
 
 _CAP4_VERIFICATION_EVAL_FAILED = "MRS-DISP-062"
+# The land-only gate's two codes, MRS-DISP-063 and MRS-DISP-074, are its verdict's `refusal_code` (Story 142.1).
 
 # Epic 110 (FTFLAG-CAP-7): the behaviour-shaped kill switches this module reads, spelled
 # literally so the gate's orphan check and the retirement walk can find them.

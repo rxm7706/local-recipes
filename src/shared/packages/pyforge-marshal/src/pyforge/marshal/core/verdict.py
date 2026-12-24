@@ -1255,8 +1255,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # re-run -- a pending or red signal is never passing (AD-8).
     "MRS-DISP-056": Verdict.ERROR,
     "MRS-DISP-057": Verdict.ERROR,
-    # Story 85.1 (CAP-286): verification fix turn — start failure, wall-clock
-    # budget exceeded, or re-verification still refused after one turn.
+    # Story 85.1 (CAP-286): verification fix turn — not started, over its wall-clock budget, or still refused after it.
     "MRS-DISP-058": Verdict.ERROR,
     "MRS-DISP-059": Verdict.ERROR,
     "MRS-DISP-060": Verdict.ERROR,
@@ -1280,8 +1279,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-DISP-071": Verdict.ERROR,
     "MRS-DISP-072": Verdict.ERROR,
     "MRS-DISP-073": Verdict.ERROR,
-    # Marshal Story 142.1 (CAP-314): a review the file names states no verdict, so the land-only path refuses.
-    "MRS-DISP-074": Verdict.ERROR,
+    "MRS-DISP-074": Verdict.ERROR,  # Marshal Story 142.1 (CAP-314): a review the file names states no verdict.
     "MRS-SPIN-017": Verdict.WARN,
     # Story 28.3 (Genesis seeds the token-economy kit,
     # SPEC-marshal-token-economy CAP-3/CAP-4): a kit item that preflight
