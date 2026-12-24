@@ -146,7 +146,7 @@ def test_the_argv_names_every_ticket_file_and_no_archive_ledger_research_or_comp
 def test_a_finished_result_only_story_is_not_handed_to_the_linter_and_is_listed_as_skipped(
     tmp_path: Path, linter_path: Path, monkeypatch: pytest.MonkeyPatch, status: str
 ) -> None:
-    """Doctor Story 88.2 (DOCTOR-CAP-115): the linter reads a status from a plan only, so the source leaves out a
+    """Doctor Story 88.2 (DOCTOR-CAP-115): the linter takes a ticket's status from the ticket file or its plan and never from a result file, so the source leaves out a
     Story whose result file reads ``done`` or ``dropped``. A Story whose plan reads ``done`` is handed as before, for
     the linter to skip. The second entry's title makes its story file's name end in ``-result.md``: it is handed, and
     neither result file is."""

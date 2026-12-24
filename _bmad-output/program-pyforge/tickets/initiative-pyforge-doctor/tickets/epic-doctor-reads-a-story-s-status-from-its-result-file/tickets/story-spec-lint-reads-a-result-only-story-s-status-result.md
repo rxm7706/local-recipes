@@ -15,7 +15,7 @@ In the table, `S/` is `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sou
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| a done Story with a result file and no plan is skipped as a done Story with a plan is | `S/store.py:638` names the tickets whose result file reads `done` or `dropped`; `S/spec_lint.py:101` leaves them out of the files handed to the linter and `:142` lists them under `files_skipped` | `T/test_sources_spec_lint.py:146` (what the linter is handed) and `:418` (the packaged linter), each for `done` and `dropped` | before: `4 failed, 28 passed`, exit 1; the run with the packaged linter reported `pyforge-atlas: 1 lint findings (ste-vague-qualifier 1)`. After: `32 passed`, exit 0 |
+| a done Story with a result file and no plan is skipped as a done Story with a plan is | `S/store.py:638` names the tickets whose result file reads `done` or `dropped`; `S/spec_lint.py:102` leaves them out of the files handed to the linter and `:142` lists them under `files_skipped` | `T/test_sources_spec_lint.py:146` (what the linter is handed) and `:418` (the packaged linter), each for `done` and `dropped` | before: `4 failed, 28 passed`, exit 1; the run with the packaged linter reported `pyforge-atlas: 1 lint findings (ste-vague-qualifier 1)`. After: `32 passed`, exit 0 |
 | a Story whose result file reads `in-review`, `built` or `blocked` is still linted | the same | `T/test_sources_spec_lint.py:432` | passed before and after |
 | a result file at `built` or `blocked` is not linted as a spec | `S/store.py:619`, `lint_tickets`, returns the initiative, epic, story, spike and bug files. This held before this Story; see below | `T/test_sources_spec_lint.py:443` | passed before and after. With the source made to hand over each result file (a pytest plugin outside the tree), `6 failed, 26 passed`, exit 1, both of these cases among them |
 | a Story file whose slug ends in `-result` is judged by the join, not by its name | `S/store.py:648` tests the name of the file core's join gave the Story (`row.plan`), not the Story file's | `T/test_sources_spec_lint.py:146`, its second entry | with a pytest plugin that keeps every `-result.md` name from the linter, `2 failed, 30 passed`, exit 1 |
@@ -88,10 +88,24 @@ This Story made these stale:
 - Nine pages that cite `pixi.toml` and were not listed before its description was edited: `docs/tutorials/getting-started.md`, `docs/tutorials/onboard-a-machine.md`, `docs/tutorials/local-platform-development.md`, `docs/how-to/ai-engine-operations.md`, `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md`, `docs/how-to/host-nebari.md`, `docs/how-to/run-herald-live-backend-locally.md`, `docs/how-to/troubleshooting-recipe-builds.md` and `docs/how-to/run-and-read-pr-preflight.md`.
 - `docs/how-to/presentation-deck.md`, which cites `pixi.toml` too and was already listed for `docs/foundry/capability-id-map.yaml`.
 
-It also lists three pages for other reasons:
+It also lists two pages for other reasons:
 
 - `docs/how-to/driving-a-pyforge-station-backlog.md`, for `sources/ledger.py`, which Story 88.1 changed.
 - `docs/explanation/the-tier-model-and-data-flow.md`, for `docs/foundry/capability-id-map.yaml`, last changed by `dab3ff93`.
-- `docs/reference/roadmap.md`, stale against its generator. It was listed before the description was edited, and it was not traced to a commit.
+
+And one generated page that this Story makes stale by its own status:
+
+- `docs/reference/roadmap.md`. The second review rendered `scripts/docs_roadmap.py` in memory: with Story 88.2 started and Story 88.1 not, the page is not current, because the row of doctor Epic 88 moves from Next to Now; with neither started it is current. The page is regenerated at integration, not here.
 
 ## Review
+
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `32017cd4`: FAIL. It found the code sound (the `verify` line met; reverting the change and mutating it fail tests; the linter's copy unchanged and its digest test passing; both fixes for Story 88.1's review holding) and the record not: this file left out that the Story turns `docs-currency` red, said the copy skips on two grounds where it skips on more, and claimed an observation of the ticket-store lock that the builder's own sample contradicts.
+
+Verdict: FAIL
+
+Second independent review, 2026-12-24, by another session, read-only, on `850c5177`: FAIL, on one false sentence, with two minor findings. It found that no source or test file changed in the commits that answered the first review, that the new description of the task `spec-lint-check` is true of the copy, that the four grounds on which the copy skips a file match the code, and that the first review's findings are answered but for one: this file listed `docs/reference/roadmap.md` among pages stale "for other reasons", while the Story's own status makes it stale. The minor findings: a test docstring said the linter reads a status from a plan only, and one row of the table above cited line 101 where the code is at line 102.
+
+Verdict: FAIL
+
+The lead corrected the three in the commit that adds these lines: the sentence on the roadmap, the docstring at `test_sources_spec_lint.py:149`, and the line number. A third review reads that commit.
+
