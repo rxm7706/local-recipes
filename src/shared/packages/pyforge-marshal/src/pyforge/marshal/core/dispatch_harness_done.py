@@ -546,7 +546,7 @@ def _source_lines(block: SyntaxTreeNode) -> range:
 def _heading_text(heading: SyntaxTreeNode) -> str:
     """The words of a heading as a reader sees them, without the marks around them."""
     return "".join(
-        part.content if part.type in ("text", "code_inline") else " " * part.type.endswith("break")
+        part.content if part.type in ("text", "code_inline") else " " * part.type.endswith(("break", "html_inline"))
         for part in heading.walk()
     )
 
@@ -580,7 +580,7 @@ def _review_sections(spec_text: str) -> tuple[list[tuple[str, list[tuple[str, st
     """The file's review sections (Story 142.1) in order, as markdown reads the text below the frontmatter (Story
     142.5): each as its heading's line and its lines that are not blank, a line with what ``_readings`` gives for it.
     Beside them, the lines below the last one that ``_readings`` gives anything for. ``None`` when the text is nested
-    too deep: the parser drops what a list or a quote at its limit holds.
+    too deep: the parser drops what a list or a quote at its limit holds, and its tree of deep emphasis raises.
 
     A review section runs from a heading of level 1 or 2 that holds the word ``_REVIEW_WORD_RE`` reads to the next
     heading of level 1 or 2, and below one of level 1 no line is a verdict. An earlier build's ``## Review Triage Log``
@@ -589,9 +589,12 @@ def _review_sections(spec_text: str) -> tuple[list[tuple[str, list[tuple[str, st
     below = len(front) + 2 if (front := _frontmatter_lines(spec_text)) else 0
     body = "".join(_skip_leading_banner(spec_text).splitlines(keepends=True)[below:])
     lines = re.split(r"\r\n?|\n", body)
-    tokens = _MARKDOWN.parse(body)
-    page = SyntaxTreeNode(tokens)
-    readings = _readings(page, lines)
+    try:
+        tokens = _MARKDOWN.parse(body)
+        page = SyntaxTreeNode(tokens)
+        readings = _readings(page, lines)
+    except RecursionError:
+        return None
     if any(token.nesting == 1 and token.level >= _MARKDOWN.options.maxNesting - 1 for token in tokens):
         return None
     headings = [b for b in page.children if b.tag in ("h1", "h2") and not any(map(readings.get, _source_lines(b)))]

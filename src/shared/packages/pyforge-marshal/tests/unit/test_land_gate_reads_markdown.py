@@ -17,9 +17,15 @@ import pytest
 from pyforge.core import ticket_tree
 from pyforge.testing_kit import ticket_store as kit
 from test_dispatch_fleet import (
+    FakeBuildHarness,
     FakeFs,
     FakeVcs,
+    _cycle,
+    _init_git_repo,
+    _seed_done_worktree_spec,
+    _seed_fleet,
     _seed_live_dispatch_journal,
+    _status_by_station,
 )
 from test_dispatch_reads_the_v7_3_0_result_file import (
     _FAIL,
@@ -41,6 +47,7 @@ from pyforge.marshal.cli import dispatch as dispatch_cli
 from pyforge.marshal.cli import status as status_cli
 from pyforge.marshal.core import dispatch_harness_done
 from pyforge.marshal.core.dispatch_completion import DispatchGitFacts
+from pyforge.marshal.core.dispatch_fleet import FleetCampaignMode, StationCycleStatus
 from pyforge.marshal.core.dispatch_harness_done import (
     LandOnlySpecGateVerdict,
     land_only_spec_refusal_message,
@@ -125,6 +132,10 @@ def test_a_heading_that_names_another_word_opens_no_review_section(heading: str)
         "## [Review](x.md)",
         "## _Review",
         "## Review_",
+        "## Re-review<br>round 2",
+        "## Re-review<sup>2</sup>",
+        "## <b>Review</b>",
+        "## Review<!-- the second -->",
         "The second\nreview\n---",
         "The second  \nreview\n---",
     ],
@@ -459,6 +470,43 @@ def test_a_file_nested_as_deep_as_the_parser_reads_is_refused(nested: str, reads
         _assert_too_deep(verdict)
 
 
+#: Each two marks are one emphasis inside another: the parser reads them, and the tree of them is too deep for Python.
+_DEEP_EMPHASIS = f"{'*' * 1000}word{'*' * 1000}"
+
+
+@pytest.mark.parametrize("review", ["medium", "none"])
+@pytest.mark.parametrize("deep", [_DEEP_EMPHASIS, f"## {_DEEP_EMPHASIS}"], ids=["paragraph", "heading"])
+def test_a_text_too_deep_for_the_tree_is_refused(deep: str, review: str) -> None:
+    """The gate raised ``RecursionError``."""
+    head = _result_file("built", review=review)
+    _assert_too_deep(_rounds(_section(_PASS), f"\n## Notes\n\n{deep}", head=head))
+    assert _rounds(_section(_PASS), f"\n## Notes\n\n{deep}", head=_result_file("built", review=None)).permitted
+
+
+def test_a_drain_goes_on_past_a_file_too_deep_to_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The exception ended the whole cycle, and no later station was dispatched."""
+    deep, after = ("pyforge-doctor", "22-7-deep"), ("pyforge-steward", "41-2-next")
+    _init_git_repo(tmp_path)
+    _seed_fleet(tmp_path, stories={slug: [story] for slug, story in (deep, after)})
+    (spec,) = _seed_done_worktree_spec(tmp_path, *deep).rglob(f"spec-{deep[1]}.md")
+    text = spec.read_text("utf-8").replace("status: done\n", "status: done\nreview: medium\n")
+    spec.write_text(f"{text}\n{_section(_PASS)}\n\n## Notes\n\n{_DEEP_EMPHASIS}\n", "utf-8")
+    monkeypatch.chdir(tmp_path)
+    harness = FakeBuildHarness()
+
+    report = _cycle(
+        tmp_path,
+        mode=FleetCampaignMode.DRAIN_TO_ZERO,
+        ledgers={slug: ((story, "backlog"),) for slug, story in (deep, after)},
+        build_harness=harness,
+    )
+
+    assert [finding.code for finding in report.findings if "nested too deep" in finding.message] == ["MRS-DISP-074"]
+    assert harness.dispatched == [(after[0], "41.2")]
+    statuses = _status_by_station(report)
+    assert statuses[deep[0]] is StationCycleStatus.REFUSED and statuses[after[0]] is StationCycleStatus.DISPATCHED
+
+
 # -- the text the parser is given ----------------------------------------------------------------------------------
 
 
@@ -488,8 +536,8 @@ def test_no_other_mark_ends_a_line(mark: str) -> None:
 
 @pytest.mark.parametrize(
     "written",
-    ["review:medium: x", "review: !!bool x", 'review: !!int ""', "review: !!timestamp x"],
-    ids=["no-blank", "bool", "int", "timestamp"],
+    ["review:medium: x", "review: !!bool x", 'review: !!int ""', "review: !!timestamp x", f"review: {'[' * 1000}"],
+    ids=["no-blank", "bool", "int", "timestamp", "nested-too-deep"],
 )
 def test_a_review_key_yaml_cannot_give_is_read_as_written(written: str) -> None:
     """Each of these lines made the gate raise."""
