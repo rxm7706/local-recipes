@@ -152,10 +152,11 @@ error: 'for' loop initial declarations are only allowed in C99 mode
 
 **Solutions:**
 ```yaml
-# Add C standard
+# Add C standard (recipe.yaml; in meta.yaml the key is build.script_env with CFLAGS=-std=c99)
 build:
-  script_env:
-    - CFLAGS=-std=c99
+  script:
+    env:
+      CFLAGS: -std=c99
 
 # Or in CMakeLists.txt
 set(CMAKE_C_STANDARD 99)
@@ -237,10 +238,11 @@ The filename or extension is too long
 
 **Solution:**
 ```yaml
-# Use shorter paths
+# Use shorter paths (recipe.yaml; in meta.yaml the key is build.script_env)
 build:
-  script_env:
-    - CONDA_BLD_PATH=C:\bld
+  script:
+    env:
+      CONDA_BLD_PATH: C:\bld
 ```
 
 #### Line Ending Issues
@@ -334,10 +336,11 @@ codesign failed
 
 **Solution:**
 ```yaml
-# Disable signing for local builds
+# Disable signing for local builds (recipe.yaml; in meta.yaml the key is build.script_env)
 build:
-  script_env:
-    - CODESIGN_IDENTITY=-
+  script:
+    env:
+      CODESIGN_IDENTITY: "-"
 ```
 
 ### Linux

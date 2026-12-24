@@ -673,7 +673,7 @@ This is what conda-forge's web-service review (the post-merge linter) expects on
 
 > noarch: python recipes should usually follow the syntax in our documentation for specifying the Python version. For the `tests[].python.python_version` or `tests[].requirements.run` section of the recipe, you should usually use the pin `python_version: ${{ python_min }}.*` or `python ${{ python_min }}.*` for the python_version or python entry.
 
-`conda-smithy lint` (the local linter the skill's `validate_recipe` runs) does **not** fire this; it's a web-service-only check. So a recipe can pass every local gate, build cleanly, install correctly — and still get a review comment from the web service.
+The pinned `conda-smithy recipe-lint` prints it too, as a suggestion (hint `PythonMinPin`) and not as a lint error, so the lint still exits 0. A recipe can pass every local gate, build cleanly, install correctly — and still get a review comment from the web service.
 
 **Escape hatch — when `package_contents.site_packages:` is permitted:**
 
@@ -717,7 +717,7 @@ tests:
         - python
 ```
 
-Two blocks, not one, so the `python_min` and newest-Python legs are both covered — that is what the CFEP-25 triad's `python_version: [${{ python_min }}.*, "*"]` buys, and a script test cannot express it in a single block. **Pin `python` explicitly in each block's `requirements.run:`** or the solver silently resolves only the newest interpreter. `pip check` is invoked directly (a script test has no `pip_check:` key), which keeps the dependency-graph validation the escape hatch would otherwise discard — including any flattened extras (G25).
+Two blocks, not one, so the `python_min` and newest-Python legs are both covered — that is what the CFEP-25 triad's two-item `python_version` list (`${{ python_min }}.*`, then `"*"`, one per line: a flow list with an unquoted `${{ ... }}` is not valid YAML) buys, and a script test cannot express it in a single block. **Pin `python` explicitly in each block's `requirements.run:`** or the solver silently resolves only the newest interpreter. `pip check` is invoked directly (a script test has no `pip_check:` key), which keeps the dependency-graph validation the escape hatch would otherwise discard — including any flattened extras (G25).
 
 **Determine the minimum viable configuration empirically, in the failed build's surviving `test_env`** (the G27 probe technique) rather than guessing how much Django setup is needed:
 
@@ -964,7 +964,7 @@ Use the **move-aside + fresh-generate + diff + selective-apply** pattern:
 
 **Special-case categorizations** to apply during the 3-bucket walk:
 
-- **Test `requirements.run:` missing a `python` pin → ALWAYS a correction to apply**. When a test environment doesn't pin `python`, the solver resolves to the newest available cpython (the conda-forge default), bypassing `python_min` verification on the lowest-supported version. Symptom in CI logs: the resolution table shows `python 3.14.5 ... cp314` for a recipe whose `python_min` is `3.10`. Add `python ${{ python_min }}.*` to the script-test's `requirements.run:` (or use the CFEP-25 triad's `python_version: [${{ python_min }}.*, "*"]` for python-test-blocks). The optimizer's `SEL-002` only fires on the python-test-block form; it doesn't flag the missing `python` pin in a script-test's `requirements.run:` — this categorization must be done by hand during the diff walk.
+- **Test `requirements.run:` missing a `python` pin → ALWAYS a correction to apply**. When a test environment doesn't pin `python`, the solver resolves to the newest available cpython (the conda-forge default), bypassing `python_min` verification on the lowest-supported version. Symptom in CI logs: the resolution table shows `python 3.14.5 ... cp314` for a recipe whose `python_min` is `3.10`. Add `python ${{ python_min }}.*` to the script-test's `requirements.run:` (or use the CFEP-25 triad's two-item `python_version` list, `${{ python_min }}.*` then `"*"`, for python-test-blocks). The optimizer's `SEL-002` only fires on the python-test-block form; it doesn't flag the missing `python` pin in a script-test's `requirements.run:` — this categorization must be done by hand during the diff walk.
 - **A speculative `python <4.0` or `python <4.0.0` is deleted, not relocated.** Grayskull and Poetry's caret default wrote `python >=${{ python_min }},<4.0` into `meta.yaml`. That cap is not an upstream maximum. Drop the `,<4.0` (and a `run_constraints: python <4.0` that was added only to keep it). `DEP-002` does not fire for that cap. A real upstream maximum such as `<3.13` stays in `run:`; moving that one to `run_constraints` is the `DEP-002` suggestion, and it is a trade-off to record, not an automatic edit.
 - **Upstream's explicit `requires-python = "<X,>=Y"` upper bound → a correction to apply** when migrating from a speculative `<4.0`. Tightening to upstream's declared maximum (`<3.15` for `requires-python = "<3.15,>=3.10"`) matches what the wheel build matrix actually supports.
 - **Upstream-declared upper bounds on `run:` deps are LOAD-BEARING when `pip_check: true` is in the test block.** `pip_check` reads each installed package's wheel-bundled `dist-info/METADATA` and enforces every dep's declared constraint per upstream's `pyproject.toml`. If the recipe's `run:` declares only lower bounds (`tree-sitter-julia >=0.23`), the conda solver picks the newest-compatible version (`0.25.0`), and `pip check` then sees upstream's `tree-sitter-julia<0.25,>=0.23` constraint inside the installed graphifyy wheel, compares against installed `0.25.0`, and **fails the test**. The CI failure is loud; the silent failure is worse — a maintainer who disables `pip_check` to "fix" it ships an install where pip-level deps disagree, and users hit ABI / API break at runtime instead. **Decision rule**: when dropping upper bounds, drop them only if they were speculative (added by an over-cautious generator). If they came from upstream's `pyproject.toml [project.dependencies]`, MIRROR them in the recipe's `run:`. `bot.run_deps_from_wheel: true` keeps these synced on autotick bumps with near-zero maintenance cost. Caught empirically on `conda-forge/graphifyy-feedstock#8` Wave F (Jun 2026) — lower-bound-only recipe shipped, `pip_check` failed in CI, restored upper bounds across all 26 tree-sitter-* run-deps.
@@ -1336,7 +1336,8 @@ test:
    pixi run -e cfe rattler-build build \
      --recipe recipes/<name>/recipe.yaml \
      --variant-config .ci_support/linux64.yaml \
-     --variant-config .pixi/envs/cfe/conda_build_config.yaml
+     --variant-config .pixi/envs/cfe/conda_build_config.yaml \
+     --variant-config recipes/<name>/conda_build_config.yaml   # only if the recipe has one; it must come last
    ```
 
    The `cfe` pixi env already installs `conda-forge-pinning`; its `conda_build_config.yaml` lands at `.pixi/envs/cfe/conda_build_config.yaml`. Without the second `--variant-config`, recipes referencing `${{ python_min }}` will fail to render with `Template rendering failed: undefined value`.
@@ -1621,7 +1622,7 @@ Recent conda-forge changes that affect recipe authoring. Cite the relevant entry
 - **macOS SDK directory**: `/opt/conda-sdks` since conda-smithy 3.54.0 (Dec 2025). Local builders must export `OSX_SDK_DIR=/opt/conda-sdks`.
 - **macOS Accelerate Framework** (Jul 2025) — new BLAS/LAPACK provider on macOS 13.3+ via shim library; switch with `conda install libblas=*=*_newaccelerate`.
 - **CUDA matrix** — read the active versions from the pinning (`cuda_compiler_version`, [Current Compiler Versions](#current-compiler-versions-global-pins)). CUDA 11.8 was removed Jun 2025, and the old `cuda118.yaml` opt-back **no longer works** — that file was removed from staged-recipes upstream. Explicit per-CUDA variant configs: `.ci_support/linux64_cuda129.yaml` + `linux64_cuda130.yaml`. NVIDIA Tegra (linux-aarch64 SOC) builds are supported on CUDA 12.9; CUDA 13.0+ uses SBSA so Tegra-specific builds are unnecessary.
-- **`osx-arm64` is now a first-class variant** (May 2026) — new `.ci_support/osx_arm64.yaml` exists alongside `osx_64.yaml`. Use `target_platform: osx-arm64` in recipes that need explicit ARM Mac handling. macOS deployment target remains 11.0.
+- **`osx-arm64` is now a first-class variant** (May 2026) — new `.ci_support/osx_arm64.yaml` exists alongside `osx_64.yaml`. Use `if: host_platform == "osx-arm64"` in recipes that need explicit ARM Mac handling. macOS deployment target remains 11.0.
 - **Python 3.15** — on Windows, site-packages moves to `%PREFIX%\lib\python\site-packages` (extension modules to `lib\python\lib-dynload`, headers to `include\python`), so never hard-code `Lib\site-packages`; use `SP_DIR` / `PREFIX`. `libpython` is its own package: a recipe that embeds Python depends on `libpython` directly. `noarch` and `abi3` packages work (conda-forge blog, 2026-09-03); compiled packages arrive as the `python315` migration rebuilds them.
 - **MPI external label** (Jan 29, 2026) — external MPI builds were moved to `conda-forge/label/mpi-external`. Old external MPI packages on `main` were marked broken.
 
@@ -2125,7 +2126,8 @@ rm build_artifacts/<config>/noarch/<pkg>-<ver>-<build>.conda
 pixi run -e cfe rattler-build build --recipe recipes/<pkg>/recipe.yaml \
   --variant-config .ci_support/<config>.yaml \
   --variant-config .pixi/envs/cfe/conda_build_config.yaml \
-  --output-dir build_artifacts/<config>
+  --output-dir build_artifacts/<config> \
+  --variant-config recipes/<pkg>/conda_build_config.yaml   # only if the recipe has one; it must come last
 ```
 
 The rebuild produces the same byte-equivalent artifact (modulo timestamp), but this time `repodata.json` is updated to match. The downstream build then resolves cleanly.
@@ -2822,7 +2824,8 @@ git push https://github.com/regro-cf-autotick-bot/<feedstock>.git HEAD:<pr-head-
 ```bash
 pixi run -e cfe rattler-build build --recipe recipe/recipe.yaml \
   --variant-config .pixi/envs/cfe/conda_build_config.yaml \
-  --output-dir <out>
+  --output-dir <out> \
+  --variant-config recipe/conda_build_config.yaml   # only if the recipe has one; it must come last
 ```
 Distinguish this (a channel artifact of *your* invocation) from a genuine `no candidates` caused by a dependency feedstock being behind: re-check the dep's max version with `conda search -c conda-forge "<dep>==<X>"`. **Beware the misread**: conda search prints `  - <dep>==<X>` for a *not-found* spec (a `PackagesNotFoundError` listing) — easy to mistake for a match; a real hit prints a full `<name> <version> <build> <channel>` row.
 
@@ -4765,7 +4768,7 @@ A cap names its evidence in the recipe's CFE comment. It is G36/G77's consumer c
 
 **Why**: (a) `if: unix` / `if: win` read the TARGET platform, but the build script runs on the BUILD host; rattler-build's Jinja has no string methods. (b) The recipe copied Ubuntu 22.04's glibc as the floor; the real floor is the highest `GLIBC_2.x` symbol version the binaries reference, and pixi's default linux system requirement sits below 2.35. Measured 2026-11-21: Chrome for Testing 156 needs 2.25, Firefox r1555 2.18, WebKit r2370 2.35, Playwright's ffmpeg is static. (c) Adding a channel to `channels` changes every environment's channel list, so the lock is re-solved without its locked preferences; a source package's in-process build refuses a `file://` URL.
 
-**Fix**: (a) Select the script with `if: build_platform not in ["win-64", "win-arm64"]` and copy with the unix branch for every target; keep a `cmd` branch for a Windows build host. Skip tests for a cross target (`--test skip`), and check the package's file list instead. (b) `grep -aoh 'GLIBC_2\.[0-9]*'` over the extracted binaries, take the highest, and declare that; a static binary declares none. On osx, a browser built per macOS release (WebKit) needs `__osx` at that release; Playwright maps Darwin 25+ to `mac26`. (c) Keep `channels` unchanged. Build an index of the channel's current `repodata.json` plus the new packages, serve it on localhost (`python -m http.server --directory <dir>`), and lock with `PIXI_HOME=<dir-with-config.toml>` whose `[mirrors]` maps `https://conda.anaconda.org/<channel>` to it, with the pinned pixi (`pixi exec --spec pixi=<pinned> pixi lock`). The lock records the real channel URLs and each file's sha256, so it is right once the operator uploads those exact files; until then CI cannot install it. A package already published (`playwright-browsers-base`) is fetched into the mirror, not rebuilt or re-uploaded: a rebuild has a new sha256 under the same filename.
+**Fix**: (a) Select the script with `if: build_platform not in ["win-64", "win-arm64"]` and copy with the unix branch for every target; keep a `cmd` branch for a Windows build host. Skip tests for a cross target (`--test skip`), and check the package's file list instead. (b) `grep -aoh 'GLIBC_2\.[0-9]*'` over the extracted binaries, take the highest, and declare that; a static binary declares none. On osx, a browser built per macOS release (WebKit) needs `__osx` at that release; Playwright maps Darwin 25+ to `mac26`. (c) Keep `channels` unchanged. Build an index of the channel's current `repodata.json` plus the new packages, serve it on localhost (`python -m http.server --directory <dir>`), and lock with `PIXI_CONFIG_FILE=<dir>/config.toml` whose `[mirrors]` maps `https://conda.anaconda.org/<channel>` to it, with the pinned pixi (`pixi exec --spec pixi=<pinned> pixi lock`). The lock records the real channel URLs and each file's sha256, so it is right once the operator uploads those exact files; until then CI cannot install it. A package already published (`playwright-browsers-base`) is fetched into the mirror, not rebuilt or re-uploaded: a rebuild has a new sha256 under the same filename.
 
 ### G132. A rendered recipe still fails when a test has no type, a pin has no build on the floor, or the channel index is not the solver's
 

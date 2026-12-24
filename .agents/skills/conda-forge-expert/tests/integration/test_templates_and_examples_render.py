@@ -78,7 +78,12 @@ def _pinning() -> Path:
     return installed if installed.is_file() else REPO_ROOT / "conda_build_config.yaml"
 
 
-def render(recipe: Path, platform: str, workdir: Path) -> subprocess.CompletedProcess[str]:
+def render(
+    recipe: Path, platform: str, workdir: Path, variant_files: list[Path] | None = None
+) -> subprocess.CompletedProcess[str]:
+    """Render one recipe. `variant_files` replaces the platform file and the pinning; the last one wins."""
+    if variant_files is None:
+        variant_files = [REPO_ROOT / ".ci_support" / f"{PLATFORMS[platform]}.yaml", _pinning()]
     workdir.mkdir(parents=True, exist_ok=True)
     (workdir / "recipe.yaml").write_text(
         fill_placeholders(recipe.read_text(encoding="utf-8")), encoding="utf-8"
@@ -88,8 +93,7 @@ def render(recipe: Path, platform: str, workdir: Path) -> subprocess.CompletedPr
             _rattler_build(), "build", "--render-only",
             "--recipe", str(workdir / "recipe.yaml"),
             "--target-platform", platform,
-            "--variant-config", str(REPO_ROOT / ".ci_support" / f"{PLATFORMS[platform]}.yaml"),
-            "--variant-config", str(_pinning()),
+            *(arg for path in variant_files for arg in ("--variant-config", str(path))),
             "--output-dir", str(workdir / "output"),
             "--log-style", "plain",
         ],
@@ -129,3 +133,24 @@ def test_the_recipe_renders(recipe: Path, platform: str, tmp_path: Path):
         f"{recipe.relative_to(SKILL_DIR)} does not render for {platform}:\n"
         f"{result.stderr[-2000:]}"
     )
+
+
+@pytest.mark.integration
+def test_the_cuda_template_renders_when_a_cuda_variant_applies(tmp_path: Path):
+    """The three-platform render leaves the template's CUDA branches off.
+
+    With a CUDA variant file passed last, `cuda_compiler_version` is a version and
+    every `if: cuda_compiler_version != "None"` branch is evaluated. Until 2026-12-23
+    one of them read `cuda-version ${{ cuda_compiler_version }}`, which rattler-build
+    refuses as a match spec with no range (`cuda-version 12.9`).
+    """
+    recipe = SKILL_DIR / "templates" / "multi-output" / "cuda-variant-recipe.yaml"
+    cuda_variant = sorted((REPO_ROOT / ".ci_support").glob("linux64_cuda*.yaml"))[-1]
+
+    result = render(recipe, "linux-64", tmp_path, variant_files=[_pinning(), cuda_variant])
+
+    assert result.returncode == 0, (
+        f"{recipe.relative_to(SKILL_DIR)} does not render with {cuda_variant.name}:\n"
+        f"{result.stderr[-2000:]}"
+    )
+    assert "cuda-version" in result.stdout
