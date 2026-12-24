@@ -6689,7 +6689,7 @@ capabilities:
     heading: Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
-    note: no Story that carries it reads done yet; steward Story 174.1 (minted 2026-12-24) carries it (rule 7)
+    note: no Story that carries it reads done yet; steward Story 175.1 (minted 2026-12-24) carries it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

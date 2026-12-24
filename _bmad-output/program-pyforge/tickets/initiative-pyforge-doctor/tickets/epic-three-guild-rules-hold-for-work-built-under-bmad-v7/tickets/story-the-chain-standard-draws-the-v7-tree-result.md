@@ -75,7 +75,7 @@ deferred:
       nothing. The rule left unmet is at `AGENTS.md:8`, item 2 of `docs/reference/agents-md-on-trigger.md`, and
       sections 2, 3 (step 7) and 4 of the chain standard. Whether a tool moves the marker or the status is derived
       from Stories was the operator's to rule; on 2026-12-24 the operator chose the option Tool plus check, and steward
-      Story 174.1 carries it.
+      Story 175.1 carries it.
     location: scripts/bmad_v7_fold.py:1652
     severity: medium
   - summary: "Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers"
@@ -389,6 +389,6 @@ Verdict: FAIL
 
 Second independent review, 2026-12-24, by another session, read-only, on `8bb344d1`: PASS, with two minor findings, both corrected in `0c9664c2`. The record said the test reports a name with a line or a function tail, and six shapes the review tried still pass; the page said the initiative tickets hold `Open question:` lines, and five of the nine do. The review measured the two corrected facts on the tree and found them as the page now says, found no rule's meaning moved, found the six new rows' figures and cited lines to hold, and found that a dry run of the fold script's repair step would write a `shipped` marker over the `retired` one of MARSHL-CAP-47.
 
-The row `DW-doctor-89-3-5` said the design for moving a marker was the operator's to rule; the operator ruled on 2026-12-24 (steward Story 174.1), and `0c9664c2` says so in the row.
+The row `DW-doctor-89-3-5` said the design for moving a marker was the operator's to rule; the operator ruled on 2026-12-24 (steward Story 175.1), and `0c9664c2` says so in the row.
 
 Verdict: PASS

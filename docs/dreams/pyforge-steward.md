@@ -13315,4 +13315,4 @@ What follows is the lead's design under that ruling, not the operator's words:
 - Every marker the new finding reports on the tree is moved through the tool, so the check passes from the day it lands.
 - `AGENTS.md` item 2, the chain standard's section on statuses and the mode rules' section on marker tokens say where the marker is written and what moves it.
 
-Owner `spec-pyforge-steward` (Epic 174, Story 174.1; STEWRD-CAP-215, STEWRD-REQ-86, STEWRD-REQ-87).
+Owner `spec-pyforge-steward` (Epic 175, Story 175.1; STEWRD-CAP-215, STEWRD-REQ-86, STEWRD-REQ-87).
