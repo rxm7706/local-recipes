@@ -1,7 +1,7 @@
 ---
 title: "a guild cover may rest on a Story's result file"
 ticket: 20
-status: in-review
+status: done
 ---
 
 # 164.20 result
@@ -84,3 +84,12 @@ exit=0
 - A cited record that sits directly under an initiative's `tickets/`, outside an epic folder.
 
 ## Review
+
+2026-12-24, one independent review at `9132b155`: `FAIL (wording)`, code and tests found sound.
+
+- Two docstring sentences of `T` were false. Corrected by the lead on the integration branch with the review's text;
+  `T` then: 24 passed.
+- Five minor findings on the code. Three go to the builder of Story 173.3, in a commit of its own: the message printed
+  when no entry is the record's ticket, no case for `spike` and `bug`, and frontmatter that is never closed. Two stay:
+  a plan and a result file for one ticket that disagree (`tickets.py` refuses that tree), and a minted key equal to
+  another entry's `v6_key` (none is today).
