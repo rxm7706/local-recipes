@@ -42,7 +42,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 
 - STEWRD-CAP-11: After apply, the BMAD upgrade shall detect clobbered repo-custom surfaces, and on v7 fail by name instead of re-applying.
 - STEWRD-CAP-15: The BMAD apply shall lay Skill Forge's skill folders under `.agents/skills/` from its module-set row, as it lays every other module's.
-- STEWRD-CAP-16: Before apply, the BMAD upgrade shall list customized installer-owned files, and after apply re-apply each by three-way merge, flagging conflicts.
+- STEWRD-CAP-16: Before apply, the BMAD upgrade shall list customized installer-owned files, and after apply re-apply each by three-way merge, flagging conflicts (retired 2026-12-12).
 - STEWRD-CAP-26: One `bmad-suite` conda metapackage and canonical manifest shall install every active channel product at upstream-aligned pins.
 - STEWRD-CAP-40: `recipes/bmad-suite/suite-members.yaml` shall list every channel product by conda name, marking `deprecated: true` the packages removed from SelfExplainML.
 - STEWRD-CAP-41: `recipes/bmad-suite/recipe.yaml` shall be a `noarch: generic` metapackage whose `requirements.run` pins each active manifest member at `>=` the resolved upstream version.

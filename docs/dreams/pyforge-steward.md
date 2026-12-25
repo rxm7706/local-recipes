@@ -13375,3 +13375,16 @@ Owner `spec-pyforge-steward` (Epics 164, 173 and 179; marshal Epic 142 and docto
 Asked on 2026-12-24 whether Epic 164 is finished and closed after the third pull request of the v7.3.0 effort, the operator answered: "Yes, after it". The reading is the lead's, and it is the one the move already used inside the store (judgment G03 of `docs/governance/bmad-v7-conversion-judgments.toml`): a bare `CAP-n` right after the name of one of the eight stations is that station's own Spec's. The two scripts read that form from one place, the live citations take the prefixed id, and the check fails on a new one.
 
 Owner `spec-pyforge-steward` (STEWRD-CAP-195, Epic 164; no capability line changes).
+
+## 2026-12-25 — The operator closes Epic 164 on a list of what stays open
+
+On 2026-12-24 the operator left steward Epic 164 open ("Leave it open") and later, asked again with the reasons laid out, had it finished in a follow-up after the third pull request of the v7.3.0 effort: "Yes, after it". On 2026-12-25 they were shown what a closing leaves open once the two bugs of that follow-up are in (marshal 139.31 and steward 164.21), and answered "Close on these terms". The terms, as shown:
+
+- **STEWRD-CAP-16 is retired.** The three-way re-apply of customized installer-owned files went with the 6.x installer, and STEWRD-CAP-196 replaces it. Its retirement on 2026-12-12 was the lead's decision; it is now the operator's word.
+- **Five capabilities are partly met, each with its own place to finish.** STEWRD-CAP-165: three harness hooks need an act of the operator, and nobody compared the live rulesets with the declared ones (Epic 158). STEWRD-CAP-175: a full run is to take at most 240 seconds and was measured at 639 (Epic 117). STEWRD-CAP-191 and STEWRD-CAP-193: no session has compiled a new skill into the one skill tree, which only the operator can start (DW-steward-164-7-2). STEWRD-CAP-197: 583 files may name a path of the v6 store, each with a written reason; most are history or generated text, and about 22 wait on something, mostly marshal Story 139.24, which waits on a release of bmad-loop.
+- **48 deferral rows of the epic stay open,** 41 low and 7 medium; the seven were shown one by one.
+- **Epic 165,** which shares these capabilities, reads done and has neither a retrospective nor a closure check.
+
+A fresh closure check runs before the epic closes. If it finds a gap that is not on this list, the operator hears of it first.
+
+Owner `spec-pyforge-steward` (Epic 164; the line of STEWRD-CAP-16 gains its retired note).
