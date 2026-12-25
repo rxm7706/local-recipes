@@ -114,6 +114,7 @@ verdict [SRC:src/pyforge/doctor/verdict.py:L1-L9].
 On 2026-12-24 `source_commit` moved to `4947877b81`, the last commit that changed this package's source: this
 repository's history was restarted on 2026-12-20, and the commit it named before is not in it. No export and
 no citation moved.
+On 2026-12-25 it moved to `831d4b80e8`, the commit of a later correction; again no export and no citation moved.
 
 ## Description
 
