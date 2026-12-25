@@ -6,6 +6,7 @@ capabilities in the forms of before the move on purpose, so the list sets this f
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import tomllib
@@ -23,16 +24,12 @@ if str(_SCRIPTS_DIR) not in sys.path:
 import ad_citation_check
 import cap_citation_rewrite as m
 
-#: The eight stations and the prefix the real map gives each one's own Spec.
+#: The prefix the real map gives each station's own Spec: the station's name in capitals, except the two whose name is
+#: longer than a prefix may be. The stations are the roster's.
+_SHORTENED = {"marshal": "MARSHL", "steward": "STEWRD"}
 STATIONS = {
-    "atlas": "ATLAS",
-    "doctor": "DOCTOR",
-    "herald": "HERALD",
-    "marshal": "MARSHL",
-    "mason": "MASON",
-    "scribe": "SCRIBE",
-    "steward": "STEWRD",
-    "warden": "WARDEN",
+    name: _SHORTENED.get(name, name.upper())
+    for name in json.loads((REPO_ROOT / "docs/governance/guild-roster.json").read_text(encoding="utf-8"))["stations"]
 }
 
 
