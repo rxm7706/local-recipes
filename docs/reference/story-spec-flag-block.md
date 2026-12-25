@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
   - _bmad/custom/bmad-agent-po.toml
   - _bmad/custom/bmad-agent-dev.toml
-verified: 2026-12-24
+verified: 2026-12-25
 ---
 
 # The story-spec flag block
@@ -123,9 +123,9 @@ station only, and an earlier story is never rewritten to match.
 
 ## The `flag-exempt:` value
 
-A story that adds nothing a flag could switch names why, with one value from the closed list in
-`docs/governance/guild-roster.json` (key `flag_exemptions`; its `$comment_flag_exemptions` says
-what each value means). Give a value only when its meaning in the roster covers the story's change. A
+A story that adds nothing that a flag of the estate's tree could switch names why, with one value from the
+closed list in `docs/governance/guild-roster.json` (key `flag_exemptions`; its `$comment_flag_exemptions`
+says what each value means). Give a value only when its meaning in the roster covers the story's change. A
 story that no value covers carries a `flag:` block. The list is the roster's alone: this page does not
 copy it, so it cannot drift, and adding, renaming or removing a value is a governance act. To read it:
 

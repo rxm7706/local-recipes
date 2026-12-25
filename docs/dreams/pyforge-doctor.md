@@ -4446,3 +4446,9 @@ So:
 - **A watch a person starts** reads the upstream sources each pack names in scribe's registry and says which pack has a newer release it has not read. It asks the network, so it only warns and is no part of the merge bar.
 
 Owner `spec-pyforge-doctor`.
+
+## 2026-12-25 — The closed list of flag exemptions gains a value for a product that stands alone
+
+The operator added a seventh value to the closed list, `standalone-product` (the feature-flag Dream's entry of this date; ruling 58 of `docs/dreams/django-kedro.md`). Doctor built the list, its readers and its tests (Stories 34.1 and 89.2), so this Story is Doctor's. The lead's design: the value and its meaning go into `docs/governance/guild-roster.json`, the tests hold the seven, one test shows that the gate passes a Story file with the value and still refuses a value that is not listed, and `docs/reference/story-spec-flag-block.md` says anew when a Story may name a value. No script changes, because the rule and the gate read the list and hold no copy of it.
+
+Owner `spec-pyforge-doctor` (Epic 89, Story 89.8; FTFLAG-CAP-1; recorded in guild Epic 3; no capability line of Doctor changes).

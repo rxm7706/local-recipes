@@ -53,7 +53,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - On a clean machine a sample project succeeds from the page and from the API, and a hostile sample project is contained while the service keeps answering (INV-1, INV-4; gate `QG-004`).
 - Every kill of the run, the engine and the host reaches a true end state within the Passable band of OKR-5 (INV-6; gate `QG-009`).
 - A run request with a missing commit, package lock or pinned input version is refused with its reason, and so is one for a commit on no branch that the project lists (INV-2, INV-30; ruling 23).
-- Each of the PRD's 21 numbered lines under `E01` that did not move has a passing check (gate `QG-003`).
+- Each of the PRD's 22 numbered lines under `E01` that did not move has a passing check (gate `QG-003`).
 
 ## Boundaries
 
@@ -73,5 +73,8 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 ## Notes
 
 - Decision: 2026-12-25 — the branch list of ruling 23 comes with this epic (PRD `E01` line 16), where it came with `E05`; the block of a single commit still comes with `E05` (DJKDRO-CAP-40). A disk limit that is neither the default nor the ceiling holds only if the containment trial finds a way to read what a run uses (PRD `E01` line 6).
-- Waits on the product's name (ruling 5) because: no Story is minted before it.
+- Decision: 2026-12-25, later the same day — an owner of a project changes its repository address in this epic (PRD `E01` line 23; ruling 44), and until `E05` that is the one account. A commit that no listed branch at the new address holds is refused from here on (`E05` line 11). That each secret entered for the old address counts as not set comes with `E20`, and the refusal of a replay with `E07`.
+- Decision: 2026-12-25, later the same day — this epic is cut into Stories before the trials are read, and nothing of it is built before then. A trial's result may rewrite a Story (ruling 55).
+- Decision: 2026-12-25 — the sketch that the References name is redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins, and the design's `ux-system-django-kedro.md` lists what differs under *Sketches that are behind*.
+- Waits on the product's name (ruling 5) because: the PRD's decision *Name* makes it due before the first code, and it stands in the product's folder, packages, commands and tables. The Stories of this epic are cut without it, with `[NAME]` in its place (ruling 56).
 - Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.

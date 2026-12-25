@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: guild
-source_fingerprint: acb48543d00ddda6
-story_count: 36
+source_fingerprint: d007c071150fadde
+story_count: 37
 test_file_count: 0
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `guild`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 36
+- **Stories parsed:** 37
 - **Epics parsed:** 4
 - **Test files inventoried:** 0 under `src/shared/packages/pyforge-guild/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `acb48543d00ddda6`
+- **Source fingerprint:** `d007c071150fadde`
 
 ## Risk Assessment
 
@@ -75,6 +75,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 3.12 | steward Story 76.2: Every flag in the tree carries its owner, story and clean... | none observed |
 | 3.13 | steward Story 76.3: The ledger query's flags fold into the one tree and evalu... | none observed |
 | 3.14 | doctor Story 89.2: A Story built under BMAD v7 is in the flag gate's scope | none observed |
+| 3.15 | doctor Story 89.8: The closed list of flag exemptions holds a value for a pro... | none observed |
 | 4.1 | doctor Story 25.1: A new Dream or Spec folder without a declared exemption is... | none observed |
 | 4.2 | doctor Story 25.2: A product requirement minted after the rule date names its... | none observed |
 | 4.3 | doctor Story 50.1: fr-without-cap resolves every arrow against a defined capa... | none observed |

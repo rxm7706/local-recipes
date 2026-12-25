@@ -1,6 +1,6 @@
 ---
 companion-of: spec-foundry-capability-ledger
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 
 # Capability modes
@@ -216,8 +216,8 @@ none is not reported and keeps the marker its row holds.
 
 The operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`
 § Realization log: the entry, its addendum and its second addendum) decide
-every mode. Every question of that day is ruled, so no rule leaves a row
-waiting on one of them.
+every mode, but for the rows that a later ruling names below. Every question
+of that day is ruled, so no rule leaves a row waiting on one of them.
 
 Rows the operator ruled by name take that ruling (the second addendum's
 ruling 4), and `remode-2026-11-10.md` records each with it:
@@ -227,6 +227,18 @@ ruling 4), and `remode-2026-11-10.md` records each with it:
 `pyforge-herald:HERALD-CAP-6` and `pyforge-scribe:SCRIBE-CAP-34` are `retire`;
 `pyforge-warden:WARDEN-CAP-26` is `rebuild` (its kernel half) and
 `pyforge-warden:WARDEN-CAP-29` `A-only`, expiry `"steward:121.5"` (its portal half).
+
+A later ruling decides the rows of one Spec unit by name. Every row of
+`django-kedro` (`DJKDRO-CAP-n`) is `A-only`, expiry `"flip"`: by operator
+ruling 57 of `docs/dreams/django-kedro.md`, given on 2026-12-25, its code is
+built on A in one movable folder, and its rows stay on A until the root of
+record moves. The rules below would give `retire` while no Story carries a
+row, and `B-only` once one does. The same ruling has the folder move to B as
+it is, and no mode here says how: the expiry brings that question back at
+the flip, and steward's ticket holds it. That `A-only` with the expiry
+`flip` is the mode for what ruling 57 says of the rows, for a later line
+too, is the product owner's reading. This file records the ruling, and
+`remode-2026-11-10.md` does not.
 
 Every other row takes the first rule that matches, in this order:
 

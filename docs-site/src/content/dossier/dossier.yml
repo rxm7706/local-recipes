@@ -186,7 +186,8 @@ sections:
     - '`retire` — it never appears on B, and its capability line in the initiative ticket carries `(retired <date>)`.'
     - '`A-only` — it stays on A, with an expiry (a story or a date).'
     - '`B-only` — named on a live Spec and carried by a live `blocked` or `backlog` Story before it is done. A capability
-      that was never built is `B-only` when such a Story carries it, and `retire` when none does.'
+      that was never built is `B-only` when such a Story carries it, and `retire` when none does. A row that
+      the operator has ruled by name takes that ruling first.'
     - '`pending` — a placeholder that waits on a named operator question; B never acts on it.'
     - There is no `move` mode. B never mirrors A; nothing is copied across, and a long-lived copy of A on B is out
       of contract.

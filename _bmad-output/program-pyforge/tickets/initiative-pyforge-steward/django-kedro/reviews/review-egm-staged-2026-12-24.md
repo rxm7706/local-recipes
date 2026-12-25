@@ -330,21 +330,106 @@ the PRD where the design and the PRD differ on roles and on a silent reported ru
 1.1.0 the two agree, and the sentence now says that. A second reading found one more Major point in this
 record, the order in which the ticket's changes were made, and it is corrected above.
 
+## The close-out, 2026-12-25
+
+After the neighbours had caught up, the operator asked for the remaining open points to be closed, and then for
+everything that must be settled before the first code. The answers are rulings 43 to 60 of the Dream. Rulings 43
+to 55 and 57 to 59 were chosen from offered answers; rulings 56 and 60 are in the operator's own words.
+
+**The documents.** A subagent drafted exact edits in three rounds, as the rulings came: 60 edits in eight files
+for rulings 43 to 46, 65 in seven files for rulings 47 to 56, and 36 in five files for rulings 57 to 59. A
+reviewer that had not written them read each round. Each round failed its first reading on one to three Major
+points and was corrected, and the first two failed a second reading on one Major point each. No reviewer read a
+round again after its last corrections, which were the reviewer's own wordings; the lead session read those. The
+applied files equal the corrected copies. The PRD is version 1.9.0, the spine 1.2.0 and the design 1.2.0; the
+stress test is 1.3.2. The test design has 77 scenarios and 652 test cases. The two rendered pages were built
+again from the new text and looked at in a browser. The naming study gained a second round, because the operator
+took none of the first round's words; no name is chosen.
+
+**What the rulings changed.** The four stop rules are accepted, and the unit reads ready (ruling 43). An owner
+may change a project's repository address, which is PRD `E01`, line 23 (ruling 44). The look is taken for the
+first pages, and the operator looks again at the first real page of `E16` (ruling 47). The hook sends events of
+the product's own, the reference project is `pyforge-atlas`, and root is used for four things after the install
+(rulings 50 to 52). The Run epics are to be cut into Stories before the trials are read, with `[NAME]` in the
+place of the name (rulings 55 and 56). The code is to be built in this repository, in one folder that every test
+lane installs as a package, and the two trials run by hand (rulings 57 and 59). Ruling 45 gave the ledger rows
+the mode `B-only`; ruling 57 changed that on the same day, and the rows read `A-only` with the expiry `flip`.
+The mode `B-only` never stood on `main`.
+
+**Steward's ticket.** A subagent acting as the product owner wrote a plan, and a reviewer read each of its four
+versions. The first three failed, the second on a Blocker: three texts cited rulings 5 and 56 for a rule that no
+ruling states. The fourth passed. The lead session then appended nine decisions to the memlog first and applied
+the other edits by script. Three Constraints lines change, and no capability line joins or changes its wording.
+The unit's open questions go from 44 to 42.
+
+**The flag rule.** The estate's closed list of flag exemptions has a seventh value, `standalone-product` (ruling
+58). It came through a Story of its own, doctor Story 89.8, which one subagent built test-first and another
+reviewed: pass, with four Minor points, all taken. The guild's record 3.15 points to it.
+
+**Checks.** The estate's detectors exit 0 on the commit that holds the ticket and on the commit that holds the
+Story. The first full local gate was red on one lane, scribe's suite, because its PostgreSQL server was down
+after a restart of the machine; the gate passed once the server was started. The pull request says which head
+the last gate ran on.
+
+What is not done, and why:
+
+- Ruling 60, one monorepo with no repository of the product's own, stands in the Dream alone. The operator asked
+  to see its edits as a list first; the table below names them.
+
+- The Stories of the five Run epics. A map was drafted twice. Its first version, 84 Stories and 115 requirement
+  lines, failed two reviews without a Blocker, on 15 and 9 Major points, among them requirement lines that drop
+  a condition of their PRD line and a thin path that lacks two parts the trials need. The second version, 88
+  Stories and 136 requirement lines, is not yet reviewed. It is to be applied after its review and the pattern
+  below.
+
+- The pattern that this product shares with a second one, the knowledge-pack tooling: the slot in the tree, the
+  chain home, the id prefix, and how a product is released from the monorepo. Another session defines it, and
+  the operator rules on it as one question.
+
+
+What building in this repository opens, for the operator:
+
+- This repository is public, so the code is public from its first commit. The check for names, files and
+  credentials of the earlier private proof (INV-23) was to run before an export, and its list was never to be
+  exported. There is no export step now, and the list cannot be tracked here. Due before the first code is
+  committed.
+
+- The address for security reports, a response time and the list of what isolation does not protect against fall
+  due with the first code, unless the operator sets another date.
+
+- The cutover contract calls the foundry private, permanently (`fnd:AD-14`), and the estate has a Constraint "No
+  package fold and no tree copy". Ruling 60 makes the foundry the target-state monorepo and gives the product no
+  repository of its own. Where the public source stands after the root of record moves, and how the folder gets
+  there, is not decided.
+
+- A self-hosted runner must not serve a public repository, so the trials run by hand until that changes.
+
+
+Not checked for the close-out: no test and no trial of the product was run, since none of it is built. The lead
+session did not read every edit word by word before applying it; it checked each by machine and read the last
+diff of each round. The design's sketches were not redrawn. The wording of this section and of the Dream's log
+entry was read by a reviewer before the change was pushed.
+
 ## What other files owe
 
-The review's edits stayed inside the PRD and the spine. On 2026-12-25 the design, the test design, steward's
-ticket and its epics took over what their rows listed (the section above). What each file still owes:
+The review's edits stayed inside the PRD and the spine. On 2026-12-25 the documents, steward's ticket and its
+epics took over most of what their rows listed, and what of rulings 43 to 59 touches them (the two sections
+above). The row on the reference project is unchanged, and the last three rows are new. What each file still
+owes:
 
 | File | Owner | What is needed |
 |---|---|---|
-| The PRD | Product manager | Version 1.8.0 took over what this row listed. Still open: no numbered line says who may change a project's repository address, though `E05`, line 11, `E07`, line 2 and `E20`, line 8 say what follows from a change. `E05`, line 4 lists what an owner may do and names neither the block of a commit nor the branch list. The design's version 1.1.0 lets each row on the design leave the PRD's table of differences but two, which stay true: the mark of a fact (the design keeps the word "Checked") and where parts plug in (the design keeps five slots, and now says which point is which slot). The product manager says whether those two leave or change; the note on `E31` that the design has 1 hour with an extension goes. `uv.lock` (ruling 33) and the pipelines of the reference set of OKR-4 need a numbered line each before an epic can hold them |
-| The spine | Architect | At its next version: drop the six rows on the PRD from its table of differences, and the heading *What changed on 2026-12-24*, to which no document links any more. Four of its five rows on the design leave the same table; the one on the five slots still holds, and the architect says whether it stays. The six seams that the test design asks for (a clock, failpoints, a resolver, an executor, a seeder, phase times) are still not in it. It sets the store trial before `E04`, in release Repeat, and `E02`, a release earlier, needs that trial's answer on how a finished node is heard (django-kedro:AD-20) |
-| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Version 1.1.0 took over what this row listed. Still open: no sketch is redrawn and no new row has one, the table of sketches in `ux-system-django-kedro.md` says which show earlier text, and the one-page HTML holds the text of version 1.0.0; nobody has checked the end of a session, 2 hours after its run, against WCAG 2.2, rule 2.2.1; whether a silent run that was handed to Dagster (`E23`) reads `lost` too; the row `queued` counts places, where `E01`, line 13 counts memory |
-| The stress test | Product manager | Still open: render `prfaq-django-kedro.html` again, which holds the row of version 1.3.0. The text needs nothing: since version 1.3.1 its row "by hook or by OpenLineage" points to the PRD's table of decisions |
-| The test design | Test architect | The three files took over what this row listed. Still open: read the state tables of the design's version 1.1.0, which was drafted beside it and which the tests take as their oracle; say what "the estate's own load" is (ruling 35), which the text assumes; name who builds the load seeder in release Run; a scenario for a project that was registered before any fetch, once a text says what becomes of it when `E01` arrives; an estimate of the effort, which was only scaled by the counts of test cases |
-| Steward's ticket | Product owner | The ticket, its capabilities companion and its memlog took over what this row listed. Still open: the four stop rules, which by the PRD's reading alone keep the unit from `ready`; the ledger mode of the unit's rows; the companion does not name the test design's ten new scenarios; the ticket asks the owner of `E23` whether a run handed to an orchestrator also sends its log, and the design asks the architect |
-| The trials epic and the four Run epics | Product owner | The five epics and their order in `tickets.toml` took over what this row listed. When the epic of `E22` is sliced, each Story that holds one of its lines 2, 3, 7, 13 and 14 names the trials epic in its `after`. No epic says which process serves the viewers, so that point needed no edit |
+| The PRD | Product manager | Version 1.9.0 carries rulings 43 to 59. Still open: ruling 60 (the rows *Road to the public* and *A tier for products*, the rows on the lock and on where the product is built, one line of its terms); `uv.lock` (ruling 33) and the pipelines of the reference set of OKR-4, which each need a numbered line before an epic can hold them |
+| The spine | Architect | Version 1.2.0 carries rulings 43 to 59. Still open: ruling 60 (`django-kedro:AD-56`, two rows of its alternatives, its sentences on the trials' runner); where the check of INV-23 runs and where its list is kept; what starts the product's test lanes in this repository; the six seams that the test design asks for; the store trial stands before `E04`, and `E02`, a release earlier, needs its answer (`django-kedro:AD-20`); whether a change of a repository address needs a sign-in of the last 10 minutes (`django-kedro:AD-43`) |
+| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Version 1.2.0 carries rulings 44, 46 and 47, and its one page is rendered from it. Still open: each sketch, when its epic is taken up (ruling 46); the look, a second time, at the first real page of `E16` (ruling 47); the end of a session against WCAG 2.2, rule 2.2.1; whether a silent run that was handed to Dagster (`E23`) reads `lost` too; when `E01` and `E02` are taken up, a place that names the hosts a run could not reach and a state for the supervisor's old heartbeat |
+| The stress test | Product manager | Nothing owed: version 1.3.2 points its rows on the hook and on the stop rules to the PRD, and its page is rendered from it. It is a dated text that stands as written, its sentence on a public repository of the product included |
+| The test design | Test architect | It carries rulings 43 to 59. Still open: ruling 60 (the sentences that make the runner wait for a private repository of the product's folder); how one virtual machine serves as a runner and as the machine with no route to a network, when the runner comes (ruling 59); who runs the second machine; what "the estate's own load" is; who builds the load seeder in release Run; a scenario for a project that was registered before any fetch; an estimate of the effort |
+| Steward's ticket | Product owner | The ticket, its capabilities companion, its memlog and the rules of the ledger's modes carry rulings 43 to 59. Still open: ruling 60 (the Constraints line and the question on how the folder moves; the question on a public repository of the product's own; the question on a tier for products, which is now due; the paragraph in the mode rules); `P1-033` stands in no block of the companion, because no numbered line of the PRD holds the short lane; the companion leaves some older scenarios out of blocks whose PRD lines they cite; the ticket asks the owner of `E23` whether a run handed to an orchestrator also sends its log, and the design asks the architect |
+| The trials epic and the four Run epics | Product owner | They carry rulings 44, 46 to 57 and 59. Still open: ruling 60 (in the trials epic's Notes, the wait on whether the product gets a public repository of its own, and the runner's sentence); their Stories (ruling 55), each with `[NAME]` and the exemption `standalone-product`; the first of them opens the product's folder, sets the ticket's surface for it and adds an exception to `.gitignore`, which ignores every new `pixi.lock`. Each Story of the epics of `E01` and `E19`, and each that holds line 2, 3, 7, 13 or 14 of `E22`, waits on the Story that reads the trials; the thin path does not |
 | The reference project, `orchestration/definitions.py` | Keeper of the reference project | Its comments say that a running daemon enforces the time tag of each step. Dagster 1.13.28 reads that tag from the run's tags only, and the project sets it on steps, so nothing enforces it |
+| The reference project's station, atlas | Atlas | A chain of its own for the hook in the reference project (ruling 51): the hook in its lock and settings, its marks and its run counter. A drafted Story of the epic of `E16` waits on it |
+| The Dream, `docs/dreams/django-kedro.md` | Lead session | Ruling 60: its header says that the product is built in the foundry, and the comment on its fold exemption speaks of a repository of the product's own; its open questions 1 and 3; its kinship line that calls a foundry product rebuilt from its seed |
+| The cutover ledger | Steward | The unit's rows read `A-only` until the root of record moves (ruling 57). Before that the operator says how a product's folder reaches the target-state monorepo, since the modes know no move |
 
 ## What was not checked
 
