@@ -732,6 +732,9 @@ def test_read_dataset_never_dates_a_host_or_registry_store_by_its_file(kind, tmp
     nothing = f"no provenance available for dataset type {type(ds).__name__}"
     assert envelope["reason"] == f"{nothing}; stale: gitlab unavailable this run: ConnectionError"
 
+    ds._mark_stale("refresh failed: HTTPError: 401 for url: https://robot:s3cret@mirror.invalid/simple/")
+    assert _read(ds, monkeypatch)["reason"].endswith("401 for url: https://mirror.invalid/simple/")
+
     ds._clear_stale()
     assert _read(ds, monkeypatch)["reason"] == nothing
 

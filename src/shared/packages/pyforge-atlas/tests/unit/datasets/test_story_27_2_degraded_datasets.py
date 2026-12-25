@@ -131,3 +131,12 @@ def test_a_degraded_read_leaves_a_marker_and_the_next_good_read_removes_it(build
     put_the_file_there()
     assert len(ds.load()) == 1
     assert ds.staleness() is None
+
+
+@pytest.mark.parametrize("build", [_seed, _table])
+def test_a_good_read_with_no_marker_deletes_nothing(build, tmp_path, monkeypatch):
+    """A tracked seed can sit on a read-only mount, where even deleting a file that is not there is refused."""
+    ds, put_the_file_there = build(tmp_path)
+    put_the_file_there()
+    monkeypatch.setattr(type(tmp_path), "unlink", lambda *a, **k: pytest.fail("a good read tried to delete a file"))
+    assert len(ds.load()) == 1

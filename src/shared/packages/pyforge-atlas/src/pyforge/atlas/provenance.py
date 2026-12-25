@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import datetime
 import os
+import re
 import stat
 import warnings
 from dataclasses import dataclass
@@ -63,6 +64,9 @@ from pyforge.atlas.datasets.snapshot_history import read_staleness
 
 SCHEMA_VERSION = "1"
 
+#: the ``user:password@`` of a URL, which a marker's reason can quote from an error's text
+_USERINFO = re.compile(r"(?<=://)[^/\s@]+@")
+
 
 @dataclass(frozen=True)
 class ProvenanceInfo:
@@ -74,6 +78,11 @@ class ProvenanceInfo:
     build_stamp: str | None
     build_stamp_newest: str | None = None
     reason: str | None = None
+
+    def __post_init__(self) -> None:
+        """Story 10.8: no reason leaves here with a credential a mirror's URL carried."""
+        if self.reason is not None:
+            object.__setattr__(self, "reason", _USERINFO.sub("", self.reason))
 
 
 def _iso(epoch_seconds: float) -> str:

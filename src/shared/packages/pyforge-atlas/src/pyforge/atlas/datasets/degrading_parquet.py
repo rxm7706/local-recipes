@@ -66,7 +66,8 @@ class DegradingParquetDataset(AbstractDataset):
     def _clear_stale(self) -> None:
         """A good read removes it: only a degraded read writes it, so it says what the last read found."""
         try:
-            self._staleness_path.unlink(missing_ok=True)
+            if self._staleness_path.is_file():  # a read-only mount refuses even to delete what is not there
+                self._staleness_path.unlink(missing_ok=True)
         except OSError as exc:
             logger.warning("could not remove staleness marker for %s: %s", self._filepath, exc)
 
