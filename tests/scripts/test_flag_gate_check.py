@@ -3171,6 +3171,33 @@ def test_a_v7_storys_key_is_judged_as_a_feature_specs_is(
     assert (rc, _kinds(payload)) == (1 if kinds else 0, kinds)
 
 
+def test_spec_mode_passes_a_standalone_products_story_by_the_repositorys_own_list(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """Doctor Story 89.8: the list this repository holds has ``standalone-product``, so ``--spec`` passes a v7 Story
+    that carries it. A value the list does not hold is still refused."""
+    root = _fixture(tmp_path, exemptions=flag_rule.load_exemptions())
+    built = _v7_store(
+        root,
+        kit.Entry(
+            id=1, title="Standalone", story={"flag-exempt": "standalone-product"}
+        ),
+        kit.Entry(id=2, title="Unlisted", story={"flag-exempt": "someday"}),
+    )
+
+    results = {}
+    for value, ref in (("standalone-product", V7_REF), ("someday", "doctor:89.2")):
+        rel = built.story_files[ref].relative_to(root).as_posix()
+        rc, out, _ = _run(root, "--spec", rel, capsys=capsys)
+        payload = json.loads(out)
+        results[value] = (rc, payload["verdict"], _kinds(payload))
+
+    assert results == {
+        "standalone-product": (0, "pass", []),
+        "someday": (1, "red", ["flag-exempt-unknown"]),
+    }
+
+
 def test_a_spike_a_bug_and_a_story_minted_before_the_rule_reached_v7_stay_out_of_scope(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):

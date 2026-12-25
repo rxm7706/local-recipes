@@ -32,8 +32,8 @@ if str(_SCRIPTS_DIR) not in sys.path:
 import flag_rule  # noqa: E402
 import flag_rule_baseline  # noqa: E402
 
-# The Spec's Q2, in order, then the value the operator added on 2026-12-24 (doctor Story 89.2). The roster owns the
-# list; this literal is the oracle's own copy.
+# The Spec's Q2, in order, then the values the operator added on 2026-12-24 (doctor Story 89.2) and on 2026-12-25
+# (doctor Story 89.8), seven in all. The roster owns the list; this literal is the oracle's own copy.
 Q2_EXEMPTIONS = [
     "flag-infrastructure",
     "docs-only",
@@ -41,6 +41,7 @@ Q2_EXEMPTIONS = [
     "planning-ledger-only",
     "detector-or-gate",
     "no-new-user-surface",
+    "standalone-product",
 ]
 
 FLAG_BLOCK = """\
@@ -84,7 +85,7 @@ def _repo(tmp_path: Path, exemptions=("alpha", "beta"), baseline=None) -> Path:
 # --- the roster (AC 1) ---------------------------------------------------------------------
 
 
-def test_roster_flag_exemptions_are_the_five_of_q2_and_the_sixth_in_order():
+def test_roster_flag_exemptions_are_the_five_of_q2_and_the_two_added_in_order():
     roster = json.loads(
         (REPO_ROOT / "docs/governance/guild-roster.json").read_text(encoding="utf-8")
     )
@@ -100,16 +101,19 @@ def test_roster_comment_names_a_change_a_governance_act():
 
     comment = " ".join(roster["$comment_flag_exemptions"])
     assert "governance act" in comment
-    # Each value's meaning is given beside the list (doctor Story 89.2 added the sixth).
+    # Each value's meaning is given beside the list (doctor Stories 89.2 and 89.8 added the sixth and the seventh).
     assert [value for value in roster["flag_exemptions"] if f"{value} (" not in comment] == []
 
 
-def test_the_sixth_exemption_covers_no_capability_in_the_flag_inventory():
+def test_neither_added_exemption_covers_a_capability_in_the_flag_inventory():
     roster = json.loads(
         (REPO_ROOT / "docs/governance/guild-roster.json").read_text(encoding="utf-8")
     )
 
-    assert Q2_EXEMPTIONS[-1] not in roster["flag_retrofit_cover_exemptions"]
+    added = Q2_EXEMPTIONS[5:]  # the sixth and the seventh, after the five of Q2
+    assert [
+        value for value in added if value in roster["flag_retrofit_cover_exemptions"]
+    ] == []
 
 
 # --- classify ------------------------------------------------------------------------------

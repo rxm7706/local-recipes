@@ -492,7 +492,7 @@
    "docs/how-to/bootstrap-a-machine-with-steward.md": "1acf86d3bb20dbbd7174695380fca7c337428be3",
    "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "345e41ab1cc889bae5cadeeba2b380df847a3769",
    "docs/how-to/configure-your-coding-agent.md": "842dd235177321a80a0bd5b0dbdbaa2c5722a401",
-   "docs/how-to/cut-over-to-bmad-v7.md": "abd67c7271cf0cd8c29f41a5e5fed0e642bacdb4",
+   "docs/how-to/cut-over-to-bmad-v7.md": "126bd42557b4e468b238d63d15e175b96811fb96",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "27ffc6f85d26b206ba1e8d52579c61ae979501e7",
    "docs/how-to/detect-concurrent-agent-activity.md": "8b0185293440f9144e2d81c295c22eb8645a52b8",
    "docs/how-to/diagnose-with-doctor.md": "a9b38104a350bc0666f4e71ad1c62c4873d70485",
@@ -508,7 +508,7 @@
    "docs/how-to/monitor-the-fleet.md": "a912bada8b926ecaa244d6f41e68083250aaa127",
    "docs/how-to/move-vendor-extracts-through-the-corridor.md": "fee237ecdf428263eb24efe68571291e84271b18",
    "docs/how-to/ocp-cluster-bringup.md": "f1c4705149de559bab8c98e83d5f2be68fc15921",
-   "docs/how-to/one-chain-station-ops.md": "e2f93082e18e43d424eaf3de587a096525eb614e",
+   "docs/how-to/one-chain-station-ops.md": "9195e38bc21cbff59b5d2f7526b4fd371af60b97",
    "docs/how-to/pause-ci.md": "1e52c266e57e12f0cec2889b98037572317f3dbe",
    "docs/how-to/pixi-tasks.md": "72dafa9cfc1e7cc7387052a5dad4c976f753e4b1",
    "docs/how-to/presentation-deck.md": "b06fdd01aa880079f23f86d8ff3af5a896022309",
@@ -850,7 +850,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "67372b17cf69786e3e8baa2f8e0c9c62af562fda"
+  "memlog": "b7083d0ef659b180d7088e7ee6a73bc4eb8bc97d"
  },
  "guild/coverage-gate-independence": {
   "files": {
