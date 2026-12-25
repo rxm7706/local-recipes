@@ -227,3 +227,15 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "113-19-an-audit-run-reads-the-dream-entry-its-slice-cites"
+
+[[entry]]
+id = 20
+type = "bug"
+title = "the challenge command names plugin version 0.1.0 while 0.2.0 is installed"
+description = "`EGM_PLUGIN_VERSION` in `core/challenge.py` reads \"0.1.0\". The plugin at the commit `.claude/settings.json` pins is 0.2.0."
+verify = "a test holds the constant to the version of the pinned plugin, shown red first; the EGM knowledge base no longer records the constant as owed"
+covers = ["MARSHL-CAP-298"]
+after = []
+hitl = false
+risk = "low"
+refine = true

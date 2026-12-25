@@ -1,0 +1,13 @@
+# The entries of Epic 143, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "an adopted repository gets the knowledge-pack pattern"
+description = "`marshal seed` lays an empty registry, the currency check, the runbook and one template pack in an adopted repository, and `marshal seed check` reports each one that is missing or changed. Builds after scribe Stories 50.2 and 51.2, which bring what it lays."
+verify = "on a scratch repository an applying `marshal seed adopt` lays the four artifacts and `marshal seed check` exits 0; with one removed or edited it names that artifact; marshal's seed tests fail with the manifest entries removed"
+covers = ["MARSHL-CAP-315", "MARSHL-REQ-271"]
+after = []
+hitl = false
+risk = "medium"
+refine = true

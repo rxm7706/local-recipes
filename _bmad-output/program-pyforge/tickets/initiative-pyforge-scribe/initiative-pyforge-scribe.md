@@ -56,6 +56,9 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-REQ-27 (FR-60): Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces ← SCRIBE-CAP-44
 - SCRIBE-REQ-28 (FR-61): Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check ← SCRIBE-CAP-45
 - SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status, and name `spin` as parked ← SCRIBE-CAP-27
+- SCRIBE-REQ-30 (FR-63): Scribe shall keep each upstream knowledge base as a knowledge pack every harness loads: a card, dated snapshots and its own questions ← SCRIBE-CAP-46
+- SCRIBE-REQ-31 (FR-64): Scribe shall hold every knowledge pack to the tree with one registry, one offline check and one runbook ← SCRIBE-CAP-47
+- SCRIBE-REQ-32 (FR-65): Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots ← SCRIBE-CAP-48
 - SCRIBE-CAP-1: Scribe shall let a developer or agent capture a decision into team memory with `scribe capture` and, after review, promote a user-local entry with `--promote`.
 - SCRIBE-CAP-2: `scribe graph compile --nightly` shall read the named tool surfaces the team already uses and rebuild the knowledge graph unattended, invalidating a superseded record, never deleting it.
 - SCRIBE-CAP-3: `scribe recall` shall give a developer or agent an answer grounded in the compiled graph, identically for every caller of the same store.
@@ -101,6 +104,9 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-43: Team memory shall live under a neutral path that no single harness owns, with every import, test and harness copy pointing there.
 - SCRIBE-CAP-44: Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces.
 - SCRIBE-CAP-45: Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check.
+- SCRIBE-CAP-46: Scribe shall keep each upstream knowledge base as a knowledge pack every harness loads: a card, dated snapshots and its own questions.
+- SCRIBE-CAP-47: Scribe shall hold every knowledge pack to the tree with one registry, one offline check and one runbook.
+- SCRIBE-CAP-48: Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots.
 
 ## Constraints
 

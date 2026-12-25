@@ -1,0 +1,25 @@
+# The entries of Epic 181, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the estate's list names the packs, and a lane starts when a pack can go stale"
+description = "The estate's skill list gains a group for knowledge packs, so `skill-lock-check` admits them with their links. The lanes that run the currency check start on each path that can make it red. The empty lock file under `.claude/` leaves the tree."
+verify = "`skill-lock-check` exits 0 with a pack folder present and 1 with one the list lacks; steward's trigger-map test fails when a lane that runs the check omits one of the paths; `git ls-files .claude/.headroom_wrap_settings.lock` prints nothing"
+covers = ["STEWRD-CAP-216", "STEWRD-REQ-89"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the estate refresh names the check, and the live probe asks for the packs"
+description = "The estate refresh how-to names the currency check as a step and says what to do when it is red. The live-harness probe lists a knowledge surface: the packs a harness names before it reads any file. Builds after scribe Story 51.1, which brings the check."
+verify = "the how-to names `knowledge-currency-check` and `docs-currency-check` reports nothing on it; `harness_live_probe.py` lists the surface and starts no session; its grading test passes a transcript that names the packs and fails one that names none"
+covers = ["STEWRD-CAP-216", "STEWRD-REQ-89"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

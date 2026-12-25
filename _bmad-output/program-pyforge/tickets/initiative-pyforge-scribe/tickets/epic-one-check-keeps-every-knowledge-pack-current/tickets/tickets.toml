@@ -1,0 +1,25 @@
+# The entries of Epic 51, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the registry and the check hold every pack to the tree"
+description = "One registry names each pack's snapshots, how each is refreshed, the versions each was verified against and where the tree holds each. One offline check goes red when the tree has moved past a record. The conda-forge snapshot's test hands over to it."
+verify = "`knowledge-currency-check` exits 0 on the tree, 1 on a copy whose record is behind for each kind of pin, naming the pack, the pin and both versions, and 2 on an unreadable registry; the conda-forge test leaves in a `retro(cfe):` commit and its five pins are rows of the registry"
+covers = ["SCRIBE-CAP-47", "SCRIBE-REQ-31"]
+after = ["50.2"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the runbook, one set of marks, and the pages the check found behind"
+description = "One how-to says how a pack is added and how one is refreshed, and every snapshot uses one set of marks. The pages that already differ from the tree are corrected, or their gap is named in the registry's list."
+verify = "the how-to is a mapped page and `docs-currency-check` reports nothing on it; a meta-test fails on a snapshot that uses a mark outside the set; `knowledge-currency-check` exits 0 and its list names each gap that stays"
+covers = ["SCRIBE-CAP-47", "SCRIBE-REQ-31"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true

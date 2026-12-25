@@ -1,0 +1,25 @@
+# The entries of Epic 52, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "recall answers from the packs"
+description = "Scribe's compile reads each pack's card and each part of its snapshots, and `scribe recall` returns the part that answers a question, with its place and the versions it was verified against."
+verify = "a scribe test compiles a fixture pack and recalls a node of it with its path and versions, and fails with the surface removed; no node of a pack passes the 20,000-character cut"
+covers = ["SCRIBE-CAP-48", "SCRIBE-REQ-32"]
+after = ["50.2"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the docs site publishes the catalog, each card and each snapshot"
+description = "A generator writes a catalog from the registry and a page for each card and each snapshot under `docs/reference/`, and the docs site and its `/llms.txt` carry them."
+verify = "the generator's `--check` exits 0 on the tree and 1 when the registry and a page differ; `docs/map.yaml` lists each page as generated; `docs-map-hygiene-check`, `docs-currency-check` and `pages-check` report nothing"
+covers = ["SCRIBE-CAP-48", "SCRIBE-REQ-32"]
+after = ["51.1"]
+hitl = false
+risk = "medium"
+refine = true

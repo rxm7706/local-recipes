@@ -1,0 +1,14 @@
+# The entries of Epic 53, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the skill's body is short, and no rule is lost"
+description = "`SKILL.md` of conda-forge-expert keeps when to use the skill, the rules that hold for every recipe and where each other part is. Every other part moves to a file the body names, with its heading and its wording kept."
+verify = "a meta-test of the skill fails when `SKILL.md` passes 500 lines and when a heading of the body of 2026-12-25 is in no file of the skill; `test-ci-meta` passes; each file that cited a line of the old body cites the new place"
+covers = ["MASON-CAP-38", "MASON-REQ-65"]
+after = []
+hitl = false
+risk = "high"
+refine = true
+plan_checkpoint = true

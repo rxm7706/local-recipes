@@ -1,0 +1,62 @@
+---
+id: 1
+type: story
+title: "recall answers from the packs"
+parent: epic-the-packs-answer-recall-and-are-published
+covers: [SCRIBE-CAP-48, SCRIBE-REQ-32]
+after: ['50.2']
+refined: false
+hitl: false
+risk: medium
+flag:
+  key: pyforge.scribe.recall_knowledge_packs
+  provider: openfeature-file
+  default: {production: off, staging: on, dev: on}
+  scope: global
+  fallback: "the compile reads no knowledge pack, and scribe recall returns no node of one"
+  cleanup: "90 days after the flag is ON in every environment (Q4); scribe files the removal story"
+---
+
+# recall answers from the packs
+
+## Description
+
+Scribe's compile reads each pack's card and each part of its snapshots, and `scribe recall` returns the part that answers a question, with its place and the versions it was verified against.
+
+## Requirements
+
+- **SCRIBE-CAP-48 — surface:** WHILE the flag is on, Scribe's compile shall read each pack's `SKILL.md` and each part of its snapshots as nodes of the graph.
+- **SCRIBE-CAP-48 — parts:** The compile shall split a snapshot at its headings so that no node of a pack passes 20,000 characters.
+- **SCRIBE-CAP-48 — what a node carries:** Each node of a pack shall carry its pack, its file and line, and the versions its snapshot was verified against.
+- **SCRIBE-CAP-48 — recall:** WHEN a question matches a node of a pack, `scribe recall --mode planning` shall return the node with its path and its versions.
+- **SCRIBE-CAP-48 — kind:** The nodes shall be of the kind the how-to pages have.
+- **SCRIBE-CAP-48 — no new mode:** `scribe recall` shall gain no mode.
+- **SCRIBE-CAP-48 — named list:** The compile shall read no page of `docs/` beyond the list scribe Story 14.1 names.
+- **SCRIBE-CAP-48 — flag off:** WHILE the flag is off, the compile shall read no pack.
+- **SCRIBE-CAP-48 — unchanged packs:** WHEN no file of a pack changed since the last compile, `scribe index refresh` shall report the packs unchanged.
+
+## Invariants & Boundaries
+
+- Must not change: `scribe recall`'s modes, exit codes or output shape; the 20,000-character cut.
+- No new retrieval library. The change fingerprints scribe has are used.
+
+## Verification
+
+| Case / ID | Input / Condition | Expected Observable Output | Check Method |
+| --- | --- | --- | --- |
+| a pack is recalled | a fixture pack, the flag on, a question its snapshot answers | a node of the pack, with its path and versions | `src/shared/packages/pyforge-scribe/tests/unit/test_compile_knowledge_packs.py` (new) |
+| flag off | the same fixture, the flag off | no node of the pack | the same file |
+| long snapshot | a fixture snapshot of 60,000 characters | several nodes, none over the cut | the same file |
+| red first | the test with the surface removed | fail | shown in the Story's proof before the build |
+
+Verify: a scribe test compiles a fixture pack and recalls a node of it with its path and versions, and fails with the surface removed; no node of a pack passes the 20,000-character cut
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-packs-answer-recall-and-are-published/epic-the-packs-answer-recall-and-are-published.md
+- capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-48
+- dream — docs/dreams/pyforge-scribe.md, 2026-12-25
+
+## Notes
+
+- Assumption: the flag's key is the lead's proposal. It is registered in the four places `docs/reference/story-spec-flag-block.md` names.

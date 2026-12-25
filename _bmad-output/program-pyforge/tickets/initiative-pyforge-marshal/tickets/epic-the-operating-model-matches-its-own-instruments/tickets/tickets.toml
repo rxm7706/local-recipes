@@ -95,3 +95,15 @@ after = ["32.5", "32.7"]
 hitl = false
 risk = "low"
 v6_key = "32-8-every-caller-and-ci-lane-follows-the-convergence"
+
+[[entry]]
+id = 9
+type = "bug"
+title = "governance currency does not check a cited path under `.agents/`"
+description = "The governance currency check finds the paths a governed document cites with a pattern that names `.claude` and not `.agents`, so a dead path under `.agents/` is not reported."
+verify = "a governed document that cites a missing path under `.agents/` is reported, shown red first; one that cites an existing path is not"
+covers = ["MARSHL-CAP-107"]
+after = []
+hitl = false
+risk = "low"
+refine = true

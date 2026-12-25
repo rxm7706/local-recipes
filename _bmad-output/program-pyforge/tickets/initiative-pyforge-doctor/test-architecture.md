@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 1774b06307900796
-story_count: 267
+source_fingerprint: 632eea7fdbee321f
+story_count: 269
 test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 267
-- **Epics parsed:** 88
+- **Stories parsed:** 269
+- **Epics parsed:** 89
 - **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `1774b06307900796`
+- **Source fingerprint:** `632eea7fdbee321f`
 
 ## Risk Assessment
 
@@ -125,6 +125,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 86: Agent-behaviour rules are checked at the merge bar (DOCTOR-CAP-110 to DOCTOR-CAP-112)
 - Epic 87: Doctor runs the specification linter from its own package (DOCTOR-CAP-114)
 - Epic 88: Doctor reads a Story's status from its result file (DOCTOR-CAP-115)
+- Epic 90: A watch names an upstream release no pack has read (DOCTOR-CAP-116)
 
 ## Test Inventory
 
@@ -491,6 +492,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 59.7 | docs-currency fails a page that is unstamped, stale or dead-referenced | none observed |
 | 59.8 | The registry, the baselines and the chain close once, after every unit's last... | none observed |
 | 59.9 | docs-currency reads a source last touched by the root commit as current | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py` |
+| 59.10 | docs currency does not check a cited path under `.agents/` | none observed |
 | 60.1 | doctor monitor, diagnose and check say only what is true | none observed |
 | 60.2 | docs-currency measures before it trusts git, and the generators stamp what th... | none observed |
 | 60.3 | The shelf follows its own style guide, and the manticore and antigravity page... | none observed |
@@ -561,6 +563,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 89.5 | the roster-copy scan reads files that are not Python | none observed |
 | 89.6 | the branch sweep reads every pull request of a branch, and a missing ticket l... | none observed |
 | 89.7 | the lists of the stations in pixi.toml are held to the roster | none observed |
+| 90.1 | a watch a person starts names an upstream release no pack has read | none observed |
 
 ## Quality Gates
 
