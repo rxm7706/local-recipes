@@ -725,7 +725,8 @@ comes from the lead. The run used the older plugin copy; each point is judged he
 What it cost: no finding can be traced to a stage, a standard or a range, so none can be re-audited. The leading
 questions make it impossible to say whether a reviewer found something or agreed with something. With no checkpoint, the
 operator decided nothing between stages. The findings were not worthless: the record's check confirmed 45 of 76 in full
-and 30 in part. They are leads to follow, and the staged reviews of the PRD and the spine are still owed.
+and 30 in part. They are leads to follow. The staged reviews of the PRD and the spine ran later the same day (`R:` steward
+`django-kedro/reviews/review-egm-staged-2026-12-24.md`).
 
 The guard [reading]: the reviewer types are listed in every session, so starting them looks like using EGM. It is not.
 The protocol is in `SKILL.md`, which the `Skill` tool will not load. If you have not read
