@@ -5092,7 +5092,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-2
     spec: django-kedro
     station: pyforge-steward
@@ -5100,7 +5100,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-3
     spec: django-kedro
     station: pyforge-steward
@@ -5108,7 +5108,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-4
     spec: django-kedro
     station: pyforge-steward
@@ -5116,7 +5116,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-5
     spec: django-kedro
     station: pyforge-steward
@@ -5124,7 +5124,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-6
     spec: django-kedro
     station: pyforge-steward
@@ -5132,7 +5132,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-7
     spec: django-kedro
     station: pyforge-steward
@@ -5140,7 +5140,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-8
     spec: django-kedro
     station: pyforge-steward
@@ -5148,7 +5148,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-9
     spec: django-kedro
     station: pyforge-steward
@@ -5156,7 +5156,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-10
     spec: django-kedro
     station: pyforge-steward
@@ -5164,7 +5164,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-11
     spec: django-kedro
     station: pyforge-steward
@@ -5172,7 +5172,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-12
     spec: django-kedro
     station: pyforge-steward
@@ -5180,7 +5180,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-13
     spec: django-kedro
     station: pyforge-steward
@@ -5188,7 +5188,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-14
     spec: django-kedro
     station: pyforge-steward
@@ -5196,7 +5196,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-15
     spec: django-kedro
     station: pyforge-steward
@@ -5204,7 +5204,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-16
     spec: django-kedro
     station: pyforge-steward
@@ -5212,7 +5212,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-17
     spec: django-kedro
     station: pyforge-steward
@@ -5220,7 +5220,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-18
     spec: django-kedro
     station: pyforge-steward
@@ -5228,7 +5228,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-19
     spec: django-kedro
     station: pyforge-steward
@@ -5236,7 +5236,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-20
     spec: django-kedro
     station: pyforge-steward
@@ -5244,7 +5244,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-21
     spec: django-kedro
     station: pyforge-steward
@@ -5252,7 +5252,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-22
     spec: django-kedro
     station: pyforge-steward
@@ -5260,7 +5260,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-23
     spec: django-kedro
     station: pyforge-steward
@@ -5268,7 +5268,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-24
     spec: django-kedro
     station: pyforge-steward
@@ -5276,7 +5276,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-25
     spec: django-kedro
     station: pyforge-steward
@@ -5284,7 +5284,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-26
     spec: django-kedro
     station: pyforge-steward
@@ -5292,7 +5292,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-27
     spec: django-kedro
     station: pyforge-steward
@@ -5300,7 +5300,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-28
     spec: django-kedro
     station: pyforge-steward
@@ -5308,7 +5308,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-29
     spec: django-kedro
     station: pyforge-steward
@@ -5316,7 +5316,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-30
     spec: django-kedro
     station: pyforge-steward
@@ -5324,7 +5324,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-31
     spec: django-kedro
     station: pyforge-steward
@@ -5332,7 +5332,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-32
     spec: django-kedro
     station: pyforge-steward
@@ -5340,7 +5340,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-33
     spec: django-kedro
     station: pyforge-steward
@@ -5348,7 +5348,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-34
     spec: django-kedro
     station: pyforge-steward
@@ -5356,7 +5356,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-35
     spec: django-kedro
     station: pyforge-steward
@@ -5364,7 +5364,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-36
     spec: django-kedro
     station: pyforge-steward
@@ -5372,7 +5372,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-37
     spec: django-kedro
     station: pyforge-steward
@@ -5380,7 +5380,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-38
     spec: django-kedro
     station: pyforge-steward
@@ -5388,7 +5388,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-39
     spec: django-kedro
     station: pyforge-steward
@@ -5396,7 +5396,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: DJKDRO-CAP-40
     spec: django-kedro
     station: pyforge-steward
@@ -5404,7 +5404,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"
-    note: built here as a movable package until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/django-kedro.md)
   - id: PLTFRM-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

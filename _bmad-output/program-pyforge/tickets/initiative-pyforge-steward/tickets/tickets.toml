@@ -1274,7 +1274,7 @@ title = "Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-
 description = "A run started from a terminal, an agent's tool, a scheduled job or an orchestrator reports itself through a hook and stands in the same list as the others, marked as reported."
 covers = ["DJKDRO-CAP-8", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-11", "OKR-13"]
-after = [{ epic = 175, needs = "the first administrator's sign-in and a registered project: lines 4 to 6 and 8 to 12 of E22, which are built beside the thin path (ruling 30)" }]
+after = [{ epic = 175, needs = "the first administrator's sign-in and a registered project: lines 4 to 6 and 8 to 12 of E22, which are built beside the thin path (ruling 30)" }, { epic = 174, needs = "the first form of the client package, which the runner of the thin path makes; no trial" }]
 
 [[epic]]
 id = 176
