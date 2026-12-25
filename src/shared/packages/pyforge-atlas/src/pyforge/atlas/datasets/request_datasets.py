@@ -270,6 +270,49 @@ def _gone_from_pypi(failure: str) -> bool:
     return failure.startswith(("HTTP 404", "HTTP 410"))
 
 
+def _read_names(path: Path) -> dict[str, dict[str, Any]]:
+    """Project names kept beside the PyPI JSON store, each with what is known of it; none where the file is no such."""
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except OSError, ValueError:
+        return {}
+    return {k: v for k, v in raw.items() if isinstance(v, dict)} if isinstance(raw, dict) else {}
+
+
+def _write_names(path: Path, names: dict[str, dict[str, Any]]) -> None:
+    def _write(target: Path) -> None:
+        target.write_text(json.dumps(dict(sorted(names.items())), indent=1), encoding="utf-8")
+
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write(path, _write)
+    except OSError as exc:
+        logger.warning("could not keep the pypi fan-out's %s: %s", path.name, exc)
+
+
+#: Story 10.11: the PyPI projects whose last request failed, until the store beside it holds an answer for them
+_PYPI_FAILED_FILENAME = "failed.json"
+
+
+def _read_failed(folder: str) -> dict[str, dict[str, Any]]:
+    return _read_names(Path(folder) / _PYPI_FAILED_FILENAME)
+
+
+def _keep_failed(
+    folder: str, failed: dict[str, dict[str, Any]], asked: Sequence[str], failures: dict[str, str], *, written: bool
+) -> None:
+    """Story 10.11: name in ``failed`` each project of ``asked`` that is in ``failures`` or whose answer was not
+    ``written``, with its cause (a status, a type or fixed words, never an exception's text), and drop each one that
+    was answered."""
+    for name in asked:
+        why = failures.get(name, "" if written else "not written")
+        if why and not _gone_from_pypi(why):
+            failed[name] = {"why": why.split(":")[0]}
+        else:
+            failed.pop(name, None)
+    _write_names(Path(folder) / _PYPI_FAILED_FILENAME, failed)
+
+
 def _payload_to_pypi_json_row(name: str, payload: Any) -> dict[str, Any]:
     """Normalize one ``/pypi/<name>/json`` document to the node-facing row shape."""
     row: dict[str, Any] = {col: pd.NA for col in _PYPI_JSON_FRAME_COLUMNS}
