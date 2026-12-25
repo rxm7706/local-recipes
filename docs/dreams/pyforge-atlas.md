@@ -3007,3 +3007,27 @@ So:
 Not done here, and why: the hook ops do not join atlas's jobs. `kedro-dagster` builds one pair of hook ops for each `jobs:` entry of `conf/base/dagster.yml`, over that entry's pipeline; atlas declares one entry, `__default__`, and admission locks every output of the pipeline it is handed. A job that selected that pair and ran three nodes would then lock every output of the DAG, and two cadence jobs could no longer overlap. The same pair names every such run `__default__`. That is a decision on AD-23 for the operator. Two routes, neither tried: an entry for each cadence job, each over its own filtered pipeline (the Story's review built one such entry on a copy), or the remedy the ledger row gives for its residuals 2 and 4, a run-scoped Dagster resource. The initiative ticket's constraint "One execution plane" and the spine's rule under AD-23 still say every entry point runs identical machinery; `DW-atlas-6-3` names both lines. Residuals 2, 3 and 4 of `DW-AD23-2` stay open.
 
 Owner `spec-pyforge-atlas` (Epic 6, Story 6.3; ATLAS-REQ-12 stands as written).
+
+## 2026-12-24 — The TTL hook takes Kedro's call, and each incremental dataset gets its TTL
+
+The review of Story 6.3 found a second hook that misses its arguments, and the ledger carries it as `DW-atlas-6-3-2`: `ProjectHooks.after_catalog_created` gives its arguments default values, and pluggy never passes an argument that has a default. The operator chose the fix on 2026-12-24: "Fix the TTL hook", with the line "Story for DW-atlas-6-3-2: drop the defaults, test on a real session, measure each plane".
+
+**Found on 2026-12-24**, on the code as it stood, with `kedro` 1.9.0, `pluggy` 1.6.0, `kedro-dagster` 0.8.1 and `dagster` 1.13.28:
+
+- pluggy passes the hook `catalog` and nothing else. `pluggy._hooks.varnames` on the method gives `('catalog',)` as the arguments it passes and the other five as never passed.
+- Dropping the defaults is not enough. Kedro calls the hook with `parameters=self._get_parameters()` (`kedro/framework/context/context.py:297` and `:307`), a dictionary keyed `parameters`, `params:<name>` and `params:<name>.<field>` (`:321`, `:338`). On atlas's project it has 80 keys, none of them `ttls`; the TTLs are under `params:ttls`. The hook reads `parameters.get("ttls")`. Handed Kedro's own arguments, the body as it stood finds no TTL and its guard raises `ValueError` for all 16 incremental entries, on every session.
+- No TTL reaches a dataset on any plane. Of the 16 `IncrementalParquetDataset` entries of `conf/base/catalog.yml`, none holds a TTL in the catalog a session's context builds, none in the catalog `KedroSession.run` hands its runner, none in the catalog the MCP face's `bootstrapped_session` and `loaded_catalog` give, and none in the IO managers `kedro-dagster` builds for atlas's Dagster definitions (the IO manager's `ttl_seconds` field and the dataset it wraps both read `None`).
+- `params:ttls` has 36 keys. Sixteen name the incremental entries, and every incremental entry has one. The other twenty name datasets of other classes, and this hook has nothing to give them. Nodes of three pipelines, `pypi_intelligence`, `upstream_discovery` and `vcs_health`, read `params:ttls` as cadences.
+- The hook's unit tests call the method directly with `parameters={"ttls": ...}`, a shape Kedro never passes, so they pass.
+- Outside the class itself, no code under `src/` calls `stale_mask`, `fresh_mask` or `is_stale` of `IncrementalParquetDataset`.
+
+So:
+
+- **`ProjectHooks.after_catalog_created` declares the three arguments it reads, none with a default, and reads the TTLs from `params:ttls`** (ATLAS-REQ-3). pluggy then passes them, and each incremental dataset gets the TTL `conf/base/parameters.yml` gives it. The guard for an incremental entry with no TTL runs on every plane from then on. The hook builds the incremental entries and no other, and an incremental entry that cannot be built fails the catalog build with its own error.
+- **A test makes the call as Kedro makes it**, through Kedro's own hook manager, and **a test builds a real session of atlas's project** and reads the TTL of every incremental entry. Both are shown red on the code as it stood. The hook's existing unit tests pass the shape Kedro passes.
+- **Each plane is measured** before and after: the session's catalog, the catalog a session run hands its runner, the MCP face's catalog and the Dagster IO managers. A test holds each.
+- **The records say what runs.** The docstring that says the hook was verified live is corrected, and `DW-atlas-6-3-2` closes with the fix.
+
+Not done here, and why: no node asks an incremental dataset whether its rows are stale, so the TTL a dataset holds changes no fetch yet. (For three incremental entries the same value in `params:ttls` gates a whole refresh by another route, as a cadence a node hands a source dataset.) What the fix changes at run time is the TTL each dataset holds and describes, the `ttl_seconds` field of its Dagster IO manager, and the guard. The guard, and the dataset's own check of a TTL's value, now fail a catalog build that they could not reach before: an environment file that sets one key of `ttls` replaces the whole block and fails it, and the row `DW-atlas-2-4-2` carries that. Which node should gate its fetch on the dataset's verdict is a question about ATLAS-CAP-3 and each pipeline's port, and the row `DW-atlas-2-4` carries it.
+
+Owner `spec-pyforge-atlas` (Epic 2, Story 2.4; ATLAS-REQ-3 stands as written).
