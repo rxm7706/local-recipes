@@ -1,7 +1,7 @@
 ---
 title: "the roster-copy scan reads files that are not Python"
 ticket: 5
-status: in-review
+status: done
 ---
 
 ## Verification & AC Proof

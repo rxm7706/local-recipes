@@ -25,3 +25,16 @@ hitl = false
 risk = "medium"
 references = ["result — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md"]
 notes = ["Built by doctor Story 89.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 3
+type = "story"
+title = "doctor Story 89.5: the roster-copy scan reads files that are not Python"
+description = "Built by doctor Story 89.5, not by a guild Story; this entry records that Story as the work that enforces GLDCHR-CAP-3 outside Python. The roster-copy scan also reads the tracked configuration, script, template and web files of eight folders, and each copy of the station list that stays there is held to the roster's list at both ends."
+verify = "The station Story's result file is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-roster-copy-scan-reads-files-that-are-not-python-result.md"
+covers = ["GLDCHR-CAP-3"]
+after = []
+hitl = false
+risk = "medium"
+references = ["result — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-roster-copy-scan-reads-files-that-are-not-python-result.md"]
+notes = ["Built by doctor Story 89.5; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
