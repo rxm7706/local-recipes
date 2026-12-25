@@ -13,6 +13,7 @@ from kedro_datasets.pandas import ParquetDataset
 from pyforge.core.atomic_write import atomic_write
 
 from .refresh import StalenessMarker
+from .snapshot_history import read_staleness
 
 logger = logging.getLogger(__name__)
 
@@ -58,6 +59,18 @@ class DegradingParquetDataset(AbstractDataset):
         except OSError as exc:
             logger.warning("could not write staleness marker for %s: %s", self._filepath, exc)
 
+    def staleness(self) -> StalenessMarker | None:
+        """The AD-13 marker the last degraded read left, for the read tools (Story 10.8)."""
+        return read_staleness(self._filepath)
+
+    def _clear_stale(self) -> None:
+        """A good read removes it: only a degraded read writes it, so it says what the last read found."""
+        try:
+            if self._staleness_path.is_file():  # a read-only mount refuses even to delete what is not there
+                self._staleness_path.unlink(missing_ok=True)
+        except OSError as exc:
+            logger.warning("could not remove staleness marker for %s: %s", self._filepath, exc)
+
     def load(self) -> pd.DataFrame:
         path = Path(self._filepath)
         if not path.is_file():
@@ -65,11 +78,13 @@ class DegradingParquetDataset(AbstractDataset):
             cols = self._columns or []
             return pd.DataFrame(columns=cols)
         try:
-            return self._inner.load()
+            frame = self._inner.load()
         except Exception as exc:
             logger.warning("degrading parquet load for %s: %s", self._filepath, exc)
             self._mark_stale(f"parquet unreadable: {type(exc).__name__}")
             return pd.DataFrame(columns=self._columns or [])
+        self._clear_stale()
+        return frame
 
     def save(self, data: pd.DataFrame) -> None:
         self._inner.save(data)

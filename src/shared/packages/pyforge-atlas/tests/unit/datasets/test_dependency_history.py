@@ -1284,3 +1284,11 @@ def test_a_default_branch_switch_is_followed(tmp_path: Path, fixture_repo: Path,
     ds.save(request)
     assert _state(tmp_path)["org/fixture"]["head"] == _commits(fixture_repo)[-1][0]
     assert "numpy" in set(ds.load()["name"])
+
+
+def test_the_marker_a_degraded_repository_leaves_is_readable(tmp_path):
+    """Story 10.8: the read tools ask every dataset for its marker by this name."""
+    ds = RepoDependencyHistoryDataset(filepath=str(tmp_path / "history"), cache_dir=str(tmp_path / "cache"))
+    assert ds.staleness() is None
+    ds._write_staleness({"o/r": {"degradation": "unreachable", "reason": "git fetch failed"}})
+    assert ds.staleness().stale and ds.staleness().reason == "o/r: unreachable (git fetch failed)"

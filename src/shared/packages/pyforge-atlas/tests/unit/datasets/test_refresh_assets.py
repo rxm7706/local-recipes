@@ -12,12 +12,14 @@ from __future__ import annotations
 import json
 
 import pandas as pd
+import pytest
 
 from pyforge.atlas.datasets import (
     VULN_DB_ENV_RESOURCE,
     MappingCacheDataset,
     OSVOfflineStoreDataset,
     RefreshRequest,
+    StalenessMarker,
     VDBStoreDataset,
 )
 
@@ -317,3 +319,18 @@ def test_is_stale_survives_invalid_utf8_marker(tmp_path):
     ds._staleness_path.write_bytes(_BAD_UTF8)
     # is_stale() must not raise on a corrupt (invalid-UTF-8) marker
     assert ds.is_stale() in (True, False)
+
+
+@pytest.mark.parametrize(
+    ("said", "kept"),
+    [
+        ("401 for https://robot:s3@cret@mirror.invalid/simple/", "401 for https://mirror.invalid/simple/"),
+        ("401 for https://robot:s3cret@mirror.invalid", "401 for https://mirror.invalid"),
+        ("404 for https://host.invalid?mail=a@b.invalid", "404 for https://host.invalid?mail=a@b.invalid"),
+        ("404 for https://host.invalid/a@b", "404 for https://host.invalid/a@b"),
+        ('{"url":"https://host.invalid","by":"a@b"}', '{"url":"https://host.invalid","by":"a@b"}'),
+    ],
+)
+def test_a_marker_never_holds_the_user_and_password_of_a_url(said, kept):
+    """Story 10.8: a reason quotes an error's text, and the read tools give it to whoever asks."""
+    assert StalenessMarker(stale=True, reason=said).reason == kept

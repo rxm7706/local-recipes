@@ -33,9 +33,9 @@ doc source; every line citation is re-pointed against that tree.
 Rebuilt as 0.1.1 on 2026-11-25 (steward Story 136.10) with `skf-update-skill` at Forge
 tier over ast-grep 0.45.3, at `5f22584869`: the first Forge-tier build, over the whole
 scope the brief names, with the requirement and capability ids cited in qualified form.
-On 2026-12-25 `source_commit` moved to `432bec622d`, the last commit that changed this package's source. The
+On 2026-12-25 `source_commit` moved to `def6c55e51`, the last commit that changed this package's source. The
 commit it named at the build is not in this repository's history, which was restarted on 2026-12-20. No export
-moved; the five citations of `provenance.py` follow its lines (atlas Story 10.7).
+moved; the five citations of `provenance.py` follow its lines (atlas Stories 10.7 and 10.8).
 30 exports documented: 15 the extract matched (`main` and `discover_cli_verbs` in
 `__main__.py`, `build_server` in `mcp/server.py`, the six `mcp/tools.py` functions and
 `AtlasMCPError`, and `provenance.py`'s `ProvenanceInfo` with its four functions) and 15
@@ -286,17 +286,17 @@ The thirteen MCP tools are functions nested in `build_server`, each registered w
 
 - `resolve_for_file(path: str | os.PathLike[str]) -> ProvenanceInfo` — `file-mtime`
   provenance: the materialized file's own mtime, or `unavailable` when the file does not
-  (yet) exist. [AST:src/pyforge/atlas/provenance.py:L98]
+  (yet) exist. [AST:src/pyforge/atlas/provenance.py:L99]
 - `resolve_for_snapshot_history(path: str | os.PathLike[str], column: str =
   "snapshot_at") -> ProvenanceInfo` — `snapshot-at` provenance for a
   `SnapshotHistoryDataset`: the latest snapshot's own recorded time, never the store
-  file's mtime. [AST:src/pyforge/atlas/provenance.py:L144]
+  file's mtime. [AST:src/pyforge/atlas/provenance.py:L145]
 - `resolve_for_catalog_dataset(catalog: Any, name: str, loaded_value: Any) ->
   ProvenanceInfo` — Dispatch on `catalog[name]`'s actual TYPE to derive `loaded_value`'s
-  genuine provenance. [AST:src/pyforge/atlas/provenance.py:L257]
+  genuine provenance. [AST:src/pyforge/atlas/provenance.py:L258]
 - `load_with_provenance(catalog: Any, name: str) -> tuple[Any, ProvenanceInfo]` — Load
   `name` from `catalog` AND resolve its provenance in ONE function.
-  [AST:src/pyforge/atlas/provenance.py:L333]
+  [AST:src/pyforge/atlas/provenance.py:L339]
 
 ## Full Type Definitions
 
@@ -305,7 +305,7 @@ The thirteen MCP tools are functions nested in `build_server`, each registered w
 - `class ProvenanceInfo` — The provenance verdict for one dataset read: a KIND +
   timestamp(s), or an honest `unavailable` + reason; never a computed staleness verdict.
   Fields: `kind: str`, `build_stamp: str | None`, `build_stamp_newest: str | None =
-  None`, `reason: str | None = None`. [AST:src/pyforge/atlas/provenance.py:L67]
+  None`, `reason: str | None = None`. [AST:src/pyforge/atlas/provenance.py:L68]
 - `PIPELINE_NAMES` — the tuple of the eight MCP-triggerable pipeline names (§ *Key
   Types*), read by eye. [SRC:src/pyforge/atlas/mcp/tools.py:L99]
 - `__version__ = "0.1.0"`, read by eye. [SRC:src/pyforge/atlas/__init__.py:L34]

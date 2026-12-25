@@ -5902,7 +5902,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   verified: 2026-12-24 — still open, and now measured (atlas Story 2.5): what the TTL of an incremental dataset is for is the operator's to rule on. That TTL cannot gate a fetch as the pipelines are built. The dataset is written after the fetch; Kedro refuses a node that reads its own output; each save overwrites the file and stamps every row with the time of the save (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:249`, `:271`), so rows read fresh after any run, whatever their source fetched; and the weekly workflow keeps none of the sixteen files between runs (`.github/workflows/kedro-viz-publish.yml:226`). The gates that exist stand in the source datasets: a cadence for 26 entries, an ETag for 3, a rule for each project in one, and none between runs for 22. Sixteen of the 36 TTL values are read, as the cadence of a source store, three of them an incremental entry's. And a gate on the incremental datasets would save nothing that was measured: in three real runs the entries that fetch took 98 percent of a build of 82 to 93 minutes, each run started from nothing, and what a run spends is spent where a gate already stands or where a copy is not kept. What stands in the way is at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/spike-what-each-run-fetches-again-and-where-a-ttl-gate-can-stand-result.md:231`, six places a gate can stand at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/spike-what-each-run-fetches-again-and-where-a-ttl-gate-can-stand-result.md:241`, and five rulings at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/spike-what-each-run-fetches-again-and-where-a-ttl-gate-can-stand-result.md:257`, four in the order of the seconds each would change and last the question this row asks: the cache (`DW-atlas-2-5`), the vulnerability store (`DW-atlas-2-5-3`), a cadence equal to the weekly schedule, the small ones, and what this TTL is for.
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — obsolete: the row held the code to a contract that the measure of atlas Story 2.5 showed to be wrong, and the operator chose to reword the contract (atlas Story 2.6). ATLAS-CAP-3 names the dataset classes (_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md:114), and the contract says that the source store is the gate (_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:257, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:264) and that no node calls the mask (_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:327). What is left, a stamp that is not a fetch time and thirteen TTL values that only the hook reads, is the row `DW-atlas-2-6`.
 
 ### DW-atlas-2-4-2: An environment file that sets any key of `ttls` replaces the whole block, because Kedro merges an environment's parameters one top-level key at a time: a file that leaves an incremental entry without a TTL makes the TTL hook's guard fail every catalog build, and a file that names all sixteen builds and drops every other cadence without a word.
 
@@ -5992,7 +5993,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred 56c20e84a18c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — fixed: atlas Story 36.4. While the store holds a partial catalog, `BasiliskPackagesDataset.save` keeps that reason first in the marker (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py:944): a run that is not due leaves it in place, and a run that wrote nothing is named after it (:954), so only a refresh that writes the store removes it. A walk that stops short over a whole catalog says `last-good kept` (:760), and its marker is cleared as before. Test nodes `tests/unit/datasets/test_basilisk.py::test_a_run_inside_the_cadence_keeps_the_marker_of_a_partial_walk`, `tests/unit/datasets/test_basilisk.py::test_a_run_that_writes_nothing_keeps_the_partial_reason_first`, `tests/unit/datasets/test_basilisk.py::test_a_whole_store_is_not_held_partial_by_a_walk_it_outlived` and `tests/unit/datasets/test_basilisk.py::test_a_partial_store_is_walked_again_when_the_requests_cadence_has_passed`.
 
 ### DW-atlas-35-6-3: A single failed read of a GitHub, host or registry store marks it "store unreadable", a later good read does not clear that, and since atlas Story 35.6 the GitHub store keeps the marker until its next refresh.
 
@@ -6003,7 +6005,9 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred f8a6a6508f0c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — fixed: atlas Story 10.8, since the read tools show these markers now. A marker a degraded read wrote says so (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:214), and a good read removes it (:217, :304, :970), in every store of the two refresh families and not only the GitHub, host and registry stores. What a refresh said stays until a refresh answers it. Test node `tests/unit/orchestration/test_no_stale_marker_is_hidden.py::test_a_good_read_of_a_refresh_store_removes_what_a_degraded_read_said_and_nothing_else`, which walks atlas's own catalog; on the code as it stood 28 stores failed it.
+  verified: 2026-12-25 — fixed; the lines moved by six with the credential rule of the same Story: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:220, :223, :310 and :976.
 
 ### DW-atlas-35-6-4: Two kinds of partly failed GitHub refresh leave no stale marker, so there is none to keep: an error GitHub gives one upstream repository, and a flag-off refresh in which only some repositories fail.
 
@@ -6037,4 +6041,49 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred 61d88c82cddb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-25 — fixed: atlas Story 10.8. The read tools add `stale: <reason>` for every entry that keeps a marker, with no time (src/shared/packages/pyforge-atlas/src/pyforge/atlas/provenance.py:333), and an entry whose read fetches nothing is no `live-fetch` (src/shared/packages/pyforge-atlas/src/pyforge/atlas/provenance.py:321). No marker is written or read with the user and password of a URL it quotes (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:208). The table, seed and history classes give their marker (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degraded_json.py:46, src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degrading_parquet.py:62, src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/dependency_history.py:692), and a good read of a table or a seed removes it (degraded_json.py:53, degrading_parquet.py:69). Test nodes `tests/unit/orchestration/test_no_stale_marker_is_hidden.py::test_no_entry_of_the_catalog_hides_the_marker_it_keeps`, `tests/unit/mcp/test_read_surface.py::test_read_dataset_of_an_entry_that_fetches_nothing_is_no_live_fetch`, `tests/unit/mcp/test_read_surface.py::test_read_dataset_never_dates_a_host_or_registry_store_by_its_file`, `tests/unit/datasets/test_story_27_2_degraded_datasets.py::test_a_degraded_read_leaves_a_marker_and_the_next_good_read_removes_it`, `tests/unit/datasets/test_refresh_assets.py::test_a_marker_never_holds_the_user_and_password_of_a_url` and `tests/unit/datasets/test_dependency_history.py::test_the_marker_a_degraded_repository_leaves_is_readable`, each red on the code as it stood; and `tests/unit/datasets/test_story_27_2_degraded_datasets.py::test_a_good_read_with_no_marker_deletes_nothing`, red on this Story's first fix.
+
+### DW-atlas-2-6: An incremental dataset stamps each row with the time it was saved and not the time its source was fetched, so its staleness verdict tells a reader nothing about the age of the data, and thirteen TTL values in `params:ttls` inform nobody.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/story-the-ttl-contract-says-where-the-gate-before-a-fetch-stands-result.md`
+  summary: An incremental dataset stamps each row with the time it was saved and not the time its source was fetched, so its staleness verdict tells a reader nothing about the age of the data, and thirteen TTL values in `params:ttls` inform nobody.
+  evidence: 2026-12-25. What is left of `DW-atlas-2-4` after the contract was reworded (atlas Story 2.6). `IncrementalParquetDataset.save` stamps every row that comes with no fetch time (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:249`, `:250`), and none of the thirteen nodes that write one hands it a time (measured by Story 2.5), so rows read fresh after any run, whatever their source fetched. The contract now says so (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:327`). Sixteen of the 36 TTL values are read as the cadence of a source store; seven more name sources and stores whose value no code reads (`DW-atlas-2-5-4`), and thirteen name incremental datasets and are read by the hook alone. Two ways to make them mean something, neither chosen: pass each source's fetch time through, so that the verdict is a reader's measure of age; or hand the thirteen values to the source stores as cadences. Not done in the Story: the operator chose the wording and no code. Severity low: nothing reads the verdict, and the contract no longer says that something does.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:250
+  origin: spec-deferred 7c30f7a1751d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-25 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-10-8: A stale marker that cannot be parsed reads as no marker in the refresh, Basilisk and migration stores, so the read tools do not show it, while a snapshot, table or seed store calls such a marker stale.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-post-audit-remediation-round-3-findings/tickets/story-the-read-tools-give-the-reason-of-every-stale-marker-result.md`
+  summary: A stale marker that cannot be parsed reads as no marker in the refresh, Basilisk and migration stores, so the read tools do not show it, while a snapshot, table or seed store calls such a marker stale.
+  evidence: 2026-12-25. Found by the independent review of atlas Story 10.8, which put a garbled marker beside the vulnerability and Basilisk package stores and read no `stale:`. Their `staleness()` answers `None` for one (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:315` and the readers like it), and two tests hold that on purpose: `tests/unit/datasets/test_refresh_assets.py::test_staleness_robust_to_malformed_marker` and `tests/unit/datasets/test_vulnerability_feeds.py::test_a_garbled_marker_reads_as_none`. `read_staleness` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/snapshot_history.py`) says `staleness marker unreadable` instead. The fix is to choose one rule for both and change the other's tests. Not done in the Story: it reverses a rule those tests state. Severity low: the markers are written whole or not at all, so one is garbled only by hand or by a failing disk.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:315
+  origin: spec-deferred e53f5da1bcc5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-25 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-10-8-2: The Basilisk advisory and migration detail stores keep the marker of a read that found nothing after a later read finds rows, so the read tools show it beside them.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-post-audit-remediation-round-3-findings/tickets/story-the-read-tools-give-the-reason-of-every-stale-marker-result.md`
+  summary: The Basilisk advisory and migration detail stores keep the marker of a read that found nothing after a later read finds rows, so the read tools show it beside them.
+  evidence: 2026-12-25. Found by the second independent review of atlas Story 10.8 and run by the reviewer, with no network: a store read empty (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py:457` and `:620`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/migration_status.py:500`), then filled by hand, then read again gives its row and the marker `not yet populated` or `no detail partitions yet`. The next refresh that writes the store clears it. Story 10.8 has a good read clear such a marker in the two refresh families, the tables and the seeds; these two classes write theirs in their own way and were left. The fix is the same: say in the marker that a read wrote it, and clear it on a read that finds rows. Severity low: it needs a store filled by hand, and it errs towards calling good data stale.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py:457
+  origin: spec-deferred 0be80777309a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-25 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-10-8-3: A good read that clears a marker can delete one a refresh wrote between its look and its delete.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-post-audit-remediation-round-3-findings/tickets/story-the-read-tools-give-the-reason-of-every-stale-marker-result.md`
+  summary: A good read that clears a marker can delete one a refresh wrote between its look and its delete.
+  evidence: 2026-12-25. Found by the second independent review of atlas Story 10.8, which forced the order of the two steps: `_clear_read_marker` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:223`) reads the marker, a refresh in another process writes its own, and the delete removes that one. The time between the two steps is very short, and only a marker a read had written opens it. A lock, or a rename before the look, would close it. Severity low: the next refresh that fails marks the store again.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:223
+  origin: spec-deferred 651597c8f9e9 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-25 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open

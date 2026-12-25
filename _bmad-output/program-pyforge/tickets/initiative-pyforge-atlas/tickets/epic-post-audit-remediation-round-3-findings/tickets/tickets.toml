@@ -84,3 +84,15 @@ after = []
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "the read tools give the reason of every stale marker"
+description = "`read_dataset` adds `stale: <reason>` to the answer for every catalog entry that keeps a stale marker, with no time, where it said only that no provenance is available. The table and seed classes that never cleared a marker clear it on a good read, so what is shown is true. The Anaconda downloads entry, whose read fetches nothing, no longer says `live-fetch`."
+verify = "a test walks atlas's own catalog, puts a marker beside every entry that can keep one, and holds that none is hidden; it fails on the code as it stood; an entry with no marker answers as before; a good read of a table or a seed removes the marker a degraded read left; `DW-atlas-10-7` carries a `fixed` line and its row proof exits 0; both halves of atlas's suite pass."
+covers = []
+after = []
+hitl = false
+risk = "low"
+refine = true

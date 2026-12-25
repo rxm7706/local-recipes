@@ -17,7 +17,7 @@ catalog's own dataset object — never a hardcoded name list:
 - ``kedro_datasets.api.APIDataset`` -> ``now`` (the read genuinely IS the
   fetch for a live API source).
 - anything else -> ``null`` + a stated reason (a REQUIRED, valid, non-error
-  response — never a fabricated value).
+  response — never a fabricated value), with its AD-13 marker's reason while it keeps one (Story 10.8).
 
 Lives OUTSIDE ``mcp/`` on purpose: ``mcp/tools.py``'s AD-7 AST gate
 (``tests/unit/mcp/test_no_business_logic_in_tool_bodies.py``) denies importing
@@ -47,6 +47,7 @@ import pyarrow.parquet as pq
 from kedro_datasets.pandas import ParquetDataset
 
 from pyforge.atlas.datasets import (
+    AnacondaDownloadsDataset,
     CfGraphTarballDataset,
     GitHubRequestDataset,
     IncrementalParquetDataset,
@@ -316,18 +317,23 @@ def resolve_for_catalog_dataset(catalog: Any, name: str, loaded_value: Any) -> P
         return ProvenanceInfo(kind=copy.kind, build_stamp=copy.build_stamp, reason=reason)
     api_dataset = _api_dataset_cls()
     inner = getattr(dataset, "_inner", None)
-    if api_dataset is not None and (isinstance(dataset, api_dataset) or isinstance(inner, api_dataset)):
+    # Story 10.8: AnacondaDownloadsDataset holds an APIDataset too, but its load() returns an empty frame and asks nothing.
+    fetches = not isinstance(dataset, AnacondaDownloadsDataset)
+    if api_dataset is not None and fetches and (isinstance(dataset, api_dataset) or isinstance(inner, api_dataset)):
         # The read IS the fetch — "now" is the genuine provenance, not a
         # fabricated stand-in (the one kind where wall-clock-now is correct).
         return ProvenanceInfo(
             kind="live-fetch",
             build_stamp=datetime.datetime.now(tz=datetime.UTC).isoformat(),
         )
-    return ProvenanceInfo(
-        kind="unavailable",
-        build_stamp=None,
-        reason=f"no provenance available for dataset type {type(dataset).__name__}",
-    )
+    reason = f"no provenance available for dataset type {type(dataset).__name__}"
+    # Story 10.8: a store that keeps an AD-13 marker shows it. No time goes with it: some of these files are written by
+    # a run that fetched nothing (a host's or a registry's, to record what it asked), so a file's time is not its rows'.
+    staleness = getattr(dataset, "staleness", None)
+    marker = staleness() if callable(staleness) else None
+    if marker is not None and marker.stale:
+        reason = f"{reason}; stale: {marker.reason}"
+    return ProvenanceInfo(kind="unavailable", build_stamp=None, reason=reason)
 
 
 def load_with_provenance(catalog: Any, name: str) -> tuple[Any, ProvenanceInfo]:

@@ -111,7 +111,7 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-REQ-80 (FR-80): Atlas shall run its pipelines and its MCP runner on the `kedro` the lock holds, with no deprecated Kedro call ← ATLAS-CAP-9
 - ATLAS-CAP-1: Atlas shall run each unit of ingestion or compute as a pure function with declared inputs and outputs, ordered by the dependency graph
 - ATLAS-CAP-2: Atlas shall keep data-access logic out of node functions and send each credential only to the host it belongs to
-- ATLAS-CAP-3: Atlas shall make freshness, resumption and re-fetch decisions in one reusable dataset class, never in a node
+- ATLAS-CAP-3: Atlas shall make freshness, resumption and re-fetch decisions in its dataset classes, never in a node
 - ATLAS-CAP-4: Atlas shall give the operator scheduled, retried, per-node-budgeted runs to watch, with every entry point on identical machinery
 - ATLAS-CAP-5: Atlas shall let upstream release activity pull the pipeline forward incrementally instead of waiting for the next scheduled tick
 - ATLAS-CAP-6: Atlas shall run analytical compute, graph traversal and semantic retrieval in the same store, over the same canonical files

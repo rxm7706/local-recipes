@@ -21,6 +21,8 @@ No node function contains data-access logic, and a credential reaches only the h
 
 Freshness, resumption, and re-fetch decisions belong to one reusable dataset class, so no node ever re-implements them. Success: `IncrementalParquetDataset` round-trips `*_fetched_at` TTL state; stale rows re-fetch and fresh rows skip, proven by unit test; TTLs are declared **per dataset** in the catalog (7 d, 30 d, 1 d, 90 d, … — never a global constant); the bespoke `phase_state` checkpoint table is deleted, with resumability supplied by the runner plus persisted intermediate datasets.
 
+Note, 2026-12-25 (atlas Story 2.6), not former text: atlas Story 2.5 measured that `IncrementalParquetDataset` is written after a fetch and gates none. The unit test shows which rows its mask calls stale, not that they are fetched again. The gate before a fetch stands in the source stores: a cadence the refresh node hands over, a stale marker, an ETag or a rule for each row. The TTLs are declared in `conf/base/parameters.yml`.
+
 ## ATLAS-CAP-4
 
 The operator watches scheduled, retried, per-node-budgeted runs instead of tailing stdout, and every entry point rides identical machinery. Success: The DAG compiles to a single Dagster repository; schedules encode the operations cadence table; the three bootstrap profiles (`maintainer` / `admin` / `consumer`) exist as named job configurations with explicit run-config beating profile defaults; timeouts and retry budgets are **per node**, so an overrunning node can no longer abort its siblings — the coarse-cap silent-drop class is structurally retired; the highest-cost phase stays admin-config-only behind an explicit enable flag and is never a default schedule; and structural lineage renders in the browser via a dedicated task.

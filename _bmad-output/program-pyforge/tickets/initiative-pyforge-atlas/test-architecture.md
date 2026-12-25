@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: 12fc0e9e168f5123
-story_count: 190
-test_file_count: 197
+source_fingerprint: f53c543e00a2b713
+story_count: 193
+test_file_count: 198
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 190
+- **Stories parsed:** 193
 - **Epics parsed:** 58
-- **Test files inventoried:** 197 under `src/shared/packages/pyforge-atlas/tests/`
+- **Test files inventoried:** 198 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `12fc0e9e168f5123`
+- **Source fingerprint:** `f53c543e00a2b713`
 
 ## Risk Assessment
 
@@ -193,6 +193,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/observability/test_observability_fixtures.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_definitions_dryrun.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_fleet_inventory_sensor.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_no_stale_marker_is_hidden.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_pipeline_hook_ops.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_ttl_reaches_each_plane.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_viz_loadable.py` | unit | none observed |
@@ -308,6 +309,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 2.3 | Implement `IncrementalParquetDataset` for TTL gating | none observed |
 | 2.4 | the TTL hook takes the call Kedro makes, and each incremental dataset gets it... | none observed |
 | 2.5 | what each run fetches again, and where a TTL gate can stand | none observed |
+| 2.6 | the TTL contract says where the gate before a fetch stands | none observed |
 | 3.1 | Port the conda-side backbone phases into Kedro nodes | none observed |
 | 3.2 | Port the PyPI & Vulnerability pipelines | none observed |
 | 3.3 | Re-expose the data surface as Kedro-API-native MCP tools | none observed |
@@ -344,6 +346,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 10.5 | Stamp advisory data with its build provenance (AD-17) | none observed |
 | 10.6 | Make run admission real, or stop claiming it | none observed |
 | 10.7 | the read tools date a refresh store by its file and show its stale marker | none observed |
+| 10.8 | the read tools give the reason of every stale marker | none observed |
 | 11.1 | kedro-skills audit-then-adopt (FR-61) | none observed |
 | 11.2 | Publish the real DAG continuously (FR-62) | none observed |
 | 11.3 | Record the `vscode-kedro` verdict (FR-63) | none observed |
@@ -442,6 +445,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 36.1 | The Basilisk population runs | none observed |
 | 36.2 | The OT board and the staged-recipes PRs fill on opt-in | none observed |
 | 36.3 | The query-plane estate source has a producer | none observed |
+| 36.4 | the Basilisk package store keeps the marker of a partial walk | none observed |
 | 37.1 | The dashboard reads the data root Kedro writes | none observed |
 | 37.2 | The Pages Vizro export builds the public atlas data first | none observed |
 | 37.3 | The seed-gap, version-download and distribution boards read their datasets | none observed |

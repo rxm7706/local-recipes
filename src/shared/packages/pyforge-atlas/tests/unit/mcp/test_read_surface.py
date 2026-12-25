@@ -721,7 +721,7 @@ def test_read_dataset_of_a_refresh_store_never_written_says_so(tmp_path, monkeyp
 @pytest.mark.parametrize("kind", ("host", "registry"))
 def test_read_dataset_never_dates_a_host_or_registry_store_by_its_file(kind, tmp_path, monkeypatch):
     """A run its failure budget stopped rewrites these files with last-good rows, only to record what it asked, so the
-    file's time can be today's while no row is. Until that is settled (``DW-atlas-10-7``) no time is given."""
+    file's time can be today's while no row is. The answer gives the marker's reason and no time (Story 10.8)."""
     ds = _refresh_store(kind, tmp_path)
     _write_store(ds)
     ds._mark_stale("gitlab unavailable this run: ConnectionError")
@@ -729,4 +729,22 @@ def test_read_dataset_never_dates_a_host_or_registry_store_by_its_file(kind, tmp
     envelope = _read(ds, monkeypatch)
 
     assert (envelope["provenance_kind"], envelope["build_stamp"]) == ("unavailable", None)
-    assert envelope["reason"] == f"no provenance available for dataset type {type(ds).__name__}"
+    nothing = f"no provenance available for dataset type {type(ds).__name__}"
+    assert envelope["reason"] == f"{nothing}; stale: gitlab unavailable this run: ConnectionError"
+
+    ds._mark_stale("refresh failed: HTTPError: 401 for url: https://robot:s3@cret@mirror.invalid/simple/")
+    assert _read(ds, monkeypatch)["reason"].endswith("401 for url: https://mirror.invalid/simple/")
+    assert "cret" not in ds._staleness_path.read_text(encoding="utf-8")  # the catalog index gives the file's own text
+
+    ds._clear_stale()
+    assert _read(ds, monkeypatch)["reason"] == nothing
+
+
+def test_read_dataset_of_an_entry_that_fetches_nothing_is_no_live_fetch(monkeypatch):
+    """``AnacondaDownloadsDataset.load()`` returns an empty frame and opens no connection (Story 10.8)."""
+    from pyforge.atlas.datasets import AnacondaDownloadsDataset
+
+    envelope = _read(AnacondaDownloadsDataset(url="https://anaconda.invalid"), monkeypatch)
+
+    assert (envelope["provenance_kind"], envelope["build_stamp"], envelope["value"]) == ("unavailable", None, [])
+    assert envelope["reason"] == "no provenance available for dataset type AnacondaDownloadsDataset"
