@@ -23,6 +23,27 @@ if str(_SCRIPTS_DIR) not in sys.path:
 import ad_citation_check
 import cap_citation_rewrite as m
 
+#: The eight stations and the prefix the real map gives each one's own Spec.
+STATIONS = {
+    "atlas": "ATLAS",
+    "doctor": "DOCTOR",
+    "herald": "HERALD",
+    "marshal": "MARSHL",
+    "mason": "MASON",
+    "scribe": "SCRIBE",
+    "steward": "STEWRD",
+    "warden": "WARDEN",
+}
+
+
+def _table_row(prefix: str, spec: str, initiative: str) -> str:
+    """One row of the prefix table for a Spec's own numbers."""
+    return (
+        f'  - prefix: "{prefix}"\n    spec: "{spec}"\n    space: "CAP"\n    initiative: "{initiative}"\n'
+        f'    companions: "{spec}"\n    cited_by: ["spec-{spec}", "{spec}"]\n    ledger_prefix: "{spec}"\n'
+    )
+
+
 MAP = """\
 schema: "pyforge.capability-id-map/v1"
 prefixes:
@@ -61,6 +82,14 @@ prefixes:
     companions: "feature-flag-governance"
     cited_by: ["spec-feature-flag-governance", "feature-flag-governance"]
     ledger_prefix: "feature-flag-governance"
+"""
+MAP += "".join(
+    _table_row(prefix, f"pyforge-{name}", f"initiative-pyforge-{name}")
+    for name, prefix in STATIONS.items()
+    if name != "steward"
+)
+MAP += _table_row("CORE", "pyforge-core", "initiative-pyforge-marshal")
+MAP += """\
 dated_forms:
   - form: "pap:CAP-7"
     id: "UNIFY-CAP-7"
@@ -120,6 +149,16 @@ ROWS = "".join(
             "UNIFY-CAP-7",
             "spec-pyforge-unifying-strategy CAP-7",
             "spec-pyforge-unifying-strategy:CAP-7",
+        ),
+        _row("CORE-CAP-7", "spec-pyforge-core CAP-7", "pyforge-core:CAP-7"),
+        *(
+            _row(
+                f"{prefix}-CAP-93",
+                f"spec-pyforge-{name} CAP-93",
+                f"spec-pyforge-{name}:CAP-93",
+                f"pyforge-{name}:CAP-93",
+            )
+            for name, prefix in STATIONS.items()
         ),
     )
 )
@@ -250,6 +289,7 @@ def test_each_form_of_before_the_move_takes_the_id_the_map_gives(
         ("already STEWRD-CAP-195", 0),
         ("spec-pyforge-steward CAP-999 has no row", 1),
         ("spec-pyforge-steward CAP-195, then doctor CAP-7", 1),
+        ("spec-pyforge-steward CAP-195, then unifying CAP-7", 1),
         (
             "spec-pyforge-steward CAP-195 beside spec-python-foundry-cutover CAP-12, then CAP-7 alone",
             1,
@@ -267,6 +307,100 @@ def test_what_it_cannot_place_stays_as_written(
         assert u.form in text  # stays as written
     if counted and not placed:
         assert plan.text == text
+
+
+@pytest.mark.parametrize(
+    ("cited", "after"),
+    [
+        ("Story 1.1 ({name} CAP-93).", "Story 1.1 ({cap})."),
+        ("works with {name}'s CAP-93 here", "works with {cap} here"),
+        ("works with {name}\u2019s CAP-93 here", "works with {cap} here"),
+        ("{title}'s CAP-93 opens the line", "{cap} opens the line"),
+        ("works with `{name}` CAP-93", "works with {cap}"),
+        ("the station {name} (CAP-93)", "the station {name} ({cap})"),
+    ],
+)
+@pytest.mark.parametrize("name", STATIONS)
+def test_a_bare_id_right_after_a_stations_name_is_that_stations_own(
+    tmp_path: Path, name: str, cited: str, after: str
+) -> None:
+    """Steward bug 164.21, the reading of judgment G03: with or without a possessive, one kind, one id."""
+    words = {"name": name, "title": name.title(), "cap": f"{STATIONS[name]}-CAP-93"}
+    plan = _rewrite(tmp_path, cited.format(**words))
+    assert plan.text == after.format(**words)
+    assert [(c.kind, c.id) for c in plan.changes] == [("qualified", words["cap"])]
+    assert not plan.unplaced
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        (
+            "steward CAP-195, CAP-197 and CAP-7",
+            "STEWRD-CAP-195, STEWRD-CAP-197 and STEWRD-CAP-7",
+        ),
+        (
+            "the next were steward CAP-197 and marshal CAP-93",
+            "the next were STEWRD-CAP-197 and MARSHL-CAP-93",
+        ),
+        (  # another Spec's name earlier on the line does not make the id that Spec's
+            "spec-pyforge-steward CAP-195, then doctor CAP-93",
+            "STEWRD-CAP-195, then DOCTOR-CAP-93",
+        ),
+        (  # a later bare id on the line is read as the one Spec the line names
+            "it amends steward CAP-195, not CAP-7",
+            "it amends STEWRD-CAP-195, not STEWRD-CAP-7",
+        ),
+    ],
+)
+def test_a_stations_name_begins_a_list_and_names_a_spec_as_a_specs_name_does(
+    tmp_path: Path, before: str, after: str
+) -> None:
+    plan = _rewrite(tmp_path, before)
+    assert plan.text == after
+    assert not plan.unplaced
+
+
+@pytest.mark.parametrize(
+    ("text", "forms"),
+    [
+        ("Story 1.1 (doctor CAP-999)", ["doctor CAP-999"]),
+        ("Story 1.1 (doctor's CAP-999)", ["doctor's CAP-999"]),
+        ("doctor CAP-93 and CAP-999", ["doctor CAP-93", "CAP-999"]),
+    ],
+)
+def test_a_number_the_stations_spec_does_not_have_is_named_and_stays(
+    tmp_path: Path, text: str, forms: list[str]
+) -> None:
+    plan = _rewrite(tmp_path, text)
+    assert plan.text == text and not plan.changes
+    assert [u.form for u in plan.unplaced] == forms
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "core CAP-7 names no station",  # a Spec of marshal's initiative, not a station's own
+        "guild CAP-7 names no station",
+        "unifying CAP-7 names no station",
+        "a doctor:CAP-93 is a qualifier the table does not list",
+        "doctor Story 1.1, CAP-93 does not stand right after the name",
+        "pre-doctor CAP-93 is another word",
+        "doctors CAP-93 is another word",
+    ],
+)
+def test_no_other_word_is_read_as_a_station(tmp_path: Path, text: str) -> None:
+    plan = _rewrite(tmp_path, text)
+    assert plan.text == text and not plan.changes and not plan.unplaced
+
+
+def test_the_real_map_gives_the_eight_stations_and_each_ones_prefix() -> None:
+    forms = m.load_forms(REPO_ROOT)
+    assert {
+        name: forms.qualifier_prefix[spec] for name, spec in forms.stations.items()
+    } == STATIONS
+    # a station's name is read, not listed
+    assert not m.OWNER_WORDS & set(forms.stations)
 
 
 FLAG_LINE = "# Story 114.2 (spec-feature-flag-governance CAP-7): the kill switch for CAP-6 (c), spelled literally."
@@ -291,6 +425,18 @@ def test_a_bare_id_the_file_cites_under_another_prefix_with_its_item_marker_is_l
     ]
     assert [(u.line, u.form, u.kind) for u in plan.unplaced] == [(2, "CAP-6", "named")]
     assert "STEWRD-CAP-6 (c)" in plan.unplaced[0].reason
+
+
+def test_a_citation_by_a_stations_name_guards_its_item_as_a_specs_name_does(
+    tmp_path: Path,
+) -> None:
+    """The line's bare CAP-6 (c) is not the flag Spec's when the file cites steward CAP-6 (c) (steward bug 164.21)."""
+    plan = _rewrite(tmp_path, f"(Story 64.1, steward CAP-6 (c)) fetches\n{FLAG_LINE}\n")
+    assert plan.text.split("\n")[:2] == [
+        "(Story 64.1, STEWRD-CAP-6 (c)) fetches",
+        "# Story 114.2 (FTFLAG-CAP-7): the kill switch for CAP-6 (c), spelled literally.",
+    ]
+    assert [(u.line, u.form, u.kind) for u in plan.unplaced] == [(2, "CAP-6", "named")]
 
 
 @pytest.mark.parametrize(

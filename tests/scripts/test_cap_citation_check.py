@@ -66,6 +66,25 @@ def test_exits_1_naming_file_and_line_on_each_planted_form(
     assert out[3].startswith("[cap-citation-check] 3 finding(s)")
 
 
+def test_exits_1_on_a_new_citation_by_a_stations_bare_name(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Steward bug 164.21: `steward CAP-195` and `doctor's CAP-93` in a live file, and a number doctor does not have."""
+    text = (
+        "Story 74.1 (steward CAP-195).\nAs doctor's CAP-93 asks.\nSee doctor CAP-999.\n"
+    )
+    root = _repo(tmp_path, {PAGE: text, "docs/dreams/pyforge-steward.md": text})
+    code, out = _run(root, capsys)
+    assert code == 1
+    assert out[:3] == [
+        f"[cap-citation-check] {PAGE}:1: `steward CAP-195` is a form of before the move: write STEWRD-CAP-195",
+        f"[cap-citation-check] {PAGE}:2: `doctor's CAP-93` is a form of before the move: write DOCTOR-CAP-93",
+        f"[cap-citation-check] {PAGE}:3: `doctor CAP-999` names no capability of the map: the map has no row for "
+        + "pyforge-doctor:CAP-999",
+    ]
+    assert out[3].startswith("[cap-citation-check] 3 finding(s)")
+
+
 @pytest.mark.parametrize(
     "rel",
     [

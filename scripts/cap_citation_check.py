@@ -16,8 +16,8 @@ it, or when it is a qualified form the map holds no row for and the list does no
 
 A dated record, a file another Story rewrites and a file whose subject is the forms are not read, so the same text
 in a Dream entry, a memlog, a retro or an archive copy is no finding. A bare ``CAP-n`` with no Spec named before it
-on its line, a bare one the rewrite cannot place, and a list the rewrite holds whole as written (one of its ids has
-no owner the map gives) stay as they are and are no finding.
+on its line and no station's name right before it, a bare one the rewrite cannot place, and a list the rewrite holds
+whole as written (one of its ids has no owner the map gives) stay as they are and are no finding.
 
 Exit 0: no finding. Exit 1: a finding. Exit 2: it cannot judge (no git work tree, an unreadable map or list).
 """
