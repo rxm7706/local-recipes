@@ -198,6 +198,32 @@ def test_a_stop_written_into_a_file_that_holds_an_earlier_build_s_record_is_read
     assert [blocked["reason"] for blocked in run.journaled(dispatch_core.KIND_DISPATCH_BLOCKED)] == [_REASON]
 
 
+@_KINDS
+@_FINALIZE
+@pytest.mark.parametrize(
+    "written",
+    ["waits on a ruling", "|\n  waits on\n  a ruling", ">-\n  waits on\n  a ruling"],
+    ids=["sentence", "literal-block", "folded-block"],
+)
+def test_the_journal_gives_the_reason_of_either_file_in_each_form_without_quotes(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    clock: _FakeClock,  # noqa: F811
+    written: str,
+    finalize: bool,
+    kind: str,
+) -> None:
+    monkeypatch.setattr(supervisor_main, "supervisor_shell_finalize_enabled", lambda: finalize)
+    run = _BlockedRun(tmp_path)
+    text = _result_file("blocked", reason="x", baseline=run.baseline)
+    text = text.replace('blocked_reason: "x"', f"blocked_reason: {written}")
+    {"result": run.result, "plan": run.plan}[kind].write_text(text, "utf-8")
+
+    assert run.supervise() == DispatchSessionVerdict.BLOCKED.value
+    journaled = [blocked["reason"] for blocked in run.journaled(dispatch_core.KIND_DISPATCH_BLOCKED)]
+    assert journaled == ["waits on a ruling"]
+
+
 def test_the_plan_of_an_earlier_build_that_stopped_blocked_is_read_as_blocked_too(
     tmp_path: Path,
     clock: _FakeClock,  # noqa: F811
@@ -354,7 +380,7 @@ def test_yaml_s_null_is_no_reason(tmp_path: Path, null: str) -> None:
     ],
     ids=["this-run-s-baseline", "another-run-s-baseline", "no-baseline"],
 )
-@pytest.mark.parametrize("line", ["", "blocked_reason:\n"], ids=["no-key", "empty"])
+@pytest.mark.parametrize("line", ["", "blocked_reason:\n", "blocked_reason: null\n"], ids=["no-key", "empty", "null"])
 @_KINDS
 def test_a_file_with_auto_run_result_and_no_blocked_reason_is_read_by_its_baseline(
     tmp_path: Path, kind: str, line: str, baseline: str | None, read: tuple[str | None, bool]

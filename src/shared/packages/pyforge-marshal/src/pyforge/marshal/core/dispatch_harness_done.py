@@ -385,6 +385,14 @@ def is_result_file(path: PurePath | None) -> bool:
     return path is not None and path.name.endswith("-result.md") and not path.name.startswith("spec-")
 
 
+def is_plan_or_result_file(path: PurePath | None) -> bool:
+    """True when ``path`` is named as a file a v7 build writes for a ticket: a result file, or a plan,
+    ``<stem>-plan.md`` (marshal Story 142.6). A v6 story spec is none, though its title may end in that word."""
+    if path is None or path.name.startswith("spec-"):
+        return False
+    return is_result_file(path) or path.name.endswith("-plan.md")
+
+
 def parse_blocked_reason(text: str) -> str | None:
     """The ``blocked_reason:`` a v7.3.0 build leaves beside ``status: blocked`` in its result file or plan, or ``None``.
 
@@ -400,13 +408,14 @@ def parse_blocking_condition(text: str, *, path: PurePath | None = None) -> str 
     frontmatter ``blocking_condition:`` scalar first, then a body line
     reading ``Blocking condition: ...`` (the label is never bold-wrapped,
     the value sometimes is). ``None`` when neither is present so callers
-    fall back to a generic message rather than inventing one. A v7 plan's
-    ``blocked_reason:`` (marshal Story 139.2), which ``tickets.py mark
-    --blocked`` writes, is read before both: as a scalar like the other, or,
-    when ``path``, the file ``text`` came from, is a v7.3.0 result file, by
-    ``parse_blocked_reason`` (marshal Story 142.5).
+    fall back to a generic message rather than inventing one. A
+    ``blocked_reason:`` (marshal Story 139.2) is read before both: by
+    ``parse_blocked_reason`` when ``path``, the file ``text`` came from, is a
+    ticket's plan or result file (marshal Stories 142.5 and 142.6), and as a
+    scalar like the other in a v6 story spec.
     """
-    reason = parse_blocked_reason(text) if is_result_file(path) else _frontmatter_scalar(text, _BLOCKED_REASON_KEY)
+    of_a_ticket = is_plan_or_result_file(path)
+    reason = parse_blocked_reason(text) if of_a_ticket else _frontmatter_scalar(text, _BLOCKED_REASON_KEY)
     value = reason or _frontmatter_scalar(text, _BLOCKING_CONDITION_KEY)
     if value is not None:
         return value
