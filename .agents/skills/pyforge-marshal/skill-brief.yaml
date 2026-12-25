@@ -167,8 +167,9 @@ scope:
     (MRS-DISP-005).
     Corrected in place 2026-12-24 at 0.1.5 (marshal bug 139.31,
     marshal:AD-37): no cited line moved. Carry: adapters matrix and adapters
-    models --write write in the station's initiative folder, and write no
-    file for a slug that names no station.
+    models --write write in the station's initiative folder (`guild` in the
+    guild's), and write no file for a slug that is neither a station's nor
+    `guild`.
   rationale:
     recommended: specific-modules
     chosen: specific-modules
