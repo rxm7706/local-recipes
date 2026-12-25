@@ -3115,3 +3115,21 @@ So:
 Not done here: the incremental dataset still stamps the time of the save and not the time its source was fetched, so its verdict does not tell a reader how old a row's data is, and thirteen TTL values are read by nothing but the hook. The row `DW-atlas-2-6` carries both. A marker file that cannot be parsed still reads as no marker in three families of stores, which two tests hold on purpose; the row `DW-atlas-10-8` carries that. The Basilisk advisory and migration detail stores still keep the marker of a read that found nothing until their next refresh (`DW-atlas-10-8-2`).
 
 Owner `spec-pyforge-atlas` (Epic 36, Story 36.4; Epic 10, Story 10.8; Epic 2, Story 2.6, which rewords ATLAS-CAP-3).
+
+## 2026-12-25 — Three stores say when they are stale, and only then
+
+Two rows that Stories 10.8 and 35.6 left open. The operator chose them together on 2026-12-25: "Finish the markers", with the line "One Story for DW-atlas-10-8-2 and DW-atlas-35-6-4: the last false or missing markers".
+
+**Found**, on the code as it stood, with no request sent:
+
+- The Basilisk advisory, Basilisk detail and migration detail stores say `not yet populated` or `no detail partitions yet` when a read finds nothing. Filled afterwards and read again, they give their rows and still say it (`DW-atlas-10-8-2`).
+- The same stores let an offline read write over what a refresh said. `detail fetch failed for 3 of 10 ids` became `offline: no Basilisk fetcher wired`, so a good read that removed only a read's words would have removed the failure too.
+- When GitHub refuses one upstream repository inside a batch it answered, the store writes that row with no version and leaves no marker. When it refuses the fields inside the repository, the row says `no tags`. The feedstock half keeps the last-good row and marks the store (`DW-atlas-35-6-4`).
+- With the flag off, a refresh in which only some repositories failed leaves no marker, removes one an earlier refresh left, and writes empty values over the good ones.
+
+So Story 10.9:
+
+- **A read's words last until a read finds the data, and never replace a refresh's**, in the Basilisk advisory and detail stores and in both migration stores. A migration partition that cannot be read is said too.
+- **A repository GitHub refuses keeps its last-good values and marks the store**, in the upstream half and with the flag off, by the rule the feedstock half already has. A repository that is gone is not a failure, as before.
+
+Owner `spec-pyforge-atlas` (Epic 10, Story 10.9; no requirement changes).
