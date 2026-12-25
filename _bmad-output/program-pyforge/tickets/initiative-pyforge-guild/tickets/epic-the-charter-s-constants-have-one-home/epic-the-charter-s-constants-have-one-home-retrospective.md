@@ -71,4 +71,4 @@ A closure check will have to weigh:
 
 ## Since this retrospective (2026-12-24)
 
-The copies this retrospective rejects the epic for were taken up in doctor's Epic 89 (Stories 89.1 and 89.5 and bug 89.7), recorded as entries 1.2 and 1.3 here. A later closure check, by a session that had written neither this file nor the work, gave CLOSE, SCOPE TO CONFIRM, and the operator closed the epic on 2026-12-24 with "Close all 13".
+The copies this retrospective rejects the epic for were taken up in doctor's Epic 89: Stories 89.1 and 89.5, recorded here as entries 1.2 and 1.3, and bug 89.7. A later closure check, by a session that had written neither this file nor the work, gave CLOSE, SCOPE TO CONFIRM, and the operator closed the epic on 2026-12-24 with "Close all 13".
