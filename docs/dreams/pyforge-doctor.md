@@ -4422,3 +4422,11 @@ The build added two cases the design left out, and the lead takes both. A merged
 One case stays open for the operator, as the row DW-doctor-89-6-1: the sweep deletes a branch whatever commit it holds by then, so a commit pushed between the sweep's read and its delete ends on no ref. The fix the builder names is a push option of the force family, and forced pushes are the operator's to allow.
 
 Owner `spec-pyforge-doctor` (Epic 89, bug 89.6; no capability line changes).
+
+## 2026-12-24 — A marked import a later commit takes out undoes no fix
+
+Marshal Story 142.6 stopped using a name in one commit, which marked the import with a `# noqa` comment, and took the import out in a later one. `hunk-survival` then read the fix of the row DW-marshal-142-1-2 as undone, though the line the row's resolution cites stands. The source's rule is that a hunk is undone when what it added is gone and what it replaced is back. Where the hunk replaced only lines that say nothing, such as an import's name, the second half was never asked.
+
+The lead's design: such a hunk is undone when every line it replaced that is not blank is back, and stands when old line and new line are both gone. A hunk that only added lines reads as before. The row's resolution keeps its text, since the operator's ruling (ep) of 2026-12-19 has it cite a path and a line, never a commit.
+
+Owner `spec-pyforge-doctor` (Epic 77, bug 77.3; DOCTOR-CAP-102; no capability line changes).
