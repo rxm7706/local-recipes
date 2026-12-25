@@ -578,7 +578,7 @@ pyforge-steward, converted from its v6 planning folder.
 - The product's name holds no other party's mark (INV-21). Until the operator has named it (ruling 5) no Story of the unit is minted, because the first Story writes the first line of code.
 - Until the containment trial and the reference run are read, nobody builds anything of the product but the thin path and `E16`, with the sign-in and registration that `E16` needs from `E22` (ruling 30; the spine, *What must be proved first*). A failed row changes the decision that the spine names beside it.
 - A `DJKDRO` success names scenarios of the test design and no command, because no code exists. The first Story of an epic names the command and the exit code that prove each success it covers.
-- `knowledge-packs` (Dream `docs/dreams/knowledge-packs.md`) is a product built in this repository: an independent, reusable package that another repository installs. No repository is made for it, and `python-foundry` becomes the repository of the target state (operator rulings 9 and 10 of that Dream).
+- `knowledge-packs` (Dream `docs/dreams/knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream).
 
 ## Boundaries
 
@@ -694,6 +694,7 @@ pyforge-steward, converted from its v6 planning folder.
 - companion — foundry-capability-ledger/extract.md
 - companion — foundry-capability-ledger/remode-2026-11-10.md
 - dream — docs/dreams/django-kedro.md, its operator rulings 1 to 42 and its constraints
+- dream — docs/dreams/knowledge-packs.md, its operator rulings 1 to 10, its constraints and its open questions
 - companion — django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, version 1.8.0, sections Invariants, Capabilities Matrix and Epic map
 - companion — django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, version 1.1.0, sections Invariants and decisions, What must be proved first and Capability map
 - companion — django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, with `DESIGN.md` and `EXPERIENCE.md` beside it
@@ -790,6 +791,7 @@ pyforge-steward, converted from its v6 planning folder.
 - Open question: `django-kedro`, the operator, before `E31`: what may the receipt of a run that kept no data say about its sources: columns, row count and a fingerprint, or the name alone (Dream question 14; `django-kedro:AD-41`)?
 - Open question: `django-kedro`, the operator, before version 1.0: is English first, with every text ready to translate, right for the console (design, open questions; PRD, assumption *Language*)?
 - Open question: `django-kedro`, the operator, before a second foundry product: should products get a tier of their own in this store (the rest of Dream question 1)?
+- Open question: `knowledge-packs`, the operator, before its first capability line: this unit is the second product, so the question above is due. Do products stay Spec units under the station that owns them, or get a tier of their own (that Dream's question 13)?
 - Open question: `django-kedro`, the operator, before a DJKDRO row leaves `defaulted`: which mode do the DJKDRO rows take in the capability ledger? `steward cutover plan --append` wrote each `rebuild`, `planned` and `defaulted`, and `--check` warns on each until its mode is decided. No Story carries one, and `foundry-capability-ledger/modes.md` rule 7 gives a capability never built and not carried by a Story the mode `retire`, which is not what the rulings ask.
 - Open question: `django-kedro`, steward, before the first code, which is the thin path or `E16`: may the product's folder in the foundry have a lock of its own (`django-kedro:AD-56`; PRD, decision *A lock of its own in the foundry*)?
 - Open question: `django-kedro`, steward and the operator, before the first operation that has a flag: how does the product test its flags on and off, when the Guild's rule names `pyforge.testing_kit.flags` and the product imports no `pyforge` code (ruling 31; `django-kedro:AD-1`; test design, improvement 6)?

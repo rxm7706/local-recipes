@@ -4120,7 +4120,7 @@ The estate's list of its own skills names the knowledge packs, so `skill-lock-ch
 
 ## Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)
 
-*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that a Spec unit `knowledge-packs` joins this initiative, from the Dream `docs/dreams/knowledge-packs.md` seeded on that date, and the ticket gains one constraint line: the product is built in this repository as an independent package that another repository installs, and no repository is made for it. The unit holds no capability line yet, so this PRD registers no FR for it. Its own PRD, in the unit's folder, will hold its requirements, as the `django-kedro` unit's does.
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that a Spec unit `knowledge-packs` joins this initiative, from the Dream `docs/dreams/knowledge-packs.md` seeded on that date, and the ticket gains one constraint line: the product is built in this repository, independent and reusable, installed and used by another repository, and no repository is made for it. The unit holds no capability line yet, so this PRD registers no FR for it. Its own PRD, in the unit's folder, would hold its requirements, as the `django-kedro` unit's does; which planning documents it gets is the Dream's open question 11.
 
 **FR space:** unchanged. FR-91 is the next free id.
 

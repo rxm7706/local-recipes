@@ -2897,6 +2897,6 @@ AD ids and by modules, not by a line's wording, and no AD names a requirement li
 
 ## Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)
 
-*Chain-currency cascade (prd -> arch).* The PRD's section of this title records that a Spec unit `knowledge-packs` joins the initiative with one constraint line and no capability. Nothing of steward's own design moves: no AD binds where a product's code sits. The unit's own architecture spine, in its folder, will hold the product's decisions, cited here as `knowledge-packs:AD-n`.
+*Chain-currency cascade (prd -> arch).* The PRD's section of this title records that a Spec unit `knowledge-packs` joins the initiative with one constraint line and no capability. Nothing of steward's own design moves: no AD binds where a product's code sits. The unit's own architecture spine, if it gets one (the Dream's open question 11), would hold the product's decisions, cited here as `knowledge-packs:AD-n`.
 
 **Content changed:** this section and `updated:`. No AD is added, amended or removed.
