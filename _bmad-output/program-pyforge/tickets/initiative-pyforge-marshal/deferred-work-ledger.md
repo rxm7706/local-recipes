@@ -12119,7 +12119,8 @@ status: open
   origin: spec-deferred 2fecba36bb92 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.2
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: the reader takes the section from a `-plan.md` whose frontmatter has the key `review` or `blocked_reason` (src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4202, the keys at src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:3964), which v7.3.0 writes. The herald plan this row names has neither key and is not read, so it gives no finding. Held by `tests/scripts/test_deferred_work_intake.py::test_a_follow_up_of_a_plan_a_v7_3_0_build_wrote_into_reaches_the_ledger_once`. Doctor's own suite holds that the section alone is read (src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_bullet_deferrals.py:225) and that a plan with neither key gives no row (src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_bullet_deferrals.py:242).
 
 ### DW-marshal-142-4-1: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
 

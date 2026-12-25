@@ -420,6 +420,33 @@ def test_the_bullets_of_a_result_file_and_of_a_deferred_work_file_reach_the_ledg
     assert tracked.read_text(encoding="utf-8") == text
 
 
+@pytest.mark.parametrize(
+    ("key", "rows"),
+    [('review: "medium"\n', 1), ('blocked_reason: "waits on a ruling"\n', 1), ("", 0)],
+    ids=["review", "blocked-reason", "an-earlier-plan"],
+)
+def test_a_follow_up_of_a_plan_a_v7_3_0_build_wrote_into_reaches_the_ledger_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, key: str, rows: int
+) -> None:
+    """Marshal Story 142.6: v7.3.0 writes its result into the Story's plan where it has one. A plan with neither key
+    gives no row, as before."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _write_canary(repo)
+    bullet = "- The reader drops a tab. `scripts/canary.py:3` splits on a blank."
+    head = f'---\ntitle: "Canary"\nticket: 1\nstatus: built\n{key}---\n'
+    _write_spec(repo, "pyforge-doctor", "story-canary-plan.md", f"{head}\n## Follow-ups\n\n{bullet}\n")
+    tracked = _write_tracked(repo, "pyforge-doctor", "# ledger\n")
+    mod = _load_intake_module(repo)
+
+    assert _main(mod, monkeypatch, "doctor") == 0
+
+    text = tracked.read_text(encoding="utf-8")
+    assert re.findall(r"^  evidence: (.*)$", text, re.M) == [bullet[2:]] * rows
+    assert _main(mod, monkeypatch, "doctor") == 0
+    assert tracked.read_text(encoding="utf-8") == text
+
+
 def test_a_bullet_that_names_no_file_is_refused_as_an_uncited_item_is(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
