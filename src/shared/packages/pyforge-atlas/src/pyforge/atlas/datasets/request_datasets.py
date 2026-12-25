@@ -1116,8 +1116,8 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                 f"but received a RefreshRequest for {data.store!r} — pipeline wiring has "
                 "drifted out of sync."
             )
+        # Story 35.6: not due asks nothing and keeps the marker: a partly failed refresh leaves a young store marked
         if not data.force and not self._refresh_due(data.cadence_seconds):
-            self._clear_stale()
             return
         if credential_switch.live_vcs_universe():
             # Story 35.1: GitHub's GraphQL API needs a token, so this fetch runs only when the

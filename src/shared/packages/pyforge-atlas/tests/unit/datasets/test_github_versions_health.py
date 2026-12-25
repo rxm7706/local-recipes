@@ -14,6 +14,7 @@ import pandas as pd
 import pytest
 
 from pyforge.atlas.datasets.rate_limit import RateLimitedScheduler
+from pyforge.atlas.datasets.refresh import RefreshRequest
 from pyforge.atlas.datasets.request_datasets import GitHubRequestDataset, normalize_release_tag
 from pyforge.atlas.pipelines.vcs_health.nodes import (
     detect_archived_feedstocks,
@@ -411,6 +412,48 @@ def test_repositories_that_still_fail_are_counted_in_the_marker(tmp_path):
     ds.fetch_github((("p0", "o", "r0"), ("p1", "o", "r1")), [], fetcher=_upstream_only(fetch))
 
     assert ds.staleness().reason == "repositories that failed: 1 (HTTP 500) -- they keep last-good"
+
+
+def _watch_requests(ds: GitHubRequestDataset, monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """The fetches ``save`` starts, by name, whichever way the flag points. None of them runs."""
+    asked: list[str] = []
+    monkeypatch.setattr(ds, "fetch_github", lambda *a, **k: asked.append("fetch_github"))
+    monkeypatch.setattr(ds, "fetch_repo_health", lambda *a, **k: asked.append("fetch_repo_health"))
+    return asked
+
+
+def test_a_run_inside_the_cadence_keeps_the_marker_of_a_partly_failed_refresh(tmp_path, monkeypatch):
+    """Story 35.6: a partly failed refresh rewrites the store, so the store looks young; only its marker says that
+    some rows were not read. The next run is not due, and must not delete that marker unasked (AD-13)."""
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        if 'name: "r0"' in body["query"]:
+            raise _timed_out(500)
+        return _answer_each(body)
+
+    week = 604800
+    ds = _dataset(tmp_path, max_retries=0)
+    ds.UPSTREAM_BATCH = 1
+    ds.fetch_github((("p0", "o", "r0"), ("p1", "o", "r1")), [], fetcher=_upstream_only(fetch))
+    before = ds.staleness()
+    assert before is not None and before.stale and not ds._refresh_due(week)  # young by age, stale by its marker
+
+    asked = _watch_requests(ds, monkeypatch)
+    ds.save(RefreshRequest(store="vcs_github_api_raw", cadence_seconds=week))
+
+    assert ds.staleness() == before, "a run that asked nothing deleted the marker of the rows never read"
+    assert asked == []  # not due: nothing is asked
+
+
+def test_a_clean_store_inside_its_cadence_stays_unmarked_and_asks_nothing(tmp_path, monkeypatch):
+    ds = _dataset(tmp_path)
+    ds.fetch_github((("p1", "o", "r1"),), [], fetcher=_upstream_only(_answer_each))
+    assert ds.staleness() is None
+
+    asked = _watch_requests(ds, monkeypatch)
+    ds.save(RefreshRequest(store="vcs_github_api_raw", cadence_seconds=604800))
+
+    assert ds.staleness() is None and asked == []
 
 
 # -- review round 1 ------------------------------------------------------------------------------
