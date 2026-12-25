@@ -1005,3 +1005,10 @@ slug = "epic-marshal-reads-the-file-a-v7-3-0-build-writes"
 title = "Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314)"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"Marshal reads the file a v7.3.0 build writes, by the operator's ruling\"."
 covers = ["MARSHL-CAP-314", "MARSHL-REQ-267", "MARSHL-REQ-268", "MARSHL-REQ-269", "MARSHL-REQ-270", "MARSHL-CAP-313"]
+
+[[epic]]
+id = 143
+slug = "epic-marshal-seed-lays-the-knowledge-pack-pattern"
+title = "`marshal seed` lays the knowledge-pack pattern (MARSHL-CAP-315)"
+description = "Minted 2026-12-25 from the station Dream's entry of that date, \"`marshal seed` lays the knowledge-pack pattern, and a spike reads the plugin version the challenge command pins\"."
+covers = ["MARSHL-CAP-315", "MARSHL-REQ-271"]

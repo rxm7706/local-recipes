@@ -632,3 +632,10 @@ slug = "epic-three-guild-rules-hold-for-work-built-under-bmad-v7"
 title = "Three guild rules hold for work built under BMAD v7"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"Three of the guild's rules do not hold for work built under BMAD v7\"."
 covers = []
+
+[[epic]]
+id = 90
+slug = "epic-a-watch-names-an-upstream-release-no-pack-read"
+title = "A watch names an upstream release no pack has read (DOCTOR-CAP-116)"
+description = "Minted 2026-12-25 from the station Dream's entry of that date, \"The docs currency check reads paths under `.agents/`, and an opt-in watch names an upstream release no pack has read\"."
+covers = ["DOCTOR-CAP-116", "DOCTOR-REQ-45"]

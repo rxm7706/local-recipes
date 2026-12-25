@@ -4430,3 +4430,19 @@ Marshal Story 142.6 stopped using a name in one commit, which marked the import 
 The lead's design: such a hunk is undone when every line it replaced that is not blank is back, and stands when old line and new line are both gone. A hunk that only added lines reads as before. The row's resolution keeps its text, since the operator's ruling (ep) of 2026-12-19 has it cite a path and a line, never a commit.
 
 Owner `spec-pyforge-doctor` (Epic 77, bug 77.3; DOCTOR-CAP-102; no capability line changes).
+
+## 2026-12-25 — The docs currency check reads paths under `.agents/`, and an opt-in watch names an upstream release no pack has read
+
+Scribe's Dream of this date moves the seven knowledge bases out of `.claude/docs/` into knowledge packs under `.agents/skills/`. The operator ruled the scope on 2026-12-25: "yes, everything identified joins this effort - this is big one time cleanup making us future proof, making it easy to add new knoweldge, keep it current and make it easy to adopt in this repo and for others to take from here".
+
+Two things of doctor's were found (read on 2026-12-25; a line marked *lane* was read by a subagent):
+
+- The docs currency source finds the paths a page cites with a pattern that names `docs`, `src`, `recipes`, `_bmad-output`, `.github` and `.claude`, and not `.agents` (`sources/docs_currency.py`). A page that cites a file under `.agents/` that no longer exists is not reported. Team memory has lived there since scribe Epic 46, so this was already so; the packs add to it.
+- Nothing watches the upstream releases of the tools a pack describes. Doctor's `bmad-method-version-drift` does it for one package: it asks the network, only warns, and runs only when asked (*lane*).
+
+So:
+
+- **A cited path under `.agents/` is checked** as a path under `.claude/` is.
+- **A watch a person starts** reads the upstream sources each pack names in scribe's registry and says which pack has a newer release it has not read. It asks the network, so it only warns and is no part of the merge bar.
+
+Owner `spec-pyforge-doctor`.

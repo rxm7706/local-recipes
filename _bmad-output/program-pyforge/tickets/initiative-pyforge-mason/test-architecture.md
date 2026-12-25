@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: f30462acf03b62ed
-story_count: 155
+source_fingerprint: 680d7ad8c3806071
+story_count: 156
 test_file_count: 49
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-mason`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 155
-- **Epics parsed:** 52
+- **Stories parsed:** 156
+- **Epics parsed:** 53
 - **Test files inventoried:** 49 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f30462acf03b62ed`
+- **Source fingerprint:** `680d7ad8c3806071`
 
 ## Risk Assessment
 
@@ -84,6 +84,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 50: The deferral burn-down closes what is done and fixes what is small
 - Epic 51: The full CFE net runs under xdist, and a skip it does not expect fails it (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 52: Mason's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
+- Epic 53: The conda-forge-expert skill loads a short body (MASON-CAP-38)
 
 ### Low-risk epics
 
@@ -303,6 +304,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 51.1 | The full CFE net runs under xdist, and a skip it does not expect fails it | none observed |
 | 52.1 | mason's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 52.2 | mason's plans and entries pass the ticket trace | none observed |
+| 53.1 | the skill's body is short, and no rule is lost | none observed |
 
 ## Quality Gates
 

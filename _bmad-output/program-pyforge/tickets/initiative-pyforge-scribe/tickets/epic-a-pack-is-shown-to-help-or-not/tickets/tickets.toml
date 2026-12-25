@@ -1,0 +1,13 @@
+# The entries of Epic 55, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "a proof run asks a pack's questions with and without the pack"
+description = "On the operator's ask, a proof run asks each question of a pack in a fresh session that has the pack and in one that has none, and records both answers. The catalog shows each pack's last proof and marks a pack that gave no gain. A person gives the ask and reads the result."
+verify = "on recorded transcripts the grading test scores a run and marks a pack with no gain; without `--operator-ask` the script exits 2 and starts no process; the copy for the second session holds no file of the pack; the catalog's generator shows the last proof of a fixture pack"
+covers = ["SCRIBE-CAP-50", "SCRIBE-REQ-37"]
+after = ["50.2", "52.3"]
+hitl = true
+risk = "medium"
+refine = true

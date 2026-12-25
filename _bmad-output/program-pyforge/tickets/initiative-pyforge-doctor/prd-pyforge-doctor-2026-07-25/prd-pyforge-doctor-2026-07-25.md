@@ -1,7 +1,7 @@
 ---
 title: Doctor (pyforge-doctor)
 created: 2026-07-25
-updated: '2026-12-22'   # RE-STAMPED 2026-12-22 (FR-43 registered for DOCTOR-CAP-114; the section of this date)
+updated: '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116 minted; FR-45 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (FR-43 registered for DOCTOR-CAP-114; the section of this date)
 status: final
 currency_review: 'Reviewed 2026-09-24 — chain-currency sweep (doctor Story 30.3 landing).
   Story 30.2 (docs/map.yaml + the three docs-currency checks, hand-landed ''Merge
@@ -1189,6 +1189,10 @@ govern those).
 
 An operator whose BMAD install is upgraded keeps the `spec-lint` gate. BMAD v7.3.0 ships no `spec_lint.py` and its setup deletes the installed copy, so the source reads the linter from `pyforge.doctor` and never from `_bmad/`. The linter is the v7.2.1 file under its upstream licence; its rules do not change. **Consequences (testable):** on a tree with no `spec_lint.py` under `_bmad/` the source measures every initiative and a planted vague qualifier fails; the source's `spec-lint-unavailable` row names Doctor's package; no ticket's context names `_bmad/method/scripts/spec_lint.py`.
 
+## FR-45 — A watch a person starts names an upstream release no knowledge pack has read ← DOCTOR-CAP-116
+
+A source a person starts reads the upstream sources each knowledge pack names in scribe's registry and names each pack whose upstream holds a release newer than the pack's record. It asks the network, so it only warns: it exits 0 or 2, never 1, and `detectors-ci` does not run it. Story 90.1.
+
 ## 9. Assumptions Index
 
 - §1/Brief carry-over — Doctor adds no new detection capability beyond credential
@@ -2045,3 +2049,11 @@ the initiative's `.memlog.md` record it. `DOCTOR-REQ-42` keeps its line and its 
 ## Currency reconciliation — 2026-12-22 (doctor Story 87.1, FR-43 registered)
 
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-doctor` took one decision entry on 2026-12-22, from the station Dream's entry of that day ("Doctor carries the specification linter, because BMAD v7.3.0 ships none"). DOCTOR-CAP-114 is minted with `DOCTOR-REQ-43`, and Epic 87 carries it. FR-43 is registered above, after FR-42.*
+
+## Currency reconciliation — 2026-12-25 (DOCTOR-CAP-116, knowledge packs)
+
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog minted DOCTOR-CAP-116 from the station Dream's entry of that date, "The docs currency check reads paths under `.agents/`, and an opt-in watch names an upstream release no pack has read". FR-45 is registered, each citing its capability. No other FR, NFR or arrow moves.
+
+**FR space:** FR-45 registered. FR-44 is the number DOCTOR-REQ-44 carries on the initiative ticket (minted 2026-12-24); this PRD held no FR-44 heading when read on 2026-12-25, and this section adds none. FR-46 is the next free id. The FR-45 that this PRD's text on Epic 17 names (the `pyforge.core.hooks` contract) is the Unifying PRD's id, as the section of 2026-08-26 says; this PRD's own FR-45 is the one registered here.
+
+**Content changed:** FR-45 added; this section; `updated:`.

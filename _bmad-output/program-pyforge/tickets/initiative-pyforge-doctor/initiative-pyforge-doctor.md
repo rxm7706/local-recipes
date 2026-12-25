@@ -73,6 +73,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-REQ-42 (FR-42): Doctor's docs-currency source shall read a source touched only by a root commit as current. ← DOCTOR-CAP-113
 - DOCTOR-REQ-43 (FR-43): Doctor's spec-lint source shall read its linter from Doctor's package, never from the BMAD install. ← DOCTOR-CAP-114
 - DOCTOR-REQ-44 (FR-44): Doctor's ledger sources shall read a Story's status at a revision from its result file as from its plan. ← DOCTOR-CAP-115
+- DOCTOR-REQ-45 (FR-45): WHEN a person asks, Doctor shall name each upstream release that no knowledge pack has read. ← DOCTOR-CAP-116
 - DOCTOR-CAP-1: WHEN an operator or Marshal runs `doctor check --env --engines`, Doctor shall return a tri-state pre-flight wrapping warden's engine self-check and a credential-hygiene detector.
 - DOCTOR-CAP-2: WHEN an operator runs `doctor monitor --fleet --watch <axis>`, Doctor shall return one normalized, source-tagged view over cf_atlas's staleness, cve and abandonment signals.
 - DOCTOR-CAP-3: WHEN an operator runs `doctor diagnose --target <target> --prescribe`, Doctor shall partition every finding, drop none, and rank the actionable set, naming a root cause for each.
@@ -188,6 +189,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-CAP-113: WHEN a source's last touch is a root commit, Doctor's docs-currency source shall read the source as current.
 - DOCTOR-CAP-114: Doctor shall run the specification linter from its own package.
 - DOCTOR-CAP-115: Doctor shall read a Story's status from its result file wherever it reads one from a plan.
+- DOCTOR-CAP-116: WHEN a person asks, Doctor shall name each upstream release that no knowledge pack has read.
 
 ## Constraints
 

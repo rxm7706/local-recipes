@@ -107,3 +107,15 @@ after = [7]
 hitl = false
 risk = "low"
 notes = ["landed in code before it was minted: sources/docs_currency.py ROOT_COMMIT_TOUCH and _git_last_touch_date, merged with the 2026-12-20 post-reset-refs pull request", "the doctor Dream entry of 2026-12-20 states the rule; rulings (fc) and (fd) of 2026-12-20 frame the same reset"]
+
+[[entry]]
+id = 10
+type = "bug"
+title = "docs currency does not check a cited path under `.agents/`"
+description = "The docs currency source finds the paths a page cites with a pattern that names `.claude` and not `.agents`, so a page that cites a missing file under `.agents/` is not reported."
+verify = "a page that cites a missing path under `.agents/` is reported, shown red first; a page that cites an existing one is not"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+refine = true

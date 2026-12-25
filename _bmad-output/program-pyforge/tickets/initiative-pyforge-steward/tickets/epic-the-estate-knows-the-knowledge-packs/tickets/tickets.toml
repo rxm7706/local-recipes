@@ -1,0 +1,26 @@
+# The entries of Epic 181, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the estate's list names the knowledge packs"
+description = "The estate's skill list gains a group for knowledge packs, so `skill-lock-check` admits them with their links. The empty lock file under `.claude/` leaves the tree."
+verify = "`skill-lock-check` exits 0 with a pack folder present and 1 with one the list lacks; `git ls-files .claude/.headroom_wrap_settings.lock` prints nothing"
+covers = ["STEWRD-CAP-216", "STEWRD-REQ-89"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the estate refresh names the check, and the live probe asks for the packs"
+description = "The estate refresh how-to names the currency check as a step and says what to do when it is red. The live-harness probe lists a knowledge surface: the packs a harness names before it reads any file. Builds after scribe Story 51.1, which brings the check."
+verify = "the how-to names `knowledge-currency-check` and `docs-currency-check` reports nothing on it; steward's trigger-map test passes with the packs in the tree; `harness_live_probe.py` lists the surface for each of the seven harnesses and starts no session; its grading test passes a transcript that names every pack and fails one that names fewer"
+unknown = "Has scribe Story 51.1 landed? It brings the check this Story names."
+covers = ["STEWRD-CAP-216", "STEWRD-REQ-89"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
