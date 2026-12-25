@@ -1,10 +1,9 @@
 ---
 title: Any repository gives its agents current knowledge of the tools it uses, from one product it installs
 type: dream
-owner: steward
-# owner: the lead session's reading, not a ruling of its own. The operator asked for "the same pattern as the
-# django-kedro product" (ruling 9 below), and steward carries that product's chain by that Dream's ruling 9.
-# Ruling 11 puts a product's plan under a station and does not name the station (open question 19).
+owner: scribe
+# owner: ruled by the operator on 2026-12-25 (ruling 16 below). The unit was registered under steward for a few
+# hours the same day, on the lead session's reading of "the same pattern as the django-kedro product".
 status: dreamt
 fold-exemption: different-lifecycle   # the lead session's reading, as for django-kedro: a product with its own
                                       # users and releases, which no station's chain can carry as a dated entry.
@@ -18,7 +17,9 @@ fold-exemption: different-lifecycle   # the lead session's reading, as for djang
 
 **Words used here.** The *operator* is the person who commissions this product. The *estate* is the operator's
 own repositories; this one holds the estate's plans. A *station* is one of the estate's work areas, each with a
-chain of Dream, Spec and Stories; *steward* is the station that provisions and deploys. A *Spec unit* is one
+chain of Dream, Spec and Stories; *scribe* is the station that keeps the estate's knowledge, and it carries
+this product's chain; *steward* is the station that provisions and deploys, and it holds the pattern for
+products. A *Spec unit* is one
 product's or one topic's requirement lines inside a station's Spec. A *harness* is a coding agent's host
 program, such as Claude Code, Copilot, Cursor or Devin. A *tool* is a library, a framework or a method that a
 team works with. A *knowledge pack*, or *pack*, is one tool's knowledge in the form a harness loads as a skill.
@@ -142,6 +143,8 @@ Each is the operator's own words, or the operator's choice among options the lea
     would hold: "Hold until product Spec (Recommended)". Its line read: each is marked with an open question, which
     blocks its build; the product is built first, and the estate then moves its packs with the installed
     product.
+16. **The owning station.** Asked which station owns this product's Spec unit, steward as the first product's
+    or scribe, whose subject knowledge is: "Scribe".
 
 ## What it looks like when real
 
@@ -190,7 +193,7 @@ installed product. It keeps no private copy of the tooling.
 - It is open source under Apache-2.0 (ruling 14).
 - A pack is an Agent Skill, so that every harness loads it the way it loads any skill (rulings 1 and 4).
 - Its plan follows the pattern of the first product (ruling 9). The lead session reads that pattern as: a Dream
-  of its own, a Spec unit that steward carries, and planning documents written by the planning roles of the
+  of its own, a Spec unit that a station carries (scribe, by ruling 16), and planning documents written by the planning roles of the
   BMAD method. The two products follow one pattern, which their sessions agree and the operator rules.
 - The pack contract of AD-10 is where the product's own contract starts. It was written for this estate and is
   the lead session's design; the Spec may change it.
@@ -234,14 +237,14 @@ installed product. It keeps no private copy of the tooling.
 17. Are twelve packs and 300 lines (ruling 8) this estate's numbers or the product's, and may an adopting
     repository set its own?
 18. Answered by ruling 15: they wait.
-19. Which station owns this product's Spec unit? The lead session put it under steward, as the first product
-    is. Scribe is the station whose subject is knowledge, and the first plan is mostly scribe's.
+19. Answered by ruling 16: scribe.
 
 ## Kinships
 
-- [[pyforge-scribe]]: the estate's own packs and their recall; its entries of 2026-12-25 hold the first plan.
+- [[pyforge-scribe]]: carries this product's chain; the estate's own packs and their recall; its entries of
+  2026-12-25 hold the first plan.
 - [[django-kedro]]: the first product, whose pattern this follows.
-- [[pyforge-steward]]: carries this product's chain, the estate's skill list and the cutover.
+- [[pyforge-steward]]: the pattern for products, the estate's skill list and the cutover.
 - [[pyforge-doctor]]: diagnostics; the first plan put the upstream watch there.
 - [[pyforge-marshal]]: `marshal seed`, the route by which another repository takes a pattern today.
 - [[pyforge-herald]]: the docs site that carries the pages.
@@ -257,3 +260,4 @@ installed product. It keeps no private copy of the tooling.
   that blocks their build until this product's Spec says what they become: scribe Stories 50.1, 51.1, 51.2,
   52.2, 52.3, 54.1, 54.2 and 55.1, doctor Story 90.1 and marshal Story 143.1. Scribe Story 50.2 waits behind
   50.1.
+- **2026-12-25, last.** The Spec unit moved from steward's initiative to scribe's (ruling 16).

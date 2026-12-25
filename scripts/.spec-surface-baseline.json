@@ -871,10 +871,10 @@
  },
  "guild/pyforge-charter": {
   "files": {
-   "docs/dreams/README.md": "9e1e415625f77b1ba06a6f86194b5617a323292d",
+   "docs/dreams/README.md": "79a27b9755cd33e26285b197384374c8cc53f23e",
    "docs/dreams/pyforge-charter.md": "f3ec90e9b5c98682669a43123f8f96b9dd1ffd72"
   },
-  "memlog": "40303ce7e00cbb5a03dff5c4b3e2ae140140fc13"
+  "memlog": "05f0ebe2d64d321c356837dd458cc6a18f70ac17"
  },
  "herald/pyforge-herald": {
   "files": {
@@ -4071,6 +4071,10 @@
   },
   "memlog": "67efc3bc48439448607b8a3ee798df0012dea4ed"
  },
+ "scribe/knowledge-packs": {
+  "files": {},
+  "memlog": "b0a2e5e6399f8889d4af79666dfaf57a6fd542b1"
+ },
  "scribe/pyforge-scribe": {
   "files": {
    ".agents/memory/README.md": "390d9d7e959cb20ccbfd75dbe25f855cf6115ad3",
@@ -6319,10 +6323,6 @@
  "steward/foundry-regenerate-not-fold": {
   "files": {},
   "memlog": "e0f5e9bb11074f94f0928701b810c80ccffc1c6d"
- },
- "steward/knowledge-packs": {
-  "files": {},
-  "memlog": "02dce56130d3de837accc065b5d5727353572a5b"
  },
  "steward/pyforge-steward": {
   "files": {
