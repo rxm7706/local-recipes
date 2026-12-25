@@ -1608,7 +1608,7 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
         self.last_failures = failures
         if failures:
             logger.warning(
-                "pypi_json_raw fan-out: %d of %d projects failed, %d of them 404 (e.g. %s)",
+                "pypi_json_raw fan-out: %d of %d projects failed, %d of them gone (e.g. %s)",
                 len(failures),
                 len(batch),
                 recorded,

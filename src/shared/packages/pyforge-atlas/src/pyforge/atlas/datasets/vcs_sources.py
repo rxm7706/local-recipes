@@ -461,8 +461,9 @@ _REGISTRY_SPECS: dict[str, _EndpointSpec] = {
 
 #: A progress line at most this often, so a slow run says where it is (atlas Story 50.1).
 _PROGRESS_SECONDS = 60.0
-#: One identifier's outcome: its version, its error, and whether the error is a transient failure.
-_Outcome = tuple[str | None, str | None, bool]
+#: One identifier's outcome: its version, its error, whether the error is a transient failure, and (Story 10.10) why it
+#: could not be read; ``None`` when it was, although it has no version.
+_Outcome = tuple[str | None, str | None, bool, str | None]
 
 
 class _BudgetedRefresh:
@@ -483,7 +484,9 @@ class _BudgetedRefresh:
 
         def _store_exists(self) -> bool: ...
         def _persist(self, frame: pd.DataFrame) -> None: ...
-        def _mark_stale(self, reason: str, *, only_if_absent: bool = False) -> Any: ...
+        def _mark_stale(self, reason: str, *, only_if_absent: bool = False, partly: bool = False) -> Any: ...
+        def _refresh_due(self, cadence_seconds: int, now: float | None = None) -> bool: ...
+        def staleness(self) -> Any: ...
 
     def _new_budget(self) -> FailureBudget:
         return FailureBudget(
