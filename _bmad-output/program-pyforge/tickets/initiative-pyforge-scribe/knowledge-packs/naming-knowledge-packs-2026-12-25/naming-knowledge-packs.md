@@ -16,7 +16,9 @@ decided, and no name is cleared for use.
 
 Method: Clio's activation, headless; no person was asked. No creative record exists in this repository (there is no
 `creative/` folder), so the judgments rest on the product's Dream and its PRD alone. The trade meanings of the words
-are my own knowledge, not a search, and someone from a workshop should confirm the one that is chosen.
+are my own knowledge, not a search, and someone from a workshop should confirm the one that is chosen. One
+independent session read the first version of this study;
+[its findings and their answers](../reviews/review-naming-prfaq-2026-12-25.md) are beside it.
 
 **What the operator has said about names.** Nothing, for this product. For the first product the operator answered
 two rounds of names, in words that its Dream records: "something that goes with the Pyforge / Foundary theme is what
@@ -35,18 +37,25 @@ confirmed that.
 | A proof that may answer no | Promise no proof by itself; leave that to the line under it |
 | Any repository installs it | Be one plain word, easy to type as a command, free on PyPI (ruling 17) |
 | Not the knowledge, and not a memory for agents (the Dream's non-goals) | Not sound like a library of content, a wiki or a memory |
-| A name of its own, apart from the things it makes (the Dream's question 1) | Not be built on "pack" |
+| A name of its own, apart from the things it makes (the Dream's question 1, as this study reads it) | Not be built on "pack" |
 
 ## 2. Eight territories
 
 **How to read the tables.** I screened 68 words and show them all. The four registry columns were checked on
 2026-12-25 by a script that asked each registry for the exact word: the PyPI project, the conda-forge package, the npm
 package and the GitHub account. "Free" means the registry answered that nothing has that name. "Taken" means something
-does. The script was first tried on one name known to be taken and one known to be free, and no answer of the 272 came
-back unclear. The last column is **my recollection, not a search**. **No trademark register, domain, web search or
-app store was searched.** "Free" does not promise that a name can be registered: PyPI also refuses names that sit too
-close to existing ones. A taken GitHub account matters little here, because the product has no repository of its own
+does. Before the run, the script was tried by hand on one name known to be taken and one made-up name. No answer of
+the 272 came back unclear. The last column is **my recollection, not a search**. **No trademark register, domain, web search or
+app store was searched.** "Free" does not promise that a name can be registered: as I recall, PyPI also refuses names
+that sit too close to existing ones, and the research found that a publisher entered for a project that does not
+exist yet does not reserve its name (T3). A taken GitHub account matters little here, because the product has no repository of its own
 (ruling 10). npm matters little too: the product is a Python package.
+
+**Hyphens.** The tables hold each word written as one. The hyphenated spellings of the six shortlisted names were
+screened the same way, 28 more answers, none unclear. `drift-pin`, `tool-crib`, `gauge-block`, `gage-block` and
+`pack-works` are free in all four registries. `true-up` is taken on npm, and `shadow-board` is a taken GitHub
+account. As I recall, PyPI counts a hyphen, an underscore and a dot as one character, and counts `true-up` and
+`trueup` as two names.
 
 ### A. The tool room
 
@@ -178,20 +187,21 @@ What a trade knows, written down.
 
 ## 3. Shortlist, ranked
 
-[ASSUMPTION: the first reader of the name is a developer who keeps a repository. A name they can guess at first
-hearing outranks one with a better story.]
+[ASSUMPTION: the first reader of the name is a developer who keeps a repository. The name should let them guess the
+product's one new part, the check, because nearly everything else the product does exists elsewhere in part (the
+press release's verdict). A name that says the subject and not the check comes second.]
 
 [ASSUMPTION: PyPI is the registry that counts (ruling 17), then conda-forge. A taken npm name or GitHub account does
 not rule a word out.]
 
-| Name | Says tools or knowledge | Says kept current | From the works | A developer would guess it | Easy to say and type | PyPI |
+| Name | Says tools or knowledge | Says kept current | From the works | A developer would guess the check from it | Easy to say and type | PyPI |
 |---|---|---|---|---|---|---|
 | Driftpin | no | yes | yes | yes | yes | free |
-| Toolcrib | yes | partly | yes | partly | yes | free |
-| Trueup | no | yes | partly | yes | yes | free |
+| Toolcrib | yes | partly | yes | no | yes | free |
+| Trueup | no | yes | partly | partly | yes | free |
 | Gaugeblock | no | yes | yes | partly | partly | free |
 | Shadowboard | yes | no | yes | no | partly | free |
-| Packworks | partly | no | yes | partly | yes | free |
+| Packworks | partly | no | yes | no | yes | free |
 
 No name here carries "every harness" or "open". The words around the name must do that.
 
@@ -203,11 +213,12 @@ No name here carries "every harness" or "open". The words around the name must d
   version. The product's own contract calls each version a pack names a pin. So the name reads two ways, and both are
   right: the tool that pulls two things into line, and the pins that have drifted.
 - **Weakness:** it leads with the trouble, not the good. It says nothing of knowledge or of agents, so a reader may
-  take it for a dependency checker. The npm name and the GitHub account are taken. From memory, Drift is also a
-  company that sells chat software.
+  take it for a dependency checker. Three small projects in this same field already carry the word: skill-drift,
+  agentdrift and context-drift (T1). The name would stand in a crowd, though none of them has the pin. The npm name
+  and the GitHub account are taken. From memory, Drift is also a company that sells chat software.
 - **Command line:** `driftpin check`, `driftpin new kedro`, `driftpin refresh kedro-knowledge`
-- **One line:** Driftpin holds what your agents know of your tools to the versions you run.
-- **Tagline:** When the lock moves, the knowledge follows.
+- **One line:** Driftpin tells you when what your agents know of your tools has fallen behind the versions you run.
+- **Tagline:** When the lock moves, you hear about it.
 
 ### 2. Toolcrib
 
@@ -215,23 +226,24 @@ No name here carries "every harness" or "open". The words around the name must d
 - **Fits:** the product is about the tools a repository uses, and a crib is the one place where a shop knows what it
   has and in what state. An agent draws a pack as a worker draws a tool. It leads with the subject, which Driftpin
   does not.
-- **Weakness:** it can be taken for something that installs tools or manages their versions, and several such
-  programs exist. "Crib" also means a baby's bed and, as a verb, to copy. It is an American word; a British works
+- **Weakness:** it can be taken for something that installs tools or manages their versions, and, as I recall,
+  several such programs exist. "Crib" also means a baby's bed and, as a verb, to copy. It is an American word; a British works
   says "tool stores". It says "kept in order" more than "kept current". The npm name and the GitHub account are
   taken.
 - **Command line:** `toolcrib check`, `toolcrib new kedro`
-- **One line:** Toolcrib keeps what your agents know of your tools in one place, and true to the versions you run.
+- **One line:** Toolcrib keeps what your agents know of your tools in one place, and tells you when it falls behind
+  the versions you run.
 - **Tagline:** Know your tools. At the versions you run.
 
 ### 3. Trueup
 
 - **Means:** to true up a wheel or an edge is to bring it into exact line.
 - **Fits:** it is a verb, and it is the act the product asks for: the check finds the difference, and the refresh
-  trues it up. Free in three registries of the four.
+  trues it up. Free in three registries of the four; its hyphenated spelling is taken on npm.
 - **Weakness:** most people know the word from accounts, where a true-up is a payment that settles an estimate. It is
   a workshop word more than a forge word. People will write it three ways: trueup, true-up, TrueUp.
 - **Command line:** `trueup check`, `trueup new kedro`
-- **One line:** Trueup brings what your agents know of your tools back into line with the versions you run.
+- **One line:** Trueup shows where what your agents know of your tools is out of line with the versions you run.
 
 ### 4. Gaugeblock
 
@@ -255,7 +267,7 @@ No name here carries "every harness" or "open". The words around the name must d
 - **Means:** the works where packs are made.
 - **Fits:** free in all four registries. It would sit beside Pipeworks, which the first product's study picked in its
   second round, if that name is chosen there.
-- **Weakness:** it is built on "pack", so it half-misses the Dream's question 1. In Python, "pack" already means
+- **Weakness:** it is built on "pack", so it half-misses the Dream's question 1 as this study reads it. In Python, "pack" already means
   packaging, and the name would be taken for a tool that builds packages. If the first product takes another name,
   the pairing is gone.
 
@@ -264,16 +276,17 @@ No name here carries "every harness" or "open". The words around the name must d
 ### Positioning
 
 - **For** a team whose agents write code against tools that change faster than a model remembers.
-- **It is** an open-source command-line tool that keeps knowledge packs, which are plain agent skills, held to the
+- **It is** an open-source command-line tool that checks knowledge packs, which are plain agent skills, against the
   versions the repository runs.
 - **Unlike** a tool that installs skills, or a service that fetches documents when asked, it says on a pull request
   that a pack has fallen behind, and names the pack, the version and the next step.
-- **It does not** write the knowledge, load it, or promise that it helps; it can measure the last.
+- **It does not** write the knowledge, load it, or promise that it helps. On a pack's own questions it can count the
+  difference between an agent with the pack and one without.
 
 ### The thing it makes keeps its plain name
 
 A **knowledge pack** stays a knowledge pack, and the registry, the record and the pin keep their names too. The
-product's name is for the tool and its command alone, which is what the Dream's question 1 asks.
+product's name is for the tool and its command alone, which is how this study reads the Dream's question 1.
 
 ### Sibling products
 

@@ -543,3 +543,9 @@ Aliases. `PRD` = the PRD. `T` = `_bmad-output/program-pyforge/tickets`. `SPINE` 
 
 Version 1.3.0 of the PRD adds the operator's five answers of 2026-12-25 (rulings 17 to 21 of the Dream) and changes
 nothing that a finding above spoke of. No session has reviewed it.
+
+## Version 1.3.1
+
+Version 1.3.1 corrects three sentences that the review of the naming study and the press release found loose in the
+PRD too: when an exact pin goes red, what PyPI needs of a publisher entry, and what TanStack Intent compares with.
+The findings are B3, B4 and S14 of `review-naming-prfaq-2026-12-25.md`.

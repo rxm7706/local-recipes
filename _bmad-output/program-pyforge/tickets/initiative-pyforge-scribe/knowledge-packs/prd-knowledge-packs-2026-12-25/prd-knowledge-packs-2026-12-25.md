@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.3.0
+version: 1.3.1
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -17,6 +17,8 @@ sources:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t4-harness-loading.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t5-estate-prior-art.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/reviews/review-prd-2026-12-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/naming-knowledge-packs-2026-12-25/naming-knowledge-packs.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prfaq-knowledge-packs-2026-12-25/prfaq-knowledge-packs.md
   - docs/how-to/configure-your-coding-agent.md
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md (the first product's PRD, read for form only)"
 ---
@@ -119,9 +121,9 @@ a pack helps. A skill that ships with it teaches a harness to use all of this.
   version.
 - Two tools follow the version a repository has installed, `vlt skills` and `library-skills`. They link the skills
   that a library ships inside its own package, and no check was found in either.
-- Two tools were found that compare a skill's recorded version with a newer one, TanStack Intent and
-  `skills-check`. Intent's `stale --check` exits 1 on drift; it is listed among the commands for a library's
-  maintainers, and its pages do not settle whether it can run in a repository that only uses the library.
+- Two tools were found that compare a skill's recorded version with another, TanStack Intent and `skills-check`.
+  Intent's `stale --check` compares with the installed package, or else with npm's newest, and exits 1 on drift; it
+  is listed among the commands for a library's maintainers, and its pages do not settle whether it can run in a repository that only uses the library.
   `skills-check` compares with the newest version on npm; its README does not say that it reads a lock, and the exit
   code of its check for a stale skill was not confirmed.
 - Tessl matched its packages to a project's dependencies from November 2025 and removed that in April 2026.
@@ -300,7 +302,7 @@ Added by this document (*proposed*):
 | `skills-ref`, the specification's reference validator, which calls itself a demonstration | The product's standard holds the same rules of the specification, and a test compares the two on the product's fixtures |
 | Skill Forge, installed in the estate: a model session compiles a skill from source code and audits it against that source (T5) | A way to draft a pack's content, which stays outside the product. Its audit compares a skill with its source; the product's check compares a pack's record with the repository's versions |
 | `vlt skills`, `library-skills`: link the skill a library ships in its own package, at the installed version | Where a library ships its own skill, a repository may need no pack for it. Later than Share: the coverage list could say so |
-| TanStack Intent `stale --check`, `skills-check`: a recorded version against a newer one, for npm | The nearest relatives of the check. Neither was found to read the lock of a repository that only uses a library |
+| TanStack Intent `stale --check`, `skills-check`: a skill's recorded version against the installed or the newest one, for npm | The nearest relatives of the check. Neither was found to read the lock of a repository that only uses a library |
 | The skill-creator's evaluations and Tessl's `eval run --context`: with and without | The same idea as the proof. The proof stays the product's own so that it needs no account and writes its result where the catalog reads it; the spine may reuse a grader |
 
 ### Supported
@@ -960,7 +962,7 @@ this document, and the operator can overturn it.
 
 "Question 4" means question 4 of the Dream's
 [open questions](../../../../../../docs/dreams/knowledge-packs.md#open-questions-for-the-spec). Questions 2, 3, 5, 6,
-11, 13, 15, 18 and 19 were answered in the Dream before this document; the table has the others. Question 1, the name, waits for the naming study.
+11, 13, 15, 18 and 19 were answered in the Dream before this document; the table has the others. Question 1, the name, waits for the operator's choice from the naming study.
 
 | Question | Where this document stands |
 |---|---|
@@ -987,9 +989,9 @@ the recommendation first, and the operator's answer word for word. The Dream hol
 | **16. Does the product search its packs?** | (a) No index in the product. (b) A plain find command over the packs, with no index. (c) An index, built on a library such as those ruling 2 names, as an optional part of a later release | "No index (Recommended)" (ruling 20) |
 | **17. Are twelve packs and 300 lines the product's or the estate's?** | (a) The product's defaults; a repository may set its own in its registry, and the check prints the numbers in force. (b) Fixed for every repository. (c) The estate's alone: the product ships no numbers | "Defaults, changeable (Recommended)" (ruling 21) |
 
-**What the answers cost,** as the research has it. PyPI needs an account, a project name that follows the product's
-name, and a publisher entry with an environment of its own: a pending publisher must be unique on owner, repository,
-workflow and environment (T3). conda-forge needs a pull request to its staged recipes, which the estate's policy
+**What the answers cost,** as the research has it. PyPI needs an account and a project name that follows the product's
+name. This plan gives the product's publisher entry an environment of its own, because a pending publisher must be
+unique on owner, repository, workflow and environment; creating the projects one at a time is the other way (T3). conda-forge needs a pull request to its staged recipes, which the estate's policy
 allows only on an explicit ask, and a recipe that takes its source from PyPI, so that its version is not read from
 another product's tag (T3). Ruling 17 is given for this product; the pattern leaves the channel open for each product,
 so the first product's stays its own to ask. Copilot and Devin each need an account and a person's time.
@@ -998,15 +1000,16 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 
 | Decision | Recommendation | What it costs | Who decides | Needed before |
 |---|---|---|---|---|
-| **The name** (question 1) | Choose from the naming study, which is not written yet | A late change renames a package, a command, an index project and the registry's default path | Operator | The first code |
+| **The name** (question 1) | Choose from the [naming study](../naming-knowledge-packs-2026-12-25/naming-knowledge-packs.md), which screens 68 words in four registries and picks one, and have the name cleared before it is used | A late change renames a package, a command, an index project and the registry's default path | Operator | The first code |
 | **The PyPI project and its publisher** (ruling 17) | Register the project once the name is ruled, with a publisher entry and an environment for this product alone (T3) | A name taken on PyPI by someone else changes the product's name or its package's | Operator | The first release |
+| **The first offer outside, and three stop rules** | As the [press release](../prfaq-knowledge-packs-2026-12-25/prfaq-knowledge-packs.md) proposes: the product is offered outside the estate after release Prove, and three stop rules decide whether it is | An earlier offer goes out before a pack was seen on Copilot and Devin (ruling 18) and before any proof | Operator | Before the first release is announced anywhere |
 | **The id prefix** | Six capitals, registered in the capability id map and in steward's test of the prefix table before the first capability line | None, if it comes first | Product owner | The first capability line |
 | **May a person add a known gap after a repository's first adoption?** | Yes, with a reason and a date, as INV-14 has it. The first plan's own Story 51.2 names a gap where a page is behind | The Dream says the list "only shrinks". A list that people may lengthen needs the counter-metric of OKR-1 to stay honest | Operator | `E05` |
 | **Where the public source stands after the cutover** (question 14) | Nothing now; it is due before `pyforge.cutover_root` flips | An open-source product whose root of record is private needs a public home | Operator | The cutover |
 | **A measure for the upstream watch** | None yet. A candidate: days between an upstream release of a pinned tool and the day a record or a known gap accounts for it | Ruling 12 puts the watch in the product, and only OKR-2 moves when it ships | Product manager, with the operator | Release Prove |
 | **Supported Python versions and systems** | As [Supported](#supported) proposes | A wide range costs test lanes | Architect | The spine |
 | **The readers of the first release** | As `E04`, line 6 proposes | Each reader is code and a fixture to keep; each one left out is a repository that cannot start | Architect | `E04` |
-| **A third rule for a pin** | None until OKR-3 has been measured | An exact pin goes red on every patch release; a floor never goes red on a breaking change | Architect, after three months of the estate's use | Release Show |
+| **A third rule for a pin** | None until OKR-3 has been measured | An exact pin goes red every time the repository takes a patch release; a floor never goes red on a breaking change | Architect, after three months of the estate's use | Release Show |
 | **Whether adopters publish snapshots** | Let each repository choose (`E08`, line 4) | A published snapshot can hold another project's text | Each repository; the operator for the estate, who ruled (6) | `E08` |
 
 ### Risks to the whole
