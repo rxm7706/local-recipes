@@ -83,8 +83,8 @@ __all__ = ("gather", "gather_direction")
 #: override (Story 27.1's own "policy declares no template -> default
 #: honoured" row). Kept identical to ``sources/marshal.py``'s own constant.
 _MERGE_SUBJECT_TEMPLATE = "Merge {slug}/{key} into main"
-#: A fold PR's re-key map (doctor Story 25.3 / spec-one-chain-per-station
-#: CAP-3(g)), beside the initiative's ticket since the move (Story 83.5). Considered
+#: A fold PR's re-key map (doctor Story 25.3 /
+#: CHNSTN-CAP-3(g)), beside the initiative's ticket since the move (Story 83.5). Considered
 #: ONLY when present at ``head`` and absent at ``base`` -- i.e. shipped by the range
 #: under judgement. Once merged it is in both revisions and becomes inert
 #: provenance, so a dangling old key (which by then no longer exists anywhere) can

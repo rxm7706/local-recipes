@@ -1,4 +1,4 @@
-"""The canonical, digest-pinned context bundle (Story 46.2, spec-pyforge-
+"""The canonical, digest-pinned context bundle (Story 46.2,
 MARSHL-CAP-192).
 
 Story 28.8 gave the ``derived-context`` layer its DECLARATION half: which

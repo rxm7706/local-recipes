@@ -1,5 +1,5 @@
-"""No deck README carries a ``## Design project`` section (spec-pyforge-herald
-CAP-30, as amended 2026-11-28).
+"""No deck README carries a ``## Design project`` section
+(HERALD-CAP-30, as amended 2026-11-28).
 
 Every presentation lives in the repository, with no Design twin and no
 registry section that points at a Design project: the Claude Design bridge

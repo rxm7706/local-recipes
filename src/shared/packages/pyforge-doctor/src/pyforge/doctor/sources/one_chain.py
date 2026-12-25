@@ -29,8 +29,8 @@ it names a capability line's prefixed id; a cite with no prefix is
   never a finding, and a baseline write may only REMOVE entries (a fold that
   archived or absorbed something) -- adding is what the exemption is for.
 
-* ``gather_fr_without_cap`` (Story 25.2, CAP-5; Story 50.1, spec-pyforge-doctor
-  CAP-92) -- a product requirement names its source capability and nothing
+* ``gather_fr_without_cap`` (Story 25.2, CAP-5; Story 50.1,
+  DOCTOR-CAP-92) -- a product requirement names its source capability and nothing
   else (``FR-n <- CAP-m``, CHAIN-STANDARD § 2 and § 6). A definition with no
   arrow and no cite is ``fr-without-cap`` unless its id is in
   ``docs/governance/fr-baseline.json`` ``projects`` -- the arrowless

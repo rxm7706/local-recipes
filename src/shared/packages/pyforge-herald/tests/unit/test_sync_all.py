@@ -1,5 +1,5 @@
-"""``sync_all.sync_all`` -- the refresh run's one command (spec-pyforge-herald
-CAP-36, as amended 2026-11-28): refresh -> derive, in order, for every deck
+"""``sync_all.sync_all`` -- the refresh run's one command
+(HERALD-CAP-36, as amended 2026-11-28): refresh -> derive, in order, for every deck
 under ``presentations/`` or one ``--slug``, composed over hand-written fakes
 for both injected seams (no real ``pixi``/``npm``/``git`` subprocess for the
 orchestration tests). The pull, push, prove and publish legs and the

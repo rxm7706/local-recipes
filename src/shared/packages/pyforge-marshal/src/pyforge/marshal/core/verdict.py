@@ -1379,8 +1379,8 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # run".
     "MRS-CTX-001": Verdict.UNEVALUABLE,
     "MRS-CTX-002": Verdict.WARN,
-    # Story 46.1 (a bare clone bootstraps the substrate, spec-pyforge-marshal
-    # CAP-192). A rebuild (003), a refused pack (005) and a pack with a gap
+    # Story 46.1 (a bare clone bootstraps the substrate,
+    # MARSHL-CAP-192). A rebuild (003), a refused pack (005) and a pack with a gap
     # (006) are WARN: the substrate still arrives, loudly and attributably.
     # A member neither fetched nor rebuilt (004) and a pack with nothing to
     # pack (007) are UNEVALUABLE: there is no substrate to answer with.

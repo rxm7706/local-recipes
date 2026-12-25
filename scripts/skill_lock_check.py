@@ -1,6 +1,6 @@
 """The installed BMAD skills are what the committed lock says, and every skill is a real folder under
-``.agents/skills/`` with only links in the harness folders (steward Stories 164.1 and 164.9, spec-pyforge-steward
-CAP-191; operator rulings 2026-12-07 (x), (aa) and (bd): 'One real tree for everything').
+``.agents/skills/`` with only links in the harness folders (steward Stories 164.1 and 164.9,
+STEWRD-CAP-191; operator rulings 2026-12-07 (x), (aa) and (bd): 'One real tree for everything').
 
 Reads ``skills-lock.json`` (written by the Skills CLI), the module set (``docs/governance/bmad-module-set.toml``),
 the estate's list (``docs/governance/estate-skills.toml``) and the three skill folders, ``.agents/skills/``,

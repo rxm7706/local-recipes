@@ -1,5 +1,5 @@
-"""The one real skill tree, as steward's writers of a skill folder keep it (steward Story 164.13, spec-pyforge-steward
-CAP-191; operator ruling 2026-12-07 (bd), 'One real tree for everything').
+"""The one real skill tree, as steward's writers of a skill folder keep it (steward Story 164.13,
+STEWRD-CAP-191; operator ruling 2026-12-07 (bd), 'One real tree for everything').
 
 Since Story 164.9 every skill is a real folder under ``.agents/skills/``, and ``.claude/skills/`` and ``.devin/skills/``
 hold only relative links to it, each reading ``../../.agents/skills/<name>``. Two steps of steward add a name to that

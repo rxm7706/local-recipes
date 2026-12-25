@@ -57,8 +57,8 @@ def is_spec_only_narration(changed_paths: tuple[str, ...], spec_relative_path: s
 
     A session that only rewrites its own spec's frontmatter (a status flip,
     a hand-written Auto Run Result, a revert-to-baseline plus ``blocked:``)
-    has produced narration, not work (Story 51.4, spec-pyforge-marshal
-    CAP-252). ``spec_relative_path`` is the worktree-relative path of the
+    has produced narration, not work (Story 51.4,
+    MARSHL-CAP-252). ``spec_relative_path`` is the worktree-relative path of the
     story's tracked spec; ``None`` (spec not resolvable) or an empty diff
     never counts as narration-only.
     """

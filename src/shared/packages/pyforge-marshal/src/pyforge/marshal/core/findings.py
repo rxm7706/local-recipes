@@ -868,8 +868,8 @@ rather than absorbing it. Neither code changes what a self-reconciled
 session does: a branch whose own memlog already names every changed path
 produces no entry, no stamp, and neither finding.
 
-Story 80.1 ("a dispatch landing waits for its PR's checks", spec-pyforge-marshal
-CAP-284) adds two more codes to ``dispatch_land.py``'s ``MRS-DISP-*`` area, closing
+Story 80.1 ("a dispatch landing waits for its PR's checks",
+MARSHL-CAP-284) adds two more codes to ``dispatch_land.py``'s ``MRS-DISP-*`` area, closing
 the gap the 2026-10-01 landings exposed (doctor 38.3 merged with
 ``Detectors / scripts-suite`` already failing; steward 80.1 merged with Platform CI
 and Detectors still pending): ``main`` has no branch protection, and the landing
@@ -2142,7 +2142,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Story 139.13).
         "MRS-CTX-001",
         "MRS-CTX-002",
-        # Story 46.1 (a bare clone bootstraps the substrate, spec-pyforge-
+        # Story 46.1 (a bare clone bootstraps the substrate,
         # MARSHL-CAP-192): `marshal context bootstrap` / `context pack`.
         # 003 WARN (a member was rebuilt locally -- names the command run
         # and why the fetch did not serve it); 004 UNEVALUABLE (a member

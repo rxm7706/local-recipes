@@ -2208,8 +2208,8 @@ def resolve_context_layers(effective: EffectivePolicy) -> dict[str, dict[str, ob
     existing ``bool(...)`` coercion -- validation already guarantees a real
     ``bool`` for them."""
     declared = effective.context.value
-    # Story 110.21 (FTFLAG-CAP-7; spec-pyforge-marshal
-    # CAP-174): the kill switch for the declared context pipeline. OFF reads
+    # Story 110.21 (FTFLAG-CAP-7;
+    # MARSHL-CAP-174): the kill switch for the declared context pipeline. OFF reads
     # the block as absent -- every layer off, launch surfaces byte-identical
     # to a policy with no declaration -- the CAP's own documented fallback.
     if not context_pipeline_enabled():

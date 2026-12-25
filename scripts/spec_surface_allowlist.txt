@@ -74,8 +74,8 @@ helm/lasuite-docs/values.yaml  # stray inherited file — archive candidate, fla
 .devin/skills/**         # Devin's skill links (steward Story 164.11): each is a link to .agents/skills/<name>, held by skill-lock-check's layout check (Story 164.9), never governed; .claude/skills/ links fall under .claude/** above
 .scripts/**              # inherited staged-recipes helper scripts (upstream-owned)
 # AGENTS.md removed 2026-09-13 — spec-scribe-knowledge-layers CAP-5
-# (surface) now governs it. GEMINI.md removed 2026-09-19 — spec-pyforge-scribe
-# CAP-27 governs the per-tool pointer family (GEMINI.md, .gemini/settings.json,
+# (surface) now governs it. GEMINI.md removed 2026-09-19 —
+# SCRIBE-CAP-27 governs the per-tool pointer family (GEMINI.md, .gemini/settings.json,
 # .github/copilot-instructions.md). CLAUDE.md stays allowlisted.
 README.md                # repo front page
 CHANGELOG.md             # historical record

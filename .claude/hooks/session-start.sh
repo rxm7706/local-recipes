@@ -52,8 +52,8 @@ if ! pixi run --frozen -e pyforge-guild pyforge steward setup --env pyforge-guil
   echo "[session-start] steward setup did not install the git hooks (see above)" >&2
 fi
 
-# One verdict for the session preconditions (Story 63.4, spec-pyforge-steward
-# CAP-5): pixi/pyforge-guild, bmad-method drift, the token-economy kit +
+# One verdict for the session preconditions (Story 63.4,
+# STEWRD-CAP-5): pixi/pyforge-guild, bmad-method drift, the token-economy kit +
 # codegraph index, gh auth/rate-limit, the planning store's tickets, scribe
 # reachability, the git hooks. Surfaced, never fatal -- `set -euo pipefail` means a non-ok
 # verdict must not abort the hook.
