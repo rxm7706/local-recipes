@@ -88,8 +88,7 @@ The review names four more: `cli/refresh.py:177-180` acts on an existing v6 ledg
 - `pixi run --frozen -e pyforge-guild lint-types`: exit 0.
 - `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources <name>` for `bmad-drift`, `deferred-work`, `spec-lint`, `ticket-trace` and `hunk-survival`, and `scripts/v6_planning_path_check.py`: exit 0 each.
 - `docs-currency`: exit 2. `docs/reference/judgement-vocabulary.md` has one stale source; this branch changes marshal's `core/verdict.py`, which is on its list. `docs/reference/roadmap.md` and `docs/reference/station-cheat-sheet.md` are stale against their generators.
-- `prove-row DW-marshal-139-31-1 --station pyforge-marshal --per-hunk`: **exit 1**. Both halves are right and each hunk of the row's own commits is pinned or inert. Two hunks of `cli/adapters.py`, the help texts of the first build's second commit, are `unpinned (preparatory, not a pure add)`: that commit lies between the two commits that write the row's `fixed:` line.
-- The same proof in a scratch clone, on commits with this branch's tree in which those two hunks sit in the commit that corrects the row: exit 0.
+- `prove-row DW-marshal-139-31-1 --station pyforge-marshal --per-hunk`: exit 0, `without-fix` fails, `with-fix` passes, two hunks inert (comments). It exited 1 on the second build's first commits: two help-text hunks of `cli/adapters.py` sat in a commit between the two that write the row's `fixed:` line. The lead rebuilt the commits on a new branch, `w46d-steward-164-refold`, with those hunks in the commit that corrects the row; `git diff` between the two branches' trees prints nothing.
 
 ### Not run in the second build
 
