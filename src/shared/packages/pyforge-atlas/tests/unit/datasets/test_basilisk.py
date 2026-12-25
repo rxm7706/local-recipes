@@ -672,6 +672,48 @@ def test_packages_complete_walk_after_a_partial_clears_stale(tmp_path):
     assert ds.is_stale() is False
 
 
+def _never(url: str) -> str:
+    raise AssertionError(f"a run inside the cadence asked for {url}")
+
+
+def test_a_run_inside_the_cadence_keeps_the_marker_of_a_partial_walk(tmp_path):
+    """Story 36.4: a walk cut short with no last-good copy writes the partial catalog, so the store looks young; only
+    its marker says that packages are missing. The next run is not due, and must not delete that marker (AD-13)."""
+
+    def flaky(url: str) -> str:
+        offset = int(url.rsplit("offset=", 1)[-1])
+        if offset >= 200:
+            raise ConnectionError("page 2 down")
+        return _page(offset, 200, 450)
+
+    request = RefreshRequest(store="discovery_basilisk_packages_raw", cadence_seconds=604800)
+    ds = _pkgs(tmp_path, fetcher=flaky, page_size=200)
+    ds.save(request)
+    before = ds.staleness()
+    assert before is not None and before.reason.startswith("partial catalog walk: 200/450")
+    assert not ds._refresh_due(604800)  # young by age, incomplete by its marker
+
+    later = _pkgs(tmp_path, fetcher=_never, page_size=200)
+    later.save(request)
+
+    assert later.staleness() == before, "a run that asked nothing deleted the marker of the partial catalog"
+    assert len(later.load()) == 200
+
+
+def test_a_run_inside_the_cadence_still_clears_a_marker_the_operator_answered_by_hand(tmp_path):
+    """Any other marker on a young store is one whose refresh wrote nothing: the store is young because somebody
+    refreshed it by hand, so the inherited save is right to clear it."""
+    _pkgs(tmp_path, fetcher=_paged_fetcher(total=10, size=200)).save(
+        RefreshRequest(store="discovery_basilisk_packages_raw", force=True)
+    )
+    ds = _pkgs(tmp_path, fetcher=_never)
+    ds._mark_stale("refresh due but no refresher wired (offline / unattended run)")
+
+    ds.save(RefreshRequest(store="discovery_basilisk_packages_raw", cadence_seconds=604800))
+
+    assert ds.staleness() is None
+
+
 def test_packages_offline_no_fetcher_marks_stale_and_keeps_last_good(tmp_path):
     _pkgs(tmp_path, fetcher=_paged_fetcher(total=10, size=200)).save(
         RefreshRequest(store="discovery_basilisk_packages_raw", force=True)

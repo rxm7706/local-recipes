@@ -5992,7 +5992,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred 56c20e84a18c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — fixed: atlas Story 36.4. `BasiliskPackagesDataset.save` returns before the inherited save when the store carries the marker of a partial walk and is not due (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py:934), so the partial catalog stays marked until a refresh. Any other marker is cleared as before. Test node `tests/unit/datasets/test_basilisk.py::test_a_run_inside_the_cadence_keeps_the_marker_of_a_partial_walk`, red on the code as it stood.
 
 ### DW-atlas-35-6-3: A single failed read of a GitHub, host or registry store marks it "store unreadable", a later good read does not clear that, and since atlas Story 35.6 the GitHub store keeps the marker until its next refresh.
 

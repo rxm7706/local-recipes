@@ -926,8 +926,16 @@ class BasiliskPackagesDataset(ExternalRefreshDataset):
         existed, so the partial was written) is marked stale with its
         ``partial catalog walk`` reason — a partial catalog must never read as fresh.
         A partial walk that was NOT persisted (last-good kept) carries the same reason
-        instead of the base class's generic "refresh returned no data"."""
+        instead of the base class's generic "refresh returned no data". A run that is not due
+        leaves that marker in place (Story 36.4): the inherited save would clear it, as is right
+        for a marker whose refresh wrote nothing, and the partial catalog would then read as whole."""
         self._partial_walk = None
+        marker = self.staleness()
+        if marker is not None and marker.reason.startswith("partial catalog walk"):
+            request = data if isinstance(data, RefreshRequest) else None
+            cadence = int(request.cadence_seconds) if request is not None else self._cadence_seconds
+            if not (request is not None and request.force) and not self._refresh_due(cadence):
+                return
         super().save(data)
         if self._partial_walk:
             self._mark_stale(self._partial_walk)
