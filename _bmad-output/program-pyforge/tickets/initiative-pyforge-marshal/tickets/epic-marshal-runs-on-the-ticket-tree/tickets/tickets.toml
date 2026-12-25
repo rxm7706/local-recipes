@@ -374,3 +374,15 @@ after = []
 hitl = false
 risk = "low"
 notes = ["from: churn rulings (cn)-(cp) of 2026-12-17"]
+
+[[entry]]
+id = 31
+type = "bug"
+title = "two commands leave the v6 folder and write in the station's initiative"
+description = "`marshal adapters matrix <slug>` writes `_bmad-output/projects/<slug>/planning-artifacts/conformance/matrix/<hostname>.md`, the place marshal:AD-37 gave it, and `marshal adapters models <slug> --write` writes `model-lists/` beside it. That is the v6 store, which the move took away: a run makes the folder again, against STEWRD-CAP-197. Both write in the station's initiative folder, where the station's policy went, and marshal:AD-37 names the new place. A slug that names no station has no initiative; there each command writes nothing and says so."
+verify = "on a tree with the station's initiative, `adapters matrix` writes `conformance/matrix/<hostname>.md` and `adapters models --write` writes `model-lists/` in the initiative folder, and no `projects/<slug>/planning-artifacts` folder exists after either; a second `models` run compares with the snapshot of an earlier day in the new place; a slug that names no station gives a finding and writes nothing; each is red on the code before the change"
+covers = ["MARSHL-CAP-6"]
+after = []
+hitl = false
+risk = "low"
+notes = ["closes: DW-steward-165-9-7"]

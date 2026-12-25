@@ -239,3 +239,15 @@ after = []
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 21
+type = "bug"
+title = "a capability cited by a station's bare name takes its prefixed id"
+description = "A bare `CAP-n` right after a station's name (`steward CAP-165`, `doctor's CAP-93`) is no form the capability id map lists, so `scripts/cap_citation_rewrite.py` lists it or reads past it and `scripts/cap_citation_check.py` lets a new one through. DW-steward-165-13-4 counted 33 in 30 live files. The form is read as that station's own Spec's, as judgment G03 read it inside the store, from one place both scripts use. The live citations take the prefixed id."
+verify = "`cap_citation_rewrite.py` writes the prefixed id for a bare `CAP-n` right after each of the eight station names, with or without a possessive, and names one whose number the Spec does not have; `cap_citation_check.py` fails on a new one in a live file; both are red on the scripts before the change; the check exits 0 on the tree, and each file kept in the old form stands in `scripts/cap_citation_files.toml` with its reason"
+covers = ["STEWRD-CAP-195"]
+after = []
+hitl = false
+risk = "low"
+notes = ["closes: DW-steward-165-13-4"]

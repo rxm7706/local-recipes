@@ -13367,3 +13367,11 @@ The lead reads the agreement as covering this effort's remaining Stories and no 
 Asked on the same day whether to hold two other sessions until the rest is built, or to start in a light mode around their gates, the operator answered: "go with your pick, start pull request 2 now - start now in light mode around their two gates". So those two sessions land first, and this effort's whole suites and gates give way to theirs until they have.
 
 Owner `spec-pyforge-steward` (Epics 164, 173 and 179; marshal Epic 142 and doctor Epic 89 follow the same rules; no capability line changes).
+
+## 2026-12-24 — A capability cited by a station's bare name takes its prefixed id
+
+`steward CAP-165` and `doctor's CAP-93` name a capability by its station's bare name. `docs/foundry/capability-id-map.yaml` lists the names a Spec was cited by, and the bare name is none of them, so the script that rewrites a citation and the check that holds it both read past this form. The row DW-steward-165-13-4 counted 33 such citations in 30 live files. STEWRD-CAP-195 has every capability keep an id that resolves.
+
+Asked on 2026-12-24 whether Epic 164 is finished and closed after the third pull request of the v7.3.0 effort, the operator answered: "Yes, after it". The reading is the lead's, and it is the one the move already used inside the store (judgment G03 of `docs/governance/bmad-v7-conversion-judgments.toml`): a bare `CAP-n` right after the name of one of the eight stations is that station's own Spec's. The two scripts read that form from one place, the live citations take the prefixed id, and the check fails on a new one.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-195, Epic 164; no capability line changes).
