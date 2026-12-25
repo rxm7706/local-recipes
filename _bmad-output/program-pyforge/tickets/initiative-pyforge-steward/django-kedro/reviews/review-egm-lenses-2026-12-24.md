@@ -5,8 +5,8 @@ design, structural, style, implementation-readiness, codebase-details), version 
 run on 2026-12-24 against the planning set as it stood that day. This was NOT the plugin's staged review protocol: all
 seven ran at once, with briefs written by the lead session, without the plugin's document standards, and over a set
 of documents rather than one target. The briefs held leading questions and pointed the reviewers at two earlier
-reviews, and the lead session chose the reviewers' model. It is therefore recorded as an ad hoc pass, and a staged review of the PRD and
-of the spine is still owed. These findings have been answered in the set since the check: EC-1, EC-2,
+reviews, and the lead session chose the reviewers' model. It is therefore recorded as an ad hoc pass. The staged review of the PRD and
+of the spine ran later the same day and has its own record, `review-egm-staged-2026-12-24.md`. These findings have been answered in the set since the check: EC-1, EC-2,
 EC-8, EC-10, EC-12, EK-3, ES-8, ES-9, ES-10 and EW-13. The blocks below describe the set as the reviewers read it,
 and each status is the one found at the check. No other finding has been answered.
 
