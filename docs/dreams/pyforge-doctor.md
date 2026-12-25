@@ -4403,6 +4403,14 @@ The review of the first build found two faults, and the lead amends the design f
 
 Owner `spec-pyforge-doctor` (Epic 89, Story 89.5; GLDCHR-CAP-3; recorded in guild Epic 1).
 
+## 2026-12-24 — The lists of the stations in pixi.toml are held to the roster
+
+The third closure check of guild Epic 1 searched for readers that Story 89.5 leaves out and found the manifest: three environments of `pixi.toml` take the features of all eight stations, and two tasks run a leg for each. A station missing from `pyforge-station-tests` or `pyforge-station-coverage-gates` would run no suite, or no coverage gate, in a local run of that task, and no test would say so.
+
+The lead's design: one test in the module of the two scans compares each of the five lists with the roster, both ways, and names what is missing or left over. The scan is not widened to the root, since these lists carry other entries between the stations and a scan for an unbroken run would read some and miss others.
+
+Owner `spec-pyforge-doctor` (Epic 89, bug 89.7; GLDCHR-CAP-3).
+
 ## 2026-12-24 — The branch sweep reads every pull request of a branch
 
 The review of bug 89.4 found two more ways to a wrong DELETE in `scripts/worktree_sweep.py`, both older than that bug. The script asks GitHub for the pull requests of all branches and keeps the last one it reads for a branch name, so a branch whose first pull request merged and whose second is open can read "pull request merged" and be deleted with `--remote --execute`. And a station whose initiative folder or ticket list is missing from the checkout holds no key and is not counted as unreadable, so a Story open at that station does not hold its branch.

@@ -71,3 +71,14 @@ after = []
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 7
+type = "bug"
+title = "the lists of the stations in pixi.toml are held to the roster"
+description = "Five lists in `pixi.toml` name every station: the features of the environments `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack`, and the legs of the tasks `pyforge-station-tests` and `pyforge-station-coverage-gates`. The scans of Stories 89.1 and 89.5 do not read that file, and no test compares the two task lists with the roster, so a station missing from them would run no suite and no coverage gate locally. Found by the closure check of guild Epic 1."
+verify = "a test compares each of the five lists with `docs/governance/guild-roster.json` both ways; it is red on a `pixi.toml` with one station's leg taken out of either task, and on a roster with a station more or a station less"
+covers = []
+after = []
+hitl = false
+risk = "low"

@@ -52,6 +52,7 @@ from __future__ import annotations
 import ast
 import json
 import re
+import tomllib
 from collections import Counter, defaultdict
 from collections.abc import Callable, Hashable, Iterator, Mapping
 from fnmatch import fnmatchcase
@@ -544,3 +545,63 @@ def test_a_kept_copy_outside_python_is_held_at_both_ends(path: str, change: str)
     }[change]
     found = problems({path: changed}, {path: TEXT_KEPT[path]}, text_copies, {"stations": listed})
     assert any(message.startswith(f"{path}: TEXT_KEPT names 1 of the roster's `stations`") for message in found), found
+
+
+#: The lists of ``pixi.toml`` that hold every station: the entries a list holds for each one, and the others it keeps.
+#: Neither scan reads that file, and a manifest can read no other. An entry of a task list is ``task@environment``.
+_SHARED = frozenset({"pyforge-guild", "pyforge-core", "pyforge-testing-kit"})
+PIXI_LISTS: dict[str, tuple[tuple[str, ...], frozenset[str]]] = {
+    "environments.pyforge-container": (("pyforge-{0}",), frozenset()),
+    "environments.pyforge-foundry-full": (("pyforge-{0}",), _SHARED),
+    "environments.pyforge-foundry-full-stack": (("pyforge-{0}",), _SHARED),
+    "tasks.pyforge-station-tests": (
+        ("pyforge-{0}-test@pyforge-{0}", "pyforge-{0}-live-test@pyforge-{0}"),
+        frozenset({"pyforge-core-test@pyforge-core", "pyforge-testing-kit-test@pyforge-testing-kit"}),
+    ),
+    "tasks.pyforge-station-coverage-gates": (("pyforge-{0}-coverage-gate@pyforge-{0}",), frozenset()),
+}
+
+
+def _pixi_lists() -> dict[str, list[str]]:
+    pixi = tomllib.loads((_repo_root() / "pixi.toml").read_text(encoding="utf-8"))
+    tasks = pixi["feature"]["guild-tasks"]["tasks"]
+    held: dict[str, list[str]] = {}
+    for name in PIXI_LISTS:
+        table, _, key = name.partition(".")
+        if table == "environments":
+            held[name] = [item for item in pixi["environments"][key]["features"] if item.startswith("pyforge-")]
+        else:
+            held[name] = [f"{leg['task']}@{leg['environment']}" for leg in tasks[key]["depends-on"]]
+    return held
+
+
+def pixi_problems(held: Mapping[str, list[str]], stations: frozenset[str]) -> list[str]:
+    """Each entry a list lacks, holds twice or holds for a name that is no station."""
+    found: list[str] = []
+    for name, (forms, others) in PIXI_LISTS.items():
+        want = Counter({form.format(station): 1 for form in forms for station in stations} | dict.fromkeys(others, 1))
+        have = Counter(held[name])
+        found += [f"pixi.toml {name} lacks {item}" for item in sorted(want - have)]
+        found += [f"pixi.toml {name} holds {item} beyond the roster" for item in sorted(have - want)]
+    return found
+
+
+def test_each_pixi_list_of_the_stations_holds_the_roster_s() -> None:
+    assert pixi_problems(_pixi_lists(), roster_lists()["stations"]) == []
+
+
+@pytest.mark.parametrize("name", sorted(PIXI_LISTS))
+def test_a_pixi_list_that_leaves_the_roster_is_reported(name: str) -> None:
+    held, stations = _pixi_lists(), roster_lists()["stations"]
+    forms = PIXI_LISTS[name][0]
+    wanted = {f"pixi.toml {name} lacks {form.format('ninth')}" for form in forms}
+    assert wanted <= set(pixi_problems(held, stations | {"ninth"}))
+
+    entry = forms[-1].format("warden")
+    assert entry in held[name]
+    fewer = {**held, name: [item for item in held[name] if item != entry]}
+    assert pixi_problems(fewer, stations) == [f"pixi.toml {name} lacks {entry}"]
+    assert pixi_problems({**held, name: [*held[name], entry]}, stations) == [
+        f"pixi.toml {name} holds {entry} beyond the roster"
+    ]
+    assert f"pixi.toml {name} holds {entry} beyond the roster" in pixi_problems(held, stations - {"warden"})
