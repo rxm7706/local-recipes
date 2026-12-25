@@ -63,11 +63,19 @@ deferred:
       schedule: the run of 2026-12-24 judged the store at 20:18 and wrote the file after 20:55, so a run one week
       later, judging at the same minute, would find it about 37 minutes short of due and skip, and the run after would
       rebuild (`:320` to `:328`; reasoned from the log, not run, and whether a restored file keeps its time is not
-      checked). Not fixed in the Story: it is a change of the workflow's cache paths, which the operator approved line
-      by line on 2026-10-24 (`DW-atlas-37-12-2`). Severity medium: it is the second largest step of a run.
+      checked). A kept file has a cost of its own: the scan is of the versions the packages had when it ran, so on a
+      run that skips, a package that has released since reads as not affected in its current version and a new package
+      has no row. A probe on the node `summarize_vdb_vulns` with made-up frames, written by the review and run again
+      by the author, shows both: with the scan's version current the count of known exploited flaws is 1, with a newer
+      version current it is 0. Today every run scans, so this would be new on the published pages. A third choice is
+      to keep the database and scan on every run; the store's own note times a build at 16 minutes and a scan at 5
+      minutes 28 seconds (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:465`), and it needs
+      code. Not fixed in the Story: it is a change of the workflow's two cache path lists, a scope the operator
+      approved on 2026-10-24 (`DW-atlas-37-12-2`), and whether the cache takes back one file under a folder its list
+      excludes is not checked. Severity medium: it is the second largest step of a run.
     location: .github/workflows/kedro-viz-publish.yml:244
     severity: medium
-  - summary: "Twenty-two source entries are fetched again on every run with no gate between runs, and seven raw sources and stores have a TTL declared in `params:ttls` that no code reads."
+  - summary: "Twenty-two source entries have no gate between runs, so each run asks for them again, and seven raw sources and stores have a TTL declared in `params:ttls` that no code reads."
     evidence: >-
       2026-12-24. Measured while building atlas Story 2.5, after its independent review found the first count short.
       Of the 69 catalog entries a real run loads or saves that are not plain files, 22 go to the network with nothing
@@ -82,14 +90,15 @@ deferred:
       (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/json_sources.py:158`), the six migration entries
       (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/migration_status.py:194`, `:328`), and the two
       Basilisk advisory entries, whose requests are always forced
-      (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/vulnerability/nodes.py:667`, `:676`). Together
-      they took 120, 128 and 123 seconds in the three real runs. Seven keys of `params:ttls` name a raw source or a
-      store and are read by no code: `core_cf_graph_raw`
-      (`src/shared/packages/pyforge-atlas/conf/base/parameters.yml:28`), `pypi_conda_map_store` (`:36`),
-      `pypi_endoflife_raw` (`:37`), the three feeds (`:50`, `:53`, `:54`) and `vulnerability_osv_offline_store`
-      (`:55`). Each carries a `future_consumer` note that names the Story which was to gate the fetch; the hook hands
-      a TTL to incremental datasets alone (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py:124`). One of
-      the 22 must stay as it is: the serials of the simple index decide which PyPI projects are asked again
+      (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/vulnerability/nodes.py:667`, `:676`) and which
+      sent nothing in the three real runs for want of a credential. Together the 22 took 120, 128 and 123 seconds in
+      those runs. Seven keys of `params:ttls` name a raw source or a store and are read by no code:
+      `core_cf_graph_raw` (`src/shared/packages/pyforge-atlas/conf/base/parameters.yml:28`), `pypi_conda_map_store`
+      (`:36`), `pypi_endoflife_raw` (`:37`), the three feeds (`:50`, `:53`, `:54`) and
+      `vulnerability_osv_offline_store` (`:55`). Each carries a `future_consumer` note that names the Story which was
+      to gate the fetch; the hook hands a TTL to incremental datasets alone
+      (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py:124`). One of the 22 must stay as it is: the
+      serials of the simple index decide which PyPI projects are asked again
       (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py:1576`). Not fixed in the
       Story: which source gets a gate, and of what kind, is a design the operator rules on. Severity low: about two
       minutes of a run of 82 to 93, and a source fetched on every run is as fresh as it can be.
@@ -121,11 +130,11 @@ deferred:
 | ID | Where | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
 | ATLAS-REQ-3 — a row for each of the 16 incremental entries | the first table below | a script that walks the project's registered pipelines and its catalog on a real session, kept outside the repository | 16 entries, written by 13 nodes; none of the 13 reads an entry it writes |
-| ATLAS-CAP-3 — the gate before each fetch, with path and line | the second table below: every catalog entry a real run loads or saves that is not a plain file, 69 of them | read from the source, each cited line read again by the author; nine test files that hold the gates, run in `-e pyforge-atlas`: `tests/unit/datasets/test_s3_downloads.py`, `test_pypi_json_phase_h.py`, `test_refresh_assets.py`, `test_vcs_sources.py`, `test_failure_budget.py`, `test_vulnerability_stores_live.py`, `test_clickhouse_downloads.py`, `test_core_sources_last_good.py` and `tests/integration/test_plain_run_fresh_root.py` | exit 0: `281 passed` |
+| ATLAS-CAP-3 — the gate before each fetch, with path and line | the second table below: every catalog entry a real run loads or saves that is not a plain file, 69 of them | read from the source, each cited line read again by the author; nine test files that hold the gates, run in `-e pyforge-atlas`: `tests/unit/datasets/test_s3_downloads.py`, `test_pypi_json_phase_h.py`, `test_refresh_assets.py`, `test_vcs_sources.py`, `test_failure_budget.py`, `test_vulnerability_stores_live.py`, `test_clickhouse_downloads.py`, `test_core_sources_last_good.py` and `tests/integration/test_plain_run_fresh_root.py`; and eight more that hold the gates of the other stores: `test_basilisk.py`, `test_basilisk_population.py`, `test_identity_live_sources.py`, `test_identity_sources.py`, `test_migration_status.py`, `test_repodata_uploads.py`, `test_tier3_sources.py` and `test_upstream_discovery.py` | exit 0 each: `281 passed` and `469 passed` |
 | the seconds of each source in three real runs | the second table below, last column | `gh run view --job <id> --log` for the `vizro` job of runs 50657246643, 50734980329 and 51653339221, parsed by a script that takes each `Loading data from`, `Saving data to` and `Running node` line and the time to the next step's line | 443 load, node and save steps in each run; they add up to 5158, 4886 and 5566 seconds, against Kedro's own totals in the logs, 5157.7, 4886.7 and 5566.4 |
 | ATLAS-REQ-3 — what the dataset's fetch stamp means | `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:249` to `:250` and `:271` | a probe on the real class with a pinned clock, kept outside the repository | run 1 stamps every row with its own time; eight days later 3 of 3 rows read stale; run 2 saves the same rows, stamps them with its own time, and 0 of 3 read stale; no row of run 1's file is kept |
 | which part of the vulnerability store its gate reads | `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:347`, `:459`, `:553` | a probe on the real class with no network, written by the review and run again by the author | a parsed file one day old and no database: `subprocess calls = []`; eight days old: `['age', 'build', 'extract']` |
-| ATLAS-CAP-3 — the places a gate can stand, and what to rule on first | the last two sections below | none: a design | six places, each with what it needs and what it breaks; five rulings in the order the measure gives |
+| ATLAS-CAP-3 — the places a gate can stand, and what to rule on first | the last two sections below | none: a design | six places, each with what it needs and what it breaks; five rulings, four in the order of the seconds each would change and last the question the row asked |
 | `DW-atlas-2-4` carries the measure | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`, the row's `verified` line | `deferred-work-check` | exit 0 |
 | no file under `src/` is changed | the change itself | `git diff --stat origin/main -- src` | no output: nothing under `src/` differs from `origin/main` |
 
@@ -149,6 +158,8 @@ deferred:
 | `vcs_upstream_versions` | 604800 | `track_upstream_versions` (vcs_health) | `vcs_github_api_raw`, `vcs_gitlab_api_raw`, `vcs_codeberg_api_raw` | `refresh_vcs_github_store` and `refresh_vcs_host_stores`, as a store cadence (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/vcs_health/nodes.py:114`, `:131`) |
 | `vulnerability_package_rollup` | 604800 | `summarize_vdb_vulns` (vulnerability) | `vulnerability_vdb_store`, `vulnerability_cisa_kev`, `vulnerability_epss_scores`, `vulnerability_cwe_categories`, `core_packages_enumerated` | nothing but the hook |
 | `vulnerability_package_version_vulns` | 2592000 | `per_version_vulns` (vulnerability) | `vulnerability_vdb_store`, `core_version_download_history`, `vulnerability_cisa_kev`, `vulnerability_epss_scores` | nothing but the hook |
+
+Four tables in that column are written by other nodes, each from entries of the second table: `vulnerability_cisa_kev` from `vulnerability_cisa_kev_raw`, `vulnerability_epss_scores` from `vulnerability_epss_raw`, `vulnerability_cwe_categories` from `vulnerability_cwe_catalog_raw`, and `core_packages_enumerated` from `core_repodata_raw` and `core_channeldata_raw`.
 
 `params:ttls` has 36 keys. Sixteen are read by code, each as the cadence of a source store: three of them name an incremental entry, thirteen a store. Twenty are read by nothing but the hook: the other thirteen incremental entries, on whose datasets the hook sets a value that nothing asks, and seven raw sources and stores (`DW-atlas-2-5-4`). `vcs_live_health` declares 86400 seconds (`src/shared/packages/pyforge-atlas/conf/base/parameters.yml:59`), and the store it reads refreshes on the 604800 of `vcs_upstream_versions`. The vulnerability store feeds two incremental entries whose TTLs differ, 604800 and 2592000 (`:51`, `:52`); its one cadence is a third key.
 
@@ -201,11 +212,12 @@ The 52 entries that go to the network took 5040, 4798 and 5462 seconds, 98 perce
 What the sources said in those runs:
 
 - `pypi_json_raw`: `21815 of 21815`, `21816 of 21816` and `21829 of 21829 candidates eligible this run`. In the last, 158 projects failed, all with 404. The fan-out took 2181, 2182 and 2184 seconds.
-- `vulnerability_vdb_store`: `vdb is -1 s old (cadence 604800 s): rebuilding it` in each; 35458, 35460 and 35479 targets; its save step, the rebuild and the scan together, took 1893, 1591 and 2250 seconds. The log prints nothing between the two, so their split is not known.
+- `vulnerability_vdb_store`: `vdb is -1 s old (cadence 604800 s): rebuilding it` in each; 35458, 35460 and 35479 targets; its save step, the rebuild and the scan together, took 1893, 1591 and 2250 seconds (the table adds its two loads). The log prints nothing between the two, so their split is not known.
 - GitLab: 412 identifiers asked in each; the host answered 429 to requests with no credential, and the run stopped at its failure budget (`361 s spent on failed requests (budget 300 s)`) with 45, 63 and 63 finished (`DW-atlas-2-5-5`).
 - RubyGems, npm, Codeberg, Maven and crates finished clean: 164, 216, 34, 3 and 10 identifiers in the last run.
 - `vcs_github_api_raw`, the two Basilisk advisory entries, the Anaconda download counts and BigQuery sent nothing: no credential, or a `load()` that fetches nothing by design.
 - `core_cf_graph_raw` was loaded 11 times in each run, `core_repodata_raw` three times, `pypi_simple_index_raw` twice.
+- Of the 52 entries that fetch, nine sent nothing in these runs: five for want of a credential (`vcs_github_api_raw`, the two Basilisk advisory entries, `ot_project_1_board_raw` and `discovery_staged_recipes_prs_raw`), and four registries with no identifier to ask (cran, cpan, luarocks and nuget).
 
 ## Every run of the weekly workflow starts from nothing
 
@@ -230,11 +242,11 @@ The catalog contract says a node calls the mask to decide which rows need fetchi
 
 Each place is judged by what it needs and what it breaks. None is wired here.
 
-**A. In the source store, as its cadence.** It is there already for 26 entries. A TTL of an incremental entry reaches a store only where a refresh node reads it, which three do. Needs, to go further: a ruling for each entry on which store its TTL governs. Limits that the measure shows: the PyPI JSON fan-out does not ask its cadence on the live path, on purpose (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py:1576`), so the TTL of `pypi_current_versions` gates nothing there; the vulnerability store feeds two entries with different TTLs and can have one cadence; `vcs_live_health` declares a day and its store keeps seven; and a cadence equal to the schedule's interval makes a store refresh every other run (see the third ruling below).
+**A. In the source store, as its cadence.** It is there already for 26 entries. A TTL of an incremental entry reaches a store only where a refresh node reads it, which three do. Needs, to go further: a ruling for each entry on which store its TTL governs. Limits that the measure shows: the PyPI JSON fan-out does not ask its cadence on the live path, on purpose (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py:1576`), so the TTL of `pypi_current_versions` gates nothing there; the vulnerability store feeds two entries with different TTLs and can have one cadence; `vcs_live_health` declares a day and its store keeps seven; and a cadence equal to the schedule's interval can make a store skip every other run (see the third ruling below). Breaks: a store handed a longer TTL than its cadence today fetches less often, so its rows are older; the vulnerability store under the 30 days of `vulnerability_package_version_vulns` would be rebuilt a quarter as often.
 
 **B. In one reusable dataset class around a source that fetches in `load()`.** The 22 entries with no gate between runs fetch that way, bar the migration detail and the two Basilisk entries. A class that wraps such a source, keeps its copy and its fetch time in a layer that is kept, and skips the fetch inside a TTL would cover them, and it is what ATLAS-CAP-3 names, "one reusable dataset class". Several already keep a last-good copy to fall back on. Needs: a way for the TTL to reach it, since the hook hands one to incremental datasets alone (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py:124`); and a ruling for each source. Breaks: a source fetched on every run is then up to a TTL old. `pypi_simple_index_raw` must stay as it is: its serials decide which PyPI projects are asked again. Worth: these 22 took 120, 128 and 123 seconds of a run.
 
-**C. For each row, in the host and registry stores.** They already keep the time each row was last asked and ask the longest unasked first (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py:483`, `:492`, `:549`, Story 51.1); a due store still asks every identifier. A skip of rows asked inside the TTL is a small change there and needs no ruling on parity. It does not help GitLab, whose time goes on refused requests.
+**C. For each row, in the host and registry stores.** They already keep the time each row was last asked and ask the longest unasked first (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py:483`, `:492`, `:549`, Story 51.1); a due store still asks every identifier. Needs: the TTL in the request the refresh node builds, and a comparison with each row's asked time before it is asked; no ruling on parity. Breaks: a row asked inside the TTL is not asked again though its upstream may have moved, where a due store asks every row today. It does not help GitLab, whose time goes on refused requests.
 
 **D. For each project, in the PyPI JSON fan-out.** Its rule exists, with a constant of 30 days from the legacy phase (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py:189`, `:1383`). Reading the TTL of `pypi_current_versions` in its place needs a ruling on leaving parity with that phase, and breaks its parity tests.
 
@@ -244,13 +256,13 @@ Each place is judged by what it needs and what it breaks. None is wired here.
 
 ## What to rule on, in the order the measure gives
 
-A TTL gate on the incremental datasets would save nothing that was measured: they cannot gate, and what a run spends is spent where gates already stand or where a copy is not kept. In order of the seconds each would change on the weekly run:
+A TTL gate on the incremental datasets would save nothing that was measured: they cannot gate, and what a run spends is spent where gates already stand or where a copy is not kept. Four rulings follow in the order of the seconds each would change on the weekly run, and last the question the row asked, which changes none.
 
-1. **Let the workflow's cache keep a copy** (`DW-atlas-2-5`). The operator's: a spending budget and a retention longer than a week. It costs money, and each saving run adds an entry of a size not yet measured, under a limit of 70 GB. It is what lets the PyPI JSON fan-out ask only the projects its rule finds eligible instead of all 21,829 (36 minutes a run), and lets the clean stores skip (RubyGems, the Basilisk package walk, npm, Codeberg and the small ones: about seven minutes).
-2. **Keep the parsed vulnerability file too** (`DW-atlas-2-5-3`). One more line in the cache paths, not the 9.6 GB: the gate reads only that file. 26 to 38 minutes of a run that is not due. The file's size is not measured.
-3. **Rule on a cadence equal to the schedule.** The cadence of every store but one is 604800 seconds (`trending_candidates` has a day), and the workflow runs weekly. A store is judged early in a run and written later in it, so one week on it is some minutes short of due: it skips, and refreshes the week after. With the cache working, the weekly run would then refresh each such store every other week. A cadence a day short of the interval refreshes every week; keeping 604800 halves the fetching. Reasoned from the gate and the log's times, not run.
-4. **Rule on what the incremental dataset's TTL is for** (`DW-atlas-2-4`). It is not the fetch gate and cannot be made one without F. Either the contract and ATLAS-CAP-3 are reworded to say the gate is the source store's, and the stamp is made true (E) so the verdict is a reader's measure of age; or the thirteen TTL values nothing reads are left as declarations. This is wording of a requirement and of the contract, the operator's through the product owner.
-5. **Then the small ones, each on what a warm run shows**: the wrapper class for the sources with no gate (B, about two minutes of a run, `DW-atlas-2-5-4`), the skip for each row in the host and registry stores (C), GitLab's refused requests (`DW-atlas-2-5-5`, six to seven minutes), and the GitHub store's marker (`DW-atlas-2-5-2`).
+1. **Let the workflow's cache keep a copy** (`DW-atlas-2-5`). The operator's: a spending budget and a retention longer than a week. It costs money, and each saving run adds an entry of a size not yet measured, under a limit of 70 GB. It is what lets the PyPI JSON fan-out ask only the projects its rule finds eligible instead of all 21,829 (36 minutes a run), and lets the clean stores skip on a run that is not due (RubyGems, the Basilisk package walk, npm, Codeberg and the small ones: about six minutes).
+2. **Rule on the vulnerability store** (`DW-atlas-2-5-3`), 26 to 38 minutes of each run. Its gate reads only the parsed file, so keeping that file in the cache, in both of the workflow's path lists, would skip the rebuild and the scan on a run that is not due. What that breaks: the scan is of the versions the packages had when it ran. On a run that skips, a package that has released since reads as not affected in its current version, and a new package has no row; a probe on the node shows both, and neither reads as unknown. Today every run scans, so this would be new on the published pages. A third choice needs code: keep the database and scan on every run, which the store's own note times at 16 minutes for a build and 5 minutes 28 seconds for a scan (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:465`). Not measured: the parsed file's size, and whether the cache takes back one file under a folder its list excludes.
+3. **Rule on a cadence equal to the schedule.** The cadence of every store but one is 604800 seconds (`trending_candidates` has a day), and the workflow runs weekly. A store is judged at one point of a run and written at a later one, so a week on it can be short of due: it skips, and refreshes the week after. That holds for a store that is judged late or takes long to save: the vulnerability store was judged at 20:18 and written after 20:55 in the last run, and RubyGems and npm take one to three minutes to save. For a store judged early and written within a second, such as the OS indexes, it turns on a few seconds' difference in when the job starts, either way. A cadence a day short of the interval refreshes every week; keeping 604800 lets some stores skip every other week. Reasoned from the gate and the logs' times, not run; whether a restored file keeps its time is not checked.
+4. **The small ones, each on what a warm run shows**: GitLab's refused requests (`DW-atlas-2-5-5`, six to seven minutes), the sources with no gate between runs (B, about two minutes, `DW-atlas-2-5-4`), the skip for each row in the host and registry stores (C), and the GitHub store's marker (`DW-atlas-2-5-2`).
+5. **What the TTL of an incremental dataset is for** (`DW-atlas-2-4`). It changes no second. The dataset's verdict is not the fetch gate and cannot be made one without F. Three choices: hand the thirteen values nothing reads to the source stores as cadences, as three are already (A); reword the contract and ATLAS-CAP-3 to say the gate is the source store's, and make the stamp true (E), so the verdict is a reader's measure of age; or leave the thirteen as declarations. The wording of a requirement and of the contract is the operator's, through the product owner.
 
 Not recommended: F, which reverses for sixteen tables a rule the workflow keeps on purpose, to reach what A to D reach in the layer that is already kept; and any gate on the PyPI simple index.
 
@@ -277,3 +289,12 @@ An independent review by a context that built nothing read the first version of 
 - Should fix, answered: the host and registry stores already keep the time each row was last asked (place C), and GitLab is stopped by the host after 45 to 63 identifiers, not asked for all 412 in vain.
 - Should fix, answered: the 5158, 4886 and 5566 seconds are the sum of 443 load, node and save steps, not of 536.
 - Notes, answered: 93 percent was the share of the first map's sources, and the share of all that fetch is 98; the vulnerability step is a rebuild and a scan; the builds' minutes are Kedro's clock, and the jobs took longer; all three logs give the budget line; the GitHub row says "until the cadence passes".
+
+A second pass by the same context read the rework at `07bb3778`. Verdict: pass with corrections, of wording. It rebuilt the count of 69 from the three logs, found no entry missing or in the wrong kind, and found the kind totals, the 98 percent, the 36 TTL keys and every cited line right; it ran eight more test files that hold the other stores' gates.
+
+- Should fix, answered: the second ruling did not say what a kept scan breaks. A run that skips serves the old scan against today's packages; the review's probe on the node, run again here, shows a package with a newer version reading as not affected. The ruling and `DW-atlas-2-5-3` say so now, and name a third choice.
+- Should fix, answered: the third ruling claimed every such store would refresh every other week. It holds for a store judged late or slow to save; for one judged early and saved at once it turns on seconds. The ruling says which.
+- Should fix, answered: the five rulings were not in the order of seconds: the one on what the TTL is for changes none and stood fourth. It is last, and it now lists place A among its choices.
+- Should fix, answered: "about seven minutes" for the clean stores is about six.
+- Should fix, answered: places A and C lacked what they need or break.
+- Notes, answered: nine of the 52 entries that fetch sent nothing in these runs; the parsed file's size is not measured, so it is not called small; the operator approved the cache paths once, not line by line; the cache has two path lists; the eight more test files are named; the first table's four intermediate tables are traced to their sources.
