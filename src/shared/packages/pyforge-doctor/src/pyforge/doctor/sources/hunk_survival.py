@@ -43,7 +43,7 @@ when it is its old blob again; a changed file, when it is gone or one of the fix
 is undone. A hunk stands while the lines it left (its context and its ``+`` lines) read contiguous in ``head``'s
 blob. When they do not, it is undone only if what it added is gone and what it replaced is back: none of its telling
 ``+`` lines is in the file, and every telling ``-`` line is (each anywhere, compared stripped; a hunk that only added
-lines needs only the first). A telling line says something: longer than four characters once stripped, and not an
+lines needs only the first, and one that replaced nothing but untelling lines needs all of those back, doctor bug 77.3). A telling line says something: longer than four characters once stripped, and not an
 ``import`` line or a bare name in a list. This is how a revert reads -- the old lines return and the new ones leave,
 even when the revert adds a comment beside them -- and how a refinement does not: a fix a later commit edited in
 place keeps some of its lines, or its old lines do not come back, and a look-alike of an old line in another
@@ -293,7 +293,8 @@ def _undone(lines: list[str], present: set[str], hunk: _Hunk, post: list[str]) -
     The lines it left must be gone first: when they still read contiguous, the fix stands. Then the change is
     undone when what it added is gone and what it replaced is back: every telling line it removed is in the
     file again (anywhere: a revert may come back beside a new comment) and none of the telling lines it added
-    is. A hunk that only added lines is undone when none of them is left. A fix a later commit refined in place
+    is. A hunk that replaced inert lines alone is undone when every one of those is back. A hunk that only added
+    lines is undone when none of them is left. A fix a later commit refined in place
     is not undone: some of its lines stay, or its old lines do not come back; a look-alike of an old line in
     another function does not undo it either, since the fix's own added line is still there. A hunk with no
     telling line at all (brackets, blanks, imports, bare names in a list) is never read as undone.
@@ -311,7 +312,10 @@ def _undone(lines: list[str], present: set[str], hunk: _Hunk, post: list[str]) -
     if not removed and not added:
         return False  # only brackets, blanks or inert lines: nothing that a revert would show
     added_gone = not (added & present)
-    if added_gone and removed <= present:
+    # Lines that say nothing are still what the hunk replaced (doctor bug 77.3): with none of them telling, all of them
+    # must be back, or the later commit took old line and new line out together.
+    replaced = removed or {stripped for line in hunk.removed if (stripped := line.strip())}
+    if added_gone and replaced <= present:
         return True
     at_head = [line.strip() for line in lines]
     at_fix = [line.strip() for line in post]
