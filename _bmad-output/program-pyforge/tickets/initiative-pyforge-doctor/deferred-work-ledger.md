@@ -5206,7 +5206,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: spec-deferred e642fec5e2bf — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: high
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: a branch that names no station is answered by each station that holds its Story key, and where one of several holders is not done the result names each holder and its status, so the closed-PR verdict is INSPECT and a dropped holder counts as not done (`scripts/worktree_sweep.py:948`); a station whose ticket tree cannot be read is recorded (`scripts/worktree_sweep.py:316`) and keeps such a branch from reading done (`scripts/worktree_sweep.py:953`); proved by `tests/scripts/test_worktree_sweep.py::test_a_branch_that_names_no_station_reads_done_only_when_every_holder_is_done` and `tests/scripts/test_worktree_sweep.py::test_a_station_whose_tree_cannot_be_read_may_hold_any_key`
 
 ### DW-doctor-89-2-1: 110 runtime capabilities have no flag in the flag inventory
 
