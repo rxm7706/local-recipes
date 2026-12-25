@@ -18,15 +18,23 @@ of its runs, as in ``(a|b|c)/`` or ``^(?:a|b|c)$``, and is not read when it hold
 Not read by the first scan: a literal with a name missing or one more beside the list's, a list joined with ``+``,
 ``dict(name=...)`` keywords, a list of pairs and the members of a class.
 
-The second scan reads the tracked files whose names match ``TEXT_FILES``: YAML, TOML, JSON, JavaScript and TypeScript,
-shell, templates and Containerfiles. It takes the file's words in order, comments included, and reports each unbroken
-run of station names, bare or as ``pyforge-<name>``, that holds exactly the names of the roster's ``stations`` list, in
-any order. Punctuation, quotes, brackets, line ends and a YAML ``-`` are not words, so a block list, a flow list, a
-JSON array and a shell ``for`` loop read alike. Its kept copies are in ``TEXT_KEPT``, compared both ways as ``KEPT``
-is.
+The second scan reads the tracked files under ``TEXT_FOLDERS``, the folders that hold the guild's own code and
+configuration, whose names match ``TEXT_FILES``: YAML, TOML, JSON, JavaScript and TypeScript, shell, templates and
+Containerfiles. It takes a file's words in order, comments included, and reports each unbroken run of station names,
+bare or as ``pyforge-<name>``, that holds exactly the names of the roster's ``stations`` list, in any order.
+Punctuation, quotes, brackets, line ends and a YAML ``-`` are not words, so a block list, a flow list, a JSON array
+and a shell ``for`` loop read alike.
 
-It leaves out ``RECORD_FOLDERS``, the files in ``LEFT_OUT``, lock files and symbolic links. It does not read:
+A copy that stays has a row in ``TEXT_KEPT``: the word before it and the word after it. The row holds while the run
+between those two words is the roster's stations, each once. A name put before or after the copy, or a station the
+roster drops from either end of it, changes a neighbour, so the row fails; so does an edit of a neighbouring word,
+a comment's included.
 
+It leaves out the files in ``LEFT_OUT``, lock files, documents and Python by their suffix, and symbolic links. It
+does not read:
+
+- a file outside ``TEXT_FOLDERS``: the root of the repository, ``recipes/``, the harness folders such as
+  ``.claude/``, ``_bmad-output/`` and ``archive/`` (records), and ``presentations/`` (live deck sources and builds);
 - a run that another word breaks: a key per item (``- name: ...``), a value beside each key, a comment between two
   items, the folders of a path, an option before each name (``--cli ...``);
 - a run with a name missing, or a name in another case;
@@ -34,8 +42,9 @@ It leaves out ``RECORD_FOLDERS``, the files in ``LEFT_OUT``, lock files and symb
 - a file whose name matches no ``TEXT_FILES`` pattern: Markdown, ``.txt``, an ignore file, ``.ini``, ``.cfg``,
   ``.sql``, ``.css``, a script with no suffix.
 
-A list that holds the eight and more (``..., core``) is reported, and two whole lists with no other word between them
-count as one.
+A list that holds the eight and more is reported where the other names stand before or after the eight; one that
+stands between two stations breaks the run. Two whole lists with no other word between them count as one.
+``docs/governance/estate-skills.toml`` also names each station in its ``personas``, which the scan does not count.
 """
 
 from __future__ import annotations
@@ -44,12 +53,13 @@ import ast
 import json
 import re
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Hashable, Iterator, Mapping
 from fnmatch import fnmatchcase
 from itertools import groupby
 from pathlib import Path
 
 import pytest
+import yaml
 
 from pyforge.doctor.cli_bridge import run_git
 
@@ -127,7 +137,12 @@ KEPT: dict[str, dict[str, int]] = {
     "tests/scripts/test_v6_planning_path_check.py": {"stations": 1},
 }
 
-#: What the second scan reads, by file name: code and configuration that is not Python.
+#: Where the second scan reads. Steward's trigger map declares the same folders for this module
+#: (``ROOT_HANDOFF_INPUTS``), and the workflow names them, so a change to a file the scan reads starts Doctor's live
+#: suite.
+TEXT_FOLDERS = (".agents/", ".github/", "_bmad/", "docs/", "docs-site/", "scripts/", "src/", "tests/")
+
+#: What the second scan reads there, by file name: code and configuration that is not Python.
 TEXT_FILES = (
     "*.yaml",
     "*.yml",
@@ -158,15 +173,11 @@ TEXT_FILES = (
     "*Dockerfile*",
 )
 
-#: Folders of dated or finished records, which keep the names their day had. ``_bmad-output/`` holds live TOML
-#: configuration too; the second scan does not read that either.
-RECORD_FOLDERS = ("_bmad-output/", "archive/", "presentations/")
-
 #: Files the second scan leaves out by name.
 LEFT_OUT = (
     # The roster: it declares the list.
     "docs/governance/guild-roster.json",
-    # Written by scripts/fr_baseline.py, which keys its two maps by station.
+    # Written by scripts/fr_baseline.py, which keys its maps by station.
     "docs/governance/fr-baseline.json",
 )
 
@@ -175,24 +186,26 @@ _LOCK_FILE = re.compile(r"[-.]lock\.(?:json|toml|ya?ml)$")
 
 _WORD = re.compile(r"[\w-]*\w[\w-]*")
 
-#: file -> roster list -> the number of copies it keeps, outside Python; the second scan's ``KEPT``.
-TEXT_KEPT: dict[str, dict[str, int]] = {
+#: file -> (the word before a copy, the word after it) -> the number of such copies it keeps, outside Python; the
+#: second scan's ``KEPT``.
+TEXT_KEPT: dict[str, dict[tuple[str, str], int]] = {
     # The `changes` step's shell loop. That job checks out `.github/` alone, so the step does not read the roster;
-    # it could with a wider checkout (DW-doctor-89-5-1).
-    ".github/workflows/pyforge-station-tests.yml": {"stations": 1},
+    # a wider checkout would give it the file, which nobody has tried (DW-doctor-89-5-1).
+    ".github/workflows/pyforge-station-tests.yml": {("in", "do"): 1},
     # The estate's declared list of station skill folders. TOML is data and reads no other file.
-    "docs/governance/estate-skills.toml": {"stations": 1},
-    # The general worker's `-Q` queues. The image's runtime stage copies no roster file for the command to read.
-    "src/platform/compose/compose.yml": {"stations": 1},
+    "docs/governance/estate-skills.toml": {("stations", "The"): 1},
+    # The general worker's `-Q` queues. A mount could give the compose command the roster; the command is not
+    # rewritten to read it.
+    "src/platform/compose/compose.yml": {("default", "environment"): 1},
     # The tokens a consumer may name, checked at render time. A Helm template reads no file outside its chart.
-    "src/platform/deploy/charts/platform/templates/consume-events-deployment.yaml": {"stations": 1},
+    "src/platform/deploy/charts/platform/templates/consume-events-deployment.yaml": {("list", "uniq"): 1},
     # The worker's queues as static Helm values. src/platform/tests/test_celery_hardening_and_builds_pool.py also
     # holds them to WORKER_QUEUES.
-    "src/platform/deploy/charts/platform/values.yaml": {"stations": 1},
+    "src/platform/deploy/charts/platform/values.yaml": {("default", "Drain"): 1},
     # The station menu, in the order it shows them. The code runs in a browser, which has no roster file to read.
-    f"{_PKG}/pyforge-herald/web/src/components/Sidebar.jsx": {"stations": 1},
+    f"{_PKG}/pyforge-herald/web/src/components/Sidebar.jsx": {("STATIONS", "export"): 1},
     # A test fixture: the retired coverage-gates.yml, which test_preflight_selection.py reads. It never runs.
-    f"{_PKG}/pyforge-steward/tests/fixtures/workflows/coverage-gates-matrix.yml": {"stations": 1},
+    f"{_PKG}/pyforge-steward/tests/fixtures/workflows/coverage-gates-matrix.yml": {("in", "do"): 1},
 }
 
 
@@ -247,18 +260,28 @@ def _runs(text: str, names: frozenset[str]) -> Iterator[list[re.Match[str]]]:
                 yield run
 
 
-def text_copies(text: str, lists: Mapping[str, frozenset[str]]) -> Iterator[tuple[int, str]]:
-    """The line of each copy of the station list in the words of one file that is not Python."""
+def text_copies(text: str, lists: Mapping[str, frozenset[str]]) -> Iterator[tuple[int, tuple[str, ...]]]:
+    """The line of each copy of the station list in the words of one file that is not Python, with the word before it
+    and the word after it (``""`` where the file has none). A run that types a station twice carries a third mark, so
+    no ``TEXT_KEPT`` row is that copy."""
     names = lists["stations"]
-    if all(name in text for name in names):
-        yield from ((text.count("\n", 0, run[0].start()) + 1, "stations") for run in _runs(text, names))
+    if not all(name in text for name in names):
+        return
+    for run in _runs(text, names):
+        before = _WORD.findall(text, 0, run[0].start())
+        after = _WORD.search(text, run[-1].end())
+        copy = (before[-1] if before else "", after[0] if after else "")
+        if len(run) != len(names):
+            copy = (*copy, "a station typed twice")
+        yield text.count("\n", 0, run[0].start()) + 1, copy
 
 
 def _is_read(path: str) -> bool:
     name = path.rsplit("/", 1)[-1]
     return (
-        any(fnmatchcase(name, pattern) for pattern in TEXT_FILES)
-        and not path.startswith(RECORD_FOLDERS)
+        path.startswith(TEXT_FOLDERS)
+        and any(fnmatchcase(name, pattern) for pattern in TEXT_FILES)
+        and not name.endswith((".md", ".py"))  # a ``*Containerfile*`` name can be a document or Python
         and path not in LEFT_OUT
         and not _LOCK_FILE.search(name)
     )
@@ -275,10 +298,18 @@ def text_sources(root: Path) -> dict[str, str]:
     }
 
 
+def _named(copy: str | tuple[str, ...]) -> str:
+    """How a finding names a copy: the roster list, or the station list and the words beside this copy of it."""
+    if isinstance(copy, str):
+        return f"`{copy}`"
+    before, after, *marks = copy
+    return " with ".join([f"`stations` between {before!r} and {after!r}", *marks])
+
+
 def problems(
     sources: Mapping[str, str],
-    kept: Mapping[str, Mapping[str, int]],
-    reader: Callable[[str, Mapping[str, frozenset[str]]], Iterator[tuple[int, str]]] = copies,
+    kept: Mapping[str, Mapping[str, int]] | Mapping[str, Mapping[tuple[str, str], int]],
+    reader: Callable[[str, Mapping[str, frozenset[str]]], Iterator[tuple[int, Hashable]]] = copies,
     lists: Mapping[str, frozenset[str]] | None = None,
 ) -> list[str]:
     lists = lists or roster_lists()
@@ -296,11 +327,12 @@ def problems(
         lines = found.get((path, key), [])
         if len(lines) > rows[path, key]:
             out.append(
-                f"{path}:{','.join(map(str, lines))}: a hand-typed copy of the roster's `{key}` ({rows[path, key]} kept): {fix}"
+                f"{path}:{','.join(map(str, lines))}: a hand-typed copy of the roster's {_named(key)} "
+                f"({rows[path, key]} kept): {fix}"
             )
         elif len(lines) < rows[path, key]:
             out.append(
-                f"{path}: {table} names {rows[path, key]} of the roster's `{key}` and the file holds {len(lines)}: "
+                f"{path}: {table} names {rows[path, key]} of the roster's {_named(key)} and the file holds {len(lines)}: "
                 "bring the copy to the roster, or drop the row"
             )
     return out
@@ -363,6 +395,20 @@ def test_every_copy_of_the_station_list_outside_python_is_a_kept_one() -> None:
     assert not found, "\n" + "\n".join(found)
 
 
+def test_the_workflow_starts_doctors_live_suite_for_each_folder_the_text_scan_reads() -> None:
+    """A copy added under ``TEXT_FOLDERS`` is judged before its merge only when the change starts this suite, so
+    ``pyforge-station-tests.yml`` names each folder in ``doctor_live_paths`` and in both ``paths`` lists, with ``*.py``
+    for a Python file at the root. That a named path fires its job is steward's trigger-map test."""
+    workflow = (_repo_root() / ".github" / "workflows" / "pyforge-station-tests.yml").read_text(encoding="utf-8")
+    array = re.search(r"^ *doctor_live_paths=\(\n(.*?)^ *\)$", workflow, re.M | re.S)
+    folders = {folder.rstrip("/") for folder in TEXT_FOLDERS}
+    assert not folders - set(array[1].split()), sorted(folders - set(array[1].split()))
+    triggers = yaml.safe_load(workflow)[True]  # YAML reads the key `on` as true
+    for event in ("pull_request", "push"):
+        missing = ({f"{folder}/**" for folder in folders} | {"*.py"}) - set(triggers[event]["paths"])
+        assert not missing, (event, sorted(missing))
+
+
 _TEXT_READ: dict[str, Callable[[list[str]], str]] = {
     "YAML block list": lambda names: "stations:\n" + "".join(f"  - {name}\n" for name in names),
     "YAML flow list": lambda names: f"stations: [{', '.join(names)}]\n",
@@ -397,45 +443,60 @@ def test_which_shapes_of_copy_the_text_scan_reads(shape: str) -> None:
     assert len(list(text_copies(source, roster_lists()))) == (shape in _TEXT_READ), source
 
 
-def test_the_text_scan_names_code_and_configuration_and_reads_no_document(
+def test_the_text_scan_reads_code_and_configuration_in_its_folders_alone(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     for var in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
         monkeypatch.delenv(var, raising=False)
     names = sorted(roster_lists()["stations"])
+    # One file in each folder the scan reads, with the line the copy starts on.
     planted = {
-        "ci/run.sh": (_TEXT_READ["shell loop"](names), 1),
-        "deploy/values.yaml": (_TEXT_READ["YAML block list"](names), 2),
-        "images/Containerfile": (f'ARG STATIONS="{" ".join(names)}"\n', 1),
-        "web/Sidebar.jsx": (_TEXT_READ["JavaScript array"](names), 2),
+        ".agents/planted.json": (_TEXT_READ["JSON array"](names), 1),
+        ".github/workflows/ci.yml": (_TEXT_READ["shell loop"](names), 1),
+        "_bmad/planted.toml": (_TEXT_READ["TOML array of package names"](names), 2),
+        "docs/stations.yaml": (_TEXT_READ["YAML block list"](names), 2),
+        "docs-site/menu.ts": (_TEXT_READ["JavaScript array"](names), 2),
+        "scripts/run.sh": (_TEXT_READ["shell loop"](names), 1),
+        "src/web/Sidebar.jsx": (_TEXT_READ["JavaScript array"](names), 2),
+        "tests/images/Containerfile": (f'ARG STATIONS="{" ".join(names)}"\n', 1),
     }
     unread = (
-        "docs/stations.md",
-        "notes.txt",
-        ".dockerignore",
-        "app.ini",
-        "setup.cfg",
-        "db/seed.sql",
-        "web/site.css",
-        "bin/run",
+        # Outside the folders: the root of the repository, recipes, records, deck sources and a harness folder.
+        "values.yaml",
+        "Containerfile",
+        "recipes/zz/recipe.yaml",
         "_bmad-output/policy.toml",
         "archive/old.yaml",
         "presentations/deck/facts.yaml",
+        ".claude/planted.json",
+        "tools/run.sh",
+        # In a folder the scan reads: not code or configuration by its name.
+        "docs/stations.md",
+        "docs/notes.txt",
+        "src/.dockerignore",
+        "src/app.ini",
+        "src/setup.cfg",
+        "src/db/seed.sql",
+        "src/web/site.css",
+        "scripts/bin/run",
+        "src/images/Containerfile.md",
+        # Left out by name, and a lock file.
         "docs/governance/guild-roster.json",
         "docs/governance/fr-baseline.json",
-        "web/package-lock.json",
+        "src/web/package-lock.json",
     )
     for path, source in {**{path: source for path, (source, _) in planted.items()}, **dict.fromkeys(unread)}.items():
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / path).write_text(source or _TEXT_READ["JSON array"](names), encoding="utf-8")
-    (tmp_path / "link.yaml").symlink_to("deploy/values.yaml")
-    (tmp_path / "untracked.yaml").write_text(_TEXT_READ["YAML flow list"](names), encoding="utf-8")
+    (tmp_path / "src" / "link.yaml").symlink_to("web/Sidebar.jsx")
+    (tmp_path / "src" / "untracked.yaml").write_text(_TEXT_READ["YAML flow list"](names), encoding="utf-8")
     run_git(tmp_path, ["init", "-q"])
-    run_git(tmp_path, ["add", "-f", "--", *planted, *unread, "link.yaml"])
+    run_git(tmp_path, ["add", "-f", "--", *planted, *unread, "src/link.yaml"])
 
     found = problems(text_sources(tmp_path), {}, text_copies)
 
-    assert [message.split(": ")[0] for message in found] == [f"{path}:{line}" for path, (_, line) in planted.items()]
+    named = sorted(message.split(": ")[0] for message in found)
+    assert named == sorted(f"{path}:{line}" for path, (_, line) in planted.items())
 
 
 @pytest.mark.parametrize("path", sorted(TEXT_KEPT))
@@ -448,7 +509,38 @@ def test_a_kept_copy_outside_python_is_held_to_the_roster(path: str) -> None:
     (run,) = _runs(text, stations)
     shorter = text[: run[0].start()] + text[run[0].end() :]
     (found,) = problems({path: shorter}, kept, text_copies)
-    assert found.startswith(f"{path}: TEXT_KEPT names 1 of the roster's `stations` and the file holds 0")
+    assert found.startswith(f"{path}: TEXT_KEPT names 1 of the roster's `stations` between "), found
+    assert "and the file holds 0" in found
 
     (found,) = problems({path: text}, kept, text_copies, {"stations": stations | {"ninth"}})
-    assert found.startswith(f"{path}: TEXT_KEPT names 1 of the roster's `stations` and the file holds 0")
+    assert found.startswith(f"{path}: TEXT_KEPT names 1 of the roster's `stations` between "), found
+    assert "and the file holds 0" in found
+
+
+#: What must turn a kept copy's row red at the copy's two ends, and among its words.
+_END_CHANGES = (
+    "a name before",
+    "a name after",
+    "a station typed twice",
+    "the roster drops the first station",
+    "the roster drops the last station",
+)
+
+
+@pytest.mark.parametrize("change", _END_CHANGES)
+@pytest.mark.parametrize("path", sorted(TEXT_KEPT))
+def test_a_kept_copy_outside_python_is_held_at_both_ends(path: str, change: str) -> None:
+    stations = roster_lists()["stations"]
+    text = (_repo_root() / path).read_text(encoding="utf-8")
+    (run,) = _runs(text, stations)
+    start, end = run[0].start(), run[-1].end()
+    first, last = (word[0].removeprefix("pyforge-") for word in (run[0], run[-1]))
+    changed, listed = {
+        "a name before": (f"{text[:start]}ninth {text[start:]}", stations),
+        "a name after": (f"{text[:end]} ninth{text[end:]}", stations),
+        "a station typed twice": (f"{text[:start]}{first} {text[start:]}", stations),
+        "the roster drops the first station": (text, stations - {first}),
+        "the roster drops the last station": (text, stations - {last}),
+    }[change]
+    found = problems({path: changed}, {path: TEXT_KEPT[path]}, text_copies, {"stations": listed})
+    assert any(message.startswith(f"{path}: TEXT_KEPT names 1 of the roster's `stations`") for message in found), found
