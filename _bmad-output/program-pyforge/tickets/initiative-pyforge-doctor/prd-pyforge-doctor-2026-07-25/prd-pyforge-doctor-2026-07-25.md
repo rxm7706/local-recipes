@@ -2054,6 +2054,6 @@ the initiative's `.memlog.md` record it. `DOCTOR-REQ-42` keeps its line and its 
 
 *Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog minted DOCTOR-CAP-116 from the station Dream's entry of that date, "The docs currency check reads paths under `.agents/`, and an opt-in watch names an upstream release no pack has read". FR-45 is registered, each citing its capability. No other FR, NFR or arrow moves.
 
-**FR space:** FR-45 registered. FR-44 is the number DOCTOR-REQ-44 carries on the initiative ticket (minted 2026-12-24); this PRD held no FR-44 heading when read on 2026-12-25, and this section adds none. FR-46 is the next free id.
+**FR space:** FR-45 registered. FR-44 is the number DOCTOR-REQ-44 carries on the initiative ticket (minted 2026-12-24); this PRD held no FR-44 heading when read on 2026-12-25, and this section adds none. FR-46 is the next free id. The FR-45 that this PRD's text on Epic 17 names (the `pyforge.core.hooks` contract) is the Unifying PRD's id, as the section of 2026-08-26 says; this PRD's own FR-45 is the one registered here.
 
 **Content changed:** FR-45 added; this section; `updated:`.
