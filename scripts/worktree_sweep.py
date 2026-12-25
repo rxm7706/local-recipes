@@ -934,10 +934,10 @@ def ledger_status_for_branch(branch: str, ledgers: dict[str, dict[str, str]]) ->
 
     A branch that names its station reads that station's status. Two stations can number a Story alike, so a branch
     that names none is answered by every station that holds the key (doctor bug 89.4). A station whose tree cannot be
-    read may hold it too. The result is a holder's status where one holder is not done and there is no other, or where
-    every holder is done and every tree was read. Otherwise it names each holder with its status and each unreadable
-    station, which is not a done status, so ``verdict_for_remote_branch`` reads INSPECT and its reason says who holds
-    what.
+    read may hold it too. Where no station holds the key the result is ``not-in-ledger``. It is a holder's status where
+    one holder is not done and there is no other, or where every holder is done and every tree was read. In every other
+    case it names each holder with its status and each unreadable station, which is not a done status, so
+    ``verdict_for_remote_branch`` reads INSPECT for a closed pull request and its reason says who holds what.
     """
     story = story_key_of(branch)
     if not story:

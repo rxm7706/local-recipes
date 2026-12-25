@@ -19,7 +19,7 @@ baseline_revision: "df7f2c25"
 | V3: a dropped holder reads INSPECT | `scripts/worktree_sweep.py:952` | the same test, the `("done", "dropped")` pairs at `tests/scripts/test_worktree_sweep.py:271`; `shared_keys.py` | exit 0; `87-2-planted ... done at marshal, dropped at steward`, `new INSPECT` |
 | V4: a branch that names its station reads as before | `scripts/worktree_sweep.py:945-947` | `T`, the `named-station-*` cases of `test_a_named_station_and_a_single_or_absent_holder_read_as_before` (`tests/scripts/test_worktree_sweep.py:315`); `shared_keys.py` | exit 0; `branch names that carry a station: 9272 verdicts that differ from the base script: 0` |
 | V5: a key one station holds, and a key no station holds, read as before | `scripts/worktree_sweep.py:949-950`, `:953-954` | `T`, the `one-holder-*`, `no-station-has-a-tree` and `no-holder-of-the-key` cases of the same test; `shared_keys.py` | exit 0; `keys one station holds: 701 verdicts that differ from the base script: 0` |
-| V6: on the live tree, none of the seventeen keys gives DELETE | `scripts/worktree_sweep.py:948-956` | `.pixi/envs/pyforge-guild/bin/python <scratch>/shared_keys.py "$PWD"` | exit 0; `this script reads DELETE with a holder not done: 0` |
+| V6: on the live tree, no key with a holder that is not done gives DELETE. 25 shared keys have such a holder, and in 17 of them the first holder by name is done. Of the row's seventeen, 40-1 and 49-1 now read DELETE, because every holder of each reads done | `scripts/worktree_sweep.py:948-956` | `.pixi/envs/pyforge-guild/bin/python <scratch>/shared_keys.py "$PWD"` | exit 0; `this script reads DELETE with a holder not done: 0` |
 | V7: the row DW-doctor-89-1-3 is resolved with a path:line | `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:5210` | `deferred-work`, `hunk-survival-check`, `prove-row` (Checks) | each exit 0 |
 | V8: a station whose tree cannot be read does not let such a branch read done (not in the `verify` line) | `scripts/worktree_sweep.py:316`, `:951`, `:953` | `T`, `test_a_station_whose_tree_cannot_be_read_may_hold_any_key` (`tests/scripts/test_worktree_sweep.py:334`); `<scratch>/unreadable.py` | exit 0; `steward's tree fails: INSPECT -- pull request closed but story is done at scribe, unreadable at steward` |
 
@@ -122,3 +122,12 @@ writes. It was not regenerated.
 - `pyforge-doctor-scripts-test`, `pyforge-doctor-aggregate-scripts-test` and the coverage gates were not run.
 
 ## Review
+
+2026-12-24, one independent review at `6d0b53fa`: `FAIL (wording)`, code and tests found sound (118 passed on the head; 4 failed, 114 passed on
+the script of `df7f2c25`; ten mutants each red; over the live tree no DELETE with a holder not done). The lead corrected three sentences
+with the reviewer's text: row V6 of this file, the passage in `docs/how-to/manage-worktrees-with-bmad.md` and the docstring of
+`ledger_status_for_branch`. The review also found that the script keeps the last pull request read for a branch name and that a station with no
+ticket list is not counted as unreadable; both were so before this bug, and bug 89.6 is minted for them.
+
+Verdict: closed by the lead on 2026-12-24 under the operator's rule for a review that fails on wording alone (the steward Dream's entry "How
+the rest of the v7.3.0 effort is built"). The reviewer did not read the corrected sentences.
