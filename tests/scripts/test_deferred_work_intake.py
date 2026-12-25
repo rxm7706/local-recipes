@@ -428,14 +428,15 @@ def test_the_bullets_of_a_result_file_and_of_a_deferred_work_file_reach_the_ledg
 def test_a_follow_up_of_a_plan_a_v7_3_0_build_wrote_into_reaches_the_ledger_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, key: str, rows: int
 ) -> None:
-    """Marshal Story 142.6: v7.3.0 writes its result into the Story's plan where it has one. A plan with neither key
-    gives no row, as before."""
+    """Marshal Story 142.6: v7.3.0 writes its result into the Story's plan where it has one. A bullet of another section
+    of that plan gives no row, and neither does a plan with neither key."""
     repo = tmp_path / "repo"
     repo.mkdir()
     _write_canary(repo)
     bullet = "- The reader drops a tab. `scripts/canary.py:3` splits on a blank."
     head = f'---\ntitle: "Canary"\nticket: 1\nstatus: built\n{key}---\n'
-    _write_spec(repo, "pyforge-doctor", "story-canary-plan.md", f"{head}\n## Follow-ups\n\n{bullet}\n")
+    body = f"\n## Review\n\n- A finding of the review. `scripts/canary.py:3`\n\n## Follow-ups\n\n{bullet}\n"
+    _write_spec(repo, "pyforge-doctor", "story-canary-plan.md", f"{head}{body}")
     tracked = _write_tracked(repo, "pyforge-doctor", "# ledger\n")
     mod = _load_intake_module(repo)
 
