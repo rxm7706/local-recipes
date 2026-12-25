@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 63715687aecad6f2
+source_fingerprint: e9c1d445e689d5d0
 story_count: 693
 test_file_count: 218
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `63715687aecad6f2`
+- **Source fingerprint:** `e9c1d445e689d5d0`
 
 ## Risk Assessment
 
@@ -198,8 +198,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 173: The estate's bmad packages come from conda-forge (STEWRD-CAP-214)
 - Epic 174: The trials before the Run stage (django-kedro; DJKDRO-CAP-1)
 - Epic 175: Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)
-- Epic 176: Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-11)
 - Epic 177: Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 176: Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-11)
 - Epic 178: Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
 - Epic 179: A capability's marker moves to shipped through a tool (STEWRD-CAP-215)
 - Epic 180: Atlas's environments lock the newest Kedro and Vizro (STEWRD-REQ-88)

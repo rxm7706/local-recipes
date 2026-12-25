@@ -2,17 +2,18 @@
 title: "The console: user-experience system"
 template: ux-system
 label: "System UX Design"
-version: 1.0.0
+version: 1.1.0
 category: ux-product
 status: draft
 created: "2026-12-23"
-updated: "2026-12-24"
+updated: "2026-12-25"
 companions: [DESIGN.md, EXPERIENCE.md]
 sources:
   - docs/dreams/django-kedro.md
   - docs/dreams/pyforge-unifying-strategy.md
   - docs/reference/library-llms-full.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/naming-django-kedro-2026-12-23/naming-django-kedro.md
   - presentations/_design-systems/modernist/readme.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/research/t5-django-python-stack.md
@@ -47,10 +48,12 @@ To see it, open [all sketches](mockups/index.html) from disk. The product has no
 ## Design brief and foundation
 
 **For** the person who builds the first release of the console, and for the owners of each epic's own design. It
-answers the [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md) as read on 2026-12-23, and the Dream's
-[operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) 1 to 22. Rulings 10 to 22 came after
-that PRD; where the two differ, the design follows the ruling and says so. Noted on 2026-12-24: rulings 23 to 26 came
-after this design, and it has not been read against them.
+answers the [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md) as read on 2026-12-23. Version 1.1.0
+takes over the points on which PRD 1.8.0 and the
+[spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md) 1.1.0 differed from it, and the
+Dream's [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) up to number 42.
+It keeps two things of its own: the word "Checked" for what the PRD calls observed, and five
+[slots](EXPERIENCE.md#optional-parts) for its six points. It changes text and [no sketch](#artifacts-and-handoffs).
 
 **The job.** The operator wants "a modern UI / intuitive User Experience" to be a selling point. The design takes that to
 mean five moments: fill in a typed form, watch the graph and the log together, read a finished run as a receipt, lay two
@@ -86,15 +89,15 @@ The brand slot takes a mark and a name of 5 to 11 letters, so any of the five sh
 ## Information architecture
 
 One top bar with two places, Projects and Runs, and a find box; inside a project, a row of tabs. No side bar, because the
-graph and the log need the width. The [map](EXPERIENCE.md#information-architecture) lists 24 places with an address, a
-purpose and the epic or ruling behind each, and says where eight later things will stand.
+graph and the log need the width. The [map](EXPERIENCE.md#information-architecture) lists 23 places with an address, a
+purpose and the epic or ruling behind each, and says where nine later things will stand.
 
 Two rules shape it. A run has one address for life: the live page becomes the receipt. And a closed door looks like no
 door: a page that a person may not see is answered like one that does not exist.
 
 [The places that are not one of the five moments](wireframes/the-rest-of-the-map.html) have sketches too, apart from the
-list of datasets, a person's own page, and three of the six administration tabs: people and sign-in, limits, record and
-audit. Their epics draw them.
+list of datasets, a person's own page, and three of the administration tabs: people and sign-in, limits, record and
+audit. Their epics draw them, and with them the rows and states that version 1.1.0 adds.
 
 ## Component and state patterns
 
@@ -106,9 +109,11 @@ Airflow](mockups/watch.html#state=handed); [started elsewhere and reported](mock
 [state tables](EXPERIENCE.md#state-patterns) give the words for each state of a run, a node, a dataset version, a replay
 and a page.
 
-**Optional parts** plug into [five slots](EXPERIENCE.md#optional-parts). With every part off the pages are whole, and only
-an administrator sees that a part exists. The live graph, the log and the receipt never depend on a part, and the
-document says [what a person uses where a dashboard might be](EXPERIENCE.md#optional-parts).
+**Optional parts** plug into [five slots](EXPERIENCE.md#optional-parts). With every part off the pages are whole. The
+Parts page, "What is on here" and the names of parts at the foot of every page wait for the first part that a team
+chooses (ruling 28); until then an administrator switches parts on the command line. The live graph, the log and the
+receipt never depend on a part, and the document says
+[what a person uses where a dashboard might be](EXPERIENCE.md#optional-parts).
 
 **What a team may change** is [listed](EXPERIENCE.md#what-a-team-may-change), and so is what nobody may: the words of
 states, the four, the questions of a receipt, and the record.
@@ -131,10 +136,11 @@ states, the four, the questions of a receipt, and the record.
 | [Flow 2](EXPERIENCE.md#flow-2-jonas-installs-the-service-on-a-machine-with-no-internet) | Jonas installs the service on a machine with no internet | First sign-in, sample run, limits |
 | [Flow 3](EXPERIENCE.md#flow-3-ruth-reconstructs-a-run-she-never-saw) | Ruth reconstructs a run she never saw | From a figure to a run to a file |
 | [Flow 4](EXPERIENCE.md#flow-4-anas-agent-asks-and-a-person-decides) | Ana's agent asks, and a person decides | One set of rules; later than the first release |
-| [Flow 5](EXPERIENCE.md#flow-5-jonas-plugs-in-dagster-and-follows-a-chart-back) | Rulings 14 and 15 | A part turned on; from a chart back to a run |
+| [Flow 5](EXPERIENCE.md#flow-5-jonas-plugs-in-dagster-and-follows-a-chart-back) | Rulings 14 and 15 | A part turned on; from a chart back to a run; later than the first release |
 | [Flow 6](EXPERIENCE.md#flow-6-ana-makes-the-board-pack-and-leaves-nothing-behind) | Ruling 17 | A session that ends; later than the first release |
 
-[The tests](EXPERIENCE.md#testing-with-outside-people) give eight tasks for ten people, and what counts as failing each.
+[The tests](EXPERIENCE.md#testing-with-outside-people) give eight tasks for ten people, and what counts as failing
+each. The eighth waits with the Parts page.
 
 ## Artifacts and handoffs
 
@@ -148,6 +154,18 @@ states, the four, the questions of a receipt, and the record.
 | [mockups/dataset.html](mockups/dataset.html) | Find the run behind a version, 8 states |
 | [mockups/components.html](mockups/components.html) | The sixteen components in their states |
 | [wireframes/the-rest-of-the-map.html](wireframes/the-rest-of-the-map.html) | 34 screens for the other places, later ones marked |
+
+**Sketches that are behind.** Version 1.1.0 redraws nothing. These still show the earlier design, and the text wins:
+
+| Sketch | What it still shows | What holds |
+|---|---|---|
+| [Parts](wireframes/the-rest-of-the-map.html#state=parts), [turn one on](wireframes/the-rest-of-the-map.html#state=turnon), [turn one off](wireframes/the-rest-of-the-map.html#state=turnoff), [what is on](wireframes/the-rest-of-the-map.html#state=whatson); the tab "Parts", and the parts at the foot of nearly every sketch | Pages of the first release | Held until the first part that a team chooses (ruling 28) |
+| [First sign-in](wireframes/the-rest-of-the-map.html#state=setup), [first run](wireframes/the-rest-of-the-map.html#state=first), [sign in](wireframes/the-rest-of-the-map.html#state=signin), [access](wireframes/the-rest-of-the-map.html#state=access) | An identity provider and several people; a runner who sets a timer | [One account until `E05`](EXPERIENCE.md#people-and-agents); an owner sets timers |
+| [The receipt](mockups/receipt.html), in five states | "Replay exactly" | "Replay run" |
+| [Preparing](mockups/watch.html#state=preparing), [packages would not install](mockups/watch.html#state=envfail) | Running, Failed | Requested, Refused |
+| [Set a timer](wireframes/the-rest-of-the-map.html#state=timer), [all timers](wireframes/the-rest-of-the-map.html#state=timers) | No late start; a pause as soon as a right has ended | [Timers](EXPERIENCE.md#timers) |
+| [Form](wireframes/the-rest-of-the-map.html#state=nform) and [session](wireframes/the-rest-of-the-map.html#state=session) of a run that keeps no data | 1 hour, and 30 minutes more at a press | [Runs that keep no data](EXPERIENCE.md#runs-that-keep-no-data) |
+| [This document as one page](ux-system-django-kedro.html) | The whole text of version 1.0.0 | This version |
 
 **Checked by script on 2026-12-24**, in headless Chromium: 85 states, at 1440, 820, 375 and 320px, in both themes. No
 request left a file, no text fell under 4.5 to 1, no control was under 24px or without a name, and nothing ran off the
@@ -168,17 +186,18 @@ graph. No accessibility scanner and no screen reader was run, because none was f
 
 ## Open questions
 
-**Where the design meets a conflict in the PRD.** The design had to pick a side in each. The PRD's owner should settle them.
+**Where the design met a conflict in the PRD.** The design had to pick a side in each. PRD 1.8.0 has settled all
+eleven, and the last column says what the design does now.
 
 | PRD line | The conflict | What the design does |
 |---|---|---|
 | Facts come from the service (INV-9) | The reporting hook of ruling 11 sets states, times and results from outside | Marks each fact "Checked" or "Reported" |
-| Fixed before start (INV-2), Isolated runs (INV-4), Limited runs (INV-5), True end states (INV-6), Time to a true state (OKR-5) | They cannot hold for a reported run, and only partly on Dagster or Airflow | Says who vouches, and never calls such a run lost |
+| Fixed before start (INV-2), Isolated runs (INV-4), Limited runs (INV-5), True end states (INV-6), Time to a true state (OKR-5) | They cannot hold for a reported run, and only partly on Dagster or Airflow | Says who vouches. A reported run that has been silent for 3 minutes is Lost, with the time it was last heard |
 | `E02` line 6, with INV-17 and INV-19 | Kedro-Viz's page asks Google for fonts, and nobody has shown that it meets level AA | Treats it as another tool, behind a hand-off page |
 | Page time (OKR-7), with `E01` line 3 and `E03` line 1 | The form for a new commit needs a container and its packages, which can take longer than the 1 second band | Opens at the newest commit already read, and makes reading a visible act |
 | Unaided run (OKR-3) | Five minutes include the pipeline's own time and its first install | Subtracts the run's time |
-| Run states | No way from `queued` to `failed`, no state for preparing, none for an approval that is void | Shows all three in words |
-| Behind a flag (INV-20) | An administrator must read and change flags, and no epic delivers that page | Draws it as Parts |
+| Run states | No way from `queued` to `failed`, no state for preparing, none for an approval that is void | Follows the PRD: preparing belongs to Requested, a container that cannot start ends as Failed, and a changed request waits with no approval |
+| Behind a flag (INV-20) | An administrator must read and change flags, and no epic delivers that page | Draws it as Parts, and holds it until the first part that a team chooses (`E17`; ruling 28) |
 | "Not a scheduler", under "Never" | Ruling 18 gives each pipeline a timer | Draws the timer, and no more |
 | One row for each version (INV-13), `E07` | A run that keeps no data (ruling 17) writes no version and cannot be replayed exactly | Gives it a receipt of its own |
 | Shared nouns | `committed` stands beside a commit id; "environment" means two things on one form | Says "Held", "Package lock" and "Kedro configuration" |
@@ -188,17 +207,19 @@ graph. No accessibility scanner and no screen reader was run, because none was f
 
 | Question | The design assumes | Who decides | When |
 |---|---|---|---|
-| Is this the look? One direction was drawn, and nobody has reacted to it | It stands | Operator | Before `E01`'s own design |
-| Do the timer and the Parts page belong to the first release? | Yes, small | Product Manager | With the next PRD |
-| Which rights come with each role: cancel another's run, set a timer, export rows? | A runner may do all three | Product Manager | `E05` |
-| Where does a person's right to read a repository come from? | The register page has room for a git sign-in | Architect | `E01` |
+| Is this the look? One direction was drawn, and nobody has reacted to it | It stands | Operator | Before the first page of `E16` |
 | Does a handed-over run also send its log? | No, the page links to it | Architect | When Dagster is plugged in |
 | What does a timed run do in a project that asks for approval? | Each one waits | `E09` owner | `E09` |
 | Is anyone told by mail when a timed run fails? | No. The timers page and the project page say so | Product Manager | After the first release |
-| How does an administrator get back in who lost the second factor? | A new set-up code from the machine | `E06` owner | `E06` |
 | What may the receipt of a run that kept no data say about its sources? (Dream, question 14) | Row count and fingerprint | Operator | With ruling 17's epic |
 | May a file in the tray be fetched more than once, and by whom? | Yes, by anyone who may see the project, until it is deleted | Operator | With ruling 17's epic |
 | In which languages does the console speak? | English, with every string ready to translate | Operator | Before version 1.0 |
+
+**Answered since version 1.0.0.** The timer belongs to the first release (`E18`, release Watch). The Parts page does
+not: it is held until the first part that a team chooses (`E17`; ruling 28). A runner starts runs and cancels their
+own; an owner also cancels any run and sets timers; whoever may see a dataset may export it (`E05`, line 4). A fetch
+that works with a project's own credential shows the right to read its repository (django-kedro:AD-46). An
+administrator who lost the second factor gets a new set-up code from the machine (`E22`, line 13).
 
 ## Assumptions
 
@@ -211,11 +232,10 @@ Nobody has confirmed these. Each stands until the person named changes it.
 | One announcement in 5 seconds; NVDA with Firefox and VoiceOver with Safari as the walks | [Accessibility floor](EXPERIENCE.md#accessibility-floor) | First screen-reader session |
 | At most 40 KB of script on a page; 60 and 300 nodes as the steps for a large graph | [How it is built](EXPERIENCE.md#how-it-is-built) | Architect, by measuring |
 | A sign-in to a dashboard lasts 15 minutes and is renewed | [Optional parts](EXPERIENCE.md#optional-parts) | Architect |
-| The files the store keeps (ruling 19) may be pictures, so that a chart can be shown with no dashboard | [Optional parts](EXPERIENCE.md#optional-parts) | `E04` owner |
 | The hook reports nodes and datasets, and no log text | [State patterns](EXPERIENCE.md#state-patterns) | Architect |
-| A timer keeps one commit until someone changes it; a lost time is never made up | [Timers](EXPERIENCE.md#timers) | Operator |
-| A session lasts 1 hour after its run, with notices at 10 and 2 minutes | [Runs that keep no data](EXPERIENCE.md#runs-that-keep-no-data) | Operator |
+| A timer keeps one commit until someone changes it | [Timers](EXPERIENCE.md#timers) | Operator |
+| Notices come 2 minutes before a session closes unused, and 10 and 2 minutes before its latest end | [Runs that keep no data](EXPERIENCE.md#runs-that-keep-no-data) | `E31` owner |
 | The receipt of a run that kept no data holds each source's row count and fingerprint | [Runs that keep no data](EXPERIENCE.md#runs-that-keep-no-data) | Operator, in question 14 of the Dream |
-| Results that pass between nodes in memory get no ledger row; the receipt names them | [Read a finished run as a receipt](EXPERIENCE.md#read-a-finished-run-as-a-receipt) | `E04` owner |
+| Results that pass between nodes in memory get no ledger row; the receipt names them | [Read a finished run as a receipt](EXPERIENCE.md#read-a-finished-run-as-a-receipt) | `E19` owner |
 | "Which version was in use on a given day?" is worth a place at the head of a dataset page | [Find the run behind a version](EXPERIENCE.md#find-the-run-behind-a-version) | First sessions with a reviewer |
 | One glossary for each install, not one for each project | [Information architecture](EXPERIENCE.md#information-architecture) | Operator |

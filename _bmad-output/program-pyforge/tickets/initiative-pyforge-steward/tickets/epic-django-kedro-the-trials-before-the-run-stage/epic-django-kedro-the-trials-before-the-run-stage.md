@@ -16,7 +16,7 @@ risk: high
 
 ## Description
 
-The architecture spine rests on choices that nobody has tried: one container for each run, one door out of it, accounts that keep the service's parts apart, and a reference project that runs unchanged. This epic builds only the thin path (the root step, the supervisor, one door with its relay, the client's runner, and a command that signs in and calls operations, with no console), and puts it through the containment trial and the reference run. Nothing else of the product is built until both are read.
+The architecture spine rests on choices that nobody has tried: one container for each run, one door out of it, accounts that keep the service's parts apart, and a reference project that runs unchanged. This epic builds only the thin path (the root step, the supervisor, one door with its relay, the client's runner, the import of a file by command, and a command that signs in and calls operations, with no console), and puts it through the containment trial and the reference run. `E16` is built beside it, with the sign-in and registration that it needs (ruling 30; Epics 175 and 177). Nothing else of the product is built until both trials are read.
 
 ## Outcome
 
@@ -24,12 +24,12 @@ The operator reads, row by row, whether a Kedro run can be isolated on one machi
 
 ## OKRs
 
-The PRD's rows as written. Each band is a proposal, and the operator has agreed none.
+The PRD's rows as written, without their links. Each band stays a proposal until its figure has been measured (ruling 35).
 
 | Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
 |---|---|---|---|---|---|---|---|
 | **OKR-5** Time to a true state | Longest time a run in the product's own container still shows `running` after its process is gone, counted while the service is up | No shared state exists | 5 min | 60 s | 15 s | Nightly test that kills processes; the administrator page | E01, E11 |
-| **OKR-10** Estate pipelines | Pipelines of the reference project, out of 12, that run here with no change to their nodes and write the same outputs as on the host | 0 | 3 | 8 | 12 | Each pipeline run in both places against the same source answers, each release | E01, E19, E20 |
+| **OKR-10** Estate pipelines | Pipelines of the reference project, out of 12, that run here with no change to their nodes and write the same outputs as on the host | 0 | 3 | 8 | 12 | Each pipeline run in both places against the same recorded answers of its outside sources, each release | E01, E19, E20 |
 
 ## Invariants
 
@@ -42,10 +42,11 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Done when
 
-- Every row of the containment trial stands recorded as pass or fail on the hosts that the spine names, except the row on Kedro-Viz, with the measurement and the settings of the host beside it (gate `QG-008`; INV-4, INV-5, INV-17).
+- Every row of the containment trial stands recorded as pass or fail on the two hosts that the spine names, the estate's workstation and a virtual machine of 4 processors and 16 GB, except the row on Kedro-Viz, with the measurement and the settings of the host beside it (gate `QG-008`; INV-4, INV-5, INV-17). A host with SELinux is neither of them, and counts as untested until the trial has passed on one.
+- The trial has said whether the run engine can read how much disk a run uses, and PRD `E01` line 6 and its run states hold the answer.
 - `seed_gaps` has gone from the request to a closed record, and its outputs equal those of a run on the host against the same recorded answers, or each difference has a cause (OKR-10).
-- The time from claim to first node stands recorded for 20 warm runs. At 10 seconds or less at the 95th percentile the spine's bar is met; over 60 seconds, ruling 10 goes back to the operator.
-- Each failed row names the decision that falls and what takes its place, and the spine has been changed to match before Epic 175 is sliced.
+- The time from claim to first node stands recorded for 20 warm runs. At 10 seconds or less at the 95th percentile the spine's bar is met; over 60 seconds, ruling 10 goes back to the operator. The disk that the reference run uses stands recorded, and sets the disk size of the reference machine (ruling 35).
+- Each failed row names the decision that falls and what takes its place, and the spine has been changed to match before Epic 176 and lines 2, 3, 7, 13 and 14 of `E22` (Epic 175) are sliced.
 
 ## Boundaries
 
@@ -65,6 +66,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 ## Notes
 
 - Decision: 2026-12-24 — this epic is not in the PRD's epic map. The spine puts its trials before the first build, so they get an epic of their own; the rest of the stage follows the map as written.
+- Decision: 2026-12-25 — Epics 175 and 177 no longer wait for this epic as wholes, because `E16` is built beside the thin path (ruling 30); `E01`, `E19` and lines 2, 3, 7, 13 and 14 of `E22` still wait. Rulings 39 and 40 keep the design that the trials test: the product's own run engine, with a container for each run.
 - Waits on the product's name (ruling 5) because: the thin path is the first code, and the name stands in its folder, its package and its command.
-- Waits on the hosts, the pass lines and the testability seams because: the parent's open questions to steward, the operator and the architect ask for them before the trials.
+- Waits on the hosts and the testability seams because: the parent's open questions to steward, the operator and the architect ask for them. The table of which account may open which folder and socket falls to `E22`, and the containment trial needs it first (`django-kedro:AD-59`; test design, improvement 4).
 - Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.
