@@ -5935,7 +5935,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred 9f474ea1988c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: atlas Story 35.6. A run that is not due returns without clearing the marker (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py:1120), so the rows a partly failed refresh could not read stay marked until a refresh reads everything. Test node `tests/unit/datasets/test_github_versions_health.py::test_a_run_inside_the_cadence_keeps_the_marker_of_a_partly_failed_refresh`, red on the code as it stood. The other half of this row, that those rows are not asked again until the cadence passes, is left on purpose: the operator asked for the marker and no other gate. It is the row `DW-atlas-35-6`.
 
 ### DW-atlas-2-5-3: The weekly workflow leaves the whole of `stores/vdb` out of its cache, though the store's gate reads only the parsed file there: with that file kept, a run inside the cadence would skip the rebuild and the scan, 26 to 38 minutes of each run.
 
