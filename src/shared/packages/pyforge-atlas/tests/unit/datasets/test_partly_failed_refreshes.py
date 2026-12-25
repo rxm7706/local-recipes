@@ -3,6 +3,8 @@
 The GitLab, Codeberg, registry and PyPI JSON stores follow the rule the GitHub store has (Story 10.9): a row the
 run could not read keeps its last-good values beside its error, and the store is marked with how many failed and
 the first cause. What is gone, or has no version, was read. No network: every fetcher is injected.
+
+Story 10.11: the PyPI JSON store asks a part of its list at a time, so it keeps the names of what failed until read.
 """
 
 from __future__ import annotations
@@ -20,7 +22,7 @@ import requests
 from kedro.io import DatasetError
 
 from pyforge.atlas.datasets import credentials as credential_switch
-from pyforge.atlas.datasets import public_sources
+from pyforge.atlas.datasets import public_sources, request_datasets
 from pyforge.atlas.datasets import vcs_sources as V
 from pyforge.atlas.datasets.rate_limit import RateLimitedScheduler
 from pyforge.atlas.datasets.refresh import RefreshRequest
@@ -448,11 +450,13 @@ PYPI_FAILURES = [
 ]
 
 
-def _refresh(store: PyPIJsonFanOutDataset, serial: int, **failed: Any) -> None:
-    """One refresh in which every project's version is ``serial``, but for the ``failed`` ones."""
+def _refresh(store: PyPIJsonFanOutDataset, serial: int, pairs: Any = PROJECTS, **failed: Any) -> str:
+    """One refresh in which every project's version is ``serial``, but for the ``failed`` ones; what it asked."""
+    asked: list[str] = []
 
     def fetch(url: str) -> Any:
-        said = failed.get(url.split("/pypi/")[1].split("/")[0], serial)
+        asked.append(url.split("/pypi/")[1].split("/")[0])
+        said = failed.get(asked[-1], serial)
         if isinstance(said, Exception):
             raise said
         if said is NOT_JSON:
@@ -461,7 +465,8 @@ def _refresh(store: PyPIJsonFanOutDataset, serial: int, **failed: Any) -> None:
             return said
         return {"info": {"version": str(said)}, "last_serial": said}
 
-    store.fetch_candidates(fetcher=fetch, pairs=PROJECTS, serials=[(name, serial) for name, _ in PROJECTS])
+    store.fetch_candidates(fetcher=fetch, pairs=pairs, serials=[(name, serial) for name, _ in pairs])
+    return "".join(asked)
 
 
 def _projects(store: PyPIJsonFanOutDataset) -> dict[str, str | None]:
@@ -563,6 +568,7 @@ def test_a_chunk_that_could_not_be_written_stays_named(tmp_path, switched_on, mo
     _refresh(store, 1, **failed)
 
     assert "a" not in _projects(store) and store.staleness().reason.startswith("write failed: ")
+    assert json.loads((tmp_path / "pypi" / "failed.json").read_text(encoding="utf-8")).keys() == {"a", *failed}
 
 
 def test_a_batch_that_could_not_be_written_stays_named_when_a_project_failed_too(tmp_path, live, monkeypatch):
@@ -592,11 +598,204 @@ def test_with_the_flag_off_a_run_that_is_not_due_asks_nothing_and_keeps_the_mark
     assert json.loads(store._staleness_path.read_text(encoding="utf-8")) == marker
 
 
+# Story 10.11: the marker names a failed project until it is read, not only in the run it failed in.
+
+
+def _limit(monkeypatch: pytest.MonkeyPatch, projects: int) -> None:
+    monkeypatch.setenv("PYPI_JSON_FANOUT_LIMIT", str(projects))
+
+
+def _nothing_to_ask(store: PyPIJsonFanOutDataset, serials: Any = ()) -> None:
+    store.fetch_candidates(fetcher=lambda url: pytest.fail(f"asked {url}"), pairs=PROJECTS, serials=serials)
+
+
+def _reason(store: PyPIJsonFanOutDataset) -> str | None:
+    marker = store.staleness()
+    return marker and marker.reason.removesuffix(" -- they keep last-good")
+
+
+def _full(store: PyPIJsonFanOutDataset, monkeypatch: pytest.MonkeyPatch) -> None:
+    write = store._atomic_write
+
+    def full(target: Path, write_fn: Any) -> None:
+        if target == store._store_path:
+            raise OSError("No space left on device")
+        write(target, write_fn)
+
+    monkeypatch.setattr(store, "_atomic_write", full)
+
+
+@pytest.fixture
+def switched_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(public_sources, "live", lambda: False)
+    monkeypatch.delenv("PYPI_JSON_FANOUT_LIMIT", raising=False)
+
+
+def test_a_failed_project_stays_named_while_the_rotation_asks_the_others(tmp_path, switched_off, monkeypatch):
+    _limit(monkeypatch, 2)
+    store = _pypi(tmp_path)
+
+    asked, said = [], []
+    for failed in ({"b": _refused_by_pypi(500)}, {}, {}):
+        asked.append(_refresh(store, 1, **failed))
+        said.append(_reason(store))
+
+    assert asked == ["ab", "ca", "bc"]  # the rotation is what it was: a failed project waits for its turn
+    assert said == ["projects that failed: 1 (HTTP 500)"] * 2 + [None]
+
+
+def test_a_failed_project_a_limit_leaves_out_stays_named(tmp_path, switched_on, monkeypatch):
+    store = _pypi(tmp_path)
+    _refresh(store, 1)
+    _refresh(store, 2, b=_refused_by_pypi(500))
+
+    _limit(monkeypatch, 1)
+    assert _refresh(store, 3) == "a" and _reason(store) == "projects that failed: 1 (HTTP 500)"
+
+    _limit(monkeypatch, 3)
+    assert _refresh(store, 3) == "bc" and store.staleness() is None
+
+
+def test_the_marker_counts_the_failures_of_every_run(tmp_path, switched_off, monkeypatch):
+    _limit(monkeypatch, 2)
+    store = _pypi(tmp_path)
+
+    _refresh(store, 1, b=_refused_by_pypi(500))
+    _refresh(store, 1, a=_refused_by_pypi(403))
+
+    assert _reason(store) == "projects that failed: 2 (HTTP 403)"
+
+
+@pytest.mark.parametrize("status", [404, 410])
+def test_a_failed_project_pypi_no_longer_serves_is_named_no_more(tmp_path, live, status):
+    store = _pypi(tmp_path)
+    _refresh(store, 1, b=_refused_by_pypi(500))
+
+    _refresh(store, 2, b=_refused_by_pypi(status))
+    assert store.staleness() is None
+
+    _refresh(store, 3, b=_refused_by_pypi(status))
+    assert store.staleness() is None
+
+
+def test_a_failed_project_is_named_only_while_the_mapping_names_it(tmp_path, switched_off, monkeypatch):
+    store = _pypi(tmp_path)
+    _refresh(store, 1, b=_refused_by_pypi(500))
+
+    _refresh(store, 1, pairs=(PROJECTS[0], PROJECTS[2]))
+    assert store.staleness() is None
+
+    _limit(monkeypatch, 1)
+    assert _refresh(store, 1) == "a" and _reason(store) == "projects that failed: 1 (HTTP 500)"
+
+
+def test_a_run_with_nothing_to_ask_keeps_the_name_the_serials_leave_out(tmp_path, switched_on):
+    store = _pypi(tmp_path)
+    _refresh(store, 1)
+    _refresh(store, 2, b=_refused_by_pypi(500))
+
+    _nothing_to_ask(store, serials=[("a", 2), ("c", 2)])
+
+    assert _reason(store) == "projects that failed: 1 (HTTP 500)"
+
+
+@pytest.mark.parametrize("serials", [(), [("a", 1)]], ids=["no-serials", "serials"])
+def test_a_run_with_nothing_to_ask_ends_a_marker_no_project_stands_behind(tmp_path, switched_on, monkeypatch, serials):
+    store = _pypi(tmp_path)
+    _refresh(store, 1)
+    _limit(monkeypatch, 0)
+    assert _refresh(store, 1) == "" and store.is_stale()
+
+    monkeypatch.delenv("PYPI_JSON_FANOUT_LIMIT")
+    _nothing_to_ask(store, serials=serials)
+
+    assert store.staleness() is None
+
+
+def test_a_project_whose_answer_was_not_written_is_named_after_the_next_good_write(tmp_path, live, monkeypatch):
+    store = _pypi(tmp_path)
+    _refresh(store, 1)
+    with monkeypatch.context() as disk:
+        _full(store, disk)
+        _refresh(store, 2)
+    assert _reason(store).startswith("write failed: ")
+
+    _limit(monkeypatch, 1)
+    assert _refresh(store, 3) == "a" and _reason(store) == "projects that failed: 2 (not written)"
+
+    _limit(monkeypatch, 3)
+    _refresh(store, 3)
+    assert _projects(store) == {"a": "3", "b": "3", "c": "3"} and store.staleness() is None
+
+
+def test_an_outage_leaves_its_projects_named_until_each_is_read(tmp_path, live, monkeypatch):
+    store = _pypi(tmp_path)
+    _refresh(store, 1)
+    _refresh(store, 2, a=_timeout(), b=_timeout(), c=_timeout())
+    assert _reason(store).startswith("every request in the batch failed (3)")
+
+    _limit(monkeypatch, 1)
+    assert _refresh(store, 2) == "a" and _reason(store) == "projects that failed: 2 (TimeoutError)"
+
+
+def test_a_run_that_broke_off_leaves_what_had_failed_named(tmp_path, switched_on, monkeypatch):
+    monkeypatch.setattr(PyPIJsonFanOutDataset, "PERSIST_EVERY", 1)
+    store = _pypi(tmp_path)
+    _refresh(store, 1)
+    _refresh(store, 2, c=_refused_by_pypi(500))
+    with pytest.raises(RuntimeError):
+        _refresh(store, 3, b=RuntimeError("broke off"))
+    assert _projects(store)["a"] == "3" and _reason(store) == "projects that failed: 1 (HTTP 500)"
+
+    with pytest.raises(RuntimeError):
+        _refresh(store, 4, a=_timeout(), b=RuntimeError("broke off"))
+    assert _reason(store) == "projects that failed: 2 (TimeoutError)"
+
+    _nothing_to_ask(store)
+    assert _reason(store) == "projects that failed: 2 (TimeoutError)"
+
+
+def test_a_run_that_broke_off_after_a_write_failed_gives_that_reason(tmp_path, switched_on, monkeypatch):
+    monkeypatch.setattr(PyPIJsonFanOutDataset, "PERSIST_EVERY", 1)
+    store = _pypi(tmp_path)
+    _full(store, monkeypatch)
+
+    with pytest.raises(RuntimeError):
+        _refresh(store, 1, b=RuntimeError("broke off"))
+
+    assert _reason(store).startswith("write failed: ")
+
+
+def test_names_that_cannot_be_kept_are_still_in_the_runs_own_marker(tmp_path, switched_on, monkeypatch):
+    def full(_target: Path, _write: Any) -> None:
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(PyPIJsonFanOutDataset, "PERSIST_EVERY", 1)
+    monkeypatch.setattr(request_datasets, "atomic_write", full)
+    store = _pypi(tmp_path)
+
+    _refresh(store, 1, a=_timeout(), b=_refused_by_pypi(500))
+
+    assert _reason(store) == "projects that failed: 2 (TimeoutError)"
+
+
+@pytest.mark.parametrize("kept", ["no json", "[]", '{"b": "HTTP 500"}'])
+def test_a_file_of_names_that_cannot_be_read_names_nobody(tmp_path, live, monkeypatch, kept):
+    store = _pypi(tmp_path)
+    _refresh(store, 1)
+    _refresh(store, 2, b=_refused_by_pypi(500))
+    (tmp_path / "pypi" / "failed.json").write_text(kept, encoding="utf-8")
+
+    _limit(monkeypatch, 1)
+
+    assert _refresh(store, 3) == "a" and store.staleness() is None
+
+
 def test_no_marker_carries_an_exceptions_text(tmp_path, kind):
     store = _store(tmp_path, kind)
     store.load_many(PAIRS, fetcher=_fetcher(kind, _all("1") | {"own/b": _timeout()}))
     pypi = _pypi(tmp_path)
     _refresh(pypi, 1, b=_refused_by_pypi(500))
 
-    for path in (store._staleness_path, pypi._staleness_path):
+    for path in (store._staleness_path, pypi._staleness_path, tmp_path / "pypi" / "failed.json"):
         assert "secret" not in path.read_text(encoding="utf-8") and "host" not in path.read_text(encoding="utf-8")

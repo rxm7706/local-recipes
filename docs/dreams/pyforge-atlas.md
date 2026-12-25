@@ -3157,3 +3157,22 @@ So Story 10.10 gives these eleven stores the rule the GitHub store has:
 Not done here: a run in which every repository or project is gone is still taken for an outage, except in the PyPI JSON store with the flag on, since a host that answers 404 to everything has more likely moved than lost them all. The PyPI JSON store's marker speaks for the last part of its list that was asked (`DW-atlas-10-10`).
 
 Owner `spec-pyforge-atlas` (Epic 10, Story 10.10; no requirement changes).
+
+## 2026-12-25 — The PyPI JSON store names a failed project until it is read again
+
+The row Story 10.10 opened. The operator chose it on 2026-12-25 with the words "Fix PyPI marker", in answer to "Fix the PyPI JSON store's marker next (DW-atlas-10-10)?".
+
+**Found**, on the code as it stood, with no request sent (`DW-atlas-10-10`):
+
+- The PyPI JSON store writes its marker from the failures of one run. With the live flag off a run asks one part of the list, 200 projects unless a limit is set, so the next part's answers remove the marker of a project that was never read.
+- With the flag on and a limit set, a failed project that the next run does not reach loses its marker in the same way.
+- With the flag on and nothing to ask, a run whose serial snapshot holds other projects, but not the failed one, removes the marker too.
+- An answer that could not be written is lost in the same way: the next part's write removes the marker that named the failed write.
+
+So Story 10.11 has the store keep the names:
+
+- **A project that failed stays named until the store holds an answer for it.** The names stand beside the store, as those of the projects PyPI does not serve do, each with its cause: a status, a type or a few fixed words, never an exception's text. A project whose answer could not be written is named too. The names are kept after each part of a run, so a run that breaks off loses only the part it was in.
+- **The marker counts every project so named that is still a candidate**, whichever run it failed in. One that was read, that PyPI does not serve, or that the mapping no longer names is not counted. A run in which nothing answered, a write failed or the limit is 0 gives that reason instead, as before.
+- **What is asked, and when, does not change.** With the flag off a failed project waits for its turn in the rotation, so the marker can stand for many runs. It is true that long. One case names a project the store already holds, or knows to be gone: it fails with the flag off and is current when the flag goes on, so nothing asks it until its serial moves or its 30 days are over.
+
+Owner `spec-pyforge-atlas` (Epic 10, Story 10.11; no requirement changes).
