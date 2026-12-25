@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: 79c93e2b81975d6a
-story_count: 187
+source_fingerprint: c463b0e3e8d69cf5
+story_count: 188
 test_file_count: 197
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 187
+- **Stories parsed:** 188
 - **Epics parsed:** 58
 - **Test files inventoried:** 197 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `79c93e2b81975d6a`
+- **Source fingerprint:** `c463b0e3e8d69cf5`
 
 ## Risk Assessment
 
@@ -307,6 +307,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 2.2 | Define the Data Catalog for all sources + outputs | none observed |
 | 2.3 | Implement `IncrementalParquetDataset` for TTL gating | none observed |
 | 2.4 | the TTL hook takes the call Kedro makes, and each incremental dataset gets it... | none observed |
+| 2.5 | what each run fetches again, and where a TTL gate can stand | none observed |
 | 3.1 | Port the conda-side backbone phases into Kedro nodes | none observed |
 | 3.2 | Port the PyPI & Vulnerability pipelines | none observed |
 | 3.3 | Re-expose the data surface as Kedro-API-native MCP tools | none observed |
