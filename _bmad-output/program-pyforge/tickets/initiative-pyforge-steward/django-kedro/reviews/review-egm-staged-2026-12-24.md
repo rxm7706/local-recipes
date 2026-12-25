@@ -112,28 +112,114 @@ sensitive is sent by name only and refused in the form; a run called `lost` that
 with the later report beside it; the date for the comparison of the two alternatives (the first code of the
 thin path); and the date by which a band is agreed.
 
-## The spine: nothing decided yet
+## The spine: what was decided
 
-The spine's 98 findings are open. The resolve step has not run on it, and it is unedited. Its three Blockers, as
-the reviewers raised them: a taken-over web process can reach project secrets through imported files and
-settings that are not sealed (a reading of the design; the reviewer tested nothing); the evaluation of
-alternatives is incomplete and has no section of its own; and "It needs no change to a node or a catalog entry"
-is stated as a fact before anything is built.
+The plugin's resolve step classed all 98 findings for a fix; none was contested, declined or escalated. A
+subagent acting as the architect drafted the classes and the exact edits. Upstream recommends that the session
+which wrote the document resolves it; the spine was written by a specialist subagent, so no such session existed.
+
+1. **Reviewed before the operator saw it.** The PRD's accepted text had needed ten corrections after it was
+   applied. So this time six reviewers who had not written the draft read the proposed text first, each with
+   one scope: references to the PRD and the rulings; the spine against itself; facts about the libraries, read
+   in the installed source; the security of the design; and whether each finding was answered (two reviewers).
+   All six failed the first draft, with 21 Major findings between them. All passed at the fourth round. A fifth
+   round fixed small points, and three of the reviewers then passed the revision for the operator's decisions.
+2. **Two calls of the lead session,** which the operator could overrule and did not.
+   - The proposed text follows the PRD as approved. The first draft added about fourteen refusals, waits or
+     duties for users that no PRD line has. Most were dropped. Of the rest, some are rows in the spine's table
+     of differences, and all are listed below under *What a user can meet*.
+   - The claim that a taken-over web process reaches no project secret was withdrawn, not defended. Two drafts
+     of walls that would make it true failed the security review, because each could be walked around. The
+     spine now says once that whoever takes over the web process, the gateway, the account for runs or the
+     database is assumed to get the secrets of every project that runs afterwards, and to be able to falsify a
+     record. The walls between projects, between roles and around project code (ruling 10) stay as claims.
+3. **Four decisions.** The operator took them one at a time. They are rulings 39 to 42 of the
+   [Dream](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23).
+4. **All edits together.** The operator then accepted all 182 edits in one step, and did not rule on the
+   findings one by one. The spine is now version 1.1.0 and has 2,109 lines. Its 71 decisions keep their ids and
+   their order.
+
+How the three Blockers were answered: the false claim about a taken-over web process is withdrawn, and a list
+says what the design does not protect; a new section, *Alternatives considered*, holds the comparison that
+ruling 37 asked for; and the sentence "It needs no change to a node or a catalog entry" now states an intent
+that the reference run tests.
+
+Four statements of the earlier spine about the libraries were wrong and are corrected from the installed source
+of Kedro 1.9.0 and `kedro-dagster` 0.8.1: Kedro picks the pipeline first and then resolves every credential of
+the catalog; the client needs Python 3.11; a launch can change the parameter values of a step; and pipeline hooks
+cannot be relied on under Dagster.
+
+**Readings that go past a ruling's words.** They came in with the edits. The lead session showed the operator
+the readings on rulings 40 and 42 and pointed to the full list; the operator then accepted the edits together.
+None was confirmed one by one, and each can be struck.
+
+- Ruling 30: the hook needs lines 4 to 6 and 8 to 12 of `E22`, and no container; a project is registered before
+  anyone has fetched it; the web process itself calls a silent reported run `lost`.
+- Rulings 28 and 24: until packages by others arrive (`E32`), the protocol of an extension point may change from
+  release to release.
+- Ruling 33: which epic reads `uv.lock` before release Prove ends is left to the product owner.
+- Ruling 35: releases Run, Watch and Repeat are load-tested at the estate's own load.
+- Rulings 36 and 38: if `E19` moves to release Watch, the date of ruling 38 stays before release Run ships.
+- Ruling 38: the record's digest covers each field from release Run on, so that any remedy can still be built.
+- Ruling 41: the first release assumes the loss and says so; the walls between projects, between roles and
+  around project code are not touched.
+- Ruling 40: the PRD's condition is kept. A run that needs over 60 seconds to its first node still brings
+  ruling 10 back to the operator.
+- Ruling 42: every run of a blocked commit that has not started is refused; one that already waits ends as
+  `cancelled`; one that is going on is not stopped. An owner can lift a block. A block covers neither the commits
+  built on the blocked one nor the versions that it already wrote.
+
+**Where the spine now departs from the PRD.** Six places, each a row in the spine's table of differences:
+
+| PRD line | What the spine says |
+|---|---|
+| `E01`, lines 6 and 15 | An administrator can raise a project's disk limit only up to a ceiling that the install sets, 50 GB (*proposed*), and a run with a raised limit waits until the whole ceiling is free. A limit that is neither the default nor the ceiling holds only if the containment trial finds a way to read what a job uses |
+| `E01`, line 2 | A request with parameter values names a commit that the service has read, and no branch or tag |
+| `E02`, line 10, and the check of INV-17 | The policy of a viewer's page blocks what the page loads. The page can still send what it shows elsewhere |
+| `E03`, line 6 | An owner cannot name the type or the credentials of a dataset for a form |
+| `E05`, line 11 | After a new repository address a commit runs again, in a replay too, only if a listed branch there holds it |
+| `E05`, line 11 and `E07`, line 2 | From `E05` on an owner can block one commit, and every run of it is refused (ruling 42) |
+
+**What stays open in the spine.** The operator decides again, before the product is offered to an outside team,
+whether it needs a design against a taken-over component (ruling 41). How the supervisor learns what a job's
+disk use is, and so whether a disk limit that is neither the default nor the ceiling can be held, is left to the
+containment trial;
+three ways that were written down in turn did not survive a reading of the installed tools.
+
+**What a user can meet that no line of the PRD has.** The spine's decisions hold these rules, and the resolve
+report lists them as new commitments. Each new value among them is marked *proposed* in the spine.
+
+- A disk limit above the ceiling, or another number of files in a workspace, needs the root step again.
+- A run of a project with a raised disk limit waits until the whole ceiling is free.
+- A lowered disk limit, or one between the default and the ceiling, holds only if the containment trial finds a
+  way to read what a job uses.
+- A new environment cannot be built while the space set aside for environments is full.
+- A job of another kind than a run also ends after the project's time limit, 1 hour by default.
+- A fetch, check, compare or export job can wait behind slow jobs of other projects, each up to its time limit.
+- An import made while a run carries the dataset is recorded, and the next run does not see it. To keep both,
+  the owner puts the change into the run's version and imports the result.
+- The API refuses a request with values before release Watch, and after that one that names a branch, a tag or
+  a commit which the service has not read.
+- A timer is refused, and paused after three starts, when its commit names one of its parameters as sensitive.
+- An owner cannot name the type or the credentials of a dataset for a form.
+- After a new repository address an owner enters the secrets again, and an earlier run can be replayed only if
+  a listed branch at the new address holds its commit.
+- From `E05` on, a replay, a timer or a request of a commit that an owner has blocked is refused (ruling 42).
+- A restore needs the public half of the key that signs backups, and refuses a backup with another signature.
 
 ## What other files owe
 
-The edits stayed inside the PRD. These files still say what they said before rulings 27 to 38, and before the
-PRD changed.
+The edits stayed inside the PRD and, after it, the spine. These files still say what they said before.
 
 | File | Owner | What is needed |
 |---|---|---|
-| The spine | Architect | Let `E16`, with the sign-in and registration it needs, be built beside the thin path, and say which parts of `E22` those are (ruling 30). Compare the estate's Dagster translation behind a sign-in, and a virtual machine for each run, with the plan (ruling 37). Move from Kedro 1.6.0 to 1.9.0 and later, with `pixi.lock` from Run and `uv.lock` before Prove ends (ruling 33), and drop "a team's own server may be 16 or 17" from django-kedro:AD-58 until `E11`. Cite rulings 31, 32 and 34 where a choice is no longer the draft's, and close its open questions on six accounts and on the thin path. Run the load test at the estate's own load until Prove, and size the reference machine's disk from the reference run (ruling 35). Narrow local accounts to one, and note in the test of django-kedro:AD-4 that people without a grant come from the test suite until `E05` (ruling 29). Drop the rows of its table of differences that the PRD now agrees with |
-| The spine | Architect | Decide what the PRD could only propose: whether a closed record can take a late report; the rule for sensitive parameters; what makes the daily backup, and the time to restore; the published fingerprint, former keys and the release key; a date for blanking a value that fits ruling 38; whether a parameter's description travels with its type. In its deferred decisions, move the fingerprint of an outside file from `E08` to `E07` and add the agent's own credential to the row on `E10`. Under *How the design meets the OKRs*, correct the source of OKR-11, which names the record alone |
-| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Hold the parts page and its sketches (ruling 28), say whether the page *What is on here* and the parts named at the foot of every page wait with it, and change the eighth task for outside people, which needs that page. Answer its open question on the timer and the parts page: the timer belongs to the first release, and the page is held. Show one account until `E05` (ruling 29). Rename the button "Replay exactly". Add places for a person's tokens, a project's reporting tokens, a timer that missed a time, and a `lost` run that reported later |
+| The PRD | Product manager | Take over the six rows above. For ruling 42 that is a new line in `E05` (an owner blocks one commit by its id and can lift the block, each act an audit event; every new run of it is refused, one that waits is cancelled, one that is going on is not stopped), a clause in `E05`, line 11, a third cause in `E07`, line 2, and a blocked commit among the causes of `refused` in the diagram of the run states (line 539). Only if the containment trial finds no way to read what a job uses: say in `E01`, line 6 that a disk limit cannot be lowered below the default or set between the default and the ceiling, and that a job with a full quota ends as `failed` unless its code catches the write error. Correct four sentences of fact: the order in which Kedro resolves credentials (line 277); "the translators for Dagster and Airflow do not pass the values of a form" (line 1830), since `kedro-dagster` 0.8.1 lets a launch change a step's values; "No DuckDB tool opens such files as tables" (line 1850), since DuckDB reads plain Parquet; and the link at lines 1821 to 1823, which points to a table that the spine no longer has. Mark as ruled what rulings 39 and 40 settle (lines 1820, 1831, 1841, 1875, 1914 and 1980). In `E16`, *Delivers*: a job that `kedro-dagster` made reports its end only if it holds a step for it, and even then only a run that succeeds reports it truly. The row on personal data (line 1885) and the sentence that the spine's author has read version 1.5.0 (line 1930) are out of date. The decision rows that fall due at `E22` fall due with the first code (ruling 30). Two citations stand beside the wrong decision of the spine, in `E25` and in `E23`, line 1. Optional lines: in `E16`, line 5, that silence counts while the service is up; in `E20`, that an owner enters the secrets again after a new repository address; in `E01`, two refusals that a person meets (a request above the whole memory budget, and a package that the lock names only as source) |
+| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | As before: hold the parts page and its sketches (ruling 28), say whether the page *What is on here* and the parts named at the foot of every page wait with it, change the eighth task for outside people, show one account until `E05` (ruling 29), rename the button "Replay exactly", answer the open question on the timer and the parts page. New places for: a person's tokens and a project's reporting tokens; a timer that missed a time; a `lost` run that reported later; secrets that must be entered again after a new repository address; a request refused for a sensitive parameter; an import that the newest version does not hold; a disk limit above the ceiling; a host called untested; from `E05` on, blocking a commit, lifting the block, and a replay that is refused for it; and the check of groups every 5 minutes, which may hold a page for up to 5 seconds |
 | The stress test | Product manager | Point its open question "by hook or by OpenLineage" to the PRD's decision row |
-| The test design | Test architect | Scenarios for the 18 new lines and the changed lines of `E22`; none for the held lines `E17` 2 and `E08` 6; accounts and grants that the suite makes for Run and Watch; Kedro 1.9.0 in place of 1.6.0; a change to the gate `QG-010`, which measures at the reference load in Watch, since that load applies from Prove (ruling 35) |
-| Steward's ticket | Product owner | Read its open questions on `django-kedro` again: several are answered, the OKR bands no longer hold the unit back, and the date on personal data moves to before release Run ships kept files (ruling 38). Its source line names rulings 1 to 26. No change to a requirement line follows from this review |
-| The trials epic and the four Run epics | Product owner | The trials epic says that nothing else is built until both trials are read, and the order of the epics puts `E22` after the trials and `E16` after `E22`: both go against ruling 30. The epic of `E22` still invites people to local accounts (ruling 29). The counts of numbered lines and the copied OKR rows are stale |
+| The test design | Test architect | As before: scenarios for the PRD's 18 new lines and the changed lines of `E22`; none for the held lines `E17` 2 and `E08` 6; accounts and grants that the suite makes for Run and Watch; a change to the gate `QG-010`, since the reference load applies from Prove (ruling 35). New: Kedro 1.9.0 and Python 3.11 as the floors; two hosts in the containment trial, and a host with SELinux called untested until it is tried by itself; two disk quotas for each slot, the bar for a way to read what a job uses, and a file system for each slot as the fallback; the web process as the server of viewers. New cases: a project that asks for another's secret; a job whose code came from another address; other bytes than the orders name; a run with a raised limit that fills the disk while the supervisor is down; a slow job in the short lane that ends at its time limit; a request with values before release Watch; a timer whose value has become sensitive; a replay after the repository moved; a late report; "latest" when two runs end in another order; an import while a run carries the dataset; from `E05` on a blocked commit, in a replay, a timer, a new request and a run that waits; the audit function under concurrency; a connection through the relay during an upgrade; a backup that somebody else made; the memory and the waiting time of a check job; and the delay of a door behind a large save |
+| Steward's ticket | Product owner | Read its open questions on `django-kedro` again: most are answered now, the OKR bands no longer hold the unit back, and the date on personal data moves to before release Run ships kept files (ruling 38). Its source line names rulings 1 to 26. A requirement for the block of a commit comes with `E05` (ruling 42). No change to a requirement line follows from this review by itself |
+| The trials epic and the four Run epics | Product owner | The trials epic says that nothing else is built until both trials are read, and the order of the epics puts `E22` after the trials and `E16` after `E22`: both go against ruling 30. The epic of `E22` still invites people to local accounts (ruling 29). The counts of numbered lines and the copied OKR rows are stale. The containment trial has two hosts, and the web process serves the viewers |
+| The reference project, `orchestration/definitions.py` | Keeper of the reference project | Its comments say that a running daemon enforces the time tag of each step. Dagster 1.13.28 reads that tag from the run's tags only, and the project sets it on steps, so nothing enforces it |
 
 ## What was not checked
 
@@ -145,3 +231,9 @@ PRD changed.
   It checked every edit by machine (each replaced text stood exactly once, no two edits overlapped, every
   local link and table still holds) and did not read each remaining edit word by word before the operator
   ruled on it.
+- For the spine: nothing was run and no web page was opened. What its text says of disk quotas for a user id
+  under rootless Podman, of virtual machines and of an old gateway process that keeps its connections through
+  an upgrade is general knowledge, marked so in the text, with a row in a trial where there is one. The
+  operator accepted the 182 edits together and did not rule on each. The reviewers read all of them but the last
+  nine small fixes, which only the lead session read. The fifteen fixes of the fifth round were read by two of
+  the six, inside a later diff.
