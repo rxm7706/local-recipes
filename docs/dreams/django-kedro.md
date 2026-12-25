@@ -411,3 +411,8 @@ An agent may propose a description or a term; a person accepts it, and the recor
   1.1.0 carries rulings 27 to 42, starts from Kedro 1.9.0, and departs from PRD 1.7.0 in six places, each a row
   in its table of differences. The PRD, the design, the test design and steward's ticket do not carry these
   changes yet, and the record of the review lists what each of them owes.
+- **2026-12-25, the PRD catches up.** PRD version 1.8.0 takes over the six places where the spine departed from
+  it, corrects four sentences of fact, and marks what rulings 39 to 42 settle. `E05` gains a line for the block of
+  a commit, and the branch list now holds from release Run on. The operator accepted the 47 edits together. The
+  design, the test design and steward's ticket are still behind, and nobody has said who may change a project's
+  repository address.
