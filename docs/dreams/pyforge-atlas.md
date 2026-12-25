@@ -3124,12 +3124,14 @@ Two rows that Stories 10.8 and 35.6 left open. The operator chose them together 
 
 - The Basilisk advisory, Basilisk detail and migration detail stores say `not yet populated` or `no detail partitions yet` when a read finds nothing. Filled afterwards and read again, they give their rows and still say it (`DW-atlas-10-8-2`).
 - The same stores let an offline read write over what a refresh said. `detail fetch failed for 3 of 10 ids` became `offline: no Basilisk fetcher wired`, so a good read that removed only a read's words would have removed the failure too.
-- When GitHub refuses one upstream repository inside a batch it answered, the store writes that row with no version and leaves no marker. When it refuses the fields inside the repository, the row says `no tags`. The feedstock half keeps the last-good row and marks the store (`DW-atlas-35-6-4`).
+- When GitHub refuses one upstream repository inside a batch it answered, the store writes that row with no version and leaves no marker. When it refuses the fields inside the repository, the row says `no tags`. The feedstock half keeps the last-good row and marks the store (`DW-atlas-35-6-4`), but only for a whole repository: a field GitHub refuses inside a feedstock is written empty over the last-good value, with no error and no marker.
 - With the flag off, a refresh in which only some repositories failed leaves no marker, removes one an earlier refresh left, and writes empty values over the good ones.
 
 So Story 10.9:
 
-- **A read's words last until a read finds the data, and never replace a refresh's**, in the Basilisk advisory and detail stores and in both migration stores. A migration partition that cannot be read is said too.
-- **A repository GitHub refuses keeps its last-good values and marks the store**, in the upstream half and with the flag off, by the rule the feedstock half already has. A repository that is gone is not a failure, as before.
+- **A read's words last until a read finds the data, and never replace a refresh's**, in the Basilisk advisory and detail stores and in both migration stores. An offline refresh asked nothing, so its words count as a read's. Rows, a list or a partition that is there and cannot be read is said.
+- **A repository GitHub refuses keeps its last-good values and marks the store**, in the upstream half and with the flag off, by the rule the feedstock half already has. When GitHub refuses only a field, the repository keeps that field's last-good value beside the ones GitHub gave; this holds for the feedstocks too. The marker counts repositories, not the packages that name them. A repository that is gone is not a failure, as before.
+
+Not done here: the GitLab, Codeberg, registry and PyPI JSON stores also leave no marker when only some requests fail, and a host or registry store writes an empty version over a good one (`DW-atlas-10-9`).
 
 Owner `spec-pyforge-atlas` (Epic 10, Story 10.9; no requirement changes).

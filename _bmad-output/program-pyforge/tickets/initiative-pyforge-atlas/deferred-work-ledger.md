@@ -5995,6 +5995,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
   resolution: 2026-12-25 — fixed: atlas Story 36.4. While the store holds a partial catalog, `BasiliskPackagesDataset.save` keeps that reason first in the marker (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py:944): a run that is not due leaves it in place, and a run that wrote nothing is named after it (:954), so only a refresh that writes the store removes it. A walk that stops short over a whole catalog says `last-good kept` (:760), and its marker is cleared as before. Test nodes `tests/unit/datasets/test_basilisk.py::test_a_run_inside_the_cadence_keeps_the_marker_of_a_partial_walk`, `tests/unit/datasets/test_basilisk.py::test_a_run_that_writes_nothing_keeps_the_partial_reason_first`, `tests/unit/datasets/test_basilisk.py::test_a_whole_store_is_not_held_partial_by_a_walk_it_outlived` and `tests/unit/datasets/test_basilisk.py::test_a_partial_store_is_walked_again_when_the_requests_cadence_has_passed`.
+  verified: 2026-12-25 — fixed, and read again after atlas Story 10.9 moved the file: the three lines above are now src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py:941, :951 and :757. That Story changed the Basilisk advisory and detail stores, not this one.
 
 ### DW-atlas-35-6-3: A single failed read of a GitHub, host or registry store marks it "store unreadable", a later good read does not clear that, and since atlas Story 35.6 the GitHub store keeps the marker until its next refresh.
 
@@ -6086,6 +6087,17 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   evidence: 2026-12-25. Found by the second independent review of atlas Story 10.8, which forced the order of the two steps: `_clear_read_marker` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:223`) reads the marker, a refresh in another process writes its own, and the delete removes that one. The time between the two steps is very short, and only a marker a read had written opens it. A lock, or a rename before the look, would close it. Severity low: the next refresh that fails marks the store again.
   location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:223
   origin: spec-deferred 651597c8f9e9 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-25 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-10-9: The GitLab, Codeberg, registry and PyPI JSON stores leave no stale marker when only some of their requests fail, and a host or registry store writes an empty version over the last-good one.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-post-audit-remediation-round-3-findings/tickets/story-three-stores-say-when-they-are-stale-and-only-then-result.md`
+  summary: The GitLab, Codeberg, registry and PyPI JSON stores leave no stale marker when only some of their requests fail, and a host or registry store writes an empty version over the last-good one.
+  evidence: 2026-12-25. Found while atlas Story 10.9 fixed the same fault in the GitHub store, and run with no network: two packages were fetched well, then fetched again with one failing. The host store (`codeberg`) and the registry store (`npm`) then held no version for that package, its `last_error`, and no marker. Their run marks itself only when the host stopped it (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py:588`), and only then is a failed row kept from the store (`:572`). The PyPI JSON store kept the old row and said nothing: it marks only a batch in which every request failed (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py:1510`, `:1596`). The fix the GitHub store has would do: carry the last-good values over and name how many failed. Severity low: the failed rows of a host or registry store carry their error, and each store asks again at a later refresh.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py:588
+  origin: spec-deferred 0d0c89953990 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-25 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open

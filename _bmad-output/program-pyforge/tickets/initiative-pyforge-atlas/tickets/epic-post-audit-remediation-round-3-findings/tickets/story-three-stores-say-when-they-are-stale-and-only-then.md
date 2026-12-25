@@ -14,7 +14,7 @@ flag-exempt: no-new-user-surface   # existing markers are corrected; no command,
 
 ## Description
 
-A read that finds the data removes the stale marker an earlier read left in the Basilisk advisory and detail stores and in both migration stores, and a read no longer writes over what a refresh said. The GitHub store marks itself stale when GitHub refuses one upstream repository inside a batch it answered, and when only some repositories fail with the flag off; in both, the repository keeps its last-good values.
+A read that finds the data removes the stale marker an earlier read left in the Basilisk advisory and detail stores and in both migration stores, and a read no longer writes over what a refresh said; data that is there and cannot be read is said. The GitHub store marks itself stale when GitHub refuses one repository, or a field of one, inside a batch it answered, and when only some repositories fail with the flag off; what GitHub did not give keeps its last-good value.
 
 ## Requirements
 
