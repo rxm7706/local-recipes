@@ -2,10 +2,10 @@
 title: "[NAME]: working backwards from the first public release"
 template: prfaq
 label: "PRFAQ (Working Backwards)"
-version: 1.3.0
+version: 1.3.1
 status: draft
 created: "2026-12-23"
-updated: "2026-12-23"
+updated: "2026-12-25"
 sources:
   - "../../../../../../docs/dreams/django-kedro.md"
   - ../research/t4-kedro-ecosystem.md
@@ -360,7 +360,7 @@ disciplined and keep the product off ground that schedulers and trackers already
 | Is project code trusted, and what isolates a run? | Architect proposes, operator rules | Before architecture |
 | Who is the first customer, and will three teams commit? | Analyst | Before the run engine is built |
 | Record first, or run button first? | Operator, after the interviews | Before the PRD is final |
-| Do runs started elsewhere belong in the record, by hook or by OpenLineage? | PM | At the PRD |
+| Do runs started elsewhere belong in the record, by hook or by OpenLineage? They belong (the PRD's epic `E16`). What the hook sends is a row of the PRD's table [Decisions someone must take](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#decisions-someone-must-take) | PM | At the PRD |
 | Does the record need tamper evidence? Some rules, such as the [DORA logging standard](https://publications.europa.eu/resource/celex/32024R1774) for financial firms, ask for it | PM with counsel | At the PRD |
 | At what table size does JSONB stop being sensible? | Architect | Before the PRD is final |
 | How is personal data deleted beside a lasting record? | PM with counsel | Before storage design |

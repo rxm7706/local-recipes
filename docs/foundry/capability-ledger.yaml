@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-12-24"
-source_sha: "ce7a876798113cf5e09748c71f4d9d80f64da9f4"
+updated: "2026-12-25"
+source_sha: "e27a2cd891a69d11945999cff7f9d8c8d1060a66"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -5144,7 +5144,7 @@ capabilities:
   - id: DJKDRO-CAP-8
     spec: django-kedro
     station: pyforge-steward
-    heading: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked as reported. (E16, INV-24)
+    heading: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
@@ -5397,6 +5397,14 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-12-24"
+  - id: DJKDRO-CAP-40
+    spec: django-kedro
+    station: pyforge-steward
+    heading: WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-12-25"
   - id: PLTFRM-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

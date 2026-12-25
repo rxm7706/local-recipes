@@ -1,9 +1,10 @@
 ---
 name: '[NAME] console'
 status: draft
-updated: 2026-12-24
+updated: "2026-12-25"
 sources:
   - ../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md
+  - ../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md
   - ../../../../../../docs/dreams/django-kedro.md
   - ../../../../../../docs/dreams/pyforge-unifying-strategy.md
   - ../../../../../../docs/reference/library-llms-full.md
@@ -72,7 +73,7 @@ flowchart TD
     DB -. source line .-> VER
     F[Find, on every page] --> RUN
     F --> VER
-    ADM[Administration] --> PARTS[Parts]
+    ADM[Administration] -. later .-> PARTS[Parts]
     W[Waiting for you] -. later .-> RUN
 ```
 
@@ -80,29 +81,28 @@ flowchart TD
 
 | Place | Address | Reached from | What it is for | When |
 |---|---|---|---|---|
-| Set-up | `/setup/` | The link the installer prints | Make the first account, run the sample, choose how people sign in | E06 |
-| Sign in | `/sign-in/` | Any address, signed out | Sign in, then return to that address | E01, E05 |
+| Set-up | `/setup/` | The link the installer prints | Make the first account with its second factor, run the sample; from `E05` on, connect an identity provider if there is one | E01, E05, E22 |
+| Sign in | `/sign-in/` | Any address, signed out | Sign in, then return to that address | E05, E22 |
 | Projects | `/` | The top bar | Every project this person may see, with its last run and what is going now | E03 |
-| Register a project | `/projects/new/` | Projects | Name a repository and a directory | E01 |
+| Register a project | `/projects/new/` | Projects | Name a repository and a directory | E22 |
 | One project | `/p/churn/` | Projects | Its pipelines, and the tabs below | E03 |
 | Run form | `/p/churn/pipelines/scoring/` | Project, or a past run | Fill in and start | E01, E03 |
-| Timer, and all timers of a project | `/p/churn/pipelines/scoring/timer/`, `/p/churn/timers/` | Run form, project | See and set when a pipeline runs by itself | Ruling 18 |
+| Timer, and all timers of a project | `/p/churn/pipelines/scoring/timer/`, `/p/churn/timers/` | Run form, project | See and set when a pipeline runs by itself | E18 |
 | Runs | `/runs/`, `/p/churn/runs/` | Top bar, project tab | Find a run by project, pipeline, person, state and where it ran | E03 |
 | A run | `/p/churn/runs/418/` | Runs, form, dataset version | Watch it; afterwards, read its receipt | E01, E02 |
 | Before a replay | `/p/churn/runs/418/replay/` | A receipt | See what can be repeated, then start | E07 |
 | Two runs compared | `/p/churn/compare/412...418/` | A receipt, Runs | See what changed | E07 |
 | Export | `/p/churn/runs/418/export/` | A receipt | Make the evidence bundle | E08 |
-| Datasets | `/p/churn/datasets/` | Project tab | Every dataset the project's runs wrote | E04 |
-| A dataset | `/p/churn/datasets/scores/` | Datasets, a receipt | Its versions, and which one was in use on a day | E04 |
-| A dataset version | `/p/churn/datasets/scores/v31/` | Dataset, receipt, dashboard | Which run wrote it, what it holds, who reads it | E04 |
-| Access | `/p/churn/access/` | Project tab | Who may see, run and manage; which projects may read | E05 |
-| Project settings | `/p/churn/settings/` | Project tab | Secrets, limits, places, own links, first page | E01, ruling 15 |
+| Datasets | `/p/churn/datasets/` | Project tab | Every dataset the project's runs wrote | E19 |
+| A dataset | `/p/churn/datasets/scores/` | Datasets, a receipt | Its versions, and which one was in use on a day | E19 |
+| A dataset version | `/p/churn/datasets/scores/v31/` | Dataset, receipt, dashboard | Which run wrote it, what it holds, who reads it | E04, E19 |
+| Access | `/p/churn/access/` | Project tab | The project's reporting tokens; from `E05` on, who may see, run and manage, and which projects may read | E05, E16 |
+| Project settings | `/p/churn/settings/` | Project tab | Branches whose commits may run and, from `E05` on, blocked commits; packages that may be built from source; secrets, limits, places, own links, first page | E01, E05, E20, ruling 15 |
 | Dashboards | `/p/churn/dashboards/` | Project tab | Dashboards of the project, with the versions each shows | Part, ruling 15 |
 | Kedro-Viz hand-off | `/p/churn/pipelines/scoring/explore/` | "Open in" | Leave for a page the project controls | E02, part |
-| Administration | `/administration/` | The person's menu | Health, parts, people and sign-in, limits, record and audit, appearance | E06, INV-20 |
-| What is on here | `/parts/` | The foot of every page | Which parts are on, readable by everyone | Ruling 15 |
-| Your page | `/me/` | The top bar | Tokens, second factor, theme, density, time zone | E05 |
-| Find | `/find/?q=` | The top bar | One box for a run, a commit, a dataset, a digest | E03, E04 |
+| Administration | `/administration/` | The person's menu | Health, people and sign-in, limits, record and audit, appearance | E01, E21, E22 |
+| Your page | `/me/` | The top bar | API tokens, second factor, theme, density, time zone | E22 |
+| Find | `/find/?q=` | The top bar | One box for a run, a commit, a dataset, a digest | E03, E19 |
 | Not here | any | A wrong or closed address | One page for "does not exist" and "not yours" | E01 |
 
 **Room kept for later.** All but the template button have a sketch. None adds a second way to do something that exists.
@@ -111,6 +111,7 @@ flowchart TD
 |---|---|---|
 | Waiting for you | In the top bar, between Runs and the find box, with a count | E09 |
 | Agents | No place of their own. They appear in Runs, on receipts and in Waiting for you | E10 |
+| Parts, and What is on here | A tab of Administration; `/parts/`, readable by everyone and reached from the foot of every page, which then names the parts that are on | With the first part that a team chooses (`E17`; ruling 28) |
 | Start from a template | A second button beside "Register a project" | E12 |
 | More forms of Export | The same Export button, also on a comparison and on a dataset version | Ruling 16 |
 | About, the page nobody wrote | A project tab before Access | Ruling 16 |
@@ -120,7 +121,8 @@ flowchart TD
 
 **Chrome.** One top bar: the brand slot, Projects, Runs, the find box, Help, the person. A breadcrumb under it. Inside
 a project, one row of tabs: Pipelines, Runs, Datasets, Dashboards (part), About (later), Access, Settings. A tab that a
-person may not use is absent. The foot of every page names the version, the licence and the parts that are on.
+person may not use is absent. The foot of every page names the version and the licence, and the parts that are on once
+the Parts page has come (ruling 28).
 
 **Rules of address.**
 
@@ -169,13 +171,11 @@ joke. A sentence names who did a thing: Ana, the timer, Dagster, [NAME].
 - A number carries its unit. Thousands are set apart with a narrow no-break space.
 - The console never says "proof" or "guaranteed". It says what it fixed, saw or was told.
 
-**Words that differ from the PRD.** Two PRD nouns collide on the screen, so the console uses another word.
+**Words that differ from the PRD.** One does.
 
 | PRD noun | On the screen | Why |
 |---|---|---|
-| Dataset version, `committed` | Held | It would stand beside "commit 8f3c21d" and read as a git commit |
-| Environment lock | Package lock | The form also asks for a Kedro environment |
-| Kedro configuration environment | Kedro configuration | The same clash, from the other side |
+| `observed`, on a reported run | Checked | It names what the service did with a fact that it was told |
 | `pruned`, `unpinned`, and every run state | The same word, capitalised | |
 
 ## Component Patterns
@@ -208,27 +208,46 @@ Behaviour only. Looks are in [DESIGN.md](DESIGN.md#components); all sixteen are 
 
 | State | The page says | What a person can do |
 |---|---|---|
-| `requested` | Requested | Nothing; it lasts a moment |
-| `refused` | Refused, before anything ran, and which of the four is missing | Change and run |
+| `requested` | Requested, and the step that goes on: reading the commit, installing packages (131 of 214) or checking | Cancel |
+| `refused` | Refused, before anything ran, and which of the four is missing, or why else (see *A refusal*) | Change and run |
+| `refused`, after a failed install | Refused, before anything ran: its packages could not be installed | Read the install output |
 | `waiting` | Waiting for an approver, since when (E09) | Cancel; an approver decides |
 | `waiting`, after a change | This request changed at 10:51, so its approval no longer counts (E09) | An approver decides again |
 | `rejected` | Rejected by whom, with the reason (E09) | Change and run |
 | `queued` | Queued, 2nd in line. All 4 places are busy | Cancel |
-| `running`, before the first node | Preparing: installing packages, 131 of 214 | Cancel |
 | `running` | Running, 4 of 8 nodes done, 1 min 12 s of 1 hour | Cancel, pause updates |
 | `running`, after a cancel | Cancelling. Its processes have up to 30 s to stop | Nothing |
 | `succeeded` | Succeeded, and how many versions it wrote | Replay, change and run, compare, export |
 | `failed` in a node | Failed, in which node, with the error and its line | Go to the error, change and run |
-| `failed` before a node | Failed before it started: its packages could not be installed | Read the install output |
+| `failed` before a node | Failed before it started: its container could not be started | Run it again |
 | `stopped` | Stopped, and which limit it passed | See who can raise it |
 | `cancelled` | Cancelled, by whom | Change and run |
+| `cancelled`, by a block | Cancelled before it started, because Mirela blocked commit 8e35b31 at 10:02 | Choose another commit |
 | `lost` | Lost, its processes are gone, and when they were last seen | See which versions were finished |
+| `lost`, a reported run | Lost, last heard at 10:11:19. Nobody told [NAME] how it ended | See what it reported until then |
+| `lost`, then a late report | Lost, last heard at 10:11:19. At 10:21:40 it reported that it had succeeded | Read both. The state stays Lost |
 
 IF the service or its machine was down, THEN the receipt of a lost run shall give two times: when the run was last seen, and
 when it was declared lost.
 
+**Who may cancel.** From `E05` on a runner cancels their own runs, and an owner any run (`E05`, line 4). For anyone
+else the button is absent.
+
 **A node.** Not started, running, done, failed, stopped here, not reached, not reported, last seen running. IF a runner
 reports no nodes, THEN the console shall mark every node "Not reported" and shall show no progress figure.
+
+**A refusal.** Each names its reason and one next act (INV-30), at the field, on the receipt or in the API's answer.
+Seven that no sketch shows:
+
+| What is refused | The page says | The next act |
+|---|---|---|
+| A disk limit above the ceiling (`E01`, line 6) | 60 GB is above the ceiling of 50 GB that was set at install. A higher ceiling needs the root step of the install again | Enter 50 GB or less |
+| A run whose memory limit is above the machine's budget (`E01`, line 21) | A run of churn may use 16 GB of memory. All runs together have 12 GB on this machine | An administrator lowers the limit of churn |
+| A run whose lock names a package only as source, a local package by path excepted (`E01`, line 22) | The package lock names pyfoo 2.1.0 only as source, so it does not fix what a build of it makes | An owner allows it in the project's settings |
+| A value for a sensitive parameter (`E03`, line 10) | churn names `api_key` as sensitive, so a request cannot set it. The value was not kept | An owner sets it in the project's secrets |
+| A run of a commit on no listed branch (`E01`, line 16) | Commit c4a1f53 is on no branch that churn lists | Choose a commit on a listed branch |
+| A run of a blocked commit, from `E05` on (`E05`, line 14) | Mirela blocked commit 8e35b31 on 4 Nov 2027 at 10:02 | Choose another commit |
+| A replay (`E07`, line 2) | Run 418 cannot be replayed, and which cause it is: an input was pruned; its branch left the project's list; no listed branch at the new repository address holds its commit; an owner blocked its commit | Change and run |
 
 **A dataset version.** Held: the store has the rows. Pruned: the rows were removed on a day, by a rule; the record
 stays. Unpinned: the store was only told where it is, and it may have changed since.
@@ -244,25 +263,52 @@ stays. Unpinned: the store was only told where it is, and it may have changed si
 On the receipt of a reported run each line carries "Checked" or "Reported". Checked means that the service compared it
 with something it holds: the commit is in the repository, the store served the input. WHILE a reported run is going, the
 console shall say "Running, last heard 14 s ago" and shall offer no cancel.
+IF it has been silent for 3 minutes, counted while the service is up, THEN the console shall show it as Lost, with the
+time it was last heard (`E16`, line 5), and shall not say that it failed. A Dagster job that holds no step for its end
+always ends so, even when it went well (ruling 39).
 
-**A kept file.** A version may be a file and not rows. Its page gives the name, size and digest in place of columns, and a
-comparison says Equal or Different with no count of rows.
+**A kept file.** A version may be a file and not rows. Its page gives the name, size and digest in place of columns. A
+comparison counts the changed rows and columns of Parquet, CSV and JSON lines files. Any other file that changed is
+"Different, as bytes" (`E07`, line 4; django-kedro:AD-63).
 
 **A trial install** (ruling 22). IF the service was installed with no root, THEN the foot of every page shall say "Trial
 install: runs are less separated from the service", every receipt shall say so beside "Ran in its own container", and
 Health shall list it among the settings that are weaker.
 
-**A replay.** Its title line carries "Replay of 418". Its versions are never "Latest", and the dataset page says so.
+**An untested host.** IF the host runs SELinux, and until the containment trial has passed on such a host, THEN the
+installer and Health shall say "Untested: this machine runs SELinux, and nobody has tried yet whether a run stays
+contained there" ([what must be proved
+first](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md#what-must-be-proved-first)).
+
+**A replay.** The button is "Replay run". Beside it, before a replay and after one, stands "A replay repeats the
+ingredients, not the result" (`E07`, line 9). Its title line carries "Replay of 418". Its versions are never "Latest",
+and the dataset page says so.
 IF a pipeline writes outside the store, THEN the console shall name each target and ask before a replay writes it.
+
+**A blocked commit** (ruling 42). *Project settings* list the branches whose commits may run; an owner adds one or
+takes one off, which until `E05` is the only way to stop a commit (`E01`, line 16). From `E05` on an owner also blocks
+one commit there, by its id (`E05`, line 14). A dialog first says what follows: every new run of it is refused, a
+replay and a timer's run included; one that is queued or waiting ends as Cancelled; one that is going on is not
+stopped. It also says what the block does not reach: the commits built on this one, and the versions that it wrote,
+which an owner prunes on the page of each dataset. The row then reads "8e35b31, blocked by Mirela on 4 Nov 2027 at
+10:02", with "Lift the block". A form at a blocked commit says so in place of its Run button.
 
 **A comparison.** Equal, Different with the rows and columns that changed, or Not comparable with the reason. The first
 sentence of the page counts them.
+
+**A secret to enter again.** WHEN the repository address of a project has changed, *Project settings* shall show each
+secret that was entered for the old address as "Not set, since the address changed on 4 Nov 2027", and ask an owner to
+enter it again, first the credential that fetches a private repository (`E20`, line 8). Until that one is entered no
+run starts here. Until each other one is, a run starts with an empty entry for it (`E01`, line 19), and its receipt
+names it (`E20`, line 4).
 
 **A page.**
 
 | State | Treatment |
 |---|---|
-| Loading | Pages arrive whole. Only three things take longer: reading a new commit, counting changed rows, making an export. Each shows what it is doing and how long it took before, and goes on if the person leaves |
+| Loading | Pages arrive whole. Only three pieces of work take longer: reading a new commit, counting changed rows, making an export. Each shows what it is doing and how long it took before, and goes on if the person leaves |
+| The check of groups, from `E05` on | On a person's first request after 5 minutes the service asks the identity provider for their groups again, and the page waits for the answer, 5 seconds at most (`E05`, line 5; django-kedro:AD-43). It arrives late and whole; no other page stands in between |
+| The identity provider does not confirm | "Your identity provider did not confirm you, so this page stays closed. Runs go on." One button: "Try again" (`E05`, line 7) |
 | Empty | One sentence that says why it is empty, one that says what fills it, at most one button |
 | Nothing found | What was searched, and where to look instead |
 | No access | "Either no such page exists, or it belongs to a project you have no access to" |
@@ -312,23 +358,32 @@ The core works with every part off. A part adds to a slot; it never changes a pa
 | Dashboards | No tab, no "Shown in". See "With no dashboards" below | Vizro: the tab, "Shown in" on a version, the source line |
 | Asked by | A person, a token or a timer | The agent door: "Ana's agent, for Ana" |
 
+The PRD counts six [extension points](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#extension-points).
+What starts a run and what an agent can reach share the slot "Asked by". What a person looks at has two, "Open in" and
+"Dashboards". What leaves the product is no slot: it is the Export button.
+
 **Rules.**
 
 - A slot with one possible value shows a fact, not a control.
-- IF a part is off, THEN the console shall show nothing of it, except to an administrator on the Parts page. No page
-  advertises a part.
+- IF a part is off, THEN the console shall show nothing of it, except to an administrator on the Parts page, once that
+  page has come. No page advertises a part.
 - IF a part is on and does not answer, THEN its links shall stay and say since when, and the page around them shall work.
 - IF a project depends on a part that is off, THEN the service shall refuse its new runs and name the part. It shall never
   fall back in silence: not to another place, and not past an approval.
 - The live graph, the log and the receipt belong to the core. Kedro-Viz is for exploring, not for watching.
 
-**Which parts are on.** The foot of every page names them and links to "What is on here", which says in one line what each
-changes for the reader. An administrator turns one on at *Administration, Parts*: read what it changes, give its
-address, check the connection, turn it on. The page holds a table of what [NAME] can promise in each place a run can
-execute. Turning one off first names the projects that depend on it.
-Sketches: [Parts](wireframes/the-rest-of-the-map.html#state=parts), [turn one on](wireframes/the-rest-of-the-map.html#state=turnon),
-[turn one off](wireframes/the-rest-of-the-map.html#state=turnoff), [what is on](wireframes/the-rest-of-the-map.html#state=whatson),
-[a receipt with every part off](mockups/receipt.html#state=partsoff).
+**Which parts are on.** Held (ruling 28): the Parts page, "What is on here" and the names at the foot of every page
+come together, with the first part that a team chooses (`E17`). Until then no page lists the parts, and an
+administrator lists them and turns one on or off on the command line. This is what waits: the foot of every page names
+the parts that are on and links to "What is on here", which says in one line what each changes for the reader. An
+administrator turns one on at *Administration, Parts*: read what it changes, give its address, check the connection,
+turn it on. The page holds a table of what [NAME] can promise in each place a run can execute. Turning one off first
+names the projects that depend on it.
+Sketches, held with the page: [Parts](wireframes/the-rest-of-the-map.html#state=parts),
+[turn one on](wireframes/the-rest-of-the-map.html#state=turnon),
+[turn one off](wireframes/the-rest-of-the-map.html#state=turnoff),
+[what is on](wireframes/the-rest-of-the-map.html#state=whatson).
+Not held: [a receipt with every part off](mockups/receipt.html#state=partsoff).
 
 **Pages the project controls.** Kedro-Viz and Vizro pages come from project code, which is untrusted (ruling 10).
 
@@ -359,7 +414,7 @@ development is slowing. The page never leaves a hole where a chart might be. In 
 |---|---|
 | See what a run made | The receipt: each version with its rows, columns and digest |
 | See whether a figure moved | The comparison, with the rows and columns that changed |
-| Look at a chart | A picture that a node saved, shown as a picture on the version's page [ASSUMPTION: the files the store keeps may be pictures] |
+| Look at a chart | A PNG picture that a node saved, shown on the version's page (`E19`, line 7) |
 | Open the tool the team already has | A link of the team's own under "Open in" |
 | Take the rows away | Export |
 
@@ -374,7 +429,7 @@ Sketches: [dashboards](wireframes/the-rest-of-the-map.html#state=dashboards), [t
 |---|---|---|
 | A person | Theme, density, time zone; saved views with their columns, sort and filter | Your page; "Save this view" |
 | A project owner | The first page of the project, from blocks in an order: a note, saved views, dashboards, pipelines. Links of the team's own under "Open in". Where runs execute and rows live, among the parts that are on | Project settings |
-| An administrator | The name, the mark and its one hue; parts; limits | Appearance, Parts, Limits |
+| An administrator | The name, the mark and its one hue; limits; parts | Appearance; Limits; the command line, until the Parts page has come (ruling 28) |
 
 **Nobody may change** the words, shapes and hues of states; the four and their order; the questions of a receipt, their
 order and its last sentence; what the record holds; the columns Run and State in any list of runs. A receipt from one
@@ -385,18 +440,24 @@ Sketches: [a saved view](wireframes/the-rest-of-the-map.html#state=saveview), [a
 
 ## Timers
 
-A pipeline has at most one timer (ruling 18). It starts that pipeline and does nothing else: no waiting for another
-pipeline, no making up lost times.
+A pipeline has at most one timer (ruling 18), and an owner sets it (`E05`, line 4). It starts that pipeline and does
+nothing else: no waiting for another pipeline, no past dates filled in.
 
 - **In words.** "Every weekday at 07:00 in Europe/Berlin", chosen from lists, with the next three times written out.
   "Write it as cron" is there for who asks; a line that the lists cannot express is shown as cron, with its next three
   times.
-- **Whose rights.** The person who saved it. Runs say "Mirela, by the timer". IF that person can no longer run the
-  project, THEN the timer shall pause and say so, and an owner can take it over.
+- **Whose rights.** Those that the owner who saved it holds at each start. Runs say "Mirela, by the timer". IF three
+  starts in a row are refused for a cause that only a person can remove, THEN the timer shall pause, and the project's
+  page shall say why (`E18`, line 3): Mirela can no longer run churn; the commit is on no listed branch (`E01`, line
+  16); an owner blocked it (`E05`, line 14); it now names one of the timer's parameters as sensitive
+  (django-kedro:AD-15). An owner takes the timer over or changes it.
 - **Which commit.** Always this one, until someone changes it; or the newest commit of a branch at that moment.
   [ASSUMPTION: the first is the default]
-- **When it cannot start.** IF the last run is still going, or the service was down, THEN the service shall skip that time
-  and list it with the reason and a "Run it now" button.
+- **When it cannot start.** IF the last run is still going, or a git host or the identity provider does not answer,
+  THEN the service shall skip that time and list it with the reason and a "Run it now" button (`E18`, lines 3 and 4).
+- **After downtime.** WHEN the service returns after downtime, it shall start a timer once at most, and only for a time
+  that it missed less than 1 hour ago. That run says "Mirela, by the timer, 25 min late". Every other missed time joins
+  the list (`E18`, line 5).
 - **Where to see them.** A Timer column on the project's pipelines, and one page with every timer of the project: when,
   next, whose rights, how the last one ended, the tray, and the times that did not start. Two failures in a row put a notice on
   that page and on the project.
@@ -416,8 +477,10 @@ the run, the receipt and the timer.
    slide deck, a Markdown deck. On a timer only a file is offered, because nobody is there to look at a dashboard.
    With dashboards off, that choice is absent.
 2. **The session.** When the run ends, its page is the session: the dashboard, the files to take, what goes and what
-   stays, who else is looking, and "The session is open until 10:45". A notice comes 10 and 2 minutes before the end.
-   "Keep it open 30 min more" is one press. "End session now" asks once.
+   stays, who else is looking, and "Open until 11:45 at the latest. It closes sooner after 15 minutes without use"
+   (`E31`, line 1). A notice comes 2 minutes before 15 unused minutes are over, and "Keep it open", one press, counts
+   as use. A notice also comes 10 and 2 minutes before the latest end, 2 hours after the run, which no press moves.
+   "End session now" asks once.
 3. **The end.** The working data and its container are removed. A dashboard tab still open keeps the picture it last drew
    and answers nothing. IF the working data cannot be removed, THEN the page shall say what is still there and that the
    service keeps trying.
@@ -437,9 +500,24 @@ Sketches: [form](wireframes/the-rest-of-the-map.html#state=nform), [session](wir
 
 One list, one record, one set of rules (INV-8). An agent has no page, no icon and no lane of its own.
 
+**One account until `E05`** (ruling 29). Until then only the first administrator has an account (`E22`, lines 5 and 6),
+and it owns every project. Four places show what that one account needs:
+
+| Place | Until `E05` | From `E05` on |
+|---|---|---|
+| The last step of set-up | "How you sign in": with the password and the second factor of the first step, and the command on this machine that gives a new set-up code when that factor is lost (`E22`, line 13) | "How people sign in": connect an identity provider, or go on with the one account. Beside a provider that account stays as the recovery administrator (`E05`, line 1) |
+| Sign in | A password and the second factor | The same, until a provider is connected; then "Continue with your organisation", and a link for the recovery administrator |
+| *Access* | "You own churn. Nobody else has an account here", and the project's reporting tokens | Those tokens, and which projects may read; with a provider also who may see, run and manage |
+| *People and sign-in* | One account and its second factor. "Nobody else can sign in" | The same, until a provider is connected; then the provider, its groups, and who may register projects (`E05`, line 10) |
+
 - **Who asked** always has two halves: on whose behalf, and by which way in. "Ana, in the console." "Mirela, by the API
   with the token nightly." "Mirela, by the timer." "Ana's agent, for Ana, through the agent door." The first release
   already records both halves.
+- **Tokens.** A person makes, lists and ends API tokens on *Your page* (`E22`, line 14); an owner does so with a
+  project's reporting tokens on *Access* (`E16`, line 10). A row gives the name, what the token may do, which is never
+  more than its holder may, and the day it expires, one year ahead at most, with "End it". A new token is shown once,
+  as a copyable id under "Copy it now. [NAME] cannot show it again". A reporting token adds "Keep it out of the
+  repository. It can report runs of churn, and nothing else" (`E16`, line 2).
 - **Seeing agent work.** Runs can be filtered by "Asked by: agents". The state word an agent receives is the word on the
   page.
 - **Approving (E09).** "Waiting for you" lists requests. One request is one page: who asks, in whose name; the strip of
@@ -508,14 +586,15 @@ done, 1 running, 3 not started." Each node's name is its label, state, time and 
 
 - Politely: a node that starts or ends, the end of a run that went well, a copied id, a connection that returned. At most
   one message every 5 seconds; several become one: "3 more nodes done, 12 of 40". [ASSUMPTION: 5 seconds]
-- At once: a run that failed, stopped or was lost; a lost connection; a form that was not accepted; a session that ends in
-  2 minutes.
+- At once: a run that is refused, fails, is stopped or is lost; a lost connection; a form that was not accepted; a
+  session that ends in 2 minutes.
 - Never: log lines as they arrive. A count of new warnings and errors joins the polite message.
 
 **Motion and colour.** Nothing loops. A changed node, row or line fades once in 600 ms, or not at all when the reader asks
 for reduced motion. "Pause updates" stops everything that changes by itself. State never rests on hue.
 
-**Time.** A session or sign-in that is about to end says so at least 2 minutes before, and one press extends it.
+**Time.** A session or sign-in that is about to end says so at least 2 minutes before, and one press extends it. One
+end cannot be moved: 2 hours after a run that keeps no data (`E31`, line 1).
 
 **Checks, each release.** An automated scan of every page in both themes. A keyboard walk through the five moments. A
 screen-reader walk through the same five, with NVDA in Firefox and VoiceOver in Safari, that ends with the listener
@@ -536,13 +615,17 @@ code; parameters; tags; the strip "This run will use"; Run.
   longer fits.
 - The form sends the commit id it shows, never the branch name. What a person saw is what runs.
 - The strip fills in as the form changes, inputs included, so nothing in the run is a surprise.
+- A parameter that the project names as sensitive stands in the form by name, with no field: "Sensitive. An owner sets
+  it in the project's secrets" (`E03`, line 10). The strip and the receipt show its name too, and never a value
+  (django-kedro:AD-14).
 - States: [ready](mockups/run-form.html#state=ready), [no parameters](mockups/run-form.html#state=empty),
   [reading a commit](mockups/run-form.html#state=reading), [a value breaks the rule](mockups/run-form.html#state=bad),
   [no package lock](mockups/run-form.html#state=nolock), [the project cannot be read](mockups/run-form.html#state=unreadable),
   [the branch moved](mockups/run-form.html#state=moved), [no answer from the service](mockups/run-form.html#state=lost),
   [no right to run](mockups/run-form.html#state=viewer), [with Dagster on](mockups/run-form.html#state=place).
-- A value that breaks a rule makes no run. A request that the service refuses, because one of the four is missing, makes a
-  run in state `refused` with a receipt of its own.
+- A value that breaks a rule makes no run, and neither does a value for a sensitive parameter. A request that the
+  service refuses because one of the four is missing, a step before the run failed, or its commit is on no listed
+  branch or blocked makes a run in state `refused` with a receipt of its own.
 
 ### Watch the graph and the log
 
@@ -566,7 +649,9 @@ notice; the strip; graph beside log.
 seven questions, the first five as in Reviewer's answers (OKR-6): who asked, who approved, what code, what data, what
 changed, can it be repeated, what happened.
 
-- "Can it be repeated" is worked out when the page is opened, because a pruned input changes the answer.
+- "Can it be repeated" is worked out when the page is opened, because the answer can change. It says No, with the
+  cause, when an input was pruned, the commit's branch left the project's list, no listed branch at a new repository
+  address holds the commit or, from `E05` on, an owner blocked it (`E07`, line 2).
 - Results that passed between nodes in memory and were not kept are named, so nobody looks for them.
 - It prints as a document, with whole ids.
 - States: [ended well](mockups/receipt.html#state=succeeded), [failed](mockups/receipt.html#state=failed),
@@ -590,12 +675,21 @@ outputs. The older run, or the original, stands at the left.
 
 ### Find the run behind a version
 
-**For:** E04. **Sketch:** [dataset.html](mockups/dataset.html). **Order:** "Which version was in use on a given day?"; the
-answer, with the run that wrote it; the versions.
+**For:** E04, E19. **Sketch:** [dataset.html](mockups/dataset.html). **Order:** "Which version was in use on a given
+day?"; the answer, with the run that wrote it; the versions.
 
 - A reviewer has a figure and a date, seldom a version id. The day question answers with what "latest" meant then: the
   newest version from a run that succeeded, replays left out.
 - "Written by run churn 287" is the first and largest line on a version.
+- IF an owner imported a version while a run was adding to the one before it, THEN the newest version does not hold the
+  import. The dataset page opens with a notice: "v32 does not hold what Ana imported as v31. Run churn 431 built it on
+  v30. To keep both, take v32, put the change into it and import the result" (django-kedro:AD-64).
+- Under the versions an owner has two buttons, each with a page of its own. "Import a file" makes a version by that
+  person (`E19`, line 1). "Prune versions" asks for a count, an age or one version, shows what will go, and says that
+  the record of each stays (`E19`, line 12). Each names what stands in its way and the next act (INV-30): a version
+  that a waiting or live run has fixed is not pruned until that run has ended (`E19`, line 8); an import needs a
+  sign-in confirmed in the last 10 minutes, and asks for it (django-kedro:AD-64); with less than 10 GB free on the
+  service's disk an import is refused until an administrator has freed space (`E01`, line 15).
 - States: [found by day](mockups/dataset.html#state=day), [all versions](mockups/dataset.html#state=all),
   [held](mockups/dataset.html#state=one), [pruned](mockups/dataset.html#state=pruned),
   [unpinned](mockups/dataset.html#state=unpinned), [written by a replay](mockups/dataset.html#state=replayed),
@@ -637,7 +731,7 @@ Dream's later rulings. Names beyond the PRD's four people are invented.
 3. She presses "Run scoring". The strip's upper rule turns solid: "Fixed at 09:41:07" (`E01`).
 4. Nodes turn to Done beside the log. She chooses `build_features`; the log moves to where it began (`E02`).
 5. The run ends. A notice says that 4 versions were written. She opens the receipt (`E04`).
-6. In spring she opens run 418 from a colleague's link and presses "Replay exactly".
+6. In spring she opens run 418 from a colleague's link and presses "Replay run".
 7. **Climax:** "The replay matches: all 4 outputs are equal" (`E07`). She sends that address as her answer.
 
 **When it goes wrong:** one output differs. The comparison names it, says that one input was only pointed at, and says
@@ -645,8 +739,8 @@ that a replay repeats the ingredients, not the result.
 
 ### Flow 2: Jonas installs the service on a machine with no internet
 
-1. Jonas runs one command. It prints a set-up link and a code that works once (`E06`).
-2. He makes the recovery account and runs the sample, which needs no internet (`E06`, `E01`).
+1. Jonas runs one command. It prints a set-up link and a code that works once (`E22`).
+2. He makes the recovery account and runs the sample, which needs no internet (`E22`, `E01`, `E06`).
 3. **Climax:** eleven minutes after the command he watches the sample's nodes turn to Done on his own machine.
 4. He connects the identity provider, maps a group to runner, and signs in as himself (`E05`).
 5. He lowers churn's memory to 2 GB and starts a run. It ends as "Stopped. It passed its memory limit of 2 GB" (`E01`).
@@ -656,7 +750,7 @@ that a replay repeats the ingredients, not the result.
 ### Flow 3: Ruth reconstructs a run she never saw
 
 1. Ruth has a figure from a report dated 30 June. She opens `scores` and asks which version was in use that day.
-2. **Climax:** "On 30 June 2027 the latest version was v14. Run churn 287 wrote it" (`E04`).
+2. **Climax:** "On 30 June 2027 the latest version was v14. Run churn 287 wrote it" (`E19`).
 3. The receipt answers in her order: who asked, who approved, what code, what data. One input is unpinned (`E01`).
 4. She compares it with the run before. One parameter changed (`E07`).
 5. She exports the bundle and checks its digests on her own computer (`E08`). From `E09` it also names the approver.
@@ -689,11 +783,11 @@ the rest.
 ### Flow 6: Ana makes the board pack and leaves nothing behind
 
 1. Ana opens `board_pack`, tagged "Keeps no data", sets the month and asks for a dashboard.
-2. The run ends and its page says "The session is open until 10:45".
-3. She shows the dashboard in a meeting, takes the workbook, and presses "Keep it open 30 min more" once.
+2. The run ends and its page says "Open until 11:45 at the latest. It closes sooner after 15 minutes without use".
+3. She shows the dashboard in a meeting, takes the workbook, and presses "Keep it open" when the page warns her.
 4. **Climax:** she ends the session. The page says "No rows were kept", and the receipt is there with two fingerprints.
 
-**When it goes wrong:** she closes her laptop. The session ends at its time; the receipt says so.
+**When it goes wrong:** she closes her laptop. The session ends after 15 minutes without use; the receipt says so.
 
 ## Testing with Outside People
 
@@ -710,7 +804,10 @@ OKR-3. Each works alone, thinks aloud and gets no help. At least two use a keybo
 | Explain a replay that differs | "The ingredients were the same, the result was not" | "The product is broken", or "someone changed the data" as a fact |
 | Fix a refused run | They make the lock with the command shown | They look for a way to skip it |
 | Tell a run made here from a reported one | They say what was not checked | They would sign for the reported one |
-| Turn a part on, and say what it changed (administrators) | They find Parts, and name one thing that is now Dagster's | They expect old runs to change |
+| Held until the Parts page has shipped: turn a part on, and say what it changed (administrators) | They find Parts, and name one thing that is different now | They expect old runs to change |
+
+A task counts once its epic has shipped, and the eighth once the Parts page has (OKR-13; ruling 28). Until then a round
+asks seven at most.
 
 **Read the numbers with care.** The PRD's bands of 60, 80 and 90 per cent are 6, 8 and 9 people of ten. Eight of ten is a 95
 per cent interval of 49 to 94 per cent, so one round finds problems; it does not prove a share. A task that three people
@@ -718,8 +815,9 @@ fail for the same reason goes back to design, whatever the share.
 
 ## What a Requirement Should Hold the Build To
 
-The operator's words "a modern UI / intuitive User Experience will be a selling point too" have no requirement in the PRD as
-read. These lines are proposals for the Product Manager, without ids. Each can fail.
+These lines were proposals for the Product Manager, without ids. The PRD has taken most of them over, and
+[its bar for the interface](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#the-bar-for-the-interface)
+holds where the two differ. Each can fail.
 
 - The console shall let 8 of 10 new Kedro users finish the first task above unaided, and 8 of 10 the third.
 - The console shall show every state as a mark and a word, and every state it did not see itself with its source or its

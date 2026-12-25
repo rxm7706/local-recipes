@@ -24,12 +24,12 @@ A person who holds a figure reaches the run that made it, and a run finds the fi
 
 ## OKRs
 
-The PRD's rows as written. Each band is a proposal, and the operator has agreed none.
+The PRD's rows as written, without their links. Each band stays a proposal until its figure has been measured (ruling 35).
 
 | Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
 |---|---|---|---|---|---|---|---|
-| **OKR-10** Estate pipelines | Pipelines of the reference project, out of 12, that run here with no change to their nodes and write the same outputs as on the host | 0 | 3 | 8 | 12 | Each pipeline run in both places against the same source answers, each release | E01, E19, E20 |
-| **OKR-13** Design tasks passed | Of the design's 8 tasks, those that 8 of 10 people pass with no help | None tested | 5 | 7 | 8 | The same watched sessions as OKR-3; a task counts once its epic has shipped | E02, E03, E07, E16, E17, E19 |
+| **OKR-10** Estate pipelines | Pipelines of the reference project, out of 12, that run here with no change to their nodes and write the same outputs as on the host | 0 | 3 | 8 | 12 | Each pipeline run in both places against the same recorded answers of its outside sources, each release | E01, E19, E20 |
+| **OKR-13** Design tasks passed | Of the design's 8 tasks, those that 8 of 10 people pass with no help | None tested | 5 | 7 | 8 | The same watched sessions as OKR-3; a task counts once its epic has shipped, and the task of turning a part on counts once the parts page has (ruling 28) | E02, E03, E07, E16, E17, E19 |
 | **OKR-14** From a figure to its run | Time a person needs to get from a figure on a page, dashboard, slide or sheet to the run that made it | Not possible from the reference project's dashboard | 5 min | 3 min | 1 min | Watched sessions with five figures, before each release that adds a way out | E13, E19, E25, E27, E29 |
 
 ## Invariants
@@ -50,7 +50,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - `seed_gaps` reads four uploaded files and leaves four new versions, with no changed line in the reference project's nodes or catalog (OKR-10).
 - A person who has a dataset's name and a day reaches the run or the upload that made its version (OKR-14, INV-13).
 - Two requested runs that add to one dataset leave both additions, and another project can neither overwrite nor prune it (INV-14).
-- Each of the PRD's 11 numbered lines under `E19` has a passing check (gate `QG-003`).
+- Each of the PRD's 12 numbered lines under `E19` has a passing check (gate `QG-003`).
 
 ## Boundaries
 
@@ -69,5 +69,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Notes
 
+- Decision: 2026-12-25 — the import of a file by command is part of the thin path (Epic 174), and this epic adds its page. The prune, with its preview, is `E19` line 12 and belongs here.
 - Waits on the product's name (ruling 5) because: no Story is minted before it.
+- Waits on the decision on personal data, before it ships, because: ruling 38 sets that date before release Run ships kept files, and the date stays if this epic moves to Watch.
 - Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.

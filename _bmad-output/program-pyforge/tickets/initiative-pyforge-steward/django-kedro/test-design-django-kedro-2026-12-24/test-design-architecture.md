@@ -9,7 +9,7 @@ stepsCompleted:
   - step-05-generate-output
 lastStep: 'step-05-generate-output'
 nextStep: ''
-lastSaved: '2026-12-24'
+lastSaved: '2026-12-25'
 workflowType: 'testarch-test-design'
 inputDocuments:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md
@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Architectural concerns, testability gaps and NFR requirements for the team that will build the first release. It is a contract between test design and engineering on what must exist before test development begins.
 
-**Date:** 2026-12-24
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.8.0, spine 1.1.0 and rulings 27 to 42
 **Author:** Murat, Master Test Architect
 **Status:** Architecture Review Pending
 **Project:** django-kedro (working name; the product has no name yet)
@@ -51,13 +51,17 @@ Nothing is built. Every test in these documents is planned, and none has run.
 - **One writer:** only the gateway writes the store; a run holds no database login (django-kedro:AD-30).
 - **Record first:** what a run depends on is fixed under one digest before it starts, and each fact is marked observed or reported (django-kedro:AD-15, django-kedro:AD-18).
 
-**Expected Scale** (reference load, proposed and not agreed): 100 projects, 10,000 stored runs, 50 people watching, 20 runs at once at 512 MB each, on 4 processors and 16 GB.
+**Expected Scale** (reference load, proposed and not measured): 100 projects, 10,000 stored runs, 50 people watching, 20
+runs at once at 512 MB each, on 4 processors and 16 GB. It applies from release Prove on; until then the estate's own
+load stands in for it (ruling 35).
 
 **Risk Summary:**
 
 - **Total risks**: 45
-- **High-priority (≥6)**: 27, of which 4 score 9
-- **Test effort**: about 560 test cases in 66 scenarios; about 20 to 32 weeks for one engineer, 11 to 18 weeks for two `[ASSUMPTION: a person writes the tests; nobody has estimated any epic]`
+- **High-priority (≥6)**: 27, of which 4 score 9. Rulings 39 to 42 moved none of them
+  ([why](#scores-after-rulings-39-to-42))
+- **Test effort**: about 644 test cases in 76 scenarios; about 23 to 37 weeks for one engineer, 13 to 21 weeks for two
+  `[ASSUMPTION: a person writes the tests; nobody has estimated any epic]`
 
 ---
 
@@ -67,31 +71,43 @@ Nothing is built. Every test in these documents is planned, and none has run.
 
 **Pre-Implementation Critical Path** - these must be done before integration tests can be written.
 
-1. **R-015, R-027, R-028: trials before epics** - Build the thin path, run the containment trial and the reference run, and record a pass or fail on every row before any Run epic is sliced further. The pass and fail lines are in the QA document (recommended owner: Winston with the `E01` owner).
+1. **R-015, R-027, R-028: trials before epics** - Build the thin path, run the containment trial and the reference run,
+   and record a pass or fail on every row before the rest of release Run is built. `E16`, with the sign-in and
+   registration it needs from `E22`, is built beside the thin path (ruling 30). The pass and fail lines are in the QA
+   document (recommended owner: Winston with the `E01` owner).
 2. **Testability seams** - Add the six seams in [Blockers to Fast Feedback](#1-blockers-to-fast-feedback-what-we-need-from-architecture) to the spine. Without them the time-based, crash-based and network-based rules cannot be tested on purpose (recommended owner: Winston).
-3. **R-044: test machines** - Name who runs a disposable virtual machine set up by the root step, a second machine, and an SELinux host, and where their lanes run. Hosted CI cannot run the SELinux lane (recommended owner: Steward and the operator).
-4. **Missing pass lines** - Set the disk overshoot bound (INV-5), what "size" means in INV-31, the four-saves rate of the store trial, the run caps that let the reference load start (django-kedro:AD-22), and agree the OKR bands (recommended owner: Winston, John, operator).
+3. **R-044: test machines** - Name who runs a disposable virtual machine set up by the root step, and a second machine,
+   and where their lanes run. No stage waits for a host with SELinux: such a host is called untested until the
+   containment trial has passed on one (recommended owner: Steward and the operator).
+4. **Missing pass lines** - Set what "size" means in INV-31, and, before release Prove, the run caps that let the
+   reference load start (django-kedro:AD-22). The disk has its line now: the kernel holds the default limit and a
+   ceiling (django-kedro:AD-9). Each OKR band is a proposal until its figure has been measured (ruling 35) (recommended
+   owner: Winston, design).
 5. **OKR-11 counter** - Decide who builds the reference project's run counter. It must not use the product's hook, or the measure reads 100% by construction (recommended owner: John with the project's keeper).
 
 **What we need from team:** settle these 5 items, or test development for Run is blocked.
 
 ### HIGH PRIORITY - Team Should Validate (We Provide Recommendation, You Approve)
 
-1. **R-020: masking** - Mask before any line is split or cut, keep masking across restarts, and mask the values the run was given, even after an owner changed them (Winston; implementation of `E01`/`E20`).
-2. **R-021: audit chain** - Three processes add audit events. Serialise the append, or two events will name the same previous hash (Winston; `E22`).
-3. **R-008, R-009: where time is measured** - The spine measures page time at the server and log delay at the send. The PRD says usable page and watching browser. Measure at the browser (John and Winston; `E02`).
-4. **R-015: where destructive trials run** - Run the disk-fill, inode, flood and fork rows only on a disposable virtual machine, not on the estate workstation as the spine lists (operator; before the trial).
+1. **R-020: masking** - Answered by django-kedro:AD-23: the pieces of a line are joined, then the values that the job
+   got are masked, and only then is a line numbered and cut. P0-008 tests it.
+2. **R-021: audit chain** - Answered by django-kedro:AD-45: one function in the database adds every event and locks the
+   end of the chain. P0-009 tests it with three roles at once.
+3. **R-008, R-009: where time is measured** - Answered by the spine's table of OKRs: page time in the browser, and log
+   delay up to the moment at which a watching browser shows the line.
+4. **R-015: where destructive trials run** - Run the disk-fill, inode, flood and fork rows only on the disposable
+   virtual machine, and not on the estate workstation, which is the spine's other host (operator; before the trial).
 5. **R-013: files in the commit** - State whether a file read from the commit is marked unpinned (INV-3) or recorded under the commit (django-kedro:AD-21, `E19` line 9). This design tests the second (John; `E19`).
 6. **R-019: re-run of the installer** - State that the installer never initialises over an existing database (Winston; `E22`).
 
-**What we need from team:** approve each, or change it.
+**What we need from team:** approve items 4 to 6, or change them.
 
 ### INFO ONLY - Solutions Provided (Review, No Decisions Needed)
 
 1. **Test strategy**: unit and PostgreSQL tests on every change; real containers on every change in trial mode; a whole installed machine nightly; two machines weekly and before a stage.
 2. **Tooling**: pytest, pytest-django, playwright-python (Chromium). The gaps are listed in the QA document.
 3. **Tiered CI/CD**: every change (about 15 minutes), nightly (about 3 hours), weekly (about 6 hours), before a stage (about 2 working days with the manual walks).
-4. **Coverage**: 66 scenarios, P0 to P3, with a map of all 31 invariants.
+4. **Coverage**: 76 scenarios, P0 to P3, with a map of all 31 invariants.
 5. **Quality gates**: 12 machine-checkable gates, `QG-001` to `QG-012`, in the QA document's Exit Criteria.
 
 **What we need from team:** review and acknowledge.
@@ -102,7 +118,7 @@ Nothing is built. Every test in these documents is planned, and none has run.
 
 ### Risk Assessment
 
-**Total risks identified**: 45 (27 high-priority score ≥6, 15 medium, 3 low).
+**Total risks identified**: 45 (27 high-priority score ≥6, 16 medium, 2 low).
 
 Risk IDs are numbered by where the gap first appears: the PRD first, then the spine. A row's source is in brackets. "Trial" means the spine's table under "What must be proved first".
 
@@ -116,23 +132,23 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 | **R-006** | TECH | A run still shows `running` after its processes are gone, and blocks later runs that write the same dataset [OKR-5; django-kedro:AD-17, django-kedro:AD-22] | 2 | 3 | **6** | Repair loop | `E01` | Run |
 | **R-011** | BUS | The console shuts out a keyboard or screen-reader user: no scanner and no screen reader has been run [open accessibility failures; design] | 2 | 3 | **6** | Scanner chosen, walks each stage | Design, epic owners | Run |
 | **R-013** | BUS | A page, record or bundle says more than the service knows: reported read as observed, a stale `running`, a replay read as a promise [interface bar; INV-24] | 2 | 3 | **6** | Mark on every field and view | `E16`, `E08` | Run |
-| **R-015** | SEC | Project code escapes its job and reaches a service file, secret or database: isolation is untried [containment trial] | 3 | 3 | **9** | Containment trial | `E01` | Before Run |
+| **R-015** | SEC | Project code escapes its job and reaches a service file, secret or database: isolation is untried, and each run has a container and no virtual machine [containment trial; ruling 40] | 3 | 3 | **9** | Containment trial | `E01` | Before Run |
 | **R-017** | DATA | A stored value, type or column comes back changed: a plain JSON round trip changed integer, date and missing values [store trial; JSONB risk] | 3 | 3 | **9** | Closed type list, refuse the rest | `E04` | Repeat |
 | **R-019** | OPS | An upgrade or restore loses the database, kept files or keys: no restore has been proved [restore precondition; django-kedro:AD-55] | 2 | 3 | **6** | Back up first, add-only migrations | `E21` | Watch |
 | **R-020** | SEC | A stored secret reaches a log, record, page, image, view or error: masking goes by value only [INV-12 limit; django-kedro:AD-12, django-kedro:AD-23] | 3 | 3 | **9** | Narrow secret reach, mask before split | `E20`, `E01` | Watch |
-| **R-021** | SEC | The audit chain or a bundle is altered and still passes [django-kedro:AD-45, django-kedro:AD-50; tamper row] | 2 | 3 | **6** | Serialised chain, signed manifest | `E22`, `E08` | Run |
-| **R-024** | OPS | Kept environments, records and logs fill the disk: one environment is 2.1 GB, about 110 GB a year at one new lock a week [disk risk; django-kedro:AD-13, django-kedro:AD-65] | 3 | 2 | **6** | Floor, forecast, prune order | `E21` | Run |
-| **R-025** | DATA | Two queued runs build on the same old version and one addition is lost [INV-2 departure; django-kedro:AD-15, django-kedro:AD-22] | 2 | 3 | **6** | Carried versions fixed at claim | `E19` | Run |
-| **R-026** | SEC | One taken-over service process reads another's keys, socket or data [parts table; django-kedro:AD-59] | 2 | 3 | **6** | Account per process | `E22` | Before Run |
+| **R-021** | SEC | An audit event or a bundle that was altered after it was written still passes; a false one from a component that somebody has taken over is accepted [django-kedro:AD-45, django-kedro:AD-50; ruling 41] | 2 | 3 | **6** | Serialised chain, signed manifest | `E22`, `E08` | Run |
+| **R-024** | OPS | Kept environments, records and logs fill the disk: one environment is 2.1 GB, about 110 GB a year at one new lock a week [disk risk; django-kedro:AD-13, django-kedro:AD-65] | 3 | 2 | **6** | Quotas, floor, forecast, prune order | `E21` | Run |
+| **R-025** | DATA | Two queued runs build on the same old version and one addition is lost [INV-2; django-kedro:AD-15, django-kedro:AD-22] | 2 | 3 | **6** | Carried versions fixed at claim | `E19` | Run |
+| **R-026** | SEC | An account of the service opens a file, key or socket that the declared matrix does not give it, so that one flaw opens at once what six accounts keep apart [django-kedro:AD-59; ruling 41] | 2 | 3 | **6** | Account per process | `E22` | Before Run |
 | **R-027** | SEC | A job reaches another job's process, door or workspace [threat model; django-kedro:AD-8] | 2 | 3 | **6** | Slots, one socket per job | `E01` | Before Run |
 | **R-028** | SEC | A run reaches an unlisted host or a private address through a relay written for this product [threat model; django-kedro:AD-10] | 3 | 3 | **9** | Deny by default, resolve in gateway | `E01` | Before Run |
 | **R-029** | SEC | One run exhausts processors, memory, disk, inodes, door or log and stops other projects [threat model; django-kedro:AD-9, django-kedro:AD-60] | 3 | 2 | **6** | Limits and quotas held outside | `E01` | Run |
 | **R-030** | SEC | Project code forges a version, a state or another project's data through its door [threat model; django-kedro:AD-17, django-kedro:AD-30] | 2 | 3 | **6** | Gateway writes; exit decides | `E01`, `E19` | Run |
 | **R-031** | SEC | A hostile repository, lock, file name or link attacks `git`, a build script, a parser or a service path [threat model; django-kedro:AD-46, django-kedro:AD-62] | 2 | 3 | **6** | Fetch and build in jobs; checked names | `E01` | Run |
-| **R-032** | SEC | A branch or address that nobody listed is fetched and runs with the project's secrets [threat model; django-kedro:AD-46] | 2 | 3 | **6** | Listed branches and hosts | `E01`, `E05` | Run |
+| **R-032** | SEC | A branch or address that nobody listed, code from an earlier address or, from `E05` on, a commit that an owner blocked runs with the project's secrets [threat model; django-kedro:AD-12, django-kedro:AD-46; ruling 42] | 2 | 3 | **6** | Listed branches and hosts, secrets kept to their address, blocked commits | `E01`, `E05` | Run |
 | **R-033** | SEC | A person, token or way in acts or reads without the grant [threat model; django-kedro:AD-4, django-kedro:AD-44, django-kedro:AD-64] | 2 | 3 | **6** | One check, registry walk | All | Run |
 | **R-034** | SEC | A form value changes what the catalog reads, writes or loads [threat model; django-kedro:AD-16] | 2 | 3 | **6** | Resolve catalog twice, refuse differences | `E03` | Watch |
-| **R-035** | SEC | Project text or a project's page acts as the person in the browser, or sends away what they see [threat model; django-kedro:AD-51, django-kedro:AD-52] | 2 | 3 | **6** | Text nodes, content policy, second host | `E02` | Run |
+| **R-035** | SEC | Project text or a project's page acts as the person in the browser, or loads something from an unlisted host. That such a page can send away what it shows is accepted [threat model; django-kedro:AD-51, django-kedro:AD-52] | 2 | 3 | **6** | Text nodes, content policy, second host | `E02` | Run |
 | **R-036** | DATA | A run that ended early reads as `succeeded` [django-kedro:AD-17] | 2 | 3 | **6** | Runner's end event required | `E01` | Run |
 | **R-038** | DATA | A successful run loses its versions, for example when a project turns its logger down: the node-done signal wraps a private Kedro detail [django-kedro:AD-20, django-kedro:AD-31] | 2 | 3 | **6** | Seal all pending on success | `E19`, `E04` | Run |
 | **R-039** | DATA | A replay or a failed run becomes "latest" and feeds the next run [django-kedro:AD-32] | 2 | 3 | **6** | One definition of latest | `E04`, `E07` | Repeat |
@@ -142,21 +158,22 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 
 | Risk ID | Category | Description | Probability | Impact | Score | Mitigation | Owner |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| R-002 | OPS | The reporting hook misses or splits runs, or fails or delays the pipeline it reports [OKR-11 and its counter-metric] | 2 | 2 | 4 | Background send, bounded queue | `E16` |
+| R-002 | OPS | The reporting hook misses or splits runs, or fails or delays the pipeline it reports; under Dagster a run's end is missing or can be wrong [OKR-11 and its counter-metric; ruling 39] | 2 | 2 | 4 | Background send, bounded queue | `E16` |
 | R-007 | BUS | A reviewer cannot answer the five questions from the bundle alone [OKR-6] | 2 | 2 | 4 | Contents check, watched sessions | `E08` |
-| R-008 | PERF | Page time passes 1 s at the reference load [OKR-7, unmeasured] | 2 | 2 | 4 | Cursor paging, load test | `E03` |
-| R-009 | PERF | Log delay passes 3 s at the reference load [OKR-8, unmeasured] | 2 | 2 | 4 | 250 ms chunks, load test | `E02` |
+| R-008 | PERF | Page time passes 1 s at the load of the release: the estate's own, and the reference load from Prove [OKR-7, unmeasured; ruling 35] | 2 | 2 | 4 | Cursor paging, load test | `E03` |
+| R-009 | PERF | Log delay passes 3 s at the load of the release: the estate's own, and the reference load from Prove [OKR-8, unmeasured; ruling 35] | 2 | 2 | 4 | 250 ms chunks, load test | `E02` |
 | R-010 | SEC | The trial install is weaker and some page or record does not say so [OKR-1 counter-metric] | 2 | 2 | 4 | Label from one setting | `E22` |
 | R-012 | DATA | The stored log lacks lines that a run wrote and does not mark the cut [OKR-8 counter-metric; django-kedro:AD-23] | 2 | 2 | 4 | Named log driver, numbered lines | `E02` |
 | R-016 | TECH | A node's state is wrong or missing under some runner: Kedro's documentation and source disagree on the parallel runner [`E02` line 5] | 2 | 2 | 4 | Test the three runners first | `E02` |
 | R-018 | PERF | Rows save too slowly or take too much space [store trial; JSONB risk] | 2 | 2 | 4 | Store trial sets limits | `E04` |
 | R-022 | PERF | Container start makes short runs slow: claim to first node over 10 s [deferred decision on cost] | 2 | 2 | 4 | Reference run, warm containers | `E01` |
-| R-023 | BUS | Personal data in values, names or logs cannot be removed from a lasting record [deferred decision, "not solved"] | 2 | 2 | 4 | Guide says so; counsel | Operator |
+| R-023 | BUS | Personal data in values, names or logs cannot be removed from a lasting record [deferred decision; ruling 38: due before release Run ships kept files] | 2 | 2 | 4 | Guide says so; counsel | Operator |
 | R-037 | TECH | A timer starts twice, never, or with rights its owner lost [django-kedro:AD-25] | 2 | 2 | 4 | One claim per timer and time | `E18` |
 | R-040 | SEC | A person who lost access keeps it [django-kedro:AD-43] | 2 | 2 | 4 | Re-read groups, close streams | `E05` |
 | R-041 | OPS | The installer changes a machine it should not, or a published default secret stays [django-kedro:AD-54] | 2 | 2 | 4 | Check before change | `E22` |
 | R-042 | TECH | A Kedro or client version difference breaks a project's run [django-kedro:AD-57, django-kedro:AD-28] | 2 | 2 | 4 | One adapter, version matrix | `E01` |
-| R-044 | TECH | Cross-account sockets or the rootless set-up fail on a supported host: oldest Podman, SELinux, AppArmor [containment trial, last row] | 2 | 2 | 4 | Three hosts in the trial | `E22` |
+| R-044 | TECH | Cross-account sockets or the rootless set-up fail on a supported host: oldest Podman, AppArmor. A host with SELinux is untested and not yet supported [containment trial, last row] | 2 | 2 | 4 | Two hosts in the trial; SELinux in a trial of its own | `E22` |
+| R-045 | TECH | Kedro-Viz needs the rights of its host's origin, so that the viewers of all projects share one origin and one page can read what another left in the browser [django-kedro:AD-52] | 3 | 1 | 3 | The spike of `E02`; a path that nobody can guess | `E02` |
 
 #### Low-Priority Risks (Score 1-2)
 
@@ -164,7 +181,25 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | R-003 | OPS | Install to first sample run takes over 60 minutes [OKR-1] | 2 | 1 | 2 | Document |
 | R-014 | BUS | The build drifts from the design's tokens and five moments [interface bar; INV-31] | 2 | 1 | 2 | Document |
-| R-045 | TECH | Kedro-Viz cannot work under the sandbox policy and becomes a download [django-kedro:AD-52] | 2 | 1 | 2 | Document |
+
+#### Scores after rulings 39 to 42
+
+The rulings moved no score. The spine moved one: R-045.
+
+- **R-002** (ruling 39): the reference project's Dagster jobs hold no step that reports the end, so each of their runs
+  reads `lost`. That is known and marked, and nothing found starts those jobs. The probability stays 2.
+- **R-015** (ruling 40): the container stays, and the probability is 3 until the trial has run. A flaw in the kernel or
+  in Podman is accepted and not scored.
+- **R-021 and R-026** (ruling 41): whoever has taken over `web`, `gateway`, `runs` or the database is assumed to get the
+  secrets of every project that runs afterwards, and to be able to falsify a record. That is accepted and not scored.
+  What is scored is an event that somebody altered later, and an account that opens more than the declared matrix gives
+  it. The second can give away every stored secret and the signing key at once, so the impact stays 3.
+- **R-032** (ruling 42): until `E05` a commit that a force-push took off its branch still runs while the branch is
+  listed. That is accepted. From `E05` on, a blocked commit that runs is a defect.
+- **R-044**: the trial has two hosts. A host with SELinux is not offered as supported before a trial of its own, so it
+  no longer counts here.
+- **R-045**: from 2 to 3. The spine says that Kedro-Viz probably needs the rights of its host's origin, and gets them if
+  it does, so the probability is 3. The harm is to what a viewer left in the browser, so the impact stays 1.
 
 #### Risk Category Legend
 
@@ -185,22 +220,23 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 | --- | --- | --- | --- | --- |
 | Testability and automation | Every act is an operation with an API route (INV-22, django-kedro:AD-4, django-kedro:AD-47) | Supported | No seam for clock, faults, resolver or executor | Registry walk report |
 | Test data | Synthetic only; no real secret | Partial | No bulk seeder; runs are never deleted, so hosts must be reset | Seeder log, secret scan |
-| Scalability and availability | Reference load; 20 runs and 4 saves at once | Partial | Run caps of django-kedro:AD-22 have no values; no availability target | Load report |
-| Disaster recovery | Restore opens an old run (`E21`) | Partial | RTO and RPO UNKNOWN | Restore record |
-| Security | INV-1, INV-4, INV-7 to INV-12, INV-14, INV-16, INV-17 | Partial: designed, untried | Trial pass lines; access matrix for django-kedro:AD-59 | Hostile suite report, firewall log |
+| Scalability and availability | The estate's own load until Repeat, the reference load from Prove: 20 runs and 4 saves at once | Partial | Run caps of django-kedro:AD-22 have no values, needed before Prove; no availability target | Load report |
+| Disaster recovery | Restore opens an old run, within 4 hours, with one day lost at most (`E21`, lines 9 and 10, *proposed*) | Partial | Neither value has been measured | Restore record |
+| Security | INV-1, INV-4, INV-7 to INV-12, INV-14, INV-16, INV-17 | Partial: designed, untried | Trials not run; the access matrix for django-kedro:AD-59 is planned and not written | Hostile suite report, firewall log |
 | Monitorability | Health is `ok`, `degraded` or `down` with a reason (django-kedro:AD-65) | Supported | Phase times of a run and stream send times must be stored | Health page, service log |
-| QoS and QoE | OKR-7 1 s, OKR-8 3 s, OKR-5 5 min (Passable) | Partial | Measurement point differs from the PRD for OKR-7 and OKR-8 | Browser timings |
+| QoS and QoE | OKR-7 1 s, OKR-8 3 s, OKR-5 5 min (Passable) | Partial | Each band is a proposal until measured (ruling 35) | Browser timings |
 | Deployability | Upgrade keeps live runs; going back starts the old release (django-kedro:AD-55) | Supported on paper | Installer behaviour on an existing install not stated | Upgrade and rollback record |
 
 **Unknown thresholds:**
 
 - Availability or uptime target.
-- Recovery time and recovery point objectives.
-- Disk and file-count overshoot allowed between 2-second measurements (INV-5, django-kedro:AD-9).
+- Whether the 4 hours and the one day of `E21`, lines 9 and 10 can be met: both are *proposed*.
+- Whether the service can read what a job uses, for a disk limit that is neither the default nor the ceiling (`E01`,
+  line 6).
 - How late a timer may start.
-- Run counts for each person, project and install (django-kedro:AD-22).
+- Run counts for each person, project and install (django-kedro:AD-22), before release Prove.
 - Sizes at which a dataset warns and refuses (set by the store trial).
-- OKR bands: all are the product manager's proposals and none is agreed.
+- OKR bands: all are the product manager's proposals until each figure has been measured (ruling 35).
 
 **Assessment boundary:** final PASS, CONCERNS or FAIL belongs in `nfr-assess` after implementation evidence exists.
 
@@ -218,35 +254,34 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 | **Named failpoints** | Crash-between-steps cases depend on lucky timing | Stop points in supervisor, gateway and installer (claim, create, hello, backend write, ledger write, audit append, migration), absent from a release archive | Winston | Before Run |
 | **Resolver and trust seam** | A name that changes its answer, a replay server and a stub provider cannot be set up | An injectable resolver in the gateway and a way to add a test certificate authority to jobs and `web` on a test host | Winston | Before Run |
 | **Scripted executor and door client** | Every browser and gateway test would need real containers | A test-only executor behind the `executor` protocol; `door.openapi.json` early, so a scripted client can speak the door | `E01` owner | Run |
-| **Load seeder** | The reference load cannot be built through the console | A test-only command that writes 100 projects and 10,000 runs through `record`; never in a release | `E03` owner | Watch |
+| **Load seeder** | The reference load cannot be built through the console | A test-only command that writes projects and runs through `record`, at the estate's own load and at 100 projects and 10,000 runs; never in a release | `E03` owner | Run; the reference load before Prove |
 | **Stored phase times** | OKR-5, OKR-8 and the reference run are measured by hand | Claimed, created, acknowledged, project loaded, first node, and the send time of each log chunk | `E01` owner | Run |
 
 #### 2. Architectural Improvements Needed (WHAT SHOULD BE CHANGED)
 
 1. **Masking order**
-   - **Current problem**: django-kedro:AD-23 replaces values, then cuts lines at 64 KB. It says nothing about a value split by the log driver's own partial lines (general knowledge, unchecked), by two writes, by a restart, or about a secret changed after the run started (django-kedro:AD-15 lets it change).
-   - **Required change**: reassemble partial lines before masking; keep an overlap at every chunk and cut; mask the values that the run was given.
-   - **Impact if not fixed**: a secret on a screen (INV-12).
+   - **Answered**: django-kedro:AD-23 joins the pieces of a line, masks the values that the job got, and only then
+     numbers a line and cuts it. P0-008 tests a value across two writes, a cut and a restart.
    - **Owner**: Winston. **Timeline**: before `E20`.
 2. **Secrets outside log text**
-   - **Current problem**: INV-12 covers log text and error messages. A dataset name, file name, tag, parameter value or refused host name from inside a run reaches the record unmasked (django-kedro:AD-21 lists workspace names; `E01` line 9 lists hosts).
-   - **Required change**: mask those fields too, or add them to "does not protect against".
-   - **Impact if not fixed**: the install guide promises less than a reader assumes.
+   - **Answered**: the spine adds them to what the design does not protect against, because only log text is masked. A
+     parameter that the project names as sensitive is stored nowhere (`E03`, line 10; P0-029).
    - **Owner**: Winston. **Timeline**: before `E20`.
 3. **Audit chain under concurrency**
-   - **Current problem**: `web`, supervisor and gateway all add events, and each stores the previous hash (django-kedro:AD-45).
-   - **Required change**: serialise the append in the database.
-   - **Impact if not fixed**: a forked chain that fails its own check.
+   - **Answered**: django-kedro:AD-45 adds each event through one function, which locks the end of the chain. P0-009
+     tests it with three roles at once.
    - **Owner**: Winston. **Timeline**: `E22`.
 4. **Declared access matrix**
-   - **Current problem**: django-kedro:AD-59 asks for a shell as each account, but no table says which account may open which folder and socket.
-   - **Required change**: publish the matrix; the test compares observed with declared. The same for database rights by role (the parts table).
-   - **Impact if not fixed**: the test cannot fail on an extra right.
+   - **Answered, and still to be written**: django-kedro:AD-59 puts it in the contracts folder, as one table of which
+     account may open which folder and socket. The test compares observed with declared, and database rights with the
+     spine's table of components.
    - **Owner**: `E22` owner. **Timeline**: before the containment trial.
 5. **Bounds that lack a number**
-   - **Current problem**: the disk limit is checked every 2 seconds, so a run can pass it between checks; INV-31 says every size comes from tokens, though Graphviz computes the graph's coordinates.
-   - **Required change**: state the allowed overshoot; list the style properties INV-31 covers.
-   - **Impact if not fixed**: INV-5 and INV-31 have no pass line.
+   - **Current problem**: INV-31 says every size comes from tokens, though Graphviz computes the graph's coordinates.
+     The disk has its line: the kernel holds the default limit and the ceiling (django-kedro:AD-9), and the containment
+     trial decides about any other limit (`E01`, line 6).
+   - **Required change**: list the style properties INV-31 covers.
+   - **Impact if not fixed**: INV-31 has no pass line.
    - **Owner**: Winston, design. **Timeline**: Run.
 6. **Guild flag rule against the island**
    - **Current problem**: the estate's test governance says to exercise both flag states through `pyforge.testing_kit.flags`; django-kedro:AD-1 forbids any `pyforge` import.
@@ -254,8 +289,10 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
    - **Impact if not fixed**: one of the two rules is broken by the first flag test.
    - **Owner**: Steward and operator. **Timeline**: `E22`.
 7. **Client version matrix**
-   - **Current problem**: the client supports Python 3.10 and later (django-kedro:AD-28); every environment of the estate resolves Python 3.14 only.
-   - **Required change**: the product's own lock (django-kedro:AD-56) carries test environments for 3.10 to 3.13 and pandas 2 and 3.
+   - **Current problem**: the client supports Python 3.11 and later (django-kedro:AD-28); every environment of the
+     estate resolves Python 3.14 only.
+   - **Required change**: the product's own lock (django-kedro:AD-56) carries test environments for 3.11 to 3.13 and
+     pandas 2 and 3.
    - **Impact if not fixed**: the client is untested where projects run.
    - **Owner**: Steward. **Timeline**: `E01`.
 
@@ -278,8 +315,15 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 #### Accepted Trade-offs (No Action Required)
 
 - **A kernel or Podman flaw** is outside what tests can show.
-- **A secret printed encoded or reversed** is not caught, and the guide says so.
+- **A secret printed encoded or reversed**, or written by the project to a file, a dataset's rows or a name, is not
+  caught, and the guide says so (django-kedro:AD-23).
 - **A database superuser** can rewrite the audit chain, and the guide says so.
+- **Whoever has taken over the web process, the gateway, the account for runs or the database** is assumed to get the
+  secrets of every project that runs afterwards, and to be able to falsify a record (ruling 41). No test claims the
+  contrary, and the operator decides again before the first offer outside.
+- **A page that Kedro-Viz draws** can send what it shows elsewhere (`E02`, line 10).
+- **A commit that a force-push took off its branch** still runs while the branch is listed and, from `E05` on, no owner
+  has blocked it (ruling 42).
 - **Reported facts** are claims; the tests check the mark, not the claim.
 
 These are the residual risks, and they stay as they are for the first release.
@@ -355,7 +399,8 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 1. Prove the sealed shape and the account split before any epic (containment trial).
 2. Keep one container shape for every job kind (django-kedro:AD-9).
-3. If a row fails, take the spine's fallback for that row and run the trial again.
+3. If a row fails, take the spine's fallback for that row and run the trial again. A virtual machine is the last
+   fallback of one row only, a job that reaches another job (ruling 40).
 
 **Owner:** `E01` owner. **Timeline:** before Run. **Status:** Planned. **Verification:** every trial row passes, with its control run showing that the probe can succeed.
 
@@ -374,7 +419,7 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 **Mitigation Strategy:**
 
 1. Back up database, kept files and keys before any change; migrations only add (django-kedro:AD-55).
-2. Encrypt the backup to a recovery key.
+2. Encrypt the backup to a recovery key, sign it, and refuse one with another signature (django-kedro:AD-55).
 3. State that the installer refuses to initialise over an existing database.
 
 **Owner:** `E21` owner. **Timeline:** Watch. **Status:** Planned. **Verification:** broken upgrade at each failpoint; restore on a clean machine opens an old run.
@@ -383,9 +428,11 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 **Mitigation Strategy:**
 
-1. Give secrets to `run` jobs only, and the git credential to `fetch` only (django-kedro:AD-12).
-2. Reassemble, mask, then cut (improvement 1).
-3. Settle the fields outside log text (improvement 2).
+1. Give secrets to `run` jobs only, the git credential to `fetch` only, and either only to code from the address that it
+   was entered for (django-kedro:AD-12).
+2. Join the pieces of a line, mask, then cut (django-kedro:AD-23).
+3. Store no value of a parameter that the project names as sensitive (`E03`, line 10), and say in the guide what is not
+   masked.
 
 **Owner:** `E20` owner. **Timeline:** Watch. **Status:** Planned. **Verification:** canary secrets searched for in database dump, images, views, files, pages, bundle and service log.
 
@@ -394,7 +441,7 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 **Mitigation Strategy:**
 
 1. Grant no update or delete on audit events to any service role (django-kedro:AD-45).
-2. Serialise the chain.
+2. Add every event through one function that locks the end of the chain (django-kedro:AD-45).
 3. Sign the manifest as `ssh-keygen -Y sign` does, with the key held by the supervisor (django-kedro:AD-50).
 
 **Owner:** `E22`, `E08` owners. **Timeline:** chain in Run, bundle in Prove. **Status:** Planned. **Verification:** edited bundle with fresh digests fails; every role fails to edit the chain.
@@ -403,7 +450,9 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 **Mitigation Strategy:**
 
-1. Enforce the free-space floor and the `runs` file system's own size (django-kedro:AD-9, django-kedro:AD-60).
+1. Enforce the free-space floor (django-kedro:AD-60), the `runs` file system's own size and a quota for each slot, and
+   start a run only if free disk holds the quotas and the log caps of all live jobs and of the next one
+   (django-kedro:AD-9).
 2. Show the day each file system reaches its floor (django-kedro:AD-65).
 3. Let an administrator remove an environment, and say so on the record.
 
@@ -423,7 +472,7 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 **Mitigation Strategy:**
 
 1. Make one account for each process, with one secret folder each (django-kedro:AD-59).
-2. Publish the access matrix (improvement 4).
+2. Write the access matrix into the contracts folder (django-kedro:AD-59).
 
 **Owner:** `E22` owner. **Timeline:** before Run. **Status:** Planned. **Verification:** observed access equals declared access from a shell as each account.
 
@@ -431,8 +480,8 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 **Mitigation Strategy:**
 
-1. Give each live job its own slot user id and its own socket (django-kedro:AD-8, django-kedro:AD-10).
-2. If the trial fails, fix an id range for each slot.
+1. Give each live job a slot with user ids of its own, and its own socket (django-kedro:AD-8, django-kedro:AD-10).
+2. If the trial fails, fix an id range for each slot; a virtual machine for each run is the last fallback (ruling 40).
 
 **Owner:** `E01` owner. **Timeline:** before Run. **Status:** Planned. **Verification:** containment trial, second row, across all slots.
 
@@ -450,7 +499,8 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 **Mitigation Strategy:**
 
-1. Hold processor, memory and process limits in control groups, and time in Podman's monitor (django-kedro:AD-9).
+1. Hold processor, memory and process limits in control groups, time in Podman's monitor, and disk by two quotas for
+   each slot, the default limit and a ceiling (django-kedro:AD-9).
 2. Count every door, event and log quota outside the job (django-kedro:AD-60).
 3. Keep the short lane and refuse a request above the budget (django-kedro:AD-22).
 
@@ -480,10 +530,14 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 **Mitigation Strategy:**
 
-1. Refuse a commit that no listed branch contains, at fetch (django-kedro:AD-46).
-2. Bind each secret to address, directory, branches and hosts (django-kedro:AD-12).
+1. Refuse a commit that no listed branch contains, at fetch, and check the list again when a run leaves the queue
+   (django-kedro:AD-15, django-kedro:AD-46).
+2. Keep each secret to the project and the repository address that it was entered for (django-kedro:AD-12).
+3. From `E05` on, refuse every new run of a commit that an owner blocked (ruling 42, django-kedro:AD-46).
 
-**Owner:** `E01`, `E05` owners. **Timeline:** Run. **Status:** Planned. **Verification:** commit by id from an unlisted branch, from page, API and timer.
+**Owner:** `E01`, `E20`, `E05` owners. **Timeline:** branches in Run, addresses in Watch, blocked commits in Repeat.
+**Status:** Planned. **Verification:** commit by id from an unlisted branch, from page, API and timer; code from an
+earlier address; a blocked commit.
 
 #### R-033: act without the grant (Score: 6) - HIGH
 
@@ -493,14 +547,17 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 2. Keep one permission function and start every list from what the actor may see (django-kedro:AD-44).
 3. Refuse tokens on import and approval (django-kedro:AD-64, INV-10).
 
-**Owner:** `E22` owner, then every epic. **Timeline:** from Run. **Status:** Planned. **Verification:** registry walk as anonymous, ungranted person, ungranted administrator and each token scope.
+**Owner:** `E22` owner, then every epic. **Timeline:** from Run. **Status:** Planned. **Verification:** registry walk as
+anonymous, ungranted person, ungranted administrator and each token scope; until `E05` the suite makes these people and
+grants (ruling 29).
 
 #### R-034: form value changes the catalog (Score: 6) - HIGH
 
 **Mitigation Strategy:**
 
 1. Resolve the catalog with and without the request's values and refuse any difference (django-kedro:AD-16).
-2. Keep the two exceptions narrow, and define "workspace" after links are resolved.
+2. Keep the two exceptions narrow, let no owner name a dataset's type or credentials for a form, and define "workspace"
+   after links are resolved.
 
 **Owner:** `E03` owner. **Timeline:** Watch. **Status:** Planned. **Verification:** one value for each catalog field kind.
 
@@ -509,7 +566,8 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 **Mitigation Strategy:**
 
 1. Render project text as text; draw the graph from checked numbers (django-kedro:AD-51).
-2. Serve viewers from a second host name with no cookies, a sandbox policy and no referrer (django-kedro:AD-52).
+2. Let `web` serve viewers under a second host name, with no console code, no cookies, a policy on what a page loads and
+   no referrer (django-kedro:AD-52).
 
 **Owner:** `E02` owner. **Timeline:** text from Run, viewer in Watch. **Status:** Planned. **Verification:** script payloads in every project field; hostile viewer page.
 
@@ -544,7 +602,7 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 **Mitigation Strategy:**
 
 1. Put the project in every job and image key (django-kedro:AD-61).
-2. Share an image only when an administrator loaded it for named projects.
+2. Share an image only when an administrator loaded it, with each run that it matches (django-kedro:AD-61).
 
 **Owner:** `E01` owner. **Timeline:** before Run. **Status:** Planned. **Verification:** name another project's commit; copy its lock and path packages.
 
@@ -554,14 +612,16 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 #### Assumptions
 
-1. `[ASSUMPTION: the spine of 2026-12-24 is the architecture to be built; where it and the PRD differ, its "differs" table holds]`
+1. `[ASSUMPTION: the spine, version 1.1.0, is the architecture to be built; PRD 1.8.0 has taken over the six points in
+   which it departed from version 1.7.0]`
 2. `[ASSUMPTION: every control is planned, not satisfied, because no code exists; a risk is therefore scored from the gap statements and trial rows of the sources]`
 3. `[ASSUMPTION: the product's code and CI live in one folder of the foundry and are published to a public repository (django-kedro:AD-56)]`
 
 #### Dependencies
 
-1. Thin path (root step, supervisor, door with relay, runner, a command that calls operations) - required before the containment trial.
-2. Disposable virtual machine, second machine, SELinux host - required before Run is declared done.
+1. Thin path (root step, supervisor, door with relay, runner, the import of a file, a command that calls operations) -
+   required before the containment trial. `E16` is built beside it (ruling 30).
+2. Disposable virtual machine, second machine - required before Run is declared done.
 3. An accessibility scanner, a Windows machine with NVDA and a Mac with VoiceOver - required before Run is declared done.
 4. The estate provider's offline access (spine open question) - required before Repeat.
 
@@ -570,7 +630,7 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 - **Risk**: the containment trial fails a row.
   - **Impact**: the job shape, account split or relay changes, and so do the tests built on it.
   - **Contingency**: take the spine's "Then" for that row; write tests at the door and operation level, which survive a change of container shape.
-- **Risk**: one maintainer and about 560 test cases.
+- **Risk**: one maintainer and about 644 test cases.
   - **Impact**: lanes are skipped to move on.
   - **Contingency**: build P0 rows of a stage before its P1 rows; gates refuse a stage without them.
 
@@ -581,7 +641,7 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 **Next Steps for Architecture Team:**
 
 1. Settle the five blockers.
-2. Amend the spine for the seven improvements, or say why not.
+2. Settle what is open of the seven improvements: items 5, 6 and 7, and the matrix of item 4.
 3. Run the trials and record each row.
 
 **Next Steps for QA Team:**

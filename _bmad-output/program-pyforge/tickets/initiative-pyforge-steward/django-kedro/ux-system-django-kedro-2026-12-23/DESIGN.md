@@ -2,7 +2,7 @@
 name: '[NAME] console'
 description: A calm, dense console for Kedro runs, in which colour is kept for the state of things.
 status: draft
-updated: 2026-12-24
+updated: "2026-12-25"
 sources:
   - ../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md
   - ../naming-django-kedro-2026-12-23/naming-django-kedro.md
@@ -237,7 +237,7 @@ text.
 |---|---|---|
 | `{colors.live}` | Is it going now? | A running run or node |
 | `{colors.well}` | Did it end well? | Succeeded, done |
-| `{colors.bad}` | Did the project's code, its packages or a value fail? | Failed run or node, an invalid field, a destructive button |
+| `{colors.bad}` | Did the project's code, the run's container or a value fail? | Failed run or node, an invalid field, a destructive button |
 | `{colors.attention}` | Did the service prevent it, end it or lose sight of it? | Refused, stopped, lost, an old page |
 | `{colors.person}` | Must a person act? | Waiting, rejected, a voided approval |
 | `{colors.ink-2}` | None of these | Requested, queued, cancelled, not reached |
