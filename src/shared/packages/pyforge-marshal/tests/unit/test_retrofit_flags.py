@@ -1,4 +1,4 @@
-"""Two-state tests for marshal's CAP-7 retrofit kill switches (Epic 110; FTFLAG-CAP-7).
+"""Two-state tests for marshal's FTFLAG-CAP-7 retrofit kill switches (Epic 110).
 
 One test per key, each run with the key ON and OFF through ``pyforge.testing_kit.flags.flag_states`` and a flagd
 FILE tree carrying the same state (the shape every marshal flag test uses, ``test_preserve_cli.py`` precedent).

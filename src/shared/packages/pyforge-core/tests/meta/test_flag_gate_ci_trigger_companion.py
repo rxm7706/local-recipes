@@ -1,4 +1,4 @@
-"""CI-trigger companion to doctor's CAP-2 structural contract (Story 34.2,
+"""CI-trigger companion to doctor's FTFLAG-CAP-2 structural contract (Story 34.2,
 ``docs/governance/spec-feature-flag-governance/SPEC.md``).
 
 The canonical, fully-documented, exhaustively-tested contract lives at

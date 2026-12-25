@@ -210,7 +210,7 @@ _HELP = {
     "session": (
         "one verdict for the session preconditions -- pixi/pyforge-guild, bmad-method drift, "
         "the token-economy kit + codegraph index, gh auth/rate-limit, the planning store's "
-        "tickets, scribe reachability (Story 63.4 / spec-pyforge-steward CAP-5); behind "
+        "tickets, scribe reachability (STEWRD-CAP-5, Story 63.4); behind "
         "pyforge.steward.machine_baseline three advisory rows on the machine's own harness settings (Story 168.2)"
     ),
     "estate": (

@@ -1,4 +1,4 @@
-"""CI-trigger companion to doctor's CAP-3 structural contract (Story 24.2,
+"""CI-trigger companion to doctor's GATCOV-CAP-3 structural contract (Story 24.2,
 ``docs/governance/spec-coverage-gate-independence/SPEC.md``).
 
 The canonical, fully-documented, exhaustively-tested contract lives at

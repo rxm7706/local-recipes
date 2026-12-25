@@ -897,6 +897,61 @@ def test_preserve_manifest_is_classified_and_not_flagged_uncovered(
     assert findings[0].status is DoctorStatus.OK
 
 
+#: The two files marshal's `adapters` commands write in an initiative folder (marshal bug 139.31), as it names them:
+#: `<platform.node()>.md` and `model-list-<ISO date>.json`.
+_ADAPTERS_FILES = ("conformance/matrix/FRAMEWORK-2024.md", "model-lists/model-list-2026-12-25.json")
+
+
+@pytest.mark.parametrize(
+    ("rel", "expected"),
+    [
+        (_ADAPTERS_FILES[0], "tracked:conformance-matrix"),
+        ("conformance/matrix/build_host-1.example.org.md", "tracked:conformance-matrix"),
+        (_ADAPTERS_FILES[1], "tracked:model-list"),
+    ],
+)
+def test_the_files_marshals_adapters_commands_write_are_classified(tmp_path: Path, rel: str, expected: str) -> None:
+    """Marshal bug 139.31: `adapters matrix` and `adapters models --write` write in marshal's initiative folder,
+    which `check_coverage` walks, so each file has a class and a run of either command leaves no `uncovered`."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    path = factory._plan(repo) / rel
+    path.parent.mkdir(parents=True)
+    path.write_text("x\n", encoding="utf-8")
+
+    assert factory.classify(path, repo) == expected
+    findings = factory.gather(repo)
+    assert [(f.check, f.status) for f in findings] == [("bmad-drift", DoctorStatus.OK)]
+
+
+@pytest.mark.parametrize(
+    "rel",
+    [
+        "conformance/matrix/FRAMEWORK-2024.json",
+        "conformance/matrix/.md",
+        "conformance/matrix/old/FRAMEWORK-2024.md",
+        "conformance/FRAMEWORK-2024.md",
+        "model-lists/model-list-2026-12-25.md",
+        "model-lists/model-list-2026-12-5.json",
+        "model-lists/model-list-latest.json",
+        "model-lists/old/model-list-2026-12-25.json",
+    ],
+)
+def test_a_neighbour_of_marshals_adapters_files_is_still_uncovered(tmp_path: Path, rel: str) -> None:
+    """A near miss in either folder (another suffix, another depth, a model list under another name) has no class, and
+    the two real files beside it do not hide it."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    for name in (*_ADAPTERS_FILES, rel):
+        path = factory._plan(repo) / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("x\n", encoding="utf-8")
+
+    uncovered = [f for f in factory.check_coverage(repo) if f.check == "uncovered"]
+
+    assert [(f.status, f.evidence["subject"]) for f in uncovered] == [(DoctorStatus.FAIL, _at(repo, rel))]
+
+
 def test_uncovered_file_reports_fail(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     _bootstrap(repo)

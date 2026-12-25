@@ -148,7 +148,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-13: The BMAD upgrade shall run the repo's own gates, asking the station that owns the loop homes, and report one verdict.
 - STEWRD-CAP-14: The BMAD apply shall drive the locked Skills CLI deliberately and refuse a run whose installs changed nothing.
 - STEWRD-CAP-15: The BMAD apply shall lay Skill Forge's skill folders under `.agents/skills/` from its module-set row, as it lays every other module's.
-- STEWRD-CAP-16: Before apply, the BMAD upgrade shall list customized installer-owned files, and after apply re-apply each by three-way merge, flagging conflicts.
+- STEWRD-CAP-16: Before apply, the BMAD upgrade shall list customized installer-owned files, and after apply re-apply each by three-way merge, flagging conflicts (retired 2026-12-12).
 - STEWRD-CAP-17: The BMAD apply shall retire every deprecation shim on purpose through `--no-shims`, the pre-flight naming each shim.
 - STEWRD-CAP-18: `steward provision --module` shall drive the named module's own non-interactive install path as a thin subprocess wrap, never reimplementing it.
 - STEWRD-CAP-19: A steward read verb shall show an operator which BMAD modules are installed and which are merely available, honoring `--json` on success and error.

@@ -1,4 +1,4 @@
-"""Story 74.1 (steward CAP-163): a station streams bytes to object storage.
+"""Story 74.1 (STEWRD-CAP-163): a station streams bytes to object storage.
 
 `django_pyforge.object_store` is the one contract a portal (or the station API it
 serves) uses to reach CAP-97's S3 seam. The round trips here run against a REAL,

@@ -1,7 +1,7 @@
 """Driver-level contracts for scripts/run_station_coverage_gate.py (Story 19.3).
 
-Added 2026-09-20 (doctor Story 24.1 review pass, spec-coverage-gate-independence
-CAP-1): this driver's evaluator import was repointed the same way as
+Added 2026-09-20 (doctor Story 24.1 review pass,
+GATCOV-CAP-1): this driver's evaluator import was repointed the same way as
 scripts/coverage_gates_ci.py (a `_SCRIPTS_DIR` sys.path insert + `from
 coverage_gate import (...)`), but unlike that sibling -- covered by
 test_coverage_gates_ci_driver.py's `_load_driver()` fixture -- nothing loaded

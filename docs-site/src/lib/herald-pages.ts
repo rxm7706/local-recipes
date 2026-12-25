@@ -1,6 +1,6 @@
 /**
- * The herald overview, gallery and deck-family pages, read as data (Story 43.2, spec-pyforge-herald
- * CAP-61 on CAP-35, CAP-53 and CAP-55).
+ * The herald overview, gallery and deck-family pages, read as data (Story 43.2,
+ * HERALD-CAP-61 on HERALD-CAP-35, HERALD-CAP-53 and HERALD-CAP-55).
  *
  * The inputs are `site.yml`'s `infographics` include, exclude and override lists, each `presentations/<slug>/` export
  * set and each export's `<file>.stamp.json` sidecar; the rules are the ones the retired Jinja build applied

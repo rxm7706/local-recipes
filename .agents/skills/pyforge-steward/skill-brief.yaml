@@ -98,6 +98,7 @@ scope:
     Re-anchored in place at 0.1.8 on 2026-12-24 after the BMAD v7.3.0 Stories of that date: 6 exports
     moved in cli.py, none added or removed. Carry: the citations into cli.py, machine.py and
     preflight_verify.py follow the source at 2eb1b04391.
+    source_commit set to b61859615c on 2026-12-25; no export and no citation moved.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

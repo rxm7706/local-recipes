@@ -12,15 +12,19 @@ it. It holds no form, prefix or id of its own:
   resolves when a row's ``cited_as`` lists it, or the map's ``dated_forms`` does and its id is still a row (the rule
   of the check, so the two never disagree on what a form names); a qualifier is one the table's ``cited_by`` lists;
 * a line is cut into citations by the fold's own tokenizer, ``bmad_v7_fold.cite_tokens`` (a list is what its judgment
-  F03 calls one).
+  F03 calls one);
+* a station's bare name (``steward CAP-165``) names that station's own Spec, as judgment G03 read it inside the store
+  (steward bug 164.21): the stations are the table's rows whose initiative bears the Spec's own name, and
+  ``cite_tokens`` below reads the form for this script and for the check.
 
 Four kinds of citation are rewritten, each to the id the map gives its form:
 
 * qualified: a ``CAP-n`` after a qualifier the table lists, with a colon, a space, a possessive or markup between
-  (``spec-x CAP-n``, ``spec-x:CAP-n``, ``fnd:CAP-n``, ``pyforge-x:CAP-n``, ```spec-x` CAP-n``, ``spec-x's CAP-n``);
+  (``spec-x CAP-n``, ``spec-x:CAP-n``, ``fnd:CAP-n``, ``pyforge-x:CAP-n``, ```spec-x` CAP-n``, ``spec-x's CAP-n``),
+  or right after a station's bare name, with no colon and no possessive (``doctor CAP-n``);
 * continued: a bare ``CAP-n`` that continues a list a qualified or a prefixed id begins (``spec-x CAP-1 and CAP-2``);
 * named: any other bare ``CAP-n`` on a line that names a Spec before it, read as that Spec's when every Spec the line
-  names before it is the same one and no station's name stands just before it (``doctor CAP-90`` is listed, not read);
+  names before it is the same one and no other owner's word stands just before it (``unifying CAP-6`` is listed);
 * qualifier: a Spec's name (or a short alias) left in front of its own prefixed id (``spec-x:X-CAP-n``): outside the
   store a citation is the plain prefixed id (operator ruling (ch), 2026-12-17, 'Plain prefixed id (Recommended)').
 
@@ -31,10 +35,16 @@ fold's form, judgment F11). A citation the map holds no row for stays as written
 every id written is a row of the map. Two guards keep a reading from naming the wrong owner: a bare id is not read as
 the line's Spec's (a named or a continued one) when the same file cites that number with the same item marker
 (``CAP-6 (c)``) under another prefix; and a list one id of which cannot be placed stays whole as written, never half in
-the new form (``spec-x CAP-7; CAP-282`` does not become ``X-CAP-7; CAP-282``). A ``CAP-n`` on a line that names no
-Spec before it is no form this script can place: it is neither counted nor changed. Forms the table does not list (an
-absorbed Spec's ``spec-marshal-token-economy CAP-22``, ``hub:CAP-3``) are not the map's and are left, as the check
-leaves them.
+the new form (``spec-x CAP-7; CAP-282`` does not become ``X-CAP-7; CAP-282``).
+
+Two kinds stay as written, with a list they begin, and are listed, because a person writes the id. A station's
+possessive (``doctor's CAP-93``) means that station's own capability or another Spec's that the station carries out. A
+citation split over two lines has its Spec's or station's name, whole or cut at a hyphen (``spec-pyforge-``), at the
+end of the line above the ``CAP-n``, and the person takes the name out of that line.
+
+A ``CAP-n`` on a line that names no Spec before it is no form this script can place: it is neither counted nor changed.
+Forms the table does not list (an absorbed Spec's ``spec-marshal-token-economy CAP-22``, ``hub:CAP-3``) are not the
+map's and are left, as the check leaves them.
 
 Where: every tracked text file outside the store (``pyforge.core.planning_store.store_root``) that the list
 ``scripts/cap_citation_files.toml`` does not set aside. The list is the judgment of which files are live: its
@@ -79,18 +89,11 @@ from pyforge.core import planning_store
 LIST_REL = "scripts/cap_citation_files.toml"
 MAP_REL = ad_citation_check._ID_MAP_RELPATH
 
-#: The words that, standing just before a bare ``CAP-n``, name an owner the line's Spec names may not be: a station,
-#: or the shorthand for the Specs the estate cited by a word (``unifying CAP-6``). Such a citation is listed.
+#: The words that, standing just before a bare ``CAP-n``, name an owner the line's Spec names may not be: the shorthand
+#: for the Specs the estate cited by a word (``unifying CAP-6``). Such a citation is listed. A station's name is none
+#: of them: it names the station's own Spec (``Forms.stations``).
 OWNER_WORDS = frozenset(
     {
-        "atlas",
-        "doctor",
-        "herald",
-        "marshal",
-        "mason",
-        "scribe",
-        "steward",
-        "warden",
         "core",
         "guild",
         "unifying",
@@ -101,6 +104,16 @@ OWNER_WORDS = frozenset(
     }
 )
 _OWNER_BEFORE = re.compile(r"(?<![A-Za-z0-9_-])([a-z]+)(?:'s|’s)?[`*]*\s+[`*(\[]*$")
+#: The word a bare ``CAP-n`` stands right after, read as a station's name when ``Forms.stations`` holds it: the gap is
+#: the one the fold reads after a Spec's name, without the colon. A word after a dot or a slash is part of a module's
+#: name or a path, and a name that ends in ``s`` may take the apostrophe alone (``atlas'``).
+_WORD_BEFORE = re.compile(
+    r"(?<![A-Za-z0-9_./-])(?P<word>[A-Za-z]+)[`*]*(?P<possessive>['’][sS]|(?<=[sS])['’])?[`*]*\s+[`*(\[]*$"
+)
+#: What stands before the first word of a line that goes on with the line above: its comment marker.
+_LINE_MARKER = re.compile(r"^\s*(?:#:?|//|\*|>)?\s*")
+#: A Spec's name cut at a hyphen by a line's end (``spec-pyforge-``).
+_CUT_NAME = re.compile(r"(?<![A-Za-z0-9_-])spec-(?:[a-z0-9]+-)*$")
 _SPEC_NAME = re.compile(r"(?<![A-Za-z0-9_-])(spec-[a-z][a-z0-9]*(?:-[a-z0-9]+)*)")
 _QUALIFIER_GAP = re.compile(
     r"(?P<close>[`*]*)(?:'s|’s)?(?P<close2>[`*]*)(?P<sep>:\s*|\s+)(?P<open>[`*]*)"
@@ -131,12 +144,14 @@ FOLD = _load_fold()
 
 @dataclass(frozen=True)
 class Forms:
-    """What the map says: each form of before the move -> its prefixed id, the ids, and each qualifier's prefix."""
+    """What the map says: each form of before the move -> its prefixed id, the ids, each qualifier's prefix, and each
+    station's bare name -> the qualifier of its own Spec."""
 
     by_form: dict[str, str]
     ids: frozenset[str]
     qualifier_prefix: dict[str, str]
     prefixes: frozenset[str]
+    stations: dict[str, str] = field(default_factory=dict)
 
     def qualified(self, qualifier: str, n: int) -> str | None:
         """The id of ``qualifier`` and number ``n``: the colon form, else the space form (a ``spec-`` name's)."""
@@ -173,12 +188,84 @@ def load_forms(root: Path) -> Forms:
         for row in data["prefixes"]
         for q in row.get("cited_by") or ()
     }
+    # a station's own Spec is the one its initiative is named after; ``pyforge-core``, in marshal's, takes no bare name
+    stations = {
+        str(row["spec"]).removeprefix("pyforge-"): str(row["spec"])
+        for row in data["prefixes"]
+        if row.get("initiative") == f"initiative-{row.get('spec')}"
+    }
     return Forms(
         by_form,
         ids,
         qualifier_prefix,
         frozenset(str(row["prefix"]) for row in data["prefixes"]),
+        stations,
     )
+
+
+def cite_tokens(line: str, forms: Forms, above: str = "") -> list[dict]:
+    """The fold's tokens of one line, and one form more: a bare ``CAP-n`` right after a station's name is qualified by
+    that station's own Spec (``station``), and the bare ids of a list it begins continue it. A token after the name's
+    possessive says so (``possessive``): its Spec is one reading of two. The line's first citation may begin on the
+    line ``above`` it (``split``)."""
+    toks = FOLD.cite_tokens(line)
+    if toks:
+        toks[0].update(_split_citation(above, line, toks[0], forms))
+    for tok in toks:
+        if tok["kind"] != "bare":
+            continue
+        m = _WORD_BEFORE.search(line[: tok["start"]])
+        if m is not None and (spec := forms.stations.get(m["word"].lower())):
+            tok["kind"], tok["qual"] = "qualified", spec
+            tok["station"], tok["possessive"] = True, m["possessive"] is not None
+        elif tok.get("head", tok)["kind"] == "qualified":
+            tok["kind"] = "continued"
+    return toks
+
+
+def _split_citation(above: str, line: str, tok: dict, forms: Forms) -> dict:
+    """What a line's first citation is when the name that qualifies it, whole or cut at a hyphen, ends the line
+    ``above``: the reading of the two as one line, and the text it has there (``split``); empty when the line above
+    ends in no such name."""
+    if not above.strip():
+        return {}
+    word, own = above.split()[-1], _LINE_MARKER.sub("", line, count=1)
+    joined = word + ("" if word[-1] in "-:" else " ") + own
+    moved = len(joined) - len(line)
+    cut_name = _CUT_NAME.search(word)
+    if cut_name and tok["prefix"] and own.startswith(f"{tok['prefix']}-CAP-"):
+        return {"split": joined[cut_name.start() : tok["end"] + moved]}
+    at = tok["start"] + moved
+    read = next((r for r in cite_tokens(joined, forms) if r["start"] == at), None)
+    if read is None or not read["qual"]:
+        return {}
+    start, span = _qualifier_span(joined, read, forms)
+    if start >= len(word):
+        return {}
+    if read["prefix"] and (
+        span is None or forms.qualifier_prefix.get(read["qual"]) != read["prefix"]
+    ):
+        return {}  # the fold's form, a bracket between, or a name of another Spec
+    return {
+        "kind": read["kind"],
+        "qual": read["qual"],
+        "possessive": read.get("possessive", False),
+        "split": joined[start : read["end"]],
+    }
+
+
+def _by_hand(tok: dict, found: str) -> tuple[str, str] | None:
+    """The kind of a citation ``--write`` leaves to a person, and what the person writes; None for any other."""
+    if tok.get("possessive"):
+        return "possessive", (
+            f"write the prefixed id by hand: {found} is one reading, "
+            "another Spec's capability the station carries out the other"
+        )
+    if "split" in tok:
+        return "split", (
+            f"write {found} by hand, without the name: the citation stands on two lines"
+        )
+    return None
 
 
 # ----------------------------------------------------------------------------------------------------- the list
@@ -310,7 +397,8 @@ class Unplaced:
     form: str
     reason: str
     kind: (
-        str  # qualified, continued, named, or list (one a list holds whole, as written)
+        str  # qualified, continued, named, possessive, split, or one a list holds whole, as written: list, or held
+        # where a station's name begins the list
     )
     recorded: bool = False  # the list records it, with this reason
 
@@ -458,11 +546,11 @@ def _qualifier_span(
     anchor = tok["start"] - (len(tok["prefix"]) + 1 if tok["prefix"] else 0)
     head = line[:anchor]
     m = FOLD.QUAL_SPEC.search(head)
+    alias = False
     if m is None or re.match(r"spec-\d", m.group(1)):
         m = FOLD.QUAL_WORD.search(head)
-        alias = True
-    else:
-        alias = False
+        alias = m is not None
+        m = m or _WORD_BEFORE.search(head)
     assert m is not None, "the tokenizer read a qualifier here"
     start = m.start(1)
     gap = _QUALIFIER_GAP.fullmatch(head[m.end(1) :])
@@ -504,7 +592,8 @@ def _owners_before(
     line: str, toks: list[dict], tok: dict, forms: Forms
 ) -> dict[str, str]:
     """The Specs a line names before ``tok``: prefix -> the qualifier text that named it (``""`` for a prefixed id,
-    ``?<name>`` keys for a qualifier the table does not list)."""
+    ``?<name>`` keys for a qualifier the table does not list, for a station's possessive and for a name that ends the
+    line above)."""
     owners: dict[str, str] = {}
     for other in toks:
         if other["start"] >= tok["start"]:
@@ -518,6 +607,8 @@ def _owners_before(
             owners.setdefault(key, "")
         elif other["kind"] == "qualified":
             prefix = forms.qualifier_prefix.get(other["qual"])
+            if other.get("possessive") or "split" in other:
+                prefix = None
             owners.setdefault(prefix or f"?{other['qual']}", other["qual"])
     for m in _SPEC_NAME.finditer(line[: tok["start"]]):
         # a name that cites no capability counts only when the table lists it (`spec-surface` is a check, not a Spec)
@@ -530,11 +621,15 @@ _PREFIXED = re.compile(r"(?<![A-Za-z0-9_-])[A-Z][A-Z0-9]{0,5}-CAP-\d")
 
 
 def _could_cite(text: str, forms: Forms) -> bool:
-    """A cheap first look: every citation this script reads needs a qualifier the table lists or a prefixed id in its
-    text (to qualify it, begin its list or name its Spec), so a text with neither is not read."""
+    """A cheap first look: every citation this script reads needs a qualifier the table lists, a Spec's name (which a
+    line's end may cut), a prefixed id or a station's name in its text (to qualify it, begin its list or name its
+    Spec), so a text with none of them is not read."""
+    lowered = text.lower()
     return (
-        any(q in text for q in forms.qualifier_prefix)
+        "spec-" in text
+        or any(q in text for q in forms.qualifier_prefix)
         or _PREFIXED.search(text) is not None
+        or any(name in lowered for name in forms.stations)
     )
 
 
@@ -561,6 +656,7 @@ class _Item:
     edit: tuple[int, int, str] | None = None
     change: Change | None = None
     bad: Unplaced | None = None
+    station: bool = False  # a station's name begins it
 
 
 def plan_text(
@@ -573,6 +669,7 @@ def plan_text(
     judgment = judgment or Judgment("live")
     kept = memory_kept_zones(text) if _is_memory_record(rel) else []
     plan = Plan(text)
+    lines, starts = text.split("\n"), _line_starts(text)
     cited_items: dict[tuple[int, str], dict[str, str]] | None = None
 
     def unplaced(number: int, form: str, why: str, kind: str) -> Unplaced:
@@ -588,10 +685,10 @@ def plan_text(
         nonlocal cited_items
         if cited_items is None:
             cited_items = {}
-            for line in text.split("\n"):
+            for above, line in zip(["", *lines], lines, strict=False):
                 if "CAP-" not in line:
                     continue
-                for tok in FOLD.cite_tokens(line):
+                for tok in cite_tokens(line, forms, above):
                     marker = _item_marker(line, tok["end"])
                     if not marker:
                         continue
@@ -623,13 +720,14 @@ def plan_text(
         return f"the file cites {other} {marker} too, so it may be that Spec's and not {found}'s"
 
     out: list[str] = []
-    for number, (start, line) in enumerate(
-        zip(_line_starts(text), text.split("\n"), strict=True), start=1
-    ):
+    for number, (start, line) in enumerate(zip(starts, lines, strict=True), start=1):
         if "CAP-" not in line or any(keep in line for keep in judgment.keep_lines):
             out.append(line)
             continue
-        toks = FOLD.cite_tokens(line)
+        above = lines[number - 2].rstrip() if number > 1 else ""
+        if above and scope and not scope.holds(starts[number - 2] + len(above) - 1):
+            above = ""  # a line of code names no Spec
+        toks = cite_tokens(line, forms, above)
         items: list[_Item] = []
         for tok in toks:
             at = start + tok["start"]
@@ -643,8 +741,11 @@ def plan_text(
                 if prefix is None:
                     continue  # a qualifier the table does not list: no form of the map's
                 found = admit(forms.qualified(tok["qual"], n))
-                qstart, cut = _qualifier_span(line, tok, forms)
-                form = line[qstart : tok["end"]]
+                if "split" in tok:
+                    form, cut = tok["split"], None
+                else:
+                    qstart, cut = _qualifier_span(line, tok, forms)
+                    form = line[qstart : tok["end"]]
                 if found is None:
                     items.append(
                         _Item(
@@ -658,6 +759,13 @@ def plan_text(
                         )
                     )
                     continue
+                if (hand := _by_hand(tok, found)) is not None:
+                    items.append(
+                        _Item(
+                            tok["start"], bad=unplaced(number, form, hand[1], hand[0])
+                        )
+                    )
+                    continue
                 edit = (
                     (cut[0], tok["end"], found)
                     if cut is not None
@@ -668,15 +776,23 @@ def plan_text(
                         tok["start"],
                         edit,
                         Change(number, form, found, "qualified"),
+                        station="station" in tok,
                     )
                 )
             elif kind == "prefixed":
                 # a Spec's name left before its own prefixed id (``spec-x:X-CAP-n``): the plain id outside the store
-                if (
+                found = admit(forms.prefixed(tok["prefix"], n))
+                if found is not None and (hand := _by_hand(tok, found)) is not None:
+                    items.append(
+                        _Item(
+                            tok["start"],
+                            bad=unplaced(number, tok["split"], hand[1], hand[0]),
+                        )
+                    )
+                elif (
                     tok["qual"]
                     and forms.qualifier_prefix.get(tok["qual"]) == tok["prefix"]
                 ):
-                    found = admit(forms.prefixed(tok["prefix"], n))
                     qstart, cut = _qualifier_span(line, tok, forms)
                     if found is not None and cut is not None:
                         items.append(
@@ -811,7 +927,7 @@ def plan_text(
                         number,
                         item.change.form,
                         f"its list holds `{culprit.form}`, which the map cannot place, so the list stays as written",
-                        "list",
+                        "held" if item.station else "list",
                     )
                 )
             elif item.change is not None:

@@ -4,7 +4,7 @@
  *
  * - `/llms.txt`'s Docs section is `docs/map.yaml`'s `pages` (the shelf's registry), each page's title and text
  *   from the shelf collection; its Herald section is `docs/map.yaml`'s `herald` section entries (the nav
- *   registry, doctor CAP-90), each with the text herald renders there from tracked data: the site's blurb for the
+ *   registry, DOCTOR-CAP-90), each with the text herald renders there from tracked data: the site's blurb for the
  *   overview, the dossier's prose for the dossier (Story 43.1's collection), a pointer for the gallery and decks.
  * - `/facts.json` is every `presentations/<slug>/facts.yaml`, keyed by its deck.
  * - The status pages (Story 42.1, ported by Story 43.7) read `fleet-status.json` (a Guild-step input, beside the

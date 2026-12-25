@@ -86,6 +86,8 @@ on disk), no export moved or was removed, and the contract now cites the v7 tick
 Re-anchored in place at 0.1.8 on 2026-12-24 after the BMAD v7.3.0 Stories of that date, from the source at
 `2eb1b04391` and the tree as it stands: 6 exports moved in `cli.py` (3 of them 11 lines down, 3 one line up),
 none added or removed, and the citations into `cli.py`, `machine.py` and `preflight_verify.py` follow the source.
+On 2026-12-25 `source_commit` moved to `b61859615c`, a change of capability ids in comments and one help text; no export and
+no citation moved.
 
 ## Description
 

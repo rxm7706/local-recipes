@@ -1,5 +1,5 @@
-"""``presentations/<slug>/published.json`` and the hand merge (spec-pyforge-herald
-CAP-66; herald Story 67.5).
+"""``presentations/<slug>/published.json`` and the hand merge
+(HERALD-CAP-66; herald Story 67.5).
 
 These pin ``published.py`` over fixtures: a row without a url or a version is refused by
 name, ``record_publish`` writes the row the operator's publish made, and ``changes_since``

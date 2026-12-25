@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """``commit-msg`` hook: a commit message carries no ``Co-Authored-By:`` line
-and no AI-attribution trailer (steward Story 66.2, ``spec-pyforge-steward``
-CAP-154 -- the AGENTS.md policy line, enforced instead of stated).
+and no AI-attribution trailer (steward Story 66.2,
+STEWRD-CAP-154 -- the AGENTS.md policy line, enforced instead of stated).
 
 Also WARNS (never refuses) on Story 59.6 / CAP-137's commit-subject shape
 (Ruling 17, ``archive/docs/dreams/vocabulary-one-name-one-job.md``): a Capitalized

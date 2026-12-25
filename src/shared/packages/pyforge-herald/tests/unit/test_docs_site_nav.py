@@ -1,4 +1,4 @@
-"""Story 43.7 AC3 (HERALD-CAP-61 on doctor CAP-90): the nav comes from one registry.
+"""Story 43.7 AC3 (HERALD-CAP-61 on DOCTOR-CAP-90): the nav comes from one registry.
 
 ``docs/map.yaml``'s ``pages`` give the docs sidebar its quadrant groups and its ``sections`` give the docs sidebar,
 the top menu every page carries and the home's doors their entries, in ``order`` (``docs-site/src/lib/nav.ts``,

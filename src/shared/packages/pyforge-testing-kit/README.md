@@ -62,8 +62,8 @@ FILE tree in the shape of `src/platform/config/flags.json` and returns its path.
 ## Ticket-store family
 
 A test that needs a planning store describes it and the kit writes it, so no
-station's test hand-writes a `tickets.toml` (`spec-pyforge-testing-charter`
-CAP-8). Import the names from the module; the package does not re-export them.
+station's test hand-writes a `tickets.toml`
+(TEST-CAP-8). Import the names from the module; the package does not re-export them.
 
 ```python
 from pyforge.core import ticket_tree
@@ -128,8 +128,8 @@ Run from the repository root:
 pixi run -e pyforge-testing-kit pyforge-testing-kit-test
 ```
 
-That task runs the whole suite. It has two halves (`spec-pyforge-testing-charter`
-CAP-7): a module that reads the repository outside the kit (the portal-and-CLI
+That task runs the whole suite. It has two halves
+(TEST-CAP-7): a module that reads the repository outside the kit (the portal-and-CLI
 header contract, the lane wiring, the platform flag tree, the contract check)
 carries `pytestmark = pytest.mark.live_tree`. The package half runs with no host
 package on the path; the live-tree half needs django-pyforge on `PYTHONPATH`:

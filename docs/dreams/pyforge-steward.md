@@ -13367,3 +13367,36 @@ The lead reads the agreement as covering this effort's remaining Stories and no 
 Asked on the same day whether to hold two other sessions until the rest is built, or to start in a light mode around their gates, the operator answered: "go with your pick, start pull request 2 now - start now in light mode around their two gates". So those two sessions land first, and this effort's whole suites and gates give way to theirs until they have.
 
 Owner `spec-pyforge-steward` (Epics 164, 173 and 179; marshal Epic 142 and doctor Epic 89 follow the same rules; no capability line changes).
+
+## 2026-12-24 — A capability cited by a station's bare name takes its prefixed id
+
+`steward CAP-165` and `doctor's CAP-93` name a capability by its station's bare name. `docs/foundry/capability-id-map.yaml` lists the names a Spec was cited by, and the bare name is none of them, so the script that rewrites a citation and the check that holds it both read past this form. The row DW-steward-165-13-4 counted 33 such citations in 30 live files. STEWRD-CAP-195 has every capability keep an id that resolves.
+
+Asked on 2026-12-24 whether Epic 164 is finished and closed after the third pull request of the v7.3.0 effort, the operator answered: "Yes, after it". The reading is the lead's, and it is the one the move already used inside the store (judgment G03 of `docs/governance/bmad-v7-conversion-judgments.toml`): a bare `CAP-n` right after the name of one of the eight stations is that station's own Spec's. The possessive, `doctor's CAP-93`, is named by the check and written by hand: five of the live ones meant a guild Spec's capability the station carries out, and one a capability of `pyforge-unifying-strategy`. The two scripts read that form from one place, the live citations take the prefixed id, and the check fails on a new one.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-195, Epic 164; no capability line changes).
+
+## 2026-12-25 — The operator closes Epic 164 on a list of what stays open
+
+On 2026-12-24 the operator left steward Epic 164 open ("Leave it open") and later, asked again with the reasons laid out, had it finished in a follow-up after the third pull request of the v7.3.0 effort: "Yes, after it". On 2026-12-25 they were shown what a closing leaves open once the two bugs of that follow-up are in (marshal 139.31 and steward 164.21), and answered "Close on these terms". The terms, as shown:
+
+- **STEWRD-CAP-16 is retired.** The three-way re-apply of customized installer-owned files went with the 6.x installer, and STEWRD-CAP-196 replaces it. Its retirement on 2026-12-12 was the lead's decision; it is now the operator's word.
+- **Five capabilities are partly met, each with its own place to finish.** STEWRD-CAP-165: three harness hooks need an act of the operator, and nobody compared the live rulesets with the declared ones (Epic 158). STEWRD-CAP-175: a full run is to take at most 240 seconds and was measured at 639 (Epic 117). STEWRD-CAP-191 and STEWRD-CAP-193: no session has compiled a new skill into the one skill tree, which only the operator can start (DW-steward-164-7-2). STEWRD-CAP-197: 583 files may name a path of the v6 store, each with a written reason; most are history or generated text, and about 22 wait on something, mostly marshal Story 139.24, which waits on a release of bmad-loop.
+- **48 deferral rows of the epic stay open,** 41 low and 7 medium; the seven were shown one by one.
+- **Epic 165,** which shares these capabilities, reads done and has neither a retrospective nor a closure check.
+
+**A sixth capability, added the same day.** The operator had been told that the two bugs should complete STEWRD-CAP-195. The review of steward 164.21 showed that they do not. The operator was then shown what stays: about 3,850 mentions of a capability in 1,025 live files say only `CAP-<n>`, with no plan's or station's name directly before them; about 3,000 of them stand in the stations' own code and tests, mostly in comments; the check does not report them, since it was built to skip this form; and they get a tracked row of medium severity, beside the 48. Asked "Close Epic 164 with CAP-195 as a sixth partly met requirement?", they answered "Yes, add it".
+
+A fresh closure check runs before the epic closes. If it finds a gap that is not on this list, the operator hears of it first.
+
+**The fresh check, the same day, and the terms it changed.** It gave CLOSE, SCOPE TO CONFIRM. The operator was shown the corrections and the additions below, was asked "Close Epic 164 with these extra items added to your terms?", and answered "Yes, add them". The alternative put to them was to rewrite the 282 citations first.
+
+- Corrected, STEWRD-CAP-165: the live rulesets had been compared with the declared ones before, and a run of `protected-refs-ruleset-check` on 2026-12-25 finds them equal. The three harness hooks stay open.
+- Corrected, STEWRD-CAP-195: 287 live citations name a Spec in a form neither script reads, and the id map gives the new id of 282 of them (DW-steward-164-21-3).
+- Corrected, STEWRD-CAP-197: at least 30 of the 583 files wait on something, not about 22. Eight of them wait for the operator to rebuild two skills, `pyforge-doctor` and `cf-atlas-legacy`.
+- Added, STEWRD-CAP-199: the tag `pre-bmad-v7` is no longer on GitHub, since the repository was created again on 2026-12-20 (DW-steward-164-21-6).
+- Added, STEWRD-CAP-195: 876 mentions stand inside Python strings, 525 citations in files the tool sets aside on purpose, and 39 the tool cannot place.
+- Added, STEWRD-CAP-175: the time limits of a single-station run and of the CI runs were not measured.
+- Added: 57 deferral rows of the epic are open, 49 low and 8 medium, and 44 of Epic 165, 6 of them medium.
+
+Owner `spec-pyforge-steward` (Epic 164; the line of STEWRD-CAP-16 gains its retired note).

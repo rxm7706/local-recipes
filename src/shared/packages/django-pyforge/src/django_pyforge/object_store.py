@@ -1,4 +1,4 @@
-"""Streaming, sha256-addressed object storage for station portals (Story 74.1; steward CAP-163).
+"""Streaming, sha256-addressed object storage for station portals (Story 74.1; STEWRD-CAP-163).
 
 `config.object_storage.object_storage_client()` (Story 50.3, CAP-97) is the one S3 client
 the platform resolves. This module is the contract a `django-<station>` portal -- or the

@@ -1,6 +1,6 @@
 """Generator: ``docs/how-to/pixi-tasks.md`` from ``pixi.toml``'s own task
-tables and ``[environments]`` table (Story 30.3, spec-pyforge-doctor
-CAP-84).
+tables and ``[environments]`` table (Story 30.3,
+DOCTOR-CAP-84).
 
 The page was previously hand-written and already stale (it under-reported
 the task surface and had drifted on which stations ship in which
