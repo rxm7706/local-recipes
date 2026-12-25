@@ -109,6 +109,25 @@ class _Stopped(PyforgeError, RuntimeError):
 #: Story 35.3: the failure of a batch never sent because the run had stopped; it writes no row
 _UNSENT = "not sent: the run stopped"
 _NOT_IN_RESPONSE = "repository not found in response"
+_NO_TAGS = "no tags"
+
+
+def _refused(error: Any) -> bool:
+    """Whether a row's ``last_error`` says the run could not read the repository, or a field of it, which GitHub may
+    give next time. A repository that is gone, or that has no tags, was read."""
+    return isinstance(error, str) and error not in (_NO_TAGS, _NOT_IN_RESPONSE) and not error.startswith("NOT_FOUND")
+
+
+def _archived(node: dict[str, Any], error: Any) -> bool | None:
+    """GitHub's null for a field it refused says nothing, so it is no ``False``."""
+    value = node.get("isArchived")
+    return None if value is None and _refused(error) else bool(value)
+
+
+def _has_null(value: Any) -> bool:
+    """Whether GitHub left ``value``, or anything inside it, null."""
+    inside = value.values() if isinstance(value, dict) else value if isinstance(value, list) else ()
+    return value is None or any(_has_null(v) for v in inside)
 
 
 def _renumbered(by_alias: dict[Any, Any], offset: int) -> dict[str, Any]:
