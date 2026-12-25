@@ -254,15 +254,16 @@ This is the distinction most likely to be misread, so it is stated before the ta
 
 | Clock | Declared in | Question it answers | On breach |
 |---|---|---|---|
-| **Fetch TTL** | `parameters.yml` → `ttls.<dataset>` | "Is this row stale enough to re-fetch?" | Row re-fetches; fresh rows skip |
+| **Fetch TTL** | `parameters.yml` → `ttls.<dataset>` | "Is this source store due for a refresh?" | The store refreshes; a store not yet due skips |
 | **Consumer freshness** | `parameters.yml` → `freshness.stale_after_days` (AD-15, 14 d) | "Is this dataset too old to be *read*?" | Consumer **refuses** the input |
 
 A fetch TTL is a producer-side economy. A freshness contract is a consumer-side refusal.
 A dataset can be well inside its fetch TTL and still fail the consumer gate, and that is
 correct behavior, not a bug.
 
-TTLs are injected at runtime by `pyforge.atlas.hooks.ProjectHooks` from `params:ttls.<name>`.
-**Nodes never read TTLs** — a node that reads a TTL has taken on a dataset concern.
+**No node decides freshness.** A refresh node hands a source store its TTL as the cadence of the request, and the
+store decides whether it is due. `pyforge.atlas.hooks.ProjectHooks` also sets each incremental dataset's TTL from
+`params:ttls.<name>`; that dataset is written after the fetch, so its TTL gates nothing.
 
 ## Declared fetch TTLs
 
@@ -316,8 +317,9 @@ fast we would like to re-run.
 ## Incremental state is a dataset concern
 
 `IncrementalParquetDataset` round-trips `*_fetched_at` TTL state and exposes
-`stale_mask` / `fresh_mask`. A node calls the mask to decide which rows need re-fetching and
-hands that set back to the dataset. The node implements **no** checkpoint, **no** backoff, and
+`stale_mask` / `fresh_mask`, which say which rows are older than their TTL. No node calls the mask,
+and no fetch is gated by it: the gate is the source store's (atlas Story 2.5 measured it). The stamp
+is the time the row was saved, not the time its source was fetched. A node implements **no** checkpoint, **no** backoff, and
 **no** retry. The legacy `phase_state` checkpoint table is deleted and does not return;
 resumability comes from the runner plus persisted intermediate datasets.
 

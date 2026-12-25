@@ -19,7 +19,7 @@ No node function contains data-access logic, and a credential reaches only the h
 
 ## ATLAS-CAP-3
 
-Freshness, resumption, and re-fetch decisions belong to one reusable dataset class, so no node ever re-implements them. Success: `IncrementalParquetDataset` round-trips `*_fetched_at` TTL state; stale rows re-fetch and fresh rows skip, proven by unit test; TTLs are declared **per dataset** in the catalog (7 d, 30 d, 1 d, 90 d, … — never a global constant); the bespoke `phase_state` checkpoint table is deleted, with resumability supplied by the runner plus persisted intermediate datasets.
+Freshness, resumption, and re-fetch decisions belong to the dataset classes, so no node ever re-implements them. Success: a source store decides before a fetch whether it is due, by the cadence its refresh node hands it, its stale marker, an ETag or a rule for each row, each held by a unit test; `IncrementalParquetDataset` round-trips `*_fetched_at` TTL state and answers which rows are older than their TTL, proven by unit test, and gates no fetch, since it is written after one (measured by atlas Story 2.5); TTLs are declared **per dataset** in `conf/base/parameters.yml` (7 d, 30 d, 1 d, 90 d, … — never a global constant); the bespoke `phase_state` checkpoint table is deleted, with resumability supplied by the runner plus persisted intermediate datasets.
 
 ## ATLAS-CAP-4
 
