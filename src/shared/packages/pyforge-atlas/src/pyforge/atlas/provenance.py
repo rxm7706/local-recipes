@@ -64,9 +64,6 @@ from pyforge.atlas.datasets.snapshot_history import read_staleness
 
 SCHEMA_VERSION = "1"
 
-#: the ``user:password@`` of a URL, which a marker's reason can quote from an error's text
-_USERINFO = re.compile(r"(?<=://)[^/\s@]+@")
-
 
 @dataclass(frozen=True)
 class ProvenanceInfo:
@@ -80,9 +77,9 @@ class ProvenanceInfo:
     reason: str | None = None
 
     def __post_init__(self) -> None:
-        """Story 10.8: no reason leaves here with a credential a mirror's URL carried."""
+        """Story 10.8: a marker's reason can quote an error's text, and with it a URL's ``user:password@``."""
         if self.reason is not None:
-            object.__setattr__(self, "reason", _USERINFO.sub("", self.reason))
+            object.__setattr__(self, "reason", re.sub(r"(?<=://)[^/\s]+@", "", self.reason))
 
 
 def _iso(epoch_seconds: float) -> str:
