@@ -223,6 +223,23 @@ the review left to the operator, and the words in quotation marks are the answer
     lasts, of three offered: "Earlier date, before Run ships". The decision is due before release Run ships
     kept files. The remedy itself stays the operator's to decide, with counsel.
 
+Rulings 39 to 42 were given on 2026-12-24, after a staged review of the spine. Each answers one question that
+the review left to the operator, and the words in quotation marks are the answer as chosen.
+
+39. **The estate's Dagster translation.** The first question of ruling 37, whether the estate puts its own
+    Dagster translation behind a sign-in before this design or in its place, of three offered: "Keep this
+    design". The estate may start its Dagster for its own use meanwhile. The reporting hook records those runs,
+    and each reads `lost` until the project's jobs gain a step that reports the end.
+40. **A container for each run.** The second question of ruling 37, of three offered: "Container". Ruling 10
+    stands, and a virtual machine stays the last fallback for one row of the containment trial.
+41. **A component that somebody has taken over.** Asked whether the product needs a design that protects
+    secrets and records from such a component, of two offered: "Not for first release". The spine and the
+    install guide say what a takeover is assumed to reach. The walls between projects, between roles and around
+    project code stay. The operator decides again before the product is offered to an outside team.
+42. **Blocking one commit.** Asked whether a project owner may block one commit that a force-push took off its
+    branch, of four offered: "No until E05, then yes". Until `E05` the one account can take the whole branch off
+    the list. From `E05` on an owner blocks one commit by its id, and every run of it is refused.
+
 ## What it looks like when real
 
 **The console.** One page lists projects, and each project lists its pipelines, runs and datasets. A run form
@@ -387,3 +404,10 @@ An agent may propose a description or a term; a person accepts it, and the recor
   The spine's findings are open. The spine, the design, the test design and steward's ticket do not carry
   rulings 27 to 38 yet, and the record of the review lists what each of them owes:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/reviews/review-egm-staged-2026-12-24.md`.
+- **2026-12-24, the spine's findings and rulings 39 to 42.** All 98 findings of the staged review on the spine
+  were classed for a fix. The proposed text failed six independent reviews at first and passed at the fourth
+  round. Its claim that a taken-over web process reaches no project secret was withdrawn, not defended. The
+  operator took four decisions, rulings 39 to 42 above, and accepted all 182 edits together. Spine version
+  1.1.0 carries rulings 27 to 42, starts from Kedro 1.9.0, and departs from PRD 1.7.0 in six places, each a row
+  in its table of differences. The PRD, the design, the test design and steward's ticket do not carry these
+  changes yet, and the record of the review lists what each of them owes.

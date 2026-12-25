@@ -41,16 +41,16 @@ def main():
         print("Error: CONDA_PREFIX is not set. Activate your pixi/conda environment first.", file=sys.stderr)
         sys.exit(1)
 
-    share = os.path.join(prefix, "share", "bmad-method-test-architecture-enterprise")
-    if not os.path.isdir(share):
-        print(f"Error: package data not found at {share}", file=sys.stderr)
+    package = os.path.join(prefix, "lib", "node_modules", "bmad-method-test-architecture-enterprise")
+    if not os.path.isdir(package):
+        print(f"Error: package data not found at {package}", file=sys.stderr)
         sys.exit(1)
 
     dest = args.dest
     os.makedirs(dest, exist_ok=True)
 
     # Since 4.0.0 upstream ships one skills/ folder (1.x shipped agents/ and workflows/).
-    installed = _copy_dir_contents(os.path.join(share, "skills"), dest)
+    installed = _copy_dir_contents(os.path.join(package, "skills"), dest)
 
     print(f"Installed {len(installed)} component(s) to '{dest}':")
     for s in installed:

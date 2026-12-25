@@ -12,6 +12,8 @@ catalog's own dataset object — never a hardcoded name list:
 - ``kedro_datasets.pandas.ParquetDataset`` -> the materialized file's mtime.
 - a ``SnapshotHistoryDataset`` store, read by path (``resolve_for_snapshot_history``, Story 37.13) -> its latest
   ``snapshot_at`` (``snapshot-at``), with its AD-13 marker's reason while it carries one.
+- the GitHub and PyPI JSON stores a refresh node fills -> their file's mtime, with the AD-13 marker's reason while
+  they carry one. Each composes an ``APIDataset``, but its read is no fetch.
 - ``kedro_datasets.api.APIDataset`` -> ``now`` (the read genuinely IS the
   fetch for a live API source).
 - anything else -> ``null`` + a stated reason (a REQUIRED, valid, non-error
@@ -46,10 +48,12 @@ from kedro_datasets.pandas import ParquetDataset
 
 from pyforge.atlas.datasets import (
     CfGraphTarballDataset,
+    GitHubRequestDataset,
     IncrementalParquetDataset,
     JSONSourceDataset,
     LastGoodFrameDataset,
     PyPIClickHouseDownloadsDataset,
+    PyPIJsonFanOutDataset,
     RepodataUploadsDataset,
     S3DownloadStatsDataset,
     VulnerabilityFeedDataset,
@@ -277,6 +281,8 @@ def resolve_for_catalog_dataset(catalog: Any, name: str, loaded_value: Any) -> P
         RepodataUploadsDataset,
         VulnerabilityFeedDataset,
         LastGoodFrameDataset,
+        GitHubRequestDataset,
+        PyPIJsonFanOutDataset,
     )
     source = dataset if isinstance(dataset, marked) else getattr(dataset, "source", None)
     if isinstance(source, marked):
@@ -290,6 +296,8 @@ def resolve_for_catalog_dataset(catalog: Any, name: str, loaded_value: Any) -> P
         # Story 37.6: RepodataUploadsDataset's copy is its subdir cache, dated by its manifest.
         # Story 34.12: the KEV, EPSS and CWE feeds keep last-good beside the same marker.
         # Story 34.15: the feedstock-outputs, repodata and PyPI simple-index sources keep it the same way.
+        # Story 10.7: a read of the GitHub or PyPI JSON store opens its file and fetches nothing. The host and registry
+        # stores are left out: a run that got nothing rewrites their file, so its time is not their rows' (DW-atlas-10-7).
         marker = source.staleness()
         last_good = source.last_good_path
         fetched = bool(getattr(source, "refreshed", True))

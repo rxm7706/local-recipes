@@ -3076,3 +3076,21 @@ So:
 Not done here, and why: the store is not asked again before its cadence, as the hosts' and the registries' are. That would send the whole universe's requests again, on the operator's token, after any partly failed run, and the operator asked for the marker. The Basilisk store is not changed, since the operator said no other gate. Each is a deferral row of this Story: `DW-atlas-35-6` and `DW-atlas-35-6-2`. Its review found three more things beside the change, and each has a row.
 
 Owner `spec-pyforge-atlas` (Epic 35, Story 35.6; ATLAS-REQ-73 and ATLAS-CAP-65 stand as written).
+
+## 2026-12-24 — The MCP read tools date a refresh store by its file and show its stale marker
+
+The review of Story 35.6 found that the marker that Story keeps is never shown to a reader of the MCP tools, and the ledger carries it as `DW-atlas-35-6-5`. The operator chose the fix on 2026-12-24: "Show marker in MCP", with the line "Story for DW-atlas-35-6-5: MCP read tools report this store's age and stale marker, not 'live fetch'".
+
+**Found on 2026-12-24**, on the code as it stood, by reading every such catalog entry through the read face with a six-day-old file and a marker in place, and no network:
+
+- `read_dataset` says `live-fetch` and the time of the call for the GitHub store, and says the same of the PyPI JSON store. Neither read fetches: `load()` opens the store's file, and a fetch happens in `save`, on a request from a refresh node. Both classes hold an HTTP dataset inside, and the resolver took that as proof that the read is the fetch.
+- For the ten GitLab, Codeberg and registry entries it says that no provenance is available, and does not show their marker. Their file cannot date them as it stands: a run that got nothing rewrites it with last-good rows, only to record what it asked.
+
+So:
+
+- **`read_dataset` dates the GitHub and PyPI JSON stores by their file, and gives the marker's reason while they carry one** (AD-13, AD-17; the tools are ATLAS-REQ-7's).
+- **A test reads both through the real tool**, and is shown red on the code as it stood. Another holds that a host or registry store is given no time. A dataset whose read is the fetch still says `live-fetch`.
+
+Not done here: 42 entries that keep a marker, the ten above among them, still do not show it, and one entry that fetches nothing still says `live-fetch`. The row `DW-atlas-10-7` carries both.
+
+Owner `spec-pyforge-atlas` (Epic 10, Story 10.7; no requirement changes).

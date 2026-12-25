@@ -1,8 +1,8 @@
 ---
-title: "[NAME]: the spine under E01 to E32"
+title: "[NAME]: the spine under E01 to E33"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.0.0
+version: 1.1.0
 category: delivery
 status: draft
 created: "2026-12-23"
@@ -25,31 +25,53 @@ sources:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/research/t12-estate-prior-art.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/reviews/review-prd-2026-12-23.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/reviews/review-architecture-2026-12-24.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/reviews/review-egm-staged-2026-12-24.md
+  - .claude/docs/kedro-knowledge-base.md
+  - .claude/docs/kedro-ecosystem-knowledge-base.md
+  - .claude/docs/kedro-viz-knowledge-base.md
 ---
 
-# [NAME]: the spine under E01 to E32
+# [NAME]: the spine under E01 to E33
 
-`[NAME]` stands for a product name that nobody has chosen. In a path it is `<name>`. "The first release" means the
-PRD's four releases Run, Watch, Repeat and Prove.
+`[NAME]` stands for a product name that nobody has chosen. In a path it is `<name>`.
 
-**What binds a builder of the first release:** [Design paradigm](#design-paradigm-and-boundaries), the first part of
-[Invariants and decisions](#invariants-and-decisions), the [conventions](#consistency-conventions) and the [contract
-index](#contract-index). Each decision names the epics it binds and the release from which it holds, and the
-[capability map](#capability-map) lists the decisions of each epic. The rest is for whoever plans, tests or reviews.
+**What it is.** One open-source service that a team installs on one Linux machine. It starts the team's Kedro pipelines
+from a page, an API or a timer, and runs each one sealed off from the service. It keeps what a run read and wrote, and a
+record of the run that another person can check. Nothing of it is built. This document fixes what several epics share,
+so that each epic can be built by itself.
+
+"The first release" means the PRD's four releases, in this order: Run, Watch, Repeat and Prove. The later releases are,
+in the order that the PRD recommends, Ask, Show, Leave nothing, Hand over, Grow and Start. [The
+PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#scope-and-non-goals) says which epics each one holds.
+
+**What binds a builder of the first release:**
+
+- the order of work: until the containment trial and the reference run are read, nobody builds anything but the [thin
+  path](#what-must-be-proved-first) and `E16`;
+- [Design paradigm](#design-paradigm-and-boundaries) and [Invariants and decisions](#invariants-and-decisions);
+- the [conventions](#consistency-conventions), the versions in [Stack](#stack), the [folders](#folders) and the
+  [contract index](#contract-index);
+- the [gates before a release](#gates-before-a-release).
+
+Each decision names the epics that it binds and the release from which it holds. The [capability map](#capability-map)
+lists the decisions of each epic, `E01` to `E33`. The other sections are for whoever plans, tests or reviews.
 
 ## Table of Contents
 
-- [Context and inherited invariants](#context-and-inherited-invariants): rulings, where this document differs from the
-  PRD and the design, what the storage specification becomes
+- [Context and inherited invariants](#context-and-inherited-invariants): the problem, goals and non-goals, words,
+  rulings, where this document differs from the PRD and the design, what the storage specification becomes
 - [Coupling radar](#coupling-radar): signals that cross epics
-- [Design paradigm and boundaries](#design-paradigm-and-boundaries): parts and accounts, extension points, a run end
-  to end, run states, repair, threat model
+- [Design paradigm and boundaries](#design-paradigm-and-boundaries): components and accounts, extension points, what
+  must be set up before a run, a run end to end, run states, repair, threat model
 - [AI and probabilistic boundaries](#ai-and-probabilistic-boundaries): what the agent door inherits
-- [Invariants and decisions](#invariants-and-decisions): the first release, then later releases, then what changed
+- [Invariants and decisions](#invariants-and-decisions): the decisions of the first release
+- [Decisions for later releases](#decisions-for-later-releases): notes for whoever takes one up
+- [Alternatives considered](#alternatives-considered): what each choice beat and what it costs, two options that were
+  weighed again and what was ruled, what waits for a measurement, what changed
 - [Consistency conventions](#consistency-conventions): names, formats, rules that hold everywhere
 - [Stack](#stack): versions, and what the estate's catalog lacks
-- [Structural seed and operations](#structural-seed-and-operations): install, folders, entities, OKR bounds, the
-  reference project, what must be proved first
+- [Structural seed and operations](#structural-seed-and-operations): install, what works when a component is down,
+  capacity, folders, entities, OKR bounds, gates, the reference project, what must be proved first
 - [Contract index](#contract-index): shared contracts and their owners
 - [Capability map](#capability-map): each epic, its modules, its decisions
 - [Explicitly deferred decisions](#explicitly-deferred-decisions): what waits, for whom, until when
@@ -58,25 +80,91 @@ index](#contract-index). Each decision names the epics it binds and the release 
 
 ## Context and inherited invariants
 
-This spine serves the team that builds the first release and the owner who slices it into stories. It implements the
+This spine serves the team that builds the first release and whoever slices it into stories. It implements the
 [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md) under the
 [Dream](../../../../../../docs/dreams/django-kedro.md), beside the
-[design](../ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md). Since 2026-12-24 the product is the Spec unit
-`django-kedro` of steward's initiative ticket; no parent `arch-enterprise` exists. The PRD's invariants (`INV-1` to `INV-31`), OKRs, shared nouns and epic lines hold as
-written, except in the rows below.
+[design](../ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md). The product is the unit `django-kedro` of
+[steward's initiative ticket](../../initiative-pyforge-steward.md), where its requirements stand as `DJKDRO-CAP-n`. The
+PRD's invariants (`INV-1` to `INV-31`), OKRs, shared nouns and epic lines hold as written, except as the rows on the PRD
+say in [Where this document differs](#where-this-document-differs-from-its-neighbours). `E01.3` means line 3 of `E01` in
+the PRD.
+
+### Problem, goals and non-goals
+
+**Problem.** Only the person who started a Kedro run from a terminal knows its code, settings and input data, so nobody
+else can see it, repeat it or explain it later
+([PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#problem-and-users)).
+
+**Goals of this design:**
+
+- Run code that nobody vouches for on the service's own machine, keep the two apart, and end each run in a true state
+  whatever its code does (INV-1, INV-4, INV-5, INV-6).
+- Fix what a run depends on before it starts, name what cannot be fixed, and keep each dataset version in a ledger that
+  project code cannot write (INV-2, INV-3, INV-13, INV-14).
+- Say of each fact whether the service saw it or was told, so that a reviewer can judge a run from one file (INV-24,
+  OKR-6).
+- Let one person install it on one machine and keep it up (OKR-1, `E21`).
+
+**Not goals:**
+
+- What the PRD [turns down](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#never), such as an
+  orchestrator, a fork of Kedro or a hosted service.
+- More than one machine before `E11`. There is no second machine to take over, so while this one is down the service is
+  down.
+- A wall against a flaw in the Linux kernel, against an owner who misuses their own project, or, in the first release,
+  against whoever has taken over a component of the service (ruling 41). The [whole
+  list](#what-this-design-does-not-protect-against) is published with the install guide.
+- The same result from a replay. A replay starts from the same ingredients, and the PRD promises no more.
+
+### Words this document uses
+
+The PRD's [shared nouns](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#shared-nouns-and-seams) hold
+here. These words are added, or have more than one meaning elsewhere:
+
+| Word | Here it means |
+|---|---|
+| **Operator, estate, steward** | The person who commissioned the product; that person's repositories and the machine that runs them; the estate's work area for provisioning and deployment, which carries this plan |
+| **Keeper of the reference project** | Whoever answers for `pyforge-atlas` in the estate |
+| **Platform host** | The estate's existing web platform, `src/platform/` |
+| **Concept** | An earlier private proof of this idea. Nothing of it is carried over (INV-23) |
+| **Administrator** | A person who holds the administrator role on the install, which gives no grant on a project (django-kedro:AD-44). The installer makes the first one, who is also the *recovery administrator*: the one local account that can still sign in when the identity provider is away. The *machine's administrator* is whoever has root, and needs no account here |
+| **Viewer, runner, owner** | The three roles on a project (`E05`, line 4). The person is written "someone with the runner role"; *runner* alone is the product's program inside a container, and *Kedro's runner* is a class of Kedro. An *owner* is a project's owner; the owner of an epic is written out |
+| **Component** | One process or account of the service, a row of [this table](#components-and-accounts). A **part** is what stands behind an extension point, as in the PRD |
+| **Record** | All that is kept about one run: its fixed request, states, events and log, each fact marked (django-kedro:AD-18) |
+| **Ledger** | The rows that say which versions of which datasets exist, who made each and where its data is: the tables `dataset` and `dataset_version` (django-kedro:AD-31) |
+| **Store** | The ledger with the data under it, rows and files. The reference project's own data stores are written "the project's stores" |
+| **To claim** | To take a queued run in order to start it ([run states](#run-states)) |
+| **To seal** | A secret is sealed when it is encrypted (django-kedro:AD-12). A version is sealed when it becomes *held* (django-kedro:AD-31). A container has a sealed shape (django-kedro:AD-9). The text names the thing each time |
+| **Door, slot** | A job's one socket (django-kedro:AD-10), and a job's number among those that run at once, with user ids of its own (django-kedro:AD-8). The agent door is the server of `E10`, and the design's slots are places on a page |
+
+**The states of a dataset version** are the PRD's: *pending* while its run may still fail; *held* once its node or its
+run has ended well; *pruned* when its data is gone and its ledger row stays; *unpinned* when the store was only told
+where the data is; *removed* after a run that keeps no data (django-kedro:AD-21, django-kedro:AD-31, django-kedro:AD-34,
+django-kedro:AD-41).
 
 **Settled by the operator,** with the number of the Dream's ruling:
 
-- **Runs:** project code is untrusted, one container for each run (10). A run uses only branches that the project
-  lists, and registering a project is a granted right (23).
-- **First release:** the PRD's `E01` to `E08` as first drafted, the reporting hook (11), a timer (18), kept files
-  (19).
-- **Store:** JSONB first and DuckLake second, under one ledger (6, 20). A run outside the product loads and does not
-  save (12). A pipeline may keep no data, and its output may wait 72 hours (17, 21).
-- **Parts:** seams in the first release, packages by others later (15, 24). Exports, lineage and metadata belong to
-  the product (16).
-- **Install and home:** root once, or a trial that is labelled weaker (22). Apache-2.0 (13). Steward carries the plan
-  (9), and the estate's own Kedro work is the first customer (14).
+- **Runs:** project code is untrusted, and each run has a container of its own (ruling 10), which the operator kept over
+  a virtual machine after a second comparison (rulings 37 and 40). A run uses only branches that the project lists, and
+  registering a project is a granted right (ruling 23). From `E05` on an owner can block one commit (ruling 42).
+- **First release:** four stages, Run, Watch, Repeat and Prove, in this order (ruling 25). They hold the PRD's `E01` to
+  `E08` as first drafted, with the reporting hook (ruling 11), a timer (ruling 18), kept files (ruling 19) and a flag
+  for each part (ruling 24). The PRD has since [split some of
+  these](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#epic-map), so the stages also hold `E16` to
+  `E22`. Dataset rows in PostgreSQL stay in Repeat (ruling 27). The page that shows the parts waits (ruling 28), and
+  there is one local account (ruling 29). The product keeps its own run engine; the estate's Dagster translation neither
+  replaces it nor comes before it (rulings 37 and 39).
+- **Order of work:** `E16`, with the sign-in and registration that it needs, is built beside the trials (ruling 30). The
+  size above which Run is cut comes with the estimate for Run (ruling 36).
+- **A component that somebody has taken over:** the first release does not protect secrets and records from it. The
+  operator decides again before the product is offered to an outside team (ruling 41).
+- **Store:** JSONB first and DuckLake second, under one ledger (rulings 6 and 20). A run outside the product loads and
+  does not save (ruling 12). A pipeline may keep no data, and its output may wait 72 hours (rulings 17 and 21).
+- **Parts:** seams in the first release, packages by others later (rulings 15 and 24). Exports, lineage and metadata
+  belong to the product (ruling 16).
+- **Install and home:** root once and six accounts, or a trial that is labelled weaker (rulings 22 and 34). The product
+  stands alone from the estate's platform host (ruling 31). Apache-2.0 (ruling 13). Steward carries the plan (ruling 9),
+  and the estate's own Kedro work is the first customer (ruling 14).
 
 | Constraint of the Dream | Lands in |
 |---|---|
@@ -90,17 +178,22 @@ written, except in the rows below.
 
 | Line | This document | Why |
 |---|---|---|
-| PRD, INV-2 | Versions of *carried* datasets are fixed when the run is claimed, still before it starts (django-kedro:AD-15) | Fixed at request, two waiting runs would both build on the same old version, and one addition would be lost |
-| PRD, `E03` line 6 | A form value may change nothing in the catalog but a local path in the workspace, unless an owner named the field (django-kedro:AD-16) | A list of three forbidden fields lets a value rewrite `sql`, `url` or `save_args` |
-| PRD, `E17` | Four of the six extension points have a protocol. The other two are operations (django-kedro:AD-7) | What starts a run, or speaks for an agent, calls an operation that already exists |
-| PRD, `E22` line 1 | Root makes six accounts, not one (django-kedro:AD-59) | One account for every service process separates nothing |
-| Design, preparing an environment | It belongs to `requested`, where a person can cancel it. A failed build ends in `refused`, with the build's output | The PRD agrees |
-| Design, a timer's missed time | One late start, within 1 hour (django-kedro:AD-25) | The PRD agrees |
-| Design, a kept file is only Equal or Different | Parquet, CSV and JSON lines get a count of rows and columns (django-kedro:AD-63) | `E07` line 4, and the reference project writes Parquet |
+| PRD, `E01`, lines 6 and 15 | An administrator can raise a project's disk limit up to a ceiling that the root step sets, 50 GB (*proposed*); a higher one needs that step again. A run starts when its whole quota and the cap of its log are free, so one with a raised limit waits for the whole ceiling. A limit that is neither the default nor the ceiling holds only if the containment trial finds a way to read what a job uses (django-kedro:AD-9) | INV-5. The kernel holds the quota, also while the supervisor is down. It knows nothing of a project's own limit below that quota |
+| PRD, `E01`, line 2 | A request with values names a commit that the service has read, and no branch or tag. The API has an operation that reads a branch and answers with the commit (django-kedro:AD-15) | `E03`, line 10. No sensitive value may be stored, and only a commit that was read says which values are sensitive |
+| PRD, `E02`, line 10, and the check of INV-17 | The policy of a viewer's page blocks what the page loads. The page can still send what it shows elsewhere, for example by leading the browser to another address (django-kedro:AD-52) | No such policy stops that (general knowledge) |
+| PRD, `E03`, line 6 | An owner cannot name the type or the credentials of a dataset for a form (django-kedro:AD-16) | The check of that line has a value for a class or a credential refused |
+| PRD, `E05`, line 11 | After a new repository address a commit runs again, in a replay too, only if a listed branch there holds it (django-kedro:AD-12, django-kedro:AD-61) | A secret goes only to code from the address that it was entered for |
+| PRD, `E05`, line 11, and `E07`, line 2 | From `E05` on an owner can block one commit by its id. Every run of it is then refused, a replay included (django-kedro:AD-46) | Ruling 42, which is later than the PRD's version 1.7.0 |
+| Design, preparing an environment | It belongs to `requested`, where a person can cancel it, and a failed build ends in `refused`, with the build's output. The design shows it under `running`, and a failed install as `failed` | The PRD's run states. The run has no container yet |
+| Design, a timer's missed time | One late start, if less than 1 hour has passed (django-kedro:AD-25). The design never makes a missed time up | The PRD, `E18`, line 5 |
+| Design, a kept file is only Equal or Different | Parquet, CSV and JSON lines get a count of rows and columns (django-kedro:AD-63) | `E07`, line 4, and the reference project writes Parquet |
 | Design, five slots | They map to the six points ([table](#extension-points)) | The export button is not a slot in the design |
-| Design, a session of 1 hour with extensions | 15 idle minutes, 2 hours at most (django-kedro:AD-39) | The PRD has these; `E31` settles it |
+| Design, a session of 1 hour with extensions | 15 idle minutes, 2 hours at most (django-kedro:AD-39) | The PRD has these values. The owner of `E31` decides |
 
 ### What the storage specification becomes
+
+The specification is the operator's and is not in this tree. The number in brackets is the number of its requirement.
+The PRD carries seven of the eight under `E04`, and the sixth under `E13`.
 
 | Part of the specification | Verdict | In this design |
 |---|---|---|
@@ -109,7 +202,7 @@ written, except in the rows below.
 | Run, commit, count and tags with each save (3) | Kept, widened | The commit comes from the fixed request. A version has an id of its own |
 | Latest, all, by tags, one exact version (4) | Kept, redefined | "Latest" has one meaning (django-kedro:AD-32) |
 | Keep the last N with the same tags (5) | Kept, changed | The rows go and the ledger row stays (django-kedro:AD-34) |
-| Typed views and blue-green materialized views (6) | Held for `E13` | The swap method stays (django-kedro:AD-36) |
+| Typed views and blue-green materialized views (6) | Held for `E13` | The swap stays: the store builds the new view beside the old one and puts it in its place in one step (django-kedro:AD-36) |
 | Shared, fork-safe connection pool (7) | Changed | A run has no database connection. The pool idea moves to the client's connection to its door |
 | `init-db`, `list-runs`, `prune` (8) | Changed | The installer migrates. Listing and pruning go through the API, so grants and audit apply |
 | Database credentials and `project_name` in the catalog | Dropped | The door or the token says who the project is |
@@ -117,7 +210,8 @@ written, except in the rows below.
 
 ## Coupling radar
 
-Swept from the "Saved for this epic" lines of `E01` to `E32`.
+Swept from the "Saved for this epic" lines of `E01` to `E33`. `E33` adds no signal: its site is static pages about the
+product, and the service does not serve it.
 
 | Signal | Where it shows | Settled by |
 |---|---|---|
@@ -131,18 +225,20 @@ Swept from the "Saved for this epic" lines of `E01` to `E32`.
 | Grants cover pages, streams, loads, tokens, viewers, agents | E02.10, E04, E05, E10, E25 | One operations layer, one check (django-kedro:AD-4, django-kedro:AD-44) |
 | Secrets reach a run and must not reach a reader or a builder | E20, INV-12 | One way in, one mask on the way out (django-kedro:AD-11, django-kedro:AD-12, django-kedro:AD-23) |
 | Work that is kept to be used again can leak between projects | E01.11, E02.6, E06.3 | A project in every key (django-kedro:AD-61) |
-| Images, files, logs and rows grow without end | E01.11, E08.3, E21.5 | One forecast, one floor, one prune order (django-kedro:AD-34, django-kedro:AD-60, django-kedro:AD-65) |
+| Images, files, logs and rows grow without end | E01.11, E08.3, E21.5 | One forecast and one floor; rows and files go by a prune order, and an environment goes when an administrator removes it (django-kedro:AD-13, django-kedro:AD-34, django-kedro:AD-60, django-kedro:AD-65) |
 
 ## Design paradigm and boundaries
 
-**A modular monolith with a supervised edge.** One Django code base holds the operations and the record. Project code
-lives only on the far side of a container. A team swaps parts round the edge, and the record in the middle stays.
+**A modular monolith, with project code in containers outside it.** One Django code base holds the operations and the
+record. The service runs project code, and parses project content, only in containers that it starts. The service keeps
+a project's files and code archives and never opens them. A team can change what stands behind six points, and the
+record depends on none of them.
 
 ```mermaid
 flowchart LR
     B[Browser, API client] -->|HTTPS| W[web]
     H[Reporting hook, laptop load] -->|HTTPS, token| W
-    B -->|viewer host, ticket| G
+    B -->|viewer host, ticket| W
     W --- I[Identity provider]
     W --> D[(database)]
     S[supervisor] --> D
@@ -158,29 +254,38 @@ flowchart LR
     G -->|listed hosts only| X[Git host, package index, project data]
 ```
 
-### The parts
+### Components and accounts
 
-Each part runs under an account of its own (django-kedro:AD-59). "Taken over" says what an attacker gets who controls that part.
+Each component but the runner has an account of its own (django-kedro:AD-59). In the trial mode of django-kedro:AD-54
+all of them share one, and the last column does not hold.
 
-| Part | Owns | May call | Rights in the database | Holds | Taken over, it gives |
+**Assume that whoever takes over `web`, `gateway`, `runs` or the database gets the secrets of every project that runs
+afterwards, and can write false states, events, marks and approvals, which the install's signature then covers.** The
+last column adds what else there is, with examples. Separate accounts and sealed secrets raise the cost of an attack.
+They are no guarantee.
+
+| Component | Owns | May call | Rights in the database | Holds | Taken over, it gives |
 |---|---|---|---|---|---|
-| **web** | Console, API, sign-in, timers, operations | Database, gateway socket, identity provider | Read and write accounts, projects, grants, requests, timers; add sealed secrets and never read them; read the ledger; add audit events | TLS key, cookie key, provider secret, key of the refresh tokens, the *public* sealing key | All that any signed-in person could do: read every project, change grants, order prunes, import files, start runs of listed branches. No project secret, no other code run with one (django-kedro:AD-12), no change of a held version or a past audit event |
-| **supervisor** | Jobs, containers, environments, logs, run states | Database, the run account's Podman socket | Read all of the above and the sealed secrets; write jobs, runs, logs, environments; add audit events | The *private* sealing key, the signing key | Every project secret, false states, false signatures. It listens on nothing, and reads from a job only checked JSON and log text |
-| **gateway** | Doors, store writes, kept files, the relay, the viewer host | Database, listed hosts | Read jobs, pins, grants, tickets; add run events; write the store; add audit events | The TLS key of the viewer host | All stored data, read or altered, and calls to any host. The ledger is as good as this process |
-| **database** | PostgreSQL 17, schemas `app` and `store` | Nothing | Superuser | Its data folder | Everything but the secrets, which are sealed |
-| **runs** | Podman, containers, images | Nothing of the service | None | Images; the secrets inside live containers | Every live run of every project |
-| **install** | Release files, migrations, backups. No process of its own while the service runs | All of it | Owner of both schemas | Backups | Everything. A person needs the machine's administrator to reach it |
-| **runner** | One job, inside its container | Its door | None | The secrets of its run | One run |
+| **web** | Console, API, sign-in, timers, operations, the viewer host | Database, the gateway's file socket, identity provider | Read and write accounts, projects, grants and timers; add run requests and prune orders; write the events of reported runs, their late reports and their record digests; move runs as django-kedro:AD-17 says; add sealed secrets; read the record and the ledger; add audit events | TLS keys of the console and the viewer host, cookie key, provider secret, key of the refresh tokens, the *public* sealing key | The above, for example by a file that it uploads in an owner's name; all that any signed-in person can do; each secret as it is entered. It holds no key to a stored secret |
+| **supervisor** | Jobs, containers, environments, logs, the states of runs here, export documents | Database, the run account's Podman socket | Read all of the above and the sealed secrets; write jobs, run states, logs, snapshots and environments; add a sealed deploy key that it made; add audit events | The *private* sealing key, the signing key | The above at once: every stored secret, and signatures. It listens on nothing, and reads from a job only checked JSON and log text |
+| **gateway** | Doors, store writes, kept files, the relay | Database, listed hosts | Read jobs, run states, pins, grants and prune orders; add run events; write the store; add audit events | No key | The above, for example by other code for a run; the stored data of every project; calls to any host |
+| **database** | PostgreSQL 17, schemas `app` and `store` | Nothing | Superuser | Its data folder | The above, and every row. Stored secrets are sealed in it |
+| **runs** | Podman, containers, images | Nothing of the service | None | Images; the secrets inside live containers | The above, for example by a changed environment; every live run |
+| **install** | Release files, migrations, backups. No service process: systemd starts its short jobs, such as the daily backup (django-kedro:AD-55) | All of it | Owner of both schemas | Backups, and the key that signs them; the other accounts' keys, encrypted to the recovery key | Everything, because it can replace the release files that the others run. Only the machine's administrator can become this account; an administrator starts its jobs and never signs in as it (django-kedro:AD-54) |
+| **runner** | One job, inside its container, under a user id of its slot (django-kedro:AD-8) | Its door | None | The secrets of its run | That run |
 
 ### Module dependencies
 
-An arrow means "may import", directly or through the next arrow. Continuous integration refuses any other import.
+An arrow means "may import", directly or through the next arrow. Continuous integration refuses any other import. `host`
+holds the settings and the start of each command, and no other module imports it.
 
 ```mermaid
 flowchart TD
+    host[host: settings, start of the commands] --> faces
+    host --> gateway
     faces[faces: console, api, cli, later the agent door] --> engine
     engine[engine: jobs, environments, secrets, supervisor loop, executors, timers] --> evidence
-    gateway[gateway: doors, store writer, relay, viewers] --> store
+    gateway[gateway: doors, store writer, relay] --> store
     evidence[evidence: export documents, bundle, lineage events] --> store
     store[store: datasets, versions, backends] --> record
     record[record: projects, fixed requests, runs, events, logs] --> access
@@ -201,6 +306,30 @@ flowchart TD
 What the core keeps, whatever is plugged in, is the PRD's list of [seven
 things](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#extension-points).
 
+Until `E32` a protocol binds the product's own parts only, so its calls may still change from release to release; such a
+change is made here first.
+
+### Before the first run
+
+What must exist before someone can request a run, in order. Steps 2 to 6 and 8 to 10 are operations, so the API can do
+them too.
+
+| Step | Done by | Decided in |
+|---|---|---|
+| 1. Make the accounts, the secrets and the first administrator | The machine's administrator, once, as root | django-kedro:AD-54, django-kedro:AD-59 |
+| 2. List the git hosts and the package hosts that the service may reach | An administrator | django-kedro:AD-10, django-kedro:AD-46 |
+| 3. Grant the right to register projects. Until `E05` the first administrator registers them | An administrator | django-kedro:AD-44 |
+| 4. Register a project by its repository address and directory, and from release Watch a private one with its git credential. The service fetches it once | Whoever holds that right, and becomes the project's owner | django-kedro:AD-46 |
+| 5. Check the listed branches (at first the default branch), the listed folders, the owner-set variables, and how the environment is built | An owner | django-kedro:AD-13, django-kedro:AD-15, django-kedro:AD-46 |
+| 6. List the hosts that its runs may reach | An administrator | django-kedro:AD-10 |
+| 7. Read a commit: fetch the code, build the environment, take the snapshot | The service | django-kedro:AD-13, django-kedro:AD-14 |
+| 8. Mark the datasets that add to their own past, and those that are caches | An owner | django-kedro:AD-21 |
+| 9. Give the first files: import them, or attach a folder of the host | An owner; an administrator for a folder | django-kedro:AD-21, django-kedro:AD-64 |
+| 10. From release Watch: name the catalog fields that a form may change, and enter the secrets | An owner | django-kedro:AD-12, django-kedro:AD-16 |
+
+A run that only reports itself needs steps 1, 3 and 4, a reporting token, and the hook in the project's lock and
+settings (`E16`, line 10; django-kedro:AD-27, django-kedro:AD-28).
+
 ### A run, end to end
 
 ```mermaid
@@ -210,15 +339,15 @@ sequenceDiagram
     participant S as supervisor
     participant C as job container
     participant G as gateway
-    U->>W: Request a run (commit, pipeline, values)
+    U->>W: Request a run (commit, pipeline, and values from release Watch on)
     W->>W: Check the grant and the form, write run "requested"
     S->>C: fetch job: resolve the commit on a listed branch
     C->>G: The code, as one archive
-    S->>C: build job, only for a new environment key
+    S->>C: build job, only when no environment has the key
     S->>C: check job: snapshot, plan, value rules
     S->>S: Pin input versions, store the fixed request and its digest
     Note over S: "waiting" if the project asks for approval, else "queued"
-    S->>S: Claim: budget, grants again, no overlapping writes, carried versions
+    S->>S: Claim: budget, grant, branch, blocked commits (from E05) and hosts again, carried versions
     S->>C: Create the sealed container, write the spec, close input
     C->>G: hello, on the door
     G-->>C: Acknowledged
@@ -237,33 +366,41 @@ sequenceDiagram
 
 ### Run states
 
-The PRD's diagram holds. `web` records wishes, and the supervisor moves runs.
+The PRD's diagram holds. A person's act reaches a run as a row that `web` writes. The supervisor moves the runs that it
+executes, and `web` makes the moves that the table gives it.
+
+**Claimed** is not a state. It is a mark on a `queued` run, with a time and a slot: the supervisor has taken the run and
+is starting its container. A run is still `queued` until the runner has said hello.
 
 | Move | Made by | On |
 |---|---|---|
 | to `requested` | web | An accepted request. The page says which step goes on: reading, installing, checking |
-| `requested` to `refused` | supervisor | A failed fetch, build or check, an input with no version, or a limit above the machine's budget |
+| `requested` to `refused` | supervisor | A failed fetch, build or check, an input with no version, a limit above the machine's budget or, from `E05` on, a blocked commit (django-kedro:AD-46) |
 | `requested` to `waiting` or `queued` | supervisor | The fixed request is stored |
 | `waiting` to `queued` or `rejected` | web | A person's decision on the request digest (`E09`) |
-| `requested`, `waiting` or `queued` to `cancelled` | supervisor | A cancel wish, or a grant that ended before the claim |
+| `requested`, `waiting` or `queued` to `cancelled` | supervisor | A person's request to cancel; or, at the claim, a grant that ended, a branch that left the list or, from `E05` on, a blocked commit (django-kedro:AD-46) |
 | `queued` to `running` | supervisor | The runner's hello, acknowledged |
-| `queued` to `failed` | supervisor | The container did not start in two attempts |
+| `queued` to `failed` | supervisor | The container of a claimed run did not start in two attempts |
 | `running` to `succeeded` | supervisor | Exit code zero, **and** the runner said that the pipeline ended |
 | `running` to `failed` | supervisor | Any other exit |
-| `running` to `stopped` | supervisor | A limit ended the container, or a quota of django-kedro:AD-60 did |
-| `running` to `cancelled` | supervisor | A cancel wish, and every process is gone |
+| `running` to `stopped` | supervisor | A limit ended the container, or a quota of django-kedro:AD-60 did. A full workspace too, if the supervisor can learn of it (django-kedro:AD-9) |
+| `running` to `cancelled` | supervisor | A person's request to cancel, and every process is gone |
 | `running` to `lost` | supervisor | The container is gone and left no exit record |
-| to `running`, then an end state | web on hook events; supervisor for `lost` | A reported run (django-kedro:AD-27) |
+| to `running`, then an end state | web | The events of the hook, for a reported run (django-kedro:AD-27) |
+| `running` to `lost`, for a reported run | web | 3 minutes without an event or a beat (django-kedro:AD-27) |
 
-Nobody rewrites an end state. The record stays open until the log and the versions are closed.
+Nobody rewrites an end state. The record of a run stays open until its log and its versions are closed. What a hook
+sends after that is kept beside the record and does not change it (django-kedro:AD-27).
 
-**Repair.** At start, and every 5 seconds, the supervisor compares its rows with the containers that carry this
-install's label:
+#### Repair
+
+At start, and every 5 seconds, the supervisor compares its rows of the runs that it executes with the containers that
+carry this install's label:
 
 | Row | Container | What the supervisor does |
 |---|---|---|
-| Claimed | None | Starts it |
-| Claimed | Exists, hello not acknowledged | Removes it and starts again. No project code has run (django-kedro:AD-11) |
+| Queued and claimed | None | Starts it |
+| Queued and claimed | Exists, hello not acknowledged | Removes it and starts again. No project code has run (django-kedro:AD-11) |
 | Running | Running | Follows the log after the last stored line |
 | Running | Exited | Moves the run to its end state |
 | Ended, log not complete | Exited | Stores the rest of the log, then removes it |
@@ -272,30 +409,59 @@ install's label:
 
 ### Threat model
 
+Who might try what, and what stops them. The risks to the product as a whole are in the PRD's [Risks to the
+whole](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#risks-to-the-whole), what happens when a component
+fails is [below](#when-a-component-is-down), and what nobody has proved yet is in [What must be proved
+first](#what-must-be-proved-first).
+
 | Who | What they try | What stops them |
 |---|---|---|
 | **Hostile project code** | Read the service, reach another run, leave the machine, use it up | Accounts, slots, no network, one door, limits and quotas held outside (django-kedro:AD-8 to django-kedro:AD-10, django-kedro:AD-59, django-kedro:AD-60) |
-| **Hostile project code** | Forge a version, a state or another project's data | The gateway writes the ledger, the exit decides, claims are marked, no cache is shared (django-kedro:AD-17, django-kedro:AD-18, django-kedro:AD-30, django-kedro:AD-61) |
+| **Hostile project code** | Forge a version, a state or another project's data | The gateway writes the ledger, the exit decides, what a job says is marked as reported, no kept result is shared (django-kedro:AD-17, django-kedro:AD-18, django-kedro:AD-30, django-kedro:AD-61) |
 | **A hostile repository or lock** | Attack `git`, a build script, a parser or a path | Fetch, build and check are jobs, and names are checked (django-kedro:AD-6, django-kedro:AD-46, django-kedro:AD-62) |
-| **Someone who may push to a repository** | Have their branch run with the project's secrets | Only listed branches run (django-kedro:AD-46). Whoever may push to a listed branch is trusted with them |
+| **Someone who may push to a repository** | Have their branch run with the project's secrets | Only listed branches run (django-kedro:AD-46). Whoever may push to a listed branch is trusted with the secrets, and so is every commit that was once fetched from it, while it is listed and, from `E05` on, not blocked |
 | **A signed-in stranger** | Register a repository of their own and run it here | Registering is a granted right (django-kedro:AD-44) |
 | **A person without a grant** | Guess an id, open a stream, list | One check; lists start from what the person may see (django-kedro:AD-4, django-kedro:AD-44) |
-| **A runner** | Use a form value to pick other code, a credential, a query or a path | The check job compares the catalog with and without the values (django-kedro:AD-16) |
+| **Someone with the runner role** | Use a form value to pick other code, a credential, a query or a path | The check job compares the catalog with and without the values (django-kedro:AD-16) |
 | **A stolen token** | Read or start runs until someone notices | Scope, expiry, holder checked again, no approval, no import, no save (django-kedro:AD-29, django-kedro:AD-43, django-kedro:AD-64) |
-| **Project text or pages in a browser** | Act as a colleague, or send away what they see | Text nodes only, a content policy, viewers on another host (django-kedro:AD-51, django-kedro:AD-52) |
+| **Project text or pages in a browser** | Act as a colleague, or send away what they see | Text nodes only, a content policy, viewers on another host (django-kedro:AD-51, django-kedro:AD-52). A viewer's page can still send what it shows elsewhere: see the list below |
+| **Whoever takes over `web`, `gateway`, `runs` or the database** | Get the secrets of projects, falsify a record | Nothing here stops it. Separate accounts (django-kedro:AD-59) and sealed secrets (django-kedro:AD-12) raise the cost: see the list below |
 
-**What this design does not protect against.** The install guide publishes this list and the last column of [the
-parts](#the-parts).
+#### What this design does not protect against
+
+The install guide publishes this list and the last column of [the components](#components-and-accounts).
 
 - A flaw in the Linux kernel or in Podman. A container is not a virtual machine.
 - Project code that misuses what its owner gave it. It can send data to any listed host, and whoever may push to a
-  listed branch can change that code.
-- A secret that a project prints in another form: encoded, reversed, or split over two lines.
+  listed branch can change that code. A commit that was fetched before a force-push took it off its branch can still
+  run, with the secrets of today, while the branch is listed and, from `E05` on, no owner has blocked it
+  (django-kedro:AD-46).
+- **Whoever has taken over `web`, `gateway`, `runs` or the database.** The first release accepts this (ruling 41).
+  Assume that they get the secrets of every project that runs afterwards, and that they can write false states, events,
+  marks and approvals, which the install's signature then covers. A few of the ways: `web` uploads a file that runs code
+  when something reads it, the gateway hands a run other code, `runs` changes an environment. A secret typed into the
+  console, and the fingerprint read there, are as safe as `web` is.
+- The flaw that such a takeover starts from. `web` sends on pages that project code made (django-kedro:AD-52), and the
+  gateway reads what every job sends (django-kedro:AD-10).
+- What a viewer's page can do. Project code makes it, so it can send what it shows elsewhere, for example by leading the
+  browser to another address. If Kedro-Viz needs the rights of its host's origin, one project's viewer can also read and
+  change what another's left in the same browser (django-kedro:AD-52).
+- Files of a type that can hold code, such as a pickle. Whoever made a file that an owner imports, a dataset that
+  another project may read, or a version that a later run of the same project loads, can run code in the runs that read
+  it, with their secrets. A block does not reach the versions that a commit wrote; the owner prunes them
+  (django-kedro:AD-46).
+- A secret that a project prints in another form, such as encoded, reversed or cut in pieces, or that it writes to a
+  kept file, a dataset's rows or a name. Only log text is masked (django-kedro:AD-23).
 - A false *reported* fact, whether the run was on a laptop, in an orchestrator or in a container.
 - Any isolation, limit or fixed environment for a run that an orchestrator executes.
-- The machine's administrator, a PostgreSQL superuser, or anyone who holds the signing key.
+- An administrator of the install, who can load an environment, attach a folder and list a host; the machine's
+  administrator; a PostgreSQL superuser; and anyone who holds the signing key.
+- One project that keeps so much that the disk reaches its floor, where new runs of every project wait
+  (django-kedro:AD-60).
 - A wrong clock, and runs that watch each other through shared processor caches.
-- What an outside system returned, and personal data in values or names that outlives pruned rows.
+- What an outside system returned.
+- Personal data in a value, a name or a log that outlives pruned rows. The operator decides the remedy before release
+  Run ships kept files (ruling 38).
 
 ## AI and probabilistic boundaries
 
@@ -309,30 +475,38 @@ door:
 - **Text is data.** The agent door returns project text, log text and dataset values as data, never as a tool
   description, and filters by the caller's grants before it fetches any text.
 - **A run is the task.** The run id is the task handle, so an agent can leave and return.
-- **Bounds.** `E10` owns the request limit and the trial that grades Agent tasks (OKR-9). The core already bounds live
-  runs for each person (django-kedro:AD-22). The service pays for no model, so it has no token budget to cap.
+- **Bounds.** `E10` owns the request limit and the trial that grades Agent tasks (OKR-9). The core already bounds the
+  live runs of each person (django-kedro:AD-22).
 
 ## Invariants and decisions
 
-`[ADOPTED]` marks a choice that an operator ruling settled. *Lock* is the estate's `pixi.lock` of 2026-12-23, *source*
-is installed code read for this design (Kedro 1.6.0, `kedro-dagster` 0.8.0), and *manual* is that of Podman 5.7.0.
-Values marked *proposed* are this document's. What each choice beat, what it costs and what changed is in [one
-table](#what-changed-on-2026-12-24), which a builder can skip.
+`[ADOPTED]` marks a decision whose title names a choice that a ruling of the operator settled; the rest of its rule is
+this document's. A ruling that settles a detail is cited where the detail stands. *Lock* is the estate's `pixi.lock` of
+2026-12-24. *Source* is installed code, read again on 2026-12-24: Kedro 1.9.0, Dagster 1.13.28, `kedro-dagster` 0.8.1
+and Kedro-Viz 12.6.0. *Manual* is that of Podman 5.7.0. Values marked *proposed* are this document's. A command's flag,
+the name of a hook or the size of a chunk says how a rule is kept today; the epic that builds it may change that, as
+long as what the rule promises still holds.
 
-### django-kedro:AD-1 — [NAME] stands alone and borrows the estate's design, not its code
+This section holds the decisions of the first release, and the [next one](#decisions-for-later-releases) those of later
+releases. What each choice beat, and what it costs, is in [Alternatives considered](#alternatives-considered).
+
+### django-kedro:AD-1 — [NAME] stands alone and borrows the estate's design, not its code [ADOPTED]
 
 - **Binds:** all, from Run
 - **Prevents:** An install that needs the estate's platform, and two code bases that break each other.
 - **Rule:** The product imports no `pyforge.*` or `django_pyforge` package and needs no service but PostgreSQL and
   Podman. It copies ideas from the platform host's supervised runs, and no code.
+- **Why:** Ruling 31. The price is known: bounded starts, a ceiling for each caller, a sweep for lost runs, reading
+  flags and limiting requests are built a second time.
 
 ### django-kedro:AD-2 — One code base, three service processes, one database
 
 - **Binds:** all, from Run
 - **Prevents:** An epic that adds a worker or a broker alone.
 - **Rule:** The release ships one locked environment with the commands `web`, `supervisor`, `gateway` and `database`.
-  Each runs as a plain process under systemd, in its own account (django-kedro:AD-59). A new kind of process changes this spine
-  first.
+  Each runs as a plain process under systemd, in its own account (django-kedro:AD-59). The daily backup and the cleanup
+  of the audit log are short jobs of the `install` account, which systemd starts. An epic that needs another kind of
+  process asks for a change of this document first.
 
 ### django-kedro:AD-3 — The record does not know the engine
 
@@ -347,17 +521,23 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 - **Prevents:** A check, an audit event or a rule that holds in the console and not in the API (INV-8, INV-22).
 - **Rule:** An operation is one function in a registry with a name, an input schema, the grant it needs, the ways in
   that it accepts, its flag, its refusal codes and its audit event. Every way in calls operations and never touches
-  models. Django's admin site is not installed. One test walks the registry and calls every operation through every
-  way in, as an anonymous caller, a person and an administrator with no grant, and expects a refusal (INV-7).
+  models. Django's admin site is not installed.
+- **Test:** One test walks the registry and calls each operation through each way in, as an anonymous caller, as a
+  signed-in person without a grant and as an administrator without a grant. Every operation on a project must refuse all
+  three. An operation that needs no such grant, such as sign-in, stands on a list of exceptions that a person reviews.
+  INV-7 gives one more: an administrator may see that a project exists and what it is called. Until `E05` there is one
+  account (ruling 29), so the test suite makes these people and grants in a database of its own.
 
 ### django-kedro:AD-5 — A flag that is off refuses the action and never skips a check
 
 - **Binds:** all, from Run
 - **Prevents:** Switching off a capability and thereby opening a project (INV-20).
-- **Rule:** Each operation and each part names one flag. Off means that the operation answers `capability_off`.
-  Grants, approval, audit, masking, limits and egress rules carry no flag. Code reads flags through the OpenFeature
-  SDK, from one definitions file in the estate's flagd format; the administrator's values live in the database, so
-  that a change is an operation with an audit event.
+- **Rule:** Each operation names the flag of its group, and each part behind an extension point has one. Off means that
+  the operation answers `capability_off`. Grants, approval, audit, masking, limits and egress rules carry no flag. One
+  definitions file in the release, in the estate's flagd format, names each flag with its default. An administrator's
+  change is a row in the database, which wins over the default, so that a change is an operation with an audit event,
+  which an administrator calls on the command line (ruling 28). Code reads flags through the OpenFeature SDK, with a
+  small provider of the product's own that joins the two; no flag service runs.
 
 ### django-kedro:AD-6 — Project content runs and is parsed only inside a job
 
@@ -378,30 +558,45 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
   closed list: isolation, limits, environment, cancel, log custody, atomic save, accessibility, freshness,
   completeness, signature. The run record keeps each part that a run touched, with that list (INV-25). A chosen part
   that is off or fails stops the act (INV-26). One test suite for each protocol runs against every part behind it.
-- **Why:** Rulings 15 and 24: seams first, packages by others later (django-kedro:AD-71).
+- **Why:** Rulings 15, 24 and 28: seams and flags first, the page that shows the parts with the first part that a team
+  chooses, and packages by others later (django-kedro:AD-71).
 
 ### django-kedro:AD-8 — Jobs run in rootless Podman, each in a numbered slot [ADOPTED]
 
 - **Binds:** E01, E22, from Run
 - **Prevents:** An escape that lands beside the service's secrets, and a copy of a 2 GB environment for every run.
 - **Rule:** The `runs` account owns Podman, containers and images, and only the supervisor can open its Podman socket.
-  Each live job holds one of 24 slots (*proposed*). A slot is a user id of its own on the host, inside one id mapping
-  that all jobs share and that leaves the `runs` account out (`--userns=nomap` with `--user`, *manual*).
+  Each live job but a build (django-kedro:AD-9) holds one of 24 slots (*proposed*). A slot is a pair of user ids of its
+  own on the host (django-kedro:AD-9), inside one id mapping that all jobs share and that leaves the `runs` account out
+  (`--userns=nomap` with `--user`, *manual*).
 - **Why:** Rootless Podman has no idmapped mounts (*manual*), so it re-owns an image for each new mapping (general
-  knowledge, for the containment trial to check). One mapping, one copy.
+  knowledge, for the containment trial to check). With one mapping for all jobs, one copy of an image is enough. The
+  container of ruling 10 was weighed again against a virtual machine for each run, and ruling 40 keeps it.
 
 ### django-kedro:AD-9 — Every job has the same sealed shape
 
-- **Binds:** E01, E02, E07, E08, from Run
-- **Prevents:** A build or a viewer weaker than a run, and limits that a job can switch off (INV-4, INV-5).
+- **Binds:** E01, E02, E07, E08, E22, from Run
+- **Prevents:** A build or a viewer weaker than a run, and limits that a job can switch off or outrun (INV-4, INV-5).
 - **Rule:** No root, no Linux capability, no way to gain privileges, the default system call filter, no network device
   but loopback, a read-only root and one writable workspace volume. Three mounts more at most: the door, the client
-  package (django-kedro:AD-28) and an attached host folder (django-kedro:AD-21), the last two read-only. Control groups hold processors, memory
-  and process count. Podman's monitor holds the time limit (`--timeout`, *manual*), so it works while the supervisor
-  is down. The `runs` account's storage is a file system of its own with a fixed size, so no job can fill the
-  database's disk. Every 2 seconds the supervisor measures each workspace, bytes and files, and stops a job over its
-  limit. No container is auto-removed, so the exit code waits. Only a `build` job has a writable root, because that
-  root is its result.
+  package (django-kedro:AD-28) and an attached host folder (django-kedro:AD-21), the last two read-only. Control groups
+  hold processors, memory and process count. Podman's monitor holds the time limit (`--timeout`, *manual*), so it works
+  while the supervisor is down. No container is auto-removed, so that the supervisor can still read its exit code.
+- **Disk:** The storage of the `runs` account is a file system of its own with a fixed size, so in the supported mode of
+  django-kedro:AD-54 workspaces and environments cannot fill the database's disk. On it the kernel holds a quota in
+  bytes and in files for each user id, which the root step sets, also while the supervisor is down. Each slot has two
+  ids. One has the default disk limit as its quota. The other has a ceiling of 50 GB (*proposed*), for a project whose
+  limit an administrator has raised. The supervisor starts a job only if the free space holds the quotas and the log
+  caps of all live jobs, its own included, so no job can take the space of another.
+- **What a job uses** is for the containment trial to settle. The supervisor needs it for two things: to stop a job that
+  is over a project's own limit, where that lies below the quota, and to end a job with a full quota as `stopped`, by
+  the name `disk`. A candidate is a helper outside the job's container, under the same id, that asks the kernel
+  (`quotactl_fd`, which the default filter refuses). If none passes, a job with a full quota gets a write error and
+  fails unless its code catches it, and only the quotas limit the disk.
+- **Builds:** Only a `build` job has a writable root, because that root is its result. Builds run one at a time, under a
+  user id of their own. Its quota is the space that the root step sets aside for environments, so a build cannot take
+  the space of a run. In the count of free space it is taken less the environments that are kept, which already fill a
+  part of it. When it is full, a new build fails until an administrator removes an environment.
 
 ### django-kedro:AD-10 — A job has one door, and nothing else is reachable
 
@@ -411,95 +606,136 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 - **Rule:** The gateway opens one Unix socket for each job, in a folder that the supervisor mounts. The socket is the
   job's identity. Only the `gateway` and `runs` accounts can enter the folder's parent; the socket admits any user,
   because the job's user is not in a host group. Behind it are events, the store, files and the egress relay. **The
-  relay refuses every host and port that an administrator has not listed**, for the project or, for `fetch` and
-  `build` jobs, for the install. The runner gives each listed name a loopback address inside the container, which may
-  bind low ports. The gateway resolves the name itself, refuses private, loopback, link-local and service addresses
-  unless that exact address is listed, and records each connection, refused ones included.
+  relay refuses every host and port that an administrator has not listed**, for the project or, for `fetch` and `build`
+  jobs, for the install. When the supervisor creates the container, it writes each listed name into the container's
+  hosts file with a loopback address of its own (`--add-host`, *manual*) and lets an ordinary user bind low ports there
+  (`--sysctl`, *manual*). The runner listens on those addresses and passes each connection to the door. The gateway
+  resolves the name itself, refuses private, loopback, link-local and service addresses unless that exact address is
+  listed, and records each connection, refused ones included. A host that redirects to another host works only if both
+  are listed.
 
 ### django-kedro:AD-11 — The job spec and the secrets enter on standard input
 
-- **Binds:** E01, E07, E20, from Run
+- **Binds:** E01, E04, E07, E19, E20, from Run
 - **Prevents:** A secret in an image, a command line, a container's settings or a file, and a run that starts twice.
 - **Rule:** The supervisor starts the container, writes one JSON job spec to its standard input, and closes it. The
   runner reads all of it, says hello on its door, and starts no project code before the gateway has **acknowledged**
   the hello. A container without that has run nothing, and the supervisor may start it once more.
+- **What the runner checks:** The spec holds the digest that the supervisor recorded for the code archive, which the
+  `fetch` job gives on its standard output, and for each input that is fixed. The runner compares code and files before
+  project code starts, and rows at each load. A difference fails the run.
 
-### django-kedro:AD-12 — Only the supervisor opens a secret, only a run gets it, and only for the code it was sealed for
+### django-kedro:AD-12 — A stored secret is sealed, and the supervisor opens it for a job of its own project
 
 - **Binds:** E01, E05, E07, E20, from Watch; empty entries from Run
-- **Prevents:** Secrets that a taken-over `web` reads or points at other code, or that a project writes into its own
-  snapshot.
-- **Rule:** `web` seals each secret with `age` to the install's public key and cannot open it. The seal also holds the
-  project's repository address, directory, listed branches and listed hosts of that moment, and the supervisor refuses
-  a run that differs. After such a change an owner enters the secrets again, or an administrator confirms it with a
-  command on the machine. **A `run` job gets the project's secrets, a `fetch` job the git credential, and no other job
-  any.** A secret is one environment variable, or one entry of Kedro's credentials configuration, set in the
-  `after_context_created` hook and never written to disk. Kedro resolves every credential of the catalog before it
-  selects a pipeline (*source*), so each job that loads the project gets an empty entry for a name without a value.
+- **Prevents:** A secret that another project gets, that lies open in the database, or that a project writes into its
+  own snapshot.
+- **Rule:** `web` seals each secret with `age` to the install's public key, together with the project and the repository
+  address that it was entered for, and keeps no open copy. The supervisor holds the private key. It opens a secret for a
+  job of that project whose code was fetched from that address, or for a `fetch` job that fetches from it. For any other
+  job the secret counts as not set: the job gets an empty entry, and the record names it (`E01`, line 19; `E20`, line
+  4). So after a new address an owner enters the secrets again, and a replay fetches its commit from there; a changed
+  list of branches or hosts asks for nothing. A `run` job gets the project's secrets, a `fetch` job the git credential,
+  and no other job any (`E20`, line 7).
+- **How a run gets one:** A secret is one environment variable, or one entry of Kedro's credentials configuration, set
+  in the `after_context_created` hook and never written to disk. Kedro resolves the credentials of every catalog entry
+  when it builds the catalog, whichever pipeline runs (*source*), so each job that loads the project gets an empty entry
+  for a name without a value.
+- **What it is worth:** The seal keeps a secret with its project, and a copy of the database shows no stored secret. It
+  does not keep a secret from whoever has taken over a component ([the
+  list](#what-this-design-does-not-protect-against)). The first release has no stronger design (ruling 41); the operator
+  decides again before the product is offered to an outside team ([open](#open-questions)).
 
 ### django-kedro:AD-13 — An environment is an image, built from the lock alone, for one project
 
 - **Binds:** E01, E06, E07, E08, from Run
 - **Prevents:** A build for every commit, and a replay that quietly runs on something else.
-- **Rule:** A `build` job installs what `uv.lock` or `pixi.lock` names into the release's base image and resolves
-  nothing; then the supervisor commits its container as the image. The **environment key** is the SHA-256 of project,
-  lock digest, environment name, platform and base image digest. The nearest lock counts, from the project directory
-  up to the repository root. **Local packages that the lock names by path, the project among them, are not
-  installed:** the runner puts their source folders on the import path. A project that needs them installed says so,
-  and their tree digests join the key. A package that the lock names only as source is refused unless an owner allows
-  it, since a `uv.lock` does not fix its build. The **code** is one archive of the commit's tree, or of folders that
-  an owner listed. An administrator can load an image for named projects, matched by lock. Images and archives stay
-  while a run record names them, unless an administrator removes an image; replay then refuses until a rebuild, and
-  the comparison says so.
-- **Why:** The reference project's lock names four local packages, itself among them. Installed, each commit to one
-  would build 2.1 GB again.
+- **Rule:** A `build` job installs what the lock names into the release's base image and resolves nothing; then the
+  supervisor commits its container as the image. The service reads `pixi.lock` from release Run on, and `uv.lock` before
+  release Prove ends (ruling 33). The **environment key** is the SHA-256 of project, lock digest, environment name and
+  platform. The nearest lock counts, from the project directory up to the repository root. **Local packages that the
+  lock names by path, the project among them, are not installed:** the runner puts their source folders on the import
+  path. For a project that needs them installed, an owner says so in its settings, and their tree digests join the key.
+  A package that the lock names only as source is refused unless an owner allows it, since a `uv.lock` does not fix its
+  build. The **code** is one archive of the commit's tree, or of folders that an owner listed. The `build` job also
+  writes the list of the environment's packages, in the CycloneDX form that the evidence bundle carries.
+- **The base image:** Its digest is kept with the image and is no part of the key, so a release with a new base image
+  rebuilds nothing. A replay uses the image of its original, while that is kept. An environment moves to the new base
+  image when an administrator removes it and the next run builds it again.
+- **Kept and removed:** Images and archives stay while a run record names them, unless an administrator removes an
+  image. The next run that needs it, a replay too, then has it built again, and the comparison says so (`E07`, line 8).
+  To evict images without an administrator waits for a measurement, as in the last table of the PRD's [Alternatives
+  considered](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#alternatives-considered).
+- **Loaded from outside:** An administrator can load a packed environment. Each run that it matches in every part of the
+  key but the project uses it (`E06`, line 3).
 
 ### django-kedro:AD-14 — The service learns about a project from a check job
 
 - **Binds:** E01, E02, E03, E19, from Run
 - **Prevents:** Two readings of one project, and project code in the service (INV-1).
-- **Rule:** A check job returns two JSON documents. The **snapshot** holds pipelines, nodes and edges with
-  coordinates, dataset names and types, and parameters with value, JSON Schema and the mark *declared* or *inferred*.
-  The **plan**, for one pipeline and one set of values, holds each dataset that it reads, writes or both, its path,
-  whether the commit holds that path, the credentials it names, and each broken rule by parameter. Structure comes
-  from Kedro's `get_project_snapshot`, values from its context, types from the hints of the node functions. Both are
-  claims: a false plan makes its own run fail and opens nothing.
+- **Rule:** A check job returns two JSON documents. The **snapshot** holds pipelines, nodes and edges with coordinates,
+  dataset names and types, and parameters with value, JSON Schema and the mark *declared* or *inferred*. A limit and a
+  description that the pipeline declares with a type travel in that schema, under its own keywords. The **plan**, for
+  one pipeline and one set of values, holds each dataset that it reads, writes or both, its path, whether the commit
+  holds that path, the credentials it names, and each broken rule by parameter. Structure comes from Kedro's
+  `get_project_snapshot`, which gives parameter names and no values (*source*); values come from its context, and types
+  from the hints of the node functions.
+- **Sensitive parameters:** A project names them in the client package's settings, in its own repository, so that the
+  hook and the check job read one list (`E03`, line 10; `E16`, line 13, *proposed* there). The snapshot gives such a
+  parameter by name and leaves its value out, and so does all that is made from it. Only the code archive still holds a
+  value that the commit itself contains.
+- **What it is worth:** Both documents are reported and not checked. A false plan opens nothing: the gateway refuses a
+  load or a save of a store dataset that the plan did not name, and a file that belongs to no dataset of the plan is
+  only listed in the record (django-kedro:AD-21).
 
-### django-kedro:AD-15 — Everything a run depends on is fixed before it starts, under one digest
+### django-kedro:AD-15 — A run is fixed before it starts, under one digest, and what cannot be fixed is named
 
-- **Binds:** E01, E03, E04, E07, E08, E09, E19, from Run
-- **Prevents:** Inputs that move while a run waits or an approver reads (INV-2), and two waiting runs that both build
-  on the same old version.
-- **Rule:** Before a run is `queued` or `waiting`, the supervisor stores its **fixed request**: commit id, archive
-  digest, lock digest, image digest, pipeline, Kedro configuration, effective parameters, owner-set variables, names
-  and change times of secrets, limits, listed hosts, parts, trigger, whether it keeps data, and a version id for each
-  pinned input. That is each dataset that the store holds and the pipeline reads and does not write; one with no
-  version refuses the run. **Carried** datasets and caches (django-kedro:AD-21) are the one thing fixed later: the supervisor
-  resolves each when it claims the run, before the container exists, and adds it to the record. A replay takes those
-  of its original. A change is a new request; a secret that changed since does not stop the run, and the record says
-  so. The request's SHA-256 is the **request digest**, and an approval names it. At the claim the supervisor checks
-  the requester's grant again, and drops and names each host that has left the list since.
+- **Binds:** E01, E03, E04, E07, E08, E09, E18, E19, from Run
+- **Prevents:** Inputs that move while a run waits or an approver reads (INV-2), and two waiting runs that both build on
+  the same old version.
+- **Rule:** Before a run is `queued` or `waiting`, the supervisor stores its **fixed request**: commit id, the
+  repository address and branch that it was fetched from, archive digest, lock digest, image digest, pipeline, Kedro
+  configuration, effective parameters without the values of sensitive ones (django-kedro:AD-14), owner-set variables,
+  names and change times of secrets, limits, listed hosts, parts, trigger, whether it keeps data, and a version id for
+  each pinned input. That is each dataset that the store holds and the pipeline reads and does not write; one with no
+  version refuses the run. The request's SHA-256 is the **request digest**, and an approval names it. A change is a new
+  request.
+- **Values:** Before release Watch a request that carries values is refused. From then on it names a commit that the
+  service has read, as the form does (`E03`, line 8); an operation has a branch or a tag read and answers with its
+  commit. So `web` knows the project's sensitive parameters, and refuses a request or a timer that sets one before it
+  stores anything of it (`E03`, line 10). A timer has the newest commit read first. If that commit now names one of the
+  timer's parameters as sensitive, `web` erases the value and keeps the name, and each start is refused until an owner
+  changes the timer; after three it is paused (`E18`, line 3).
+- **Fixed later, or not at all:** **Carried** datasets and caches (django-kedro:AD-21) are fixed when the supervisor
+  claims the run, before the container exists, and are kept in the record beside the request. A replay takes those of
+  its original. A dataset outside the store cannot be fixed: the record names it as unpinned (INV-3). A secret that
+  changed since the request does not stop the run, and the record says so.
+- **At the claim:** The supervisor checks again the requester's grant, the branch and, from `E05` on, the blocked
+  commits (django-kedro:AD-46), and drops and names each host that has left the list since.
 
-### django-kedro:AD-16 — A form value never changes what the catalog reads, writes or loads
+### django-kedro:AD-16 — A form value changes nothing that the catalog reads, writes or loads, with two exceptions
 
 - **Binds:** E03, E07, E18, from Watch
-- **Prevents:** A runner, or an agent, who picks a dataset class, a query, an address or a credential through a
-  parameter.
+- **Prevents:** Someone with the runner role, or an agent, who picks a dataset class, a query, an address or a
+  credential through a parameter.
 - **Rule:** The check job resolves the catalog twice, with the commit's own values and with the request's. **Any
-  difference refuses the request**, with two exceptions: the local path of an entry without a credential, if it stays
-  in the workspace; and a field of a dataset that a project owner has named for this use.
+  difference refuses the request**, with two exceptions: the local path of an entry without a credential, if it stays in
+  the workspace; and a field of a dataset, other than its type and its credentials, that a project owner has named for
+  this use.
 
 ### django-kedro:AD-17 — The supervisor decides a run's end from outside it
 
-- **Binds:** E01, E07, from Run
+- **Binds:** E01, E07, E09, E16, from Run
 - **Prevents:** Runs that say `running` for ever, an end state that project code chose (INV-6, INV-9), and a
   `sys.exit(0)` halfway that reads as a success.
-- **Rule:** One function moves a run, by comparing and setting the old state, and writes a row with mover, reason and
-  time. The end comes from the container's exit code, its times and its memory-kill mark. `succeeded` also needs the
-  runner's word that the pipeline ended; exit code zero without it is `failed`, reason `ended_early`. That word can
-  only make a result worse. The [repair table](#run-states) runs at start and every 5 seconds. A `lost` run keeps two
-  times: last seen, and declared lost. When the supervisor's heartbeat is over 30 seconds old, the console shows "as
-  of" that time.
+- **Rule:** One function in the database moves a run, by comparing and setting the old state, and writes a row with
+  mover, reason and time. The supervisor calls it for the runs that it executes, and `web` for a person's decision on a
+  waiting run and for reported runs. The end of a run here comes from the container's exit code, its times and its
+  memory-kill mark, and from a full disk quota if the supervisor can learn of it (django-kedro:AD-9). `succeeded` also
+  needs the runner's word that the pipeline ended; exit code zero without it is `failed`, reason `ended_early`. A false
+  word cannot turn a failed exit into a success. The [repair table](#repair) runs at start and every 5 seconds. A `lost`
+  run keeps two times: last seen, and declared lost. When the supervisor's heartbeat is over 30 seconds old, the console
+  shows "as of" that time.
 
 ### django-kedro:AD-18 — Every fact says whether the service saw it or was told
 
@@ -508,31 +744,39 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 - **Rule:** Each event, and each group of fields in a run record, carries `observed` or `reported`. `observed`: a
   service process fixed it, received it or compared it with something it holds, such as commit, values given, exit,
   bytes through the store. `reported`: code inside a run, a hook or an orchestrator said it, such as node states and
-  fingerprints. Nothing turns `reported` into `observed`. The record feeds the design's **strip of four**: commit,
-  package lock, parameters, inputs, in that order, each with one mark. The console draws `observed` with a solid edge,
-  and `reported` with a dashed edge and a word; on a reported run the design says "Checked" for `observed`. Every page
-  of a run, the API and every export show the marks.
+  fingerprints. **The service sets the mark**, and a request, a hook or a job has no field for it. A reported commit
+  becomes `observed` when a fetch finds it (django-kedro:AD-27). The record feeds the design's **strip of four**:
+  commit, package lock, parameters, inputs, in that order, each with one mark. How a mark looks is the design's to say
+  (django-kedro:AD-51); it uses the word "Checked" for `observed` on a reported run. Every page of a run, the API and
+  every export show the marks.
 
 ### django-kedro:AD-19 — The door says which run is speaking, and the gateway says which version it gets
 
 - **Binds:** E04, E07, E19, from Run
 - **Prevents:** A replay that reads the latest rows and still "matches": Kedro's dataset hooks carry no run id, and it
   ignores a version passed to `catalog.load` for a dataset that is not versioned.
-- **Rule:** The runner uses `KedroSession`. On `load`, the gateway returns this run's own write if one exists, else
-  the version that the record names for this run, else a refusal. On `save`, it adds to this run's version. The door's
-  variable is set for the whole container, so every worker process of a Kedro runner inherits it.
+- **Rule:** The runner uses `KedroSession`. On `load`, the gateway returns this run's own write if one exists, else the
+  version that the record names for this run, else a refusal. On `save`, it adds to this run's version. One environment
+  variable holds the path of the door's socket. It is set for the whole container, so every worker process of Kedro's
+  parallel runner inherits it.
 
-### django-kedro:AD-20 — A node is done when Kedro has saved its outputs, and nothing kept depends on hearing it
+### django-kedro:AD-20 — A node is done when Kedro has saved its outputs, and a success does not depend on hearing it
 
 - **Binds:** E02, E04, E16, E19, from Run
-- **Prevents:** A green node whose save then fails, and a run that loses its data because a project turned its log
-  down.
+- **Prevents:** A green node whose save then fails, and a run that loses its data because a project turned its log down.
 - **Rule:** Kedro calls `after_node_run` before it saves, and the dataset hooks once for each part of a generator node
-  (*source*). So the client reports `running`, then `saving`, and `done` only when Kedro's runner has finished the
-  node. That is a log line of the runner class, so the client passes `KedroSession.run` a runner whose own logger the
-  project cannot silence. A node with no signal is `not reported` until the pipeline has ended well; then it is
-  `done`. The runner program itself, not a hook, sends the caches and then `pipeline.ended`, after `KedroSession.run`
-  returns. With exit code zero, that is enough to seal every version (django-kedro:AD-31).
+  (*source*). So the client reports `running`, then `saving`, and `done` only when Kedro's runner has finished the node.
+  A node with no signal is `not reported` until the pipeline has ended well; then it is `done`. The runner program
+  itself, not a hook, sends the caches and then `pipeline.ended`, after `KedroSession.run` returns. With exit code zero,
+  that is enough to seal every version (django-kedro:AD-31).
+- **After any other end** only the versions of nodes that were heard as done stay. So a signal that a project suppresses
+  costs a failed or stopped run its finished versions, and no successful run anything.
+- **The signal:** Kedro has no public hook for it. In 1.9.0 its runner logs each finished node and then calls the
+  private method `_release_datasets` for it, in the main process, under the sequential, thread and parallel runners
+  (*source*). The client gives `KedroSession.run` a subclass of Kedro's runner that listens in one of these two places;
+  the store trial tries both and says which. This is the one private detail of Kedro that the product uses
+  (django-kedro:AD-57). Project code in the same process can still disturb it, which is why nothing of a successful run
+  depends on it.
 
 ### django-kedro:AD-21 — Each dataset of a run has one way in and one way out
 
@@ -550,37 +794,50 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 | **Kept file** | Its path lies in the workspace | The pinned version, if read and not written | A new version, if written |
 | **Outside** | Anything else | What the source answers | A ledger row with the location, unpinned |
 
-  A needed kept file without a version refuses the run, and the refusal offers two answers: import a file (django-kedro:AD-64), or
-  mark it as a cache. The runner places a file **with its modification time**, because projects judge freshness by it.
-  A version covers the dataset's path and the files beside it whose names begin with that path's name, because
-  projects write markers there. A save that left no file makes a version that holds none. An administrator can attach
-  a host folder; the runner copies the datasets named for it, unpinned. The rest of the workspace goes with the
-  container, and the record lists its names.
+  A needed kept file without a version refuses the run, and the refusal offers two answers: import a file
+  (django-kedro:AD-64), or mark it as a cache. The runner places a file **with its modification time**, because projects
+  judge freshness by it. A version covers the dataset's path. It also covers each file beside it whose name is that
+  path's whole name, a dot and more, such as `prices.parquet.staleness.json` beside `prices.parquet`, because projects
+  write markers there. A file that another entry of the catalog names is never taken along. A save that left no file
+  makes a version that holds none. An administrator can attach a host folder; the runner copies the datasets named for
+  it, unpinned. The rest of the workspace goes with the container, and the record lists its names.
 
-### django-kedro:AD-22 — The supervisor claims runs by memory, and never two that write the same dataset
+### django-kedro:AD-22 — The supervisor claims runs by memory, and never two that would lose each other's work
 
 - **Binds:** E01, E04, E07, E19, from Run
 - **Prevents:** A machine out of memory at its default settings, and a form that waits behind an hour-long run.
 - **Rule:** Of the machine's memory, 3 GB stay for the service and 1 GB for a **short lane**, where `fetch`, `check`,
-  `compare` and `export` jobs run one at a time with 1 GB each; an administrator can widen it. The rest is the budget
-  for `run`, `build` and `view` jobs. The supervisor claims the oldest queued run whose memory fits, if the counts for
-  person, project and install are not passed and no live run of the project writes or carries a dataset that this run
-  writes or carries. Two runs may fill one cache. A run held by a count or a dataset is passed over; a run held by
-  memory is not, so a large one gets its turn. A request above the whole budget is refused. At most 20 requests wait
-  for a person and 100 for a project (*proposed*).
+  `compare` and `export` jobs run one at a time with 1 GB each; an administrator can widen it. `fetch` and `check` go
+  first, and the projects take turns. The rest is the run budget, for `run`, `build` and `view` jobs. The supervisor
+  claims the oldest queued run whose memory fits, if the counts for person, project and install are not passed. A run
+  that waits for a count or for a dataset is passed over. One that waits for memory is not, so that a large run gets its
+  turn; until then the smaller ones behind it wait too. A request above the whole budget is refused. The queue has no
+  limit of its own; only the rate of requests is limited (django-kedro:AD-47), from release Repeat on to 60 an hour
+  (`E05`, line 12).
+- **What the lane costs:** A slow job holds it until it ends or its time limit ends it, 1 hour by default, and the jobs
+  behind it wait. Several slow jobs add up. So a request that needs a `fetch` or a `check` can wait for another
+  project's job. A request whose results are kept (django-kedro:AD-61), and a run that is already `queued`, do not.
+- **Time limit:** Every job has one, that of a run: 1 hour, unless an administrator changed it for the project (`E01`,
+  line 6). A session and a live view, in later releases, end by rules of their own (django-kedro:AD-39,
+  django-kedro:AD-70).
+- **The same dataset:** Two runs may write one dataset at the same time, because each writes a version of its own
+  (django-kedro:AD-31). Two that write a **carried** dataset never go on together, because each builds on the version
+  before (`E19`, line 3), nor do two that write the same dataset outside the store. Two runs may fill one cache.
 
 ### django-kedro:AD-23 — The log is what the container printed, stored before anyone sees it
 
 - **Binds:** E01, E02, E08, from Run
 - **Prevents:** Lines lost on a restart, and a secret on a screen (INV-12).
 - **Rule:** Each container logs to a file of Podman's `k8s-file` driver with a cap of 1 GB, never to the machine's
-  journal, which may drop lines. The supervisor follows it, replaces each secret's value with its name, numbers the
-  lines, cuts a line at 64 KB, and writes chunks of at most 64 KB or 250 ms to PostgreSQL. Only then may a reader see
-  them. After a restart it continues from the last stored line. Past 100 MB it keeps the start and the end and marks
-  the cut, as it does for a file that turned over unread. Free text from inside a run reaches a reader through this
-  path only: events carry names, counts and error types.
+  journal, which may drop lines. The supervisor follows it, joins the pieces of a line, and replaces the value of each
+  secret that the job got with its name; for a secret of several lines it looks for each line that has 8 characters or
+  more. Only then does it number the lines, cut a line at 64 KB, and write chunks of at most 64 KB or 250 ms to
+  PostgreSQL. A reader sees nothing before that. After a restart it continues from the last stored line. Past 100 MB it
+  keeps the start and the end and marks the cut, as it does for a file that turned over unread. **Log text reaches a
+  reader through this path only:** events carry names, counts and error types. Kept files, rows and names that a project
+  chose take other ways and are not masked.
 
-### django-kedro:AD-24 — PostgreSQL is the queue and the bell; pages listen over one stream
+### django-kedro:AD-24 — PostgreSQL holds the queue and sends the notices; pages listen over one stream
 
 - **Binds:** E01, E02, E04, from Run
 - **Prevents:** A broker to install and secure on one machine, and a console that stalls with seven tabs open.
@@ -590,42 +847,59 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
   60 seconds. HTTP/1.1 gives a browser about six connections to one host, so one browser holds four streams at most,
   further pages poll, and a page out of sight for 60 seconds closes its stream.
 
-### django-kedro:AD-25 — A small timer starts a pipeline, and `web` runs it [ADOPTED]
+### django-kedro:AD-25 — A timer starts a pipeline, and `web` hosts the timer [ADOPTED]
 
 - **Binds:** E18, from Watch
 - **Prevents:** A scheduler that grows inside the product, and a clock that starts runs for someone who has left.
 - **Rule:** The PRD's `E18` lines say what a timer may do. It runs in `web`, which alone may ask the identity
-  provider. Every 5 seconds a worker claims the timers that are due, reads the groups of the person who set each one
+  provider. Every 5 seconds a worker takes the timers that are due, reads the groups of the person who set each one
   (django-kedro:AD-43), and calls `request_run` as that person, once for each timer and time. A timer names one commit, or the
   newest commit of a listed branch.
 
-### django-kedro:AD-27 — The reporting hook makes claims, and the service derives the state [ADOPTED]
+### django-kedro:AD-27 — The reporting hook reports, and the service derives the state [ADOPTED]
 
-- **Binds:** E02, E16, from Run
-- **Prevents:** A laptop that writes `succeeded` into the record, and a hook that breaks a pipeline.
+- **Binds:** E02, E16, E19, from Run
+- **Prevents:** A laptop that writes a state past the rules, a reported fact that reads as a checked one, and a hook
+  that breaks a pipeline.
 - **Rule:** The hook sends numbered events with a token that can only report for one project: the start, with commit,
   whether the checkout has changes, lock digest, pipeline and values; node states; dataset names, types and locations
-  without user or query part; and the end with an error type. The service marks the commit `observed` when a fetch
-  finds it, stamps its own times beside the reported ones, and marks the rest `reported`. A dataset that the hook
-  names gets an unpinned ledger row. The hook beats every 30 seconds, and sends from a background thread with a
-  bounded queue.
-- **Node ends:** A Dagster translation calls the node function itself (*source*), so no runner says when a node has
-  saved. There the hook marks the remaining nodes `done` when `after_pipeline_run` fires, and `failed` on an error.
-- **Run key:** Events are grouped by the dispatch id of django-kedro:AD-26, else by a variable that the scheduler sets for the
-  whole run, else by the process, which shows as a partial run and says so.
+  without user or query part; and the end with an error type. Of a sensitive parameter (django-kedro:AD-14) it sends the
+  name alone. The service marks the commit `observed` when a fetch finds it, keeps its own times beside the reported
+  ones, and marks the rest `reported`. The datasets that the hook names are kept in the record, and from `E19` on the
+  gateway writes an unpinned ledger row for each. The hook beats every 30 seconds, and sends from a background thread
+  with a bounded queue. What it could not send by the end of its run is missing, and the page shows the gap. So `web`,
+  the database and the hook are all that `E16` needs.
+- **Silence:** `web` moves a reported run to `lost` when it has been silent for 3 minutes (*proposed* in `E16`, line 5).
+  While `web` is down it hears nobody, so it counts from its own start or from the run's last sign of life, whichever is
+  later. A run that is still going when `web` returns is therefore not lost; one that ended meanwhile is, and its page
+  shows the gap.
+- **A late report:** The record of a reported run closes at its end event or at `lost`, and a closed record does not
+  change. What arrives after that is kept beside it as a **late report**, with its time, a digest of its own and an
+  audit event that names the closed record's digest. The page, the API and an export show both; the state stays `lost`
+  (`E16`, line 12; django-kedro:AD-50).
+- **Under Dagster:** A translation with `kedro-dagster` calls the node function itself, so no Kedro runner says when a
+  node has saved (*source*). There the hook reports a node as `done` once each output that the catalog names was saved,
+  and as `failed` on `on_node_error`. What the record then gets of the run's end is in [the
+  comparison](#the-estates-dagster-translation-behind-a-sign-in).
+- **Run key:** Events are grouped by the dispatch id of django-kedro:AD-26, else by a variable that the scheduler sets
+  for the whole run, else by the process, which shows as a partial run and says so. Kedro's own run id is no key:
+  several Dagster runs of one loaded process can share it.
 
 ### django-kedro:AD-28 — One client package, and the service brings its own copy into a run
 
 - **Binds:** E01, E04, E16, E19, from Run
 - **Prevents:** Three packages that disagree, and a lock that no longer "names every package".
-- **Rule:** `<name>-client` holds the runner, the hook, the store dataset, the laptop loader and the command line. It
-  is pure Python for Python 3.10 and later, needs only the standard library, and imports Kedro and pandas from the
-  project when it must. Every job mounts the current release's copy read-only, ahead of any copy in the project's
-  environment, and the record names its version and digest; a replay uses today's client and says so. A laptop
-  installs it through the project's own lock, from the install's address. The service accepts protocol versions N and
-  N-1.
+- **Rule:** `<name>-client` holds the runner, the hook, the store dataset, the laptop loader and the command line. It is
+  pure Python for Python 3.11 and later, the oldest that Kedro 1.9.0 runs on (*source*), needs only the standard
+  library, and imports Kedro and pandas from the project when it must. Every job mounts the current release's copy
+  read-only, ahead of any copy in the project's environment, and the record names its version and digest; a replay uses
+  today's client and says so. The service accepts protocol versions N and N-1.
+- **Where a lock gets it:** The project's lock names the package like any other (`E16`). It may take it from a package
+  index, or from the package file that each release archive holds (django-kedro:AD-54); that is the project's choice.
+  The install itself serves no packages: a lock that names one install fails wherever that install is unreachable, and a
+  build job, which runs scripts that nobody vouches for, would have to be let through to the service.
 
-### django-kedro:AD-29 — A run outside the product loads and cannot save, for three separate reasons [ADOPTED]
+### django-kedro:AD-29 — A run outside the product loads and cannot save [ADOPTED]
 
 - **Binds:** E04, E16, from Repeat
 - **Prevents:** A laptop's rows in the ledger through one missed check.
@@ -641,8 +915,10 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
   INV-9, INV-14).
 - **Rule:** A run sends rows and files to its door. The gateway supplies version id and row number, parses and counts
   the rows, computes the digest, and writes with `COPY`. It checks the grant at each load; another project may only
-  read. It has one worker process for each processor, at least two; each door belongs to one worker, and the viewer
-  host has its own, so a large save does not hold up the relay. It serves 24 doors and 4 saves at once (*proposed*);
+  read. It listens on local sockets only, and nothing outside the machine can connect to it.
+- **Workers:** It starts with two worker processes (*proposed*), and each door belongs to one of them. A large save can
+  therefore delay the other doors of its worker, relayed connections included. The store trial measures by how much and
+  sets the number of workers. The gateway serves a door for each job, 25 at most, and 4 saves at once (*proposed*);
   further saves wait.
 
 ### django-kedro:AD-31 — One run writes one version of a dataset, pending until its node or its run has ended well
@@ -650,42 +926,47 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 - **Binds:** E04, E07, E08, E19, from Run
 - **Prevents:** A partial version that someone loads, and a good run whose data is thrown away.
 - **Rule:** The keys are: `dataset`, unique by project and name; `dataset_version`, unique by run and dataset;
-  `version_part`, unique by version and part number; `json_row`, by version and row number; `stored_file`, by project
-  and digest; `version_file`, by version and path. The first save opens a `pending` version. Each save is one part and
-  one transaction, and a repeated part changes nothing. The gateway seals a version as `held` when its node is done.
-  **When the run succeeds it seals every version still pending.** After any other end it deletes those, and the record
-  names each. Only the run itself reads a pending version.
+  `version_save`, unique by version and number; `json_row`, by version and row number; `stored_file`, by project and
+  digest; `version_file`, by version and path. The first two tables are the ledger, and the others say what a version
+  holds. The first save opens a `pending` version. Each save is one transaction, and a save that is sent again changes
+  nothing. The gateway seals a version as `held` when its node is done. **When the run succeeds it seals every version
+  still pending;** it reads that from the run's state. After any other end it deletes those, and the record names each.
+  Only the run itself reads a pending version.
 
-### django-kedro:AD-32 — "Latest" is the newest held version of a succeeded run that is not a replay
+### django-kedro:AD-32 — "Latest" is the newest held version of an import or of a succeeded run that is no replay
 
 - **Binds:** E04, E07, E19, from Run
 - **Prevents:** A replay that pushes last year's figures into next week's run.
-- **Rule:** `latest` is the newest held version, optionally among those with given tags, from a run of the product
-  that succeeded and is not a replay, or from an import. For a carried dataset or a cache, "newest" means the same.
-  Versions of a failed run and of a replay load by exact id. A replay's versions carry a mark, never count for "keep
+- **Rule:** A version gets the next number of one sequence in the transaction that makes it held, and *newest* always
+  means the highest of these numbers. `latest` is the newest held version, optionally among those with given tags, from
+  a run of the product that succeeded and is not a replay, or from an import. If two runs of one pipeline end in another
+  order than they started, the one whose version was held last is latest. For a carried dataset or a cache, "newest"
+  means the same. The latest on a day is chosen among the versions that were held by the end of that day (`E19`, line
+  6). Versions of a failed run and of a replay load by exact id. A replay's versions carry a mark, never count for "keep
   the last N", and never feed a published view.
 
 ### django-kedro:AD-33 — Columns travel with their types, and a digest covers content, not storage
 
-- **Binds:** E04, E07, E08, from Repeat; `file-v1` from Run
+- **Binds:** E04, E07, E08, from Repeat; E19, for `file-v1`, from Run
 - **Prevents:** An integer that comes back as a float, and equal data with unequal digests on two backends.
 - **Rule:** The client sends a column descriptor (name, order, logical type, unit, time zone, source type) and then
   rows as JSON arrays in that order. The ledger row holds the descriptor, and the row table the arrays. The save
   refuses, and names the column, for a type outside the closed list, for two columns of one name, for a name that is
   neither text nor a whole number, and for text with a zero character, which `jsonb` cannot store. Missing is `null`;
   not-a-number and both infinities are fixed words in a floating-point column. The digest `rows-v1` is a SHA-256 over
-  the descriptor and the canonical text of the rows in order, whatever the parts and the backend. `file-v1` is a
-  SHA-256 of a file's bytes, or of the sorted names and digests of several; modification times stand beside it and not
+  the descriptor and the canonical text of the rows in order, in however many saves and in whatever backend. `file-v1` is a
+  SHA-256 of a file's bytes, or of the sorted names and digests of several; modification times are kept beside it and not
   in it. Nothing compares digests with different names.
 
 ### django-kedro:AD-34 — Pruning removes rows and never the ledger row
 
 - **Binds:** E04, E07, E19, from Run
 - **Prevents:** A run record that points at nothing (INV-15).
-- **Rule:** `web` writes a prune order, and the gateway deletes the rows or bytes and stamps the version `pruned`. No
+- **Rule:** `web` writes a prune order, and the gateway deletes the rows or bytes and marks the version `pruned`. No
   process may delete the ledger row of a held version. The gateway skips a version that an unfinished run names. A
-  stored file goes when no version of its project names it. The owner's setting in the service wins over a number in
-  the project's catalog.
+  stored file goes when no version of its project names it. Before it adds such a name, and before it removes a file,
+  the gateway takes a lock on the file's digest in the database, so that no worker removes a file that another one is
+  about to use. The owner's setting in the service wins over a number in the project's catalog.
 
 ### django-kedro:AD-35 — A storage backend implements five calls, and the ledger stays outside it [ADOPTED]
 
@@ -694,61 +975,85 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 - **Rule:** A backend implements `open` a version, `append` canonical rows or files, `seal` and return a location and
   size, `read`, and `drop`. It runs in the gateway. The ledger, keys, pins, grants, "latest", digests and prune orders
   stay outside it. An owner chooses a backend for each dataset. The first release ships `file`, which stores kept
-  files as they are, and `postgresql-jsonb` for rows; DuckLake follows (django-kedro:AD-66). A backend that stores files writes the
-  bytes first and the ledger row second, declares that its save is not one transaction, and has its orphans swept.
+  files as they are, and from release Repeat on `postgresql-jsonb` for rows (ruling 27); DuckLake follows
+  (django-kedro:AD-66). A backend that stores files writes the bytes first and the ledger row second, declares that its
+  save is not one transaction, and has its orphans swept.
 
 ### django-kedro:AD-37 — Lineage is read from the ledger, never from a second graph
 
 - **Binds:** E07, E08, E29, from Prove; the facts from Run
 - **Prevents:** Two lineage graphs that disagree.
 - **Rule:** Two facts make the graph: a version names the run and the node that wrote it, and a `run_input` row names
-  each version that a run read, with the node and the mark of django-kedro:AD-18. One function turns a run record into OpenLineage
-  events: the run by the product's id, a UUID as Kedro's is not; a stored dataset by install address and
-  `project/dataset`, an outside one by OpenLineage's naming rules; and all facts in the `COMPLETE` event.
+  each version that a run read, with the node and the mark of django-kedro:AD-18. One function turns a run record into
+  OpenLineage events. They name the run by the product's own id, which is a UUID as the standard asks; Kedro's run id is
+  a time and not one. They name a stored dataset by install address and `project/dataset`, and an outside one by
+  OpenLineage's naming rules. All facts stand in the `COMPLETE` event.
 
 ### django-kedro:AD-43 — Sign-in goes through the provider, and the service asks again
 
 - **Binds:** E05, E09, E10, E18, E22, from Run; the provider from Repeat
 - **Prevents:** A person who left a group last week and still starts runs.
-- **Rule:** django-allauth handles OpenID Connect and local accounts. Every local account has a second factor, the
-  recovery administrator included; a command on the machine makes a new code for it. `web` keeps the refresh token
-  encrypted and reads the groups again, in the background, when they are 4 minutes old and their person, token or
-  timer is active. A request that finds them over 5 minutes old waits for the provider, 5 seconds at most, and is
-  denied on any failure. A project's token does not depend on a person. A timer or a token of a provider user needs
-  the provider's **offline access**, and is refused without it. An approval, an import, and a change of a grant or a
-  secret need a sign-in confirmed in the last 10 minutes.
+- **Rule:** django-allauth handles OpenID Connect and the one local account, which is the first administrator's (ruling
+  29). That account has a second factor, and a command on the machine makes a new code for it. From `E05` on everyone
+  else signs in through the provider, and that account stays as the way back in. More local accounts come when a team
+  without a provider asks.
+- **Groups:** `web` keeps the refresh token encrypted and reads a person's groups again on the first request after 5
+  minutes (`E05`, line 5). That request waits for the provider, 5 seconds at most, and is denied on any failure. A timer
+  or a token of that person is checked in the same way when it is used, and needs the provider's **offline access**;
+  without it the service refuses to make one. A project's token does not depend on a person.
+- **A fresh sign-in:** An approval, an import, and a change of a grant or a secret need a sign-in confirmed in the last
+  10 minutes.
 
 ### django-kedro:AD-44 — One grant table, one question: may this actor do this to this object?
 
-- **Binds:** E01, E04, E05, E22, from Run
+- **Binds:** E01, E04, E05, E16, E22, from Run
 - **Prevents:** Two answers to one permission question, and code execution open to every account.
-- **Rule:** A grant names a holder (person, group or project), a role and an object (install, project or dataset).
-  **To register a project is a right on the install, and nobody holds it until an administrator grants it** (ruling
-  23). `can(actor, verb, object)` is the only check, and every list starts from `visible_to(actor)`. A token belongs
-  to a person or a project, is stored as a hash, is shown once, and carries scopes from `read`, `load`, `run` and
-  `report` that cannot exceed its holder's grants.
+- **Rule:** A grant names a holder (person, group or project), a role and an object (install, project or dataset). The
+  role on the install is *administrator*, and it gives no grant on a project (`E22`, line 7); the roles on a project are
+  the viewer, the runner and the owner of `E05`, line 4. **To register a project is a right on the install, and nobody
+  holds it until an administrator grants it** (ruling 23); until `E05` the first administrator registers each project
+  and owns it. `can(actor, verb, object)` is the only check, and every list starts from `visible_to(actor)`. A token
+  belongs to a person or a project, is stored as a hash, is shown once, and carries scopes from `read`, `load`, `run`
+  and `report` that cannot exceed its holder's grants. It expires after one year at most. Whoever holds it can list and
+  end it, or an owner if it is a project's, and making and ending one leave an audit event (`E22`, line 14; `E16`, line
+  10).
 
-### django-kedro:AD-45 — Audit events are added, chained and never changed
+### django-kedro:AD-45 — Audit events are added, chained, and removed only when their period has ended
 
 - **Binds:** all, from Run
 - **Prevents:** A quiet edit of who did what (INV-16).
-- **Rule:** No role of the service may update or delete an audit event. Each event stores the hash of the one before
-  it, and the date until which it is kept. A cleanup by the `install` account removes events from the oldest end only,
-  once each has passed its date, and leaves the last removed hash. The audit page and each bundle show the latest
-  hash, and say that a database superuser can rewrite the chain.
+- **Rule:** The roles of `web`, supervisor and gateway may add an event, through one function in the database, and may
+  change or delete none. The function takes a lock on the end of the chain, stores the hash of the event before, the
+  date until which the event is kept, and the database role that called it. An operation calls it last, just before it
+  commits, so audited acts are written one after another and each holds the lock briefly. A daily job of the `install`
+  account removes events from the oldest end only, once each has passed its date, and leaves the last removed hash. The
+  audit page and each bundle show the latest hash, and say that a database superuser can rewrite the chain.
+- **What it does not show:** The role says which component wrote an event, and not that the named person acted. How the
+  supervisor checks an approval without trusting `web` is left to `E09` ([deferred](#explicitly-deferred-decisions)).
 
 ### django-kedro:AD-46 — A project's own credential fetches its code, from listed hosts and listed branches [ADOPTED]
 
-- **Binds:** E01, E05, E12, E20, from Run
+- **Binds:** E01, E05, E07, E12, E14, E18, E20, from Run; blocked commits from E05 on
 - **Prevents:** One identity that reads every repository for everyone, an address inside the network, and a branch of
-  the runner's own that receives the project's secrets.
-- **Rule:** Each private project has its own credential: a deploy key pair that the service makes, or an HTTPS token.
-  A fetch that works with it is the proof of the person's right; the service has no `git` identity of its own. It
-  accepts `https` and `ssh` addresses on listed hosts, an SSH host with its host keys, and refuses a user or password
-  in the address and a name that starts with a dash. A fetch job resolves a branch or tag to a full commit id and
-  **refuses a commit that no listed branch contains** (ruling 23), because a git host may serve any commit by its id.
-  A project lists its default branch until an owner adds more. A kept archive runs, in a replay too, only while a
-  branch that held its commit is listed. The first release fetches no submodule and no large-file object.
+  somebody's own that receives the project's secrets.
+- **Rule:** Each private project has its own credential: a deploy key pair that the supervisor makes, or an HTTPS token.
+  Private repositories come with release Watch (`E20`, line 1). The service treats a fetch that works with it as proof
+  that whoever entered it may read the repository; a public repository needs none. The service has no `git` identity of
+  its own. It accepts `https` and `ssh` addresses on listed hosts, an SSH host with its host keys, and refuses a user or
+  password in the address and a name that starts with a dash. The first release fetches no submodule and no large-file
+  object.
+- **Branches:** A fetch job resolves a branch or tag to a full commit id and **refuses a commit that no listed branch
+  contains** (ruling 23), because a git host may serve any commit by its id. A project lists its default branch until an
+  owner adds more. A kept archive runs, in a replay too, only while a branch that held its commit is listed. So a commit
+  that was fetched before a force-push took it off its branch still runs, because a replay must work then (`E05`, line
+  11), and it gets the project's secrets of today. Until `E05` the one account that there is (ruling 29) can stop it by
+  taking the branch off the list, which stops every commit of that branch.
+- **Blocked commits:** From `E05` on an owner can block one commit by its id (ruling 42). The supervisor then refuses
+  every run of it here, as soon as it knows the commit: a replay, a timer and a new request. One that already waits ends
+  as `cancelled` at the claim, and one that is going on is not stopped by it. A block stops that commit and not those
+  built on it. Nor does it reach what the commit wrote: such a version can still be "latest", carried or a cache, and a
+  later run loads it with the secrets of that day, so the owner prunes those versions (django-kedro:AD-34). An owner can
+  lift it; both acts leave an audit event.
 
 ### django-kedro:AD-47 — One HTTP API, generated from the operations
 
@@ -757,28 +1062,38 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 - **Rule:** The API is JSON under `/api/v1`, written with django-ninja over the operations. Its OpenAPI 3.1 file is
   committed, and continuous integration shows any change. An error has a stable `code`, the reason and one next act
   (INV-30). The API refuses an unknown field, and a request that sets requester, state, time or result. Lists page by
-  cursor. A request that creates something accepts an idempotency key, and the console's forms send one. PostgreSQL
-  counts sign-ins, failed tokens, run requests and hook events, and the service limits them.
+  cursor. A request that creates something accepts an idempotency key, and the console's forms send one. The service
+  limits sign-ins, failed tokens, run requests and hook events with the rate limits that django-allauth and django-ninja
+  bring where they fit; the counts are in Django's database cache, so they need no further service.
 
-### django-kedro:AD-49 — What leaves the product is rendered in a job and stamped
+### django-kedro:AD-49 — An export is rendered in a job, and it says where it came from
 
 - **Binds:** E08, E27, from Prove
 - **Prevents:** A number that nobody can trace, and project text parsed inside the service.
-- **Rule:** An operation builds an **export document**: JSON about one run, one comparison or one dataset version,
-  holding only what the person may read. An exporter's `render(document)` returns files, in an `export` job on the
-  tool image, with no network and no project code. The core supplies a **stamp**: run ids, version ids and digests,
-  record digest, who exported it and when, the marks, and an address to check it. The exporter prints the stamp where
-  a reader sees it (INV-27). A rendered file stays 24 hours, for the person who asked.
+- **Rule:** The supervisor builds an **export document** from the record: JSON about one run, one comparison or one
+  dataset version, holding only what the person who asked may read. An exporter's `render(document)` returns files, in
+  an `export` job on the tool image, with no network and no project code. The core supplies a **stamp**: run ids,
+  version ids and digests, record digest, who exported it and when, the marks, and an address to check it. The exporter
+  prints the stamp where a reader sees it (INV-27). A rendered file stays 24 hours, for the person who asked.
+- **Why:** The evidence bundle could be put together without a job, because it holds the service's own JSON and bytes
+  that nobody opens. It takes the job all the same, so that the first exporter and the later ones go one way
+  (django-kedro:AD-7), and the tool image is there from release Repeat on for comparisons.
 
 ### django-kedro:AD-50 — The evidence bundle is signed, and says what it does not prove
 
-- **Binds:** E08, E09, from Prove
-- **Prevents:** A manifest that whoever edits the bundle can simply compute again.
-- **Rule:** When a run record closes, the supervisor stores its digest and adds it to the audit chain. That digest
-  covers a digest of each field, so that a value blanked later on request leaves the rest checkable. A bundle is one
-  ZIP file with the contents that `E08` lists, `SHA256SUMS`, and a manifest that the supervisor signs **in the format
-  of `ssh-keygen -Y sign`**. A reviewer needs `sha256sum`, `ssh-keygen -Y verify` and the key's fingerprint from
-  another way. The first page says what the bundle does not show.
+- **Binds:** E08, E09, from Prove; the digest of each field and of a late report, E01 and E16, from Run
+- **Prevents:** A manifest that whoever edits the bundle can compute again.
+- **Rule:** When a run record closes, the supervisor stores its digest and adds it to the audit chain; `web` does the
+  same for a reported run and for each late report (django-kedro:AD-27). That digest covers a digest of each field, from
+  the first record on, so that a value blanked later leaves the rest checkable, whatever the operator decides under
+  ruling 38. A bundle is one ZIP file with the contents that `E08` lists, `SHA256SUMS`, and a manifest that the
+  supervisor signs **in the format of `ssh-keygen -Y sign`**. The digests of the files come from the `export` job's
+  standard output. A reviewer needs `sha256sum` and `ssh-keygen -Y verify`. The first page says what the bundle does not
+  show (`E08`, line 9): the signature says which install made it, and not that nobody had taken over a component there.
+- **Keys:** A reviewer gets the key's fingerprint from the install or its administrator, and not from the bundle; one
+  operation shows it, with the public half, to every signed-in person (`E08`, line 11). When an administrator replaces
+  the key, the service keeps each former public key with the dates of its use and the reason, retired or lost (`E08`,
+  line 12, *proposed* there). The key that signs a release of the product is another one (django-kedro:AD-54).
 
 ### django-kedro:AD-51 — The service renders the console and draws the graph from numbers
 
@@ -794,17 +1109,27 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 ### django-kedro:AD-52 — Pages that a project controls live on another host name
 
 - **Binds:** E02, E22, E25, from Watch
-- **Prevents:** A page made by project code that acts as the person who opened it, or sends what it shows to an
-  unlisted host.
-- **Rule:** The gateway serves viewers under a **host name of their own**, because cookies are scoped by host and not
-  by port. It drops `Cookie` and `Set-Cookie` in both directions and sends `no-referrer`, since a ticket stands in the
-  path. The policy of each response allows scripts, styles, data and connections from that host only, and adds
-  `sandbox` without same-origin rights. A ticket is made for one person and one viewer, lasts 15 minutes, and is
-  renewed while the person may see the project; the gateway checks the grant every 60 seconds. The first release ships
-  one viewer, Kedro-Viz, as a **build**: a `view` job writes a static site with the project's own environment, and the
-  store keeps its files.
-- **With one name only,** the viewer is off and the page offers the built site as a download. An install on the
-  loopback address has two names already: `localhost` for the console and `127.0.0.1` for viewers.
+- **Prevents:** A page made by project code that acts as the person who opened it, or that loads scripts, styles, fonts
+  or data from an unlisted host.
+- **Rule:** `web` serves viewers under a **host name of their own**, because cookies are scoped by host and not by port;
+  an install may also give them another port. For that name `web` runs no console code: it drops `Cookie` and
+  `Set-Cookie` in both directions, sends the files on from the gateway unopened, and sends `no-referrer`, since the path
+  holds a ticket. The policy of each response allows scripts, workers, styles, fonts, data and connections from that
+  host only, and `default-src` refuses every other kind of load. The policy does not stop a page from sending what it
+  shows by another way, such as leading the browser to another address or WebRTC (general knowledge). A ticket is made
+  for one person and one viewer, lasts 15 minutes, and is renewed while the person may see the project; `web` checks the
+  grant every 60 seconds.
+- **The first viewer** is Kedro-Viz, as a **build**: a `view` job writes a static site with the project's own
+  environment and with usage reporting off, and the store keeps its files. The job checks that the site is complete,
+  because the command ends with code zero when it fails (*source*). The site holds the code of the nodes and the
+  parameter values of the commit, so whoever may see the project can read them; the runner blanks the values of
+  sensitive parameters (django-kedro:AD-14) before it sends the site.
+- **Open until its spike:** The policy also sandboxes the page. Kedro-Viz 12.6.0 reads its data from its own address and
+  uses the browser's storage (*source*), so it probably needs the rights of its host's origin. With those rights the
+  viewers of all projects share one origin: only a path that nobody can guess keeps them apart, and one page can read
+  and change what another left in the browser. If the spike of `E02` finds that Kedro-Viz needs them, it gets them.
+- **With one name only,** the viewer is off and the page offers the built site as a download. An install on the loopback
+  address has two names already: `localhost` for the console and `127.0.0.1` for viewers.
 
 ### django-kedro:AD-54 — One archive, one installer, two modes [ADOPTED]
 
@@ -815,81 +1140,111 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
   client package and a package list. An online install downloads that same archive and follows the offline path. The
   service refuses to start with an example value. It listens on the loopback address until an administrator gives it a
   certificate or names a trusted proxy, and never serves plain HTTP on another address.
-- **Supported mode:** one step as root makes the accounts of django-kedro:AD-59 with their id ranges, folders and units, the file
-  system of the `runs` account, and a rule that lets a group of administrators start and stop the units. Nothing of
-  the product runs as root afterwards. Upgrade, backup and restore need none, unless a release changes a unit or an
-  account.
+- **Supported mode:** one step as root makes the six accounts of django-kedro:AD-59 with their id ranges, folders and
+  units, the file system of the `runs` account with its quotas (django-kedro:AD-9), and a rule that lets a group of
+  administrators start and stop the units. Nothing of the product runs as root afterwards. Upgrade and backup are units
+  of the `install` account. An administrator starts them through that rule and never signs in as the account. They need
+  no root, unless a release changes a unit or an account; a restore on a clean machine is part of the root step there.
+- **Release key:** An archive is signed with one key that the maintainers hold and no install has. The product publishes
+  its fingerprint apart from the archive (`E06`, line 11). On a first install the guide has a person check the signature
+  before unpacking, because the installer lies inside the archive. The installer checks it again. On an upgrade the
+  installed release checks the new archive with the key that it kept from the first install. Either stops when the
+  signature does not match (`E06`, line 6).
 - **Trial mode:** no root; every process and container runs under the installer's own account. The foot of every page,
   every run record and the health page say "trial install": an escaped job reaches the service, its secrets and that
   person's files, and a job can fill the disk.
 
-### django-kedro:AD-55 — An upgrade backs up first, adds before it removes, and leaves runs alone
+### django-kedro:AD-55 — An upgrade backs up first, adds before it removes, and goes on with live runs
 
 - **Binds:** E21, from Watch
 - **Prevents:** A failed upgrade that takes the data with it, and a backup that gives away every secret.
-- **Rule:** The installer pauses new claims, backs up, puts the new release beside the old one, migrates and starts.
-  Migrations only add; a later release removes what the previous one stopped using, so going back means starting the
-  old release. Live containers keep running: a door opens again, and the client retries for 10 minutes. A backup holds
-  everything but environment images, unless asked, and is **encrypted to a recovery key** whose private half the
-  installer shows once and does not keep. After a restore a replay refuses until its environment is built again.
+- **Rule:** The installer pauses new claims, backs up, puts the new release beside the old one, migrates and starts. The
+  migrations of a release only add. What it stopped using goes with the release after it, so to go back by one release
+  means to start the old one. Live containers keep running: a door opens again, and the client retries for 10 minutes. A
+  connection that a run holds through the relay stays with the old gateway process, so an upgrade cuts none (`E21`, line
+  2). That process takes nothing new and ends with its last connection, or when an administrator ends it.
+- **Backup:** A unit of the `install` account makes one each day at a place that an administrator has named (`E21`, line
+  9, *proposed* there), and one before each upgrade. It holds a dump of the database, the kept files, the code archives
+  and the keys, and is **encrypted to a recovery key**, whose private half the installer shows once and does not keep.
+  Each service account writes its own keys, already encrypted to that key, into a folder that `install` may read, at
+  install and after each change, so `install` never sees one in clear. A kept file is named by its digest and never
+  changes, so it is written once. The last 7 daily backups stay (*proposed*). Environment images are left out unless an
+  administrator asks for them. `install` also signs each backup, with a key whose public half the installer shows beside
+  the recovery key.
+- **Restore:** It needs a backup, the private half, and the public half of the signing key; it refuses a backup with
+  another signature. On a clean machine it is part of the root step. With the daily backup one day is lost at most, and
+  the service answers again within 4 hours (`E21`, lines 9 and 10, *proposed* there). A run that was live in the backup
+  becomes `lost`. The rest is as it was at the backup, so an ended token, a removed grant, a pruned value and a replaced
+  signing key are back, and an administrator goes through them.
+- **A test of a restore** needs the private half too. It restores the last backup into a database and a folder of their
+  own beside the service, checks both, deletes them and records the date for the health page (`E21`, line 7).
+- **A replay after a restore** needs the environment of the run. It comes from a backup that holds images, from an
+  environment that somebody packed (`E06`, line 12), or, with the internet, from a new build, while an index still
+  serves every package of the lock.
 
-### django-kedro:AD-56 — The code is an island with its own lock
+### django-kedro:AD-56 — The code is in one folder with a lock of its own
 
 - **Binds:** all, from Run
-- **Prevents:** A product that cannot leave the private tree it grows in, and an export that publishes what it hides.
+- **Prevents:** A product that cannot leave the private tree it grows in, and an export that publishes the private names
+  it checks for.
 - **Rule:** All code lives in one folder of the estate's product repository, `src/domains/<name>/`, with its own
-  manifest, lock, tests, Apache-2.0 licence and continuous integration. Nothing in it reads a path outside it. Each
-  merge goes to a public repository as a commit made for it, without the private history. The check for names, files
-  and credentials of the earlier concept (INV-23) runs **outside that folder**, before the export, and neither the
+  manifest, lock, tests, Apache-2.0 licence (ruling 13) and continuous integration. Nothing in it reads a path outside
+  it. Each merge goes to a public repository as a commit made for it, without the private history. The check for names,
+  files and credentials of the earlier concept (INV-23) runs **outside that folder**, before the export, and neither the
   check nor its list is ever exported.
 
-### django-kedro:AD-57 — Kedro sits behind one adapter, from release 1.6.0
+### django-kedro:AD-57 — Kedro sits behind one adapter, from release 1.9.0 [ADOPTED]
 
 - **Binds:** all with the client package, from Run
-- **Prevents:** Kedro details in twenty places, and a base on parts that Kedro calls experimental.
-- **Rule:** Only the client package's `kedro_adapter` module imports Kedro. It uses `bootstrap_project`,
-  `KedroSession`, the inspection API, the documented hooks, the runner classes and the dataset base class, and neither
-  Kedro's server nor its service session. Each release tests 1.6.0 and the newest 1.x. The runner switches Kedro's
-  usage reporting off.
+- **Prevents:** Kedro details all over the code, and a base on parts that Kedro calls experimental.
+- **Rule:** Only the client package's `kedro_adapter` module imports Kedro. It uses `bootstrap_project`, `KedroSession`,
+  the inspection API, the documented hooks, the runner classes, the dataset base class and one private detail, the
+  signal of a finished node (django-kedro:AD-20). It uses neither Kedro's server nor its service session, which Kedro
+  1.9.0 still calls experimental (ruling 32). A project needs Kedro 1.9.0 or a later 1.x (ruling 33); an older release
+  joins only when an outside team names its version. Each release of the product tests 1.9.0 and the newest 1.x. The
+  runner switches Kedro's usage reporting off.
 
 ### django-kedro:AD-58 — The service follows the estate's pins and plans one move
 
 - **Binds:** all, from Run
 - **Prevents:** A stack that the estate cannot build.
-- **Rule:** Python 3.14, Django 5.2, psycopg 3 and PostgreSQL 17; a team's own server may be 16 or 17. No
-  `django.tasks`. The service moves to Django 6.2 when the estate's pin moves, before April 2028.
+- **Rule:** Python 3.14, Django 5.2, psycopg 3 and PostgreSQL 17, which the installer brings. A team's own server waits
+  for `E11`. No `django.tasks`, which came after Django 5.2. The service moves to Django 6.2 when the estate's pin
+  moves, before April 2028.
 
-### django-kedro:AD-59 — Each service process has an account of its own
+### django-kedro:AD-59 — Each component but the runner has an account of its own [ADOPTED]
 
 - **Binds:** E21, E22, from Run
-- **Prevents:** One taken-over process that reads the keys, the Podman socket and the database files of the others.
-- **Rule:** The root step makes six accounts without a login, one for each part of [the table](#the-parts) but the
-  runner. **A secret stands in a folder that only its own account may read**; other settings stand in one file.
-  PostgreSQL listens on a local socket only and maps each account to its role, so the machine holds no database
-  password. The gateway's file socket accepts `web` and nobody else, by the caller's account. Release files belong to
-  `install` and are read-only to the rest. A test starts a shell as each account and tries every other's folders and
-  sockets.
+- **Prevents:** One flaw that at once opens the keys, the Podman socket and the database files of all.
+- **Rule:** The root step makes six accounts without a login (ruling 34): one for each row of [the
+  table](#components-and-accounts) but the runner. **A secret is kept in a folder that only its own account may read**;
+  other settings are in one file. The database that the installer brings listens on a local socket only and maps each
+  account to its role, so no database password is on the machine. The gateway's file socket accepts `web` and nobody
+  else, by the caller's account. Release files belong to `install` and are read-only to the rest; `install` may also
+  read the kept files, for the backup. One table in the contracts folder says which account may open which folder and
+  socket. A test starts a shell as each account, tries them all and compares.
 
-### django-kedro:AD-60 — Everything that crosses a door, a log or a token has a quota, and the disk has a floor
+### django-kedro:AD-60 — What a run or a hook sends has a quota, and the disk has a floor
 
 - **Binds:** E01, E04, E16, E19, E21, from Run
 - **Prevents:** One run that fills the disk under PostgreSQL and stops every project.
-- **Rule:** The gateway counts, and the supervisor counts the log. An administrator can change each value (all
-  *proposed*):
+- **Rule:** The gateway counts what crosses a door, `web` counts what a hook sends, and the supervisor counts the log.
+  What a run reads has no quota. An administrator can change each value, but for the number of files in the workspace,
+  which the root step sets (all *proposed*):
 
 | Quota for each run | Default | At the limit |
 |---|---|---|
 | Rows of one version; bytes of one row | Set by the store trial; 1 MB | The save is refused, and its node fails |
-| Dataset versions; kept bytes; kept files | 500; 10 GB; 100,000 | The run is `stopped`, by the quota's name |
+| Dataset versions; kept bytes, rows included; kept files | 500; 10 GB; 100,000 | The run is `stopped`, by the quota's name |
 | Events; events in one second | 100,000; 100 | `stopped`; the door slows down |
 | Relayed connections at once; relayed bytes | 256; 20 GB | The connection is refused; `stopped` |
 | Log kept; log written | 100 MB; 1 GB | The middle is cut; `stopped` |
-| Files in the workspace | 1,000,000 | `stopped` |
+| Files in the workspace | 1,000,000 | The write fails, by the quota of the slot; the run is `stopped`, by the name `disk`, if the supervisor can learn of it (django-kedro:AD-9) |
 | Reported run: events; events in one second for one token | 100,000; 50 | Refused with a code; the gap shows |
 
   **The floor:** with less than 10 GB free on the service's disk, the gateway takes no more bytes, the supervisor
   claims nothing, and the console says so; logs, audit events and states still have that space. On the `runs` file
-  system there is no claim when the disk limits of all live jobs do not fit.
+  system there is no claim when the quotas of all live jobs do not fit (django-kedro:AD-9).
 
 ### django-kedro:AD-61 — Every kept result belongs to one project
 
@@ -897,31 +1252,32 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 - **Prevents:** A project that gets another's code by naming its commit, or poisons an environment which another then
   runs with its secrets.
 - **Rule:** The supervisor skips a job whose result it holds **for the same project**. The keys: `fetch` by project,
-  commit and folder list; `build` by the environment key; `check` by project, archive, image, Kedro configuration,
-  values, owner-set variables and client version; `view` by project, archive, image, versions shown and client
-  version; `compare` by project, both version digests and tool image. Only an image that an administrator loaded may
-  serve several projects, by name.
+  repository address, commit and folder list; `build` by the environment key; `check` by project, archive, image, Kedro
+  configuration, values, owner-set variables and client version; `view` by project, archive, image, versions shown and
+  client version; `compare` by project, both version digests and tool image. Only an environment that an administrator
+  loaded may serve several projects: each run that it matches (`E06`, line 3).
 
-### django-kedro:AD-62 — Bytes leave a job only through its door, under checked names
+### django-kedro:AD-62 — A job's files leave it through its door, under checked names
 
 - **Binds:** E01, E02, E08, E19, from Run
 - **Prevents:** A service process that follows a link or a name that a project chose, while it holds a key.
-- **Rule:** No service process reads a job's volume. The runner sends each file over the door: a relative name, a
-  size, a time and the bytes. The gateway refuses a name that is absolute, holds `..`, a backslash or a control
-  character, or is longer than 1,024 bytes, and stores the bytes under their digest. The runner sends regular files
-  only and refuses a dataset whose path is a link. The code archive is one opaque file that only a job unpacks. Only
-  an environment takes another way: Podman commits it.
+- **Rule:** No service process opens a job's volume. The runner sends each file over the door: a relative name, a size,
+  a time and the bytes. The gateway refuses a name that is absolute, holds `..`, a backslash or a control character, or
+  is longer than 1,024 bytes, and stores the bytes under their digest. The runner sends regular files only and refuses a
+  dataset whose path is a link. The code archive is one opaque file that only a job unpacks. Two things take another
+  way: what a job prints, which Podman writes to its log file (django-kedro:AD-23), and an environment, which Podman
+  commits (django-kedro:AD-13).
 
-### django-kedro:AD-63 — A comparison is computed in a job
+### django-kedro:AD-63 — What two versions hold is compared in a job
 
 - **Binds:** E07, E08, from Repeat
 - **Prevents:** A comparison that cannot say what changed, and a service that opens a project's files.
-- **Rule:** The service compares two run records field by field, and two versions by digest; equal digests are equal.
-  For the rest, a `compare` job on the tool image gets both versions over its door, with no project code and no
-  network, and returns counts: columns added, removed or retyped; rows added, removed and changed, by key columns that
-  an owner named, else by position. It reads store rows, and kept files in Parquet, CSV or JSON lines, with DuckDB.
-  Any other file is "different, as bytes". Digests with different names, and a pruned or unreadable version, are "not
-  comparable".
+- **Rule:** The service compares two run records field by field, and two versions by their digests: with the same digest
+  they count as equal. For the rest, a `compare` job on the tool image gets both versions over its door, with no project
+  code and no network, and returns counts: columns added, removed or retyped; rows added, removed and changed, by key
+  columns that an owner named, else by position. It reads store rows, and kept files in Parquet, CSV or JSON lines, with
+  DuckDB. Any other file is "different, as bytes". Digests with different names, and a pruned or unreadable version, are
+  "not comparable".
 
 ### django-kedro:AD-64 — An import is an act of a signed-in owner, and no token can do it
 
@@ -929,23 +1285,33 @@ table](#what-changed-on-2026-12-24), which a builder can skip.
 - **Prevents:** A laptop token that uploads data which then becomes "latest", past ruling 12.
 - **Rule:** An import gives a dataset a version whose origin is a person. The operation accepts one way in: a sign-in
   confirmed in the last 10 minutes, by a person with the owner role, in the console or through its API route. The walk
-  of django-kedro:AD-4 tests that each kind of token is refused. The audit event names person, dataset, digest and reason. The
-  bytes go from `web` to the gateway unopened.
+  of django-kedro:AD-4 tests that each kind of token is refused. The audit event names person, dataset, digest and
+  reason. The bytes go from `web` to the gateway unopened, and the gateway marks every version that comes from `web` as
+  an import. A file such as a pickle runs code when something reads it, so an import can bring code into a run: [the
+  list](#what-this-design-does-not-protect-against) says so.
+- **While a run carries the dataset:** An import into it is recorded like any other (`E19`, line 1). The version that
+  the run then writes was built on an older one and is newer than the import. Its record names the version that it was
+  built on, and the dataset's page says that the import is not in it. The same file imported again would become the
+  newest and leave out what that run added. To keep both, the owner takes the run's version, puts the change into it and
+  imports the result.
 
 ### django-kedro:AD-65 — The service says how it is, how long it keeps things, and when the disk will fill
 
 - **Binds:** E08, E17, E21, from Watch
-- **Prevents:** An install that dies of a full disk while every page looks well.
+- **Prevents:** An install whose disk fills up while every page still says that all is well.
 - **Rule:** Each process writes a heartbeat every 5 seconds. One health operation turns heartbeats, free space, the
-  oldest queued job, the log's delay and the last backup into `ok`, `degraded` or `down` with a reason, and a monitor
-  on the machine reads the word without a sign-in. Logs and events stay as long as their run record, and run records
-  and audit events until an administrator sets a period (`E08`); logs may get a shorter one. The page shows the day on
-  which each file system reaches its floor at the rate of the last 30 days.
+  oldest queued job, the log's delay, and the last backup and the last tested restore into `ok`, `degraded` or `down`
+  with a reason, and a monitor on the machine reads the word without a sign-in. Logs and events stay as long as their
+  run record, and run records and audit events until an administrator sets a period (`E08`); logs may get a shorter one.
+  The page shows the day on which each file system reaches its floor at the rate of the last 30 days (`E21`, line 5).
 
-### Decisions for later releases
+## Decisions for later releases
 
-Each entry holds the contract only. What the first release must keep so that these doors stay open is one row of the
-[conventions](#consistency-conventions).
+These are notes for whoever takes up an epic after the first release, as the PRD's lines for those epics are. The epic's
+own document may change or drop them, except what a ruling settled and the four calls of django-kedro:AD-26, which the
+first release already uses for its own executor. It reads the versions and outside facts again: they are those of
+2026-12-24. What binds the first release is one row of the [conventions](#consistency-conventions), *What the first
+release keeps for later ones*. The PRD cites several of these decisions, so each keeps its number.
 
 ### django-kedro:AD-26 — An orchestrator may execute a whole run, and the record says what that gives up
 
@@ -955,21 +1321,26 @@ Each entry holds the contract only. What the first release must keep so that the
 - **Rule:** The `executor` protocol has four calls: `submit` takes the fixed request and a **dispatch id** and returns
   the orchestrator's own id; `poll`; `cancel`; `link`. The core checks, fixes, asks for approval and audits before
   `submit`. **The unit is one whole run**: one Dagster op or Airflow task calls the client's `run` command with the
-  dispatch id. The client reads the fixed request with a token, loads the pinned versions, cannot save (django-kedro:AD-29), and
-  reports. The run page says in a sentence each thing that the part weakens. A replay goes to the product's container.
-  A part speaks to its orchestrator over the network and brings none of its libraries into the service. A timer stays
-  `on` until the part confirms a schedule on the other side, and is then `handed over`; turning the part off leaves it
-  `paused`.
-- **Why:** Neither `kedro-dagster` nor `kedro-airflow` passes the product's values to the DAG that it generates.
+  dispatch id. The client reads the fixed request with a token, loads the pinned versions, cannot save
+  (django-kedro:AD-29), and reports. The run page has one sentence for each thing that the part weakens. A replay goes
+  to the product's container. A part speaks to its orchestrator over the network and brings none of its libraries into
+  the service. A timer stays `on` until the part confirms a schedule on the other side, and is then `handed over`;
+  turning the part off leaves it `paused`.
+- **Why:** The Kedro translators do not carry a fixed request. `kedro-dagster` reads parameter values when its
+  definitions load; a launch can change those of one step, and a catalog entry that a parameter fills does not follow
+  (*source*). `kedro-airflow` takes parameters when it writes the DAG file. Neither fixes a commit, a lock or an input
+  version. What the estate's own Dagster translation gives and lacks is [compared
+  below](#the-estates-dagster-translation-behind-a-sign-in).
 
 ### django-kedro:AD-36 — A reporting tool reads published views through a role of its own
 
 - **Binds:** E13, from Grow
 - **Prevents:** A dashboard that keeps reading after its grant is gone (INV-7).
-- **Rule:** Publishing a dataset makes one view for it in a schema named `published`, which the gateway owns. Each
-  reader is a PostgreSQL role for one grant holder, made by a command on the machine. Granting or revoking changes the
-  right of that role in the same operation. One view holds one dataset, because a materialized view cannot filter rows
-  for each reader.
+- **Rule:** Publishing a dataset makes one view for it in a schema named `published`, which the gateway owns. For a new
+  version the gateway builds a second view beside the first, with its indexes and rights, and gives it the first one's
+  name in one transaction; if the build fails, the old view stays. Each reader is a PostgreSQL role for one grant
+  holder, made by a command on the machine. Granting or revoking changes the right of that role in the same operation.
+  One view holds one dataset, because a materialized view cannot filter rows for each reader.
 
 ### django-kedro:AD-38 — Meaning is a set of statements, and a proposal waits for a person
 
@@ -982,17 +1353,18 @@ Each entry holds the contract only. What the first release must keep so that the
   tighten an export and never widens a grant. The estate's `boring-semantic-layer` keeps measures in project code, and
   the check job reports their names.
 
-### django-kedro:AD-39 — A session is one run, one private lake and the time someone looks at it
+### django-kedro:AD-39 — A session is one run, one private lake and the time someone looks at it [ADOPTED]
 
 - **Binds:** E31, from Leave nothing
 - **Prevents:** Working data that outlives its purpose in a volume, a table or a backup (INV-29).
-- **Rule:** An owner marks a pipeline *keeps no data*, and only the product's container may execute it. Its run gets a
-  **session**, whose data lies in one folder that the gateway alone opens (django-kedro:AD-67). The run container ends as always;
-  `view` and `export` jobs read through doors of their own. A session ends when its person ends it, after 15 minutes
-  without a request, 2 hours after the run, or when the run does not succeed. Then the supervisor removes the
-  containers, the gateway deletes the folder, both check that nothing is left, and an audit event says `removed`. The
-  repair loop does the same after downtime. Swap and core dumps are off for its containers, and no backup includes a
-  session. The page says what "removed" does not cover: disk blocks, a host's snapshot, and a file that somebody took.
+- **Rule:** An owner marks a pipeline *keeps no data* (ruling 17), and only the product's container may execute it. Its
+  run gets a **session**, whose data lies in one folder that the gateway alone opens (django-kedro:AD-67). The run
+  container ends as always; `view` and `export` jobs read through doors of their own. A session ends when its person
+  ends it, after 15 minutes without a request, 2 hours after the run, or when the run does not succeed. Then the
+  supervisor removes the containers, the gateway deletes the folder, both check that nothing is left, and an audit event
+  says `removed`. The repair loop does the same after downtime. Swap and core dumps are off for its containers, and no
+  backup includes a session. The page says what "removed" does not cover: disk blocks, a host's snapshot, and a file
+  that somebody took.
 
 ### django-kedro:AD-40 — In a session the store dataset writes to DuckDB files in the folder
 
@@ -1002,16 +1374,17 @@ Each entry holds the contract only. What the first release must keep so that the
 
 - **Binds:** E31, from Leave nothing
 - **Prevents:** A receipt that carries data in disguise, and a promise of replay that nobody can keep.
-- **Rule:** The record keeps the fixed request, times, state, sources read, and one ledger row for each dataset with
-  the state `removed`: its shape and a fingerprint, or its name alone, as the owner chose. A secret of the install
-  keys each fingerprint, so that nobody can test a guess. The run's log goes to an unlogged table that is dropped with
-  the session; backups must leave unlogged data out, which `pg_dump` includes unless told. The receipt opens with what
-  it cannot do: no replay, no comparison of rows, no "latest".
+- **Rule:** The record keeps the fixed request, times, state, sources read, and one ledger row for each dataset with the
+  state `removed`: its shape and a fingerprint, or its name alone, as the owner chose. A secret of the install keys each
+  fingerprint, so that nobody without that key can test a guess. The run's log goes to an unlogged table that is dropped
+  with the session. `pg_dump` includes unlogged data unless it is told to leave it out, so the backup tells it. The
+  receipt opens with what it cannot do: no replay, no comparison of rows, no "latest".
 
 ### django-kedro:AD-42 — An output leaves the session by hand, or waits in a tray for 72 hours at most [ADOPTED]
 
 - **Binds:** E31, from Leave nothing
-- **Prevents:** A timed run whose deck nobody ever sees, and an output that quietly becomes a store.
+- **Prevents:** A timed run whose deck is deleted before anyone could fetch it, and an output that quietly becomes a
+  store.
 - **Rule:** While a session is open, a person looks at its dashboard or downloads what an exporter made. When a timer
   started the run, the exporter makes the files that the timer names, and the session ends. The files, never the
   working data, wait in a **tray** for whoever may see the project, and go after 72 hours (ruling 21), or sooner if
@@ -1022,8 +1395,12 @@ Each entry holds the contract only. What the first release must keep so that the
 - **Binds:** E10, E26, from Ask
 - **Prevents:** A tool that acts past the permission check, and other parties' servers inside the service.
 - **Rule:** The agent door is the only agent server that the service runs, and each of its tools is an operation
-  (django-kedro:AD-4). `kedro-mcp`, `kedro-skills` and `vizro-mcp` run beside the agent, in the developer's checkout, and hold no
-  right in the product. None of them starts a run or reads a result; that is the gap the agent door fills.
+  (django-kedro:AD-4). `kedro-mcp`, `kedro-skills` and `vizro-mcp` run beside the agent, in the developer's checkout,
+  and hold no right in the product. None of them starts a run or reads a result; that is the gap the agent door fills.
+- **Known on 2026-12-24:** `kedro-mcp` 0.1.2 does not start with the `fastmcp` that conda-forge resolves beside it, and
+  what it gives is three text files ([knowledge
+  base](../../../../../../.claude/docs/kedro-ecosystem-knowledge-base.md)). Nothing in the product needs it; `E26` tests
+  it again before it names it.
 
 ### django-kedro:AD-53 — A project's page is read from stored facts, not written to a file
 
@@ -1043,8 +1420,9 @@ Each entry holds the contract only. What the first release must keep so that the
   sweeps rows whose ledger row never came. A prune deletes the partition, expires the snapshots and removes the files.
   One writer at a time for each table, because DuckLake aborts an insert that meets a delete. No run, person or tool
   opens a lake: its own guide says that every writer must be trusted and every reader sees all metadata.
-- **What must be built:** The research found no Kedro integration. None is needed in a project, which saves through
-  its door as before. New are the backend, its sweep and prune, and a move between backends that keeps the digest.
+- **What must be built:** [The research on storage](../research/t9-storage-backends.md) found no Kedro integration. None
+  is needed in a project, which saves through its door as before. New are the backend, its sweep and prune, and a move
+  between backends that keeps the digest.
 - **DuckDB line:** The service uses DuckDB 2.0, the long-term line, with DuckLake 1.1, no Ibis, and extension files
   that ship in the release, with automatic download off. A project's own DuckDB may be 1.5 or 2.0, since no project
   process opens a lake.
@@ -1056,29 +1434,31 @@ Each entry holds the contract only. What the first release must keep so that the
 
 - **Binds:** E31, from Leave nothing; replaces django-kedro:AD-40
 - **Prevents:** A second way to save, rows left behind in PostgreSQL, and two processes that write one database file.
-- **Rule:** For a session, the gateway opens a lake whose **catalog is a DuckDB file**, beside its Parquet files in
-  the session folder. PostgreSQL is not its catalog, because DuckLake keeps small inserts in the catalog itself. The
-  run saves rows and kept files through its door and does not know the difference; later jobs read them the same way.
-  So the gateway is the server that ruling 17 mentions, and a project's lock needs no DuckDB. The check job refuses a
-  pipeline that writes outside the session, unless the owner allowed that dataset by name. An owner may put the folder
-  in memory, inside the run budget.
+- **Rule:** For a session, the gateway opens a lake whose **catalog is a DuckDB file**, beside its Parquet files in the
+  session folder. PostgreSQL is not its catalog, because DuckLake keeps small inserts in the catalog itself. The run
+  saves rows and kept files through its door and does not know the difference; later jobs read them the same way. One
+  process at a time may write such a file, so every door of a session, that of its `run`, `view` and `export` jobs,
+  belongs to one worker of the gateway (django-kedro:AD-30). So the gateway is the server that ruling 17 mentions, and a
+  project's lock needs no DuckDB. The check job refuses a pipeline that writes outside the session, unless the owner
+  allowed that dataset by name. An owner may put the folder in memory, inside the run budget.
 
 ### django-kedro:AD-68 — A workbook or a deck prints its source in cells and on slides
 
 - **Binds:** E27, from Show
-- **Prevents:** A stamp that Office removes, and a deck that a screen reader cannot read.
-- **Rule:** The stamp of django-kedro:AD-49 is **printed text** on every sheet and slide. A custom property may repeat it and never
-  carries it alone, because Office's Document Inspector removes custom properties, hidden sheets and notes. A detached
-  signature over the file's digest goes with the export. The workbook uses XlsxWriter, which only writes, holds little
-  in memory and takes text alternatives. The deck uses `python-pptx`, which documents no property for the text
-  alternative, so `E27` tests that first. The Markdown deck is the text file and Marp's HTML; Marp's PPTX needs a
+- **Prevents:** A stamp that Office removes, and a deck that ships before anyone has tried it with a screen reader.
+- **Rule:** The stamp of django-kedro:AD-49 is **printed text** on every sheet and slide. A custom property may repeat
+  it and never carries it alone, because Office's Document Inspector removes custom properties, hidden sheets and notes.
+  A detached signature over the file's digest goes with the export. The workbook uses XlsxWriter, which only writes,
+  holds little in memory and takes text alternatives. The deck uses `python-pptx`, which documents no property for the
+  text alternative, so `E27` tests that first. The Markdown deck is the text file and Marp's HTML; Marp's PPTX needs a
   browser and holds pictures of slides. A content credential inside the file (C2PA) is not used: an edited file no
-  longer matches it, and the research found no Office program that shows one.
+  longer matches it, and the research found no Office program that shows one. The facts are from [the research on data
+  products](../research/t13-data-product-features.md).
 
 ### django-kedro:AD-69 — A catalogue gets what it can read, beside a list of what it drops
 
 - **Binds:** E29, E30, from Show
-- **Prevents:** Lineage that arrives and cannot be joined, and a claim that a catalogue holds what it threw away.
+- **Prevents:** Lineage that arrives and cannot be joined, and a page that says a catalogue holds what it threw away.
 - **Rule:** A sender for each catalogue uses the events of django-kedro:AD-37, on a listed host, behind a flag, and knows that
   catalogue's address and batch form: OpenMetadata wants its own path, a token and an `events` object, and reads only
   `COMPLETE` by default; DataHub takes a bare array and stores 26 of 38 standard facets, without run parameters. Each
@@ -1089,95 +1469,234 @@ Each entry holds the contract only. What the first release must keep so that the
 
 - **Binds:** E25, from Show
 - **Prevents:** A core that depends on Vizro, and a dashboard that anyone can open.
-- **Rule:** The `viewer` protocol gets a second form: a web application of the project, in a container of its own,
-  that serves one Unix socket in its door under a path prefix. The runner first places the versions asked for at their
-  catalog paths, as in a run. The host name, ticket and policy of django-kedro:AD-52 hold. It ends after 15 minutes without a
-  request and counts against the run budget. It learns nothing about who watches: it shows what its project may read.
-  Its definition lives in the project's code and never in a form, because a Vizro configuration can name code to
-  import. Nothing in the core knows Vizro, whose maintainers said in October 2026 that they are reducing public work.
+- **Rule:** The `viewer` protocol gets a second form: a web application of the project, in a container of its own, that
+  serves one Unix socket in its door under a path prefix. The runner first places the versions asked for at their
+  catalog paths, as in a run. The host name, ticket and policy of django-kedro:AD-52 hold; only the gateway can enter
+  the door's folder, so `web` passes the connection through it. The view ends after 15 minutes without a request and
+  counts against the run budget. It learns nothing about who watches: it shows what its project may read. Its definition
+  lives in the project's code and never in a form, because a Vizro configuration can name code to import. Nothing in the
+  core knows Vizro. That matters more since a Vizro maintainer wrote in October 2026 that the team is [reducing its
+  public work](https://github.com/mckinsey/vizro/issues/1157#issuecomment-6341131313).
 
-### django-kedro:AD-71 — A part written by others is a package that an administrator listed
+### django-kedro:AD-71 — A part written by others is a package that an administrator listed [ADOPTED]
 
 - **Binds:** E32, from Grow
 - **Prevents:** Code that loads because someone installed it.
-- **Rule:** A package publishes its class under one entry-point group for each protocol. It loads only if an
-  administrator has listed it, its flag is on, and its protocol version fits. It is trusted code inside the service,
-  and the page says so. It passes the same suite as the product's own parts.
+- **Rule:** Packages by others come after the first release (ruling 24). A package publishes its class under one
+  entry-point group for each protocol. It loads only if an administrator has listed it, its flag is on, and its protocol
+  version fits. It is trusted code inside the service, and the page says so. It passes the same suite as the product's
+  own parts.
+
+## Alternatives considered
+
+What else was possible, why it lost, and what the choice costs. "Ruled" means that the operator chose, with the number
+of the [ruling](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23). Every other reason is this
+document's, and the operator can overturn it. The PRD's [section of the same
+name](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#alternatives-considered) weighs the shape of the
+product; this one weighs how it is built. A reason marked *general knowledge* is in no file that this design read.
+
+### The shape of the service
+
+| Decision | Not taken | Why it lost | What the choice costs |
+|---|---|---|---|
+| django-kedro:AD-1 | Build on the estate's platform host | Ruled (31). An outside team could not install the product without the platform | Bounded starts, a ceiling for each caller, a sweep for lost runs, reading flags and rate limits are built a second time |
+| django-kedro:AD-2 | A container for each service component | Each account would need a Podman store of its own, and the supervisor would sit in a container of the tool that it controls | The packed environment must run on the host itself |
+| django-kedro:AD-2, django-kedro:AD-24 | Celery with Redis for the work, WebSockets for the pages | A broker is a second store to install, secure and back up on one machine. Nothing goes up a live page's stream, so one direction is enough | PostgreSQL carries the queue, the notices and every log line |
+| django-kedro:AD-3 | One module for runs and their record | The record would fall with the engine if Kedro ships a console of its own | A border between two modules, and a second test run without the engine |
+| django-kedro:AD-4 | Checks in each view, and Django's admin site | One rule would be written many times, and the admin site changes models past every rule | An entry in the registry for each act, however small |
+| django-kedro:AD-5 | A flag service, or the reader of `django_pyforge` | A service is one more process that must answer; the reader comes with the platform host, which ruling 31 leaves out | A small provider of the product's own |
+| django-kedro:AD-7 | Packages that others write, from the first release | Ruled (24). A promise to others fixes each protocol before a second part has tried it | Until `E32` a team that wants a part of its own changes the code |
+| django-kedro:AD-26 | A console over Airflow, Argo or Dagster | A run there keeps none of the isolation, limits and fixed environment that the product promises (PRD, Alternatives considered) | The run engine, the largest piece of the first release, is built |
+| django-kedro:AD-43 | Groups read once, at sign-in | Someone who left a group keeps its rights until the sign-in ends | While the provider is down, people lose access after 5 minutes. Runs go on |
+| django-kedro:AD-44 | `django-guardian` | The library catalog lacks it, and the question "may this actor" needs one answer for people, groups, projects and tokens | A grant table of the product's own |
+| django-kedro:AD-47 | An API written by hand beside the console | It lags the console, and INV-22 fails with nobody noticing | The operations' schemas decide the shape of the API |
+| django-kedro:AD-51 | A single-page application, or Kedro-Viz's React component for the graph | A second application with a state of its own. The component needs React 18 and offers no server rendering, so the page is empty until its script runs ([design](../ux-system-django-kedro-2026-12-23/EXPERIENCE.md#how-it-is-built)) | The service draws the graph, with few ways to explore it. Kedro-Viz stays for that |
+| django-kedro:AD-58 | `django.tasks`, or the newest Django | The estate builds on Django 5.2, which has no such module; and in Django 6.1 it ships without a worker ([research](../research/t5-django-python-stack.md)) | One planned move before April 2028 |
+
+### Jobs, isolation and secrets
+
+| Decision | Not taken | Why it lost | What the choice costs |
+|---|---|---|---|
+| django-kedro:AD-6 | Read `git`, locks and archives in the service | A hostile repository could then attack a parser in a process that holds keys | A container start for each new commit, lock and set of values |
+| django-kedro:AD-8 | A process for each run, without a container | Ruled (10). Processes of one account can read each other's files | The time that a container takes to start, which nobody has measured |
+| django-kedro:AD-8 | Docker | Its daemon runs as root | Podman must be on the host |
+| django-kedro:AD-8 | `--userns=auto`, an id mapping for each job | It is the stronger wall, and it re-owns the image for each mapping: 2.1 GB for each run of the reference project (general knowledge) | All jobs share one mapping, so the wall between two jobs is the user id and the container |
+| django-kedro:AD-8 | A virtual machine for each run | Ruled (40), after the comparison [below](#a-virtual-machine-for-each-run) | A flaw in the kernel is enough to get out |
+| django-kedro:AD-8 | A kernel in user space between a job and the host, such as gVisor | It answers a job's system calls itself, so each file and network call takes a longer way, and data work makes many; some programs do not run on it (general knowledge). The library catalog lacks it. It is the smaller step if ruling 10 is ever given again | The same |
+| django-kedro:AD-9 | Podman's own quota for each volume | It needs root while the service runs (*manual*) | Both quotas are set at install |
+| django-kedro:AD-9 | Measure each workspace every 2 seconds | A walk over 24 workspaces of a million files does not fit in that time (general knowledge), a job passes the limit between two looks, and nobody looks while the supervisor is down | Two quotas for each slot, which the containment trial must show to work with rootless Podman |
+| django-kedro:AD-10 | A filtered network | A filter knows addresses and not names | A relay of our own on a security path, and both hosts of a redirect in the list |
+| django-kedro:AD-10 | An HTTP CONNECT proxy behind the same door | It sees names too, and it is a known protocol. But each client library must be told of it, sources that do not speak HTTP cannot use it, and nobody has checked how the reference project's libraries behave | The hosts file and one loopback address for each name |
+| django-kedro:AD-11 | Environment options of the container, or Podman's secrets | Both stay on the host, in the container's settings or in Podman's store | The runner must read its orders before it does anything else |
+| django-kedro:AD-12 | Seal the listed branches and hosts with each secret too | After each new branch or host an owner would enter every secret again, and whoever takes over `web` has other ways | A changed list takes effect at once, whoever changed it |
+| django-kedro:AD-13 | A folder on the host for each environment | A folder has no digest, so nothing shows that a replay runs on the same one | An unpack at the start of each run |
+| django-kedro:AD-13 | An image for each commit | The lock of the reference project names its own packages, so each commit would build 2.1 GB | Some project may not run from the import path; an owner can then have its packages installed |
+| django-kedro:AD-14 | Read a project's source without running it | It misses pipelines that code makes, as Kedro projects do | A container start before the form can open |
+| django-kedro:AD-22 | A fixed number of runs at once | It wastes memory with small runs and overfills it with large ones | A run may wait although processors are idle |
+| django-kedro:AD-22 | Never two runs that write one dataset | It holds up a form behind an hour-long run of the same pipeline, with nothing gained: each run has versions of its own | The version that was held last is latest, whichever run started last (django-kedro:AD-32) |
+| django-kedro:AD-28 | The client baked into kept images, or taken from the project's lock | A replay would run with an old client, or each project would have to follow each release | A package that may never gain a dependency |
+| django-kedro:AD-46 | One `git` identity for the service | It would read every repository for everyone who may register one | A credential for each private project, and the branch's history in each fetch |
+| django-kedro:AD-61 | Share a kept result by its content, across projects | A project gets another's code by naming its commit, or fills an environment that another then runs with its secrets | The same environment is built and kept once for each project |
+
+### The record and the store
+
+| Decision | Not taken | Why it lost | What the choice costs |
+|---|---|---|---|
+| django-kedro:AD-15 | Fix every input when the run is requested | Two waiting runs would build on one old version, and one addition would be lost | Such inputs move while the run waits, and an approval does not cover them |
+| django-kedro:AD-16 | A list of forbidden fields | A value could still rewrite `sql`, `url` or `save_args` | An owner must name a field before a form may change it |
+| django-kedro:AD-17 | Trust the pipeline hooks for the end of a run | Project code can fire them or silence them | The end is known only when the container has gone |
+| django-kedro:AD-19 | Kedro's own versions, by `load_versions` | Kedro ignores a version for a dataset that is not versioned (*source*) | The gateway decides at each load |
+| django-kedro:AD-20 | `after_node_run` as the end of a node | Kedro calls it before it saves (*source*) | A subclass that uses one private detail of Kedro |
+| django-kedro:AD-21 | A shared folder, or only datasets of the product's own class | A shared folder has no versions. The second would change most of the reference project's 142 path entries | Six classes of dataset to explain, and two marks that an owner sets |
+| django-kedro:AD-23 | Python's logging, or a broker before the database | Logging misses what a child process prints, and the project can switch it off; a broker is a second store | The log's cap is Podman's |
+| django-kedro:AD-25 | A timer in the supervisor, or `django-celery-beat` | The supervisor may not ask the identity provider; the other brings Celery | While `web` is down no timer fires |
+| django-kedro:AD-27 | OpenLineage events from the hook | They would need extra fields for commit, lock, parameters and the sign of life, and Kedro's own plugin is not released. The reference project already has a hook that sends them. The product manager decides this with the architect (PRD, decision table) | A second event format, turned into OpenLineage by django-kedro:AD-37 |
+| django-kedro:AD-29 | A token that may save, with a check | Ruled (12). One missed check would put a laptop's rows into the ledger | Results of a laptop never reach the store by themselves |
+| django-kedro:AD-30 | A database role for each project, or row-level security | Project code would hold a database login and could forge the ledger; PostgreSQL refuses `COPY FROM` on a table with row-level security ([research](../research/t9-storage-backends.md)) | Every byte passes one component |
+| django-kedro:AD-31 | A version for each save | A generator node would leave ten versions where a person expects one (`E04`, line 14) | A version is pending until its node has ended |
+| django-kedro:AD-32 | The version of the run that started last is latest | The PRD says "the newest held version" (`E04`, line 19), and this design reads *newest* as held last | A slow run that started first can replace the result of a later one |
+| django-kedro:AD-33 | One JSON object for each row | Column names repeat in each row, and two equal names become one | Rows cannot be read without their descriptor |
+| django-kedro:AD-34 | Delete the ledger row with the data | INV-15 forbids it | Ledger rows stay after their data |
+| django-kedro:AD-35 | A backend that keeps its own list of versions | Two lists can disagree | Each backend carries the ledger's version ids |
+| django-kedro:AD-35 | Files only, without rows in the first release | Ruled (27). Rows are what a reporting tool and a comparison by value can use | The store trial, exact types and a row store, which no dataset of the reference project needs today |
+| django-kedro:AD-37 | Lineage events sent from inside the run | Project code could forge them | Events leave only after the run has ended |
+| django-kedro:AD-45 | A log that forbids changes, without a chain | An edit by the database's superuser would leave no trace at all | Audited acts wait for one another |
+| django-kedro:AD-49 | Render an export in the service | A value that a project chose would meet a file writer in a process that holds keys | A container start for each export |
+| django-kedro:AD-50 | A check command of our own | A reviewer would have to trust and install a program of ours, and Python's standard library has no Ed25519 | The format of `ssh-keygen` |
+| django-kedro:AD-60 | The container's limits alone | They bound nothing that crosses the door, the log or a token | Counters in the gateway, and defaults that the trials must confirm |
+| django-kedro:AD-62 | Copy files out of the job's volume | The copier could follow a link that the project made, while it holds a key | Every kept byte passes the door |
+| django-kedro:AD-63 | Compare the bytes of two files | Files with the same rows can differ in bytes, and a difference in bytes does not say what changed | A tool image with DuckDB |
+| django-kedro:AD-64 | A token scope for imports | Data from a laptop would become "latest", past ruling 12 | A script cannot import |
+| django-kedro:AD-66 | Plain Parquet files under the ledger | Ruled (20). No catalog ties the files together, so no tool sees them as the tables of the ledger | A second catalog, which the ledger must overrule |
+
+### Install and operation
+
+| Decision | Not taken | Why it lost | What the choice costs |
+|---|---|---|---|
+| django-kedro:AD-52 | Another port for viewers | Browsers share cookies between the ports of one host | A second host name at install |
+| django-kedro:AD-52 | The viewer host in the gateway | It would put a listener for the network into the only process that writes the store | Pages that a project made are served by the process that holds the keys of the sign-in and sees each secret as it is entered |
+| django-kedro:AD-54 | An online install by another path than the offline one | Nobody would test the offline path | A large archive also for those with a fast connection |
+| django-kedro:AD-54 | An install without root | Ruled (22): for trials only, and labelled weaker | One step as root |
+| django-kedro:AD-55 | A backup that anyone with the file can read | It would hand over every secret | A key that someone must keep elsewhere |
+| django-kedro:AD-56 | A folder that shares the estate's lock | The product could not leave the private repository | A second lock, which steward must accept |
+| django-kedro:AD-57 | Kedro's server or its service session | Ruled (32): not while Kedro calls them experimental. They run many runs in one process, and Kedro's serving guide says that it brings no isolation between them | A small runner program of the product's own |
+| django-kedro:AD-57 | A lower floor, such as Kedro 1.6 | Ruled (33). The reference project itself asks for 1.9.0 | A team on an older release waits until it is named |
+| django-kedro:AD-59 | One service account | Processes of one account can read each other's keys, and reach the Podman socket and the database files. Ruled (34): six accounts | Files and sockets with rights between accounts, and a test for them |
+| django-kedro:AD-59 | A seventh account, for the relay | Ruling 34 and `E22`, line 1 have six, and each door would have to reach two processes | One flaw in the gateway reaches the relay, the doors and the stored data of every project |
+| django-kedro:AD-65 | No forecast of the disk, only a warning when it is nearly full | An environment takes 2 GB, so the warning comes too late to plan | One figure for each file system, each day |
+
+django-kedro:AD-18 beat nothing, because INV-24 asks for the marks. Of the decisions for later releases only
+django-kedro:AD-26 and django-kedro:AD-66 stand here; django-kedro:AD-67 says why it replaced django-kedro:AD-40. The
+others are notes, and whoever takes up their epic weighs the options then.
+
+### Two options that were weighed again, and what was ruled
+
+Ruling 37 had both weighed again. This section compares each with this design, from the files of this repository; nobody
+ran or measured anything for it. *Unmeasured* marks a cost that nobody has a figure for. The operator took both choices
+on 2026-12-24: this design (ruling 39), and a container for each run (ruling 40). So rulings 10, 11, 25, 30 and 34 stand
+as given, and the comparison stays here as the record of why.
+
+#### The estate's Dagster translation, behind a sign-in
+
+**What exists.** The reference project translates its pipelines with `kedro-dagster` 0.8.1 into Dagster jobs, with
+twelve schedules and four sensors, all switched off
+(`src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/definitions.py`). Nothing found starts a Dagster web
+server or its daemon. The option was to start both on the estate's machine and to put a sign-in in front of them.
+
+| Question | The translation behind a sign-in | This design |
+|---|---|---|
+| Who may do what | Two levels at most. Dagster's open-source web server has no sign-in (PRD, `E23`, line 4), so whoever passes the gate in front may start, change and stop any job. A second server in its read-only mode (*source*) could serve those who only look. There is no grant for one job or one project | A grant for each project, checked at each act (django-kedro:AD-44) |
+| What a run can reach | Whatever the account of Dagster's processes can: its files, its credentials, the network. The project's settings run all steps of a job in one process | A container with one door, and listed hosts only (django-kedro:AD-9, django-kedro:AD-10) |
+| What is fixed before the start | Nothing by itself. A job runs the checkout and the environment that are on the host at that moment. Parameter values are read when the definitions load; a launch can change those of one step, and the catalog does not follow | Commit, lock, values and inputs, under one digest (django-kedro:AD-15) |
+| Limits | None that works. The project puts a time budget on each step, in a tag that Dagster 1.13.28 reads only on a whole run (*source*). A step that fails is tried twice more | Time, processors, memory, disk and processes (django-kedro:AD-9) |
+| What is kept | Dagster's own history of runs and logs. A file is written over the one before, so no older version can be loaded, compared or replayed | A version for each run, under one ledger (django-kedro:AD-31) |
+| What the record gets | Node and dataset events. The project's jobs hold no step that reports the end, so `E16` would show each run as `lost`. With that step only a run that succeeds reports its end truly: a failure that reaches the last nodes sends no end, and one on a side branch still sends a good one (*source*) | Every fact, each marked (django-kedro:AD-18) |
+| Runs from terminals and agents | Dagster does not see them. `E16` is needed as here | `E16` |
+| Schedules | Twelve, with retries and an order between steps, already written. Two of the four sensors fire nothing until someone writes a reader for their feeds | One timer for each pipeline, no retry (`E18`) |
+| A page that shows a run going on | There, once the web server runs | To be built (`E02`) |
+| Another team | Needs Dagster, and a translation of its own project | Installs one archive (django-kedro:AD-54) |
+
+**The three ways that were weighed.** Every cost is unmeasured. Ruling 39 took the first.
+
+| Way | What it brings | What it costs | Rulings that it would give again |
+|---|---|---|---|
+| This design, as ruled | Isolated runs that can be repeated. The estate may start its Dagster for its own use meanwhile; `E16` records those runs, as the table above says. From `E23` on Dagster can execute a run that the product has fixed (django-kedro:AD-26) | No page before release Run, which nobody has estimated (PRD, Scope) | None |
+| The translation first, this design after it | A page sooner, for runs that are not isolated | Two more services with storage and backup. A sign-in in front, for which the library catalog lists no ready proxy. The step for the end of a run, and first a decision on the project's run lock, which its Dagster jobs do not take (`DW-atlas-6-3` in the project's own list). A Dagster held at 1.13.28, below the newest. The run engine is built all the same | 11 and 25, because a part of `E23` comes before `E01`. 10 does not hold for these runs |
+| The translation in place of the product's run engine | The largest piece of the first release is not built. The product becomes the hook and the record | The same services, and for good none of INV-2, INV-4, INV-5, INV-13 and INV-15, nor INV-7 for one project. No replay, so nothing for OKR-4 to measure. A comparison and a bundle hold reported facts only. An outside team would need Dagster | 10, 11 and 25 |
+
+#### A virtual machine for each run
+
+**What it is.** Each job runs in a small virtual machine with a kernel of its own, in place of a container that shares
+the host's kernel. What this table says about virtual machines is *general knowledge*: no file of this repository
+describes one, and the library catalog lists no tool for it.
+
+| Question | A virtual machine for each run | This design: a container for each run |
+|---|---|---|
+| What must fail before a run gets out | The few devices that the host gives a guest, and then the walls between accounts | The Linux kernel's own system calls or Podman, and then the walls between accounts |
+| Time to start | A kernel starts before the runner. Unmeasured | Unmeasured too. The bar is 10 seconds from the claim to the first node (*proposed*), and over 60 seconds ruling 10 goes back to the operator |
+| Memory | Each guest has a kernel of its own, and gives memory back to the host slowly or not at all. How many runs then fit in the 12 GB budget of the 16 GB machine is unmeasured | Three runs at the default limit of 4 GB (`E01`, line 13) |
+| The environment | The image must reach the guest as a disk or a shared folder. Whether 24 guests can share one copy of 2.1 GB is unmeasured | One copy for all slots, which the containment trial tests |
+| The door | A mounted Unix socket does not work across two kernels, so the door needs another channel | A socket in a mounted folder (django-kedro:AD-10) |
+| The host | Hardware support for virtual machines, and the right to use it for the `runs` account, given in the root step. A host that is itself a virtual machine must allow one inside it; the second host of the trials is one | Linux with Podman |
+| The tool | None chosen. Podman can call another runtime (`--runtime`, *manual*), and one that starts a virtual machine for each container might keep images and logs as they are. Nobody has checked one here | Podman 5.7.0, on the estate's workstation |
+| The tests | Unknown for the hosted build machines | The test design plans rootless Podman on them |
+| What stays | Project code can still send data to a listed host, and a taken-over component is as bad as before | The same |
+
+**The three ways that were weighed.** Ruling 40 took the first.
+
+| Way | What it brings | What it costs | Rulings that it would give again |
+|---|---|---|---|
+| A container for each run, as ruled | The trials show whether its wall holds and what it costs to start. A virtual machine stays the last fallback for a job that reaches another job | A flaw in the kernel or in Podman is enough to get out | None |
+| A virtual machine for each run | A kernel for each run | The unmeasured rows above. django-kedro:AD-8, django-kedro:AD-9, the environment of django-kedro:AD-13, the transport of django-kedro:AD-10, the prerequisites and the bars of the trials are written again; django-kedro:AD-11 and django-kedro:AD-23 need a second look, because orders and log pass through Podman today. The store, the record, the secrets and the accounts stay | 10 |
+| A container now, and a small trial of a virtual machine beside the containment trial | First figures for the table above | A tool to choose, to set up on the second host and to read. The choice would fall after the first code of the thin path, later than the PRD proposed. If it had gone to the virtual machine, both trials would have run again | 10, if it had gone to the virtual machine |
+
+### Put off until a measurement asks for it
+
+The PRD lists three, in the last table of its [own
+section](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#alternatives-considered): the hook keeps unsent
+reports on disk, commits are read before anyone asks, and environments become a cache. These are added:
+
+| Improvement | What it costs | What brings it in |
+|---|---|---|
+| Package files kept once, so that a removed environment can be built again without an index | A store with a cleanup of its own, and room in each backup | The same forecast that brings in environments as a cache |
+| A fetch that reads only the history and then one tree, or a copy of the repository kept for each project | A git host that supports it, or data from outside that stays on the disk | A first fetch of the reference project takes over 5 minutes (*proposed*) |
+| Relay and store writer in two accounts, with a small broker at each door | A seventh account, one more step for each save, a protocol inside the service | A flaw found in the relay, or live dashboards (`E25`). It needs a new ruling, because ruling 34 has six |
+| A second short lane, or a slow job in the lane that borrows idle run budget (django-kedro:AD-22) | 1 GB less for runs, or a rule that gives the memory back in time | Requests of one project often wait over 5 minutes (*proposed*) for a job of another |
+| One stream for each browser, shared by its tabs | A grant check for each view, a handover when a tab closes, more script | Watched sessions show people with more than four live pages |
 
 ### What changed on 2026-12-24
 
-A builder can skip this table. A decision that is not in it kept its rule and lost words.
-
-| Decision | Changed | Beat, or costs |
-|---|---|---|
-| django-kedro:AD-2 | Plain processes, not containers of a service image | Service containers, each with a Podman store of its own |
-| django-kedro:AD-4 | Ways in and refusal codes joined the registry | Checks in each view, and Django's admin |
-| django-kedro:AD-6 | `compare` is a job; no service process unpacks an archive | Reading `git` and locks in the service. Costs a container start for each commit and lock |
-| django-kedro:AD-7 | Six seams in the code (ruling 24); packages went to django-kedro:AD-71 | Costs a fork for a part of one's own until `E32` |
-| django-kedro:AD-8 | Slots in one id mapping | `--userns=auto`, a stronger wall that copies the image for each mapping; Docker, whose daemon runs as root |
-| django-kedro:AD-9 | A file system for jobs, a count of files, the client mount, the exception for `build` | A quota for each job, which needs root while the service runs |
-| django-kedro:AD-10 | Rights on folder and socket, low ports | A filtered network, which knows addresses and not names. Costs a relay on a security path, and redirect targets listed one by one |
-| django-kedro:AD-11 | The hello is acknowledged | Environment options and Podman's secrets, which stay on the host |
-| django-kedro:AD-12 | Which jobs get secrets; what the seal binds | Costs a second entry of secrets, or a command, after a change of hosts |
-| django-kedro:AD-13 | No run image; local packages on the import path; a project in the key; how a job becomes an image | Folders on the host, which have no digest. Costs an unpack at each start |
-| django-kedro:AD-14 | Paths, and whether the commit holds them, joined the plan | Reading the source, which misses pipelines made by code |
-| django-kedro:AD-15 | Carried versions fixed at the claim; grant and hosts checked again there | Fixing all inputs at the queue. Costs inputs that age while a run waits |
-| django-kedro:AD-16 | Refuses every difference, with two exceptions | A list of forbidden fields |
-| django-kedro:AD-17 | `succeeded` needs the pipeline's end; two times for `lost` | Trusting the pipeline hooks |
-| django-kedro:AD-18 | The strip of four | |
-| django-kedro:AD-20 | The seal no longer depends on a log line | Costs a wrapper round one private detail of Kedro |
-| django-kedro:AD-21 | Rewritten: six classes, two marks, times, markers | A shared folder; "store dataset only", which would change most of 146 path entries |
-| django-kedro:AD-22 | Short lane, queue order, caps, carried datasets | A fixed number at once |
-| django-kedro:AD-23 | A named log driver with a cap | Python's logging, or a broker first |
-| django-kedro:AD-24 | Four streams for each browser | Celery with Redis; WebSockets |
-| django-kedro:AD-25 | The timer runs in `web`; the hand-over went to django-kedro:AD-26 | A timer in the supervisor, which may ask no provider; `django-celery-beat` |
-| django-kedro:AD-27 | Node ends under Dagster; the `report` scope | Waiting for an official OpenLineage plugin |
-| django-kedro:AD-28 | A read-only mount; `verify` is gone | A client baked into kept images. Costs a package that may never gain a dependency |
-| django-kedro:AD-30 | Worker processes and limits | A database role for each project; row-level security, on which PostgreSQL refuses `COPY FROM` |
-| django-kedro:AD-31 | A success seals every pending version; files keyed by project | One version for each save |
-| django-kedro:AD-33 | Rows are arrays; not-a-number, infinities, zero characters and names decided | An object for each row: names repeat, and equal names collide |
-| django-kedro:AD-35 | The contract only; DuckLake no longer waits (ruling 20) | A backend that owns its versions |
-| django-kedro:AD-37 | Naming, and the `COMPLETE` event | Events from inside the run |
-| django-kedro:AD-43 | Offline access; groups read in the background; a second factor for recovery | Claims read once. If the provider is down, people lose access after 5 minutes, and runs go on |
-| django-kedro:AD-44 | The right to register (ruling 23) | django-guardian, which the catalog lacks |
-| django-kedro:AD-46 | Listed branches (ruling 23); SSH host keys | One service account. Costs the branch's history in each fetch |
-| django-kedro:AD-50 | Signed as `ssh-keygen` does; digests by field | A command of our own: Python's standard library has no Ed25519 |
-| django-kedro:AD-51 | Agrees with the design; folded layout | A single-page application; Kedro-Viz's React component |
-| django-kedro:AD-52 | A host name, not a port; live views went to django-kedro:AD-70 | A second port, which shares cookies. If Kedro-Viz needs browser storage, viewers keep their host's origin and are apart by unguessable paths only |
-| django-kedro:AD-54 | A packed environment; two modes (ruling 22) | |
-| django-kedro:AD-55 | The backup is encrypted; what a restore loses | Costs a key that someone must store elsewhere |
-| django-kedro:AD-56 | The check for old names runs outside the exported folder | Costs a second lock, which steward must accept |
-| django-kedro:AD-26, 36, 38, 39, 41, 48, 53 | Moved to later releases and shortened | |
-| django-kedro:AD-42 | 72 hours, for whoever may see the project | |
-| django-kedro:AD-59 to django-kedro:AD-65 | New: accounts, quotas, caches, names, comparison, import, health | One service account; the container's limits alone; sharing by content; comparing bytes; a token scope for imports |
-| django-kedro:AD-66 to django-kedro:AD-71 | New, for later releases | Plain Parquet files under the ledger, which no DuckDB tool opens as tables |
+Many rules changed with version 1.1.0. The [alternatives](#alternatives-considered) above say what each choice beat and
+costs, and the history of this file has the earlier text.
 
 ## Consistency conventions
 
 | Concern | Convention |
 |---|---|
-| Words | The PRD's shared nouns, verbatim: *held*, *package lock*, *Kedro configuration*. New here: *door* (django-kedro:AD-10), *slot* (django-kedro:AD-8), *kept file*, *carried* and *cache* (django-kedro:AD-21), *import* (django-kedro:AD-64), *owner-set variable* (an environment variable that is no secret and stands in the record), *observed* and *reported* (django-kedro:AD-18), *stamp* (django-kedro:AD-49). A *session* is always a run that keeps nothing; a person has a *sign-in* |
+| Words | The PRD's shared nouns, verbatim: *held*, *package lock*, *Kedro configuration*; and the [words of this document](#words-this-document-uses). Also: *kept file*, *carried* and *cache* (django-kedro:AD-21), *import* (django-kedro:AD-64), *late report* (django-kedro:AD-27), *owner-set variable* (an environment variable that is no secret and is part of the record), *observed* and *reported* (django-kedro:AD-18), *stamp* (django-kedro:AD-49). A *session* is always a run that keeps nothing; a person has a *sign-in* |
 | Product name | `[NAME]` in documents and `<name>` in paths until INV-21 is met. No package, table, header or variable carries another party's mark |
 | Ids and addresses | Time-ordered UUIDs made in Python, kept through export and restore. Every project, pipeline, parameter, dataset, column, version and run has one stable path, the same in console and API |
 | Times | UTC with microseconds in storage and JSON. The console shows the reader's zone and names it |
 | Digests | Always `name:hex`, with the name of the method (django-kedro:AD-33) |
-| JSON contracts | A schema file, a version field and one owner each ([contract index](#contract-index)). A reader refuses a version it does not know |
+| JSON contracts | A schema file and a version field each. One epic owns the file, and the [contract index](#contract-index) says which epic adds what. A reader refuses a version it does not know |
 | Events | Past tense, `noun.verb`: `node.done`, `version.held`. Numbered from 1 in each run |
 | Refusals | One `code` in snake case for each reason, shared by API, console and command line, with a sentence and one next act |
 | Changes | One operation is one transaction. A request handler writes rows and calls no other system, with two exceptions: `web` asks the identity provider, within 5 seconds, and streams files to and from the gateway |
-| Outside calls | Each has a timeout and happens in a job, in the gateway or at sign-in |
+| Outside calls | Each has a timeout and happens in a job, in the gateway, or in `web` when it asks the identity provider |
 | Project bytes in a browser | The console shows a kept PNG as an image, with its type fixed by the service. Every other kept file is a download, never a page |
 | Settings | One module, one file without secrets, one folder of secrets for each account. A missing or example value stops the start |
 | Service log | JSON lines through structlog, without values of parameters, secrets or rows |
 | Limits | Each has a default, a place where an administrator changes it, and a code that says it was hit |
 | Removal | A project is archived and never deleted; a run record goes only by retention |
-| Doors kept open for later | The run record has a `dispatch id`; a timer has a state `handed over`; the fixed request says whether the run keeps data; a ledger row can be `removed`, and its location names a backend and that backend's version; every operation lists its ways in, and every audit event says on whose behalf; each protocol has a version number; nobody but the gateway holds a right on the `store` schema |
-| Tests | A containment or store claim is tested on a real Podman and a real PostgreSQL, never on a stand-in. A failing suite fails the build |
+| What the first release keeps for later ones | The run record has a `dispatch id`; a timer has a state `handed over`; the fixed request says whether the run keeps data; a ledger row can be `removed`, and its location names a backend and that backend's version; every operation lists its ways in, and every audit event says on whose behalf; each protocol has a version number; nobody but the gateway may write to the `store` schema |
+| Tests | What this document says of containment and of the store is tested on a real Podman and a real PostgreSQL, never on a stand-in. A failing suite fails the build |
 
 ## Stack
 
-Versions that the estate resolves or that this machine has. The web was not consulted, so nothing here is checked
-against today's releases.
+What the estate's *lock* resolves on 2026-12-24, or what the estate's workstation has where the table says so. Only the
+Kedro rows were compared with the newest releases, on the same day ([knowledge
+base](../../../../../../.claude/docs/kedro-ecosystem-knowledge-base.md)); every other version is read again before the
+epic that needs it.
 
 | Name | Version | Seen in |
 |---|---|---|
@@ -1189,18 +1708,21 @@ against today's releases.
 | openlineage-python; cyclonedx-python-lib | 1.56.0; 11.14.0 | `pixi.lock` |
 | Graphviz, uv, pixi, in the base image | 14.1.2; 0.14.0; 0.85.0 | `pixi.lock` |
 | pixi-pack, for the service environment | 0.7.12 | `pixi.lock` |
-| django-structlog; whitenoise; opentelemetry-sdk | 12.0.0; 6.12.0; 1.46.2 | `pixi.lock` |
+| django-structlog; whitenoise | 12.0.0; 6.12.0 | `pixi.lock` |
 | DuckDB, in the tool image from Repeat | 2.0.1 | `pixi.lock` |
 | htmx, vendored | 2.0.11 | Research of 2026-12-23 |
-| Podman; OpenSSH | 5.7.0, the oldest that works comes from the containment trial; the host's own | This machine |
-| Kedro, in a project | 1.6.0 to the newest 1.x (1.9.0 today) | `pixi.lock`, research |
+| Podman; OpenSSH | 5.7.0 here, and the containment trial sets the oldest that counts as supported; the host's own | The estate's workstation |
+| Kedro, in a project | 1.9.0 and each later 1.x (ruling 33). On 2026-12-24 the newest was 1.9.0 | `pixi.lock`, knowledge base |
 | Kedro-Viz, in a project | 12.6.0 | `pixi.lock` |
 | Later: DuckLake; XlsxWriter; python-pptx; Vizro in a project | 1.1; 3.2.9; 1.0.2; whatever its lock holds | Research, `pixi.lock` |
 
-**What the design needs and the [library catalog](../../../../../../docs/reference/library-llms-full.md) lacks:** Podman, from
-the host's own packages; an entry for django-ninja; htmx as a vendored file; DuckLake and its extension files; and an
-accessibility scanner for INV-19, for which axe-core, driven by the catalog's Playwright, is the candidate. A small
-middleware sets the content policy until Django 6.2, and `uvicorn` terminates TLS.
+**What this design needs and the [library catalog](../../../../../../docs/reference/library-llms-full.md) lacks:**
+Podman, from the host's own packages; an entry for django-ninja; htmx as a vendored file; XlsxWriter, for `E27`;
+DuckLake and its extension files, for `E15`; and an accessibility scanner for INV-19, for which axe-core, driven by the
+catalog's Playwright, is the candidate.
+
+**Two things that Django 5.2 does not bring:** a small middleware sets the content policy until Django 6.2, and
+`uvicorn` ends the TLS connection.
 
 ## Structural seed and operations
 
@@ -1209,9 +1731,9 @@ middleware sets the content policy until Django 6.2, and `uvicorn` terminates TL
 ```mermaid
 flowchart TB
   subgraph host[One Linux machine]
-    W[web: console and API :8443]
+    W[web: console and API on the console's host name,<br/>viewers on a host name of their own]
     S[supervisor]
-    G[gateway: viewer host :8444]
+    G[gateway: local sockets only]
     D[(database: PostgreSQL 17, local socket)]
     F[kept files, archives]
     subgraph run[runs: a file system of its own]
@@ -1226,24 +1748,43 @@ flowchart TB
   end
 ```
 
-A developer's machine and continuous integration run the same archive as an install does. Nothing in `record` or
-`store` may assume one machine. The product pays for no outside service; its costs are disk and memory, which the
-health page shows. The service writes its own figures to its database, for the OKRs below. OpenTelemetry export is off
-until an administrator names a collector.
+A developer's machine and continuous integration run the same archive as an install does. Nothing in `record` or `store`
+may assume one machine. The costs of an install are its disk and memory, which the health page shows. The service writes
+its own figures to its database, for the OKRs below, and sends none of them anywhere (INV-17).
 
-**When a part is down**
+#### When a component is down
 
 | Down | What still works | What does not |
 |---|---|---|
-| web | Live runs, their logs and saves | Console, API, timers. The hook loses what it cannot send by the end of its run, and the gap shows |
-| supervisor | Console, live containers, the time limit | New runs, cancel, new log lines, disk limits. The page shows its age |
-| gateway | Console, logs | Viewers, downloads, saves, loads, relayed connections; the client retries for 10 minutes, then the node fails |
+| web | Live runs, their logs and saves | Console, API, timers, viewers. The hook loses what it cannot send by the end of its run, and the gap shows; no reported run becomes `lost` while `web` is down |
+| supervisor | Console, live containers, the time limit, the disk quotas | New runs, cancel, new log lines, a project's own disk limit where it lies below the quota. The page shows its age |
+| gateway | Console, logs | What a viewer or a download has to fetch, saves, loads, relayed connections; the client retries for 10 minutes, then the node fails |
 | database | Live containers | Everything else. The console answers 503 |
-| service disk at its floor | Reading, logs, audit | Saves, imports and new runs, each with `storage_full` |
+| service disk at its floor | Reading, logs, audit | Saves and imports, each with `storage_full`; queued runs wait (`E01`, line 15) |
 | database refuses writes | Live containers until their next save | Everything that writes; `web` shows what it can read and says so |
 | `runs` file system full | The service | Live jobs fail at their next write; no claim until space returns |
 | git host | Runs of a commit already fetched | New commits |
 | identity provider | Runs; the recovery administrator | Sign-in, provider users' timers, and after 5 minutes everyone who signed in through it |
+
+### Capacity
+
+An estimate for the PRD's reference load: 100 projects, 10,000 runs, 50 people watching, and 20 runs at once with 512 MB
+each. It is arithmetic from the values of this document. A figure that comes from a limit is the most that this limit
+allows. Nobody has measured a run: the reference run gives the first real figures, and the load test before release
+Prove the rest.
+
+| What | At the reference load | From |
+|---|---|---|
+| Workspaces | 20 runs hold 200 GB at most at the default disk limit | django-kedro:AD-8, django-kedro:AD-9 |
+| Environments | 210 GB, if each of 100 projects has one of the reference project's size | django-kedro:AD-13 |
+| Kept bytes | 10 GB for each run at most, so 10,000 runs could keep 100 TB | django-kedro:AD-60 |
+| Logs | 100 MB for each run at most, so 1 TB | django-kedro:AD-23 |
+| Database writes | Logs: 20 runs with 4 chunks a second, so 80 inserts and at most 5 MB a second. Events: 100 a second for each run at most, so 2,000 inserts | django-kedro:AD-23, django-kedro:AD-60 |
+| Live pages | One stream for each of 50 people, and at most four | django-kedro:AD-24 |
+| Database connections | PostgreSQL allows 100 by default (general knowledge). `web` holds most of them, one for each request at work; no number is set before the load test | django-kedro:AD-24 |
+
+The limits of one run do not bound the disk; prunes (django-kedro:AD-34) and the floor (django-kedro:AD-60) do, and the
+page shows when each disk will be full (django-kedro:AD-65).
 
 ### Folders
 
@@ -1282,14 +1823,17 @@ erDiagram
     RUN_INPUT }o--|| DATASET_VERSION : names
     RUN |o--o{ DATASET_VERSION : wrote
     DATASET ||--o{ DATASET_VERSION : has
-    DATASET_VERSION ||--o{ VERSION_PART : "arrived in"
+    DATASET_VERSION ||--o{ VERSION_SAVE : "arrived in"
     DATASET_VERSION ||--o{ JSON_ROW : holds
     DATASET_VERSION ||--o{ VERSION_FILE : holds
     VERSION_FILE }o--|| STORED_FILE : names
     AUDIT_EVENT }o--o| RUN : "may concern"
 ```
 
-### How the design meets the OKRs
+### How this design aims at the OKRs
+
+Nothing here is measured. Each band is the product manager's proposal until its figure has been measured, and the
+reference load applies from release Prove on; before that the estate's own load stands in for it (ruling 35).
 
 | OKR | Passable / Good | What meets it | Where the figure comes from |
 |---|---|---|---|
@@ -1298,29 +1842,34 @@ erDiagram
 | Matching replays (OKR-4) | 95% / 99% | Pinned inputs, image digests, one digest method (django-kedro:AD-15, django-kedro:AD-33). A writer that stamps a date fails by bytes, and the comparison then counts rows (django-kedro:AD-63) | Nightly set |
 | Time to a true state (OKR-5) | 5 min / 60 s | A 5-second loop and Podman's own time limit (django-kedro:AD-17) | End time in Podman against the time of the move |
 | Reviewer's answers (OKR-6) | 30 / 15 min | First page of the bundle, with the comparison inside (django-kedro:AD-50) | Watched sessions |
-| Page time (OKR-7) | 1 s / 500 ms | Lists page by cursor. Only the first page after 5 idle minutes may wait for another system, the provider (django-kedro:AD-43) | Server timing, 95th percentile |
-| Log delay (OKR-8) | 3 s / 1 s | 250 ms chunks, then a notification (django-kedro:AD-23, django-kedro:AD-24) | Podman's line time against the time of sending |
+| Page time (OKR-7) | 1 s / 500 ms | Lists page by cursor. Only one request of a person in 5 minutes may wait for another system, the provider (django-kedro:AD-43) | A load test that measures in the browser, 95th percentile; the health page shows the server's share |
+| Log delay (OKR-8) | 3 s / 1 s | 250 ms chunks, then a notification (django-kedro:AD-23, django-kedro:AD-24) | Podman's line time against the time at which a watching browser shows the line |
 | Agent tasks (OKR-9) | 6 / 8 of 10 | Same operations (django-kedro:AD-4) | Scripted trial |
-| Estate pipelines (OKR-10) | 3 / 8 of 12 | Six classes of dataset (django-kedro:AD-21), listed hosts (django-kedro:AD-10); see the reference project | Each pipeline here and on the host, against the same answers |
-| Runs on record (OKR-11), Started here (OKR-12) | 90% / 98%; 30% / 60% | The hook needs no container (django-kedro:AD-27); the timer (django-kedro:AD-25) | The record |
+| Estate pipelines (OKR-10) | 3 / 8 of 12 | Six classes of dataset (django-kedro:AD-21), listed hosts (django-kedro:AD-10); see the reference project. All 12 only if its second environment is solved (ruling 35) | Each pipeline here and on the host, against the same recorded answers |
+| Runs on record (OKR-11) | 90% / 98% | The hook needs no container (django-kedro:AD-27) | A count of the reference project's runs that the project keeps without the hook, against the record |
+| Started here (OKR-12) | 30% / 60% | The form (django-kedro:AD-16), the timer (django-kedro:AD-25), the API (django-kedro:AD-47) | The record |
 | From a figure to its run (OKR-14) | 5 / 3 min | A stamp on each export, a day question on each dataset (django-kedro:AD-32, django-kedro:AD-49) | Watched sessions |
 
 Outside teams (OKR-2) waits for the estate's own use (ruling 14).
 
 ### Gates before a release
 
-- **Boundaries:** import contracts; the registry walk of django-kedro:AD-4; the hostile project; the accounts test of django-kedro:AD-59; the
-  full suite on a network that blocks and logs every unlisted host.
+- **Boundaries:** import contracts; the registry walk of django-kedro:AD-4; the hostile project; the accounts test of
+  django-kedro:AD-59; the full suite on a network that blocks and logs every unlisted host. From release Watch on, one
+  project asks for another's secret, and a job whose code came from another address gets an empty entry
+  (django-kedro:AD-12).
 - **Data:** one replay after a newer version exists; the suite of each protocol; a diff of every contract.
-- **Operations:** an upgrade from the last release and back; a restore on a clean machine; the load test at the PRD's
-  reference load, with four saves at once.
+- **Operations:** an upgrade from the last release and back; a restore on a clean machine, timed; the load test, with
+  four saves at once. Releases Run, Watch and Repeat run it at the estate's own load, and Prove at the PRD's reference
+  load (ruling 35).
 - **People and supply:** the accessibility scan with a keyboard and a screen-reader walk; `osv-scanner`, `bandit` and
   a secret scan; the package list and the signature.
 
 ### The reference project
 
 The estate's Kedro project, `src/shared/packages/pyforge-atlas/`, is the first customer (ruling 14). Figures were read
-from the tree and the *lock* on 2026-12-24. **It needs no change to a node or a catalog entry to run `seed_gaps`.**
+from the tree and the *lock* on 2026-12-24. The aim is that `seed_gaps` runs with no change to a node or a catalog
+entry. Nothing is built, and the [reference run](#the-reference-run) tests it.
 
 | Dataset of `seed_gaps` | Class (django-kedro:AD-21) | First run | Later runs |
 |---|---|---|---|
@@ -1331,69 +1880,97 @@ from the tree and the *lock* on 2026-12-24. **It needs no change to a node or a 
 
 | Concern | What is there | What it takes |
 |---|---|---|
-| Settings by the owner | 12 pipelines, 147 datasets. Of the 31 that the default pipeline reads and does not write, 7 are in the commit, 19 cache what they fetch, and 5 come from outside with no path | Two *cache* marks for `seed_gaps`, 19 for the default pipeline; *carried* for the incremental tables, the snapshot history and the refreshed stores. Nothing makes `query_plane_estate_source`: it needs an import |
-| Time of files | Stores judge freshness by modification time, and write `….staleness.json` beside themselves | The times and markers of django-kedro:AD-21 |
-| Environment | One lock at the repository root; 485 packages, 4 of them local, 2.1 GB unpacked; Kedro 1.6.0 | Local packages on the import path (django-kedro:AD-13). Its code finds the project folder from its own path, which works there and not when installed. One new lock a week would add about 110 GB of images a year |
+| Settings by the owner | 12 pipelines, 147 datasets. Of the 31 that the default pipeline reads and does not write, 7 are in the commit, 19 cache what they fetch, and 5 come from outside with no path | Two *cache* marks for `seed_gaps`, 19 for the default pipeline; *carried* for the incremental tables, the snapshot history and the project's refreshed stores. Nothing makes `query_plane_estate_source`: it needs an import |
+| Time of files | The project's stores judge freshness by modification time, and write `….staleness.json` beside themselves | The times and markers of django-kedro:AD-21 |
+| Environment | One lock at the repository root; 485 packages, 4 of them local, 2.1 GB unpacked; Kedro 1.9.0, Kedro-Viz 12.6.0, `kedro-dagster` 0.8.1 | Local packages on the import path (django-kedro:AD-13). Its code finds the project folder from the place of its own files, which holds in a checkout and not in an installed package; the reference run tests it. One new lock a week would add about 110 GB of images a year |
 | Code | 31,347 files, 345 MB; pipelines read `.agents/…/data`, `recipes/`, sibling packages and the estate's flag file, without which its live sources stay off | An owner lists the folders, about 8 MB for `seed_gaps` |
 | Addresses | 35, each with a variable that overrides it | Each host on the project's list, two for `seed_gaps`. A source that fails returns its last copy or nothing, and the run succeeds, so the run page lists what was not reachable |
 | Values from a form | One, `cross_channel`, changes a `url`; five change paths in the workspace | The owner names that one field (django-kedro:AD-16) |
 | Credentials | 8 names, all resolved before any pipeline runs | Secrets for the ones in use, empty entries for the rest (django-kedro:AD-12) |
-| Runs started elsewhere | Terminal, agent tools, a weekly job; a Dagster translation that nothing found starts | **The one change to the project:** the client package in its lock and its settings (`E16`) |
+| Runs started elsewhere | Terminal, agent tools, a weekly job; a Dagster translation that nothing found starts, and whose jobs send no end of a run | **The one change that this document asks of the project:** the client package in its lock and its settings (`E16`). For its Dagster jobs see the [comparison](#the-estates-dagster-translation-behind-a-sign-in) |
 
-**What does not run here as it is.** The refresh of the vulnerability store starts a second pixi environment with a
-command of its own, which no job has. The store then keeps its last good copy, and a run on the host, reported by the
-hook, must refresh it, or its packages join the project's environment. That is the keeper's choice.
+**What does not run here as it is.** The refresh of the project's vulnerability store starts a second pixi environment
+with a command of its own, which no job has. That store then keeps its last good copy, and a run on the host, reported
+by the hook, must refresh it, or its packages join the project's environment. That is the keeper's choice, and OKR-10
+reaches its top band only if this is solved (ruling 35).
 
 ### What must be proved first
 
-**No trial places by hand what the design says the product does.** So the first code is the **thin path**: the root
-step, the supervisor, one door with the relay, the client's runner, and a command that signs in and calls operations,
-with no console. The trials run on it, on three hosts: the estate's workstation (Ubuntu 26.04, Podman 5.7.0); a
-virtual machine of 4 processors and 16 GB with the same system, set up by the root step; and one that enforces
-SELinux. Nothing else is built before the first two trials are read; the row on Kedro-Viz waits for `E02`. Bars marked
-*proposed* are this document's.
+**The trials set nothing by hand that the product is meant to make.** So the first code is the **thin path**: the root
+step, the supervisor, one door with the relay, the client's runner, the import of a file (`E19`, line 1, by command and
+without its page), and a command that signs in and calls operations, with no console. The trials run on it. The choices
+of ruling 37, which had to fall before its first code, have fallen: this design, with a container for each run (rulings
+39 and 40).
 
-**The containment trial**, before release Run. A hostile project runs beside an honest one, with the supervisor alive,
-then stopped for 60 seconds.
+**`E16` is built beside the thin path** (ruling 30), with what it needs from `E22`: the secrets made on the machine
+(line 4), the first administrator's account and its sign-in with a second factor (lines 5 and 6), the audit events and
+limits of sign-in (lines 9 and 10), times in the reader's zone (line 11), the answer on the loopback address (line 8),
+and registration by an administrator (line 12). It needs the components `web` and database, the modules `access`,
+`record` and `faces`, and the hook of the client package; no container, no supervisor and no gateway. Two things wait
+for `E01`: a project is registered before the service has fetched it, and a reported commit stays `reported` until a
+fetch can find it.
+
+**Nothing else is built** before the containment trial and the reference run have been read. The row on Kedro-Viz waits
+for `E02`. After both, the rest of Run gets its estimate, and with it the operator sets the size above which Run is cut
+(ruling 36). Until then the PRD's first cut stands: if Run runs late, `E19` moves to Watch. The date of ruling 38 does
+not move with it.
+
+**Two hosts:** the estate's workstation (Ubuntu 26.04, Podman 5.7.0), and a virtual machine of 4 processors and 16 GB
+with the same system, set up by the root step. The installer and the health page call a host with SELinux untested until
+the containment trial has passed on one, and nothing else waits for that. The disk that the reference run uses sets the
+disk size of the reference machine (ruling 35). Bars marked *proposed* are this document's.
+
+#### The containment trial
+
+Before the rest of release Run. A hostile project runs beside an honest one, with the supervisor alive, then stopped for
+60 seconds.
 
 | What is tried or measured | Falls if it succeeds, or misses the bar | Then |
 |---|---|---|
-| Read a service account's files, keys or sockets, from a job or from a shell as `web`, `gateway` or `runs` | django-kedro:AD-59 | A container for each part, mounting only its own |
+| Read a service account's files, keys or sockets, from a job or from a shell as `web`, `gateway` or `runs` | django-kedro:AD-59 | A container for each component, mounting only its own |
 | Reach another job's process, door or workspace | django-kedro:AD-8 | A fixed id range for each slot, then a virtual machine for each run |
 | Reach an unlisted host or a private address, also by a name that changes its answer | django-kedro:AD-10 | A filtered network joins the relay |
 | Outlive the time limit, raise a limit, ignore the stop | django-kedro:AD-9 | A watchdog in the `runs` account |
-| Stop the honest run's saves by filling the disk at full speed, with bytes or with empty files | django-kedro:AD-9 | A quota for each workspace, set in the root step |
+| Stop the honest run's saves by filling the disk at full speed, with bytes or with empty files, or pass the quota of either id of a slot or of the build user id | django-kedro:AD-9 | A file system of a fixed size for each slot, made in the root step |
+| Bar: within 5 seconds (*proposed*) the supervisor knows what the id of a slot uses, in bytes and in files, and that a job met its quota, and hostile code in the job cannot change the answer | django-kedro:AD-9, on what a job uses | A job with a full quota gets a write error and fails unless its code catches it, and only the quotas limit the disk |
 | Stop the honest run by flooding the door, or lose its log lines by printing 10 GB while the supervisor is down | django-kedro:AD-60, django-kedro:AD-23 | Limits for each connection in the kernel; a log driver of our own |
 | Send a file named `../x`, or a link to `/etc/passwd` | django-kedro:AD-62 | The runner sends numbers, and the plan holds the names |
 | Get the other project's code by naming its commit, or its environment by copying its lock | django-kedro:AD-61 | Nothing is kept between jobs |
 | From a Kedro-Viz page, read or set the console's cookie, call the console, load an outside font | django-kedro:AD-52 | Viewers off by default |
 | Bar: the 2.1 GB environment starts in the 20th slot within 10 seconds of the first, with one copy on disk (*proposed*) | django-kedro:AD-8 | Environments as read-only volumes that no slot owns |
-| Bar: the Podman socket and a door open across accounts, also under SELinux | django-kedro:AD-8, django-kedro:AD-10 | A policy file in the installer, or those hosts wait |
+| Bar: the Podman socket and a door open across accounts; on a host with SELinux, there too | django-kedro:AD-8, django-kedro:AD-10 | A policy file in the installer, or those hosts wait |
 
-**The reference run**, before release Run. `seed_gaps` goes from `request_run` to a closed record on the 16 GB
-machine: fetch, build, check, import of its four files through the operation of django-kedro:AD-64, claim, run, versions, record.
-Its outputs are compared with a run on the host against the same recorded answers. Then it runs again, with one source
-cut off; with Kedro's logger set to `WARNING`; and 20 times warm, with five times for each run: claimed, created,
-acknowledged, project loaded, first node.
+#### The reference run
+
+Before the rest of release Run. `seed_gaps` goes from `request_run` to a closed record on the 16 GB machine: fetch,
+build, check, import of its four files through the operation of django-kedro:AD-64, claim, run, versions, record. The
+answers of its outside sources are recorded once, and a run on the host gets the same ones; the outputs of the two are
+compared. Then it runs again with one source cut off, and again with Kedro's logger set to `WARNING`. Then it runs 20
+times with everything already fetched and built, and each run gives five times: claimed, created, acknowledged, project
+loaded, first node. Each run also gives the memory of its `check` job and the disk that it uses.
 
 | If this happens | This falls | Then |
 |---|---|---|
-| A dataset fits no class, or needs a change of its catalog entry | django-kedro:AD-21 | Another class, or the PRD's target of no changed line |
+| A dataset fits no class, or needs a change of its catalog entry | django-kedro:AD-21 | Another class. If none can be found, that entry changes, and the PRD's target of no changed line (the counter-metric of OKR-10) is missed |
 | The second run does not find the last good copies, or a store judges them fresh by a wrong time | django-kedro:AD-21 | Whole folders are carried, not datasets |
 | A version is missing after a success with logging turned down | django-kedro:AD-20, django-kedro:AD-31 | Seal at the end only |
 | The project fails with its packages on the import path | django-kedro:AD-13 | Local packages are installed, in a layer above |
 | Outputs differ for a reason other than the sources | django-kedro:AD-15 | What shaped them joins the fixed request |
 | From claim to first node takes over 10 seconds at the 95th percentile (*proposed*) | django-kedro:AD-11 | Warm containers that wait for a spec. Over 60 seconds, ruling 10 goes back to the operator |
+| A `check` job needs more than 1 GB, or a request for a commit that was already read takes over 30 seconds to be `queued` (*proposed*) | django-kedro:AD-22 | A wider short lane, or a check container that stays ready |
 
-**The store trial**, before `E04`. A mixed-type table of 10,000, 100,000 and 1,000,000 rows is saved and loaded from
-an ordinary and a generator node, under all three of Kedro's runners, alone and four at once. Its columns hold
-not-a-number, infinities and missing values. Then one case at a time: the gateway killed in the middle of a save; a
-node that calls `sys.exit(0)`; two runs that carry one dataset, both requested before the first ends; a replay after a
-newer version exists.
+#### The store trial
+
+Before `E04`. A mixed-type table of 10,000, 100,000 and 1,000,000 rows is saved and loaded from an ordinary and a
+generator node, under all three of Kedro's runners, alone and four at once. Its columns hold not-a-number, infinities
+and missing values. Both private places that django-kedro:AD-20 names are listened to, and the one that hears every
+finished node is taken. Then one case at a time: the gateway killed in the middle of a save; a node that calls
+`sys.exit(0)`; two runs that carry one dataset, both requested before the first ends; a replay after a newer version
+exists.
 
 | If this happens | This falls | Then |
 |---|---|---|
-| Fewer than 20,000 rows a second for one save, or for four together (*proposed*) | django-kedro:AD-30 | A faster wire form, or `E15` moves before `E07` |
+| Fewer than 20,000 rows a second for one save, or for four together (*proposed*); or a large save holds another door of its worker for over 1 second (*proposed*) | django-kedro:AD-30 | A faster wire form or more workers, or the operator is asked to move `E15` before `E07`, because ruling 25 sets the order |
 | Rows take over 3 times the space of a typed table (*proposed*) | django-kedro:AD-33, django-kedro:AD-35 | JSONB keeps a low size limit |
 | The carried dataset holds only one of the two additions | django-kedro:AD-15, django-kedro:AD-22 | A request waits while a writer is unfinished |
 | A run that ended early reads as `succeeded` | django-kedro:AD-17 | The service counts ended nodes against the plan |
@@ -1409,10 +1986,11 @@ Each file is to be written by its owning epic under `src/domains/<name>/contract
 | Public API (django-kedro:AD-47), generated | E22, then every epic | `openapi.json` |
 | Job spec (django-kedro:AD-11) | E01 | `job-spec.schema.json` |
 | Fixed request, request digest, and what the claim adds (django-kedro:AD-15) | E01 | `fixed-request.schema.json` |
-| Environment key and image labels, which a packed environment must match (django-kedro:AD-13) | E01, used by E06 | `environment-key.md` |
+| Environment key and image labels, which a packed environment must match, and the list of an environment's packages (django-kedro:AD-13) | E01, used by E06 and E08 | `environment-key.md` |
 | Snapshot and plan (django-kedro:AD-14) | E01; parameters by E03 | `snapshot.schema.json`, `plan.schema.json` |
-| Run events and run record (django-kedro:AD-18, django-kedro:AD-20, django-kedro:AD-27) | E01 and E16; node states by E02 | `run-event.schema.json`, `run-record.schema.json` |
+| Run events, late reports and run record (django-kedro:AD-18, django-kedro:AD-20, django-kedro:AD-27, django-kedro:AD-50) | E01 and E16; node states by E02 | `run-event.schema.json`, `run-record.schema.json` |
 | Door protocol: hello, events, load, save, files, relay, quotas (django-kedro:AD-10, django-kedro:AD-60, django-kedro:AD-62) | E01; files by E19; rows by E04 | `door.openapi.json` |
+| Which account may open which folder and socket (django-kedro:AD-59) | E22 | `access-table.md` |
 | Column descriptor and canonical rows (django-kedro:AD-33) | E04 | `columns.schema.json` |
 | Four protocols of the extension points (django-kedro:AD-7) | `backend` E19, `executor` E01, `viewer` E02, `exporter` E08 | one Python protocol each |
 | Comparison result (django-kedro:AD-63) | E07 | `comparison.schema.json` |
@@ -1420,39 +1998,41 @@ Each file is to be written by its owning epic under `src/domains/<name>/contract
 
 ## Capability map
 
-Every epic also keeps django-kedro:AD-1 to django-kedro:AD-6, django-kedro:AD-18, django-kedro:AD-45, django-kedro:AD-47, django-kedro:AD-51 and django-kedro:AD-56 to django-kedro:AD-58, and uses `access`, `record` and
+Every epic but `E33` also keeps django-kedro:AD-1 to django-kedro:AD-6, django-kedro:AD-18, django-kedro:AD-45,
+django-kedro:AD-47, django-kedro:AD-51 and django-kedro:AD-56 to django-kedro:AD-58, and uses `access`, `record` and
 `faces`.
 
 | Epic | Lives in | Governed by |
 |---|---|---|
 | **Release Run** | | |
-| E22 Bring the service up and sign in | `install/`, `host`, `access` | django-kedro:AD-8, django-kedro:AD-43, django-kedro:AD-44, django-kedro:AD-52, django-kedro:AD-54, django-kedro:AD-59 |
-| E01 Run a pipeline from a page | `engine`, `gateway`, `record`, `client` | django-kedro:AD-7 to django-kedro:AD-15, django-kedro:AD-17, django-kedro:AD-21 to django-kedro:AD-24, django-kedro:AD-28, django-kedro:AD-44, django-kedro:AD-46, django-kedro:AD-60 to django-kedro:AD-62 |
-| E16 Record a run started elsewhere | `client`, `record` | django-kedro:AD-20, django-kedro:AD-27 to django-kedro:AD-29, django-kedro:AD-60 |
-| E19 Keep the files a run reads and writes | `store`, `gateway`, `client` | django-kedro:AD-7, django-kedro:AD-10, django-kedro:AD-14, django-kedro:AD-15, django-kedro:AD-19 to django-kedro:AD-22, django-kedro:AD-28, django-kedro:AD-30 to django-kedro:AD-32, django-kedro:AD-34, django-kedro:AD-35, django-kedro:AD-60, django-kedro:AD-62, django-kedro:AD-64 |
+| E22 Bring the service up and sign in | `install/`, `host`, `access` | django-kedro:AD-8, django-kedro:AD-9, django-kedro:AD-43, django-kedro:AD-44, django-kedro:AD-52, django-kedro:AD-54, django-kedro:AD-59 |
+| E01 Run a pipeline from a page | `engine`, `gateway`, `record`, `client` | django-kedro:AD-7 to django-kedro:AD-15, django-kedro:AD-17, django-kedro:AD-21 to django-kedro:AD-24, django-kedro:AD-28, django-kedro:AD-44, django-kedro:AD-46, django-kedro:AD-50, django-kedro:AD-60 to django-kedro:AD-62 |
+| E16 Record a run started elsewhere, built beside the thin path (ruling 30) | `client`, `record`, `faces` | django-kedro:AD-17, django-kedro:AD-20, django-kedro:AD-27 to django-kedro:AD-29, django-kedro:AD-44, django-kedro:AD-50, django-kedro:AD-60 |
+| E19 Keep the files a run reads and writes | `store`, `gateway`, `client` | django-kedro:AD-7, django-kedro:AD-10, django-kedro:AD-11, django-kedro:AD-14, django-kedro:AD-15, django-kedro:AD-19 to django-kedro:AD-22, django-kedro:AD-27, django-kedro:AD-28, django-kedro:AD-30 to django-kedro:AD-35, django-kedro:AD-60, django-kedro:AD-62, django-kedro:AD-64 |
 | **Release Watch** | | |
-| E02 Watch a run as it happens | `faces`, `record`, `gateway` | django-kedro:AD-7, django-kedro:AD-9, django-kedro:AD-14, django-kedro:AD-20, django-kedro:AD-23, django-kedro:AD-24, django-kedro:AD-27, django-kedro:AD-52, django-kedro:AD-61, django-kedro:AD-62 |
+| E02 Watch a run as it happens | `faces`, `record`, `gateway` for a viewer's files | django-kedro:AD-7, django-kedro:AD-9, django-kedro:AD-14, django-kedro:AD-20, django-kedro:AD-23, django-kedro:AD-24, django-kedro:AD-27, django-kedro:AD-52, django-kedro:AD-61, django-kedro:AD-62 |
 | E03 Start a run from a typed form | `faces`, `record` | django-kedro:AD-14 to django-kedro:AD-16 |
 | E20 Use a project's secrets | `engine`, `access` | django-kedro:AD-10 to django-kedro:AD-12, django-kedro:AD-46 |
-| E18 Start a pipeline on a timer | `engine`, run by `web` | django-kedro:AD-16, django-kedro:AD-25, django-kedro:AD-43 |
+| E18 Start a pipeline on a timer | `engine`, run by `web` | django-kedro:AD-15, django-kedro:AD-16, django-kedro:AD-25, django-kedro:AD-43, django-kedro:AD-46 |
 | E21 Upgrade, back up and restore | `install/`, `host` | django-kedro:AD-55, django-kedro:AD-59, django-kedro:AD-60, django-kedro:AD-65 |
 | **Release Repeat** | | |
-| E04 Keep every dataset version | `store`, `gateway`, `client` | django-kedro:AD-7, django-kedro:AD-15, django-kedro:AD-19 to django-kedro:AD-22, django-kedro:AD-24, django-kedro:AD-28 to django-kedro:AD-35, django-kedro:AD-44, django-kedro:AD-60 |
+| E04 Keep every dataset version | `store`, `gateway`, `client` | django-kedro:AD-7, django-kedro:AD-11, django-kedro:AD-15, django-kedro:AD-19 to django-kedro:AD-22, django-kedro:AD-24, django-kedro:AD-28 to django-kedro:AD-35, django-kedro:AD-44, django-kedro:AD-60 |
 | E05 Give each person the access they need | `access` | django-kedro:AD-12, django-kedro:AD-43, django-kedro:AD-44, django-kedro:AD-46 |
-| E07 Replay a run and see what changed | `engine`, `store` | django-kedro:AD-9, django-kedro:AD-11 to django-kedro:AD-13, django-kedro:AD-15 to django-kedro:AD-17, django-kedro:AD-19, django-kedro:AD-21, django-kedro:AD-22, django-kedro:AD-30 to django-kedro:AD-34, django-kedro:AD-37, django-kedro:AD-61, django-kedro:AD-63 |
-| E17 See and switch the parts | `access`, `faces`, `conformance/` | django-kedro:AD-7, django-kedro:AD-65 |
+| E07 Replay a run and see what changed | `engine`, `store` | django-kedro:AD-9, django-kedro:AD-11 to django-kedro:AD-13, django-kedro:AD-15 to django-kedro:AD-17, django-kedro:AD-19, django-kedro:AD-21, django-kedro:AD-22, django-kedro:AD-30 to django-kedro:AD-34, django-kedro:AD-37, django-kedro:AD-46, django-kedro:AD-61, django-kedro:AD-63 |
+| E17 See and switch the parts; its page is held (ruling 28) | `access`, `faces` (the command line), `conformance/` | django-kedro:AD-7, django-kedro:AD-65 |
 | **Release Prove** | | |
 | E08 Export a run as evidence | `evidence` | django-kedro:AD-7, django-kedro:AD-9, django-kedro:AD-13, django-kedro:AD-15, django-kedro:AD-23, django-kedro:AD-31, django-kedro:AD-33, django-kedro:AD-37, django-kedro:AD-49, django-kedro:AD-50, django-kedro:AD-62, django-kedro:AD-63, django-kedro:AD-65 |
 | E06 Install on one machine, with or without the internet | `install/` | django-kedro:AD-13, django-kedro:AD-54, django-kedro:AD-61 |
 | **Later releases** | | |
-| E09 Approve a run | `record`, `faces` | django-kedro:AD-15, django-kedro:AD-43, django-kedro:AD-50 |
+| E09 Approve a run | `record`, `faces` | django-kedro:AD-15, django-kedro:AD-17, django-kedro:AD-43, django-kedro:AD-50 |
 | E10 Agent door | `faces` | django-kedro:AD-43, django-kedro:AD-48 |
 | E26 One agent, end to end | `faces` | django-kedro:AD-48 |
 | E27 Workbook and decks | `evidence` | django-kedro:AD-49, django-kedro:AD-68 |
 | E28 Project page | `faces`, `metadata` | django-kedro:AD-38, django-kedro:AD-53 |
 | E29 Lineage | `evidence` | django-kedro:AD-37, django-kedro:AD-69 |
-| E25 Dashboards | `gateway`, `engine` | django-kedro:AD-52, django-kedro:AD-70 |
+| E25 Dashboards | `faces`, `gateway`, `engine` | django-kedro:AD-52, django-kedro:AD-70 |
 | E31 Runs that keep no data | `gateway`, `engine` | django-kedro:AD-39, django-kedro:AD-41, django-kedro:AD-42, django-kedro:AD-67 |
+| E33 Public site | Static pages built from the product's repository, outside the service | None of its own: the repository of django-kedro:AD-56, and the list of what this design [does not protect against](#what-this-design-does-not-protect-against) |
 | E23 Dagster | `engine` | django-kedro:AD-26 |
 | E24 Airflow | `engine` | django-kedro:AD-26 |
 | E15 DuckLake | `store`, `gateway` | django-kedro:AD-35, django-kedro:AD-66 |
@@ -1461,7 +2041,7 @@ Every epic also keeps django-kedro:AD-1 to django-kedro:AD-6, django-kedro:AD-18
 | E11 Cluster | `engine`, `install/` | Its own executor behind the four calls of django-kedro:AD-26, designed in `E11` |
 | E32 Parts by others | `access`, `conformance/` | django-kedro:AD-71 |
 | E12 Templates | `engine`, `faces` | django-kedro:AD-46 |
-| E14 Template updates | `engine`, `faces` | As E12 |
+| E14 Template updates | `engine`, `faces` | django-kedro:AD-46 |
 
 ## Explicitly deferred decisions
 
@@ -1473,14 +2053,17 @@ Every epic also keeps django-kedro:AD-1 to django-kedro:AD-6, django-kedro:AD-18
 | A project secret that is a file | E20 | The first catalog credential that needs one |
 | Listed hosts with a wildcard | E01 | The reference run meets one |
 | Oldest Podman version and tested hosts | E22 | The containment trial ends |
-| Which private detail of Kedro's runner marks a node as done | E02 | The store trial ends |
+| Which of two private places in Kedro's runner marks a node as done: its log line, or `_release_datasets` (django-kedro:AD-20) | E02 | The store trial ends |
 | The sandbox policy with Kedro-Viz | E02 | Its spike |
+| Which epic reads `uv.lock` | Product owner | Before release Prove ends (ruling 33) |
 | Lock formats beyond `uv.lock` and `pixi.lock` | E01 | A named team brings one |
 | Closed list of logical types; polars beside pandas; an index that is not a range; sizes at which rows warn and refuse; partitions of the row table | E04 | The store trial ends |
-| The fingerprint of a file read outside the store | E08 | Before `E07` compares runs |
-| How an administrator blanks a value inside a record (django-kedro:AD-50 leaves room for it) | E08 | Counsel has answered the PRD's row on personal data |
+| The fingerprint of a file read outside the store | E07 | Before `E07` compares runs |
+| What removes personal data from kept data, and which epic builds it. django-kedro:AD-34 prunes rows and files, and django-kedro:AD-50 leaves room, from the first record on, to blank a value. No epic holds the act of blanking; in `E08` it would come three releases after the kept files | Operator, with counsel | Before release Run ships kept files (ruling 38) |
+| A disk quota for each project; until then only the floor protects one project from another's use (django-kedro:AD-60) | E21 | Two teams share an install |
 | Role names beyond viewer, runner, owner | E05 | `E05` is sliced |
-| Mapping of run states to task states; an agent's own identity | E10 | `E10` is taken up |
+| How the supervisor checks an approval that `web` wrote, for example by the approver's own key, which signs the request digest (django-kedro:AD-45) | E09 | `E09` is taken up |
+| Mapping of run states to task states; an agent's own identity, and the credential that `E10`, line 9 gives it | E10 | `E10` is taken up |
 | The door without a shared host: a token, a registry, a second supervisor | E11 | `E11` is taken up |
 | How a timer's schedule is made in Dagster or Airflow; tested versions | E23 | `E23` is taken up |
 | Verbs between terms | E30 | `E30` is taken up |
@@ -1489,17 +2072,15 @@ Every epic also keeps django-kedro:AD-1 to django-kedro:AD-6, django-kedro:AD-18
 
 | Question | The design assumes | Who answers | Needed by |
 |---|---|---|---|
-| Are six accounts at install acceptable, where ruling 22 speaks of one for runs? (django-kedro:AD-59) | Yes, in the one root step | Operator | E22 |
-| Can an install give viewers a host name of their own? (django-kedro:AD-52) | Yes; with one name the viewer is a download | Operator | E02 |
-| May a script of an owner import files, with a token made for that alone? (django-kedro:AD-64) | No: a signed-in person only | Operator | E19 |
-| Is the thin path, with its three trials, the first work, before `E22` is sliced further? | Yes | Product manager | The Spec |
-| Who runs the two virtual machines, and may the estate's continuous integration use them? | The owner of `E01`, on the workstation | Steward | The trials |
-| May the product's folder have its own lock? (django-kedro:AD-56) | Yes | Steward | E22 |
+| Does the product get a stronger design against a component that somebody has taken over? Ruling 41 leaves it out of the first release (django-kedro:AD-12) | No: [the list](#what-this-design-does-not-protect-against) says what is not protected | Operator, a second time | The first offer to an outside team |
+| What does the hook send: events of the product's own, or OpenLineage events? (django-kedro:AD-27) | Events of the product's own | Product manager, with the architect | `E16`: the first event |
+| Who runs the virtual machine of the trials, and may the estate's continuous integration use it? | The owner of `E01`, on the workstation | Steward | The trials |
+| May the product's folder have its own lock? (django-kedro:AD-56) | Yes | Steward | The first code, which is the thin path or `E16` |
 | Does the estate's identity provider give this service offline access? (django-kedro:AD-43) | Yes | Steward | E05 |
-| Which DuckDB does the reference project keep? Its lock pairs Ibis 12.0.0 with DuckDB 2.0.1, and the research found one call that breaks; the project's source does not name that call | Its own choice; the store does not depend on it | Keeper of the project | The reference run |
-| Who refreshes the vulnerability store of the reference project? | A run on the host, reported | Keeper of the project | OKR-10 at Excellent |
+| Which DuckDB does the reference project keep? Its lock pairs Ibis 12.0.0 with DuckDB 2.0.1. Ibis 12 calls methods that DuckDB 2 removed, as read from the code of both and not run ([knowledge base](../../../../../../.claude/docs/kedro-ecosystem-knowledge-base.md)). The project's catalog has no Ibis dataset, and its semantic layer uses Ibis | Its own choice; the store does not depend on it | Keeper of the project | The reference run |
+| Who refreshes the vulnerability store of the reference project? | A run on the host, reported | Keeper of the project | All 12 pipelines of OKR-10, its top band |
 | May a receipt show row counts and fingerprints of data that was not kept? (django-kedro:AD-41) | Yes, or the name alone if the owner chose so | Operator | E31 |
-| Is SELinux on the first hosts outside the estate? | Not known | Product manager | E06 |
+| Is SELinux on the first hosts outside the estate? | Not known. Such a host waits for its own containment trial | Product manager | E06 |
 
 ## Assumptions
 
@@ -1507,16 +2088,22 @@ Nobody has confirmed these. Each stands until the person named above, or the epi
 
 - **The reference project** is `pyforge-atlas`: rulings name "the estate's own Kedro work", and no other Kedro project
   was found in this repository.
-- **django-kedro:AD-59, django-kedro:AD-64, django-kedro:AD-52:** six accounts, imports by signed-in people only, and a second host name.
-- **Every value marked *proposed***, and these: the loops of 5 seconds, 3 GB for the service and 1 GB for short jobs,
-  10 GB of free disk, 15 idle minutes and 2 hours for a session, a beat of 30 seconds and 3 minutes to `lost`, 10
-  minutes of retry, 15 minutes for a ticket, 4 of 5 minutes for groups.
-- **General knowledge that no input states, for a trial or a first spike to check.** Podman: images re-owned for each
-  id mapping, what its log file does at the cap, one account's socket opened by another through a group, a committed
-  container as an environment, storage on a file system of its own (django-kedro:AD-8, django-kedro:AD-9, django-kedro:AD-13, django-kedro:AD-23, django-kedro:AD-59). PostgreSQL:
-  accounts mapped to roles on a local socket, unlogged tables, notifications (django-kedro:AD-24, django-kedro:AD-41, django-kedro:AD-59). Browsers: about
-  six connections to one host, one lock across tabs, `localhost` and `127.0.0.1` as two hosts for cookies (django-kedro:AD-24,
-  django-kedro:AD-52). Git hosts: a commit served by its id from outside every branch (django-kedro:AD-46). `ssh-keygen -Y` as a common tool
-  (django-kedro:AD-50, django-kedro:AD-54). `systemd` rights for a group (django-kedro:AD-54). APScheduler's trigger classes used alone (django-kedro:AD-25). DuckLake:
-  tables partitioned by a column, and a prune that is a delete (django-kedro:AD-66).
+- **django-kedro:AD-52:** that an install can give viewers a host name of their own. With one name only, the viewer is a
+  download.
+- **Every value marked *proposed***, and these: the loops of 5 seconds, 3 GB for the service and 1 GB for short jobs, 10
+  GB of free disk, 15 idle minutes and 2 hours for a session, a beat of 30 seconds, 10 minutes of retry, 15 minutes for
+  a ticket.
+- **General knowledge that no input states, for a trial or a first spike to check.** Podman and Linux: images re-owned
+  for each id mapping, a quota for each user id that also counts the files of a rootless container, what the log file
+  does at its cap, one account's socket opened by another through a group, a committed container as an environment,
+  storage on a file system of its own, and a process that keeps its connections while a newer one opens the same sockets
+  (django-kedro:AD-8, django-kedro:AD-9, django-kedro:AD-13, django-kedro:AD-23, django-kedro:AD-55,
+  django-kedro:AD-59). PostgreSQL: accounts mapped to roles on a local socket, a function that adds an audit event with
+  its caller's role, unlogged tables, notifications (django-kedro:AD-24, django-kedro:AD-41, django-kedro:AD-45,
+  django-kedro:AD-59). Browsers: about six connections to one host, `localhost` and `127.0.0.1` as two hosts for cookies
+  (django-kedro:AD-24, django-kedro:AD-52). Git hosts: a commit served by its id from outside every branch
+  (django-kedro:AD-46). `ssh-keygen -Y` as a common tool (django-kedro:AD-50, django-kedro:AD-54). `systemd` rights for
+  a group (django-kedro:AD-54). APScheduler's trigger classes used alone (django-kedro:AD-25). DuckLake: tables
+  partitioned by a column, and a prune that is a delete (django-kedro:AD-66). Virtual machines: everything that the
+  [comparison](#a-virtual-machine-for-each-run) says of them.
 - **Kedro-Viz** as a build of one commit, not a live server, is enough for people (django-kedro:AD-52).

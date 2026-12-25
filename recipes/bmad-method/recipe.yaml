@@ -4,6 +4,8 @@ schema_version: 1
 context:
   name: bmad-method
   version: "7.3.0"
+  tea_version: "4.10.3"
+  bmad_loop_version: "0.13.2"
 
 package:
   name: ${{ name }}
@@ -16,7 +18,7 @@ source:
   sha256: 825b62685ac2390a7e413a13cb3e165c64b9f4e2ffdd828fe660ddfb876e3e39
 
 build:
-  number: 1
+  number: 2
   noarch: generic
 
 requirements:
@@ -43,6 +45,8 @@ tests:
   - script:
       env:
         BMAD_EXPECTED_VERSION: ${{ version }}
+        BMAD_TEA_VERSION: ${{ tea_version }}
+        BMAD_LOOP_VERSION: ${{ bmad_loop_version }}
       content:
         - if: unix
           then:
@@ -50,11 +54,13 @@ tests:
             - bmad-method --version
             - bmad-install-all --help
             - bmad-install-all --dry-run
+            - bmad-install-all --pinned --dry-run
           else:
             - call bmad-method --help
             - call bmad-method --version
             - call bmad-install-all --help
             - call bmad-install-all --dry-run
+            - call bmad-install-all --pinned --dry-run
         - node --test run_test.mjs
         - uv --version
     files:
@@ -99,6 +105,26 @@ about:
     Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity and other agents
     share. Without `-t` it installs for every agent that
     `bmad-method --list-tools` prints.
+
+    Commands for a new repository, inside a pixi project (`pixi init`):
+
+        pixi add bmad-method bmad-loop bmad-eval-quality textual pyte rich tomlkit
+
+    Then use one of these.
+
+    The newest skills, from the default branch of each module:
+
+        pixi run bmad-install-all -t claude-code,devin,universal --no-telemetry
+
+    Released skills, the same files on every install. Take this one if you run
+    `bmad-loop`: its loop skills are those of the bmad-loop ${{ bmad_loop_version }} program.
+
+        pixi run bmad-method install -m "core-tools#v${{ version }},method#v${{ version }},toolsmith#v${{ version }},creative#v${{ version }},founder#v${{ version }},tea#v${{ tea_version }},bmad-code-org/bmad-loop/src/bmad_loop/data/skills#v${{ bmad_loop_version }}" -t claude-code,devin,universal -y --no-telemetry
+
+    `bmad-install-all --pinned -t claude-code,devin,universal --no-telemetry` is
+    the short form of the second command. Both download the skills from GitHub.
+    Then ask your coding agent to run `bmad setup`. The packages `textual`,
+    `pyte`, `rich` and `tomlkit` are for the dashboard, `bmad-loop tui`.
   documentation: https://docs.bmad-method.org
   repository: https://github.com/bmad-code-org/bmad-installer
 
@@ -123,17 +149,24 @@ extra:
   cfe-pip-check: "false"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-method-feedstock
-  cfe-forge-recipe-updates-needed: none
+  cfe-forge-recipe-updates-needed: [install-all-pinned-mode, new-repository-commands]
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2026-12-24T17:45:00Z"
+  cfe-last-checked: "2026-12-25T05:35:22Z"
   cfe-generated-by-version: 8.81.0
   cfe-generated-at-datetime: 2026-08-18T08:22:37Z
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-24T17:58:42Z"
+  cfe-local-build-datetime: "2026-12-25T05:39:00Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
+# context:
+#    # tea_version and bmad_loop_version are the releases bmad-install-all --pinned
+#    # and the description name for the two modules outside BMAD-METHOD. PINNED in
+#    # bmad-install-all.mjs holds the same two; run_test.mjs fails when they differ.
+#    # bmad_loop_version follows the bmad-loop package on conda-forge, so that the
+#    # skills and the program are one release. When a later bmad-loop tag has a
+#    # top-level skills folder, the pin becomes the plain bmad-loop#v<version>.
 # Header:
 #    # 2026-09-05: mirror synced to the conda-forge feedstock at 6.12.0 (sha256
 #    # identical; build.sh/build.bat byte-identical). cfe-upstream-registry corrected
@@ -169,6 +202,11 @@ extra:
 #    # entry points, and the description names bmad-install-all. build.sh,
 #    # build.bat, bmad-install-all.mjs and collect_licenses.mjs were already the
 #    # feedstock's.
+#    # number 2 (2026-12-24): same version, new content (G113). bmad-install-all
+#    # gains --pinned: without a ref the installer takes the default branch of each
+#    # module, so two installs of one package version can lay different skills. The
+#    # description gains the commands for a new repository. The feedstock is at
+#    # build 1 and has neither.
 # tests:
 #    # bmad-install-all --help and --dry-run read agents.json and modules.yaml
 #    # from the installed package and exit 0 without a network call; zero agent

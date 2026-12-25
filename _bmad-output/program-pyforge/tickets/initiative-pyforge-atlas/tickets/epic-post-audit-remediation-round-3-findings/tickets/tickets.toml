@@ -72,3 +72,15 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "10-6-make-run-admission-real-or-stop-claiming-it"
+
+[[entry]]
+id = 7
+type = "story"
+title = "the read tools date a refresh store by its file and show its stale marker"
+description = "`read_dataset` gives the GitHub store's own age and its stale marker, where it said `live-fetch` and now. The store's `load()` only reads its file; a fetch happens in `save`, on a request. The PyPI JSON store made the same false claim and is corrected with it."
+verify = "a test reads each of the two stores through the real `read_dataset` with a store file of a known age and a stale marker, and holds the kind `file-mtime`, the file's own time and the marker's reason; it fails on the code as it stood; a clean store carries its file's time and no marker, and a store never written says so; a host or registry store, whose file a run that got nothing rewrites, is given no time; a dataset whose read is the fetch still says `live-fetch`; both halves of atlas's suite pass in `-e pyforge-atlas`; `DW-atlas-35-6-5` carries a `fixed` line, and `pyforge steward preflight prove-row DW-atlas-35-6-5 --station atlas --per-hunk` exits 0."
+covers = []
+after = []
+hitl = false
+risk = "low"
+refine = true
