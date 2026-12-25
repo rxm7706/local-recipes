@@ -1268,7 +1268,7 @@ class PyPIJsonRequestDataset(_RequestParameterizedAPIDataset):
             for attempt in range(_PYPI_JSON_ATTEMPTS):
                 try:
                     payload = self.fetch_one(key, fetcher=fetcher)
-                    if isinstance(payload, dict) and "info" in payload:
+                    if isinstance(payload, dict) and isinstance(payload.get("info"), dict):
                         out[name] = payload
                     else:  # Story 10.10: an error page or an error object, with status 200
                         failures[name] = "no project in response"

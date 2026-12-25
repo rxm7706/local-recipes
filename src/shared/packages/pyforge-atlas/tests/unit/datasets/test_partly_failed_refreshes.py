@@ -29,6 +29,7 @@ from pyforge.atlas.datasets.vcs_sources import RegistryUpstreamDataset, VcsHostS
 
 WEEK = 604_800
 NOT_JSON = object()
+BARE_STRING = object()
 PAIRS = (("pkg-a", "own/a"), ("pkg-b", "own/b"), ("pkg-c", "own/c"))
 
 
@@ -50,6 +51,7 @@ FAILURES = [
     pytest.param({"message": "down"}, "an error in response", id="error-object"),
     pytest.param({"error": "down"}, "an error in response", id="error-object-2"),
     pytest.param({"errors": ["down"]}, "an error in response", id="error-object-3"),
+    pytest.param(BARE_STRING, "no JSON in response", id="bare-string"),
 ]
 
 
@@ -101,6 +103,8 @@ def _fetcher(kind: str, answers: dict[str, Any], releases: dict[str, Any] | None
             raise said
         if said is NOT_JSON:
             return None  # what ``_coerce_json`` makes of a body it cannot parse
+        if said is BARE_STRING:
+            return "down"
         if isinstance(said, dict):
             return said
         if kind == "npm":
@@ -135,6 +139,7 @@ def test_a_row_that_failed_keeps_its_last_good_version_and_marks_the_store(tmp_p
     store.load_many(PAIRS, fetcher=_fetcher(kind, _all("2") | {"own/b": failure}))
 
     assert _versions(store) == {"pkg-a": "2", "pkg-b": "1", "pkg-c": "2"} and set(_errors(store)) == {"pkg-b"}
+    assert isinstance(failure, Exception) or _errors(store)["pkg-b"] == cause
     marker = store.staleness()
     assert marker.reason == f"{_what(kind)} that failed: 1 ({cause}) -- they keep last-good"
     assert marker.stale and marker.last_good_exists
@@ -370,6 +375,14 @@ def test_a_store_some_requests_failed_for_waits_for_its_cadence_and_keeps_its_ma
     assert _asked(store, kind, monkeypatch)
 
 
+def test_a_version_is_read_from_a_body_that_carries_a_message_too(tmp_path):
+    store = _store(tmp_path, "npm")
+
+    store.load_many(PAIRS, fetcher=lambda _name: {"dist-tags": {"latest": "1"}, "message": "deprecated"})
+
+    assert set(_versions(store).values()) == {"1"} and store.staleness() is None
+
+
 def test_a_store_that_cannot_be_read_does_not_wait_for_its_cadence(tmp_path, kind, monkeypatch):
     store = _store(tmp_path, kind)
     store.load_many(PAIRS, fetcher=_fetcher(kind, _all("1") | {"own/b": _http(403)}))
@@ -430,6 +443,8 @@ PYPI_FAILURES = [
     pytest.param(NOT_JSON, "no project in response", id="not-json"),
     pytest.param(None, "no project in response", id="null"),
     pytest.param({"message": "down"}, "no project in response", id="error-object"),
+    pytest.param({"info": None}, "no project in response", id="empty-info"),
+    pytest.param({"info": "down"}, "no project in response", id="info-no-object"),
 ]
 
 
