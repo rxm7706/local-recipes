@@ -11695,3 +11695,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open
+
+### DW-steward-164-21: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`.
+  evidence: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`. The words fit `STEWRD-CAP-9`, the BMAD pre-flight's report of each retired skill (`spec-bmad-method-core-upgrade CAP-1` in the map), and `STEWRD-CAP-1` is `steward keys`. The surface changes by a `retro:` commit, so the id moves with mason's next one. Severity: low.
+  location: .agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187
+  origin: spec-deferred 6519639da258 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open

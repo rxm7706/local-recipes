@@ -63,7 +63,7 @@ the infographic deck's stamp; the poster was put back.
 | Citation | Rule | Evidence |
 | --- | --- | --- |
 | `atlas CAP-20`, `docs/governance/guild-roster.json:143` | `L:62`: `the operator's: the session denials and protected refs; a change is a text for the lead` | `--list` prints the file as `elsewhere`, with 11 citations |
-| `steward CAP-7`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_config.py:337` | `R:50`: `a string constant is behaviour (help, output, a pattern, a fixture)` | the line is inside the constant `_REAL_BMAD_CUSTOM_CONFIG_TOML`, lines 301 to 344 by `ast`, which the test writes as a config file |
+| `steward CAP-7`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_config.py:337` | `R:50`: `a string constant is behaviour (help, output, a pattern, a fixture)` | the line is inside the constant `_REAL_BMAD_CUSTOM_CONFIG_TOML`, lines 301 to 344 by `ast`, which the test writes as a config file; the lead then wrote `STEWRD-CAP-15` there by hand, the capability the words fit |
 
 ### Red run
 
@@ -129,6 +129,5 @@ exit=0
 ## Follow-ups
 
 - A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`. The words fit `STEWRD-CAP-9`, the BMAD pre-flight's report of each retired skill (`spec-bmad-method-core-upgrade CAP-1` in the map), and `STEWRD-CAP-1` is `steward keys`. The surface changes by a `retro:` commit, so the id moves with mason's next one. Severity: low.
-- A fixture's comment names the wrong capability by a station's plain name: `the steward CAP-7 reconcile` at `src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_config.py:337`. The words fit `STEWRD-CAP-15`, custom-module awareness (`spec-bmad-method-core-upgrade CAP-7` in the map), and `STEWRD-CAP-7` is the install of `eval-quality`. The line is part of a string the test writes as a config file, which the rewrite does not read. Severity: low.
 
 ## Review
