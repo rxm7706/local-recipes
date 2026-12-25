@@ -68,3 +68,7 @@ A closure check will have to weigh:
 - The strict reading of the retrospective skill was taken: a declared requirement is judged, not only `Done when`.
 - The list of copies comes from text searches for one-line and tuple or set literals. A copy written another way would be missed, so the list is a floor.
 - I called `cover_problems` directly in Python, with bytecode writing off. No gate and no suite was run.
+
+## Since this retrospective (2026-12-24)
+
+The copies this retrospective rejects the epic for were taken up in doctor's Epic 89 (Stories 89.1 and 89.5 and bug 89.7), recorded as entries 1.2 and 1.3 here. A later closure check, by a session that had written neither this file nor the work, gave CLOSE, SCOPE TO CONFIRM, and the operator closed the epic on 2026-12-24 with "Close all 13".

@@ -6,6 +6,7 @@ covers: [SCRIBE-REQ-29, SCRIBE-CAP-27]
 sources: [docs/dreams/pyforge-scribe.md]
 companions: []
 after: []
+status: done
 risk: low
 refined: true
 ---

@@ -6,6 +6,7 @@ covers: []
 sources: [docs/dreams/pyforge-doctor.md]
 companions: []
 after: []
+status: done
 risk: medium
 refined: true
 ---

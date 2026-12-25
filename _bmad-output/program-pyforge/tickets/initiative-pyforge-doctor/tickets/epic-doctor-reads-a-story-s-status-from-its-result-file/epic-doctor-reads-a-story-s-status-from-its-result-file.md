@@ -6,6 +6,7 @@ covers: [DOCTOR-CAP-115, DOCTOR-REQ-44]
 sources: [docs/dreams/pyforge-doctor.md]
 companions: []
 after: []
+status: done
 risk: medium
 refined: true
 ---

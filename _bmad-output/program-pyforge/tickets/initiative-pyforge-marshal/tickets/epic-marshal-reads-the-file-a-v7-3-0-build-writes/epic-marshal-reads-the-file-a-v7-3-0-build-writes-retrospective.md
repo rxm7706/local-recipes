@@ -62,3 +62,7 @@ A closure check has to weigh:
 - Headless: no one confirmed a choice here. The scope is the epic alone.
 - MARSHL-REQ-267 is judged by the capability's success clause, "seen by the land gate". A reader who takes the Outcome sentence as the bar would find it unmet for the supervisor's landing, and the verdict would be `rejected` until a person decides.
 - The review reports and briefs are untracked session files; they are named here by Story and pass.
+
+## Since this retrospective (2026-12-24)
+
+The closure check took the Outcome sentence as the bar, as the assumption on MARSHL-REQ-267 above foresees, and gave NOT YET for the supervisor's own landing. Bug 142.7 fixed that landing, which now refuses a build whose review did not pass; the counts of six Stories above are from before it. The reviewer of the bug, the session of that check, then gave CLOSE, SCOPE TO CONFIRM, and the operator closed the epic on 2026-12-24 with "Close all 13".

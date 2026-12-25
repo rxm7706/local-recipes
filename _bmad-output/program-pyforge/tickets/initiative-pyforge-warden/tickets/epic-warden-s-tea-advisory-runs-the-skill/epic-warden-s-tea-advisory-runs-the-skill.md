@@ -6,6 +6,7 @@ covers: [WARDEN-REQ-51, WARDEN-REQ-52, WARDEN-CAP-23]
 sources: [docs/dreams/pyforge-warden.md]
 companions: []
 after: []
+status: done
 risk: medium
 refined: true
 ---

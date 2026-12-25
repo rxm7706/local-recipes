@@ -70,3 +70,7 @@ A closure check will have to weigh:
 - The scope is the epic alone.
 - An initiative ticket's `status` was read as the v7 successor of a station Spec's status. If CAP-6 is instead retired with the Specs, that is the operator's call.
 - The brief says to run no gate. I called the three `one_chain.py` gather functions and `cover_problems` directly in Python, read only, and report what they returned. No gate task and no suite was run.
+
+## Since this retrospective (2026-12-24)
+
+The chain standard was brought to the v7 tree in doctor Story 89.3, recorded here as an entry, and CHNSTN-CAP-6 was reworded. A later closure check, by a session that had written neither this file nor the work, gave CLOSE, SCOPE TO CONFIRM, and the operator closed the epic on 2026-12-24 with "Close all 13".
