@@ -24,13 +24,13 @@ A person starts a real pipeline from a page and can believe what the page then s
 
 ## OKRs
 
-The PRD's rows as written. Each band is a proposal, and the operator has agreed none.
+The PRD's rows as written, without their links. Each band stays a proposal until its figure has been measured (ruling 35).
 
 | Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
 |---|---|---|---|---|---|---|---|
 | **OKR-1** Time to first run | Minutes from the install command to a finished sample run on a clean reference machine, downloads included | No shared install exists | 60 | 30 | 10 | Timed script on a clean machine, each release | E01, E06, E11, E22 |
 | **OKR-5** Time to a true state | Longest time a run in the product's own container still shows `running` after its process is gone, counted while the service is up | No shared state exists | 5 min | 60 s | 15 s | Nightly test that kills processes; the administrator page | E01, E11 |
-| **OKR-10** Estate pipelines | Pipelines of the reference project, out of 12, that run here with no change to their nodes and write the same outputs as on the host | 0 | 3 | 8 | 12 | Each pipeline run in both places against the same source answers, each release | E01, E19, E20 |
+| **OKR-10** Estate pipelines | Pipelines of the reference project, out of 12, that run here with no change to their nodes and write the same outputs as on the host | 0 | 3 | 8 | 12 | Each pipeline run in both places against the same recorded answers of its outside sources, each release | E01, E19, E20 |
 
 ## Invariants
 
@@ -52,13 +52,13 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 - On a clean machine a sample project succeeds from the page and from the API, and a hostile sample project is contained while the service keeps answering (INV-1, INV-4; gate `QG-004`).
 - Every kill of the run, the engine and the host reaches a true end state within the Passable band of OKR-5 (INV-6; gate `QG-009`).
-- A run request with a missing commit, package lock or pinned input version is refused with its reason (INV-2, INV-30).
-- Each of the PRD's 19 numbered lines under `E01` that did not move has a passing check (gate `QG-003`).
+- A run request with a missing commit, package lock or pinned input version is refused with its reason, and so is one for a commit on no branch that the project lists (INV-2, INV-30; ruling 23).
+- Each of the PRD's 21 numbered lines under `E01` that did not move has a passing check (gate `QG-003`).
 
 ## Boundaries
 
-- Non-goal: the live graph and log (`E02`); the typed form (`E03`); secrets and private repositories (`E20`); keeping what a run wrote, which is Epic 178.
-- Until `E05`, only the administrator who registered a project holds a grant on it.
+- Non-goal: the live graph and log (`E02`); the typed form (`E03`); secrets and private repositories (`E20`); the block of a single commit (`E05`; ruling 42); keeping what a run wrote, which is Epic 178.
+- Until `E05` the first administrator's account is the only one, and it is the owner of each project that it registers (ruling 29).
 
 ## References
 
@@ -72,5 +72,6 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Notes
 
+- Decision: 2026-12-25 — the branch list of ruling 23 comes with this epic (PRD `E01` line 16), where it came with `E05`; the block of a single commit still comes with `E05` (DJKDRO-CAP-40). A disk limit that is neither the default nor the ceiling holds only if the containment trial finds a way to read what a run uses (PRD `E01` line 6).
 - Waits on the product's name (ruling 5) because: no Story is minted before it.
 - Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.

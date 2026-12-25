@@ -7,7 +7,7 @@ okrs: [OKR-1]
 invariants: [INV-7, INV-8, INV-11, INV-16, INV-18, INV-19, INV-20, INV-21, INV-22, INV-23, INV-30, INV-31]
 sources: [docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
-after: [epic-django-kedro-the-trials-before-the-run-stage]
+after: []
 refined: false
 risk: high
 ---
@@ -16,15 +16,15 @@ risk: high
 
 ## Description
 
-An engineer runs one command on one Linux machine and signs in as the first administrator, who invites people to local accounts and registers a project by its repository address and directory. It is the PRD's `E22`, small on purpose: it gives every later epic a place to stand, and with it the registry of operations, the permission check, the audit record and the first pages.
+An engineer runs one command on one Linux machine, signs in as the first administrator, and registers a project by its repository address and directory. Until `E05` that is the only account (ruling 29). It is the PRD's `E22`, small on purpose: it gives every later epic a place to stand, and with it the registry of operations, the permission check, the audit record and the first pages.
 
 ## Outcome
 
-A team has the service running on its own machine, closed to everyone it did not invite, in one command.
+A team has the service running on its own machine, closed to everyone but the one account that the installer made, in one command.
 
 ## OKRs
 
-The PRD's rows as written. Each band is a proposal, and the operator has agreed none.
+The PRD's rows as written, without their links. Each band stays a proposal until its figure has been measured (ruling 35).
 
 | Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
 |---|---|---|---|---|---|---|---|
@@ -53,12 +53,12 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - Every operation is refused, through every way in, to an anonymous caller and to anyone without a grant (INV-7, INV-8).
 - No role changes or deletes an audit event, through the product or in the database (INV-16).
 - The scan, the keyboard walk and the signed screen-reader walk pass for every page this epic ships (INV-19; gate `QG-006`).
-- Each of the PRD's 13 numbered lines under `E22` has a passing check (gate `QG-003`).
+- Each of the PRD's 14 numbered lines under `E22` has a passing check (gate `QG-003`).
 
 ## Boundaries
 
-- Non-goal: sign-in through an identity provider, project roles and the granted right to register (`E05`); upgrade, backup and restore (`E21`); the signed offline archive (`E06`); private repositories and secrets (`E20`).
-- Non-goal: reading a project's pipelines. This epic registers a project; Epic 176 reads and runs it.
+- Non-goal: invitations and further local accounts, held until a team without an identity provider asks (ruling 29); sign-in through an identity provider, project roles and the granted right to register (`E05`); upgrade, backup and restore (`E21`); the signed offline archive (`E06`); private repositories and secrets (`E20`).
+- Non-goal: reading a project's pipelines. This epic registers a project before the service has fetched it; Epic 176 fetches, reads and runs it.
 
 ## References
 
@@ -73,5 +73,6 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Notes
 
+- Decision: 2026-12-25 — this epic no longer waits on Epic 174 as a whole (ruling 30). Lines 4 to 6 and 8 to 12 of `E22` are what `E16` needs (the spine, *What must be proved first*), so they are built beside the thin path. Line 1, the root step, is part of the thin path. Lines 2, 3, 7, 13 and 14 wait until both trials are read, and each Story that holds one names Epic 174 in its `after`. The command of the thin path signs in too, so whichever of Epics 174 and 175 is sliced first owns the sign-in.
 - Waits on the product's name (ruling 5) because: no Story is minted before it.
 - Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.

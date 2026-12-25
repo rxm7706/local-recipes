@@ -416,3 +416,12 @@ An agent may propose a description or a term; a person accepts it, and the recor
   a commit, and the branch list now holds from release Run on. The operator accepted the 47 edits together. The
   design, the test design and steward's ticket are still behind, and nobody has said who may change a project's
   repository address.
+- **2026-12-25, the design, the test design and steward's ticket catch up.** The three now carry rulings 27 to
+  42, PRD 1.8.0 and spine 1.1.0. The design is version 1.1.0: it holds back the parts page (ruling 28), shows one
+  account until `E05` (ruling 29), and gives the block of a commit a place (ruling 42). The test design has 76
+  scenarios where it had 66. Steward's ticket gains `DJKDRO-CAP-40` for the block of a commit, and
+  `DJKDRO-CAP-8` now says that each fact is marked observed or reported. `E16` is built beside the trials, so
+  its epic stands before the epic of the run button (ruling 30). The operator accepted the three drafts
+  together, with their authors' choices where a question was open; none of those choices is a ruling. By the
+  PRD's reading the four stop rules are now the one decision that keeps the unit from `ready`. Nobody has said
+  who may change a project's repository address, and the record of the review lists what each file still owes.

@@ -1262,10 +1262,19 @@ okrs = ["OKR-5", "OKR-10"]
 id = 175
 slug = "epic-django-kedro-bring-the-service-up-and-sign-in"
 title = "Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)"
-description = "An engineer runs one command on one Linux machine and signs in as the first administrator, who invites people to local accounts and registers a project by its repository address and directory."
+description = "An engineer runs one command on one Linux machine, signs in as the first administrator, the only account until E05, and registers a project by its repository address and directory."
 covers = ["DJKDRO-CAP-2", "DJKDRO-CAP-3", "DJKDRO-CAP-4", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-12"]
 okrs = ["OKR-1"]
-after = [{ epic = 174, needs = "every row of the containment trial and the reference run read, and the spine changed to match" }]
+after = [{ epic = 174, needs = "every row of the containment trial and the reference run read, and the spine changed to match, for lines 2, 3, 7, 13 and 14 of E22; line 1, the root step, is in the thin path of Epic 174, and lines 4 to 6 and 8 to 12, which E16 needs, are built beside it (ruling 30)" }]
+
+[[epic]]
+id = 177
+slug = "epic-django-kedro-record-a-run-started-elsewhere"
+title = "Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+description = "A run started from a terminal, an agent's tool, a scheduled job or an orchestrator reports itself through a hook and stands in the same list as the others, marked as reported."
+covers = ["DJKDRO-CAP-8", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
+okrs = ["OKR-11", "OKR-13"]
+after = [{ epic = 175, needs = "the first administrator's sign-in and a registered project: lines 4 to 6 and 8 to 12 of E22, which are built beside the thin path (ruling 30)" }]
 
 [[epic]]
 id = 176
@@ -1275,15 +1284,6 @@ description = "A person picks a pipeline and a commit of a registered project an
 covers = ["DJKDRO-CAP-5", "DJKDRO-CAP-6", "DJKDRO-CAP-7", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-1", "OKR-5", "OKR-10"]
 after = [{ epic = 174, needs = "a passed containment trial and the first measured time from claim to first node" }, { epic = 175, needs = "the running service, its accounts, the registry of operations, the grants and a registered project" }]
-
-[[epic]]
-id = 177
-slug = "epic-django-kedro-record-a-run-started-elsewhere"
-title = "Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
-description = "A run started from a terminal, an agent's tool, a scheduled job or an orchestrator reports itself through a hook and stands in the same list as the others, marked as reported."
-covers = ["DJKDRO-CAP-8", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
-okrs = ["OKR-11", "OKR-13"]
-after = [{ epic = 175, needs = "the running service, a registered project, its reporting token and the run list's first page" }]
 
 [[epic]]
 id = 178

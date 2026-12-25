@@ -256,19 +256,94 @@ timer whose parameter has become sensitive, and the signature check on a restore
 Not checked for the catch-up: nothing was run; `kedro-airflow` is not installed, so what the PRD says of it rests
 on the knowledge base; the design's sketches were searched for words and not looked at.
 
+## The neighbours catch-up, 2026-12-25
+
+After the PRD caught up, the operator asked that the design, the test design and steward's ticket take rulings
+27 to 42. Three subagents drafted, one as the designer, one as the test architect and one as the product owner.
+The first two wrote exact edits. The third wrote a plan, because nobody edits by hand a requirement line of the
+ticket or an entry of its memlog: the plan gave the final wording and the steps of the tooling. A reviewer who
+had not written a draft read each one before the operator saw it. The design passed both readings. The test
+design failed the first on three Major points, two checks that had lost their test case and a load test that two
+gates did not ask for, and passed the second. The ticket plan failed the first on five Major points and passed
+the second.
+
+The operator accepted the three drafts together, with their authors' choices where a question was open. None of
+those choices was ruled on by itself, and each can be changed.
+
+- **The design**, 87 edits in three files. `ux-system-django-kedro.md` is version 1.1.0. It brings nine of the
+  eleven points of the PRD's table of differences into line and keeps two things of its own, the word "Checked"
+  for an observed fact and its five slots, as the spine names them. It holds back the parts page, and with it
+  the page *What is on here* and the part names at the foot of every page (ruling 28), shows one account until
+  `E05` (ruling 29), and has places for what this record had listed for it as new, the block of a commit among
+  them (ruling 42).
+- **The test design**, 223 edits in three files: 76 scenarios where there were 66, and 644 test cases where
+  there were 560, the counts being the author's estimates as before. The reference load applies from release
+  Prove on (ruling 35); the releases before it are measured at the estate's own load. One risk, R-045, moves
+  from low to medium.
+- **Steward's ticket**, 121 changes in ten files. The lead session appended the seven decisions first, with the
+  product owner's memlog tool, then applied the 112 changes outside the memlog by script, from the plan's
+  exact texts, and appended the two event entries last. One line joins, `DJKDRO-CAP-40`: "WHILE an owner's
+  block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run
+  included." `DJKDRO-CAP-8` is reworded: each fact
+  is marked "observed or reported", where it said "as reported". One Constraints line now lets `E16` be built
+  beside the trials (ruling 30). Of 51 open questions on this unit, 13 leave, 15 change and 6 join, so 44 stand.
+  The epic of `E16` moves before the epic of the run button, and the epic of `E22` is split by its lines: line 1
+  is in the thin path, lines 4 to 6 and 8 to 12 are built beside it, and lines 2, 3, 7, 13 and 14 wait for the
+  trials. The id map and the ledger hold the new line as they hold its siblings, with no ready marker and a
+  defaulted mode.
+
+The plan had four more changes, a new date and a dated section in each of steward's own PRD and architecture,
+so that a check on dates would stay green. Both files took this date from another change before the plan was
+applied, the check passes without the sections, and they were left out.
+
+What was put to the operator with the drafts, and accepted as drafted:
+
+- Ruling 28 names only the parts page. The design also holds back the page *What is on here* and the part names
+  at the foot of every page, because they say the same facts.
+- A session of a run that keeps no data ends 2 hours after the run, and no press moves that end (`E31`, line 1).
+  Nobody has checked this against WCAG 2.2, rule 2.2.1.
+- The design gives nobody a button to change a repository address, because no numbered line gives anyone the
+  act.
+- "The estate's own load" has no definition. The test design assumes the most projects, stored runs, open pages
+  and live runs that the estate has had by then, with four saves at once.
+- PostgreSQL 16 leaves the test lanes, because PRD 1.8.0 supports 17 only.
+- The load test now starts in release Run, and its seeder belongs to `E03`, in release Watch. Nobody is named to
+  build it in Run.
+- Seven open questions leave the ticket on text of the PRD or the spine and not on a ruling, and two more on the
+  design's new version. One promises a user less than one might expect: a secret inside a name that a project
+  chose, such as a dataset's or a file's, is not masked.
+- The ticket asks which epic reads `uv.lock` (ruling 33). Its author's pick is `E06`; no file says so, because
+  the PRD has no numbered line for it yet.
+
+Not checked for this catch-up: no test and no trial was run. The ticket's tooling and the estate's detectors
+ran, and say that the tree is consistent, not that a sentence is true. The design's sketches were read as text
+by a script and not looked at, and none was redrawn. Nobody has judged whether the design's new rows still read
+well on a phone. In the test design, the older citations of rows that no edit touches were not opened one by
+one. That steward's own PRD and architecture say nothing of this unit was searched by word and not read line by
+line.
+
+A reviewer who had not applied the changes read the result before it was pushed. It found the applied files
+equal to the approved texts, but for the last clause of the last memlog entry, and failed the result on six
+Major points, which are corrected here, five of them in this record's own wording. The sixth was a sentence of
+the test design, which the operator had approved with the rest: `test-design-qa.md` said that the tests follow
+the PRD where the design and the PRD differ on roles and on a silent reported run. Since the design's version
+1.1.0 the two agree, and the sentence now says that. A second reading found one more Major point in this
+record, the order in which the ticket's changes were made, and it is corrected above.
+
 ## What other files owe
 
-The edits stayed inside the PRD and the spine. These files still say what they said before.
+The review's edits stayed inside the PRD and the spine. On 2026-12-25 the design, the test design, steward's
+ticket and its epics took over what their rows listed (the section above). What each file still owes:
 
 | File | Owner | What is needed |
 |---|---|---|
-| The PRD | Product manager | Version 1.8.0 took over what this row listed. Still open: no numbered line says who may change a project's repository address, though `E05`, line 11, `E07`, line 2 and `E20`, line 8 say what follows from a change. `E05`, line 4 lists what an owner may do and names neither the block of a commit nor the branch list |
-| The spine | Architect | At its next version: drop the six rows on the PRD from its table of differences, and the heading *What changed on 2026-12-24*, to which no document links any more |
-| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Read PRD 1.8.0, whose table of differences lists eleven points on the design; the words for a disk limit above the ceiling, and for the two refusals of `E01`, lines 21 and 22. As before: hold the parts page and its sketches (ruling 28), say whether the page *What is on here* and the parts named at the foot of every page wait with it, change the eighth task for outside people, show one account until `E05` (ruling 29), rename the button "Replay exactly", answer the open question on the timer and the parts page. New places for: a person's tokens and a project's reporting tokens; a timer that missed a time; a `lost` run that reported later; secrets that must be entered again after a new repository address; a request refused for a sensitive parameter; an import that the newest version does not hold; a disk limit above the ceiling; a host called untested; from `E05` on, blocking a commit, lifting the block, and a replay that is refused for it; and the check of groups every 5 minutes, which may hold a page for up to 5 seconds |
-| The stress test | Product manager | Point its open question "by hook or by OpenLineage" to the PRD's decision row |
-| The test design | Test architect | Cases for the changed checks of PRD 1.8.0 (`E01`, lines 2, 6, 15 and 16, INV-17, `E02`, line 10, `E03`, line 6, `E05`, line 11, `E07`, line 2) and for its new lines (`E05`, line 14; `E01`, lines 21 and 22; `E20`, line 8), and the changed check of `E16`, line 5; the cases for the branch list move to release Run. As before: scenarios for the PRD's 18 new lines and the changed lines of `E22`; none for the held lines `E17` 2 and `E08` 6; accounts and grants that the suite makes for Run and Watch; a change to the gate `QG-010`, since the reference load applies from Prove (ruling 35). New: Kedro 1.9.0 and Python 3.11 as the floors; two hosts in the containment trial, and a host with SELinux called untested until it is tried by itself; two disk quotas for each slot, the bar for a way to read what a job uses, and a file system for each slot as the fallback; the web process as the server of viewers. New cases: a project that asks for another's secret; a job whose code came from another address; other bytes than the orders name; a run with a raised limit that fills the disk while the supervisor is down; a slow job in the short lane that ends at its time limit; a request with values before release Watch; a timer whose value has become sensitive; a replay after the repository moved; a late report; "latest" when two runs end in another order; an import while a run carries the dataset; from `E05` on a blocked commit, in a replay, a timer, a new request and a run that waits; the audit function under concurrency; a connection through the relay during an upgrade; a backup that somebody else made; the memory and the waiting time of a check job; and the delay of a door behind a large save |
-| Steward's ticket | Product owner | Read its open questions on `django-kedro` again: most are answered now, the OKR bands no longer hold the unit back, and the date on personal data moves to before release Run ships kept files (ruling 38). Its source line names rulings 1 to 26. A requirement for the block of a commit comes with `E05` (ruling 42); `DJKDRO-CAP-19` and `DJKDRO-CAP-20` do not hold it. No change to a requirement line follows from this review by itself |
-| The trials epic and the four Run epics | Product owner | The trials epic says that nothing else is built until both trials are read, and the order of the epics puts `E22` after the trials and `E16` after `E22`: both go against ruling 30. The epic of `E22` still invites people to local accounts (ruling 29). The counts of numbered lines and the copied OKR rows are stale. The containment trial has two hosts, and the web process serves the viewers. PRD 1.8.0 changes one line of `E22` (1), four of `E01` (2, 6, 15, 16), the last with a rule that was in release Repeat, and `E16`, line 5 and *Delivers*, and adds `E01`, lines 21 and 22 |
+| The PRD | Product manager | Version 1.8.0 took over what this row listed. Still open: no numbered line says who may change a project's repository address, though `E05`, line 11, `E07`, line 2 and `E20`, line 8 say what follows from a change. `E05`, line 4 lists what an owner may do and names neither the block of a commit nor the branch list. The design's version 1.1.0 lets each row on the design leave the PRD's table of differences but two, which stay true: the mark of a fact (the design keeps the word "Checked") and where parts plug in (the design keeps five slots, and now says which point is which slot). The product manager says whether those two leave or change; the note on `E31` that the design has 1 hour with an extension goes. `uv.lock` (ruling 33) and the pipelines of the reference set of OKR-4 need a numbered line each before an epic can hold them |
+| The spine | Architect | At its next version: drop the six rows on the PRD from its table of differences, and the heading *What changed on 2026-12-24*, to which no document links any more. Four of its five rows on the design leave the same table; the one on the five slots still holds, and the architect says whether it stays. The six seams that the test design asks for (a clock, failpoints, a resolver, an executor, a seeder, phase times) are still not in it. It sets the store trial before `E04`, in release Repeat, and `E02`, a release earlier, needs that trial's answer on how a finished node is heard (django-kedro:AD-20) |
+| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Version 1.1.0 took over what this row listed. Still open: no sketch is redrawn and no new row has one, the table of sketches in `ux-system-django-kedro.md` says which show earlier text, and the one-page HTML holds the text of version 1.0.0; nobody has checked the end of a session, 2 hours after its run, against WCAG 2.2, rule 2.2.1; whether a silent run that was handed to Dagster (`E23`) reads `lost` too; the row `queued` counts places, where `E01`, line 13 counts memory |
+| The stress test | Product manager | Still open: render `prfaq-django-kedro.html` again, which holds the row of version 1.3.0. The text needs nothing: since version 1.3.1 its row "by hook or by OpenLineage" points to the PRD's table of decisions |
+| The test design | Test architect | The three files took over what this row listed. Still open: read the state tables of the design's version 1.1.0, which was drafted beside it and which the tests take as their oracle; say what "the estate's own load" is (ruling 35), which the text assumes; name who builds the load seeder in release Run; a scenario for a project that was registered before any fetch, once a text says what becomes of it when `E01` arrives; an estimate of the effort, which was only scaled by the counts of test cases |
+| Steward's ticket | Product owner | The ticket, its capabilities companion and its memlog took over what this row listed. Still open: the four stop rules, which by the PRD's reading alone keep the unit from `ready`; the ledger mode of the unit's rows; the companion does not name the test design's ten new scenarios; the ticket asks the owner of `E23` whether a run handed to an orchestrator also sends its log, and the design asks the architect |
+| The trials epic and the four Run epics | Product owner | The five epics and their order in `tickets.toml` took over what this row listed. When the epic of `E22` is sliced, each Story that holds one of its lines 2, 3, 7, 13 and 14 names the trials epic in its `after`. No epic says which process serves the viewers, so that point needed no edit |
 | The reference project, `orchestration/definitions.py` | Keeper of the reference project | Its comments say that a running daemon enforces the time tag of each step. Dagster 1.13.28 reads that tag from the run's tags only, and the project sets it on steps, so nothing enforces it |
 
 ## What was not checked
