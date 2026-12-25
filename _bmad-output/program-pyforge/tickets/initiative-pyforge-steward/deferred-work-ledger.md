@@ -11712,9 +11712,31 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
   summary: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring).
-  evidence: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring). Measured on 2026-12-25 with a script that reads through their planner: 3,586 such citations in 976 live files, 2,868 of them in the station packages; 134 stand right after `<station> Story N.M` and a bracket, a slash, a comma or a semicolon, as in `steward Story N.M (CAP-n)`. The count leaves out the ids a list continues, those after the name of a Spec the map does not list, and the 16 the rewrite prints. The success line of STEWRD-CAP-195 asks that no live file cites a capability in a form of before the move, and the map lists no such form, so somebody has to decide whether a bare `CAP-n` is one, and which Spec each of them means. Severity: medium.
+  evidence: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring). Measured on 2026-12-25 with a script that reads through their planner: 3,586 unprefixed `CAP-n` in 976 live files that neither script changes or names, 2,868 of them under `src/shared/packages/`; 134 stand right after `<station> Story N.M` and a bracket, a slash, a comma or a semicolon, as in `steward Story N.M (CAP-n)`. The count takes in 156 later ids of a list whose first id is unread, and 186 that stand after a Spec's name written in capitals, as in `SPEC-pyforge-core CAP-5`; it leaves out the ids that continue a prefixed or qualified citation, those after a Spec's name in small letters that the map does not list, and the 16 bare ids the rewrite prints. The success line of STEWRD-CAP-195 asks that no live file cites a capability in a form of before the move, and the map lists no such form, so somebody has to decide whether a bare `CAP-n` is one, and which Spec each of them means. Severity: medium.
   location: scripts/cap_citation_rewrite.py:45
-  origin: spec-deferred 6e6c4ffc6851 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  origin: spec-deferred a4545b3099be — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-3: Neither script reads a Spec's name whose first word is in capitals: 96 live citations in 70 files stand as `SPEC-pyforge-core CAP-n` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156` is one), and the map lists that Spec as `spec-pyforge-core` with the prefix `CORE`; two of them are split over two lines, at `pixi.toml:3216` and `src/shared/packages/pyforge-core/tests/unit/test_process.py:2`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: Neither script reads a Spec's name whose first word is in capitals: 96 live citations in 70 files stand as `SPEC-pyforge-core CAP-n` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156` is one), and the map lists that Spec as `spec-pyforge-core` with the prefix `CORE`; two of them are split over two lines, at `pixi.toml:3216` and `src/shared/packages/pyforge-core/tests/unit/test_process.py:2`.
+  evidence: Neither script reads a Spec's name whose first word is in capitals: 96 live citations in 70 files stand as `SPEC-pyforge-core CAP-n` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156` is one), and the map lists that Spec as `spec-pyforge-core` with the prefix `CORE`; two of them are split over two lines, at `pixi.toml:3216` and `src/shared/packages/pyforge-core/tests/unit/test_process.py:2`. The rest of the form names marshal Specs the map does not list. Severity: low.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156
+  origin: spec-deferred 640e02d67ec8 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-4: The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm.
+  evidence: The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm. Severity: low.
+  location: scripts/cap_citation_rewrite.py:114
+  origin: spec-deferred 81750686a70d — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
   promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open

@@ -1,7 +1,7 @@
 ---
 title: "a capability cited by a station's bare name takes its prefixed id"
 ticket: 21
-status: in-review
+status: done
 ---
 
 # 164.21 result
@@ -144,6 +144,23 @@ exit=0
 ## Follow-ups
 
 - A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`. The words fit `STEWRD-CAP-9`, the BMAD pre-flight's report of each retired skill (`spec-bmad-method-core-upgrade CAP-1` in the map), and `STEWRD-CAP-1` is `steward keys`. The surface changes by a `retro:` commit, so the id moves with mason's next one. Severity: low.
-- A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring). Measured on 2026-12-25 with a script that reads through their planner: 3,586 such citations in 976 live files, 2,868 of them in the station packages; 134 stand right after `<station> Story N.M` and a bracket, a slash, a comma or a semicolon, as in `steward Story N.M (CAP-n)`. The count leaves out the ids a list continues, those after the name of a Spec the map does not list, and the 16 the rewrite prints. The success line of STEWRD-CAP-195 asks that no live file cites a capability in a form of before the move, and the map lists no such form, so somebody has to decide whether a bare `CAP-n` is one, and which Spec each of them means. Severity: medium.
+- A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring). Measured on 2026-12-25 with a script that reads through their planner: 3,586 unprefixed `CAP-n` in 976 live files that neither script changes or names, 2,868 of them under `src/shared/packages/`; 134 stand right after `<station> Story N.M` and a bracket, a slash, a comma or a semicolon, as in `steward Story N.M (CAP-n)`. The count takes in 156 later ids of a list whose first id is unread, and 186 that stand after a Spec's name written in capitals, as in `SPEC-pyforge-core CAP-5`; it leaves out the ids that continue a prefixed or qualified citation, those after a Spec's name in small letters that the map does not list, and the 16 bare ids the rewrite prints. The success line of STEWRD-CAP-195 asks that no live file cites a capability in a form of before the move, and the map lists no such form, so somebody has to decide whether a bare `CAP-n` is one, and which Spec each of them means. Severity: medium.
+- Neither script reads a Spec's name whose first word is in capitals: 96 live citations in 70 files stand as `SPEC-pyforge-core CAP-n` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156` is one), and the map lists that Spec as `spec-pyforge-core` with the prefix `CORE`; two of them are split over two lines, at `pixi.toml:3216` and `src/shared/packages/pyforge-core/tests/unit/test_process.py:2`. The rest of the form names marshal Specs the map does not list. Severity: low.
+- The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm. Severity: low.
 
 ## Review
+
+Two rounds by one independent reviewer, who did not build the bug. The report is in the scratch folder `review-164-21` of this effort.
+
+- Round 1, 2026-12-25, read `e68b3f6c..1df2a8af` and ended with FAIL (code): the rewrite had broken four citations whose Spec's name was cut at a line's end. It checked each changed citation against its text and the map and found no wrong id. The third build answers it.
+- Round 2, 2026-12-25, read the third build and ended with FAIL (wording): the count under `Follow-ups` broke its own stated rule. It found the first round's fault gone, each id written by hand right, every mutant red and `prove-row` at exit 0. Under the operator's rule of 2026-12-24 for this effort, the lead corrected the text and closed the review. The reviewer did not read those corrections.
+
+| Point of round 2 | What the lead did |
+| --- | --- |
+| 1, the count of bare `CAP-n` | the reviewer's text, in the bullet above and in the ledger row it gives |
+| 2, a Spec's name in capitals, older than this bug | a bullet of its own, and its row |
+| 3, edges no live file reaches | a bullet of its own, and its row |
+| the nit on `DW-steward-165-13-2` | nothing: its first line keeps the count of the day it was written, and its `verified:` line of 2026-12-25 gives 39 |
+| the message of commit 830dd228 | the commit was replayed with a message that says what was read |
+
+Verdict: closed by the lead under the operator's rule of 2026-12-24 for a review that fails on wording alone.
