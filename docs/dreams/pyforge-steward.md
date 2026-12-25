@@ -13385,6 +13385,8 @@ On 2026-12-24 the operator left steward Epic 164 open ("Leave it open") and late
 - **48 deferral rows of the epic stay open,** 41 low and 7 medium; the seven were shown one by one.
 - **Epic 165,** which shares these capabilities, reads done and has neither a retrospective nor a closure check.
 
+**A sixth capability, added the same day.** The operator had been told that the two bugs should complete STEWRD-CAP-195. The review of steward 164.21 showed that they do not. The operator was then shown what stays: about 3,850 mentions of a capability in 1,025 live files say only `CAP-<n>`, with no plan's or station's name directly before them; about 3,000 of them stand in the stations' own code and tests, mostly in comments; the check does not report them, since it was built to skip this form; and they get a tracked row of medium severity, beside the 48. Asked "Close Epic 164 with CAP-195 as a sixth partly met requirement?", they answered "Yes, add it".
+
 A fresh closure check runs before the epic closes. If it finds a gap that is not on this list, the operator hears of it first.
 
 Owner `spec-pyforge-steward` (Epic 164; the line of STEWRD-CAP-16 gains its retired note).
