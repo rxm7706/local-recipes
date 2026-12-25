@@ -1,14 +1,14 @@
 ---
 title: "the lists of the stations in pixi.toml are held to the roster"
 ticket: 7
-status: in-review
+status: done
 ---
 
 ## Verification & AC Proof
 
 `T` is `src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py`. `RUN` is
-`.pixi/envs/pyforge-doctor/bin/python -m pytest T -q -p no:cacheprovider`. No line of a shipped program changed, so the red runs edit
-`pixi.toml` and the roster, not a fix. The lead wrote this bug.
+`.pixi/envs/pyforge-doctor/bin/python -m pytest T -q -p no:cacheprovider`. No code changed but the test, so the red runs edit
+`pixi.toml` and the roster, not a fix; `scripts/worktree_sweep.py` changed in its docstring alone. The lead wrote this bug.
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 |----|----------------------------|-------------------------|-----------------|
@@ -27,6 +27,15 @@ status: in-review
 
 - Neither whole suite of doctor was run for this bug before the review.
 - The comparison is by name: that a leg's task exists and runs the station's suite is not checked here.
+- An override of the task for one platform, and `args` added to a leg, leave the test green; `pixi.toml` holds neither today.
 
-The docstring of `scripts/worktree_sweep.py` and `docs/how-to/manage-worktrees-with-bmad.md` said that the worktrees of a station whose
-tree cannot be read go to `INSPECT`; only the unmerged ones do. Both sentences are corrected in the same commit (the closure check of Epic 89).
+## Review
+
+2026-12-24, one independent review at `233cabfc`: `FAIL (wording)`, the code and the test found sound (a leg removed, repeated, given another
+environment or written as a string turns the test red, 24 legs each; a parse of `pixi.toml` found no sixth list). The record said that no test
+compared the coverage-gate list, which steward's `test_preflight_selection.py` holds, and that a scan would read some of the lists, where it reads
+none. The lead then corrected those texts and the sentence on `INSPECT` in the docstring of `scripts/worktree_sweep.py` and in
+`docs/how-to/manage-worktrees-with-bmad.md`, which the closure check of Epic 89 had found false.
+
+Verdict: closed by the lead on 2026-12-24 under the operator's rule for a review that fails on wording alone (the steward Dream's entry "How the
+rest of the v7.3.0 effort is built"). The reviewer did not read these last changes.

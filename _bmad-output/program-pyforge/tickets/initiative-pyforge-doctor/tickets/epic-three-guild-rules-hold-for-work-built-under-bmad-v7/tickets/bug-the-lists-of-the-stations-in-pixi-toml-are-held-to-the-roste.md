@@ -13,7 +13,7 @@ risk: low
 
 ## Description
 
-Five lists in `pixi.toml` name every station: the features of the environments `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack`, and the legs of the tasks `pyforge-station-tests` and `pyforge-station-coverage-gates`. The scans of Stories 89.1 and 89.5 do not read that file, and no test compares the two task lists with the roster, so a station missing from them would run no suite and no coverage gate locally. Found by the closure check of guild Epic 1.
+Five lists in `pixi.toml` name every station: the features of the environments `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack`, and the legs of the tasks `pyforge-station-tests` and `pyforge-station-coverage-gates`. The scans of Stories 89.1 and 89.5 do not read that file, and no test compares `pyforge-station-tests` or the two foundry environments with the roster, so a station missing from that task would run no suite in a local run of it. Steward's `test_preflight_selection.py` already fails on a missing coverage-gate leg. Found by the closure check of guild Epic 1.
 
 ## Requirements
 

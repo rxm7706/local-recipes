@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 593c8f899884a6a0
-story_count: 265
+source_fingerprint: 7edeac6cb53ac77e
+story_count: 266
 test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 265
+- **Stories parsed:** 266
 - **Epics parsed:** 88
 - **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `593c8f899884a6a0`
+- **Source fingerprint:** `7edeac6cb53ac77e`
 
 ## Risk Assessment
 
@@ -559,6 +559,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 89.4 | a branch that names no station is not deleted while its Story is open at anot... | none observed |
 | 89.5 | the roster-copy scan reads files that are not Python | none observed |
 | 89.6 | the branch sweep reads every pull request of a branch, and a missing ticket l... | none observed |
+| 89.7 | the lists of the stations in pixi.toml are held to the roster | none observed |
 
 ## Quality Gates
 

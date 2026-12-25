@@ -4405,9 +4405,9 @@ Owner `spec-pyforge-doctor` (Epic 89, Story 89.5; GLDCHR-CAP-3; recorded in guil
 
 ## 2026-12-24 — The lists of the stations in pixi.toml are held to the roster
 
-The third closure check of guild Epic 1 searched for readers that Story 89.5 leaves out and found the manifest: three environments of `pixi.toml` take the features of all eight stations, and two tasks run a leg for each. A station missing from `pyforge-station-tests` or `pyforge-station-coverage-gates` would run no suite, or no coverage gate, in a local run of that task, and no test would say so.
+The third closure check of guild Epic 1 searched for readers that Story 89.5 leaves out and found the manifest: three environments of `pixi.toml` take the features of all eight stations, and two tasks run a leg for each. A station missing from `pyforge-station-tests` would run no suite in a local run of that task, and no test would say so; nor does one compare the two foundry environments with the roster. A missing leg of `pyforge-station-coverage-gates` already fails steward's `test_preflight_selection.py`.
 
-The lead's design: one test in the module of the two scans compares each of the five lists with the roster, both ways, and names what is missing or left over. The scan is not widened to the root, since these lists carry other entries between the stations and a scan for an unbroken run would read some and miss others.
+The lead's design: one test in the module of the two scans compares each of the five lists with the roster, both ways, and names what is missing or left over. The scan is not widened to the root, since these lists carry other entries between the stations and a scan for an unbroken run reads none of the five.
 
 Owner `spec-pyforge-doctor` (Epic 89, bug 89.7; GLDCHR-CAP-3).
 
