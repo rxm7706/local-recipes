@@ -10,19 +10,46 @@ deferred:
       2026-12-24. Measured while building atlas Story 2.4, which made the TTL reach each of the 16 incremental entries
       on every plane. `git grep -n -w -I "stale_mask\|fresh_mask" -- src/shared/packages/pyforge-atlas/src` finds the
       two names in `datasets/incremental_parquet.py` and in no other file, and the two calls of `is_stale(` under
-      `src/` are on another class and pass no frame (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py:810`,
-      `:928`). So nothing reads the verdict the TTL feeds
+      `src/` are on another class and pass no frame
+      (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py:810`, `:928`). So outside the
+      class itself nothing reads the verdict the TTL feeds
       (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:313`). ATLAS-REQ-3 says
       the class shall preserve TTL gating, and ATLAS-CAP-3 that freshness, resumption and re-fetch decisions are made
-      in the dataset class and never in a node: the class can give the verdict and no fetch asks for it. Not
-      measured: what each pipeline that writes one of the 16 entries fetches on a second run, every row again or a
-      part by some other gate. One node keeps a 30-day recheck of its own on the fetch stamp
-      (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/pypi_intelligence/nodes.py:321`). Not fixed in
-      the Story: which fetch gates on the dataset's verdict is a decision for each pipeline's port, and the fetches
-      sit in source datasets, so it is more than a call added to a node. Severity medium: a requirement and a
-      capability rest on a verdict nothing reads, and no live schedule fetches on a cadence yet (`DW-C1-1`).
+      in the dataset class and never in a node: the class can give the verdict and no fetch asks for it. The catalog
+      contract states the same intent, and its lines are not changed here: "Row re-fetches; fresh rows skip"
+      (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:257`), "Nodes never read
+      TTLs" (`:265`), while nodes of three pipelines bind `params:ttls` as cadences, and "A node calls the mask"
+      (`:319`). Not measured: what each pipeline that writes one of the 16 entries fetches on a second run, every row
+      again or a part by some other gate. One fetch is gated in its source dataset by rules of its own and not by this
+      verdict: `PyPIJsonFanOutDataset._eligible` takes a name never fetched, one whose serial moved, or one fetched
+      more than 30 days ago (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py:1339`).
+      Not fixed in the Story: which fetch gates on the dataset's verdict is a decision for each pipeline's port, and
+      the fetches sit in source datasets, so it is more than a call added to a node. Severity medium: a requirement
+      and a capability rest on a verdict nothing reads. The Dagster schedules are not brought up yet (`DW-C1-1`); a
+      weekly workflow does run the pipelines, on a fresh runner (`.github/workflows/kedro-viz-publish.yml:37`,
+      `:252`). Corrected after the Story's independent review: an earlier wording of this line named a recheck in a
+      node, which is not on the run path, and said no schedule fetches on a cadence.
     location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:313
     severity: medium
+  - summary: "An environment file that sets one key of `ttls` replaces the whole block, because Kedro merges an environment's parameters one top-level key at a time: the TTL hook's guard then fails every catalog build, and the nodes that read a cadence from `params:ttls` fall back to their defaults without a word."
+    evidence: >-
+      2026-12-24. Found by the independent review of atlas Story 2.4, on a copy of the project whose
+      `conf/local/parameters.yml` held `ttls: {core_downloads: 60}`. With the Story's hook the catalog build fails
+      with the guard's `ValueError`, which names the fifteen incremental entries the file dropped; with the hook as it
+      stood before the Story the build passed and every TTL was `None` (the review's log, kept outside the repository;
+      read by the Story's author, not run again). Kedro's config loader merges destructively unless told otherwise
+      (`kedro/config/omegaconf_config.py:626`, `:801`), and atlas's `CONFIG_LOADER_ARGS` name no `merge_strategy`
+      (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/settings.py:109`). The same file drops the cadences:
+      `_coerce_cadence` and `clamp_ttl_cadence` return a default for a key that is missing
+      (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/upstream_discovery/nodes.py:37`,
+      `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:825`). So before the Story such a file
+      reset every cadence but the one it named and said nothing, and since the Story the guard stops the build first.
+      A run-time override of one TTL merges deep and works (the same log). Not fixed in the Story: a `merge_strategy`
+      of `soft` for parameters would merge every parameter block deep, which changes what every environment file
+      means; the operator rules on it. Severity low: the failure is loud and names the entries,
+      `conf/base/parameters.yml` is the only parameters file git tracks, and `conf/local/` is ignored.
+    location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/settings.py:109
+    severity: low
 ---
 
 # 2.4 result

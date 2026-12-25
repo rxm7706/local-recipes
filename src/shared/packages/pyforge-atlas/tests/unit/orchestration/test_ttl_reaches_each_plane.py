@@ -49,6 +49,22 @@ def _held(catalog: Any, names: Any) -> dict[str, int | None]:
     return {name: catalog[name].ttl_seconds for name in names}
 
 
+def test_kedro_keys_the_ttls_params_ttls(expected_ttls):
+    """The fact the hook rests on, read from Kedro itself: ``_get_parameters`` builds the ``parameters`` argument
+    of ``after_catalog_created`` (``kedro/framework/context/context.py``), and it holds the TTLs under
+    ``params:ttls``, the whole dictionary under ``parameters``, and no bare ``ttls`` key. If a Kedro release keys
+    them otherwise, this fails and says which key the hook must read."""
+    with KedroSession.create(project_path=D.PROJECT_PATH, env=D.DEFAULT_ENV) as session:
+        context = session.load_context()
+        passed = context._get_parameters()
+        ttls = context.params["ttls"]
+
+    assert "ttls" not in passed
+    assert passed["params:ttls"] == ttls
+    assert passed["parameters"]["ttls"] == ttls
+    assert {name: passed[f"params:ttls.{name}"] for name in expected_ttls} == expected_ttls
+
+
 def test_a_session_s_catalog_holds_the_ttl_of_every_incremental_entry(expected_ttls):
     """The catalog a session's context builds: what ``kedro catalog`` and every reader of ``context.catalog`` get."""
     with KedroSession.create(project_path=D.PROJECT_PATH, env=D.DEFAULT_ENV) as session:
