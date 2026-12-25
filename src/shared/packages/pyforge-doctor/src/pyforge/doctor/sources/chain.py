@@ -3948,7 +3948,8 @@ def parse_spec_frontmatter_deferrals(
 # --- marshal Story 142.2 (MARSHL-REQ-269): a deferral written as a bullet ------------------------------------------
 #
 # BMAD v7.3.0 writes no ``deferred:`` list. A build is told to put a problem it leaves "in the result" and is given no
-# words for it, so ``_bmad/custom/bmad-agent-dev.toml`` gives it the heading ``## Follow-ups``. An initiative's
+# words for it, so ``_bmad/custom/bmad-agent-dev.toml`` gives it the heading ``## Follow-ups``. The result is a file of
+# its own, ``-result.md``, or the Story's ``-plan.md`` where it has one (marshal Story 142.6). An initiative's
 # ``deferred-work.md`` holds nothing but deferrals: a build that is asked to defer has no heading for it, and
 # ``bmad-code-review`` appends one under ``## Deferred from: code review (<date>)``. The two write there when
 # ``core.active_initiative`` is set, which no tracked file of this repository does (``DW-marshal-142-2-1``). One bullet
@@ -3958,6 +3959,9 @@ def parse_spec_frontmatter_deferrals(
 # The reader takes sections, bullets and fences by line, with no markdown parser.
 
 _FOLLOW_UPS_TITLE = "follow-ups"
+#: The two frontmatter keys that tell a plan a v7.3.0 build wrote into, at the start of a line. Marshal reads a review's
+#: verdict and a blocked stop by the same two (its ``core/dispatch_harness_done.py``).
+_V7_3_0_KEY_RE = re.compile(r"""(["']?)(?:review|blocked_reason)\1\s*:""")
 _BULLET_HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))??(?:[ \t]+#+)?[ \t]*$")
 _BULLET_ITEM_RE = re.compile(r"^( *(?:[-*+]|\d{1,9}[.)]))(?:( +)(.*))?$")
 #: ``***``, ``- - -`` or ``___``: a line across the page. It is no bullet.
@@ -4064,15 +4068,15 @@ def _bullet_paths(text: str) -> list[tuple[str, str]]:
 
 def parse_bullet_deferrals(path: Path, text: str, *, project_dir: Path) -> tuple[SpecDeferredFinding, ...]:
     """The deferrals ``path`` (its text ``text``) holds as bullets: those under ``## Follow-ups`` of a Story's result
-    file, letter case free, or every top-level one of any other file (``discover_plan_deferrals`` hands it the
-    initiative's ``deferred-work.md``).
+    file or plan, letter case free, or every top-level one of any other file (``discover_plan_deferrals`` hands it the
+    initiative's ``deferred-work.md``, and of the plans those a v7.3.0 build wrote into).
 
     A bullet that names no file of the repository under ``project_dir`` is returned with an empty ``location``, and one
     whose severity cannot be read with its last sentence as ``unread_severity``; ``intake_refusal`` refuses both. The
     fingerprint is of the bullet's whole text, its blanks and line breaks made one blank: a row outlives the file it
     cites, and a bullet whose words change is a finding again, because nothing tells it from another problem. A text
     that stands twice in the file is one finding."""
-    section = _FOLLOW_UPS_TITLE if path.name.endswith(store.RESULT_SUFFIX) else None
+    section = _FOLLOW_UPS_TITLE if path.name.endswith(store.PLAN_SUFFIXES) else None
     findings: list[SpecDeferredFinding] = []
     seen: set[str] = set()
     for heading, bullet in _section_bullets(_body_lines(text), section):
@@ -4170,7 +4174,9 @@ def discover_plan_deferrals(target: Path, initiative: str) -> tuple[SpecDeferred
     """Every deferred finding of ``initiative``'s plans, result files and story files (doctor Story 83.7,
     ``DOCTOR-CAP-36``): the ``deferred:`` list a build before BMAD v7.3.0 wrote in its plan and, since marshal Story
     142.2, the bullets under ``## Follow-ups`` of a result file and those of the initiative's ``deferred-work.md``
-    (``parse_bullet_deferrals``). That section of a plan is not read (``DW-marshal-142-2-2``).
+    (``parse_bullet_deferrals``). Marshal Story 142.6: that section is read in a plan too when the plan's frontmatter
+    has the key ``review`` or ``blocked_reason``, which a v7.3.0 build writes into the plan of a Story that has one.
+    In any other plan it is not read.
 
     The files are the Markdown files of each listed epic's ``tickets/`` folder (``store.ticket_files``), then
     ``store.initiative_deferred_work``, each finding's ``spec_rel`` its path relative to ``target``. A file that joins
@@ -4193,7 +4199,12 @@ def discover_plan_deferrals(target: Path, initiative: str) -> tuple[SpecDeferred
         fenced = _split_fenced_block(_fenced_lines(text))
         if fenced is not None and f"{_DEFERRED_FIELD}:" in "\n".join(fenced[0]):
             findings, _malformed = parse_spec_frontmatter_deferrals(spec_path, project_dir=target)
-        if spec_path == notes or spec_path.name.endswith(store.RESULT_SUFFIX):
+        v7_3_0_plan = (
+            fenced is not None
+            and spec_path.name.endswith(store.PLAN_SUFFIXES)
+            and any(map(_V7_3_0_KEY_RE.match, fenced[0]))
+        )
+        if spec_path == notes or spec_path.name.endswith(store.RESULT_SUFFIX) or v7_3_0_plan:
             findings += parse_bullet_deferrals(spec_path, text, project_dir=target)
         aliases, story_key = joined.get(spec_path, ((), None))
         out.extend(replace(finding, aliases=aliases, story_key=story_key) for finding in findings)

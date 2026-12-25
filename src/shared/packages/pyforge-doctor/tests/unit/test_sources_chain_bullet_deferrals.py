@@ -1,10 +1,11 @@
 """A deferral written as a bullet reaches the deferred-work check (marshal Story 142.2, MARSHL-REQ-269).
 
 A BMAD v7.3.0 build has no ``deferred:`` list. The team's build settings give it one form for a problem it leaves, a
-bullet under ``## Follow-ups`` of its ``-result.md``. An initiative's ``deferred-work.md`` holds nothing but deferrals,
-so each of its bullets is one. ``chain.parse_bullet_deferrals`` reads both files, and
-``chain.discover_plan_deferrals`` hands the bullets to the ``deferred-work`` check and to the intake beside the
-frontmatter items. ``bmad-code-review`` appends its deferred findings to that ``deferred-work.md`` when
+bullet under ``## Follow-ups`` of its ``-result.md``, or of the Story's ``-plan.md`` where it has one; a plan with the
+key ``review`` or ``blocked_reason`` is one such a build wrote into (marshal Story 142.6). An initiative's
+``deferred-work.md`` holds nothing but deferrals, so each of its bullets is one. ``chain.parse_bullet_deferrals`` reads
+these files, and ``chain.discover_plan_deferrals`` hands the bullets to the ``deferred-work`` check and to the intake
+beside the frontmatter items. ``bmad-code-review`` appends its deferred findings to that ``deferred-work.md`` when
 ``core.active_initiative`` is set, and to a file no reader takes when it is not (``DW-marshal-142-2-1``). Each tree
 here is a program store the testing kit builds; the intake script's own tests are in
 ``tests/scripts/test_deferred_work_intake.py``.
@@ -25,6 +26,7 @@ from pyforge.doctor.sources import chain, store
 _KIND = "spec-frontmatter-only-deferral"
 _RESULT = "tickets/story-canary-result.md"
 _HEAD = '---\ntitle: "Canary"\nticket: 1\nstatus: built\nreview: "medium"\n---\n\n'
+_EARLIER = '---\ntitle: "Canary"\nticket: 1\nstatus: built\n---\n\n'
 _ITEM = '---\ntitle: "Canary"\nticket: 1\nstatus: built\ndeferred:\n  - summary: "an old item"\n    location: "src/a.py"\n---\n\n'
 
 
@@ -170,16 +172,81 @@ _READ_NOTES = f"## Deferred from: code review (2026-12-24)\n\n{_READ}"
 @pytest.mark.parametrize(
     "files",
     [
-        {"plan": f"{_HEAD}## Follow-ups\n\n- In a plan. `src/a.py`\n", "notes": _READ_NOTES},
+        {"plan": f"{_EARLIER}## Follow-ups\n\n- In a plan. `src/a.py`\n", "notes": _READ_NOTES},
         {"result": f"{_HEAD}## Deferred from: code review\n\n- Wrong file. `src/a.py`\n", "notes": _READ_NOTES},
         {"result": f"{_HEAD}## Review\n\n- Another section. `src/a.py`\n", "notes": _READ_NOTES},
         {"result": f"{_HEAD}### Follow-ups\n\n- A level-3 heading. `src/a.py`\n", "notes": _READ_NOTES},
         {"result": f"{_HEAD}## Follow-ups\n\nNone.\n", "notes": _READ_NOTES},
     ],
-    ids=["a-plan", "a-result-s-deferred-from", "another-section", "level-3", "no-bullet"],
+    ids=["an-earlier-plan", "a-result-s-deferred-from", "another-section", "level-3", "no-bullet"],
 )
 def test_no_other_place_is_read(tmp_path: Path, files: dict[str, str]) -> None:
     _build(tmp_path, **files)
+    assert [f.summary for f in _found(tmp_path)] == ["This one is read."]
+
+
+# -- a plan a v7.3.0 build wrote into (marshal Story 142.6) --------------------------------------------------------
+
+_KEPT = "## Follow-ups\n\n- A problem left. `src/a.py:3` Severity: low\n"
+
+
+def _plan(keys: str, body: str = _KEPT) -> str:
+    return _EARLIER.replace("status: built\n", f"status: built\n{keys}") + body
+
+
+@pytest.mark.parametrize(
+    "keys",
+    [
+        'review: "medium"\n',
+        "review: none\n",
+        "review:\n",
+        '"review": "low"\n',
+        'blocked_at: "2026-12-24"\nblocked_reason: "waits on a ruling"\n',
+        "blocked_reason: |\n  the ticket contradicts the code\n",
+    ],
+    ids=["review", "review-none", "review-empty", "quoted-key", "blocked", "block"],
+)
+def test_a_plan_a_v7_3_0_build_wrote_into_gives_its_follow_ups_once(tmp_path: Path, keys: str) -> None:
+    """The row is the one the same bullet of a result file gets."""
+    _build(tmp_path, plan=_plan(keys))
+
+    (finding,) = _found(tmp_path)
+
+    assert (finding.summary, finding.location, finding.severity) == ("A problem left.", "src/a.py:3", "low")
+    assert finding.spec_rel.endswith("/tickets/story-canary-plan.md")
+    assert _open(tmp_path) == [finding.spec_rel]
+    ledger = _ingest(tmp_path)
+    assert "### DW-doctor-14-1: A problem left.\n" in ledger
+    assert "ingested from a bullet under `## Follow-ups`" in ledger
+    assert _open(tmp_path) == []
+    assert _ingest(tmp_path) == ledger
+
+
+def test_such_a_plan_gives_its_deferred_list_and_its_follow_ups_and_no_other_bullet(tmp_path: Path) -> None:
+    listed = 'review: "medium"\ndeferred:\n  - summary: "an old item"\n    location: "src/b.py"\n'
+    body = f"## Tasks\n\n- A task. `src/b.py`\n\n{_KEPT}\n## Review\n\n- A finding. `src/b.py`\n"
+    _build(tmp_path, plan=_plan(listed, body))
+    assert [f.summary for f in _found(tmp_path)] == ["an old item", "A problem left."]
+
+
+@pytest.mark.parametrize(
+    "plan",
+    [
+        _plan('x:\n  review: "medium"\n'),
+        _plan("review_model: opus\n"),
+        _plan("", f'review: "medium"\nblocked_reason: "in the body"\n\n{_KEPT}'),
+        _KEPT,
+    ],
+    ids=["nested", "another-key", "in-the-body", "no-frontmatter"],
+)
+def test_a_plan_without_either_key_gives_no_bullet(tmp_path: Path, plan: str) -> None:
+    _build(tmp_path, plan=plan, notes=_READ_NOTES)
+    assert [f.summary for f in _found(tmp_path)] == ["This one is read."]
+
+
+def test_the_two_keys_make_no_other_file_a_plan(tmp_path: Path) -> None:
+    folder = _build(tmp_path, notes=_READ_NOTES)
+    (folder / "tickets/epic-canary-fixture/tickets/notes.md").write_text(_plan('review: "medium"\n'), encoding="utf-8")
     assert [f.summary for f in _found(tmp_path)] == ["This one is read."]
 
 
