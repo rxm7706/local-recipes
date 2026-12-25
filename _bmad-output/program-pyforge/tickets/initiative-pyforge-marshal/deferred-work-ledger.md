@@ -12085,7 +12085,8 @@ status: open
   origin: spec-deferred cc3f5f6139f2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: the supervisor gives the `blocked_reason` of the ticket's plan as it gives a result file's (src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:937). Held by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py::test_a_blocked_reason_is_this_run_s_whatever_baseline_its_file_names`, whose plan cases gave no signal on the code this row was filed against, and by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py::test_a_v7_3_0_build_that_stops_blocked_with_no_commit_is_read_as_blocked`, whose four plan cases run the supervisor in real git and completed `stopped_externally` on it. A file with an earlier build's `## Auto Run Result` was a second case, `DW-marshal-142-6-1`.
 
 ### DW-marshal-142-1-3: The land gate's reading of a review's verdict departs from how markdown reads a file in six forms, and a plan's `blocked_reason` reads differently from before Story 142.1 in three
 

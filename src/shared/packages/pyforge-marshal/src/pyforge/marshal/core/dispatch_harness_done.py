@@ -15,17 +15,17 @@ absent by the ``lines[0] == "---"`` check -- reached via
 same tracked spec family this parser's siblings already guard against this
 bug.
 
-Marshal Story 142.1 (MARSHL-CAP-314): the file a BMAD v7.3.0 build writes
-(``<stem>-result.md``, ``.agents/skills/bmad-agent-dev/references/finalize.md``)
-has neither ``## Auto Run Result`` nor ``## Review Triage Log``. A blocked stop
-is its ``blocked_reason`` beside ``status: blocked``; a review is its ``review``
-key (the level that ran) and its ``## Review`` section. v7.3.0 defines no
-verdict words for that section, so one line form alone is a verdict there and
-the section must end with it (``last_review_verdict``), as
-``_bmad/custom/bmad-agent-dev.toml`` tells a build. A markdown parser says
-where the section, its text and its code stand (marshal Story 142.5). A file
-with no ``review`` key is not read for a verdict. The old headings are still read where a file
-carries them, as they were.
+Marshal Story 142.1 (MARSHL-CAP-314): a BMAD v7.3.0 build writes neither
+``## Auto Run Result`` nor ``## Review Triage Log`` into its ``<stem>-result.md``,
+or into the plan it updates where the Story has one
+(``.agents/skills/bmad-agent-dev/references/finalize.md``). A blocked stop is the
+``blocked_reason`` beside ``status: blocked``; a review is the ``review`` key (the
+level that ran) and the ``## Review`` section. v7.3.0 defines no verdict words for
+that section, so one line form alone is a verdict there and the section must end
+with it (``last_review_verdict``), as ``_bmad/custom/bmad-agent-dev.toml`` tells a
+build. A markdown parser says where the section, its text and its code stand
+(marshal Story 142.5). A file with no ``review`` key is not read for a verdict. The
+old headings are still read where a file carries them, as they were.
 """
 
 from __future__ import annotations
@@ -385,7 +385,7 @@ def is_result_file(path: PurePath | None) -> bool:
 
 
 def parse_blocked_reason(text: str) -> str | None:
-    """The ``blocked_reason:`` a build leaves beside ``status: blocked`` in a v7.3.0 result file, or ``None``.
+    """The ``blocked_reason:`` a v7.3.0 build leaves beside ``status: blocked`` in its result file or plan, or ``None``.
 
     ``tickets.py mark --blocked`` writes it quoted (marshal Story 139.2). A v7.3.0 build may also write the key
     itself (its ``references/verify-review.md``), in any form YAML has for a text."""
