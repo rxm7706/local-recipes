@@ -689,6 +689,20 @@ class RepoDependencyHistoryDataset(AbstractDataset):
         text = json.dumps(payload, indent=2, sort_keys=True)
         atomic_write_text(self._staleness_path, text + "\n")
 
+    def staleness(self) -> StalenessMarker | None:
+        """The AD-13 marker, present while any repository is degraded, for the read tools (Story 10.8)."""
+        try:
+            raw = json.loads(self._staleness_path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return None
+        except OSError, ValueError:
+            raw = None
+        if not isinstance(raw, dict):
+            return StalenessMarker(stale=True, reason="staleness marker unreadable", marked_at=0)
+        return StalenessMarker(
+            stale=bool(raw.get("stale", True)), reason=str(raw.get("reason") or "no reason recorded")
+        )
+
     def _partition_head(self, full_name: str) -> str | None:
         """The head a partition reflects (``""`` when it reflects no complete walk); ``None`` when it does not read."""
         path = self._partition_path(full_name)

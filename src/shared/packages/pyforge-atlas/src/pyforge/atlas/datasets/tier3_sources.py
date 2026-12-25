@@ -351,7 +351,7 @@ class _Tier3PackagesDatasetBase(ExternalRefreshDataset):
         if "name" not in frame.columns:
             self._mark_stale("tier-3 store missing name column", only_if_absent=True)
             return pd.DataFrame(columns=list(_TIER3_COLUMNS))
-        return frame
+        return self._good_read(frame)
 
     def _describe(self) -> dict[str, Any]:
         base = super()._describe()

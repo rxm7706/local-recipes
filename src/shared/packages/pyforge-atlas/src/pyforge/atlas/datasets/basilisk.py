@@ -754,6 +754,13 @@ def _payload_limit(payload: Any) -> int | None:
     return _envelope_int(payload, "limit")
 
 
+#: Story 36.4: how the marker of a package store says that a walk stopped short, that the store it found was kept, and
+#: what a later run that wrote nothing said.
+_PARTIAL_WALK = "partial catalog walk"
+_LAST_GOOD_KEPT = "; last-good kept"
+_SINCE_THEN = " (since then: "
+
+
 class BasiliskPackagesDataset(ExternalRefreshDataset):
     """Story 21.4 — the Basilisk ``GET /v1/packages`` package catalog
     (``discovery_basilisk_packages_raw``; catalog-sources.md Tier 1, "Distinct from
@@ -906,10 +913,11 @@ class BasiliskPackagesDataset(ExternalRefreshDataset):
                 break  # a short page (against the limit actually served) ends the walk
 
         if partial_reason is not None and frames:
-            summary = f"partial catalog walk: {collected}/{total if total is not None else '?'} ({partial_reason})"
+            summary = f"{_PARTIAL_WALK}: {collected}/{total if total is not None else '?'} ({partial_reason})"
             self._partial_walk = summary
             if self._store_exists():
                 # Never overwrite a fuller last-good catalog with a partial one.
+                self._partial_walk = f"{summary}{_LAST_GOOD_KEPT}"
                 logger.warning("Basilisk /v1/packages %s — keeping the existing last-good store", summary)
                 return pd.DataFrame(columns=_BASILISK_PACKAGE_COLUMNS)
             logger.warning("Basilisk /v1/packages %s — persisting the partial (no last-good exists)", summary)
@@ -926,10 +934,26 @@ class BasiliskPackagesDataset(ExternalRefreshDataset):
         existed, so the partial was written) is marked stale with its
         ``partial catalog walk`` reason — a partial catalog must never read as fresh.
         A partial walk that was NOT persisted (last-good kept) carries the same reason
-        instead of the base class's generic "refresh returned no data"."""
+        instead of the base class's generic "refresh returned no data", and says that it was kept.
+
+        Story 36.4: while the store holds a partial catalog, its reason stays first in the marker. A run
+        that is not due leaves the marker in place (the inherited save would clear it, as is right for a
+        marker whose refresh wrote nothing), and a run that wrote nothing is named after it."""
         self._partial_walk = None
+        prior = self.staleness()
+        held = prior.reason.split(_SINCE_THEN, 1)[0] if prior is not None else ""
+        if not held.startswith(_PARTIAL_WALK) or held.endswith(_LAST_GOOD_KEPT):
+            held = ""  # the store holds a whole catalog, or none
+        if held:
+            request = data if isinstance(data, RefreshRequest) else None
+            cadence = int(request.cadence_seconds) if request is not None else self._cadence_seconds
+            if not (request is not None and request.force) and not self._refresh_due(cadence):
+                return
         super().save(data)
-        if self._partial_walk:
+        now = self.staleness()  # the base clears its marker exactly when it writes the store
+        if held and now is not None:
+            self._mark_stale(f"{held}{_SINCE_THEN}{self._partial_walk or now.reason})")
+        elif self._partial_walk:
             self._mark_stale(self._partial_walk)
 
     # -- store (Parquet under filepath/STORE_FILENAME) -----------------------
@@ -961,7 +985,7 @@ class BasiliskPackagesDataset(ExternalRefreshDataset):
             )
             return pd.DataFrame(columns=_BASILISK_PACKAGE_COLUMNS)
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:  # corrupt/truncated store must not crash the consumer.
             logger.warning(
                 "basilisk packages store unreadable (%s), degrading to empty: %s",

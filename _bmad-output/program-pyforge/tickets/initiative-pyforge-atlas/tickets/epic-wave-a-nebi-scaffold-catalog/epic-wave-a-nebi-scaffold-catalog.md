@@ -28,7 +28,7 @@ Build the harness: scaffold, catalog, incremental dataset class — and the firs
 - ATLAS-REQ-4 (FR-4): `phase_state` removed; resumability via runner + persisted Parquet ← ATLAS-CAP-3, ATLAS-CAP-7
 - ATLAS-REQ-18 (FR-15): Pixi-first, nebi-scaffolded, conda-forge-only ← ATLAS-CAP-72
 - ATLAS-CAP-2: Atlas shall keep data-access logic out of node functions and send each credential only to the host it belongs to
-- ATLAS-CAP-3: Atlas shall make freshness, resumption and re-fetch decisions in one reusable dataset class, never in a node
+- ATLAS-CAP-3: Atlas shall make freshness, resumption and re-fetch decisions in its dataset classes, never in a node
 
 ## Done when
 

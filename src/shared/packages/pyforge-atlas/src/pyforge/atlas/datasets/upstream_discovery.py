@@ -401,7 +401,7 @@ class TrendingSnapshotDataset(ExternalRefreshDataset):
             )
             return pd.DataFrame()
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:  # corrupt/truncated store must not crash the consumer.
             logger.warning(
                 "trending candidates store unreadable (%s), degrading to empty: %s",
@@ -717,7 +717,7 @@ class AnacondaDist2026Dataset(ExternalRefreshDataset):
             )
             return pd.DataFrame(columns=list(_ANACONDA_DIST_COLUMNS))
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:
             logger.warning(
                 "anaconda dist 2026.x store unreadable (%s), degrading to empty: %s",
@@ -875,7 +875,7 @@ class AossPremiumPythonDataset(ExternalRefreshDataset):
             )
             return pd.DataFrame(columns=list(_AOSS_PREMIUM_COLUMNS))
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:
             logger.warning(
                 "AOSS premium python store unreadable (%s), degrading to empty: %s",
@@ -1062,7 +1062,7 @@ class AboutMaintainersDataset(ExternalRefreshDataset):
             )
             return pd.DataFrame(columns=list(_ABOUT_MAINTAINERS_COLUMNS))
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:
             logger.warning(
                 "about maintainers store unreadable (%s), degrading to empty: %s",

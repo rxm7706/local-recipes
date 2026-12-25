@@ -12,6 +12,7 @@ from kedro_datasets.json import JSONDataset
 from pyforge.core.atomic_write import atomic_write
 
 from .refresh import StalenessMarker
+from .snapshot_history import read_staleness
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +43,18 @@ class DegradedJsonSeedDataset(AbstractDataset):
         except OSError as exc:
             logger.warning("could not write staleness marker for %s: %s", self._filepath, exc)
 
+    def staleness(self) -> StalenessMarker | None:
+        """The AD-13 marker the last degraded read left, for the read tools (Story 10.8)."""
+        return read_staleness(self._filepath)
+
+    def _clear_stale(self) -> None:
+        """A good read removes it: only a degraded read writes it, so it says what the last read found."""
+        try:
+            if self._staleness_path.is_file():  # a read-only mount refuses even to delete what is not there
+                self._staleness_path.unlink(missing_ok=True)
+        except OSError as exc:
+            logger.warning("could not remove staleness marker for %s: %s", self._filepath, exc)
+
     def load(self) -> dict:
         path = Path(self._filepath)
         if not path.is_file():
@@ -53,6 +66,7 @@ class DegradedJsonSeedDataset(AbstractDataset):
             logger.warning("degraded json seed load for %s: %s", self._filepath, exc)
             self._mark_stale(f"seed unreadable: {type(exc).__name__}")
             return {}
+        self._clear_stale()
         return data if isinstance(data, dict) else {}
 
     def save(self, data: Any) -> None:

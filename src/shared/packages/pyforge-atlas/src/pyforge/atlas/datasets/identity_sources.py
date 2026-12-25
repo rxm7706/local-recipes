@@ -275,7 +275,7 @@ class PurlAssociatorMappingsDataset(ExternalRefreshDataset):
             )
             return pd.DataFrame(columns=list(_PURL_ASSOC_COLUMNS))
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:
             logger.warning(
                 "purl associator mappings store unreadable (%s), degrading to empty: %s",
@@ -648,7 +648,7 @@ class OTBoardDataset(_HonestPagination, ExternalRefreshDataset):
             self._mark_stale("OT board store absent (never refreshed / offline)", only_if_absent=True)
             return pd.DataFrame(columns=list(_BOARD_COLUMNS))
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:
             logger.warning(
                 "OT board store unreadable (%s), degrading to empty: %s",
@@ -915,7 +915,7 @@ class StagedRecipesPRDataset(_HonestPagination, ExternalRefreshDataset):
             self._mark_stale("staged-recipes PR store absent (never refreshed / offline)", only_if_absent=True)
             return pd.DataFrame(columns=list(_STAGED_PR_COLUMNS))
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:
             logger.warning(
                 "staged-recipes PR store unreadable (%s), degrading to empty: %s",
