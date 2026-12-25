@@ -959,16 +959,24 @@ def ledger_status_for_branch(branch: str, ledgers: dict[str, dict[str, str]]) ->
 
 
 GITHUB_REPO = "rxm7706/local-recipes"
-#: The most pull requests one ``gh pr list`` call asks for. A list that reaches it may be cut (doctor bug 89.6).
+#: The most pull requests one ``gh pr list`` call asks for.
 PR_LIST_LIMIT = 5000
 
 
 class PrStates(dict[str, dict[str, str]]):
-    """``load_pr_states_from_github``'s facts by head branch; ``cut`` says the list reached ``PR_LIST_LIMIT``."""
+    """``load_pr_states_from_github``'s facts by head branch.
+
+    ``incomplete`` says why an open pull request may be missing from them: the list reached ``PR_LIST_LIMIT``, or it
+    could not be read. It is empty for a list read whole (doctor bug 89.6).
+    """
 
     def __init__(self) -> None:
         super().__init__()
-        self.cut = False
+        self.incomplete = ""
+
+
+def _unread_pr_list(how: str) -> str:
+    return f"the pull request list could not be read from gh ({how}), so an open pull request may be missing from it: check gh"
 
 
 def load_pr_states_from_github(*, timeout: int = 120) -> PrStates:
@@ -976,7 +984,9 @@ def load_pr_states_from_github(*, timeout: int = 120) -> PrStates:
 
     A branch reads ``open`` when any of its pull requests is open, and otherwise the state of the one with the highest
     number: GitHub numbers pull requests as they are opened, so that is the newest, whatever order the list comes in
-    (doctor bug 89.6). ``updatedAt`` would not do, since a later change to an old pull request moves it.
+    (doctor bug 89.6). ``updatedAt`` would not do, since a later change to an old pull request moves it. Where ``gh``
+    cannot be run, times out, exits non-zero or does not answer with a JSON list, the result holds no branch and its
+    ``incomplete`` says so.
     """
     by_head = PrStates()
     try:
@@ -1000,12 +1010,17 @@ def load_pr_states_from_github(*, timeout: int = 120) -> PrStates:
             timeout=timeout,
             check=True,
         )
-        payload = json.loads(result.stdout or "[]")
-    except (subprocess.SubprocessError, json.JSONDecodeError, OSError):
+        payload = json.loads(result.stdout)
+    except (subprocess.SubprocessError, json.JSONDecodeError, OSError) as exc:
+        by_head.incomplete = _unread_pr_list(type(exc).__name__)
         return by_head
     if not isinstance(payload, list):
+        by_head.incomplete = _unread_pr_list("the answer is not a list")
         return by_head
-    by_head.cut = len(payload) >= PR_LIST_LIMIT
+    if len(payload) >= PR_LIST_LIMIT:
+        by_head.incomplete = (
+            f"the pull request list reached its limit of {PR_LIST_LIMIT}, so an open pull request may be missing from it"
+        )
     ranks: dict[str, tuple[bool, int]] = {}
     for entry in payload:
         if not isinstance(entry, dict):
@@ -1036,12 +1051,12 @@ def default_pr_reader() -> PrStateReader:
 
 def github_pr_reader(states: dict[str, dict[str, str]] | None = None) -> PrStateReader:
     cached = states if states is not None else load_pr_states_from_github()
-    cut = getattr(cached, "cut", False)
+    incomplete = getattr(cached, "incomplete", "")
 
     def _read(branch: str) -> dict[str, str] | None:
         facts = cached.get(branch)
-        if cut and (facts is None or facts["state"] != "open"):
-            return {"state": "unknown", "head": branch}
+        if incomplete and (facts is None or facts["state"] != "open"):
+            return {"state": "unknown", "head": branch, "incomplete": incomplete}
         return facts
 
     return _read
@@ -1109,10 +1124,8 @@ def verdict_for_remote_branch(
     pr = pr_reader(branch)
     if pr and pr.get("state") == "open":
         return "KEEP", "open pull request head"
-    if pr and pr.get("state") == "unknown":
-        return "INSPECT", (
-            f"the pull request list reached its limit of {PR_LIST_LIMIT}, so an open pull request may be missing from it"
-        )
+    if pr and pr.get("incomplete"):
+        return "INSPECT", pr["incomplete"]
     if tip_is_ancestor_of_origin_main(sha):
         return "DELETE", "tip is an ancestor of origin/main"
     if pr and pr.get("state") == "merged":

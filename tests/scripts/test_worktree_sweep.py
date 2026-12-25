@@ -427,6 +427,69 @@ def test_a_list_below_its_limit_is_read_as_whole(monkeypatch: pytest.MonkeyPatch
     assert reader("branch-with-no-listed-pull-request") is None
 
 
+def _gh_on_path(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, body: str | None) -> None:
+    """PATH holds one ``gh``, a shell script that runs ``body``; for ``None`` it holds no ``gh``."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    if body is not None:
+        gh = bin_dir / "gh"
+        gh.write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+        gh.chmod(0o755)
+    monkeypatch.setenv("PATH", str(bin_dir))
+
+
+def _assert_no_delete_for_an_unread_list(monkeypatch: pytest.MonkeyPatch, how: str) -> None:
+    reader = ws.github_pr_reader()
+    reason = (
+        f"the pull request list could not be read from gh ({how}), so an open pull request may be missing from it: "
+        "check gh"
+    )
+    for ancestor in (True, False):
+        monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha, value=ancestor: value)
+        assert _made_pr_verdict(reader) == ("INSPECT", reason), ancestor
+    assert _made_pr_verdict(reader, "main")[0] == "KEEP"
+
+
+@pytest.mark.parametrize(
+    ("body", "how"),
+    [(None, "FileNotFoundError"), ("printf 'HTTP 502'", "JSONDecodeError"), ("exit 0", "JSONDecodeError")],
+    ids=["no-gh", "not-json", "no-output"],
+)
+def test_a_list_whose_read_raises_deletes_no_branch(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, body: str | None, how: str
+):
+    """Doctor bug 89.6: a failed read returned an empty list, so a tip on origin/main read DELETE."""
+    _gh_on_path(monkeypatch, tmp_path, body)
+    _assert_no_delete_for_an_unread_list(monkeypatch, how)
+
+
+def test_an_answer_that_is_not_a_list_deletes_no_branch(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    _gh_on_path(monkeypatch, tmp_path, """printf '{"message": "rate limited"}'""")
+    _assert_no_delete_for_an_unread_list(monkeypatch, "the answer is not a list")
+
+
+@pytest.mark.parametrize(
+    "body",
+    ["exit 1", """printf '[{"headRefName": "feature-x", "state": "MER'; exit 1""", "printf '[]'; exit 1"],
+    ids=["no-output", "part-of-a-list", "an-empty-list"],
+)
+def test_a_gh_that_exits_non_zero_deletes_no_branch(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, body: str):
+    _gh_on_path(monkeypatch, tmp_path, body)
+    _assert_no_delete_for_an_unread_list(monkeypatch, "CalledProcessError")
+
+
+def test_a_caller_s_own_facts_read_as_before(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """A caller that passes its own ``states`` or ``pr_reader`` needs no ``gh``."""
+    _gh_on_path(monkeypatch, tmp_path, None)
+    reader = ws.github_pr_reader({"feature-x": {"state": "merged", "head": "feature-x"}})
+    assert reader("other") is None
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    assert _made_pr_verdict(reader) == ("DELETE", "pull request merged")
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: True)
+    assert _made_pr_verdict(ws.github_pr_reader({}))[0] == "DELETE"
+    assert _made_pr_verdict(lambda _branch: None)[0] == "DELETE"
+
+
 def test_a_merged_or_closed_pull_request_from_a_fork_does_not_decide_a_branch_here(monkeypatch: pytest.MonkeyPatch):
     """A fork's branch may carry the name of one on origin; its pull request says nothing of the commits here. An open
     one still reads KEEP."""
