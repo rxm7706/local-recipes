@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: c463b0e3e8d69cf5
-story_count: 188
+source_fingerprint: 89507b45e5e3ad37
+story_count: 189
 test_file_count: 197
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 188
+- **Stories parsed:** 189
 - **Epics parsed:** 58
 - **Test files inventoried:** 197 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c463b0e3e8d69cf5`
+- **Source fingerprint:** `89507b45e5e3ad37`
 
 ## Risk Assessment
 
@@ -437,6 +437,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 35.3 | Upstream versions and feedstock health come from GitHub | none observed |
 | 35.4 | GitLab, Codeberg and the eight registries fill | none observed |
 | 35.5 | The legacy VCS branch honours the credentialed switch | none observed |
+| 35.6 | the GitHub store keeps its stale marker on a run that is not due | none observed |
 | 36.1 | The Basilisk population runs | none observed |
 | 36.2 | The OT board and the staged-recipes PRs fill on opt-in | none observed |
 | 36.3 | The query-plane estate source has a producer | none observed |

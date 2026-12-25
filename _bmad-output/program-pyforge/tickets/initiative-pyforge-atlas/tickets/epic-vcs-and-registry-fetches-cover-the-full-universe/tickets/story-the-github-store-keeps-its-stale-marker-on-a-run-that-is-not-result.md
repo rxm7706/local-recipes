@@ -1,7 +1,7 @@
 ---
 title: "the GitHub store keeps its stale marker on a run that is not due"
 ticket: 6
-status: in-progress
+status: in-review
 interactive: true
 review: none
 deferred:
@@ -37,3 +37,21 @@ deferred:
 ---
 
 # 35.6 result
+## Verification & AC Proof
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| ATLAS-REQ-73, ATLAS-CAP-65 — a run that is not due keeps the marker and asks nothing | `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py:1120` | `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_github_versions_health.py::test_a_run_inside_the_cadence_keeps_the_marker_of_a_partly_failed_refresh`, written first and run on the code as it stood; it drives a partly failed `fetch_github`, then a `save` inside the cadence | red: `1 failed, 60 passed`, `assert None == StalenessMarker(stale=True, reason='repositories that failed: 1 (HTTP 500) -- they keep last-good', ...)`. With the fix it passes |
+| a clean store gains no marker and asks nothing | the same line | `test_github_versions_health.py::test_a_clean_store_inside_its_cadence_stays_unmarked_and_asks_nothing` | passes before and after: it holds what must not change |
+| the row is proved at its fix commit | the ledger's `fixed` line of `DW-atlas-2-5-2` | `pixi run --frozen -e pyforge-guild pyforge steward preflight prove-row DW-atlas-2-5-2 --station atlas --per-hunk` | exit 0: `without-fix: fails`, `with-fix: passes`, `origin-main: absent` |
+| no other store's gate is changed | the diff: one hunk under `src/` | a probe with stand-ins for the HTTP calls and no network, before and after | the GitHub store: stale after a run inside the cadence, where it was not. The Basilisk package store: not stale, as before (`DW-atlas-35-6-2`) |
+| both halves of atlas's suite | the whole change | `pyforge-atlas-test` and `pyforge-atlas-live-test` in `-e pyforge-atlas` | @@SUITES@@ |
+
+## Notes
+
+- Two fixes were possible. The one taken keeps the marker and still fetches nothing, which is what the operator's line says. The other makes a stale store due, as Story 50.1 did for the hosts and the registries; it sends every request of the universe again, on the operator's token, after any partly failed run. `DW-atlas-35-6` leaves it to the operator.
+- A marker on a young store names something real: a repository that is gone does not count as failed, so it leaves no marker.
+- One case keeps a marker longer than before. A store read while it was absent is marked "store absent"; if its file is then put there by hand and is young, the marker stays until the next refresh. No code path of atlas does that. Read, not run.
+- With the flag off, the older fetch (`fetch_repo_health`) writes no marker for a partly failed batch, so there is none to keep. Not changed.
+- The comment is one line, so no line below it moves and the citations other records of 2026-12-24 make into this file still hold.
+- No request left the machine: every test and probe uses a stand-in, and the probes ran under `unshare -rn`.
