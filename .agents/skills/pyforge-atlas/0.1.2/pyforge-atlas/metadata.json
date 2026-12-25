@@ -6,7 +6,7 @@
   "source_authority": "internal",
   "source_repo": "src/shared/packages/pyforge-atlas",
   "source_root": "src/shared/packages/pyforge-atlas",
-  "source_commit": "6dc2f91d62860a8f2a3bab85d53a11f15366ce8c",
+  "source_commit": "4c41c80f48dc535c7b7ccae82e706018ea17d363",
   "source_ref": "local",
   "confidence_tier": "Forge",
   "spec_version": "1.3",

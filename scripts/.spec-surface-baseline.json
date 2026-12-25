@@ -5599,12 +5599,12 @@
    ".agents/skills/pyforge-atlas/0.1.1/pyforge-atlas/context-snippet.md": "9136af9d8be8fe773671d9b502d3be4a7ea53cbe",
    ".agents/skills/pyforge-atlas/0.1.1/pyforge-atlas/metadata.json": "1b203fdb1e04383388cbaf924b12dd4bf9bca3cd",
    ".agents/skills/pyforge-atlas/0.1.1/pyforge-atlas/provenance-map.json": "8a524236be286890e506f49079ca8f78f7888cfd",
-   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/SKILL.md": "5f8df8f69fa6c52a1f379526c826dbd6558db7b9",
+   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/SKILL.md": "4b92d9b8fc8c1b9f3fb3e0bcad92d8ec93985047",
    ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/context-snippet.md": "0a8214a4ae382c6a286715236bc11802bd55e1f2",
-   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/metadata.json": "143640bf73c469633737e47cbdc2e05e5e54000f",
-   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/provenance-map.json": "6d6c8c38f60932dd6a9afd46ba5f7b2fa415111c",
-   ".agents/skills/pyforge-atlas/SKILL.md": "5f8df8f69fa6c52a1f379526c826dbd6558db7b9",
-   ".agents/skills/pyforge-atlas/skill-brief.yaml": "7d8934a70a41381a2a066b471a33abfe1095e690",
+   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/metadata.json": "528d4176485a7647f89baef18c2ae2dff90ef535",
+   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/provenance-map.json": "8c2dcd92b396b1ef9f0c7747d2f59c9ff5fd9116",
+   ".agents/skills/pyforge-atlas/SKILL.md": "4b92d9b8fc8c1b9f3fb3e0bcad92d8ec93985047",
+   ".agents/skills/pyforge-atlas/skill-brief.yaml": "6cf6094f6591e77d7fd52ddb73c6c8485cf6cd4a",
    ".agents/skills/pyforge-doctor/0.1.0/pyforge-doctor/SKILL.md": "b4adb06ac39d8609fb765903cd559d37bdae3778",
    ".agents/skills/pyforge-doctor/0.1.0/pyforge-doctor/context-snippet.md": "fcc0ed81a6e53f0524c165653454dba4be84c694",
    ".agents/skills/pyforge-doctor/0.1.0/pyforge-doctor/metadata.json": "3abc7d5fc03eb023a49482f99e0751c0e8e0be6a",
@@ -6306,7 +6306,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "8796fc48494185480628abe74344b96c0b687672"
+  "memlog": "341faea4fce5fb6ba323f2f90dc2506b6d0737bc"
  },
  "steward/django-kedro": {
   "files": {},
@@ -6893,12 +6893,12 @@
    ".agents/skills/pyforge-atlas/0.1.1/pyforge-atlas/context-snippet.md": "9136af9d8be8fe773671d9b502d3be4a7ea53cbe",
    ".agents/skills/pyforge-atlas/0.1.1/pyforge-atlas/metadata.json": "1b203fdb1e04383388cbaf924b12dd4bf9bca3cd",
    ".agents/skills/pyforge-atlas/0.1.1/pyforge-atlas/provenance-map.json": "8a524236be286890e506f49079ca8f78f7888cfd",
-   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/SKILL.md": "5f8df8f69fa6c52a1f379526c826dbd6558db7b9",
+   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/SKILL.md": "4b92d9b8fc8c1b9f3fb3e0bcad92d8ec93985047",
    ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/context-snippet.md": "0a8214a4ae382c6a286715236bc11802bd55e1f2",
-   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/metadata.json": "143640bf73c469633737e47cbdc2e05e5e54000f",
-   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/provenance-map.json": "6d6c8c38f60932dd6a9afd46ba5f7b2fa415111c",
-   ".agents/skills/pyforge-atlas/SKILL.md": "5f8df8f69fa6c52a1f379526c826dbd6558db7b9",
-   ".agents/skills/pyforge-atlas/skill-brief.yaml": "7d8934a70a41381a2a066b471a33abfe1095e690",
+   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/metadata.json": "528d4176485a7647f89baef18c2ae2dff90ef535",
+   ".agents/skills/pyforge-atlas/0.1.2/pyforge-atlas/provenance-map.json": "8c2dcd92b396b1ef9f0c7747d2f59c9ff5fd9116",
+   ".agents/skills/pyforge-atlas/SKILL.md": "4b92d9b8fc8c1b9f3fb3e0bcad92d8ec93985047",
+   ".agents/skills/pyforge-atlas/skill-brief.yaml": "6cf6094f6591e77d7fd52ddb73c6c8485cf6cd4a",
    ".agents/skills/pyforge-doctor/0.1.0/pyforge-doctor/SKILL.md": "b4adb06ac39d8609fb765903cd559d37bdae3778",
    ".agents/skills/pyforge-doctor/0.1.0/pyforge-doctor/context-snippet.md": "fcc0ed81a6e53f0524c165653454dba4be84c694",
    ".agents/skills/pyforge-doctor/0.1.0/pyforge-doctor/metadata.json": "3abc7d5fc03eb023a49482f99e0751c0e8e0be6a",
@@ -7790,7 +7790,7 @@
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/recipe_extras.py": "2b7c91ba643d12c5ad130ae278b536e46725f197",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py": "898c90d266cfe8e0bface933bd55f5e0bd7bcdb6",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/repodata_uploads.py": "7b7e8524ca745bef17e6251ce22ac47dc3773bfd",
-   "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py": "9a0a13d27ac6641768328ac62ff61f37030ba63b",
+   "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py": "76d547482c51ab91e2109a02f793764682b759fd",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/s3_downloads.py": "4cec76c62c43eda4826fcd987d972aaf7482e9f1",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/sbom_intake.py": "9c6d560e0a4d2f9064e324f36f01ac9248047b59",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/snapshot_history.py": "db88c05e95dcfa5735ee55ed2f74c74aa6766f0e",
@@ -7968,7 +7968,7 @@
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_credentialed_switch.py": "cf8d6f4c13c849aa2474463e2bf23d6443e807cd",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_dependency_history.py": "a8b79616ed3d8ef7399fdca6f9264adc35970a09",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_failure_budget.py": "014c78ecf9437d48d013ed26040e5f2d4887b9e7",
-   "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_github_versions_health.py": "25076e56d773b30e7bd5083a2fb2eb9c7178415c",
+   "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_github_versions_health.py": "14e511cb8495c62b2758d2a4393da69b6617767d",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_hosts_and_registries.py": "2effa35a668f3daff51f5651a479844117c73835",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_identity_live_sources.py": "ad20963bd66f43d5aa95290689b2b360913e1a52",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_identity_sources.py": "92e6468688108f283aa6131eaf0c6f5bb36e2219",
@@ -8355,7 +8355,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "e5f5109e7065987b4e1564cc08801f5252f37966"
+  "memlog": "493b6ad42565a99327b5dcb69c0c7155654a965d"
  },
  "steward/python-foundry-cutover": {
   "files": {},
