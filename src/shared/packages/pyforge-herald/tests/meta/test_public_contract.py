@@ -1066,7 +1066,7 @@ def test_74_5_cap_tokens_read_prefixed_ids_by_their_spec() -> None:
 
 
 def test_74_5_planted_another_specs_capability_with_a_herald_number_is_named_with_its_verb() -> None:
-    """A verb's row lists herald's CAP-4; the verb cites steward's STEWRD-CAP-4, which is not herald's."""
+    """A verb's row lists HERALD-CAP-4; the verb cites steward's STEWRD-CAP-4, which is not herald's."""
     _, capabilities = contract_verbs(_planted_tables()["CLI verbs"])
     texts = verb_help_texts(_planted_parser())
     texts["herald deck derive"] += '\n    """``herald deck derive`` (STEWRD-CAP-4)."""'

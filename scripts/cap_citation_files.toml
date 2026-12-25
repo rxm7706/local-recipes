@@ -33,6 +33,8 @@
 "**/*[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*/**" = "a file in a folder named by its date"
 ".bmad-loop/**" = "bmad-loop's run records"
 "src/shared/packages/pyforge-doctor/tests/fixtures/chain/resolution-lines-7782858300.txt" = "a byte-for-byte copy of the 80 resolution lines commit 7782858300 (the deferral burn-down audit, 2026-11-29) added to the ledger: dated records, kept as that commit wrote them"
+"presentations/pyforge-steward/project/PyForge Steward Infographic standalone.html" = "steward's poster: the stamp of the infographic deck derived from it holds its hash, so a changed comment reds `deck-currency` until herald re-derives the deck (steward bug 164.21)"
+"presentations/pyforge-steward/project/PyForge Steward - Infographic Deck.dc.html" = "steward's infographic deck: herald derives it from the poster, whose comment it carries (steward bug 164.21)"
 
 [elsewhere]
 "AGENTS.md" = "scribe Story 44.5: the root contract"
@@ -79,8 +81,8 @@
 "tests/durations/*.json" = "test durations, keyed by test id: the timing tool writes them"
 
 [kept."scripts/bmad_v7_fold_guild.py"]
-reason = "the guild fold: its comment shows a list a Spec's name at a line's end begins"
-lines = ["`spec-pyforge-testing-charter` at a line's end qualifies the `CAP-4` that starts the next"]
+reason = "the guild fold: its comments show a list a Spec's name at a line's end begins, and the bare form judgment G03 reads"
+lines = ["`spec-pyforge-testing-charter` at a line's end qualifies the `CAP-4` that starts the next", "a bare `CAP-n` right after a word that names another Spec (`doctor CAP-92`, `vocabulary CAP-6`)"]
 
 [kept."scripts/bmad_v7_fold.py"]
 reason = "the fold: its judgment F11 comment shows the form the fold writes inside the store, qualifier and prefixed id"

@@ -385,8 +385,8 @@ jobs:
       - name: An id two branches mint carries one text (blocking — DOCTOR-CAP-110, ruling (ek) of 2026-12-19)
         run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources id-mint-collision --fail-unevaluable
 
-      # Operator ruling D3 of 2026-11-29 (steward Story 156.2, spec-pyforge-steward
-      # CAP-159): a pull request's head carries the full preflight's receipt. A full
+      # Operator ruling D3 of 2026-11-29 (steward Story 156.2,
+      # STEWRD-CAP-159): a pull request's head carries the full preflight's receipt. A full
       # `pr-preflight` that exits 0 on a clean tree posts the commit status
       # `pyforge/preflight-full` on the exact HEAD it ran; the pre-push hook runs it
       # before the push, so a detached waiter posts once the push lands. This step

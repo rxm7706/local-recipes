@@ -827,7 +827,7 @@ def test_a_slice_takes_the_first_title_in_the_order_it_is_written() -> None:
 
 def test_a_requirement_s_own_text_is_never_its_provenance() -> None:
     """Marshal Story 139.12: a Dream date in a requirement line's text cites nothing; only the map's provenance does,
-    as doctor's CAP-93 parenthetical did before the fold."""
+    as DOCTOR-CAP-93's parenthetical did before the fold."""
     titled = "- DOCTOR-CAP-1: the Dream entry 2026-10-26 reader. Success: x\n"
     assert core.newest_requirement_slice(titled, "DOCTOR", {"DOCTOR-CAP-1": "(ready 2026-10-27)"}) == core.CapSlice(
         first=1, last=1, prefix="DOCTOR"

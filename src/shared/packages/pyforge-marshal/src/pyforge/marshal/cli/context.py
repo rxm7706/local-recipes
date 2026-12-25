@@ -584,8 +584,8 @@ def _print_text(data: dict[str, object], findings: list[Finding], verdict: objec
 
 
 def run_context_bundle(args: argparse.Namespace) -> int:
-    """CLI entry for ``marshal context bundle`` (Story 46.2, spec-pyforge-
-    marshal CAP-192). Assembles the canonical, digest-pinned context bundle
+    """CLI entry for ``marshal context bundle`` (Story 46.2,
+    MARSHL-CAP-192). Assembles the canonical, digest-pinned context bundle
     for one epic from already-declared, already-resolved data only -- no
     scribe subprocess, so two harnesses on the same commit produce
     byte-identical bundles deterministically."""
@@ -716,8 +716,8 @@ def run_context_advisory(
     process: PosixProcess | None = None,
     fs: FsPort | None = None,
 ) -> int:
-    """CLI entry for ``marshal context advisory`` (Story 46.6, spec-pyforge-
-    marshal CAP-193, fold-remint of spec-marshal-token-economy CAP-20).
+    """CLI entry for ``marshal context advisory`` (Story 46.6,
+    MARSHL-CAP-193, fold-remint of spec-marshal-token-economy CAP-20).
     ``scribe``/``process``/``fs`` are injection seams so tests drive kit
     probing, process execution and the journal write without touching a
     real install."""

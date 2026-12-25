@@ -6,7 +6,7 @@
   "source_authority": "internal",
   "source_repo": "src/shared/packages/pyforge-steward",
   "source_root": "src/shared/packages/pyforge-steward",
-  "source_commit": "2eb1b04391e88c550cc4f6550121c6ce28ccfe77",
+  "source_commit": "b61859615c69ba4eeaf95b93115be2c8d6268cc2",
   "source_ref": "local",
   "confidence_tier": "Forge",
   "spec_version": "1.3",

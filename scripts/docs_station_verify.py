@@ -1,6 +1,6 @@
 """Generator: ``docs/reference/station-verify-commands.md`` from each
-station's ``marshal-policy.toml`` (doctor Story 60.2, spec-pyforge-doctor
-CAP-84: the seventh reference-page generator, in the Story 30.3 pattern).
+station's ``marshal-policy.toml`` (doctor Story 60.2,
+DOCTOR-CAP-84: the seventh reference-page generator, in the Story 30.3 pattern).
 
 One row per station's ``marshal-policy.toml``, beside its initiative ticket
 (doctor Story 83.8: the folder comes from ``pyforge.core.planning_store``,

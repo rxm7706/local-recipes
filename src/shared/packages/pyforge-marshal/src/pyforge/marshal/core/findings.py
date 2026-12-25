@@ -868,8 +868,8 @@ rather than absorbing it. Neither code changes what a self-reconciled
 session does: a branch whose own memlog already names every changed path
 produces no entry, no stamp, and neither finding.
 
-Story 80.1 ("a dispatch landing waits for its PR's checks", spec-pyforge-marshal
-CAP-284) adds two more codes to ``dispatch_land.py``'s ``MRS-DISP-*`` area, closing
+Story 80.1 ("a dispatch landing waits for its PR's checks",
+MARSHL-CAP-284) adds two more codes to ``dispatch_land.py``'s ``MRS-DISP-*`` area, closing
 the gap the 2026-10-01 landings exposed (doctor 38.3 merged with
 ``Detectors / scripts-suite`` already failing; steward 80.1 merged with Platform CI
 and Detectors still pending): ``main`` has no branch protection, and the landing
@@ -1224,7 +1224,10 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # drift is advisory and must not change the rendered-report exit code.
 # `MRS-MDL-002` (one or more harness live lists unavailable) and
 # `MRS-MDL-003` (unchecked catalog providers) classify WARN for the same
-# rendered-report exit tier.
+# rendered-report exit tier. `MRS-MDL-004` (`--write` asked for a snapshot
+# and the slug names neither a station nor `guild`, so there is no initiative
+# folder to write it in; marshal bug 139.31) classifies ERROR, as
+# `MRS-MATRIX-002` does.
 # Story 6.6 (the conformance matrix, FR-45/SM-6/AD-31/AD-37) adds
 # `cli/adapters.py`'s own `run_adapters_matrix` (`marshal adapters matrix`)
 # -- a NEW area, `MRS-MATRIX-*`, reusing `MRS-ADP-001` verbatim for its one
@@ -1234,7 +1237,8 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # name from their own sibling commands, re-reported under this command's
 # own area) classifies WARN, mirroring `MRS-ADP-016`/`MRS-SMOKE-007`'s own
 # "degrades to empty, never blocks" tier. `MRS-MATRIX-002` (writing the
-# tracked matrix file failed) classifies ERROR, mirroring
+# tracked matrix file failed, or the slug names no initiative and so has no
+# folder to write it in) classifies ERROR, mirroring
 # `MRS-ADP-015`/`MRS-SMOKE-006`'s own "a real write was attempted and
 # failed" tier -- the envelope still reports the computed `data.rows`.
 # Story 6.9 (tool-surface rendering and preflight probe, AD-43/the Q-11
@@ -1582,6 +1586,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-MDL-001",
         "MRS-MDL-002",
         "MRS-MDL-003",
+        "MRS-MDL-004",
         "MRS-MATRIX-001",
         "MRS-MATRIX-002",
         "MRS-ENTRY-001",
@@ -2142,8 +2147,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Story 139.13).
         "MRS-CTX-001",
         "MRS-CTX-002",
-        # Story 46.1 (a bare clone bootstraps the substrate, spec-pyforge-
-        # marshal CAP-192): `marshal context bootstrap` / `context pack`.
+        # Story 46.1 (a bare clone bootstraps the substrate,
+        # MARSHL-CAP-192): `marshal context bootstrap` / `context pack`.
         # 003 WARN (a member was rebuilt locally -- names the command run
         # and why the fetch did not serve it); 004 UNEVALUABLE (a member
         # was neither fetched nor rebuilt); 005 WARN (a fetched pack was

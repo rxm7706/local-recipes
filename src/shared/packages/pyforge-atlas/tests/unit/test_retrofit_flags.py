@@ -1,4 +1,4 @@
-"""Two-state tests for atlas's CAP-7 retrofit kill switches (Epic 42; FTFLAG-CAP-7).
+"""Two-state tests for atlas's FTFLAG-CAP-7 retrofit kill switches (Epic 42).
 
 Each key runs ON and OFF through ``pyforge.testing_kit.flags.flag_states`` and a flagd FILE tree in the same
 state. OFF: the MCP trigger and read tools raise ``AtlasMCPError`` naming the flag before any session is

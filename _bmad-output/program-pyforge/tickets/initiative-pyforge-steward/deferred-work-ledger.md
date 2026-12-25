@@ -9914,6 +9914,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
   verified: 2026-12-24 — still-open — no such session has been run, and its steps change with Skill Forge 14.2.0 (steward Story 173.1): run `skf-init-forge` first; compile one skill with `skf-quick-skill` or `skf-create-skill`; see a real folder under `.agents/skills/` (`skills_output_folder` of `[modules.skf]`, _bmad/custom/config.toml:24) and nothing new under the harness folders; add the name to `docs/governance/estate-skills.toml`; run `python -m pyforge.steward.skill_forge link NAME` (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:56); `skill-lock-check` exits 0; then `skf-export-skill` and `skf-update-skill` on it, as the row's evidence says
 
+  verified: 2026-12-25 — still-open — only the compile of a new skill is unshown: `skf-update-skill` and `skf-export-skill` ran on steward's own skill on 2026-12-16, as the plan of steward Story 165.10 records (_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-steward-s-own-skill-and-persona-read-v7-plan.md:170), so the title is wrong about those two
+
 ### DW-steward-164-7-3: The eighteen-folder equality test, and since the fix of 2026-12-12 the two-file test beside it, skip in CI's steward live job, which installs only the `pyforge-steward` environment, so the packaged source they compare with is absent there.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-skill-forge-12-runs-beside-v7-and-the-station-br-plan.md`
@@ -11170,13 +11172,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-every-live-citation-of-a-capability-takes-its-pr-plan.md`
   summary: 43 citations the rewrite cannot place stay as written and are printed on every run with their reason: a station's name stands just before a bare id, a line names two Specs before it, a bare id the flag Spec's line cannot own, or a list the flag Spec begins that continues with marshal's own number (kept whole, as written)
-  evidence: `python scripts/cap_citation_rewrite.py` lists each: `docs-site/src/lib/nav.ts:2` (`doctor CAP-90`), `pixi.toml:1500` (a line naming doctor's and herald's Specs), the eleven `spec-feature-flag-governance CAP-7; CAP-<n>` lists of marshal's package (each list is two of the 43, its head and its member), such as `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py:385`, the bare `CAP-6 (c)` of `src/shared/packages/pyforge-steward/src/pyforge/steward/frames.py:52` (the same file cites the steward Spec's CAP-6 (c)), and one qualified citation of a fourth capability-ledger capability no Spec defines, recorded under `[unresolved]` in `scripts/cap_citation_files.toml`. A bare id is never a finding of the check; each needs a reader's judgment.
-  location: docs-site/src/lib/nav.ts:2
+  evidence: `python scripts/cap_citation_rewrite.py` lists each: `src/shared/packages/django-pyforge/src/django_pyforge/station_client.py:21` (`CAP-6`, `unifying` stands just before it), `pixi.toml:1489` (a line naming doctor's and herald's Specs), the eleven `spec-feature-flag-governance CAP-7; CAP-<n>` lists of marshal's package (each list is two of the 39 listed on 2026-12-25, its head and its member), such as `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py:385`, the bare `CAP-6 (c)` of `src/shared/packages/pyforge-steward/src/pyforge/steward/frames.py:53` (the same file cites the steward Spec's CAP-6 (c)), and one qualified citation of a fourth capability-ledger capability no Spec defines, recorded under `[unresolved]` in `scripts/cap_citation_files.toml`. A bare id is never a finding of the check; each needs a reader's judgment.
+  location: src/shared/packages/django-pyforge/src/django_pyforge/station_client.py:21
   origin: spec-deferred b9a0d839e773 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-18 — still-open — the 43 citations the rewrite cannot place are still printed with their reasons on every run (`python scripts/cap_citation_rewrite.py --list`); each needs its owner's reading of which Spec it means, in files of other stations and the docs site (docs-site/src/lib/nav.ts:2)
+  verified: 2026-12-25 — still-open — `python scripts/cap_citation_rewrite.py` lists 39 citations it cannot place, each with its reason. Steward bug 164.21 gave the ids that stood right after a station's name their prefix, `docs-site/src/lib/nav.ts:2` among them, so the evidence and the location now name a citation that is still listed (src/shared/packages/django-pyforge/src/django_pyforge/station_client.py:21)
 
 ### DW-steward-165-13-3: 439 citations in 92 files the list sets aside as `[elsewhere]` (station skills and personas 375, decks 23, the operator's own files 20, instruction files and generated pages 21) wait for the Story or the operator that owns each file
 
@@ -11199,7 +11202,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 0686c6dfd165 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — fixed: steward bug 164.21. A bare `CAP-n` right after a station's name is read as that station's own Spec's (scripts/cap_citation_rewrite.py:206). The eight names come from the rows of the map's table whose initiative bears the Spec's name (scripts/cap_citation_rewrite.py:192), so the table's `cited_by` lists are as they were. The rewrite writes the prefixed id, and a number the Spec does not have is named and stays: `tests/scripts/test_cap_citation_rewrite.py::test_a_bare_id_right_after_a_stations_name_is_that_stations_own`, `tests/scripts/test_cap_citation_rewrite.py::test_a_stations_name_begins_a_list_and_names_a_spec_as_a_specs_name_does`, `tests/scripts/test_cap_citation_rewrite.py::test_a_number_the_stations_spec_does_not_have_is_named_and_stays`, `tests/scripts/test_cap_citation_rewrite.py::test_a_citation_by_a_stations_name_guards_its_item_as_a_specs_name_does`, `tests/scripts/test_cap_citation_rewrite.py::test_no_other_word_is_read_as_a_station`, `tests/scripts/test_cap_citation_rewrite.py::test_the_real_map_gives_the_eight_stations_and_each_ones_prefix`. The possessive (`doctor's CAP-n`) stays as written, with a list it begins, and is named for a person to write (scripts/cap_citation_rewrite.py:257), since it may mean another Spec's capability: `tests/scripts/test_cap_citation_rewrite.py::test_a_stations_possessive_stays_as_written_and_is_named_with_its_own_id`, `tests/scripts/test_cap_citation_rewrite.py::test_what_stands_beside_a_stations_possessive`. So does a citation whose Spec's or station's name, whole or cut at a hyphen, ends the line above (scripts/cap_citation_rewrite.py:226): `tests/scripts/test_cap_citation_rewrite.py::test_a_citation_split_over_two_lines_stays_as_written_and_is_named`, `tests/scripts/test_cap_citation_rewrite.py::test_what_stands_beside_a_split_citation`, `tests/scripts/test_cap_citation_rewrite.py::test_a_line_of_code_begins_no_split_citation`, `tests/scripts/test_cap_citation_rewrite.py::test_a_citation_split_over_two_lines_guards_its_item_too`. The check exits 1 on a new one of each form in a live file (scripts/cap_citation_check.py:83): `tests/scripts/test_cap_citation_check.py::test_exits_1_on_a_new_citation_by_a_stations_bare_name`, `tests/scripts/test_cap_citation_check.py::test_exits_1_on_a_split_citation_and_on_a_list_a_stations_name_begins`.
   verified: 2026-12-18 — still-open — the form `<station> CAP-n` is still no form the id map's table lists (docs/foundry/capability-id-map.yaml:16, read 2026-12-18); adding a form to the map is a requirement decision of STEWRD-CAP-195, and its 33 citations sit in other stations' files
 
 ### DW-steward-165-13-5: The team-memory record fleet-landing-pass-liveness cites `FR-195 CAP-2` and `CAP-3` with no Spec named, so its description, its hub line and its heading keep the form; the Spec could not be placed from the record
@@ -11398,7 +11402,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 3911e80bca06 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — duplicate of DW-marshal-139-31-1: the fix is in marshal's code (marshal bug 139.31, src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2327), so marshal's row names the tests and carries the proof
   verified: 2026-12-18 — still-open — `marshal adapters matrix` still writes under `planning-artifacts/conformance/matrix/` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:372, read 2026-12-18); moving it needs a change to marshal:AD-37, a requirement change in marshal's code, not this lane's
 
 ### DW-steward-165-9-8: `is_tracked_story_spec_path` knows only v6 story specs, so the pre-verify frontmatter collapse (MRS-GATE-022, Story 96.1) never runs on a ticket-tree plan
@@ -11692,4 +11697,103 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 6b89b043f5f1 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
   promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`.
+  evidence: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`. The words fit `STEWRD-CAP-9`, the BMAD pre-flight's report of each retired skill (`spec-bmad-method-core-upgrade CAP-1` in the map), and `STEWRD-CAP-1` is `steward keys`. The surface changes by a `retro:` commit, so the id moves with mason's next one. Severity: low.
+  location: .agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187
+  origin: spec-deferred 6519639da258 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-2: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring).
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring).
+  evidence: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring). Measured on 2026-12-25 with a script that reads through their planner: 3,586 unprefixed `CAP-n` in 976 live files that neither script changes or names, 2,868 of them under `src/shared/packages/`; 134 stand right after `<station> Story N.M` and a bracket, a slash, a comma or a semicolon, as in `steward Story N.M (CAP-n)`. The count takes in 156 later ids of a list whose first id is unread, and 186 that stand after a Spec's name written in capitals, as in `SPEC-pyforge-core CAP-5`; it leaves out the ids that continue a prefixed or qualified citation, those after a Spec's name in small letters that the map does not list, and the 16 bare ids the rewrite prints. The success line of STEWRD-CAP-195 asks that no live file cites a capability in a form of before the move, and the map lists no such form, so somebody has to decide whether a bare `CAP-n` is one, and which Spec each of them means. Severity: medium.
+  location: scripts/cap_citation_rewrite.py:45
+  origin: spec-deferred a4545b3099be — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-3: Neither script reads 287 live citations that name a Spec: 96 as `SPEC-pyforge-core CAP-n` in 70 files (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156`), 90 after another Spec's name in capitals in 51 files (`.gitignore:31`, `SPEC-marshal-token-economy CAP-2`), and 101 after the small-letter name of a Spec that was folded into a station's in 65 files (`.github/workflows/detectors.yml:287`, `spec-conda-forge-expert-rebuild CAP-3`).
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: Neither script reads 287 live citations that name a Spec: 96 as `SPEC-pyforge-core CAP-n` in 70 files (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156`), 90 after another Spec's name in capitals in 51 files (`.gitignore:31`, `SPEC-marshal-token-economy CAP-2`), and 101 after the small-letter name of a Spec that was folded into a station's in 65 files (`.github/workflows/detectors.yml:287`, `spec-conda-forge-expert-rebuild CAP-3`).
+  evidence: Neither script reads 287 live citations that name a Spec: 96 as `SPEC-pyforge-core CAP-n` in 70 files (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156`), 90 after another Spec's name in capitals in 51 files (`.gitignore:31`, `SPEC-marshal-token-economy CAP-2`), and 101 after the small-letter name of a Spec that was folded into a station's in 65 files (`.github/workflows/detectors.yml:287`, `spec-conda-forge-expert-rebuild CAP-3`). `docs/foundry/capability-id-map.yaml` gives the new id for 282 of them: the 96 by the row `CORE` of its `prefixes`, the others by `cited_as`; 5 have no row there. The 186 in capitals are inside the count of the bullet above, the 101 are not. Counted on 2026-12-25 by the second closure check of Epic 164, through the rewrite's own file list. Severity: low.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156
+  origin: spec-deferred 90ce4b598e9d — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-4: The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm.
+  evidence: The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm. Severity: low.
+  location: scripts/cap_citation_rewrite.py:114
+  origin: spec-deferred 81750686a70d — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-5: An id inside a Python string is read by neither script beyond the ones DW-steward-165-13 counts: 572 mentions in 103 live `.py` files stand with no name before them, 106 of them in 38 files outside the tests.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: An id inside a Python string is read by neither script beyond the ones DW-steward-165-13 counts: 572 mentions in 103 live `.py` files stand with no name before them, 106 of them in 38 files outside the tests.
+  evidence: An id inside a Python string is read by neither script beyond the ones DW-steward-165-13 counts: 572 mentions in 103 live `.py` files stand with no name before them, 106 of them in 38 files outside the tests. `scripts/cap_citation_rewrite.py:45` reads comments and docstrings only. Found by the second closure check of Epic 164. Severity: low.
+  location: scripts/cap_citation_rewrite.py:45
+  origin: spec-deferred 311f9b386f19 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-6: The tag `pre-bmad-v7` is no longer on GitHub: `git ls-remote --tags origin` on 2026-12-25 lists `pages-site` and `substrate-nightly` only.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: The tag `pre-bmad-v7` is no longer on GitHub: `git ls-remote --tags origin` on 2026-12-25 lists `pages-site` and `substrate-nightly` only.
+  evidence: The tag `pre-bmad-v7` is no longer on GitHub: `git ls-remote --tags origin` on 2026-12-25 lists `pages-site` and `substrate-nightly` only. The repository was created again on 2026-12-20 from one commit, after the move, so the last v6 commit is not in it. `docs/governance/guild-roster.json:450` and `docs/governance/rulesets/protected-refs.json:85` still protect the tag, and `docs/how-to/cut-over-to-bmad-v7.md:107` still checks the merge against it. The success line of STEWRD-CAP-199 names the tag. Severity: low.
+  location: docs/governance/guild-roster.json:450
+  origin: spec-deferred e1596b176855 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-7: The active `pyforge-doctor` skill 0.1.8 cites the station contract by its v6 path (`.agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md:125`) until the operator's attended rebuild with `skf-update-skill`; `scripts/v6_planning_path_baseline.toml:74` gives that reason and no open row tracked it.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: The active `pyforge-doctor` skill 0.1.8 cites the station contract by its v6 path (`.agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md:125`) until the operator's attended rebuild with `skf-update-skill`; `scripts/v6_planning_path_baseline.toml:74` gives that reason and no open row tracked it.
+  evidence: The active `pyforge-doctor` skill 0.1.8 cites the station contract by its v6 path (`.agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md:125`) until the operator's attended rebuild with `skf-update-skill`; `scripts/v6_planning_path_baseline.toml:74` gives that reason and no open row tracked it. Severity: low.
+  location: .agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md:125
+  origin: spec-deferred b9c7f472a28b — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-20: The guild-cover test accepts a Story whose plan and result file disagree on `status`: it reads the file the cover cites (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73`).
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-a-guild-cover-may-rest-on-a-story-s-result-file-result.md`
+  summary: The guild-cover test accepts a Story whose plan and result file disagree on `status`: it reads the file the cover cites (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73`).
+  evidence: The guild-cover test accepts a Story whose plan and result file disagree on `status`: it reads the file the cover cites (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73`). `_bmad/method/scripts/tickets.py` refuses such a tree, so no live case exists. From the review of 2026-12-24. Severity: low.
+  location: src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73
+  origin: spec-deferred 80c1d14d5be6 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-20-2: The guild-cover test does not compare a minted key with the `v6_key` of another entry of the epic (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86`), so two entries could share one key; none does today.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-a-guild-cover-may-rest-on-a-story-s-result-file-result.md`
+  summary: The guild-cover test does not compare a minted key with the `v6_key` of another entry of the epic (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86`), so two entries could share one key; none does today.
+  evidence: The guild-cover test does not compare a minted key with the `v6_key` of another entry of the epic (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86`), so two entries could share one key; none does today. From the review of 2026-12-24. Severity: low.
+  location: src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86
+  origin: spec-deferred e7170cb85296 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open

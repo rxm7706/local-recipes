@@ -18,8 +18,8 @@ are given when run from inside that package. The CI lane
 (``.github/workflows/lint-types.yml``) and the ``pr-preflight`` leg call the
 pixi tasks that call this script verbatim, so local and runner cannot diverge.
 
-Each environment keeps its own mypy cache (steward Story 106.1, ``spec-pyforge-steward``
-CAP-159). ``pr-preflight`` runs the ``mypy`` task in ``pyforge-guild`` and in
+Each environment keeps its own mypy cache (steward Story 106.1,
+STEWRD-CAP-159). ``pr-preflight`` runs the ``mypy`` task in ``pyforge-guild`` and in
 ``pyforge-foundry-full`` at the same time (atlas Story 31.1), and CI's ``lint-types`` job
 runs both in one checkout. The two environments resolve third-party imports differently,
 so with mypy's default ``.mypy_cache`` each run rewrote the other's entries. The ``mypy``

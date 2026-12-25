@@ -53,3 +53,19 @@ A closure check will have to weigh:
 - The scope is the epic alone.
 - The operator's ruling of 2026-12-24 that epics whose Stories all read `done` close was read as settling the order of closing, not as accepting any clause above. If the operator accepts them as open, the verdict becomes `accepted-with-open-items`.
 - No gate, suite or installer was run. `tickets.py status` and `trace` were run, both read only. The capabilities' success clauses were not re-proved one by one; the markers and the ledger rows are taken as the estate's record.
+
+## Since this retrospective (2026-12-25)
+
+The text above stands as written on 2026-12-24. The epic closed on 2026-12-25; the closing line is in the initiative's `.memlog.md`. These statements no longer match the tree.
+
+- Epic summary: the epic holds 21 tickets, 20 Stories and one bug (164.21, a capability cited by a station's bare name), all `done`.
+- Environment improvements, item 1: none of the epic's 37 requirement copies differs from its owner's line.
+- STEWRD-CAP-16 is retired by the operator's word.
+- STEWRD-CAP-165: the live rulesets equal the declared ones (`protected-refs-ruleset-check`, exit 0 on 2026-12-25). Three harness hooks stay open.
+- STEWRD-CAP-191 and STEWRD-CAP-193: `skf-update-skill` and `skf-export-skill` ran on steward's own skill on 2026-12-16, as the plan of Story 165.10 records. What is unshown is the compile of a new skill.
+- STEWRD-CAP-195: DW-steward-165-13-4 is resolved; the marker names DW-steward-164-21-2 and DW-steward-164-21-3.
+- STEWRD-CAP-197: DW-steward-165-9-7 is resolved since marshal bug 139.31. One write of a v6 path stays for marshal Story 139.24 (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:1923`).
+- STEWRD-CAP-199: the tag `pre-bmad-v7` is no longer on GitHub (DW-steward-164-21-6).
+- Stale requirement text: the copies of STEWRD-CAP-15, STEWRD-CAP-193 and STEWRD-REQ-66 now say Skill Forge comes from its module-set row.
+- Open rows: 57 rows that name this epic's Stories are open, 49 `low` and 8 `medium`. The new medium row is DW-steward-164-21-2.
+- Verdict: under the Assumptions above it reads `accepted-with-open-items`, for the terms in the entry of 2026-12-25 in `docs/dreams/pyforge-steward.md` and for no other.

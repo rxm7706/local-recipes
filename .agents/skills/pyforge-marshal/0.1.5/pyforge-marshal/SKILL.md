@@ -64,7 +64,8 @@ ticket's plan or its result file, each verb of the parser has a row and a paragr
 `pyproject.toml` name the lines they are about. The extract at that source has the same 167 exports at the
 same lines. On the same day marshal Story 142.6 corrected where a follow-up is read (a plan a v7.3.0 build
 wrote into, too), added which file a launch reads in a reused worktree, and moved each citation, and each
-`source_line` of the provenance map, whose line it had moved. The exports are the same 167.
+`source_line` of the provenance map, whose line it had moved. The exports are the same 167. Marshal bug
+139.31 then corrected where `adapters matrix` and `adapters models --write` write; no cited line moved.
 
 ## Description
 

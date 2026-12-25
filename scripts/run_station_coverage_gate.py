@@ -18,8 +18,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
-# coverage_gate.py is a scripts/ sibling (spec-coverage-gate-independence
-# CAP-1, doctor Story 24.1: the evaluator moved out of pyforge.marshal so no
+# coverage_gate.py is a scripts/ sibling
+# (GATCOV-CAP-1, doctor Story 24.1: the evaluator moved out of pyforge.marshal so no
 # station governs its own CI gate). Insert this file's own directory
 # explicitly so the import resolves whether this driver is executed directly
 # (`python scripts/run_station_coverage_gate.py`, which Python already

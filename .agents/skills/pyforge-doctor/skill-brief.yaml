@@ -129,6 +129,7 @@ scope:
     blocking step, and the --window-days flag.
     source_commit set to 4947877b81 on 2026-12-24, the last commit that changed the package's source; the
     commit it named before left with the history of before 2026-12-20. Carry: nothing else moved.
+    Set to 831d4b80e8 on 2026-12-25, after a later change of the source; nothing else moved.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

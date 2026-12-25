@@ -32,8 +32,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
-# coverage_gate.py is a scripts/ sibling (spec-coverage-gate-independence
-# CAP-1, doctor Story 24.1: the evaluator moved out of pyforge.marshal so no
+# coverage_gate.py is a scripts/ sibling
+# (GATCOV-CAP-1, doctor Story 24.1: the evaluator moved out of pyforge.marshal so no
 # station governs its own CI gate). Insert this file's own directory
 # explicitly so the import resolves whether this driver is executed directly
 # (`python scripts/coverage_gates_ci.py`, which Python already prepends) or
@@ -62,8 +62,8 @@ def _normalize_base(base: str) -> str:
     push-to-main run die with "unknown revision 'origin/<sha>'"
     (2026-08-24 -> 2026-09-04).
 
-    Full refname, never the short ``origin/<name>`` (spec-coverage-gate-
-    independence CAP-4, doctor Story 32.1): git resolves a short name to a
+    Full refname, never the short ``origin/<name>``
+    (GATCOV-CAP-4, doctor Story 32.1): git resolves a short name to a
     local branch or tag of that name before ``refs/remotes/<name>``, so a
     stray local ``origin/main`` at HEAD made the diff empty and the gate pass
     having judged nothing. An ``origin/<name>`` revision expression

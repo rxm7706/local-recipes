@@ -1,5 +1,5 @@
-"""``herald deck sync-all`` -- the refresh run's one command (spec-pyforge-herald
-CAP-36, as amended 2026-11-28): for every deck under ``presentations/``, or one
+"""``herald deck sync-all`` -- the refresh run's one command
+(HERALD-CAP-36, as amended 2026-11-28): for every deck under ``presentations/``, or one
 ``--slug``, re-derive the facts and the derived files from the deck's tracked
 sources, in order, and print a per-deck report.
 

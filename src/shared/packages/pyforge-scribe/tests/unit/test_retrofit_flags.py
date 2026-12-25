@@ -1,4 +1,4 @@
-"""Two-state test for scribe's CAP-7 retrofit kill switch (Epic 29; FTFLAG-CAP-7).
+"""Two-state test for scribe's FTFLAG-CAP-7 retrofit kill switch (Epic 29).
 
 ``pyforge.scribe.bmad_estate_catalog`` (SCRIBE-CAP-32, Story 29.1) runs ON and OFF through
 ``pyforge.testing_kit.flags.flag_states`` and a flagd FILE tree in the same state. OFF: `scribe catalog bmad-estate`

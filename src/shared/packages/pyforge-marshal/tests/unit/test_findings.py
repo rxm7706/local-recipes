@@ -221,6 +221,7 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-MDL-001",
             "MRS-MDL-002",
             "MRS-MDL-003",
+            "MRS-MDL-004",
             "MRS-MATRIX-001",
             "MRS-MATRIX-002",
             "MRS-ENTRY-001",

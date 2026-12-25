@@ -16,6 +16,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from pyforge.core import planning_store
 
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.cli import adapters as adapters_cli
@@ -154,8 +155,8 @@ def test_sentinel_key_never_reaches_output_and_redirect_target_gets_nothing(
 
     out = capsys.readouterr().out
     snapshot = (
-        tmp_path
-        / "_bmad-output/projects/pyforge-marshal/planning-artifacts/model-lists"
+        planning_store.initiative_dir(tmp_path, "pyforge-marshal")
+        / "model-lists"
         / f"model-list-{date.today().isoformat()}.json"
     ).read_text(encoding="utf-8")
     assert code == 0
