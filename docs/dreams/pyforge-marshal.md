@@ -16249,3 +16249,5 @@ What follows is the lead's design under the operator's ruling of this date, "Mar
 - Any other plan reads as it did before.
 
 Owner `spec-pyforge-marshal` (Epic 142, Story 142.6; MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-269).
+
+The review of Story 142.6 on the same day found that the design above leaves one clause of MARSHL-CAP-314 unmet: a build that stops blocked in a file that already holds an earlier build's `## Auto Run Result` still reads as stopped from outside, because such a file is judged by its `baseline_revision`, which v7.3.0 keeps or leaves out. The lead amends the design. Marshal starts no session on a file that reads `blocked`, so a `blocked_reason` beside `status: blocked` in a ticket's plan or result file was written during the run that ends on it, whatever headings the file holds: the supervisor takes it first, and compares a baseline only where the file gives no `blocked_reason`. The journal's reason for a plan is read as a result file's is, in any form YAML has for a text, so the two rows the build opened (DW-marshal-142-6-1 and DW-marshal-142-6-2) close with it.
