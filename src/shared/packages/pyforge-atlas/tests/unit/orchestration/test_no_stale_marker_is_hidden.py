@@ -88,7 +88,7 @@ def _put_a_good_store(dataset: Any) -> None:
         path.write_text("{}" if hasattr(type(dataset), "_cache_path") else "[]", encoding="utf-8")
 
 
-def test_a_good_read_of_a_refresh_store_removes_what_a_degraded_read_said_and_nothing_else(catalog):
+def test_a_good_read_of_a_refresh_store_removes_what_a_degraded_read_said_and_nothing_else(catalog, tmp_path):
     """A read that finds no store, or one it cannot read, marks it. The read tools show that marker, so it must go when
     a read finds the store there: an operator who copies a store in would read "store absent" beside its rows. What a
     refresh said stays until a refresh answers it."""
@@ -97,6 +97,8 @@ def test_a_good_read_of_a_refresh_store_removes_what_a_degraded_read_said_and_no
         if not isinstance(dataset, (ExternalRefreshDataset, _ParquetRefreshStore)):
             continue
         checked.add(type(dataset).__name__)
+        # A ``conf/local`` of the operator's can name a real store: never write over one.
+        assert tmp_path in _store_file(dataset).absolute().parents, f"{name}: refusing to write outside {tmp_path}"
         dataset.load()
         absent = dataset.staleness()
         _put_a_good_store(dataset)

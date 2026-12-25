@@ -36,7 +36,6 @@ from __future__ import annotations
 
 import datetime
 import os
-import re
 import stat
 import warnings
 from dataclasses import dataclass
@@ -75,11 +74,6 @@ class ProvenanceInfo:
     build_stamp: str | None
     build_stamp_newest: str | None = None
     reason: str | None = None
-
-    def __post_init__(self) -> None:
-        """Story 10.8: a marker's reason can quote an error's text, and with it a URL's ``user:password@``."""
-        if self.reason is not None:
-            object.__setattr__(self, "reason", re.sub(r"(?<=://)[^/\s]+@", "", self.reason))
 
 
 def _iso(epoch_seconds: float) -> str:

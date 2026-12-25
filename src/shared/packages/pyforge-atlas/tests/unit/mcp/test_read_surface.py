@@ -734,6 +734,7 @@ def test_read_dataset_never_dates_a_host_or_registry_store_by_its_file(kind, tmp
 
     ds._mark_stale("refresh failed: HTTPError: 401 for url: https://robot:s3@cret@mirror.invalid/simple/")
     assert _read(ds, monkeypatch)["reason"].endswith("401 for url: https://mirror.invalid/simple/")
+    assert "cret" not in ds._staleness_path.read_text(encoding="utf-8")  # the catalog index gives the file's own text
 
     ds._clear_stale()
     assert _read(ds, monkeypatch)["reason"] == nothing

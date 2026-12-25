@@ -264,6 +264,8 @@ correct behavior, not a bug.
 **No node decides freshness.** A refresh node hands a source store a cadence with the request, and the store decides
 whether it is due. The cadence is a value under `ttls:`, save for `vulnerability_vdb_store` and
 `vulnerability_osv_offline_store`, whose cadence is the one under `refresh_cadences:`.
+`vulnerability_basilisk_raw` and `vulnerability_basilisk_detail_raw` are handed none: they are asked on every run, and
+a flag and a credential switch decide.
 `pyforge.atlas.hooks.ProjectHooks` also sets each incremental dataset's TTL from `params:ttls.<name>`; that dataset is
 written after the fetch, so the verdict it gives gates nothing.
 

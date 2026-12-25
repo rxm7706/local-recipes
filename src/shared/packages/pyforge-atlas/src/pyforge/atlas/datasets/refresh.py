@@ -58,6 +58,7 @@ from __future__ import annotations
 import io
 import json
 import logging
+import re
 import tempfile
 import time
 import zipfile
@@ -200,6 +201,11 @@ class StalenessMarker:
     reason: str
     marked_at: int = field(default_factory=lambda: int(time.time()))
     last_good_exists: bool = False
+
+    def __post_init__(self) -> None:
+        """Story 10.8: a reason can quote an error's text, and with it a URL's ``user:password@``. The read tools show
+        reasons, so none is kept with one: every marker written, and every one read, is made here."""
+        self.reason = re.sub(r"""(?<=://)[^/?#\s"']*@""", "", self.reason)
 
     def to_dict(self) -> dict[str, Any]:
         return {
