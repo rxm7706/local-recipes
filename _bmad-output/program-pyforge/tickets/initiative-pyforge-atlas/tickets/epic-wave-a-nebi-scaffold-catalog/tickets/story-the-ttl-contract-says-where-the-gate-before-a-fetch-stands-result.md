@@ -12,7 +12,7 @@ deferred:
       (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:249`, `:250`), and none of
       the thirteen nodes that write one hands it a time (measured by Story 2.5), so rows read fresh after any run,
       whatever their source fetched. The contract now says so
-      (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:320`). Sixteen of the 36 TTL
+      (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:325`). Sixteen of the 36 TTL
       values are read as the cadence of a source store; seven more name raw sources (`DW-atlas-2-5-4`), and thirteen
       name incremental datasets and are read by the hook alone. Two ways to make them mean something, neither chosen:
       pass each source's fetch time through, so that the verdict is a reader's measure of age; or hand the thirteen
@@ -29,7 +29,7 @@ deferred:
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
 | ATLAS-CAP-3 — the line names the dataset classes | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md:114`, its copy in this epic's file, and the capabilities companion | the decision on the initiative's memlog, written before the line; `spec-lint-check`, `chain-completeness-check`, `ticket-trace-check` | exit 0 each |
-| ATLAS-REQ-3 — the catalog contract says what decides a fetch | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:257`, `:264`, `:320` | `src/shared/packages/pyforge-atlas/tests/meta/test_catalog_contract.py`, which holds the contract to the code | `5 passed`; no line says that nodes never read a TTL or that a node calls the mask |
+| ATLAS-REQ-3 — the catalog contract says what decides a fetch | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:257`, `:264`, `:325` | `src/shared/packages/pyforge-atlas/tests/meta/test_catalog_contract.py`, which holds the contract to the code | `5 passed`; no line says that nodes never read a TTL or that a node calls the mask |
 | no code changes for this Story | its commit | `git show --stat` of the commit | no file under `src/` |
 | the row | `DW-atlas-2-4`, resolved; what is left has a row of its own | `deferred-work-check` | exit 0 |
 

@@ -261,9 +261,11 @@ A fetch TTL is a producer-side economy. A freshness contract is a consumer-side 
 A dataset can be well inside its fetch TTL and still fail the consumer gate, and that is
 correct behavior, not a bug.
 
-**No node decides freshness.** A refresh node hands a source store its TTL as the cadence of the request, and the
-store decides whether it is due. `pyforge.atlas.hooks.ProjectHooks` also sets each incremental dataset's TTL from
-`params:ttls.<name>`; that dataset is written after the fetch, so its TTL gates nothing.
+**No node decides freshness.** A refresh node hands a source store a cadence with the request, and the store decides
+whether it is due. The cadence is a value under `ttls:`, save for `vulnerability_vdb_store` and
+`vulnerability_osv_offline_store`, whose cadence is the one under `refresh_cadences:`.
+`pyforge.atlas.hooks.ProjectHooks` also sets each incremental dataset's TTL from `params:ttls.<name>`; that dataset is
+written after the fetch, so the verdict it gives gates nothing.
 
 ## Declared fetch TTLs
 
@@ -311,6 +313,9 @@ filesystem read.
 | `ot_project_1_board_raw` | 7 d | 604800 | None; identity-join source, weekly (Story 21.6) |
 | `discovery_staged_recipes_prs_raw` | 7 d | 604800 | None; identity-join source, weekly (Story 21.6) |
 
+The last column says where the legacy tool took the value from. A gate column named there gated that tool's fetch; it
+gates none here.
+
 The four distinct tiers — 1 d, 7 d, 30 d, 90 d — track how fast the *upstream* moves, not how
 fast we would like to re-run.
 
@@ -319,8 +324,8 @@ fast we would like to re-run.
 `IncrementalParquetDataset` round-trips `*_fetched_at` TTL state and exposes
 `stale_mask` / `fresh_mask`, which say which rows are older than their TTL. No node calls the mask,
 and no fetch is gated by it: the gate is the source store's (atlas Story 2.5 measured it). The stamp
-is the time the row was saved, not the time its source was fetched. A node implements **no** checkpoint, **no** backoff, and
-**no** retry. The legacy `phase_state` checkpoint table is deleted and does not return;
+is the time the row was saved, not the time its source was fetched. A node implements **no**
+checkpoint, **no** backoff, and **no** retry. The legacy `phase_state` checkpoint table is deleted and does not return;
 resumability comes from the runner plus persisted intermediate datasets.
 
 ## Identity and join keys
