@@ -28,7 +28,7 @@ fresh-machine Story (Recommended)'). A clone never carries it, so a fresh machin
 Nothing a fresh machine needs lives there. Since the move, a ticket's status is the frontmatter `status` of its plan,
 or of its result file where it has no plan, in the program tree, which git tracks, so a status travels with a pull or a
 push. A deferred finding is tracked too: a `deferred:` entry in a plan's frontmatter, an item under `## Follow-ups` of
-a result file, or a row of the initiative's `deferred-work-ledger.md`.
+a result file or of a plan a BMAD v7.3.0 build wrote into, or a row of the initiative's `deferred-work-ledger.md`.
 
 ## What a fresh machine needs
 
@@ -67,7 +67,7 @@ Tier 3 goes when the machine goes. So:
 - **Post on the pull request the evidence a reviewer needs**: the commands, their exit codes, the failing test ids and
   the proof's record. Paste it as text, never as a path on the machine.
 - **Track what another machine needs**: a ticket's status (`tickets.py mark`, which the landing runs) in its plan or
-  result file, and a deferred finding in a plan's frontmatter or the initiative's ledger.
+  result file, and a deferred finding in that file or the initiative's ledger.
 - **Leave nothing another machine needs in Tier 3.** What stays there is run output that only that machine reads.
 
 ## Prove it on your checkout

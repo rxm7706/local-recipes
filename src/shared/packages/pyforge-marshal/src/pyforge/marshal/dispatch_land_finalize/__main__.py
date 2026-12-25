@@ -5,7 +5,7 @@ imports ``cli/`` (AD-9). Marshal Story 139.6 (MARSHL-CAP-229): the landing's one
 mark of the ticket's plan ``done`` on ``origin/main`` (``dispatch_land.mark_plan_done_on_origin_main``, the ticket
 tree's own ``tickets.py mark``); a failed mark is ``MRS-DISP-071`` and exit 1. Then the primary checkout is
 fast-forwarded when it is a clean ``main``, the landed ticket's recommended follow-up review and the initiative's
-deferrals (a plan's ``deferred:`` entries, a result file's ``## Follow-ups`` bullets and the bullets of its
+deferrals (a plan's ``deferred:`` entries, the ``## Follow-ups`` bullets a v7.3.0 build leaves and the bullets of its
 ``deferred-work.md``) reach its ``deferred-work-ledger.md``, and the run is journaled under
 ``pyforge.core.planning_store.execution_dir``. No sprint ledger, feed, story spec or ``epics.md`` is read or written.
 """
@@ -273,9 +273,9 @@ def _run_deferred_work_intake(
     close: _FollowupReviewClose | None = None,
 ) -> Finding | None:
     """Story 53.2 (MARSHL-CAP-261b): promote this landing's
-    story spec's own frontmatter ``deferred:`` entries, and the bullets of
-    a result file's ``## Follow-ups`` and of the initiative's
-    ``deferred-work.md`` (marshal Story 142.2), into the project's
+    story spec's own frontmatter ``deferred:`` entries, and the bullets a
+    v7.3.0 build leaves under ``## Follow-ups`` (marshal Stories 142.2 and 142.6)
+    or in the initiative's ``deferred-work.md``, into the project's
     tracked ``deferred-work-ledger.md`` via ``scripts/deferred_work_intake.py
     --fix`` -- the hand-driven gap that script's own module docstring names
     (bmad-loop's harvest only covers loop runs, never a dispatch land).

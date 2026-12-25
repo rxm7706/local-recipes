@@ -157,6 +157,14 @@ scope:
     Quick Start table and a paragraph in Full CLI Contracts, and the paragraph
     says what the verb deletes, pushes, merges, commits or starts; each
     [SRC:...] citation of pyproject.toml lands on the setting its text names.
+    Corrected in place 2026-12-24 at 0.1.5 (marshal Story 142.6,
+    MARSHL-CAP-314): no export added or removed, and the lines of
+    cli/dispatch.py and core/dispatch.py moved. Carry: a follow-up is read in
+    a result file and in a plan whose frontmatter has a review or
+    blocked_reason key; a launch reads the file the worktree's own ticket tree
+    joins to the ticket, starts no session while it reads blocked
+    (MRS-DISP-045), and refuses a worktree whose ticket tree cannot be read
+    (MRS-DISP-005).
   rationale:
     recommended: specific-modules
     chosen: specific-modules

@@ -28,7 +28,7 @@ A developer (human or agent) captures a decision once, at the moment it's made, 
 - SCRIBE-REQ-4 (FR-4): Team-voice rewrite required ← SCRIBE-CAP-1
 - SCRIBE-REQ-5 (FR-5): Pointer stub after promotion ← SCRIBE-CAP-1
 - SCRIBE-REQ-6 (FR-6): Detect already-promoted entries (idempotency) ← SCRIBE-CAP-1
-- SCRIBE-REQ-7 (FR-7): Read-only outside `.claude/memory/` (and Scribe's own package/skill surface) ← SCRIBE-CAP-1
+- SCRIBE-REQ-7 (FR-7): Scribe's capture and promotion path shall write only inside `.agents/memory/` and Scribe's own package and skill surface ← SCRIBE-CAP-1
 - SCRIBE-REQ-8 (FR-8): Type taxonomy match ← SCRIBE-CAP-1
 - SCRIBE-REQ-14 (FR-14): CLI is the public contract ← SCRIBE-CAP-4
 - SCRIBE-REQ-15 (FR-15): Pixi workspace membership ← SCRIBE-CAP-4

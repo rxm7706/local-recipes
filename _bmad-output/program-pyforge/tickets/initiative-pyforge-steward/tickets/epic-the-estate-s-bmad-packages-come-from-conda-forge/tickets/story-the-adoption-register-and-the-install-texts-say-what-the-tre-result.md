@@ -297,3 +297,5 @@ Each in its station's environment, each exit 0: herald's `meta/test_release_comm
   there is the text of a citation and a fixture's line.
 
 2026-12-24, the second review, at `44723dc0`: `FAIL (wording)`, code and tests found sound: one sentence of medium severity (register row 9 said that the studio's own lock names the commit; the studio on the operator's machine records the branch) and six of low severity. The lead corrected the seven sentences and regenerated the estate page. Its three minor code notes are not acted on here: the installer guard of `test_provision_install_class_playbook.py` does not read an installer command with no module list, the `v7.3.0` of `docs/how-to/manticore-studio.md` is held by no test, and `cli.py` imports `suite` on each call.
+
+Verdict: closed by the lead on 2026-12-24 under the operator's rule for a review that fails on wording alone (the steward Dream's entry "How the rest of the v7.3.0 effort is built"). The review that failed did not read the corrected sentences.

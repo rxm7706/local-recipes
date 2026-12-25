@@ -33,6 +33,9 @@ doc source; every line citation is re-pointed against that tree.
 Rebuilt as 0.1.1 on 2026-11-25 (steward Story 136.10) with `skf-update-skill` at Forge
 tier over ast-grep 0.45.3, at `5f22584869`: the first Forge-tier build, over the whole
 scope the brief names, with the requirement and capability ids cited in qualified form.
+On 2026-12-24 `source_commit` moved to `4c41c80f48`, the last commit that changed this package's source. The
+commit it named at the build is not in this repository's history, which was restarted on 2026-12-20. No export
+and no citation moved.
 30 exports documented: 15 the extract matched (`main` and `discover_cli_verbs` in
 `__main__.py`, `build_server` in `mcp/server.py`, the six `mcp/tools.py` functions and
 `AtlasMCPError`, and `provenance.py`'s `ProvenanceInfo` with its four functions) and 15

@@ -6,7 +6,7 @@
   "source_authority": "internal",
   "source_repo": "src/shared/packages/pyforge-mason",
   "source_root": "src/shared/packages/pyforge-mason",
-  "source_commit": "565bde76a66af28ae5cf7b2108dc666689d2369c",
+  "source_commit": "5baf2112797e00e832cdd55066f70c25e47fcfd1",
   "source_ref": "local",
   "confidence_tier": "Forge",
   "spec_version": "1.3",

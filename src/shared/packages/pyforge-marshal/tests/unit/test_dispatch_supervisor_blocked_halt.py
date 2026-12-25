@@ -15,6 +15,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from pyforge.marshal.adapters.fs_local import FsError
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
 from pyforge.marshal.core import dispatch as dispatch_core
@@ -257,9 +259,11 @@ def test_blocked_halt_reason_no_signal_when_no_spec(tmp_path: Path) -> None:
     assert stale is False
 
 
-def test_blocked_halt_reason_no_signal_without_auto_run_result(tmp_path: Path) -> None:
+@pytest.mark.parametrize("reason", ["", 'blocked_reason: "waits on a ruling"\n'], ids=["no-reason", "blocked-reason"])
+def test_blocked_halt_reason_no_signal_without_auto_run_result(tmp_path: Path, reason: str) -> None:
     """A bare ``status: blocked`` with no ARR section is not enough signal
-    that the harness itself (rather than a hand edit) produced this halt."""
+    that the harness itself (rather than a hand edit) produced this halt. A
+    v6 story spec's ``blocked_reason`` is none either (marshal Story 142.6)."""
     fs = FakeFs()
     worktree = _worktree(tmp_path)
     _seed_spec(
@@ -267,7 +271,7 @@ def test_blocked_halt_reason_no_signal_without_auto_run_result(tmp_path: Path) -
         worktree=worktree,
         slug=_SLUG,
         story_key=_STORY_KEY,
-        text=f"---\nstatus: blocked\nbaseline_revision: '{_BASELINE}'\n---\n",
+        text=f"---\nstatus: blocked\n{reason}baseline_revision: '{_BASELINE}'\n---\n",
     )
 
     reason, stale = _blocked_halt_reason(

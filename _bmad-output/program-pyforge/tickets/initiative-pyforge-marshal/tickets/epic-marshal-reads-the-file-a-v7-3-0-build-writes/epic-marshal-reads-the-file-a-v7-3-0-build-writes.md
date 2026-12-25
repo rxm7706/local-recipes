@@ -6,6 +6,7 @@ covers: [MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-268, MARSHL-REQ-269, MARSHL-
 sources: [docs/dreams/pyforge-marshal.md]
 companions: []
 after: []
+status: done
 risk: medium
 refined: true
 ---
@@ -31,9 +32,10 @@ A dispatch of a v7.3.0 build is read as it ended: blocked when it stopped blocke
 
 ## Done when
 
-- Stories 142.1 to 142.5 are done.
+- Stories 142.1 to 142.6 and bug 142.7 are done.
 - A v7.3.0 result file that ends `built`, with its proof table, passes marshal's verification binding in a test that fails on the code as it stood.
 - A v7.3.0 result file that reads `blocked`, and one whose review failed, are each read so by a test that fails on the code as it stood.
+- A build that ends `built` with a failed review is not merged by the landing that ends its run, in a test that fails on the code as it stood.
 - A deferral a v7.3.0 build records reaches the initiative's deferred-work ledger in a test.
 - `test_skill_follows_the_v7_store.py` passes on the rebuilt skill.
 

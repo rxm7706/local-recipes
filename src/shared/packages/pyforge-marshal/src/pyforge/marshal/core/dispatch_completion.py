@@ -25,8 +25,8 @@ class DispatchSessionVerdict(StrEnum):
     #: Story 51.11 (CAP-258): the session halted on its own tracked spec's
     #: ``status: blocked`` but exited before committing that halt -- distinct
     #: from ``STOPPED_EXTERNALLY``, which never inspects spec content. The halt
-    #: is a v7.3.0 result file's ``blocked_reason`` (marshal Story 142.1), or an
-    #: earlier plan's Auto Run Result matching this run's own baseline.
+    #: is a v7.3.0 build's ``blocked_reason`` (marshal Stories 142.1 and 142.6), or
+    #: an earlier build's Auto Run Result matching this run's own baseline.
     BLOCKED = "blocked"
 
 

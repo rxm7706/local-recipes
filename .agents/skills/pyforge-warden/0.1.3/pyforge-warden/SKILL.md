@@ -33,6 +33,9 @@ Updated to 0.1.3 on 2026-12-16 by `skf-update-skill` (steward Story 165.6, which
 contract to the v7 program store), from the package at `01ed134d53` as it stands: `render_text` takes a
 `warn_as_error` keyword, so the text summary names a `warn` that exits 1 under `--warn-as-error`; no
 export was added, moved or removed, and the contract is cited at its v7 ticket-tree path.
+On 2026-12-24 `source_commit` moved to `cd348541da`, the last commit that changed this package's source: this
+repository's history was restarted on 2026-12-20, and the commit it named before is not in it. No export and
+no citation moved.
 9 exports documented (6 at T1; at T1-low `_run_scan` and `_run_doctor`, private and
 read by eye, and the signature of `match_level_rung`, carried from the 0.1.0 map): the
 CLI entry `main` in `cli.py`, the report assembly and its

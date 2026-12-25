@@ -93,7 +93,7 @@ Warden's other test files, each run alone, each exit 0:
 
 ### Not run or not verified
 
-- Warden's two suites, `pyforge-warden-test` and `pyforge-warden-live-test`. Whole suites are held for this lane.
+- Warden's two suites, `pyforge-warden-test` and `pyforge-warden-live-test`. Whole suites are held for this lane. The lead ran both on the merged branch at `348c5322` on 2026-12-24, and the full gate ran them at `2d7714bc`: exit 0 each time.
 - The whole suites of core, the platform, doctor and steward.
 - `detectors-ci`, `pr-preflight` and `spec_surface_check.py`.
 - A real runner. No agent session was started.
