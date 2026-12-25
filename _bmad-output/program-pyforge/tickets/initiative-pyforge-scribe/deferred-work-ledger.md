@@ -1294,3 +1294,14 @@ sibling ledgers and the detector both use.
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
   resolution: 2026-12-19 — pinned: the index test now judges each hub entry's text against its record's description (`_hub_line_findings`, src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py:102), and `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py::test_index_guard_names[hub-line-differs-from-its-record]` plants a hub line that differs and names it; it failed before the check was added (exit 1) and the live tree has no such line
+
+### DW-scribe-46-5: The old memory path `.claude/memory/` stays in text that SCRIBE-CAP-43's success sentence does not except: dated sections of the PRD and architecture documents, dated research, retrospectives, deferred-work ledgers, the descriptions of finished tickets in `tickets.toml` files, and two quotes of the legacy spec in scribe's PRD.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-rule-an-agent-learns-reaches-every-harness/tickets/story-team-memory-moves-to-a-neutral-home-plan.md`
+  summary: The old memory path `.claude/memory/` stays in text that SCRIBE-CAP-43's success sentence does not except: dated sections of the PRD and architecture documents, dated research, retrospectives, deferred-work ledgers, the descriptions of finished tickets in `tickets.toml` files, and two quotes of the legacy spec in scribe's PRD.
+  evidence: 2026-12-24, the second closure check of Epic 46 and the lead's search after it: `git grep -l '.claude/memory' -- . ':!archive'`. The standing text the check named was corrected on that date (the scribe and charter Dreams, scribe's PRD and architecture spine, MARSHL-CAP-49 and one marshal invariant). What is left describes its own day. The success sentence (`_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:185`) excepts an archive, a dated Dream entry, a memlog, a plan at done and a dated deck, and no other record. Closes when the operator accepts these as records or the sentence names them.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:185
+  origin: spec-deferred 78342e0715e3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

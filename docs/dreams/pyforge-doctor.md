@@ -4389,3 +4389,11 @@ Owner `spec-pyforge-doctor` (Epic 89, Stories 89.1 to 89.3; the guild's capabili
 The lead's design: a branch that names no station reads done when every station that holds its key reads done. Where one does not, the sweep names the stations and their statuses and reads INSPECT, which deletes nothing. A dropped Story counts as not done, as it does today.
 
 Owner `spec-pyforge-doctor` (Epic 89, bug 89.4, from the review of Story 89.1; no capability line changes).
+
+## 2026-12-24 — The roster-copy scan reads files that are not Python
+
+Story 89.1 made a hand-typed copy of a roster list a finding in Python files alone. The second closure check of guild Epic 1 found four copies of the station list outside Python: the worker's queue list in `src/platform/compose/compose.yml`, `STATIONS` in herald's `web/src/components/Sidebar.jsx`, the station list of the chart template `consume-events-deployment.yaml`, and the shell loop of `.github/workflows/pyforge-station-tests.yml`. All four are right today, and nothing would say so if the roster moved. GLDCHR-CAP-3 calls a copy anywhere a finding.
+
+The lead's design: the same test also reads every tracked text file that is code or configuration and is not Python, for a run of words that holds exactly the names of the roster's station list. The copies that stay are listed by file as the Python ones are, compared both ways, so a station added to the roster turns each of them red. No copy is rewritten to read the roster: a compose file, a chart template, a browser bundle and a workflow cannot read a file of the repository when they run.
+
+Owner `spec-pyforge-doctor` (Epic 89, Story 89.5; GLDCHR-CAP-3; recorded in guild Epic 1).

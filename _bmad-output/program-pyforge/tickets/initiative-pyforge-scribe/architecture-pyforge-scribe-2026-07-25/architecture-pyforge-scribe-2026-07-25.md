@@ -7,7 +7,7 @@ paradigm: 'event-sourced capture with a derived, rebuildable read-model (CQRS-li
 scope: 'Scribe capture/promotion (Wave 1, FR-1..FR-8) + graph compile/recall (Wave 2, FR-9..FR-13) + package/CLI surface (FR-14/FR-15)'
 status: final
 created: '2026-07-25'
-updated: "2026-12-23"   # RE-STAMPED 2026-12-23 (SCRIBE-CAP-45; prd->arch cascade for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-23). Prior "2026-12-22"   # RE-STAMPED 2026-12-22 (SCRIBE-CAP-44; prd->arch cascade for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-22). Prior "2026-12-19"   # RE-STAMPED 2026-12-19 (scribe Story 45.1 review revision: chain-currency cascade (prd -> arch) for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-19). Prior "2026-12-18"   # RE-STAMPED 2026-12-18 (scribe's requirement lines in EARS form, scribe Story 45.1: chain-currency cascade (prd -> arch) for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-18). Prior "2026-12-17"   # RE-STAMPED 2026-12-17 (the chain-currency sweep on the BMAD v7 tree: prd->arch cascade for the PRD's section of that date, which restates FR-16, FR-53, FR-58 and FR-59 to what Epic 44's built Stories carry; no AD added, amended or removed; see § Currency reconciliation — 2026-12-17). Prior 2026-12-10: RE-STAMPED 2026-12-10 (operator rulings (bj) and (bk) of that date): prd->arch cascade for the two answers the PRD records; no AD added, amended or removed; see § Currency reconciliation — 2026-12-10. Earlier   # RE-STAMPED 2026-12-07, later (scribe's part of the operator's answers (s) to (bf) of that day): prd->arch cascade after FR-16, FR-53, FR-57, FR-58 and FR-59 were amended in place; no AD added, amended or removed; see § Currency reconciliation — 2026-12-07 (the operator's answers (s) to (bf)). Prior "2026-12-07"   # RE-STAMPED 2026-12-07 (the hand-edit rule is ruled, operator ruling 2026-12-06 (n)): prd->arch cascade after FR-16 and FR-53 were amended with CAP-27 and CAP-35; no AD added, amended or removed; see § Currency reconciliation — 2026-12-07. Prior "2026-12-06"   # RE-STAMPED 2026-12-06 (scribe's part of the move to BMAD v7, the operator's rulings (a) to (k) of that day; Epic 44): prd->arch cascade after FR-57, FR-58 and FR-59 were registered and FR-16 amended; no AD added, amended or removed; see § Currency reconciliation — 2026-12-06. Prior "2026-11-30"   # RE-STAMPED 2026-11-30 (every harness reads the whole contract, its card and its skills, operator rulings D30 to D33 of 2026-11-30; Epic 43): prd->arch cascade after FR-16 (<- CAP-27) was amended and CAP-29 amended, then again after the Fable review (D39, D42) and its re-review (D46, D47; the AD-2 citation corrected to its rule's words); no AD added, amended or removed; see § Currency reconciliation — 2026-11-30. Prior "2026-11-29"   # RE-STAMPED 2026-11-29 (the rulings and the lessons reach every harness, operator rulings of 2026-11-29; Epic 42): prd->arch cascade after FR-16 (<- CAP-27) was amended; no AD added, amended or removed; see § Currency reconciliation — 2026-11-29. Prior "2026-11-28"   # RE-STAMPED 2026-11-28 (two-tier team memory, operator rulings 2026-11-28; Epic 37): prd->arch cascade after FR-55 (<- CAP-36) and CAP-1's amendment; the structural seed gains .claude/memory/hubs/; no AD added or amended. Prior "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): prd->arch cascade after the Spec amendment of the same day (CAP-26: every shipped store keeps the compile time, in its existing schema); no AD names the stamp or the stores' schema, so no AD moves. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-11 (cutover readiness); AD-3's rule and AD-9's input contract state the nested metadata.type schema as the Spec's AD-3 and AD-9 do; the Stack row reads python >=3.14; the Naming convention names the five command groups; sources re-point the legacy spec to archive/; no AD added, removed or renumbered. See § Currency reconciliation — 2026-11-11 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit) (CAP-27 and CAP-29..32 re-derived; fix stories 19.4, 22.2, 23.2, 25.2); checked against every AD, no AD moves. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (CAP-7 retrofit, Epic 29): prd->arch cascade; no decision changes. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 27.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 27.1) (the instruction surface; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 27.1). Prior "2026-10-15"   # RE-STAMPED 2026-10-15: prd->arch cascade after the 2026-10-15 PRD re-stamp (a stale surface glob re-pointed); no AD amended. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 26, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28: chain-currency cascade (prd -> spine) after the 2026-09-28 PRD re-stamp; no AD change. Prior 2026-09-25   # RE-STAMPED 2026-09-25: chain-currency cascade (prd -> spine) after the 2026-09-25 PRD re-stamp; no AD change. Prior 2026-09-20
+updated: "2026-12-24"   # RE-STAMPED 2026-12-24 (the memory path of SCRIBE-CAP-43 in the undated sections; no AD added or removed, the path in AD-2, AD-3 and AD-9 follows the tree; see § Currency reconciliation — 2026-12-24 (the memory path)). Prior "2026-12-23"   # RE-STAMPED 2026-12-23 (SCRIBE-CAP-45; prd->arch cascade for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-23). Prior "2026-12-22"   # RE-STAMPED 2026-12-22 (SCRIBE-CAP-44; prd->arch cascade for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-22). Prior "2026-12-19"   # RE-STAMPED 2026-12-19 (scribe Story 45.1 review revision: chain-currency cascade (prd -> arch) for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-19). Prior "2026-12-18"   # RE-STAMPED 2026-12-18 (scribe's requirement lines in EARS form, scribe Story 45.1: chain-currency cascade (prd -> arch) for the PRD's section of that date; no AD added, amended or removed; see § Currency reconciliation — 2026-12-18). Prior "2026-12-17"   # RE-STAMPED 2026-12-17 (the chain-currency sweep on the BMAD v7 tree: prd->arch cascade for the PRD's section of that date, which restates FR-16, FR-53, FR-58 and FR-59 to what Epic 44's built Stories carry; no AD added, amended or removed; see § Currency reconciliation — 2026-12-17). Prior 2026-12-10: RE-STAMPED 2026-12-10 (operator rulings (bj) and (bk) of that date): prd->arch cascade for the two answers the PRD records; no AD added, amended or removed; see § Currency reconciliation — 2026-12-10. Earlier   # RE-STAMPED 2026-12-07, later (scribe's part of the operator's answers (s) to (bf) of that day): prd->arch cascade after FR-16, FR-53, FR-57, FR-58 and FR-59 were amended in place; no AD added, amended or removed; see § Currency reconciliation — 2026-12-07 (the operator's answers (s) to (bf)). Prior "2026-12-07"   # RE-STAMPED 2026-12-07 (the hand-edit rule is ruled, operator ruling 2026-12-06 (n)): prd->arch cascade after FR-16 and FR-53 were amended with CAP-27 and CAP-35; no AD added, amended or removed; see § Currency reconciliation — 2026-12-07. Prior "2026-12-06"   # RE-STAMPED 2026-12-06 (scribe's part of the move to BMAD v7, the operator's rulings (a) to (k) of that day; Epic 44): prd->arch cascade after FR-57, FR-58 and FR-59 were registered and FR-16 amended; no AD added, amended or removed; see § Currency reconciliation — 2026-12-06. Prior "2026-11-30"   # RE-STAMPED 2026-11-30 (every harness reads the whole contract, its card and its skills, operator rulings D30 to D33 of 2026-11-30; Epic 43): prd->arch cascade after FR-16 (<- CAP-27) was amended and CAP-29 amended, then again after the Fable review (D39, D42) and its re-review (D46, D47; the AD-2 citation corrected to its rule's words); no AD added, amended or removed; see § Currency reconciliation — 2026-11-30. Prior "2026-11-29"   # RE-STAMPED 2026-11-29 (the rulings and the lessons reach every harness, operator rulings of 2026-11-29; Epic 42): prd->arch cascade after FR-16 (<- CAP-27) was amended; no AD added, amended or removed; see § Currency reconciliation — 2026-11-29. Prior "2026-11-28"   # RE-STAMPED 2026-11-28 (two-tier team memory, operator rulings 2026-11-28; Epic 37): prd->arch cascade after FR-55 (<- CAP-36) and CAP-1's amendment; the structural seed gains .claude/memory/hubs/; no AD added or amended. Prior "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): prd->arch cascade after the Spec amendment of the same day (CAP-26: every shipped store keeps the compile time, in its existing schema); no AD names the stamp or the stores' schema, so no AD moves. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-11 (cutover readiness); AD-3's rule and AD-9's input contract state the nested metadata.type schema as the Spec's AD-3 and AD-9 do; the Stack row reads python >=3.14; the Naming convention names the five command groups; sources re-point the legacy spec to archive/; no AD added, removed or renumbered. See § Currency reconciliation — 2026-11-11 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit) (CAP-27 and CAP-29..32 re-derived; fix stories 19.4, 22.2, 23.2, 25.2); checked against every AD, no AD moves. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (CAP-7 retrofit, Epic 29): prd->arch cascade; no decision changes. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 27.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 27.1) (the instruction surface; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 27.1). Prior "2026-10-15"   # RE-STAMPED 2026-10-15: prd->arch cascade after the 2026-10-15 PRD re-stamp (a stale surface glob re-pointed); no AD amended. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 26, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28: chain-currency cascade (prd -> spine) after the 2026-09-28 PRD re-stamp; no AD change. Prior 2026-09-25   # RE-STAMPED 2026-09-25: chain-currency cascade (prd -> spine) after the 2026-09-25 PRD re-stamp; no AD change. Prior 2026-09-20
 currency_review: "Reviewed 2026-09-17 — one-chain scribe fold remint; no AD added or changed."
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15]
 sources:
@@ -46,7 +46,7 @@ architecting toward (`domain-team-knowledge-graph-domain-research-2026-07-25.md`
 | Layer | Lives in | Role |
 |---|---|---|
 | Capture (write) | `scribe capture` | Appends immutable records; the only mutation path for decisions (AD-1) |
-| Promotion boundary | `scribe capture --promote` | Reads user-local memory (foreign input), writes `.claude/memory/` + a pointer stub (AD-2) |
+| Promotion boundary | `scribe capture --promote` | Reads user-local memory (foreign input), writes `.agents/memory/` + a pointer stub (AD-2) |
 | Projection (compile) | `scribe graph compile --nightly` | Rebuilds the graph from named tool surfaces; never accepts direct edits (AD-1, AD-5) |
 | Query (read) | `scribe recall` | Reads the compiled projection only; every answer is cited (AD-8) |
 | Adapters | `GraphStore` port, `LLMAdapter` (optional) | Swap points for the two genuinely volatile dependencies (AD-5, AD-6) |
@@ -63,7 +63,7 @@ Dependency direction (a rule, not an illustration):
 graph TD
   CLI["CLI: scribe capture / graph compile / recall"] --> CORE["Core: capture.py, promote.py, compile.py, recall.py"]
   CORE --> GSTORE["GraphStore port"]
-  CORE --> TMEM[".claude/memory/ (team memory, Wave 1)"]
+  CORE --> TMEM[".agents/memory/ (team memory, Wave 1)"]
   CORE --> ULOCAL["user-local auto-memory (read-only + pointer-stub write)"]
   GSTORE --> ENGINE["concrete graph engine (Deferred — flat-file or embedded-graph adapter)"]
   COMPILE["compile.py readers"] --> GITLOG["git history"]
@@ -85,13 +85,13 @@ graph TD
 
 - **Binds:** FR-3, FR-5, FR-6, FR-7
 - **Prevents:** Scribe's write surface leaking into files or directories it doesn't own (the failure mode the legacy spec's FR-7 protected against); accidental double-promotion of an already-promoted entry
-- **Rule:** the only write Scribe performs outside `.claude/memory/` and its own package/graph-store paths is the pointer-stub rewrite (FR-5) of a confirmed-promoted user-local entry — and that happens only after explicit human confirmation (FR-3), gated by the idempotent `promoted: true` check (FR-6). No other file under `~/.claude/projects/<encoded-path>/memory/` is ever touched.
+- **Rule:** the only write Scribe performs outside `.agents/memory/` and its own package/graph-store paths is the pointer-stub rewrite (FR-5) of a confirmed-promoted user-local entry — and that happens only after explicit human confirmation (FR-3), gated by the idempotent `promoted: true` check (FR-6). No other file under `~/.claude/projects/<encoded-path>/memory/` is ever touched.
 
 ### AD-3 — Frontmatter/type-taxonomy parity is byte-compatible with user-local auto-memory `[ADOPTED — legacy FR-1/FR-8]`
 
 - **Binds:** FR-1, FR-8
 - **Prevents:** a translation layer that could silently drop or corrupt fields during promotion, or diverge from Claude Code's own auto-memory schema
-- **Rule:** `.claude/memory/<type>/*.md` frontmatter is `name`, `description` and a nested `metadata.type`, identical in shape to Claude Code's user-local auto-memory schema (`CaptureRecord.to_frontmatter` writes it); `metadata.type` ∈ `{feedback, project, reference}` exactly; no other key is required, and `supersedes` is optional, written only when set (AD-9). *(Wording amended 2026-11-11, Story 31.3, to follow the Spec's AD-3: the 2026-07-25 text placed `type` at the top level, which no record or writer uses. The decision is unchanged.)*
+- **Rule:** `.agents/memory/<type>/*.md` frontmatter is `name`, `description` and a nested `metadata.type`, identical in shape to Claude Code's user-local auto-memory schema (`CaptureRecord.to_frontmatter` writes it); `metadata.type` ∈ `{feedback, project, reference}` exactly; no other key is required, and `supersedes` is optional, written only when set (AD-9). *(Wording amended 2026-11-11, Story 31.3, to follow the Spec's AD-3: the 2026-07-25 text placed `type` at the top level, which no record or writer uses. The decision is unchanged.)*
 
 ### AD-4 — Fact supersession, never deletion (storage-engine-agnostic)
 
@@ -103,7 +103,7 @@ graph TD
 
 - **Binds:** FR-9, FR-10, FR-11
 - **Prevents:** the KuzuDB-archival lesson recurring inside Scribe — premature lock-in to an embedded-graph engine that could itself go unmaintained (domain research: KuzuDB archived Oct 2025 after an acquisition; LadybugDB is its 2026 successor but unproven)
-- **Rule:** `compile.py` and `recall.py` interact with the graph only through a `GraphStore` protocol (write: `upsert_node`/`invalidate_edge`-shape operations; read: query-by-citation-path operations). No module outside the concrete adapter implementation may import a specific storage engine's client library directly. The concrete engine (flat-file/index extending `.claude/memory/MEMORY.md`'s pattern, vs. an embedded graph database) is chosen at epics/implementation time (see Deferred) — this AD fixes the swap point, not the choice.
+- **Rule:** `compile.py` and `recall.py` interact with the graph only through a `GraphStore` protocol (write: `upsert_node`/`invalidate_edge`-shape operations; read: query-by-citation-path operations). No module outside the concrete adapter implementation may import a specific storage engine's client library directly. The concrete engine (flat-file/index extending `.agents/memory/MEMORY.md`'s pattern, vs. an embedded graph database) is chosen at epics/implementation time (see Deferred) — this AD fixes the swap point, not the choice.
 
 ### AD-6 — Air-gap by construction: zero required network reachability by default
 
@@ -125,16 +125,16 @@ graph TD
 
 ### AD-9 — Wave boundary: Wave 2 is additive over Wave 1's file contract, never a breaking migration of it
 
-- **Binds:** FR-9 (compile reading `.claude/memory/` as one of its inputs)
-- **Prevents:** Wave 2's graph-compile work forcing a reformat of Wave 1's already-shipped `.claude/memory/` entries
-- **Rule:** `.claude/memory/` frontmatter (`name`, `description`, nested `metadata.type`; AD-3) is a stable input contract for `compile.py`. Wave 2 development must read that format as-is; if Wave 2 needs additional metadata, it is additive (new optional fields, such as the `supersedes` line of Story 2.3), never a breaking rewrite of Wave 1's schema.
+- **Binds:** FR-9 (compile reading `.agents/memory/` as one of its inputs)
+- **Prevents:** Wave 2's graph-compile work forcing a reformat of Wave 1's already-shipped `.agents/memory/` entries
+- **Rule:** `.agents/memory/` frontmatter (`name`, `description`, nested `metadata.type`; AD-3) is a stable input contract for `compile.py`. Wave 2 development must read that format as-is; if Wave 2 needs additional metadata, it is additive (new optional fields, such as the `supersedes` line of Story 2.3), never a breaking rewrite of Wave 1's schema.
 
 ## Consistency Conventions
 
 | Concern | Convention |
 |---|---|
-| Naming (entities, files, modules) | CLI commands: `scribe capture`, `scribe graph compile`, `scribe recall` (verb-first, matching the Dream's CLI Cadence exactly); five command groups since Epics 6 and 24 (`capture`, `recall`, `graph`, `index`, `catalog`; FR-14, recorded in the Spec's `contract.md`). Python modules: `pyforge/scribe/{cli,capture,promote,compile,recall,graph_store,models}.py`. Captured record files: same convention as `.claude/memory/<type>/<slug>.md` (Wave 1, AD-3); graph-store-internal naming is engine-specific and owned by the concrete adapter (Deferred). |
-| Data & formats | Captured records are Pydantic models internally (id, type, text, supersedes: id \| None, captured_at UTC, source), serialized to the `.claude/memory/` frontmatter+body shape at the promotion boundary (AD-2/AD-3) — matching this repo's `deckcraft` precedent of one Pydantic model family as the inter-module contract. Timestamps: UTC, ISO 8601, matching the legacy spec's pointer-stub `YYYY-MM-DD` convention for human-facing dates and full `datetime` for internal record ordering. |
+| Naming (entities, files, modules) | CLI commands: `scribe capture`, `scribe graph compile`, `scribe recall` (verb-first, matching the Dream's CLI Cadence exactly); five command groups since Epics 6 and 24 (`capture`, `recall`, `graph`, `index`, `catalog`; FR-14, recorded in the Spec's `contract.md`). Python modules: `pyforge/scribe/{cli,capture,promote,compile,recall,graph_store,models}.py`. Captured record files: same convention as `.agents/memory/<type>/<slug>.md` (Wave 1, AD-3); graph-store-internal naming is engine-specific and owned by the concrete adapter (Deferred). |
+| Data & formats | Captured records are Pydantic models internally (id, type, text, supersedes: id \| None, captured_at UTC, source), serialized to the `.agents/memory/` frontmatter+body shape at the promotion boundary (AD-2/AD-3) — matching this repo's `deckcraft` precedent of one Pydantic model family as the inter-module contract. Timestamps: UTC, ISO 8601, matching the legacy spec's pointer-stub `YYYY-MM-DD` convention for human-facing dates and full `datetime` for internal record ordering. |
 | State & cross-cutting | No component mutates the graph store except `compile.py` (AD-1). No component writes outside its FR-7/AD-2 boundary. All network-touching code paths consult an offline gate before any call (AD-6). Structured logging over `print()`, matching the `deckcraft` precedent (`P-10`), for compile-step audit trails. |
 | CLI exit codes | `0` success, non-zero on capture/compile/recall failure; `scribe recall` returning "no grounded answer found" is exit `0` (a valid, non-error result) — only a hard failure (unreadable graph store, malformed input) is non-zero. |
 
@@ -170,7 +170,7 @@ src/shared/packages/pyforge-scribe/       # pixi-build workspace member (matches
         __init__.py                       # public API surface (AD-7) — minimal, CLI-facing only
         cli.py                            # typer app: capture / graph compile / recall subcommands
         capture.py                        # Wave 1: append-only write path (AD-1)
-        promote.py                        # Wave 1: promotion boundary — reads user-local memory, writes .claude/memory/ + pointer stub (AD-2)
+        promote.py                        # Wave 1: promotion boundary — reads user-local memory, writes .agents/memory/ + pointer stub (AD-2)
         compile.py                        # Wave 2: projection builder — reads named tool surfaces, writes via GraphStore port (AD-1, AD-5)
         recall.py                         # Wave 2: query path — reads GraphStore only, cites every answer (AD-8)
         graph_store.py                    # GraphStore port/protocol + the concrete adapter (engine choice open — see Deferred)
@@ -178,23 +178,23 @@ src/shared/packages/pyforge-scribe/       # pixi-build workspace member (matches
         py.typed
   tests/
     unit/
-    fixtures/                             # sample .claude/memory/ entries, sample memlogs, sample git histories
+    fixtures/                             # sample .agents/memory/ entries, sample memlogs, sample git histories
 root pixi.toml additions (mirroring pyforge-warden's blocks):
   [feature.pyforge-scribe.dependencies]   # pyforge-scribe = { path = "src/shared/packages/pyforge-scribe" }
   [feature.pyforge-scribe.tasks.*]        # pyforge-scribe-test, pyforge-scribe-build-conda, pyforge-scribe-build-dist
 
-.claude/memory/                           # Wave 1 team-memory tree (legacy spec Story 1) — Scribe's capture-layer foundation
+.agents/memory/                           # Wave 1 team-memory tree (legacy spec Story 1) — Scribe's capture-layer foundation
   MEMORY.md                               # lists hubs only (SCRIBE-CAP-36, 2026-11-28)
   hubs/                                   # one file per hub; each lists its records under ## Entries
   feedback/  project/  reference/
 
-CLAUDE.md                                 # human-edited: @.claude/memory/MEMORY.md import (legacy spec Story 5)
+CLAUDE.md                                 # human-edited: @.agents/memory/MEMORY.md import (legacy spec Story 5)
 ```
 
 Wave sequencing (the operational envelope this altitude owns): Wave 1
-(`capture.py`, `promote.py`, the `.claude/memory/` tree) ships first and is
+(`capture.py`, `promote.py`, the `.agents/memory/` tree) ships first and is
 independently useful; Wave 2 (`compile.py`, `recall.py`, `graph_store.py`)
-depends on Wave 1's `.claude/memory/` tree existing as one of its compile
+depends on Wave 1's `.agents/memory/` tree existing as one of its compile
 inputs (AD-9) but not on any Wave 2 module. No persistent daemon in either
 wave — `scribe graph compile --nightly` is invoked on a schedule (cron, CI,
 or manual) exactly like `deckcraft`'s benchmark/init tasks are invoked
@@ -205,14 +205,14 @@ posture — nothing listens on a port by default).
 
 | Capability | Lives in | Governed by |
 |---|---|---|
-| FR-1 frontmatter schema parity | `.claude/memory/`, `promote.py` | AD-3 |
-| FR-2 MEMORY.md index size discipline | `.claude/memory/MEMORY.md` (convention-only, no gate in Wave 1) | AD-3 |
+| FR-1 frontmatter schema parity | `.agents/memory/`, `promote.py` | AD-3 |
+| FR-2 MEMORY.md index size discipline | `.agents/memory/MEMORY.md` (convention-only, no gate in Wave 1) | AD-3 |
 | FR-3 proposal-then-confirm promotion | `promote.py` | AD-2 |
 | FR-4 team-voice rewrite | `promote.py` | AD-2 |
 | FR-5 pointer stub after promotion | `promote.py` | AD-2 |
 | FR-6 already-promoted detection (idempotency) | `promote.py` | AD-2 |
 | FR-7 write-boundary (read-only outside owned paths) | `capture.py`, `promote.py`, `compile.py` | AD-2 |
-| FR-8 type taxonomy match | `.claude/memory/{feedback,project,reference}/` | AD-3 |
+| FR-8 type taxonomy match | `.agents/memory/{feedback,project,reference}/` | AD-3 |
 | FR-9 nightly compile reads named tool surfaces | `compile.py` | AD-1, AD-5, AD-9 |
 | FR-10 fact supersession | `compile.py`, `graph_store.py` | AD-1, AD-4, AD-5 |
 | FR-11 compile is unattended and idempotent | `compile.py` | AD-1, AD-6 |
@@ -237,7 +237,7 @@ settled.
 
 Intentionally undecided, each with its owner/revisit condition:
 
-- **`GraphStore` concrete engine** (flat-file/index extending `.claude/memory/MEMORY.md`'s pattern vs. an embedded graph database, e.g. a LadybugDB-class successor to the archived KuzuDB) → epics/implementation phase, gated by a small spike comparing the two against Wave 2's actual query needs (PRD Open Question 1). *(Closed — flat-file won v1 without the spike; the engine question then became a plugin surface. See § Currency reconciliation.)*
+- **`GraphStore` concrete engine** (flat-file/index extending `.agents/memory/MEMORY.md`'s pattern vs. an embedded graph database, e.g. a LadybugDB-class successor to the archived KuzuDB) → epics/implementation phase, gated by a small spike comparing the two against Wave 2's actual query needs (PRD Open Question 1). *(Closed — flat-file won v1 without the spike; the engine question then became a plugin surface. See § Currency reconciliation.)*
 - **`scribe graph compile`'s exact v1 input glob list** (which `.memlog.md` files, which retro/CHANGELOG paths, how much of `docs/dreams/`) → epics/implementation phase (PRD Open Question 2); AD-1/AD-9 fix the shape, not the list.
 - **`scribe recall` output format** (plain text vs. structured JSON vs. both) → epics/implementation phase (PRD `[ASSUMPTION 9.2]`); no product requirement distinguishes them yet.
 - **`scribe recall`'s LLM-optionality** — pure grounded retrieval (return the matching record + citation, no generative synthesis) vs. an opt-in local-LLM synthesis layer → epics/implementation phase (PRD Open Question 3); AD-6/AD-8 bind that whichever is chosen, it stays air-gap-safe and citation-honest.
@@ -596,3 +596,8 @@ initiative ticket and nothing else. It adds no port, adapter, store or package b
 *Chain-currency cascade (prd -> arch), scribe Stories 48.1 and 48.2.* The PRD's section of this date registers FR-61 for SCRIBE-CAP-45. Read against this architecture: the change adds two documentation pages, their pointers and one offline test beside the conda-forge-expert skill, and no port, adapter, store or package boundary. No AD moves.
 
 **Content changed:** this section and `updated:`. No AD is added, amended or removed.
+
+## Currency reconciliation — 2026-12-24 (the memory path)
+
+Team memory lives in `.agents/memory/` since scribe Story 46.5 (SCRIBE-CAP-43, 2026-12-20). The undated sections above named the old folder, `.claude/memory/`, until the closure check of Epic 46 found them. They now name the new one. The dated sections keep the
+path of their day. No decision changed in meaning.

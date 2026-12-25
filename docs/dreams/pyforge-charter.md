@@ -297,7 +297,7 @@ down.*
 * **Role:** Knowledge Curator & Team Memory Keeper
 * **Motto:** *"Capture the decision. Keep the graph. Answer from memory."*
 * **Core Function:** Team-shared memory, the knowledge graph compiled from the tools the team already uses, doc/ADR/index curation, and recall surfaces for agents and humans.
-* **Primary Tooling:** Memory layers (`.claude/memory/`), graph compilers, wikis and indexes, embedding/RAG retrieval, memlogs and changelogs.
+* **Primary Tooling:** Memory layers (`.agents/memory/`), graph compilers, wikis and indexes, embedding/RAG retrieval, memlogs and changelogs.
 
 ### Key Responsibilities & Workflows
 * **Capture:** every load-bearing decision lands in the record as it happens — memlogs, ADRs, retros, Dream realization logs.

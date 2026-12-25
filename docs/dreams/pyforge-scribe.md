@@ -21,7 +21,7 @@ graph is there; nobody writes it down.*
 
 ## What it owns
 
-- **Team memory** — the shared, version-controlled `.claude/memory/` layer and
+- **Team memory** — the shared, version-controlled `.agents/memory/` layer and
   the `scribe capture` / `scribe capture --promote` workflow that fills it.
   [[team-memory]]'s own Dream (its Spec: MEM-1 committed-not-personal, MEM-2
   scoped recall, MEM-3 entries-carry-provenance) and the legacy 10-story
@@ -39,7 +39,7 @@ graph is there; nobody writes it down.*
 ## What it looks like when real
 
 - `scribe capture` records a decision the moment it happens, straight into
-  `.claude/memory/`; `scribe capture --promote` scans a contributor's
+  `.agents/memory/`; `scribe capture --promote` scans a contributor's
   personal auto-memory, proposes which entries are team-relevant ("would a
   day-1 contributor benefit from this rule?"), rewrites them in team voice,
   and never silently promotes — every promotion is proposed, then confirmed.
@@ -68,7 +68,7 @@ Shipped at `src/shared/packages/pyforge-scribe/` (CLI `scribe`, module
 `pyforge.scribe`, ~3,700 lines across 17 modules). All seven epics are `done`
 — 19 of 19 stories:
 
-- **Epic 1 — team memory.** `scribe capture` writes `.claude/memory/<type>/*.md`;
+- **Epic 1 — team memory.** `scribe capture` writes `.agents/memory/<type>/*.md`;
   `--promote` runs the proposal-then-confirm flow with team-voice rewrite and
   pointer-stub write-back. Live in this repo: team entries across `feedback/`,
   `project/` and `reference/`, indexed by `MEMORY.md` and `@import`-ed from
@@ -88,7 +88,7 @@ Shipped at `src/shared/packages/pyforge-scribe/` (CLI `scribe`, module
   the graphify and cocoindex ingest extras, a graph-node staleness flag, and
   three scribe-wielded docs skills.
 
-Spec: `spec-pyforge-scribe` (CAP-1..CAP-4, AD-1..AD-9). `.claude/memory/` is
+Spec: `spec-pyforge-scribe` (CAP-1..CAP-4, AD-1..AD-9). `.agents/memory/` is
 live in this repo — `feedback/`, `project/`, `reference/` subdirectories, a
 `MEMORY.md` index, a `README.md` documenting the schema.
 
