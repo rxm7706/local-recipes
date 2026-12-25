@@ -11706,3 +11706,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open
+
+### DW-steward-164-21-2: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring).
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring).
+  evidence: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring). Measured on 2026-12-25 with a script that reads through their planner: 3,586 such citations in 976 live files, 2,868 of them in the station packages; 134 stand right after `<station> Story N.M` and a bracket, a slash, a comma or a semicolon, as in `steward Story N.M (CAP-n)`. The count leaves out the ids a list continues, those after the name of a Spec the map does not list, and the 16 the rewrite prints. The success line of STEWRD-CAP-195 asks that no live file cites a capability in a form of before the move, and the map lists no such form, so somebody has to decide whether a bare `CAP-n` is one, and which Spec each of them means. Severity: medium.
+  location: scripts/cap_citation_rewrite.py:45
+  origin: spec-deferred 6e6c4ffc6851 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
