@@ -672,6 +672,31 @@ def _unstated_review(spec_text: str, level: str) -> str | None:
     return f"its last review section, {heading!r}, {end if lines else 'holds no line'}"
 
 
+@dataclass(frozen=True)
+class _OwnReview:
+    """What keeps a v7.3.0 build's own review from letting its file land, each field as ``LandOnlySpecGateVerdict`` has
+    it; empty for a review that passed, and for a file with no ``review`` key, which no such build wrote."""
+
+    failed_heading: str | None = None
+    malformed_verdict: str | None = None
+    stray_verdict: str | None = None
+    unstated_review: str | None = None
+
+
+def _own_review(spec_text: str) -> _OwnReview:
+    level = _frontmatter_text(spec_text, _REVIEW_LEVEL_KEY)
+    if level is None:
+        return _OwnReview()
+    malformed, stray = malformed_verdict_line(spec_text), stray_verdict_line(spec_text)
+    if malformed is not None or stray is not None:
+        return _OwnReview(malformed_verdict=malformed, stray_verdict=stray)
+    review = last_review_verdict(spec_text)
+    if review is None:
+        return _OwnReview(unstated_review=_unstated_review(spec_text, level))
+    entry, failed = review
+    return _OwnReview(failed_heading=entry if failed else None)
+
+
 def _blame_recency_key(fact: LineBlameFact) -> tuple[int, int]:
     if fact.commit == _UNCOMMITTED_BLAME_SHA:
         return (2, fact.committer_time)
@@ -733,35 +758,49 @@ def evaluate_land_only_spec_gate(
         if review_triage_heading_records_failure(heading):
             failed_heading = heading
             break
-    level = _frontmatter_text(spec_text, _REVIEW_LEVEL_KEY)
-    review = None if level is None else last_review_verdict(spec_text)
-    malformed_verdict = None if level is None else malformed_verdict_line(spec_text)
-    stray_verdict = None if level is None else stray_verdict_line(spec_text)
-    unread = malformed_verdict is not None or stray_verdict is not None
-    if failed_heading is None and not unread and review is not None:
-        entry, failed = review
-        failed_heading = entry if failed else None
+    own = _own_review(spec_text)
+    if failed_heading is None:
+        failed_heading = own.failed_heading
+    unread = own.malformed_verdict is not None or own.stray_verdict is not None
     if not status_ok or failed_heading is not None or unread:
         return LandOnlySpecGateVerdict(
             permitted=False,
             spec_status=spec_status,
             failed_heading=failed_heading,
             unevaluable=False,
-            malformed_verdict=malformed_verdict,
-            stray_verdict=stray_verdict,
+            malformed_verdict=own.malformed_verdict,
+            stray_verdict=own.stray_verdict,
         )
-    unstated_review = None if level is None or review is not None else _unstated_review(spec_text, level)
     return LandOnlySpecGateVerdict(
-        permitted=unstated_review is None,
+        permitted=own.unstated_review is None,
         spec_status=spec_status,
         failed_heading=None,
         unevaluable=False,
-        unstated_review=unstated_review,
+        unstated_review=own.unstated_review,
     )
 
 
-def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateVerdict) -> str:
-    """Operator-facing text of the gate's refusal, ``verdict.refusal_code`` (Stories 89.1 and 142.1)."""
+def evaluate_landing_review_gate(*, spec_text: str, spec_status: str | None) -> LandOnlySpecGateVerdict:
+    """Pure gate of every landing, the one that ends a run too: refuse a file whose own review, by a v7.3.0 build, did
+    not pass, as ``evaluate_land_only_spec_gate`` reads it (marshal Story 142.7, MARSHL-REQ-267). An earlier build's
+    ``## Review Triage Log`` is not judged here: that takes git blame, and only a relaunch asks for it."""
+    own = _own_review(spec_text)
+    return LandOnlySpecGateVerdict(
+        permitted=own == _OwnReview(),
+        spec_status=spec_status,
+        failed_heading=own.failed_heading,
+        unevaluable=False,
+        unstated_review=own.unstated_review,
+        malformed_verdict=own.malformed_verdict,
+        stray_verdict=own.stray_verdict,
+    )
+
+
+def land_only_spec_refusal_message(
+    *, story_key: str, verdict: LandOnlySpecGateVerdict, refused: str = "land-only re-dispatch refused"
+) -> str:
+    """Operator-facing text of the gate's refusal, ``verdict.refusal_code`` (Stories 89.1 and 142.1); ``refused`` names
+    what was refused."""
     status = verdict.spec_status or "unreadable"
     land = "or set in-review (or done) once review passes to land finished work"
     if verdict.unevaluable:
@@ -790,6 +829,6 @@ def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateV
         if steps:
             land = f"or {' and '.join(steps)}, with the status in-review, built or done, to land finished work"
     return (
-        f"story {story_key!r} land-only re-dispatch refused ({detail}) — "
+        f"story {story_key!r} {refused} ({detail}) — "
         f"set status to ready-for-dev and re-dispatch to resume implementation, {land}"
     )

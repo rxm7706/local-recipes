@@ -236,4 +236,7 @@ commit that extends the intake's test also writes the row's `fixed` line, so the
 DW-marshal-142-6-3 says what the real landing does; a neighbour's blocked file is judged in a test that fails without the ticket's reference; and the two minor code findings
 are the rows DW-marshal-142-6-4 and DW-marshal-142-6-5.
 
-Verdict: closed by the lead on 2026-12-24. The reviewer did not read the changes since `d28d0d79`, which touch tests and records alone.
+The check of the epic for its closure, by another reader that built nothing, then read those changes at `3a0b9a7f`: it took each fix out on a private copy and saw both
+tests fail, and found that the rows DW-marshal-142-6-4 and DW-marshal-142-6-5 carried the evidence of other lines, which is corrected.
+
+Verdict: closed by the lead on 2026-12-24, after a third review that failed on the proof of one row and that check.

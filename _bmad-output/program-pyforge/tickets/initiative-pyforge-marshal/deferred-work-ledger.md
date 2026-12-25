@@ -12184,7 +12184,7 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
   summary: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself.
-  evidence: Doctor's two suites were not run again on this branch: they ran on `w46c-marshal-6`, whose doctor's package is the same files.
+  evidence: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself. The block-clearing rule keeps an `MRS-DISP-005` block only where the checkout lacks the ticket (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149`), and this refusal is about the worktree, so each cycle clears the block and refuses again; `--max-cycles` is 0 by default. No session starts, and the drain goes on once the tree is repaired. Severity: low
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149
   origin: spec-deferred 0d3e8d684cbc — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
@@ -12195,7 +12195,7 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
   summary: The refusal for a ticket file that is not UTF-8 names no file.
-  evidence: The supervisor in a worktree whose tree raises a file error, which `ticket_plan_path` does not catch: read in the code (tree `:245`), not run.
+  evidence: The refusal for a ticket file that is not UTF-8 names no file. The reader's error carries the bad bytes' position alone (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144` for a ticket's file, `:169` for a `tickets.toml`), so an operator has to look for the file among the station's. Severity: low
   location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144
   origin: spec-deferred 321002147ea6 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low

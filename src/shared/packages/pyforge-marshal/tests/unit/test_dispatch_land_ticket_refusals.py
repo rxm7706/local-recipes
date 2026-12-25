@@ -4,7 +4,9 @@ and CAP-244).
 On a scratch repository with a bare remote and a kit-built store, ``execute_dispatch_land`` reads the ticket's plan in
 the dispatch worktree through ``pyforge.core.ticket_tree``: a ticket with no plan, or whose plan reads a status the
 status table does not let land, is refused with ``MRS-DISP-072``; a ticket whose plan already reads ``done`` on
-``origin/main`` is refused with ``MRS-DISP-073``. In each case the branch never reaches the remote.
+``origin/main`` is refused with ``MRS-DISP-073``. A plan or result file with the ``review`` key, which a v7.3.0 build
+writes, is refused unless its own review passed: ``MRS-DISP-063`` for a review that failed, ``MRS-DISP-074`` for one with
+no verdict the gate can read (marshal Story 142.7). In each case the branch never reaches the remote.
 """
 
 from __future__ import annotations
@@ -118,3 +120,73 @@ def test_a_plan_already_done_on_origin_main_is_not_landed_again(tmp_path):
     assert result.verdict is DispatchLandingVerdict.REFUSED
     assert _codes(envelope) == [PLAN_ALREADY_DONE_CODE]
     assert _remote_heads(remote) == before
+
+
+# -- the review a v7.3.0 build wrote (marshal Story 142.7, MARSHL-REQ-267) -------------------------------------------
+
+
+def _reviewed(tmp_path: Path, *, level: str | None, body: str, name: str = "-plan.md") -> tuple[Path, Path, Path]:
+    """A worktree whose one ticket reads ``built`` in a file of that ``name``, with the ``review`` key where ``level``
+    is one, and ``body`` at the end of the file."""
+    remote, clone = scratch_landing(tmp_path, ["built"])
+    wt = _dispatch_worktree(tmp_path, clone, "1.1")
+    found = ticket_plan_row(wt, SLUG, "1.1")
+    assert found is not None and found.plan is not None
+    text = found.plan.read_text(encoding="utf-8")
+    if level is not None:
+        text = text.replace("status:", f'review: "{level}"\nstatus:', 1)
+    file = found.plan.with_name(found.plan.name.replace("-plan.md", name))
+    found.plan.rename(file)
+    file.write_text(f"{text.rstrip()}\n\n{body}", encoding="utf-8")
+    git(wt, "add", "-A")
+    git(wt, "commit", "-q", "--allow-empty", "-m", "the build")
+    return remote, clone, wt
+
+
+_FAILED = "## Review\n\nLevel medium. One finding stays open.\n\n- Verdict: FAIL\n"
+_PASSED = "## Review\n\nLevel medium.\n\n- Verdict: PASS\n"
+
+
+@pytest.mark.parametrize("name", ["-plan.md", "-result.md"])
+@pytest.mark.parametrize(
+    ("level", "body", "code"),
+    [
+        ("medium", _FAILED, "MRS-DISP-063"),
+        ("medium", f"{_PASSED}\n{_FAILED}", "MRS-DISP-063"),
+        ("none", _FAILED, "MRS-DISP-063"),
+        ("medium", "## Review\n\nThe review ran.\n", "MRS-DISP-074"),
+        ("medium", "## Review\n\n- Verdict: passed\n", "MRS-DISP-074"),
+        ("medium", f"{_PASSED}\n## Notes\n\n- Verdict: FAIL\n", "MRS-DISP-074"),
+        ("medium", "", "MRS-DISP-074"),
+    ],
+    ids=["failed", "a-later-round-failed", "level-none", "unstated", "only-looks-like-one", "below-the-review", "none"],
+)
+def test_a_build_whose_review_did_not_pass_is_refused_and_nothing_is_pushed(tmp_path, level, body, code, name):
+    remote, clone, wt = _reviewed(tmp_path, level=level, body=body, name=name)
+    before = (tip(remote), _remote_heads(remote))
+
+    result, envelope = _land(clone, wt, "1.1")
+
+    assert result.verdict is DispatchLandingVerdict.REFUSED
+    assert _codes(envelope) == [code]
+    assert "land-only" not in envelope.findings[0].message and "nothing was merged" in envelope.findings[0].message
+    assert (tip(remote), _remote_heads(remote)) == before
+
+
+@pytest.mark.parametrize(
+    ("level", "body"),
+    [
+        ("medium", _PASSED),
+        ("medium", f"{_FAILED}\n{_PASSED}"),
+        ("none", ""),
+        (None, _FAILED),
+        (None, "## Review Triage Log\n\n### 2026-12-24 round 1: FAIL\n"),
+    ],
+    ids=["passed", "a-later-round-passed", "no-review-ran", "no-key", "an-earlier-build-s-log"],
+)
+def test_a_review_that_passed_or_that_no_v7_3_0_build_wrote_does_not_stop_the_landing(tmp_path, level, body):
+    """The landing goes on to its first step outside the repository, which these fakes refuse."""
+    _remote, clone, wt = _reviewed(tmp_path, level=level, body=body)
+
+    with pytest.raises(AssertionError, match="a refused landing"):
+        _land(clone, wt, "1.1")
