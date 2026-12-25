@@ -1652,8 +1652,8 @@ def execute_dispatch_land(
                 story_spec_text = ""
         else:
             story_spec_text = ""
-    # Marshal Story 142.7 (MARSHL-REQ-267): a build whose own review did not pass lands by no path, the end of its run
-    # included.
+    # Marshal bug 142.7 (MARSHL-REQ-267): a file whose own review did not pass is refused at the end of its run, as
+    # it is at a relaunch.
     review_gate = evaluate_landing_review_gate(
         spec_text=story_spec_text, spec_status=parse_spec_status(story_spec_text)
     )

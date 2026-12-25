@@ -5,8 +5,8 @@ On a scratch repository with a bare remote and a kit-built store, ``execute_disp
 the dispatch worktree through ``pyforge.core.ticket_tree``: a ticket with no plan, or whose plan reads a status the
 status table does not let land, is refused with ``MRS-DISP-072``; a ticket whose plan already reads ``done`` on
 ``origin/main`` is refused with ``MRS-DISP-073``. A plan or result file with the ``review`` key, which a v7.3.0 build
-writes, is refused unless its own review passed: ``MRS-DISP-063`` for a review that failed, ``MRS-DISP-074`` for one with
-no verdict the gate can read (marshal Story 142.7). In each case the branch never reaches the remote.
+writes, is refused unless its own review passed, or that key is ``none`` or empty and no verdict stands: ``MRS-DISP-063``
+for a review that failed, ``MRS-DISP-074`` for one with no verdict the gate can read (marshal bug 142.7). In each case the branch never reaches the remote.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.adapters.vcs_git import GitVcs
 from pyforge.marshal.core import policy
 from pyforge.marshal.core.dispatch import dispatch_worktree_branch
+from pyforge.marshal.core.dispatch_harness_done import FollowupReview
 from pyforge.marshal.core.dispatch_landing import DispatchLandingVerdict
 from pyforge.marshal.core.dispatch_verification import DispatchVerificationVerdict
 from pyforge.marshal.dispatch_land import (
@@ -50,7 +51,7 @@ def _dispatch_worktree(tmp_path: Path, clone: Path, ref: str) -> Path:
     return wt
 
 
-def _land(clone: Path, wt: Path, ref: str):
+def _land(clone: Path, wt: Path, ref: str, **options):
     effective, _ = policy.compose(project_slug=SLUG, project={}, flags={})
     return execute_dispatch_land(
         project_slug=SLUG,
@@ -63,6 +64,7 @@ def _land(clone: Path, wt: Path, ref: str):
         vcs=GitVcs(),
         forge=_NoForge(),
         process=_NoProcess(),
+        **options,
     )
 
 
@@ -122,7 +124,7 @@ def test_a_plan_already_done_on_origin_main_is_not_landed_again(tmp_path):
     assert _remote_heads(remote) == before
 
 
-# -- the review a v7.3.0 build wrote (marshal Story 142.7, MARSHL-REQ-267) -------------------------------------------
+# -- the review a v7.3.0 build wrote (marshal bug 142.7, MARSHL-REQ-267) -------------------------------------------
 
 
 def _reviewed(tmp_path: Path, *, level: str | None, body: str, name: str = "-plan.md") -> tuple[Path, Path, Path]:
@@ -171,6 +173,15 @@ def test_a_build_whose_review_did_not_pass_is_refused_and_nothing_is_pushed(tmp_
     assert _codes(envelope) == [code]
     assert "land-only" not in envelope.findings[0].message and "nothing was merged" in envelope.findings[0].message
     assert (tip(remote), _remote_heads(remote)) == before
+
+
+@pytest.mark.parametrize("options", [{"followup_review": FollowupReview()}, {"hold_landing_cli": True}], ids=str)
+def test_a_follow_up_run_and_a_held_landing_are_refused_too(tmp_path, options):
+    _remote, clone, wt = _reviewed(tmp_path, level="medium", body=_FAILED)
+
+    result, envelope = _land(clone, wt, "1.1", **options)
+
+    assert (result.verdict, _codes(envelope)) == (DispatchLandingVerdict.REFUSED, ["MRS-DISP-063"])
 
 
 @pytest.mark.parametrize(

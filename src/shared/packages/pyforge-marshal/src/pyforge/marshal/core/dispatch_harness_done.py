@@ -782,7 +782,7 @@ def evaluate_land_only_spec_gate(
 
 def evaluate_landing_review_gate(*, spec_text: str, spec_status: str | None) -> LandOnlySpecGateVerdict:
     """Pure gate of every landing, the one that ends a run too: refuse a file whose own review, by a v7.3.0 build, did
-    not pass, as ``evaluate_land_only_spec_gate`` reads it (marshal Story 142.7, MARSHL-REQ-267). An earlier build's
+    not pass, as ``evaluate_land_only_spec_gate`` reads it (marshal bug 142.7, MARSHL-REQ-267). An earlier build's
     ``## Review Triage Log`` is not judged here: that takes git blame, and only a relaunch asks for it."""
     own = _own_review(spec_text)
     return LandOnlySpecGateVerdict(
