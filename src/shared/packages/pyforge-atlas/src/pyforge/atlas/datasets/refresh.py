@@ -986,6 +986,14 @@ class _ParquetRefreshStore:
             return
         self._clear_stale()
 
+    #: Story 10.7: ``load()`` only reads the store's file; a fetch happens in ``save``, on a request. So a read is
+    #: never the fetch, and the read surface dates the store by its file and gives its marker (AD-13, AD-17).
+    refreshed = False
+
+    @property
+    def last_good_path(self) -> Path:
+        return self._store_path
+
 
 def osv_records(archive: bytes, ecosystem: str) -> list[dict[str, Any]]:
     """Story 34.7: one record per (affected package, OSV entry) from an OSV ``all.zip``, the

@@ -640,3 +640,79 @@ def test_resolve_for_file_says_unreadable_not_missing(tmp_path):
     )
     assert "not found" not in info.reason
     assert "PermissionError" in info.reason, "the reason must name what happened"
+
+
+# -- Story 10.7: a store whose load() only reads its own file ----------------------------------------
+
+
+def _refresh_store(kind: str, tmp_path):
+    """One store of each class that keeps its rows in a parquet file beside a stale marker, under ``tmp_path``."""
+    from pyforge.atlas.datasets import GitHubRequestDataset, PyPIJsonFanOutDataset
+    from pyforge.atlas.datasets.vcs_sources import RegistryUpstreamDataset, VcsHostSeedDataset
+
+    path = str(tmp_path / "store")
+    if kind == "github":
+        return GitHubRequestDataset(url="https://github.invalid/graphql", filepath=path, method="POST")
+    if kind == "pypi-json":
+        return PyPIJsonFanOutDataset(
+            url="https://pypi.invalid", filepath=path, mapping_filepath=str(tmp_path / "absent.json")
+        )
+    if kind == "host":
+        return VcsHostSeedDataset(url="https://gitlab.invalid/api/v4", host="gitlab", filepath=path)
+    return RegistryUpstreamDataset(url="https://npm.invalid", registry="npm", filepath=path)
+
+
+_WRITTEN_AT = 1_780_000_000  # 2026-05-28T20:26:40+00:00
+_WRITTEN_AT_ISO = "2026-05-28T20:26:40+00:00"
+
+
+def _write_store(ds) -> None:
+    import pandas as pd
+
+    ds._persist(pd.DataFrame({key: ["x"] for key in ds.merge_on}))
+    os.utime(ds._store_path, (_WRITTEN_AT, _WRITTEN_AT))
+
+
+def _read(ds, monkeypatch):
+    @contextlib.contextmanager
+    def fake_session(project_path=None, extra_params=None, env=None):
+        yield FakeSession(DataCatalog(datasets={"store": ds}))
+
+    monkeypatch.setattr(_session_mod, "bootstrapped_session", fake_session)
+    return tools.read_dataset("store")
+
+
+_STORES = ("github", "pypi-json", "host", "registry")
+
+
+@pytest.mark.parametrize("kind", _STORES)
+def test_read_dataset_gives_a_refresh_stores_own_age_and_its_stale_marker(kind, tmp_path, monkeypatch):
+    """``load()`` of these stores reads their file and fetches nothing, so the read is never the fetch: the stamp is
+    the file's own time, and a marker a partly failed refresh left is the reason (AD-13, AD-17)."""
+    ds = _refresh_store(kind, tmp_path)
+    _write_store(ds)
+    ds._mark_stale("repositories that failed: 1 (HTTP 500) -- they keep last-good")
+
+    envelope = _read(ds, monkeypatch)
+
+    assert envelope["provenance_kind"] == "file-mtime", envelope["reason"]
+    assert envelope["build_stamp"] == _WRITTEN_AT_ISO
+    assert envelope["reason"] == "stale: repositories that failed: 1 (HTTP 500) -- they keep last-good"
+
+
+@pytest.mark.parametrize("kind", _STORES)
+def test_read_dataset_of_a_clean_refresh_store_is_dated_by_its_file(kind, tmp_path, monkeypatch):
+    ds = _refresh_store(kind, tmp_path)
+    _write_store(ds)
+
+    envelope = _read(ds, monkeypatch)
+
+    assert (envelope["provenance_kind"], envelope["build_stamp"]) == ("file-mtime", _WRITTEN_AT_ISO)
+    assert envelope["reason"] == "not fetched this load: the copy as last fetched"
+
+
+def test_read_dataset_of_a_refresh_store_never_written_says_so(tmp_path, monkeypatch):
+    envelope = _read(_refresh_store("github", tmp_path), monkeypatch)
+
+    assert (envelope["provenance_kind"], envelope["build_stamp"]) == ("unavailable", None)
+    assert envelope["reason"] == "stale: store absent (never refreshed)"

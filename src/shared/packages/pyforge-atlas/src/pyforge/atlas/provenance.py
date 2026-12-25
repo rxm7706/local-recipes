@@ -12,6 +12,8 @@ catalog's own dataset object — never a hardcoded name list:
 - ``kedro_datasets.pandas.ParquetDataset`` -> the materialized file's mtime.
 - a ``SnapshotHistoryDataset`` store, read by path (``resolve_for_snapshot_history``, Story 37.13) -> its latest
   ``snapshot_at`` (``snapshot-at``), with its AD-13 marker's reason while it carries one.
+- a store a refresh node fills (GitHub, PyPI JSON, the hosts, the registries) -> its file's mtime, with its
+  AD-13 marker's reason while it carries one. Several compose an ``APIDataset``; their read is no fetch.
 - ``kedro_datasets.api.APIDataset`` -> ``now`` (the read genuinely IS the
   fetch for a live API source).
 - anything else -> ``null`` + a stated reason (a REQUIRED, valid, non-error
@@ -54,6 +56,7 @@ from pyforge.atlas.datasets import (
     S3DownloadStatsDataset,
     VulnerabilityFeedDataset,
 )
+from pyforge.atlas.datasets.refresh import _ParquetRefreshStore
 from pyforge.atlas.datasets.snapshot_history import read_staleness
 
 SCHEMA_VERSION = "1"
@@ -277,6 +280,7 @@ def resolve_for_catalog_dataset(catalog: Any, name: str, loaded_value: Any) -> P
         RepodataUploadsDataset,
         VulnerabilityFeedDataset,
         LastGoodFrameDataset,
+        _ParquetRefreshStore,
     )
     source = dataset if isinstance(dataset, marked) else getattr(dataset, "source", None)
     if isinstance(source, marked):
@@ -290,6 +294,7 @@ def resolve_for_catalog_dataset(catalog: Any, name: str, loaded_value: Any) -> P
         # Story 37.6: RepodataUploadsDataset's copy is its subdir cache, dated by its manifest.
         # Story 34.12: the KEV, EPSS and CWE feeds keep last-good beside the same marker.
         # Story 34.15: the feedstock-outputs, repodata and PyPI simple-index sources keep it the same way.
+        # Story 10.7: a GitHub, PyPI JSON, host or registry store is only ever read from its file here.
         marker = source.staleness()
         last_good = source.last_good_path
         fetched = bool(getattr(source, "refreshed", True))

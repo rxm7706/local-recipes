@@ -6025,7 +6025,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred 4a49b8b74089 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: atlas Story 10.7. The store's class says that a read of it is no fetch and where its file is (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:991), and the read face takes it among the stores it dates by their copy (src/shared/packages/pyforge-atlas/src/pyforge/atlas/provenance.py:283): `read_dataset` gives the file's own time and `stale: <the marker's reason>`. The PyPI JSON, host and registry stores share the class and are corrected with it, twelve catalog entries in all. Test nodes `tests/unit/mcp/test_read_surface.py::test_read_dataset_gives_a_refresh_stores_own_age_and_its_stale_marker` and `tests/unit/mcp/test_read_surface.py::test_read_dataset_of_a_clean_refresh_store_is_dated_by_its_file`, red on the code as it stood.
 
 ### DW-atlas-10-7: The MCP read tools still give no age and no stale marker for fifteen refresh stores of the other family, and still call the read of an Anaconda downloads entry that fetches nothing a live fetch.
 
