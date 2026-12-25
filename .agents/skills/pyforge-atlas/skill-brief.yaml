@@ -57,6 +57,8 @@ scope:
     Updated 2026-12-16 as 0.1.2 (steward Story 165.6, which moved the station contract to the v7
     program store): no export was added, moved or removed, and the contract is cited at its v7
     ticket-tree path.
+    source_commit set to 89e1097280 on 2026-12-24, the last commit that changed the package's source; the
+    commit it named before left with the history of before 2026-12-20. Carry: nothing else moved.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

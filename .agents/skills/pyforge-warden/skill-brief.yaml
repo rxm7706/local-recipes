@@ -57,6 +57,8 @@ scope:
     Additional notes edited by hand 2026-12-24 (warden Story 40.2). Carry: the block says that
     tea-test-review starts its runner while the flag pyforge.warden.tea_test_review is on, the scanner is
     enabled and a runner is named, and that an agent does none of the three without the operator's ask.
+    source_commit set to cd348541da on 2026-12-24, the last commit that changed the package's source; the
+    commit it named before left with the history of before 2026-12-20. Carry: nothing else moved.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

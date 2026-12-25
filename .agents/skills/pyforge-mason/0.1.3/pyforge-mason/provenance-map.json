@@ -3,12 +3,12 @@
   "skill_name": "pyforge-mason",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-mason",
-  "source_commit": "565bde76a66af28ae5cf7b2108dc666689d2369c",
+  "source_commit": "5baf2112797e00e832cdd55066f70c25e47fcfd1",
   "source_ref": "local",
   "generated_at": "2026-11-12T00:00:00Z",
   "grounding": {
     "date": "2026-12-16",
-    "commit_short": "565bde76a6",
+    "commit_short": "5baf211279",
     "station": "mason",
     "spec": "_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-46-3-the-mason-station-skill-documents-mason-self-check.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"

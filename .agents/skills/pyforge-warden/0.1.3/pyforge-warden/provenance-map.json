@@ -3,12 +3,12 @@
   "skill_name": "pyforge-warden",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-warden",
-  "source_commit": "01ed134d53fdc599640a317d82aa9ca7bec60755",
+  "source_commit": "cd348541da53f7bd97b401c6d45daf347c79cbfa",
   "source_ref": "local",
   "generated_at": "2026-11-12T00:00:00Z",
   "grounding": {
     "date": "2026-12-16",
-    "commit_short": "01ed134d53",
+    "commit_short": "cd348541da",
     "station": "warden",
     "spec": "_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-33-3-the-warden-station-skill-documents-self-check.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"

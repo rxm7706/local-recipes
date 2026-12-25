@@ -34,6 +34,9 @@ the citations follow the moved lines.
 Updated to 0.1.3 on 2026-12-16 by `skf-update-skill` (steward Story 165.6, which moved the station
 contract to the v7 program store), from the source at `565bde76a6` and the tree as it stands: no export was
 added, moved or removed, and the contract is cited at its v7 ticket-tree path.
+On 2026-12-24 `source_commit` moved to `5baf211279`, the last commit that changed this package's source: this
+repository's history was restarted on 2026-12-20, and the commit it named before is not in it. No export and
+no citation moved.
 3 exports documented (`build_parser`, `main`, `__version__`). The package
 `__init__.py` exports only `__version__` [SRC:src/pyforge/mason/__init__.py:L13];
 other components reach Mason through its CLI, never by importing
