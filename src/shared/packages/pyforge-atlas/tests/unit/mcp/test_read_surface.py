@@ -729,3 +729,4 @@ def test_read_dataset_never_dates_a_host_or_registry_store_by_its_file(kind, tmp
     envelope = _read(ds, monkeypatch)
 
     assert (envelope["provenance_kind"], envelope["build_stamp"]) == ("unavailable", None)
+    assert envelope["reason"] == f"no provenance available for dataset type {type(ds).__name__}"

@@ -3091,6 +3091,6 @@ So:
 - **`read_dataset` dates the GitHub and PyPI JSON stores by their file, and gives the marker's reason while they carry one** (AD-13, AD-17; the tools are ATLAS-REQ-7's).
 - **A test reads both through the real tool**, and is shown red on the code as it stood. Another holds that a host or registry store is given no time. A dataset whose read is the fetch still says `live-fetch`.
 
-Not done here: 35 entries that keep a marker, the ten above among them, still do not show it, and one entry that fetches nothing still says `live-fetch`. The row `DW-atlas-10-7` carries both.
+Not done here: 42 entries that keep a marker, the ten above among them, still do not show it, and one entry that fetches nothing still says `live-fetch`. The row `DW-atlas-10-7` carries both.
 
 Owner `spec-pyforge-atlas` (Epic 10, Story 10.7; no requirement changes).
