@@ -3,12 +3,12 @@
   "skill_name": "pyforge-atlas",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-atlas",
-  "source_commit": "5f9b43fa78e0afc9dfc4ef2ad1694e5b96dc4b4c",
+  "source_commit": "586a7accc8d6501bfad9b74a6cf71f5401847b1e",
   "source_ref": "local",
   "generated_at": "2026-11-12T00:00:00Z",
   "grounding": {
     "date": "2026-12-16",
-    "commit_short": "5f9b43fa78",
+    "commit_short": "586a7accc8",
     "station": "atlas",
     "spec": "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-136-10-six-station-skills-and-their-briefs-cite-the-persona-ids-in-qualified-form.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"

@@ -265,6 +265,11 @@ def _pypi_json_fanout_limit() -> int:
     return limit if limit > 0 else _DEFAULT_PYPI_JSON_FANOUT_LIMIT
 
 
+def _gone_from_pypi(failure: str) -> bool:
+    """Story 10.10: whether a failure of ``last_failures`` is PyPI's answer that it does not serve the project."""
+    return failure.startswith(("HTTP 404", "HTTP 410"))
+
+
 def _payload_to_pypi_json_row(name: str, payload: Any) -> dict[str, Any]:
     """Normalize one ``/pypi/<name>/json`` document to the node-facing row shape."""
     row: dict[str, Any] = {col: pd.NA for col in _PYPI_JSON_FRAME_COLUMNS}
@@ -1262,7 +1267,11 @@ class PyPIJsonRequestDataset(_RequestParameterizedAPIDataset):
             key = self.request_path(name)
             for attempt in range(_PYPI_JSON_ATTEMPTS):
                 try:
-                    out[name] = self.fetch_one(key, fetcher=fetcher)
+                    payload = self.fetch_one(key, fetcher=fetcher)
+                    if isinstance(payload, dict) and isinstance(payload.get("info"), dict):
+                        out[name] = payload
+                    else:  # Story 10.10: an error page or an error object, with status 200
+                        failures[name] = "no project in response"
                     break
                 except DatasetError as exc:
                     # Story 34.2: kedro's APIDataset wraps every HTTP and connection failure as
@@ -1520,7 +1529,17 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
             rows.append(row)
         frame = pd.DataFrame(rows, columns=_PYPI_JSON_FRAME_COLUMNS).reset_index(drop=True)
         self._persist(frame)
+        if self.staleness() is None:  # a write that failed has said so itself
+            self._mark_failed(failures)
         return frame
+
+    def _mark_failed(self, failures: dict[str, str]) -> None:
+        """Story 10.10: say how many projects the refresh could not read, and the first cause (its status, else its
+        type, never its text). A project PyPI does not serve is not one of them."""
+        failed = [why for why in failures.values() if not _gone_from_pypi(why)]
+        if failed:
+            cause = failed[0].split(":")[0]
+            self._mark_stale(f"projects that failed: {len(failed)} ({cause}) -- they keep last-good")
 
     #: Story 34.10: a cold run persists every this many projects, so a crash keeps what it
     #: fetched (legacy commits every 500 rows, CFA:4272) and stamps spread across the run
@@ -1535,9 +1554,9 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
     ) -> pd.DataFrame:
         """Story 34.10: fetch the eligible set in chunks, persisting each, and stamp each row's
         serial at fetch: the snapshot's serial when the trigger supplied it (legacy stamps Phase
-        D's), else the payload's own ``last_serial``. A 404 is recorded as a miss; any other
-        failure leaves the project eligible next run. An outage -- nothing answered and no 404
-        -- keeps last-good under the marker."""
+        D's), else the payload's own ``last_serial``. A 404 or 410 is recorded as a miss; any other
+        failure leaves the project eligible next run, under a marker (Story 10.10). An outage --
+        nothing answered and no miss -- keeps last-good under its own."""
         empty = pd.DataFrame(columns=list(self._COLUMNS))
         cap = _pypi_json_fanout_cap()
         if cap == 0:
@@ -1552,12 +1571,14 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
             batch = batch[:cap]
         logger.info("pypi_json_raw: %d of %d candidates eligible this run", len(batch), len(names))
         if not batch:
-            self._clear_stale()  # every candidate is current: nothing to do is a clean run
+            if serials:  # Story 10.10: without the snapshot a project that failed at a new serial looks current
+                self._clear_stale()  # every candidate is current: nothing to do is a clean run
             return empty
         misses = self._read_misses()
         failures: dict[str, str] = {}
         frames: list[pd.DataFrame] = []
         answered = recorded = 0
+        unwritten = None  # what a chunk that could not be written said (Story 10.10)
         for start in range(0, len(batch), self.PERSIST_EVERY):
             chunk = batch[start : start + self.PERSIST_EVERY]
             payloads = self.load_many(chunk, fetcher=fetcher)
@@ -1574,19 +1595,20 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
                     row["pypi_version_serial_at_fetch"] = serials.get(name, own_serial)
                     rows.append(row)
                     misses.pop(name, None)
-                elif self.last_failures.get(name, "").startswith("HTTP 404"):
+                elif _gone_from_pypi(self.last_failures.get(name, "")):
                     misses[name] = {"fetched_at": int(time.time()), "serial": serials.get(name)}
                     recorded += 1
             answered += len(rows)
             if rows:
                 frame = pd.DataFrame(rows, columns=_PYPI_JSON_FRAME_COLUMNS).reset_index(drop=True)
                 self._persist(frame)
+                unwritten = unwritten or self.staleness()  # the next chunk's write clears the marker
                 frames.append(frame)
             self._write_misses(misses)  # with each chunk, so a crash keeps the misses it found
         self.last_failures = failures
         if failures:
             logger.warning(
-                "pypi_json_raw fan-out: %d of %d projects failed, %d of them 404 (e.g. %s)",
+                "pypi_json_raw fan-out: %d of %d projects failed, %d of them gone (e.g. %s)",
                 len(failures),
                 len(batch),
                 recorded,
@@ -1597,6 +1619,10 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
             return empty
         if not answered:
             self._clear_stale()  # only known-missing names this run: the endpoint answered
+        if unwritten is not None:
+            self._mark_stale(unwritten.reason)
+        else:
+            self._mark_failed(failures)
         return pd.concat(frames, ignore_index=True) if frames else empty
 
     def load(self) -> pd.DataFrame:
@@ -1618,8 +1644,7 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
         # Story 34.10: live, the serial gate decides what is due, so the store's cadence
         # never holds back a project whose serial moved
         if not data.force and not public_sources.live() and not self._refresh_due(data.cadence_seconds):
-            self._clear_stale()
-            return
+            return  # Story 10.10: nothing was asked, so what the marker says still holds
         self.fetch_candidates(pairs=data.pypi_pairs, serials=data.pypi_serials)
 
 
