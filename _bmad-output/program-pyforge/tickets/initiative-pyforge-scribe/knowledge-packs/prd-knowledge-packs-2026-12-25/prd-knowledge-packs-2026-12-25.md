@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.2.0
+version: 1.3.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -54,8 +54,9 @@ writes its command as `[NAME]`. The verbs after it, such as `check`, are placeho
 **For** the people who will design this, slice it into tickets and build it. It builds on four things:
 
 - the Dream, [Any repository gives its agents current knowledge of the tools it uses](../../../../../../docs/dreams/knowledge-packs.md).
-  Its sixteen [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25) are
-  settled, and "ruling 9" here means number 9 there;
+  Its twenty-one [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
+  are settled, and "ruling 9" here means number 9 there. Rulings 17 to 21 answer the five questions that version
+  1.2.0 of this document carried to the operator;
 - the pattern for products, in [steward's Dream](../../../../../../docs/dreams/pyforge-steward.md), entry of 2026-12-25,
   *A product is built here, stands alone and moves as it is*. It binds this product, and
   [What the pattern fixes](#what-the-pattern-fixes) lists what it settles;
@@ -190,11 +191,12 @@ the tooling.**
 | Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
 |---|---|---|---|---|---|---|---|
 | **OKR-7** Gain | For each pack with a proof run: share of its questions answered as expected with the pack, less the share without it | Not measured | 20 points | 40 points | 60 points | The proof's rows, at each proof run | E10 |
-| **OKR-8** Harnesses with evidence | Of the seven harnesses the estate serves (Claude Code, Cursor, Antigravity, Codex, GitHub Copilot, Devin and Gemini CLI), those on which a person saw a pack in the harness's own skill list | 0 | 1 | 3, Copilot and Devin among them | 7 | The harness table (`E12`), each release | E07, E12 |
+| **OKR-8** Harnesses with evidence | Of the seven harnesses the estate serves (Claude Code, Cursor, Antigravity, Codex, GitHub Copilot, Devin and Gemini CLI), those on which a person saw a pack in the harness's own skill list | 0 | 3 | 5, Copilot and Devin among them | 7 | The harness table (`E12`), each release | E07, E12 |
 
 **What the bands rest on.** OKR-6 and OKR-9 are guesses: nobody has measured demand, or how fast one maintainer
 writes a pack. OKR-7 is a guess too, and its questions are chosen to be hard without the pack, so it flatters; read it
-beside its counter-metric. OKR-8 names Copilot and Devin because ruling 1 does. On 2026-12-19 three of the seven had a
+beside its counter-metric. OKR-8's Passable and Good follow ruling 18: the three installed harnesses, then Copilot and Devin, which ruling 1
+names. On 2026-12-19 three of the seven had a
 binary on the operator's machine, Claude Code, Cursor and Antigravity, and no live run of any was on record
 (`docs/how-to/configure-your-coding-agent.md`).
 
@@ -242,8 +244,8 @@ The pattern is steward's to state and this document's to keep. For this product 
 - a Story that builds the product carries `flag-exempt: standalone-product`, and the unit's rows in the capability
   ledger get their paragraph in the mode rules when they are minted.
 
-**Four releases.** What stands in each, and their order, is *proposed* (the Dream's question 12; see the
-[questions carried to the operator](#questions-carried-to-the-operator)).
+**Four releases.** What release Keep holds is ruled (ruling 19, "Keep: E01 to E07 (Recommended)"). The names, what
+the three later releases hold, and their order are *proposed*.
 
 | Release | A repository can | Epics |
 |---|---|---|
@@ -272,6 +274,11 @@ The Dream's four non-goals, in its words:
   learned, stay where the estate keeps them.
 - **Not a harness.** It does not load skills. It writes what harnesses already load.
 - **Not a repository of its own** (ruling 10).
+
+Ruled since:
+
+- **No index of the packs** (ruling 20, "No index (Recommended)"). Packs stay easy to search with each harness's own
+  file tools, and the estate's recall stays scribe's.
 
 Added by this document (*proposed*):
 
@@ -436,7 +443,7 @@ capabilities and its Stories have it.
 | Marks | Eight marks; a rule for what counts as a mark; a snapshot refreshed by addendum keeps the marks of its body; rules that turn the estate's two old marks into new ones | The eight marks and both rules. A repository lists the marks it has retired, and the standard refuses those in a snapshot refreshed by rewrite | The two old marks are of the estate's seven files. A list keeps the estate's test without the product knowing its history |
 | Tests of the standard | A meta-test in scribe's package for the standard, and one that holds the old folder empty | A checking command for the standard. The guard on the old folder stays the estate's test | A test inside a station's package cannot be installed |
 | Pages | A script; `docs/reference/knowledge/`; a draft is skipped | A command; a pages folder the repository names; plain Markdown; a draft is skipped | No docs site can be assumed |
-| Growth | Twelve names, counted in the estate's skill list; "A snapshot under 300 lines joins a family pack" | Counted in the registry. The 300 lines are read as: a pack that is no draft and whose only snapshot is shorter fails (`E02`, line 6). Whether the two numbers are fixed is the Dream's question 17 | The estate's list is the estate's. A short snapshot inside a family pack has already joined one |
+| Growth | Twelve names, counted in the estate's skill list; "A snapshot under 300 lines joins a family pack" | Counted in the registry. The two numbers are the product's defaults, and a repository may set its own (ruling 21). The 300 lines are read as: a pack that is no draft and whose only snapshot is shorter fails (`E02`, line 6) | The estate's list is the estate's. A short snapshot inside a family pack has already joined one |
 | Scaffold | A script and a template folder; it also adds the name to the estate's group | A command; the template is inside the package; it adds the registry row and the links | The estate's group is the estate's (see [What the first plan becomes](#what-the-first-plan-becomes)) |
 | Coverage | `packages`, judged against the estate's library catalog | Judged against the names the readers find declared in the repository's manifests, or against a list file the repository names | The library catalog is a page of the estate |
 | Proof | A script that refuses without `--operator-ask`; one harness for each run; sessions with the tools that read and search files and no other; one copy holds the pack; grading runs again on recorded transcripts | A command, with the same rules (INV-3), and three additions. Neither copy holds the pack's questions file. The product starts no session whose tools it cannot limit; a person may run such a harness by hand, and the row says so. A question on which a transcript shows a read outside the scratch copy counts for neither side | The questions file holds each answer and the text expected, so a session that can read it is handed the key, and so is one that reads the repository itself by its path. Not every harness has a flag for its tools: the estate's live probe notes two (T5) |
@@ -451,7 +458,7 @@ capabilities and its Stories have it.
 | The Skills CLI | Leaves the moving of folders to it; reads no file of it unless a pin names one | Installs or updates a skill |
 | Upstream release lists | Reads them in the watch, on a person's ask | Reads them in a check |
 | A docs site | Writes Markdown into a folder | Builds or serves a site |
-| A package index | Is published to one (the Dream's question 4) | Reads one in a check |
+| A package index | Is published to PyPI first, and to conda-forge later on the operator's ask (ruling 17) | Reads one in a check |
 
 ## Journeys
 
@@ -551,7 +558,7 @@ flowchart LR
 
 *Release Keep.*
 
-- **Capabilities:** Install. **Moves:** OKR-2, OKR-4, OKR-6. **Needs:** a channel (the Dream's question 4).
+- **Capabilities:** Install. **Moves:** OKR-2, OKR-4, OKR-6. **Needs:** the channel of ruling 17, PyPI first.
 - **Delivers:** a person installs a built package of a release and runs `[NAME] init`. The repository then holds a
   registry and the settings that name the skills root, the link folders and the pages folder. From `E03` on, `init`
   with a tool's name also lays that tool's pack in draft, which is the Dream's "One command".
@@ -593,7 +600,9 @@ Saved for this epic:
    the repository holds (`E05`, line 1). *Check: a fixture with an empty record; a fixture whose every pin is marked as
    not held.*
 5. WHEN the registry lists more packs than the limit, the standard shall fail and say that a full list is answered by
-   a family pack (ruling 8, twelve packs). *Check: fixtures at the limit and one over.*
+   a family pack (ruling 8, twelve packs). The limit and the line limit of line 6 are the product's defaults; a
+   repository may set its own in its registry, and the check shall print the numbers in force (ruling 21). *Check:
+   fixtures at the limit and one over, with the default and with a number the fixture sets.*
 6. IF a pack that is no draft holds one snapshot, and that snapshot is shorter than the line limit, THEN the standard
    shall fail and say that it joins a family pack. *Ruling 8 gives the 300 lines; that it is a lone short snapshot
    which fails is this document's reading, proposed. Check: fixtures of 299 and 300 lines.*
@@ -712,7 +721,8 @@ Saved for this epic:
 - **Delivers:** one skill, in the Agent Skills form, that ships inside the package and that a command lays into the
   skills root. It tells an agent when to lay a pack, how to fill one, how to read a red check and how to refresh.
 - **Done when:** the laid skill passes the specification's validator and the product's own rules for a card; and in
-  one watched session on one harness, on a person's ask, the harness lists the skill and a fixture pack.
+  a watched session on each of Claude Code, Cursor and Antigravity, each on the operator's ask, the harness lists the
+  skill and a fixture pack (ruling 18).
 
 Saved for this epic:
 
@@ -821,8 +831,8 @@ Saved for this epic:
   **Documented:** the vendor's page lists the folder, with the date the page was read. **Seen:** a person listed the
   skills in that harness and a pack was there, with the harness's version and the date. **Measured:** a proof run was
   made on that harness, whatever it found; the row names the proof rows.
-- **Done when:** the table's rows for the harnesses that the operator rules (the Dream's question 10) each hold the
-  evidence of their level, and no page of the product claims more than the table.
+- **Done when:** the table's rows for the five harnesses of ruling 18 each hold the evidence of their level, Copilot
+  and Devin before the first offer outside the estate; and no page of the product claims more than the table.
 
 Saved for this epic:
 
@@ -854,8 +864,7 @@ Saved for this epic:
 
 ### After the last release
 
-Not planned, and listed so that nobody takes their absence for a decision: a search of the packs (the Dream's question
-16); more readers (T2 lists more than a dozen formats that the first release does not name); an action for GitHub's
+Not planned, and listed so that nobody takes their absence for a decision: more readers (T2 lists more than a dozen formats that the first release does not name); an action for GitHub's
 workflows, which can be served from a folder of this repository (T3); a mark in the coverage list for a tool whose
 package ships its own skill.
 
@@ -898,7 +907,7 @@ five; the second check found these.
 | scribe 52.2 | A generator script writes the catalog, cards and snapshots | Rewritten as wiring: the product's generator writes into the estate's docs folder, and the docs map lists the pages. `scripts/docs_knowledge_pages.py` is not written | Show |
 | scribe 52.3 | The catalog lists each library of the estate with its pack or none, by section | Rewritten: estate code writes the list file of `E09`, line 1 from the library catalog, with its sections as groups, and the estate keeps its wanted rows | Show |
 | scribe 54.1 | A scaffold script, a pixi task and a template folder | Shrinks to wiring: a task of the estate calls the product's scaffold and sees to the estate's skill list, as the row for SCRIBE-CAP-49 says. The script and the template folder are not written | Keep |
-| scribe 54.2 | The standard caps the names and says when a tool joins a family pack | Shrinks to configuration: the limits are the product's standard, and the estate's numbers stand in its registry if the Dream's question 17 lets a repository set them. The rule for when a tool joins a family pack is on the product's page (`E06`, line 5). It still covers SCRIBE-REQ-38 | Keep |
+| scribe 54.2 | The standard caps the names and says when a tool joins a family pack | Shrinks to configuration: the limits are the product's standard, and the estate's numbers stand in its registry, which ruling 21 lets a repository set. The rule for when a tool joins a family pack is on the product's page (`E06`, line 5). It still covers SCRIBE-REQ-38 | Keep |
 | scribe 55.1 | A proof script | Rewritten: the estate runs the product's proof on the operator's ask. `scripts/knowledge_proof.py` is not written. It still needs a person | Prove |
 | doctor 90.1 | A doctor source reads the registry's upstream rows | Rewritten: a thin source that calls the product's watch | Prove |
 | marshal 143.1 | The seed lays a registry, a template pack, the check and the runbook | Rewritten: one entry of the seed's manifest in its class of dependencies that are verified and never installed, and the product's command added to the commands the seed already probes on the path, as it does for four tools today (T5). The seed's page tells an adopter the product's first command. Its open question, how the seed lays a folder of several files, falls away | Keep, and the channel |
@@ -951,37 +960,46 @@ this document, and the operator can overturn it.
 
 "Question 4" means question 4 of the Dream's
 [open questions](../../../../../../docs/dreams/knowledge-packs.md#open-questions-for-the-spec). Questions 2, 3, 5, 6,
-11, 13, 15, 18 and 19 are answered in the Dream. Question 1, the name, waits for the naming study.
+11, 13, 15, 18 and 19 were answered in the Dream before this document; the table has the others. Question 1, the name, waits for the naming study.
 
 | Question | Where this document stands |
 |---|---|
-| 4, the channel | Carried to the operator. Fixed here: only a built package of a release (INV-2), so an install from a path of this repository's source is no channel |
+| 4, the channel | Answered by ruling 17: PyPI first, conda-forge later on the operator's ask. Fixed here besides: only a built package of a release (INV-2), so an install from a path of this repository's source is no channel |
 | 7, the capabilities of the first plan | Answered as a proposal in [What the first plan becomes](#what-the-first-plan-becomes): of the five, four capability lines stay and one changes its text with its requirement line; two more keep their lines and change a clause of their companions; none retires |
 | 8, the seed | Answered as a proposal in the same section: the seed verifies the product as a dependency and lays no copy of it |
 | 9, other version files | Answered in `E04`: named readers for lock formats, general readers for a key in a file, every answer a list with its place. The spine fixes the list of readers |
-| 10, the harnesses and who proves | Half answered: `E12` says what a claim is, at three levels. Which harnesses the releases must reach, and who runs the sessions, is carried to the operator |
-| 12, the first release | Proposed in [Scope](#scope-and-non-goals): Keep is `E01` to `E07`. Carried to the operator |
+| 10, the harnesses and who proves | Answered by ruling 18 for which harnesses and who runs the sessions. `E12` says what a claim is, at three levels |
+| 12, the first release | Answered by ruling 19: Keep is `E01` to `E07`. The later releases and their order stay this document's proposal |
 | 14, the public source | Answered for now by ruling 11: this repository, until the cutover. It is due again before the root of record moves, and stands in the decision table |
-| 16, search | Carried to the operator |
-| 17, the two numbers | Carried to the operator |
+| 16, search | Answered by ruling 20: no index in the product |
+| 17, the two numbers | Answered by ruling 21: the product's defaults, and a repository may set its own |
 
-### Questions carried to the operator
+### Questions the operator answered
 
-Each has its options, and the first is the recommendation.
+Version 1.2.0 carried five questions to the operator. Each row gives the options as they were offered on 2026-12-25,
+the recommendation first, and the operator's answer word for word. The Dream holds the answers as rulings 17 to 21.
 
-| Question | Options | What speaks for the first |
+| Question | Options offered | The operator's answer |
 |---|---|---|
-| **4. From which channel does another repository install the product?** | (a) PyPI first, conda-forge later on the operator's ask. (b) conda-forge only. (c) The files attached to each release on GitHub, and no index. (d) Decide with the name | PyPI reaches any repository with one command and is the source a conda-forge recipe then reads, so that its version is not taken from another product's tag (T3). It costs an account, a project name that follows the product's name, and a publisher entry with an environment of its own: a pending publisher must be unique on owner, repository, workflow and environment (T3). conda-forge needs a pull request to its staged recipes, which the estate's policy allows only on an explicit ask. The answer may bind the first product too: the pattern leaves the channel open for both |
-| **10. On which harnesses must a pack have been seen before the product is offered outside the estate, and who runs those sessions?** | (a) The three installed ones in release Keep, and Copilot and Devin before the first offer outside; the operator, or someone the operator names, runs each by hand. (b) The three installed ones only. (c) All seven. (d) Claude Code only | Claude Code, Cursor and Antigravity had a binary on the operator's machine on 2026-12-19, so each costs one session on the operator's ask. Copilot and Devin are the two that ruling 1 names, and both need an account. Without them, ruling 1 is met by vendor documentation alone |
-| **12. What does the first release hold?** | (a) Keep: `E01` to `E07`. (b) Thinner: the registry, the readers and the check first, then the standard, the scaffold and the skill. (c) Keep and Show together | Six of the ten held entries wait for exactly `E01` to `E07`. A thinner first release hands over the conda-forge test sooner and leaves the estate laying packs by hand |
-| **16. Does the product search its packs?** | (a) No index in the product: packs stay easy to search with a harness's own file tools, and the estate's recall stays scribe's (Story 52.1). (b) A plain find command over the packs, with no index. (c) An index, built on a library such as those ruling 2 names, as an optional part of a later release | An index is a second road to the same text, with a dependency and a freshness of its own. Without one, the product leans on each harness's search |
-| **17. Are twelve packs and 300 lines the product's or the estate's?** | (a) The product's defaults; a repository may set its own in its registry, and the check prints the numbers in force. (b) Fixed for every repository. (c) The estate's alone: the product ships no numbers | A fixed number may not fit a repository with few other skills, or with many: the estate's skills folder held 118 entries on 2026-12-25 (T5). The message stays the same whatever the number: a full list is answered by a family pack |
+| **4. From which channel does another repository install the product?** | (a) PyPI first, conda-forge later on the operator's ask. (b) conda-forge only. (c) The files attached to each release on GitHub, and no index. (d) Decide with the name | "PyPI, then conda-forge (Recommended)" (ruling 17) |
+| **10. On which harnesses must a pack have been seen before the product is offered outside the estate, and who runs those sessions?** | (a) The three installed ones in the first release, and Copilot and Devin before the first offer outside; the operator, or someone the operator names, runs each by hand. (b) The three installed ones only. (c) All seven. (d) Claude Code only | "Installed 3, then Copilot, Devin (Recommended)" (ruling 18) |
+| **12. What does the first release hold?** | (a) Keep: `E01` to `E07`. (b) Thinner: the registry, the readers and the check first, then the standard, the scaffold and the skill. (c) Keep and Show together | "Keep: E01 to E07 (Recommended)" (ruling 19) |
+| **16. Does the product search its packs?** | (a) No index in the product. (b) A plain find command over the packs, with no index. (c) An index, built on a library such as those ruling 2 names, as an optional part of a later release | "No index (Recommended)" (ruling 20) |
+| **17. Are twelve packs and 300 lines the product's or the estate's?** | (a) The product's defaults; a repository may set its own in its registry, and the check prints the numbers in force. (b) Fixed for every repository. (c) The estate's alone: the product ships no numbers | "Defaults, changeable (Recommended)" (ruling 21) |
+
+**What the answers cost,** as the research has it. PyPI needs an account, a project name that follows the product's
+name, and a publisher entry with an environment of its own: a pending publisher must be unique on owner, repository,
+workflow and environment (T3). conda-forge needs a pull request to its staged recipes, which the estate's policy
+allows only on an explicit ask, and a recipe that takes its source from PyPI, so that its version is not read from
+another product's tag (T3). Ruling 17 is given for this product; the pattern leaves the channel open for each product,
+so the first product's stays its own to ask. Copilot and Devin each need an account and a person's time.
 
 ### Decisions someone must take
 
 | Decision | Recommendation | What it costs | Who decides | Needed before |
 |---|---|---|---|---|
 | **The name** (question 1) | Choose from the naming study, which is not written yet | A late change renames a package, a command, an index project and the registry's default path | Operator | The first code |
+| **The PyPI project and its publisher** (ruling 17) | Register the project once the name is ruled, with a publisher entry and an environment for this product alone (T3) | A name taken on PyPI by someone else changes the product's name or its package's | Operator | The first release |
 | **The id prefix** | Six capitals, registered in the capability id map and in steward's test of the prefix table before the first capability line | None, if it comes first | Product owner | The first capability line |
 | **May a person add a known gap after a repository's first adoption?** | Yes, with a reason and a date, as INV-14 has it. The first plan's own Story 51.2 names a gap where a page is behind | The Dream says the list "only shrinks". A list that people may lengthen needs the counter-metric of OKR-1 to stay honest | Operator | `E05` |
 | **Where the public source stands after the cutover** (question 14) | Nothing now; it is due before `pyforge.cutover_root` flips | An open-source product whose root of record is private needs a public home | Operator | The cutover |
@@ -1010,7 +1028,7 @@ Nobody has confirmed these. Each one stands until the operator, or the person na
 
 - **OKR-1 to OKR-9:** every band, the three months of OKR-3, the 30 days and 90 days of the counter-metrics.
 - **The next users,** and their order.
-- **Releases:** the four names, what stands in each, and their order.
+- **Releases:** the four names, what stands in the three later ones, and their order. What Keep holds is ruled.
 - **Never:** the six lines this document adds to the Dream's non-goals.
 - **Epics:** `E01`, `E12` and `E13` are drawn from the Dream's text and not from ruling 12, whose list holds neither
   an install command, a table of harness evidence nor a command to take a pack. The Dream's first paragraph speaks of

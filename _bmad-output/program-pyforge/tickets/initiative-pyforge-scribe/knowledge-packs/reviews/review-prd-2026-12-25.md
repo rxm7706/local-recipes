@@ -538,3 +538,8 @@ Aliases. `PRD` = the PRD. `T` = `_bmad-output/program-pyforge/tickets`. `SPINE` 
 | Note 8 | Fixed. `E06`, line 5, and the row for scribe 54.2 |
 | Note 9 | Fixed. `E03`, line 2 |
 | Note 10 | Fixed. `E12`, line 1 |
+
+## Version 1.3.0
+
+Version 1.3.0 of the PRD adds the operator's five answers of 2026-12-25 (rulings 17 to 21 of the Dream) and changes
+nothing that a finding above spoke of. No session has reviewed it.
