@@ -185,7 +185,8 @@ def main() -> int:
     if not args.fix:
         print(
             "this script ingests a plan's `deferred:` list, the bullets under "
-            "`## Follow-ups` of a result file and every bullet of an "
+            "`## Follow-ups` of a result file, or of a plan with the key "
+            "`review` or `blocked_reason`, and every bullet of an "
             "initiative's deferred-work.md into each project's tracked "
             "deferred-work-ledger.md. Nothing is written without --fix. Pass "
             "--fix [--project SLUG ...].",
