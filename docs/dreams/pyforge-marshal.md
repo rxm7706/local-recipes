@@ -16236,3 +16236,16 @@ What follows is the lead's design under the operator's ruling of this date, "Mar
 - **Story 142.4: the proof table is a record, not a promise.** An earlier plan's `**Commands:**` list is what its author promised the gate would run, so a listed command that the policy no longer runs is a finding. A v7.3.0 table is written after the build and lists what the builder ran, single test files among it, so a command the policy does not name is no finding. For a result file marshal asks that the table is there and that each row names what was run; a row with nothing in that column refuses, and the message names the row. A row that v7.3.0 marks `NOT VERIFIED` is reported and does not refuse, because refusing it would teach a build to leave the row out. Marshal still runs the policy's own commands after every build, whatever the table says, and runs no command it read from a table. Before a launch a result file binds to nothing, as a ticket with no plan does today: what it holds then is the record of an earlier build or the stub that `tickets.py mark` wrote.
 
 Owner `spec-pyforge-marshal` (Epic 142, Stories 142.2, 142.4 and 142.5; MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-269, MARSHL-REQ-270).
+
+## 2026-12-24 — A plan a v7.3.0 build wrote into is read as its result file is
+
+BMAD v7.3.0 writes its result into a Story's `-plan.md` where one exists, and to a new `-result.md` where none does. Marshal reads a blocked stop and a follow-up from the `-result.md` alone, so a Story with an earlier plan loses both: the stop reads as stopped from outside (the row DW-marshal-142-1-2) and the follow-up stays out of the ledger (the row DW-marshal-142-2-2). An independent review of the closeout found that MARSHL-CAP-314 had been marked shipped with these two clauses unmet, and its marker went back to `ready`.
+
+What follows is the lead's design under the operator's ruling of this date, "Marshal reads 7.3.0's file (Recommended)"; it is not the operator's words.
+
+- A plan whose frontmatter carries `review` or `blocked_reason` is one a v7.3.0 build wrote into: v7.3.0 writes these two keys, and no plan the repository tracks today carries either. The land gate already reads a verdict by the first of them.
+- In such a plan a `status: blocked` with a `blocked_reason` and no `## Auto Run Result` is a blocked stop, by the reason that holds for a result file: marshal starts no session on a file that reads `blocked`, so the status was written during the run that ends on it.
+- In such a plan the bullets under `## Follow-ups` are deferrals, in the form Story 142.2 gave them.
+- Any other plan reads as it did before.
+
+Owner `spec-pyforge-marshal` (Epic 142, Story 142.6; MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-269).
