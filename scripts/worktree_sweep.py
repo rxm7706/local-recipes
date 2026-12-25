@@ -980,13 +980,13 @@ def _unread_pr_list(how: str) -> str:
 
 
 def load_pr_states_from_github(*, timeout: int = 120) -> PrStates:
-    """Head branch name -> ``{state, head}``, one for each branch in the list (operator tool; tests inject instead).
+    """Head branch name -> ``{state, head}`` (operator tool; tests inject instead).
 
-    A branch reads ``open`` when any of its pull requests is open, and otherwise the state of the one with the highest
-    number: GitHub numbers pull requests as they are opened, so that is the newest, whatever order the list comes in
-    (doctor bug 89.6). ``updatedAt`` would not do, since a later change to an old pull request moves it. Where ``gh``
-    cannot be run, times out, exits non-zero or does not answer with a JSON list, the result holds no branch and its
-    ``incomplete`` says so.
+    A merged or closed pull request from a fork is not counted, and a branch with no other has no entry. A branch reads
+    ``open`` when any of its pull requests is open, and otherwise the state of the counted one with the highest number,
+    which is the one opened last, whatever order the list comes in (doctor bug 89.6). ``updatedAt`` would not do, since
+    a later change to an old pull request moves it. Where ``gh`` cannot be run, times out, exits non-zero or does not
+    answer with a JSON list, the result holds no branch and its ``incomplete`` says so.
     """
     by_head = PrStates()
     try:

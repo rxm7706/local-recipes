@@ -176,6 +176,18 @@ The `docs-currency` page this change makes stale is `docs/reference/roadmap.md`.
 - `--force-with-lease` as a fix for `DW-doctor-89-6-1` was not tried.
 - A station with an initiative folder and no `tickets/tickets.toml` now gives its local worktrees `not-in-ledger` (read at
   `scripts/worktree_sweep.py:491`, not run); the live tree has no such station.
-- A missing `tickets.toml` inside an epic folder is not counted as a missing list.
+- A missing epic folder, or a missing `tickets/` folder or `tickets.toml` inside one, is not counted as a missing list, so a DELETE can follow
+  (row DW-doctor-89-6-2).
 - The fork case ran on made payloads; the live list has no pull request from a fork.
 - `spec_surface_check.py`, the roadmap regeneration and the full `pr-preflight` were not run, as the lane brief says.
+
+## Review
+
+2026-12-24, one independent review at `9f34b9fa`: `FAIL (wording)`, code found sound and each part of the `verify` line met (141 passed on the
+head; 18 failed, 123 passed on the script of `7e5c93b2`; 62,694 made cases and 27 branches with one pull request read as before). The lead
+then corrected the docstring of `load_pr_states_from_github` and the memlog's line on forks with the reviewer's text, put a closed pull request
+of a fork into the fork test, which held a merged one alone, and wrote the rows DW-doctor-89-6-2 and DW-doctor-89-6-3 from the report. The
+message of commit `15bbcf73` says the reason tells whether to raise the limit; it says that the limit was reached.
+
+Verdict: closed by the lead on 2026-12-24 under the operator's rule for a review that fails on wording alone (the steward Dream's entry "How
+the rest of the v7.3.0 effort is built"). The reviewer did not read these last changes.

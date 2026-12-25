@@ -5238,3 +5238,23 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: doctor bug 89.6, written by hand
   severity: medium
   status: open
+### DW-doctor-89-6-2: A checkout that lacks an epic's folder or its ticket list can still give a wrong DELETE in the branch sweep
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: A checkout that lacks an epic's folder or its ticket list can still give a wrong DELETE in the branch sweep
+  evidence: 2026-12-24. The reviewer's probe gave each station the key 24.2, open at steward and done at the others, and a closed pull request on a branch that names no station. With steward's whole epic folder gone, or its `tickets/` folder gone, the branch read DELETE and no station was named as unreadable; bug 89.6 covers the initiative's folder and list alone. A sparse or damaged checkout does this, and by reading so would a checkout behind `origin/main` that lacks a new epic. Counting each epic folder with no list as unreadable would not do as it stands: steward has five epics with no tickets yet.
+  location: scripts/worktree_sweep.py:313
+  origin: doctor bug 89.6, its independent review; written by hand
+  severity: low
+  status: open
+
+### DW-doctor-89-6-3: The branch sweep does not protect a branch that is the base of an open pull request
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: The branch sweep does not protect a branch that is the base of an open pull request
+  evidence: 2026-12-24. The script asks GitHub for the head branch of each pull request (`headRefName`) and never for its base, so a merged branch that another open pull request targets can read DELETE. Read in the code by the reviewer, not run.
+  location: scripts/worktree_sweep.py:1005
+  origin: doctor bug 89.6, its independent review; written by hand
+  severity: low
+  status: open
+

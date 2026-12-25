@@ -497,7 +497,7 @@ def test_a_merged_or_closed_pull_request_from_a_fork_does_not_decide_a_branch_he
     fork_merged = {**_pr(9, "MERGED"), "isCrossRepository": True}
     reader, _ = _gh_reader(monkeypatch, [fork_merged, _pr(3, "CLOSED")])
     assert _made_pr_verdict(reader) == ("INSPECT", "pull request closed but story is not-in-ledger")
-    reader, _ = _gh_reader(monkeypatch, [fork_merged])
+    reader, _ = _gh_reader(monkeypatch, [fork_merged, {**_pr(10, "CLOSED"), "isCrossRepository": True}])
     assert _made_pr_verdict(reader) == ("INSPECT", "unmerged with no open PR and no ledger decision")
     reader, _ = _gh_reader(monkeypatch, [{**_pr(9, "OPEN"), "isCrossRepository": True}, _pr(3, "MERGED")])
     assert _made_pr_verdict(reader) == ("KEEP", "open pull request head")
