@@ -14,15 +14,17 @@ baseline_revision: "7e5c93b2"
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 |----|----------------------------|-------------------------|-----------------|
-| V1: a branch with an open pull request reads KEEP whatever the order and the state of its others | `scripts/worktree_sweep.py:1023-1026`, `:1110-1111` | `T`, `test_a_branch_with_an_open_pull_request_reads_keep` (`tests/scripts/test_worktree_sweep.py:374`) | base script: 3 cases fail, `('DELETE', ...)` or `('INSPECT', ...) == ('KEEP', ...)`; this script: exit 0, 133 passed |
-| V2: with none open the newest one decides, in either order | `scripts/worktree_sweep.py:1022-1026` | `T`, `test_with_no_open_pull_request_the_newest_one_decides` (`tests/scripts/test_worktree_sweep.py:392`) | base script: 2 cases fail; this script: exit 0 |
-| V3: a station with no initiative folder or no ticket list makes a closed branch that names no station read INSPECT and is named | `scripts/worktree_sweep.py:312-319`, `:955-958` | `T`, `test_a_station_whose_initiative_or_ticket_list_is_missing_counts_as_unreadable` (`tests/scripts/test_worktree_sweep.py:470`) and the `no-readable-holder` case of `test_a_station_whose_tree_cannot_be_read_may_hold_any_key` | base script: 3 cases fail; this script: exit 0 |
-| V4: a branch with one pull request reads as before | `scripts/worktree_sweep.py:1022-1026` | `T`, `test_a_branch_with_one_pull_request_reads_as_before` (`tests/scripts/test_worktree_sweep.py:403`), which passes on the base script and on this one; `<scratch>/live_verdicts.py` | exit 0; `made single-pull-request cases compared: 62694 \| differing: 0` |
-| V5: over the live tree no verdict changes for a branch with one pull request | `scripts/worktree_sweep.py:1020-1026` | `.pixi/envs/pyforge-guild/bin/python <scratch>/live_verdicts.py "$PWD"` | exit 0; output below |
-| V6 (lane point 1): a branch whose pull request falls outside the list does not read DELETE for that reason | `scripts/worktree_sweep.py:963`, `:1008`, `:1043-1044`, `:1112-1115` | `T`, `test_a_list_that_reaches_its_limit_deletes_no_branch` (`tests/scripts/test_worktree_sweep.py:410`) and `test_a_list_below_its_limit_is_read_as_whole` (`tests/scripts/test_worktree_sweep.py:422`) | base script: the 2 cut-list cases fail, `('DELETE', ...) == ('INSPECT', ...)`; this script: exit 0 |
-| V7 (lane point 2): a merged pull request with commits pushed afterwards | `scripts/worktree_sweep.py:1405` (not changed) | `.pixi/envs/pyforge-guild/bin/python <scratch>/pushed_after_merge.py "$PWD" <rev>` | exit 0 at both revisions; output below; row `DW-doctor-89-6-1` |
+| V1: a branch with an open pull request reads KEEP whatever the order and the state of its others | `scripts/worktree_sweep.py:1038-1041`, `:1125-1126` | `T`, `test_a_branch_with_an_open_pull_request_reads_keep` (`tests/scripts/test_worktree_sweep.py:374`) | base script: 3 cases fail, `('DELETE', ...)` or `('INSPECT', ...) == ('KEEP', ...)`; this script: exit 0, 141 passed |
+| V2: with none open the newest one decides, in either order | `scripts/worktree_sweep.py:1037-1041` | `T`, `test_with_no_open_pull_request_the_newest_one_decides` (`tests/scripts/test_worktree_sweep.py:392`) | base script: 2 cases fail; this script: exit 0 |
+| V3: a station with no initiative folder or no ticket list makes a closed branch that names no station read INSPECT and is named | `scripts/worktree_sweep.py:312-319`, `:955-958` | `T`, `test_a_station_whose_initiative_or_ticket_list_is_missing_counts_as_unreadable` (`tests/scripts/test_worktree_sweep.py:533`) and the `no-readable-holder` case of `test_a_station_whose_tree_cannot_be_read_may_hold_any_key` | base script: 3 cases fail; this script: exit 0 |
+| V4: a branch with one pull request reads as before | `scripts/worktree_sweep.py:1037-1041` | `T`, `test_a_branch_with_one_pull_request_reads_as_before` (`tests/scripts/test_worktree_sweep.py:403`), which passes on the base script and on this one; `<scratch>/live_verdicts.py` | exit 0; `made single-pull-request cases compared: 62694 \| differing: 0` |
+| V5: over the live tree no verdict changes for a branch with one pull request | `scripts/worktree_sweep.py:1035-1041` | `.pixi/envs/pyforge-guild/bin/python <scratch>/live_verdicts.py "$PWD"` | exit 0; output below |
+| V6 (lane point 1): a branch whose pull request falls outside the list does not read DELETE for that reason | `scripts/worktree_sweep.py:963`, `:1020-1023`, `:1058-1059`, `:1127-1128` | `T`, `test_a_list_that_reaches_its_limit_deletes_no_branch` (`tests/scripts/test_worktree_sweep.py:410`) and `test_a_list_below_its_limit_is_read_as_whole` (`tests/scripts/test_worktree_sweep.py:422`) | base script: the 2 cut-list cases fail, `('DELETE', ...) == ('INSPECT', ...)`; this script: exit 0 |
+| V7 (lane point 2): a merged pull request with commits pushed afterwards | `scripts/worktree_sweep.py:1418` (not changed) | `.pixi/envs/pyforge-guild/bin/python <scratch>/pushed_after_merge.py "$PWD" <rev>` | exit 0 at both revisions; output below; row `DW-doctor-89-6-1` |
 | V8 (lane point 3): the how-to says what the sweep does with a missing folder or list and which pull request decides | `docs/how-to/manage-worktrees-with-bmad.md:50` | `grep -c 'is not counted. A merged PR' docs/how-to/manage-worktrees-with-bmad.md` | exit 1, prints `0` |
-| V9: a merged or closed pull request from a fork does not decide a branch here (not in the `verify` line) | `scripts/worktree_sweep.py:995`, `:1020-1021` | `T`, `test_a_merged_or_closed_pull_request_from_a_fork_does_not_decide_a_branch_here` (`tests/scripts/test_worktree_sweep.py:430`) | base script: `('DELETE', 'pull request merged') == ('INSPECT', ...)`; this script: exit 0 |
+| V9: a merged or closed pull request from a fork does not decide a branch here (not in the `verify` line) | `scripts/worktree_sweep.py:1005`, `:1035-1036` | `T`, `test_a_merged_or_closed_pull_request_from_a_fork_does_not_decide_a_branch_here` (`tests/scripts/test_worktree_sweep.py:493`) | base script: `('DELETE', 'pull request merged') == ('INSPECT', ...)`; this script: exit 0 |
+| V10 (the lead's addition): a list that could not be read gives no DELETE, and the reason says to check `gh` | `scripts/worktree_sweep.py:978-979`, `:1014-1019`, `:1058-1059`, `:1127-1128` | `T`, `test_a_list_whose_read_raises_deletes_no_branch` (`tests/scripts/test_worktree_sweep.py:458`), `test_an_answer_that_is_not_a_list_deletes_no_branch` (`tests/scripts/test_worktree_sweep.py:466`), `test_a_gh_that_exits_non_zero_deletes_no_branch` (`tests/scripts/test_worktree_sweep.py:476`) | script at `354f54d7`: 7 cases fail, `('DELETE', 'tip is an ancestor of origin/main') == ('INSPECT', ...)`; this script: exit 0 |
+| V11 (the lead's addition): a caller that passes its own `states` or `pr_reader` reads as before | `scripts/worktree_sweep.py:1052-1060`, `:1127-1128` | `T`, `test_a_caller_s_own_facts_read_as_before` (`tests/scripts/test_worktree_sweep.py:481`), which passes on the script at `354f54d7` and on this one | exit 0 |
 
 ### Which field says which pull request is newest
 
@@ -81,8 +83,8 @@ lists `scripts/worktree_sweep.py` alone. In it:
 | Reader | What it gets |
 |--------|--------------|
 | `gather`, `scripts/worktree_sweep.py:491`, the local worktree sweep | `load_ledgers()`'s map for the worktree's own station; `not-in-ledger` where the station has none |
-| `verdict_for_remote_branch`, `scripts/worktree_sweep.py:1121-1122`, `status in DONE_STATUSES` | a holder's status, `not-in-ledger`, or the text that names holders and unreadable stations |
-| `verdict_for_remote_branch`, `scripts/worktree_sweep.py:1109-1120`, the pull request state | `open`, `merged`, `closed`, the new `unknown` for a cut list, or `None` |
+| `verdict_for_remote_branch`, `scripts/worktree_sweep.py:1134-1135`, `status in DONE_STATUSES` | a holder's status, `not-in-ledger`, or the text that names holders and unreadable stations |
+| `verdict_for_remote_branch`, `scripts/worktree_sweep.py:1124-1133`, the pull request state | `open`, `merged`, `closed`; `unknown` with `incomplete`, the reason, for a branch with no open pull request in a list that may be incomplete; or `None` |
 
 ### Red runs
 
@@ -99,6 +101,14 @@ FAILED tests/scripts/test_worktree_sweep.py::test_a_merged_or_closed_pull_reques
 1 failed, 132 passed in 11.10s
 ```
 
+The tests for an unread list before the script changed, on the script of `354f54d7` (`T`, exit 1):
+
+```
+7 failed, 134 passed in 10.93s
+```
+
+Each of the 7 failures reads `('DELETE', 't... origin/main') == ('INSPECT', '...it: check gh')`.
+
 The final test file against the base script (`git show 7e5c93b2:scripts/worktree_sweep.py` written over the script, then restored):
 `T`, exit 1.
 
@@ -111,13 +121,20 @@ FAILED tests/scripts/test_worktree_sweep.py::test_with_no_open_pull_request_the_
 FAILED tests/scripts/test_worktree_sweep.py::test_with_no_open_pull_request_the_newest_one_decides[CLOSED-MERGED-expected1]
 FAILED tests/scripts/test_worktree_sweep.py::test_a_list_that_reaches_its_limit_deletes_no_branch[False]
 FAILED tests/scripts/test_worktree_sweep.py::test_a_list_that_reaches_its_limit_deletes_no_branch[True]
+FAILED tests/scripts/test_worktree_sweep.py::test_a_list_whose_read_raises_deletes_no_branch[no-gh]
+FAILED tests/scripts/test_worktree_sweep.py::test_a_list_whose_read_raises_deletes_no_branch[not-json]
+FAILED tests/scripts/test_worktree_sweep.py::test_a_list_whose_read_raises_deletes_no_branch[no-output]
+FAILED tests/scripts/test_worktree_sweep.py::test_an_answer_that_is_not_a_list_deletes_no_branch
+FAILED tests/scripts/test_worktree_sweep.py::test_a_gh_that_exits_non_zero_deletes_no_branch[no-output]
+FAILED tests/scripts/test_worktree_sweep.py::test_a_gh_that_exits_non_zero_deletes_no_branch[part-of-a-list]
+FAILED tests/scripts/test_worktree_sweep.py::test_a_gh_that_exits_non_zero_deletes_no_branch[an-empty-list]
 FAILED tests/scripts/test_worktree_sweep.py::test_a_merged_or_closed_pull_request_from_a_fork_does_not_decide_a_branch_here
 FAILED tests/scripts/test_worktree_sweep.py::test_a_station_whose_initiative_or_ticket_list_is_missing_counts_as_unreadable[the initiative folder]
 FAILED tests/scripts/test_worktree_sweep.py::test_a_station_whose_initiative_or_ticket_list_is_missing_counts_as_unreadable[the ticket list]
-11 failed, 122 passed in 10.69s
+18 failed, 123 passed in 12.85s
 ```
 
-Green on this script (`T`, exit 0): `133 passed in 11.57s`.
+Green on this script (`T`, exit 0): `141 passed in 11.76s`.
 
 ### Checks
 
@@ -131,13 +148,16 @@ Red first. Exit codes are read from the command, not through a pipe. Each env is
 | that test's file alone | 0 | `1 passed` |
 | `pyforge-doctor-live-test`, second run | 0 | `1698 passed`, then `4 passed` |
 | `pyforge-doctor-test` (`-e pyforge-doctor`) | 0 | `3637 passed` |
-| `T` | 0 | `133 passed` |
-| `lint-types` (`-e pyforge-guild`) | 0 | |
-| `python -m pyforge.doctor.sources deferred-work` | 0 | `deferred-work: ok` |
+| `T` | 0 | `141 passed`, at `15bbcf73` |
+| `lint-types` (`-e pyforge-guild`) | 0 | at `15bbcf73` |
+| `python -m pyforge.doctor.sources deferred-work` | 0 | `deferred-work: ok`, at `15bbcf73` with the row's new line numbers |
 | `hunk-survival-check` | 0 | `hunk-survival: ok` |
 | `scripts-lib-test` | 0 | `1850 passed, 3 skipped` |
 | `pytest .../tests/meta/test_station_tests_trigger_map.py` (`-e pyforge-steward`) | 0 | `72 passed` |
 | `pyforge steward preflight prove-row DW-doctor-89-1-3 --station doctor --per-hunk` | 0 | `is proved` |
+
+`T`, `lint-types`, `deferred-work` and `ruff` were run again after `15bbcf73`; the other rows are from the tree at
+`b96c7425` or `501e6f1d` and were not run again.
 
 `ruff check` by hand on the two changed Python files exits 1 at `7e5c93b2` and here, with the same 13 and 15 findings
 (the sorted messages, without line numbers, compare equal).
@@ -148,8 +168,10 @@ The `docs-currency` page this change makes stale is `docs/reference/roadmap.md`.
 
 - `scripts/worktree_sweep.py` was not run as a command, with or without `--execute` or `--retire`.
 - The list the sweep asks for was not exercised past 27 pull requests, so `gh`'s paging up to 5000 was not run.
-- A failed `gh pr list` still returns an empty list that is not marked cut (read at `scripts/worktree_sweep.py:1004-1005`, not run), as the base
-  script's empty map did.
+- The unread-list tests use a shell script named `gh`. The real `gh`'s answer to a network or a sign-in failure was not
+  run, and a `gh` that times out was not run (`TimeoutExpired` is a `SubprocessError`, caught at `scripts/worktree_sweep.py:1014`).
+- A JSON list with an entry that is not a table, or lacks `headRefName` or `state`, is still read with that entry skipped
+  and is not marked incomplete (read at `scripts/worktree_sweep.py:1026-1031`, not run).
 - The probe ran the delete for a `merged` pull request only; the other `DELETE` reasons share the delete code (read, not run).
 - `--force-with-lease` as a fix for `DW-doctor-89-6-1` was not tried.
 - A station with an initiative folder and no `tickets/tickets.toml` now gives its local worktrees `not-in-ledger` (read at
