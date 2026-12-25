@@ -254,6 +254,20 @@ def _split_citation(above: str, line: str, tok: dict, forms: Forms) -> dict:
     }
 
 
+def _by_hand(tok: dict, found: str) -> tuple[str, str] | None:
+    """The kind of a citation ``--write`` leaves to a person, and what the person writes; None for any other."""
+    if tok.get("possessive"):
+        return "possessive", (
+            f"write the prefixed id by hand: {found} is one reading, "
+            "another Spec's capability the station carries out the other"
+        )
+    if "split" in tok:
+        return "split", (
+            f"write {found} by hand, without the name: the citation stands on two lines"
+        )
+    return None
+
+
 # ----------------------------------------------------------------------------------------------------- the list
 
 
@@ -643,20 +657,6 @@ class _Item:
     change: Change | None = None
     bad: Unplaced | None = None
     station: bool = False  # a station's name begins it
-
-
-def _by_hand(tok: dict, found: str) -> tuple[str, str] | None:
-    """The kind of a citation ``--write`` leaves to a person, and what the person writes; None for any other."""
-    if tok.get("possessive"):
-        return "possessive", (
-            f"write the prefixed id by hand: {found} is one reading, "
-            "another Spec's capability the station carries out the other"
-        )
-    if "split" in tok:
-        return "split", (
-            f"write {found} by hand, without the name: the citation stands on two lines"
-        )
-    return None
 
 
 def plan_text(
