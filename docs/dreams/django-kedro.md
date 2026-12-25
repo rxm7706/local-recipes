@@ -323,6 +323,20 @@ recommendation.
     machine, and their results are kept as files. The runner of ruling 48 comes when the product's folder has a
     private repository.
 
+Ruling 60 was given on 2026-12-25 in the operator's own words, not chosen from offered answers.
+
+60. **One monorepo.** "one monorepo. django-kedro is built here in local-recipes as a standalone, installable
+    package. python-foundry becomes the target-state monorepo later. The product gets no repository of its own."
+    The operator named what stays: "ruling 31 (stands alone, imports no pyforge), Apache-2.0, a name of its own,
+    installable by another repository". The operator added that a second product exists, the knowledge-pack
+    tooling, and asked for one pattern that both follow: the slot in the tree, the chain home, the id prefix,
+    and how a product is released from the monorepo. The sessions are to agree it before either mints an id, and
+    then bring the operator one question. The lead session reads this ruling as changing ruling 53, which left a
+    public repository of the product's own open, and the condition of ruling 59 that the runner waits for a
+    private repository of the product's folder. It may also change the sentence of ruling 57 that has the folder
+    move to the foundry as it is. The header of this file, the PRD, the spine and steward's ticket do not carry
+    this ruling yet: they follow with the pattern.
+
 The name is not ruled. Offered the study's five, the operator answered: "something that goes with the Pyforge /
 Foundary theme is what id prefer". Offered four of the study's words from the casting floor and the workshop,
 the operator answered: "why so much focus on cert and mark ? doesnt gel with me at all - maybe look at purpose
@@ -513,3 +527,16 @@ An agent may propose a description or a term; a person accepts it, and the recor
   together, with their authors' choices where a question was open; none of those choices is a ruling. By the
   PRD's reading the four stop rules are now the one decision that keeps the unit from `ready`. Nobody has said
   who may change a project's repository address, and the record of the review lists what each file still owes.
+- **2026-12-25, the contract is ready and the product is to be built here.** The operator gave rulings 43 to 60
+  in one day. The stop rules are accepted, so the Spec unit reads ready: its 40 capability lines carry a ready
+  marker, and this Dream reads `specified`. An owner may change a project's repository address (PRD `E01`, line
+  23). The product's code is to be built in this repository, in one folder that is installed as a package in
+  every test lane (ruling 57), and the trials run by hand (ruling 59). The estate's list of flag exemptions
+  gains `standalone-product` for the Stories that build such a product (ruling 58; doctor Story 89.8). PRD
+  1.9.0, spine 1.2.0, design 1.2.0, the test design, the stress test 1.3.2 and steward's ticket carry rulings 43
+  to 59. Two things are not done. Ruling 60, one monorepo with no repository of the product's own, is recorded
+  above and carried by no other text yet. The Stories of the five Run epics (ruling 55) are mapped in a draft
+  and not cut. Both wait for the pattern that this product shares with the knowledge-pack tooling, which another
+  session defines first. Before the first code the operator still owes the name, the place of the check for the
+  earlier private proof, and an address and a response time for security reports. The record of the review lists
+  what each file still owes.
