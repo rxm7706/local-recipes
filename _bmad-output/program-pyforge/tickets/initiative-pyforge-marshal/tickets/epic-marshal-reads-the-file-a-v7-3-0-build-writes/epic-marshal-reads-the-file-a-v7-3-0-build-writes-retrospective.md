@@ -65,4 +65,4 @@ A closure check has to weigh:
 
 ## Since this retrospective (2026-12-24)
 
-The closure check took the Outcome sentence as the bar, as the assumption on MARSHL-REQ-267 above foresees, and gave NOT YET for the supervisor's own landing. Bug 142.7 fixed that landing, which now refuses a build whose review did not pass; the counts of six Stories above are from before it. The reviewer of the bug, the session of that check, then gave CLOSE, SCOPE TO CONFIRM, and the operator closed the epic on 2026-12-24 with "Close all 13".
+The closure check did not take the success clause as the bar: it read MARSHL-REQ-267's own line, FR-267 and the Outcome, and gave NOT YET for the supervisor's own landing. Bug 142.7 fixed that landing, which now refuses a build whose own review failed or states no verdict (DW-marshal-142-7-1 names a file it still reads past); the counts of six Stories above are from before it. The reviewer of the bug, the session of that check, then gave CLOSE, SCOPE TO CONFIRM, and the operator closed the epic on 2026-12-24 with "Close all 13".

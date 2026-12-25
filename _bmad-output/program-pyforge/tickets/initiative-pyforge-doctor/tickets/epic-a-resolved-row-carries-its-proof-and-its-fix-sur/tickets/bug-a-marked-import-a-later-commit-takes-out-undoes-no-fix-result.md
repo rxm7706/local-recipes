@@ -12,7 +12,7 @@ status: done
 |----|----------------------------|-------------------------|-----------------|
 | DOCTOR-CAP-102: a marked import taken out later leaves the fix standing | `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:318` | `RUN`: T `:409` and `:600`, cases `both-gone`, `one-of-two-back` and `a-short-line-gone` | exit 0 |
 | DOCTOR-CAP-102: the old line back, or a pure addition gone, still reads as undone | the same | `RUN`: T `:422` and `:600`, the other four cases, and the test under it | exit 0 |
-| DOCTOR-CAP-102: red before the change | | `RUN` with `-k 'marked or inert'`, the new tests on the old rule | exit 1, `3 failed, 5 passed` |
+| DOCTOR-CAP-102: red before the change | | `RUN` with `-k 'marked or inert'`, the new tests on the old rule | exit 1, `3 failed, 5 passed` at `7ec88583`; `4 failed, 6 passed` with the cases added since the review |
 | DOCTOR-CAP-102: the three test files of the source | | `T`, `test_sources_hunk_survival.py`, `test_sources_hunk_survival_citations.py` | exit 0, `104 passed`; 106 since the review |
 | DOCTOR-CAP-102: the tree it was seen on | | `python -m pyforge.doctor.sources hunk-survival` at `3913e3cc` | exit 2 before, naming `DW-marshal-142-1-2`; exit 0 after |
 
