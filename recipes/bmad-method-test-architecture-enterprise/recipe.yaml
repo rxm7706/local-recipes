@@ -14,7 +14,7 @@ source:
   sha256: 5669aea72114b004cbf035897ce3135e7d2b300837dc95ffa46225b5045eade0
 
 build:
-  number: 0
+  number: 1
   noarch: generic
 
 requirements:
@@ -23,8 +23,17 @@ requirements:
   run:
     - python >=3.10
     - nodejs >=22.20.0
+    - bmad-eval-quality >=10.3.0
 
 tests:
+  - script:
+      - if: not win
+        then:
+          - bmad-tea-install "${PWD}/tea-skills"
+          - tea-evaluate digest --evaluation "${PWD}/tea-skills/bmad-tea-evaluate/assets"
+        else:
+          - call bmad-tea-install.bat tea-skills
+          - call tea-evaluate.bat digest --evaluation tea-skills\bmad-tea-evaluate\assets
   - script:
       - if: not win
         then:
@@ -49,39 +58,39 @@ tests:
           - tea-trace-runner --help
           - tea-transcript-runner --help
           - tea-unit-check --help
-          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/skills/bmad-tea/SKILL.md"
-          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/skills/bmod-tea/SKILL.md"
-          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/skills/bmad-tea-test-review/SKILL.md"
-          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/cli/test-review.js"
-          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/package.json"
-          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/.claude-plugin/marketplace.json"
-          - test ! -e "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/node_modules/.bin"
+          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmad-tea/SKILL.md"
+          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmod-tea/SKILL.md"
+          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmad-tea-test-review/SKILL.md"
+          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/cli/test-review.js"
+          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/package.json"
+          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/.claude-plugin/marketplace.json"
+          - test ! -e "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/node_modules/.bin"
           - bmad-tea-install "${PWD}/tea-skills" && test -f "${PWD}/tea-skills/bmad-tea/SKILL.md"
         else:
-          - bmad-tea-install.bat --help
-          - tea-atdd-red-check.bat --help
-          - tea-atdd-runner.bat --help
-          - tea-automate.bat --help
-          - tea-ci-runner.bat --help
-          - tea-evaluate.bat --help
-          - tea-fragment-selection-runner.bat --help
-          - tea-framework.bat --help
-          - tea-migrate-customizations.bat --help
-          - tea-nfr.bat --help
-          - tea-nfr-runner.bat --help
-          - tea-routing-runner.bat --help
-          - tea-skill-runner.bat --help
-          - tea-teach.bat --help
-          - tea-test-design.bat --help
-          - tea-test-design-runner.bat --help
-          - tea-test-review.bat --help
-          - tea-trace.bat --help
-          - tea-trace-runner.bat --help
-          - tea-transcript-runner.bat --help
-          - tea-unit-check.bat --help
-          - if not exist "%CONDA_PREFIX%\share\bmad-method-test-architecture-enterprise\skills\bmad-tea\SKILL.md" exit 1
-          - if not exist "%CONDA_PREFIX%\share\bmad-method-test-architecture-enterprise\cli\test-review.js" exit 1
-          - if not exist "%CONDA_PREFIX%\share\bmad-method-test-architecture-enterprise\.claude-plugin\marketplace.json" exit 1
+          - call bmad-tea-install.bat --help
+          - call tea-atdd-red-check.bat --help
+          - call tea-atdd-runner.bat --help
+          - call tea-automate.bat --help
+          - call tea-ci-runner.bat --help
+          - call tea-evaluate.bat --help
+          - call tea-fragment-selection-runner.bat --help
+          - call tea-framework.bat --help
+          - call tea-migrate-customizations.bat --help
+          - call tea-nfr.bat --help
+          - call tea-nfr-runner.bat --help
+          - call tea-routing-runner.bat --help
+          - call tea-skill-runner.bat --help
+          - call tea-teach.bat --help
+          - call tea-test-design.bat --help
+          - call tea-test-design-runner.bat --help
+          - call tea-test-review.bat --help
+          - call tea-trace.bat --help
+          - call tea-trace-runner.bat --help
+          - call tea-transcript-runner.bat --help
+          - call tea-unit-check.bat --help
+          - if not exist "%CONDA_PREFIX%\lib\node_modules\bmad-method-test-architecture-enterprise\skills\bmad-tea\SKILL.md" exit 1
+          - if not exist "%CONDA_PREFIX%\lib\node_modules\bmad-method-test-architecture-enterprise\cli\test-review.js" exit 1
+          - if not exist "%CONDA_PREFIX%\lib\node_modules\bmad-method-test-architecture-enterprise\.claude-plugin\marketplace.json" exit 1
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
@@ -126,11 +135,11 @@ extra:
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
   cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33292
-  cfe-last-checked: "2026-12-11T00:00:00Z"
+  cfe-last-checked: "2026-12-25T05:35:22Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-12T03:52:06Z"
+  cfe-local-build-datetime: "2026-12-25T05:32:02Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
@@ -188,22 +197,36 @@ extra:
 #    #     (the bmad-method feedstock's collect_licenses.mjs) and the license
 #    #     expression names what ships. It read MIT alone before.
 #    #   * New optional peer dependency eval-quality >=10.3.0 (tea-evaluate's
-#    #     engine; conda name bmad-eval-quality) is NOT declared: npm never
-#    #     installs an optional peer, and tea-evaluate reports it missing.
+#    #     engine; conda name bmad-eval-quality). Declared in run since
+#    #     2026-12-24, see requirements below.
 #    #   Version moved, so build.number resets to 0 (G113).
 # build:
 #    # Since 1.20.0 upstream ships a WORKING `tea-test-review` bin entry
 #    # (package.json bin -> cli/test-review.js; it was EMPTY {} in 1.19.1) —
 #    # the original G110 case study. The build vendors cli/ + prod node_modules
 #    # (npm install --omit=dev at build time — build-time network is allowed,
-#    # G73) into share/, strips node_modules/.bin symlinks (G6 — noarch symlink
+#    # G73) into lib/node_modules/ (share/ before 4.10.3 build 1), strips node_modules/.bin symlinks (G6 — noarch symlink
 #    # check), and writes one dirname-relative sh wrapper (unix) / prefix-baked
 #    # .bat shim (win) PER BIN. Since 4.10.3 both scripts read the list from
 #    # package.json "bin" at build time, so a new bin needs no script edit; the
 #    # tests still name each bin, so re-read "bin" on every bump (G110).
 #    # Since 4.10.3 the vendoring step is `npm ci --omit=dev --no-bin-links`
 #    # from upstream's lockfile (G112's clean production install).
+#    # number 1 (2026-12-24): the package moved from share/ to lib/node_modules/.
+#    # tea-evaluate loads its engine with require() and a bare import() of
+#    # eval-quality. Node looks for it in the node_modules folders above the
+#    # importing file (import() ignores NODE_PATH), so from share/ the conda
+#    # package bmad-eval-quality, at lib/node_modules/eval-quality, was out of
+#    # reach and every tea-evaluate command that needs it exited 12.
+# tests:
+#    # The first test fails with exit 12 when tea-evaluate cannot load the engine;
+#    # --help loads nothing and passes either way. The Windows lines name each
+#    # .bat with call: without it cmd.exe hands over to the .bat and the lines
+#    # after it never run. The Windows branch has not run on this host (G114).
 # requirements:
+#    # bmad-eval-quality: upstream marks the peer optional, but the evaluate skill
+#    # cannot give a verdict without it (operator 2026-12-24: a new repository
+#    # needs it installed). The floor is upstream's peer range.
 #    # nodejs >=22.20.0 mirrors upstream engines.node floor only — no ceiling
 #    # (G103: never copy npm engines caps into conda run deps). build:
 #    # nodejs provides npm for the vendoring step; run: nodejs runs the

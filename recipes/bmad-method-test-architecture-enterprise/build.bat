@@ -10,14 +10,14 @@ if not exist "skills" (
     exit /b 1
 )
 
-set "SHARE=%PREFIX%\share\bmad-method-test-architecture-enterprise"
-if not exist "%SHARE%" mkdir "%SHARE%"
+set "INSTALL_DIR=%PREFIX%\lib\node_modules\bmad-method-test-architecture-enterprise"
+if not exist "%INSTALL_DIR%" mkdir "%INSTALL_DIR%"
 for %%D in (skills cli .claude-plugin) do (
-  robocopy "%%D" "%SHARE%\%%D" /E /XF .memlog.md /XD .analysis /NFL /NDL /NJH /NJS /NP
+  robocopy "%%D" "%INSTALL_DIR%\%%D" /E /XF .memlog.md /XD .analysis /NFL /NDL /NJH /NJS /NP
   if !errorlevel! geq 8 exit /b 1
 )
 for %%F in (README.md LICENSE package.json) do (
-  copy /Y "%%F" "%SHARE%\" >nul
+  copy /Y "%%F" "%INSTALL_DIR%\" >nul
   if errorlevel 1 exit /b 1
 )
 
@@ -25,7 +25,7 @@ call npm ci --omit=dev --no-fund --no-audit --ignore-scripts --no-bin-links
 if errorlevel 1 exit /b 1
 node "%RECIPE_DIR%\collect_licenses.mjs"
 if errorlevel 1 exit /b 1
-robocopy node_modules "%SHARE%\node_modules" /E /XD .bin /NFL /NDL /NJH /NJS /NP
+robocopy node_modules "%INSTALL_DIR%\node_modules" /E /XD .bin /NFL /NDL /NJH /NJS /NP
 if !errorlevel! geq 8 exit /b 1
 
 if not exist "%PREFIX%\Scripts" mkdir "%PREFIX%\Scripts"
@@ -37,7 +37,7 @@ rem One .bat shim per upstream bin entry, read from package.json "bin" (CFE G110
 node -e "const b=require('./package.json').bin; for (const [n,t] of Object.entries(b)) console.log(n+' '+t.replace(/^cli\//,''))" > bins.txt
 if errorlevel 1 exit /b 1
 for /f "usebackq tokens=1,2" %%A in ("bins.txt") do (
-  > "%PREFIX%\Scripts\%%A.bat" echo @node "%%~dp0..\share\bmad-method-test-architecture-enterprise\cli\%%B" %%*
+  > "%PREFIX%\Scripts\%%A.bat" echo @node "%%~dp0..\lib\node_modules\bmad-method-test-architecture-enterprise\cli\%%B" %%*
 )
 
 exit /b 0

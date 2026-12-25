@@ -9,22 +9,24 @@ if [ ! -d "skills" ] || [ ! -f "package.json" ]; then
     exit 1
 fi
 
-SHARE="${PREFIX}/share/bmad-method-test-architecture-enterprise"
-mkdir -p "${SHARE}"
+# lib/node_modules is where npm puts a global package. tea-evaluate loads the
+# eval-quality package, and Node finds it only in a node_modules folder above.
+INSTALL_DIR="${PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise"
+mkdir -p "${INSTALL_DIR}"
 
 # Mirror package.json "files" (skills, cli, .claude-plugin, README.md, LICENSE,
 # minus skills/*/.memlog.md and skills/*/.analysis/), plus package.json: the CLIs
 # read ../../package.json and ../../skills relative to cli/lib/.
-cp -r skills cli .claude-plugin README.md LICENSE package.json "${SHARE}/"
-find "${SHARE}/skills" -name .memlog.md -type f -delete
-find "${SHARE}/skills" -name .analysis -type d -prune -exec rm -rf {} +
+cp -r skills cli .claude-plugin README.md LICENSE package.json "${INSTALL_DIR}/"
+find "${INSTALL_DIR}/skills" -name .memlog.md -type f -delete
+find "${INSTALL_DIR}/skills" -name .analysis -type d -prune -exec rm -rf {} +
 
 # Production dependencies only, from the lockfile, with no .bin symlinks (CFE G6:
 # a noarch artifact carries no symlinks), then the license of each of them.
 npm ci --omit=dev --no-fund --no-audit --ignore-scripts --no-bin-links
 node "${RECIPE_DIR}/collect_licenses.mjs"
-cp -r node_modules "${SHARE}/"
-find "${SHARE}/node_modules" -type d -name .bin -prune -exec rm -rf {} +
+cp -r node_modules "${INSTALL_DIR}/"
+find "${INSTALL_DIR}/node_modules" -type d -name .bin -prune -exec rm -rf {} +
 
 mkdir -p "${PREFIX}/bin" "${PREFIX}/Scripts"
 cp "${RECIPE_DIR}/bmad_tea_install.py" "${PREFIX}/bin/bmad-tea-install"
@@ -48,9 +50,9 @@ while read -r bin_name target; do
     cat > "${PREFIX}/bin/${bin_name}" <<EOF
 #!/usr/bin/env bash
 HERE="\$(cd "\$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
-exec node "\${HERE}/../share/bmad-method-test-architecture-enterprise/cli/${target}" "\$@"
+exec node "\${HERE}/../lib/node_modules/bmad-method-test-architecture-enterprise/cli/${target}" "\$@"
 EOF
     chmod +x "${PREFIX}/bin/${bin_name}"
-    printf '@node "%%~dp0..\\share\\bmad-method-test-architecture-enterprise\\cli\\%s" %%*\r\n' \
+    printf '@node "%%~dp0..\\lib\\node_modules\\bmad-method-test-architecture-enterprise\\cli\\%s" %%*\r\n' \
         "${target}" > "${PREFIX}/Scripts/${bin_name}.bat"
 done < bins.txt
