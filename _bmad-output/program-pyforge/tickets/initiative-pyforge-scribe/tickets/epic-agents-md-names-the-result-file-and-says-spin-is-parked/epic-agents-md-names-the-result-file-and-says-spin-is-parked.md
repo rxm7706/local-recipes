@@ -35,7 +35,9 @@ Every harness reads, in the one file that carries the contract, where a Story's 
 
 - Marshal's seed template for the same section is marshal Story 142.3's.
 - The `bmad:context` block of `AGENTS.md` is not edited by hand; `bmad-project-context` refreshes it.
-- No rule of the file other than the two lines changes.
+- No rule of the file other than the two lines changes, but behavioural guidelines 6 and 7: item 2 points at them, and the operator
+  ruled on 2026-12-24 to reword them too ("Reword it too (Recommended)", the steward Dream's entry "The operator rules on what the
+  reviews and the closure checks found").
 
 ## References
 

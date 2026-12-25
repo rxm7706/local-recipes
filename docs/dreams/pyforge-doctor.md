@@ -4381,3 +4381,11 @@ The closure checks of guild Epics 1, 3 and 4 on 2026-12-24 each found a covered 
 - The chain standard still draws the tree BMAD v7 replaced and names a skill and two files that are gone (the one-chain Dream's entry of this date).
 
 Owner `spec-pyforge-doctor` (Epic 89, Stories 89.1 to 89.3; the guild's capability lines GLDCHR-CAP-3, FTFLAG-CAP-1 to 3, 6 and 7, and CHNSTN-CAP-9 are covered by the guild's own entries).
+
+## 2026-12-24 — The branch sweep never deletes on a Story key two stations share
+
+`scripts/worktree_sweep.py` looks a branch's Story up by its key. Where the branch name gives no station, it takes the status of the first station that holds the key, and seventeen keys are held by one station that has finished the Story and by another that has not (the row DW-doctor-89-1-3, high). For such a branch with a closed pull request the sweep reads DELETE, and `--remote --execute` deletes it on origin.
+
+The lead's design: a branch that names no station reads done when every station that holds its key reads done. Where one does not, the sweep names the stations and their statuses and reads INSPECT, which deletes nothing. A dropped Story counts as not done, as it does today.
+
+Owner `spec-pyforge-doctor` (Epic 89, bug 89.4, from the review of Story 89.1; no capability line changes).
