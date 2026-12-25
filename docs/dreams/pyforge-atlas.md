@@ -3056,3 +3056,23 @@ So:
 Not done here, and why: no gate is wired and no source is changed. A TTL gate on the incremental datasets would save nothing that was measured; what a run spends is spent where a gate already stands or where a copy is not kept, and the two largest changes are a repository setting and a line of the workflow, the operator's. A live run of the pipelines was not made: it sends requests to outside hosts, and the three runs the workflow had already made gave the numbers. No warm run exists to measure, so what a run would cost with the copies kept is reasoned, not measured.
 
 Owner `spec-pyforge-atlas` (Epic 2, Story 2.5; ATLAS-REQ-3 and ATLAS-CAP-3 stand as written).
+
+## 2026-12-24 — The GitHub store keeps its stale marker on a run that is not due
+
+Story 2.5 found a defect beside its question, and the ledger carries it as `DW-atlas-2-5-2`: `GitHubRequestDataset.save` deletes the store's stale marker when a refresh is not yet due. The operator chose the fix on 2026-12-24: "Fix GitHub marker", with the line "Story for DW-atlas-2-5-2: red test first, keep stale marker on a not-due run; no other gate".
+
+**Found on 2026-12-24**, on the code as it stood, with stand-ins for the HTTP call and no network:
+
+- A credentialed refresh that reads one repository and fails on another writes the store, which makes it young, and marks it stale: "repositories that failed: 1 (HTTP 500) -- they keep last-good". The next run finds the store young, deletes the marker and fetches nothing. From then on the rows that were not read look as current as the rest.
+- The marker is worth keeping. A repository that is gone does not count as failed, so a marker on a young store always names something a run could not read.
+- The stores of the hosts and of the registries do not lose theirs: Story 50.1 made a stale store due, whatever its age.
+- The Basilisk package store does lose its marker the same way, after a partial walk with no last-good copy.
+
+So:
+
+- **A run that is not due leaves the GitHub store as it is, marker included** (ATLAS-REQ-73, ATLAS-CAP-65; the rule is AD-13's). It still fetches nothing. The marker goes when a refresh reads everything.
+- **A test drives the partly failed refresh and then a run inside the cadence**, and is shown red on the code as it stood.
+
+Not done here, and why: the store is not asked again before its cadence, as the hosts' and the registries' are. That would send the whole universe's requests again, on the operator's token, after any partly failed run, and the operator asked for the marker. The Basilisk store is not changed, since the operator said no other gate. Each is a deferral row of this Story: `DW-atlas-35-6` and `DW-atlas-35-6-2`.
+
+Owner `spec-pyforge-atlas` (Epic 35, Story 35.6; ATLAS-REQ-73 and ATLAS-CAP-65 stand as written).
