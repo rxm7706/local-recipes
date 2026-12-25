@@ -1,7 +1,7 @@
 ---
 title: "the TTL hook takes the call Kedro makes, and each incremental dataset gets its TTL"
 ticket: 4
-status: in-review
+status: done
 interactive: true
 review: none
 deferred:
