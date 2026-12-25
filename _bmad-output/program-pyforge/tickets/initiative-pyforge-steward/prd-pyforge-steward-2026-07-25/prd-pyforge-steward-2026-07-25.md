@@ -2,7 +2,8 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-12-22"   # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
+updated: "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
+# 2026-12-22  # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
 # 2026-12-06  # AMENDED 2026-12-06 (spec-pyforge-steward gained nine capabilities that day for steward's part of the move to BMAD v7, from the station Dream's entry of that day, "Steward's part of the move to BMAD v7 is decomposed", and the operator's rulings (a) to (k)): FR-65 to FR-73 registered, one per capability; no FR renumbered or removed, no AD moves. See § Currency reconciliation — 2026-12-06 (the move to BMAD v7). Prior "2026-12-04"
 # 2026-12-04  # AMENDED 2026-12-04 (spec -> PRD for CAP-5 as the operator's ruling of that day amends it, "increase limit to 3 gb"; steward Story 163.1): FR-34 cites CAP-5's bound by reference, so no FR moves. See § Currency reconciliation — 2026-12-04 (CAP-5's bound is 3 GiB). Prior "2026-12-03"
 # 2026-12-03  # AMENDED 2026-12-03 (spec-pyforge-steward gained CAP-187 to CAP-190 from the station Dream's entry of that day, "Nothing runs in `local-recipes`, and the estate's environments solve as one", and the operator's rulings 1 to 13): FR-61 to FR-64 registered, one per capability; no FR renumbered or removed, no AD moves. Prior "2026-12-02"
@@ -1954,7 +1955,9 @@ lands `installShims: false` with 21 fewer skill dirs. Acceptance: `bmad-loop val
 - **Advisory stays advisory.** TEA and eval-quality outputs never change Warden's gate verdict.
 - **Isolation of the studio.** Manticore's upgrade ritual never touches this repo's `_bmad/`.
 - **Governed customizations.** Every in-place edit of an installer-owned file is under a spec
-  `surface:`; otherwise it lives in `_bmad/custom/**` or is re-applied by core-upgrade CAP-8.
+  `surface:`; otherwise it lives in `_bmad/custom/**`. *(Amended 2026-12-25: until then the line ended "or is re-applied
+  by core-upgrade CAP-8", which is STEWRD-CAP-16, retired; the lock's `computedHash` names an edited skill folder,
+  STEWRD-CAP-191.)*
 - **History is glossed, not rewritten.** Decks, `docs/specs/`, `pixi.toml` comments keep old names
   with a gloss; live docs and code lead with live names.
 - **Ledgers and paths.** Physical-path writes with `BMAD_ACTIVE_PROJECT`; ledgers change only via
@@ -4096,3 +4099,9 @@ An operator who applies a BMAD release that retires a skill gets a tree the appl
 #### FR-78: The estate holds BMAD v7.3.0, and the build skill reads the team's settings ← STEWRD-CAP-210
 
 The module set's five BMAD-METHOD rows, the lock and the installed skills name v7.3.0; `bmad-distill` is listed; the two retired skills are gone. The settings the team kept for the two Build skills live in `_bmad/custom/bmad-agent-dev.toml`, because v7.3.0 builds through `bmad-agent-dev` and that skill inherits nothing from the Build files. **Consequences (testable):** `skill-lock-check` exits 0; `bmad-estate-check` and `docs-currency` exit 0; `bmad_override_check.py` exits 0 and every override has its disposition row.
+
+## Currency reconciliation — 2026-12-25 (STEWRD-CAP-16 retired)
+
+*Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-steward` took a decision entry on 2026-12-25: STEWRD-CAP-16, the three-way re-apply of customized installer-owned files, is retired by the operator's word ("Close on these terms"; the station Dream's entry of that day, "The operator closes Epic 164 on a list of what stays open"). Its code left with the 6.x installer at Story 165.1, and STEWRD-CAP-196 replaces it.*
+
+**The FR space: no FR registered, renumbered, removed or amended.** No FR derives from STEWRD-CAP-16. One line of § 4a, "Governed customizations", named it under its older id, core-upgrade CAP-8, as a way an edited installer-owned file is kept; the line now ends at the overlay folder, with a dated note. No AD moves.

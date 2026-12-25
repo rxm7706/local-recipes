@@ -1454,7 +1454,7 @@ PROGRAM_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
 #: the spike report, 2026-08-21 the readiness assessment, 2026-09-07 tracked retros, 2026-09-12 benchmarks and flat
 #: spec memlogs, 2026-09-16 the re-key map, 2026-10-09 preserve manifests).
 #: The last two rows were not carried (marshal bug 139.31, 2026-12-25): marshal's `adapters matrix` and
-#: `adapters models --write` write in the initiative folder, and marshal:AD-37 keeps the matrix a tracked file, so
+#: `adapters models --write` write in the initiative folder, and pyforge-marshal:AD-37 keeps the matrix a tracked file, so
 #: without a rule the file of either was `uncovered`. Marshal names the matrix `<platform.node()>.md`, the host's name
 #: as the system gives it, and a snapshot `model-list-<ISO date>.json`.
 _CARRIED_INITIATIVE_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
