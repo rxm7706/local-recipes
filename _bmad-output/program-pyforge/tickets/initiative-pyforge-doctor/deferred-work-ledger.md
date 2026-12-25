@@ -5243,7 +5243,7 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-roster-copy-scan-reads-files-that-are-not-python-result.md`
   summary: A change to a file outside `doctor_live_paths` that adds a copy of the station list runs no doctor job in CI
   evidence: 2026-12-24. Steward's trigger map declares `**/*.py` alone for the scan's module (`src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614`, used at `:1877`), and Story 89.5 has the module read code and configuration files too. Of the 17,778 such files the first build's scan read, 7,013 are in no path of `doctor_live_paths` or the shared surface (6,824 of them under `recipes/`), and 74 match no `on.push.paths` entry as steward's matcher (`preflight_ci.filter_matches`) reads it. A change to the roster or to one of the seven kept copies does fire `doctor_live`. Story 89.5 tried one glob per file suffix in the trigger map and the workflow, and steward's test failed twice: `**/*.js` matches no tracked file two segments deep, and `**/*.toml` then matches the file that `test_dropping_the_django_glob_from_the_trigger_paths_fails_the_paths_half` relies on. Both edits were reverted. Declaring the reads is a change to steward's trigger map and to how often `doctor-live-test` runs.
-  location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614
+  location: .github/workflows/pyforge-station-tests.yml:348, src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614
   origin: doctor Story 89.5, written by hand
   severity: low
   status: resolved
