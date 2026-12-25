@@ -63,7 +63,8 @@ them (`skf-update-skill`'s moved-export path); `models.py` gains `TEAM_MEMORY_DI
 the one declared home of checked-in team memory, `.agents/memory`, which capture, compile, promote and
 the CLI read.
 Re-anchored in place at 0.1.4 on 2026-12-24 after scribe Story 49.1: the citation of the README's compile extras
-moved one line down; no export moved.
+moved one line down; no export moved. The source record names `372fdd3935`, which re-words
+`catalog.py` for Skill Forge 14 and moves no export.
 62 exports documented (42 functions, 20 classes; T1 by ast-grep, with `GraphSchemaMissing`
 read by eye at T1-low): the nine CLI functions
 (`capture_cmd`, `graph_compile`, `recall_cmd`, `index_build`, `index_report`,

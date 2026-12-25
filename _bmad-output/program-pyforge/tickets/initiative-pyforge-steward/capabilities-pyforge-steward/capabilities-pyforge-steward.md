@@ -647,7 +647,7 @@ ledger remains source; GH cards say projected. Success: the slot exists; factory
 
 An operator, agent or dashboard filters and inspects story/epic telemetry across all eight stations through one engine (`pyforge.steward.sprint_ledger_query.SprintLedgerQueryEngine`) reading each station's TRACKED `sprint-status-ledger.yaml` and `epics.md` — never the Tier-3 feed, never `docs/dashboard/data.js` — with presets and station / epic / status / text filters. Success: Per-station done / backlog / blocked counts equal `fleet-picture`'s for the same tree (agreement test against `scripts/fleet_scan.py::parse_sprint_status`); every preset and filter has a fixture test; every ledger status the fleet uses lands in a bucket.
 
-Read on 2026-12-24: the engine reads the ticket tree since the move to BMAD v7. The ledger and `epics.md` files this block names left the tree with it.
+Read on 2026-12-24: the engine reads the ticket tree since the move to BMAD v7. The ledger and `epics.md` files this block names moved to each station initiative's `archive-v6/` folder, and the engine does not read them.
 
 ## STEWRD-CAP-147
 
