@@ -139,7 +139,7 @@ extra:
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-25T05:32:02Z"
+  cfe-local-build-datetime: "2026-12-25T05:39:00Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
@@ -206,7 +206,7 @@ extra:
 #    # the original G110 case study. The build vendors cli/ + prod node_modules
 #    # (npm install --omit=dev at build time — build-time network is allowed,
 #    # G73) into lib/node_modules/ (share/ before 4.10.3 build 1), strips node_modules/.bin symlinks (G6 — noarch symlink
-#    # check), and writes one dirname-relative sh wrapper (unix) / prefix-baked
+#    # check), and writes one dirname-relative sh wrapper (unix) / %~dp0-relative
 #    # .bat shim (win) PER BIN. Since 4.10.3 both scripts read the list from
 #    # package.json "bin" at build time, so a new bin needs no script edit; the
 #    # tests still name each bin, so re-read "bin" on every bump (G110).
@@ -218,6 +218,10 @@ extra:
 #    # importing file (import() ignores NODE_PATH), so from share/ the conda
 #    # package bmad-eval-quality, at lib/node_modules/eval-quality, was out of
 #    # reach and every tea-evaluate command that needs it exited 12.
+#    # conda-forge.yml no longer lists win_64 (2026-12-24): the recipe has no
+#    # platform-specific run requirement, so both legs would publish one file name,
+#    # and the Windows build has no bin/ wrappers. The Linux build carries the
+#    # wrappers of both systems (G111, G116).
 # tests:
 #    # The first test fails with exit 12 when tea-evaluate cannot load the engine;
 #    # --help loads nothing and passes either way. The Windows lines name each

@@ -117,9 +117,9 @@ about:
         pixi run bmad-install-all -t claude-code,devin,universal --no-telemetry
 
     Released skills, the same files on every install. Take this one if you run
-    `bmad-loop`: its skills match the conda-forge `bmad-loop` program.
+    `bmad-loop`: its loop skills are those of the bmad-loop ${{ bmad_loop_version }} program.
 
-        pixi run bmad-method install -m 'core-tools#v${{ version }},method#v${{ version }},toolsmith#v${{ version }},creative#v${{ version }},founder#v${{ version }},tea#v${{ tea_version }},bmad-code-org/bmad-loop/src/bmad_loop/data/skills#v${{ bmad_loop_version }}' -t claude-code,devin,universal -y --no-telemetry
+        pixi run bmad-method install -m "core-tools#v${{ version }},method#v${{ version }},toolsmith#v${{ version }},creative#v${{ version }},founder#v${{ version }},tea#v${{ tea_version }},bmad-code-org/bmad-loop/src/bmad_loop/data/skills#v${{ bmad_loop_version }}" -t claude-code,devin,universal -y --no-telemetry
 
     `bmad-install-all --pinned -t claude-code,devin,universal --no-telemetry` is
     the short form of the second command. Both download the skills from GitHub.
@@ -155,7 +155,7 @@ extra:
   cfe-generated-by-version: 8.81.0
   cfe-generated-at-datetime: 2026-08-18T08:22:37Z
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-25T05:30:22Z"
+  cfe-local-build-datetime: "2026-12-25T05:39:00Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####

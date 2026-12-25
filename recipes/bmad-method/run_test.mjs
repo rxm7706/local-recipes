@@ -111,7 +111,7 @@ test('bmad-install-all --pinned names every module at a release', () => {
 })
 
 test('bmad-install-all --pinned refuses a module list it would not pin', () => {
-  for (const flag of ['-m method', '--modules method', '--modules=method']) {
+  for (const flag of ['-m method', '-mmethod', '-ym method', '--modules method', '--modules=method']) {
     const { status, text } = run('bmad-install-all', '--pinned', '--dry-run', flag)
     assert.equal(status, 1, text)
     assert.match(text, /--pinned/)

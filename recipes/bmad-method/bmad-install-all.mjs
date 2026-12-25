@@ -113,7 +113,8 @@ Agents: ${toolIds.length}, from ${join(pkgDir, 'agents.json')}
   process.exit(0)
 }
 
-if (pinned && forwarded.some((arg) => /^(-m|--modules(=|$))/.test(arg))) {
+// -y, -h and -v take no value, so -m can follow one of them, as in -ym.
+if (pinned && forwarded.some((arg) => /^(-[yhv]*m|--modules(=|$))/.test(arg))) {
   fail('--pinned names the modules itself; to pick modules, leave it out and give -m a ref, e.g. -m method#v7.3.0')
 }
 
