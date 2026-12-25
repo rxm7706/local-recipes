@@ -8088,7 +8088,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-314"
     cited_as: ["spec-pyforge-marshal CAP-314", "spec-pyforge-marshal:CAP-314", "pyforge-marshal:CAP-314"]
     handle: "Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries"
-    marker: "(shipped 2026-12-24)"
+    marker: "(ready 2026-12-24; not met: a blocked stop and a follow-up that a build writes into a Story's existing plan are not read, DW-marshal-142-1-2 and DW-marshal-142-2-2)"
     provenance: ""
   - id: "CORE-CAP-1"
     spec: "pyforge-core"

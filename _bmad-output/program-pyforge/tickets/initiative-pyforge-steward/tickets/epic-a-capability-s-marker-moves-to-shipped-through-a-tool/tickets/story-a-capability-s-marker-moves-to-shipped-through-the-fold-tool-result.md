@@ -127,7 +127,7 @@ file put back; on commit `60141086`. pytest exits 1 each time.
 | steward `tests/meta/`: `test_oracle_map.py`, `test_cap_citations.py`, `test_public_contract.py`, `test_station_tests_trigger_map.py`, `test_cutover_case_list.py` | 0 each | 15, 23, 31, 72 and 4 passed |
 | scribe `tests/meta/test_instruction_surface_parity.py`, `tests/meta/test_cutover_wording.py` | 0, 0 | 296 passed; 13 passed |
 | `F --repair` on a scratch copy of the tree (`S/repair_probe.py`) | 0 | `changed 0`; the tool of `d1746d98` changes 4 rows: STEWRD-CAP-43 and MARSHL-CAP-47 from retired to shipped, STEWRD-CAP-125 and STEWRD-CAP-126 lose `not met` |
-| `F --ship MARSHL-CAP-309 --ship ZZZ-CAP-1` in `pyforge-doctor`, where `import pyforge.steward` fails | 1 | `covering Story not done: marshal 139.24 (planned)`; `has no row in docs/foundry/capability-id-map.yaml` |
+| `F --ship MARSHL-CAP-309 --ship <an id with no row>` in `pyforge-doctor`, where `import pyforge.steward` fails | 1 | `covering Story not done: marshal 139.24 (planned)`; `has no row in docs/foundry/capability-id-map.yaml` |
 
 ## Not run or not verified
 
