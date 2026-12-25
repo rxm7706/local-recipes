@@ -9914,6 +9914,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
   verified: 2026-12-24 — still-open — no such session has been run, and its steps change with Skill Forge 14.2.0 (steward Story 173.1): run `skf-init-forge` first; compile one skill with `skf-quick-skill` or `skf-create-skill`; see a real folder under `.agents/skills/` (`skills_output_folder` of `[modules.skf]`, _bmad/custom/config.toml:24) and nothing new under the harness folders; add the name to `docs/governance/estate-skills.toml`; run `python -m pyforge.steward.skill_forge link NAME` (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:56); `skill-lock-check` exits 0; then `skf-export-skill` and `skf-update-skill` on it, as the row's evidence says
 
+  verified: 2026-12-25 — still-open — only the compile of a new skill is unshown: `skf-update-skill` and `skf-export-skill` ran on steward's own skill on 2026-12-16, as the plan of steward Story 165.10 records, so the title is wrong about those two
+
 ### DW-steward-164-7-3: The eighteen-folder equality test, and since the fix of 2026-12-12 the two-file test beside it, skip in CI's steward live job, which installs only the `pyforge-steward` environment, so the packaged source they compare with is absent there.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-skill-forge-12-runs-beside-v7-and-the-station-br-plan.md`
@@ -11719,13 +11721,13 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open
 
-### DW-steward-164-21-3: Neither script reads a Spec's name whose first word is in capitals: 96 live citations in 70 files stand as `SPEC-pyforge-core CAP-n` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156` is one), and the map lists that Spec as `spec-pyforge-core` with the prefix `CORE`; two of them are split over two lines, at `pixi.toml:3216` and `src/shared/packages/pyforge-core/tests/unit/test_process.py:2`.
+### DW-steward-164-21-3: Neither script reads 287 live citations that name a Spec: 96 as `SPEC-pyforge-core CAP-n` in 70 files (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156`), 90 after another Spec's name in capitals in 51 files (`.gitignore:31`, `SPEC-marshal-token-economy CAP-2`), and 101 after the small-letter name of a Spec that was folded into a station's in 65 files (`.github/workflows/detectors.yml:287`, `spec-conda-forge-expert-rebuild CAP-3`).
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
-  summary: Neither script reads a Spec's name whose first word is in capitals: 96 live citations in 70 files stand as `SPEC-pyforge-core CAP-n` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156` is one), and the map lists that Spec as `spec-pyforge-core` with the prefix `CORE`; two of them are split over two lines, at `pixi.toml:3216` and `src/shared/packages/pyforge-core/tests/unit/test_process.py:2`.
-  evidence: Neither script reads a Spec's name whose first word is in capitals: 96 live citations in 70 files stand as `SPEC-pyforge-core CAP-n` (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156` is one), and the map lists that Spec as `spec-pyforge-core` with the prefix `CORE`; two of them are split over two lines, at `pixi.toml:3216` and `src/shared/packages/pyforge-core/tests/unit/test_process.py:2`. The rest of the form names marshal Specs the map does not list. Severity: low.
+  summary: Neither script reads 287 live citations that name a Spec: 96 as `SPEC-pyforge-core CAP-n` in 70 files (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156`), 90 after another Spec's name in capitals in 51 files (`.gitignore:31`, `SPEC-marshal-token-economy CAP-2`), and 101 after the small-letter name of a Spec that was folded into a station's in 65 files (`.github/workflows/detectors.yml:287`, `spec-conda-forge-expert-rebuild CAP-3`).
+  evidence: Neither script reads 287 live citations that name a Spec: 96 as `SPEC-pyforge-core CAP-n` in 70 files (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156`), 90 after another Spec's name in capitals in 51 files (`.gitignore:31`, `SPEC-marshal-token-economy CAP-2`), and 101 after the small-letter name of a Spec that was folded into a station's in 65 files (`.github/workflows/detectors.yml:287`, `spec-conda-forge-expert-rebuild CAP-3`). `docs/foundry/capability-id-map.yaml` gives the new id for 282 of them: the 96 by the row `CORE` of its `prefixes`, the others by `cited_as`; 5 have no row there. The 186 in capitals are inside the count of the bullet above, the 101 are not. Counted on 2026-12-25 by the second closure check of Epic 164, through the rewrite's own file list. Severity: low.
   location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py:156
-  origin: spec-deferred 640e02d67ec8 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  origin: spec-deferred 90ce4b598e9d — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
   promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open
@@ -11737,6 +11739,61 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   evidence: The reader over two lines has edges that no live file reaches (`scripts/cap_citation_rewrite.py:114`): it knows the comment markers `#`, `#:`, `//`, `*` and `>` only, so after `##`, `--` or `;` a citation whose Spec's name is cut at the line's end is still rewritten and leaves the half name; `pyforge-` alone at a line's end does the same; and outside Python a line such as `station: steward` above a comment that starts with `CAP-5` is a false alarm. Severity: low.
   location: scripts/cap_citation_rewrite.py:114
   origin: spec-deferred 81750686a70d — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-5: An id inside a Python string is read by neither script beyond the ones DW-steward-165-13 counts: 572 mentions in 103 live `.py` files stand with no name before them, 106 of them in 38 files outside the tests.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: An id inside a Python string is read by neither script beyond the ones DW-steward-165-13 counts: 572 mentions in 103 live `.py` files stand with no name before them, 106 of them in 38 files outside the tests.
+  evidence: An id inside a Python string is read by neither script beyond the ones DW-steward-165-13 counts: 572 mentions in 103 live `.py` files stand with no name before them, 106 of them in 38 files outside the tests. `scripts/cap_citation_rewrite.py:45` reads comments and docstrings only. Found by the second closure check of Epic 164. Severity: low.
+  location: scripts/cap_citation_rewrite.py:45
+  origin: spec-deferred 311f9b386f19 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-6: The tag `pre-bmad-v7` is no longer on GitHub: `git ls-remote --tags origin` on 2026-12-25 lists `pages-site` and `substrate-nightly` only.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: The tag `pre-bmad-v7` is no longer on GitHub: `git ls-remote --tags origin` on 2026-12-25 lists `pages-site` and `substrate-nightly` only.
+  evidence: The tag `pre-bmad-v7` is no longer on GitHub: `git ls-remote --tags origin` on 2026-12-25 lists `pages-site` and `substrate-nightly` only. The repository was created again on 2026-12-20 from one commit, after the move, so the last v6 commit is not in it. `docs/governance/guild-roster.json:450` and `docs/governance/rulesets/protected-refs.json:85` still protect the tag, and `docs/how-to/cut-over-to-bmad-v7.md:107` still checks the merge against it. The success line of STEWRD-CAP-199 names the tag. Severity: low.
+  location: docs/governance/guild-roster.json:450
+  origin: spec-deferred e1596b176855 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-7: The active `pyforge-doctor` skill 0.1.8 cites the station contract by its v6 path (`.agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md:125`) until the operator's attended rebuild with `skf-update-skill`; `scripts/v6_planning_path_baseline.toml:74` gives that reason and no open row tracked it.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: The active `pyforge-doctor` skill 0.1.8 cites the station contract by its v6 path (`.agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md:125`) until the operator's attended rebuild with `skf-update-skill`; `scripts/v6_planning_path_baseline.toml:74` gives that reason and no open row tracked it.
+  evidence: The active `pyforge-doctor` skill 0.1.8 cites the station contract by its v6 path (`.agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md:125`) until the operator's attended rebuild with `skf-update-skill`; `scripts/v6_planning_path_baseline.toml:74` gives that reason and no open row tracked it. Severity: low.
+  location: .agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md:125
+  origin: spec-deferred b9c7f472a28b — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-20: The guild-cover test accepts a Story whose plan and result file disagree on `status`: it reads the file the cover cites (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73`).
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-a-guild-cover-may-rest-on-a-story-s-result-file-result.md`
+  summary: The guild-cover test accepts a Story whose plan and result file disagree on `status`: it reads the file the cover cites (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73`).
+  evidence: The guild-cover test accepts a Story whose plan and result file disagree on `status`: it reads the file the cover cites (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73`). `_bmad/method/scripts/tickets.py` refuses such a tree, so no live case exists. From the review of 2026-12-24. Severity: low.
+  location: src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:73
+  origin: spec-deferred 80c1d14d5be6 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-20-2: The guild-cover test does not compare a minted key with the `v6_key` of another entry of the epic (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86`), so two entries could share one key; none does today.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-a-guild-cover-may-rest-on-a-story-s-result-file-result.md`
+  summary: The guild-cover test does not compare a minted key with the `v6_key` of another entry of the epic (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86`), so two entries could share one key; none does today.
+  evidence: The guild-cover test does not compare a minted key with the `v6_key` of another entry of the epic (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86`), so two entries could share one key; none does today. From the review of 2026-12-24. Severity: low.
+  location: src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:86
+  origin: spec-deferred e7170cb85296 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
   promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open
