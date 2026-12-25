@@ -4404,4 +4404,8 @@ The review of bug 89.4 found two more ways to a wrong DELETE in `scripts/worktre
 
 The lead's design: a branch reads `open` when any of its pull requests is open, and otherwise reads the state of the newest one; the script asks for what it needs to tell which is newest, and does not rely on the order GitHub returns. A station whose initiative folder or ticket list is missing counts as unreadable, as one whose tree cannot be parsed does since bug 89.4.
 
+The build added two cases the design left out, and the lead takes both. A merged or closed pull request from a fork does not decide a branch of `origin` that has the same name. And a list of pull requests that may lack one gives no DELETE: a list that reaches the number the script asks for, and a list that could not be read at all, each make a branch that no keep rule holds read INSPECT.
+
+One case stays open for the operator, as the row DW-doctor-89-6-1: the sweep deletes a branch whatever commit it holds by then, so a commit pushed between the sweep's read and its delete ends on no ref. The fix the builder names is a push option of the force family, and forced pushes are the operator's to allow.
+
 Owner `spec-pyforge-doctor` (Epic 89, bug 89.6; no capability line changes).
