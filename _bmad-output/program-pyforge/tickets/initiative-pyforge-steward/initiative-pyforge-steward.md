@@ -14,7 +14,6 @@ surface:
   foundry-regenerate-not-fold: []
   foundry-capability-ledger: []
   django-kedro: []
-  knowledge-packs: []
 surface-drift-exclude:
   pyforge-steward: [src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/asgi.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/consumers.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/routing.py, src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py, src/platform/config/asgi.py]
 owner-dream:
@@ -24,7 +23,6 @@ owner-dream:
   foundry-regenerate-not-fold: docs/dreams/foundry-regenerate-not-fold.md
   foundry-capability-ledger: docs/dreams/foundry-capability-ledger.md
   django-kedro: docs/dreams/django-kedro.md
-  knowledge-packs: docs/dreams/knowledge-packs.md
 covers-dreams:
   pyforge-steward: [docs/dreams/pyforge-steward.md, archive/docs/dreams/asgi-multiplexer-monolith.md, archive/docs/dreams/bmad-eval-quality.md, archive/docs/dreams/bmad-method-core-upgrade.md, archive/docs/dreams/bmad-module-provisioning.md, archive/docs/dreams/bmad-suite-channel-product.md, archive/docs/dreams/bmad-suite-install-class-wiring.md, archive/docs/dreams/bmad-suite-lifecycle.md, archive/docs/dreams/bmad-suite-metapackage.md, archive/docs/dreams/build-league-scorecard.md, archive/docs/dreams/db-gpt-django-plugin.md, archive/docs/dreams/developer-machine-bootstrap.md, archive/docs/dreams/enterprise-airgap.md, archive/docs/dreams/enterprise-multi-agent-orchestration.md, archive/docs/dreams/htap-query-plane.md, archive/docs/dreams/intelligence-hub.md, archive/docs/dreams/jira-github-projects-sync.md, archive/docs/dreams/langflow-django-plugin.md, archive/docs/dreams/local-ocp-hybrid-environment.md, archive/docs/dreams/mcp-era-isolation.md, archive/docs/dreams/mcp-host-real-station-tools.md, archive/docs/dreams/multi-repo-workspaces.md, archive/docs/dreams/ocp-as-a-portability-profile.md, archive/docs/dreams/platform-datastores-consumed-not-self-hosted.md, archive/docs/dreams/platform-dev-boots-local.md, archive/docs/dreams/platform-fifteen-factors.md, archive/docs/dreams/platform-image-one-pixi-env.md, archive/docs/dreams/platform-object-storage-kind.md, archive/docs/dreams/pyforge-steward-feedstock-maintenance.md, archive/docs/dreams/python-agent-platform.md, archive/docs/dreams/scratch-worktree-lifecycle.md, archive/docs/dreams/secure-live-dashboards.md, archive/docs/dreams/self-hosted-bmad-marketplace.md, archive/docs/dreams/suite-scaffold-and-mybmad-sidecar.md, archive/docs/dreams/unified-container.md, archive/docs/dreams/vocabulary-one-name-one-job.md, archive/docs/dreams/work-passports-dated-extracts.md]
 fold-exemption:
@@ -33,7 +31,6 @@ fold-exemption:
   foundry-regenerate-not-fold: different-lifecycle
   foundry-capability-ledger: different-lifecycle
   django-kedro: different-lifecycle
-  knowledge-packs: different-lifecycle
 ---
 
 # pyforge-steward
@@ -583,7 +580,6 @@ pyforge-steward, converted from its v6 planning folder.
 - The product's name holds no other party's mark (INV-21). Until the operator has named it (ruling 5; the PRD's decision *Name* makes it due before the first code) no code of the product is written. A Story that builds the product carries `[NAME]` where the name will stand (ruling 56), and `flag-exempt: standalone-product` in place of a flag of the estate (ruling 58).
 - Until the containment trial and the reference run are read, nobody builds anything of the product but the thin path and `E16`, with the sign-in and registration that `E16` needs from `E22` (ruling 30; the spine, *What must be proved first*). The Run epics are cut into Stories before then all the same, and a trial's result may rewrite a Story (ruling 55). A failed row changes the decision that the spine names beside it. If a run cannot be isolated on one machine, the record ships alone: one of the four stop rules that the operator accepted (ruling 43), which the PRD lists under *Settled since the first draft*.
 - A `DJKDRO` success names scenarios of the test design and no command, because no code exists. The first Story of an epic names the command and the exit code that prove each success it covers.
-- `knowledge-packs` (Dream `docs/dreams/knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream).
 
 ## Boundaries
 
@@ -699,7 +695,6 @@ pyforge-steward, converted from its v6 planning folder.
 - companion — foundry-capability-ledger/extract.md
 - companion — foundry-capability-ledger/remode-2026-11-10.md
 - dream — docs/dreams/django-kedro.md, its operator rulings 1 to 59 and its constraints
-- dream — docs/dreams/knowledge-packs.md, its operator rulings 1 to 15, its constraints and its open questions
 - companion — django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, version 1.9.0, sections Invariants, Capabilities Matrix and Epic map
 - companion — django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, version 1.2.0, sections Invariants and decisions, What must be proved first and Capability map
 - companion — django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, with `DESIGN.md` and `EXPERIENCE.md` beside it
@@ -797,7 +792,7 @@ pyforge-steward, converted from its v6 planning folder.
 - Open question: `django-kedro`, the operator, before version 1.0: is English first, with every text ready to translate, right for the console (design, open questions; PRD, assumption *Language*)?
 - Open question: `django-kedro`, the operator, before a second foundry product: should products get a tier of their own in this store (the rest of Dream question 1)?
 - Open question: `django-kedro`, the operator, before the root of record moves to the foundry: how does the product's folder move there as it is (ruling 57), when the modes of the cutover know no move and nothing is copied from here to there (`foundry-capability-ledger/modes.md`; this ticket's Constraints)? The unit's rows read `A-only` with the expiry `flip`, so `steward cutover plan --check` fails on each of them at that moment, until each row has another mode or expiry.
-- Decision: 2026-12-25 — products: the operator answered four questions on the pattern for products (plan home, release tags, public source, how a folder reaches foundry), and the Constraints hold each answer. No tier for products, so `knowledge-packs` stays a Spec unit. Open for the operator: which station owns that unit, steward as the first product's or scribe, whose subject knowledge is (that Dream's question 19).
+- Decision: 2026-12-25 — products: the operator answered four questions on the pattern for products (plan home, release tags, public source, how a folder reaches foundry), and the Constraints hold each answer. No tier for products. The unit `knowledge-packs` is scribe's: asked which station owns it, the operator answered "Scribe" the same day, and its rows and its Constraints line moved to scribe's ticket.
 - Open question: `django-kedro`, steward and the operator, before release Run is declared done: who runs the second machine that the test design asks for (spine, open questions; test design, blocker 3)? Rulings 48 and 59 settle the two hosts of the trials, which run there by hand, and leave this open. No stage waits for a host that enforces SELinux: it counts as untested until the containment trial has passed on one.
 - Open question: `django-kedro`, steward, with the architect, when the product's folder has a private repository and the runner of ruling 48 comes (ruling 59): how does one virtual machine do both of its tasks? As a runner it needs a way to the server that gives it work, and the test design runs the destructive and egress cases on a machine with no route to any real network (test design, *QA Infrastructure Setup*).
 - Open question: `django-kedro`, steward, before `E01`: may the product's lock carry test environments for Python 3.11 to 3.13 and pandas 2 and 3, so that the client package is tested where projects run (`django-kedro:AD-28`; test design, improvement 7)?
