@@ -3,7 +3,7 @@ title: Every Kedro run can be watched, repeated and proved, by a person or by an
 type: dream
 owner: steward
 # owner: ruled by the operator on 2026-12-23 (ruling 9 below). Steward owns the platform host and the
-# foundry cutover, and this product is the first tenant built on both.
+# foundry cutover. The product is built in the foundry and stands alone from the platform host (ruling 31).
 status: dreamt
 fold-exemption: different-lifecycle   # the lead session's reading, not a ruling: a product with its own
                                       # users, releases and repository, which no station's chain can carry
@@ -182,6 +182,47 @@ Each is quoted as written.
     turns the plan into tickets.
 26. **The right to build on the concept.** Asked whether the operator holds it: "Yes, mine".
 
+Rulings 27 to 38 were given on 2026-12-24, after a staged review of the PRD. Each answers one question that
+the review left to the operator, and the words in quotation marks are the answer as chosen.
+
+27. **Rows in the first release.** Asked whether `E04`, dataset rows kept in PostgreSQL as JSONB, stays in the
+    first release, of three offered: "Keep E04 in Repeat". Rulings 6, 11 and 19 stand, and the PRD names what
+    that costs.
+28. **The parts page.** Asked whether the page that shows and switches the product's parts comes in release
+    Repeat, of two offered: "Hold the page". The seams, the flags, their tests and the audit event stay in
+    Repeat, and a flag is switched on the command line. The page waits for the first part that a team chooses.
+29. **Local accounts.** Asked whether local accounts for people other than the first administrator are built
+    in release Run, of two offered: "One local account only". Invitations and further local accounts come when
+    a team without an identity provider asks.
+30. **The hook and the trials.** Asked whether the reporting hook, with the sign-in and registration it needs,
+    may be built while the containment trial and the reference run are under way, of two offered: "Yes, beside
+    the trials". The hook and the run button still ship together, in release Run.
+31. **Standing alone.** Open question 7, of three offered: "Stand alone". The product imports no `pyforge` or
+    `django_pyforge` code and needs only PostgreSQL and Podman. It copies ideas, not code.
+32. **Kedro's own server.** Open question 8, of three offered: "No, not while experimental". The product does
+    not depend on Kedro's server or service session while Kedro calls them experimental.
+33. **The oldest Kedro.** Of three offered: "1.9.0 and later". Kedro 1.9.0 and each later 1.x, and an older
+    release only when an outside team names its version. `pixi.lock` comes with release Run, and `uv.lock`
+    before release Prove ends.
+34. **Accounts at install.** Asked whether six system accounts are acceptable where ruling 22 speaks of one
+    separate account for runs, of three offered: "Yes, six accounts". One is for runs, and one for each part of
+    the service.
+35. **OKR bands, machine and load.** Of four offered: "Load from Prove, disk later". The reference load applies
+    from release Prove on, and earlier releases are measured on the estate's real load. The disk size of the
+    reference machine is set after the reference run. Every band stays a proposal until its figure has been
+    measured; the team counts of OKR-2 are a guess, and OKR-10 reaches its top band only if the reference
+    project's second environment is solved.
+36. **The size at which release Run is cut.** Of three offered: "Set it with the estimate". The operator sets
+    the size together with the estimate for Run, after the trials. No number is written before that, and until
+    then the PRD's own first cut stands: `E19` moves to Watch if Run runs late.
+37. **Two alternatives.** Asked how to settle two alternatives that had no recorded reason, the estate's own
+    Dagster translation behind a sign-in and a virtual machine for each run, of three offered: "Weigh both
+    again". The architect compares each with the plan, and the operator chooses after reading that. The order
+    of the first release may change with the choice.
+38. **Personal data.** Asked how and by when personal data is removed from kept data beside a record that
+    lasts, of three offered: "Earlier date, before Run ships". The decision is due before release Run ships
+    kept files. The remedy itself stays the operator's to decide, with counsel.
+
 ## What it looks like when real
 
 **The console.** One page lists projects, and each project lists its pipelines, runs and datasets. A run form
@@ -278,10 +319,10 @@ An agent may propose a description or a term; a person accepts it, and the recor
 5. Answered by rulings 11 and 22: one machine first, with root used once at install. When a cluster install
    with an identity provider follows stays open.
 6. Which git hosts, beyond GitHub?
-7. Does the run engine reuse the platform host's supervised runs, or stand alone so that the product installs
-   without the platform? The draft spine proposes that it stands alone (`django-kedro:AD-1`); not ruled.
-8. How far does the product lean on Kedro's experimental server and service session? The draft spine proposes
-   that it uses neither (`django-kedro:AD-57`); not ruled.
+7. Answered by ruling 31: the run engine stands alone, so that the product installs without the platform host
+   (`django-kedro:AD-1`).
+8. Answered by ruling 32: the product uses neither Kedro's server nor its service session while Kedro calls
+   them experimental (`django-kedro:AD-57`).
 9. Which Model Context Protocol revision does the agent door target, and does it speak A2A as well?
 10. Answered in part by ruling 26: the operator holds the right to build on the concept. Whether any other
     private repository is an input stays open; none has been read.
@@ -339,3 +380,10 @@ An agent may propose a description or a term; a person accepts it, and the recor
   `DJKDRO-CAP-39`, parked like the other later lines. The estate's own deck, poster and docs pages for this
   product are herald's: `HERALD-CAP-68` and herald's Epic 76, from the entry of the same date on
   `docs/dreams/pyforge-herald.md`.
+- **2026-12-24, the staged review and rulings 27 to 38.** The PRD and the spine each went through the staged
+  review of the EGM plugin, version 0.2.0, with a checkpoint for the operator after every stage: 106 findings on
+  the PRD and 98 on the spine. The operator then took twelve decisions, rulings 27 to 38 above, and ruled one by
+  one on every finding of the PRD that had a proposed fix or a contest. PRD version 1.7.0 carries the result.
+  The spine's findings are open. The spine, the design, the test design and steward's ticket do not carry
+  rulings 27 to 38 yet, and the record of the review lists what each of them owes:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/reviews/review-egm-staged-2026-12-24.md`.
