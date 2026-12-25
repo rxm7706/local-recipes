@@ -40,7 +40,7 @@ For implementers diffing this PRD against `docs/specs/claude-team-memory.md` dir
 
 | Legacy story | Legacy FR(s) | This PRD |
 |---|---|---|
-| Story 1 (scaffold `.claude/memory/`, now `.agents/memory/`) | FR-1, FR-8 | FR-1, FR-8 (§4.1) |
+| Story 1 (scaffold `.claude/memory/`, `.agents/memory/` since 2026-12-20) | FR-1, FR-8 | FR-1, FR-8 (§4.1) |
 | Story 2 (skill scaffold) | — | FR-14 (§4.4), reshaped per D-1 |
 | Story 3 (relevance test + voice rules) | FR-4 | FR-4 (§4.1) |
 | Story 4 (workflow body) | FR-3, FR-6 | FR-3, FR-6 (§4.1) |

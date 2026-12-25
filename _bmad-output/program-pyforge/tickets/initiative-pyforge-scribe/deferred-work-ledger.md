@@ -1305,3 +1305,23 @@ sibling ledgers and the detector both use.
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-scribe-46-6: A private note with an empty body stops a promotion batch half-written
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-rule-an-agent-learns-reaches-every-harness/tickets/story-the-promotion-works-from-any-worktree-refuses-rece-plan.md`
+  summary: A private note with an empty body stops a promotion batch half-written
+  evidence: 2026-12-24. A note with an empty body is classified as promotable; `capture()` then refuses it with "capture text must not be blank" (`src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py:117`) in the middle of the batch. The reviewer's probe of three notes wrote the first and stubbed its source before the error. `refuse_bad_enforcement_notes` closed the same outcome for a bad enforcement line alone. Closes when a promotion checks every note for an empty body before its first write.
+  location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/promote.py:311
+  origin: the review of scribe Story 46.2's final fix, written by hand
+  severity: low
+  status: open
+
+### DW-scribe-46-7: Three odd shapes of a capture's text write a record with two enforcement lines, and one branch of the batch check has no test
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-rule-an-agent-learns-reaches-every-harness/tickets/story-the-promotion-works-from-any-worktree-refuses-rece-plan.md`
+  summary: Three odd shapes of a capture's text write a record with two enforcement lines, and one branch of the batch check has no test
+  evidence: 2026-12-24. `scribe capture --text` accepts an indented enforcement line as the first line, one after a bare carriage return and one after U+2028, and writes a second line beside it; the check of Story 46.3 then rejects the record. Beside it, a change that made the batch check read every note, not only the promotable ones, left 213 tests passing, so no test holds that a note that is not promoted cannot stop the batch. Closes when the three shapes are read as the line or refused, and a test holds the branch.
+  location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py:117
+  origin: the review of scribe Story 46.2's final fix, written by hand
+  severity: low
+  status: open
