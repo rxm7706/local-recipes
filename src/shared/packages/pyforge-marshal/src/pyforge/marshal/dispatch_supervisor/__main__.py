@@ -43,7 +43,6 @@ from ..core.dispatch_harness_done import (
     HOLD_LANDING_PAYLOAD_KEY,
     FollowupReview,
     has_auto_run_result,
-    is_result_file,  # noqa: F401 -- unused from here on; a later commit takes it out
     parse_baseline_revision,
     parse_blocked_reason,
     parse_blocking_condition,
