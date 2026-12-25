@@ -734,7 +734,7 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                             "conda_name": pd.NA,
                             "archived": pd.NA,
                             "upstream_version": pd.NA,
-                            "last_error": alias_errors.get(f"r{i}") or general or "repository not found in response",
+                            "last_error": error,
                             "stars": pd.NA,
                             "last_commit": pd.NA,
                             "open_issues": pd.NA,
@@ -850,12 +850,10 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
         - The marker names what failed: a stop, the repositories that still failed, or an
           archived-listing page."""
         rows: list[dict[str, Any]] = []
-        failed_rows: set[tuple[str, str]] = set()
         lock = threading.Lock()
         mine = threading.local()  # the pause each thread has already waited out
         state: dict[str, Any] = {
             "failure": "",
-            "first_failure": "",
             "stopped": False,
             "pause_until": 0.0,
             "batches_failed_in_a_row": 0,
@@ -947,15 +945,12 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                 if len(failed) == len(chunk) and chunk:
                     first = next(iter(failed.values()))
                     state["failure"] = state["failure"] or first
-                    state["first_failure"] = state["first_failure"] or first
                     state["batches_failed_in_a_row"] += 1
                     if state["batches_failed_in_a_row"] >= self.FAILED_BATCHES_LIMIT and not state["stopped"]:
                         state["stopped"] = True
                         state["failure"] = f"{self.FAILED_BATCHES_LIMIT} batches failed in a row ({first})"
                 else:
                     state["batches_failed_in_a_row"] = 0
-                    if failed:
-                        state["first_failure"] = state["first_failure"] or next(iter(failed.values()))
 
         # Phase K: each distinct repo once (GitHub names ignore case), its version written to every
         # package that names it; the first spelling met is the one asked
@@ -992,8 +987,6 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                     else:
                         error = error or _NOT_IN_RESPONSE
                 for conda in packages[(owner, name)]:
-                    if i in failed:
-                        failed_rows.add(("upstream", conda))
                     rows.append(
                         {
                             "kind": "upstream",
@@ -1131,19 +1124,14 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
         return stored
 
     def _persist(self, frame: pd.DataFrame) -> None:
-        """Story 35.3: a store written before this story has no ``kind`` or ``key``; its rows are
-        the identity health rows, so they take ``kind="health"`` and ``key=feedstock_name`` before
-        the merge, rather than all collapsing onto one empty key."""
+        """Story 35.3: a store written before this story takes its ``kind`` and ``key`` before the
+        merge, rather than all its rows collapsing onto one empty key."""
         if self._store_exists():
             try:
                 existing = pd.read_parquet(self._store_path)
                 if "kind" not in existing.columns or "key" not in existing.columns:
-                    for column in ("kind", "key"):
-                        if column not in existing.columns:
-                            existing[column] = pd.Series(index=existing.index, dtype=object)
-                    existing["kind"] = existing["kind"].fillna("health")
-                    existing["key"] = existing["key"].fillna(existing["feedstock_name"])
-                    self._atomic_write(self._store_path, lambda p: existing.to_parquet(p, index=False))
+                    keyed = self._keyed(existing)
+                    self._atomic_write(self._store_path, lambda p: keyed.to_parquet(p, index=False))
             except Exception as exc:  # noqa: BLE001 -- the base merge then writes the batch alone
                 logger.warning("could not migrate %s to kind/key rows: %s", self._store_path, exc)
         super()._persist(frame)
