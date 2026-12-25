@@ -1,7 +1,7 @@
 ---
 title: "a plan a v7.3.0 build wrote into is read as its result file is"
 ticket: 6
-status: in-review
+status: done
 ---
 
 # 142.6 result

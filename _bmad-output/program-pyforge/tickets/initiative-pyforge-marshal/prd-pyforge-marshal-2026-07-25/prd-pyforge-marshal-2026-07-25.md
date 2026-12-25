@@ -4408,9 +4408,9 @@ A follow-up that a build writes as a bullet under `## Follow-ups` of the Story's
 
 Where a Story's file carries `## Verification & AC Proof`, marshal's verification binds to the commands in the table under it (marshal Story 142.4). The table is a record of what the build ran, and marshal runs no cell of it. **Consequences (testable):** a result file with no proof section, or a file whose proof section holds no table, an empty one, or a row with no command and no `NOT VERIFIED`, is refused (`MRS-GATE-010`); a plan with no proof section binds by its `## Verification`; a row marked `NOT VERIFIED` is a warning (`MRS-GATE-023`).
 
-### Not met yet
+### Met since Story 142.6
 
-A v7.3.0 build writes into the Story's `-plan.md` where one exists. There, a blocked stop without `## Auto Run Result` is not read (`DW-marshal-142-1-2`) and a follow-up is not carried to the ledger (`DW-marshal-142-2-2`). So FR-267 and FR-269 hold for a Story with no plan, and MARSHL-CAP-314 stays `ready`.
+A v7.3.0 build writes into the Story's `-plan.md` where one exists. Until Story 142.6 a blocked stop there was not read (`DW-marshal-142-1-2`) and a follow-up was not carried to the ledger (`DW-marshal-142-2-2`). Both rows are resolved, so FR-267 and FR-269 hold for a Story with a plan too, and MARSHL-CAP-314 is `shipped`.
 
 ### The Spec's other entries since 2026-12-22
 

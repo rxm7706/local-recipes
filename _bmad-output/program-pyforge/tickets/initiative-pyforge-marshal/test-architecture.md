@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: 9193d52da7a4c3c2
-story_count: 632
-test_file_count: 346
+source_fingerprint: edd8b7cc1f198de8
+story_count: 633
+test_file_count: 352
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 632
+- **Stories parsed:** 633
 - **Epics parsed:** 140
-- **Test files inventoried:** 346 under `src/shared/packages/pyforge-marshal/tests/`
+- **Test files inventoried:** 352 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `9193d52da7a4c3c2`
+- **Source fingerprint:** `edd8b7cc1f198de8`
 
 ## Risk Assessment
 
@@ -301,6 +301,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deps_parsers_agree.py` | unit | 138.1, 139.26 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_derived_context.py` | unit | 139.13 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py` | unit | 116.1, 136.2, 139.26, 140.3 |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_cap4_verification_reporting.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_cfe_commit.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_cfe_commit_live_tree.py` | unit | none observed |
@@ -310,6 +312,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py` | unit | 139.26 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_harness_done.py` | unit | 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_hotfix.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize_marks_the_plan_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_heal.py` | unit | 128.1, 139.22 |
@@ -327,8 +330,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_project_root.py` | unit | 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_push.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_re_preflight.py` | unit | 139.28 |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_a_blocked_reason_by_its_file_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_recall.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_refuses_a_v7_story_with_no_flag_key_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_retry.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_retry_83_10.py` | unit | 83.10 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reverify.py` | unit | none observed |
@@ -397,6 +402,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_journal.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_land.py` | unit | 139.25 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_earlier_plans_live_tree.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_landing.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_landing_checks.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_landing_ci_pauses.py` | unit | none observed |
@@ -1165,6 +1171,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 142.3 | the compiled skill and the seed template say what the code does | none observed |
 | 142.4 | marshal's verification binds to the proof table a v7.3.0 build writes | none observed |
 | 142.5 | the land gate reads a result file's sections through a markdown parser | none observed |
+| 142.6 | a plan a v7.3.0 build wrote into is read as its result file is | none observed |
 
 ## Quality Gates
 
