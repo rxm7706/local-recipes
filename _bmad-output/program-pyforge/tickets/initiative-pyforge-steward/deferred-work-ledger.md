@@ -9914,7 +9914,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
   verified: 2026-12-24 — still-open — no such session has been run, and its steps change with Skill Forge 14.2.0 (steward Story 173.1): run `skf-init-forge` first; compile one skill with `skf-quick-skill` or `skf-create-skill`; see a real folder under `.agents/skills/` (`skills_output_folder` of `[modules.skf]`, _bmad/custom/config.toml:24) and nothing new under the harness folders; add the name to `docs/governance/estate-skills.toml`; run `python -m pyforge.steward.skill_forge link NAME` (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:56); `skill-lock-check` exits 0; then `skf-export-skill` and `skf-update-skill` on it, as the row's evidence says
 
-  verified: 2026-12-25 — still-open — only the compile of a new skill is unshown: `skf-update-skill` and `skf-export-skill` ran on steward's own skill on 2026-12-16, as the plan of steward Story 165.10 records, so the title is wrong about those two
+  verified: 2026-12-25 — still-open — only the compile of a new skill is unshown: `skf-update-skill` and `skf-export-skill` ran on steward's own skill on 2026-12-16, as the plan of steward Story 165.10 records (_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-steward-s-own-skill-and-persona-read-v7-plan.md:61), so the title is wrong about those two
 
 ### DW-steward-164-7-3: The eighteen-folder equality test, and since the fix of 2026-12-12 the two-file test beside it, skip in CI's steward live job, which installs only the `pyforge-steward` environment, so the packaged source they compare with is absent there.
 
