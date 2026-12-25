@@ -1561,6 +1561,7 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
             )
         if batch and not payloads:
             # Every request failed (an outage, not a few missing projects): keep last-good (AD-13).
+            _keep_failed(self._filepath, _read_failed(self._filepath), batch, failures, written=True)
             self._mark_stale(f"every request in the batch failed ({len(failures)}) -- keeping last-good")
             return empty
         rows: list[dict[str, Any]] = []
@@ -1572,17 +1573,21 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
             rows.append(row)
         frame = pd.DataFrame(rows, columns=_PYPI_JSON_FRAME_COLUMNS).reset_index(drop=True)
         self._persist(frame)
-        if self.staleness() is None:  # a write that failed has said so itself
-            self._mark_failed(failures)
+        written = self.staleness() is None  # a write that failed has said so itself
+        failed = _read_failed(self._filepath)
+        _keep_failed(self._filepath, failed, batch, failures, written=written)
+        if written:
+            self._mark_failed(failed, names)
         return frame
 
-    def _mark_failed(self, failures: dict[str, str]) -> None:
-        """Story 10.10: say how many projects the refresh could not read, and the first cause (its status, else its
-        type, never its text). A project PyPI does not serve is not one of them."""
-        failed = [why for why in failures.values() if not _gone_from_pypi(why)]
-        if failed:
-            cause = failed[0].split(":")[0]
-            self._mark_stale(f"projects that failed: {len(failed)} ({cause}) -- they keep last-good")
+    def _mark_failed(self, failed: dict[str, dict[str, Any]], names: Sequence[str]) -> None:
+        """Say how many of the candidates ``names`` stand in ``failed``, and the first one's cause; with none, the
+        store is current. Story 10.11: whichever run they failed in, so a run that asked only others hides none."""
+        causes = [failed[name].get("why") for name in names if name in failed]
+        if causes:
+            self._mark_stale(f"projects that failed: {len(causes)} ({causes[0]}) -- they keep last-good")
+        else:
+            self._clear_stale()
 
     #: Story 34.10: a cold run persists every this many projects, so a crash keeps what it
     #: fetched (legacy commits every 500 rows, CFA:4272) and stamps spread across the run
@@ -1613,9 +1618,10 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
         if cap is not None:
             batch = batch[:cap]
         logger.info("pypi_json_raw: %d of %d candidates eligible this run", len(batch), len(names))
+        failed = _read_failed(self._filepath)
         if not batch:
-            if serials:  # Story 10.10: without the snapshot a project that failed at a new serial looks current
-                self._clear_stale()  # every candidate is current: nothing to do is a clean run
+            # nothing to do is a clean run, unless a project that failed only looks current
+            self._mark_failed(failed, names)
             return empty
         misses = self._read_misses()
         failures: dict[str, str] = {}
@@ -1642,12 +1648,17 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
                     misses[name] = {"fetched_at": int(time.time()), "serial": serials.get(name)}
                     recorded += 1
             answered += len(rows)
+            refused = None
             if rows:
                 frame = pd.DataFrame(rows, columns=_PYPI_JSON_FRAME_COLUMNS).reset_index(drop=True)
                 self._persist(frame)
-                unwritten = unwritten or self.staleness()  # the next chunk's write clears the marker
+                refused = self.staleness()
+                unwritten = unwritten or refused  # the next chunk's write clears the marker
                 frames.append(frame)
             self._write_misses(misses)  # with each chunk, so a crash keeps the misses it found
+            _keep_failed(self._filepath, failed, chunk, self.last_failures, written=refused is None)
+            if refused is None:
+                self._mark_failed(failed, names)  # with each chunk too: its write removed the marker
         self.last_failures = failures
         if failures:
             logger.warning(
@@ -1660,12 +1671,8 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
         if not answered and not recorded:
             self._mark_stale(f"every request in the batch failed ({len(failures)}) -- keeping last-good")
             return empty
-        if not answered:
-            self._clear_stale()  # only known-missing names this run: the endpoint answered
         if unwritten is not None:
             self._mark_stale(unwritten.reason)
-        else:
-            self._mark_failed(failures)
         return pd.concat(frames, ignore_index=True) if frames else empty
 
     def load(self) -> pd.DataFrame:
