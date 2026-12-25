@@ -6005,7 +6005,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred f8a6a6508f0c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — fixed: atlas Story 10.8, since the read tools show these markers now. A marker a degraded read wrote says so (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:214), and a good read removes it (:217, :304, :970), in every store of the two refresh families and not only the GitHub, host and registry stores. What a refresh said stays until a refresh answers it. Test node `tests/unit/orchestration/test_no_stale_marker_is_hidden.py::test_a_good_read_of_a_refresh_store_removes_what_a_degraded_read_said_and_nothing_else`, which walks atlas's own catalog; on the code as it stood 28 stores failed it.
 
 ### DW-atlas-35-6-4: Two kinds of partly failed GitHub refresh leave no stale marker, so there is none to keep: an error GitHub gives one upstream repository, and a flag-off refresh in which only some repositories fail.
 

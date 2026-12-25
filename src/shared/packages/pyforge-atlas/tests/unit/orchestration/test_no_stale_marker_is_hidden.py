@@ -9,14 +9,17 @@ stub credentials a real catalog needs.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import pytest
 from kedro.framework.session import KedroSession
 from kedro.framework.startup import bootstrap_project
 
 from pyforge.atlas import provenance
+from pyforge.atlas.datasets.refresh import ExternalRefreshDataset, _ParquetRefreshStore
 from pyforge.atlas.datasets.snapshot_history import staleness_path
 from pyforge.atlas.orchestration import definitions as D
 
@@ -39,27 +42,77 @@ def _own_path(dataset: Any) -> Path:
     return Path(own) if own is not None else staleness_path(dataset._filepath)
 
 
-def test_no_entry_of_the_catalog_hides_the_marker_it_keeps(tmp_path, monkeypatch: pytest.MonkeyPatch):
+@pytest.fixture
+def catalog(tmp_path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Any]:
     monkeypatch.setenv("PYFORGE_ATLAS_DATA_ROOT", str(tmp_path))
     bootstrap_project(D.PROJECT_PATH)
-    checked, hidden = [], {}
     with KedroSession.create(project_path=D.PROJECT_PATH, env=D.DEFAULT_ENV) as session:
-        catalog = session.load_context().catalog
-        for name in catalog.keys():
-            dataset = getattr(catalog[name], "source", catalog[name])
-            if not (hasattr(type(dataset), "_mark_stale") or hasattr(type(dataset), "_write_staleness")):
-                continue
-            path = _marker_path(dataset, tmp_path)
-            assert tmp_path in path.absolute().parents, f"{name}: refusing to write a marker outside {tmp_path}"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            marker = {"stale": True, "reason": _REASON, "marked_at": 1, "last_good_exists": False}
-            path.write_text(json.dumps(marker), encoding="utf-8")
-            checked.append(name)
-            answer = provenance.resolve_for_catalog_dataset(catalog, name, None)
-            if f"stale: {_REASON}" not in (answer.reason or ""):
-                hidden[name] = answer.reason
+        yield session.load_context().catalog
 
-    assert {"vcs_gitlab_api_raw", "vulnerability_vdb_store", "seed_cwe_categories", "repo_dependency_history"} <= set(
-        checked
-    ), "the walk missed entries that keep a marker"
+
+def _datasets(catalog: Any) -> Iterator[tuple[str, Any]]:
+    for name in catalog.keys():
+        yield name, getattr(catalog[name], "source", catalog[name])
+
+
+def test_no_entry_of_the_catalog_hides_the_marker_it_keeps(catalog, tmp_path):
+    checked, hidden = [], {}
+    for name, dataset in _datasets(catalog):
+        # Every class that keeps a marker names it somewhere: a constant, a path, a writer or the reader.
+        if not any("staleness" in attribute.lower() for attribute in dir(type(dataset))):
+            continue
+        path = _marker_path(dataset, tmp_path)
+        assert tmp_path in path.absolute().parents, f"{name}: refusing to write a marker outside {tmp_path}"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        marker = {"stale": True, "reason": _REASON, "marked_at": 1, "last_good_exists": False}
+        path.write_text(json.dumps(marker), encoding="utf-8")
+        checked.append(name)
+        answer = provenance.resolve_for_catalog_dataset(catalog, name, None)
+        if f"stale: {_REASON}" not in (answer.reason or ""):
+            hidden[name] = answer.reason
+
+    known = {"vcs_gitlab_api_raw", "vulnerability_vdb_store", "seed_cwe_categories", "repo_dependency_history"}
+    assert known | {"core_cf_graph_raw"} <= set(checked), "the walk missed entries that keep a marker"
     assert hidden == {}, f"{len(hidden)} of {len(checked)} entries keep a stale marker and do not show it"
+
+
+def _store_file(dataset: Any) -> Path:
+    return Path(dataset._cache_path if hasattr(type(dataset), "_cache_path") else dataset._store_path)
+
+
+def _put_a_good_store(dataset: Any) -> None:
+    path = _store_file(dataset)
+    if path.suffix == ".parquet":
+        pd.DataFrame({"name": ["x"]}).to_parquet(path)
+    else:
+        path.write_text("{}" if hasattr(type(dataset), "_cache_path") else "[]", encoding="utf-8")
+
+
+def test_a_good_read_of_a_refresh_store_removes_what_a_degraded_read_said_and_nothing_else(catalog):
+    """A read that finds no store, or one it cannot read, marks it. The read tools show that marker, so it must go when
+    a read finds the store there: an operator who copies a store in would read "store absent" beside its rows. What a
+    refresh said stays until a refresh answers it."""
+    checked, wrong = set(), {}
+    for name, dataset in _datasets(catalog):
+        if not isinstance(dataset, (ExternalRefreshDataset, _ParquetRefreshStore)):
+            continue
+        checked.add(type(dataset).__name__)
+        dataset.load()
+        absent = dataset.staleness()
+        _put_a_good_store(dataset)
+        dataset.load()
+        back = dataset.staleness()
+        _store_file(dataset).write_bytes(b"\x00 not a store")
+        dataset.load()
+        unreadable = dataset.staleness()
+        _put_a_good_store(dataset)
+        dataset.load()
+        mended = dataset.staleness()
+        dataset._mark_stale(_REASON)
+        dataset.load()
+        kept = dataset.staleness()
+        if not (absent and back is None and unreadable and mended is None and kept and kept.reason == _REASON):
+            wrong[name] = [absent, back, unreadable, mended, kept]
+
+    assert {"GitHubRequestDataset", "VDBStoreDataset", "BasiliskPackagesDataset", "OTBoardDataset"} <= checked
+    assert wrong == {}, f"{len(wrong)} refresh stores answer a good read with a marker that is not true"

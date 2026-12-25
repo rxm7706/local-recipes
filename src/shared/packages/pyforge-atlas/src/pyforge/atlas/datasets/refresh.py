@@ -210,6 +210,19 @@ class StalenessMarker:
         }
 
 
+#: Story 10.8: the marker's key that says a read wrote it (``only_if_absent``), and not a refresh.
+_BY_A_READ = "by_a_read"
+
+
+def _clear_read_marker(path: Path) -> None:
+    """Remove the marker a degraded read left, after a good one. A refresh's marker stays until a refresh answers it."""
+    try:
+        if json.loads(path.read_text(encoding="utf-8")).get(_BY_A_READ):
+            path.unlink(missing_ok=True)
+    except OSError, ValueError, AttributeError, RecursionError:
+        pass  # no marker, one that is no object, or a read-only mount
+
+
 class ExternalRefreshDataset(AbstractDataset):
     """Base for the § 3.4 external-refresh store datasets.
 
@@ -276,7 +289,7 @@ class ExternalRefreshDataset(AbstractDataset):
             # truncated marker that a later is_stale() chokes on (B5 follow-up review)
             self._atomic_write(
                 self._staleness_path,
-                lambda p: p.write_text(json.dumps(marker.to_dict(), indent=2), encoding="utf-8"),
+                lambda p: p.write_text(json.dumps(marker.to_dict() | {_BY_A_READ: only_if_absent}, indent=2), "utf-8"),
             )
         except OSError as exc:  # marker write must itself never take the run down
             logger.warning("could not write staleness marker for %s: %s", self._filepath, exc)
@@ -287,6 +300,11 @@ class ExternalRefreshDataset(AbstractDataset):
             self._staleness_path.unlink(missing_ok=True)
         except OSError:  # pragma: no cover - best-effort
             pass
+
+    def _good_read(self, data: Any) -> Any:
+        """``data``, as a load read it: whatever an earlier read could not find or read is there."""
+        _clear_read_marker(self._staleness_path)
+        return data
 
     def staleness(self) -> StalenessMarker | None:
         """Read the staleness marker if present (surfaced to consumers, AD-13). Robust to a
@@ -611,7 +629,7 @@ class VDBStoreDataset(ExternalRefreshDataset):
                 dtype=object,
                 index=frame.index,
             )
-        return frame
+        return self._good_read(frame)
 
 
 class OSVOfflineStoreDataset(ExternalRefreshDataset):
@@ -710,7 +728,7 @@ class OSVOfflineStoreDataset(ExternalRefreshDataset):
         if not isinstance(data, list):
             self._mark_stale("OSV offline store is not a list", only_if_absent=True)
             return []
-        return data
+        return self._good_read(data)
 
     def _describe(self) -> dict[str, Any]:
         out = super()._describe()
@@ -808,7 +826,7 @@ class MappingCacheDataset(ExternalRefreshDataset):
         ):  # ValueError covers JSONDecodeError AND UnicodeDecodeError (invalid-UTF-8 corrupt store) — AD-13 never-fail
             self._mark_stale("mapping cache unreadable", only_if_absent=True)
             return {}
-        return data if isinstance(data, dict) else {}
+        return self._good_read(data) if isinstance(data, dict) else {}
 
 
 # Minimum cadence when params:ttls carries zero or negative (Story 27.2, DW-FU-21-2-3).
@@ -905,7 +923,7 @@ class _ParquetRefreshStore:
         try:
             self._atomic_write(
                 self._staleness_path,
-                lambda p: p.write_text(json.dumps(marker.to_dict(), indent=2), encoding="utf-8"),
+                lambda p: p.write_text(json.dumps(marker.to_dict() | {_BY_A_READ: only_if_absent}, indent=2), "utf-8"),
             )
         except OSError as exc:
             logger.warning("could not write staleness marker for %s: %s", self._filepath, exc)
@@ -949,6 +967,7 @@ class _ParquetRefreshStore:
             logger.warning("store %s unreadable, degrading to empty: %s", self._store_path, exc)
             self._mark_stale("store unreadable", only_if_absent=True)
             return pd.DataFrame(columns=cols)
+        _clear_read_marker(self._staleness_path)
         for c in cols:
             if c not in frame.columns:
                 frame[c] = pd.NA

@@ -985,7 +985,7 @@ class BasiliskPackagesDataset(ExternalRefreshDataset):
             )
             return pd.DataFrame(columns=_BASILISK_PACKAGE_COLUMNS)
         try:
-            return pd.read_parquet(self._store_path)
+            return self._good_read(pd.read_parquet(self._store_path))
         except Exception as exc:  # corrupt/truncated store must not crash the consumer.
             logger.warning(
                 "basilisk packages store unreadable (%s), degrading to empty: %s",
