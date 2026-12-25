@@ -103,3 +103,31 @@ def test_batches_from_identity_extracts_hosts_and_registries():
     assert ("requests-pkg", "org/repo") in out["gitlab"]
     assert ("numpy", "acme/tool") in out["codeberg"]
     assert ("numpy", "lodash") in out["registries"]["npm"]
+
+
+# -- Story 10.8: the marker a degraded read leaves is readable, and a good read removes it ------------
+
+
+def _seed(tmp_path):
+    path = tmp_path / "seed.json"
+    return DegradedJsonSeedDataset(filepath=str(path)), lambda: path.write_text('{"k": 1}', encoding="utf-8")
+
+
+def _table(tmp_path):
+    path = tmp_path / "table.parquet"
+    ds = DegradingParquetDataset(filepath=str(path), columns=["a"])
+    return ds, lambda: pd.DataFrame({"a": [1]}).to_parquet(path)
+
+
+@pytest.mark.parametrize(("build", "why"), [(_seed, "seed file absent"), (_table, "parquet absent on data root")])
+def test_a_degraded_read_leaves_a_marker_and_the_next_good_read_removes_it(build, why, tmp_path):
+    """Only a read writes this marker, and nothing cleared it for a seed: a file that came back read as stale for
+    ever. The read tools show the marker now, so it must say what the last read found."""
+    ds, put_the_file_there = build(tmp_path)
+    assert ds.staleness() is None
+    ds.load()
+    assert ds.staleness().stale and why in ds.staleness().reason
+
+    put_the_file_there()
+    assert len(ds.load()) == 1
+    assert ds.staleness() is None

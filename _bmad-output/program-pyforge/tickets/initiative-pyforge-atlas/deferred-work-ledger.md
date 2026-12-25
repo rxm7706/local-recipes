@@ -6038,7 +6038,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred 61d88c82cddb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — fixed: atlas Story 10.8. The read tools add `stale: <reason>` for every entry that keeps a marker, with no time (src/shared/packages/pyforge-atlas/src/pyforge/atlas/provenance.py:333), and an entry whose read fetches nothing is no `live-fetch` (src/shared/packages/pyforge-atlas/src/pyforge/atlas/provenance.py:321). The table, seed and history classes give their marker (src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degraded_json.py:46, src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degrading_parquet.py:62, src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/dependency_history.py:692), and a good read of a table or a seed removes it. Test nodes `tests/unit/orchestration/test_no_stale_marker_is_hidden.py::test_no_entry_of_the_catalog_hides_the_marker_it_keeps`, `tests/unit/mcp/test_read_surface.py::test_read_dataset_of_an_entry_that_fetches_nothing_is_no_live_fetch`, `tests/unit/datasets/test_story_27_2_degraded_datasets.py::test_a_degraded_read_leaves_a_marker_and_the_next_good_read_removes_it` and `tests/unit/datasets/test_dependency_history.py::test_the_marker_a_degraded_repository_leaves_is_readable`, each red on the code as it stood.
 
 ### DW-atlas-2-6: An incremental dataset stamps each row with the time it was saved and not the time its source was fetched, so its staleness verdict tells a reader nothing about the age of the data, and thirteen TTL values in `params:ttls` inform nobody.
 
