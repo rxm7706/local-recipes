@@ -79,7 +79,7 @@ def test_exits_1_on_a_new_citation_by_a_stations_bare_name(
     assert out[:3] == [
         f"[cap-citation-check] {PAGE}:1: `steward CAP-195` is a form of before the move: write STEWRD-CAP-195",
         f"[cap-citation-check] {PAGE}:2: `doctor's CAP-93` is a form of before the move: write the prefixed id by hand: "
-        + "DOCTOR-CAP-93 is one reading, a guild Spec's capability the station carries out another",
+        + "DOCTOR-CAP-93 is one reading, another Spec's capability the station carries out the other",
         f"[cap-citation-check] {PAGE}:3: `doctor CAP-999` names no capability of the map: the map has no row for "
         + "pyforge-doctor:CAP-999",
     ]
@@ -89,6 +89,30 @@ def test_exits_1_on_a_new_citation_by_a_stations_bare_name(
     assert (root / PAGE).read_text() == text.replace("steward CAP", "STEWRD-CAP")
     capsys.readouterr()
     assert _run(root, capsys) == (1, [*out[1:3], out[3].replace("3 f", "2 f")])
+
+
+def test_exits_1_on_a_split_citation_and_on_a_list_a_stations_name_begins(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Review of steward bug 164.21: both stay as written, so the check names them; a list a Spec's name begins and
+    the map cannot place is no finding, as before."""
+    text = (
+        "(Story 1.1, spec-pyforge-\nmarshal CAP-93).\nSee steward CAP-195, CAP-999.\n"
+        "See spec-pyforge-steward CAP-195, CAP-999.\n"
+    )
+    root = _repo(tmp_path, {PAGE: text})
+    assert m.rewrite.main(["--root", str(root), "--write"]) == 0
+    assert (root / PAGE).read_text() == text
+    capsys.readouterr()
+    code, out = _run(root, capsys)
+    assert code == 1
+    assert out[:2] == [
+        f"[cap-citation-check] {PAGE}:2: `spec-pyforge-marshal CAP-93` is a form of before the move: "
+        + "write MARSHL-CAP-93 by hand, without the name: the citation stands on two lines",
+        f"[cap-citation-check] {PAGE}:3: `steward CAP-195` is a form of before the move: "
+        + "its list holds `CAP-999`, which the map cannot place, so the list stays as written",
+    ]
+    assert out[2].startswith("[cap-citation-check] 2 finding(s)")
 
 
 @pytest.mark.parametrize(

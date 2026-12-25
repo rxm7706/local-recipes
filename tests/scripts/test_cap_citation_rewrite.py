@@ -314,6 +314,7 @@ def test_what_it_cannot_place_stays_as_written(
     [
         ("Story 1.1 ({name} CAP-93).", "Story 1.1 ({cap})."),
         ("{title} CAP-93 opens the line", "{cap} opens the line"),
+        ("{upper} CAP-93 in capitals", "{cap} in capitals"),
         ("works with `{name}` CAP-93", "works with {cap}"),
         ("the station {name} (CAP-93)", "the station {name} ({cap})"),
     ],
@@ -323,7 +324,12 @@ def test_a_bare_id_right_after_a_stations_name_is_that_stations_own(
     tmp_path: Path, name: str, cited: str, after: str
 ) -> None:
     """Steward bug 164.21, the reading of judgment G03: one kind, one id."""
-    words = {"name": name, "title": name.title(), "cap": f"{STATIONS[name]}-CAP-93"}
+    words = {
+        "name": name,
+        "title": name.title(),
+        "upper": name.upper(),
+        "cap": f"{STATIONS[name]}-CAP-93",
+    }
     plan = _rewrite(tmp_path, cited.format(**words))
     assert plan.text == after.format(**words)
     assert [(c.kind, c.id) for c in plan.changes] == [("qualified", words["cap"])]
@@ -381,6 +387,7 @@ def test_a_number_the_stations_spec_does_not_have_is_named_and_stays(
         "{name}'s CAP-93",
         "{name}\u2019s CAP-93",
         "{title}'s CAP-93",
+        "{upper}'S CAP-93",
         "`{name}`'s CAP-93",
         "{name}'s (CAP-93",
     ],
@@ -390,7 +397,7 @@ def test_a_stations_possessive_stays_as_written_and_is_named_with_its_own_id(
     tmp_path: Path, name: str, cited: str
 ) -> None:
     """Steward bug 164.21: `doctor's CAP-2` meant doctor's part of a guild Spec's capability, so a person writes the id."""
-    form = cited.format(name=name, title=name.title())
+    form = cited.format(name=name, title=name.title(), upper=name.upper())
     text = f"works with {form} here)"
     plan = _rewrite(tmp_path, text)
     assert plan.text == text and not plan.changes
@@ -426,6 +433,11 @@ def test_a_stations_possessive_stays_as_written_and_is_named_with_its_own_id(
             "STEWRD-CAP-195 and doctor's CAP-93",
             [("doctor's CAP-93", "possessive")],
         ),
+        (  # a name that ends in `s` takes the apostrophe alone
+            "as atlas' CAP-93 and atlas\u2019 CAP-93 ask",
+            "as atlas' CAP-93 and atlas\u2019 CAP-93 ask",
+            [("atlas' CAP-93", "possessive"), ("atlas\u2019 CAP-93", "possessive")],
+        ),
     ],
 )
 def test_what_stands_beside_a_stations_possessive(
@@ -447,6 +459,9 @@ def test_what_stands_beside_a_stations_possessive(
         "doctor Story 1.1, CAP-93 does not stand right after the name",
         "pre-doctor CAP-93 is another word",
         "doctors CAP-93 is another word",
+        "pyforge.doctor CAP-93 is a module's name",
+        "packages/doctor CAP-93 is a path",
+        "'doctor' CAP-93 is a quoted word",
     ],
 )
 def test_no_other_word_is_read_as_a_station(tmp_path: Path, text: str) -> None:
@@ -497,6 +512,107 @@ def test_a_citation_by_a_stations_name_guards_its_item_as_a_specs_name_does(
         "# Story 114.2 (FTFLAG-CAP-7): the kill switch for CAP-6 (c), spelled literally.",
     ]
     assert [(u.line, u.form, u.kind) for u in plan.unplaced] == [(2, "CAP-6", "named")]
+
+
+def test_a_citation_split_over_two_lines_guards_its_item_too(tmp_path: Path) -> None:
+    text = f"# (Story 64.1, spec-pyforge-steward\n# CAP-6 (c)) fetches\n{FLAG_LINE}\n"
+    plan = _rewrite(tmp_path, text)
+    assert plan.text == text.replace("spec-feature-flag-governance CAP", "FTFLAG-CAP")
+    assert [(u.line, u.form, u.kind) for u in plan.unplaced] == [
+        (2, "spec-pyforge-steward CAP-6", "split"),
+        (3, "CAP-6", "named"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "form", "cap_id"),
+    [
+        (
+            "# (Story 1.1, spec-pyforge-steward\n# CAP-195)",
+            "spec-pyforge-steward CAP-195",
+            "STEWRD-CAP-195",
+        ),
+        (  # cut at its hyphen, before a station's name
+            "(Story 1.1, spec-pyforge-\n    marshal CAP-93)",
+            "spec-pyforge-marshal CAP-93",
+            "MARSHL-CAP-93",
+        ),
+        (  # cut at its hyphen: no line holds the whole name
+            "// (spec-feature-flag-\n// governance CAP-7)",
+            "spec-feature-flag-governance CAP-7",
+            "FTFLAG-CAP-7",
+        ),
+        (
+            " * the `spec-pyforge-steward`\n * CAP-195",
+            "`spec-pyforge-steward` CAP-195",
+            "STEWRD-CAP-195",
+        ),
+        (
+            "#: as spec-pyforge-steward's\n#: CAP-195",
+            "spec-pyforge-steward's CAP-195",
+            "STEWRD-CAP-195",
+        ),
+        ("> as the Doctor\n> CAP-93 asks", "Doctor CAP-93", "DOCTOR-CAP-93"),
+        ("# the pin fnd:\n# CAP-12", "fnd:CAP-12", "CUTOVR-CAP-12"),
+        (  # the Spec's name left before the prefixed id, whole and cut
+            "the Spec spec-pyforge-steward\nSTEWRD-CAP-195",
+            "spec-pyforge-steward STEWRD-CAP-195",
+            "STEWRD-CAP-195",
+        ),
+        (
+            "(Story 46.2, spec-pyforge-\nMARSHL-CAP-93)",
+            "spec-pyforge-MARSHL-CAP-93",
+            "MARSHL-CAP-93",
+        ),
+    ],
+)
+def test_a_citation_split_over_two_lines_stays_as_written_and_is_named(
+    tmp_path: Path, text: str, form: str, cap_id: str
+) -> None:
+    """Review of steward bug 164.21: `spec-pyforge-` and `marshal CAP-192` on the next line became a dangling
+    `spec-pyforge-` before `MARSHL-CAP-192`; a person writes the id over two lines."""
+    plan = _rewrite(tmp_path, text)
+    assert plan.text == text and not plan.changes
+    assert [(u.line, u.form, u.kind) for u in plan.unplaced] == [(2, form, "split")]
+    assert f"write {cap_id} by hand" in plan.unplaced[0].reason
+
+
+@pytest.mark.parametrize(
+    ("text", "unplaced"),
+    [
+        (  # a list it begins stays whole, and a later bare id is not read as its Spec's
+            "# spec-pyforge-steward\n# CAP-195 and CAP-197, not CAP-7",
+            [("spec-pyforge-steward CAP-195", "split"), ("CAP-197", "list")],
+        ),
+        ("as doctor's\nCAP-93 asks", [("doctor's CAP-93", "possessive")]),
+        (
+            "spec-pyforge-steward\nCAP-999",
+            [("spec-pyforge-steward CAP-999", "qualified")],
+        ),
+        # no citation over two lines
+        ("spec-pyforge-steward\n(STEWRD-CAP-195), as the fold wrote it", []),
+        ("spec-pyforge-steward\n\nCAP-195", []),
+        ("the works of steward.\nCAP-93", []),
+        # no form of the map's: the whole name is one the table does not list
+        ("(spec-marshal-token-\neconomy CAP-20)", []),
+        ("(spec-bmad-\nmarshal CAP-93)", []),
+        ("the scope is -\nMARSHL-CAP-93", []),
+    ],
+)
+def test_what_stands_beside_a_split_citation(
+    tmp_path: Path, text: str, unplaced: list[tuple[str, str]]
+) -> None:
+    plan = _rewrite(tmp_path, text)
+    assert plan.text == text and not plan.changes
+    assert [(u.form, u.kind) for u in plan.unplaced] == unplaced
+    assert plan.before == len(plan.unplaced)
+
+
+def test_a_line_of_code_begins_no_split_citation(tmp_path: Path) -> None:
+    text = "owner = doctor\n# CAP-93 is another's\n# as doctor\n# CAP-93 asks\n"
+    plan = _rewrite(tmp_path, text, "src/pkg/mod.py")
+    assert plan.text == text
+    assert [(u.line, u.form) for u in plan.unplaced] == [(4, "doctor CAP-93")]
 
 
 @pytest.mark.parametrize(

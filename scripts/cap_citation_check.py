@@ -5,22 +5,24 @@ STEWRD-CAP-195; operator rulings 2026-12-07 (aj): 'v7.2 ids everywhere (Recommen
 It reads exactly what ``scripts/cap_citation_rewrite.py`` reads, through that script's own planner: the map (as marshal
 Story 139.19's check reads it), the fold's tokenizer and the tracked list ``scripts/cap_citation_files.toml``, which
 says which files are live. So the two never disagree: the check names a citation exactly when the rewrite would change
-it, or when it is a qualified form the map holds no row for or a station's possessive, and the list does not record it.
-It names, by file and line:
+it, or when it stays as written, the list does not record it, and it is one of these: a qualified form the map holds no
+row for, a station's possessive, a citation split over two lines, or the head of a list a station's name begins. It
+names, by file and line:
 
 * ``path:line: `<form>` is a form of before the move: write <ID>`` -- a citation ``--write`` rewrites (run it);
 * ``path:line: `<form>` names its Spec before the prefixed id: write <ID>`` -- a Spec's name (or a short alias) left in
   front of its own prefixed id; outside the store the citation is the plain id (operator ruling (ch), 2026-12-17);
 * ``path:line: `<form>` names no capability of the map: <why>`` -- a qualified form the map holds no row for, not
   recorded under ``[unresolved]`` (fix the id, or record it there with the reason);
-* ``path:line: `<form>` is a form of before the move: write the prefixed id by hand: <why>`` -- a station's possessive
-  (``doctor's CAP-93``), which ``--write`` leaves: it means the station's own capability or a guild Spec's;
+* ``path:line: `<form>` is a form of before the move: <why>`` -- one that ``--write`` leaves to a person: a station's
+  possessive (``doctor's CAP-93``), which means the station's own capability or another Spec's; a citation whose Spec's
+  or station's name ends the line above; and ``steward CAP-1`` in ``steward CAP-1, CAP-9999``, a list held whole;
 * ``list: <key>: <why>`` -- an entry of the list that names a file no longer tracked (a glob may match nothing).
 
 A dated record, a file another Story rewrites and a file whose subject is the forms are not read, so the same text
 in a Dream entry, a memlog, a retro or an archive copy is no finding. A bare ``CAP-n`` with no Spec named before it
-on its line and no station's name right before it, a bare one the rewrite cannot place, and a list the rewrite holds
-whole as written (one of its ids has no owner the map gives) stay as they are and are no finding.
+on its line and no station's name right before it, a bare one the rewrite cannot place, and a list a Spec's name begins
+and the rewrite holds whole as written (one of its ids has no owner the map gives) stay as they are and are no finding.
 
 Exit 0: no finding. Exit 1: a finding. Exit 2: it cannot judge (no git work tree, an unreadable map or list).
 """
@@ -46,6 +48,8 @@ ROOT = rewrite.ROOT
 _NAMED = {
     "qualified": "names no capability of the map",
     "possessive": "is a form of before the move",
+    "split": "is a form of before the move",
+    "held": "is a form of before the move",
 }
 
 
