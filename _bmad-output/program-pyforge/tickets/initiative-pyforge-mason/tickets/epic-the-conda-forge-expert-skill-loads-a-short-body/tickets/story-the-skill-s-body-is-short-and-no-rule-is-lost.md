@@ -5,10 +5,10 @@ title: "the skill's body is short, and no rule is lost"
 parent: epic-the-conda-forge-expert-skill-loads-a-short-body
 covers: [MASON-CAP-38, MASON-REQ-65]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: high
-flag-exempt: docs-only   # text moves between files of one skill, with one meta-test; no script and no command changes
+flag-exempt: no-new-user-surface   # text moves between files of one skill, with one meta-test; a script changes only the paths it reads and the places it cites
 ---
 
 # the skill's body is short, and no rule is lost
@@ -32,7 +32,7 @@ flag-exempt: docs-only   # text moves between files of one skill, with one meta-
 
 ## Invariants & Boundaries
 
-- Must not change: the wording of a rule or a gotcha, a template, an example, or what a script does. A script changes only the path it reads a part from. No text is removed.
+- Must not change: the wording of a rule or a gotcha, a template, an example, or what a script does. A script changes only the paths it reads a part from and the places its messages cite. No text is removed.
 - Snapshot bodies and dated history keep their citations.
 - The old body is `SKILL.md` as it stood on 2026-12-25, at commit `0adce81e` of `main`; the meta-test reads its headings from a list written from that commit.
 - The critical constraints a recipe session needs before its first action stay in the body.
@@ -59,4 +59,4 @@ Verify: a meta-test of the skill fails when `SKILL.md` passes 500 lines and when
 
 - A check beyond the criteria, because the risk is high: a session that did not make the change picks ten rules of the old body at random and finds each in the new files with the same wording.
 - The entry carries a plan checkpoint: the plan of the split is shown before any file moves.
-- Unknown: has scribe Story 51.1 landed? It edits the same skill's `SKILL.md`, `INDEX.md` and CHANGELOG.
+- Unknown: has scribe Story 51.1 landed? It edits the same skill's `SKILL.md`, `INDEX.md` and CHANGELOG. The lead removes this line, and the entry's `unknown`, once it has.

@@ -13415,7 +13415,7 @@ Four things of steward's stand in the way or were found beside it (read on 2026-
 So:
 
 - **The estate's list names the packs**, and each has its link in the two harness link folders, as every estate skill has.
-- **The checks run when a pack can go stale.** Scribe's currency check is a detector, so it runs on every pull request, and the job that runs scribe's meta tests starts on a change to a pack or to the registry.
+- **The checks run when a pack can go stale.** Scribe's currency check is a detector, so it runs on every pull request, and the job that runs scribe's meta tests already starts on a change to a skill folder or to a governance file.
 - **The estate refresh names the check** as a step, and says what to do when it is red.
 - **The probe of a live harness asks for the packs** it lists before it reads any file. A run stays the operator's ask.
 - The empty lock file leaves the tree, and the baseline key follows the snapshot.

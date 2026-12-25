@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 55c2f56e8cc577da
+source_fingerprint: 8f6a4b6fed966dcc
 story_count: 130
 test_file_count: 44
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `55c2f56e8cc577da`
+- **Source fingerprint:** `8f6a4b6fed966dcc`
 
 ## Risk Assessment
 
@@ -266,7 +266,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 49.1 | `AGENTS.md` names the result file beside the plan, and says `spin` is parked | none observed |
 | 50.1 | one pack proves the form: Kedro's three snapshots are a skill | none observed |
 | 50.2 | the other four packs, and `.claude/docs/` is empty | none observed |
-| 50.3 | the standard says how knowledge packs grow | none observed |
 | 51.1 | the registry and the check hold every pack to the tree | none observed |
 | 51.2 | the runbook, one set of marks, and the pages the check found behind | none observed |
 | 52.1 | recall answers from the packs | none observed |
@@ -276,6 +275,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 53.2 | the skill block of `AGENTS.md` names the neutral folder | none observed |
 | 53.3 | what under `.claude/data/` is more than Claude's, and what a move costs | none observed |
 | 54.1 | one command lays a new knowledge pack | none observed |
+| 54.2 | the standard says how knowledge packs grow | none observed |
 | 55.1 | a proof run asks a pack's questions with and without the pack | none observed |
 
 ## Quality Gates

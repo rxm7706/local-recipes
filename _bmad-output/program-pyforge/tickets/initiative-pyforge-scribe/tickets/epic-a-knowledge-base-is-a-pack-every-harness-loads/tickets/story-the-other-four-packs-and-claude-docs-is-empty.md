@@ -5,10 +5,10 @@ title: "the other four packs, and `.claude/docs/` is empty"
 parent: epic-a-knowledge-base-is-a-pack-every-harness-loads
 covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: medium
-flag-exempt: docs-only   # four skill folders of documentation, pointers and a guard test; no command changes
+flag-exempt: no-new-user-surface   # four skill folders of documentation, pointers, a guard test and one job's paths; no command changes
 ---
 
 # the other four packs, and `.claude/docs/` is empty
@@ -28,6 +28,8 @@ BMAD v7, conda-forge upstream, Vizro and EGM become packs, the cards of 2026-12-
 - **SCRIBE-CAP-46 — empty folder:** `.claude/docs/` shall hold no tracked file.
 - **SCRIBE-CAP-46 — guard:** IF a file of the live set names a path under `.claude/docs/`, THEN the guard test shall fail and name the file and the line.
 - **SCRIBE-CAP-46 — live set:** The guard shall read the live set that AD-10 names.
+- **SCRIBE-CAP-46 — lane:** The station-tests job that runs scribe's meta tests shall start on a change to any folder the guard reads.
+- **SCRIBE-CAP-46 — retired names:** Each reason in `team_memory_retired_names.toml` that named the BMAD snapshot's old path shall name the pack.
 - **SCRIBE-CAP-46 — team memory:** Each team-memory record and hub line that named an old path shall name the pack.
 - **SCRIBE-CAP-46 — hub lines:** Each changed hub line shall equal its record's description.
 - **SCRIBE-CAP-46 — companions:** The companions of SCRIBE-CAP-44 and SCRIBE-CAP-45 shall name the packs in place of `.claude/docs/` and of a card under `docs/reference/`.
@@ -40,10 +42,9 @@ BMAD v7, conda-forge upstream, Vizro and EGM become packs, the cards of 2026-12-
 
 ## Invariants & Boundaries
 
-- Must not change: a snapshot's body; what the conda-forge currency test compares. This Story moves that test's path only, in a `retro(cfe):` commit with its CHANGELOG entry; Story 51.1 replaces the test.
+- Must not change: a snapshot's body, but for the lines that name a sibling snapshot's file; what the conda-forge currency test compares. Under the conda-forge-expert skill this Story changes the path that test reads and the skill's own pointers to the snapshot (`SKILL.md`, `INDEX.md`), in a `retro(cfe):` commit with its CHANGELOG entry; Story 51.1 replaces the test.
 - The companions change through `bmad-agent-po`, with the decision on the initiative's memlog first.
-- Outside the live set, and so left as written: the planning store, Dreams, memlogs, archives, CHANGELOG history, snapshot bodies and the pages generated from them.
-- A snapshot's body changes only in the lines that name a sibling snapshot's file.
+- Outside the live set, and so left as written: the planning store, Dreams, memlogs, archives, CHANGELOG history, snapshot bodies and the pages generated from them. The guard test and `test_instruction_surface_parity.py` name the old folder to hold it retired, and are outside it too.
 - The Skills CLI command is written, not run: it needs the network.
 
 ## Verification
@@ -51,12 +52,16 @@ BMAD v7, conda-forge upstream, Vizro and EGM become packs, the cards of 2026-12-
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
 | empty folder | `git ls-files .claude/docs` | prints nothing | the guard test |
-| old path named | a fixture file that names `.claude/docs/` outside the kept list | fail; the message names the file and the line | the guard test's negative case |
-| dated history | a Dream entry that names the old path | pass | the guard test's kept-list case |
+| old path named | a fixture file of the live set that names `.claude/docs/` | fail; the message names the file and the line | the guard test's negative case |
+| dated history | a Dream entry that names the old path | pass | the guard test's case for a file outside the live set |
 | pointers resolve | the tree as landed | the team-memory currency test, `docs-currency-check` and `governance-currency-check` report nothing | scribe's `tests/meta`; the two detectors, each read from its exit code |
 | five packs | the tree as landed | `skill-lock-check` exits 0; the pack-standard test passes on all five | the check, and scribe's `tests/meta` |
 | bodies | each moved snapshot against its file at the merge base, the record and sibling names set aside | no difference | a diff in the Story's proof |
 | EGM | `egm-knowledge/SKILL.md` | its `compatibility` field names Claude Code and the EGM plugin | the pack-standard test |
+| lane | the workflow as landed | steward's trigger-map test passes with the guard in the tree | `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` |
+| cards | each of the four cards | none names a harness as its only reader; `egm-knowledge` alone carries `compatibility` | the pack-standard test |
+| catalogs | the two catalogs as regenerated | each lists the five packs; `detectors-ci` reports nothing on them | the detectors, read from the exit code |
+| taking a pack | the harness how-to | it holds the Skills CLI command | a search in the Story's proof |
 
 Verify: `git ls-files .claude/docs` prints nothing; the guard test fails on a fixture file of the live set that names the old folder; `skill-lock-check` exits 0 with five packs; the team-memory currency test, `docs-currency-check` and `governance-currency-check` report nothing; the companions of SCRIBE-CAP-44 and SCRIBE-CAP-45 name the packs
 

@@ -31,7 +31,7 @@ A session that uses the skill loads a body it can read whole, and opens a part o
 
 ## Boundaries
 
-- Non-goal: changing a rule, a gotcha or a script of the skill.
+- Non-goal: changing a rule or a gotcha of the skill, or what a script of it does.
 - Non-goal: the upstream snapshot and its check; scribe's Epics 50 and 51 move them.
 
 ## References

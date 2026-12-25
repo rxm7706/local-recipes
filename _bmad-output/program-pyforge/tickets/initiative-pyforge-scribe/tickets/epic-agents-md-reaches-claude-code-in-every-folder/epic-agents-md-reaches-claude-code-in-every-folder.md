@@ -24,7 +24,7 @@ A Claude Code session that works in a package reads that package's `AGENTS.md` w
 
 - SCRIBE-CAP-27: `AGENTS.md` shall be the only place the estate's cross-tool contract is written, each harness loading it natively or through a one-line pointer.
 - SCRIBE-REQ-33 (FR-66): WHERE a nested `AGENTS.md` exists outside fixture and archive folders, a `CLAUDE.md` beside it shall import it ← SCRIBE-CAP-27
-- SCRIBE-REQ-34 (FR-67): WHEN a station skill is next exported, `AGENTS.md` shall name it by its path under `.agents/skills/` ← SCRIBE-CAP-27
+- SCRIBE-REQ-34 (FR-67): `AGENTS.md` shall name every station skill by its path under `.agents/skills/` ← SCRIBE-CAP-27
 
 ## Done when
 

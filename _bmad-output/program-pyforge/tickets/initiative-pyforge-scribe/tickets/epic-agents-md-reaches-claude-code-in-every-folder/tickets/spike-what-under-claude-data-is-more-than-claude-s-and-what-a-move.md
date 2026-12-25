@@ -5,7 +5,7 @@ title: "what under `.claude/data/` is more than Claude's, and what a move costs"
 parent: epic-agents-md-reaches-claude-code-in-every-folder
 covers: [SCRIBE-CAP-27]
 after: []
-refined: false
+refined: true
 hitl: true
 risk: low
 ---
@@ -14,7 +14,7 @@ risk: low
 
 ## Description
 
-`.claude/data/` holds scribe's compiled graph and other stations' data, and code of four stations names it. The spike lists each thing there, who reads it, and what a move to a neutral folder would touch. The answer goes on the station Dream; the operator decides on a move. No ticket waits on the answer; the operator decides on a move after reading it.
+`.claude/data/` holds scribe's compiled graph and other stations' data, and code of four stations names it. The spike lists each thing there, who reads it, and what a move to a neutral folder would touch. The answer goes on the station Dream. No ticket waits on the answer; the operator decides on a move after reading it.
 
 ## Approach
 

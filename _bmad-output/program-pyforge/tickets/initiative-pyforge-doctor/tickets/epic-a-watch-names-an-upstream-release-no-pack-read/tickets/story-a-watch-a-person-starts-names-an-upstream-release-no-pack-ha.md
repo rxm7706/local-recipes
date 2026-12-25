@@ -5,7 +5,7 @@ title: "a watch a person starts names an upstream release no pack has read"
 parent: epic-a-watch-names-an-upstream-release-no-pack-read
 covers: [DOCTOR-CAP-116, DOCTOR-REQ-45]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: low
 flag-exempt: detector-or-gate   # an opt-in source that only warns; it has no entry point a switch could gate
@@ -28,9 +28,11 @@ A source a person starts reads the upstream sources each pack names in scribe's 
 - **DOCTOR-CAP-116 — not in the bar:** `detectors-ci` shall not run the source.
 - **DOCTOR-CAP-116 — nothing of the repository leaves:** A request of the source shall carry no name, path or content of this repository.
 - **DOCTOR-CAP-116 — comparison:** The source shall compare an upstream's newest release with the recorded version of the pin that upstream names.
+- **DOCTOR-CAP-116 — commit pin:** WHERE an upstream's pin is a commit, the source shall compare it with the commit the newest matching tag points to.
 
 ## Invariants & Boundaries
 
+- The form of `repo` and of `tags` in the registry is fixed by `scribe:AD-10`: `owner/name`, and a Python regular expression with one group, the version.
 - Must not change: the exit codes or the dispatcher rows of Doctor's other sources.
 - Builds after scribe Story 51.1, which brings the registry.
 
@@ -54,4 +56,4 @@ Verify: with a recorded upstream answer the source names the pack, its recorded 
 
 ## Notes
 
-- Unknown: has scribe Story 51.1 landed? It brings the registry this source reads.
+- Unknown: has scribe Story 51.1 landed? It brings the registry this source reads. The lead removes this line, and the entry's `unknown`, once it has.

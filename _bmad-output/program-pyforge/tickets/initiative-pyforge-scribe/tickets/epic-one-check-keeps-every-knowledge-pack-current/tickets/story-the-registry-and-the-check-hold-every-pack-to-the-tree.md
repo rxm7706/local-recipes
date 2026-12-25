@@ -5,7 +5,7 @@ title: "the registry and the check hold every pack to the tree"
 parent: epic-one-check-keeps-every-knowledge-pack-current
 covers: [SCRIBE-CAP-47, SCRIBE-REQ-31]
 after: ['50.2']
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: detector-or-gate   # the Story is a check and the file it reads; a switch would make it a silent green
@@ -26,7 +26,7 @@ One registry names each pack's snapshots, how each is refreshed, the versions ea
 - **SCRIBE-CAP-47 — moved pin:** IF the tree's version differs from a pin's record, THEN the check shall exit 1 and name the pack, the pin and both versions.
 - **SCRIBE-CAP-47 — floor:** WHERE a pin is marked as a floor, the check shall report it only when the tree's version is above the recorded one.
 - **SCRIBE-CAP-47 — known gap:** WHERE the registry's list of known gaps names a gap, the check shall report the gap as known without failing.
-- **SCRIBE-CAP-47 — list only shrinks:** IF the list of known gaps names a gap the tree no longer has, THEN the check shall exit 1 and name the entry.
+- **SCRIBE-CAP-47 — list only shrinks:** IF the list of known gaps names a pin gap the tree no longer has, THEN the check shall exit 1 and name the entry.
 - **SCRIBE-CAP-47 — next step:** WHEN the check fails, its message shall name the runbook.
 - **SCRIBE-CAP-47 — cannot judge:** IF the registry, a snapshot or the lock cannot be read, THEN the check shall exit 2.
 - **SCRIBE-CAP-47 — offline:** The check shall read tracked files only.
@@ -35,6 +35,9 @@ One registry names each pack's snapshots, how each is refreshed, the versions ea
 - **SCRIBE-CAP-47 — hand-over, pins:** The conda-forge snapshot's five pins shall be rows of the registry.
 - **SCRIBE-CAP-47 — hand-over, test:** The test under the conda-forge-expert skill shall leave in a `retro(cfe):` commit with its CHANGELOG entry.
 - **SCRIBE-CAP-47 — unregistered:** IF a pack folder or a snapshot is missing from the registry, THEN the check shall exit 1 and name it.
+- **SCRIBE-CAP-47 — gone:** IF a registry row names a pack folder or a snapshot the tree lacks, THEN the check shall exit 1 and name the row.
+- **SCRIBE-CAP-47 — statement gap:** WHERE a known gap names a statement, the check shall list it and judge nothing of it.
+- **SCRIBE-CAP-47 — draft:** WHERE a pack's card reads `draft: true`, the check shall list the pack and judge no pin of it.
 - **SCRIBE-CAP-47 — upstream pin:** Each upstream source in the registry shall name the pin its releases are compared with.
 - **SCRIBE-CAP-47 — gaps of the day:** The Story shall enter in the list of known gaps each version the tree holds apart from a record.
 - **SCRIBE-CAP-47 — hand-over, pointers:** Each live pointer to the removed test shall name the check.
@@ -49,6 +52,7 @@ One registry names each pack's snapshots, how each is refreshed, the versions ea
 - The conda-forge pins name the environments that build recipes, so the check reads what the removed test read.
 - The runbook the message names arrives with Story 51.2; this Story names its path.
 - The paths of the removed test are named on the memlog of each initiative that governs them.
+- The registry's keys, the form of `repo` and of `tags`, and the draft mark in a card are AD-10's.
 
 ## Verification
 
@@ -63,6 +67,10 @@ One registry names each pack's snapshots, how each is refreshed, the versions ea
 | floor | a floor pin with the tree below the record | exit 0 | the check's tests |
 | known gap | a gap named in the list | exit 0; the gap is reported as known | the check's tests |
 | unregistered | a pack folder the registry lacks | exit 1; the folder is named | negative case |
+| gone | a registry row whose snapshot file is removed | exit 1; the row is named | negative case |
+| runbook named | any failing case | the message names `docs/how-to/refresh-a-knowledge-pack.md` | the check's tests |
+| draft | a fixture pack whose card reads `draft: true` | exit 0; the pack is listed as a draft | the check's tests |
+| statement gap | a known gap that names a statement | exit 0; the gap is listed | the check's tests |
 
 Verify: `knowledge-currency-check` exits 0 on the tree, 1 on a copy whose record is behind for each kind of pin, naming the pack, the pin and both versions, and 2 on an unreadable registry; the conda-forge test leaves in a `retro(cfe):` commit and its five pins are rows of the registry
 

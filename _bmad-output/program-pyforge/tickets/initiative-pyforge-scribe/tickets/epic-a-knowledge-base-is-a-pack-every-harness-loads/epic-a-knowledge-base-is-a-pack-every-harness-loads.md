@@ -2,7 +2,7 @@
 type: epic
 title: "A knowledge base is a pack every harness loads (SCRIBE-CAP-46)"
 parent: initiative-pyforge-scribe
-covers: [SCRIBE-CAP-46, SCRIBE-REQ-30, SCRIBE-REQ-38]
+covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
 sources: [docs/dreams/pyforge-scribe.md]
 companions: []
 after: []
@@ -24,11 +24,10 @@ A session on any harness finds the pack for the tool it is about to use in its s
 
 - SCRIBE-CAP-46: Scribe shall keep each upstream knowledge base as a knowledge pack every harness loads: a card, dated snapshots and its own questions.
 - SCRIBE-REQ-30 (FR-63): Scribe shall keep each upstream knowledge base as a knowledge pack every harness loads: a card, dated snapshots and its own questions ← SCRIBE-CAP-46
-- SCRIBE-REQ-38 (FR-71): The pack standard shall cap the skill names knowledge takes and say when a tool joins a family pack ← SCRIBE-CAP-46
 
 ## Done when
 
-- Stories 50.1 to 50.3 are done and SCRIBE-CAP-46 holds.
+- Stories 50.1 and 50.2 are done and SCRIBE-CAP-46 holds.
 
 ## Boundaries
 

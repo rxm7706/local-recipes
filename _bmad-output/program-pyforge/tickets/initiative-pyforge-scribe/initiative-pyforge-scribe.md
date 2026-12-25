@@ -60,7 +60,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-REQ-31 (FR-64): Scribe shall hold every knowledge pack to the tree with one registry, one offline check and one runbook ← SCRIBE-CAP-47
 - SCRIBE-REQ-32 (FR-65): Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots ← SCRIBE-CAP-48
 - SCRIBE-REQ-33 (FR-66): WHERE a nested `AGENTS.md` exists outside fixture and archive folders, a `CLAUDE.md` beside it shall import it ← SCRIBE-CAP-27
-- SCRIBE-REQ-34 (FR-67): WHEN a station skill is next exported, `AGENTS.md` shall name it by its path under `.agents/skills/` ← SCRIBE-CAP-27
+- SCRIBE-REQ-34 (FR-67): `AGENTS.md` shall name every station skill by its path under `.agents/skills/` ← SCRIBE-CAP-27
 - SCRIBE-REQ-35 (FR-68): WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row ← SCRIBE-CAP-49
 - SCRIBE-REQ-36 (FR-69): The catalog shall list each library and tool of the estate with the pack that covers it, or none ← SCRIBE-CAP-48
 - SCRIBE-REQ-37 (FR-70): WHEN the operator asks, Scribe shall ask a pack's questions with and without the pack and record the difference ← SCRIBE-CAP-50

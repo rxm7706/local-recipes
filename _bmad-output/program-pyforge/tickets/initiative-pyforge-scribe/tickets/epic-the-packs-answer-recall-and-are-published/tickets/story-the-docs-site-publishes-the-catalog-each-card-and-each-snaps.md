@@ -5,10 +5,10 @@ title: "the docs site publishes the catalog, each card and each snapshot"
 parent: epic-the-packs-answer-recall-and-are-published
 covers: [SCRIBE-CAP-48, SCRIBE-REQ-32]
 after: ['51.1', '51.2']
-refined: false
+refined: true
 hitl: false
 risk: medium
-flag-exempt: docs-only   # generated documentation pages and the generator's own check
+flag-exempt: no-new-user-surface   # a generator the repository runs on itself, and the pages it writes
 ---
 
 # the docs site publishes the catalog, each card and each snapshot
@@ -25,10 +25,11 @@ A generator writes a catalog from the registry and a page for each card and each
 - **SCRIBE-CAP-48 — check:** IF the registry, a card or a snapshot differs from its page, THEN the generator's `--check` shall exit 1 and name the page.
 - **SCRIBE-CAP-48 — map:** `docs/map.yaml` shall register each page as generated, with its generator.
 - **SCRIBE-CAP-48 — old cards:** The two card pages under `docs/reference/` shall be pointer pages to their generated pages.
-- **SCRIBE-CAP-48 — README:** `docs/reference/README.md` shall list the catalog and each page of the folder it omits today.
+- **SCRIBE-CAP-48 — README:** `docs/reference/README.md` shall list the catalog and the `knowledge/` folder.
 - **SCRIBE-CAP-48 — site:** The docs site shall carry the pages and name them in `/llms.txt` and `/llms-full.txt`.
 - **SCRIBE-CAP-48 — how-to:** The harness how-to shall say where each harness finds the packs.
 - **SCRIBE-CAP-48 — from the registry:** The generator shall read the packs and their snapshots from the registry.
+- **SCRIBE-CAP-48 — draft:** WHERE a pack's card reads `draft: true`, the generator shall write its catalog line and no other page of it.
 - **SCRIBE-CAP-48 — v6 paths:** The v6 path baseline shall hold an entry for each generated page that repeats a v6 path.
 
 ## Invariants & Boundaries
@@ -45,6 +46,10 @@ A generator writes a catalog from the registry and a page for each card and each
 | drift | a snapshot edited after its page was generated | `--check` exits 1 and names the page | the generator's test, on a copy |
 | docs checks | the tree as landed | `docs-map-hygiene-check`, `docs-currency-check` and `pages-check` report nothing | the three, each read from its exit code |
 | v6 paths | the tree as landed | `v6-planning-path-check` reports nothing new | the detector, read from its exit code |
+| pointers and README | the tree as landed | each old card page points at its generated page; the README lists the catalog | a search in the Story's proof |
+| site | the built site | `/llms.txt` and `/llms-full.txt` name the pages | `pages-check`, read from its exit code |
+| draft | a fixture pack whose card reads `draft: true` | a catalog line that says draft, and no other page | the generator's test |
+| how-to | the harness how-to as landed | it says where each harness finds the packs | a search in the Story's proof |
 
 Verify: the generator's `--check` exits 0 on the tree and 1 when the registry and a page differ; `docs/map.yaml` lists each page as generated; `docs-map-hygiene-check`, `docs-currency-check`, `pages-check` and `v6-planning-path-check` report nothing
 

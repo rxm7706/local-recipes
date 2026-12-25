@@ -5,10 +5,10 @@ title: "the estate's list names the knowledge packs"
 parent: epic-the-estate-knows-the-knowledge-packs
 covers: [STEWRD-CAP-216, STEWRD-REQ-89]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: medium
-flag-exempt: no-new-user-surface   # a group in a governance list, workflow path filters and one file removed
+flag-exempt: no-new-user-surface   # a group in a governance list and one file removed
 ---
 
 # the estate's list names the knowledge packs
@@ -19,7 +19,7 @@ The estate's skill list gains a group for knowledge packs, so `skill-lock-check`
 
 ## Requirements
 
-- **STEWRD-CAP-216 — group:** `docs/governance/estate-skills.toml` shall hold a group for knowledge packs.
+- **STEWRD-CAP-216 — group:** `docs/governance/estate-skills.toml` shall hold the group `knowledge` under `[groups]`.
 - **STEWRD-CAP-216 — empty at first:** The group shall name no pack until a pack lands; the Story that lands a pack adds its name.
 - **STEWRD-CAP-216 — admitted:** WHEN a pack folder is named in the group and linked in both link folders, `skill-lock-check` shall exit 0.
 - **STEWRD-CAP-216 — refused:** IF a pack folder sits under `.agents/skills/` and the list lacks it, THEN `skill-lock-check` shall exit 1 and name the folder.

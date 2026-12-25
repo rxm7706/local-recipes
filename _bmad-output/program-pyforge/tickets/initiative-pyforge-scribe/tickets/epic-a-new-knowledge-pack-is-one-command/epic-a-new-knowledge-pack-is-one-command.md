@@ -2,7 +2,7 @@
 type: epic
 title: "A new knowledge pack is one command (SCRIBE-CAP-49)"
 parent: initiative-pyforge-scribe
-covers: [SCRIBE-CAP-49, SCRIBE-REQ-35]
+covers: [SCRIBE-CAP-49, SCRIBE-REQ-35, SCRIBE-REQ-38]
 sources: [docs/dreams/pyforge-scribe.md]
 companions: []
 after: []
@@ -24,10 +24,11 @@ A person who wants knowledge of a new tool in the estate starts from one command
 
 - SCRIBE-CAP-49: WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row.
 - SCRIBE-REQ-35 (FR-68): WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row ← SCRIBE-CAP-49
+- SCRIBE-REQ-38 (FR-71): The pack standard shall cap the skill names knowledge takes and say when a tool joins a family pack ← SCRIBE-CAP-46
 
 ## Done when
 
-- Story 54.1 is done and SCRIBE-CAP-49 holds.
+- Stories 54.1 and 54.2 are done, and SCRIBE-CAP-49 and SCRIBE-REQ-38 hold.
 
 ## Boundaries
 

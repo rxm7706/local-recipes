@@ -5,7 +5,7 @@ title: "do the EGM plugin's 0.2.0 adapters keep what marshal assumes"
 parent: epic-the-chain-has-a-challenger-egm-goldfish-reviewer
 covers: [MARSHL-CAP-298]
 after: []
-refined: false
+refined: true
 hitl: true
 risk: low
 ---

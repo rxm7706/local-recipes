@@ -33,7 +33,7 @@ A change that moves a version a pack was verified against cannot land without th
 
 - Non-goal: moving a pin. The check reports a move; it makes none.
 - Non-goal: asking the network. The watch on upstream releases is doctor's (Epic 90 of doctor's initiative).
-- Touch point: the lanes that run the check are steward's (Story 181.1), and the estate refresh how-to names it (Story 181.2).
+- Touch point: the estate refresh how-to that names the check, and the live probe's knowledge surface, are steward's (Story 181.2).
 
 ## References
 

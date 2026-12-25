@@ -5,52 +5,49 @@ title: "one command lays a new knowledge pack"
 parent: epic-a-new-knowledge-pack-is-one-command
 covers: [SCRIBE-CAP-49, SCRIBE-REQ-35]
 after: ['51.1', '51.2']
-refined: false
+refined: true
 hitl: false
 risk: medium
-flag:
-  key: pyforge.scribe.knowledge_scaffold
-  provider: openfeature-file
-  default: {production: off, staging: on, dev: on}
-  scope: global
-  fallback: "scribe has no knowledge command; a pack is laid by hand from the runbook"
-  cleanup: "90 days after the flag is ON in every environment (Q4); scribe files the removal story"
+flag-exempt: no-new-user-surface   # a script the repository runs on itself, and its pixi task; no station command changes
 ---
 
 # one command lays a new knowledge pack
 
 ## Description
 
-`scribe knowledge new` lays a pack as the standard has it: card, a snapshot with its record, the questions file, the links, the estate list's name and the registry row. The pack is a draft the checks name until it is filled.
+`pixi run -e pyforge-guild knowledge-pack-new <pack>` lays a pack as the standard has it: the card, a snapshot with its record, the questions file, the links, the estate list's name and the registry row. The pack is a draft the checks name until it is filled.
 
 ## Requirements
 
-- **SCRIBE-CAP-49 — lays:** WHEN a person runs `scribe knowledge new` with a pack name, Scribe shall lay the card, one snapshot with its record, and the questions file.
-- **SCRIBE-CAP-49 — registers:** The command shall add the pack's registry row, its two links and its name in the estate's list.
-- **SCRIBE-CAP-49 — draft:** The registry row the command adds shall read `draft = true`.
-- **SCRIBE-CAP-49 — draft and the standard:** WHILE a row reads `draft = true`, the pack-standard test shall skip the count of questions for that pack.
-- **SCRIBE-CAP-49 — draft is listed:** The currency check shall list each draft pack.
-- **SCRIBE-CAP-49 — refuses:** IF the name exists or does not end in `-knowledge`, THEN the command shall exit non-zero and write nothing.
-- **SCRIBE-CAP-49 — flag off:** WHILE the flag is off, the command shall exit non-zero and write nothing.
-- **SCRIBE-CAP-49 — runbook:** The runbook shall name the command as the first step of adding a pack.
-- **SCRIBE-CAP-49 — contract:** Scribe's contract page and its contract tests shall hold the new command.
+- **SCRIBE-CAP-49 — lays:** WHEN a person runs `knowledge-pack-new` with a pack name, the script shall lay the card, one snapshot with its record, and the questions file.
+- **SCRIBE-CAP-49 — template:** The script shall lay what `scripts/knowledge_pack_template/` holds, with the pack's name filled in.
+- **SCRIBE-CAP-49 — registers:** The script shall add the pack's registry row, its link in each link folder and its name in the estate list's knowledge group.
+- **SCRIBE-CAP-49 — draft:** The card the script lays shall read `draft: true` under `metadata`.
+- **SCRIBE-CAP-49 — record:** The record the script lays shall hold `captured`, `refresh` and an empty `verified-against`.
+- **SCRIBE-CAP-49 — options:** The script shall take the pack's owner, its refresh mode and its snapshot's file name, each with a default.
+- **SCRIBE-CAP-49 — refuses:** IF the name exists or does not end in `-knowledge`, THEN the script shall exit 2 and write nothing.
+- **SCRIBE-CAP-49 — runbook:** The runbook shall name the script as the first step of adding a pack, and the removal of `draft` as the last.
+- **SCRIBE-CAP-49 — task:** `pixi run -e pyforge-guild knowledge-pack-new` shall run the script.
+- **SCRIBE-CAP-49 — generated pages:** The Story shall regenerate `docs/how-to/pixi-tasks.md` and `environment.yaml`.
 
 ## Invariants & Boundaries
 
-- Must not change: scribe's other commands or their exit codes.
-- What the command lays is the template pack `marshal seed` lays (marshal Story 143.1), which reads it from here.
-- The command lays a shape and writes no knowledge of a tool.
+- The script is `scripts/knowledge_pack_new.py`. It is a script and no station command: scribe's package may name no harness folder (`test_no_harness_skill_path.py`), and an adopted repository can take a script as it takes the check.
+- The template folder is the one source of a new pack's shape; marshal Story 143.1 holds the seed's template pack equal to it.
+- The script lays a shape and writes no knowledge of a tool.
+- Must not change: scribe's commands; what `skill-lock-check` judges.
 
 ## Verification
 
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
-| lays a pack | a scratch copy, the flag on, `scribe knowledge new demo-knowledge` | the files, the links, the list name and a draft row; the pack-standard test passes; `skill-lock-check` exits 0 | `src/shared/packages/pyforge-scribe/tests/unit/test_knowledge_new.py` (new) |
-| refuses | the same name again; a name without the ending | non-zero; nothing written | the same file |
-| flag off | the flag off | non-zero; nothing written | the same file |
-| red first | the tests before the command exists | fail | shown in the Story's proof |
+| lays a pack | a scratch copy, `knowledge-pack-new demo-knowledge` | the files, the links, the list name and the registry row; the pack-standard test passes; `skill-lock-check` and `knowledge-currency-check` exit 0, and the check lists the draft | `tests/scripts/test_knowledge_pack_new.py` (new) |
+| refuses | the same name again; a name without the ending | exit 2; nothing written | the same file |
+| options | an owner, a refresh mode and a file name given | the row and the record hold them | the same file |
+| runbook | the runbook as landed | its first step of adding a pack names the script, and its last removes `draft` | a search in the Story's proof |
+| red first | the tests before the script exists | fail | shown in the Story's proof |
 
-Verify: in a scratch copy the command lays a pack on which the pack-standard test passes and `skill-lock-check` exits 0; a second run with the same name exits non-zero and writes nothing; `knowledge-currency-check` lists the draft; with the flag off the command writes nothing
+Verify: in a scratch copy `knowledge-pack-new` lays a pack on which the pack-standard test passes and `skill-lock-check` and `knowledge-currency-check` exit 0; a second run with the same name exits 2 and writes nothing; the runbook names the script as the first step of adding a pack
 
 ## References
 
@@ -61,4 +58,4 @@ Verify: in a scratch copy the command lays a pack on which the pack-standard tes
 
 ## Notes
 
-- Assumption: the command's name and the flag's key are the lead's proposal. The flag is registered in the four places `docs/reference/story-spec-flag-block.md` names.
+- Assumption: the script's name, the task's name and the template's folder are the lead's design (AD-10).
