@@ -3076,3 +3076,22 @@ So:
 Not done here, and why: the store is not asked again before its cadence, as the hosts' and the registries' are. That would send the whole universe's requests again, on the operator's token, after any partly failed run, and the operator asked for the marker. The Basilisk store is not changed, since the operator said no other gate. Each is a deferral row of this Story: `DW-atlas-35-6` and `DW-atlas-35-6-2`. Its review found three more things beside the change, and each has a row.
 
 Owner `spec-pyforge-atlas` (Epic 35, Story 35.6; ATLAS-REQ-73 and ATLAS-CAP-65 stand as written).
+
+## 2026-12-24 — The MCP read tools date a refresh store by its file and show its stale marker
+
+The review of Story 35.6 found that the marker that Story keeps is never shown to a reader of the MCP tools, and the ledger carries it as `DW-atlas-35-6-5`. The operator chose the fix on 2026-12-24: "Show marker in MCP", with the line "Story for DW-atlas-35-6-5: MCP read tools report this store's age and stale marker, not 'live fetch'".
+
+**Found on 2026-12-24**, on the code as it stood, by reading every such catalog entry through the read face with a six-day-old file and a marker in place, and no network:
+
+- `read_dataset` says `live-fetch` and the time of the call for the GitHub store, and says the same of the PyPI JSON store. Neither read fetches: `load()` opens the store's file, and a fetch happens in `save`, on a request from a refresh node. Both classes hold an HTTP dataset inside, and the resolver took that as proof that the read is the fetch.
+- For the ten GitLab, Codeberg and registry entries it says that no provenance is available, and does not show their marker.
+- The file, its marker and the read belong to the one class all twelve share.
+
+So:
+
+- **`read_dataset` dates these stores by their file, and gives the marker's reason while they carry one** (AD-13, AD-17; ATLAS-REQ-7). The fix is in the shared class, so it reaches all twelve; keeping it to the GitHub store would have needed code to leave the others out.
+- **A test reads each of the four classes through the real tool**, and is shown red on the code as it stood. A dataset whose read is the fetch still says `live-fetch`.
+
+Not done here: fifteen entries of another family of stores still give no age and no marker, and one entry that fetches nothing still says `live-fetch`. A deferral row of this Story carries both.
+
+Owner `spec-pyforge-atlas` (Epic 10, Story 10.7; ATLAS-REQ-7 stands as written).
