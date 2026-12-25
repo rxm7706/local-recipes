@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: edd8b7cc1f198de8
-story_count: 633
+source_fingerprint: b2340c3f9f92a80a
+story_count: 634
 test_file_count: 352
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 633
+- **Stories parsed:** 634
 - **Epics parsed:** 140
 - **Test files inventoried:** 352 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `edd8b7cc1f198de8`
+- **Source fingerprint:** `b2340c3f9f92a80a`
 
 ## Risk Assessment
 
@@ -1172,6 +1172,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 142.4 | marshal's verification binds to the proof table a v7.3.0 build writes | none observed |
 | 142.5 | the land gate reads a result file's sections through a markdown parser | none observed |
 | 142.6 | a plan a v7.3.0 build wrote into is read as its result file is | none observed |
+| 142.7 | the landing that ends a run reads the build's review | none observed |
 
 ## Quality Gates
 
