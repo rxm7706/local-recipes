@@ -691,27 +691,38 @@ class _FirstDay(date):
         return date(2026, 1, 1)
 
 
-def test_models_cli_writes_in_the_initiative_folder_and_a_later_day_compares_with_it(monkeypatch, tmp_path, capsys):
-    """Marshal bug 139.31: the snapshot goes to the station's initiative folder, the run of a later day finds it
-    there, and neither leaves a ``projects/<slug>/planning-artifacts`` folder, the v6 store's place."""
-    planning_store.initiative_dir(tmp_path, "pyforge-marshal").mkdir(parents=True)
+@pytest.mark.parametrize(
+    ("slug", "folder"), [("pyforge-marshal", "initiative-pyforge-marshal"), ("guild", "initiative-pyforge-guild")]
+)
+def test_models_cli_writes_in_the_initiative_folder_and_a_later_day_compares_with_it(
+    monkeypatch, tmp_path, capsys, slug, folder
+):
+    """Marshal bug 139.31: the snapshot goes to the station's initiative folder, or to the guild's for ``guild``, the
+    run of a later day finds it there, and neither leaves a ``projects/<slug>/planning-artifacts`` folder, the v6
+    store's place."""
+    initiative = planning_store.initiative_dir(tmp_path, slug)
+    assert initiative.name == folder
+    initiative.mkdir(parents=True)
     profiles = {"cursor": _cursor_profile()}
     with monkeypatch.context() as first_day:
         first_day.setattr(adapters_cli, "date", _FirstDay)
-        code = _run_models_cli(first_day, tmp_path, profiles, fetch=FakeFetch(command_output="a - A\n"), write=True)
+        code = _run_models_cli(
+            first_day, tmp_path, profiles, fetch=FakeFetch(command_output="a - A\n"), write=True, slug=slug
+        )
     first = json.loads(capsys.readouterr().out)
+    snapshot = initiative / "model-lists" / "model-list-2026-01-01.json"
     assert code == 0
-    assert first["data"]["snapshot_path"] == (_SNAPSHOT_DIR / "model-list-2026-01-01.json").as_posix()
-    assert _read_snapshot(tmp_path, date(2026, 1, 1))["harnesses"] == {"cursor": {"status": "ok", "ids": ["a"]}}
+    assert first["data"]["snapshot_path"] == snapshot.relative_to(tmp_path).as_posix()
+    assert json.loads(snapshot.read_text(encoding="utf-8"))["harnesses"] == {"cursor": {"status": "ok", "ids": ["a"]}}
 
     code = _run_models_cli(
-        monkeypatch, tmp_path, profiles, fetch=FakeFetch(command_output="a - A\nb - B\n"), write=True
+        monkeypatch, tmp_path, profiles, fetch=FakeFetch(command_output="a - A\nb - B\n"), write=True, slug=slug
     )
 
     second = json.loads(capsys.readouterr().out)
     assert code == 0
     assert "since previous snapshot:\n  [cursor]\n    + b" in second["data"]["report"]
-    assert not (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").exists()
+    assert not (tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts").exists()
 
 
 @pytest.mark.parametrize("write", [True, False])

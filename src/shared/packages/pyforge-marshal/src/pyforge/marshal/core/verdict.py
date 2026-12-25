@@ -970,7 +970,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-SMOKE-006": Verdict.ERROR,
     "MRS-SMOKE-007": Verdict.WARN,
     # Story 84.1 (operator-run model-list refresh, CAP-285): MRS-MDL-001 to MRS-MDL-003 at WARN -- advisory, never
-    # blocks the rendered-report exit code. MRS-MDL-004 (`--write` with a slug that names no station) at ERROR.
+    # blocks the rendered-report exit code. MRS-MDL-004 (`--write` with a slug that names no initiative) at ERROR.
     "MRS-MDL-001": Verdict.WARN,
     "MRS-MDL-002": Verdict.WARN,
     "MRS-MDL-003": Verdict.WARN,

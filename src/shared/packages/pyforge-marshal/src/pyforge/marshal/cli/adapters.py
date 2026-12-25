@@ -369,12 +369,14 @@ def add_adapters_subparser(subparsers: argparse._SubParsersAction) -> None:
         description=(
             "Reads the machine-scoped adapter-probes.json/adapter-smoke.json "
             "records and writes the ONE tracked, per-host portability claim "
-            "at planning-artifacts/conformance/matrix/<hostname>.md under "
-            "the named project's own tracked planning artifacts (AD-37). "
+            "at conformance/matrix/<hostname>.md in the named station's "
+            "initiative folder (AD-37). "
             "Needs no loop home."
         ),
     )
-    matrix_parser.add_argument("slug", help="The BMAD project slug whose tracked planning artifacts to write into.")
+    matrix_parser.add_argument(
+        "slug", help="The station (short or pyforge- form), or `guild`, whose initiative folder to write in."
+    )
     matrix_parser.add_argument(
         "--stale-after-days",
         dest="stale_after_days",
@@ -397,14 +399,16 @@ def add_adapters_subparser(subparsers: argparse._SubParsersAction) -> None:
         description=(
             "Operator-run only: reads each profile's declared model-list source, "
             "reports declared ids absent from the live list, and optionally writes "
-            "a dated snapshot under planning-artifacts/model-lists/."
+            "a dated snapshot under model-lists/ in the named station's initiative folder."
         ),
     )
-    models_parser.add_argument("slug", help="The BMAD project slug (for planning-artifacts paths).")
+    models_parser.add_argument(
+        "slug", help="The station (short or pyforge- form), or `guild`, whose folder holds the snapshots."
+    )
     models_parser.add_argument(
         "--write",
         action="store_true",
-        help="Write today's model-list snapshot JSON under planning-artifacts/model-lists/.",
+        help="Write today's model-list snapshot JSON under model-lists/ in the station's initiative folder.",
     )
     models_parser.add_argument(
         "--format",
