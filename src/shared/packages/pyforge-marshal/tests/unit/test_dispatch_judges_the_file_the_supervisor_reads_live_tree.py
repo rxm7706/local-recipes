@@ -176,8 +176,9 @@ def test_the_drain_s_plan_lands_a_build_the_worktree_holds_finished(
 
 
 def test_another_ticket_s_blocked_file_refuses_nothing(checkout: Path, landing: FakeLanding) -> None:
+    """The ticket has no file of its own, so its neighbour's is the only one the tree joins."""
     run = _Reused(checkout)
-    plan = run.leave(plan=_IN_PROGRESS)["plan"]
+    plan = run.leave()["plan"]
     plan.with_name("story-after-the-first-plan.md").write_text(_STOP.replace("ticket: 1", "ticket: 2"), "utf-8")
     attempt = run.dispatch()
     assert (_codes(attempt), len(run.harness.launches)) == ([], 1)

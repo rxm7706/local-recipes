@@ -12173,9 +12173,31 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
   summary: A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal.
-  evidence: A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:245` gives no file for a ticket whose tree cannot be read, and the tree refuses to join a plan and a result file to one ticket (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:270`), so the supervisor reads neither. In a probe in real git, with a stop in either file and with or without edits, the run ended `stopped_externally` with the finalize switch off. With the switch on, as shipped, the supervisor committed the leftover, ran the verification, and, where each command exits 0, ended the run `completed` and called the landing, which the probe replaced. With the stop in a plan alone each of the four runs ended `blocked`. v7.3.0 is told to write one file (`.agents/skills/bmad-agent-dev/references/factory-contract.md:24`). Severity: medium
+  evidence: A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:245` gives no file for a ticket whose tree cannot be read, and the tree refuses to join a plan and a result file to one ticket (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:270`), so the supervisor reads neither. In a probe in real git, with a stop in either file and with or without edits, the run ended `stopped_externally` with the finalize switch off. With the switch on, as shipped, the supervisor committed and pushed the dispatch branch and, where each verification command exits 0, called the landing. The third review ran the real landing in that state: it refused with `MRS-DISP-072`, since no plan joins the ticket, so nothing merged and the run ended `stopped_externally`. With the stop in a plan alone each of the four runs ended `blocked`. v7.3.0 is told to write one file (`.agents/skills/bmad-agent-dev/references/factory-contract.md:24`). Severity: low
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:245
-  origin: spec-deferred 8ec7de80a8e6 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
-  severity: medium
+  origin: spec-deferred a92c101e2b93 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.6
+  status: open
+
+### DW-marshal-142-6-4: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
+  summary: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself.
+  evidence: Doctor's two suites were not run again on this branch: they ran on `w46c-marshal-6`, whose doctor's package is the same files.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149
+  origin: spec-deferred 0d3e8d684cbc — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave Story 142.6
+  status: open
+
+### DW-marshal-142-6-5: The refusal for a ticket file that is not UTF-8 names no file.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
+  summary: The refusal for a ticket file that is not UTF-8 names no file.
+  evidence: The supervisor in a worktree whose tree raises a file error, which `ticket_plan_path` does not catch: read in the code (tree `:245`), not run.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144
+  origin: spec-deferred 321002147ea6 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave Story 142.6
   status: open

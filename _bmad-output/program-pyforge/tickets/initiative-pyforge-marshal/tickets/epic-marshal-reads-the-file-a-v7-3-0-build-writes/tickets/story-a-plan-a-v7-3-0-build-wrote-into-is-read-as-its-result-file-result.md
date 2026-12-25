@@ -126,7 +126,7 @@ Story 142.5 read a plan's `blocked_reason` as a scalar and a result file's as YA
 
 ### The proof of the fixed rows
 
-`pixi run --frozen -e pyforge-guild pyforge steward preflight prove-rows --per-hunk`: exit 1, `5 fixed row(s) in efb805bff2..d9f719278e`. No row has a preparatory commit to judge.
+`pixi run --frozen -e pyforge-guild pyforge steward preflight prove-rows --per-hunk`: exit 1 at `d9f719278e` for one hunk of DW-marshal-142-2-2, `5 fixed row(s) in efb805bff2..d9f719278e`. No row has a preparatory commit to judge.
 
 | Row | Exit code | Without the fix, with it, on `origin/main` | Hunks of its fix commit |
 | --- | --- | --- | --- |
@@ -136,7 +136,7 @@ Story 142.5 read a plan's `blocked_reason` as a scalar and a result file's as YA
 | DW-marshal-142-6-2 | 0 | fails, passes, absent | 1 pinned, 1 pure addition it uses |
 | DW-doctor-89-1-3, a row of doctor's Epic 89 | 0 | fails, passes, absent | 3 pinned, 1 inert, 1 that is not Python |
 
-The unpinned hunk is `@@ -4064,15 +4068,15 @@` of `chain`: the line that takes the section `## Follow-ups` alone from a plan (`:4079`). With that line reverted D `:225` fails and T passes, 19 tests: the plan of T `:428` holds one section. The line of a marshal row can name a test of marshal's package or of the repository's root, and `prove_row.py` refuses D there: `is not one of pyforge-marshal's tracked test files`.
+The unpinned hunk was `@@ -4064,15 +4068,15 @@` of `chain`, the line that takes the section `## Follow-ups` alone from a plan (`:4079`): the plan of T `:428` held one section. It holds two since the commit after this record, which also writes the row's `fixed` line. `pyforge steward preflight prove-row DW-marshal-142-2-2 --station pyforge-marshal --per-hunk` then exits 0: fails without the fix, passes with it, absent on `origin/main`.
 
 ### The count over the store
 
@@ -224,4 +224,16 @@ The commands ran one at a time on this source, the ledger and the compiled skill
 
 ## Follow-ups
 
-- A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:245` gives no file for a ticket whose tree cannot be read, and the tree refuses to join a plan and a result file to one ticket (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:270`), so the supervisor reads neither. In a probe in real git, with a stop in either file and with or without edits, the run ended `stopped_externally` with the finalize switch off. With the switch on, as shipped, the supervisor committed the leftover, ran the verification, and, where each command exits 0, ended the run `completed` and called the landing, which the probe replaced. With the stop in a plan alone each of the four runs ended `blocked`. v7.3.0 is told to write one file (`.agents/skills/bmad-agent-dev/references/factory-contract.md:24`). Severity: medium
+- A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:245` gives no file for a ticket whose tree cannot be read, and the tree refuses to join a plan and a result file to one ticket (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:270`), so the supervisor reads neither. In a probe in real git, with a stop in either file and with or without edits, the run ended `stopped_externally` with the finalize switch off. With the switch on, as shipped, the supervisor committed and pushed the dispatch branch and, where each verification command exits 0, called the landing. The third review ran the real landing in that state: it refused with `MRS-DISP-072`, since no plan joins the ticket, so nothing merged and the run ended `stopped_externally`. With the stop in a plan alone each of the four runs ended `blocked`. v7.3.0 is told to write one file (`.agents/skills/bmad-agent-dev/references/factory-contract.md:24`). Severity: low
+- A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself. The block-clearing rule keeps an `MRS-DISP-005` block only where the checkout lacks the ticket (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149`), and this refusal is about the worktree, so each cycle clears the block and refuses again; `--max-cycles` is 0 by default. No session starts, and the drain goes on once the tree is repaired. Severity: low
+- The refusal for a ticket file that is not UTF-8 names no file. The reader's error carries the bad bytes' position alone (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144` for a ticket's file, `:169` for a `tickets.toml`), so an operator has to look for the file among the station's. Severity: low
+
+## Review
+
+2026-12-24, three independent reviews by one reviewer that built nothing: at `5909bbb4`, at `7547724f` (`FAIL (wording)`) and at `d28d0d79` (`FAIL (code)`: the
+proof of DW-marshal-142-2-2 left one hunk unpinned; the product code and the tests were found sound, and each clause of MARSHL-CAP-314 met). Since the third: the
+commit that extends the intake's test also writes the row's `fixed` line, so the proof reads that test, and the row is proved (above); the row
+DW-marshal-142-6-3 says what the real landing does; a neighbour's blocked file is judged in a test that fails without the ticket's reference; and the two minor code findings
+are the rows DW-marshal-142-6-4 and DW-marshal-142-6-5.
+
+Verdict: closed by the lead on 2026-12-24. The reviewer did not read the changes since `d28d0d79`, which touch tests and records alone.
