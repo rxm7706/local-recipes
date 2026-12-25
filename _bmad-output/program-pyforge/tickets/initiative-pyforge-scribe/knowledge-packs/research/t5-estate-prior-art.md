@@ -52,33 +52,38 @@ The product's first user holds versions in more than one lock, which is the Drea
 
 | Where | Shape | What a pin there means | Read |
 |---|---|---|---|
-| `pixi.lock` | YAML, `version: 7`, 78,672 lines, 34 environments, three platforms | One package can stand at different versions in different environments and platforms; pandas was 2.3.3 in most and 3.0.6 in the atlas environments on 2026-12-25 | [read: head of the file, a count; analysis 1.3 for pandas] |
+| `pixi.lock` | YAML, `version: 7`, 78,672 lines, 34 environments, three platforms | One package can stand at different versions in different environments: on this date `pandas` stood at 2.3.3 in two environments, at 3.0.6 in five and at 3.1.2 in one | [read: head of the file, and a parse of every environment] |
 | `pixi.toml` | TOML | A specifier or a floor, such as `requires-pixi = ">=0.85.0"` | [read: line 10] |
 | `skills-lock.json` | JSON, `version: 2`, written by the Skills CLI: per skill `source`, `ref`, `commit`, `sourceType`, `skillPath`, `computedHash` | A tag and the commit it resolved to | [read: head of the file] |
 | `docs/governance/bmad-module-set.toml` | TOML, `[[source]]` rows with `repo`, `ref`, `commit` | A release tag of a module, such as Skill Forge `v14.2.0` | [read: lines 186 to 190] |
 | `conda_build_config.yaml` | YAML | The first value of a key, such as `python_min` | [read: the currency test's docstring] |
-| A plugin's commit | Named by AD-10 as `plugin-commit` | A commit, compared with the commit that the newest matching tag points to | [read: AD-10; the file that holds it was not opened] |
+| `.claude/settings.json` | JSON; the `ref` of a plugin's source | A commit, which AD-10 names `plugin-commit` and compares with the commit that the newest matching tag points to | [read: AD-10; the file, lines 48 to 54] |
 
-- [reading] Four of the six are a key in a TOML, JSON or YAML file. Only the first is a package lock. A reader that
-  follows a key path in a structured file covers the four without knowing this estate.
+- [reading] Five of the six are a key in a TOML, JSON or YAML file. Only the first is a package lock;
+  `skills-lock.json` is a lock of skills. A reader that follows a key path in a structured file covers the five
+  without knowing this estate, if it can choose one row of a list, such as one `[[source]]` of the module set.
 
 ## Q4 Machinery the product can learn from, and must not import
 
 - `scripts/skill_lock_check.py`: one real tree, `.agents/skills/`, and only links in `.claude/skills/` and
-  `.devin/skills/`. The Skills CLI is given three ids: `claude-code`, `devin` and `universal`, "the CLI's id for
-  `.agents/skills/`, which the other five harnesses read". A skill is either locked in `skills-lock.json` or named in a
+  `.devin/skills/`. The Skills CLI is given three ids: `claude-code`, `devin` and `universal`, which is
+  the CLI's id for `.agents/skills/`; the docstring says that the other five harnesses read that folder. A skill is either locked in `skills-lock.json` or named in a
   group of `docs/governance/estate-skills.toml`. On this date `.agents/skills/` and `.claude/skills/` each held 118 entries and `.devin/skills/` 117.
   [read: the script's docstring; `ls | wc -l`]
 - `scripts/harness_live_probe.py`: it never starts a harness by itself. `--run` refuses without `--operator-ask`, and
   the ask is recorded in the result. `--grade` reads a transcript that a person captured by hand, because "none of
-  codex, gemini, copilot or devin has a structured-output reader recorded here". It probes four surfaces and no
+  codex, gemini, copilot or devin has a structured-output reader recorded here". Its docstring also notes that
+  "Cursor's and Antigravity's launches have no flag that disables their read tools". It probes four surfaces and no
   knowledge surface. [read: lines 28 to 46 and 79]
-- Only Claude Code has been seen loading the estate's instruction surfaces. The other six harnesses rest on vendor
-  documentation read on 2026-12-19. Copilot and Devin are not installed on the operator's machine.
-  [analysis, sections 1.1 and 6]
+- On 2026-12-19 three harnesses had a binary on the operator's machine: Claude Code, Cursor (`cursor-agent`) and
+  Antigravity (`agy`). Codex, Gemini CLI, GitHub Copilot and Devin were absent, and no live run of any harness was on
+  record. [read: `docs/how-to/configure-your-coding-agent.md`, lines 157 to 165] The planning session's record adds
+  that only Claude Code's import of the team-memory index has been seen working. [analysis, section 1.1]
 - `marshal seed` has six classes of artifact. One is `referenced`: the seed verifies that a dependency is present and
-  at or above a floor, and never installs it. The bundled manifest holds 31 entries, 8 of them referenced.
-  [read: `seed/templates/manifest.yaml` line 11; `seed/detect/referenced_deps.py`, docstring]
+  at or above a floor, and never installs it. The bundled manifest holds 31 entries, 8 of them referenced. The seed
+  probes four tools as a command on the path (`copier`, `pixi`, `tmux`, `bmad-loop`) and every other such
+  dependency as a conda package of the repository's environments.
+  [read: `seed/templates/manifest.yaml` line 11; `seed/detect/referenced_deps.py`, docstring and lines 60 to 65]
 - Marshal Story 143.1 carries an open question of its own: the seed's manifest has no kind for a folder of several
   files or for a whole file it does not render. [read: the entry's `unknown`]
 - Skill Forge, a BMAD module, is installed at `v14.2.0`. Its skills make a skill from source code or a package name,
@@ -105,5 +110,4 @@ The product's first user holds versions in more than one lock, which is the Drea
 ## Not read
 
 - The Skill Forge workflows beyond their first lines, and what its audit costs to run.
-- The file that holds the EGM plugin's commit.
 - The four lane reports under `~/.cache/pyforge-recon/kb-reach-2026-12-25/` beyond lane C's sections 3 and 4.
