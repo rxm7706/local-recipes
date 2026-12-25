@@ -1,6 +1,7 @@
-"""Doctor Story 89.1 (GLDCHR-CAP-3): a hand-typed copy of a list ``docs/governance/guild-roster.json`` fixes is a finding.
+"""Doctor Stories 89.1 and 89.5 (GLDCHR-CAP-3): a hand-typed copy of a list ``docs/governance/guild-roster.json``
+fixes is a finding. Two scans, one for Python and one for code and configuration that is not.
 
-The scan reads every tracked ``*.py`` file, tests included, for a literal that holds exactly the names of one roster
+The first scan reads every tracked ``*.py`` file, tests included, for a literal that holds exactly the names of one roster
 list, in any order, each name bare or as ``pyforge-<name>``: a tuple, a list, a set (so ``frozenset({...})`` too), the
 keys of a dict, or one string whose words are the names (``"a b c"``, ``"a,b,c"``, ``"a|b|c"``). The lists are the
 roster's own top-level lists of two or more strings, so a list added there is scanned for with no edit here.
@@ -14,8 +15,27 @@ of its runs, as in ``(a|b|c)/`` or ``^(?:a|b|c)$``, and is not read when it hold
 ``\\b``, ``\\s``), a group name, a flag letter, a word such as ``pyforge-``, or a hyphen standing alone
 (``-(a|b|c)``).
 
-Not read: a literal with a name missing or one more beside the list's, a list joined with ``+``, ``dict(name=...)``
-keywords, a list of pairs, the members of a class, and a file that is not ``*.py``.
+Not read by the first scan: a literal with a name missing or one more beside the list's, a list joined with ``+``,
+``dict(name=...)`` keywords, a list of pairs and the members of a class.
+
+The second scan reads the tracked files whose names match ``TEXT_FILES``: YAML, TOML, JSON, JavaScript and TypeScript,
+shell, templates and Containerfiles. It takes the file's words in order, comments included, and reports each unbroken
+run of station names, bare or as ``pyforge-<name>``, that holds exactly the names of the roster's ``stations`` list, in
+any order. Punctuation, quotes, brackets, line ends and a YAML ``-`` are not words, so a block list, a flow list, a
+JSON array and a shell ``for`` loop read alike. Its kept copies are in ``TEXT_KEPT``, compared both ways as ``KEPT``
+is.
+
+It leaves out ``RECORD_FOLDERS``, the files in ``LEFT_OUT``, lock files and symbolic links. It does not read:
+
+- a run that another word breaks: a key per item (``- name: ...``), a value beside each key, a comment between two
+  items, the folders of a path, an option before each name (``--cli ...``);
+- a run with a name missing, or a name in another case;
+- the roster's other lists, which the first scan reads in Python alone;
+- a file whose name matches no ``TEXT_FILES`` pattern: Markdown, ``.txt``, an ignore file, ``.ini``, ``.cfg``,
+  ``.sql``, ``.css``, a script with no suffix.
+
+A list that holds the eight and more (``..., core``) is reported, and two whole lists with no other word between them
+count as one.
 """
 
 from __future__ import annotations
@@ -25,6 +45,8 @@ import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterator, Mapping
+from fnmatch import fnmatchcase
+from itertools import groupby
 from pathlib import Path
 
 import pytest
@@ -105,6 +127,74 @@ KEPT: dict[str, dict[str, int]] = {
     "tests/scripts/test_v6_planning_path_check.py": {"stations": 1},
 }
 
+#: What the second scan reads, by file name: code and configuration that is not Python.
+TEXT_FILES = (
+    "*.yaml",
+    "*.yml",
+    "*.toml",
+    "*.json",
+    # JavaScript and TypeScript, JSX among them
+    "*.js",
+    "*.jsx",
+    "*.mjs",
+    "*.cjs",
+    "*.ts",
+    "*.tsx",
+    "*.mts",
+    # shell
+    "*.sh",
+    "*.bash",
+    "*.bat",
+    "*.ps1",
+    # templates
+    "*.j2",
+    "*.tpl",
+    "*.tmpl",
+    "*.template",
+    "*.html",
+    "*.astro",
+    # Containerfiles
+    "*Containerfile*",
+    "*Dockerfile*",
+)
+
+#: Folders of dated or finished records, which keep the names their day had. ``_bmad-output/`` holds live TOML
+#: configuration too; the second scan does not read that either.
+RECORD_FOLDERS = ("_bmad-output/", "archive/", "presentations/")
+
+#: Files the second scan leaves out by name.
+LEFT_OUT = (
+    # The roster: it declares the list.
+    "docs/governance/guild-roster.json",
+    # Written by scripts/fr_baseline.py, which keys its two maps by station.
+    "docs/governance/fr-baseline.json",
+)
+
+#: A lock file, which a tool writes: ``package-lock.json``, ``skills-lock.json``, ``pnpm-lock.yaml``.
+_LOCK_FILE = re.compile(r"[-.]lock\.(?:json|toml|ya?ml)$")
+
+_WORD = re.compile(r"[\w-]*\w[\w-]*")
+
+#: file -> roster list -> the number of copies it keeps, outside Python; the second scan's ``KEPT``.
+TEXT_KEPT: dict[str, dict[str, int]] = {
+    # The `changes` step's shell loop. That job checks out `.github/` alone, so the step does not read the roster;
+    # it could with a wider checkout (DW-doctor-89-5-1).
+    ".github/workflows/pyforge-station-tests.yml": {"stations": 1},
+    # The estate's declared list of station skill folders. TOML is data and reads no other file.
+    "docs/governance/estate-skills.toml": {"stations": 1},
+    # The general worker's `-Q` queues. The image's runtime stage copies no roster file for the command to read.
+    "src/platform/compose/compose.yml": {"stations": 1},
+    # The tokens a consumer may name, checked at render time. A Helm template reads no file outside its chart.
+    "src/platform/deploy/charts/platform/templates/consume-events-deployment.yaml": {"stations": 1},
+    # The worker's queues as static Helm values. src/platform/tests/test_celery_hardening_and_builds_pool.py also
+    # holds them to WORKER_QUEUES.
+    "src/platform/deploy/charts/platform/values.yaml": {"stations": 1},
+    # The station menu, in the order it shows them. The code runs in a browser, which has no roster file to read.
+    f"{_PKG}/pyforge-herald/web/src/components/Sidebar.jsx": {"stations": 1},
+    # A test fixture: the retired coverage-gates.yml, which test_preflight_selection.py reads. It never runs.
+    f"{_PKG}/pyforge-steward/tests/fixtures/workflows/coverage-gates-matrix.yml": {"stations": 1},
+}
+
 
 def _repo_root() -> Path:
     """Computed per call, never at import: the package half imports this module too (steward Story 117.4)."""
@@ -148,11 +238,57 @@ def copies(text: str, lists: Mapping[str, frozenset[str]]) -> Iterator[tuple[int
             yield from ((node.lineno, key) for key, listed in possible.items() if listed in (names, bare))
 
 
-def problems(sources: Mapping[str, str], kept: Mapping[str, Mapping[str, int]]) -> list[str]:
-    lists = roster_lists()
+def _runs(text: str, names: frozenset[str]) -> Iterator[list[re.Match[str]]]:
+    """Each unbroken run of words of ``text``, bare or ``pyforge-``, that holds exactly ``names``."""
+    for listed, words in groupby(_WORD.finditer(text), key=lambda word: word[0].removeprefix("pyforge-") in names):
+        if listed:
+            run = list(words)
+            if {word[0].removeprefix("pyforge-") for word in run} == names:
+                yield run
+
+
+def text_copies(text: str, lists: Mapping[str, frozenset[str]]) -> Iterator[tuple[int, str]]:
+    """The line of each copy of the station list in the words of one file that is not Python."""
+    names = lists["stations"]
+    if all(name in text for name in names):
+        yield from ((text.count("\n", 0, run[0].start()) + 1, "stations") for run in _runs(text, names))
+
+
+def _is_read(path: str) -> bool:
+    name = path.rsplit("/", 1)[-1]
+    return (
+        any(fnmatchcase(name, pattern) for pattern in TEXT_FILES)
+        and not path.startswith(RECORD_FOLDERS)
+        and path not in LEFT_OUT
+        and not _LOCK_FILE.search(name)
+    )
+
+
+def text_sources(root: Path) -> dict[str, str]:
+    """The tracked files of ``root`` the second scan reads. It follows no link: the file a link points to is read at
+    its own path, where that path is tracked and read."""
+    tracked = run_git(root, ["ls-files", "-z"]).split("\0")
+    return {
+        path: (root / path).read_text(encoding="utf-8", errors="replace")
+        for path in tracked
+        if _is_read(path) and (root / path).is_file() and not (root / path).is_symlink()
+    }
+
+
+def problems(
+    sources: Mapping[str, str],
+    kept: Mapping[str, Mapping[str, int]],
+    reader: Callable[[str, Mapping[str, frozenset[str]]], Iterator[tuple[int, str]]] = copies,
+    lists: Mapping[str, frozenset[str]] | None = None,
+) -> list[str]:
+    lists = lists or roster_lists()
+    if reader is copies:
+        table, fix = "KEPT", "import pyforge.core.roster, or read docs/governance/guild-roster.json"
+    else:
+        table, fix = "TEXT_KEPT", "read docs/governance/guild-roster.json, or give it a TEXT_KEPT row that says why"
     found: defaultdict[tuple[str, str], list[int]] = defaultdict(list)
     for path, text in sources.items():
-        for line, key in copies(text, lists):
+        for line, key in reader(text, lists):
             found[path, key].append(line)
     rows = Counter({(path, key): count for path, keys in kept.items() for key, count in keys.items()})
     out = []
@@ -160,12 +296,11 @@ def problems(sources: Mapping[str, str], kept: Mapping[str, Mapping[str, int]]) 
         lines = found.get((path, key), [])
         if len(lines) > rows[path, key]:
             out.append(
-                f"{path}:{','.join(map(str, lines))}: a hand-typed copy of the roster's `{key}` ({rows[path, key]} kept): "
-                "import pyforge.core.roster, or read docs/governance/guild-roster.json"
+                f"{path}:{','.join(map(str, lines))}: a hand-typed copy of the roster's `{key}` ({rows[path, key]} kept): {fix}"
             )
         elif len(lines) < rows[path, key]:
             out.append(
-                f"{path}: KEPT names {rows[path, key]} of the roster's `{key}` and the file holds {len(lines)}: "
+                f"{path}: {table} names {rows[path, key]} of the roster's `{key}` and the file holds {len(lines)}: "
                 "bring the copy to the roster, or drop the row"
             )
     return out
@@ -221,3 +356,99 @@ def test_a_kept_copy_that_changes_fails() -> None:
         assert problems({"kept.py": repr(names)}, kept) == []
         (found,) = problems({"kept.py": repr([*names[1:], "renamed"])}, kept)
         assert found.startswith(f"kept.py: KEPT names 1 of the roster's `{key}`")
+
+
+def test_every_copy_of_the_station_list_outside_python_is_a_kept_one() -> None:
+    found = problems(text_sources(_repo_root()), TEXT_KEPT, text_copies)
+    assert not found, "\n" + "\n".join(found)
+
+
+_TEXT_READ: dict[str, Callable[[list[str]], str]] = {
+    "YAML block list": lambda names: "stations:\n" + "".join(f"  - {name}\n" for name in names),
+    "YAML flow list": lambda names: f"stations: [{', '.join(names)}]\n",
+    "JavaScript array": lambda names: "const STATIONS = [\n" + "".join(f"  '{name}',\n" for name in names) + "];\n",
+    "shell loop": lambda names: f'for s in {" ".join(names)}; do\n  echo "$s"\ndone\n',
+    "JSON array": lambda names: json.dumps({"stations": names}),
+    "TOML array of package names": lambda names: (
+        "stations = [\n" + "".join(f'  "pyforge-{name}",\n' for name in names) + "]\n"
+    ),
+    "a comment": lambda names: f"# stations: {', '.join(names)}\n",
+    "one command-line value": lambda names: f"celery worker -Q default,{','.join(names)}\n",
+    "the whole list, then more": lambda names: f"[{', '.join([*names, 'core'])}]\n",
+    "two whole lists, nothing between": lambda names: " ".join([*names, *names]) + "\n",
+}
+_TEXT_NOT_READ: dict[str, Callable[[list[str]], str]] = {
+    "a name missing": lambda names: f"[{', '.join(names[1:])}]\n",
+    "a key per item": lambda names: "".join(f"- name: {name}\n" for name in names),
+    "a value per key": lambda names: json.dumps(dict.fromkeys(names, 1)),
+    "a comment between two items": lambda names: (
+        "".join(f"- {name}\n" for name in names[:4]) + "# more\n" + "".join(f"- {name}\n" for name in names[4:])
+    ),
+    "a path per item": lambda names: "".join(f"- packages/pyforge-{name}\n" for name in names),
+    "upper case": lambda names: f"[{', '.join(name.upper() for name in names)}]\n",
+    "an option before each name": lambda names: " ".join(f"--cli {name}" for name in names) + "\n",
+    "another roster list": lambda _: f"[{', '.join(sorted(roster_lists()['guild_dreams']))}]\n",
+}
+
+
+@pytest.mark.parametrize("shape", [*_TEXT_READ, *_TEXT_NOT_READ])
+def test_which_shapes_of_copy_the_text_scan_reads(shape: str) -> None:
+    source = (_TEXT_READ | _TEXT_NOT_READ)[shape](sorted(roster_lists()["stations"], reverse=True))
+    assert len(list(text_copies(source, roster_lists()))) == (shape in _TEXT_READ), source
+
+
+def test_the_text_scan_names_code_and_configuration_and_reads_no_document(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for var in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+        monkeypatch.delenv(var, raising=False)
+    names = sorted(roster_lists()["stations"])
+    planted = {
+        "ci/run.sh": (_TEXT_READ["shell loop"](names), 1),
+        "deploy/values.yaml": (_TEXT_READ["YAML block list"](names), 2),
+        "images/Containerfile": (f'ARG STATIONS="{" ".join(names)}"\n', 1),
+        "web/Sidebar.jsx": (_TEXT_READ["JavaScript array"](names), 2),
+    }
+    unread = (
+        "docs/stations.md",
+        "notes.txt",
+        ".dockerignore",
+        "app.ini",
+        "setup.cfg",
+        "db/seed.sql",
+        "web/site.css",
+        "bin/run",
+        "_bmad-output/policy.toml",
+        "archive/old.yaml",
+        "presentations/deck/facts.yaml",
+        "docs/governance/guild-roster.json",
+        "docs/governance/fr-baseline.json",
+        "web/package-lock.json",
+    )
+    for path, source in {**{path: source for path, (source, _) in planted.items()}, **dict.fromkeys(unread)}.items():
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text(source or _TEXT_READ["JSON array"](names), encoding="utf-8")
+    (tmp_path / "link.yaml").symlink_to("deploy/values.yaml")
+    (tmp_path / "untracked.yaml").write_text(_TEXT_READ["YAML flow list"](names), encoding="utf-8")
+    run_git(tmp_path, ["init", "-q"])
+    run_git(tmp_path, ["add", "-f", "--", *planted, *unread, "link.yaml"])
+
+    found = problems(text_sources(tmp_path), {}, text_copies)
+
+    assert [message.split(": ")[0] for message in found] == [f"{path}:{line}" for path, (_, line) in planted.items()]
+
+
+@pytest.mark.parametrize("path", sorted(TEXT_KEPT))
+def test_a_kept_copy_outside_python_is_held_to_the_roster(path: str) -> None:
+    stations = roster_lists()["stations"]
+    text = (_repo_root() / path).read_text(encoding="utf-8")
+    kept = {path: TEXT_KEPT[path]}
+    assert problems({path: text}, kept, text_copies) == []
+
+    (run,) = _runs(text, stations)
+    shorter = text[: run[0].start()] + text[run[0].end() :]
+    (found,) = problems({path: shorter}, kept, text_copies)
+    assert found.startswith(f"{path}: TEXT_KEPT names 1 of the roster's `stations` and the file holds 0")
+
+    (found,) = problems({path: text}, kept, text_copies, {"stations": stations | {"ninth"}})
+    assert found.startswith(f"{path}: TEXT_KEPT names 1 of the roster's `stations` and the file holds 0")
