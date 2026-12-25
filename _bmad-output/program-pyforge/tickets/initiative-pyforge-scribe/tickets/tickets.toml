@@ -362,7 +362,7 @@ id = 50
 slug = "epic-a-knowledge-base-is-a-pack-every-harness-loads"
 title = "A knowledge base is a pack every harness loads (SCRIBE-CAP-46)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"Knowledge about an upstream tool is a pack every harness loads, and one check keeps every pack current\"."
-covers = ["SCRIBE-CAP-46", "SCRIBE-REQ-30"]
+covers = ["SCRIBE-CAP-46", "SCRIBE-REQ-30", "SCRIBE-REQ-38"]
 
 [[epic]]
 id = 51
@@ -377,7 +377,7 @@ id = 52
 slug = "epic-the-packs-answer-recall-and-are-published"
 title = "The packs answer recall and are published (SCRIBE-CAP-48)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"Knowledge about an upstream tool is a pack every harness loads, and one check keeps every pack current\"."
-covers = ["SCRIBE-CAP-48", "SCRIBE-REQ-32"]
+covers = ["SCRIBE-CAP-48", "SCRIBE-REQ-32", "SCRIBE-REQ-36"]
 after = [{ epic = 50, needs = "50.2" }, { epic = 51, needs = "51.1, 51.2" }]
 
 [[epic]]
@@ -386,3 +386,19 @@ slug = "epic-agents-md-reaches-claude-code-in-every-folder"
 title = "`AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"`AGENTS.md` reaches Claude Code in every folder, and names no harness's folder\"."
 covers = ["SCRIBE-REQ-33", "SCRIBE-REQ-34", "SCRIBE-CAP-27"]
+
+[[epic]]
+id = 54
+slug = "epic-a-new-knowledge-pack-is-one-command"
+title = "A new knowledge pack is one command (SCRIBE-CAP-49)"
+description = "Minted 2026-12-25 from the station Dream's entry of that date, \"A new knowledge pack is one command, and the catalog says what has none\"."
+covers = ["SCRIBE-CAP-49", "SCRIBE-REQ-35"]
+after = [{ epic = 51, needs = "51.1, 51.2" }]
+
+[[epic]]
+id = 55
+slug = "epic-a-pack-is-shown-to-help-or-not"
+title = "A pack is shown to help, or not (SCRIBE-CAP-50)"
+description = "Minted 2026-12-25 from the station Dream's entry of that date, \"A new knowledge pack is one command, and the catalog says what has none\"."
+covers = ["SCRIBE-CAP-50", "SCRIBE-REQ-37"]
+after = [{ epic = 50, needs = "50.2" }, { epic = 52, needs = "52.2" }]

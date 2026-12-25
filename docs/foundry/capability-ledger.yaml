@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-12-25"
-source_sha: "d26f679971de51476f05bff5ca5804f919a8239c"
+source_sha: "5af02bef3975955d005c2d8779979e37c2579ae1"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -4980,6 +4980,20 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: B-only
     note: never built; scribe Stories 52.1 and 52.2 (minted 2026-12-25 on the operator's word 'Approve, detail now', not done yet) carry it (rule 7)
+  - id: SCRIBE-CAP-49
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: 'WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: B-only
+    note: never built; scribe Story 54.1 (minted 2026-12-25 on the operator's choice of the four gaps, not done yet) carries it (rule 7)
+  - id: SCRIBE-CAP-50
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: WHEN the operator asks, Scribe shall ask a pack's questions with and without the pack and record the difference
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: B-only
+    note: never built; scribe Story 55.1 (minted 2026-12-25 on the operator's choice of the four gaps, not done yet) carries it (rule 7)
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

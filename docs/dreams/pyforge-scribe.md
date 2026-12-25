@@ -2205,3 +2205,29 @@ The lead's design: the skill block and the spike join under the scope ruling; no
 Out of scope: deleting the root `CLAUDE.md`; a live run of Claude Code, which waits for the operator's ask.
 
 Owner `spec-pyforge-scribe` (Epic 53; SCRIBE-REQ-33, SCRIBE-REQ-34; SCRIBE-CAP-27 stands as written).
+
+## 2026-12-25 — A new knowledge pack is one command, and the catalog says what has none
+
+Shown what was left to do, the operator wrote (2026-12-25): "we need this standarization and ability to create, update and use knowledge bases for everything in this repo and the future.."
+
+The plan of this date moves the seven knowledge bases there are and keeps them current. Four things a person needs to make the next one, and to trust it, were not in it:
+
+- **Making a pack is a runbook followed by hand.** Nothing lays the card, the record, the questions file and the registry row in one step, so each new pack would be shaped by whoever writes it.
+- **Nothing says what has no pack.** The estate's library catalog names its libraries; no list sets them beside the packs, so the next pack is whichever someone thinks of.
+- **Nothing shows that a pack helps.** One study found that instruction files gave no reliable gain and cost a fifth more. A pack carries its own questions, and no Story asks them with and without the pack.
+- **Nothing says how packs grow.** The skill list holds 118 names and Claude Code already shows it cut short. Each new pack adds a name.
+
+**Ruled.** The operator, asked which of four gaps join the effort, chose all four: 'Scaffold command,Coverage list,Proof a pack helps,Growth rule'.
+
+So:
+
+- **A new pack is one command.** It lays the card, a snapshot with its record, the questions file and the registry row, as a draft the checks name until it is filled. What the command lays is what `marshal seed` lays in another repository.
+- **The catalog says what has no pack.** It lists each library and tool of the estate with the pack that covers it, or none, and the tools the operator wants covered next, in the operator's order.
+- **A pack is shown to help, or not.** On the operator's ask, a proof run asks a pack's questions with the pack and without it and records both. The catalog shows each pack's last proof, and marks a pack that gave no gain.
+- **The standard says how packs grow.** One pack covers one tool family, knowledge takes a set number of skill names, and a full list is answered by a family pack, not by a higher number.
+
+The lead's design: the command is `scribe knowledge new`; the numbers are twelve names and 300 lines; a proof's results sit in one tracked file. Each is in the spine's AD-10 and waits for the operator at the Stories' approval.
+
+Out of scope: writing a pack for any tool that has none; a proof run, which starts model sessions and waits for the operator's ask each time.
+
+Owner `spec-pyforge-scribe` (Epics 54 and 55, and Stories 50.3 and 52.3; SCRIBE-CAP-49, SCRIBE-CAP-50, SCRIBE-REQ-35 to SCRIBE-REQ-38).

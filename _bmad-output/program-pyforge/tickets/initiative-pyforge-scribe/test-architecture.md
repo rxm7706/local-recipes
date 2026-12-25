@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: f706c6ed2fd98692
-story_count: 126
+source_fingerprint: 55c2f56e8cc577da
+story_count: 130
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 126
-- **Epics parsed:** 53
+- **Stories parsed:** 130
+- **Epics parsed:** 55
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f706c6ed2fd98692`
+- **Source fingerprint:** `55c2f56e8cc577da`
 
 ## Risk Assessment
 
@@ -81,6 +81,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 49: `AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)
 - Epic 51: One check keeps every knowledge pack current (SCRIBE-CAP-47)
 - Epic 53: `AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)
+- Epic 54: A new knowledge pack is one command (SCRIBE-CAP-49)
 
 ### Low-risk epics
 
@@ -91,6 +92,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 37: Every session loads the hubs, not every record (spec-pyforge-scribe SCRIBE-CAP-36, SCRIBE-CAP-1)
 - Epic 50: A knowledge base is a pack every harness loads (SCRIBE-CAP-46)
 - Epic 52: The packs answer recall and are published (SCRIBE-CAP-48)
+- Epic 55: A pack is shown to help, or not (SCRIBE-CAP-50)
 
 ## Test Inventory
 
@@ -264,13 +266,17 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 49.1 | `AGENTS.md` names the result file beside the plan, and says `spin` is parked | none observed |
 | 50.1 | one pack proves the form: Kedro's three snapshots are a skill | none observed |
 | 50.2 | the other four packs, and `.claude/docs/` is empty | none observed |
+| 50.3 | the standard says how knowledge packs grow | none observed |
 | 51.1 | the registry and the check hold every pack to the tree | none observed |
 | 51.2 | the runbook, one set of marks, and the pages the check found behind | none observed |
 | 52.1 | recall answers from the packs | none observed |
 | 52.2 | the docs site publishes the catalog, each card and each snapshot | none observed |
+| 52.3 | the catalog says which tools have no pack | none observed |
 | 53.1 | Claude Code reads a nested `AGENTS.md` | none observed |
 | 53.2 | the skill block of `AGENTS.md` names the neutral folder | none observed |
 | 53.3 | what under `.claude/data/` is more than Claude's, and what a move costs | none observed |
+| 54.1 | one command lays a new knowledge pack | none observed |
+| 55.1 | a proof run asks a pack's questions with and without the pack | none observed |
 
 ## Quality Gates
 

@@ -2,7 +2,7 @@
 type: epic
 title: "The packs answer recall and are published (SCRIBE-CAP-48)"
 parent: initiative-pyforge-scribe
-covers: [SCRIBE-CAP-48, SCRIBE-REQ-32]
+covers: [SCRIBE-CAP-48, SCRIBE-REQ-32, SCRIBE-REQ-36]
 sources: [docs/dreams/pyforge-scribe.md]
 companions: []
 after: []
@@ -24,10 +24,11 @@ A question to `scribe recall` returns the part of a pack that answers it, and a 
 
 - SCRIBE-CAP-48: Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots.
 - SCRIBE-REQ-32 (FR-65): Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots ← SCRIBE-CAP-48
+- SCRIBE-REQ-36 (FR-69): The catalog shall list each library and tool of the estate with the pack that covers it, or none ← SCRIBE-CAP-48
 
 ## Done when
 
-- Stories 52.1 and 52.2 are done and SCRIBE-CAP-48 holds.
+- Stories 52.1 to 52.3 are done and SCRIBE-CAP-48 holds.
 
 ## Boundaries
 

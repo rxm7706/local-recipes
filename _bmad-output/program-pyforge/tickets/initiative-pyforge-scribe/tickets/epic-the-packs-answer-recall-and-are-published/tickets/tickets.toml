@@ -23,3 +23,15 @@ after = ["51.1", "51.2"]
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the catalog says which tools have no pack"
+description = "Each pack's registry row names the packages and tools it covers, and the operator keeps rows for the tools wanted next. The catalog lists each library and tool of the estate with its pack, or none."
+verify = "the catalog lists every library family of the library catalog, each with a pack or none; the generator's `--check` exits 1 when a pack covers a package the estate no longer holds; the generator changes no wanted row"
+covers = ["SCRIBE-CAP-48", "SCRIBE-REQ-36"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true

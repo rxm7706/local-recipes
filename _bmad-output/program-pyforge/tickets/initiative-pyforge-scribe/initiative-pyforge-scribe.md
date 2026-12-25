@@ -61,6 +61,10 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-REQ-32 (FR-65): Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots ← SCRIBE-CAP-48
 - SCRIBE-REQ-33 (FR-66): WHERE a nested `AGENTS.md` exists outside fixture and archive folders, a `CLAUDE.md` beside it shall import it ← SCRIBE-CAP-27
 - SCRIBE-REQ-34 (FR-67): WHEN a station skill is next exported, `AGENTS.md` shall name it by its path under `.agents/skills/` ← SCRIBE-CAP-27
+- SCRIBE-REQ-35 (FR-68): WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row ← SCRIBE-CAP-49
+- SCRIBE-REQ-36 (FR-69): The catalog shall list each library and tool of the estate with the pack that covers it, or none ← SCRIBE-CAP-48
+- SCRIBE-REQ-37 (FR-70): WHEN the operator asks, Scribe shall ask a pack's questions with and without the pack and record the difference ← SCRIBE-CAP-50
+- SCRIBE-REQ-38 (FR-71): The pack standard shall cap the skill names knowledge takes and say when a tool joins a family pack ← SCRIBE-CAP-46
 - SCRIBE-CAP-1: Scribe shall let a developer or agent capture a decision into team memory with `scribe capture` and, after review, promote a user-local entry with `--promote`.
 - SCRIBE-CAP-2: `scribe graph compile --nightly` shall read the named tool surfaces the team already uses and rebuild the knowledge graph unattended, invalidating a superseded record, never deleting it.
 - SCRIBE-CAP-3: `scribe recall` shall give a developer or agent an answer grounded in the compiled graph, identically for every caller of the same store.
@@ -109,6 +113,8 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-46: Scribe shall keep each upstream knowledge base as a knowledge pack every harness loads: a card, dated snapshots and its own questions.
 - SCRIBE-CAP-47: Scribe shall hold every knowledge pack to the tree with one registry, one offline check and one runbook.
 - SCRIBE-CAP-48: Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots.
+- SCRIBE-CAP-49: WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row.
+- SCRIBE-CAP-50: WHEN the operator asks, Scribe shall ask a pack's questions with and without the pack and record the difference.
 
 ## Constraints
 

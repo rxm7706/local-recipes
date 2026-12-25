@@ -1,0 +1,13 @@
+# The entries of Epic 54, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "one command lays a new knowledge pack"
+description = "`scribe knowledge new` lays a pack as the standard has it: card, a snapshot with its record, the questions file, the links, the estate list's name and the registry row. The pack is a draft the checks name until it is filled."
+verify = "in a scratch copy the command lays a pack on which the pack-standard test passes and `skill-lock-check` exits 0; a second run with the same name exits non-zero and writes nothing; `knowledge-currency-check` lists the draft; with the flag off the command writes nothing"
+covers = ["SCRIBE-CAP-49", "SCRIBE-REQ-35"]
+after = ["51.1", "51.2"]
+hitl = false
+risk = "medium"
+refine = true
