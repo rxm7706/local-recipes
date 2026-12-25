@@ -1,7 +1,7 @@
 ---
 title: "Addendum: pyforge-scribe PRD"
 created: 2026-07-25
-updated: 2026-07-25
+updated: 2026-12-24
 ---
 
 # Addendum: pyforge-scribe PRD
@@ -10,10 +10,10 @@ Technical-how, options-considered, and depth that belongs to the architecture ph
 
 ## Write-boundary detail (FR-7)
 
-The legacy `claude-team-memory` spec's FR-7 forbade the promotion skill from writing anywhere outside `.claude/memory/`. Scribe is now a real package, so the boundary needs one more line to stay precise:
+The legacy `claude-team-memory` spec's FR-7 forbade the promotion skill from writing anywhere outside `.claude/memory/`, team memory's folder until 2026-12-20. Scribe is now a real package, so the boundary needs one more line to stay precise:
 
 **Scribe MAY write to:**
-- `.claude/memory/**` (team memory — the whole point of Wave 1).
+- `.agents/memory/**` (team memory — the whole point of Wave 1).
 - Its own package source tree (wherever `pyforge.scribe` lives as a pixi workspace member — exact path TBD at architecture phase, likely `src/pyforge_scribe/` or `apps/pyforge-scribe/` following this repo's existing package-layout convention).
 - Its own compiled-graph artifact store (Wave 2) — location and format TBD at architecture phase (§8 Open Question 1 of the PRD).
 - User-local memory (`~/.claude/projects/<encoded-path>/memory/`), but **only** the specific pointer-stub rewrite on a promoted entry (FR-5) — never any other file there.
@@ -40,7 +40,7 @@ For implementers diffing this PRD against `docs/specs/claude-team-memory.md` dir
 
 | Legacy story | Legacy FR(s) | This PRD |
 |---|---|---|
-| Story 1 (scaffold `.claude/memory/`) | FR-1, FR-8 | FR-1, FR-8 (§4.1) |
+| Story 1 (scaffold `.claude/memory/`, now `.agents/memory/`) | FR-1, FR-8 | FR-1, FR-8 (§4.1) |
 | Story 2 (skill scaffold) | — | FR-14 (§4.4), reshaped per D-1 |
 | Story 3 (relevance test + voice rules) | FR-4 | FR-4 (§4.1) |
 | Story 4 (workflow body) | FR-3, FR-6 | FR-3, FR-6 (§4.1) |
