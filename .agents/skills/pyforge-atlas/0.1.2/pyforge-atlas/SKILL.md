@@ -33,7 +33,7 @@ doc source; every line citation is re-pointed against that tree.
 Rebuilt as 0.1.1 on 2026-11-25 (steward Story 136.10) with `skf-update-skill` at Forge
 tier over ast-grep 0.45.3, at `5f22584869`: the first Forge-tier build, over the whole
 scope the brief names, with the requirement and capability ids cited in qualified form.
-On 2026-12-25 `source_commit` moved to `def6c55e51`, the last commit that changed this package's source. The
+On 2026-12-25 `source_commit` moved to `5f9b43fa78`, the last commit that changed this package's source. The
 commit it named at the build is not in this repository's history, which was restarted on 2026-12-20. No export
 moved; the five citations of `provenance.py` follow its lines (atlas Stories 10.7 and 10.8).
 30 exports documented: 15 the extract matched (`main` and `discover_cli_verbs` in
