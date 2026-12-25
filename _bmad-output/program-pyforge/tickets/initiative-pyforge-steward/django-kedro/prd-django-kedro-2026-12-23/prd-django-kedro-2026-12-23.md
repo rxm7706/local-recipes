@@ -292,7 +292,8 @@ in detail. In order, it needs this:
 No epic yet, and a named user must ask first: an agent-to-agent protocol; a run of part of a pipeline; a mail or a chat
 message when a timed run fails or a timer pauses; invitations and further local accounts, for a team without an identity
 provider (ruling 29). The console shows a failed timed run in the list of runs, and says on the project's page why a
-timer paused (`E18`, line 3). The MLflow run id has a line of its own, which is held (`E08`, line 6).
+timer paused (`E18`, line 3). The MLflow run id waits for a user too: its line is held until a registered project logs
+to MLflow (`E08`, line 6).
 
 ### Never
 

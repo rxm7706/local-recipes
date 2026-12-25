@@ -48,7 +48,7 @@ specialist subagent, so no such session existed.
 2. **Each fix and the contest, in turn.** The operator then ruled one by one on every finding that had a
    proposed fix or a contest, as 87 items (a finding that repeats another went with it). All 86 items with a proposed fix were accepted, which covers the 98 findings
    classed for a fix, and the one contest was agreed. Nothing was skipped.
-3. **The edits.** All 154 edits were applied in one pass. The PRD is now version 1.7.0. It had 2,001 lines after the edits, and has 2,004 after the corrections
+3. **The edits.** All 154 edits were applied in one pass. The PRD is now version 1.7.0. It had 2,001 lines after the edits, and has 2,005 after the corrections
    named below.
    Eleven epics gained 18 numbered lines between them: `E22` 1, `E16` 4, `E19` 1, `E03` 1, `E21` 3, `E05` 1,
    `E07` 1, `E08` 2, `E06` 2, `E09` 1, `E10` 1. These are lines of the PRD, not requirement lines of steward's
@@ -85,12 +85,12 @@ accepted, so each is listed here.
 
 | Where in the PRD | What was wrong | Now |
 |---|---|---|
-| Later, "No epic yet" | It cited `E18`, line 3 for a notice when a timed run fails, which that line does not give. It listed the MLflow run id as having no epic, while `E08`, line 6 holds it | Says what the console shows, and points to the held line |
-| Alternatives, a virtual machine; Risks, an escape from a container | Said that the spine keeps a virtual machine as the way back if the containment trial fails. The spine names it as the last fallback for one row of that trial | Says so. The risk row adds "and no fallback that the spine names holds" |
+| Later, "No epic yet" | It cited `E18`, line 3 for a notice when a timed run fails, which that line does not give. It listed the MLflow run id as having no epic, while `E08`, line 6 holds it. The operator had accepted that listing | Says what the console shows. The run id still waits for a user, and the sentence points to the held line |
+| Alternatives, a virtual machine; Risks, an escape from a container | Said that the spine keeps a virtual machine as the way back if the containment trial fails. The spine names it as the last fallback for one row of that trial. The risk row said that a failed trial ships the record alone, and left out the spine's fallbacks | Says so. The risk row adds "and no fallback that the spine names holds" |
 | The release table, Run | The gate excepted `E16` only. The thin path is also built before the trials are read | Names the thin path |
 | First, the trials | Cited the upload of `E19`, line 1 for a path "with no console" | Adds "by command and without its page" |
 | Settled rows; Assumptions | The order of the first release stood as settled, without the caveat of ruling 37 | The caveat is added in both |
-| `E22`, line 14; `E01`, line 17; What has a flag | A citation of the spine stood beside more than the decision says (AD-44, AD-47, AD-5) | Each citation stands beside what its decision states |
+| `E22`, line 14; `E01`, line 17; What has a flag | A citation of the spine stood beside more than the decision says (django-kedro:AD-44, django-kedro:AD-47, django-kedro:AD-5) | Each citation stands beside what its decision states |
 | What has a flag | Cited INV-26 for a refusal that INV-20 gives | Cites both |
 | Alternatives, record first | Read as if the first release had an approval to give up | Says that the words are the stress test's and that the approval comes with `E09` |
 | `E07` | Its line 2 needs `E05`, line 11, and neither its "Needs" nor the diagram named `E05` | Both do |
@@ -100,7 +100,8 @@ the reference set (OKR-4), and `uv.lock` before release Prove ends. A new number
 none was added here.
 
 The second reviewer read the Dream and this record against the stage reports and the operator's answers, and
-found fourteen errors, two of them Major and both in this record. All were corrected before the push.
+found fourteen errors, two of them Major and both in this record. All were corrected before the push. Both
+reviewers then read the corrections and passed them, with six smaller points that were also corrected.
 
 ## New commitments that come from no file
 
@@ -126,12 +127,12 @@ PRD changed.
 
 | File | Owner | What is needed |
 |---|---|---|
-| The spine | Architect | Let `E16`, with the sign-in and registration it needs, be built beside the thin path, and say which parts of `E22` those are (ruling 30). Compare the estate's Dagster translation behind a sign-in, and a virtual machine for each run, with the plan (ruling 37). Move from Kedro 1.6.0 to 1.9.0 and later, with `pixi.lock` from Run and `uv.lock` before Prove ends, and drop "a team's own server may be 16 or 17" from AD-58 until `E11` (ruling 33). Cite rulings 31, 32 and 34 where a choice is no longer the draft's, and close its open questions on six accounts and on the thin path. Run the load test at the estate's own load until Prove, and size the reference machine's disk from the reference run (ruling 35). Narrow local accounts to one, and note in the test of AD-4 that people without a grant come from the test suite until `E05` (ruling 29). Drop the rows of its table of differences that the PRD now agrees with |
-| The spine | Architect | Decide what the PRD could only propose: whether a closed record can take a late report; the rule for sensitive parameters; what makes the daily backup, and the time to restore; the published fingerprint, former keys and the release key; a date for blanking a value that fits ruling 38; whether a parameter's description travels with its type. In its deferred decisions, move the fingerprint of an outside file from `E08` to `E07`, add the agent's own credential to the row on `E10`, and correct the source of OKR-11, which names the record alone |
-| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Hold the parts page and its sketches (ruling 28), say whether the page *What is on here* and the parts named at the foot of every page wait with it, and change the eighth task for outside people, which needs that page. Show one account until `E05` (ruling 29). Rename the button "Replay exactly". Add places for a person's tokens, a project's reporting tokens, a timer that missed a time, and a `lost` run that reported later |
+| The spine | Architect | Let `E16`, with the sign-in and registration it needs, be built beside the thin path, and say which parts of `E22` those are (ruling 30). Compare the estate's Dagster translation behind a sign-in, and a virtual machine for each run, with the plan (ruling 37). Move from Kedro 1.6.0 to 1.9.0 and later, with `pixi.lock` from Run and `uv.lock` before Prove ends (ruling 33), and drop "a team's own server may be 16 or 17" from django-kedro:AD-58 until `E11`. Cite rulings 31, 32 and 34 where a choice is no longer the draft's, and close its open questions on six accounts and on the thin path. Run the load test at the estate's own load until Prove, and size the reference machine's disk from the reference run (ruling 35). Narrow local accounts to one, and note in the test of django-kedro:AD-4 that people without a grant come from the test suite until `E05` (ruling 29). Drop the rows of its table of differences that the PRD now agrees with |
+| The spine | Architect | Decide what the PRD could only propose: whether a closed record can take a late report; the rule for sensitive parameters; what makes the daily backup, and the time to restore; the published fingerprint, former keys and the release key; a date for blanking a value that fits ruling 38; whether a parameter's description travels with its type. In its deferred decisions, move the fingerprint of an outside file from `E08` to `E07` and add the agent's own credential to the row on `E10`. Under *How the design meets the OKRs*, correct the source of OKR-11, which names the record alone |
+| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Hold the parts page and its sketches (ruling 28), say whether the page *What is on here* and the parts named at the foot of every page wait with it, and change the eighth task for outside people, which needs that page. Answer its open question on the timer and the parts page: the timer belongs to the first release, and the page is held. Show one account until `E05` (ruling 29). Rename the button "Replay exactly". Add places for a person's tokens, a project's reporting tokens, a timer that missed a time, and a `lost` run that reported later |
 | The stress test | Product manager | Point its open question "by hook or by OpenLineage" to the PRD's decision row |
 | The test design | Test architect | Scenarios for the 18 new lines and the changed lines of `E22`; none for the held lines `E17` 2 and `E08` 6; accounts and grants that the suite makes for Run and Watch; Kedro 1.9.0 in place of 1.6.0; a change to the gate `QG-010`, which measures at the reference load in Watch, since that load applies from Prove (ruling 35) |
-| Steward's ticket | Product owner | Read its open questions on `django-kedro` again: several are answered, and the OKR bands no longer hold the unit back. Its source line names rulings 1 to 26. No change to a requirement line follows from this review |
+| Steward's ticket | Product owner | Read its open questions on `django-kedro` again: several are answered, the OKR bands no longer hold the unit back, and the date on personal data moves to before release Run ships kept files (ruling 38). Its source line names rulings 1 to 26. No change to a requirement line follows from this review |
 | The trials epic and the four Run epics | Product owner | The trials epic says that nothing else is built until both trials are read, and the order of the epics puts `E22` after the trials and `E16` after `E22`: both go against ruling 30. The epic of `E22` still invites people to local accounts (ruling 29). The counts of numbered lines and the copied OKR rows are stale |
 
 ## What was not checked
