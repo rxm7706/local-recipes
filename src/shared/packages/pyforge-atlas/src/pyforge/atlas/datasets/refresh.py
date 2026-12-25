@@ -201,6 +201,9 @@ class StalenessMarker:
     reason: str
     marked_at: int = field(default_factory=lambda: int(time.time()))
     last_good_exists: bool = False
+    #: Story 10.10: a host or registry refresh finished and only some of its requests failed, so the store is not due
+    #: before its cadence
+    partly: bool = False
 
     def __post_init__(self) -> None:
         """Story 10.8: a reason can quote an error's text, and with it a URL's ``user:password@``. The read tools show
@@ -213,7 +216,7 @@ class StalenessMarker:
             "reason": self.reason,
             "marked_at": self.marked_at,
             "last_good_exists": self.last_good_exists,
-        }
+        } | ({"partly": True} if self.partly else {})
 
 
 #: Story 10.8: the marker's key that says a read wrote it (``only_if_absent``), and not a refresh.
@@ -932,8 +935,8 @@ class _ParquetRefreshStore:
     def _atomic_write(target: Path, write_fn: Callable[[Path], None]) -> None:
         atomic_write(target, write_fn)
 
-    def _mark_stale(self, reason: str, *, only_if_absent: bool = False) -> StalenessMarker:
-        marker = StalenessMarker(stale=True, reason=reason, last_good_exists=self._store_exists())
+    def _mark_stale(self, reason: str, *, only_if_absent: bool = False, partly: bool = False) -> StalenessMarker:
+        marker = StalenessMarker(stale=True, reason=reason, last_good_exists=self._store_exists(), partly=partly)
         if only_if_absent and self._staleness_path.is_file():
             return marker
         try:
@@ -966,6 +969,7 @@ class _ParquetRefreshStore:
             reason=str(raw.get("reason", "")),
             marked_at=_safe_int(raw.get("marked_at", 0)),
             last_good_exists=bool(raw.get("last_good_exists", False)),
+            partly=bool(raw.get("partly", False)),
         )
 
     def is_stale(self) -> bool:

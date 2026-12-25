@@ -24,7 +24,9 @@ writer, mirroring ``refresh_vdb_store``/``refresh_osv_offline_store``. A batch w
 every identifier's fetch fails (or the batch is empty — Story 21.2 does not yet wire a
 production identifier source; see the module Design Note below) degrades to "no data"
 for persistence purposes: last-good is preserved and staleness is marked, never
-clobbered with an all-null result.
+clobbered with an all-null result. A batch where some fail writes the rest: each row
+it could not read keeps its last-good version beside its error, and the marker counts
+them (Story 10.10).
 """
 
 from __future__ import annotations
@@ -260,17 +262,19 @@ def _fetch_outcome(fetch: Callable[[], Any], spec: _EndpointSpec, budget: Failur
     except Exception as exc:
         if not _transient(exc):
             budget.answered()
-            return None, str(exc), False
+            return None, str(exc), False, _unread(exc)
         budget.heard(_limit_said(exc))
         budget.failed_attempt(started)
         budget.exhausted(_why(exc))
-        return None, str(exc), True
+        return None, str(exc), True, _unread(exc)
     budget.answered()
     try:
         version = spec.extract(payload)
     except Exception as exc:  # noqa: BLE001 -- a body the extractor cannot read is that row's error, as before
-        return None, str(exc), False
-    return version, None if version else "no version found in response", False
+        return None, str(exc), False, _why(exc)
+    if version:
+        return version, None, False, None
+    return None, _no_answer(payload) or "no version found in response", False, _no_answer(payload)
 
 
 def _root_cause(exc: BaseException) -> BaseException:
@@ -513,19 +517,34 @@ class _BudgetedRefresh:
     @staticmethod
     def _stalest_first(identifiers: Sequence[tuple[str, str]], stored: pd.DataFrame | None) -> list[tuple[str, str]]:
         """Story 51.1: the identifiers never asked, then the rest longest since asked first -- so the
-        runs a host stops cover the whole list between them. Asked in the same second, a row that
-        holds a version goes before one that holds none (the ones that fail go last), and the rest
-        keep the order given."""
+        runs a host stops cover the whole list between them. Asked in the same second, a row with an
+        error goes last (Story 10.10: also one that keeps its last-good version), and the rest keep the
+        order given."""
         times = _BudgetedRefresh._asked_times(stored)
-        empty: set[str] = set()
-        if stored is not None and "upstream_version" in stored.columns:
-            empty = {str(n) for n in stored.loc[stored["upstream_version"].isna(), "conda_name"]}
+        failing: set[str] = set()
+        if stored is not None and "last_error" in stored.columns:
+            failing = {str(n) for n in stored.loc[stored["last_error"].notna(), "conda_name"]}
 
         def key(pair: tuple[str, str]) -> tuple[bool, float, bool]:
             name = str(pair[0])
-            return name in times, times.get(name, 0.0), name in empty
+            return name in times, times.get(name, 0.0), name in failing
 
         return sorted(identifiers, key=key)
+
+    @staticmethod
+    def _versions(stored: pd.DataFrame) -> dict[str, Any]:
+        """Story 10.10: the last-good version of each ``conda_name`` in the store file."""
+        rows = stored.reindex(columns=["conda_name", "upstream_version"])
+        return dict(zip(rows["conda_name"], rows["upstream_version"], strict=True))
+
+    def _due(self, request: RefreshRequest) -> bool:
+        """Whether ``save`` asks. Story 50.1: a store a stopped run left stale is due, whatever its age, so the rows
+        that run never reached are asked on the next run. Story 10.10: one whose run finished with some requests
+        failed is not, else one repository refused for good would have the whole list asked again at every run,
+        unless its file cannot be read: then there is no last-good to wait with."""
+        marker = self.staleness()
+        unfinished = marker is not None and not marker.partly
+        return request.force or unfinished or self._stored() is None or self._refresh_due(request.cadence_seconds)
 
     def _touched(self, stored: pd.DataFrame | None, asked: dict[str, str | None]) -> list[dict[str, Any]]:
         """Story 51.1: rows that record that ``asked`` (name -> its error) were asked now and write
@@ -553,15 +572,18 @@ class _BudgetedRefresh:
     def _run(
         self,
         name: str,
+        asked_for: str,
         identifiers: Sequence[tuple[str, str]],
         one: Callable[[str, FailureBudget], _Outcome],
     ) -> pd.DataFrame:
         """Ask ``one`` for every ``(conda_name, identifier)``, stalest first, until the list ends or
         the host stops the run, then persist and report. Returns the rows of the identifiers that
-        finished."""
+        finished, with what this run read; Story 10.10: in the store, a row it could not read keeps its
+        last-good version beside its error, and the store is marked with how many could not be."""
         budget = self._new_budget()
         total = len(identifiers)
-        finished: list[tuple[dict[str, Any], bool]] = []
+        finished: list[tuple[dict[str, Any], bool, bool]] = []  # a row, is it a transient failure, was it unread
+        unread: dict[str, str] = {}  # the identifiers that could not be read, and why (Story 10.10)
         stopped: HostUnavailable | None = None
         stopped_on: str | None = None  # the identifier being asked when the host stopped the run
         logger.info("%s: asking for %d identifier(s)", name, total)
@@ -573,7 +595,7 @@ class _BudgetedRefresh:
             try:
                 budget.check_deadline()
                 asking = True
-                version, error, transient = one(identifier, budget)
+                version, error, transient, why_unread = one(identifier, budget)
             except HostUnavailable as exc:
                 stopped = exc
                 stopped_on = conda_name if asking else None
@@ -583,31 +605,43 @@ class _BudgetedRefresh:
                     told = True  # Story 51.1: once a run, what the host said about its limit
                     logger.info("%s: the host limits requests: %s", name, budget.host_said)
             row = {"conda_name": conda_name, "upstream_version": version, "last_error": error}
-            finished.append(({**row, _ASKED_AT: int(self._now())}, transient))
+            finished.append(({**row, _ASKED_AT: int(self._now())}, transient, why_unread is not None))
+            if why_unread is not None:
+                unread.setdefault(identifier, why_unread)
             if budget.now() - said >= _PROGRESS_SECONDS:
                 said = budget.now()
                 logger.info("%s: %d of %d finished after %.0f s", name, len(finished), total, budget.elapsed())
         columns = list(self._COLUMNS)
-        frame = pd.DataFrame([row for row, _ in finished], columns=columns)
+        frame = pd.DataFrame([row for row, _, _ in finished], columns=columns)
+        answered = int(frame["upstream_version"].notna().sum())
+        has_success = answered > 0
+        good = {} if stored is None else self._versions(stored)
         # A stopped run costs no good data: a row that failed for the cause that stopped it is not
         # written over its last-good value (the store merges by key), and neither is a row never reached.
-        kept = [row for row, transient in finished if not (stopped is not None and transient)]
+        kept = [
+            {**row, "upstream_version": good.get(row["conda_name"])} if was_unread else row
+            for row, transient, was_unread in finished
+            if not (stopped is not None and transient)
+        ]
         stored_columns = [*columns, _ASKED_AT]
-        has_success = any(row["upstream_version"] is not None and pd.notna(row["upstream_version"]) for row in kept)
         if not has_success:
             kept = []  # AD-13: a batch with no version is not written over last-good
         # Story 51.1: what the stopped run asked and did not write is still marked as asked
         asked: dict[str, str | None] = {}
         if stopped is not None:
-            asked = {row["conda_name"]: row["last_error"] for row, transient in finished if transient}
+            asked = {row["conda_name"]: row["last_error"] for row, transient, _ in finished if transient}
             if stopped_on is not None:
                 asked[stopped_on] = stopped.reason.split(";")[0]
         self._persist(pd.DataFrame([*kept, *self._touched(stored, asked)], columns=stored_columns))
         if not has_success and asked:
             # the rows above record only that the host was asked: the store still holds no new data
             self._mark_stale("fetch returned no data — keeping last-good")
-        answered = int(frame["upstream_version"].notna().sum()) if not frame.empty else 0
         if stopped is None:
+            if unread and self.staleness() is None:  # a run with no version, or a write that failed, has said so itself
+                first = next(iter(unread.values()))
+                self._mark_stale(
+                    f"{asked_for} that failed: {len(unread)} ({first}) -- they keep last-good", partly=True
+                )
             logger.info(
                 "%s: finished %d in %.0f s, %d with a version, %d without",
                 name,
@@ -752,32 +786,37 @@ class VcsHostSeedDataset(_BudgetedRefresh, _ParquetRefreshStore, AbstractDataset
     ) -> tuple[str | None, str | None]:
         """Story 35.4: the latest release, else the first tag, normalized as legacy does
         (``_fetch_release_or_tag``, CFA:4990); ``(None, reason)`` when there is neither."""
-        version, error, _transient_failure = self._release_or_tag_outcome(identifier, fetcher, budget)
-        return version, error
+        return self._release_or_tag_outcome(identifier, fetcher, budget)[:2]
 
     def _release_or_tag_outcome(
         self, identifier: str, fetcher: Callable[[str], Any] | None, budget: FailureBudget | None
     ) -> _Outcome:
-        """:meth:`_release_or_tag`, and whether its error is a transient failure of the host (Story
-        50.1). A stop of the run (:class:`HostUnavailable`) passes through."""
+        """:meth:`_release_or_tag`, whether its error is a transient failure of the host (Story 50.1),
+        and why it could not be read (Story 10.10). A stop of the run (:class:`HostUnavailable`) passes
+        through."""
         budget = budget if budget is not None else self._new_budget()
         try:
             release_url, tags_url = _live_host_paths(self._host, self._base_url, identifier)
         except ValueError as exc:
-            return None, str(exc), False
+            return None, str(exc), False, None
+        tag = no_release = None  # Story 10.10: why the host did not say whether there is a release
+        transient = False
         try:
-            tag = _release_tag(self._get(release_url, fetcher, budget))
+            release = self._get(release_url, fetcher, budget)
+            tag = _release_tag(release)
+            no_release = _no_answer(release)
         except HostUnavailable:
             raise
-        except Exception:  # noqa: BLE001 -- no release (often a 404): legacy falls back to the tags
-            tag = None
+        except Exception as exc:  # noqa: BLE001 -- no release (often a 404): legacy falls back to the tags
+            transient = _transient(exc)
+            no_release = _why(exc) if transient else None
         if not tag:
             try:
                 tags = self._get(tags_url, fetcher, budget)
             except HostUnavailable:
                 raise
             except Exception as exc:  # noqa: BLE001 -- one project's failure is its row's error (AD-13)
-                return None, _why(exc), _transient(exc)
+                return None, _why(exc), _transient(exc), _unread(exc)
             # legacy reads a tag's ``name``, else its ``tag_name``
             names = (
                 [t.get("name") or t.get("tag_name") for t in tags if isinstance(t, dict)]
@@ -785,8 +824,12 @@ class VcsHostSeedDataset(_BudgetedRefresh, _ParquetRefreshStore, AbstractDataset
                 else []
             )
             tag = next((str(n) for n in names if n), None)
+            # a tag does not stand in for a release there may be; without a tag there is none
+            why_unread = no_release if tag else _no_answer(tags)
+            if why_unread:
+                return None, why_unread, transient, why_unread
         version = normalize_release_tag(tag)
-        return version, None if version else "no tags", False
+        return version, None if version else "no tags", False, None
 
     def load_many(
         self,
@@ -807,7 +850,7 @@ class VcsHostSeedDataset(_BudgetedRefresh, _ParquetRefreshStore, AbstractDataset
             return _fetch_outcome(lambda: self.fetch_one(identifier, fetcher=fetcher), _HOST_SPECS[self._host], budget)
 
         # Story 50.1: one budget for failure per run; a host that uses it up is not asked again
-        return self._run(self._host, identifiers, one)
+        return self._run(self._host, "repositories", identifiers, one)
 
     def load(self) -> pd.DataFrame:
         return self._read_store(self._COLUMNS)
@@ -827,11 +870,8 @@ class VcsHostSeedDataset(_BudgetedRefresh, _ParquetRefreshStore, AbstractDataset
                 f"{self._expected_store!r} but received a RefreshRequest for "
                 f"{data.store!r} — pipeline wiring has drifted out of sync."
             )
-        # Story 50.1: a store a stopped run left stale is due, whatever its age, so the rows that run never
-        # reached are asked on the next run and its marker is not cleared unasked
-        if not data.force and not self.is_stale() and not self._refresh_due(data.cadence_seconds):
-            self._clear_stale()
-            return
+        if not self._due(data):
+            return  # nothing was asked, so what the marker says still holds
         # Story 35.2: with the flag on, the universe's pairs, not the identity subset
         self.load_many(data.universe_pairs if credential_switch.live_vcs_universe() else data.vcs_pairs)
 
@@ -927,7 +967,7 @@ class RegistryUpstreamDataset(_BudgetedRefresh, _ParquetRefreshStore, AbstractDa
             return _fetch_outcome(lambda: self.fetch_one(identifier, fetcher=fetcher), spec, budget)
 
         # Story 50.1: one budget for failure per run, as VcsHostSeedDataset.load_many
-        return self._run(self._registry, identifiers, one)
+        return self._run(self._registry, "packages", identifiers, one)
 
     def load(self) -> pd.DataFrame:
         return self._read_store(self._COLUMNS)
@@ -945,11 +985,8 @@ class RegistryUpstreamDataset(_BudgetedRefresh, _ParquetRefreshStore, AbstractDa
                 f"store {self._expected_store!r} but received a RefreshRequest for "
                 f"{data.store!r} — pipeline wiring has drifted out of sync."
             )
-        # Story 50.1: a store a stopped run left stale is due, whatever its age, so the rows that run never
-        # reached are asked on the next run and its marker is not cleared unasked
-        if not data.force and not self.is_stale() and not self._refresh_due(data.cadence_seconds):
-            self._clear_stale()
-            return
+        if not self._due(data):
+            return  # nothing was asked, so what the marker says still holds
         # Story 35.2: with the flag on, the universe's pairs, not the identity subset
         self.load_many(data.universe_pairs if credential_switch.live_vcs_universe() else data.vcs_pairs)
 
