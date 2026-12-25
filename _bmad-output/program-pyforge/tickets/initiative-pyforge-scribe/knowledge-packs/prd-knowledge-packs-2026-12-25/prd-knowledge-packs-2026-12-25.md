@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.1.0
+version: 1.2.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -67,8 +67,9 @@ writes its command as `[NAME]`. The verbs after it, such as `check`, are placeho
   [harness loading](../research/t4-harness-loading.md) and [estate prior art](../research/t5-estate-prior-art.md). The
   author read the digests, not the pages behind T1 to T4.
 
-One independent session read version 1.0.0 against the Dream, the pattern and the tree.
-[Its findings](../reviews/review-prd-2026-12-25.md), and what became of each, are beside this document.
+One independent session read version 1.0.0 against the Dream, the pattern and the tree, and a second one checked
+version 1.1.0. [Their findings](../reviews/review-prd-2026-12-25.md), and what became of each, are beside this
+document.
 
 The **operator** is the person who commissioned the product. The **estate** is the operator's own repositories; this
 one holds the estate's plans. **Scribe** is the estate's work area for its knowledge, and it carries this plan (ruling
@@ -79,8 +80,9 @@ requirements in [scribe's initiative ticket](../../initiative-pyforge-scribe.md)
 `knowledge-packs` with one Constraints line and no capability line. This document assigns no capability id, no id
 prefix, no epic ticket and no Story: the ids `OKR-n`, `INV-n` and `E01` to `E13` are this document's own.
 
-**What is ruled and what is proposed.** A sentence is ruled where it names a ruling, the pattern or the Dream's
-Constraints. A sentence that names AD-10 follows the lead session's design, which the operator has not ruled line by
+**What is ruled and what is proposed.** A sentence is ruled where it names a ruling or the Dream's Constraints,
+and only as far as the ruling's own words go. The pattern holds four rulings, and three lines that the sessions of
+the two products agreed and the operator did not object to; this document keeps all seven as binding. A sentence that names AD-10 follows the lead session's design, which the operator has not ruled line by
 line; AD-10's own numbers, such as ten questions and 150 lines, are of that kind. Everything else is the product
 manager's proposal: every OKR band, every line added to the non-goals, every invariant and every numbered line of the
 epic map that names no such source. The word *proposed* marks the ones a reader might take for settled.
@@ -116,10 +118,11 @@ a pack helps. A skill that ships with it teaches a harness to use all of this.
   version.
 - Two tools follow the version a repository has installed, `vlt skills` and `library-skills`. They link the skills
   that a library ships inside its own package, and no check was found in either.
-- Two tools were found that fail a build when a skill's recorded version is behind, TanStack Intent and
-  `skills-check`. Intent lists that command among those for a library's maintainers, and its pages do not settle
-  whether it can run in a repository that only uses the library. `skills-check` compares with the newest version on
-  npm, and its README does not say that it reads a lock.
+- Two tools were found that compare a skill's recorded version with a newer one, TanStack Intent and
+  `skills-check`. Intent's `stale --check` exits 1 on drift; it is listed among the commands for a library's
+  maintainers, and its pages do not settle whether it can run in a repository that only uses the library.
+  `skills-check` compares with the newest version on npm; its README does not say that it reads a lock, and the exit
+  code of its check for a stale skill was not confirmed.
 - Tessl matched its packages to a project's dependencies from November 2025 and removed that in April 2026.
 - No published tool was found whose main job is to tie a skill to the versions in a repository's own lock and to fail
   when the repository moves past them (medium confidence: twenty searches, not a search of every registry; one project
@@ -170,7 +173,7 @@ the tooling.**
 | Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
 |---|---|---|---|---|---|---|---|
 | **OKR-1** Estate packs held | Of the estate's five planned packs, those that pass the standard, are no draft, and have every pin judged by the check | 0 | 1 | 5 | 5, and no known gap older than 30 days | The product's check on the estate's tree, at each release of the product | E02, E05, E06 |
-| **OKR-2** Held entries built | Of the ten entries of the first plan that wait for this product, those rewritten against it and built | 0 | 6 | 8 | 10 | The estate's ticket tree, at each release | E02, E03, E05, E06, E08, E09, E10, E11 |
+| **OKR-2** Held entries built | Of the ten entries of the first plan that wait for this product, those rewritten against it and built | 0 | 6 | 8 | 10 | The estate's ticket tree, at each release | E01, E02, E03, E04, E05, E06, E08, E09, E10, E11 |
 | **OKR-3** Reds that needed a change | Share of the check's red results on the estate's pull requests after which the text of a snapshot changed. A red cleared by moving a record alone, by loosening a rule or by writing a gap counts against | Not measured | 50% | 70% | 90% | A tally kept by hand for the first three months of use | E04, E05 |
 | **OKR-9** Wanted tools covered | Of the tools on the estate's wanted list on the day release Show ships, those that have a pack that is no draft six months later | No list exists | 25% | 50% | 75% | The catalog, six months after Show | E08, E09 |
 
@@ -208,14 +211,14 @@ Each line counts a wrong way to reach the figure it stands beside.
 | For | What is counted | Target |
 |---|---|---|
 | **OKR-1** | Known gaps, and the age of the oldest: a green check reached by writing a gap down | None older than 30 days |
-| **OKR-1** | Pins taken out of a record in the period: a green check reached by verifying against less | None; watched |
+| **OKR-1** | Pins taken out of a record, or marked in the registry as not held, in the period: a green check reached by verifying against less | None; watched |
 | **OKR-2** | Files of the estate that do what the product does. Today one: the conda-forge currency test (T5) | 0 |
 | **OKR-3** | Pins whose rule was loosened from `equal` to `floor` in the period | None; watched |
 | **OKR-4** | Steps of the timed script that a person must type beyond the install, `init` and `check` | 0 |
 | **OKR-6** | Repositories that stop within 90 days | None; watched |
 | **OKR-7** | Packs marked as giving no gain that stay unreviewed for 30 days | 0 |
 | **OKR-8** | Rows of the harness table that claim more than their evidence | 0 |
-| **OKR-9** | Characters that a repository's pack names and descriptions add to a harness's skill list | The cap of `E02`, line 8, times the number of packs |
+| **OKR-9** | Characters that the descriptions of a repository's packs add to a harness's skill list | The cap of `E02`, line 8, times the number of packs |
 
 ## Scope and non-goals
 
@@ -347,7 +350,9 @@ each title is where the rule comes from; "proposed" means this document.
 - **INV-10 — Writes are named** (proposed): A command shall write only what the repository's settings name: the
   skills root, the link folders, the pages folder, the registry, the file of proof rows and the settings file itself.
   The proof alone also writes outside the repository: its scratch copies and its results file, in a place the person
-  names. A `--check` mode shall write nothing. *Check: a file system watch around each command on a fixture
+  names. A `--check` mode shall write nothing. This binds the product's own commands and the sessions the product
+  starts, which is why it starts a session only where it can limit the session's tools (`E10`, line 3). A session
+  that a person runs by hand is that person's. *Check: a file system watch around each command on a fixture
   repository.*
 - **INV-11 — The same pages from the same input** (proposed): The page generator shall write the same bytes from the
   same registry, packs, proof rows and list of tools (`E09`, line 1). A page shall hold nothing that changes when only
@@ -370,17 +375,19 @@ each title is where the rule comes from; "proposed" means this document.
   statement is listed and never judged (AD-10). *Check: no code path writes a gap row; a fixture whose gap has closed
   exits 1. Whether a person may add a gap after a repository's first adoption is in the
   [decision table](#decisions-someone-must-take).*
-- **INV-15 — A draft is called a draft** (AD-10; the last clause proposed): A pack marked as a draft shall be named as
-  one in every output, shall have none of its pins judged, and shall count as no coverage and no proof. *Check: a
-  draft fixture through every command.*
+- **INV-15 — A draft is called a draft** (AD-10; the last sentence proposed): The check shall list a pack marked as a
+  draft, as a draft, and shall judge none of its pins. The page generator shall skip it. It shall count as no
+  coverage and no proof. *Check: a draft fixture through every command.*
 - **INV-16 — Knowledge only** (proposed): A pack's card shall hold no field but those the Agent Skills specification
   defines, and of those not `allowed-tools`. A pack shall hold no `scripts/` folder. *Check: three fixtures, each
   refused: a card with a field of one harness's own, a card with `allowed-tools`, a pack with scripts.* This narrows
   what a pack can ask of a harness. It does not promise that no harness acts on text inside a card: one harness
-  documents card fields that run commands (T4), and the standard can refuse only the forms it knows.
-- **INV-17 — A pack travels** (proposed): Every link and file reference that a reader must follow to use a pack shall
-  point inside the pack's folder. Prose may name any path. *Check: the standard refuses a fixture card whose link
-  leaves the folder, and accepts a snapshot whose prose names a file of its repository.*
+  documents card fields named `hooks` and `shell` (T4; what they do was not read), and the standard can refuse only
+  the forms it knows.
+- **INV-17 — A pack travels** (proposed): Every relative Markdown link in a card or a snapshot shall resolve inside
+  the pack's folder. A path written in prose or in code is not judged: the estate's own cards name files of the
+  estate, and whoever takes such a pack edits them. *Check: the standard refuses a fixture card whose link leaves the
+  folder, and accepts a snapshot whose prose names a file of its repository.*
 - **INV-18 — The contract has a number** (proposed): Every pack and every registry shall name the version of the
   contract it follows. The key that carries it in a card's `metadata` is also what marks a skill as a pack. A release
   shall read each version it lists, and shall refuse any other with exit 2 and the page that says how to move.
@@ -389,8 +396,8 @@ each title is where the rule comes from; "proposed" means this document.
 ## The pack contract
 
 **The nouns.** A **pack** is one tool's knowledge, or one family's, in one folder that a harness loads as a skill. Its
-**card** is the skill's `SKILL.md`: when to open the pack, how its sources rank, and which pins its snapshots were
-verified against. A **snapshot** is one dated file of knowledge behind the card. A snapshot's **record** is the
+**card** is the skill's `SKILL.md`: when to open the pack, how its sources rank, and where each version is
+read. A **snapshot** is one dated file of knowledge behind the card. A snapshot's **record** is the
 frontmatter at its head: when it was captured, how it is refreshed, and the versions it was **verified against**, one
 for each **pin**. A **question** is one thing a model answers wrong from memory, with its answer, the heading of a
 snapshot that answers it, and the text an answer is expected to hold. The **registry** is the one file of a repository
@@ -400,37 +407,40 @@ a person has written down with a reason. A **draft** is a pack laid and not yet 
 where a harness looks for skills and where the repository keeps a link to each pack. The **catalog** is the generated
 page that lists every pack, every tool and the last proof.
 
-**What travels and what stays.** What is true of the tool travels in the pack: its records, its questions, its
-upstream sources and the packages and tools it covers. What is true of the repository stays in the registry: where
-each pin is held, the owner, the known gaps and the wanted tools. This split is what lets one team take another's pack.
+**What travels and what stays.** What is true of the tool must arrive with a pack that another repository takes: its
+records, its questions, its upstream sources and the packages and tools it covers. What is true of the repository
+stays in its registry: where each pin is held, the owner, the known gaps and the wanted tools. Whether the upstream
+sources and the covered packages live in the pack, or in the registry with a copy that `adopt` makes, is the spine's.
 
 **Where the contract starts, and where it leaves AD-10.** AD-10 was written for this estate; the Dream's Constraints
 say the Spec may change it. The product keeps AD-10's own split between the record, in the pack, and the registry, in
-the repository (INV-12). It changes what names a place, a station or a file of the estate, and six things besides,
-each with its reason in the last column.
+the repository (INV-12). It changes what names a place, a station or a file of the estate, and some things besides,
+each with its reason in the last column. The middle column gives the first plan as AD-10, the companions of its
+capabilities and its Stories have it.
 
-| Part | AD-10, for the estate | The product | Why it changes |
+| Part | The first plan, for the estate | The product | Why it changes |
 |---|---|---|---|
 | Where a pack lives | `.agents/skills/<pack>/`; a link in each link folder | A skills root that the repository names, `.agents/skills/` unless it says otherwise; link folders that it names | Most harnesses document `.agents/skills/`. Claude Code documents `.claude/skills/` only, and follows a link. VS Code's Copilot harness and Cursor's terminal product list other folders (T4). The layout is the repository's to choose |
 | What marks a pack | A name that ends in `-knowledge`, and a group of the estate's skill list | A key in the card's `metadata` that names the contract version (INV-18) | Neither of AD-10's marks exists in another repository, and without a mark the check cannot tell a pack that the registry lacks from any other skill |
 | A pack's name | Ends in `-knowledge` | The scaffold forms `<tool>-knowledge` from the tool's name. The standard holds the specification's rules for a name and none of its own | A suffix is a convention another repository may not share. The product's pages advise the tool's name in the skill's name, because Codex CLI shows a model the names of skills and no descriptions by default since 0.176.0 (T4) |
-| The card | At most 150 lines; `name` equal to the folder; `description`; `compatibility` only where a pack serves one harness; `metadata` with `draft: true`; it says where each version is read | The same limits and the same rule for `compatibility`. Every value of `metadata` is a string, so the mark is `draft: "true"`. A cap on the length of `description` (`E02`, line 8). The card names its pins and leaves where they are held to the registry | The specification defines `metadata` as a map of strings to strings (T4). A card that names one repository's files does not travel (INV-17) |
-| Snapshots | Under the file name each had in `.claude/docs/`, body unchanged | Any file name, directly under `references/` | The old names belong to the estate's move. The specification asks for references one level deep (T4) |
-| The record | `captured`, `refresh`, `verified-against` | Unchanged, and a pack that is no draft names at least one pin in each record (`E02`, line 4) | A pack that names no pin is never judged and reads as current for ever |
+| The card | At most 150 lines; `name` equal to the folder; `description`; `compatibility` only where a pack serves one harness; `metadata` with `draft: true`; it says where each version is read (the companion of SCRIBE-CAP-46) | The same limits. `compatibility` is allowed, and which packs carry it stays a test of the repository's own. Every value of `metadata` is a string, so the mark is `draft: "true"`. A cap on the length of `description` (`E02`, line 8). The card may say where each version is read by pointing at the registry | The specification defines `metadata` as a map of strings to strings (T4). Which pack serves one harness is a fact of the repository that the product cannot judge. Where a version is held differs from one repository to the next, so a card that points at the registry stays true when the pack is taken |
+| What a pack may hold | A card and `references/`; nothing is said of other fields or folders | Only the card fields that the specification defines, and of those not `allowed-tools`; no `scripts/` folder (INV-16) | A pack of knowledge needs to ask a harness for nothing |
+| Snapshots | Under the file name each had in `.claude/docs/`, body unchanged but for the lines that name a sibling snapshot's file | Any file name, directly under `references/` | The old names belong to the estate's move. The specification asks for references one level deep (T4) |
+| The record | `captured`, `refresh`, `verified-against` | Unchanged, and a pack that is no draft names at least one pin in each record and has at least one pin that the repository holds (`E02`, line 4) | A pack with no pin to judge is never judged and reads as current for ever |
 | Questions | `Answer:`, `Source:`, `Expect:`; at least ten; a draft is exempt | Unchanged | |
-| What a pack says of its tool | Upstream sources, and the packages and tools a pack covers, are rows of the registry | They are in the pack, in a file the spine names | They are true of the tool, not of the repository. In the registry, a pack taken by another repository would arrive without them |
+| What a pack says of its tool | Upstream sources, and the packages and tools a pack covers, are rows of the registry. A package that the estate's library catalog lacks is a finding | They arrive with a pack that is taken (`E13`). Whether they live in the pack, or in the registry with a copy that `adopt` makes, is the spine's. A package that a pack names and the repository does not use is listed, and is no finding (`E09`, line 2) | They are true of the tool, not of the repository, and a taken pack must not arrive without them. A family pack names packages that not every repository uses |
 | The registry | `docs/governance/knowledge-packs.toml`; six kinds of source, each a file of the estate | A path the repository names, with a default the spine sets. Sources are readers: named ones for lock formats, and general ones that follow a key in a TOML, JSON or YAML file, or a pattern in a text file, and that can choose one row of a list by the value of a field | The product cannot know an estate's files. Five of the estate's six kinds are in no package lock (T5); a general reader covers them without naming them |
 | A pin and its places | A lock pin speaks only for the environments and platforms it names | The same rule for every reader: a pin speaks for the places it names. A pin that names none is judged when the reader finds one version, and cannot be judged when it finds several | In most of the lock formats read, one package can stand at several versions by environment, platform, marker, group or path (T2). The rule for one version spares a repository that has one environment |
-| Known gaps | `[[known-gap]]` rows | Unchanged in shape (INV-12, INV-14) | |
-| The check | A script and a pixi task; exits 0, 1, 2; its message names the estate's runbook | A command of the installed product, same exits (INV-7). Its message names the product's page, or the page the repository's settings name (INV-8) | The pattern: another repository installs it. The setting lets a repository keep one runbook of its own |
+| Known gaps | `[[known-gap]]` rows, in "a list that only shrinks" (the companion of SCRIBE-CAP-47) | Unchanged in shape (INV-12). The check fails on a gap that has closed, and no command adds one (INV-14) | The first plan names no mechanism for the shrinking |
+| The check | A script and a pixi task; exits 0, 1, 2; its message names the runbook (the companion of SCRIBE-CAP-47) | A command of the installed product, same exits (INV-7). Its message names the product's page, or the page the repository's settings name (INV-8) | The pattern: another repository installs it. The setting lets a repository keep one runbook of its own |
 | Marks | Eight marks; a rule for what counts as a mark; a snapshot refreshed by addendum keeps the marks of its body; rules that turn the estate's two old marks into new ones | The eight marks and both rules. A repository lists the marks it has retired, and the standard refuses those in a snapshot refreshed by rewrite | The two old marks are of the estate's seven files. A list keeps the estate's test without the product knowing its history |
 | Tests of the standard | A meta-test in scribe's package for the standard, and one that holds the old folder empty | A checking command for the standard. The guard on the old folder stays the estate's test | A test inside a station's package cannot be installed |
-| Pages | A script; `docs/reference/knowledge/` | A command; a pages folder the repository names; plain Markdown | No docs site can be assumed |
+| Pages | A script; `docs/reference/knowledge/`; a draft is skipped | A command; a pages folder the repository names; plain Markdown; a draft is skipped | No docs site can be assumed |
 | Growth | Twelve names, counted in the estate's skill list; "A snapshot under 300 lines joins a family pack" | Counted in the registry. The 300 lines are read as: a pack that is no draft and whose only snapshot is shorter fails (`E02`, line 6). Whether the two numbers are fixed is the Dream's question 17 | The estate's list is the estate's. A short snapshot inside a family pack has already joined one |
 | Scaffold | A script and a template folder; it also adds the name to the estate's group | A command; the template is inside the package; it adds the registry row and the links | The estate's group is the estate's (see [What the first plan becomes](#what-the-first-plan-becomes)) |
 | Coverage | `packages`, judged against the estate's library catalog | Judged against the names the readers find declared in the repository's manifests, or against a list file the repository names | The library catalog is a page of the estate |
-| Proof | A script that refuses without `--operator-ask`; one harness for each run; sessions with the tools that read and search files and no other; one copy holds the pack; grading runs again on recorded transcripts | A command, with the same rules (INV-3), and two changes. Neither copy holds the pack's questions file. Where a harness cannot limit a session's tools, the row says so | The questions file holds each answer and the text expected, so a session that can read it is handed the key. Not every harness has a flag for its tools: the estate's live probe notes two (T5) |
-| Names other stations use | A doctor source, four seed artifacts, two flags, a task name | None | The product has no stations. The estate may keep its names for what wraps the product |
+| Proof | A script that refuses without `--operator-ask`; one harness for each run; sessions with the tools that read and search files and no other; one copy holds the pack; grading runs again on recorded transcripts | A command, with the same rules (INV-3), and three additions. Neither copy holds the pack's questions file. The product starts no session whose tools it cannot limit; a person may run such a harness by hand, and the row says so. A question on which a transcript shows a read outside the scratch copy counts for neither side | The questions file holds each answer and the text expected, so a session that can read it is handed the key, and so is one that reads the repository itself by its path. Not every harness has a flag for its tools: the estate's live probe notes two (T5) |
+| Names other stations use | A doctor source, four seed artifacts, two flags and the runbook's path; the task names of the check and the scaffold | None | The product has no stations. The estate may keep its names for what wraps the product |
 
 **Seams.** The outside things the product touches, and how.
 
@@ -476,10 +486,10 @@ for each harness, and taking a pack. The Spec gives each capability its id; this
 
 | Capability | What it lets someone do | Owning epics | OKRs moved |
 |---|---|---|---|
-| **Install** | Bring the product into a repository and prepare it with one command | E01 | OKR-4, OKR-6 |
+| **Install** | Bring the product into a repository and prepare it with one command | E01 | OKR-2, OKR-4, OKR-6 |
 | **Pack format and standard** | Know that every pack has one shape, and stay within the limits of growth | E02 | OKR-1, OKR-2, OKR-4 |
 | **Scaffold** | Lay a new pack from one command | E03 | OKR-2, OKR-4 |
-| **Registry** | Say where the repository holds each version | E04 | OKR-3, OKR-5 |
+| **Registry** | Say where the repository holds each version | E04 | OKR-2, OKR-3, OKR-5 |
 | **Currency check** | Be told on a pull request that a pack is behind | E05 | OKR-1, OKR-2, OKR-3 |
 | **Refresh procedure** | Bring a pack up to date by one set of steps | E06 | OKR-1, OKR-2 |
 | **Skill** | Have any harness learn to use the product | E07 | OKR-8 |
@@ -497,8 +507,10 @@ line 1), against fixture packs made by hand. It answers whether one check can be
 never seen (T2). The epics then build in the order of the diagram, and each epic's "Done when" needs nothing of a
 later one.
 
-**Least certain:** `E10`. No harness has a live run on record in the estate, a harness's command line changes without
-notice, and one harness now hides skill descriptions from the model by default (T4). In release Keep, `E04` is least
+**Least certain:** `E10`. Three of the seven harnesses had a binary on the operator's machine on 2026-12-19, Claude
+Code, Cursor and Antigravity, and none has a live run on record (`docs/how-to/configure-your-coding-agent.md`). A
+harness's command line changes without notice, and one harness now hides skill descriptions from the model by default
+(T4). In release Keep, `E04` is least
 certain, for the reason above.
 
 A numbered line is saved here for its epic's own document, which carries it or says why it does not.
@@ -539,7 +551,7 @@ flowchart LR
 
 *Release Keep.*
 
-- **Capabilities:** Install. **Moves:** OKR-4, OKR-6. **Needs:** a channel (the Dream's question 4).
+- **Capabilities:** Install. **Moves:** OKR-2, OKR-4, OKR-6. **Needs:** a channel (the Dream's question 4).
 - **Delivers:** a person installs a built package of a release and runs `[NAME] init`. The repository then holds a
   registry and the settings that name the skills root, the link folders and the pages folder. From `E03` on, `init`
   with a tool's name also lays that tool's pack in draft, which is the Dream's "One command".
@@ -549,7 +561,7 @@ flowchart LR
 Saved for this epic:
 
 1. `init` shall write the registry and the settings, and a first pack where a tool is named (`E03`, line 4), and
-   nothing else. It shall print each path it wrote (INV-10). *Check: a file system watch on a fixture repository.*
+   nothing else (INV-10). It shall print each path it wrote. *Check: a file system watch on a fixture repository.*
 2. IF the repository already holds a registry, THEN `init` shall write nothing and exit 2. *Check: a second run.*
 3. The product shall run in a repository that holds no Python project. *Check: a fixture repository of JavaScript
    alone, with the product installed as a tool.*
@@ -577,19 +589,22 @@ Saved for this epic:
 2. Each `Expect:` string of a question shall be in the text under the heading that its `Source:` names, so that a
    refresh which removes an answer fails (AD-10). *Check: a fixture whose snapshot lost the answer.*
 3. A pack that is no draft shall hold at least ten questions (AD-10). *Check: fixtures with nine and with ten.*
-4. A pack that is no draft shall name at least one pin in each record. *Check: a fixture with an empty record.*
+4. A pack that is no draft shall name at least one pin in each record, and at least one of its pins shall be one that
+   the repository holds (`E05`, line 1). *Check: a fixture with an empty record; a fixture whose every pin is marked as
+   not held.*
 5. WHEN the registry lists more packs than the limit, the standard shall fail and say that a full list is answered by
    a family pack (ruling 8, twelve packs). *Check: fixtures at the limit and one over.*
 6. IF a pack that is no draft holds one snapshot, and that snapshot is shorter than the line limit, THEN the standard
-   shall fail and say that it joins a family pack (ruling 8, 300 lines; the reading is in
-   [the contract](#the-pack-contract)). *Check: fixtures of 299 and 300 lines.*
+   shall fail and say that it joins a family pack. *Ruling 8 gives the 300 lines; that it is a lone short snapshot
+   which fails is this document's reading, proposed. Check: fixtures of 299 and 300 lines.*
 7. The standard shall know the eight marks, shall count a bracket as a mark only as AD-10's rule says, and shall
    refuse, in a snapshot refreshed by rewrite, a mark that the repository's settings list as retired. A snapshot
    refreshed by addendum keeps the marks of its body (AD-10). *Check: a rewrite fixture with a retired mark fails; the
    same body marked as an addendum passes.*
 8. A card's `description` shall hold at most 400 characters. *Proposed: the specification allows 1,024, and one
    harness gives all skills together 8,000 characters when it does not know the size of its context (T4).*
-9. For a draft, the standard shall list each part that is still missing, and shall exit 0 (the Dream, *Making one*).
+9. A draft is exempt from lines 3, 4 and 6, and from no other rule. For those three the standard shall list what the
+   draft still lacks and shall not fail for it (the Dream, *Making one*; AD-10 for the count of questions).
 10. The standard shall hold INV-15, INV-16, INV-17 and INV-18.
 
 ### E03: Lay a new pack from one command
@@ -605,8 +620,9 @@ Saved for this epic:
 
 1. IF a pack of that name exists, THEN the command shall write nothing and exit 2 (the first plan's Story 54.1).
    *Check: a second run.*
-2. The command shall form the pack's name from the tool's name, `<tool>-knowledge`, and shall take another name, the
-   owner, the refresh mode and the snapshot's file name where the person gives them (AD-10, but for the name).
+2. The command shall form the pack's name from the tool's name, `<tool>-knowledge`, in the letters that the
+   specification allows for a name. It shall take another name, the owner, the refresh mode and the snapshot's file
+   name where the person gives them (AD-10, but for the name).
 3. The template shall be inside the installed package. A repository may name a template folder of its own.
    *Check: a fixture with its own template.*
 4. WHEN `init` is given a tool's name, it shall lay that tool's pack by the same code (`E01`). *Check: the two ways
@@ -616,7 +632,7 @@ Saved for this epic:
 
 *Release Keep. Its first four lines are the thin path.*
 
-- **Capabilities:** Registry. **Moves:** OKR-3, OKR-5. **Needs:** `E01`.
+- **Capabilities:** Registry. **Moves:** OKR-2, OKR-3, OKR-5. **Needs:** `E01`.
 - **Delivers:** the registry, and the readers that turn one of its rows into the versions a repository holds.
 - **Done when:** for each named reader, a fixture file gives the reader's whole answer, every version with its place;
   and a fixture of each of the estate's six kinds of source is read by a reader that does not know the estate.
@@ -654,15 +670,17 @@ Saved for this epic:
 
 1. A record and its registry row shall join on the pin's name, both ways: a pin in one and not in the other is a
    finding, and so is a pack or a snapshot that only one of them has (AD-10, *The join*). A registry row may say that
-   the repository does not hold a pin; the join then asks nothing of it. *The second sentence is proposed, for `E13`.*
+   the repository does not hold a pin; the join then asks nothing of it, and the check lists every pin so marked.
+   *The second sentence is proposed, for `E13`.*
 2. The check shall hold the rules `equal` and `floor` (AD-10). Whether a third rule joins, such as the same minor
    version, is the spine's, and OKR-3 measures the need.
 3. The check shall hold INV-14 for known gaps, and shall list every known gap in its output, green or red.
 4. The check shall offer its findings in a form a program reads, so that a tool of the repository can show them
    without importing the product. *Check: the output parses, and holds what the message holds.*
 5. The product's pages shall say how to run the check on a pull request: as a step of a workflow, and as a local hook
-   of pre-commit. pre-commit reads a hook's manifest from the root of the repository it clones, so a hook cannot be
-   served from the product's folder; a mirror repository or a local hook are the ways T3 found.
+   of pre-commit. pre-commit reads a hook's manifest from the root of the repository it clones (T3). Of the three ways
+   T3 found, a manifest at this repository's root would serve one product of several, a mirror repository is a
+   repository of the product's own, which ruling 10 refuses, and a local hook is the one left.
 
 ### E06: Refresh a pack by one procedure
 
@@ -684,6 +702,7 @@ Saved for this epic:
    (`.agents/skills/conda-forge-expert/tests/meta/test_upstream_snapshot_currency.py`).
 3. The page shall hold the eight marks and what each means (AD-10).
 4. The last step of adding a pack shall remove the draft mark (AD-10).
+5. The page shall say when a tool gets a pack of its own and when it joins a family pack (ruling 8).
 
 ### E07: Teach a harness to use the product
 
@@ -711,15 +730,14 @@ Saved for this epic:
 - **Capabilities:** Page generator. **Moves:** OKR-2, OKR-9. **Needs:** `E05`.
 - **Delivers:** `[NAME] pages` writes, into the pages folder, a catalog, a page for each card and a page for each
   snapshot (ruling 6, "Full snapshots too"), as plain Markdown.
-- **Done when:** `--check` exits 0 on a fixture tree, and 1 after the registry, a pack or the proof rows change, and
-  writes nothing.
+- **Done when:** `--check` exits 0 on a fixture tree, and 1 after the registry or a pack changes, and writes nothing.
 
 Saved for this epic:
 
 1. The generator shall hold INV-10 and INV-11.
-2. The catalog shall show for each pack its tools, its snapshots, the versions in each record, whether it is a draft,
-   its known gaps and its last proof. It shall not say whether a pack is behind (INV-11).
-3. A draft shall have a row in the catalog and no page (AD-10).
+2. The catalog shall show for each pack its tools, its snapshots, the versions in each record and its known gaps, and
+   from `E10` on its last proof. It shall not say whether a pack is behind (INV-11).
+3. The generator shall skip a draft (AD-10; INV-15).
 4. A repository may publish cards and the catalog without the snapshots. *Proposed: a snapshot can hold another
    project's text, and its licence is the repository's to weigh. The estate publishes all three, by ruling 6.*
 
@@ -738,9 +756,12 @@ Saved for this epic:
 1. "Uses" shall mean the names that a reader finds declared in the manifests the registry names, or the names in a
    list file that the repository names in their place: one name to a line, with a group where the repository wants
    one. *The second route is the estate's, whose own code writes the file from its library catalog.*
-2. A pack's `packages` that names a package no such source holds shall be a finding. Its `tools` are not judged
-   (AD-10, *Coverage*).
+2. A package that a pack names and no such source holds shall be listed as not used here, and shall be no finding. A
+   pack's `tools` are not judged (AD-10). *The first sentence changes AD-10, which fails on such a package: a family
+   pack that another repository takes names packages that repository may not use.*
 3. Rows of wanted tools are the owner's. No command shall write one (AD-10).
+4. This epic adds readers for the names a repository declares, in `pixi.toml`, `pyproject.toml` and `package.json`.
+   *Proposed; the spine fixes the list.*
 
 ### E10: Show that a pack helps, or that it does not
 
@@ -749,8 +770,8 @@ Saved for this epic:
 - **Capabilities:** Proof. **Moves:** OKR-2, OKR-7. **Needs:** `E08`.
 - **Delivers:** on a person's ask, `[NAME] prove <pack>` asks each of the pack's questions in a session that has the
   pack and in one that does not, and writes one row. The catalog shows the last row for each pack.
-- **Done when:** on recorded transcripts the grading scores a run and marks a pack with no gain; and one real run on
-  one harness, on the operator's ask, writes a row.
+- **Done when:** on recorded transcripts the grading scores a run and marks a pack with no gain; one real run on one
+  harness, on the operator's ask, writes a row; and the catalog's `--check` exits 1 after a proof row changes.
 
 Saved for this epic:
 
@@ -758,15 +779,19 @@ Saved for this epic:
 2. The two sessions shall run on scratch copies outside the repository. Neither copy shall hold the pack's questions
    file. The copy for the second session shall hold no file of the pack: not its folder, its links or its pages.
    *Check: a listing of both copies.*
-3. WHERE a harness lets a caller name the tools of a session, each session shall have the tools that read and search
-   files and no other (AD-10). Where it does not, the row shall say so.
+3. Each session that the product starts shall have the tools that read and search files and no other (AD-10). IF a
+   harness gives a caller no way to limit a session's tools, THEN the product shall not start it. A person may run it
+   by hand (line 5).
 4. An answer agrees when it holds every `Expect:` string of its question, letter case set aside (AD-10).
 5. The grading shall run again on recorded transcripts with no session and no ask (AD-10). A person may capture
-   transcripts by hand from a harness the product cannot start; the row then says so.
+   transcripts by hand from a harness the product cannot or shall not start; the row then says so, and says that the
+   tools were not limited.
 6. The row shall hold the pack, the date, the harness and its version, the model where the harness names it, the count
    of questions, the count that agreed with the pack and without it, and how the run was made. The answers stay
    outside the tree (AD-10, but for the version, the model and how the run was made).
 7. A result shall never be averaged over harnesses or over packs.
+8. WHERE a transcript shows that a session read a file outside its scratch copy, that question shall count for
+   neither side, and the row shall say how many were set aside.
 
 ### E11: Name each upstream release no pack has read
 
@@ -801,7 +826,8 @@ Saved for this epic:
 
 Saved for this epic:
 
-1. No row shall stand above its evidence. *Check: each row's evidence is a file of the product's folder.*
+1. No row shall stand above its evidence. *Check: each row names its evidence; for the product's own table, a file of
+   the product's folder.*
 2. A row whose vendor page was read more than 90 days ago shall be marked as old. *Proposed: on 2026-12-25 one
    vendor's pages had moved to another host, and one harness had stopped showing skill descriptions to the model by
    default (T4).*
@@ -848,11 +874,19 @@ stays or changes with it. No file that AD-10 names as a script of this repositor
 
 | Lines | What they become |
 |---|---|
-| SCRIBE-CAP-47 and SCRIBE-REQ-31, one registry, one offline check and one runbook | Stay. The registry is in the product's form at the estate's own path. The check is the installed product's. The one runbook is the estate's page: the estate's settings name it, the check's message names it (INV-8), and it points to the product's page for the general steps |
-| SCRIBE-CAP-49 and SCRIBE-REQ-35, one command lays a new pack | Stay. The one command is a task of the estate that calls the product's scaffold and then writes the pack's name into the estate's skill list. The other way is that the estate's skill check learns to read the product's registry; the rewrite of Story 54.1 chooses |
-| SCRIBE-CAP-50 and SCRIBE-REQ-37, a pack's questions with and without the pack | Stay. The estate runs the product's proof on the operator's ask and keeps the rows |
-| DOCTOR-CAP-116 and DOCTOR-REQ-45, name each upstream release no pack has read | Stay. Doctor's source calls the installed product's watch and reports what it says, as advice |
+| SCRIBE-CAP-47 and SCRIBE-REQ-31, one registry, one offline check and one runbook | Stay. The registry is in the product's form at the estate's own path. The check is the installed product's. The one runbook is the estate's page: the estate's settings name it, the check's message names it (INV-8), and it points to the product's page for the general steps. The companion's clause that puts upstream sources in the registry follows the spine's choice |
+| SCRIBE-CAP-49 and SCRIBE-REQ-35, one command lays a new pack | Stay. The one command is a task of the estate that calls the product's scaffold and then writes the pack's name into the estate's skill list. The other way is that the estate's skill check learns to read the product's registry; the rewrite of Story 54.1 chooses. Three clauses of the companion change: the script, the template folder, and the refusal of a name that does not end in `-knowledge`, which the estate may keep as a rule of its own task |
+| SCRIBE-CAP-50 and SCRIBE-REQ-37, a pack's questions with and without the pack | Stay. The estate runs the product's proof on the operator's ask and keeps the rows. The companion's rule for a session's tools stands (`E10`, line 3) |
+| DOCTOR-CAP-116 and DOCTOR-REQ-45, name each upstream release no pack has read | Stay. Doctor's source calls the installed product's watch and reports what it says, as advice. The companion's clause that scribe's registry names the upstream sources follows the spine's choice |
 | MARSHL-CAP-315 and MARSHL-REQ-271, `marshal seed` lays the knowledge-pack pattern | Both texts change, because both name four files the seed no longer lays. The seed names the product as a dependency that it verifies and never installs, and tells an adopter the product's first command |
+
+**Two more capabilities, whose companions name a tool the product now holds.** The brief of this document named
+five; the second check found these.
+
+| Lines | What they become |
+|---|---|
+| SCRIBE-CAP-46 with SCRIBE-REQ-30 and SCRIBE-REQ-38, each knowledge base is a pack | Stay. The companion's clause that scribe's meta-test of the pack standard passes becomes: the installed product's check passes. Its clause on what a card says stands |
+| SCRIBE-CAP-48 with SCRIBE-REQ-32 and SCRIBE-REQ-36, recall and published pages | Stay. The companion names `scripts/docs_knowledge_pages.py`; that clause becomes the product's generator. Recall is untouched |
 
 **The ten held entries.**
 
@@ -864,24 +898,30 @@ stays or changes with it. No file that AD-10 names as a script of this repositor
 | scribe 52.2 | A generator script writes the catalog, cards and snapshots | Rewritten as wiring: the product's generator writes into the estate's docs folder, and the docs map lists the pages. `scripts/docs_knowledge_pages.py` is not written | Show |
 | scribe 52.3 | The catalog lists each library of the estate with its pack or none, by section | Rewritten: estate code writes the list file of `E09`, line 1 from the library catalog, with its sections as groups, and the estate keeps its wanted rows | Show |
 | scribe 54.1 | A scaffold script, a pixi task and a template folder | Shrinks to wiring: a task of the estate calls the product's scaffold and sees to the estate's skill list, as the row for SCRIBE-CAP-49 says. The script and the template folder are not written | Keep |
-| scribe 54.2 | The standard caps the names and says when a tool joins a family pack | Shrinks to configuration: the limits are the product's standard, and the estate's numbers stand in its registry if the Dream's question 17 lets a repository set them. It still covers SCRIBE-REQ-38 | Keep |
+| scribe 54.2 | The standard caps the names and says when a tool joins a family pack | Shrinks to configuration: the limits are the product's standard, and the estate's numbers stand in its registry if the Dream's question 17 lets a repository set them. The rule for when a tool joins a family pack is on the product's page (`E06`, line 5). It still covers SCRIBE-REQ-38 | Keep |
 | scribe 55.1 | A proof script | Rewritten: the estate runs the product's proof on the operator's ask. `scripts/knowledge_proof.py` is not written. It still needs a person | Prove |
 | doctor 90.1 | A doctor source reads the registry's upstream rows | Rewritten: a thin source that calls the product's watch | Prove |
-| marshal 143.1 | The seed lays a registry, a template pack, the check and the runbook | Rewritten: one entry of the seed's manifest in its class of dependencies that are verified and never installed, and the product's command added to the commands the seed already probes on the path, as it does for four tools today (T5). Its open question, how the seed lays a folder of several files, falls away | Keep, and the channel |
+| marshal 143.1 | The seed lays a registry, a template pack, the check and the runbook | Rewritten: one entry of the seed's manifest in its class of dependencies that are verified and never installed, and the product's command added to the commands the seed already probes on the path, as it does for four tools today (T5). The seed's page tells an adopter the product's first command. Its open question, how the seed lays a folder of several files, falls away | Keep, and the channel |
 
 **The order changes.** In the first plan the registry arrives with 51.1, after both pack Stories. With the product
 the registry arrives with the first pack, so 50.1 carries Kedro's rows and 50.2 the other four packs' rows.
 
-**Entries that are not held and that this touches.** Each needs a look at its rewrite; none needs a hold.
+**Entries that are not held and that this touches.** The first three need their text changed before they are built.
+None needs a hold of its own: 50.2 and 52.1 wait behind 50.1, and steward 181.2 behind 51.1, and both of those are
+held.
 
-- Scribe 50.2 proves its four packs with "the pack-standard test", the meta-test that is no longer written. Its proof
-  moves to the product's check. Its content move and its guard on the old folder do not change.
+- Scribe 50.2 proves its four packs with "the pack-standard test", the meta-test that is no longer written. Most of
+  that proof moves to the product's check. Two clauses do not: that `egm-knowledge` alone carries `compatibility`, and
+  that no card names a harness as its only reader. They stay a test of the estate's. 50.2 also writes its four packs'
+  rows of the registry. Its content move and its guard on the old folder do not change.
 - Scribe 52.1, recall from the packs, stays scribe's. It reads a card's `draft: true`, which the contract writes as
   `draft: "true"`, and it reads the pack's layout as the contract fixes it.
 - Steward 181.2 has the estate's refresh page name `knowledge-currency-check`, which stays the name of the estate's
-  task. Its lane clause rests on the job that runs scribe's meta tests, which no longer hold the pack standard. Its
-  probe reads the pack names from the estate's skill list.
-- Steward 181.1 makes the group of the estate's skill list that the row for SCRIBE-CAP-49 leans on.
+  task. Its lane clause rests on two things: the job that runs scribe's meta tests, which no longer hold the pack
+  standard, and the detectors workflow, which runs every repo-scope detector and so carries the check. Its probe
+  reads the pack names from the estate's skill list.
+- Steward 181.1 makes the group of the estate's skill list that the row for SCRIBE-CAP-49 leans on. It needs no
+  change.
 
 Not read for this document: mason 53.1, scribe 53.1 to 53.3, the two bug entries and the spike of the first plan.
 Nothing in the product names them.
@@ -916,7 +956,7 @@ this document, and the operator can overturn it.
 | Question | Where this document stands |
 |---|---|
 | 4, the channel | Carried to the operator. Fixed here: only a built package of a release (INV-2), so an install from a path of this repository's source is no channel |
-| 7, the capabilities of the first plan | Answered as a proposal in [What the first plan becomes](#what-the-first-plan-becomes): four capability lines stay, one changes its text with its requirement line, none retires |
+| 7, the capabilities of the first plan | Answered as a proposal in [What the first plan becomes](#what-the-first-plan-becomes): of the five, four capability lines stay and one changes its text with its requirement line; two more keep their lines and change a clause of their companions; none retires |
 | 8, the seed | Answered as a proposal in the same section: the seed verifies the product as a dependency and lays no copy of it |
 | 9, other version files | Answered in `E04`: named readers for lock formats, general readers for a key in a file, every answer a list with its place. The spine fixes the list of readers |
 | 10, the harnesses and who proves | Half answered: `E12` says what a claim is, at three levels. Which harnesses the releases must reach, and who runs the sessions, is carried to the operator |
@@ -961,7 +1001,7 @@ Each has its options, and the first is the recommendation.
 | Harnesses change how they load skills | A pack that loaded last month does not load today | `E12` dates every row and marks old ones; the product writes only folders that a vendor's page names |
 | A lock format changes | The check reads a file wrongly | A reader refuses a format version it does not know (`E04`, line 3). `pixi.lock` has had seven format versions (T2) |
 | The check is too loud | People loosen pins, take pins out or write gaps until it is quiet | OKR-3 and three counter-metrics measure it; a third rule is held ready |
-| A pack carries text that steers an agent wrongly, by mistake or by intent | Every agent in the repository follows it | INV-16 narrows what a pack can ask of a harness, and says what it cannot promise. A taken pack is pinned by the Skills CLI's lock. Reading what a snapshot says stays a person's review |
+| A pack carries text that steers an agent wrongly, by mistake or by intent | Every agent in the repository follows it | INV-16 narrows what a pack can ask of a harness, and says what it cannot promise. A pack brought by the Skills CLI is pinned by that tool's lock; one brought by a copy is pinned by nothing but the repository's own history. Reading what a snapshot says stays a person's review |
 | One maintainer | Fixes wait | The product is small by design: a command-line tool with no service |
 
 ## Assumptions

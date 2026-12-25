@@ -1,17 +1,20 @@
-# Review of prd-knowledge-packs-2026-12-25, version 1.0.0
+# Reviews of prd-knowledge-packs-2026-12-25, versions 1.0.0 and 1.1.0
 
-## What was reviewed, by whom, and what came of it
+## The first review: what was reviewed, by whom, and what came of it
 
 One fresh session read version 1.0.0 of the PRD and the five research digests on 2026-12-25, as committed at
 `62118331`. It had no part in writing them, changed no file, ran no test and used no web tool. It was asked for false
 statements of fact, quotes that differ from their source, requirements that nobody ruled, gaps against the brief, and
 faults of internal consistency. Its findings follow as it wrote them: 8 blockers, 33 should-fix and 13 notes. Every
-line number is a line of version 1.0.0 at that commit, not of the document as it stands now.
+line number is a line of version 1.0.0 at that commit, not of the document as it stands now. Where the reviewer wrote a
+capability or requirement id without its prefix, the prefix is added here, because the repository's citation check
+asks for it; nothing else of the findings is changed.
 
 The author checked against the tree the findings that rest on a fact of the tree (B1, B2, B4, B5, B8, S13, S15, S16,
 S17 and N9), and each held. The others are contradictions inside the document and were read there. Version 1.1.0 of
 the PRD, and the corrected digest `t5-estate-prior-art.md`, answer them; the last section of this file says how,
-finding by finding. One finding is answered in part and carried to the operator (S10).
+finding by finding. One finding is answered in part and carried to the operator (S10). A second session then checked
+those answers; its findings and their answers are the second half of this file.
 
 Path aliases (all relative to the worktree root):
 
@@ -48,7 +51,7 @@ The Blockers list holds only the four kinds the brief names. The contradictions 
 **B4. "None retires, because each still covers a requirement line that stays" is false for marshal, and MARSHL-REQ-271 is left out.**
 - Where: `PRD:765`, `PRD:776`.
 - Evidence: `T/initiative-pyforge-marshal/initiative-pyforge-marshal.md:310` "MARSHL-REQ-271 (FR-271): `marshal seed` shall lay the knowledge-pack pattern: a registry and template pack it seeds, a check and runbook it keeps current ← MARSHL-CAP-315". The requirement has the words of the capability that the PRD says must change. The PRD never names it.
-- True if: REQ-271 is listed as changing with CAP-315.
+- True if: MARSHL-REQ-271 is listed as changing with MARSHL-CAP-315.
 
 **B5. "What does not change. Scribe 50.2 ..." is false. 50.2 is proved by the meta-test that the PRD says will not be written.**
 - Where: `PRD:793-794`, against the 50.1 row at `PRD:782`.
@@ -149,8 +152,8 @@ The Blockers list holds only the four kinds the brief names. The contradictions 
 
 **S15. Two estate outcomes are no longer met as written.**
 - Where: `PRD:772-773`.
-- Evidence: CAP-49 and 54.1: `S54.1:24` requires the pack's "name in the estate list's knowledge group"; the product's scaffold adds only row and links (`PRD:372`), and the script "is not written", so `skill-lock-check` reds after the one command. CAP-47 and REQ-31 say "one runbook"; the PRD makes two pages, and INV-8's message names the product's page while `S51.1:30` and `:71` require the estate runbook's path.
-- True if: the PRD says who writes the group name, and which single page the message names (or REQ-31 changes).
+- Evidence: SCRIBE-CAP-49 and 54.1: `S54.1:24` requires the pack's "name in the estate list's knowledge group"; the product's scaffold adds only row and links (`PRD:372`), and the script "is not written", so `skill-lock-check` reds after the one command. SCRIBE-CAP-47 and SCRIBE-REQ-31 say "one runbook"; the PRD makes two pages, and INV-8's message names the product's page while `S51.1:30` and `:71` require the estate runbook's path.
+- True if: the PRD says who writes the group name, and which single page the message names (or SCRIBE-REQ-31 changes).
 
 **S16. The statement about steward 181.2 does not match the entry.**
 - Where: `PRD:795-796` "untouched ... except that the lane of steward 181.2 calls the installed check."
@@ -293,14 +296,14 @@ The Blockers list holds only the four kinds the brief names. The contradictions 
 - No test, detector, `pixi` or `uv` command was run.
 - Departure from the working rules: several read-only Python checks (lock parse, TOML entry dump, manifest count) ran inline by heredoc instead of from a saved script. I also listed `~/.local/bin` and ran `command -v` to check which harnesses are installed, and used `git diff` to read.
 
-## What became of each finding
+## What became of each finding of the first review
 
 "PRD" is version 1.1.0. A section is named by its heading, an epic line as `E02`, line 4.
 
 | Finding | Answer |
 |---|---|
 | B1 | Fixed. *Problem and users* now says that the other six carry no record a program can read |
-| B2 | Fixed. The PRD says which three harnesses had a binary on 2026-12-19, from the how-to's table, in *OKRs*, *Epic map* and question 10. T5 is corrected the same way |
+| B2 | Fixed. The PRD says which three harnesses had a binary on 2026-12-19, from the how-to's table, in *OKRs* and question 10, and since version 1.2.0 in *Epic map*. T5 is corrected the same way |
 | B3 | Fixed: "in no package lock", in the contract's table and in *Alternatives considered* |
 | B4 | Fixed. *What the first plan becomes* names each capability with its requirement line, MARSHL-REQ-271 among them, and its rule no longer says that every line stays |
 | B5 | Fixed. Scribe 50.2 stands under *Entries that are not held and that this touches*, with its proof moved to the product's check |
@@ -347,9 +350,191 @@ The Blockers list holds only the four kinds the brief names. The contradictions 
 | N5 | Fixed. OKR-8 lists the seven |
 | N6 | Fixed. Question 4's row speaks of a pending publisher |
 | N7 | Fixed: "several tools", two of them named |
-| N8 | Fixed. *Why now* names the one project that could not be opened |
+| N8 | Fixed. *Why now* mentions the one project that could not be opened; T1 holds its name |
 | N9 | Fixed. A general reader can choose one row of a list (`E04`, line 6); T5 names the file that holds the plugin's commit |
 | N10 | Fixed. The contract's table gives grading of recorded transcripts as AD-10's |
 | N11 | Fixed. `E09`, line 1 gives the list file's form, and the row for scribe 52.3 says who writes it and how sections become groups |
 | N12 | Answered in question 17's row: the message is the same whatever the number |
 | N13 | Fixed. INV-3 says that grading needs no ask |
+
+## The second check: version 1.1.0
+
+A second fresh session read version 1.1.0 as committed at `bba2ab2e`, with the first review and the table above. It
+was asked which answers do not hold and what the revision broke. Its findings follow as it wrote them, with the same
+change of id prefixes: 12 answers that did not hold, 4 new blockers, 8 new should-fix and 10 notes. Every line number
+is a line of version 1.1.0 at that commit. Version 1.2.0 answers them, and the table after the findings says how. No
+third session has read version 1.2.0.
+
+Aliases. `PRD` = the PRD. `T` = `_bmad-output/program-pyforge/tickets`. `SPINE` = scribe's architecture spine under
+`T/initiative-pyforge-scribe/`. `CAPS` = `T/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md`.
+`DCAPS` = the same file for doctor. `S50.1`, `S50.2`, `S181.2` = the story files. `DREAM` = `docs/dreams/knowledge-packs.md`.
+`T1` to `T4` = the research digests.
+
+### Answers that do not hold
+
+12 of 54. The other 42 are in place (S6 subject to blocker 4, S16 to note 1, S28 to should-fix 7).
+
+- **B2** (minor). The answer says the Epic map names the three harnesses. It names none. `PRD:500`: "No harness has a
+  live run on record in the estate". True if the answer drops "Epic map" or the line names them.
+- **B4.** The answer says the section "names each capability with its requirement line". SCRIBE-CAP-46 and SCRIBE-CAP-48 (and
+  SCRIBE-REQ-30, 32, 36) are nowhere in the PRD, though 50.1, 50.2, 52.2 and 52.3 cover them. `PRD:849-855`. See
+  should-fix 1.
+- **B5.** Two of 50.2's proofs have no home in the product's check. `PRD:877-878`. `S50.2:60`: "its `compatibility`
+  field names Claude Code and the EGM plugin | the pack-standard test"; `S50.2:62`: "none names a harness as its only
+  reader; `egm-knowledge` alone carries `compatibility` | the pack-standard test". E02 holds neither rule. True if the
+  PRD says both stay an estate test.
+- **B7.** `PRD:379-380`: "one harness documents card fields that run commands (T4)". `T4:38` lists `hooks` and `shell`
+  as field names only; T4 nowhere says a card field runs a command. True if a source that says so is cited, or the claim
+  is cut to the field names.
+- **S7.** E08 still needs a later epic. `PRD:714`: "1 after the registry, a pack or the proof rows change". The proof
+  row is defined by E10, line 6 (`PRD:767`). True if that clause moves to E10.
+- **S18.** A pack that is no draft can still verify nothing. `PRD:656-657`: "A registry row may say that the repository
+  does not hold a pin; the join then asks nothing of it." Mark every pin so and the check is green for ever. E02, line 4
+  reads records only; the counter-metric (`PRD:211`) counts pins taken out of records only. True if at least one pin
+  must be held, or marked pins are counted.
+- **S20.** `PRD:964`: "A taken pack is pinned by the Skills CLI's lock." E13 also takes a pack brought "by a copy"
+  (`PRD:816`) and the product keeps no digest (`PRD:826-827`). A copied pack is pinned by nothing. True if the claim is
+  limited to the CLI route.
+- **S23.** The target does not follow from the cap. `PRD:218` counts "pack names and descriptions" against "The cap of
+  `E02`, line 8, times the number of packs". `PRD:590` caps the `description` only; a name may hold 64 (`T4:19`). True
+  if the row counts descriptions, or the cap covers both.
+- **S24.** `PRD:119`: "Two tools were found that fail a build when a skill's recorded version is behind, TanStack Intent
+  and `skills-check`." `T1:102`: "skills-check: which exit code `check` itself returns for a stale skill was not
+  confirmed." True if the claim carries that limit.
+- **S26.** `PRD:665`: "a mirror repository or a local hook are the ways T3 found." `T3:114`: "A pre-commit hook needs a
+  manifest at the repository root, a mirror, or a local hook." T3 found three. The mirror is a "second repository"
+  (`T3:88`), which ruling 10 refuses for the product. True if all three are named and the refused ones marked.
+- **N4.** INV-15 still gives AD-10 more than it says (`PRD:373-374`), and only "the last clause" is marked. See blocker 3.
+- **N8** (minor). The answer says *Why now* "names the one project that could not be opened". `PRD:125-126` gives no
+  name. True if it does, or the answer says "mentions".
+
+### New blockers
+
+1. **The card row is false about AD-10, drops a Dream outcome without saying so, and cites INV-17 for what INV-17
+   allows.** `PRD:417`, column "AD-10, for the estate": "it says where each version is read". `SPINE:137` (Layout) says
+   no such thing of the card; `SPINE:140` says it of the registry. The rule is the Dream's (`DREAM:154-155`: "A short
+   card says when to open the pack, how its sources rank and where each version is read."), SCRIBE-CAP-46's
+   (`CAPS:199`) and `S50.1:23`'s. The reason given, "A card that names one repository's files does not travel (INV-17)",
+   meets `PRD:382`: "Prose may name any path." True if the rule is attributed to the Dream and SCRIBE-CAP-46, the departure is
+   stated, and the reason stands on its own.
+2. **Two more cells give AD-10 what it does not hold.** `PRD:425`: "its message names the estate's runbook"; `SPINE:142`
+   (Check) says nothing of the message (that is SCRIBE-CAP-47, `CAPS:203`). `PRD:433`: "a task name"; `SPINE:150` lists
+   a doctor source, four artifacts, two flags and the runbook's path, no task name. True if each cell names its source.
+3. **False "(AD-10)" on the draft rule, added in 1.1.0.** `PRD:722`: "A draft shall have a row in the catalog and no
+   page (AD-10)." `SPINE:147`: "the compile and the page generator skip it"; `CAPS:211`: "neither the compile nor the
+   page generator reads it". INV-15 (`PRD:373-374`), "named as one in every output", carries the same tag. True if both
+   are marked as the author's change, get a contract row, and SCRIBE-CAP-49's clause is listed as changing.
+4. **`prove` cannot keep INV-10 as E10, line 3 describes it.** `PRD:347-350`: "A command shall write only what the
+   repository's settings name", the proof adding "its scratch copies and its results file". `PRD:761-762` lets a session
+   run with tools that cannot be limited ("Where it does not, the row shall say so"). Such a session can write anywhere,
+   and can read the original repository's questions file by absolute path, which reopens S6. True if such a harness is
+   refused or boxed from outside, or INV-10 and the meaning of its gain figure say otherwise.
+
+### New should-fix
+
+1. **The capability side of the first plan is incomplete** (`PRD:842-855`, `PRD:919`). SCRIBE-CAP-46 and SCRIBE-CAP-48 have no row.
+   Their companions name what the PRD drops: `CAPS:199` "scribe's meta-test of the pack standard passes" (`PRD:861`);
+   `CAPS:207` "`scripts/docs_knowledge_pages.py` writes" (`PRD:864`). Lines marked "Stay" have companion clauses the
+   product breaks: SCRIBE-CAP-47 puts "the upstream sources of its tool" in the registry (`CAPS:203`), as does DOCTOR-CAP-116
+   (`DCAPS:479`), against `PRD:421`; SCRIBE-CAP-49 refuses a name without `-knowledge` (`CAPS:211`), against `PRD:416`; SCRIBE-CAP-50
+   gives a session read and search tools "and no other" (`CAPS:215`), against `PRD:432`. True if each clause that
+   changes is listed.
+2. **Moving `packages` into the pack gives an adopter a finding it cannot clear** (`PRD:421`). `PRD:741`: "A pack's
+   `packages` that names a package no such source holds shall be a finding." A Kedro family pack taken by a team without
+   `kedro-viz` fails on it; only a pin can be marked not held (`PRD:656`). True if a package can be marked too, or the
+   rule spares taken packs.
+3. **The new pack file has no owner.** `PRD:421`: "They are in the pack, in a file the spine names". E02 judges the card,
+   snapshots, records, questions, marks and limits (`PRD:568-569`); E03 lays card, snapshot, questions, registry row and
+   links (`PRD:600-601`). E09 and E11 read a file that nothing lays or judges. True if E03 lays it and E02 judges it.
+4. **E02, line 9 is unqualified.** `PRD:592`: "For a draft, the standard shall list each part that is still missing, and
+   shall exit 0." A draft with a `scripts/` folder (line 10), an invalid card (line 1) or an unreadable record (INV-7,
+   "never exit 0 for something it could not read") then passes. True if exit 0 is for missing parts only.
+5. **50.2 as written turns the gate red.** It is not held and writes no registry row. `PRD:873` gives it "the other four
+   packs' rows", but `PRD:875-878` says "none needs a hold" and its content move does not change. 50.1's rewrite puts the
+   product's check on the gate (`PRD:861`), and a record pin with no row is a finding (`PRD:655`). True if 50.2 is
+   listed as changing for the rows and cannot build before that.
+6. **The change list is incomplete.** `PRD:409-410`: "and six things besides". The rows hold more than six (description
+   cap, draft string, card drops the version places, one pin per record, two rows of facts move to the pack, pin with no
+   place, 300-line reading, no questions file in either copy, unlimited tools). INV-16's refusals and INV-14's fail on a
+   closed gap have no row, while `PRD:980` defines the changes as the rows. True if the count goes and the rows are added.
+7. **An author's reading reads as ruled.** `PRD:82`: "A sentence is ruled where it names a ruling". E02, line 6
+   (`PRD:583-585`) names ruling 8 and states the reading that a lone short snapshot fails (`PRD:429`: "The 300 lines are
+   read as"). Ruling 8 gives only the numbers. True if the line says *proposed*.
+8. **INV-17 meets the estate's own card.** `PRD:381-382` binds "Every link and file reference that a reader must follow".
+   `docs/reference/cfe-upstream-agent-card.md:15`: "Read `.agents/skills/conda-forge-expert/SKILL.md` before any conda
+   work." That card becomes a pack's `SKILL.md` (`S50.2:23`). The check (`PRD:382-383`) tests links only, so it passes
+   what the rule forbids. True if the rule says whether a path in code counts, and the check matches.
+
+### Notes
+
+1. `PRD:881-883` gives half of what 181.2's lane clause rests on. `S181.2:37` also names "the detectors workflow runs
+   every repo-scope detector", the half that now carries the check.
+2. `PRD:552` cites INV-10 for printing each path written; INV-10 says nothing of printing.
+3. E09 lists "every direct dependency of its manifest"; no reader of E04, line 6 lists declared names. Not new in 1.1.0.
+4. OKR-2's Epics (`PRD:173`) omit E01 and E04, which its Passable entries (50.1, 51.1, 143.1) need.
+5. `PRD:82` counts all of "the pattern" as ruled; steward's entry puts its folder and package lines under "Agreed by the
+   two sessions ... raised no objection" (`docs/dreams/pyforge-steward.md:13429`).
+6. `PRD:418` "body unchanged" omits AD-10's "but for the lines that name a sibling snapshot's file" (`SPINE:137`).
+7. `PRD:855` has the seed tell "an adopter the product's first command"; 143.1's rewrite (`PRD:870`) has no such step.
+8. 54.2's row (`PRD:867`) does not say who now holds its "runbook says when a tool gets its own pack"; no E06 line does.
+9. E03, line 2 forms `<tool>-knowledge` with no normalising; a capital, dot or underscore breaks the name rule (`T4:19`).
+10. E12, line 1 (`PRD:804`) wants evidence in "a file of the product's folder"; a "Measured" row names proof rows, which
+    live in the repository's file.
+
+### Checked and found true
+
+- Every double-quoted source string in the PRD and T5 matches its source, wraps aside. No altered quote.
+- All 45 relative links and anchors resolve. Every `INV-n`, `OKR-n`, `E0n`/`E1n` reference exists.
+- Every "Moves" agrees with the OKR tables and the matrix; every "Needs" agrees with the diagram's arrows.
+- No capability id, prefix, epic ticket or Story is minted; no bare `FR-n`/`NFR-n`; no `knowledge-packs:AD-n`.
+- All ten held entries are in the table. Each OKR's "Passable" differs from "Today".
+- T5: `pandas` 2.3.3, 3.0.6, 3.1.2 in 2, 5, 1 of 34 environments; 118, 118, 117 skill entries; four probed tools.
+- The test's message ends as quoted. Snapshots run 798 to 1,614 lines and hold no relative link.
+
+### Not read or not run
+
+- No web fact behind T1 to T4; no `pixi`, `uv` or test command.
+- Not opened: the django-kedro PRD, mason 53.1, scribe 53.x, the bug entries, the spike. Stories 51.x, 52.2, 54.x,
+  55.1, 90.1 and 143.1 were read as `tickets.toml` entries (52.3 also by search).
+- The working tree holds an uncommitted change to the review file (id prefixes and one sentence), written at 15:37 by
+  someone else. The PRD is as committed.
+- Departure: one inline Python heredoc printed lines of `.claude/settings.json`.
+
+### What became of each finding of the second check
+
+"PRD" is version 1.2.0.
+
+| Finding | Answer |
+|---|---|
+| B2 | Fixed. *Epic map*, under "Least certain", names the three harnesses |
+| B4, and should-fix 1 | Fixed. *What the first plan becomes* has a second table for SCRIBE-CAP-46 and SCRIBE-CAP-48 with their requirement lines, and each row that says "Stay" names the clauses of its companion that change |
+| B5 | Fixed. The two clauses on `compatibility` stay a test of the estate's, and the bullet for scribe 50.2 says so. The contract's row for the card leaves the question of which packs carry the field to the repository |
+| B7 | Fixed. INV-16 names the two fields and says that what they do was not read |
+| S7 | Fixed. `E08` reds on the registry or a pack; the proof rows join the catalog and its `--check` in `E10` |
+| S18 | Fixed. A pack that is no draft needs one pin that the repository holds (`E02`, line 4); the check lists every pin marked as not held (`E05`, line 1); the counter-metric counts them |
+| S20 | Fixed. The risk row limits the claim to a pack that the Skills CLI brought |
+| S23 | Fixed. The counter-metric counts descriptions only |
+| S24 | Fixed. *Why now* gives Intent's exit code and says that the other tool's was not confirmed |
+| S26 | Fixed. `E05`, line 5 names the three ways and says why two are not open |
+| N4, and blocker 3 | Fixed. INV-15 and `E08`, line 3 follow AD-10: the check lists a draft and the page generator skips it |
+| N8 | Fixed in the first table above: "mentions" |
+| Blocker 1 | Fixed. The card still says where each version is read, as the Dream and SCRIBE-CAP-46 have it, and may do so by pointing at the registry. The cell names its source, and the reason no longer leans on INV-17 |
+| Blocker 2 | Fixed. The middle column is "the first plan", and the two cells name the companion they come from |
+| Blocker 4 | Fixed. The product starts no session whose tools it cannot limit (`E10`, line 3; INV-10); a person may run such a harness by hand, and the row says so. A read outside the scratch copy sets the question aside (`E10`, line 8) |
+| Should-fix 2 | Fixed. A package that a pack names and the repository does not use is listed and is no finding (`E09`, line 2) |
+| Should-fix 3 | Answered by leaving the choice to the spine: the PRD asks that these facts arrive with a taken pack and no longer names a file |
+| Should-fix 4 | Fixed. A draft is exempt from three numbered rules and from no other (`E02`, line 9) |
+| Should-fix 5 | Fixed. The bullet for scribe 50.2 names its registry rows, and the paragraph above it says that 50.2 cannot be built before its text changes |
+| Should-fix 6 | Fixed. The count is gone, and the table gains rows for what a pack may hold and for a gap that has closed |
+| Should-fix 7 | Fixed. `E02`, line 6 marks the reading as proposed, and *What is ruled and what is proposed* says that a ruling reaches only as far as its own words |
+| Should-fix 8 | Fixed. INV-17 judges relative Markdown links and says that a path in prose or code is not judged |
+| Note 1 | Fixed in the bullet for steward 181.2 |
+| Note 2 | Fixed. The citation of INV-10 stands on the writes |
+| Note 3 | Fixed. `E09`, line 4 adds readers of manifests |
+| Note 4 | Fixed. OKR-2 names `E01` and `E04` |
+| Note 5 | Fixed in *What is ruled and what is proposed* |
+| Note 6 | Fixed in the row for snapshots |
+| Note 7 | Fixed in the row for marshal 143.1 |
+| Note 8 | Fixed. `E06`, line 5, and the row for scribe 54.2 |
+| Note 9 | Fixed. `E03`, line 2 |
+| Note 10 | Fixed. `E12`, line 1 |
