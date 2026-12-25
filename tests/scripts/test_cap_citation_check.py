@@ -78,11 +78,17 @@ def test_exits_1_on_a_new_citation_by_a_stations_bare_name(
     assert code == 1
     assert out[:3] == [
         f"[cap-citation-check] {PAGE}:1: `steward CAP-195` is a form of before the move: write STEWRD-CAP-195",
-        f"[cap-citation-check] {PAGE}:2: `doctor's CAP-93` is a form of before the move: write DOCTOR-CAP-93",
+        f"[cap-citation-check] {PAGE}:2: `doctor's CAP-93` is a form of before the move: write the prefixed id by hand: "
+        + "DOCTOR-CAP-93 is one reading, a guild Spec's capability the station carries out another",
         f"[cap-citation-check] {PAGE}:3: `doctor CAP-999` names no capability of the map: the map has no row for "
         + "pyforge-doctor:CAP-999",
     ]
     assert out[3].startswith("[cap-citation-check] 3 finding(s)")
+    # `--write` takes the first and leaves the other two, so the check still fails on them
+    assert m.rewrite.main(["--root", str(root), "--write"]) == 0
+    assert (root / PAGE).read_text() == text.replace("steward CAP", "STEWRD-CAP")
+    capsys.readouterr()
+    assert _run(root, capsys) == (1, [*out[1:3], out[3].replace("3 f", "2 f")])
 
 
 @pytest.mark.parametrize(

@@ -13,15 +13,15 @@ it. It holds no form, prefix or id of its own:
   of the check, so the two never disagree on what a form names); a qualifier is one the table's ``cited_by`` lists;
 * a line is cut into citations by the fold's own tokenizer, ``bmad_v7_fold.cite_tokens`` (a list is what its judgment
   F03 calls one);
-* a station's bare name (``steward CAP-165``, ``doctor's CAP-93``) names that station's own Spec, as judgment G03 read
-  it inside the store (steward bug 164.21): the stations are the table's rows whose initiative bears the Spec's own
-  name, and ``cite_tokens`` below reads the form for this script and for the check.
+* a station's bare name (``steward CAP-165``) names that station's own Spec, as judgment G03 read it inside the store
+  (steward bug 164.21): the stations are the table's rows whose initiative bears the Spec's own name, and
+  ``cite_tokens`` below reads the form for this script and for the check.
 
 Four kinds of citation are rewritten, each to the id the map gives its form:
 
 * qualified: a ``CAP-n`` after a qualifier the table lists, with a colon, a space, a possessive or markup between
   (``spec-x CAP-n``, ``spec-x:CAP-n``, ``fnd:CAP-n``, ``pyforge-x:CAP-n``, ```spec-x` CAP-n``, ``spec-x's CAP-n``),
-  or right after a station's bare name, with no colon (``doctor CAP-n``, ``doctor's CAP-n``);
+  or right after a station's bare name, with no colon and no possessive (``doctor CAP-n``);
 * continued: a bare ``CAP-n`` that continues a list a qualified or a prefixed id begins (``spec-x CAP-1 and CAP-2``);
 * named: any other bare ``CAP-n`` on a line that names a Spec before it, read as that Spec's when every Spec the line
   names before it is the same one and no other owner's word stands just before it (``unifying CAP-6`` is listed);
@@ -35,7 +35,9 @@ fold's form, judgment F11). A citation the map holds no row for stays as written
 every id written is a row of the map. Two guards keep a reading from naming the wrong owner: a bare id is not read as
 the line's Spec's (a named or a continued one) when the same file cites that number with the same item marker
 (``CAP-6 (c)``) under another prefix; and a list one id of which cannot be placed stays whole as written, never half in
-the new form (``spec-x CAP-7; CAP-282`` does not become ``X-CAP-7; CAP-282``). A ``CAP-n`` on a line that names no
+the new form (``spec-x CAP-7; CAP-282`` does not become ``X-CAP-7; CAP-282``). A station's possessive
+(``doctor's CAP-93``) stays as written, with a list it begins, and is listed: it means that station's own capability or
+a guild Spec's that the station carries out, so a person writes the id. A ``CAP-n`` on a line that names no
 Spec before it is no form this script can place: it is neither counted nor changed. Forms the table does not list (an
 absorbed Spec's ``spec-marshal-token-economy CAP-22``, ``hub:CAP-3``) are not the map's and are left, as the check
 leaves them.
@@ -100,7 +102,7 @@ OWNER_WORDS = frozenset(
 _OWNER_BEFORE = re.compile(r"(?<![A-Za-z0-9_-])([a-z]+)(?:'s|’s)?[`*]*\s+[`*(\[]*$")
 #: The word a bare ``CAP-n`` stands right after, read as a station's name when ``Forms.stations`` holds it: the gap is
 #: the one the fold reads after a Spec's name, without the colon.
-_WORD_GAP = r"(?<![A-Za-z0-9_-])(?P<word>[A-Za-z][a-z]+)[`*]*(?:'s|’s)?[`*]*\s+[`*(\[]*"
+_WORD_GAP = r"(?<![A-Za-z0-9_-])(?P<word>[A-Za-z][a-z]+)[`*]*(?P<possessive>'s|’s)?[`*]*\s+[`*(\[]*"
 _WORD_BEFORE = re.compile(_WORD_GAP + "$")
 _WORD_CITE = re.compile(_WORD_GAP + r"CAP-\d")
 _SPEC_NAME = re.compile(r"(?<![A-Za-z0-9_-])(spec-[a-z][a-z0-9]*(?:-[a-z0-9]+)*)")
@@ -194,7 +196,8 @@ def load_forms(root: Path) -> Forms:
 
 def cite_tokens(line: str, forms: Forms) -> list[dict]:
     """The fold's tokens of one line, and one form more: a bare ``CAP-n`` right after a station's name is qualified by
-    that station's own Spec, and the bare ids of a list it begins continue it."""
+    that station's own Spec, and the bare ids of a list it begins continue it. A token after the name's possessive says
+    so (``possessive``): its Spec is one reading of two."""
     toks = FOLD.cite_tokens(line)
     for tok in toks:
         if tok["kind"] != "bare":
@@ -202,6 +205,7 @@ def cite_tokens(line: str, forms: Forms) -> list[dict]:
         m = _WORD_BEFORE.search(line[: tok["start"]])
         if m is not None and (spec := forms.stations.get(m["word"].lower())):
             tok["kind"], tok["qual"] = "qualified", spec
+            tok["possessive"] = m["possessive"] is not None
         elif tok.get("head", tok)["kind"] == "qualified":
             tok["kind"] = "continued"
     return toks
@@ -530,7 +534,7 @@ def _owners_before(
     line: str, toks: list[dict], tok: dict, forms: Forms
 ) -> dict[str, str]:
     """The Specs a line names before ``tok``: prefix -> the qualifier text that named it (``""`` for a prefixed id,
-    ``?<name>`` keys for a qualifier the table does not list)."""
+    ``?<name>`` keys for a qualifier the table does not list and for a station's possessive)."""
     owners: dict[str, str] = {}
     for other in toks:
         if other["start"] >= tok["start"]:
@@ -544,6 +548,8 @@ def _owners_before(
             owners.setdefault(key, "")
         elif other["kind"] == "qualified":
             prefix = forms.qualifier_prefix.get(other["qual"])
+            if other.get("possessive"):
+                prefix = None
             owners.setdefault(prefix or f"?{other['qual']}", other["qual"])
     for m in _SPEC_NAME.finditer(line[: tok["start"]]):
         # a name that cites no capability counts only when the table lists it (`spec-surface` is a check, not a Spec)
@@ -683,6 +689,18 @@ def plan_text(
                                 f"the map has no row for {tok['qual']}:{cap}",
                                 kind,
                             ),
+                        )
+                    )
+                    continue
+                if tok.get("possessive"):
+                    why = (
+                        f"write the prefixed id by hand: {found} is one reading, "
+                        "a guild Spec's capability the station carries out another"
+                    )
+                    items.append(
+                        _Item(
+                            tok["start"],
+                            bad=unplaced(number, form, why, "possessive"),
                         )
                     )
                     continue

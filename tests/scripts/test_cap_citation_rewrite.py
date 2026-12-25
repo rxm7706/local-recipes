@@ -313,9 +313,7 @@ def test_what_it_cannot_place_stays_as_written(
     ("cited", "after"),
     [
         ("Story 1.1 ({name} CAP-93).", "Story 1.1 ({cap})."),
-        ("works with {name}'s CAP-93 here", "works with {cap} here"),
-        ("works with {name}\u2019s CAP-93 here", "works with {cap} here"),
-        ("{title}'s CAP-93 opens the line", "{cap} opens the line"),
+        ("{title} CAP-93 opens the line", "{cap} opens the line"),
         ("works with `{name}` CAP-93", "works with {cap}"),
         ("the station {name} (CAP-93)", "the station {name} ({cap})"),
     ],
@@ -324,7 +322,7 @@ def test_what_it_cannot_place_stays_as_written(
 def test_a_bare_id_right_after_a_stations_name_is_that_stations_own(
     tmp_path: Path, name: str, cited: str, after: str
 ) -> None:
-    """Steward bug 164.21, the reading of judgment G03: with or without a possessive, one kind, one id."""
+    """Steward bug 164.21, the reading of judgment G03: one kind, one id."""
     words = {"name": name, "title": name.title(), "cap": f"{STATIONS[name]}-CAP-93"}
     plan = _rewrite(tmp_path, cited.format(**words))
     assert plan.text == after.format(**words)
@@ -365,7 +363,7 @@ def test_a_stations_name_begins_a_list_and_names_a_spec_as_a_specs_name_does(
     ("text", "forms"),
     [
         ("Story 1.1 (doctor CAP-999)", ["doctor CAP-999"]),
-        ("Story 1.1 (doctor's CAP-999)", ["doctor's CAP-999"]),
+        ("doctor's CAP-999 asks", ["doctor's CAP-999"]),
         ("doctor CAP-93 and CAP-999", ["doctor CAP-93", "CAP-999"]),
     ],
 )
@@ -375,6 +373,68 @@ def test_a_number_the_stations_spec_does_not_have_is_named_and_stays(
     plan = _rewrite(tmp_path, text)
     assert plan.text == text and not plan.changes
     assert [u.form for u in plan.unplaced] == forms
+
+
+@pytest.mark.parametrize(
+    "cited",
+    [
+        "{name}'s CAP-93",
+        "{name}\u2019s CAP-93",
+        "{title}'s CAP-93",
+        "`{name}`'s CAP-93",
+        "{name}'s (CAP-93",
+    ],
+)
+@pytest.mark.parametrize("name", STATIONS)
+def test_a_stations_possessive_stays_as_written_and_is_named_with_its_own_id(
+    tmp_path: Path, name: str, cited: str
+) -> None:
+    """Steward bug 164.21: `doctor's CAP-2` meant doctor's part of a guild Spec's capability, so a person writes the id."""
+    form = cited.format(name=name, title=name.title())
+    text = f"works with {form} here)"
+    plan = _rewrite(tmp_path, text)
+    assert plan.text == text and not plan.changes
+    assert [(u.form, u.kind) for u in plan.unplaced] == [(form, "possessive")]
+    assert f"{STATIONS[name]}-CAP-93 is one reading" in plan.unplaced[0].reason
+    assert "by hand" in plan.unplaced[0].reason
+
+
+@pytest.mark.parametrize(
+    ("text", "after", "unplaced"),
+    [
+        (  # a list it begins stays whole
+            "steward's CAP-195, CAP-197 and CAP-7",
+            "steward's CAP-195, CAP-197 and CAP-7",
+            [
+                ("steward's CAP-195", "possessive"),
+                ("CAP-197", "list"),
+                ("CAP-7", "list"),
+            ],
+        ),
+        (  # a later bare id on the line is not read as the station's own
+            "it amends steward's CAP-195, not CAP-7",
+            "it amends steward's CAP-195, not CAP-7",
+            [("steward's CAP-195", "possessive")],
+        ),
+        (  # nor as the one Spec the line names beside it
+            "spec-pyforge-steward CAP-195 and mason's CAP-93, then CAP-7 alone",
+            "STEWRD-CAP-195 and mason's CAP-93, then CAP-7 alone",
+            [("mason's CAP-93", "possessive"), ("CAP-7", "named")],
+        ),
+        (  # the possessive of a Spec's name says which Spec
+            "spec-pyforge-steward's CAP-195 and doctor's CAP-93",
+            "STEWRD-CAP-195 and doctor's CAP-93",
+            [("doctor's CAP-93", "possessive")],
+        ),
+    ],
+)
+def test_what_stands_beside_a_stations_possessive(
+    tmp_path: Path, text: str, after: str, unplaced: list[tuple[str, str]]
+) -> None:
+    plan = _rewrite(tmp_path, text)
+    assert plan.text == after
+    assert [(u.form, u.kind) for u in plan.unplaced] == unplaced
+    assert plan.before == len(plan.changes) + len(plan.unplaced)
 
 
 @pytest.mark.parametrize(

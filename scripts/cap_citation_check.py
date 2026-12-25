@@ -5,13 +5,16 @@ STEWRD-CAP-195; operator rulings 2026-12-07 (aj): 'v7.2 ids everywhere (Recommen
 It reads exactly what ``scripts/cap_citation_rewrite.py`` reads, through that script's own planner: the map (as marshal
 Story 139.19's check reads it), the fold's tokenizer and the tracked list ``scripts/cap_citation_files.toml``, which
 says which files are live. So the two never disagree: the check names a citation exactly when the rewrite would change
-it, or when it is a qualified form the map holds no row for and the list does not record. It names, by file and line:
+it, or when it is a qualified form the map holds no row for or a station's possessive, and the list does not record it.
+It names, by file and line:
 
 * ``path:line: `<form>` is a form of before the move: write <ID>`` -- a citation ``--write`` rewrites (run it);
 * ``path:line: `<form>` names its Spec before the prefixed id: write <ID>`` -- a Spec's name (or a short alias) left in
   front of its own prefixed id; outside the store the citation is the plain id (operator ruling (ch), 2026-12-17);
 * ``path:line: `<form>` names no capability of the map: <why>`` -- a qualified form the map holds no row for, not
   recorded under ``[unresolved]`` (fix the id, or record it there with the reason);
+* ``path:line: `<form>` is a form of before the move: write the prefixed id by hand: <why>`` -- a station's possessive
+  (``doctor's CAP-93``), which ``--write`` leaves: it means the station's own capability or a guild Spec's;
 * ``list: <key>: <why>`` -- an entry of the list that names a file no longer tracked (a glob may match nothing).
 
 A dated record, a file another Story rewrites and a file whose subject is the forms are not read, so the same text
@@ -38,6 +41,12 @@ import cap_citation_rewrite as rewrite
 DETECTOR = {"scope": "repo"}
 
 ROOT = rewrite.ROOT
+
+#: The kinds of a citation the rewrite cannot place that are findings, and what the check says of each.
+_NAMED = {
+    "qualified": "names no capability of the map",
+    "possessive": "is a form of before the move",
+}
 
 
 def _tracked(root: Path) -> set[str]:
@@ -67,14 +76,8 @@ def findings(root: Path, list_file: Path | None = None) -> list[str]:
             )
             out.append((rel, c.line, what))
         for u in plan.unplaced:
-            if u.kind == "qualified" and not u.recorded:
-                out.append(
-                    (
-                        rel,
-                        u.line,
-                        f"`{u.form}` names no capability of the map: {u.reason}",
-                    )
-                )
+            if u.kind in _NAMED and not u.recorded:
+                out.append((rel, u.line, f"`{u.form}` {_NAMED[u.kind]}: {u.reason}"))
     lines = [f"{rel}:{line}: {what}" for rel, line, what in sorted(out)]
     tracked = _tracked(root)
     for key, name in judgments.entries():
