@@ -16,10 +16,22 @@ catalog churn beyond A3's ``type:`` flip, and is DECOUPLED from both A3 gates:
   ``ttl_seconds`` (no hook needed).
 The hook only matters at real pipeline runtime (Wave B / B1).
 
-The ``after_catalog_created`` spec was verified live against kedro 1.5.0:
-``after_catalog_created(self, catalog, conf_catalog, conf_creds, parameters,
-save_version, load_versions)`` — ``parameters`` is passed straight in, so the ttl
-namespace is available without touching any credentialed or IO surface.
+Kedro's hookspec is ``after_catalog_created(self, catalog, conf_catalog, conf_creds,
+parameters, save_version, load_versions)``. Two facts about the call decide whether a
+TTL arrives, and until Story 2.4 this hook had both wrong, so on a real session no TTL
+reached a dataset and the guard below never fired (``DW-atlas-6-3-2``):
+
+- pluggy passes an implementation only the arguments it declares WITHOUT a default
+  value. The hook declares the three it reads and gives none a default.
+- Kedro passes ``parameters`` as ``KedroContext._get_parameters`` builds it: the whole
+  dictionary under ``parameters``, and each name under ``params:<name>``, a nested one
+  dotted. The TTLs are under ``params:ttls``; there is no bare ``ttls`` key.
+
+``tests/unit/test_hooks.py`` makes the call through Kedro's own hook manager, and
+``tests/unit/orchestration/test_ttl_reaches_each_plane.py`` reads the TTLs from a real
+session of this project, a session run, the MCP face's catalog and the Dagster IO
+managers. What the TTL changes today is what each dataset holds and describes: no node
+asks a dataset whether its rows are stale yet (``DW-atlas-2-4``).
 
 Imports are stdlib + ``kedro.framework.hooks`` only — NO ``IO_DENYLIST`` HTTP/DB
 client and no ``dagster`` / ``kedro_mcp`` (this module is scanned by A2's
@@ -45,16 +57,11 @@ _INCREMENTAL_TYPE_SUFFIX = "IncrementalParquetDataset"
 class ProjectHooks:
     """Injects per-dataset TTLs from ``params:ttls.<name>`` (FR-3/AD-5)."""
 
+    # Declares the three arguments it reads, and none with a default. pluggy passes an implementation only the
+    # arguments it declares without one: with defaults here, Kedro's call handed this hook `catalog` alone, and no
+    # TTL reached a dataset (Story 2.4; DW-atlas-6-3-2).
     @hook_impl
-    def after_catalog_created(
-        self,
-        catalog: Any,
-        conf_catalog: dict[str, Any] | None = None,
-        conf_creds: dict[str, Any] | None = None,
-        parameters: dict[str, Any] | None = None,
-        save_version: str | None = None,
-        load_versions: dict[str, str] | None = None,
-    ) -> None:
+    def after_catalog_created(self, catalog: Any, conf_catalog: dict[str, Any], parameters: dict[str, Any]) -> None:
         # P8: guard the catalog interface. kedro 1.5.0 hands a DataCatalog that
         # exposes keys()/__getitem__; a classic pre-1.x catalog (only .list())
         # would silently inject nothing — fail clearly instead.
@@ -65,7 +72,9 @@ class ProjectHooks:
                 f"{type(catalog).__name__}. TTL injection cannot proceed."
             )
 
-        ttls = (parameters or {}).get("ttls") or {}
+        # Kedro keys `parameters` as `parameters`, `params:<name>` and `params:<name>.<field>`
+        # (`KedroContext._get_parameters`). It holds no bare `ttls` key.
+        ttls = (parameters or {}).get("params:ttls") or {}
 
         # Inject ttls, materializing ONLY the ttl-named entries (P7: short-circuit
         # BEFORE catalog[name] so unrelated datasets stay lazy), and isolate each

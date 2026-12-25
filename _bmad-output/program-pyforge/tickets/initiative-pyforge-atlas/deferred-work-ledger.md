@@ -5889,7 +5889,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: spec-deferred d9493efdeeab — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: atlas Story 2.4. `ProjectHooks.after_catalog_created` declares `catalog`, `conf_catalog` and `parameters` with no default, so pluggy passes them (src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py:64), and it reads the TTLs from `params:ttls`, the key Kedro passes them under (src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py:77). This row named the defaults only; the key was found when the fix was measured on a real session, where dropping the defaults alone made the guard raise for all 16 incremental entries. With both, each of the 16 holds its TTL in a session's catalog, in the catalog a session run hands its runner, in the MCP face's catalog and in the Dagster IO managers, and the guard for an entry with no TTL runs. Test nodes `tests/unit/test_hooks.py::test_kedro_s_own_call_gives_each_incremental_dataset_its_ttl` and `tests/unit/orchestration/test_ttl_reaches_each_plane.py::test_a_session_s_catalog_holds_the_ttl_of_every_incremental_entry`, each red on the code as it stood. What the TTL changes at run time is the row `DW-atlas-2-4`.
 
 ### DW-atlas-2-4: No node asks an `IncrementalParquetDataset` whether its rows are stale, so the TTL each incremental dataset holds changes no fetch.
 
