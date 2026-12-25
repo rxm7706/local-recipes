@@ -13421,3 +13421,31 @@ So:
 - The empty lock file leaves the tree, and the baseline key follows the snapshot.
 
 Owner `spec-pyforge-steward`.
+
+## 2026-12-25 — A product is built here, stands alone and moves as it is
+
+The estate has two products now: `django-kedro`, seeded on 2026-12-23, and `knowledge-packs`, seeded on this date. On 2026-12-25 the operator ruled for both, in the words each product's Dream records: one repository, built here, with `python-foundry` as the monorepo of the target state, and no repository of a product's own. The sessions that plan the two products then agreed one pattern, and put what they could not settle to the operator as one card of four questions.
+
+**Agreed by the two sessions and put to the operator, who raised no objection:**
+
+- A product's code sits in `src/domains/<slug>/`: one folder with its own manifest, lock, tests and licence. It imports nothing of the estate and reads nothing outside itself.
+- A product has one id prefix of six capitals, registered in the capability id map before its first line.
+- A release builds that folder's own packages. Another repository installs the built package, never the path.
+
+**Ruled.** Each answer is the operator's choice among the options offered on 2026-12-25.
+
+1. **Where a product's plan lives.** "Spec unit under a station (Recommended)". As `django-kedro` has under steward. The first product's Dream, and this station's ticket, kept one question for the day a second product arrived: a tier for products. It is answered: no tier.
+2. **The tag of a release.** "<slug>-YYYY.M.D (Recommended)". Each product has its own version and its own tag, and the estate's own tag stays the bare version. Where a product's packages are published stays open until the first release.
+3. **Public source.** Asked where an open-source product's public source stands once the root of record has moved to a foundry that is private, permanently: "Here until cutover, decide then (Recommended)". This repository is public and holds the code. The question is due again before the cutover flips.
+4. **How a product reaches the foundry.** Shown that a folder which moves as it is conflicts with this station's rule "No package fold and no tree copy": "Moves as it is (Recommended)". A product's folder is the named exception to that rule.
+
+So:
+
+- **One pattern binds every product.** Each product's Dream cites this entry and copies none of it.
+- **The rule against a package fold gains one exception**, for a product's folder.
+- **A Story that builds a product** carries `flag-exempt: standalone-product`, by the operator's ruling 58 of the `django-kedro` Dream.
+- **A product's rows in the capability ledger** get their paragraph in the mode rules when they are minted, as the `django-kedro` rows have.
+
+Out of scope: where a product's packages are published; the line of `AGENTS.md` on tags, which waits for a product's first release; any change to a product's own plan, which its own session makes.
+
+Owner `spec-pyforge-steward` (the Constraints of this station's ticket).

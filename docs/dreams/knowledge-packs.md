@@ -4,6 +4,7 @@ type: dream
 owner: steward
 # owner: the lead session's reading, not a ruling of its own. The operator asked for "the same pattern as the
 # django-kedro product" (ruling 9 below), and steward carries that product's chain by that Dream's ruling 9.
+# Ruling 11 puts a product's plan under a station and does not name the station (open question 19).
 status: dreamt
 fold-exemption: different-lifecycle   # the lead session's reading, as for django-kedro: a product with its own
                                       # users and releases, which no station's chain can carry as a dated entry.
@@ -126,6 +127,21 @@ Each is the operator's own words, or the operator's choice among options the lea
     both need their own repository - i wanted everything to be in a single repository / monorepo style - built
     here in local recipes and eventually python-foundary becomes the target state monorepo". The ruling speaks
     of both products. This Dream records it for this one; the first product records it in its own Dream.
+11. **The pattern for products.** The sessions of the two products agreed one pattern and put it to the
+    operator with four questions. Steward's Dream holds it, in its entry of this date, *A product is built here, stands alone and moves as it is*,
+    and this Dream copies none of it. The four answers: "Spec unit under a station (Recommended)"; "<slug>-YYYY.M.D (Recommended)";
+    "Here until cutover, decide then (Recommended)"; "Moves as it is (Recommended)".
+12. **What is inside.** Of three offered: "All tooling (Recommended)". Its line read: the pack format and the
+    registry, the scaffold, the standard and currency check, the refresh procedure, the page generator, the
+    coverage list, the growth rule, the upstream watch, the proof, and a skill that teaches a harness to use
+    them; none of this estate's own packs.
+13. **Planning documents.** Of three offered: "Full django-kedro set". A PRD, a press release with its hard
+    questions, a naming study, an architecture spine, a design system, a test design and reviews.
+14. **Licence.** Of two offered: "Apache-2.0, open source (Recommended)".
+15. **The first plan's tooling.** Asked what happens to the ten Stories that describe tooling the product
+    would hold: "Hold until product Spec (Recommended)". Its line read: each is marked with an open question, which
+    blocks its build; the product is built first, and the estate then moves its packs with the installed
+    product.
 
 ## What it looks like when real
 
@@ -169,6 +185,9 @@ installed product. It keeps no private copy of the tooling.
 - One repository, monorepo style. This product's code is built in this repository, and `python-foundry`
   eventually becomes the monorepo of the target state (ruling 10). No repository is made for it.
 - It is independent and reusable: another repository installs it and uses it (ruling 9).
+- It follows the estate's pattern for products (ruling 11): where its code sits, how it is released, where its
+  plan lives and how it reaches the target repository are in steward's Dream, not here.
+- It is open source under Apache-2.0 (ruling 14).
 - A pack is an Agent Skill, so that every harness loads it the way it loads any skill (rulings 1 and 4).
 - Its plan follows the pattern of the first product (ruling 9). The lead session reads that pattern as: a Dream
   of its own, a Spec unit that steward carries, and planning documents written by the planning roles of the
@@ -191,18 +210,12 @@ installed product. It keeps no private copy of the tooling.
 
 1. What is the product called? `knowledge-packs` names both the product and the things it makes, which a name
    of its own would end.
-2. What is inside the product? The lead session's default, not a ruling: all of the tooling (the pack contract
-   and the registry, the scaffold, the standard and currency check, the refresh procedure, the page generator,
-   the coverage list, the growth rule, the upstream watch, the proof, and a skill that teaches a harness to use
-   them), and none of this estate's own packs. The alternative is create and update only, with the rest left as
-   scripts of this repository.
-3. Where does its code sit in this repository? The first product's spine uses one folder under `src/domains/`;
-   the lead session's default is the same slot. The target tree also names `src/packages/`.
-4. How does another repository install it: from which channel and at which version? Several products will
-   release from one repository, and the estate's rule gives a release one tag, the bare version.
-5. How far does "independent" go? The first product imports nothing of the estate's own code; the lead session
-   reads ruling 9 the same way for this one.
-6. Under which licence? The first product is fully open source under Apache-2.0; nothing is ruled here.
+2. Answered by ruling 12: all of the tooling, and none of this estate's own packs.
+3. Answered by the pattern (ruling 11): one folder under `src/domains/`.
+4. Partly answered by the pattern (ruling 11): a release carries a tag with the product's slug. Still open:
+   from which channel another repository installs it.
+5. Answered by the pattern (ruling 11): it imports nothing of the estate's own code.
+6. Answered by ruling 14: Apache-2.0.
 7. What becomes of the capabilities minted on 2026-12-25 for the estate's own tooling (the check, the scaffold,
    the proof, the upstream watch, the seed's four files)? The lead session's reading: they become the estate's
    use of the product, and the Spec says which lines stay, which change and which retire.
@@ -210,23 +223,19 @@ installed product. It keeps no private copy of the tooling.
 9. What does a repository need that holds its versions in another kind of file than this estate does?
 10. Which harnesses does the product prove itself on, Copilot and Devin among them (ruling 1), and who runs
     those proofs?
-11. Which planning documents does it get? The first product has a PRD, a press release with its hard questions,
-    a naming study, an architecture spine, a design system, a test design and reviews. The lead session's
-    default for this one, not a ruling: a PRD, a spine and a test design, then the tickets, with one
-    independent review.
+11. Answered by ruling 13: the first product's full set.
 12. What is in the first release, and in what order?
-13. Do products stay Spec units under the station that owns them, or do they get a planning tier of their own?
-    The first product's Dream and a note on steward's ticket left this for the day a second product arrived.
-14. `python-foundry` is private, and the cutover contract says it stays so. If this product is open source and
-    has no repository of its own, where is its public source once the root of record has moved? Today the
-    answer is this repository, which is public.
-15. The estate's rule is that code reaches `python-foundry` rebuilt from its plans, never as a copied folder.
-    How does a product built here reach it?
+13. Answered by ruling 11: a Spec unit under a station, and no tier.
+14. Answered for now by ruling 11: this repository, which is public, until the cutover. Due again before the
+    root of record moves.
+15. Answered by ruling 11: its folder moves as it is, the named exception to the estate's rule.
 16. Does the product search its packs? Ruling 2 names libraries the estate holds that could; the first plan
     gives recall to scribe and adds no index. Nothing is ruled.
 17. Are twelve packs and 300 lines (ruling 8) this estate's numbers or the product's, and may an adopting
     repository set its own?
-18. Do the first plan's tooling Stories wait for this product's Spec (see the Realization log)?
+18. Answered by ruling 15: they wait.
+19. Which station owns this product's Spec unit? The lead session put it under steward, as the first product
+    is. Scribe is the station whose subject is knowledge, and the first plan is mostly scribe's.
 
 ## Kinships
 
@@ -243,7 +252,8 @@ installed product. It keeps no private copy of the tooling.
 
 - **2026-12-25.** Seeded. Nothing is built. The Spec unit `knowledge-packs` joins steward's initiative with no
   capability line yet.
-- **2026-12-25, the lead session's recommendation, not a ruling.** Ten entries of the first plan describe
-  tooling this product would hold, and are better not built before its Spec says what they become: scribe
-  Stories 50.1, 51.1, 51.2, 52.2, 52.3, 54.1, 54.2 and 55.1, doctor Story 90.1 and marshal Story 143.1. The
-  tickets record each as approved, so only the operator's word holds a build back (open question 18).
+- **2026-12-25, later.** The operator ruled the pattern for products, what is inside this one, its planning
+  documents, its licence and the hold (rulings 11 to 15). Ten entries of the first plan carry an open question
+  that blocks their build until this product's Spec says what they become: scribe Stories 50.1, 51.1, 51.2,
+  52.2, 52.3, 54.1, 54.2 and 55.1, doctor Story 90.1 and marshal Story 143.1. Scribe Story 50.2 waits behind
+  50.1.

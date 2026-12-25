@@ -72,3 +72,4 @@ Verify: `skill-lock-check` exits 0 with the pack; the pack-standard test passes 
 
 - Assumption: the card's limit is 150 lines and a pack carries at least ten questions. Both numbers are the lead's.
 - Unknown: has steward Story 181.1 landed? This Story needs the group that Story makes. The lead removes this line, and the entry's `unknown`, once it has.
+- Unknown: does the knowledge-packs product's Spec keep this Story as written? It describes tooling that product would hold, and the operator ruled on 2026-12-25: 'Hold until product Spec (Recommended)'. The lead removes this line, and the question on the entry, when that Spec says what this Story becomes.
