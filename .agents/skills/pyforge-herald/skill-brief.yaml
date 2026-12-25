@@ -130,6 +130,8 @@ scope:
     `## Full Verb Contracts`, beside `## Full API Reference` and `## Full Type Definitions`;
     skf-shard-body.py moves the three to references/, each linked from the body, so the body fits 500
     lines and 5000 tokens (whitespace-split words, as skill-check counts them).
+    source_commit set to ca9c1759fc on 2026-12-24, the last commit that changed the package's source; the
+    commit it named before left with the history of before 2026-12-20. Carry: nothing else moved.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

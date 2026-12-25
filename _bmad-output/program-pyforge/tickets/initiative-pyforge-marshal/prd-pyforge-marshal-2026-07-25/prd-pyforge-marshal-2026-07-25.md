@@ -4394,7 +4394,7 @@ An operator who dispatches a Story gets a session that runs `bmad-agent-dev` in 
 
 #### FR-267: A blocked stop and a failed review are read from the result file ← MARSHL-CAP-314
 
-An operator sees a v7.3.0 build that stops `blocked`, or whose review fails, as what it is. Marshal reads the stop from `status` and `blocked_reason` in the frontmatter of the Story's `-result.md`, and the review from the `review` key and the text under `## Review`. A Markdown parser says where that section and its code stand (marshal Stories 142.1 and 142.5). **Consequences (testable):** a result file that reads `blocked` with a reason completes as blocked with no commit; one whose `review` key names a review (`none` and an empty key name none) and whose last review section does not end with `Verdict: PASS` is refused by the land gate; a `## Review` heading inside a code block or a comment is no heading.
+An operator sees a v7.3.0 build that stops `blocked`, or whose review fails, as what it is. Marshal reads the stop from `status` and `blocked_reason` in the frontmatter of the Story's `-result.md`, and the review from the `review` key and the text under `## Review`. A Markdown parser says where that section and its code stand (marshal Stories 142.1 and 142.5). **Consequences (testable):** a result file that reads `blocked` with a reason completes as blocked with no commit; one whose `review` key names a review (`none` and an empty key name none) and whose last review section does not end with `Verdict: PASS` is refused by the land gate, at the end of the run and at a relaunch (bug 142.7); a `## Review` heading inside a code block or a comment is no heading.
 
 #### FR-268: A result file with no `risk` is reviewed in full ← MARSHL-CAP-314
 
@@ -4408,9 +4408,9 @@ A follow-up that a build writes as a bullet under `## Follow-ups` of the Story's
 
 Where a Story's file carries `## Verification & AC Proof`, marshal's verification binds to the commands in the table under it (marshal Story 142.4). The table is a record of what the build ran, and marshal runs no cell of it. **Consequences (testable):** a result file with no proof section, or a file whose proof section holds no table, an empty one, or a row with no command and no `NOT VERIFIED`, is refused (`MRS-GATE-010`); a plan with no proof section binds by its `## Verification`; a row marked `NOT VERIFIED` is a warning (`MRS-GATE-023`).
 
-### Not met yet
+### Met since Story 142.6 and bug 142.7
 
-A v7.3.0 build writes into the Story's `-plan.md` where one exists. There, a blocked stop without `## Auto Run Result` is not read (`DW-marshal-142-1-2`) and a follow-up is not carried to the ledger (`DW-marshal-142-2-2`). So FR-267 and FR-269 hold for a Story with no plan, and MARSHL-CAP-314 stays `ready`.
+A v7.3.0 build writes into the Story's `-plan.md` where one exists. Until Story 142.6 a blocked stop there was not read (`DW-marshal-142-1-2`) and a follow-up was not carried to the ledger (`DW-marshal-142-2-2`). Both rows are resolved. Until bug 142.7 the landing that ends a run read no review, so a build that ended `built` with a failed review was merged; now each landing refuses it. So FR-267 and FR-269 hold, for a Story with a plan too, and MARSHL-CAP-314 is `shipped`.
 
 ### The Spec's other entries since 2026-12-22
 

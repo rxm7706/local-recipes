@@ -41,7 +41,10 @@ from .core import dispatch as dispatch_core
 from .core.commit_vcs import CommittingVcs
 from .core.dispatch_harness_done import (
     FollowupReview,
+    evaluate_landing_review_gate,
+    land_only_spec_refusal_message,
     landing_review_passed,
+    parse_spec_status,
     resolve_hold_dispatch_landing,
 )
 from .core.dispatch_landing import (
@@ -1649,6 +1652,28 @@ def execute_dispatch_land(
                 story_spec_text = ""
         else:
             story_spec_text = ""
+    # Marshal bug 142.7 (MARSHL-REQ-267): a file whose own review did not pass is refused at the end of its run, as
+    # it is at a relaunch.
+    review_gate = evaluate_landing_review_gate(
+        spec_text=story_spec_text, spec_status=parse_spec_status(story_spec_text)
+    )
+    if not review_gate.permitted:
+        findings.append(
+            Finding(
+                code=review_gate.refusal_code,
+                severity=Severity.ERROR,
+                message=land_only_spec_refusal_message(
+                    story_key=feed_story, verdict=review_gate, refused="landing refused, nothing was merged"
+                ),
+            )
+        )
+        envelope = build_envelope(
+            command="dispatch land",
+            verdict=compute_verdict(tuple(findings)),
+            data=data,
+            findings=tuple(findings),
+        )
+        return DispatchLandingResult(verdict=DispatchLandingVerdict.REFUSED), envelope
     hold_after_verify = resolve_hold_dispatch_landing(
         spec_text=story_spec_text,
         hold_landing_cli=hold_landing_cli,

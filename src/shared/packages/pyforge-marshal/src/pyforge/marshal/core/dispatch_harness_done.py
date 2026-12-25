@@ -15,17 +15,18 @@ absent by the ``lines[0] == "---"`` check -- reached via
 same tracked spec family this parser's siblings already guard against this
 bug.
 
-Marshal Story 142.1 (MARSHL-CAP-314): the file a BMAD v7.3.0 build writes
-(``<stem>-result.md``, ``.agents/skills/bmad-agent-dev/references/finalize.md``)
-has neither ``## Auto Run Result`` nor ``## Review Triage Log``. A blocked stop
-is its ``blocked_reason`` beside ``status: blocked``; a review is its ``review``
-key (the level that ran) and its ``## Review`` section. v7.3.0 defines no
-verdict words for that section, so one line form alone is a verdict there and
-the section must end with it (``last_review_verdict``), as
-``_bmad/custom/bmad-agent-dev.toml`` tells a build. A markdown parser says
-where the section, its text and its code stand (marshal Story 142.5). A file
-with no ``review`` key is not read for a verdict. The old headings are still read where a file
-carries them, as they were.
+Marshal Story 142.1 (MARSHL-CAP-314): a BMAD v7.3.0 build writes neither
+``## Auto Run Result`` nor ``## Review Triage Log`` into its ``<stem>-result.md``,
+or into the plan it updates where the Story has one
+(``.agents/skills/bmad-agent-dev/references/finalize.md``). A blocked stop is the
+``blocked_reason`` beside ``status: blocked``; a review is the ``review`` key (the
+level that ran) and the ``## Review`` section. v7.3.0 defines no verdict words for
+that section, so one line form alone is a verdict there and the section must end
+with it (``last_review_verdict``), as ``_bmad/custom/bmad-agent-dev.toml`` tells a
+build. A markdown parser says where the section, its text and its code stand
+(marshal Story 142.5). A file with no ``review`` key is not read for a verdict. The
+old headings are still read where a file carries them, and a ``blocked_reason`` is
+taken before an ``## Auto Run Result`` (marshal Story 142.6).
 """
 
 from __future__ import annotations
@@ -384,8 +385,16 @@ def is_result_file(path: PurePath | None) -> bool:
     return path is not None and path.name.endswith("-result.md") and not path.name.startswith("spec-")
 
 
+def is_plan_or_result_file(path: PurePath | None) -> bool:
+    """True when ``path`` is named as a file a v7 build writes for a ticket: a result file, or a plan,
+    ``<stem>-plan.md`` (marshal Story 142.6). A v6 story spec is none, though its title may end in that word."""
+    if path is None or path.name.startswith("spec-"):
+        return False
+    return is_result_file(path) or path.name.endswith("-plan.md")
+
+
 def parse_blocked_reason(text: str) -> str | None:
-    """The ``blocked_reason:`` a build leaves beside ``status: blocked`` in a v7.3.0 result file, or ``None``.
+    """The ``blocked_reason:`` a v7.3.0 build leaves beside ``status: blocked`` in its result file or plan, or ``None``.
 
     ``tickets.py mark --blocked`` writes it quoted (marshal Story 139.2). A v7.3.0 build may also write the key
     itself (its ``references/verify-review.md``), in any form YAML has for a text."""
@@ -399,13 +408,14 @@ def parse_blocking_condition(text: str, *, path: PurePath | None = None) -> str 
     frontmatter ``blocking_condition:`` scalar first, then a body line
     reading ``Blocking condition: ...`` (the label is never bold-wrapped,
     the value sometimes is). ``None`` when neither is present so callers
-    fall back to a generic message rather than inventing one. A v7 plan's
-    ``blocked_reason:`` (marshal Story 139.2), which ``tickets.py mark
-    --blocked`` writes, is read before both: as a scalar like the other, or,
-    when ``path``, the file ``text`` came from, is a v7.3.0 result file, by
-    ``parse_blocked_reason`` (marshal Story 142.5).
+    fall back to a generic message rather than inventing one. A
+    ``blocked_reason:`` (marshal Story 139.2) is read before both: by
+    ``parse_blocked_reason`` when ``path``, the file ``text`` came from, is a
+    ticket's plan or result file (marshal Stories 142.5 and 142.6), and as a
+    scalar like the other in a v6 story spec.
     """
-    reason = parse_blocked_reason(text) if is_result_file(path) else _frontmatter_scalar(text, _BLOCKED_REASON_KEY)
+    of_a_ticket = is_plan_or_result_file(path)
+    reason = parse_blocked_reason(text) if of_a_ticket else _frontmatter_scalar(text, _BLOCKED_REASON_KEY)
     value = reason or _frontmatter_scalar(text, _BLOCKING_CONDITION_KEY)
     if value is not None:
         return value
@@ -662,6 +672,31 @@ def _unstated_review(spec_text: str, level: str) -> str | None:
     return f"its last review section, {heading!r}, {end if lines else 'holds no line'}"
 
 
+@dataclass(frozen=True)
+class _OwnReview:
+    """What keeps a v7.3.0 build's own review from letting its file land, each field as ``LandOnlySpecGateVerdict`` has
+    it; empty for a review that passed, and for a file with no ``review`` key, which no such build wrote."""
+
+    failed_heading: str | None = None
+    malformed_verdict: str | None = None
+    stray_verdict: str | None = None
+    unstated_review: str | None = None
+
+
+def _own_review(spec_text: str) -> _OwnReview:
+    level = _frontmatter_text(spec_text, _REVIEW_LEVEL_KEY)
+    if level is None:
+        return _OwnReview()
+    malformed, stray = malformed_verdict_line(spec_text), stray_verdict_line(spec_text)
+    if malformed is not None or stray is not None:
+        return _OwnReview(malformed_verdict=malformed, stray_verdict=stray)
+    review = last_review_verdict(spec_text)
+    if review is None:
+        return _OwnReview(unstated_review=_unstated_review(spec_text, level))
+    entry, failed = review
+    return _OwnReview(failed_heading=entry if failed else None)
+
+
 def _blame_recency_key(fact: LineBlameFact) -> tuple[int, int]:
     if fact.commit == _UNCOMMITTED_BLAME_SHA:
         return (2, fact.committer_time)
@@ -723,35 +758,49 @@ def evaluate_land_only_spec_gate(
         if review_triage_heading_records_failure(heading):
             failed_heading = heading
             break
-    level = _frontmatter_text(spec_text, _REVIEW_LEVEL_KEY)
-    review = None if level is None else last_review_verdict(spec_text)
-    malformed_verdict = None if level is None else malformed_verdict_line(spec_text)
-    stray_verdict = None if level is None else stray_verdict_line(spec_text)
-    unread = malformed_verdict is not None or stray_verdict is not None
-    if failed_heading is None and not unread and review is not None:
-        entry, failed = review
-        failed_heading = entry if failed else None
+    own = _own_review(spec_text)
+    if failed_heading is None:
+        failed_heading = own.failed_heading
+    unread = own.malformed_verdict is not None or own.stray_verdict is not None
     if not status_ok or failed_heading is not None or unread:
         return LandOnlySpecGateVerdict(
             permitted=False,
             spec_status=spec_status,
             failed_heading=failed_heading,
             unevaluable=False,
-            malformed_verdict=malformed_verdict,
-            stray_verdict=stray_verdict,
+            malformed_verdict=own.malformed_verdict,
+            stray_verdict=own.stray_verdict,
         )
-    unstated_review = None if level is None or review is not None else _unstated_review(spec_text, level)
     return LandOnlySpecGateVerdict(
-        permitted=unstated_review is None,
+        permitted=own.unstated_review is None,
         spec_status=spec_status,
         failed_heading=None,
         unevaluable=False,
-        unstated_review=unstated_review,
+        unstated_review=own.unstated_review,
     )
 
 
-def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateVerdict) -> str:
-    """Operator-facing text of the gate's refusal, ``verdict.refusal_code`` (Stories 89.1 and 142.1)."""
+def evaluate_landing_review_gate(*, spec_text: str, spec_status: str | None) -> LandOnlySpecGateVerdict:
+    """Pure gate of every landing, the one that ends a run too: refuse a file whose own review, by a v7.3.0 build, did
+    not pass, as ``evaluate_land_only_spec_gate`` reads it (marshal bug 142.7, MARSHL-REQ-267). An earlier build's
+    ``## Review Triage Log`` is not judged here: that takes git blame, and only a relaunch asks for it."""
+    own = _own_review(spec_text)
+    return LandOnlySpecGateVerdict(
+        permitted=own == _OwnReview(),
+        spec_status=spec_status,
+        failed_heading=own.failed_heading,
+        unevaluable=False,
+        unstated_review=own.unstated_review,
+        malformed_verdict=own.malformed_verdict,
+        stray_verdict=own.stray_verdict,
+    )
+
+
+def land_only_spec_refusal_message(
+    *, story_key: str, verdict: LandOnlySpecGateVerdict, refused: str = "land-only re-dispatch refused"
+) -> str:
+    """Operator-facing text of the gate's refusal, ``verdict.refusal_code`` (Stories 89.1 and 142.1); ``refused`` names
+    what was refused."""
     status = verdict.spec_status or "unreadable"
     land = "or set in-review (or done) once review passes to land finished work"
     if verdict.unevaluable:
@@ -780,6 +829,6 @@ def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateV
         if steps:
             land = f"or {' and '.join(steps)}, with the status in-review, built or done, to land finished work"
     return (
-        f"story {story_key!r} land-only re-dispatch refused ({detail}) — "
+        f"story {story_key!r} {refused} ({detail}) — "
         f"set status to ready-for-dev and re-dispatch to resume implementation, {land}"
     )

@@ -66,7 +66,7 @@ Every story spec of `type: feature` minted on or after 2026-09-28 carries one of
 
 Until 2026-12-24 the line read: "Every story spec of `type: feature` minted on or after 2026-09-28 shall carry a `flag:` block or a `flag-exempt:` value from the roster's closed list." It was reworded on that date, after the epic's closure check found it did not describe the tree under BMAD v7 and the operator ruled "All four now"; the initiative's memlog holds the decision.
 
-On 2026-12-24 the operator added a sixth value to the closed list ("Add the value"): `no-new-user-surface`, for a Story that adds nothing a user runs. Doctor Story 89.2 writes it to the roster; its meaning is in `docs/dreams/feature-flag-governance.md`, entry of that date.
+On 2026-12-24 the operator added a sixth value to the closed list ("Add the value"): `no-new-user-surface`, for a Story that adds nothing a user runs. Doctor Story 89.2 writes it to the roster; its meaning is in `docs/dreams/feature-flag-governance.md`, entry of that date. So the Success above reads six exemptions, not five.
 
 ## FTFLAG-CAP-2
 
@@ -89,6 +89,8 @@ Per-environment overlays make "off in production" a value. Each flag carries its
 `_bmad/custom/bmad-spec.toml`, `bmad-build.toml` and `bmad-tea.toml` carry the Architect, Builder and TEA mandates (declare the flag, wrap the logic, test both states) as persistent facts or review layers. No installer-owned `SKILL.md` is edited. Success: A fresh `bmad-build` session on a flagged story names the flag key and the two-state test without being prompted. `bmad-method update` preserves the overrides. *Stories: Marshal's.*
 
 Until 2026-12-24 the line read: "The `_bmad/custom/` overrides `bmad-spec.toml`, `bmad-build.toml` and `bmad-tea.toml` shall carry the Architect, Builder and TEA flag mandates." It was reworded on that date, after the epic's closure check found it did not describe the tree under BMAD v7 and the operator ruled "All four now"; the initiative's memlog holds the decision.
+
+The first paragraph names files of before BMAD v7. Since the move the mandates sit in `bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml`, and the session of its Success is one of the developer persona.
 
 ## FTFLAG-CAP-7
 
@@ -120,6 +122,8 @@ The eight `spec-pyforge-<s>` read **`ready`** — "the contract binds" — and s
 
 Until 2026-12-24 the line read: "Each of the eight `spec-pyforge-<s>` Specs shall read `ready` and stay there, `shipped` belonging to capabilities and stories." It was reworded on that date, after the epic's closure check found it did not describe the tree under BMAD v7 and the operator ruled "All four now"; the initiative's memlog holds the decision.
 
+The first paragraph and its Success describe the station Specs of before BMAD v7. Since the move a station's Spec is its initiative ticket, each of the nine reads `in-progress`, and no check enforces that. The station Dreams that read another status than `specified` are in the row DW-doctor-89-3-3.
+
 ## CHNSTN-CAP-7
 
 `spec-foundry-regenerate-not-fold`'s memlog names the eight folded station Specs as B's starting five-fields (its CAP-5, "one starting contract across two git roots") **and names this standard** — Dream-append-first, the exemption list, the seam rule, FR ← CAP — as B's starting discipline, so the shape is evergreen across both roots. Success: The first entry existed before the second station fold (steward) landed. The leftover 2026-09-17 CHNSTN-CAP-7 memlog line on `spec-foundry-regenerate-not-fold` names the six parallel-fold Specs (`spec-pyforge-atlas`, `spec-pyforge-doctor`, `spec-pyforge-herald`, `spec-pyforge-mason`, `spec-pyforge-scribe`, `spec-pyforge-warden`); marshal and steward were already named. All eight starting five-fields are on that memlog.
@@ -128,7 +132,7 @@ Until 2026-12-24 the line read: "Each of the eight `spec-pyforge-<s>` Specs shal
 
 CHNSTN-CAP-3 executed on pyforge-marshal: 58 Spec folders → 1, 55 Dreams → 1 (eight already folded 2026-08-08), CHNSTN-CAP-4 sharding live, CHNSTN-CAP-5 PRD re-derive done. Success: Marshal renders one Dream, one Spec, one PRD, one spine, one `epics.md`; planning detectors green; `fleet-picture` story counts unchanged; CHAIN-STANDARD §7 checklist green.
 
-Until 2026-12-24 the line read: "The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, sharding live, PRD re-derived." It was reworded on that date, after the epic's closure check found it did not describe the tree under BMAD v7 and the operator ruled "All four now"; the initiative's memlog holds the decision.
+Until 2026-12-24 the line read: "The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, sharding live, PRD re-derived." It was reworded on that date, after the epic's closure check found it did not describe the tree under BMAD v7 and the operator ruled "All four now"; the initiative's memlog holds the decision. The first paragraph's "sharding live" left the line with it.
 
 ## CHNSTN-CAP-9
 

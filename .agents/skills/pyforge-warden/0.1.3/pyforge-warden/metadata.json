@@ -6,7 +6,7 @@
   "source_authority": "internal",
   "source_repo": "src/shared/packages/pyforge-warden",
   "source_root": "src/shared/packages/pyforge-warden",
-  "source_commit": "01ed134d53fdc599640a317d82aa9ca7bec60755",
+  "source_commit": "cd348541da53f7bd97b401c6d45daf347c79cbfa",
   "source_ref": "local",
   "confidence_tier": "Forge",
   "spec_version": "1.3",

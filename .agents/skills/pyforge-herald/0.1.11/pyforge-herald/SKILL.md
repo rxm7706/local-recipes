@@ -61,6 +61,9 @@ Rebuilt as 0.1.11 on 2026-12-17 by `skf-update-skill` at the same tier, from the
 Quick Start keeps the entry points, the grammar and one line per verb with its gotcha; the verb-by-verb contracts
 (§ *Full Verb Contracts*), § *Full API Reference* and § *Full Type Definitions* are in `references/`, each linked
 from the body, which fits 500 lines and 5000 tokens.
+On 2026-12-24 `source_commit` moved to `ca9c1759fc`, the last commit that changed this package's source: this
+repository's history was restarted on 2026-12-20, and the commit it named before is not in it. No export and
+no citation moved.
 73 exports documented (46 functions, 27 classes; all T1): `main` and `dispatch` in
 `cli.py`, the rest in `currency.py`, `deck_pipeline.py`, `errors.py`, `history.py`,
 `published.py`, `refresh.py` and `sync_all.py`.

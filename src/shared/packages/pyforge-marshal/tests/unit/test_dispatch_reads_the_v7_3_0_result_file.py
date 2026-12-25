@@ -2,7 +2,8 @@
 
 ``bmad-agent-dev`` writes neither ``## Auto Run Result`` nor ``## Review Triage Log``. Its result file says a build
 stopped with ``status: blocked`` and ``blocked_reason``, names the review level that ran in ``review``, and records
-the review under ``## Review``. Two readings follow: the supervisor's of a session that exited blocked with nothing
+the review under ``## Review``. Where a Story has an earlier build's ``-plan.md``, the build writes the same keys into
+that plan (marshal Story 142.6). Two readings follow: the supervisor's of a session that exited blocked with nothing
 committed, and the land gate's of a review. v7.3.0 defines no verdict words, so a verdict is one exact line, ``Verdict:
 PASS`` or ``Verdict: FAIL``, which ``_bmad/custom/bmad-agent-dev.toml`` tells a build to end its review section with.
 The line that ends the last review section decides, and a line that only looks like a verdict refuses the file. Both
@@ -138,7 +139,14 @@ class _BlockedRun:
         return [entry["payload"] for entry in entries if entry["kind"] == kind and entry["phase"] == "outcome"]
 
 
-@pytest.mark.parametrize("finalize", [True, False], ids=["finalize-on", "finalize-off"])
+#: What an earlier build's file holds, which v7.3.0 does not write.
+_RECORD = "## Auto Run Result\n\nStatus: done\n\nAn earlier build wrote this.\n"
+_KINDS = pytest.mark.parametrize("kind", ["result", "plan"])
+_FINALIZE = pytest.mark.parametrize("finalize", [True, False], ids=["finalize-on", "finalize-off"])
+
+
+@_KINDS
+@_FINALIZE
 @pytest.mark.parametrize("edits", [True, False], ids=["edits-kept", "no-edits"])
 def test_a_v7_3_0_build_that_stops_blocked_with_no_commit_is_read_as_blocked(
     tmp_path: Path,
@@ -146,12 +154,15 @@ def test_a_v7_3_0_build_that_stops_blocked_with_no_commit_is_read_as_blocked(
     clock: _FakeClock,  # noqa: F811
     edits: bool,
     finalize: bool,
+    kind: str,
 ) -> None:
     """The build keeps its edits on a blocked stop (v7.3.0's ``references/review-gate.md``) or stops before it made
-    any. With the finalize switch on, as shipped, the supervisor commits the leftover before it reads the stop."""
+    any. With the finalize switch on, as shipped, the supervisor commits the leftover before it reads the stop. The
+    build writes the stop into the Story's plan where it has one (marshal Story 142.6)."""
     monkeypatch.setattr(supervisor_main, "supervisor_shell_finalize_enabled", lambda: finalize)
     run = _BlockedRun(tmp_path)
-    run.result.write_text(_result_file("blocked", reason=_REASON, baseline=run.baseline, body=_PROOF), "utf-8")
+    file = {"result": run.result, "plan": run.plan}[kind]
+    file.write_text(_result_file("blocked", reason=_REASON, baseline=run.baseline, body=_PROOF), "utf-8")
     if edits:
         (run.worktree / "src/x.py").write_text("half a change\n", encoding="utf-8")
 
@@ -161,8 +172,56 @@ def test_a_v7_3_0_build_that_stops_blocked_with_no_commit_is_read_as_blocked(
     assert blocked["reason"] == _REASON
     (completion,) = run.journaled(dispatch_core.KIND_DISPATCH_COMPLETION)
     assert (completion["verdict"], completion["stop_reason"]) == (DispatchSessionVerdict.BLOCKED.value, None)
-    committed = _git_out(run.worktree, "show", f"HEAD:{run.result.relative_to(run.worktree).as_posix()}")
+    committed = _git_out(run.worktree, "show", f"HEAD:{file.relative_to(run.worktree).as_posix()}")
     assert "status: blocked" in committed
+
+
+@_KINDS
+@_FINALIZE
+@pytest.mark.parametrize("baseline", ["b" * 40, None], ids=["the-earlier-build-s-baseline", "no-baseline"])
+def test_a_stop_written_into_a_file_that_holds_an_earlier_build_s_record_is_read_as_blocked(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    clock: _FakeClock,  # noqa: F811
+    baseline: str | None,
+    finalize: bool,
+    kind: str,
+) -> None:
+    """A follow-up review of a Story an earlier build finished writes its stop below that build's ``## Auto Run
+    Result``, and keeps its ``baseline_revision``."""
+    monkeypatch.setattr(supervisor_main, "supervisor_shell_finalize_enabled", lambda: finalize)
+    run = _BlockedRun(tmp_path)
+    text = _result_file("blocked", reason=_REASON, baseline=baseline, body=_RECORD)
+    {"result": run.result, "plan": run.plan}[kind].write_text(text, "utf-8")
+
+    assert run.supervise() == DispatchSessionVerdict.BLOCKED.value
+    assert [blocked["reason"] for blocked in run.journaled(dispatch_core.KIND_DISPATCH_BLOCKED)] == [_REASON]
+
+
+@_KINDS
+@_FINALIZE
+@pytest.mark.parametrize(
+    "written",
+    ["waits on a ruling", "|\n  waits on\n  a ruling", ">-\n  waits on\n  a ruling"],
+    ids=["sentence", "literal-block", "folded-block"],
+)
+def test_the_journal_gives_the_reason_of_either_file_in_each_form_without_quotes(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    clock: _FakeClock,  # noqa: F811
+    written: str,
+    finalize: bool,
+    kind: str,
+) -> None:
+    monkeypatch.setattr(supervisor_main, "supervisor_shell_finalize_enabled", lambda: finalize)
+    run = _BlockedRun(tmp_path)
+    text = _result_file("blocked", reason="x", baseline=run.baseline)
+    text = text.replace('blocked_reason: "x"', f"blocked_reason: {written}")
+    {"result": run.result, "plan": run.plan}[kind].write_text(text, "utf-8")
+
+    assert run.supervise() == DispatchSessionVerdict.BLOCKED.value
+    journaled = [blocked["reason"] for blocked in run.journaled(dispatch_core.KIND_DISPATCH_BLOCKED)]
+    assert journaled == ["waits on a ruling"]
 
 
 def test_the_plan_of_an_earlier_build_that_stopped_blocked_is_read_as_blocked_too(
@@ -263,12 +322,17 @@ def _halt_reason(
     ["a" * 40, "b" * 40, None],
     ids=["this-run-s-baseline", "the-first-run-s-baseline", "no-baseline-yet"],
 )
-def test_a_blocked_result_file_is_this_run_s_whatever_baseline_it_names(tmp_path: Path, baseline: str | None) -> None:
+@pytest.mark.parametrize("body", ["", _RECORD], ids=["no-record", "an-earlier-build-s-record"])
+@_KINDS
+def test_a_blocked_reason_is_this_run_s_whatever_baseline_its_file_names(
+    tmp_path: Path, baseline: str | None, kind: str, body: str
+) -> None:
     """v7.3.0 keeps the first run's ``baseline_revision`` when a build resumes (``references/build.md``, section 2),
-    and a build that stops before it records one writes none. Marshal starts no session on a result file that reads
-    ``blocked`` (``MRS-DISP-045``), so a blocked one was written during the run that ends on it."""
-    text = _result_file("blocked", reason=_REASON, baseline=baseline)
-    assert _halt_reason(tmp_path, text) == (_REASON, False)
+    and a build that stops before it records one writes none. The launch reads the same file and starts no session
+    while it reads ``blocked`` (``test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py``), so a blocked one
+    was written during the run that ends on it."""
+    text = _result_file("blocked", reason=_REASON, baseline=baseline, body=body)
+    assert _halt_reason(tmp_path, text, kind=kind) == (_REASON, False)
 
 
 @pytest.mark.parametrize(
@@ -308,21 +372,40 @@ def test_yaml_s_null_is_no_reason(tmp_path: Path, null: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("body", "run_baseline", "read"),
+    ("baseline", "read"),
     [
-        ("## Auto Run Result\n\nStatus: blocked\n", "b" * 40, (None, True)),
-        ("## Auto Run Result\n\nStatus: blocked\n", "a" * 40, (_REASON, False)),
-        ("", "a" * 40, (None, False)),
+        ("a" * 40, ("harness halted on its own tracked spec's status: blocked", False)),
+        ("b" * 40, (None, True)),
+        (None, (None, False)),
     ],
-    ids=["another-run-s-block", "this-run-s-block", "no-auto-run-result"],
+    ids=["this-run-s-baseline", "another-run-s-baseline", "no-baseline"],
 )
-def test_a_plan_with_a_blocked_reason_is_read_by_its_auto_run_result(
-    tmp_path: Path, body: str, run_baseline: str, read: tuple[str | None, bool]
+@pytest.mark.parametrize("line", ["", "blocked_reason:\n", "blocked_reason: null\n"], ids=["no-key", "empty", "null"])
+@_KINDS
+def test_a_file_with_auto_run_result_and_no_blocked_reason_is_read_by_its_baseline(
+    tmp_path: Path, kind: str, line: str, baseline: str | None, read: tuple[str | None, bool]
 ) -> None:
-    """The reading by ``blocked_reason`` alone is for a ``-result.md``. A plan's block is this run's only when its
-    ``## Auto Run Result`` names this run's baseline, as Story 51.11 set it."""
-    text = _result_file("blocked", reason=_REASON, baseline="a" * 40, review=None, body=body)
-    assert _halt_reason(tmp_path, text, run_baseline=run_baseline, kind="plan") == read
+    """The rule Story 51.11 set for the record of an earlier build, in either file."""
+    text = _result_file("blocked", baseline=baseline, review=None, body="## Auto Run Result\n\nStatus: blocked\n")
+    text = text.replace("interactive: false\n", f"{line}interactive: false\n")
+    assert _halt_reason(tmp_path, text, kind=kind) == read
+
+
+@pytest.mark.parametrize(
+    "keys",
+    [
+        "",
+        'review: "medium"\n',
+        'blocking_condition: "an earlier key"\n',
+        'x:\n  blocked_reason: "nested"\n',
+        "blocked_reason:\n",
+    ],
+    ids=["no-key", "review-and-no-reason", "blocking-condition", "nested", "empty"],
+)
+def test_a_blocked_plan_with_no_blocked_reason_and_no_auto_run_result_is_no_signal(tmp_path: Path, keys: str) -> None:
+    """Such a plan read so before marshal Story 142.6 too: nothing in it says that a build wrote the status."""
+    text = _result_file("blocked", review=None).replace("interactive: false\n", f"{keys}interactive: false\n")
+    assert _halt_reason(tmp_path, text, kind="plan") == (None, False)
 
 
 # -- a review's verdict --------------------------------------------------------------------------------------------

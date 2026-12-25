@@ -1611,7 +1611,22 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "`doctor check <root>` runs every registered source over the live tree",
     ),
     "PYTHON_SOURCES": (_PYTHON_TREES, "env_hygiene discovers every python file under the root"),
-    "TRACKED_PYTHON": (("**/*.py",), "the roster-copy scan reads every tracked *.py file (doctor Story 89.1)"),
+    "ROSTER_COPY_SCAN": (
+        (
+            "**/*.py",
+            "*.py",  # the root's two, which `**/*.py` does not match in preflight_ci
+            ".agents/**",
+            ".github/**",
+            "_bmad/**",
+            "docs/**",
+            "docs-site/**",
+            "scripts/**",
+            "src/**",
+            "tests/**",
+        ),
+        "the roster-copy scan reads every tracked *.py file (doctor Story 89.1), and the code and configuration under "
+        "these folders, its TEXT_FOLDERS (doctor Story 89.5)",
+    ),
     "BMAD_SUITE_PINS": (
         ("recipes/bmad-suite/suite-members.yaml", "pixi.toml", "_bmad/**"),
         "the bmad-method source reads the suite roster and the pixi floor from the root",
@@ -1874,7 +1889,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "writer the shape scan cites",
         ),
         "src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py": _H["TICKET_STORE"],
-        "src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py": _H["TRACKED_PYTHON"],
+        "src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py": _H["ROSTER_COPY_SCAN"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_portal_fleet_pulse.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_skf_domain_skill.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
@@ -3133,7 +3148,8 @@ def test_dropping_django_herald_from_heralds_list_fails_the_meta_test(workflow_t
 
 @pytest.mark.usefixtures("workflow_changes_bash")
 def test_dropping_the_django_glob_from_the_trigger_paths_fails_the_paths_half(workflow_text: str) -> None:
-    mutant = without_trigger(workflow_text, "src/shared/packages/django-*/**")
+    # `src/**` (doctor Story 89.5) carries every path under src/ too, so both go.
+    mutant = without_trigger(without_trigger(workflow_text, "src/**"), "src/shared/packages/django-*/**")
     failures = fire_failures(mutant, _targets("steward_live", "src/shared/packages/django-*"))
     assert failures and all("on.pull_request.paths does not match it" in f for f in failures)
     assert failures[0].startswith("steward_live: read `src/shared/packages/django-*`")
@@ -3141,7 +3157,10 @@ def test_dropping_the_django_glob_from_the_trigger_paths_fails_the_paths_half(wo
 
 @pytest.mark.usefixtures("workflow_changes_bash")
 def test_dropping_docs_dreams_from_doctors_list_fails_the_meta_test(workflow_text: str) -> None:
-    mutant = without_array_entry(workflow_text, "doctor_live", "docs/dreams")
+    # `docs` (doctor Story 89.5) carries every path under docs/ too, so both go.
+    mutant = without_array_entry(
+        without_array_entry(workflow_text, "doctor_live", "docs"), "doctor_live", "docs/dreams"
+    )
     failures = fire_failures(mutant, _targets("doctor_live", "docs/dreams"))
     assert failures and all(f.startswith("doctor_live: read `docs/dreams`") for f in failures)
 

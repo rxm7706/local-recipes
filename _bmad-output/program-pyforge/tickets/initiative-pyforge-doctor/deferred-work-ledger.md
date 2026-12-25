@@ -5206,7 +5206,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: spec-deferred e642fec5e2bf — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: high
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: a branch that names no station is answered by each station that holds its Story key, and where one of several holders is not done the result names each holder and its status, so the closed-PR verdict is INSPECT and a dropped holder counts as not done (`scripts/worktree_sweep.py:948`); a station whose ticket tree cannot be read is recorded (`scripts/worktree_sweep.py:316`) and keeps such a branch from reading done (`scripts/worktree_sweep.py:953`); proved by `tests/scripts/test_worktree_sweep.py::test_a_branch_that_names_no_station_reads_done_only_when_every_holder_is_done` and `tests/scripts/test_worktree_sweep.py::test_a_station_whose_tree_cannot_be_read_may_hold_any_key`
 
 ### DW-doctor-89-2-1: 110 runtime capabilities have no flag in the flag inventory
 
@@ -5225,5 +5226,65 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   evidence: 2026-12-24. Marshal hands the flag gate the file that declares the Story's `surface`: the Story file, else the plan or result file (`ticket_declaring_file`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5599`, called for the gate at `:3211`). The gate judges a v7 Story from its Story file (`scripts/flag_gate_check.py:358`), so for that plan `run_spec` answers that the file is not a story of the planning store. Reproduced in a scratch store with a keyed Story file that declares no `surface`: with a plan that declares one, marshal reads the plan and `flag_gate_check.py --spec <plan>` exits 2; with a plan that declares none, marshal reads the Story file and the gate exits 0. Exit 2 refuses the launch (`MRS-DISP-052`); it does not pass the Story. Tracked Stories in that state: 0. Command, from the root: `PYTHONPATH=scripts:src/shared/packages/pyforge-marshal/src .pixi/envs/pyforge-marshal/bin/python -c "import pathlib, flag_gate_check as g; from pyforge.marshal.cli.dispatch import ticket_declaring_file as d; r=pathlib.Path.cwd(); s=g._store_adapter(); t={x.rel for x in g.subjects(r)}; h=[(n, e.ref, e.status, f[0]==e.plan) for n in s.initiatives(r) for e in s.entries(r, n) if (f:=d(e.story_file, e.plan)) and g.flag_rule.repo_relative(f[0], r) not in t]; print(len([x for x in h if x[3]]), len([x for x in h if not x[3]]), {x[2] for x in h})"`. It prints `0 31 {'done'}`: 0 Stories whose plan or result file is the declaring file and is not what the gate judges; 31 of the opposite kind, where the Story file declares the `surface` and the gate judges the plan; and the statuses of all of them, which is `done`. What writes such a file here: `_bmad/method/scripts/tickets.py` does not hold the word `surface` (`grep -c surface` prints 0), so `mark` and `pull` do not write the key, and `mark` leaves a key that is there. The frontmatter a v7.3.0 build is told to write (`.agents/skills/bmad-agent-dev/references/finalize.md:7`) has no `surface`, and that step updates an existing plan instead of writing a new file. The key reaches a plan by hand, or stands in one written before. Fix: give the gate the Story file of a v7 Story whichever file declares its `surface`, or let `run_spec` answer for the Story a plan or result file belongs to.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5599
   origin: doctor Story 89.2, written by hand
+  severity: low
+  status: open
+
+### DW-doctor-89-6-1: The branch sweep deletes a branch on origin whatever commit it holds by then, so a commit pushed during a sweep is left on no ref there
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: The branch sweep deletes a branch on origin whatever commit it holds by then, so a commit pushed during a sweep is left on no ref there
+  evidence: 2026-12-24. `delete_remote_branch` runs `git push origin :<ref>` with no expected old value (`scripts/worktree_sweep.py:1418`). `classify_remote_branches` reads the heads first (`scripts/worktree_sweep.py:1152`), and `execute_remote_deletes` writes the archive twin for the tip it read (`scripts/worktree_sweep.py:1445`) before it deletes (`scripts/worktree_sweep.py:1456`); `run_retire_branches` does the same (`scripts/worktree_sweep.py:1533`, `:1541`). A probe on a throwaway bare repository, with a squash-merged branch and a `merged` pull request: a commit pushed before the sweep read the branch ended under `refs/tags/archive/heads/<branch>`; a commit pushed after that read and before the delete was on no ref of the bare repository afterwards, with no finding and the row still `DELETE`. The script at `7e5c93b2` gave the same two outcomes. The delete code is shared by each `DELETE` row, whatever its reason (read, not run for the other reasons). Possible fix, not tried: delete with `--force-with-lease=<ref>:<sha>`, so origin refuses when the branch has moved, and report that row as kept.
+  location: scripts/worktree_sweep.py:1418
+  origin: doctor bug 89.6, written by hand
+  severity: medium
+  status: open
+### DW-doctor-89-6-2: A checkout that lacks an epic's folder or its ticket list can still give a wrong DELETE in the branch sweep
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: A checkout that lacks an epic's folder or its ticket list can still give a wrong DELETE in the branch sweep
+  evidence: 2026-12-24. The reviewer's probe gave each station the key 24.2, open at steward and done at the others, and a closed pull request on a branch that names no station. With steward's whole epic folder gone, or its `tickets/` folder gone, the branch read DELETE and no station was named as unreadable; bug 89.6 covers the initiative's folder and list alone. A sparse or damaged checkout does this, and by reading so would a checkout behind `origin/main` that lacks a new epic. Counting each epic folder with no list as unreadable would not do as it stands: steward has five epics with no tickets yet.
+  location: scripts/worktree_sweep.py:313
+  origin: doctor bug 89.6, its independent review; written by hand
+  severity: low
+  status: open
+
+### DW-doctor-89-6-3: The branch sweep does not protect a branch that is the base of an open pull request
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: The branch sweep does not protect a branch that is the base of an open pull request
+  evidence: 2026-12-24. The script asks GitHub for the head branch of each pull request (`headRefName`) and never for its base, so a merged branch that another open pull request targets can read DELETE. Read in the code by the reviewer, not run.
+  location: scripts/worktree_sweep.py:1005
+  origin: doctor bug 89.6, its independent review; written by hand
+  severity: low
+  status: open
+
+### DW-doctor-89-5-1: The station-tests workflow's `changes` step types the station list, though the job could be given the roster to read
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-roster-copy-scan-reads-files-that-are-not-python-result.md`
+  summary: The station-tests workflow's `changes` step types the station list, though the job could be given the roster to read
+  evidence: 2026-12-24. The scan of Story 89.5 finds the loop `for s in atlas doctor herald marshal mason scribe steward warden` (`.github/workflows/pyforge-station-tests.yml:717`), and `TEXT_KEPT` keeps it. The job's checkout is `filter: blob:none` with `sparse-checkout: .github` (`.github/workflows/pyforge-station-tests.yml:267-269`), so `docs/governance/guild-roster.json` is not in the step's tree today; adding `docs/governance` to that checkout would put it there. The same file also types one path array per station and half (for example `doctor_paths` at `:345` and `doctor_live_paths` at `:348`), so a loop read from the roster would not by itself add a station. The change was not tried, here or on GitHub.
+  location: .github/workflows/pyforge-station-tests.yml:717
+  origin: doctor Story 89.5, written by hand
+  severity: low
+  status: open
+
+### DW-doctor-89-5-2: A change to a file outside `doctor_live_paths` that adds a copy of the station list runs no doctor job in CI
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-roster-copy-scan-reads-files-that-are-not-python-result.md`
+  summary: A change to a file outside `doctor_live_paths` that adds a copy of the station list runs no doctor job in CI
+  evidence: 2026-12-24. Steward's trigger map declares `**/*.py` alone for the scan's module (`src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614`, used at `:1877`), and Story 89.5 has the module read code and configuration files too. Of the 17,778 such files the first build's scan read, 7,013 are in no path of `doctor_live_paths` or the shared surface (6,824 of them under `recipes/`), and 74 match no `on.push.paths` entry as steward's matcher (`preflight_ci.filter_matches`) reads it. A change to the roster or to one of the seven kept copies does fire `doctor_live`. Story 89.5 tried one glob per file suffix in the trigger map and the workflow, and steward's test failed twice: `**/*.js` matches no tracked file two segments deep, and `**/*.toml` then matches the file that `test_dropping_the_django_glob_from_the_trigger_paths_fails_the_paths_half` relies on. Both edits were reverted. Declaring the reads is a change to steward's trigger map and to how often `doctor-live-test` runs.
+  location: .github/workflows/pyforge-station-tests.yml:348, src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614
+  origin: doctor Story 89.5, written by hand
+  severity: low
+  status: resolved
+  resolution: 2026-12-24 — fixed: the scan reads the eight folders of `TEXT_FOLDERS` alone (src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py:143), steward's trigger map declares them for the module (src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614, used at src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1892), and the workflow fires `doctor_live` for them in `doctor_live_paths` (.github/workflows/pyforge-station-tests.yml:348) and in both `paths` lists (.github/workflows/pyforge-station-tests.yml:52, .github/workflows/pyforge-station-tests.yml:130 and the entries for the other folders in the same lists), with `*.py` for a Python file at the root (.github/workflows/pyforge-station-tests.yml:120, .github/workflows/pyforge-station-tests.yml:198); that each named path fires its job is checked at src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:3026; proved by `src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py::test_the_workflow_starts_doctors_live_suite_for_each_folder_the_text_scan_reads`
+
+### DW-doctor-89-6-4: The branch sweep does not see a pull request opened while it runs, and no test holds the list's limit or a timeout of `gh`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: The branch sweep does not see a pull request opened while it runs, and no test holds the list's limit or a timeout of `gh`
+  evidence: 2026-12-24, the closure check of Epic 89, from two points of the review of bug 89.6 that had no row. The sweep reads the pull request list once, before it judges and deletes, so one opened for a closed branch in between does not keep the branch. The value of the list's limit (`PR_LIST_LIMIT`) and what a timeout of `gh` does are read in the code and held by no test. Closes when the list is read again before a delete, or the limit is accepted, and when a test holds the two.
+  location: scripts/worktree_sweep.py:1002
+  origin: doctor bug 89.6, the closure check of its epic; written by hand
   severity: low
   status: open

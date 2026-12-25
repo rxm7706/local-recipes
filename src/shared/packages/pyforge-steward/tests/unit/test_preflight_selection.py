@@ -476,6 +476,7 @@ def test_docs_site_branch_selects_the_docs_site_validators_and_the_always_on_lan
         | DOCS_SITE_VALIDATE
         | PAGES_CHECK_LEAVES
         | {live("herald")}  # Story 124.2: the docs-site readers are herald's live-tree half; no gate rides it
+        | {live("doctor")}  # doctor Story 89.5: its roster-copy scan reads the code and configuration under docs-site/
         | _spurious_lint_tasks_from_station_tests_changes(repo)
     )
 

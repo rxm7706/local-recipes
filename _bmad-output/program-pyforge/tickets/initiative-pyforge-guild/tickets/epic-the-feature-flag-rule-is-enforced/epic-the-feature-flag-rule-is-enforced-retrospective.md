@@ -79,3 +79,7 @@ A closure check will have to weigh:
 - The scope is the epic alone.
 - "Nothing writes a build type" rests on reading the two templates and searching the developer and product owner skills, `_bmad/method/scripts` and marshal's source. It is a negative and a closure check should test it.
 - No gate or suite was run. I called `cover_problems` and `flag_rule.in_scope` directly in Python.
+
+## Since this retrospective (2026-12-24)
+
+The scope gap this retrospective rejects the epic for was taken up in doctor Story 89.2, recorded here as an entry, and FTFLAG-CAP-6 was reworded. A later closure check, by a session that had written neither this file nor the work, gave CLOSE, SCOPE TO CONFIRM, and the operator closed the epic on 2026-12-24 with "Close all 13".

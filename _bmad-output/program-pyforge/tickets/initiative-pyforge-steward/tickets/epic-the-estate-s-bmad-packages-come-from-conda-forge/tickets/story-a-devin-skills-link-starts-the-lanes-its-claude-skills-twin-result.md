@@ -125,3 +125,5 @@ sentences corrected by the lead on the integration branch with the review's text
 `test_preflight_selection.py:1551`, the four link names in this file, and the comment above the live arrays of
 `pyforge-station-tests.yml`. The commit message of `96d0b1a9` keeps "four skills". `docs/reference/github-workflows.md`
 regenerated after the merge with `pixi run -e pyforge-guild docs-github-workflows`.
+
+Verdict: closed by the lead on 2026-12-24 under the operator's rule for a review that fails on wording alone (the steward Dream's entry "How the rest of the v7.3.0 effort is built"). The review that failed did not read the corrected sentences.
