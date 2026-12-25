@@ -1482,21 +1482,10 @@ class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
     _MISSES_FILENAME = "misses.json"
 
     def _read_misses(self) -> dict[str, dict[str, Any]]:
-        try:
-            raw = json.loads((Path(self._filepath) / self._MISSES_FILENAME).read_text(encoding="utf-8"))
-        except OSError, ValueError:
-            return {}
-        return {k: v for k, v in raw.items() if isinstance(v, dict)} if isinstance(raw, dict) else {}
+        return _read_names(Path(self._filepath) / self._MISSES_FILENAME)
 
     def _write_misses(self, misses: dict[str, dict[str, Any]]) -> None:
-        def _write(path: Path) -> None:
-            path.write_text(json.dumps(dict(sorted(misses.items())), indent=1), encoding="utf-8")
-
-        try:
-            Path(self._filepath).mkdir(parents=True, exist_ok=True)
-            atomic_write(Path(self._filepath) / self._MISSES_FILENAME, _write)
-        except OSError as exc:
-            logger.warning("could not keep the pypi fan-out misses: %s", exc)
+        _write_names(Path(self._filepath) / self._MISSES_FILENAME, misses)
 
     def fetch_candidates(
         self,
