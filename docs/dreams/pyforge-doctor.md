@@ -4397,3 +4397,11 @@ Story 89.1 made a hand-typed copy of a roster list a finding in Python files alo
 The lead's design: the same test also reads every tracked text file that is code or configuration and is not Python, for a run of words that holds exactly the names of the roster's station list. The copies that stay are listed by file as the Python ones are, compared both ways, so a station added to the roster turns each of them red. No copy is rewritten to read the roster: a compose file, a chart template, a browser bundle and a workflow cannot read a file of the repository when they run.
 
 Owner `spec-pyforge-doctor` (Epic 89, Story 89.5; GLDCHR-CAP-3; recorded in guild Epic 1).
+
+## 2026-12-24 — The branch sweep reads every pull request of a branch
+
+The review of bug 89.4 found two more ways to a wrong DELETE in `scripts/worktree_sweep.py`, both older than that bug. The script asks GitHub for the pull requests of all branches and keeps the last one it reads for a branch name, so a branch whose first pull request merged and whose second is open can read "pull request merged" and be deleted with `--remote --execute`. And a station whose initiative folder or ticket list is missing from the checkout holds no key and is not counted as unreadable, so a Story open at that station does not hold its branch.
+
+The lead's design: a branch reads `open` when any of its pull requests is open, and otherwise reads the state of the newest one; the script asks for what it needs to tell which is newest, and does not rely on the order GitHub returns. A station whose initiative folder or ticket list is missing counts as unreadable, as one whose tree cannot be parsed does since bug 89.4.
+
+Owner `spec-pyforge-doctor` (Epic 89, bug 89.6; no capability line changes).

@@ -1,7 +1,7 @@
 ---
 title: "a branch that names no station is not deleted while its Story is open at another station"
 ticket: 4
-status: in-review
+status: done
 baseline_revision: "df7f2c25"
 ---
 
