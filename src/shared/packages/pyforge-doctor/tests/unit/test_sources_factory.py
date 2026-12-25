@@ -938,7 +938,8 @@ def test_the_files_marshals_adapters_commands_write_are_classified(tmp_path: Pat
     ],
 )
 def test_a_neighbour_of_marshals_adapters_files_is_still_uncovered(tmp_path: Path, rel: str) -> None:
-    """A file in either folder that marshal does not name so has no class, and neither do the real ones hide it."""
+    """A near miss in either folder (another suffix, another depth, a model list under another name) has no class, and
+    the two real files beside it do not hide it."""
     repo = tmp_path / "repo"
     _bootstrap(repo)
     for name in (*_ADAPTERS_FILES, rel):

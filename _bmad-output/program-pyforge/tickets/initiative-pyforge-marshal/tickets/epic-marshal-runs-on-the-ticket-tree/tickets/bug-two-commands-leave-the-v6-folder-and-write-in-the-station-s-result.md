@@ -1,7 +1,7 @@
 ---
 title: "two commands leave the v6 folder and write in the station's initiative"
 ticket: 31
-status: in-review
+status: done
 ---
 
 ## Verification & AC Proof
@@ -13,7 +13,7 @@ status: in-review
 | MARSHL-CAP-6: `adapters matrix` writes `conformance/matrix/<hostname>.md` in the initiative folder, and no `projects/<slug>/planning-artifacts` exists after it | `A:2313`, `A:2327` | `RUN` with `TA::test_matrix_is_written_in_the_stations_initiative_folder` | exit 0 |
 | MARSHL-CAP-6: the same, by the command on this tree | `A:2327` | `.pixi/envs/pyforge-marshal/bin/marshal adapters matrix pyforge-marshal --json`, then `ls -d _bmad-output/projects/*/planning-artifacts` | exit 0, no finding, `data.path` ends in `initiative-pyforge-marshal/conformance/matrix/FRAMEWORK-2024.md`; `ls` finds no such folder. The file was removed after the run. |
 | MARSHL-CAP-6: `adapters models --write` writes `model-lists/` in the initiative folder, a later day's run compares with it, and no `projects/<slug>/planning-artifacts` exists after either | `A:2608`, `A:2641` | `RUN` with `TM::test_models_cli_writes_in_the_initiative_folder_and_a_later_day_compares_with_it` | exit 0 |
-| MARSHL-CAP-6: `adapters matrix` of a slug that names no station writes no file and ends in a finding | `A:2313` | `RUN` with `TA::test_matrix_of_a_slug_that_names_no_station_writes_nothing_and_says_so` | exit 0 |
+| MARSHL-CAP-6: `adapters matrix` of a slug that is neither a station's nor `guild` writes no file and ends in a finding | `A:2313` | `RUN` with `TA::test_matrix_of_a_slug_that_names_no_station_writes_nothing_and_says_so` | exit 0 |
 | MARSHL-CAP-6: the same, by the command on this tree | `A:2313` | `.pixi/envs/pyforge-marshal/bin/marshal adapters matrix acme --json` | exit 4, one finding, `MRS-MATRIX-002`, `'acme' names no initiative`; no `path` in `data`, six rows |
 | MARSHL-CAP-6: `adapters models` of such a slug writes no file; with `--write` it ends in a finding | `A:2608`, `A:2614` | `RUN` with `TM::test_models_cli_of_a_slug_that_names_no_station_writes_no_snapshot`, `write` true and false | exit 0; `MRS-MDL-004` with `--write`, no finding without it |
 | MARSHL-CAP-6: marshal:AD-37 names the new place | the architecture page, `:405` | a read of that line; no check reads it | the line names `conformance/matrix/<hostname>.md` in the station's initiative folder |
@@ -87,9 +87,29 @@ The review names four more: `cli/refresh.py:177-180` acts on an existing v6 ledg
 - `tests/scripts/test_v6_planning_path_check.py` in `pyforge-guild`: exit 0, `80 passed`.
 - `pixi run --frozen -e pyforge-guild lint-types`: exit 0.
 - `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources <name>` for `bmad-drift`, `deferred-work`, `spec-lint`, `ticket-trace` and `hunk-survival`, and `scripts/v6_planning_path_check.py`: exit 0 each.
-- `docs-currency`: exit 2. `docs/reference/judgement-vocabulary.md` has one stale source; this branch changes marshal's `core/verdict.py`, which is on its list. `docs/reference/roadmap.md` and `docs/reference/station-cheat-sheet.md` are stale against their generators.
-- `prove-row DW-marshal-139-31-1 --station pyforge-marshal --per-hunk`: exit 0, `without-fix` fails, `with-fix` passes, two hunks inert (comments). It exited 1 on the second build's first commits: two help-text hunks of `cli/adapters.py` sat in a commit between the two that write the row's `fixed:` line. The lead rebuilt the commits on a new branch, `w46d-steward-164-refold`, with those hunks in the commit that corrects the row; `git diff` between the two branches' trees prints nothing.
+- `docs-currency`: exit 2. `docs/reference/judgement-vocabulary.md` has one stale source; this branch changes marshal's `core/verdict.py`, which is on its list. `docs/reference/roadmap.md` is stale against its generator. `docs/reference/station-cheat-sheet.md` read stale because the run had no environment on `PATH`; with `.pixi/envs/pyforge-guild/bin` on `PATH`, `scripts/docs_station_cli.py --check` exits 0.
+- `prove-row DW-marshal-139-31-1 --station pyforge-marshal --per-hunk`: exit 0, `without-fix` fails, `with-fix` passes, two hunks inert (comments). It exited 1 on the second build's first commits: two help-text hunks of `cli/adapters.py` sat in a commit between the two that write the row's `fixed:` line. The lead rebuilt the commits on a new branch with those hunks in the commit that corrects the row, and once more to correct five commit messages; `git diff` printed nothing between the trees each time.
 
 ### Not run in the second build
 
 - Marshal's and doctor's suites, steward's suites, `pr-preflight` and `detectors-ci`.
+
+## Follow-ups
+
+- `marshal adapters matrix` puts the host's name into the file name as `platform.node()` gives it, and doctor's drift check accepts letters, digits, `.`, `_` and `-` after a first letter or digit: on a host whose name is empty, starts with another character or holds a space, the command reports `clean` and `bmad-drift` then fails on the file as `uncovered` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2327`). Severity: low.
+
+## Review
+
+Two rounds by one independent reviewer, who did not build the bug. The report is in the scratch folder `review-139-31` of this effort.
+
+- Round 1, 2026-12-25, read `e68b3f6c..2ac93295` and ended with FAIL (code): doctor's drift check had no class for the two files, so a run of either command for marshal turned `bmad-drift` red. Three further findings were wordings. The second build answers the four.
+- Round 2, 2026-12-25, read the second build's changes and ended with FAIL (wording): it found the code and the tests sound, each new test red with its rule gone, and `prove-row` at exit 0. Under the operator's rule of 2026-12-24 for this effort, the lead corrected the texts and closed the review. The reviewer did not read those corrections.
+
+| Point of round 2 | What the lead did |
+| --- | --- |
+| C1, a host's name the rules refuse | the bullet under `Follow-ups` above |
+| W1, W2, W3, three sentences of this file | the reviewer's text; W2 also says that the commits were rebuilt a second time |
+| W4, a docstring of `test_sources_factory.py` | the reviewer's text |
+| W5, five commit messages | the reviewer's texts, on rebuilt commits |
+
+Verdict: closed by the lead under the operator's rule of 2026-12-24 for a review that fails on wording alone.
