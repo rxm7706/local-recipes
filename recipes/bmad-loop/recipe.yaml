@@ -14,7 +14,7 @@ source:
 
 build:
   noarch: python
-  number: 0
+  number: 1
   script: python -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
@@ -49,6 +49,8 @@ tests:
   - python:
       imports:
         - bmad_loop
+        - bmad_loop.tui.app
+        - httpx
       pip_check: true
       python_version:
         - ${{ python_min }}.*
@@ -95,11 +97,11 @@ extra:
   cfe-forge-recipe-updates-needed:
     - restore-flattened-tui-and-opencode-extras-dropped-at-0.13.2
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2026-12-06T20:32:48Z"
+  cfe-last-checked: "2026-12-25T05:35:22Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: 2026-12-13T19:05:37Z
+  cfe-local-build-datetime: "2026-12-25T05:30:17Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
@@ -130,7 +132,8 @@ extra:
 #    # needs them restored. The __win variant asked for on 2026-09-26 is published
 #    # (feedstock PR #4).
 # build:
-#    # number 0: a new upstream version starts at build 0, as the feedstock does.
+#    # number 1 (2026-12-24): same version as the published build 0, which lacks the
+#    # flattened extras, so the content differs and the number moves (G113).
 # run:
 #    # noarch:python with OS-specific run deps = the conda-forge "noarch packages
 #    # with OS-specific dependencies" pattern: one __unix variant (tmux) and one
@@ -146,6 +149,10 @@ extra:
 #    # textual/tomlkit/pyte/rich are the [tui] extra, httpx the [opencode] extra,
 #    # flattened into run as the feedstock already did.
 # tests:
+#    # bmad_loop.tui.app imports textual, rich and tomlkit, and pyte through
+#    # bmad_loop.tui.data; httpx is the opencode adapter's lazy import. pip_check
+#    # does not see an extra, so without these two lines a bump that drops the five
+#    # packages passes, as the feedstock's bump to 0.13.2 did.
 #    # `bmad-loop --version/--help` run on the Windows CI leg for the __win
 #    # variant; upstream CI (ci.yml test-windows job) exercises the CLI on
 #    # windows-latest, so no Windows-specific test changes are needed.
