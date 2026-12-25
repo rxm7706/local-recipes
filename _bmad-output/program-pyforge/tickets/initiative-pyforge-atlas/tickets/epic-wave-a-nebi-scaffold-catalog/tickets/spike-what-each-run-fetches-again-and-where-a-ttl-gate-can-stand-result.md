@@ -1,7 +1,7 @@
 ---
 title: "what each run fetches again, and where a TTL gate can stand"
 ticket: 5
-status: in-review
+status: done
 interactive: true
 review: none
 deferred:
