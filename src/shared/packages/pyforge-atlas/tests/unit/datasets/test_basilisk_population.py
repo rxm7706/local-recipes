@@ -427,3 +427,88 @@ def test_an_exported_token_never_reaches_a_test(monkeypatch):
     import os
 
     assert credential_switch.BASILISK_TOKEN_ENV not in os.environ
+
+
+# -- Story 10.9: a read's marker goes when a read finds the rows, and never replaces a refresh's ----
+
+
+_ROWS = [{"conda_name": "numpy", "advisories": []}]
+
+
+@pytest.mark.parametrize("make", [_batch, _detail])
+def test_a_read_that_finds_the_rows_removes_what_an_earlier_read_said(tmp_path, monkeypatch, make):
+    ds = make(tmp_path)
+    ds.load()
+    offline = ds.staleness().reason
+    monkeypatch.setattr(B, "population_live", lambda: True)
+    ds.load()
+    empty = ds.staleness().reason
+    ds._write_last_good(_ROWS)  # an operator copies a store in
+
+    assert offline.startswith("offline:") and empty == "not yet populated: no Basilisk refresh has run"
+    assert ds.load() == _ROWS and ds.staleness() is None
+
+
+@pytest.mark.parametrize("make", [_batch, _detail])
+def test_a_wired_store_read_with_its_rows_drops_the_pending_marker(tmp_path, make):
+    ds = make(tmp_path)
+    ds._fetcher = lambda _asked: []
+    ds.load()
+    pending = ds.staleness().reason
+    ds._write_last_good(_ROWS)
+
+    assert pending.startswith("wired fetcher but store not yet populated")
+    assert ds.load() == _ROWS and ds.staleness() is None
+
+
+@pytest.mark.parametrize("stored", [_ROWS, []], ids=["rows", "empty"])
+@pytest.mark.parametrize("make", [_batch, _detail])
+def test_no_read_writes_over_or_removes_what_a_refresh_said(tmp_path, monkeypatch, make, stored):
+    ds = make(tmp_path)
+    if stored:
+        ds._write_last_good(stored)
+    ds._mark_stale("detail fetch failed for 3 of 10 ids")
+    refresh = ds.staleness()
+
+    ds.load()  # offline
+    ds._fetcher = lambda _asked: []
+    ds.load()  # wired
+    monkeypatch.setattr(B, "population_live", lambda: True)
+    assert ds.load() == stored  # live
+
+    assert ds.staleness() == refresh
+
+
+@pytest.mark.parametrize("make", [_batch, _detail])
+def test_rows_that_cannot_be_read_are_said_and_not_called_a_refresh_that_never_ran(tmp_path, monkeypatch, make):
+    ds = make(tmp_path)
+    monkeypatch.setattr(B, "population_live", lambda: True)
+    ds._atomic_write(ds._last_good_path, "{")
+
+    assert ds.load() == [] and ds.staleness().reason == "the stored rows could not be read"
+
+    ds._write_last_good(_ROWS)
+    assert ds.load() == _ROWS and ds.staleness() is None
+
+
+@pytest.mark.parametrize("make", [_batch, _detail])
+def test_a_read_that_cannot_write_its_marker_leaves_the_earlier_one(tmp_path, monkeypatch, make):
+    ds = make(tmp_path)
+    ds.load()
+    earlier = ds.staleness()
+    monkeypatch.setattr(ds, "_atomic_write", lambda *_a: (_ for _ in ()).throw(OSError(28, "No space left on device")))
+    monkeypatch.setattr(B, "population_live", lambda: True)
+    ds.load()
+
+    assert earlier is not None and ds.staleness() == earlier
+
+
+@pytest.mark.parametrize("make", [_batch, _detail])
+def test_a_refresh_with_no_fetcher_does_not_write_over_what_a_refresh_said(tmp_path, make):
+    ds = make(tmp_path)
+    ds._mark_stale("detail fetch failed for 3 of 10 ids")
+    refresh = ds.staleness()
+
+    (ds.query_population if make is _batch else ds.fetch_details)(["x"])  # offline: it asked nothing
+
+    assert ds.staleness() == refresh
