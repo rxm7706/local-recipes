@@ -682,10 +682,10 @@ def _read(ds, monkeypatch):
     return tools.read_dataset("store")
 
 
-_STORES = ("github", "pypi-json", "host", "registry")
+_DATED_BY_FILE = ("github", "pypi-json")
 
 
-@pytest.mark.parametrize("kind", _STORES)
+@pytest.mark.parametrize("kind", _DATED_BY_FILE)
 def test_read_dataset_gives_a_refresh_stores_own_age_and_its_stale_marker(kind, tmp_path, monkeypatch):
     """``load()`` of these stores reads their file and fetches nothing, so the read is never the fetch: the stamp is
     the file's own time, and a marker a partly failed refresh left is the reason (AD-13, AD-17)."""
@@ -700,7 +700,7 @@ def test_read_dataset_gives_a_refresh_stores_own_age_and_its_stale_marker(kind, 
     assert envelope["reason"] == "stale: repositories that failed: 1 (HTTP 500) -- they keep last-good"
 
 
-@pytest.mark.parametrize("kind", _STORES)
+@pytest.mark.parametrize("kind", _DATED_BY_FILE)
 def test_read_dataset_of_a_clean_refresh_store_is_dated_by_its_file(kind, tmp_path, monkeypatch):
     ds = _refresh_store(kind, tmp_path)
     _write_store(ds)
@@ -716,3 +716,16 @@ def test_read_dataset_of_a_refresh_store_never_written_says_so(tmp_path, monkeyp
 
     assert (envelope["provenance_kind"], envelope["build_stamp"]) == ("unavailable", None)
     assert envelope["reason"] == "stale: store absent (never refreshed)"
+
+
+@pytest.mark.parametrize("kind", ("host", "registry"))
+def test_read_dataset_never_dates_a_host_or_registry_store_by_its_file(kind, tmp_path, monkeypatch):
+    """A run its failure budget stopped rewrites these files with last-good rows, only to record what it asked, so the
+    file's time can be today's while no row is. Until that is settled (``DW-atlas-10-7``) no time is given."""
+    ds = _refresh_store(kind, tmp_path)
+    _write_store(ds)
+    ds._mark_stale("gitlab unavailable this run: ConnectionError")
+
+    envelope = _read(ds, monkeypatch)
+
+    assert (envelope["provenance_kind"], envelope["build_stamp"]) == ("unavailable", None)

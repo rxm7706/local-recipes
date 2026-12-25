@@ -986,8 +986,8 @@ class _ParquetRefreshStore:
             return
         self._clear_stale()
 
-    #: Story 10.7: ``load()`` only reads the store's file; a fetch happens in ``save``, on a request. So a read is
-    #: never the fetch, and the read surface dates the store by its file and gives its marker (AD-13, AD-17).
+    #: Story 10.7: a store's ``load()`` only reads its file; a fetch happens in ``save``, on a request, so a read is
+    #: never the fetch. The read surface (``provenance.py``) asks both of the stores it dates by their file (AD-17).
     refreshed = False
 
     @property

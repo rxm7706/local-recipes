@@ -3084,14 +3084,13 @@ The review of Story 35.6 found that the marker that Story keeps is never shown t
 **Found on 2026-12-24**, on the code as it stood, by reading every such catalog entry through the read face with a six-day-old file and a marker in place, and no network:
 
 - `read_dataset` says `live-fetch` and the time of the call for the GitHub store, and says the same of the PyPI JSON store. Neither read fetches: `load()` opens the store's file, and a fetch happens in `save`, on a request from a refresh node. Both classes hold an HTTP dataset inside, and the resolver took that as proof that the read is the fetch.
-- For the ten GitLab, Codeberg and registry entries it says that no provenance is available, and does not show their marker.
-- The file, its marker and the read belong to the one class all twelve share.
+- For the ten GitLab, Codeberg and registry entries it says that no provenance is available, and does not show their marker. Their file cannot date them as it stands: a run that got nothing rewrites it with last-good rows, only to record what it asked.
 
 So:
 
-- **`read_dataset` dates these stores by their file, and gives the marker's reason while they carry one** (AD-13, AD-17; ATLAS-REQ-7). The fix is in the shared class, so it reaches all twelve; keeping it to the GitHub store would have needed code to leave the others out.
-- **A test reads each of the four classes through the real tool**, and is shown red on the code as it stood. A dataset whose read is the fetch still says `live-fetch`.
+- **`read_dataset` dates the GitHub and PyPI JSON stores by their file, and gives the marker's reason while they carry one** (AD-13, AD-17; the tools are ATLAS-REQ-7's).
+- **A test reads both through the real tool**, and is shown red on the code as it stood. Another holds that a host or registry store is given no time. A dataset whose read is the fetch still says `live-fetch`.
 
-Not done here: fifteen entries of another family of stores still give no age and no marker, and one entry that fetches nothing still says `live-fetch`. A deferral row of this Story carries both.
+Not done here: 35 entries that keep a marker, the ten above among them, still do not show it, and one entry that fetches nothing still says `live-fetch`. The row `DW-atlas-10-7` carries both.
 
-Owner `spec-pyforge-atlas` (Epic 10, Story 10.7; ATLAS-REQ-7 stands as written).
+Owner `spec-pyforge-atlas` (Epic 10, Story 10.7; no requirement changes).
