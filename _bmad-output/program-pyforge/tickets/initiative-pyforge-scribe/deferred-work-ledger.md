@@ -1294,3 +1294,34 @@ sibling ledgers and the detector both use.
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
   resolution: 2026-12-19 — pinned: the index test now judges each hub entry's text against its record's description (`_hub_line_findings`, src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py:102), and `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py::test_index_guard_names[hub-line-differs-from-its-record]` plants a hub line that differs and names it; it failed before the check was added (exit 1) and the live tree has no such line
+
+### DW-scribe-46-5: The old memory path `.claude/memory/` stays in text that SCRIBE-CAP-43's success sentence does not except: dated sections of the PRD and architecture documents, dated research, retrospectives, deferred-work ledgers, the descriptions of finished tickets in `tickets.toml` files, and two quotes of the legacy spec in scribe's PRD.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-rule-an-agent-learns-reaches-every-harness/tickets/story-team-memory-moves-to-a-neutral-home-plan.md`
+  summary: The old memory path `.claude/memory/` stays in text that SCRIBE-CAP-43's success sentence does not except: dated sections of the PRD and architecture documents, dated research, retrospectives, deferred-work ledgers, the descriptions of finished tickets in `tickets.toml` files, and two quotes of the legacy spec in scribe's PRD.
+  evidence: 2026-12-24, the second closure check of Epic 46 and the lead's search after it: `git grep -l '.claude/memory' -- . ':!archive'`. The standing text the check named was corrected on that date (the scribe and charter Dreams, scribe's PRD and architecture spine, MARSHL-CAP-49 and one marshal invariant). The last closure check of the epic, on the same date, found undated text in the PRD's addendum and the product brief, which was then corrected, and history the summary does not name: the `archive-v6/` folders, the compiled skill's folders `0.1.0` to `0.1.3`, one record under `.bmad-loop/operator/`, a dated note in `scripts/seed_claude_consent.py`, a comment in `scripts/spec_surface_allowlist.txt`, boundary lines of done epics, the deck source `presentations/pyforge-scribe/src/slides/fragments/06-what-scribe-owns.html`, the evidence of doctor Story 30.4, scribe's `specs/43-1-agents-md-draft.txt` and one steward plan at `built` (the live run per installed harness). What is left describes its own day. The success sentence (`_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:187`) excepts an archive, a dated Dream entry, a memlog, a plan at done and a dated deck, and no other record. Closes when the operator accepts these as records or the sentence names them.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:187
+  origin: spec-deferred 78342e0715e3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-scribe-46-6: A private note with an empty body stops a promotion batch half-written
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-rule-an-agent-learns-reaches-every-harness/tickets/story-the-promotion-works-from-any-worktree-refuses-rece-plan.md`
+  summary: A private note with an empty body stops a promotion batch half-written
+  evidence: 2026-12-24. A note with an empty body is classified as promotable; `capture()` then refuses it with "capture text must not be blank" (`src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py:117`) in the middle of the batch. The reviewer's probe of three notes wrote the first and stubbed its source before the error. `refuse_bad_enforcement_notes` closed the same outcome for a bad enforcement line alone. Closes when a promotion checks every note for an empty body before its first write.
+  location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/promote.py:311
+  origin: the review of scribe Story 46.2's final fix, written by hand
+  severity: low
+  status: open
+
+### DW-scribe-46-7: Three odd shapes of a capture's text write a record with two enforcement lines, and one branch of the batch check has no test
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-rule-an-agent-learns-reaches-every-harness/tickets/story-the-promotion-works-from-any-worktree-refuses-rece-plan.md`
+  summary: Three odd shapes of a capture's text write a record with two enforcement lines, and one branch of the batch check has no test
+  evidence: 2026-12-24. `scribe capture --text` accepts an indented enforcement line as the first line, one after a bare carriage return and one after U+2028, and writes a second line beside it; the check of Story 46.3 then rejects the record. Beside it, a change that made the batch check read every note, not only the promotable ones, left 213 tests passing, so no test holds that a note that is not promoted cannot stop the batch. Closes when the three shapes are read as the line or refused, and a test holds the branch.
+  location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py:48
+  origin: the review of scribe Story 46.2's final fix, written by hand
+  severity: low
+  status: open

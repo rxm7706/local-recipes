@@ -358,10 +358,14 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
                 else:
                     refuse("MRS-DISP-036", f"{wip.message} -- a launch would proceed over that unfinalized work")
             if spec_path is not None and spec_text is not None:
+                plan_in_worktree: Path | None = None
                 try:
-                    plan_in_worktree = dispatch_core.relocated_spec_path(spec_path, repo_root, worktree)
+                    mapped = dispatch_core.relocated_spec_path(spec_path, repo_root, worktree)
+                    plan_in_worktree = dispatch_core.ticket_file_in_worktree(worktree, slug, resolved, mapped)
                 except ValueError:
-                    plan_in_worktree = None
+                    pass
+                except ticket_tree.TicketTreeError as exc:
+                    refuse(dispatch_cli.TICKET_NOT_FOUND_CODE, str(exc))
                 live = dispatch_cli._read_ticket_text(plan_in_worktree) or ""
                 status = parse_spec_status(live)
                 latest_landing_verdict: str | None = None
@@ -398,12 +402,12 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
                         current_head_sha=current_head,
                     ):
                         land_only = True
-                if land_only and spec_path is not None:
+                if land_only and plan_in_worktree is not None:
                     blame = dispatch_cli._spec_line_blame_for_worktree(
                         vcs,
                         repo_root=repo_root,
                         worktree=worktree,
-                        spec_path=spec_path,
+                        spec_path=plan_in_worktree,
                     )
                     gate = evaluate_land_only_spec_gate(
                         spec_text=live,

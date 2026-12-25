@@ -20,6 +20,11 @@ context:
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py
 warnings: []
+deferred:
+  - summary: "The old memory path `.claude/memory/` stays in text that SCRIBE-CAP-43's success sentence does not except: dated sections of the PRD and architecture documents, dated research, retrospectives, deferred-work ledgers, the descriptions of finished tickets in `tickets.toml` files, and two quotes of the legacy spec in scribe's PRD."
+    evidence: "2026-12-24, the second closure check of Epic 46 and the lead's search after it: `git grep -l '.claude/memory' -- . ':!archive'`. The standing text the check named was corrected on that date (the scribe and charter Dreams, scribe's PRD and architecture spine, MARSHL-CAP-49 and one marshal invariant). What is left describes its own day. The success sentence (`_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:185`) excepts an archive, a dated Dream entry, a memlog, a plan at done and a dated deck, and no other record. Closes when the operator accepts these as records or the sentence names them."
+    location: "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:185"
+    severity: low
 ---
 
 <intent-contract>

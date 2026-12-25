@@ -12085,7 +12085,8 @@ status: open
   origin: spec-deferred cc3f5f6139f2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: the supervisor gives the `blocked_reason` of the ticket's plan as it gives a result file's (src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:937). Held by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py::test_a_blocked_reason_is_this_run_s_whatever_baseline_its_file_names`, whose plan cases gave no signal on the code this row was filed against, and by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py::test_a_v7_3_0_build_that_stops_blocked_with_no_commit_is_read_as_blocked`, whose four plan cases run the supervisor in real git and completed `stopped_externally` on it. A file with an earlier build's `## Auto Run Result` was a second case, `DW-marshal-142-6-1`.
 
 ### DW-marshal-142-1-3: The land gate's reading of a review's verdict departs from how markdown reads a file in six forms, and a plan's `blocked_reason` reads differently from before Story 142.1 in three
 
@@ -12097,7 +12098,7 @@ status: open
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-24 — already fixed: marshal Story 142.5. `_readings` and `_review_sections` take the headings, lists, code and comments of a result file from `markdown-it-py` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:555 and :580), and `parse_blocking_condition` reads a `blocked_reason` as YAML reads it for a result file and as the scalar reader does for any other (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:395). The tests of the six forms that the Story's `verify` line names are src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_an_inner_fence_closes_no_outer_one, ::test_a_fence_line_that_is_indented_code_hides_no_later_round, ::test_a_heading_of_level_1_or_2_ends_a_review_section, ::test_a_review_heading_in_a_comment_opens_no_section, ::test_each_list_marker_may_stand_before_a_verdict and ::test_a_heading_that_names_another_word_opens_no_review_section, and the test of the three forms of a plan's reason is ::test_a_plan_s_blocked_reason_reads_as_before_story_142_1; each has cases that fail on the code this row was filed against. An empty or null `review` key still owes no verdict where no line of a review section states one (docs/dreams/pyforge-marshal.md:16216, in the entry "A review's verdict is one exact line, and marshal's verification binds to the proof table").
+  resolution: 2026-12-24 — already fixed: marshal Story 142.5. `_readings` and `_review_sections` take the headings, lists, code and comments of a result file from `markdown-it-py` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:565 and :590), and `parse_blocking_condition` reads a `blocked_reason` as YAML reads it for a ticket's plan or result file and as the scalar reader does in a v6 story spec (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:418). The tests of the six forms that the Story's `verify` line names are src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_an_inner_fence_closes_no_outer_one, ::test_a_fence_line_that_is_indented_code_hides_no_later_round, ::test_a_heading_of_level_1_or_2_ends_a_review_section, ::test_a_review_heading_in_a_comment_opens_no_section, ::test_each_list_marker_may_stand_before_a_verdict and ::test_a_heading_that_names_another_word_opens_no_review_section; each of the six has cases that fail on the code this row was filed against. The reading of the reason is held by ::test_a_blocked_reason_reads_as_yaml_gives_it_in_a_ticket_s_file_alone. The three forms of a plan's reason read as before Story 142.1 from Story 142.5 until marshal Story 142.6, whose amended design reads a ticket's plan as a result file: an unquoted sentence is read, and `null` and an indented key are not. An empty or null `review` key still owes no verdict where no line of a review section states one (docs/dreams/pyforge-marshal.md:16216, in the entry "A review's verdict is one exact line, and marshal's verification binds to the proof table").
 
 ### DW-marshal-142-2-1: With no active initiative set, a review's deferred findings go to a file the intake does not read.
 
@@ -12119,7 +12120,8 @@ status: open
   origin: spec-deferred 2fecba36bb92 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.2
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: the reader takes the section from a `-plan.md` whose frontmatter has the key `review` or `blocked_reason` (src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4202, the keys at src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:3964), which v7.3.0 writes. The herald plan this row names has neither key and is not read, so it gives no finding. Held by `tests/scripts/test_deferred_work_intake.py::test_a_follow_up_of_a_plan_a_v7_3_0_build_wrote_into_reaches_the_ledger_once`, whose plan holds a second section that gives no row. Doctor's own suite holds that the section alone is read (src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_bullet_deferrals.py:225) and that a plan with neither key gives no row (src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_bullet_deferrals.py:242).
 
 ### DW-marshal-142-4-1: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
 
@@ -12136,9 +12138,88 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-the-land-gate-reads-a-result-file-s-sections-through-a-markd-result.md`
   summary: A code fence with no closing line, below the review section and in no list item or quote, hides a later round from marshal's land gate.
-  evidence: A code fence with no closing line, below the review section and in no list item or quote, hides a later round from marshal's land gate. src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:565 leaves out every line of a fence, and markdown runs such a fence to the end of the file. So a file with a passing review, then `## Follow-ups` with that fence, then `## Re-review` with a failing line lands on the first review. The base of marshal Story 142.5 reads it the same way; where the closing line is indented four blanks, the base reads the fence as closed and refuses, and the gate now lands the file. Inside the last review section such a file is refused. Severity: low
-  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:565
+  evidence: A code fence with no closing line, below the review section and in no list item or quote, hides a later round from marshal's land gate. src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:575 leaves out every line of a fence, and markdown runs such a fence to the end of the file. So a file with a passing review, then `## Follow-ups` with that fence, then `## Re-review` with a failing line lands on the first review. The base of marshal Story 142.5 reads it the same way; where the closing line is indented four blanks, the base reads the fence as closed and refuses, and the gate now lands the file. Inside the last review section such a file is refused. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:575
   origin: spec-deferred ecba5fa8306e — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
   promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-marshal-142-6-1: A v7.3.0 build that stops blocked in a file with an earlier build's `## Auto Run Result`, and without this run's baseline, completes as stopped from outside.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
+  summary: A v7.3.0 build that stops blocked in a file with an earlier build's `## Auto Run Result`, and without this run's baseline, completes as stopped from outside.
+  evidence: A v7.3.0 build that stops blocked in a file with an earlier build's `## Auto Run Result`, and without this run's baseline, completes as stopped from outside. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:939` takes such a file by its `baseline_revision`, and a value that is missing or not this run's gives no blocked stop; v7.3.0 keeps an existing value when a build resumes (`.agents/skills/bmad-agent-dev/references/build.md:34`). In a probe in real git, a plan and a result file with that heading, a `blocked_reason` and another baseline or none each ended `stopped_externally`, with the finalize switch on and off. Of the 2,356 tracked files under `_bmad-output/` whose name ends `-plan.md`, 1,534 hold the heading: 1,532 read `done` and two read `blocked`. The lead's design for marshal Story 142.6 kept this reading when this row was filed; the amended design changes it, as the resolution says. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:939
+  origin: spec-deferred 4f7f9cae6aae — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.6
+  status: resolved
+  resolution: 2026-12-24 — fixed: the supervisor gives a `blocked_reason` of a ticket's plan or result file before it asks for `## Auto Run Result`, and compares a baseline in a file that gives none (src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:937). The launch and the drain's plan read the file the worktree's own ticket tree joins to the ticket (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:250), as the supervisor does. They start no session while it reads `blocked` (`MRS-DISP-045`), and none where that tree cannot be read, two files for one ticket among the reasons (`MRS-DISP-005`). The supervisor is held by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py::test_a_stop_written_into_a_file_that_holds_an_earlier_build_s_record_is_read_as_blocked`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py::test_a_blocked_reason_is_this_run_s_whatever_baseline_its_file_names` and `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py::test_a_file_with_auto_run_result_and_no_blocked_reason_is_read_by_its_baseline`. The launch and the drain's plan are held by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py::test_no_session_starts_on_a_file_an_earlier_run_left_blocked`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py::test_the_drain_s_plan_announces_the_refusal`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py::test_the_drain_s_plan_lands_a_build_the_worktree_holds_finished`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py::test_no_session_starts_in_a_worktree_whose_ticket_tree_cannot_be_read` and `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py::test_the_drain_s_plan_announces_that_refusal_too`. A session that writes a second file for its ticket is `DW-marshal-142-6-3`.
+
+### DW-marshal-142-6-2: A blocked plan whose `blocked_reason` is a sentence without quotes, or a `|` or `>` block, is journaled with another reason when the finalize switch is on.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
+  summary: A blocked plan whose `blocked_reason` is a sentence without quotes, or a `|` or `>` block, is journaled with another reason when the finalize switch is on.
+  evidence: A blocked plan whose `blocked_reason` is a sentence without quotes, or a `|` or `>` block, is journaled with another reason when the finalize switch is on. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:834` reads a plan's reason with the scalar reader, as marshal Story 142.5 set it, and that reader gives nothing for any of the three. In a probe in real git the run completed `blocked` and its journal said `harness produced no changes beyond the tracked spec`, while the worktree held a changed source file; with the switch off the journal held the reason. `tickets.py mark --blocked` writes the reason in quotes, which both readers read. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:834
+  origin: spec-deferred 5312de349583 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-24 — fixed: `parse_blocking_condition` reads the `blocked_reason` of a ticket's plan as it reads a result file's, by `parse_blocked_reason` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:417). Held by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py::test_the_journal_gives_the_reason_of_either_file_in_each_form_without_quotes` and `src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_a_blocked_reason_reads_as_yaml_gives_it_in_a_ticket_s_file_alone`.
+
+### DW-marshal-142-6-3: A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
+  summary: A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal.
+  evidence: A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:245` gives no file for a ticket whose tree cannot be read, and the tree refuses to join a plan and a result file to one ticket (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:270`), so the supervisor reads neither. In a probe in real git, with a stop in either file and with or without edits, the run ended `stopped_externally` with the finalize switch off. With the switch on, as shipped, the supervisor committed and pushed the dispatch branch and, where each verification command exits 0, called the landing. The third review ran the real landing in that state: it refused with `MRS-DISP-072`, since no plan joins the ticket, so nothing merged and the run ended `stopped_externally`. With the stop in a plan alone each of the four runs ended `blocked`. v7.3.0 is told to write one file (`.agents/skills/bmad-agent-dev/references/factory-contract.md:24`). Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:245
+  origin: spec-deferred a92c101e2b93 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.6
+  status: open
+
+### DW-marshal-142-6-4: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
+  summary: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself.
+  evidence: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself. The block-clearing rule keeps an `MRS-DISP-005` block only where the checkout lacks the ticket (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149`), and this refusal is about the worktree, so each cycle clears the block and refuses again; `--max-cycles` is 0 by default. No session starts, and the drain goes on once the tree is repaired. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149
+  origin: spec-deferred 0d3e8d684cbc — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave Story 142.6
+  status: open
+
+### DW-marshal-142-6-5: The refusal for a ticket file that is not UTF-8 names no file.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
+  summary: The refusal for a ticket file that is not UTF-8 names no file.
+  evidence: The refusal for a ticket file that is not UTF-8 names no file. The reader's error carries the bad bytes' position alone (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144` for a ticket's file, `:168` for a `tickets.toml`), so an operator has to look for the file among the station's. Severity: low
+  location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144
+  origin: spec-deferred 8281c94e34d1 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave Story 142.6
+  status: open
+
+### DW-marshal-142-7-1: A ticket file that starts with a byte-order mark and no banner hides its frontmatter from marshal's status reader, so a build's failed review in it is not read at the end of a run.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/bug-the-landing-that-ends-a-run-reads-the-build-s-review-result.md`
+  summary: A ticket file that starts with a byte-order mark and no banner hides its frontmatter from marshal's status reader, so a build's failed review in it is not read at the end of a run.
+  evidence: A ticket file that starts with a byte-order mark and no banner hides its frontmatter from marshal's status reader, so a build's failed review in it is not read at the end of a run. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:88` returns the text with the mark, while the ticket tree reads the same file as `built` and lets it land. No tracked file under `_bmad-output` starts with one, and no v7.3.0 text writes one. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:88
+  origin: spec-deferred 05f976b02301 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave bug 142.7
+  status: open
+
+### DW-marshal-142-7-2: An operator's repair of a verdict line that is not committed lets a relaunch land the text as it was committed.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/bug-the-landing-that-ends-a-run-reads-the-build-s-review-result.md`
+  summary: An operator's repair of a verdict line that is not committed lets a relaunch land the text as it was committed.
+  evidence: An operator's repair of a verdict line that is not committed lets a relaunch land the text as it was committed. The gate reads the working tree and the push takes commits (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:3680`), and the refusal's message does not say to commit; a warning, `MRS-DISP-036`, is all the operator sees. Older than this bug. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:3680
+  origin: spec-deferred f49af64601ab — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave bug 142.7
   status: open

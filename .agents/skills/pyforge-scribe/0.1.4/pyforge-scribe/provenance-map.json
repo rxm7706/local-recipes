@@ -3,16 +3,16 @@
   "skill_name": "pyforge-scribe",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-scribe",
-  "source_commit": "75c30616f47777fcbf25e57f57bd3849132a7c35",
+  "source_commit": "372fdd3935e9a14785d5baa0aadc0ed57266a35e",
   "source_ref": "local",
   "generated_at": "2026-11-28T00:00:00Z",
   "grounding": {
     "date": "2026-12-20",
-    "commit_short": "75c30616f4",
+    "commit_short": "372fdd3935",
     "station": "scribe",
     "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file",
-    "source_tree": "the tree at 75c30616f4 (scribe Story 46.5, which moved team memory to .agents/memory and added TEAM_MEMORY_DIR and TEAM_MEMORY_ROOT to models.py); the skill itself was rebuilt on the v7 store by scribe Story 44.11 at 29b1fd70cd"
+    "source_tree": "the tree at 372fdd3935 (steward Epic 173, which re-words catalog.py for Skill Forge 14), after scribe Story 46.5 at 75c30616f4, which moved team memory to .agents/memory and added TEAM_MEMORY_DIR and TEAM_MEMORY_ROOT to models.py; the skill itself was rebuilt on the v7 store by scribe Story 44.11 at 29b1fd70cd"
   },
   "entries": [
     {

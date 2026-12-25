@@ -35,3 +35,50 @@ after = []
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 4
+type = "bug"
+title = "a branch that names no station is not deleted while its Story is open at another station"
+description = "`ledger_status_for_branch` in `scripts/worktree_sweep.py` returns the status of the first station that holds a Story key when the branch name gives no station. Seventeen keys are done at that station and not at another, so the sweep reads DELETE for such a branch with a closed pull request, and `--remote --execute` deletes it on origin (the row DW-doctor-89-1-3, high)."
+verify = "a test with a key that is done at the first station and open at another reads DELETE on the code as it stood and INSPECT after, with the stations and their statuses named; a key every holder has done still reads DELETE; a dropped holder reads INSPECT; a branch that names its station reads as before; over the live tree none of the seventeen keys gives DELETE; the row DW-doctor-89-1-3 is resolved with a line that cites path:line"
+covers = []
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "the roster-copy scan reads files that are not Python"
+description = "The test of Story 89.1 finds a hand-typed copy of a roster list in Python files alone. Four copies of the station list outside Python have nothing holding them to `docs/governance/guild-roster.json`: `src/platform/compose/compose.yml`, herald `web/src/components/Sidebar.jsx`, the chart template `consume-events-deployment.yaml` and `.github/workflows/pyforge-station-tests.yml`. The scan also reads tracked code and configuration files that are not Python, and the copies that stay are listed and compared both ways (GLDCHR-CAP-3)."
+verify = "the test names the four copies with no kept row and passes with them; a name added to the roster, or one taken from any of the four, turns it red; a planted copy in a YAML, a JavaScript and a shell file is found and named; a document in Markdown is not read; doctor suites exit 0"
+covers = []
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 6
+type = "bug"
+title = "the branch sweep reads every pull request of a branch, and a missing ticket list as unreadable"
+description = "`load_pr_states_from_github` in `scripts/worktree_sweep.py` keeps the last pull request read for a branch name, so a branch with a merged and an open pull request can read DELETE. A station whose initiative folder or ticket list the checkout lacks holds no key and is not counted as unreadable, so a Story open there does not hold its branch. Both are older than bug 89.4, whose review found them."
+verify = "tests that fail on the code as it stood: a branch with an open pull request reads KEEP whatever the order and the state of its others; with none open the newest one decides, in either order; a station with no initiative folder or no ticket list makes a closed branch that names no station read INSPECT and is named; a branch with one pull request reads as before; over the live tree no verdict changes for a branch with one pull request"
+covers = []
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 7
+type = "bug"
+title = "the lists of the stations in pixi.toml are held to the roster"
+description = "Five lists in `pixi.toml` name every station: the features of the environments `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack`, and the legs of the tasks `pyforge-station-tests` and `pyforge-station-coverage-gates`. The scans of Stories 89.1 and 89.5 do not read that file, and no test compares `pyforge-station-tests` or the two foundry environments with the roster, so a station missing from that task would run no suite in a local run of it. Steward's `test_preflight_selection.py` already fails on a missing coverage-gate leg. Found by the closure check of guild Epic 1."
+verify = "a test compares each of the five lists with `docs/governance/guild-roster.json` both ways; it is red on a `pixi.toml` with one station's leg taken out of either task, and on a roster with a station more or a station less"
+covers = []
+after = []
+hitl = false
+risk = "low"

@@ -4381,3 +4381,52 @@ The closure checks of guild Epics 1, 3 and 4 on 2026-12-24 each found a covered 
 - The chain standard still draws the tree BMAD v7 replaced and names a skill and two files that are gone (the one-chain Dream's entry of this date).
 
 Owner `spec-pyforge-doctor` (Epic 89, Stories 89.1 to 89.3; the guild's capability lines GLDCHR-CAP-3, FTFLAG-CAP-1 to 3, 6 and 7, and CHNSTN-CAP-9 are covered by the guild's own entries).
+
+## 2026-12-24 — The branch sweep never deletes on a Story key two stations share
+
+`scripts/worktree_sweep.py` looks a branch's Story up by its key. Where the branch name gives no station, it takes the status of the first station that holds the key, and seventeen keys are held by one station that has finished the Story and by another that has not (the row DW-doctor-89-1-3, high). For such a branch with a closed pull request the sweep reads DELETE, and `--remote --execute` deletes it on origin.
+
+The lead's design: a branch that names no station reads done when every station that holds its key reads done. Where one does not, the sweep names the stations and their statuses and reads INSPECT, which deletes nothing. A dropped Story counts as not done, as it does today.
+
+Owner `spec-pyforge-doctor` (Epic 89, bug 89.4, from the review of Story 89.1; no capability line changes).
+
+## 2026-12-24 — The roster-copy scan reads files that are not Python
+
+Story 89.1 made a hand-typed copy of a roster list a finding in Python files alone. The second closure check of guild Epic 1 found four copies of the station list outside Python: the worker's queue list in `src/platform/compose/compose.yml`, `STATIONS` in herald's `web/src/components/Sidebar.jsx`, the station list of the chart template `consume-events-deployment.yaml`, and the shell loop of `.github/workflows/pyforge-station-tests.yml`. All four are right today, and nothing would say so if the roster moved. GLDCHR-CAP-3 calls a copy anywhere a finding.
+
+The lead's design: the same test also reads every tracked text file that is code or configuration and is not Python, for a run of words that holds exactly the names of the roster's station list. The copies that stay are listed by file as the Python ones are, compared both ways, so a station added to the roster turns each of them red. No copy is rewritten to read the roster. A chart template and a browser bundle cannot read a file of the repository when they run. The compose command could be given the file by a mount, and the workflow's step by a wider checkout (the row DW-doctor-89-5-1); neither was tried, and both copies stay, held by this test.
+
+The review of the first build found two faults, and the lead amends the design for them:
+
+- A kept copy was not compared both ways: a name added before or after it, or the roster dropping the station at its end, changed nothing. A kept row now also gives the word before the copy and the word after it, and the test compares the copy's words and both neighbours exactly.
+- The full local gate runs the lanes CI would run for the diff, so a new copy in a file that does not start doctor's live suite would pass it and turn a later, unrelated change red. The scan now reads a fixed set of folders, eight that hold most of the guild's own code and configuration (`.agents/`, `.github/`, `_bmad/`, `docs/`, `docs-site/`, `scripts/`, `src/` and `tests/`), and steward's trigger map declares the same folders for this test, so a change to a file it reads always starts it. `recipes/` is not read: each recipe describes one package, and none of the 14,612 files the first build read there holds the eight names. The files at the repository's root, `pixi.toml` and the `Containerfile` among them, and `.claude/` are not read either.
+
+Owner `spec-pyforge-doctor` (Epic 89, Story 89.5; GLDCHR-CAP-3; recorded in guild Epic 1).
+
+## 2026-12-24 — The lists of the stations in pixi.toml are held to the roster
+
+The third closure check of guild Epic 1 searched for readers that Story 89.5 leaves out and found the manifest: three environments of `pixi.toml` take the features of all eight stations, and two tasks run a leg for each. A station missing from `pyforge-station-tests` would run no suite in a local run of that task, and no test would say so; nor does one compare the two foundry environments with the roster. A missing leg of `pyforge-station-coverage-gates` already fails steward's `test_preflight_selection.py`.
+
+The lead's design: one test in the module of the two scans compares each of the five lists with the roster, both ways, and names what is missing or left over. The scan is not widened to the root, since these lists carry other entries between the stations and a scan for an unbroken run reads none of the five.
+
+Owner `spec-pyforge-doctor` (Epic 89, bug 89.7; GLDCHR-CAP-3).
+
+## 2026-12-24 — The branch sweep reads every pull request of a branch
+
+The review of bug 89.4 found two more ways to a wrong DELETE in `scripts/worktree_sweep.py`, both older than that bug. The script asks GitHub for the pull requests of all branches and keeps the last one it reads for a branch name, so a branch whose first pull request merged and whose second is open can read "pull request merged" and be deleted with `--remote --execute`. And a station whose initiative folder or ticket list is missing from the checkout holds no key and is not counted as unreadable, so a Story open at that station does not hold its branch.
+
+The lead's design: a branch reads `open` when any of its pull requests is open, and otherwise reads the state of the newest one; the script asks for what it needs to tell which is newest, and does not rely on the order GitHub returns. A station whose initiative folder or ticket list is missing counts as unreadable, as one whose tree cannot be parsed does since bug 89.4.
+
+The build added two cases the design left out, and the lead takes both. A merged or closed pull request from a fork does not decide a branch of `origin` that has the same name. And a list of pull requests that may lack one gives no DELETE: a list that reaches the number the script asks for, and a list that could not be read at all, each make a branch that no keep rule holds read INSPECT.
+
+One case stays open for the operator, as the row DW-doctor-89-6-1: the sweep deletes a branch whatever commit it holds by then, so a commit pushed between the sweep's read and its delete ends on no ref. The fix the builder names is a push option of the force family, and forced pushes are the operator's to allow.
+
+Owner `spec-pyforge-doctor` (Epic 89, bug 89.6; no capability line changes).
+
+## 2026-12-24 — A marked import a later commit takes out undoes no fix
+
+Marshal Story 142.6 stopped using a name in one commit, which marked the import with a `# noqa` comment, and took the import out in a later one. `hunk-survival` then read the fix of the row DW-marshal-142-1-2 as undone, though the line the row's resolution cites stands. The source's rule is that a hunk is undone when what it added is gone and what it replaced is back. Where the hunk replaced only lines that say nothing, such as an import's name, the second half was never asked.
+
+The lead's design: such a hunk is undone when every line it replaced that is not blank is back, and stands when old line and new line are both gone. A hunk that only added lines reads as before. The row's resolution keeps its text, since the operator's ruling (ep) of 2026-12-19 has it cite a path and a line, never a commit.
+
+Owner `spec-pyforge-doctor` (Epic 77, bug 77.3; DOCTOR-CAP-102; no capability line changes).

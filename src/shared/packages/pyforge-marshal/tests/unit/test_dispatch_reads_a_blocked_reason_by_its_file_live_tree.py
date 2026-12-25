@@ -1,4 +1,5 @@
-"""A relaunch and the drain's plan read a ticket's ``blocked_reason`` by the name of its file (marshal Story 142.5).
+"""A relaunch and the drain's plan give a ticket's ``blocked_reason`` from its plan as from its result file, in a form
+without quotes too (marshal Stories 142.5 and 142.6).
 
 Live half: the store holds the checkout's own ``tickets.py``, as in ``test_dispatch_runs_one_ticket.py``, whose store
 and fakes these tests use. The other callers are held in ``test_land_gate_reads_markdown.py``.
@@ -34,7 +35,7 @@ from pyforge.marshal.core import dispatch as dispatch_core
 pytestmark = pytest.mark.live_tree
 
 _UNQUOTED = "waits on a ruling"
-#: A blocked stop whose reason is a sentence without quotes: a result file's reader reads it, a plan's does not.
+#: A blocked stop whose reason is a sentence without quotes.
 _UNQUOTED_STOP = _plan_text("blocked").replace("ticket: 1\n", f"ticket: 1\nblocked_reason: {_UNQUOTED}\n")
 
 
@@ -49,10 +50,8 @@ def checkout(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return root
 
 
-@pytest.mark.parametrize(("kind", "said"), [("plan", None), ("result", _UNQUOTED)])
-def test_a_relaunch_reads_the_reason_by_the_file_s_name(
-    checkout: Path, monkeypatch: pytest.MonkeyPatch, kind: str, said: str | None
-) -> None:
+@pytest.mark.parametrize("kind", ["plan", "result"])
+def test_a_relaunch_gives_the_reason_of_either_file(checkout: Path, monkeypatch: pytest.MonkeyPatch, kind: str) -> None:
     if kind == "plan":
         (story,) = planning_store.initiative_dir(checkout, _STEWARD).rglob("story-ready-one*.md")
         story.with_name(f"{story.stem}-plan.md").write_text(_plan_text("ready-for-dev"), encoding="utf-8")
@@ -65,13 +64,13 @@ def test_a_relaunch_reads_the_reason_by_the_file_s_name(
     attempt = _dispatch(checkout, "7.1", vcs=vcs, harness=harness, process=process)
 
     assert _codes(attempt) == ["MRS-DISP-045"]
-    assert attempt.data["blocked_reason"] == said
-    assert f"(blocking condition: {said or 'not stated'})" in attempt.findings[-1].message
+    assert attempt.data["blocked_reason"] == _UNQUOTED
+    assert f"(blocking condition: {_UNQUOTED})" in attempt.findings[-1].message
 
 
-@pytest.mark.parametrize(("kind", "said"), [("plan", None), ("result", _UNQUOTED)])
-def test_the_drain_plan_reads_the_reason_by_the_file_s_name(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], kind: str, said: str | None
+@pytest.mark.parametrize("kind", ["plan", "result"])
+def test_the_drain_plan_gives_the_reason_of_either_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], kind: str
 ) -> None:
     root = tmp_path / "checkout"
     root.mkdir()
@@ -95,4 +94,4 @@ def test_the_drain_plan_reads_the_reason_by_the_file_s_name(
 
     refusals = [f["message"] for f in envelope["findings"] if "MRS-DISP-045" in f["message"]]
     assert len(refusals) == 1, envelope["findings"]
-    assert f"(blocking condition: {said or 'not stated'})" in refusals[0]
+    assert f"(blocking condition: {_UNQUOTED})" in refusals[0]

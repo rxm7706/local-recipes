@@ -1106,6 +1106,10 @@ one WARN for each initiative with the total and the count by rule, and one OK ro
 report the source cannot read is one unavailable WARN with no OK row; the source adds no rule and drops no finding of
 a file it passes.
 
+**2026-12-24 (built, Story 88.2, DOCTOR-CAP-115):** the source no longer passes a story, spike or bug whose result file reads
+`done` or `dropped`, and lists it as skipped. The linter reads a status from a plan alone, so it judged a finished Story that has a
+result file and no plan. Every other ticket file is passed as the lines above say.
+
 **Non-goals:** no gate and no `detectors-ci` row in Epic 83: the source fails a pull request once its count is zero,
 which is FR-40; no exemption of a carried-over line, which is rewritten until the linter passes it, in the rewrite
 Epics that follow the merge; no decision here on what ruling (am) asks beyond the linter's own reach, which is an open
@@ -1877,7 +1881,8 @@ the new arrow above names a capability the rendered Spec does not yet define.*
   initiative, reads the reports in two ways the rehearsals made necessary, and its baseline clears nothing; the
   rehearsals' figures are given by form and date, because the figure of 59 plans that the note of 2026-12-06 gave
   belongs to the folded form of that day, and the repaired form of 2026-12-07 reads 25 (FR-38). The linter's source
-  passes every ticket file whatever its status, and which files it passes is marked as this plan's reading (FR-39).
+  passes every ticket file whatever its status, and which files it passes is marked as this plan's reading (FR-39; since
+  2026-12-24 a finished story, spike or bug with a result file is skipped, Story 88.2).
 - **The other amended capabilities move no FR today,** for the reason the note of 2026-12-06 gives: each amendment
   says what holds from the cutover and is tagged unbuilt, and the Story of Epic 83 that builds it restates the FR it
   changes when it lands.

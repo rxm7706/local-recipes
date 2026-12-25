@@ -181,3 +181,16 @@ hitl = false
 risk = "low"
 references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-intake-spec-tier-retires-and-the-inta/tickets/story-docs-specs-and-docs-intake-empty-and-the-legacy-plan.md"]
 notes = ["Built by doctor Story 37.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 15
+type = "story"
+title = "doctor Story 89.3: The chain standard draws the v7 tree"
+description = "Built by doctor Story 89.3, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-9. `CHAIN-STANDARD.md` draws the tree BMAD v7 holds and names skills and scripts that exist."
+verify = "The station Story's result file is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md"
+covers = ["CHNSTN-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+references = ["result — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md"]
+notes = ["Built by doctor Story 89.3; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]

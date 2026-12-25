@@ -247,6 +247,21 @@ def ticket_plan_path(root: Path, slug: str, ref: str) -> Path | None:
     return next((row.plan for row in rows if row.ref == ref), None)
 
 
+def ticket_file_in_worktree(worktree: Path, slug: str, ref: str, mapped: Path) -> Path:
+    """The file a launch judges and names for the ticket ``ref``: the one the ``worktree``'s own ticket tree joins to
+    it, which the session writes and the supervisor reads. The checkout may name another, so ``mapped``, the
+    checkout's name moved into the worktree, stands only where that tree joins none. Raises ``TicketTreeError`` where
+    the tree cannot be read, a plan and a result file for one ticket among the reasons: the supervisor could not read
+    the ticket's file there, so the launch starts no session. Marshal Story 142.6."""
+    try:
+        rows = ticket_tree.read_statuses(worktree, slug)
+    except (ticket_tree.TicketTreeError, OSError, UnicodeError) as exc:
+        raise ticket_tree.TicketTreeError(
+            f"no session starts in {str(worktree)!r}: its ticket tree cannot be read: {exc}"
+        ) from exc
+    return next((row.plan for row in rows if row.ref == ref and row.plan is not None), mapped)
+
+
 def ticket_row(repo_root: Path, slug: str, story: str) -> ticket_tree.TicketRow | None:
     """The row ``pyforge.core.ticket_tree.read_statuses`` gives for ``story`` in ``slug``'s initiative in the canonical
     checkout: a key written before the move resolves through the initiative's ``v6_key``, any other form is read as
