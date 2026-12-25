@@ -224,41 +224,118 @@ def test_locked_worktree_mutation():
     assert ws.verdict_for(wt, lookup=lookup_stale)[0] == "STALE-LOCK"
 
 
-def test_a_branch_that_names_no_station_is_answered_by_the_first_station_by_name(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+def _closed_pr_verdict(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    branch: str,
+    statuses: dict[str, str],
+    unreadable: tuple[str, ...] = (),
 ):
-    """Doctor Story 89.1: the roster lists the stations in another order than the tuple this script typed before it,
-    and the first station that holds a Story key answers for a branch that names none."""
-    statuses: dict[str, str] = {}
+    """The verdict on a closed-PR ``branch`` over ticket trees where each station of ``statuses`` holds Story 24.2 and
+    the tree of each station in ``unreadable`` fails to read, through the script's own ``load_ledgers``; the ancestor
+    test reads false."""
     monkeypatch.setattr(
         ws.planning_store,
         "initiative_dir",
-        lambda _root, station: tmp_path if station in statuses else tmp_path / "absent",
+        lambda _root, station: tmp_path if station in statuses or station in unreadable else tmp_path / "absent",
     )
-    monkeypatch.setattr(
-        ws.ticket_tree,
-        "read_statuses",
-        lambda _root, station: [SimpleNamespace(ref="24.2", status=statuses[station])],
-    )
-    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
 
+    def read_statuses(_root, station):
+        if station in unreadable:
+            raise ws.ticket_tree.TicketTreeError("made failure")
+        return [SimpleNamespace(ref="24.2", status=statuses[station])]
+
+    monkeypatch.setattr(ws.ticket_tree, "read_statuses", read_statuses)
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    return ws.verdict_for_remote_branch(
+        branch,
+        "0" * 40,
+        pr_reader=lambda _branch: {"state": "closed"},
+        checked_out=set(),
+        dispatch_live=set(),
+        ledgers=ws.load_ledgers(),
+        protected_prefixes=frozenset(),
+    )
+
+
+_DONE_VERDICT = ("DELETE", "pull request closed and ledger story is done")
+
+
+def test_a_branch_that_names_no_station_reads_done_only_when_every_holder_is_done(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+):
+    """Doctor bug 89.4: two stations can hold one Story key, and a branch that names neither used to take the first
+    station's status. Each pair of stations, with the unfinished one first and second by name."""
+    branch = "feature/24-2-some-story"
     for first, second in itertools.combinations(sorted(ws.STATIONS), 2):
-        for held_first, held_second, expected in (
-            ("blocked", "done", ("INSPECT", "pull request closed but story is blocked")),
-            ("done", "blocked", ("DELETE", "pull request closed and ledger story is done")),
-        ):
-            statuses.clear()
-            statuses.update({second: held_second, first: held_first})
-            got = ws.verdict_for_remote_branch(
-                "feature/24-2-some-story",
-                "0" * 40,
-                pr_reader=lambda _branch: {"state": "closed"},
-                checked_out=set(),
-                dispatch_live=set(),
-                ledgers=ws.load_ledgers(),
-                protected_prefixes=frozenset(),
-            )
-            assert got == expected, (first, second, held_first, held_second)
+        for held_first, held_second in (("done", "blocked"), ("blocked", "done"), ("done", "dropped")):
+            got = _closed_pr_verdict(monkeypatch, tmp_path, branch, {first: held_first, second: held_second})
+            expected = f"pull request closed but story is {held_first} at {first}, {held_second} at {second}"
+            assert got == ("INSPECT", expected), (first, second, held_first, held_second)
+        got = _closed_pr_verdict(monkeypatch, tmp_path, branch, {first: "done", second: "done"})
+        assert got == _DONE_VERDICT, (first, second)
+
+
+def test_a_branch_that_names_no_station_reads_every_holder_not_the_first_two(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+):
+    got = _closed_pr_verdict(
+        monkeypatch, tmp_path, "feature/24-2-some-story", {"atlas": "done", "doctor": "done", "warden": "in-review"}
+    )
+    assert got == (
+        "INSPECT",
+        "pull request closed but story is done at atlas, done at doctor, in-review at warden",
+    )
+
+
+@pytest.mark.parametrize(
+    ("branch", "statuses", "expected"),
+    [
+        ("dispatch/pyforge-mason/24.2", {"atlas": "done", "mason": "blocked"},
+         ("INSPECT", "pull request closed but story is blocked")),
+        ("dispatch/pyforge-mason/24.2", {"atlas": "blocked", "mason": "done"}, _DONE_VERDICT),
+        ("dispatch/pyforge-mason/24.2", {"atlas": "done"},
+         ("INSPECT", "pull request closed but story is not-in-ledger")),
+        ("feature/24-2-some-story", {"mason": "blocked"}, ("INSPECT", "pull request closed but story is blocked")),
+        ("feature/24-2-some-story", {"mason": "done"}, _DONE_VERDICT),
+        ("feature/24-2-some-story", {}, ("INSPECT", "pull request closed but story is not-in-ledger")),
+        ("feature/99-9-some-story", {"atlas": "done", "mason": "done"},
+         ("INSPECT", "pull request closed but story is not-in-ledger")),
+    ],
+    ids=[
+        "named-station-open",
+        "named-station-done",
+        "named-station-lacks-the-key",
+        "one-holder-open",
+        "one-holder-done",
+        "no-station-has-a-tree",
+        "no-holder-of-the-key",
+    ],
+)
+def test_a_named_station_and_a_single_or_absent_holder_read_as_before(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, branch: str, statuses: dict[str, str], expected: tuple[str, str]
+):
+    assert _closed_pr_verdict(monkeypatch, tmp_path, branch, statuses) == expected
+
+
+@pytest.mark.parametrize(
+    ("branch", "statuses", "expected"),
+    [
+        ("feature/24-2-some-story", {"atlas": "done"},
+         ("INSPECT", "pull request closed but story is done at atlas, unreadable at steward")),
+        ("feature/24-2-some-story", {"atlas": "done", "mason": "done"},
+         ("INSPECT", "pull request closed but story is done at atlas, done at mason, unreadable at steward")),
+        ("feature/24-2-some-story", {"atlas": "blocked"}, ("INSPECT", "pull request closed but story is blocked")),
+        ("feature/24-2-some-story", {}, ("INSPECT", "pull request closed but story is not-in-ledger")),
+        ("dispatch/pyforge-atlas/24.2", {"atlas": "done"}, _DONE_VERDICT),
+    ],
+    ids=["one-done-holder", "two-done-holders", "one-open-holder", "no-readable-holder", "named-station"],
+)
+def test_a_station_whose_tree_cannot_be_read_may_hold_any_key(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, branch: str, statuses: dict[str, str], expected: tuple[str, str]
+):
+    """Doctor bug 89.4: a branch that names no station does not read done while one station's tree cannot be read."""
+    assert _closed_pr_verdict(monkeypatch, tmp_path, branch, statuses, unreadable=("steward",)) == expected
 
 
 # --- git + bare-remote fixtures (Story 87.1) ---------------------------------

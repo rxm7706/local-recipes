@@ -118,8 +118,8 @@ RULESET_OPERATOR_ACT = (
 HOME = Path.home()
 LOOP_HOMES_ROOT = loop_home_root()  # marshal Story 136.1: the one resolver
 DEFAULT_PRESERVE_DIR = HOME / ".local" / "state" / "pyforge-marshal" / "worktree-preserve"
-#: The roster's stations in name order, which is not the roster's own order. ``ledger_status_for_branch`` gives a
-#: branch that names no station the status of the first station that holds its key, so this order picks the verdict.
+#: The roster's stations in name order, which is not the roster's own order. ``load_ledgers`` fills its maps in this
+#: order, so ``ledger_status_for_branch`` names the holders of a shared key in it.
 STATIONS = tuple(sorted(ROSTER_STATIONS))
 PROTECTED_BRANCH_PREFIXES = ("attempt-preserve/", "loop/", "recover/", "rescue/")
 #: Marshal Story 139.18: the statuses the table counts as done, and those whose unmerged work may be the live attempt
@@ -292,11 +292,20 @@ def live_cwds() -> list[str]:
     return sorted(cwds)
 
 
-def load_ledgers() -> dict[str, dict[str, str]]:
+class Ledgers(dict[str, dict[str, str]]):
+    """``load_ledgers``' maps by station; ``unreadable`` names each station whose ticket tree it could not read."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.unreadable: list[str] = []
+
+
+def load_ledgers() -> Ledgers:
     """Each station's story statuses keyed ``<epic>-<entry>``, read from its initiative in the ticket tree (marshal
     Story 139.18; the v6 ledger twins before -- the name stays, as the verdicts' wording does). A station whose
-    initiative the checkout lacks has no map; one whose tree cannot be read is named on stderr and has none either."""
-    ledgers: dict[str, dict[str, str]] = {}
+    initiative the checkout lacks has no map; one whose tree cannot be read is named on stderr and in ``unreadable``,
+    and has none either."""
+    ledgers = Ledgers()
     for station in STATIONS:
         if not planning_store.initiative_dir(REPO_ROOT, station).is_dir():
             continue
@@ -304,6 +313,7 @@ def load_ledgers() -> dict[str, dict[str, str]]:
             rows = ticket_tree.read_statuses(REPO_ROOT, station)
         except (ticket_tree.TicketTreeError, OSError) as exc:
             print(f"worktree_sweep: {station}: could not read its ticket tree ({exc})", file=sys.stderr)
+            ledgers.unreadable.append(station)
             continue
         ledgers[station] = {row.ref.replace(".", "-", 1): row.status for row in rows}
     return ledgers
@@ -920,16 +930,30 @@ def flat_ledger() -> dict[str, str]:
 
 
 def ledger_status_for_branch(branch: str, ledgers: dict[str, dict[str, str]]) -> str:
+    """The status of the Story key a branch name carries.
+
+    A branch that names its station reads that station's status. Two stations can number a Story alike, so a branch
+    that names none is answered by every station that holds the key (doctor bug 89.4). A station whose tree cannot be
+    read may hold it too. The result is a holder's status where one holder is not done and there is no other, or where
+    every holder is done and every tree was read. Otherwise it names each holder with its status and each unreadable
+    station, which is not a done status, so ``verdict_for_remote_branch`` reads INSPECT and its reason says who holds
+    what.
+    """
     story = story_key_of(branch)
     if not story:
         return "not-in-ledger"
     station = station_of("", branch)
     if station:
         return ledgers.get(station, {}).get(story, "not-in-ledger")
-    for keys in ledgers.values():
-        if story in keys:
-            return keys[story]
-    return "not-in-ledger"
+    holders = {name: keys[story] for name, keys in ledgers.items() if story in keys}
+    if not holders:
+        return "not-in-ledger"
+    unreadable = getattr(ledgers, "unreadable", [])
+    done = all(status in DONE_STATUSES for status in holders.values())
+    if (done and not unreadable) or (not done and len(holders) == 1):
+        return next(iter(holders.values()))
+    named = [f"{status} at {name}" for name, status in holders.items()]
+    return ", ".join([*named, *(f"unreadable at {name}" for name in unreadable)])
 
 
 GITHUB_REPO = "rxm7706/local-recipes"
