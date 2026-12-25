@@ -561,13 +561,13 @@ def test_a_review_key_yaml_cannot_give_is_read_as_written(written: str) -> None:
     _assert_no_verdict(_rounds("## Review", head=head), "'## Review', holds no line")
 
 
-# -- a plan's blocked reason (the three forms of DW-marshal-142-1-3) -----------------------------------------------
+# -- the blocked reason of a ticket's file and of a v6 story spec ---------------------------------------------------
 
-_PLAN, _RESULT = Path("story-halt-plan.md"), Path("story-halt-result.md")
+_PLAN, _RESULT, _SPEC = Path("story-halt-plan.md"), Path("story-halt-result.md"), Path("spec-7-1-halt-plan.md")
 
 
 @pytest.mark.parametrize(
-    ("written", "of_a_plan", "of_a_result"),
+    ("written", "of_a_spec", "of_a_ticket"),
     [
         ('x:\n  blocked_reason: "nested"', "nested", None),
         ('  blocked_reason: "indented"', "indented", None),
@@ -580,33 +580,36 @@ _PLAN, _RESULT = Path("story-halt-plan.md"), Path("story-halt-result.md")
     ],
     ids=["nested", "indented", "sentence", "null", "quoted-key", "blank-colon", "block", "quoted"],
 )
-def test_a_plan_s_blocked_reason_reads_as_before_story_142_1(
-    written: str, of_a_plan: str | None, of_a_result: str | None
+def test_a_blocked_reason_reads_as_yaml_gives_it_in_a_ticket_s_file_alone(
+    written: str, of_a_spec: str | None, of_a_ticket: str | None
 ) -> None:
-    """Each value of a plan is what the reader of ``dab3ff93`` gave for the text."""
+    """A plan reads as a result file does since marshal Story 142.6: a v7.3.0 build writes the key into either. Each
+    value of a v6 story spec is what the reader of ``dab3ff93`` gave for the text."""
     text = f'---\nstatus: blocked\n{written}\nblocking_condition: "the fallback"\n---\n'
-    assert parse_blocking_condition(text) == (of_a_plan or "the fallback")
-    assert parse_blocking_condition(text, path=_PLAN) == (of_a_plan or "the fallback")
-    assert parse_blocking_condition(text, path=_RESULT) == (of_a_result or "the fallback")
+    assert parse_blocking_condition(text) == (of_a_spec or "the fallback")
+    assert parse_blocking_condition(text, path=_SPEC) == (of_a_spec or "the fallback")
+    assert parse_blocking_condition(text, path=_PLAN) == (of_a_ticket or "the fallback")
+    assert parse_blocking_condition(text, path=_RESULT) == (of_a_ticket or "the fallback")
 
 
 @pytest.mark.parametrize(
-    ("name", "result"),
+    ("name", "is_one"),
     [
         ("story-read-it-result.md", True),
         ("bug-read-it-result.md", True),
-        ("story-read-it-plan.md", False),
+        ("story-read-it-plan.md", True),
         ("story-read-it.md", False),
         ("spec-12-3-read-the-result.md", False),
+        ("spec-12-3-read-the-plan.md", False),
     ],
 )
-def test_a_result_file_is_known_by_its_name(name: str, result: bool) -> None:
-    """A v6 story spec, ``spec-<key>-<title>.md``, is none, though its title may end in that word."""
-    assert dispatch_harness_done.is_result_file(Path("tickets") / name) is result
+def test_a_ticket_s_plan_or_result_file_is_known_by_its_name(name: str, is_one: bool) -> None:
+    """A v6 story spec, ``spec-<key>-<title>.md``, is none, though its title may end in either word."""
+    assert dispatch_harness_done.is_plan_or_result_file(Path("tickets") / name) is is_one
 
 
 _UNQUOTED = "waits on a ruling"
-#: A blocked stop whose reason is a sentence without quotes: a result file's reader reads it, a plan's does not.
+#: A blocked stop whose reason is a sentence without quotes, which every reader below gives for either file.
 _UNQUOTED_STOP = textwrap.dedent(f"""\
     ---
     ticket: 11
@@ -617,18 +620,16 @@ _UNQUOTED_STOP = textwrap.dedent(f"""\
     """)
 
 
-@pytest.mark.parametrize(
-    ("kind", "read"),
-    [("plan", "harness halted on its own tracked spec's status: blocked"), ("result", _UNQUOTED)],
-)
-def test_the_supervisor_reads_a_halt_s_reason_by_the_file_s_name(tmp_path: Path, kind: str, read: str) -> None:
-    assert _halt_reason(tmp_path, f"{_UNQUOTED_STOP}\n## Auto Run Result\n", kind=kind) == (read, False)
+_KINDS = pytest.mark.parametrize("kind", ["plan", "result"])
 
 
-@pytest.mark.parametrize(
-    ("kind", "read"), [("plan", "harness produced no changes beyond the tracked spec"), ("result", _UNQUOTED)]
-)
-def test_the_supervisor_s_stop_before_verification_does_too(tmp_path: Path, kind: str, read: str) -> None:
+@_KINDS
+def test_the_supervisor_reads_the_reason_of_a_halt(tmp_path: Path, kind: str) -> None:
+    assert _halt_reason(tmp_path, f"{_UNQUOTED_STOP}\n## Auto Run Result\n", kind=kind) == (_UNQUOTED, False)
+
+
+@_KINDS
+def test_the_supervisor_s_stop_before_verification_does_too(tmp_path: Path, kind: str) -> None:
     entry = kit.Entry(1, "One", story={"surface": ["src/**"], "difficulty": "low"})
     store = [kit.Initiative("marshal", [kit.Epic(7, "Epic", [entry])])]
     kit.build_store(tmp_path / "checkout", store)
@@ -650,22 +651,19 @@ def test_the_supervisor_s_stop_before_verification_does_too(tmp_path: Path, kind
             story_merged_on_main=False,
         ),
     )
-    assert reason == read
+    assert reason == _UNQUOTED
 
 
-@pytest.mark.parametrize(("kind", "shown"), [("plan", {}), ("result", {"7.1": _UNQUOTED})])
-def test_the_board_does_too(tmp_path: Path, kind: str, shown: dict[str, str]) -> None:
+@_KINDS
+def test_the_board_does_too(tmp_path: Path, kind: str) -> None:
     file = tmp_path / f"story-one-{kind}.md"
     file.write_text(_UNQUOTED_STOP, encoding="utf-8")
     row = ticket_tree.TicketRow(ref="7.1", title="One", type="story", v6_key=None, status="blocked", plan=file)
-    assert status_cli._blocked_reasons([row]) == shown
+    assert status_cli._blocked_reasons([row]) == {"7.1": _UNQUOTED}
 
 
-_BY_NAME = pytest.mark.parametrize(("kind", "said"), [("plan", None), ("result", _UNQUOTED)])
-
-
-@_BY_NAME
-def test_a_drain_s_block_facts_do_too(tmp_path: Path, kind: str, said: str | None) -> None:
+@_KINDS
+def test_a_drain_s_block_facts_do_too(tmp_path: Path, kind: str) -> None:
     entry = kit.Entry(1, "One", story={"surface": ["src/**"], "difficulty": "low"})
     store = [kit.Initiative("marshal", [kit.Epic(7, "Epic", [entry])])]
     worktree = tmp_path / ".worktrees" / f"dispatch-{_SLUG}"
@@ -692,5 +690,4 @@ def test_a_drain_s_block_facts_do_too(tmp_path: Path, kind: str, said: str | Non
 
     assert facts is not None
     assert "status: blocked" in facts.reason
-    assert (said or "not stated") in facts.reason
-    assert (_UNQUOTED in facts.reason) is (kind == "result")
+    assert _UNQUOTED in facts.reason

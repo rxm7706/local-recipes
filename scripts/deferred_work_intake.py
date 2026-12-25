@@ -11,7 +11,9 @@ the initiative is read, and the ledger is the initiative's, both from the store
 adapter (``pyforge.doctor.sources.store``). Marshal Story 142.2: BMAD v7.3.0
 writes no such list, so a bullet under ``## Follow-ups`` of a Story's
 ``-result.md``, or anywhere in the initiative's ``deferred-work.md``, is a
-deferral too. That section of a ``-plan.md`` is not read.
+deferral too. Marshal Story 142.6: v7.3.0 writes its result into the Story's
+``-plan.md`` where it has one, so that section is read there too when the
+plan's frontmatter has the key ``review`` or ``blocked_reason``.
 
 Story 21.8 / CAP-9: a deferral citing no resolvable repo path is **refused**
 (not appended), and so is a bullet whose last sentence begins with ``Severity``
@@ -183,7 +185,8 @@ def main() -> int:
     if not args.fix:
         print(
             "this script ingests a plan's `deferred:` list, the bullets under "
-            "`## Follow-ups` of a result file and every bullet of an "
+            "`## Follow-ups` of a result file, or of a plan with the key "
+            "`review` or `blocked_reason`, and every bullet of an "
             "initiative's deferred-work.md into each project's tracked "
             "deferred-work-ledger.md. Nothing is written without --fix. Pass "
             "--fix [--project SLUG ...].",

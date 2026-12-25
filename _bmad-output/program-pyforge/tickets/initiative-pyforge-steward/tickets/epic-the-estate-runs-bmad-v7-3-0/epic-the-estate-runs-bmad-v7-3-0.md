@@ -6,6 +6,7 @@ covers: [STEWRD-CAP-196, STEWRD-CAP-209, STEWRD-CAP-210, STEWRD-CAP-211, STEWRD-
 sources: [docs/dreams/pyforge-steward.md]
 companions: []
 after: []
+status: done
 risk: medium
 refined: true
 ---

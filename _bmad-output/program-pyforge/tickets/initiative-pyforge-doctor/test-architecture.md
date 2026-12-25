@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 49c8d1b5a899f45d
-story_count: 262
-test_file_count: 156
+source_fingerprint: 1774b06307900796
+story_count: 267
+test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 262
+- **Stories parsed:** 267
 - **Epics parsed:** 88
-- **Test files inventoried:** 156 under `src/shared/packages/pyforge-doctor/tests/`
+- **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `49c8d1b5a899f45d`
+- **Source fingerprint:** `1774b06307900796`
 
 ## Risk Assessment
 
@@ -141,6 +141,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/meta/test_hatchling_floor_agrees.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_no_reader_reaches_a_skill_through_a_harness_folder.py` | meta | 83.14 |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py` | meta | 83.1, 83.2, 83.12, 83.15 |
+| `src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_no_warden_import.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_package_half_is_the_oracle.py` | meta | 57.3, 69.1, 83.8 |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_portal_fleet_pulse.py` | meta | 83.12 |
@@ -203,6 +204,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain.py` | unit | 58.1, 83.3 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fold_complete.py` | unit | 58.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py` | unit | 58.1, 83.3 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_standard.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_pages_liveness.py` | unit | 58.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_policy_enforcers.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_consistency.py` | unit | 58.1 |
@@ -235,6 +237,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_verified.py` | unit | 56.4, 83.3, 84.5 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_readers_v7.py` | unit | 83.3 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain.py` | unit | 83.12 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_bullet_deferrals.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_deferred_work.py` | unit | 56.4, 58.1, 83.6, 83.7, 83.17, 84.5 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_dream_chain.py` | unit | 56.4, 83.3 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_dreams_hygiene.py` | unit | 56.4, 58.1, 83.3 |
@@ -512,6 +515,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 76.2 | the burn-down's quick fixes | `src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py` |
 | 77.1 | deferred-work-check holds a resolution line to the evidence its verdict needs | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py` |
 | 77.2 | a resolved row's fix survives the branch and a test-only row touches only tests | none observed |
+| 77.3 | a marked import a later commit takes out undoes no fix | none observed |
 | 78.1 | a resolution line a branch writes cites only what exists | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py` |
 | 78.2 | hunk survival counts a repeated line and fails closed in CI | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_unmeasured.py` |
 | 78.3 | a burn-down story cannot read done with an empty audit | none observed |
@@ -553,6 +557,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 89.1 | no reader keeps a hand-typed copy of a value the Charter fixes | none observed |
 | 89.2 | a Story built under BMAD v7 is in the flag gate's scope | none observed |
 | 89.3 | the chain standard draws the v7 tree | none observed |
+| 89.4 | a branch that names no station is not deleted while its Story is open at anot... | none observed |
+| 89.5 | the roster-copy scan reads files that are not Python | none observed |
+| 89.6 | the branch sweep reads every pull request of a branch, and a missing ticket l... | none observed |
+| 89.7 | the lists of the stations in pixi.toml are held to the roster | none observed |
 
 ## Quality Gates
 

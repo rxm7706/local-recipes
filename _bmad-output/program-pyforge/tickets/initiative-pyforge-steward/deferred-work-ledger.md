@@ -11682,3 +11682,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   status: resolved
   resolution: 2026-12-24 — documented: the lead's decision of that date is that no option is built and the qualifier is written and taken out by hand. The how-to says when and in what form (docs/how-to/one-chain-station-ops.md:55), its step 2 names that exception (docs/how-to/one-chain-station-ops.md:51), and section 4 of the chain standard points at it (_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:229)
+
+### DW-steward-179-1-3: `steward cutover plan --check` judges a `ready` marker against the covering Stories and says nothing of a `shipped` one with a covering Story that is not done.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-capability-s-marker-moves-to-shipped-through-a-tool/tickets/story-a-capability-s-marker-moves-to-shipped-through-the-fold-tool-result.md`
+  summary: `steward cutover plan --check` judges a `ready` marker against the covering Stories and says nothing of a `shipped` one with a covering Story that is not done.
+  evidence: `steward cutover plan --check` judges a `ready` marker against the covering Stories and says nothing of a `shipped` one with a covering Story that is not done. On 2026-12-24 fifteen capabilities read so, each marked before that day, STEWRD-CAP-1 and MARSHL-CAP-306 among them (`src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:603`). Whether a Story minted later than the marker reopens its capability has to be decided first. Severity: low.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:603
+  origin: spec-deferred 6b89b043f5f1 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
