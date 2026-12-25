@@ -4430,3 +4430,9 @@ Marshal Story 142.6 stopped using a name in one commit, which marked the import 
 The lead's design: such a hunk is undone when every line it replaced that is not blank is back, and stands when old line and new line are both gone. A hunk that only added lines reads as before. The row's resolution keeps its text, since the operator's ruling (ep) of 2026-12-19 has it cite a path and a line, never a commit.
 
 Owner `spec-pyforge-doctor` (Epic 77, bug 77.3; DOCTOR-CAP-102; no capability line changes).
+
+## 2026-12-25 — The closed list of flag exemptions gains a value for a product that stands alone
+
+The operator added a seventh value to the closed list, `standalone-product` (the feature-flag Dream's entry of this date; ruling 58 of `docs/dreams/django-kedro.md`). Doctor built the list, its readers and its tests (Stories 34.1 and 89.2), so this Story is Doctor's. The lead's design: the value and its meaning go into `docs/governance/guild-roster.json`, the tests hold the seven, one test shows that the gate passes a Story file with the value and still refuses a value that is not listed, and `docs/reference/story-spec-flag-block.md` says anew when a Story may name a value. No script changes, because the rule and the gate read the list and hold no copy of it.
+
+Owner `spec-pyforge-doctor` (Epic 89, Story 89.8; FTFLAG-CAP-1; recorded in guild Epic 3; no capability line of Doctor changes).
