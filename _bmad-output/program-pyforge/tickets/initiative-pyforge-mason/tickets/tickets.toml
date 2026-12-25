@@ -368,3 +368,10 @@ slug = "epic-mason-s-converted-history-passes-v7-s-rules"
 title = "Mason's converted history passes v7's rules (spec-pyforge-steward:CAP-200)"
 description = "Minted 2026-12-07 from the station Dream's entry of the same date, \"mason's converted history passes v7's rules\", on the operator's rulings of that day (recorded on `docs/dreams/pyforge-steward.md`, the entry \"The operator answers what the plan of the move to BMAD v7 left open\"): (am) 'Judge everything by v7 rules', (an) 'Rewrite until clean', (au) 'After the merge; gates flip when clean (Recommended)' and (bf) 'Confirm all seven (Recommended)', which confirms as written \"The history rewrite runs station by station through the v7 dispatch, as its own Epics on main.\" The Epic realizes `spec-pyforge-steward:CAP-200` (converted history is rewritten until it passes v7's rules), which steward's lane mints in the same change."
 covers = []
+
+[[epic]]
+id = 53
+slug = "epic-the-conda-forge-expert-skill-loads-a-short-body"
+title = "The conda-forge-expert skill loads a short body (MASON-CAP-38)"
+description = "Minted 2026-12-25 from the station Dream's entry of that date, \"The conda-forge-expert skill loads a short body, and its upstream snapshot's check leaves the skill\"."
+covers = ["MASON-CAP-38", "MASON-REQ-65"]

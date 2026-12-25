@@ -227,3 +227,15 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "113-19-an-audit-run-reads-the-dream-entry-its-slice-cites"
+
+[[entry]]
+id = 20
+type = "spike"
+title = "do the EGM plugin's 0.2.0 adapters keep what marshal assumes"
+description = "`EGM_PLUGIN_VERSION` in `core/challenge.py` is marshal's default pin for the challenge command and reads \"0.1.0\"; the plugin installed is 0.2.0. Marshal's ticket assumes the plugin's adapters for pinned versions only. The spike reads the 0.2.0 adapters against those assumptions and puts the move of the pin to the operator."
+verify = "the station Dream holds a dated entry with each assumption, what the 0.2.0 adapters do, and the operator's ruling on the pin"
+covers = ["MARSHL-CAP-298"]
+after = []
+hitl = true
+risk = "low"
+refine = true

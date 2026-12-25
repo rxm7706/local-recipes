@@ -2128,3 +2128,106 @@ The operator ruled on 2026-12-24 that the epics that could not close are fixed i
 So the nine lines of the ticket name `.agents/memory/`, with no other word changed, and the companion follows, except where SCRIBE-CAP-43's own block tells of the move. Two clauses of SCRIBE-CAP-40's companion said more than Story 46.2 built: a rule is filed under its type hub when no topic hub matches firmly, and the rule's original text is held by the private source note; both say so now.
 
 Owner `spec-pyforge-scribe` (Epic 46; SCRIBE-CAP-40 and SCRIBE-CAP-43 stand as written).
+
+## 2026-12-25 — Knowledge about an upstream tool is a pack every harness loads, and one check keeps every pack current
+
+The operator asked (2026-12-25): "why is the nowledge bases sit under .claude/docs/ - what if i only have github copilot or devin". Shown what a session found, the operator wrote: "we need to do both, what else is needed for consistency, repeatability and resiliency", and "this is only the time to add missing cards, currency, and any other weaknesses". Asked whether the weaknesses found beside the knowledge bases join, the operator answered: "yes, everything identified joins this effort - this is big one time cleanup making us future proof, making it easy to add new knoweldge, keep it current and make it easy to adopt in this repo and for others to take from here".
+
+**Found, in the tree** (read on `main` at `b5e5c10d` on 2026-12-25; a line marked *lane* was read by a subagent and not opened again by the lead):
+
+- Seven knowledge bases sit under `.claude/docs/`, 9,233 lines in all: BMAD v7, conda-forge upstream, EGM, Kedro, the Kedro ecosystem, Kedro-Viz and Vizro. No harness loads that folder by itself, Claude Code included.
+- A session reaches one by three steps: the team-memory index, the `skills-tooling` hub, one record, then the file. Two of the seven have a card under `docs/reference/` (SCRIBE-CAP-44, SCRIBE-CAP-45); five have none. Codex is only told to read the index (*lane*).
+- No index holds their text. Of the knowledge bases, scribe's compile reads none: its surfaces under `docs/` are the Dreams, the how-tos and the library catalog (`compile.py`, "Never ``docs/**``"), and it cuts a node at 20,000 characters; each knowledge base is three to six times that. The code graph holds no Markdown (*lane*).
+- One of the seven has a currency check, the conda-forge one. It is a test inside the conda-forge-expert skill with one page written into it, and CI does not start it when only the snapshot or `conda_build_config.yaml` changes. The other six carry no record a program can read of what they were verified against.
+- The pages already differ from the tree. The BMAD page names Skill Forge v12.0.0 and the module set holds v14.2.0. The Vizro page's versions of plotly, mcp and pydantic differ from what the atlas environments lock on linux-64 (*lane*). Marshal's `EGM_PLUGIN_VERSION` reads "0.1.0" and the installed plugin is 0.2.0.
+- Each page has its own refresh section. Two pages take a dated addendum and five are rewritten; the marks differ from page to page. The estate refresh how-to names no knowledge base and no currency check (*lane*). Nothing watches the upstream releases (*lane*).
+- `.claude/docs/` is the last harness-neutral content tracked under `.claude/`; team memory left for `.agents/memory/` under the ruling of 2026-12-19 (SCRIBE-CAP-43).
+
+**Found, outside** (each vendor's own documentation and three preprints, fetched 2026-12-25; no harness was run):
+
+- `.agents/skills/` is the one folder that Devin, GitHub Copilot, Codex, Cursor and Gemini CLI each document as loaded. Claude Code loads `.claude/skills/` and follows links, which is how this repository already serves it. Each loads a skill's name and description at the start of a session, its body when the skill is used, and its `references/` files when they are needed.
+- The skill standard advises a `SKILL.md` under 500 lines. The Agentic AI Foundation has hosted that standard since 2026-10-22.
+- No standard exists for memory that moves between harnesses. The foundation's guidance is to record, for each thing remembered, its source, its writer, its time, whether it was verified and whether it was replaced.
+- One case study found drift the largest class of an agent's failures, 48 of 118, and found that a model's own audit caught about half of it. One preprint found that agents made no call at all to a memory they were free to ignore. One study found that instruction files gave no reliable gain and cost about a fifth more.
+
+**Ruled** (operator, 2026-12-25, each to a question put in the session):
+
+- The form each knowledge base takes when it leaves `.claude/docs/`: "Agent Skills (Recommended)".
+- How another repository adopts the pattern: "Skills CLI plus marshal seed (Recommended)".
+- What the public docs site may publish: "Full snapshots too".
+
+So:
+
+- **A knowledge base is a knowledge pack.** A pack is a skill: its card says when to open it and how to use it, and it carries its dated snapshots. The seven snapshots leave `.claude/docs/` in five packs, each with a card, and every harness finds a pack the way it finds any skill.
+- **One registry names every pack**: its snapshots, how each is refreshed, and where the tree holds each version a snapshot was verified against. Each snapshot records those versions at its head.
+- **One check holds every pack to the tree.** It reads the registry and the tree, needs no network, and goes red when the tree has moved past what a pack records, naming the version on each side and the runbook. A refresh of the estate cannot land past a pack without the pack following or the gap being written down.
+- **One runbook** says how a pack is added and how one is refreshed, with one set of marks for what was read, what was run and what is a reading.
+- **Recall answers from the packs.** A question to `scribe recall` returns the card or the part of a snapshot that answers it, with its place and the versions it was verified against.
+- **The docs site publishes the packs**: a catalog made from the registry, each card and each snapshot.
+- **A pack carries its own questions**: the facts a model gets wrong from memory, each with the heading of the snapshot that answers it.
+- **`.claude/docs/` holds no tracked file**, no live file names it, and a test holds both. Dated history keeps the old path as written.
+- **Another repository can take this from here**: a pack with the Skills CLI, and the pattern through `marshal seed` (marshal's Dream, this date).
+
+The lead's design, which no ruling fixes: the five packs are `bmad-v7-knowledge`, `conda-forge-upstream-knowledge`, `kedro-knowledge` with three snapshots, `vizro-knowledge` and `egm-knowledge`; a snapshot's body moves unchanged, so a section number keeps its meaning; the two cards of 2026-12-22 and 2026-12-23 become the cards of their packs; the registry is one file under `docs/governance/`.
+
+**What speaks against it, and what would show it wrong.** The skill list already holds 118 names, and Claude Code shows their descriptions cut short; five more names add to that, which is why there are five packs and not seven. A pack's card is one more file an agent may read and gain nothing from. The effort is wrong if a harness, asked before it reads any file, does not list the packs, or if the questions a pack carries are answered no better with the pack than without it. Both are checked by a live run, and a live run of any harness waits for the operator's ask.
+
+Four other stations follow, each on its own Dream at this date: steward (the estate's skill list, the CI lanes, the refresh procedure), doctor (the path checkers and a watch on upstream releases), mason (the size of the conda-forge-expert skill) and marshal (`marshal seed`, and the plugin version the challenge command names).
+
+Out of scope: an agent card for the agent-to-agent protocol, since no station is an agent another calls over a network; `.agents/AGENTS.md`, `.agents/mcp-settings.json` and a root `llms.txt`, since no harness documents loading them; any change to what a snapshot says, beyond the record at its head and the corrections the check forces.
+
+Owner `spec-pyforge-scribe`.
+
+## 2026-12-25 — `AGENTS.md` reaches Claude Code in every folder, and names no harness's folder
+
+The operator asked (2026-12-25): "why do we still have or need a claude.md -- shouldnt it all be in agents.md and just a pointer  = isnt that the only way to keep claude vs other agents and harnesses in sync - we need to rereview whats still claude specific here - claude.md folders / files in .claude and see if thats the correct patter, still needed . or do we need to change", and then: "there must be a way to have nested agent.md as a part of standard agents.md at root  - do more research on claude behaviour".
+
+**Found** (the tree on branch `knowledge-packs`, and Claude Code's own pages fetched 2026-12-25; the installed version is 2.1.353; no session was run to prove it):
+
+- The root `CLAUDE.md` is already a pointer: 53 lines, two imports (`AGENTS.md` and the team-memory index), twelve lines on how a Claude Code session is started, and stubs for old links. No rule is written there.
+- While a `CLAUDE.md` stands at the root, Claude Code's default is to read "Your `CLAUDE.md` files only": the root `AGENTS.md` reaches it through the import, and a nested one, `src/shared/packages/pyforge-atlas/AGENTS.md`, does not.
+- This repository already answers that. It pins the mode of Claude Code that reads both kinds of file (SCRIBE-CAP-29, scribe Story 19.3): the pin lives in a person's own settings, marshal sets it for a dispatched session, and `claude-instruction-mode-check` reads `ok` on this machine. A host without the pin misses the nested file. The session's first reading of 2026-12-25 missed the pin and called the nested file unread; a review of the same day found it.
+- With no `CLAUDE.md` at the root, Claude Code reads the root `AGENTS.md` itself and a nested one when it opens a file there with its Read tool. That works from version 2.1.277, not in a session whose built-in plugin is off, and a `CLAUDE.local.md` switches it off.
+- A `CLAUDE.md` of one line, `@AGENTS.md`, beside a nested `AGENTS.md` is the pattern Claude Code's page gives. It loads when Claude reads, writes or edits a file in that folder.
+- The setting that reads both kinds of file is honoured in a person's own settings only; a repository cannot ship it.
+- Under `.claude/`, the settings file, the hook script and the skill links are Claude Code's own mechanism and stay. The skill block of `AGENTS.md` names eight roots under `.claude/skills/`, though the real tree is `.agents/skills/`. That is a recorded choice (`snippet_skill_root_override` in `_bmad/custom/config.toml`, steward Story 164.13): the links resolve for every harness, and the roots move at an export. One export rewrites every row, so the eight move together; the session's first reading said skill by skill, and a second review of the same day found that false. `.claude/data/` holds scribe's compiled graph and other stations' data, and code of four stations names it.
+
+**Ruled.** The operator, asked how the fix joins, chose 'Finish everything', whose line read 'Approves 13 Stories as written, adds nested-stub Story, contract, checks, review, lands PR'. The scope is the operator's of the same day: "yes, everything identified joins this effort". Shown the two corrections above, the operator ruled each leaf on 2026-12-25: the pointer, "Keep as fallback (Recommended)"; the skill block, "Change at next export (Recommended)". Shown later the same day that one export rewrites every row, the operator ruled the skill block again: "Rebuild block now (Recommended)".
+
+So:
+
+- **A nested `AGENTS.md` reaches Claude Code on a host without the pin too.** Each has a one-line `CLAUDE.md` beside it, and a test fails on one that has none. The pin stays, and Claude Code loads a file once. The root `CLAUDE.md` stays the pointer it is.
+- **`AGENTS.md` names the neutral folder.** The setting names `.agents/skills/`, and one export moves the eight rows together. No compiled skill folder is edited by hand.
+- **A spike answers the data folder.** It says which data under `.claude/data/` more than one harness reads, and what a move to a neutral folder costs. Nothing moves before the operator reads the answer.
+
+The lead's design: the skill block and the spike join under the scope ruling; no ruling names them one by one.
+
+Out of scope: deleting the root `CLAUDE.md`; a live run of Claude Code, which waits for the operator's ask.
+
+Owner `spec-pyforge-scribe` (Epic 53; SCRIBE-REQ-33, SCRIBE-REQ-34; SCRIBE-CAP-27 stands as written).
+
+## 2026-12-25 — A new knowledge pack is one command, and the catalog says what has none
+
+Shown what was left to do, the operator wrote (2026-12-25): "we need this standarization and ability to create, update and use knowledge bases for everything in this repo and the future.."
+
+The plan of this date moves the seven knowledge bases there are and keeps them current. Four things a person needs to make the next one, and to trust it, were not in it:
+
+- **Making a pack is a runbook followed by hand.** Nothing lays the card, the record, the questions file and the registry row in one step, so each new pack would be shaped by whoever writes it.
+- **Nothing says what has no pack.** The estate's library catalog names its libraries; no list sets them beside the packs, so the next pack is whichever someone thinks of.
+- **Nothing shows that a pack helps.** One study found that instruction files gave no reliable gain and cost a fifth more. A pack carries its own questions, and no Story asks them with and without the pack.
+- **Nothing says how packs grow.** The skill list holds 118 names and Claude Code already shows it cut short. Each new pack adds a name.
+
+**Ruled.** The operator, asked which of four gaps join the effort, chose all four: 'Scaffold command,Coverage list,Proof a pack helps,Growth rule'.
+
+So:
+
+- **A new pack is one command.** It lays the card, a snapshot with its record, the questions file and the registry row, as a draft the checks name until it is filled. What the command lays is what `marshal seed` lays in another repository.
+- **The catalog says what has no pack.** It lists each library and tool of the estate with the pack that covers it, or none, and the tools the operator wants covered next, in the operator's order.
+- **A pack is shown to help, or not.** On the operator's ask, a proof run asks a pack's questions with the pack and without it and records both. The catalog shows each pack's last proof, and marks a pack that gave no gain.
+- **The standard says how packs grow.** One pack covers one tool family, knowledge takes a set number of skill names, and a full list is answered by a family pack, not by a higher number.
+
+The lead's design: the command is a script with a pixi task, `knowledge-pack-new`, so that an adopted repository can take it as it takes the check; the numbers are twelve names and 300 lines; a proof's result is one row of a tracked file. Each is in the spine's AD-10. The operator ruled the numbers the same day, '12 packs, 300 lines (Recommended)', and approved the Stories as revised after a second review, 'Approve all 19 (Recommended)'.
+
+Out of scope: writing a pack for any tool that has none; a proof run, which starts model sessions and waits for the operator's ask each time.
+
+Owner `spec-pyforge-scribe` (Epics 54 and 55, and Story 52.3; SCRIBE-CAP-49, SCRIBE-CAP-50, SCRIBE-REQ-35 to SCRIBE-REQ-38).

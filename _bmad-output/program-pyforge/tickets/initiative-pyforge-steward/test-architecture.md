@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: e9c1d445e689d5d0
-story_count: 693
+source_fingerprint: 7dd36d572085dd22
+story_count: 695
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 693
-- **Epics parsed:** 180
+- **Stories parsed:** 695
+- **Epics parsed:** 181
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e9c1d445e689d5d0`
+- **Source fingerprint:** `7dd36d572085dd22`
 
 ## Risk Assessment
 
@@ -203,6 +203,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 178: Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
 - Epic 179: A capability's marker moves to shipped through a tool (STEWRD-CAP-215)
 - Epic 180: Atlas's environments lock the newest Kedro and Vizro (STEWRD-REQ-88)
+- Epic 181: The estate knows the knowledge packs (STEWRD-CAP-216)
 
 ### Low-risk epics
 
@@ -1138,6 +1139,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
+| 181.1 | the estate's list names the knowledge packs | none observed |
+| 181.2 | the estate refresh names the check, and the live probe asks for the packs | none observed |
 
 ## Quality Gates
 

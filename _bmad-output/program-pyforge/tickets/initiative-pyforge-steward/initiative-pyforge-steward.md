@@ -133,6 +133,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-86 (FR-87): `scripts/bmad_v7_fold.py` shall write a capability's `shipped` marker into the id map on request, refusing one whose covering Stories do not all read `done`. ← STEWRD-CAP-215
 - STEWRD-REQ-87 (FR-88): `steward cutover plan --check` shall fail on a `ready` marker whose covering Stories all read `done`. ← STEWRD-CAP-215
 - STEWRD-REQ-88 (FR-89): `pixi.lock` shall hold `kedro` 1.9.0, `vizro` 1.0.1 and `kedro-telemetry` 0.9.0 or later in each environment that carries atlas, by declared floors. ← STEWRD-CAP-167
+- STEWRD-REQ-89 (FR-90): Steward shall make the estate's skill list, CI lanes, refresh procedure and live probe know the knowledge packs. ← STEWRD-CAP-216
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.
@@ -348,6 +349,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-213: Steward shall install the BMAD module set through the ids `claude-code`, `devin` and `universal`, the module set still naming each served harness.
 - STEWRD-CAP-214: Steward shall lock every bmad package from conda-forge, no environment naming one that conda-forge lacks.
 - STEWRD-CAP-215: Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict.
+- STEWRD-CAP-216: Steward shall make the estate's skill list, CI lanes, refresh procedure and live probe know the knowledge packs.
 - PLTFRM-CAP-1: A cookiecutter-django service with FastAPI integration shall be the platform's one control plane, with `env()`-split settings and health endpoints wired to K8s probes.
 - PLTFRM-CAP-2: Langflow shall join as a pluggable Django application by Pattern A: ASGI mount forwarding `/api/v1/`, `/health` and `/langflow/`, with `langflow_schema` isolation and no local-disk state.
 - PLTFRM-CAP-3: DB-GPT shall integrate through the pattern pap:AD-17's per-engine config switch selects: Pattern A, ASGI-mounted in-process, by default, or Pattern B, a Celery-dispatched sidecar.

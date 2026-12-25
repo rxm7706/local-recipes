@@ -91,6 +91,7 @@ It's 11pm in a SCIF.
 - MASON-REQ-62 (FR-62): Mason's adapters shall pass a wrapped script only options it declares, and name only scripts that exist at the resolved CFE root. ← MASON-CAP-7
 - MASON-REQ-63 (FR-63): Every git-tracked Containerfile shall follow the estate's one pixi base-layer convention, with pinned `FROM` tags and no credential-shaped `ENV` key. ← MASON-CAP-27
 - MASON-REQ-64 (FR-64): The four recipe build workflows shall diff the changed-recipe set from the full remote-tracking ref `refs/remotes/origin/<base>`. ← MASON-CAP-28
+- MASON-REQ-65 (FR-65): Mason shall keep the conda-forge-expert skill's body within the size the skill standard advises, with every rule in a file the body names. ← MASON-CAP-38
 - MASON-CAP-1: A single module shall be the entire boundary between Mason and the packaging machinery it wraps, so the wrap decision is enforceable rather than aspirational.
 - MASON-CAP-2: A user shall carry a package through the whole conda-forge recipe lifecycle, from generate to update, through Mason's verbs, with all packaging judgement delegated.
 - MASON-CAP-3: Mason shall build a library's artifacts and ship them to PyPI, a conda channel and conda-forge, with a receipt telling done from queued.
@@ -128,6 +129,7 @@ It's 11pm in a SCIF.
 - MASON-CAP-35: Two tracks shall bring every recipe in scope to its feedstock's published version through `conda-forge-expert`, each ending in a recorded local end state.
 - MASON-CAP-36: `mason recipe build` shall build a factory-island recipe, named `factory/recipes/<r>` or `./factory/recipes/<r>`, natively from either root.
 - MASON-CAP-37: Three modules of the package shall extend Mason without adding a verb: the build-engine hook, the air-gap contract and the boot re-index.
+- MASON-CAP-38: Mason shall keep the conda-forge-expert skill's body within the size the skill standard advises, with every rule in a file the body names.
 
 ## Constraints
 

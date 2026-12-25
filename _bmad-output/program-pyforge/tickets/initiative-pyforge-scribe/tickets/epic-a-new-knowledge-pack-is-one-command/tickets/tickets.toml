@@ -1,0 +1,25 @@
+# The entries of Epic 54, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "one command lays a new knowledge pack"
+description = "`pixi run -e pyforge-guild knowledge-pack-new <pack>` lays a pack as the standard has it: the card, a snapshot with its record, the questions file, the links, the estate list's name and the registry row. The pack is a draft the checks name until it is filled."
+verify = "in a scratch copy `knowledge-pack-new` lays a pack on which the pack-standard test passes and `skill-lock-check` and `knowledge-currency-check` exit 0; a second run with the same name exits 2 and writes nothing; the runbook names the script as the first step of adding a pack"
+covers = ["SCRIBE-CAP-49", "SCRIBE-REQ-35"]
+after = ["51.1", "51.2"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the standard says how knowledge packs grow"
+description = "The pack standard caps the skill names knowledge takes, and the runbook says when a tool gets its own pack and when it joins a family pack. A full list is answered by a family pack, not by a higher number."
+verify = "the pack-standard test fails on a fixture tree with thirteen pack names and passes with twelve; the runbook holds the three rules"
+covers = ["SCRIBE-REQ-38"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

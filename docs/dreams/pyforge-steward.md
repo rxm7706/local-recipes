@@ -13400,3 +13400,24 @@ A fresh closure check runs before the epic closes. If it finds a gap that is not
 - Added: 57 deferral rows of the epic are open, 49 low and 8 medium, and 44 of Epic 165, 6 of them medium.
 
 Owner `spec-pyforge-steward` (Epic 164; the line of STEWRD-CAP-16 gains its retired note).
+
+## 2026-12-25 — The estate's skill list, its CI lanes and its refresh procedure know the knowledge packs
+
+Scribe's Dream of this date turns the seven knowledge bases under `.claude/docs/` into knowledge packs, which are skills, by the operator's ruling "Agent Skills (Recommended)", and holds them to the tree with one check. The operator ruled the scope on 2026-12-25: "yes, everything identified joins this effort - this is big one time cleanup making us future proof, making it easy to add new knoweldge, keep it current and make it easy to adopt in this repo and for others to take from here".
+
+Four things of steward's stand in the way or were found beside it (read on 2026-12-25; a line marked *lane* was read by a subagent):
+
+- The estate's own skills are a closed list, `docs/governance/estate-skills.toml`, and `skill-lock-check` refuses a folder under `.agents/skills/` that is neither locked nor on it. A pack is on neither.
+- The one lane that runs a currency test today, the conda-forge one, starts on `pixi.lock` and `pixi.toml`, not on a snapshot or on `conda_build_config.yaml`. The detectors workflow starts on every pull request, so a check that is a detector runs whatever the change.
+- The estate refresh how-to names no knowledge base and no currency check, so a refresh moves the versions a pack was verified against and tells nobody (*lane*).
+- `.claude/.headroom_wrap_settings.lock` is tracked and empty (*lane*). The path baseline of the v6 move holds a key for the BMAD snapshot's old path.
+
+So:
+
+- **The estate's list names the packs**, and each has its link in the two harness link folders, as every estate skill has.
+- **The checks run when a pack can go stale.** Scribe's currency check is a detector, so it runs on every pull request, and the job that runs scribe's meta tests already starts on a change to a skill folder or to a governance file.
+- **The estate refresh names the check** as a step, and says what to do when it is red.
+- **The probe of a live harness asks for the packs** it lists before it reads any file. A run stays the operator's ask.
+- The empty lock file leaves the tree, and the baseline key follows the snapshot.
+
+Owner `spec-pyforge-steward`.

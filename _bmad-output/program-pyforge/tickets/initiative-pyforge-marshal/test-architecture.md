@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: c5a82f2106292bea
-story_count: 635
+source_fingerprint: 8dd662735e3f10a1
+story_count: 638
 test_file_count: 352
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 635
-- **Epics parsed:** 140
+- **Stories parsed:** 638
+- **Epics parsed:** 141
 - **Test files inventoried:** 352 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c5a82f2106292bea`
+- **Source fingerprint:** `8dd662735e3f10a1`
 
 ## Risk Assessment
 
@@ -162,6 +162,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 140: Marshal's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
 - Epic 141: Marshal dispatches builds to bmad-agent-dev (MARSHL-CAP-313)
 - Epic 142: Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314)
+- Epic 143: `marshal seed` lays the knowledge-pack pattern (MARSHL-CAP-315)
 
 ### Low-risk epics
 
@@ -781,6 +782,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 32.6 | Governance documents cannot go stale silently | none observed |
 | 32.7 | Coverage is measured on all eight stations before any floor is enforced | none observed |
 | 32.8 | Every caller and CI lane follows the convergence | none observed |
+| 32.9 | governance currency does not check a cited path under `.agents/` | none observed |
 | 33.1 | Measurement first — the benchmark artifact, with real savings getters | none observed |
 | 33.2 | The layers are enabled on `factory dispatch` | none observed |
 | 33.3 | The layers are enabled on `factory spin`, or spin is declared a two-layer engine | none observed |
@@ -1076,6 +1078,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 113.17 | drift refuses a model a spin session can run on | none observed |
 | 113.18 | The first automated audit lands its residue | none observed |
 | 113.19 | An audit run reads the Dream entry its slice cites | none observed |
+| 113.20 | do the EGM plugin's 0.2.0 adapters keep what marshal assumes | none observed |
 | 114.1 | Every marshal capability carries a marker that matches the ledger, and the Sp... | none observed |
 | 114.2 | No marshal capability or Constraint names a file, flag, verb or skill that is... | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` |
 | 114.3 | Marshal's public contract is one companion, and a meta-test keeps it complete | `src/shared/packages/pyforge-marshal/tests/meta/test_public_contract.py` |
@@ -1174,6 +1177,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 142.5 | the land gate reads a result file's sections through a markdown parser | none observed |
 | 142.6 | a plan a v7.3.0 build wrote into is read as its result file is | none observed |
 | 142.7 | the landing that ends a run reads the build's review | none observed |
+| 143.1 | an adopted repository gets the knowledge-pack pattern | none observed |
 
 ## Quality Gates
 
