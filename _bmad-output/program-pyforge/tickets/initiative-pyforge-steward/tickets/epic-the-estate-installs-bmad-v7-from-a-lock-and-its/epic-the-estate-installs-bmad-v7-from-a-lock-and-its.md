@@ -2,7 +2,7 @@
 type: epic
 title: "The estate installs BMAD v7 from a lock, and its planning store is one program tree (spec-pyforge-steward CAP-191, CAP-192, CAP-193, CAP-194, CAP-195, CAP-196 and CAP-199)"
 parent: initiative-pyforge-steward
-covers: [STEWRD-CAP-11, STEWRD-CAP-15, STEWRD-CAP-16, STEWRD-CAP-26, STEWRD-CAP-40, STEWRD-CAP-41, STEWRD-CAP-104, STEWRD-CAP-117, STEWRD-CAP-124, STEWRD-CAP-146, STEWRD-CAP-151, STEWRD-CAP-153, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-175, STEWRD-CAP-181, STEWRD-CAP-189, STEWRD-CAP-191, STEWRD-CAP-192, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199, STEWRD-REQ-64, STEWRD-REQ-65, STEWRD-REQ-66, STEWRD-REQ-67, STEWRD-REQ-68, STEWRD-REQ-69, STEWRD-REQ-72]
+covers: [STEWRD-CAP-11, STEWRD-CAP-15, STEWRD-CAP-16, STEWRD-CAP-26, STEWRD-CAP-40, STEWRD-CAP-41, STEWRD-CAP-104, STEWRD-CAP-117, STEWRD-CAP-124, STEWRD-CAP-146, STEWRD-CAP-151, STEWRD-CAP-153, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-175, STEWRD-CAP-181, STEWRD-CAP-189, STEWRD-CAP-191, STEWRD-CAP-192, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199, STEWRD-CAP-200, STEWRD-REQ-64, STEWRD-REQ-65, STEWRD-REQ-66, STEWRD-REQ-67, STEWRD-REQ-68, STEWRD-REQ-69, STEWRD-REQ-72]
 sources: []
 companions: []
 after: []
@@ -66,9 +66,10 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 - STEWRD-CAP-197: After the conversion, no workflow, pixi task, script, tracked config, test, skill or persona file shall name a path of the v6 store.
 - STEWRD-CAP-198: Each of the nine Frames shall name its seed and what is derived from it by paths that exist after the move.
 - STEWRD-CAP-199: The move shall reach `main` as one pull request under one tracked runbook, the merge ending the planning freeze and retiring its check (DW-steward-165-9).
+- STEWRD-CAP-200: Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline.
 - DOCTOR-CAP-18: Doctor shall render a capability's `verified:` line beside the capability and report a `shipped` or `realized` capability that carries none.
 - DOCTOR-CAP-88: Doctor's `spec-surface` source shall report each Spec `surface:` glob that matches nothing as a `stale-surface` warning naming the Spec and the glob.
-- MARSHL-CAP-310: Marshal shall give each behaviour it added to `bmad-build-auto` by editing its files one named home, because no local edit survives a v7 install
+- MARSHL-CAP-310: Marshal shall give each behaviour it added by editing the build skill's files one named home, because no local edit survives a v7 install
 - STEWRD-REQ-64 (FR-65): A tracked lock shall name every installed BMAD skill, its source and its ref, the Skills CLI installing exactly that set. ← STEWRD-CAP-191
 - STEWRD-REQ-65 (FR-66): Steward shall take v7 setup's five answers, the cleaned `_bmad/` and every override from tracked files, so running setup again yields the same `_bmad/`. ← STEWRD-CAP-192
 - STEWRD-REQ-66 (FR-67): Skill Forge shall keep its module tree and sixteen skills equal to the pinned conda package beside v7, so each station skill still validates. ← STEWRD-CAP-193

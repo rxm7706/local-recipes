@@ -8,6 +8,7 @@ after: [1]
 refined: false
 hitl: false
 risk: low
+flag-exempt: no-new-user-surface   # the compiled skill and one seed template are corrected to what the code does
 ---
 
 # the compiled skill and the seed template say what the code does

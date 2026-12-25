@@ -7,6 +7,7 @@ after: []
 refined: false
 hitl: false
 risk: low
+flag-exempt: docs-only   # the chain standard's text, and a test that holds the names in it to the tree
 ---
 
 # the chain standard draws the v7 tree

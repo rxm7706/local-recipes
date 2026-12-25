@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: c47a358895b3534e
-story_count: 631
-test_file_count: 344
+source_fingerprint: 9193d52da7a4c3c2
+story_count: 632
+test_file_count: 346
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 631
+- **Stories parsed:** 632
 - **Epics parsed:** 140
-- **Test files inventoried:** 344 under `src/shared/packages/pyforge-marshal/tests/`
+- **Test files inventoried:** 346 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c47a358895b3534e`
+- **Source fingerprint:** `9193d52da7a4c3c2`
 
 ## Risk Assessment
 
@@ -327,6 +327,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_project_root.py` | unit | 140.3 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_push.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_re_preflight.py` | unit | 139.28 |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_recall.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_retry.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_retry_83_10.py` | unit | 83.10 |
@@ -395,6 +396,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_intent_gap_preserve.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_journal.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_land.py` | unit | 139.25 |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_earlier_plans_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_landing.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_landing_checks.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_landing_ci_pauses.py` | unit | none observed |
@@ -1162,6 +1164,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 142.2 | a result file with no `risk` is reviewed in full, and its deferrals reach the... | none observed |
 | 142.3 | the compiled skill and the seed template say what the code does | none observed |
 | 142.4 | marshal's verification binds to the proof table a v7.3.0 build writes | none observed |
+| 142.5 | the land gate reads a result file's sections through a markdown parser | none observed |
 
 ## Quality Gates
 

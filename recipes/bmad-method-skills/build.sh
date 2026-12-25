@@ -25,3 +25,16 @@ mkdir -p "${PREFIX}/Scripts"
 cp "${RECIPE_DIR}/bmad_method_skills_install.py" "${PREFIX}/Scripts/bmad-method-skills-install-script.py"
 printf '@"%%~dp0..\\python.exe" "%%~dp0bmad-method-skills-install-script.py" %%*\r\n' \
     > "${PREFIX}/Scripts/bmad-method-skills-install.bat"
+
+# Activation scripts. With this package in the environment, the bmad-method
+# installer reads its modules from share/bmad-method-skills (it honours
+# BMAD_INSTALLER_SOURCE_OVERRIDE). The .bat pair is written with CRLF whatever
+# line endings the checkout gave the recipe files.
+for kind in activate deactivate; do
+    mkdir -p "${PREFIX}/etc/conda/${kind}.d"
+    for ext in sh ps1; do
+        cp "${RECIPE_DIR}/${kind}.${ext}" "${PREFIX}/etc/conda/${kind}.d/bmad-method-skills_${kind}.${ext}"
+    done
+    tr -d '\r' < "${RECIPE_DIR}/${kind}.bat" | awk '{ printf "%s\r\n", $0 }' \
+        > "${PREFIX}/etc/conda/${kind}.d/bmad-method-skills_${kind}.bat"
+done

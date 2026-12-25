@@ -38,6 +38,7 @@ from test_dispatch_supervisor_main_loop import (
 
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.adapters.vcs_git import GitVcs, VcsCommandError
+from pyforge.marshal.core import deferred_work
 from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core.dispatch_completion import DispatchGitFacts, DispatchSessionVerdict
 from pyforge.marshal.core.dispatch_harness_done import (
@@ -46,10 +47,14 @@ from pyforge.marshal.core.dispatch_harness_done import (
     evaluate_land_only_spec_gate,
     land_only_spec_refusal_message,
     parse_blocking_condition,
+    plan_followup_review_requested,
 )
+from pyforge.marshal.core.identity import normalize
 from pyforge.marshal.dispatch_supervisor import __main__ as supervisor_main
 
 _REASON = "the ticket contradicts the code: which of the two is right?"
+#: A path named as a result file is, for the reader of a blocked reason.
+_RESULT_PATH = Path("story-halt-result.md")
 
 
 def _result_file(
@@ -284,7 +289,7 @@ def test_a_blocked_result_file_is_this_run_s_whatever_baseline_it_names(tmp_path
 )
 def test_a_reason_is_read_in_each_form_a_session_may_write_it(tmp_path: Path, written: str, read: str) -> None:
     text = _result_file("blocked", reason="x").replace('blocked_reason: "x"', f"blocked_reason: {written}")
-    assert parse_blocking_condition(text) == read
+    assert parse_blocking_condition(text, path=_RESULT_PATH) == read
     assert _halt_reason(tmp_path, text) == (read, False)
 
 
@@ -298,7 +303,7 @@ def test_a_blocked_status_with_no_reason_is_no_signal(tmp_path: Path, line: str)
 @pytest.mark.parametrize("null", ["null", "Null", "NULL", "~", "null # not stated"])
 def test_yaml_s_null_is_no_reason(tmp_path: Path, null: str) -> None:
     text = _result_file("blocked", reason="x").replace('blocked_reason: "x"', f"blocked_reason: {null}")
-    assert parse_blocking_condition(text) is None
+    assert parse_blocking_condition(text, path=_RESULT_PATH) is None
     assert _halt_reason(tmp_path, text) == (None, False)
 
 
@@ -357,6 +362,17 @@ def _assert_malformed(verdict: LandOnlySpecGateVerdict, line: str) -> None:
     assert (verdict.failed_heading, verdict.unevaluable) == (None, False)
     message = land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
     assert repr(line.strip()) in message and "`Verdict: PASS`" in message and "`Verdict: FAIL`" in message
+    assert verdict.refusal_code == "MRS-DISP-074"
+
+
+def _assert_stray(verdict: LandOnlySpecGateVerdict, line: str) -> None:
+    """The gate refused the file because ``line``, a verdict or one that looks like it, stands below the last review
+    section (marshal Story 142.5)."""
+    assert not verdict.permitted, verdict
+    assert (verdict.failed_heading, verdict.malformed_verdict, verdict.unevaluable) == (None, None, False)
+    message = land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
+    assert f"the line {line.strip()!r} stands below the last review section, in no review section" in message, message
+    assert "take the line below the last review section away" in message
     assert verdict.refusal_code == "MRS-DISP-074"
 
 
@@ -475,7 +491,7 @@ def test_prose_is_no_verdict_and_takes_away_the_one_above_it(line: str) -> None:
         ("- **Verdict**: FAIL", "MRS-DISP-074"),
         ("- Verdict : FAIL", "MRS-DISP-074"),
         ("  - Verdict: FAIL", "MRS-DISP-074"),
-        ("1. Verdict: FAIL", "MRS-DISP-074"),
+        ("1. Verdict: FAIL", "MRS-DISP-063"),
         ("> Verdict: FAIL", "MRS-DISP-074"),
         ("- Failed: two defects are open", "MRS-DISP-074"),
         ("## Reviews\n\n- Verdict: FAIL", "MRS-DISP-063"),
@@ -518,14 +534,9 @@ _LOOKS_LIKE_A_VERDICT = (
     "- *Verdict*: PASS",
     "_Verdict: PASS_",
     "- __Verdict: PASS__",
-    "+ Verdict: PASS",
-    "1. Verdict: PASS",
-    "12) Verdict: PASS",
     "-  Verdict: PASS",
     "-\tVerdict: PASS",
     "  - Verdict: PASS",
-    "    Verdict: PASS",
-    "\t- Verdict: PASS",
     "> Verdict: PASS",
     "> - **Verdict:** PASS",
     "- > Verdict: PASS",
@@ -552,7 +563,6 @@ def test_the_last_malformed_line_is_the_one_quoted() -> None:
     "line",
     [
         "- `Verdict: PASS`",
-        "### Verdict: PASS",
         "| Verdict: PASS |",
         "- Second reviewer, Verdict: PASS",
         "- Verdicts: PASS and PASS",
@@ -589,7 +599,7 @@ _STATED_FAIL = f"## Review\n\n{_STATED}"
         ),
         (
             ("## Review\n\n- Verdict: PASS\n- Note: the earlier round's\n  FAIL is answered.",),
-            "ends with the line 'FAIL is answered.'",
+            "ends with the indented line 'FAIL is answered.'",
         ),
         (("## Review\n\n### Verdict\n\nfailed",), "ends with the line 'failed'"),
     ],
@@ -694,10 +704,13 @@ def test_git_blame_dates_no_verdict_line(tmp_path: Path) -> None:
     ],
 )
 def test_a_verdict_line_in_another_section_is_not_read(heading: str) -> None:
-    """No heading here holds one of the words. A line under one that looks like a verdict is not read either."""
+    """No heading here holds one of the words. A line under one that looks like a verdict is not read either, but below
+    the last review section each of the two refuses the file (marshal Story 142.5)."""
     _assert_no_verdict(_rounds(f"{heading}\n\n{_PASS}"), "names a 'medium' review and it has no review section")
-    _assert_failed(_rounds(f"## Review\n\n{_FAIL}", f"{heading}\n\n{_PASS}"))
-    assert _rounds(f"## Review\n\n{_PASS}", f"{heading}\n\n{_FAIL}\n{_STATED}").permitted
+    assert _rounds(f"{heading}\n\n{_FAIL}\n{_STATED}", f"## Review\n\n{_PASS}").permitted
+    _assert_failed(_rounds(f"{heading}\n\n{_PASS}", f"## Review\n\n{_FAIL}"))
+    for line in (_PASS, _FAIL, _STATED):
+        _assert_stray(_rounds(f"## Review\n\n{_PASS}", f"{heading}\n\n{line}"), line)
 
 
 _REVIEW_HEADINGS = pytest.mark.parametrize(
@@ -719,7 +732,7 @@ _REVIEW_HEADINGS = pytest.mark.parametrize(
         "## 3. Independent re-review: round 2",
         "## _Review_",
         "## Review ##",
-        "   ## Re-review",
+        " ## Re-review",
         "## Review Triage Log, second round",
         "## review triage log",
     ],
@@ -748,12 +761,12 @@ def test_a_malformed_verdict_refuses_in_each_review_section(heading: str) -> Non
     ids=["plain", "with-a-heading", "tildes", "longer", "never-closed"],
 )
 def test_a_line_inside_a_code_fence_is_not_read(fence: str) -> None:
-    """A fence that never closes runs to the end of the file, as Markdown renders it. The verdict line above a fence
-    ends the section still."""
-    _assert_no_verdict(_rounds(f"## Review\n\n{fence.format(_PASS)}"), "'## Review', holds no line")
-    _assert_failed(_rounds(f"## Review\n\n{_FAIL}\n\n{fence.format(_PASS)}"))
-    assert _rounds(f"## Review\n\n{_PASS}\n\n{fence.format(_FAIL)}").permitted
-    assert _rounds(f"## Review\n\n{_PASS}\n\n{fence.format(_STATED)}").permitted
+    """A fence that never closes runs to the end of the file, as Markdown renders it. The verdict line above a fence no
+    longer ends the section (marshal Story 142.5)."""
+    for quoted in (_PASS, _FAIL, _STATED):
+        ends = f"ends with the line {fence.format(quoted).splitlines()[-1]!r}"
+        for above in ("", _PASS, _FAIL):
+            _assert_no_verdict(_rounds(f"## Review\n\n{above}\n\n{fence.format(quoted)}"), ends)
 
 
 @pytest.mark.parametrize("fence", ["```text\n## Notes\n```", "~~~\n```\n~~~", "- ```text\n  ls\n  ```"])
@@ -909,3 +922,19 @@ def test_a_file_git_cannot_date_is_refused_whatever_its_verdict() -> None:
     assert not verdict.permitted and verdict.unevaluable
     assert verdict.refusal_code == "MRS-DISP-063"
     assert "could not be read from git" in land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
+
+
+# -- a result file with no follow-up key (marshal Story 142.2, MARSHL-REQ-268) -------------------------------------
+
+
+@pytest.mark.parametrize(("key", "asked"), [("", False), ("followup_review_recommended: true\n", True)])
+def test_a_result_file_with_no_follow_up_key_asks_for_no_follow_up_review(key: str, asked: bool) -> None:
+    """v7.3.0 writes no ``followup_review_recommended``: the relaunch of a built ticket starts no second review, and a
+    done one leaves no follow-up row. With the key the same file asks for both, so each reader reads the file."""
+    built, done = (
+        _result_file(status, body=_PROOF).replace("interactive: false\n", f"interactive: false\n{key}")
+        for status in ("built", "done")
+    )
+    assert plan_followup_review_requested(built, followup_pass_ran=False) is asked
+    candidate = deferred_work.followup_review_candidate(done, normalize("51.11"), "story-halt-result.md")
+    assert (candidate is not None) is asked

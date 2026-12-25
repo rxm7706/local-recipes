@@ -49,7 +49,7 @@ Each station reads its shared rules from one initiative of the program.
 - GATCOV-CAP-2: A station shall not lower the thresholds `coverage_thresholds.toml` sets for it without the judging station's verdict.
 - GATCOV-CAP-3: An import-linter contract shall forbid any `pyforge.<station>` module from evaluating that station's own CI gate.
 - GATCOV-CAP-4: The base normalizer of `scripts/coverage_gates_ci.py` shall name `refs/remotes/origin/<name>` for a bare branch name and for `origin/<name>`, never a local branch or tag.
-- FTFLAG-CAP-1: Every `type: feature` story spec, and every v7 Story of `type: story` minted from 2026-12-24, shall carry a `flag:` block or a listed `flag-exempt:` value.
+- FTFLAG-CAP-1: Every `type: feature` story spec, and every v7 Story of `type: story` minted from 2026-12-24, shall carry a `flag:` block or a `flag-exempt:` value the roster lists.
 - FTFLAG-CAP-2: A check in `scripts/` shall red each flag-rule violation: no block or exemption, an unlisted exemption, a stray or unread key, a stale flag.
 - FTFLAG-CAP-3: Marshal shall consult the FTFLAG-CAP-2 gate in dispatch preflight and refuse a story the gate would red before any session starts.
 - FTFLAG-CAP-4: `pyforge-testing-kit` shall ship a flag fixture and an ON/OFF parametrize helper for unit, integration and Playwright tests.

@@ -99,6 +99,7 @@ from pathlib import Path
 from packaging.specifiers import SpecifierSet
 from packaging.version import InvalidVersion, Version
 from pyforge.core.errors import PyforgeError
+from pyforge.core.flags import FlagConfigError, read_boolean
 
 from . import feeds
 from .currency import currency_findings, currency_stale_finding
@@ -311,8 +312,10 @@ _TEA_DEFAULT_BASE_REF = "refs/remotes/origin/main"
 # Story 40.1: the skill warden asks for, and the setting that names the command to run it.
 TEA_TEST_REVIEW_SKILL = "bmad-tea-test-review"
 WARDEN_TEA_REVIEW_RUNNER_ENV = "WARDEN_TEA_REVIEW_RUNNER"
-# The two settings that make a scan start the runner. The runner does not inherit them: with them, a ``warden scan``
-# inside its session would start it again.
+# Story 40.2: the flag in front of the review.
+TEA_TEST_REVIEW_FLAG = "pyforge.warden.tea_test_review"
+# The two settings that make a scan start the runner while the flag is on. The runner does not inherit them: with them,
+# a ``warden scan`` inside its session would start it again.
 _TEA_ENABLING_SETTINGS = ("WARDEN_OPTIONAL_SCANNERS", WARDEN_TEA_REVIEW_RUNNER_ENV)
 # The most a runner's JSON may hold. A verdict is a score, a word or two and four counts.
 TEA_TEST_REVIEW_MAX_OUTPUT_BYTES = 1_048_576
@@ -630,6 +633,23 @@ def tea_review_runner(environ: Mapping[str, str] | None = None) -> tuple[tuple[s
     if not os.path.isabs(words[0]):
         return (), f"{WARDEN_TEA_REVIEW_RUNNER_ENV} must start with the absolute path of a command"
     return words, None
+
+
+def tea_review_flag_off() -> str | None:
+    """Story 40.2 (WARDEN-REQ-52): why the flag stops the TEA review, or ``None`` while the flag is on.
+
+    A flag tree that is absent, unreadable or without the key reads off, and ``read_boolean`` says so on standard
+    error. An environment or overlay it refuses counts as off too, so the self-check reports it and does not fail."""
+    try:
+        if read_boolean(TEA_TEST_REVIEW_FLAG, default=False):
+            return None
+    except FlagConfigError as exc:
+        return f"the flag {TEA_TEST_REVIEW_FLAG} counts as off, because the flag tree cannot be read: {exc}"
+    return (
+        f"the flag {TEA_TEST_REVIEW_FLAG} is off: to turn it on for one run, copy flags.json and flag-overlays.json "
+        "from src/platform/config/ into one folder, set it to on under your environment (dev by default) in the copied "
+        "overlays, and name the copied flags.json in PYFORGE_FLAGS_PATH"
+    )
 
 
 def run_tea_test_review_engine(
@@ -1029,13 +1049,16 @@ def _doctor_check_feed(
 
 
 def _doctor_check_tea(target: Path) -> DoctorCheck:
-    """Story 11.2 (suite:AD-9), Story 40.1: what the ``tea-test-review`` advisory scanner still needs -- ALWAYS
+    """Story 11.2 (suite:AD-9), Stories 40.1, 40.2: what the ``tea-test-review`` advisory scanner still needs -- ALWAYS
     ``ok=True`` (mirrors ``_doctor_check_feed``'s own "operating air-gapped" convention one level up): an advisory
     lens has no default gate to fail against, so there is nothing for ``--self-check`` to flag even when TEA is
     fully absent. Names which HALF is missing -- the suite:AD-9 roster entry (``target/_bmad/custom/config.toml``'s
     ``[modules.tea]`` table, written by ``steward provision --module tea``) and the runner the operator names
-    (``tea_review_runner``) -- and does not start the runner. A malformed or unreadable ``config.toml`` degrades to
+    (``tea_review_runner``) -- and, once ``WARDEN_OPTIONAL_SCANNERS`` enables the scanner, whether its flag is off
+    (``tea_review_flag_off``). It does not start the runner. A malformed or unreadable ``config.toml`` degrades to
     "no roster entry" (informational, not a doctor problem)."""
+    from .scanner_plugins import enabled_optional_from_environ  # noqa: PLC0415 -- that module imports this one
+
     config_path = target / "_bmad" / "custom" / "config.toml"
     roster_present = False
     if config_path.is_file():
@@ -1051,12 +1074,22 @@ def _doctor_check_tea(target: Path) -> DoctorCheck:
     missing = [] if roster_present else ["no [modules.tea] roster entry: run steward provision --module tea"]
     if no_runner is not None:
         missing.append(no_runner)
+    enabled = "tea-test-review" in enabled_optional_from_environ()
+    flag_off = tea_review_flag_off() if enabled else None
+    if flag_off is not None:
+        missing.append(flag_off)
     if missing:
         message = "operating without tea-test-review: " + "; ".join(missing)
+    elif enabled:
+        message = (
+            f"tea-test-review: [modules.tea] roster entry present, a runner named, the flag {TEA_TEST_REVIEW_FLAG} on "
+            "and the scanner enabled -- a scan of this project tries to start the runner"
+        )
     else:
         message = (
             "tea-test-review: [modules.tea] roster entry present and a runner named -- the advisory scanner can "
-            "run when enabled via WARDEN_OPTIONAL_SCANNERS=tea-test-review"
+            "run when enabled via WARDEN_OPTIONAL_SCANNERS=tea-test-review while the flag "
+            f"{TEA_TEST_REVIEW_FLAG} is on"
         )
     return DoctorCheck(name="tea", ok=True, message=message)
 

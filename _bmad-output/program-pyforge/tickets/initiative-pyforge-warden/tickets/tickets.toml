@@ -276,4 +276,4 @@ id = 40
 slug = "epic-warden-s-tea-advisory-runs-the-skill"
 title = "Warden's TEA advisory runs the skill (WARDEN-REQ-51)"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"Warden's TEA advisory runs the skill, by the operator's ruling\"."
-covers = ["WARDEN-REQ-51", "WARDEN-CAP-23"]
+covers = ["WARDEN-REQ-51", "WARDEN-REQ-52", "WARDEN-CAP-23"]

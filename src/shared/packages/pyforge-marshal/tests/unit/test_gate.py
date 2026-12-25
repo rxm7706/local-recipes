@@ -455,8 +455,8 @@ def test_check_spec_binding_never_classifies_warn():
 
 
 def test_classify_review_tier_low_risk_and_small_diff_is_low():
-    """Marshal Story 139.9 (MARSHL-CAP-310): the classifier reads the plan's ``risk``, which v7's build
-    step 2 writes, in place of the v6 declaration."""
+    """Marshal Story 139.9 (MARSHL-CAP-310): the classifier reads the plan's ``risk``, which a build before
+    BMAD v7.3.0 wrote, in place of the v6 declaration."""
     report = gate.classify_review_tier(risk="low", changed_files=("a.py", "b.py"))
     assert report == {
         "tier": "low",
@@ -621,3 +621,34 @@ def test_text_renders_the_spec_binding_fields():
     )
     assert "has_binding: True" in text
     assert "pytest -q" in text
+
+
+def test_text_renders_the_sections_that_were_read_and_each_row_of_a_proof_table():
+    """Marshal Story 142.4 (MARSHL-REQ-270)."""
+    from pyforge.marshal.cli.gate import _render_text
+
+    text = _render_text(
+        {
+            "slug": "acme",
+            "root": "/tmp/acme",
+            "policy_source": None,
+            "scope": "policy-seed-only",
+            "scope_note": "mid-run freezes not visible",
+            "spec_binding": {
+                "story": "2.3",
+                "violations": 0,
+                "has_binding": True,
+                "sections": ["## Verification", "## Verification & AC Proof"],
+                "declared_commands": ["make check"],
+                "proof_rows": [
+                    {"id": "REQ-1", "command": "pytest -q", "verified": True},
+                    {"id": "REQ-2", "command": "-", "verified": False},
+                ],
+            },
+        },
+        (),
+    )
+    lines = text.splitlines()
+    assert "  sections: ## Verification, ## Verification & AC Proof" in lines
+    assert "  REQ-1: pytest -q" in lines
+    assert "  REQ-2: - (NOT VERIFIED)" in lines

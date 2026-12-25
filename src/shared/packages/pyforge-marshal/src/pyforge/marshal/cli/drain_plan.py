@@ -421,7 +421,7 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
                         "MRS-DISP-045",
                         f"story {feed!r} worktree spec is status: blocked -- not relaunching "
                         "bmad-agent-dev without an operator decision "
-                        f"(blocking condition: {parse_blocking_condition(live) or 'not stated'})",
+                        f"(blocking condition: {parse_blocking_condition(live, path=plan_in_worktree) or 'not stated'})",
                     )
 
     verify_commands = reads.verify_commands()
@@ -429,7 +429,8 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
     # verification binds to; a ticket with no plan binds as a story with no spec does today.
     binding_text = reads.ticket_text(story, "plan")
     if binding_text is not None:
-        for finding in dispatch_prelaunch.spec_binding_findings(binding_text, verify_commands):
+        file_name = Path(str((reads.ticket(story) or {}).get("plan"))).name
+        for finding in dispatch_prelaunch.spec_binding_findings(binding_text, verify_commands, file_name=file_name):
             refuse(finding.code, finding.message)
     for command in verify_commands:
         problem = _command_shape_problem(command)

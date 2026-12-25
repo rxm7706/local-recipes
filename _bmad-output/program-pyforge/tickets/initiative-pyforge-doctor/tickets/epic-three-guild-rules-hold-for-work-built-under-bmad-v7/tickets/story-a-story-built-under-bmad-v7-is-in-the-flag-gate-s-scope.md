@@ -7,6 +7,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: flag-infrastructure   # the flag rule, its gate, its baseline and its inventory
 ---
 
 # a Story built under BMAD v7 is in the flag gate's scope

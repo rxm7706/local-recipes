@@ -356,3 +356,139 @@ def test_a_guild_plans_deferral_is_ingested_and_its_twin_clears_the_check(tmp_pa
     assert re.search(r"^### DW-guild-[A-Za-z0-9-]+: GitHub-releases fallback", text, re.M), text
     assert only(chain.gather_deferred_work(repo)) == []
     assert mod._ingest_project("guild", _home(mod, "guild")).status == "no-op"
+
+
+# --- marshal Story 142.2: a deferral written as a bullet ---
+
+RESULT_WITH_BULLETS = """\
+---
+title: "Canary"
+ticket: 1
+status: built
+review: "medium"
+---
+
+## Follow-ups
+
+- The reader drops a tab. `scripts/canary.py:3` splits on a blank. Severity: low
+- The writer keeps no lock. `scripts/canary.py:9`
+"""
+
+REVIEW_NOTES = """\
+# Deferred work
+
+## Deferred from: code review (2026-12-24)
+
+- [ ] [Review][Defer] The cache is never cleared [scripts/canary.py:12] — deferred: it was so before.
+"""
+
+
+def _write_canary(repo: Path) -> None:
+    """The file the bullets above name: a bullet's location is a file that is in the repository."""
+    (repo / "scripts").mkdir(parents=True, exist_ok=True)
+    (repo / "scripts" / "canary.py").write_text("X = 1\n", encoding="utf-8")
+
+
+def _main(mod, monkeypatch: pytest.MonkeyPatch, project: str) -> int:
+    monkeypatch.setattr(sys, "argv", ["deferred_work_intake.py", "--fix", "--project", project])
+    return mod.main()
+
+
+def test_the_bullets_of_a_result_file_and_of_a_deferred_work_file_reach_the_ledger_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _write_canary(repo)
+    _write_spec(repo, "pyforge-doctor", "story-canary-result.md", RESULT_WITH_BULLETS)
+    tracked = _write_tracked(repo, "pyforge-doctor", "# ledger\n")
+    (tracked.parent / "deferred-work.md").write_text(REVIEW_NOTES, encoding="utf-8")
+
+    mod = _load_intake_module(repo)
+    assert _main(mod, monkeypatch, "doctor") == 0
+
+    text = tracked.read_text(encoding="utf-8")
+    assert re.findall(r"^  location: (.*)$", text, re.M) == [
+        "scripts/canary.py:3",
+        "scripts/canary.py:9",
+        "scripts/canary.py:12",
+    ]
+    assert len(set(re.findall(r"^### (DW-doctor-\S+):", text, re.M))) == 3
+    assert re.findall(r"^  severity: (.*)$", text, re.M) == ["low"]
+
+    assert _main(mod, monkeypatch, "doctor") == 0
+    assert tracked.read_text(encoding="utf-8") == text
+
+
+def test_a_bullet_that_names_no_file_is_refused_as_an_uncited_item_is(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The exit code, the ledger and the opening of the message are those of
+    ``test_intake_refuses_entry_with_no_resolvable_location``."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _write_spec(
+        repo,
+        "pyforge-doctor",
+        "story-canary-result.md",
+        "---\ntitle: Canary\n---\n\n## Follow-ups\n\n- The reader drops a tab in `scripts/gone.py`.\n",
+    )
+    tracked = _write_tracked(repo, "pyforge-doctor", "# existing ledger\n")
+
+    assert _main(_load_intake_module(repo), monkeypatch, "doctor") == 1
+
+    assert tracked.read_text(encoding="utf-8") == "# existing ledger\n"
+    err = capsys.readouterr().err
+    assert "story-canary-result.md" in err
+    assert "missing resolvable `location:`" in err
+
+
+@pytest.mark.parametrize(("old", "new"), [("canary.py:3", "other.py:9"), ("loses a row", "loses a column")])
+def test_a_second_bullet_with_the_first_one_s_opening_words_gets_its_own_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, old: str, new: str
+) -> None:
+    """The second bullet names another file, or another problem of the same file, and is written after the first has
+    its row; it stands twice in the file and is one row."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _write_canary(repo)
+    (repo / "scripts" / "other.py").write_text("X = 1\n", encoding="utf-8")
+    first = "- The writer takes no lock. `scripts/canary.py:3` loses a row under two writers.\n"
+    second = first.replace(old, new)
+    text = f"---\ntitle: Canary\n---\n\n## Follow-ups\n\n{first}"
+    result = _write_spec(repo, "pyforge-doctor", "story-canary-result.md", text)
+    tracked = _write_tracked(repo, "pyforge-doctor", "# ledger\n")
+    mod = _load_intake_module(repo)
+    assert _main(mod, monkeypatch, "doctor") == 0
+
+    result.write_text(text + second + second, encoding="utf-8")
+    assert _main(mod, monkeypatch, "doctor") == 0
+
+    assert re.findall(r"^  evidence: (.*)$", tracked.read_text(encoding="utf-8"), re.M) == [
+        first[2:-1],
+        second[2:-1],
+    ]
+
+
+def test_a_bullet_whose_severity_is_none_of_the_three_is_refused_and_says_so(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _write_canary(repo)
+    _write_spec(
+        repo,
+        "pyforge-doctor",
+        "story-canary-result.md",
+        "---\ntitle: Canary\n---\n\n## Follow-ups\n\n- The reader drops a tab in `scripts/canary.py`. Severity: critical\n",
+    )
+    tracked = _write_tracked(repo, "pyforge-doctor", "# existing ledger\n")
+
+    assert _main(_load_intake_module(repo), monkeypatch, "doctor") == 1
+
+    assert tracked.read_text(encoding="utf-8") == "# existing ledger\n"
+    out, err = capsys.readouterr()
+    assert "story-canary-result.md" in err
+    assert "Severity: critical" in err
+    assert "this run wrote no row for a refused deferral" in out
+    assert "location" not in out + err

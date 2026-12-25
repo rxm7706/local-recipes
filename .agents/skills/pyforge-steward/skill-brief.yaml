@@ -95,6 +95,9 @@ scope:
     on_memory_filesystem, the helpers behind the tmpdir-on-disk row; no export moved or left, the
     contract is cited at its v7 ticket-tree path, and the Full API Reference moved to
     references/full-api-reference.md under skill-check's body limit.
+    Re-anchored in place at 0.1.8 on 2026-12-24 after the BMAD v7.3.0 Stories of that date: 6 exports
+    moved in cli.py, none added or removed. Carry: the citations into cli.py, machine.py and
+    preflight_verify.py follow the source at 2eb1b04391.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

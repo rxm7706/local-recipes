@@ -1741,8 +1741,18 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "the test-architecture generator's live-tree smoke reads every station's initiative and tests (marshal 139.16)",
     ),
     "ADOPTION_PIPELINE": (
-        (*_PLAN, "recipes/bmad-suite/**", ".claude/skills/**", "_bmad/**", "pixi.toml"),
-        "build_pipeline_truth_report walks the suite roster, installed skills and planning records",
+        (
+            *_PLAN,
+            "recipes/bmad-suite/**",
+            ".claude/skills/**",
+            "_bmad/**",
+            "pixi.toml",
+            "pixi.lock",
+            "skills-lock.json",
+            "docs/governance/bmad-module-set.toml",
+        ),
+        "build_pipeline_truth_report walks the suite roster, installed skills and planning records, and the register's "
+        "version cells are compared with the pixi lock, the skills lock and the module set (Story 173.3)",
     ),
     "BOOTSTRAP_INPUTS": (
         ("pixi.toml", ".pre-commit-config.yaml", ".github/workflows/*.yml", "docs/governance/machine-readiness.yaml"),
@@ -1758,8 +1768,16 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "preflight_frames reads the foundry frames, dreams and specs",
     ),
     "CLASS_PATH": (
-        ("pixi.toml", ".claude/skills/**", "_bmad/**", "recipes/bmad-suite/**", ".claude/settings.json"),
-        "probe_wired inspects the suite members' install class on the root",
+        (
+            "pixi.toml",
+            ".claude/skills/**",
+            "_bmad/**",
+            "recipes/bmad-suite/**",
+            ".claude/settings.json",
+            "docs/governance/bmad-module-set.toml",
+        ),
+        "probe_wired inspects the suite members' install class on the root, and the fresh-clone proof reads the rows of "
+        "the module set (Story 173.3)",
     ),
     "PIXI_AND_WORKFLOWS": (
         ("pixi.toml", ".github/workflows/*.yml", ".pre-commit-config.yaml"),
@@ -2082,6 +2100,19 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "marshal Stories 33.2 and 139.2: _compose_policy layers marshal's tracked policy, in its initiative "
             "folder, over the repo default at the root",
         ),
+        "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_a_blocked_reason_by_its_file_live_tree.py": _H[
+            "TICKET_STORE_AND_SCRIPT"
+        ],
+        "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_refuses_a_v7_story_with_no_flag_key_live_tree.py": (
+            (
+                "_bmad/method/scripts/**",
+                "scripts/flag_gate_check.py",
+                "scripts/flag_rule.py",
+                "src/shared/packages/pyforge-doctor/src/**",
+            ),
+            "doctor Story 89.2: a dispatch runs this checkout's own flag gate, which lists the built store through "
+            "Doctor's store adapter, and the checkout's tickets.py is installed into that store",
+        ),
         "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_retry.py": _H["STATION_POLICIES"],
         "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_runs_one_ticket.py": (
             ("_bmad/**", "_bmad-output/program-pyforge/**"),
@@ -2357,6 +2388,11 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "path and glob oracle-map.md names, steward's and the CFE, workflow, recipe, script and platform tests that "
             "prove other Specs' capabilities",
         ),
+        "src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py": (
+            (".claude/skills/**", ".devin/skills/**"),
+            "Story 173.4: `git ls-files` at the root lists the two harness folders' links and what each live-path "
+            "array matches among them",
+        ),
         "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
@@ -2414,6 +2450,18 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             ("_bmad/skf/**", "_bmad/scripts/**", "_bmad/config.toml", "_bmad/custom/**"),
             "Story 173.1: run_native_path_spot_checks runs Skill Forge's laid preflight at the root, which resolves "
             "[modules.skf] through v7's _bmad/scripts resolver",
+        ),
+        "src/shared/packages/pyforge-steward/tests/unit/test_native_path_spot_checks_live_tree.py": (
+            (
+                "pixi.lock",
+                "_bmad-output/program-pyforge/**",
+                "_bmad/skf/**",
+                "_bmad/scripts/**",
+                "_bmad/config.toml",
+                "_bmad/custom/**",
+            ),
+            "Story 173.3: run_native_path_spot_checks looks for install-matrix.md under the root, then starts the "
+            "commands of the locked Guild environment there and Skill Forge's laid preflight",
         ),
     },
     "warden_live": {
@@ -3019,6 +3067,16 @@ def _declared_globs(job: str) -> list[str]:
 )
 def test_the_minimum_declarations_are_present(job: str, sample: str) -> None:
     assert preflight_ci.filter_matches(_declared_globs(job), sample), f"{job} declares nothing that matches {sample}"
+
+
+@pytest.mark.parametrize("source", ["pixi.lock", "skills-lock.json", "docs/governance/bmad-module-set.toml"])
+def test_the_register_test_declares_each_source_of_its_version_cells(source: str) -> None:
+    """Story 173.3: the adoption register's version cells are compared with these three files, so an edit of one of them
+    runs the comparison. A declaration of another test does not stand in for the register test's own."""
+    globs, _reason = ROOT_HANDOFF_INPUTS["steward_live"][
+        f"{PACKAGES}/pyforge-steward/tests/meta/test_adoption_register.py"
+    ]
+    assert preflight_ci.filter_matches(globs, source)
 
 
 def test_every_declared_glob_has_a_tracked_representative() -> None:

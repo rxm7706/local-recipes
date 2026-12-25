@@ -2654,6 +2654,61 @@ def test_gate_evaluate_story_on_a_ticket_with_no_plan_reads_no_risk_and_the_stan
     assert depth["max_review_cycles"] == depth["default_max_review_cycles"] == 3
 
 
+@pytest.mark.parametrize(
+    ("key", "risk", "tier", "cycles"), [("", None, "standard", 3), ('risk: "low"\n', "low", "low", 1)]
+)
+def test_gate_evaluate_story_on_a_v7_3_0_result_file_reviews_in_full(
+    tmp_path, capsys, monkeypatch, key, risk, tier, cycles
+):
+    """Marshal Story 142.2 (MARSHL-REQ-268): the result file a v7.3.0 build writes has no ``risk``, and on a one-file
+    diff the Story gets the standard tier and the policy's full cycles. The same file with the key reads low, so the
+    file is the one the gate reads."""
+    built = _ticket_gate_env(tmp_path, monkeypatch, plan=None)
+    story = built.story_files["steward:7.3"]
+    story.with_name(f"{story.stem}-result.md").write_text(
+        f'---\ntitle: "A ticket"\nticket: 3\nstatus: built\n{key}interactive: false\nreview: "medium"\n'
+        f'review_model: "a"\nbaseline_revision: "{"a" * 40}"\n---\n\n{_TICKET_VERIFICATION}',
+        encoding="utf-8",
+    )
+    _code, payload = _ticket_gate(capsys, changed=("src/steward/a.py",))
+    depth = payload["data"]["review_depth"]
+    assert depth["checked"] is True
+    assert (depth["risk"], depth["tier"], depth["max_review_cycles"]) == (risk, tier, cycles)
+
+
+@pytest.mark.parametrize(
+    ("before", "row", "code", "exit_code"),
+    [
+        ("", "| REQ-1 | `a.py:1` | `pytest -q` | 3 passed |\n", None, 0),
+        ("", "| REQ-1 | `a.py:1` | | 3 passed |\n", "MRS-GATE-010", 1),
+        ("", "| REQ-1 | `a.py:1` | - | NOT VERIFIED |\n", "MRS-GATE-023", 0),
+        (_TICKET_VERIFICATION, None, "MRS-GATE-010", 1),
+        (_TICKET_VERIFICATION, "| REQ-1 | `a.py:1` | `pytest -q` | 3 passed |\n", None, 0),
+    ],
+    ids=["a-command", "no-command", "not-verified", "a-plan-s-section", "both-sections"],
+)
+def test_gate_evaluate_story_binds_to_the_proof_table_of_a_v7_3_0_result_file(
+    tmp_path, capsys, monkeypatch, before, row, code, exit_code
+):
+    """Marshal Story 142.4 (MARSHL-REQ-270): the file is told by its name, so the ``## Verification`` commands of a
+    result file neither stand in for the proof table nor bind beside it."""
+    built = _ticket_gate_env(tmp_path, monkeypatch, plan=None)
+    story = built.story_files["steward:7.3"]
+    header = "| ID | Implementation (file:line) | Executed Test / Command | Observed Result |\n|---|---|---|---|\n"
+    proof = before if row is None else f"{before}\n## Verification & AC Proof\n\n{header}{row}"
+    story.with_name(f"{story.stem}-result.md").write_text(
+        f'---\ntitle: "A ticket"\nticket: 3\nstatus: built\ninteractive: false\nreview: "medium"\n---\n\n{proof}',
+        encoding="utf-8",
+    )
+    found_exit, payload = _ticket_gate(capsys)
+    binding = payload["data"]["spec_binding"]
+    codes = [f["code"] for f in payload["findings"] if f["code"] in ("MRS-GATE-010", "MRS-GATE-011", "MRS-GATE-023")]
+    assert codes == ([] if code is None else [code])
+    assert binding["sections"] == ([] if row is None else ["## Verification & AC Proof"])
+    assert (binding["has_binding"], binding["declared_commands"]) == (row is not None, None)
+    assert (found_exit != 0) == (exit_code != 0)
+
+
 def test_gate_evaluate_story_on_a_plan_whose_risk_is_a_block_is_unchecked_and_says_malformed(
     tmp_path, capsys, monkeypatch
 ):

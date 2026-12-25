@@ -192,6 +192,9 @@ _SHIPPED_CLOCKS = {
         "",
         "",
     ),
+    # warden Story 40.2 (WARDEN-CAP-23): the TEA advisory's runner starts an agent session, so it is off in every
+    # environment.
+    "pyforge.warden.tea_test_review": ("warden", "40-2-", "2026-12-24", "", ""),
     "pyforge.atlas.dependency_history_sensor": ("atlas", "25-2-", "2026-09-28", "", ""),
     "pyforge.atlas.dependency_history": ("atlas", "25-1-", "2026-09-28", "", ""),
     "pyforge.atlas.viz_export_artifact": ("atlas", "30-1-", "2026-10-14", "", ""),
@@ -347,6 +350,7 @@ def test_the_shipped_tree_reads_the_same_values_in_every_environment_as_before_t
         "pyforge.steward.glass_export": False,
         "pyforge.marshal.preserve_refs": False,
         "pyforge.steward.start_loop_dispatch": False,
+        "pyforge.warden.tea_test_review": False,
         "pyforge.marshal.egm_challenge": False,
         "pyforge.marshal.egm_policy_block": False,
         "pyforge.marshal.egm_dispatch_readiness": False,

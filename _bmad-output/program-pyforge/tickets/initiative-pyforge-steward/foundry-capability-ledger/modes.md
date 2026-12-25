@@ -1,6 +1,6 @@
 ---
 companion-of: spec-foundry-capability-ledger
-updated: "2026-11-11"
+updated: "2026-12-24"
 ---
 
 # Capability modes
@@ -18,7 +18,7 @@ restate none of it. `extract.md` is the inventory those rows derive from.
 | Mode | Meaning |
 |---|---|
 | `rebuild` | B re-derives it from the Dream plus its memlog and the re-derived Spec (a Frame points at them); A is the oracle until `verified-in-foundry` |
-| `retire` | Must not appear on B; A may keep history; the Spec heading carries `(retired <date>[: <reason>])` |
+| `retire` | Must not appear on B; A may keep history; the capability's `marker` in the id map carries `(retired <date>[: <reason>])` |
 | `A-only` | Allowed on A; carries an expiry (§ Expiry) |
 | `B-only` | Named on a live Spec and carried by a live `blocked` or `backlog` Story before `done` |
 | `pending` | A placeholder, not a destination: the row waits on a named operator question (`pending_on`) and B never acts on it |
@@ -184,9 +184,11 @@ judged by `steward cutover plan --check`, which also refuses any other form.
 
 ### Marker tokens
 
-A capability's status sits on its Spec heading line, after the bold title
-(`CHAIN-STANDARD.md` § 4). The generator, the check and doctor read these
-forms and no others:
+A capability's status is the `marker` field of its row in
+`docs/foundry/capability-id-map.yaml`; `scripts/bmad_v7_fold.py --ship`
+moves it from ready to shipped (`CHAIN-STANDARD.md` § 4). Before the move to
+BMAD v7 it sat on the Spec heading line, after the bold title. The
+generator and the check read these forms and no others:
 
 | Token | Reads as |
 |---|---|
@@ -198,10 +200,17 @@ forms and no others:
 After the date, `CHAIN-STANDARD.md` § 4 (as steward Story 120.3 amends it)
 names three qualifiers that follow a semicolon: `not met: <clause>, DW-<id>`,
 `operator act open, DW-<id>` and `superseded by CAP-n`. Any other
-parenthesised status word on a heading line (`minted`, `unbuilt`, `deleted`,
+parenthesised status word in a marker (`minted`, `unbuilt`, `deleted`,
 a bare `never built`, `retired` with no date) is `unknown-marker` (steward
 Story 121.6). There is no `(unbuilt)` marker: a capability never built and
 retired reads `(retired <date>: never built)`.
+
+A `(ready` marker of a capability whose covering Stories all read `done` is
+`stale-ready-marker` (steward Story 179.1), unless it says `not met` or
+`operator act open`. A covering Story is an entry of the live ticket tree, of
+any initiative, whose `covers` names the capability, or names a requirement
+whose line in an initiative ticket names it after its arrow; a capability with
+none is not reported and keeps the marker its row holds.
 
 ## The rules of 2026-11-10
 

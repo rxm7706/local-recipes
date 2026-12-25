@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: warden
-source_fingerprint: 98d54bfe8e354c95
-story_count: 104
+source_fingerprint: a1347bf43212dc16
+story_count: 105
 test_file_count: 97
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-warden`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 104
+- **Stories parsed:** 105
 - **Epics parsed:** 39
 - **Test files inventoried:** 97 under `src/shared/packages/pyforge-warden/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `98d54bfe8e354c95`
+- **Source fingerprint:** `a1347bf43212dc16`
 
 ## Risk Assessment
 
@@ -287,6 +287,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 39.1 | warden's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 39.2 | warden's plans and entries pass the ticket trace | none observed |
 | 40.1 | the TEA advisory runs the skill through a runner the operator names | none observed |
+| 40.2 | the TEA advisory starts nothing while its flag is off | none observed |
 
 ## Quality Gates
 

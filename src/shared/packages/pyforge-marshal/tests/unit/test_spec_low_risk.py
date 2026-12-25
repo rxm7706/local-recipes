@@ -1,5 +1,5 @@
 """Unit tests for ``pyforge.marshal.core.spec_low_risk`` (Story 33.5; marshal Story 139.9, MARSHL-CAP-310:
-the review weight reads the plan's ``risk``, which v7's build step 2 writes)."""
+the review weight reads the plan's ``risk``, which a build before BMAD v7.3.0 wrote)."""
 
 from __future__ import annotations
 

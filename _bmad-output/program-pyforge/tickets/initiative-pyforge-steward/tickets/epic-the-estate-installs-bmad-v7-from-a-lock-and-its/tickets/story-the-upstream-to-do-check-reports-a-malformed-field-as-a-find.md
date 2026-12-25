@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: low
+flag-exempt: detector-or-gate   # the upstream to-do check
 ---
 
 # the upstream to-do check reports a malformed field as a finding, and its rule covers an item either fix would clear

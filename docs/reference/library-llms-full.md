@@ -514,6 +514,8 @@ Any-format → Markdown (LLM ingestion):
   images (w/ OCR), audio → clean Markdown for LLM pipelines. The loaders below back it.
 - **mammoth** (>=1.13.1) — focused, high-fidelity .docx → HTML/Markdown.
 - **markdown** (>=3.11) — Markdown → HTML parser.
+- **markdown-it-py** (>=4.2,<5) — CommonMark parser with a syntax tree (`markdown_it`), a dependency of
+  `pyforge-marshal`: its land gate reads a result file's sections with it.
 - **markdownify** (>=1.2.4) — HTML → Markdown.
 - **beautifulsoup4** (>=4.15.0) — `from bs4 import BeautifulSoup`; forgiving HTML
   parsing/scraping.
@@ -737,7 +739,7 @@ conda-forge: steward Story 173.2 (operator ruling of 2026-12-24) took the bmad p
 holds out of the lock. The skills of TEA and of Skill Forge, the utility skills and the four labs skills are in the
 tree through the module set (`docs/governance/bmad-module-set.toml`), and manticore's are in Herald's studio
 (`docs/how-to/manticore-studio.md`); each set of skills is laid without its conda package. TEA's commands left with
-its package, so warden's optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1). These power the
+its package; warden's optional scanner `tea-test-review` runs the skill instead, through a runner the operator names. These power the
 planning/dev workflow documented in `CLAUDE.md` and `_bmad-output/`.
 
 - **bmad-method** (>=7.3.0, <8) — the v7 installer/CLI (`bmad-method install|update|status`).

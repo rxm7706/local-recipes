@@ -72,13 +72,13 @@ The commit message of `4933c931` says the absolute first word keeps a runner fro
 
 ### Second round
 
-"Red" is this round's `T/unit/test_tea_advisory.py` run against the sources of `8041c978` in a scratch copy: `43 failed, 51 passed`, exit 1. "Green" is the same file on this round's sources: `94 passed`, exit 0. The review's own probes were run on `8041c978` first; the waivers probe gave exit 0, `bypassed`, six suppressions, where the scan with the scanner off gave exit 1, `indeterminate`. In the third column, and in the paragraph after the table, a line number with no file is one of `T/unit/test_tea_advisory.py`.
+"Red" is this round's `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py` run against the sources of `8041c978` in a scratch copy: `43 failed, 51 passed`, exit 1. "Green" is the same file on this round's sources: `94 passed`, exit 0. The review's own probes were run on `8041c978` first; the waivers probe gave exit 0, `bypassed`, six suppressions, where the scan with the scanner off gave exit 1, `indeterminate`. In the third column, and in the paragraph after the table, a line number with no file is one of `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`.
 
 | Review finding | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
 | 1. A runner that writes to the project changed the verdict | The plugin reads the roster at the point `around` and starts the runner at the point `after` (`K/tea_advisory.py:404`). The scan calls `after` at `K/cli.py:1786`, once `assemble_report` (`:1747`) has returned the frozen report and `:1776` has published its status; `:1791` fills `advisory` in a copy | `T/unit/test_tea_advisory.py:1113`, eight stand-ins through `warden scan`; each scan is compared with the scan with the scanner off: exit code and every report key but `advisory` | red: writing, deleting and breaking the waivers file, breaking the baseline file and deleting the project each changed the exit code; editing the manifest, deleting the manifest and deleting the roster did not, and failed on "the runner started before the verdict was published". Green: all eight pass |
 | 1. The same for the fix planner, which copies the project's manifests into a pull request | `run_actuator` at `K/cli.py:1667`, before `:1747` | `:1148`, with `--fix-prs-dry-run` | red: the runner had started when the planner was called; green: it had not |
-| 1. The advisory slot holds what it held | `K/tea_advisory.py:421` | `:1167`, `:1180`; `T/meta/test_contract_surface.py` derives the record's keys | red, then green; TEA's record stays first in the list |
+| 1. The advisory slot holds what it held | `K/tea_advisory.py:421` | `:1167`, `:1180`; `src/shared/packages/pyforge-warden/tests/meta/test_contract_surface.py` derives the record's keys | red, then green; TEA's record stays first in the list |
 | 2. The runner's folder | `K/engines.py:650`; `--project-root` from `:648` | `:1206`: `python -m planted` and `/bin/sh planted.sh`, with both files planted in the project; `:913`: the arguments, and that the folder is empty, not in the project and gone afterwards; `:1236`: `scan .`; `:1222`: a runner that replaces its folder by a link to the project | red: the project's module and script ran; green: they did not, and the linked project keeps its files |
 | 3. The two settings | `K/engines.py:316`, `:443` | `:1248`; the review's `nest.py` | red: both were in the runner's environment; green: neither is, and another variable of the operator's is. `nest.py` logged a start at depth 0 and none at depth 1 |
 | 4. Numbers | `K/tea_advisory.py:344`, `:273` | `:1269`: a score of 401 digits, 101, -1 and `1e999`; `:1334`: eight counts that are not counts | red: the 401-digit score left no record at all; green: each score is a skip record that names the range, each count is `unknown` |
@@ -90,7 +90,7 @@ The commit message of `4933c931` says the absolute first word keeps a runner fro
 
 Green in the red run too: `:1280` (scores 0, 100 and 85.5 are reported), `:1386` (the fixture was there) and `:86` (with no roster the scan exits 2 and starts no runner).
 
-Nineteen reverts, each of one part of the second round, were run in a scratch copy with `T/unit/test_tea_advisory.py`: each exits 1. They cover the call moved back before the waivers are read and before the fix planner, the working folder, the relative root, the two settings together and one of them, the bounded read, the clean-up of the folder, the score range, the cleaning as a whole and its two halves, the cut, the counts, the record's place, the silent defect, the roster check and the fixture.
+Nineteen reverts, each of one part of the second round, were run in a scratch copy with `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`: each exits 1. They cover the call moved back before the waivers are read and before the fix planner, the working folder, the relative root, the two settings together and one of them, the bounded read, the clean-up of the folder, the score range, the cleaning as a whole and its two halves, the cut, the counts, the record's place, the silent defect, the roster check and the fixture.
 
 #### What the scan reads from the project, and how the list was made
 
@@ -126,7 +126,7 @@ The review's findings are numbered as it numbers them. Finding 1, steward's ledg
 | 3. The terminal | the same | A stand-in that writes to `/dev/tty`; `warden scan` in a pseudo-terminal with standard output and error on `/dev/null` | The pseudo-terminal received the stand-in's text; exit 1 |
 | 3. A process left behind | the same | A stand-in that starts a detached child which writes a file into the project 3 seconds later | The file was not there when the scan had ended and was there 5 seconds after; exit 1 |
 | 3. The deferred-work row | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md`, `DW-warden-40-1` | `python scripts/deferred_work_intake.py --fix --project warden`, then `pixi run --frozen -e pyforge-guild deferred-work-check` | Intake: `ingested 1 spec-frontmatter deferral(s)`, exit 0; the check exits 0 |
-| 4. The guard line has a test | `T/conftest.py:419`; `T/unit/test_tea_advisory.py:1396` | `python -m pytest tests/unit/test_tea_advisory.py -q` in a scratch copy of the package whose `conftest.py` differs by line 419 deleted | `1 failed, 94 passed`, exit 1: `test_a_scan_that_turns_the_scanner_on_finds_no_exported_runner`, `AssertionError: assert not True`, the `ran.json` of the exported stand-in being there |
+| 4. The guard line has a test | `T/conftest.py:419`; `T/unit/test_tea_advisory.py:1396` | `python -m pytest <file> -q` on `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`, from the package's folder in a scratch copy of the package whose `conftest.py` differs by line 419 deleted | `1 failed, 94 passed`, exit 1: `test_a_scan_that_turns_the_scanner_on_finds_no_exported_runner`, `AssertionError: assert not True`, the `ran.json` of the exported stand-in being there |
 | 4. The same, green | the same | The same command with the line restored in the copy, and on the worktree | `95 passed`, exit 0, both |
 
 Finding 2 was read against `.agents/skills/bmad-tea-test-review/`: the scripts at `SKILL.md` lines 30 and 50; the two custom TOML files at lines 35 and 36; `activation_steps_prepend` at line 42, `persistent_facts` at line 46 and `activation_steps_append` at line 62; the config files at line 50; `on_complete` in the `On Complete` section of `steps-c/step-04-generate-report.md`, which runs it when the resolver succeeds; and the files read in `steps-c/step-01-load-context.md` and `step-02-discover-tests.md`. The second review named `activation_steps_prepend`, `persistent_facts` and the changed test files beside the scripts; the other items come from this reading. The sentence about what a runner's agent tool loads by itself says "may": no agent tool was run. The reading is not shown to give a complete list of what a project can do to a session.
@@ -140,7 +140,7 @@ now names those too, and says that the list is not complete and that every file 
 session; the how-to and the docstring of `tea_advisory.py` carry the same words. The how-to's sentence on the exit
 code said less than was shown: stand-in runners that signalled warden gave exit codes 130, 137 and 143, none gave 0,
 and the page now says so. These two changes are text; the gates below ran before them, and after them
-`tests/unit/test_tea_advisory.py` was run again alone (95 passed) with `ruff check` and `ruff format --check` on
+`src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py` was run again alone (95 passed) with `ruff check` and `ruff format --check` on
 `tea_advisory.py` (both exit 0).
 
 ### Gates of the third round
@@ -168,7 +168,7 @@ The red ones first. All were run in the second round; the last run of each is on
 | Command | Exit |
 | --- | --- |
 | `pixi run --frozen -e pyforge-guild detectors-ci` | 1: `spec-surface`, for 13 files under `src/shared/packages/pyforge-warden/` that have no reconcile line yet, and `docs-currency` |
-| `pixi run --frozen -e pyforge-warden pyforge-warden-test`, first run | 1: `T/unit/test_sast_opengrep.py::test_each_estate_rule_trips_its_fixture_through_warden_scan[eval-exec]` failed and 2,428 passed |
+| `pixi run --frozen -e pyforge-warden pyforge-warden-test`, first run | 1: `src/shared/packages/pyforge-warden/tests/unit/test_sast_opengrep.py::test_each_estate_rule_trips_its_fixture_through_warden_scan[eval-exec]` failed and 2,428 passed |
 | The same command, after the change below | 0: 2,429 and 264 passed |
 | `pixi run --frozen -e pyforge-warden pyforge-warden-live-test` | 0: 151 passed |
 | `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q` | 0: 69 passed |

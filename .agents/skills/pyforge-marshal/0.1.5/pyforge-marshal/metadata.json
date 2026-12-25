@@ -6,7 +6,7 @@
   "source_authority": "internal",
   "source_repo": "src/shared/packages/pyforge-marshal",
   "source_root": "src/shared/packages/pyforge-marshal",
-  "source_commit": "ea2538589cb2963265dd47ef317d8a409e9988d5",
+  "source_commit": "07080201fade6557def889ec5a8af91ed36ad666",
   "source_ref": "local",
   "confidence_tier": "Forge",
   "spec_version": "1.3",

@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # dependency floors and the lock
 ---
 
 # the atlas member's floors and the lock hold the newest Kedro and Vizro

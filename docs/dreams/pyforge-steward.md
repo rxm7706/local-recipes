@@ -13319,6 +13319,12 @@ What follows is the lead's design under that ruling, not the operator's words:
 - Every marker the new finding reports on the tree is moved through the tool, so the check passes from the day it lands.
 - `AGENTS.md` item 2, the chain standard's section on statuses and the mode rules' section on marker tokens say where the marker is written and what moves it.
 
+Counted later the same day, before the build, with the cutover check's own reading of `covers` on the tree at `35980189`: of 80 markers that read `ready`, 58 belong to a capability whose covering Stories all read `done`, not six. Four of the 58 say `not met` and name what is missing (REGEN-CAP-2 to REGEN-CAP-4 and ATLAS-CAP-43). So, in the lead's design:
+
+- A `ready` marker that carries `not met` or `operator act open` states why it still reads `ready`; the check does not report it, and the tool refuses to move it until that qualifier is gone.
+- A marker with any other text after its date is moved with that text kept; clearing such text is DW-doctor-89-3-6's.
+- Before the tool moves the others, the build looks for an open deferred-work row that says a clause of the capability is unmet, and brings each one to the lead: a finished Story is not proof that the capability's success is met.
+
 Owner `spec-pyforge-steward` (Epic 179, Story 179.1; STEWRD-CAP-215, STEWRD-REQ-86, STEWRD-REQ-87).
 
 ## 2026-12-24 — The atlas-family environments lock the newest Kedro and Vizro, and dagster waits for typer
@@ -13345,3 +13351,17 @@ Out of scope, and so not at the newest: the atlas member's other floors. In `pyf
 Also out of scope: the floors the other member packages declare in their own manifests, which the estate refresh does not move either; the lab environment's own floors; `recipes/`; any cap on `typer` or `fastmcp`.
 
 Owner `spec-pyforge-steward` (Epic 180; STEWRD-REQ-88; STEWRD-CAP-167 stands as written).
+
+## 2026-12-24 — How the rest of the v7.3.0 effort is built, by the operator's agreement
+
+The eleven Stories built first landed on 2026-12-24 as a pull request of their own, by the operator's choice "Land built first". Asked what would shorten the rest, the lead put a list to the operator, who answered: "agree to all this - lets make it happen". Three of its items change how a Story of this effort is recorded and closed. They are the lead's words, agreed to by the operator:
+
+- **A review that fails only on wording is closed by the lead.** Where a review finds the code sound and fails a Story only on a sentence of its record, the lead corrects the sentence and marks the Story, with no further review. A fault in the code still sends the Story back to a builder and then to a reviewer who did not build it.
+- **A result file records commands and their output.** It makes no claim in prose beyond what a listed command shows.
+- **The closures come last, in a pull request of their own.** The retrospectives and closure checks of the epics this effort finishes do not hold back the pull request that carries the remaining Stories.
+
+The lead reads the agreement as covering this effort's remaining Stories and no other work: `AGENTS.md` behavioural guideline 8, under which a failed review sends the Story back, stands as written for everything else.
+
+Asked on the same day whether to hold two other sessions until the rest is built, or to start in a light mode around their gates, the operator answered: "go with your pick, start pull request 2 now - start now in light mode around their two gates". So those two sessions land first, and this effort's whole suites and gates give way to theirs until they have.
+
+Owner `spec-pyforge-steward` (Epics 164, 173 and 179; marshal Epic 142 and doctor Epic 89 follow the same rules; no capability line changes).

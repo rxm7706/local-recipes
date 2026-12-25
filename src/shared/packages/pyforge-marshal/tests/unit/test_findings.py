@@ -473,6 +473,8 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-GATE-020",
             "MRS-GATE-021",
             "MRS-GATE-022",
+            # Marshal Story 142.4 (CAP-314): an item of a proof table is NOT VERIFIED.
+            "MRS-GATE-023",
             # Story 82.9: `marshal factory checkpoint`'s three precondition findings (Story 34.2 never registered them).
             "MRS-CHK-001",
             "MRS-CHK-002",

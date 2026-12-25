@@ -6,14 +6,20 @@ selected by ``BMAD_ACTIVE_PROJECT`` alone, and the switch launcher under ``scrip
 the active set at the move (rulings (aq) and (ar); the module template by the text under ruling (h)), and its
 never-write set names the v7 store where it named the v6 planning folders. The packaged templates state the tiers and
 the one-store rule after the move, and the seed code that existed only for the two links is gone.
+
+Marshal Story 142.3 (MARSHL-CAP-313): a template that says where a story's status sits names the result file a v7.3.0
+build writes beside the plan, the skill that turns a Dream into its spec is one the floored release installs, and the
+Dream-first section claims no watch over ``docs/dreams/`` that marshal has not.
 """
 
 from __future__ import annotations
 
+import re
 from importlib import resources
 from pathlib import Path
 
 import pytest
+from pyforge.core.roster import STATIONS
 
 from pyforge.marshal.seed import fs as seed_fs
 from pyforge.marshal.seed.derive import projects_index
@@ -135,6 +141,34 @@ def test_the_dream_first_template_names_the_initiative_as_the_spec():
     assert "initiative-<slug>.md" in text
     assert "_bmad-output/program-<program>/" in text
     assert "built" in text
+
+
+@pytest.mark.parametrize("name", ["tiers.md.j2", "dream-first-workflow.md.j2"])
+def test_a_template_that_names_the_plan_names_the_result_file_beside_it(name: str):
+    text = " ".join(_template(name).split())
+    assert (
+        "its plan (`story-<slug>-plan.md`) where it has one, else in its result file (`story-<slug>-result.md`)" in text
+    )
+
+
+@pytest.mark.parametrize("name", _INSTRUCTION_TEMPLATES)
+def test_no_instruction_template_names_the_spec_skill_v7_retired(name: str):
+    assert "bmad-spec" not in _template(name)
+
+
+def test_no_template_names_a_station_the_seeded_repository_has_not():
+    others = "|".join(name for name in STATIONS if name != "marshal")
+    files = [entry for entry in _TEMPLATES.iterdir() if entry.name.endswith(".j2")]
+    assert files
+    found = {entry.name: re.findall(rf"(?i)\b(?:{others})\b", entry.read_text(encoding="utf-8")) for entry in files}
+    assert {name: names for name, names in found.items() if names} == {}
+
+
+def test_the_dream_first_template_says_what_marshal_runs_and_who_writes_the_spec():
+    text = " ".join(_template("dream-first-workflow.md.j2").split())
+    assert "`bmad-agent-po`" in text
+    assert "`marshal factory dispatch`" in text
+    assert "watch `docs/dreams/`" not in text
 
 
 def test_the_model_ignores_template_follows_the_store():

@@ -12073,7 +12073,8 @@ status: open
   origin: spec-deferred 319a6d8e6352 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: high
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — already fixed: marshal Story 142.4: a file named `-result.md`, or one that carries `## Verification & AC Proof` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/spec_binding.py:203), binds by its proof table: a missing table, a table with no row and a row with no command that is not marked `NOT VERIFIED` are each refused with MRS-GATE-010 and a message that says which (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:835). A plan that also declares commands is held to them as before (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:875). The verification of a dispatch binds through `bind_story_file` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1052), and before a launch a `-result.md`, or a file with the proof section and no declared command, binds to nothing (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_prelaunch.py:60). Held by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table_live_tree.py::test_a_result_file_a_v7_3_0_build_wrote_verifies`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_a_build_that_filled_its_proof_table_binds`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_a_row_with_no_command_refuses_and_names_the_row`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_an_item_marked_not_verified_is_reported_and_does_not_refuse`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_a_plan_binds_to_its_commands_and_to_its_proof_table`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_the_journal_says_which_section_was_read_and_what_the_table_recorded`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py::test_gate_evaluate_story_binds_to_the_proof_table_of_a_v7_3_0_result_file`, `src/shared/packages/pyforge-marshal/tests/unit/test_gate.py::test_text_renders_the_sections_that_were_read_and_each_row_of_a_proof_table`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_prelaunch.py::test_a_plan_with_a_proof_section_keeps_its_commands_before_a_launch`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_runs_one_ticket.py::test_a_result_file_an_earlier_build_left_keeps_no_ticket_from_launching` and `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_runs_one_ticket.py::test_the_drain_plan_refuses_no_ticket_for_a_result_file_an_earlier_build_left` (marshal Story 142.4).
 
 ### DW-marshal-142-1-2: A v7.3.0 build that stops blocked while its Story still has an earlier build's `-plan.md` completes as stopped from outside: v7.3.0 writes its status into the existing plan, and marshal reads a blocked stop without `## Auto Run Result` from a `-result.md`.
 
@@ -12095,4 +12096,49 @@ status: open
   origin: spec-deferred 309313fedb41 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-24 — already fixed: marshal Story 142.5. `_readings` and `_review_sections` take the headings, lists, code and comments of a result file from `markdown-it-py` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:555 and :580), and `parse_blocking_condition` reads a `blocked_reason` as YAML reads it for a result file and as the scalar reader does for any other (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:395). The tests of the six forms that the Story's `verify` line names are src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_an_inner_fence_closes_no_outer_one, ::test_a_fence_line_that_is_indented_code_hides_no_later_round, ::test_a_heading_of_level_1_or_2_ends_a_review_section, ::test_a_review_heading_in_a_comment_opens_no_section, ::test_each_list_marker_may_stand_before_a_verdict and ::test_a_heading_that_names_another_word_opens_no_review_section, and the test of the three forms of a plan's reason is ::test_a_plan_s_blocked_reason_reads_as_before_story_142_1; each has cases that fail on the code this row was filed against. An empty or null `review` key still owes no verdict where no line of a review section states one (docs/dreams/pyforge-marshal.md:16216, in the entry "A review's verdict is one exact line, and marshal's verification binds to the proof table").
+
+### DW-marshal-142-2-1: With no active initiative set, a review's deferred findings go to a file the intake does not read.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-result-file-with-no-risk-is-reviewed-in-full-and-its-defer-result.md`
+  summary: With no active initiative set, a review's deferred findings go to a file the intake does not read.
+  evidence: With no active initiative set, a review's deferred findings go to a file the intake does not read. `bmad-code-review` appends them to `deferred-work.md` in the folder that `_bmad/scripts/render_skill.py:550` takes from `core.active_initiative`; no tracked `_bmad/*.toml` sets that key (`git grep` exits 1), and the skill rendered in this worktree names `_bmad-output/deferred-work.md`, not a file in an initiative's folder. Severity: medium
+  location: _bmad/scripts/render_skill.py:550
+  origin: spec-deferred 28129c5d5d2f — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.2
+  status: open
+
+### DW-marshal-142-2-2: A `## Follow-ups` section in a plan is not read.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-result-file-with-no-risk-is-reviewed-in-full-and-its-defer-result.md`
+  summary: A `## Follow-ups` section in a plan is not read.
+  evidence: A `## Follow-ups` section in a plan is not read. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4196` takes the heading from a `-result.md`, and a v7.3.0 build updates the `-plan.md` where the Story has one (`.agents/skills/bmad-agent-dev/references/finalize.md:6`). Read there too, it would bring two findings on the live tree, both from one herald plan of 2026-11-25: one is `DW-herald-54-1-1`, which is resolved, and the other names no file, so the check would fail on it. Severity: medium
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4196
+  origin: spec-deferred 2fecba36bb92 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.2
+  status: open
+
+### DW-marshal-142-4-1: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-marshal-s-verification-binds-to-the-proof-table-a-v7-3-0-bui-result.md`
+  summary: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
+  evidence: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039` binds when there is a text to read, and a probe with neither file ends with the verdict `clean`, no finding and no `spec_binding`, so a build that wrote nothing passes this check. The review of Story 142.4 found more files that are joined to no ticket or are not the one read, and each ended `verified` with no `spec_binding` and no finding: a result file with no readable `ticket:` key, one whose frontmatter never closes, one with no frontmatter, an empty one, and one numbered for another ticket; a ticket with both a plan and a result file, where the result file held a table with no row; and an initiative with one story file the tree reader rejects. Severity: medium
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039
+  origin: spec-deferred 2e7a762011a7 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.4
+  status: open
+
+### DW-marshal-142-5: A code fence with no closing line, below the review section and in no list item or quote, hides a later round from marshal's land gate.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-the-land-gate-reads-a-result-file-s-sections-through-a-markd-result.md`
+  summary: A code fence with no closing line, below the review section and in no list item or quote, hides a later round from marshal's land gate.
+  evidence: A code fence with no closing line, below the review section and in no list item or quote, hides a later round from marshal's land gate. src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:565 leaves out every line of a fence, and markdown runs such a fence to the end of the file. So a file with a passing review, then `## Follow-ups` with that fence, then `## Re-review` with a failing line lands on the first review. The base of marshal Story 142.5 reads it the same way; where the closing line is indented four blanks, the base reads the fence as closed and refuses, and the gate now lands the file. Inside the last review section such a file is refused. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:565
+  origin: spec-deferred ecba5fa8306e — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open

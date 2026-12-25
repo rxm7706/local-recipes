@@ -107,7 +107,8 @@ scope:
     <station>:<epic>.<entry> where one string carries both; factory dispatch
     and drain launch one ticket on v7's build contract and read the result
     from the plan's frontmatter; a landing marks the plan done through the
-    ticket tree and writes no feed or ledger; the loop homes are parked, so
+    ticket tree, writes no feed, and can push the station's deferred-work
+    ledger to origin/main in a commit of its own; the loop homes are parked, so
     factory spin, attach and resume stay listed and refuse with MRS-SPIN-019,
     which names the reason and the condition that ends the park (a released
     bmad-loop whose ticket mode marshal has verified against its harness
@@ -146,6 +147,16 @@ scope:
     dispatch launches bmad-agent-dev in auto mode (--set
     workflow.interactive=false), the skill BMAD v7.3.0 builds with;
     bmad-build-auto is its deprecated alias.
+    Corrected in place 2026-12-24 at 0.1.5 (marshal Story 142.3,
+    MARSHL-CAP-313): no export moved. Carry: the park is told in the words of
+    core/status.py PARKED_REASON, both causes and the whole condition, without
+    the retired feed's name; a session's result is in the ticket's plan where it
+    has one, else in story-<slug>-result.md, and marshal reads the status,
+    blocked_reason, review verdict, proof table and follow-ups there; every
+    top-level verb of the parser (cli/main.py top_level_verbs) has a row in the
+    Quick Start table and a paragraph in Full CLI Contracts, and the paragraph
+    says what the verb deletes, pushes, merges, commits or starts; each
+    [SRC:...] citation of pyproject.toml lands on the setting its text names.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

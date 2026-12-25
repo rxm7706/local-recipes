@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # an installed dependency moves to its next major version; `provision --module` reads a new row and has no new option
 ---
 
 # Skill Forge 14 is a row of the module set, and its skills are laid from it

@@ -32,7 +32,7 @@ The functions take no flag: ``steward cutover plan`` (Story 121.2) reads the kil
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -444,21 +444,21 @@ def live_specs(root: Path) -> tuple[LiveSpec, ...]:
     return tuple(found)
 
 
+def requirement_lines(text: str) -> Iterator[str]:
+    """The lines a ticket holds under ``## Requirements``, up to its next level-two heading, in file order."""
+    inside = False
+    for line in text.splitlines():
+        if _LEVEL_TWO_RE.match(line):
+            inside = _REQUIREMENTS_RE.match(line) is not None
+        elif inside:
+            yield line
+
+
 def requirement_ids(text: str) -> tuple[str, ...]:
     """The ids of a ticket's requirement lines (``- <PREFIX>-CAP-<n>:`` under ``## Requirements``), in file order;
     an id written twice is given once."""
-    ids: dict[str, None] = {}
-    inside = False
-    for line in text.splitlines():
-        if _REQUIREMENTS_RE.match(line):
-            inside = True
-            continue
-        if inside and _LEVEL_TWO_RE.match(line):
-            inside = False
-        hit = _REQUIREMENT_RE.match(line) if inside else None
-        if hit:
-            ids.setdefault(hit.group("id"))
-    return tuple(ids)
+    hits = (_REQUIREMENT_RE.match(line) for line in requirement_lines(text))
+    return tuple(dict.fromkeys(hit.group("id") for hit in hits if hit))
 
 
 def id_map(root: Path) -> dict[str, MapRow]:

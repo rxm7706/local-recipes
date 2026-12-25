@@ -28,13 +28,13 @@ snippet_skill_root_override = ".claude/skills/"
 
 [modules.utility-skills]
 provisioned_by = "steward"
-installer = "bmad-utility-skills-install"
+installer = "steward provision --module utility"
 skills = ["bmad-os-audit-file-refs", "bmad-os-changelog", "bmad-os-changelog-social", "bmad-os-diataxis", "bmad-os-editorial-review-translation", "bmad-os-findings-triage", "bmad-os-gh-triage", "bmad-os-review-pr", "bmad-os-root-cause-analysis", "bmad-os-skill-to-bundle"]
 
 [modules.tea]
 provisioned_by = "steward"
-installer = "bmad-tea-install"
-skills = ["bmad-tea", "bmad-teach-me-testing", "bmad-testarch-atdd", "bmad-testarch-automate", "bmad-testarch-ci", "bmad-testarch-framework", "bmad-testarch-nfr", "bmad-testarch-test-design", "bmad-testarch-test-review", "bmad-testarch-trace"]
+installer = "steward provision --module tea"
+skills = ["bmad-tea", "bmad-tea-automate", "bmad-tea-evaluate", "bmad-tea-framework", "bmad-tea-nfr", "bmad-tea-teach-me-testing", "bmad-tea-test-design", "bmad-tea-test-review", "bmad-tea-trace", "bmod-tea"]
 ci_platform = "auto"
 risk_threshold = "p1"
 tea_browser_automation = "auto"

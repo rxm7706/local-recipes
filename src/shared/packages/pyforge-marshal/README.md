@@ -41,7 +41,7 @@ The verbs, by group (the flags of each are in `contract.md`):
 | Group | Verbs |
 |---|---|
 | Fleet and loop homes | `status`, `watch`, `homes`, `init`, `preflight`, `refresh`, `teardown`, `retire` |
-| The factory | `factory dispatch`, `factory spin`, `factory drain`, `factory challenge`, and their attach, resume and checkpoint verbs |
+| The factory | `factory dispatch`, `dispatch-attach`, `dispatch-resume`, `checkpoint`, `factory drain`, `factory challenge`; parked, each refuses with `MRS-SPIN-019`: `factory spin`, `attach`, `resume` |
 | Gates and landing | `gate evaluate`, `land`, `deploy …`, `preserve …` |
 | Policy, context and adapters | `config`, `context …`, `adapters …`, `benchmark …`, `check`, `upstream`, `login` |
 | Genesis | `seed …` (below) |
