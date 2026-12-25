@@ -5,7 +5,7 @@ title: "an adopted repository gets the knowledge-pack pattern"
 parent: epic-marshal-seed-lays-the-knowledge-pack-pattern
 covers: [MARSHL-CAP-315, MARSHL-REQ-271]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag:
@@ -55,6 +55,7 @@ Verify: on a scratch repository an applying `marshal seed adopt` lays the four a
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-seed-lays-the-knowledge-pack-pattern/epic-marshal-seed-lays-the-knowledge-pack-pattern.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/capabilities-pyforge-marshal/capabilities-pyforge-marshal.md, MARSHL-CAP-315
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, scribe:AD-10
 - dream — docs/dreams/pyforge-marshal.md, 2026-12-25
 
 ## Notes

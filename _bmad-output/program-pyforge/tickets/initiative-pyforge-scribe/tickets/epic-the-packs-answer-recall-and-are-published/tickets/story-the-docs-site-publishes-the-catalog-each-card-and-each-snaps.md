@@ -5,7 +5,7 @@ title: "the docs site publishes the catalog, each card and each snapshot"
 parent: epic-the-packs-answer-recall-and-are-published
 covers: [SCRIBE-CAP-48, SCRIBE-REQ-32]
 after: ['51.1']
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: docs-only   # generated documentation pages and the generator's own check
@@ -48,4 +48,5 @@ Verify: the generator's `--check` exits 0 on the tree and 1 when the registry an
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-packs-answer-recall-and-are-published/epic-the-packs-answer-recall-and-are-published.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-48
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25

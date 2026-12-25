@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 340aff76b1e44d8e
-story_count: 123
+source_fingerprint: f706c6ed2fd98692
+story_count: 126
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 123
-- **Epics parsed:** 52
+- **Stories parsed:** 126
+- **Epics parsed:** 53
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `340aff76b1e44d8e`
+- **Source fingerprint:** `f706c6ed2fd98692`
 
 ## Risk Assessment
 
@@ -80,6 +80,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 48: Every harness finds current conda-forge facts (SCRIBE-CAP-45)
 - Epic 49: `AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)
 - Epic 51: One check keeps every knowledge pack current (SCRIBE-CAP-47)
+- Epic 53: `AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)
 
 ### Low-risk epics
 
@@ -267,6 +268,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 51.2 | the runbook, one set of marks, and the pages the check found behind | none observed |
 | 52.1 | recall answers from the packs | none observed |
 | 52.2 | the docs site publishes the catalog, each card and each snapshot | none observed |
+| 53.1 | Claude Code reads a nested `AGENTS.md` | none observed |
+| 53.2 | the skill block of `AGENTS.md` names the neutral folder | none observed |
+| 53.3 | what under `.claude/data/` is more than Claude's, and what a move costs | none observed |
 
 ## Quality Gates
 

@@ -5,7 +5,7 @@ title: "governance currency does not check a cited path under `.agents/`"
 parent: epic-the-operating-model-matches-its-own-instruments
 covers: [MARSHL-CAP-107]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: low
 severity: P2

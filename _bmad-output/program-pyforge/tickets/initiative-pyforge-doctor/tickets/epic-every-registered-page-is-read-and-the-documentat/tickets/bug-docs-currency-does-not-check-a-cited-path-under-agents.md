@@ -5,7 +5,7 @@ title: "docs currency does not check a cited path under `.agents/`"
 parent: epic-every-registered-page-is-read-and-the-documentat
 covers: [DOCTOR-CAP-84]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: low
 severity: P2

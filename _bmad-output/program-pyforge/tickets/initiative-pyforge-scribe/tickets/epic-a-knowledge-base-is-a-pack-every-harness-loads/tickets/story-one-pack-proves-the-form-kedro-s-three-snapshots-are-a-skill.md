@@ -5,7 +5,7 @@ title: "one pack proves the form: Kedro's three snapshots are a skill"
 parent: epic-a-knowledge-base-is-a-pack-every-harness-loads
 covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: docs-only   # a skill folder of documentation and a meta-test; no command and no runtime path changes
@@ -52,6 +52,7 @@ Verify: `skill-lock-check` exits 0 with the pack; the pack-standard test passes 
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-a-knowledge-base-is-a-pack-every-harness-loads/epic-a-knowledge-base-is-a-pack-every-harness-loads.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-46
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25
 
 ## Notes

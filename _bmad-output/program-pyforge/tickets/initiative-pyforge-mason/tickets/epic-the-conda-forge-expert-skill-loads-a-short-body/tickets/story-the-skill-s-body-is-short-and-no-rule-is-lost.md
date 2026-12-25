@@ -5,7 +5,7 @@ title: "the skill's body is short, and no rule is lost"
 parent: epic-the-conda-forge-expert-skill-loads-a-short-body
 covers: [MASON-CAP-38, MASON-REQ-65]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: high
 flag-exempt: docs-only   # text moves between files of one skill, with one meta-test; no script and no command changes

@@ -5,7 +5,7 @@ title: "a watch a person starts names an upstream release no pack has read"
 parent: epic-a-watch-names-an-upstream-release-no-pack-read
 covers: [DOCTOR-CAP-116, DOCTOR-REQ-45]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: low
 flag-exempt: detector-or-gate   # an opt-in source that only warns; it has no entry point a switch could gate
@@ -48,4 +48,5 @@ Verify: with a recorded upstream answer the source names the pack, its recorded 
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-watch-names-an-upstream-release-no-pack-read/epic-a-watch-names-an-upstream-release-no-pack-read.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md, DOCTOR-CAP-116
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, scribe:AD-10
 - dream — docs/dreams/pyforge-doctor.md, 2026-12-25

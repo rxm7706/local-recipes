@@ -5,7 +5,7 @@ title: "the challenge command names plugin version 0.1.0 while 0.2.0 is installe
 parent: epic-the-chain-has-a-challenger-egm-goldfish-reviewer
 covers: [MARSHL-CAP-298]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: low
 severity: P3

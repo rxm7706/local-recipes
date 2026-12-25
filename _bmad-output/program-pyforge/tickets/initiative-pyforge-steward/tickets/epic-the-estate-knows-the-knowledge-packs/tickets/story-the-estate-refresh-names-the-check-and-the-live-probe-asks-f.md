@@ -5,7 +5,7 @@ title: "the estate refresh names the check, and the live probe asks for the pack
 parent: epic-the-estate-knows-the-knowledge-packs
 covers: [STEWRD-CAP-216, STEWRD-REQ-89]
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # a step in a how-to and one more surface the existing probe lists; no session starts
@@ -46,4 +46,5 @@ Verify: the how-to names `knowledge-currency-check` and `docs-currency-check` re
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-knows-the-knowledge-packs/epic-the-estate-knows-the-knowledge-packs.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md, STEWRD-CAP-216
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, scribe:AD-10
 - dream — docs/dreams/pyforge-steward.md, 2026-12-25

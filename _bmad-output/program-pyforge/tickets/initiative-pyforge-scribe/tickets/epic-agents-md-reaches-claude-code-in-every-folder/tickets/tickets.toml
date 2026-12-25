@@ -1,0 +1,37 @@
+# The entries of Epic 53, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Claude Code reads a nested `AGENTS.md`"
+description = "Each nested `AGENTS.md` gets a `CLAUDE.md` beside it whose one line imports it, so Claude Code loads it when it works in that folder. A test fails on a nested `AGENTS.md` that has none."
+verify = "the meta-test passes on the tree and fails on a fixture folder with an `AGENTS.md` and no `CLAUDE.md`, and on one whose `CLAUDE.md` holds more than the import; the harness how-to says how to see the file load"
+covers = ["SCRIBE-REQ-33", "SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the skill block of `AGENTS.md` names the neutral folder"
+description = "The skill block of `AGENTS.md` names each station skill under `.agents/skills/`, the real tree, where it named `.claude/skills/`. The block is rendered again by its own generator and stays inside the file's byte limit."
+verify = "`AGENTS.md` names no path under `.claude/skills/`; the instruction-surface parity test and `governance-currency-check` pass; `AGENTS.md` is at most 16,384 bytes"
+covers = ["SCRIBE-REQ-34", "SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "spike"
+title = "what under `.claude/data/` is more than Claude's, and what a move costs"
+description = "`.claude/data/` holds scribe's compiled graph and other stations' data, and 26 lines of code outside tests name it. The spike lists each thing there, who reads it, and what a move to a neutral folder would touch. The answer goes on the station Dream; the operator decides on a move."
+verify = "the station Dream holds a dated entry with the list, each reader and the files a move would touch"
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+refine = true

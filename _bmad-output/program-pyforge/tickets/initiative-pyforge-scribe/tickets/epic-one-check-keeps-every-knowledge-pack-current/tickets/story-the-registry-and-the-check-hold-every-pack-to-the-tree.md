@@ -5,7 +5,7 @@ title: "the registry and the check hold every pack to the tree"
 parent: epic-one-check-keeps-every-knowledge-pack-current
 covers: [SCRIBE-CAP-47, SCRIBE-REQ-31]
 after: ['50.2']
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: detector-or-gate   # the Story is a check and the file it reads; a switch would make it a silent green
@@ -57,6 +57,7 @@ Verify: `knowledge-currency-check` exits 0 on the tree, 1 on a copy whose record
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-one-check-keeps-every-knowledge-pack-current/epic-one-check-keeps-every-knowledge-pack-current.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-47
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25
 
 ## Notes

@@ -5,7 +5,7 @@ title: "the runbook, one set of marks, and the pages the check found behind"
 parent: epic-one-check-keeps-every-knowledge-pack-current
 covers: [SCRIBE-CAP-47, SCRIBE-REQ-31]
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: docs-only   # a how-to, marks and corrections in documentation, and one case of a meta-test
@@ -51,4 +51,5 @@ Verify: the how-to is a mapped page and `docs-currency-check` reports nothing on
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-one-check-keeps-every-knowledge-pack-current/epic-one-check-keeps-every-knowledge-pack-current.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-47
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25

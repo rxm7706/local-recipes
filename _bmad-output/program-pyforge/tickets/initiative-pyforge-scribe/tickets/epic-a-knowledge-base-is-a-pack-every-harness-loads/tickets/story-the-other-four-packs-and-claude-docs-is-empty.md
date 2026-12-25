@@ -5,7 +5,7 @@ title: "the other four packs, and `.claude/docs/` is empty"
 parent: epic-a-knowledge-base-is-a-pack-every-harness-loads
 covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: docs-only   # four skill folders of documentation, pointers and a guard test; no command changes
@@ -55,4 +55,5 @@ Verify: `git ls-files .claude/docs` prints nothing; the guard test fails on a fi
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-a-knowledge-base-is-a-pack-every-harness-loads/epic-a-knowledge-base-is-a-pack-every-harness-loads.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-46
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25

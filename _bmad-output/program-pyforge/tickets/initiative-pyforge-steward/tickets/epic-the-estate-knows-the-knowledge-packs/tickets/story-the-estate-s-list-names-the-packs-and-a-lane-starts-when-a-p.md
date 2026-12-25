@@ -5,7 +5,7 @@ title: "the estate's list names the packs, and a lane starts when a pack can go 
 parent: epic-the-estate-knows-the-knowledge-packs
 covers: [STEWRD-CAP-216, STEWRD-REQ-89]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # a group in a governance list, workflow path filters and one file removed
@@ -48,4 +48,5 @@ Verify: `skill-lock-check` exits 0 with a pack folder present and 1 with one the
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-knows-the-knowledge-packs/epic-the-estate-knows-the-knowledge-packs.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md, STEWRD-CAP-216
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, scribe:AD-10
 - dream — docs/dreams/pyforge-steward.md, 2026-12-25

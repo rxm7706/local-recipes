@@ -2177,3 +2177,30 @@ Four other stations follow, each on its own Dream at this date: steward (the est
 Out of scope: an agent card for the agent-to-agent protocol, since no station is an agent another calls over a network; `.agents/AGENTS.md`, `.agents/mcp-settings.json` and a root `llms.txt`, since no harness documents loading them; any change to what a snapshot says, beyond the record at its head and the corrections the check forces.
 
 Owner `spec-pyforge-scribe`.
+
+## 2026-12-25 — `AGENTS.md` reaches Claude Code in every folder, and names no harness's folder
+
+The operator asked (2026-12-25): "why do we still have or need a claude.md -- shouldnt it all be in agents.md and just a pointer  = isnt that the only way to keep claude vs other agents and harnesses in sync - we need to rereview whats still claude specific here - claude.md folders / files in .claude and see if thats the correct patter, still needed . or do we need to change", and then: "there must be a way to have nested agent.md as a part of standard agents.md at root  - do more research on claude behaviour".
+
+**Found** (the tree on branch `knowledge-packs`, and Claude Code's own pages fetched 2026-12-25; the installed version is 2.1.353; no session was run to prove it):
+
+- The root `CLAUDE.md` is already a pointer: 53 lines, two imports (`AGENTS.md` and the team-memory index), twelve lines on how a Claude Code session is started, and stubs for old links. No rule is written there.
+- While a `CLAUDE.md` stands at the root, Claude Code reads "Your `CLAUDE.md` files only". The root `AGENTS.md` reaches it through the import. A nested `AGENTS.md` does not: `src/shared/packages/pyforge-atlas/AGENTS.md` is read by every harness that follows the standard and not by Claude Code.
+- With no `CLAUDE.md` at the root, Claude Code reads the root `AGENTS.md` itself and a nested one when it opens a file there with its Read tool. That works from version 2.1.277, not in a session whose built-in plugin is off, and a `CLAUDE.local.md` switches it off.
+- A `CLAUDE.md` of one line, `@AGENTS.md`, beside a nested `AGENTS.md` is the pattern Claude Code's page gives. It loads when Claude reads, writes or edits a file in that folder.
+- The setting that reads both kinds of file is honoured in a person's own settings only; a repository cannot ship it.
+- Under `.claude/`, the settings file, the hook script and the skill links are Claude Code's own mechanism and stay. The skill block of `AGENTS.md` names eight roots under `.claude/skills/`, though the real tree is `.agents/skills/`. `.claude/data/` holds scribe's compiled graph and other stations' data, and 26 lines of code outside tests name it.
+
+**Ruled.** The operator, asked how the fix joins, chose 'Finish everything', whose line read 'Approves 13 Stories as written, adds nested-stub Story, contract, checks, review, lands PR'. The scope is the operator's of the same day: "yes, everything identified joins this effort".
+
+So:
+
+- **A nested `AGENTS.md` reaches Claude Code.** Each has a one-line `CLAUDE.md` beside it, and a test fails on one that has none. The root `CLAUDE.md` stays the pointer it is.
+- **`AGENTS.md` names the neutral folder.** Its skill block names each skill under `.agents/skills/`.
+- **A spike answers the data folder.** It says which data under `.claude/data/` more than one harness reads, and what a move to a neutral folder costs. Nothing moves before the operator reads the answer.
+
+The lead's design: the skill block and the spike join under the scope ruling; no ruling names them one by one.
+
+Out of scope: deleting the root `CLAUDE.md`; a live run of Claude Code, which waits for the operator's ask.
+
+Owner `spec-pyforge-scribe` (Epic 53; SCRIBE-REQ-33, SCRIBE-REQ-34; SCRIBE-CAP-27 stands as written).
