@@ -3135,3 +3135,23 @@ So Story 10.9:
 Not done here: the GitLab, Codeberg, registry and PyPI JSON stores also leave no marker when only some requests fail, and a host or registry store writes an empty version over a good one (`DW-atlas-10-9`).
 
 Owner `spec-pyforge-atlas` (Epic 10, Story 10.9; no requirement changes).
+
+## 2026-12-25 — The host, registry and PyPI JSON stores keep what a failed request did not give
+
+The row Story 10.9 opened. The operator chose it on 2026-12-25: "Fix other stores", with the line "Story for DW-atlas-10-9: same rule for GitLab, Codeberg, registry and PyPI JSON stores".
+
+**Found**, on the code as it stood, with no request sent (`DW-atlas-10-9`):
+
+- When a host or registry refuses one of two repositories or packages, or fails to answer for it, the store writes that row with no version over the good one and leaves no marker.
+- An answer that is no JSON, such as an error page with status 200, counts as a repository or package without a version, and does the same. In the PyPI JSON store it empties the project's whole row.
+- When a host fails to answer for a repository's releases and then gives its tags, the newest tag becomes the version: a release candidate replaced a release.
+- The PyPI JSON store keeps the old row of a project whose request failed, and says nothing.
+- With the live flag off, the PyPI JSON store removes its marker on a run that is not due and asks nothing.
+
+So Story 10.10 gives these eleven stores the rule the GitHub store has:
+
+- **What a run could not read keeps its last-good value, beside its error, and marks the store.** The marker says how many repositories, packages or projects failed and the first cause, never an exception's text. One that is gone (404 or 410), or that has no version, was read, and is no failure.
+- **A tag does not stand in for releases the host failed to give.** Where the host answers that there are none, or refuses them, the tags count as before.
+- **When a store is asked does not change.** A marker that some requests failed does not make a store due before its cadence: one repository that is refused for good would otherwise have the whole list asked again at every run. A run the host stopped is still due at once (Story 50.1).
+
+Owner `spec-pyforge-atlas` (Epic 10, Story 10.10; no requirement changes).
