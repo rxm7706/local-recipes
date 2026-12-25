@@ -13,7 +13,7 @@ Fixture-based, offline, non-credentialed (NFR-1/AD-11): tmp_path Parquet filepat
 no HTTP/DB, no ``load()``/``save()`` (construction only).
 
 Story 2.4: every call here passes ``parameters`` in the shape Kedro passes it
-(``_as_kedro_passes``), and two tests make the call through Kedro's own hook manager.
+(``_as_kedro_passes``), and three tests make the call through Kedro's own hook manager.
 Until that Story these tests passed ``parameters={"ttls": ...}``, a shape Kedro never
 passes, and called the method directly, so they passed while no TTL reached a dataset
 on a real session (``DW-atlas-6-3-2``). The Story's review found the test of a broken
