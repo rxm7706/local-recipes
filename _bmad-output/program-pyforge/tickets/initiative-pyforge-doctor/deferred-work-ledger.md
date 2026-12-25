@@ -5258,3 +5258,23 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   status: open
 
+### DW-doctor-89-5-1: The station-tests workflow's `changes` step types the station list, though the job could be given the roster to read
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-roster-copy-scan-reads-files-that-are-not-python-result.md`
+  summary: The station-tests workflow's `changes` step types the station list, though the job could be given the roster to read
+  evidence: 2026-12-24. The scan of Story 89.5 finds the loop `for s in atlas doctor herald marshal mason scribe steward warden` (`.github/workflows/pyforge-station-tests.yml:717`), and `TEXT_KEPT` keeps it. The job's checkout is `filter: blob:none` with `sparse-checkout: .github` (`.github/workflows/pyforge-station-tests.yml:267-269`), so `docs/governance/guild-roster.json` is not in the step's tree today; adding `docs/governance` to that checkout would put it there. The same file also types one path array per station and half (for example `doctor_paths` at `:345` and `doctor_live_paths` at `:348`), so a loop read from the roster would not by itself add a station. The change was not tried, here or on GitHub.
+  location: .github/workflows/pyforge-station-tests.yml:717
+  origin: doctor Story 89.5, written by hand
+  severity: low
+  status: open
+
+### DW-doctor-89-5-2: A change to a file outside `doctor_live_paths` that adds a copy of the station list runs no doctor job in CI
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-roster-copy-scan-reads-files-that-are-not-python-result.md`
+  summary: A change to a file outside `doctor_live_paths` that adds a copy of the station list runs no doctor job in CI
+  evidence: 2026-12-24. Steward's trigger map declares `**/*.py` alone for the scan's module (`src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614`, used at `:1877`), and Story 89.5 has the module read code and configuration files too. Of the 17,778 such files the first build's scan read, 7,013 are in no path of `doctor_live_paths` or the shared surface (6,824 of them under `recipes/`), and 74 match no `on.push.paths` entry as steward's matcher (`preflight_ci.filter_matches`) reads it. A change to the roster or to one of the seven kept copies does fire `doctor_live`. Story 89.5 tried one glob per file suffix in the trigger map and the workflow, and steward's test failed twice: `**/*.js` matches no tracked file two segments deep, and `**/*.toml` then matches the file that `test_dropping_the_django_glob_from_the_trigger_paths_fails_the_paths_half` relies on. Both edits were reverted. Declaring the reads is a change to steward's trigger map and to how often `doctor-live-test` runs.
+  location: .github/workflows/pyforge-station-tests.yml:348, src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614
+  origin: doctor Story 89.5, written by hand
+  severity: low
+  status: resolved
+  resolution: 2026-12-24 — fixed: the scan reads the eight folders of `TEXT_FOLDERS` alone (src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py:143), steward's trigger map declares them for the module (src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614, used at src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1892), and the workflow fires `doctor_live` for them in `doctor_live_paths` (.github/workflows/pyforge-station-tests.yml:348) and in both `paths` lists (.github/workflows/pyforge-station-tests.yml:52, .github/workflows/pyforge-station-tests.yml:130 and the entries for the other folders in the same lists), with `*.py` for a Python file at the root (.github/workflows/pyforge-station-tests.yml:120, .github/workflows/pyforge-station-tests.yml:198); that each named path fires its job is checked at src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:3026; proved by `src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py::test_the_workflow_starts_doctors_live_suite_for_each_folder_the_text_scan_reads`
