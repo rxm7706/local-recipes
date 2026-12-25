@@ -3031,3 +3031,27 @@ So:
 Not done here, and why: no node asks an incremental dataset whether its rows are stale, so the TTL a dataset holds changes no fetch yet. (For three incremental entries the same value in `params:ttls` gates a whole refresh by another route, as a cadence a node hands a source dataset.) What the fix changes at run time is the TTL each dataset holds and describes, the `ttl_seconds` field of its Dagster IO manager, and the guard. The guard, and the dataset's own check of a TTL's value, now fail a catalog build that they could not reach before: an environment file that sets one key of `ttls` replaces the whole block and fails it, and the row `DW-atlas-2-4-2` carries that. Which node should gate its fetch on the dataset's verdict is a question about ATLAS-CAP-3 and each pipeline's port, and the row `DW-atlas-2-4` carries it.
 
 Owner `spec-pyforge-atlas` (Epic 2, Story 2.4; ATLAS-REQ-3 stands as written).
+
+## 2026-12-24 — What each run fetches again, and where a TTL gate can stand: a measure before any wiring
+
+Story 2.4 left one finding open, `DW-atlas-2-4`: each incremental dataset holds its TTL, and no node asks it whether its rows are stale, so that TTL changes no fetch. The operator chose it next on 2026-12-24: "Gate fetches on TTL", with the line "Story for DW-atlas-2-4: measure what each pipeline refetches, design the gate; no wiring yet".
+
+This entry asks for a measure and a design. It changes no code.
+
+**Found on 2026-12-24**, from the logs of three real runs of the weekly workflow (`kedro-viz-publish.yml`, 2026-12-20, 12-21 and 12-24), from the project itself, and from probes that open no connection:
+
+- The 16 incremental entries are written by 13 nodes, and their source datasets take 93 to 94 percent of a real run's 82 to 93 minutes. Two sources take most of it: the PyPI JSON fan-out, 36 minutes for 21,829 requests, and the rebuild of the vulnerability database, 27 to 38 minutes.
+- Every one of those runs started from nothing. The workflow restores the sources' last-good copies from the Actions cache and saves them after the build; in all three runs the restore found no entry and the save was refused: "You have reached your configured budget, your cache is now read only". The cache keeps an entry seven days, the gap between two weekly runs. So on the one place the pipelines run on a schedule, everything is fetched again on every run.
+- The fetch gates that exist stand in the source datasets, before the fetch: a cadence for a whole store (seven kinds of source), an ETag for each month file (S3), an eligibility rule for each project (PyPI JSON). Four sources have none: the cross-channel repodata, the PyPI simple index (fetched twice in a run), ClickHouse, and the S3 listing.
+- The TTL verdict of an incremental dataset cannot gate a fetch as it is built. The dataset sits after the fetch; Kedro refuses a node that reads its own output; the workflow keeps no output layer between runs, by its own rule; and no node hands the dataset a fetch time, so the dataset stamps every row with the time of the save and overwrites the file. A probe shows the result: rows that read stale after eight days read fresh again once the same rows are saved again.
+- Of the 16 TTL values, three are read by any code, as the cadence of a source store. One entry, `vcs_live_health`, declares one day, and the store it reads refreshes on seven.
+
+So:
+
+- **A Story measures and designs, and wires nothing** (ATLAS-REQ-3, ATLAS-CAP-3). Its result holds, for each incremental entry, the source it reads, the gate before the fetch with path and line, what a second run fetches, and the seconds each source took in the three real runs.
+- **It lays out where a TTL gate can stand**, what each place needs and what it breaks, and names one to start with. The operator rules.
+- **`DW-atlas-2-4` carries the measure**, and what the measure found beside the question gets its own row: `DW-atlas-2-5`, the workflow's cache that keeps nothing, and `DW-atlas-2-5-2`, a store that deletes its stale marker on a run that is not due.
+
+Not done here, and why: no gate is wired and no source is changed. The largest effect found is not a gate at all: the workflow's cache is read-only, which is a repository setting and the operator's. A live run of the pipelines was not made: it sends requests to outside hosts, and the three runs the workflow had already made gave the numbers.
+
+Owner `spec-pyforge-atlas` (Epic 2, Story 2.5; ATLAS-REQ-3 and ATLAS-CAP-3 stand as written).
