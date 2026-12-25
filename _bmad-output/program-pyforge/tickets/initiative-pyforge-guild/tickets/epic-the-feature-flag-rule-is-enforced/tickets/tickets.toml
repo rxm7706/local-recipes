@@ -168,3 +168,16 @@ hitl = false
 risk = "low"
 references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-one-flag-tree-can-say-what-the-flag-rule-nee/tickets/story-the-ledger-query-s-flags-fold-into-the-one-tree-plan.md"]
 notes = ["Built by steward Story 76.3; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 14
+type = "story"
+title = "doctor Story 89.2: A Story built under BMAD v7 is in the flag gate's scope"
+description = "Built by doctor Story 89.2, not by a guild Story; this entry records that Story as the work that enforces FTFLAG-CAP-1, FTFLAG-CAP-2, FTFLAG-CAP-3, FTFLAG-CAP-6, FTFLAG-CAP-7. A Story of `type: story` minted from 2026-12-24 is in the flag gate's scope and in marshal's dispatch refusal, the mandates of the author's and the builder's settings say so, and the inventory's eight reports are regenerated from git-tracked files."
+verify = "The station Story's result file is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-a-story-built-under-bmad-v7-is-in-the-flag-gate-s-scope-result.md"
+covers = ["FTFLAG-CAP-1", "FTFLAG-CAP-2", "FTFLAG-CAP-3", "FTFLAG-CAP-6", "FTFLAG-CAP-7"]
+after = []
+hitl = false
+risk = "medium"
+references = ["result — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-a-story-built-under-bmad-v7-is-in-the-flag-gate-s-scope-result.md"]
+notes = ["Built by doctor Story 89.2; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
