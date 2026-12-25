@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
+updated: "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
 # 2026-12-22  # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
 # 2026-12-06  # AMENDED 2026-12-06 (spec-pyforge-steward gained nine capabilities that day for steward's part of the move to BMAD v7, from the station Dream's entry of that day, "Steward's part of the move to BMAD v7 is decomposed", and the operator's rulings (a) to (k)): FR-65 to FR-73 registered, one per capability; no FR renumbered or removed, no AD moves. See § Currency reconciliation — 2026-12-06 (the move to BMAD v7). Prior "2026-12-04"
 # 2026-12-04  # AMENDED 2026-12-04 (spec -> PRD for CAP-5 as the operator's ruling of that day amends it, "increase limit to 3 gb"; steward Story 163.1): FR-34 cites CAP-5's bound by reference, so no FR moves. See § Currency reconciliation — 2026-12-04 (CAP-5's bound is 3 GiB). Prior "2026-12-03"
@@ -4117,3 +4117,11 @@ The estate's list of its own skills names the knowledge packs, so `skill-lock-ch
 **FR space:** FR-90 registered. The initiative ticket's STEWRD-REQ-87 and STEWRD-REQ-88 carry FR-88 and FR-89; this PRD held no heading for either when read on 2026-12-25, and this section adds none. FR-91 is the next free id.
 
 **Content changed:** FR-90 added; this section; `updated:`.
+
+## Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)
+
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that a Spec unit `knowledge-packs` joins this initiative, from the Dream `docs/dreams/knowledge-packs.md` seeded on that date, and the ticket gains one constraint line: the product is built in this repository as an independent package that another repository installs, and no repository is made for it. The unit holds no capability line yet, so this PRD registers no FR for it. Its own PRD, in the unit's folder, will hold its requirements, as the `django-kedro` unit's does.
+
+**FR space:** unchanged. FR-91 is the next free id.
+
+**Content changed:** this section and `updated:`.

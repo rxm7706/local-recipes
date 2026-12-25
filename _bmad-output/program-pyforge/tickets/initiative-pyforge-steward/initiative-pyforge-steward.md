@@ -14,6 +14,7 @@ surface:
   foundry-regenerate-not-fold: []
   foundry-capability-ledger: []
   django-kedro: []
+  knowledge-packs: []
 surface-drift-exclude:
   pyforge-steward: [src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/asgi.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/consumers.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/routing.py, src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py, src/platform/config/asgi.py]
 owner-dream:
@@ -23,6 +24,7 @@ owner-dream:
   foundry-regenerate-not-fold: docs/dreams/foundry-regenerate-not-fold.md
   foundry-capability-ledger: docs/dreams/foundry-capability-ledger.md
   django-kedro: docs/dreams/django-kedro.md
+  knowledge-packs: docs/dreams/knowledge-packs.md
 covers-dreams:
   pyforge-steward: [docs/dreams/pyforge-steward.md, archive/docs/dreams/asgi-multiplexer-monolith.md, archive/docs/dreams/bmad-eval-quality.md, archive/docs/dreams/bmad-method-core-upgrade.md, archive/docs/dreams/bmad-module-provisioning.md, archive/docs/dreams/bmad-suite-channel-product.md, archive/docs/dreams/bmad-suite-install-class-wiring.md, archive/docs/dreams/bmad-suite-lifecycle.md, archive/docs/dreams/bmad-suite-metapackage.md, archive/docs/dreams/build-league-scorecard.md, archive/docs/dreams/db-gpt-django-plugin.md, archive/docs/dreams/developer-machine-bootstrap.md, archive/docs/dreams/enterprise-airgap.md, archive/docs/dreams/enterprise-multi-agent-orchestration.md, archive/docs/dreams/htap-query-plane.md, archive/docs/dreams/intelligence-hub.md, archive/docs/dreams/jira-github-projects-sync.md, archive/docs/dreams/langflow-django-plugin.md, archive/docs/dreams/local-ocp-hybrid-environment.md, archive/docs/dreams/mcp-era-isolation.md, archive/docs/dreams/mcp-host-real-station-tools.md, archive/docs/dreams/multi-repo-workspaces.md, archive/docs/dreams/ocp-as-a-portability-profile.md, archive/docs/dreams/platform-datastores-consumed-not-self-hosted.md, archive/docs/dreams/platform-dev-boots-local.md, archive/docs/dreams/platform-fifteen-factors.md, archive/docs/dreams/platform-image-one-pixi-env.md, archive/docs/dreams/platform-object-storage-kind.md, archive/docs/dreams/pyforge-steward-feedstock-maintenance.md, archive/docs/dreams/python-agent-platform.md, archive/docs/dreams/scratch-worktree-lifecycle.md, archive/docs/dreams/secure-live-dashboards.md, archive/docs/dreams/self-hosted-bmad-marketplace.md, archive/docs/dreams/suite-scaffold-and-mybmad-sidecar.md, archive/docs/dreams/unified-container.md, archive/docs/dreams/vocabulary-one-name-one-job.md, archive/docs/dreams/work-passports-dated-extracts.md]
 fold-exemption:
@@ -31,6 +33,7 @@ fold-exemption:
   foundry-regenerate-not-fold: different-lifecycle
   foundry-capability-ledger: different-lifecycle
   django-kedro: different-lifecycle
+  knowledge-packs: different-lifecycle
 ---
 
 # pyforge-steward
@@ -575,6 +578,7 @@ pyforge-steward, converted from its v6 planning folder.
 - The product's name holds no other party's mark (INV-21). Until the operator has named it (ruling 5) no Story of the unit is minted, because the first Story writes the first line of code.
 - Until the containment trial and the reference run are read, nobody builds anything of the product but the thin path and `E16`, with the sign-in and registration that `E16` needs from `E22` (ruling 30; the spine, *What must be proved first*). A failed row changes the decision that the spine names beside it.
 - A `DJKDRO` success names scenarios of the test design and no command, because no code exists. The first Story of an epic names the command and the exit code that prove each success it covers.
+- `knowledge-packs` (Dream `docs/dreams/knowledge-packs.md`) is a product built in this repository: an independent, reusable package that another repository installs. No repository is made for it, and `python-foundry` becomes the repository of the target state (operator rulings 9 and 10 of that Dream).
 
 ## Boundaries
 

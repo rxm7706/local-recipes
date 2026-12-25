@@ -6320,6 +6320,10 @@
   "files": {},
   "memlog": "e0f5e9bb11074f94f0928701b810c80ccffc1c6d"
  },
+ "steward/knowledge-packs": {
+  "files": {},
+  "memlog": "02dce56130d3de837accc065b5d5727353572a5b"
+ },
  "steward/pyforge-steward": {
   "files": {
    ".agents/mcp/mcp_call.py": "40fc94841f2fb8d63ea24c71351b12877c1583e6",
