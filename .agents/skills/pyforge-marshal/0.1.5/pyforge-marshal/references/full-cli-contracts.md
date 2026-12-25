@@ -276,10 +276,11 @@ the repository does not track that tree, and removes a link it made before for a
 more; `conform` reports where one drifted, and `entry-files` where the cross-tool entry files disagree, both read-only;
 `probe` records what one adapter supports on this machine; `smoke` drives one small story through an adapter in a
 throwaway home, which runs that adapter's model session, and deletes that home and its branch after; `matrix` writes the
-results of this host to a file under `_bmad-output/projects/<slug>/`; `models` asks each harness for its live model list,
-reports each model that a policy or a harness profile names and that list does not hold, and with `--write` writes the
-lists to a dated file under the same folder. `models` refuses while the switch `pyforge.marshal.model_list_refresh` is
-off.
+results of this host to `conformance/matrix/<hostname>.md` in the station's initiative folder; `models` asks each harness
+for its live model list, reports each model that a policy or a harness profile names and that list does not hold, and
+with `--write` writes the lists to a dated file under `model-lists/` in that folder. For a slug that names no station,
+`matrix` and `models --write` write no file and end in an error, `MRS-MATRIX-002` and `MRS-MDL-004`. `models` refuses
+while the switch `pyforge.marshal.model_list_refresh` is off.
 
 **Upstream** (`marshal upstream`) [SRC:src/pyforge/marshal/cli/upstream.py:L44]: read-only. Lists each gap in
 bmad-loop that marshal works around, the state of the fix upstream and the requirement the workaround serves, from

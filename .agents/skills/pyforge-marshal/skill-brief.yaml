@@ -165,6 +165,10 @@ scope:
     joins to the ticket, starts no session while it reads blocked
     (MRS-DISP-045), and refuses a worktree whose ticket tree cannot be read
     (MRS-DISP-005).
+    Corrected in place 2026-12-24 at 0.1.5 (marshal bug 139.31,
+    marshal:AD-37): no cited line moved. Carry: adapters matrix and adapters
+    models --write write in the station's initiative folder, and write no
+    file for a slug that names no station.
   rationale:
     recommended: specific-modules
     chosen: specific-modules
