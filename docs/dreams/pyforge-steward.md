@@ -13389,4 +13389,14 @@ On 2026-12-24 the operator left steward Epic 164 open ("Leave it open") and late
 
 A fresh closure check runs before the epic closes. If it finds a gap that is not on this list, the operator hears of it first.
 
+**The fresh check, the same day, and the terms it changed.** It gave CLOSE, SCOPE TO CONFIRM. The operator was shown the corrections and the additions below, was asked "Close Epic 164 with these extra items added to your terms?", and answered "Yes, add them". The alternative put to them was to rewrite the 282 citations first.
+
+- Corrected, STEWRD-CAP-165: the live rulesets had been compared with the declared ones before, and a run of `protected-refs-ruleset-check` on 2026-12-25 finds them equal. The three harness hooks stay open.
+- Corrected, STEWRD-CAP-195: 287 live citations name a Spec in a form neither script reads, and the id map gives the new id of 282 of them (DW-steward-164-21-3).
+- Corrected, STEWRD-CAP-197: at least 30 of the 583 files wait on something, not about 22. Eight of them wait for the operator to rebuild two skills, `pyforge-doctor` and `cf-atlas-legacy`.
+- Added, STEWRD-CAP-199: the tag `pre-bmad-v7` is no longer on GitHub, since the repository was created again on 2026-12-20 (DW-steward-164-21-6).
+- Added, STEWRD-CAP-195: 876 mentions stand inside Python strings, 525 citations in files the tool sets aside on purpose, and 39 the tool cannot place.
+- Added, STEWRD-CAP-175: the time limits of a single-station run and of the CI runs were not measured.
+- Added: 57 deferral rows of the epic are open, 49 low and 8 medium, and 44 of Epic 165, 6 of them medium.
+
 Owner `spec-pyforge-steward` (Epic 164; the line of STEWRD-CAP-16 gains its retired note).
