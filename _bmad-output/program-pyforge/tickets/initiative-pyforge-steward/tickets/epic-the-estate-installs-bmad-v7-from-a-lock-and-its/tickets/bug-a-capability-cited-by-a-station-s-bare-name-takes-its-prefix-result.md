@@ -98,8 +98,10 @@ exit=0
 
 | Gate | Exit | Result |
 | --- | --- | --- |
-| `pixi run --frozen -e pyforge-guild docs-currency-check`, after the corrected files were committed | 2 | 18 `fail`s, `docs-currency-authored-stale`: 18 pages list a file whose comment or help text changed. Each was read against that diff (`S/pages.json`): the changes keep every line's number, and no page holds six words in a row of a line that changed. Their `verified:` dates moved to 2026-12-25 |
+| `pixi run --frozen -e pyforge-guild docs-currency-check`, after the corrected files were committed | 2 | 18 `fail`s, `docs-currency-authored-stale`: 18 pages list a file whose comment or help text changed. A script compared each page with that diff (`S/pages.json`): no page holds six words in a row of a line that changed. The eleven sources' diffs, the passages that name a changed file and the lines that cite a capability were read; the pages were not read from end to end. Their `verified:` dates moved to 2026-12-25 |
 | the same, after those pages, and two that list one of them, were committed | 0 | |
+| the same, after the id map's marker was committed | 2 | one `fail`: `docs/explanation/the-tier-model-and-data-flow.md` lists the id map. Its one sentence on the map (line 36) says the map gives each old id its prefixed id; its date moved |
+| the same, on the last commit's tree | 0 | |
 | `pixi run --frozen -e pyforge-guild ad-citation-check`, with an example number in this file | 1 | one `NEW`: this file cited a number steward does not define; the example's text was changed |
 | the same, after that change | 0 | `26 distinct broken citation(s)`, `26 baselined` |
 | `pyforge steward preflight prove-row DW-steward-165-13-4 --station pyforge-steward --per-hunk`, before `_by_hand` was moved | 1 | `is unpinned (unjudged on a hunk that is not a pure add)` |
