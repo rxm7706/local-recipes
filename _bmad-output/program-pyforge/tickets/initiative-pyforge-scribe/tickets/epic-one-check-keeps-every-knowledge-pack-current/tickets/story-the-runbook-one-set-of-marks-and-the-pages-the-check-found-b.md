@@ -5,7 +5,7 @@ title: "the runbook, one set of marks, and the pages the check found behind"
 parent: epic-one-check-keeps-every-knowledge-pack-current
 covers: [SCRIBE-CAP-47, SCRIBE-REQ-31]
 after: [1]
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag-exempt: docs-only   # a how-to, marks and corrections in documentation, and one case of a meta-test
@@ -23,13 +23,15 @@ One how-to says how a pack is added and how one is refreshed, and every snapshot
 - **SCRIBE-CAP-47 — order:** The runbook shall put the move of a recorded version last, after the snapshot, the card and the questions are corrected.
 - **SCRIBE-CAP-47 — mapped:** `docs/map.yaml` shall register the runbook.
 - **SCRIBE-CAP-47 — current:** `docs-currency-check` shall report nothing on the runbook.
-- **SCRIBE-CAP-47 — one set of marks:** Each snapshot shall use the one set of marks the runbook defines: read, run, corrected, reading and unverified.
-- **SCRIBE-CAP-47 — marks test:** IF a snapshot uses a mark outside the set, THEN the pack-standard test shall fail and name the snapshot and the mark.
+- **SCRIBE-CAP-47 — marks:** Each snapshot refreshed by rewrite shall use the marks AD-10 lists.
+- **SCRIBE-CAP-47 — addendum snapshots:** A snapshot refreshed by addendum shall keep its body's marks and use AD-10's marks in each new addendum.
+- **SCRIBE-CAP-47 — marks test:** IF a rewrite snapshot uses a mark outside AD-10's list, THEN the pack-standard test shall fail and name the snapshot and the mark.
 - **SCRIBE-CAP-47 — refresh sections:** Each snapshot's own refresh section shall point at the runbook and keep what is specific to its tool.
-- **SCRIBE-CAP-47 — Vizro versions:** The Vizro snapshot shall state the plotly, dash, mcp and pydantic versions that the atlas environments hold.
+- **SCRIBE-CAP-47 — Vizro versions:** The Vizro snapshot shall state the plotly, mcp and pydantic versions that the atlas environments hold.
 - **SCRIBE-CAP-47 — Skill Forge:** The BMAD snapshot shall record, in a dated addendum, the Skill Forge version the module set holds.
 - **SCRIBE-CAP-47 — pandas 3, Kedro ecosystem and Vizro:** The builder shall run, in an atlas environment, each statement the two snapshots mark unverified for pandas 3, and mark it with the result.
 - **SCRIBE-CAP-47 — green:** `knowledge-currency-check` shall exit 0 on the tree.
+- **SCRIBE-CAP-47 — questions hold:** WHEN the corrections are made, the pack-standard test shall still find each question's heading.
 
 ## Invariants & Boundaries
 
@@ -42,10 +44,10 @@ One how-to says how a pack is added and how one is refreshed, and every snapshot
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
 | runbook | the page as landed | `docs-map-hygiene-check` and `docs-currency-check` report nothing on it | the two detectors, each read from its exit code |
-| foreign mark | a fixture snapshot that uses a mark outside the set | fail; the message names the snapshot and the mark | the pack-standard test's negative case |
+| foreign mark | a fixture rewrite snapshot that uses a mark outside AD-10's list | fail; the message names the snapshot and the mark | the pack-standard test's negative case |
 | corrections | the tree as landed | `knowledge-currency-check` exits 0 and its list names each gap that stays | the detector, read from its exit code |
 
-Verify: the how-to is a mapped page and `docs-currency-check` reports nothing on it; a meta-test fails on a snapshot that uses a mark outside the set; `knowledge-currency-check` exits 0 and its list names each gap that stays
+Verify: the how-to is a mapped page and `docs-currency-check` reports nothing on it; a meta-test fails on a rewrite snapshot that uses a mark outside AD-10's list; `knowledge-currency-check` exits 0 and its list names each gap that stays
 
 ## References
 

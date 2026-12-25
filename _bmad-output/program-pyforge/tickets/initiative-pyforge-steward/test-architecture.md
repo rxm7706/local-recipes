@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: ed5891e8ff4dfaf0
+source_fingerprint: 7dd36d572085dd22
 story_count: 695
 test_file_count: 218
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `ed5891e8ff4dfaf0`
+- **Source fingerprint:** `7dd36d572085dd22`
 
 ## Risk Assessment
 
@@ -1139,7 +1139,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
-| 181.1 | the estate's list names the packs, and a lane starts when a pack can go stale | none observed |
+| 181.1 | the estate's list names the knowledge packs | none observed |
 | 181.2 | the estate refresh names the check, and the live probe asks for the packs | none observed |
 
 ## Quality Gates

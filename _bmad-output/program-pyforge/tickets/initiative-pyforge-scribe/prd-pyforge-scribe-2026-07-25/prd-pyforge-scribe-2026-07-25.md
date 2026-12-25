@@ -327,7 +327,7 @@ Each upstream knowledge base is a knowledge pack: a skill under `.agents/skills/
 
 #### FR-64: One registry, one offline check and one runbook hold every knowledge pack to the tree ← SCRIBE-CAP-47
 
-One registry names each pack's snapshots, how each is refreshed, the versions each was verified against and where the tree holds each of them. One check reads the registry and the tree, with no network, and goes red when the tree has moved past a record, naming the pack, the pin and both versions. One runbook says how a pack is added and how one is refreshed. Stories 51.1 and 51.2.
+One registry names each pack's snapshots, how each is refreshed and where the tree holds each version a snapshot records; each snapshot's own record holds the versions. One check reads the registry and the tree, with no network, and goes red when the tree has moved past a record, naming the pack, the pin and both versions. One runbook says how a pack is added and how one is refreshed. Stories 51.1 and 51.2.
 
 #### FR-65: Recall answers from the knowledge packs, and the docs site publishes them ← SCRIBE-CAP-48
 
@@ -335,11 +335,11 @@ One registry names each pack's snapshots, how each is refreshed, the versions ea
 
 #### FR-66: A nested `AGENTS.md` has a `CLAUDE.md` beside it that imports it ← SCRIBE-CAP-27
 
-Claude Code reads its `CLAUDE.md` files only while the root holds one, so it does not read a nested `AGENTS.md` that every other harness reads. Each nested `AGENTS.md` has a `CLAUDE.md` beside it whose one line imports it, and a test fails on a nested `AGENTS.md` without one. The root `CLAUDE.md` stays a pointer. Story 53.1.
+On a host that pins Claude Code's mode for both kinds of instruction file (SCRIBE-CAP-29), Claude Code reads a nested `AGENTS.md`; on a host without the pin it does not. Each nested `AGENTS.md` outside fixture and archive folders has a `CLAUDE.md` beside it whose one line imports it, so it loads on either host, and a test fails on one without it. The pin and the root `CLAUDE.md` stay. Story 53.1.
 
-#### FR-67: `AGENTS.md` names each skill under `.agents/skills/` ← SCRIBE-CAP-27
+#### FR-67: `AGENTS.md` names a skill under `.agents/skills/` from its next export ← SCRIBE-CAP-27
 
-The skill block of `AGENTS.md` names eight roots under `.claude/skills/`, one harness's link folder. It names each skill under `.agents/skills/`, the real tree every harness is served from, at no cost in bytes. Story 53.2.
+The skill block of `AGENTS.md` names eight roots under `.claude/skills/`, a recorded choice whose links resolve for every harness. The setting names `.agents/skills/` from now on, and each skill's row follows when that skill is next exported; no compiled skill folder is edited (operator ruling 2026-12-25, "Change at next export (Recommended)"). Story 53.2.
 
 ## 5. Non-Goals (Explicit)
 

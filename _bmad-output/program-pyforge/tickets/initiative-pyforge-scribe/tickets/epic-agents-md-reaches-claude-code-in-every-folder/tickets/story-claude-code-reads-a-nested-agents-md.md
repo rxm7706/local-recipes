@@ -15,7 +15,7 @@ flag-exempt: docs-only   # one-line pointer files, a line in a how-to and a meta
 
 ## Description
 
-Each nested `AGENTS.md` gets a `CLAUDE.md` beside it whose one line imports it, so Claude Code loads it when it works in that folder. A test fails on a nested `AGENTS.md` that has none.
+Each nested `AGENTS.md` gets a `CLAUDE.md` beside it whose one line imports it, so Claude Code loads it on a host that does not pin the mode for both kinds of file. A test fails on a nested `AGENTS.md` that has none.
 
 ## Requirements
 
@@ -25,12 +25,17 @@ Each nested `AGENTS.md` gets a `CLAUDE.md` beside it whose one line imports it, 
 - **SCRIBE-REQ-33 — more than the import:** IF such a `CLAUDE.md` holds another line, THEN the meta-test shall fail and name the file.
 - **SCRIBE-REQ-33 — root:** The root `CLAUDE.md` shall keep its import of `AGENTS.md`.
 - **SCRIBE-REQ-33 — how-to:** The harness how-to shall say how a person sees a nested file load in Claude Code.
+- **SCRIBE-REQ-33 — both routes:** SCRIBE-CAP-29's text, the harness how-to and the mode check's text shall name both routes: the pinned mode and the pointer.
 
 ## Invariants & Boundaries
 
 - Must not change: a rule of `AGENTS.md`; the other lines of the root `CLAUDE.md`.
 - Folders under `tests/fixtures/` and `archive/` are outside the rule.
 - No session is run. That Claude Code loads the pointer rests on its own page, read 2026-12-25, and the how-to's table keeps it at 'documented' until a run on the operator's ask.
+- The pinned mode stays: `claude-instruction-mode-check` and marshal's pin for a dispatched session do not change.
+- That a file reached by both routes loads once rests on Claude Code's page, read 2026-12-25.
+- Operator ruling 2026-12-25, shown that the repository already pins the mode: 'Keep as fallback (Recommended)'.
+- Other Stories of this effort add their own sections to `docs/how-to/configure-your-coding-agent.md`; each merges main before its gate.
 
 ## Verification
 

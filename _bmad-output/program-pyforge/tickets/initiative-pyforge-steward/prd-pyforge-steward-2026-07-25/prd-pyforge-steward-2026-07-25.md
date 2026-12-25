@@ -4112,7 +4112,7 @@ The module set's five BMAD-METHOD rows, the lock and the installed skills name v
 
 #### FR-90: The estate's skill list, CI lanes, refresh procedure and live probe know the knowledge packs ← STEWRD-CAP-216
 
-The estate's list of its own skills names the knowledge packs, so `skill-lock-check` admits them with their links. A lane that runs scribe's currency check starts on a change to a pack, the registry, the lock, `conda_build_config.yaml`, the skills lock or the plugin's pinned commit. The estate refresh how-to names the check, and the live-harness probe lists the packs a harness names before it reads a file. Stories 181.1 and 181.2.
+The estate's list of its own skills names the knowledge packs, so `skill-lock-check` admits them with their links. Scribe's currency check is a detector and runs on every pull request, and the station-tests job that runs scribe's meta tests starts on a change to a pack or to the registry. The estate refresh how-to names the check, and the live-harness probe lists the packs a harness names before it reads a file. Stories 181.1 and 181.2.
 
 **FR space:** FR-90 registered. The initiative ticket's STEWRD-REQ-87 and STEWRD-REQ-88 carry FR-88 and FR-89; this PRD held no heading for either when read on 2026-12-25, and this section adds none. FR-91 is the next free id.
 

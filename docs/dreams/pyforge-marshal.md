@@ -16266,20 +16266,20 @@ Asked on 2026-12-24 whether steward Epic 164, which that capability holds open, 
 
 Owner `spec-pyforge-marshal` (MARSHL-CAP-6, Epic 139; marshal:AD-37 names the new place; no capability line changes).
 
-## 2026-12-25 — `marshal seed` lays the knowledge-pack pattern, and the challenge command names the plugin that is installed
+## 2026-12-25 — `marshal seed` lays the knowledge-pack pattern, and a spike reads the plugin version the challenge command pins
 
 Scribe's Dream of this date turns the estate's knowledge bases into knowledge packs with a registry, one currency check and one runbook. Asked how another repository adopts the pattern, the operator answered on 2026-12-25: "Skills CLI plus marshal seed (Recommended)". The scope is the operator's of the same day: "yes, everything identified joins this effort - this is big one time cleanup making us future proof, making it easy to add new knoweldge, keep it current and make it easy to adopt in this repo and for others to take from here".
 
 Three things of marshal's were found (read on 2026-12-25):
 
 - `marshal seed` delivers this repository's operating model into another repository from its bundled manifest. The manifest holds nothing about knowledge packs, since they did not exist.
-- `EGM_PLUGIN_VERSION` in `core/challenge.py` reads "0.1.0". The plugin installed is 0.2.0, at the commit `.claude/settings.json` pins, and the EGM knowledge base records the constant as owed.
+- `EGM_PLUGIN_VERSION` in `core/challenge.py` reads "0.1.0". The plugin installed is 0.2.0, at the commit `.claude/settings.json` pins, and the EGM knowledge base records the constant as owed. The constant is marshal's default pin for the challenge command, and marshal's ticket assumes the plugin's adapters for pinned versions only.
 - The governance currency check finds the paths a governed document cites with a pattern that names `.claude` and not `.agents` (`scripts/governance_currency_check.py`), so a dead path under `.agents/` is not reported.
 
 So:
 
-- **An adopted repository gets the pattern**: an empty registry, the check, the runbook and one template pack, laid by `marshal seed` as its other artifacts are, and reported by `marshal seed check` when one is missing or changed. It gets no pack of this estate's; a pack is taken with the Skills CLI.
-- **The challenge command names the plugin version that is installed**, and a test holds the constant to the pinned commit's version.
+- **An adopted repository gets the pattern.** `marshal seed` lays an empty registry and one template pack, which the adopter owns from then on, and the check and the runbook, which the seed keeps current. `marshal seed check` reports one of the four that is missing, and the check or the runbook when it was changed. It gets no pack of this estate's; a pack is taken with the Skills CLI.
+- **A spike reads the 0.2.0 adapters** against what marshal assumes of them, and puts the move of the pin to the operator, who ruled on 2026-12-25, shown that the constant is a pin and not a stale value: "Make it a spike (Recommended)".
 - **A cited path under `.agents/` is checked** by the governance currency check.
 
 Owner `spec-pyforge-marshal`.

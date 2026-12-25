@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: b374113f207ff365
+source_fingerprint: 8dd662735e3f10a1
 story_count: 638
 test_file_count: 352
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 352 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `b374113f207ff365`
+- **Source fingerprint:** `8dd662735e3f10a1`
 
 ## Risk Assessment
 
@@ -1078,7 +1078,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 113.17 | drift refuses a model a spin session can run on | none observed |
 | 113.18 | The first automated audit lands its residue | none observed |
 | 113.19 | An audit run reads the Dream entry its slice cites | none observed |
-| 113.20 | the challenge command names plugin version 0.1.0 while 0.2.0 is installed | none observed |
+| 113.20 | do the EGM plugin's 0.2.0 adapters keep what marshal assumes | none observed |
 | 114.1 | Every marshal capability carries a marker that matches the ledger, and the Sp... | none observed |
 | 114.2 | No marshal capability or Constraint names a file, flag, verb or skill that is... | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` |
 | 114.3 | Marshal's public contract is one companion, and a meta-test keeps it complete | `src/shared/packages/pyforge-marshal/tests/meta/test_public_contract.py` |

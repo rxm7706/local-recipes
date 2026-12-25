@@ -2049,7 +2049,7 @@ Two things of the conda-forge-expert skill's were found that day (read on 2026-1
 
 So:
 
-- **The skill's body is short.** It says when to use the skill, the rules that hold for every recipe and where each other part is. Every other part sits in a file the body names. No rule's wording changes and none is lost.
+- **The skill's body is short.** It says when to use the skill, the rules that hold for every recipe and where each other part is. Every other part sits in a file the body names. No rule's wording changes and none is lost. A script or a test that reads a part from the body reads it from the file that now holds it.
 - **The snapshot's test hands over** to scribe's check in the change that brings that check, so the snapshot is never without one.
 
 The lead's design: the parts keep their headings; a file that cites a line of the old body is re-anchored in the same change; the change is a `retro(cfe):` commit with its CHANGELOG entry.

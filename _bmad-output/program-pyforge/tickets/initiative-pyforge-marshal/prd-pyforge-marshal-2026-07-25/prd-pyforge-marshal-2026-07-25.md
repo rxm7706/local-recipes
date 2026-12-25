@@ -4423,11 +4423,11 @@ A v7.3.0 build writes into the Story's `-plan.md` where one exists. Until Story 
 
 ## Currency reconciliation — 2026-12-25 (MARSHL-CAP-315, knowledge packs)
 
-*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog minted MARSHL-CAP-315 from the station Dream's entry of that date, "`marshal seed` lays the knowledge-pack pattern, and the challenge command names the plugin that is installed". FR-271 is registered, each citing its capability. No other FR, NFR or arrow moves.
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog minted MARSHL-CAP-315 from the station Dream's entry of that date, "`marshal seed` lays the knowledge-pack pattern, and a spike reads the plugin version the challenge command pins". FR-271 is registered, each citing its capability. No other FR, NFR or arrow moves.
 
 #### FR-271: `marshal seed` lays the knowledge-pack pattern ← MARSHL-CAP-315
 
-An adopted repository gets the knowledge-pack pattern from `marshal seed`: an empty registry, the currency check, the runbook and one template pack, laid as the seed's other artifacts are. `marshal seed check` reports each one that is missing or changed. It lays no pack of this estate's. **Consequences (testable):** on a scratch repository an applying `adopt` lays the four artifacts and `check` exits 0; with one removed or edited, `check` names it. Story 143.1.
+An adopted repository gets the knowledge-pack pattern from `marshal seed`: an empty registry and one template pack, which it lays once and the adopter then owns, and the currency check and the runbook, which it keeps current. It lays no pack of this estate's. **Consequences (testable):** on a scratch repository an applying `adopt` lays the four artifacts and `check` exits 0; with one of the four removed, or the check or the runbook edited, `check` names it; an edit to the registry is not reported. Story 143.1.
 
 **FR space:** FR-271 registered. FR-272 is the next free id.
 

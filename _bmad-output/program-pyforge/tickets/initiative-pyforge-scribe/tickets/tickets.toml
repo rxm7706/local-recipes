@@ -378,7 +378,7 @@ slug = "epic-the-packs-answer-recall-and-are-published"
 title = "The packs answer recall and are published (SCRIBE-CAP-48)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"Knowledge about an upstream tool is a pack every harness loads, and one check keeps every pack current\"."
 covers = ["SCRIBE-CAP-48", "SCRIBE-REQ-32"]
-after = [{ epic = 50, needs = "50.2" }, { epic = 51, needs = "51.1" }]
+after = [{ epic = 50, needs = "50.2" }, { epic = 51, needs = "51.1, 51.2" }]
 
 [[epic]]
 id = 53

@@ -15,30 +15,33 @@ flag-exempt: docs-only   # a generated block of an instruction file is rendered 
 
 ## Description
 
-The skill block of `AGENTS.md` names each station skill under `.agents/skills/`, the real tree, where it named `.claude/skills/`. The block is rendered again by its own generator and stays inside the file's byte limit.
+The setting that gives the skill block its roots names `.agents/skills/`, the real tree, from now on. Each station skill's row of `AGENTS.md` follows when that skill is next exported; no compiled skill folder is edited.
 
 ## Requirements
 
-- **SCRIBE-REQ-34 — roots:** The skill block of `AGENTS.md` shall name each station skill's root under `.agents/skills/`.
-- **SCRIBE-REQ-34 — no harness folder:** `AGENTS.md` shall name no path under `.claude/skills/`.
-- **SCRIBE-REQ-34 — generator:** The block's own generator shall render the block from its settings.
+- **SCRIBE-REQ-34 — setting:** `_bmad/custom/config.toml` shall set `snippet_skill_root_override` to `.agents/skills/`.
+- **SCRIBE-REQ-34 — three files:** The setup answers file and the Skill Forge config shall hold the same value as that setting.
+- **SCRIBE-REQ-34 — next export:** WHEN a station skill is next exported, its row of the skill block shall name its root under `.agents/skills/`.
+- **SCRIBE-REQ-34 — until then:** WHILE a station skill is not yet exported again, its row shall keep its root under `.claude/skills/`.
+- **SCRIBE-REQ-34 — compiled folders:** The Story shall edit no compiled skill version folder.
+- **SCRIBE-REQ-34 — baseline:** The v6 path baseline's entry for `AGENTS.md` shall say that a row moves at its skill's next export.
 - **SCRIBE-REQ-34 — size:** `AGENTS.md` shall stay at most 16,384 bytes and 199 lines.
-- **SCRIBE-REQ-34 — parity:** WHEN the instruction-surface parity test runs on the new block, it shall pass.
 
 ## Invariants & Boundaries
 
-- Must not change: a station skill's folder or content; any other line of `AGENTS.md`.
-- `governance-currency-check` reads paths under `.agents/` only after marshal bug 32.9; until then nothing checks the new roots.
+- Must not change: a compiled skill version folder; any line of `AGENTS.md` in this Story.
+- `governance-currency-check` does not read the block's roots: they are not in backticks.
+- Operator ruling 2026-12-25, shown that the roots are a recorded choice: 'Change at next export (Recommended)'.
 
 ## Verification
 
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
-| roots | the block as rendered | eight roots, each under `.agents/skills/` and each a real folder | a search of `AGENTS.md` in the Story's proof |
-| no harness folder | a search of `AGENTS.md` for `.claude/skills/` | no hit | the same proof |
-| limits | the file as landed | at most 16,384 bytes and 199 lines; the parity test passes | scribe's `tests/meta` |
+| setting | the three files that hold the value | each holds `.agents/skills/`; steward's test that holds them equal passes | steward's `tests/meta` |
+| nothing compiled moved | the Story's diff | no file under a skill's version folder | the Story's proof |
+| checks | the tree as landed | `v6-planning-path-check` and the parity test pass | each read from its exit code |
 
-Verify: `AGENTS.md` names no path under `.claude/skills/`; the instruction-surface parity test and `governance-currency-check` pass; `AGENTS.md` is at most 16,384 bytes
+Verify: the override reads `.agents/skills/` in the three files that hold it; no compiled skill version folder changed; `v6-planning-path-check` and the instruction-surface parity test pass; `AGENTS.md` is at most 16,384 bytes
 
 ## References
 

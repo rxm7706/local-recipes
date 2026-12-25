@@ -59,8 +59,8 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-REQ-30 (FR-63): Scribe shall keep each upstream knowledge base as a knowledge pack every harness loads: a card, dated snapshots and its own questions ← SCRIBE-CAP-46
 - SCRIBE-REQ-31 (FR-64): Scribe shall hold every knowledge pack to the tree with one registry, one offline check and one runbook ← SCRIBE-CAP-47
 - SCRIBE-REQ-32 (FR-65): Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots ← SCRIBE-CAP-48
-- SCRIBE-REQ-33 (FR-66): WHERE a nested `AGENTS.md` exists, a `CLAUDE.md` beside it shall import it ← SCRIBE-CAP-27
-- SCRIBE-REQ-34 (FR-67): `AGENTS.md` shall name each skill by its path under `.agents/skills/` ← SCRIBE-CAP-27
+- SCRIBE-REQ-33 (FR-66): WHERE a nested `AGENTS.md` exists outside fixture and archive folders, a `CLAUDE.md` beside it shall import it ← SCRIBE-CAP-27
+- SCRIBE-REQ-34 (FR-67): WHEN a station skill is next exported, `AGENTS.md` shall name it by its path under `.agents/skills/` ← SCRIBE-CAP-27
 - SCRIBE-CAP-1: Scribe shall let a developer or agent capture a decision into team memory with `scribe capture` and, after review, promote a user-local entry with `--promote`.
 - SCRIBE-CAP-2: `scribe graph compile --nightly` shall read the named tool surfaces the team already uses and rebuild the knowledge graph unattended, invalidating a superseded record, never deleting it.
 - SCRIBE-CAP-3: `scribe recall` shall give a developer or agent an answer grounded in the compiled graph, identically for every caller of the same store.

@@ -5,7 +5,7 @@ title: "a watch a person starts names an upstream release no pack has read"
 parent: epic-a-watch-names-an-upstream-release-no-pack-read
 covers: [DOCTOR-CAP-116, DOCTOR-REQ-45]
 after: []
-refined: true
+refined: false
 hitl: false
 risk: low
 flag-exempt: detector-or-gate   # an opt-in source that only warns; it has no entry point a switch could gate
@@ -27,6 +27,7 @@ A source a person starts reads the upstream sources each pack names in scribe's 
 - **DOCTOR-CAP-116 — never fails a merge:** The source shall not exit 1.
 - **DOCTOR-CAP-116 — not in the bar:** `detectors-ci` shall not run the source.
 - **DOCTOR-CAP-116 — nothing of the repository leaves:** A request of the source shall carry no name, path or content of this repository.
+- **DOCTOR-CAP-116 — comparison:** The source shall compare an upstream's newest release with the recorded version of the pin that upstream names.
 
 ## Invariants & Boundaries
 
@@ -50,3 +51,7 @@ Verify: with a recorded upstream answer the source names the pack, its recorded 
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md, DOCTOR-CAP-116
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, scribe:AD-10
 - dream — docs/dreams/pyforge-doctor.md, 2026-12-25
+
+## Notes
+
+- Unknown: has scribe Story 51.1 landed? It brings the registry this source reads.

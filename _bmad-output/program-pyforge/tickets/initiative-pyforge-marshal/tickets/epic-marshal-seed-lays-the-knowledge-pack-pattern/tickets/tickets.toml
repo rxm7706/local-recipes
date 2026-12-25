@@ -4,8 +4,9 @@
 id = 1
 type = "story"
 title = "an adopted repository gets the knowledge-pack pattern"
-description = "`marshal seed` lays an empty registry, the currency check, the runbook and one template pack in an adopted repository, and `marshal seed check` reports each one that is missing or changed. Builds after scribe Stories 50.2 and 51.2, which bring what it lays."
-verify = "on a scratch repository an applying `marshal seed adopt` lays the four artifacts and `marshal seed check` exits 0; with one removed or edited it names that artifact; marshal's seed tests fail with the manifest entries removed"
+description = "`marshal seed` lays an empty registry and one template pack, which the adopter then owns, and the currency check and the runbook, which it keeps current. Builds after scribe Stories 50.2 and 51.2, which bring what it lays."
+verify = "on a scratch repository an applying `marshal seed adopt` lays the four artifacts and `marshal seed check` exits 0; with one removed, or the check or the runbook edited, it names that artifact; an edit to the registry is not reported; marshal's seed tests fail with the manifest entries removed"
+unknown = "How does the seed lay a folder of several files, and a whole file it does not render? Its manifest has no such kind today."
 covers = ["MARSHL-CAP-315", "MARSHL-REQ-271"]
 after = []
 hitl = false

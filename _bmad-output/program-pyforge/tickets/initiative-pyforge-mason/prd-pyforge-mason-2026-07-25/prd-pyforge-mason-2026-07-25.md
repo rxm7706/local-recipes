@@ -2638,7 +2638,7 @@ arrows stay as the headings have them.
 
 #### FR-65: The conda-forge-expert skill's body is within the advised size, and no rule is lost ← MASON-CAP-38
 
-`SKILL.md` of conda-forge-expert stays within the 500 lines the skill standard advises. It says when to use the skill, the rules that hold for every recipe and where each other part is; every other part sits in a file the body names, with its heading and its wording kept. Story 53.1.
+`SKILL.md` of conda-forge-expert stays within the 500 lines the skill standard advises. It says when to use the skill, the rules that hold for every recipe and where each other part is; every other part sits in a file the body names, with its heading and its wording kept, and a script or a test that read a part from the body reads it from that file. Story 53.1.
 
 **FR space:** FR-65 registered. FR-66 is the next free id.
 

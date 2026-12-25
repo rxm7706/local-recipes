@@ -5,7 +5,7 @@ title: "recall answers from the packs"
 parent: epic-the-packs-answer-recall-and-are-published
 covers: [SCRIBE-CAP-48, SCRIBE-REQ-32]
 after: ['50.2']
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag:
@@ -27,18 +27,18 @@ Scribe's compile reads each pack's card and each part of its snapshots, and `scr
 
 - **SCRIBE-CAP-48 — surface:** WHILE the flag is on, Scribe's compile shall read each pack's `SKILL.md` and each part of its snapshots as nodes of the graph.
 - **SCRIBE-CAP-48 — parts:** The compile shall split a snapshot at its headings so that no node of a pack passes 20,000 characters.
-- **SCRIBE-CAP-48 — what a node carries:** Each node of a pack shall carry its pack, its file and line, and the versions its snapshot was verified against.
+- **SCRIBE-CAP-48 — what a node carries:** Each node of a pack shall carry its pack, its file and heading, and the versions its snapshot was verified against.
 - **SCRIBE-CAP-48 — recall:** WHEN a question matches a node of a pack, `scribe recall --mode planning` shall return the node with its path and its versions.
 - **SCRIBE-CAP-48 — kind:** The nodes shall be of the kind the how-to pages have.
 - **SCRIBE-CAP-48 — no new mode:** `scribe recall` shall gain no mode.
 - **SCRIBE-CAP-48 — named list:** The compile shall read no page of `docs/` beyond the list scribe Story 14.1 names.
 - **SCRIBE-CAP-48 — flag off:** WHILE the flag is off, the compile shall read no pack.
-- **SCRIBE-CAP-48 — unchanged packs:** WHEN no file of a pack changed since the last compile, `scribe index refresh` shall report the packs unchanged.
+- **SCRIBE-CAP-48 — staleness:** WHEN a pack file changes after a compile, `scribe recall` shall mark that file's nodes stale.
 
 ## Invariants & Boundaries
 
 - Must not change: `scribe recall`'s modes, exit codes or output shape; the 20,000-character cut.
-- No new retrieval library. The change fingerprints scribe has are used.
+- No new retrieval library. A node cites its file and heading and no line, so the staleness scribe has for a how-to holds for a pack.
 
 ## Verification
 
@@ -48,6 +48,7 @@ Scribe's compile reads each pack's card and each part of its snapshots, and `scr
 | flag off | the same fixture, the flag off | no node of the pack | the same file |
 | long snapshot | a fixture snapshot of 60,000 characters | several nodes, none over the cut | the same file |
 | red first | the test with the surface removed | fail | shown in the Story's proof before the build |
+| stale | a fixture pack file edited after the compile | its nodes are marked stale | the same file |
 
 Verify: a scribe test compiles a fixture pack and recalls a node of it with its path and versions, and fails with the surface removed; no node of a pack passes the 20,000-character cut
 

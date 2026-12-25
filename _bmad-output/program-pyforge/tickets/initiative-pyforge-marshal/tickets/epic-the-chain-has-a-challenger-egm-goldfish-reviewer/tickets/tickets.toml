@@ -230,12 +230,12 @@ v6_key = "113-19-an-audit-run-reads-the-dream-entry-its-slice-cites"
 
 [[entry]]
 id = 20
-type = "bug"
-title = "the challenge command names plugin version 0.1.0 while 0.2.0 is installed"
-description = "`EGM_PLUGIN_VERSION` in `core/challenge.py` reads \"0.1.0\". The plugin at the commit `.claude/settings.json` pins is 0.2.0."
-verify = "a test holds the constant to the version of the pinned plugin, shown red first; the EGM knowledge base no longer records the constant as owed"
+type = "spike"
+title = "do the EGM plugin's 0.2.0 adapters keep what marshal assumes"
+description = "`EGM_PLUGIN_VERSION` in `core/challenge.py` is marshal's default pin for the challenge command and reads \"0.1.0\"; the plugin installed is 0.2.0. Marshal's ticket assumes the plugin's adapters for pinned versions only. The spike reads the 0.2.0 adapters against those assumptions and puts the move of the pin to the operator."
+verify = "the station Dream holds a dated entry with each assumption, what the 0.2.0 adapters do, and the operator's ruling on the pin"
 covers = ["MARSHL-CAP-298"]
 after = []
-hitl = false
+hitl = true
 risk = "low"
 refine = true

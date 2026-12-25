@@ -6,7 +6,7 @@ parent: epic-agents-md-reaches-claude-code-in-every-folder
 covers: [SCRIBE-CAP-27]
 after: []
 refined: false
-hitl: false
+hitl: true
 risk: low
 ---
 
@@ -14,7 +14,7 @@ risk: low
 
 ## Description
 
-`.claude/data/` holds scribe's compiled graph and other stations' data, and 26 lines of code outside tests name it. The spike lists each thing there, who reads it, and what a move to a neutral folder would touch. The answer goes on the station Dream; the operator decides on a move. No ticket waits on the answer; the operator decides on a move after reading it.
+`.claude/data/` holds scribe's compiled graph and other stations' data, and code of four stations names it. The spike lists each thing there, who reads it, and what a move to a neutral folder would touch. The answer goes on the station Dream; the operator decides on a move. No ticket waits on the answer; the operator decides on a move after reading it.
 
 ## Approach
 

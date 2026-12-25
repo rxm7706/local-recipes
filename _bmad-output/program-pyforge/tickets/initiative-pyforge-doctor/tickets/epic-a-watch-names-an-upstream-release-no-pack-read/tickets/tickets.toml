@@ -6,6 +6,7 @@ type = "story"
 title = "a watch a person starts names an upstream release no pack has read"
 description = "A source a person starts reads the upstream sources each pack names in scribe's registry and names each pack whose upstream holds a release newer than its record. It asks the network, so it only warns. Builds after scribe Story 51.1, which brings the registry."
 verify = "with a recorded upstream answer the source names the pack, its recorded version and the newer release; with the network cut it exits 2 and names what it could not read; it never exits 1; `detectors-ci` does not run it"
+unknown = "Has scribe Story 51.1 landed? It brings the registry this source reads."
 covers = ["DOCTOR-CAP-116", "DOCTOR-REQ-45"]
 after = []
 hitl = false

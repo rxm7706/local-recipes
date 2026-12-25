@@ -13408,14 +13408,14 @@ Scribe's Dream of this date turns the seven knowledge bases under `.claude/docs/
 Four things of steward's stand in the way or were found beside it (read on 2026-12-25; a line marked *lane* was read by a subagent):
 
 - The estate's own skills are a closed list, `docs/governance/estate-skills.toml`, and `skill-lock-check` refuses a folder under `.agents/skills/` that is neither locked nor on it. A pack is on neither.
-- The lanes that would run the check do not start for the files that make it red. The conda-forge lane starts on `pixi.lock` and `pixi.toml`, not on a snapshot or on `conda_build_config.yaml`; marshal's live lane names `.claude` whole and would lose a snapshot that moves (*lane*).
+- The one lane that runs a currency test today, the conda-forge one, starts on `pixi.lock` and `pixi.toml`, not on a snapshot or on `conda_build_config.yaml`. The detectors workflow starts on every pull request, so a check that is a detector runs whatever the change.
 - The estate refresh how-to names no knowledge base and no currency check, so a refresh moves the versions a pack was verified against and tells nobody (*lane*).
 - `.claude/.headroom_wrap_settings.lock` is tracked and empty (*lane*). The path baseline of the v6 move holds a key for the BMAD snapshot's old path.
 
 So:
 
 - **The estate's list names the packs**, and each has its link in the two harness link folders, as every estate skill has.
-- **A lane starts when a pack can go stale**: on a change to a pack, to the registry, to the lock, to `conda_build_config.yaml`, to the skills lock or to the plugin's pinned commit.
+- **The checks run when a pack can go stale.** Scribe's currency check is a detector, so it runs on every pull request, and the job that runs scribe's meta tests starts on a change to a pack or to the registry.
 - **The estate refresh names the check** as a step, and says what to do when it is red.
 - **The probe of a live harness asks for the packs** it lists before it reads any file. A run stays the operator's ask.
 - The empty lock file leaves the tree, and the baseline key follows the snapshot.

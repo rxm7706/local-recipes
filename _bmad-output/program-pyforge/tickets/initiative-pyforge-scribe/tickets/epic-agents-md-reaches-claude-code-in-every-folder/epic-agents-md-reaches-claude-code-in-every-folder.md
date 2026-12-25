@@ -14,17 +14,17 @@ refined: true
 
 ## Description
 
-Minted 2026-12-25 from the station Dream's entry of that date, "`AGENTS.md` reaches Claude Code in every folder, and names no harness's folder". While a `CLAUDE.md` stands at the root, Claude Code reads no nested `AGENTS.md`, and the skill block of `AGENTS.md` names one harness's link folder. This epic gives each nested `AGENTS.md` a one-line `CLAUDE.md` beside it, names the neutral skill folder in `AGENTS.md`, and answers by a spike what under `.claude/data/` is more than Claude's.
+Minted 2026-12-25 from the station Dream's entry of that date, "`AGENTS.md` reaches Claude Code in every folder, and names no harness's folder". On a host that does not pin Claude Code's mode for both kinds of instruction file, Claude Code reads no nested `AGENTS.md`, and the skill block of `AGENTS.md` names one harness's link folder. This epic gives each nested `AGENTS.md` a one-line `CLAUDE.md` beside it, names the neutral skill folder in `AGENTS.md` at each skill's next export, and answers by a spike what under `.claude/data/` is more than Claude's.
 
 ## Outcome
 
-A Claude Code session that works in a package reads that package's `AGENTS.md`, as every other harness does, and `AGENTS.md` sends no harness to another harness's folder.
+A Claude Code session that works in a package reads that package's `AGENTS.md` whatever its host's settings, and `AGENTS.md` names the neutral skill folder for each skill exported from now on.
 
 ## Requirements
 
 - SCRIBE-CAP-27: `AGENTS.md` shall be the only place the estate's cross-tool contract is written, each harness loading it natively or through a one-line pointer.
-- SCRIBE-REQ-33 (FR-66): WHERE a nested `AGENTS.md` exists, a `CLAUDE.md` beside it shall import it ← SCRIBE-CAP-27
-- SCRIBE-REQ-34 (FR-67): `AGENTS.md` shall name each skill by its path under `.agents/skills/` ← SCRIBE-CAP-27
+- SCRIBE-REQ-33 (FR-66): WHERE a nested `AGENTS.md` exists outside fixture and archive folders, a `CLAUDE.md` beside it shall import it ← SCRIBE-CAP-27
+- SCRIBE-REQ-34 (FR-67): WHEN a station skill is next exported, `AGENTS.md` shall name it by its path under `.agents/skills/` ← SCRIBE-CAP-27
 
 ## Done when
 
