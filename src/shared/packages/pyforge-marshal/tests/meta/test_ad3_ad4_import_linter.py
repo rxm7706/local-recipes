@@ -75,8 +75,8 @@ def test_ad3_harness_seam_contract_shape():
         "pyforge.marshal.core",
         "pyforge.marshal.data",  # Story 93.1 bmad-loop plugin payloads
         # pyforge.marshal.coverage_gate (Story 19.3 / FR-131) removed
-        # 2026-09-20 (doctor Story 24.1, spec-coverage-gate-independence
-        # CAP-1): the evaluator moved to scripts/coverage_gate.py.
+        # 2026-09-20 (doctor Story 24.1,
+        # GATCOV-CAP-1): the evaluator moved to scripts/coverage_gate.py.
         "pyforge.marshal.dispatch_supervisor",
         "pyforge.marshal.dispatch_verify",  # Story 22.3 / FR-193 CAP-3
         "pyforge.marshal.dispatch_verification_journal",  # Story 22.17

@@ -1,6 +1,6 @@
 """Generator: ``docs/reference/skills-catalog.md`` from the frontmatter of each
-``.agents/skills/*/`` directory git keeps (Story 30.3, spec-pyforge-doctor
-CAP-84; the real skill tree since Story 83.14).
+``.agents/skills/*/`` directory git keeps (Story 30.3,
+DOCTOR-CAP-84; the real skill tree since Story 83.14).
 
 Three real on-disk layouts, all read directly (never imported, never
 assumed -- a skill directory is data, not code):
@@ -16,8 +16,8 @@ assumed -- a skill directory is data, not code):
 * not a skill at all (a folder with neither): neither shape resolves --
   skipped, not a finding.
 
-Only the directories git keeps are read (Story 79.1, spec-pyforge-doctor
-CAP-84). In a git work tree whose top is the root, a directory counts only
+Only the directories git keeps are read (Story 79.1,
+DOCTOR-CAP-84). In a git work tree whose top is the root, a directory counts only
 when ``git ls-files --cached --others --exclude-standard`` lists a file under
 it: tracked, or untracked and not ignored (a new skill renders before its
 first commit). A gitignored directory a hook deploys into each checkout (the

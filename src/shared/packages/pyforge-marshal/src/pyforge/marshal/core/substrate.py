@@ -1,5 +1,5 @@
-"""The bootstrap substrate's pure contract (Story 46.1, spec-pyforge-marshal
-CAP-192).
+"""The bootstrap substrate's pure contract (Story 46.1,
+MARSHL-CAP-192).
 
 A bare clone on a cloud runner opens with none of the shared substrate a
 loop home carries, so every agent re-derived it privately at its own quota

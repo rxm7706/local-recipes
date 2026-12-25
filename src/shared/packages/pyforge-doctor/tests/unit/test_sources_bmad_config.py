@@ -334,7 +334,7 @@ user_skill_level = "intermediate"
 # defaults (and a literal "{project-root}/{value}" for the prompt:false
 # sidecar key); base/user tomls are "regenerated on every install", this file
 # is the pin layer. The skf skills themselves read `_bmad/skf/config.yaml`,
-# which the steward CAP-7 reconcile restores from git after every apply —
+# which the STEWRD-CAP-15 reconcile restores from git after every apply —
 # keep the two in step. Recorded answers: _bmad/_config/skf-manifest.yaml
 # (forge_data_folder, 2026-07-17) and commit d9017e368c (export targets).
 [modules.skf]

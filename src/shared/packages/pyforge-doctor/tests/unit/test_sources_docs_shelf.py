@@ -1,5 +1,5 @@
-"""Unit tests for ``sources.docs_shelf`` (Story 23.7, spec-pyforge-doctor
-CAP-54) -- covers the spec's I/O & Edge-Case Matrix: a dated
+"""Unit tests for ``sources.docs_shelf`` (Story 23.7,
+DOCTOR-CAP-54) -- covers the spec's I/O & Edge-Case Matrix: a dated
 campaign note re-added at ``_bmad-output/`` root fires a quoted-path WARN,
 and a clean MAP fixture (allow-listed occupancy only) is silent. The prose
 Approach also names a second air-gap how-to outside the Story 23.2 cluster

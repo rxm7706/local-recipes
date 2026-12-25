@@ -3,8 +3,8 @@
 #
 # Steward Story 164.2 (STEWRD-CAP-192): v7 removed `bmad-architecture`,
 # and the Architect records the architecture decisions. The rule the 6.x
-# `bmad-architecture.toml` carried (marshal Story 108.1, spec-one-chain-per-station
-# CAP-5 as amended 2026-10-26) moves here verbatim as the agent's persistent fact.
+# `bmad-architecture.toml` carried (marshal Story 108.1,
+# CHNSTN-CAP-5 as amended 2026-10-26) moves here verbatim as the agent's persistent fact.
 # Its row is in docs/governance/bmad-override-dispositions.toml.
 
 [agent]

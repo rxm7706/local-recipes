@@ -11170,13 +11170,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-every-live-citation-of-a-capability-takes-its-pr-plan.md`
   summary: 43 citations the rewrite cannot place stay as written and are printed on every run with their reason: a station's name stands just before a bare id, a line names two Specs before it, a bare id the flag Spec's line cannot own, or a list the flag Spec begins that continues with marshal's own number (kept whole, as written)
-  evidence: `python scripts/cap_citation_rewrite.py` lists each: `docs-site/src/lib/nav.ts:2` (`doctor CAP-90`), `pixi.toml:1500` (a line naming doctor's and herald's Specs), the eleven `spec-feature-flag-governance CAP-7; CAP-<n>` lists of marshal's package (each list is two of the 43, its head and its member), such as `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py:385`, the bare `CAP-6 (c)` of `src/shared/packages/pyforge-steward/src/pyforge/steward/frames.py:52` (the same file cites the steward Spec's CAP-6 (c)), and one qualified citation of a fourth capability-ledger capability no Spec defines, recorded under `[unresolved]` in `scripts/cap_citation_files.toml`. A bare id is never a finding of the check; each needs a reader's judgment.
-  location: docs-site/src/lib/nav.ts:2
+  evidence: `python scripts/cap_citation_rewrite.py` lists each: `src/shared/packages/django-pyforge/src/django_pyforge/station_client.py:21` (`CAP-6`, `unifying` stands just before it), `pixi.toml:1489` (a line naming doctor's and herald's Specs), the eleven `spec-feature-flag-governance CAP-7; CAP-<n>` lists of marshal's package (each list is two of the 39 listed on 2026-12-25, its head and its member), such as `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py:385`, the bare `CAP-6 (c)` of `src/shared/packages/pyforge-steward/src/pyforge/steward/frames.py:53` (the same file cites the steward Spec's CAP-6 (c)), and one qualified citation of a fourth capability-ledger capability no Spec defines, recorded under `[unresolved]` in `scripts/cap_citation_files.toml`. A bare id is never a finding of the check; each needs a reader's judgment.
+  location: src/shared/packages/django-pyforge/src/django_pyforge/station_client.py:21
   origin: spec-deferred b9a0d839e773 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-18 — still-open — the 43 citations the rewrite cannot place are still printed with their reasons on every run (`python scripts/cap_citation_rewrite.py --list`); each needs its owner's reading of which Spec it means, in files of other stations and the docs site (docs-site/src/lib/nav.ts:2)
+  verified: 2026-12-25 — still-open — `python scripts/cap_citation_rewrite.py` lists 39 citations it cannot place, each with its reason. Steward bug 164.21 gave the ids that stood right after a station's name their prefix, `docs-site/src/lib/nav.ts:2` among them, so the evidence and the location now name a citation that is still listed (src/shared/packages/django-pyforge/src/django_pyforge/station_client.py:21)
 
 ### DW-steward-165-13-3: 439 citations in 92 files the list sets aside as `[elsewhere]` (station skills and personas 375, decks 23, the operator's own files 20, instruction files and generated pages 21) wait for the Story or the operator that owns each file
 
@@ -11199,7 +11200,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 0686c6dfd165 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — fixed: steward bug 164.21. A bare `CAP-n` right after a station's name is read as that station's own Spec's (scripts/cap_citation_rewrite.py:206). The eight names come from the rows of the map's table whose initiative bears the Spec's name (scripts/cap_citation_rewrite.py:192), so the table's `cited_by` lists are as they were. The rewrite writes the prefixed id, and a number the Spec does not have is named and stays: `tests/scripts/test_cap_citation_rewrite.py::test_a_bare_id_right_after_a_stations_name_is_that_stations_own`, `tests/scripts/test_cap_citation_rewrite.py::test_a_stations_name_begins_a_list_and_names_a_spec_as_a_specs_name_does`, `tests/scripts/test_cap_citation_rewrite.py::test_a_number_the_stations_spec_does_not_have_is_named_and_stays`, `tests/scripts/test_cap_citation_rewrite.py::test_a_citation_by_a_stations_name_guards_its_item_as_a_specs_name_does`, `tests/scripts/test_cap_citation_rewrite.py::test_no_other_word_is_read_as_a_station`, `tests/scripts/test_cap_citation_rewrite.py::test_the_real_map_gives_the_eight_stations_and_each_ones_prefix`. The possessive (`doctor's CAP-n`) stays as written, with a list it begins, and is named for a person to write (scripts/cap_citation_rewrite.py:257), since it may mean another Spec's capability: `tests/scripts/test_cap_citation_rewrite.py::test_a_stations_possessive_stays_as_written_and_is_named_with_its_own_id`, `tests/scripts/test_cap_citation_rewrite.py::test_what_stands_beside_a_stations_possessive`. So does a citation whose Spec's or station's name, whole or cut at a hyphen, ends the line above (scripts/cap_citation_rewrite.py:226): `tests/scripts/test_cap_citation_rewrite.py::test_a_citation_split_over_two_lines_stays_as_written_and_is_named`, `tests/scripts/test_cap_citation_rewrite.py::test_what_stands_beside_a_split_citation`, `tests/scripts/test_cap_citation_rewrite.py::test_a_line_of_code_begins_no_split_citation`, `tests/scripts/test_cap_citation_rewrite.py::test_a_citation_split_over_two_lines_guards_its_item_too`. The check exits 1 on a new one of each form in a live file (scripts/cap_citation_check.py:83): `tests/scripts/test_cap_citation_check.py::test_exits_1_on_a_new_citation_by_a_stations_bare_name`, `tests/scripts/test_cap_citation_check.py::test_exits_1_on_a_split_citation_and_on_a_list_a_stations_name_begins`.
   verified: 2026-12-18 — still-open — the form `<station> CAP-n` is still no form the id map's table lists (docs/foundry/capability-id-map.yaml:16, read 2026-12-18); adding a form to the map is a requirement decision of STEWRD-CAP-195, and its 33 citations sit in other stations' files
 
 ### DW-steward-165-13-5: The team-memory record fleet-landing-pass-liveness cites `FR-195 CAP-2` and `CAP-3` with no Spec named, so its description, its hub line and its heading keep the form; the Spec could not be placed from the record
@@ -11693,4 +11695,26 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 6b89b043f5f1 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
   promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`.
+  evidence: A comment of the conda-forge-expert surface names the wrong capability by a station's possessive: `Steward's CAP-1 pre-flight release catalog` at `.agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187`. The words fit `STEWRD-CAP-9`, the BMAD pre-flight's report of each retired skill (`spec-bmad-method-core-upgrade CAP-1` in the map), and `STEWRD-CAP-1` is `steward keys`. The surface changes by a `retro:` commit, so the id moves with mason's next one. Severity: low.
+  location: .agents/skills/conda-forge-expert/tests/meta/test_no_retired_bmad_skill_ids.py:187
+  origin: spec-deferred 6519639da258 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-21-2: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring).
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/bug-a-capability-cited-by-a-station-s-bare-name-takes-its-prefix-result.md`
+  summary: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring).
+  evidence: A `CAP-n` with no Spec's and no station's name right before it stays in live files, and neither script counts or changes it (`scripts/cap_citation_rewrite.py:45`, their docstring). Measured on 2026-12-25 with a script that reads through their planner: 3,586 such citations in 976 live files, 2,868 of them in the station packages; 134 stand right after `<station> Story N.M` and a bracket, a slash, a comma or a semicolon, as in `steward Story N.M (CAP-n)`. The count leaves out the ids a list continues, those after the name of a Spec the map does not list, and the 16 the rewrite prints. The success line of STEWRD-CAP-195 asks that no live file cites a capability in a form of before the move, and the map lists no such form, so somebody has to decide whether a bare `CAP-n` is one, and which Spec each of them means. Severity: medium.
+  location: scripts/cap_citation_rewrite.py:45
+  origin: spec-deferred 6e6c4ffc6851 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open

@@ -14,8 +14,8 @@ Story 21.5 (spec-deck-family-lockstep CAP-3) also stamps the exec summary and
 the three marp sources with a small marked-fact band from ``facts.yaml``, then
 dates the marp sources to the rebuild day so the Standard export set is current.
 
-Every export is gated on its inputs' hash (herald Story 67.5, spec-pyforge-herald
-CAP-22, CAP-33, CAP-66): its ``<artifact>.stamp.json`` records its inputs' hashes and
+Every export is gated on its inputs' hash (herald Story 67.5,
+HERALD-CAP-22, HERALD-CAP-33, HERALD-CAP-66): its ``<artifact>.stamp.json`` records its inputs' hashes and
 the tool versions (``pyforge.herald.refresh``: ``export_targets`` names the inputs,
 ``target_tools`` the tools). Every Marp render -- the html and both pptx -- reads
 ``offline_source``'s copy with the bundled fonts inlined, so each stamp's inputs are

@@ -1383,7 +1383,7 @@ description = "Detector, steward Story 165.4 (STEWRD-CAP-197): names, by file an
 cmd = "python scripts/v6_planning_path_check.py"
 
 [feature.guild-tasks.tasks.cap-citation-check]
-description = "Detector, steward Story 165.13 (STEWRD-CAP-195): names, by file and line, each capability citation in a live file outside the program store that is written in a form of before the move -- a Spec's name or a short alias before the id, a bare id beside a Spec's name, a list one of these begins -- and that python scripts/cap_citation_rewrite.py --write rewrites to the prefixed id the map gives (docs/foundry/capability-id-map.yaml, read through marshal Story 139.19's check). The tracked list scripts/cap_citation_files.toml says which files are live: dated records, files another Story rewrites and files whose subject is the forms are not read. Exit 0 none, 1 a finding, 2 cannot judge."
+description = "Detector, steward Story 165.13 (STEWRD-CAP-195): names, by file and line, each capability citation in a live file outside the program store that is written in a form of before the move -- a Spec's name, a short alias or a station's bare name before the id, a bare id beside a Spec's name, a list one of these begins -- and that python scripts/cap_citation_rewrite.py --write rewrites to the prefixed id the map gives (docs/foundry/capability-id-map.yaml, read through marshal Story 139.19's check). The tracked list scripts/cap_citation_files.toml says which files are live: dated records, files another Story rewrites and files whose subject is the forms are not read. Exit 0 none, 1 a finding, 2 cannot judge."
 cmd = "python scripts/cap_citation_check.py"
 
 [feature.guild-tasks.tasks.bmad-setup]
@@ -1538,7 +1538,7 @@ description = "Derive a presentation deck's fact ledger presentations/<slug>/fac
 cmd = "python scripts/deck_facts.py"
 
 [feature.guild-tasks.tasks.deck-currency]
-description = "Herald Story 67.4 (HERALD-CAP-66, AD-24): judge every deck and herald docs page for STRUCTURAL drift only -- cited commands, flags, tasks and paths that do not exist, retired capabilities shown live, history markers, roster and verb lists, derived files whose recorded input hash changed; volatile counts are reported, never judged. Standard library + PyYAML only, so it runs on a blobless clone with no pixi env (doctor CAP-101 runs it from its own checkout). Exit 0 on a current or drifted verdict, 2 when it cannot run. Usage: pixi run -e pyforge-guild deck-currency [-- --json] [--deck SLUG]."
+description = "Herald Story 67.4 (HERALD-CAP-66, AD-24): judge every deck and herald docs page for STRUCTURAL drift only -- cited commands, flags, tasks and paths that do not exist, retired capabilities shown live, history markers, roster and verb lists, derived files whose recorded input hash changed; volatile counts are reported, never judged. Standard library + PyYAML only, so it runs on a blobless clone with no pixi env (DOCTOR-CAP-101 runs it from its own checkout). Exit 0 on a current or drifted verdict, 2 when it cannot run. Usage: pixi run -e pyforge-guild deck-currency [-- --json] [--deck SLUG]."
 cmd = "python scripts/deck_currency.py --root ."
 
 [feature.guild-tasks.tasks.deck-trio]

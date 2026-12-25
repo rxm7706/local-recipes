@@ -2,7 +2,7 @@
 SPEC-marshal-token-economy CAP-6/CAP-13).
 
 This layer replaces a wholesale planning-document load with a bounded
-graph query when Scribe's CAP-18 seam is available. From the cutover
+graph query when Scribe's UNIFY-CAP-18 seam is available. From the cutover
 (marshal Story 139.13, MARSHL-CAP-179 as amended) a retrieval
 answers for one ticket, ``<station>:<epic>.<entry>``, whose sources are the
 documents of the station's initiative folder; when the layer is off, the

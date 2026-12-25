@@ -2,8 +2,8 @@
 
 Six families: four seeded from Marshal's already-real mocks (not rewritten), the
 feature-flag family (``pyforge.testing_kit.flags``, FTFLAG-CAP-4), and
-the ticket-store family (``pyforge.testing_kit.ticket_store``, spec-pyforge-testing-charter
-CAP-8, marshal Story 139.3), which writes a small BMAD v7 planning store a test can read; its
+the ticket-store family (``pyforge.testing_kit.ticket_store``,
+TEST-CAP-8, marshal Story 139.3), which writes a small BMAD v7 planning store a test can read; its
 names are not re-exported here, so import them from that module.
 Q-26: its own package ``pyforge-testing-kit``, not ``pyforge.core.testing``; it declares
 ``pyforge-core`` and ``openfeature-sdk`` as runtime dependencies (marshal Story 74.1).

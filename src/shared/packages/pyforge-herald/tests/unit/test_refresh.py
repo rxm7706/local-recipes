@@ -1,5 +1,5 @@
-"""``refresh.py`` -- the refresh run's derive plan (herald Story 67.5; spec-pyforge-herald
-CAP-66, CAP-33, CAP-55): the pinned headless shell and tool versions read from the
+"""``refresh.py`` -- the refresh run's derive plan (herald Story 67.5;
+HERALD-CAP-66, HERALD-CAP-33, HERALD-CAP-55): the pinned headless shell and tool versions read from the
 Guild environment's ``conda-meta`` (never a system Chrome), the bundled fonts inlined
 as ``data:`` URIs, each deck's targets with their inputs, and which steps are stale."""
 

@@ -1,5 +1,5 @@
-"""Shared helpers for the Story 30.3 doc generators (spec-pyforge-doctor
-CAP-84): ``scripts/docs_pixi_tasks.py``, ``docs_station_cli.py``,
+"""Shared helpers for the Story 30.3 doc generators
+(DOCTOR-CAP-84): ``scripts/docs_pixi_tasks.py``, ``docs_station_cli.py``,
 ``docs_detectors.py``, ``docs_skills_catalog.py``, ``docs_environments.py``,
 and the two that followed them, ``docs_github_workflows.py`` (Story 59.1)
 and ``docs_station_verify.py`` (Story 60.2).

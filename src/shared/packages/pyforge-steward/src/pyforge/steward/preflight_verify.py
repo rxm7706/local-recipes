@@ -273,8 +273,8 @@ class PreflightDuty:
 
 
 def _prove_row(ns: argparse.Namespace) -> DutyResult:
-    """``steward preflight prove-row <DW-id>``: exit 0 proved, 1 not proved, 2 cannot be judged (spec-pyforge-steward
-    CAP-186). The report goes to stdout whatever the verdict, so ``--json`` is one document a reviewer can read."""
+    """``steward preflight prove-row <DW-id>``: exit 0 proved, 1 not proved, 2 cannot be judged
+    (STEWRD-CAP-186). The report goes to stdout whatever the verdict, so ``--json`` is one document a reviewer can read."""
     from . import prove_row  # noqa: PLC0415 -- only this verb needs it
 
     deps = getattr(ns, "_prove_row_deps", None)

@@ -3,7 +3,7 @@ sources:
   - scripts/bmad_tea_playwright.py
   - scripts/tea_playwright_check.py
   - src/shared/packages/pyforge-testing-kit/README.md
-verified: 2026-12-18
+verified: 2026-12-25
 ---
 
 # The Eight Smiths Testing Charter

@@ -1,5 +1,5 @@
-"""The canonical, digest-pinned context bundle (Story 46.2, spec-pyforge-
-marshal CAP-192).
+"""The canonical, digest-pinned context bundle (Story 46.2,
+MARSHL-CAP-192).
 
 Story 28.8 gave the ``derived-context`` layer its DECLARATION half: which
 planning sources feed which derived artifact. This module extends that

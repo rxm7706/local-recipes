@@ -1,5 +1,5 @@
-# PyForge's Frame conformance profile (steward Story 64.2, spec-pyforge-steward
-# CAP-6 (d)). Working draft Section 7: an implementation that conforms MUST publish
+# PyForge's Frame conformance profile (steward Story 64.2,
+# STEWRD-CAP-6 (d)). Working draft Section 7: an implementation that conforms MUST publish
 # a profile stating its choice for every optional behavior. This is the profile of
 # the in-repo reader -- `python -m pyforge.steward.frames` (the preflight) -- which is
 # today the ONLY PyForge code that reads a Frame. Shape: frame-spec#29
