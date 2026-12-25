@@ -111,7 +111,7 @@ integrate via the CLI, never by importing internal modules
 Doctor reports **operability, not policy**. Findings stay **advisory** or
 Warden *inputs* — they are **not a second PR gate** and never a competing PR
 verdict [SRC:src/pyforge/doctor/verdict.py:L1-L9].
-On 2026-12-24 `source_commit` moved to `bb25754406`, the last commit that changed this package's source: this
+On 2026-12-24 `source_commit` moved to `4947877b81`, the last commit that changed this package's source: this
 repository's history was restarted on 2026-12-20, and the commit it named before is not in it. No export and
 no citation moved.
 

@@ -127,7 +127,7 @@ scope:
     dispatcher's main by 22), none added or removed. Carry: the sources
     dispatcher gains the id-mint-collision Source, a detectors-ci row and a
     blocking step, and the --window-days flag.
-    source_commit set to bb25754406 on 2026-12-24, the last commit that changed the package's source; the
+    source_commit set to 4947877b81 on 2026-12-24, the last commit that changed the package's source; the
     commit it named before left with the history of before 2026-12-20. Carry: nothing else moved.
   rationale:
     recommended: specific-modules

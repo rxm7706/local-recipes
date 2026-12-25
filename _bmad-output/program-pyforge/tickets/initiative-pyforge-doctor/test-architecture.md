@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 7edeac6cb53ac77e
-story_count: 266
+source_fingerprint: 1774b06307900796
+story_count: 267
 test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 266
+- **Stories parsed:** 267
 - **Epics parsed:** 88
 - **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `7edeac6cb53ac77e`
+- **Source fingerprint:** `1774b06307900796`
 
 ## Risk Assessment
 
@@ -515,6 +515,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 76.2 | the burn-down's quick fixes | `src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py` |
 | 77.1 | deferred-work-check holds a resolution line to the evidence its verdict needs | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py` |
 | 77.2 | a resolved row's fix survives the branch and a test-only row touches only tests | none observed |
+| 77.3 | a marked import a later commit takes out undoes no fix | none observed |
 | 78.1 | a resolution line a branch writes cites only what exists | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py` |
 | 78.2 | hunk survival counts a repeated line and fails closed in CI | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_unmeasured.py` |
 | 78.3 | a burn-down story cannot read done with an empty audit | none observed |
