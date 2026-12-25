@@ -2143,7 +2143,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-CTX-001",
         "MRS-CTX-002",
         # Story 46.1 (a bare clone bootstraps the substrate, spec-pyforge-
-        # marshal CAP-192): `marshal context bootstrap` / `context pack`.
+        # MARSHL-CAP-192): `marshal context bootstrap` / `context pack`.
         # 003 WARN (a member was rebuilt locally -- names the command run
         # and why the fetch did not serve it); 004 UNEVALUABLE (a member
         # was neither fetched nor rebuilt); 005 WARN (a fetched pack was

@@ -1,5 +1,5 @@
 /**
- * One registry orders every prefix of the site (Story 43.7, HERALD-CAP-61 on doctor CAP-90; AD-21
+ * One registry orders every prefix of the site (Story 43.7, HERALD-CAP-61 on DOCTOR-CAP-90; AD-21
  * amended 2026-10-14): `docs/map.yaml`'s `pages` give the docs sidebar its four quadrant groups, and its `sections`
  * give the docs sidebar, the top menu every page carries and the home's doors their entries, in `order`. The docs
  * shelf is the site root and no row: the renderer supplies its menu entry and its door first (CAP-58). Nothing else
@@ -89,7 +89,7 @@ export function registry(data: unknown, file = 'docs/map.yaml'): Registry {
   const map = (data ?? {}) as Record<string, unknown>;
   for (const key of ['pages', 'sections']) {
     if (!Array.isArray(map[key])) {
-      throw new Error(`${file}: no ${key} list (the registry every menu of the site reads; doctor CAP-90)`);
+      throw new Error(`${file}: no ${key} list (the registry every menu of the site reads; DOCTOR-CAP-90)`);
     }
   }
   return { pages: map.pages as MapPage[], sections: map.sections as MapSection[] };

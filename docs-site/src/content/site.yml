@@ -1,7 +1,7 @@
 # Site-level configuration for the PyForge Pages build (docs-site/src/content/site.yml).
 # The dossier's own content lives in docs-site/src/content/dossier/dossier.yml. The site's menus
 # are not here: every menu of the site -- the docs sidebar, the top menu, the home's doors -- comes
-# from the one registry, docs/map.yaml's sections (herald Story 43.7, doctor CAP-90).
+# from the one registry, docs/map.yaml's sections (herald Story 43.7, DOCTOR-CAP-90).
 
 name: PyForge
 short_name: PyForge

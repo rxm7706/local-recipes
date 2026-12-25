@@ -276,7 +276,7 @@ POSTER = """<!DOCTYPE html>
 
 #: Story 43.5: the stations the dossier's ``check:`` stats measure, each fixture package with a known line count.
 STATIONS = ("atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "warden")
-# The fixture's stamped inputs (herald CAP-33's shape): the Infographic Deck's one input, the pptx's two.
+# The fixture's stamped inputs (HERALD-CAP-33's shape): the Infographic Deck's one input, the pptx's two.
 ALPHA_POSTER_REL = "presentations/fx-alpha/project/Alpha Infographic standalone.html"
 ALPHA_PPTX_INPUTS = (
     ("presentations/fx-alpha/src/marp/fx-alpha-deck-2026-01-01.md", "a1" * 32),

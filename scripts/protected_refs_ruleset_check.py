@@ -3,7 +3,7 @@
 
 WHY scope=runtime: the check calls ``gh api`` against repository rulesets and
 ``rate_limit`` — host credentials and live settings a CI runner must not treat
-as a vacuous pass (steward CAP-165 / Story 85.2).
+as a vacuous pass (STEWRD-CAP-165 / Story 85.2).
 
 Exit 0 when the declared document matches the roster render, marshal policy
 branch entries match the roster, the required-checks document

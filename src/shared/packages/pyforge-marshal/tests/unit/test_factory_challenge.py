@@ -1729,7 +1729,7 @@ def test_a_station_the_audit_cannot_slice_is_unevaluable(repo: Path, tmp_path: P
 def test_an_uncited_slice_takes_the_entry_naming_its_cap_and_journals_the_choice(
     repo: Path, tmp_path: Path, monkeypatch, capsys
 ) -> None:
-    """Story 113.14: atlas's CAP-5 cites no Dream entry; the older entry that names CAP-5 beats the newest one, and
+    """Story 113.14: ATLAS-CAP-5 cites no Dream entry; the older entry that names ATLAS-CAP-5 beats the newest one, and
     the run's intent records ``dream_choice`` so a reader can tell it from a weak fallback."""
     _flags(tmp_path, monkeypatch, egm_challenge=True, egm_policy_block=True, egm_audit=True)
     monkeypatch.setattr(cli, "STATIONS", ("atlas",))

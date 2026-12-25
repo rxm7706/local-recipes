@@ -8,7 +8,7 @@ name: Kedro-Viz publish (real atlas DAG)
 # Story 30.2 (CAP-63): a second producer, the `vizro` job, exports the Vizro boards as
 # static pages (`vizro-static-export`, in `-e pyforge-atlas`) and uploads them as the
 # artifact ``vizro-static-export`` (90 days); Pages mounts it at /dashboard/vizro/ (steward
-# 102.4's consumer step, herald CAP-61). GitHub filters paths per workflow, not per job, so
+# 102.4's consumer step, HERALD-CAP-61). GitHub filters paths per workflow, not per job, so
 # `on.push.paths` is the union of both producers' paths and the `changes` job tells each
 # producer whether the push touched its own (workflow_dispatch runs both).
 #

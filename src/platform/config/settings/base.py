@@ -454,7 +454,7 @@ REDIS_SSL = is_tls_broker(REDIS_BROKER_URL)
 OBJECT_STORAGE_ENDPOINT_URL = env("OBJECT_STORAGE_ENDPOINT_URL", default=None)
 OBJECT_STORAGE_ACCESS_KEY = env("OBJECT_STORAGE_ACCESS_KEY", default=None)
 OBJECT_STORAGE_SECRET_KEY = env("OBJECT_STORAGE_SECRET_KEY", default=None)
-# Story 74.1 (steward CAP-163): where a station's objects live. The bucket and prefix
+# Story 74.1 (STEWRD-CAP-163): where a station's objects live. The bucket and prefix
 # carry the same no-default rule -- an unset one makes django_pyforge.object_store
 # raise ImproperlyConfigured naming it. The client factory is a dotted path the chrome
 # resolves with import_string (django_pyforge never imports this host's `config`
