@@ -3150,8 +3150,10 @@ The row Story 10.9 opened. The operator chose it on 2026-12-25: "Fix other store
 
 So Story 10.10 gives these eleven stores the rule the GitHub store has:
 
-- **What a run could not read keeps its last-good value, beside its error, and marks the store.** The marker says how many repositories, packages or projects failed and the first cause, never an exception's text. One that is gone (404 or 410), or that has no version, was read, and is no failure.
+- **What a run could not read keeps its last-good value, beside its error, and marks the store.** The marker says how many repositories, packages or projects failed and the first cause, never an exception's text. An error page or an error object with status 200 is no answer. One that is gone (404 or 410), or that has no version, was read, and is no failure.
 - **A tag does not stand in for releases the host failed to give.** Where the host answers that there are none, or refuses them, the tags count as before.
-- **When a store is asked does not change.** A marker that some requests failed does not make a store due before its cadence: one repository that is refused for good would otherwise have the whole list asked again at every run. A run the host stopped is still due at once (Story 50.1).
+- **When a store is asked does not change.** A marker that some requests failed does not make a store due before its cadence: one repository that is refused for good would otherwise have the whole list asked again at every run. A run the host stopped is still due at once (Story 50.1). Only two kinds of PyPI project are asked at another time with the flag on: one whose answer was no project is asked again at the next run, not taken as read, and one that answers 410 waits like one that answers 404.
+
+Not done here: a run in which every repository or project is gone is still taken for an outage, except in the PyPI JSON store with the flag on, since a host that answers 404 to everything has more likely moved than lost them all. The PyPI JSON store's marker speaks for the last part of its list that was asked (`DW-atlas-10-10`).
 
 Owner `spec-pyforge-atlas` (Epic 10, Story 10.10; no requirement changes).
