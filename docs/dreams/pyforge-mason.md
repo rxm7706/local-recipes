@@ -2037,3 +2037,21 @@ estate or a real CI bottleneck exists) · [[pixi-container-image]] and [[minifor
     Epic's text and stops and asks if steward's Story 164.4 rules another form.
   - Whether a dispatched session can drive `bmad-agent-po`. No rehearsal ran an LLM-driven skill.
   Owner `spec-pyforge-mason`.
+
+## 2026-12-25 — The conda-forge-expert skill loads a short body, and its upstream snapshot's check leaves the skill
+
+Scribe's Dream of this date turns the estate's knowledge bases into knowledge packs and holds them to the tree with one check. The operator ruled the scope on 2026-12-25: "yes, everything identified joins this effort - this is big one time cleanup making us future proof, making it easy to add new knoweldge, keep it current and make it easy to adopt in this repo and for others to take from here".
+
+Two things of the conda-forge-expert skill's were found that day (read on 2026-12-25):
+
+- Its `SKILL.md` is 5,026 lines. The skill standard advises under 500, because a harness loads the whole body each time the skill is used. The skill already has `reference/`, `guides/` and `quickref/` folders, which a harness loads only when a session opens them.
+- The test that holds the conda-forge upstream snapshot to the estate's pins sits in this skill's test folder with that one page written into it (scribe Story 48.2). Scribe's check over every knowledge pack replaces it.
+
+So:
+
+- **The skill's body is short.** It says when to use the skill, the rules that hold for every recipe and where each other part is. Every other part sits in a file the body names. No rule's wording changes and none is lost.
+- **The snapshot's test hands over** to scribe's check in the change that brings that check, so the snapshot is never without one.
+
+The lead's design: the parts keep their headings; a file that cites a line of the old body is re-anchored in the same change; the change is a `retro(cfe):` commit with its CHANGELOG entry.
+
+Owner `spec-pyforge-mason`.

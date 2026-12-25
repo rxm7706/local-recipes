@@ -16265,3 +16265,21 @@ Two marshal commands still write into the store BMAD v6 used. `marshal adapters 
 Asked on 2026-12-24 whether steward Epic 164, which that capability holds open, is finished and closed after the third pull request of the v7.3.0 effort, the operator answered: "Yes, after it". The place is the lead's design: both files go to the station's initiative folder, `conformance/matrix/<hostname>.md` and `model-lists/`, where the station's policy went with the move. The matrix stays a tracked file with one name for each host, as marshal:AD-37 has it. A slug that names no station has no initiative, so there the two commands write nothing and say so.
 
 Owner `spec-pyforge-marshal` (MARSHL-CAP-6, Epic 139; marshal:AD-37 names the new place; no capability line changes).
+
+## 2026-12-25 — `marshal seed` lays the knowledge-pack pattern, and the challenge command names the plugin that is installed
+
+Scribe's Dream of this date turns the estate's knowledge bases into knowledge packs with a registry, one currency check and one runbook. Asked how another repository adopts the pattern, the operator answered on 2026-12-25: "Skills CLI plus marshal seed (Recommended)". The scope is the operator's of the same day: "yes, everything identified joins this effort - this is big one time cleanup making us future proof, making it easy to add new knoweldge, keep it current and make it easy to adopt in this repo and for others to take from here".
+
+Three things of marshal's were found (read on 2026-12-25):
+
+- `marshal seed` delivers this repository's operating model into another repository from its bundled manifest. The manifest holds nothing about knowledge packs, since they did not exist.
+- `EGM_PLUGIN_VERSION` in `core/challenge.py` reads "0.1.0". The plugin installed is 0.2.0, at the commit `.claude/settings.json` pins, and the EGM knowledge base records the constant as owed.
+- The governance currency check finds the paths a governed document cites with a pattern that names `.claude` and not `.agents` (`scripts/governance_currency_check.py`), so a dead path under `.agents/` is not reported.
+
+So:
+
+- **An adopted repository gets the pattern**: an empty registry, the check, the runbook and one template pack, laid by `marshal seed` as its other artifacts are, and reported by `marshal seed check` when one is missing or changed. It gets no pack of this estate's; a pack is taken with the Skills CLI.
+- **The challenge command names the plugin version that is installed**, and a test holds the constant to the pinned commit's version.
+- **A cited path under `.agents/` is checked** by the governance currency check.
+
+Owner `spec-pyforge-marshal`.
