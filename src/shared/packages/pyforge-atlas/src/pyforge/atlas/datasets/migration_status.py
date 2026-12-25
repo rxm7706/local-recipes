@@ -53,7 +53,7 @@ from kedro.io import AbstractDataset
 from pyforge.core.atomic_write import atomic_write_text
 
 from . import public_sources
-from .refresh import StalenessMarker, _safe_int
+from .refresh import _BY_A_READ, StalenessMarker, _clear_read_marker, _marked_by_a_read, _safe_int
 
 logger = logging.getLogger(__name__)
 
@@ -207,11 +207,15 @@ class _StaleAwareStatusSource(AbstractDataset):
         untouched (AD-13 never-clobber)."""
         atomic_write_text(target, text)
 
-    def _mark_stale(self, reason: str, *, last_good_exists: bool) -> StalenessMarker:
-        """Keep last-good; stamp a staleness marker. Never raises (AD-13 never-fail)."""
+    def _mark_stale(self, reason: str, *, last_good_exists: bool, by_a_read: bool = False) -> StalenessMarker:
+        """Keep last-good; stamp a staleness marker. Never raises (AD-13 never-fail). Story 10.9: a read replaces what
+        an earlier read said, never what a refresh said; an offline refresh asked nothing, so it counts as a read."""
         marker = StalenessMarker(stale=True, reason=reason, last_good_exists=last_good_exists)
+        by_a_read = by_a_read or reason.startswith("offline:")
+        if by_a_read and _marked_by_a_read(self._staleness_path) is False:
+            return marker
         try:
-            self._atomic_write(self._staleness_path, json.dumps(marker.to_dict(), indent=2))
+            self._atomic_write(self._staleness_path, json.dumps(marker.to_dict() | {_BY_A_READ: by_a_read}, indent=2))
         except OSError as exc:  # a marker write must never take the run down
             logger.warning("could not write staleness marker for %s: %s", self._filepath, exc)
         return marker
@@ -334,10 +338,15 @@ class MigrationCategoryDataset(_StaleAwareStatusSource):
             )
             return self._read_last_good()
         last_good = self._read_last_good()
-        if last_good is None:
+        if last_good is not None:
+            _clear_read_marker(self._staleness_path)
+        elif self._store_path.is_file():
+            self._mark_stale("the stored list could not be read", last_good_exists=True, by_a_read=True)
+        else:
             self._mark_stale(
                 "wired fetcher but category not yet populated (attended fetch pending)",
                 last_good_exists=False,
+                by_a_read=True,
             )
         return last_good
 
@@ -490,21 +499,25 @@ class MigrationDetailDataset(_StaleAwareStatusSource):
         With no fetcher wired AND no partitions yet, surface staleness (a never-populated
         store must not present 'no migrations' as healthy — the AD-13 false-negative guard).
         The sweep itself is the driver node's save (Story 34.8) or :meth:`fetch_partitions`;
-        the load never fetches, and never overwrites a marker the sweep left."""
+        the load never fetches, and never overwrites a marker the sweep left. Story 10.9: a load that
+        reads every partition removes what an earlier load said; one that skips some says how many."""
         partitions = self._load_partitions()
-        if self._effective_fetcher() is not None:
-            marker = self.staleness()
-            # an offline marker from a run with no fetcher says nothing about this one
-            if not partitions and (marker is None or marker.reason.startswith("offline:")):
-                self._mark_stale(
-                    "no detail partitions yet (sweep pending)",
-                    last_good_exists=False,
-                )
-            return partitions
-        self._mark_stale(
-            "offline: no GitHub-raw fetcher wired (consumer profile)",
-            last_good_exists=bool(partitions),
-        )
+        stored = len(self._partition_paths())
+        if self._effective_fetcher() is None:
+            self._mark_stale(
+                "offline: no GitHub-raw fetcher wired (consumer profile)",
+                last_good_exists=bool(partitions),
+            )
+        elif len(partitions) < stored:
+            self._mark_stale(
+                f"{stored - len(partitions)} of {stored} detail partitions could not be read",
+                last_good_exists=bool(partitions),
+                by_a_read=True,
+            )
+        elif partitions:
+            _clear_read_marker(self._staleness_path)
+        else:
+            self._mark_stale("no detail partitions yet (sweep pending)", last_good_exists=False, by_a_read=True)
         return partitions
 
     def _describe(self) -> dict[str, Any]:

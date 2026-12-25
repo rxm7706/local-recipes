@@ -96,3 +96,15 @@ after = []
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "three stores say when they are stale and only then"
+description = "A read that finds the data removes the stale marker an earlier read left in the Basilisk advisory and detail stores and in both migration stores, and a read no longer writes over what a refresh said. The GitHub store marks itself stale when GitHub refuses one upstream repository inside a batch it answered, and when only some repositories fail with the flag off; in both, the repository keeps its last-good values."
+verify = "red tests first, with no request sent: a store read empty, then filled, then read again gives its rows and no marker, while a refresh's marker stays through an offline read and a good one; a refused upstream repository keeps its last-good version and marks the store, and one that is gone does not; a partly failed flag-off refresh marks the store and keeps the last-good values; `DW-atlas-10-8-2` and `DW-atlas-35-6-4` carry `fixed` lines and their row proofs exit 0; both halves of atlas's suite pass."
+covers = []
+after = []
+hitl = false
+risk = "low"
+refine = true

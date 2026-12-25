@@ -69,12 +69,15 @@ from .rate_limit import (
     resolve_worker_count,
 )
 from .refresh import (
+    _BY_A_READ,
     DEFAULT_REFRESH_MAX_RETRIES,
     DEFAULT_REFRESH_TIMEOUT_SECONDS,
     WEEKLY_SECONDS,
     ExternalRefreshDataset,
     RefreshRequest,
     StalenessMarker,
+    _clear_read_marker,
+    _marked_by_a_read,
     _safe_int,
 )
 
@@ -248,11 +251,15 @@ class _StaleAwareBasiliskSource(AbstractDataset):
         untouched (AD-13 never-clobber)."""
         atomic_write_text(target, text)
 
-    def _mark_stale(self, reason: str) -> StalenessMarker:
-        """Keep last-good; stamp a staleness marker. Never raises (AD-13 never-fail)."""
+    def _mark_stale(self, reason: str, *, by_a_read: bool = False) -> StalenessMarker:
+        """Keep last-good; stamp a staleness marker. Never raises (AD-13 never-fail). Story 10.9: a read replaces what
+        an earlier read said, never what a refresh said; an offline refresh asked nothing, so it counts as a read."""
         marker = StalenessMarker(stale=True, reason=reason, last_good_exists=self._last_good_path.is_file())
+        by_a_read = by_a_read or reason.startswith("offline:")
+        if by_a_read and _marked_by_a_read(self._staleness_path) is False:
+            return marker
         try:
-            self._atomic_write(self._staleness_path, json.dumps(marker.to_dict(), indent=2))
+            self._atomic_write(self._staleness_path, json.dumps(marker.to_dict() | {_BY_A_READ: by_a_read}, indent=2))
         except OSError as exc:  # a marker write must never take the run down
             logger.warning("could not write staleness marker for %s: %s", self._filepath, exc)
         return marker
@@ -320,6 +327,26 @@ class _StaleAwareBasiliskSource(AbstractDataset):
             self._mark_stale(f"write failed: {type(exc).__name__}: {exc}")
             return
         self._clear_stale()
+
+    def _load_last_good(self, offline: str) -> list[Any]:
+        """The last-good rows as a load gives them (Story 10.9), and what the load says of them.
+
+        A read that finds rows removes what an earlier read said. One that finds none says so, never "zero
+        advisories, healthy" (the AD-13 false-negative guard), and one with no fetcher wired (the consumer
+        profile) says ``offline``. What a refresh said stays until a refresh answers it: the trigger wrote why
+        nothing was sent, or what failed (Story 36.1). A wired fetcher cannot choose a population at a load."""
+        last_good = self._read_last_good()
+        if not population_live() and self._fetcher is None:
+            self._mark_stale(offline)
+        elif last_good:
+            _clear_read_marker(self._staleness_path)
+        elif self._last_good_path.is_file():
+            self._mark_stale("the stored rows could not be read", by_a_read=True)
+        elif population_live():
+            self._mark_stale("not yet populated: no Basilisk refresh has run", by_a_read=True)
+        else:
+            self._mark_stale("wired fetcher but store not yet populated (attended fan-out pending)", by_a_read=True)
+        return last_good
 
     # -- kedro AbstractDataset ---------------------------------------------
 
@@ -449,24 +476,7 @@ class BasiliskBatchDataset(_StaleAwareBasiliskSource):
         """OFFLINE-safe entry (consumer profile): with no fetcher wired, keep last-good + mark
         stale + return the last-good (or ``[]``). The credentialed population fan-out is
         attended/Dagster-driven via :meth:`query_population` (DW-B8-1, AD-11)."""
-        if population_live():
-            # Story 36.1: the refresh trigger wrote its own marker (the reason nothing was sent) or
-            # cleared it; keep it. A store no refresh has reached yet still reads as stale.
-            last_good = self._read_last_good()
-            if not last_good and self.staleness() is None:
-                self._mark_stale("not yet populated: no Basilisk refresh has run")
-            return last_good
-        if self._fetcher is None:
-            self._mark_stale("offline: no Basilisk fetcher wired (consumer profile)")
-            return self._read_last_good()
-        # A wired fetcher with no population at load-time cannot self-parameterize; the
-        # attended path drives query_population. Return last-good so the DAG never crashes —
-        # but if the store was never populated, SURFACE staleness (a wired-but-empty store
-        # must not present "zero advisories, healthy" — the AD-13 false-negative guard).
-        last_good = self._read_last_good()
-        if not last_good:
-            self._mark_stale("wired fetcher but store not yet populated (attended fan-out pending)")
-        return last_good
+        return self._load_last_good("offline: no Basilisk fetcher wired (consumer profile)")
 
 
 class BasiliskDetailDataset(_StaleAwareBasiliskSource):
@@ -612,20 +622,7 @@ class BasiliskDetailDataset(_StaleAwareBasiliskSource):
         """OFFLINE-safe entry (consumer profile): keep last-good + mark stale + return the
         last-good (or ``[]``). The bounded detail fan-out is attended-driven via
         :meth:`fetch_details` (DW-B8-1, AD-11)."""
-        if population_live():
-            # Story 36.1: the refresh trigger wrote its own marker (the reason nothing was sent) or
-            # cleared it; keep it. A store no refresh has reached yet still reads as stale.
-            last_good = self._read_last_good()
-            if not last_good and self.staleness() is None:
-                self._mark_stale("not yet populated: no Basilisk refresh has run")
-            return last_good
-        if self._fetcher is None:
-            self._mark_stale("offline: no Basilisk detail fetcher wired (consumer profile)")
-            return self._read_last_good()
-        last_good = self._read_last_good()
-        if not last_good:
-            self._mark_stale("wired fetcher but store not yet populated (attended fan-out pending)")
-        return last_good
+        return self._load_last_good("offline: no Basilisk detail fetcher wired (consumer profile)")
 
 
 # ---------------------------------------------------------------------------

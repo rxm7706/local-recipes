@@ -524,7 +524,7 @@ def test_the_archived_listing_alone_is_no_success(tmp_path):
     ds.fetch_github((("p", "o", "r"),), ["fs000"], fetcher=fetch)
 
     assert _stored(ds).loc[("feedstock", "fs000"), "open_prs"] == 7.0 and len(_stored(ds)) == 1
-    assert ds.staleness().reason.startswith("every GitHub batch failed (HTTP 500)")
+    assert ds.staleness().reason.startswith("no GitHub repository could be read (HTTP 500)")
 
 
 def test_with_the_flag_off_the_store_reads_as_before_this_story(tmp_path, monkeypatch):
@@ -989,7 +989,7 @@ def test_the_first_refusal_names_the_run_whatever_a_caught_batch_met(tmp_path, m
     monkeypatch.setattr(ds, "_post", post)
     ds.fetch_github((), [f"fs{i:03d}" for i in range(50)], auth=object())
 
-    assert ds.staleness().reason == "every GitHub batch failed (HTTP 401) -- keeping last-good"
+    assert ds.staleness().reason == "no GitHub repository could be read (HTTP 401) -- keeping last-good"
     assert calls["fs000-feedstock"] == 1  # the 403's retry is never sent after the refusal
 
 
@@ -1067,3 +1067,409 @@ def test_a_repository_missing_from_the_answer_clears_its_values(tmp_path):
 
     row = _stored(ds).loc[("feedstock", "fs000")]
     assert row["last_error"] == "repository not found in response" and pd.isna(row["open_prs"])
+
+
+# -- Story 10.9: a repository GitHub refuses keeps its last-good values and marks the store ----------
+
+
+_REFUSED = {"type": "FORBIDDEN", "path": ["r1"], "message": "SAML"}
+_REFUSED_FIELDS = {"releases": None, "refs": None}
+_ONLY_TAGS = {"releases": None, "refs": {"nodes": [{"name": "3.0.0rc1"}]}}
+_TWO = (("p0", "o", "r0"), ("p1", "o", "r1"))
+
+
+@pytest.mark.parametrize(
+    ("node", "error", "version", "marked"),
+    [
+        (None, _REFUSED, "1.1", True),
+        (_REFUSED_FIELDS, {**_REFUSED, "path": ["r1", "releases"]}, "1.1", True),
+        (_ONLY_TAGS, {**_REFUSED, "path": ["r1", "releases"]}, "1.1", True),
+        (None, {"type": "FORBIDDEN", "message": "SAML"}, "1.1", True),
+        (None, {**_REFUSED, "type": "NOT_FOUND"}, None, False),
+        ({"releases": {"nodes": []}, "refs": {"nodes": []}}, None, None, False),
+    ],
+    ids=["refused", "its-fields-refused", "releases-refused", "an-error-that-names-none", "gone", "no-tags"],
+)
+def test_an_upstream_repository_github_refuses_keeps_its_version_and_marks_the_store(
+    tmp_path, node, error, version, marked
+):
+    ds = _dataset(tmp_path, max_retries=0)
+    ds.fetch_github(_TWO, [], fetcher=_upstream_only(_answer_each))
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        answer = _answer_each(body)
+        answer["data"]["r1"] = node
+        return {**answer, "errors": [error] if error else []}
+
+    ds.fetch_github(_TWO, [], fetcher=_upstream_only(fetch))
+
+    row, marker = _stored(ds).loc[("upstream", "p1")], ds.staleness()
+    assert (row["upstream_version"] if pd.notna(row["upstream_version"]) else None) == version
+    assert row["last_error"] == (f"{error['type']}: SAML" if error else "no tags")
+    expected = "repositories that failed: 1 (FORBIDDEN: SAML) -- they keep last-good" if marked else None
+    assert (marker and marker.reason) == expected
+
+
+def _refusing(*aliases: str, answer=_answer_each, **error: Any):
+    """GitHub's answer with ``aliases`` refused inside it."""
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        good = answer(body)
+        good["data"].update(dict.fromkeys(aliases))
+        return {**good, "errors": [{**_REFUSED, **error, "path": [alias]} for alias in aliases]}
+
+    return fetch
+
+
+def test_a_release_that_was_read_stands_when_only_the_tags_were_refused(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        answer = _answer_each(body)
+        answer["data"]["r1"] = {"releases": {"nodes": [{"tagName": "v9"}]}, "refs": None}
+        return {**answer, "errors": [{**_REFUSED, "path": ["r1", "refs"]}]}
+
+    ds.fetch_github(_TWO, [], fetcher=_upstream_only(fetch))
+
+    row = _stored(ds).loc[("upstream", "p1")]
+    assert row["upstream_version"] == "9" and pd.isna(row["last_error"]) and ds.staleness() is None
+
+
+def test_a_refused_repository_is_counted_once_however_many_packages_name_it(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+
+    ds.fetch_github((*_TWO, ("p2", "o", "r1"), ("p3", "o", "r1")), [], fetcher=_upstream_only(_refusing("r1")))
+
+    assert ds.staleness().reason == "repositories that failed: 1 (FORBIDDEN: SAML) -- they keep last-good"
+
+
+def test_when_every_repository_is_refused_the_store_is_kept_and_no_batch_is_blamed(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    ds.fetch_github(_TWO, [], fetcher=_upstream_only(_answer_each))
+    before = ds._store_path.read_bytes()
+
+    ds.fetch_github(_TWO, [], fetcher=_upstream_only(_refusing("r0", "r1")))
+
+    assert ds._store_path.read_bytes() == before
+    assert ds.staleness().reason == "no GitHub repository could be read (FORBIDDEN: SAML) -- keeping last-good"
+
+
+def _unwritable_store(ds, monkeypatch) -> None:
+    write = ds._atomic_write
+
+    def full(target: Any, write_fn: Any) -> None:
+        if target == ds._store_path:
+            raise OSError(28, "No space left on device")
+        write(target, write_fn)
+
+    monkeypatch.setattr(ds, "_atomic_write", full)
+
+
+def test_a_write_that_failed_stays_named_when_a_repository_was_refused_too(tmp_path, monkeypatch):
+    ds = _dataset(tmp_path, max_retries=0)
+    _unwritable_store(ds, monkeypatch)
+
+    ds.fetch_github(_TWO, [], fetcher=_upstream_only(_refusing("r1")))
+    assert ds.staleness().reason.startswith("write failed: OSError")
+
+    ds._clear_stale()
+    ds.fetch_repo_health([("o", "r0"), ("o", "r1")], fetcher=_refusing("r1", answer=_health))
+    assert ds.staleness().reason.startswith("write failed: OSError")
+
+
+def _health(body: dict[str, Any], stars: int = 5) -> dict[str, Any]:
+    node = {"isArchived": False, "stargazerCount": stars, "pushedAt": "t", "issues": {"totalCount": 1}}
+    return {"data": {f"r{i}": node for i in range(body["query"].count("repository("))}}
+
+
+@pytest.mark.parametrize(("error", "kept"), [("FORBIDDEN", True), ("NOT_FOUND", False)])
+def test_with_the_flag_off_a_refused_repository_keeps_its_values_and_marks_the_store(tmp_path, error, kept):
+    ds = _dataset(tmp_path, max_retries=0)
+    repos = [("o", "r0"), ("o", "r1")]
+    ds.fetch_repo_health(repos, fetcher=_health)
+    ds._mark_stale("an earlier refresh")
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        answer = _health(body, stars=6)
+        answer["data"]["r1"] = None
+        return {**answer, "errors": [{**_REFUSED, "type": error}]}
+
+    ds.fetch_repo_health(repos, fetcher=fetch)
+
+    stored, marker = _stored(ds), ds.staleness()
+    assert stored.loc[("health", "r0"), "stars"] == 6 and stored.loc[("health", "r1"), "last_error"] == f"{error}: SAML"
+    assert bool(stored.loc[("health", "r1"), "stars"] == 5) is kept
+    assert (marker and marker.reason) == (
+        "repositories that failed: 1 (FORBIDDEN: SAML) -- they keep last-good" if kept else None
+    )
+
+    ds.fetch_repo_health(repos, fetcher=_health)
+    assert ds.staleness() is None and _stored(ds)["last_error"].isna().all()
+
+
+def test_with_the_flag_off_a_batch_that_failed_marks_the_store_without_the_errors_text(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    repos = [("o", f"r{i:03d}") for i in range(102)]  # two batches: the second, of two, fails
+    ds.fetch_repo_health(repos, fetcher=_health)
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        if '"r100"' in body["query"]:
+            raise RuntimeError("Invalid header value b'Bearer not-a-real-token'")
+        return _health(body, stars=6)
+
+    ds.fetch_repo_health(repos, fetcher=fetch)
+
+    stored = _stored(ds)["stars"]
+    assert stored[("health", "r000")] == 6 and stored[("health", "r100")] == 5
+    assert ds.staleness().reason == "repositories that failed: 2 (RuntimeError) -- they keep last-good"
+
+
+@pytest.mark.parametrize("read_first", [False, True])
+def test_with_the_flag_off_a_refused_repository_leaves_its_namesakes_values_alone(tmp_path, read_first):
+    ds = _dataset(tmp_path, max_retries=0)
+    repos = [("a", "tool"), ("b", "tool")]  # one key: the store keeps the name without its owner
+    ds.fetch_repo_health(repos, fetcher=_health)
+
+    refused = "r1" if read_first else "r0"
+    ds.fetch_repo_health(repos, fetcher=_refusing(refused, answer=lambda body: _health(body, stars=99)))
+
+    row = _stored(ds).loc[("health", "tool")]
+    assert row["stars"] == 99 and pd.isna(row["last_error"])
+    assert ds.staleness().reason == "repositories that failed: 1 (FORBIDDEN: SAML) -- they keep last-good"
+
+
+def test_with_the_flag_off_a_store_from_before_the_kinds_keeps_a_refused_repositorys_values(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    ds._store_path.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({"feedstock_name": ["r0", "r1"], "stars": [50, 51], "archived": [False, True]}).to_parquet(
+        ds._store_path, index=False
+    )
+
+    ds.fetch_repo_health([("o", "r0"), ("o", "r1")], fetcher=_refusing("r1", answer=_health))
+
+    stored = _stored(ds)
+    assert stored.loc[("health", "r0"), "stars"] == 5
+    assert stored.loc[("health", "r1"), "stars"] == 51 and bool(stored.loc[("health", "r1"), "archived"])
+
+
+def test_with_the_flag_off_a_refused_field_keeps_the_repositorys_values(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    repos = [("o", "r0"), ("o", "r1")]
+    ds.fetch_repo_health(repos, fetcher=_health)
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        answer = _health(body, stars=6)
+        answer["data"]["r1"] = {"isArchived": False, "stargazerCount": None, "pushedAt": None, "issues": None}
+        return {**answer, "errors": [{**_REFUSED, "path": ["r1", "issues"]}]}
+
+    ds.fetch_repo_health(repos, fetcher=fetch)
+
+    row = _stored(ds).loc[("health", "r1")]
+    assert row["stars"] == 5 and row["open_issues"] == 1 and row["last_error"] == "FORBIDDEN: SAML"
+    assert ds.staleness().reason == "repositories that failed: 1 (FORBIDDEN: SAML) -- they keep last-good"
+
+
+def test_with_the_flag_off_a_batch_answered_without_data_keeps_its_values(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    repos = [("o", f"r{i:03d}") for i in range(101)]
+    ds.fetch_repo_health(repos, fetcher=_health)
+
+    ds.fetch_repo_health(repos, fetcher=lambda body: {} if '"r100"' in body["query"] else _health(body, stars=6))
+
+    row = _stored(ds).loc[("health", "r100")]
+    assert row["stars"] == 5 and row["last_error"] == "no data"
+    assert ds.staleness().reason == "repositories that failed: 1 (no data) -- they keep last-good"
+
+
+def test_with_the_flag_off_nothing_read_keeps_the_store_and_says_so(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    repos = [("o", "r0"), ("o", "r1")]
+    ds.fetch_repo_health(repos, fetcher=_health)
+    before = ds._store_path.read_bytes()
+
+    ds.fetch_repo_health(repos, fetcher=_refusing("r0", "r1", answer=_health))
+
+    assert ds._store_path.read_bytes() == before
+    assert ds.staleness().reason == "fetch returned no data — keeping last-good"
+
+
+def test_with_the_flag_off_a_stop_is_named_and_not_counted(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        if '"r100"' in body["query"]:
+            raise _timed_out(401)
+        return _health(body)
+
+    ds.fetch_repo_health([("o", f"r{i:03d}") for i in range(201)], fetcher=fetch, auth=object())
+
+    assert ds.staleness().reason == "stopped after HTTP 401 -- the remaining batches keep last-good"
+
+
+def test_with_the_flag_off_a_field_refused_everywhere_holds_back_no_other_value(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    repos = [("o", "r0"), ("o", "r1")]
+    archived = {
+        alias: {**node, "isArchived": True} for alias, node in _health({"query": "repository(" * 2})["data"].items()
+    }
+    ds.fetch_repo_health(repos, fetcher=lambda _body: {"data": archived})
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        data = {alias: {**node, "issues": None, "isArchived": None} for alias, node in _health(body, 9)["data"].items()}
+        return {"data": data, "errors": [{**_REFUSED, "path": [alias, "issues"]} for alias in data]}
+
+    ds.fetch_repo_health(repos, fetcher=fetch)
+
+    stored = _stored(ds)
+    assert list(stored["stars"]) == [9, 9] and list(stored["open_issues"]) == [1, 1]
+    assert list(stored["archived"]) == [True, True]  # refused: the null is no False
+    assert ds.staleness().reason == "repositories that failed: 2 (FORBIDDEN: SAML) -- they keep last-good"
+
+
+@pytest.mark.parametrize("others", [("NOT_FOUND", "FORBIDDEN"), ("FORBIDDEN", "NOT_FOUND"), (None, "FORBIDDEN")])
+def test_with_the_flag_off_one_row_is_kept_for_two_namesakes(tmp_path, others):
+    ds = _dataset(tmp_path, max_retries=0)
+    repos = [("a", "tool"), ("b", "tool"), ("c", "read")]
+    if others[0]:  # else the store is new: nothing merges the two rows afterwards
+        ds.fetch_repo_health(repos, fetcher=_health)
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        answer = _health(body)
+        errors = [{**_REFUSED, "type": kind, "path": [f"r{i}"]} for i, kind in enumerate(others) if kind]
+        answer["data"].update({error["path"][0]: None for error in errors})
+        return {**answer, "errors": errors}
+
+    ds.fetch_repo_health(repos, fetcher=fetch)
+
+    stored = pd.read_parquet(ds._store_path).query("key == 'tool'")
+    assert list(stored["stars"]) == [5]  # the one that was read, else the refused one with its last-good
+    assert list(stored["last_error"]) == ([None] if others[0] is None else ["FORBIDDEN: SAML"])
+
+
+@pytest.mark.parametrize(
+    "node",
+    [_REFUSED_FIELDS, {"releases": {"nodes": [None]}, "refs": {"nodes": []}}, None],
+    ids=["a-null-field", "a-null-in-a-list", "answered-whole"],
+)
+def test_an_error_that_names_none_counts_only_where_the_answer_has_a_null(tmp_path, node):
+    ds = _dataset(tmp_path, max_retries=0)
+    ds.fetch_github(_TWO, [], fetcher=_upstream_only(_answer_each))
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        answer = _answer_each(body)
+        answer["data"]["r0"] = None
+        if node:
+            answer["data"]["r1"] = node
+        gone = {**_REFUSED, "type": "NOT_FOUND", "path": ["r0"]}
+        return {**answer, "errors": [{"message": "Something went wrong"}, gone]}
+
+    ds.fetch_github(_TWO, [], fetcher=_upstream_only(fetch))
+
+    stored = _stored(ds)
+    assert stored.loc[("upstream", "p0"), "last_error"] == "NOT_FOUND: SAML"  # its own error stands
+    assert pd.isna(stored.loc[("upstream", "p0"), "upstream_version"])  # and it is gone, whatever else was refused
+    assert stored.loc[("upstream", "p1"), "upstream_version"] == "1.1"
+    assert stored.loc[("upstream", "p1"), "last_error"] == ("Something went wrong" if node else None)
+    assert (ds.staleness() is not None) is bool(node)
+
+
+def test_an_error_that_names_none_leaves_a_feedstock_answered_whole_alone(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    answer = {"data": {"r0": _NODE, "r1": None}, "errors": [{"message": "Something went wrong"}]}
+
+    ds.fetch_github((), ["fs000", "fs001"], fetcher=_upstream_only(lambda _body: answer))
+
+    assert list(_stored(ds)["last_error"]) == [None, "Something went wrong"]
+    assert ds.staleness().reason == "repositories that failed: 1 (Something went wrong) -- they keep last-good"
+
+
+def test_the_marker_names_the_first_cause(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+
+    def refusing(good):
+        def fetch(body: dict[str, Any]) -> dict[str, Any]:
+            answer = good(body)
+            answer["data"].update(r1=None, r2=None)
+            errors = [
+                {"type": kind, "path": [alias], "message": "x"} for kind, alias in (("FIRST", "r1"), ("LAST", "r2"))
+            ]
+            return {**answer, "errors": errors}
+
+        return fetch
+
+    said = "repositories that failed: 2 (FIRST: x) -- they keep last-good"
+    ds.fetch_github((*_TWO, ("p2", "o", "r2")), [], fetcher=_upstream_only(refusing(_answer_each)))
+    assert ds.staleness().reason == said
+    ds.fetch_repo_health([("o", "r0"), ("o", "r1"), ("o", "r2")], fetcher=refusing(_health))
+    assert ds.staleness().reason == said
+
+
+# -- the feedstock half: a refused field, whichever it is ------------------------------------------
+
+
+_NODE = {
+    "pushedAt": "new",
+    "isArchived": False,
+    "issues": {"totalCount": 2},
+    "pullRequests": {"totalCount": 2},
+    "defaultBranchRef": {"target": {"statusCheckRollup": {"state": "FAILURE"}}},
+}
+_LAST = {"last_commit": "old", "archived": True, "open_issues": 1.0, "open_prs": 1.0, "ci_status": "success"}
+_NEW = {"last_commit": "new", "archived": False, "open_issues": 2.0, "open_prs": 2.0, "ci_status": "failure"}
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "column"),
+    [
+        ("pushedAt", None, "last_commit"),
+        ("isArchived", None, "archived"),
+        ("issues", None, "open_issues"),
+        ("pullRequests", None, "open_prs"),
+        ("defaultBranchRef", {"target": {"statusCheckRollup": None}}, "ci_status"),
+    ],
+)
+def test_a_feedstocks_refused_field_keeps_its_last_good_value_beside_the_new_ones(tmp_path, field, value, column):
+    ds = _dataset(tmp_path, max_retries=0)
+    _seed(ds, [{"kind": "feedstock", "key": "fs000", "feedstock_name": "fs000", "last_error": None, **_LAST}])
+    error = {"type": "FORBIDDEN", "path": ["r0", field], "message": "SAML"}
+
+    ds.fetch_github(
+        (), ["fs000"], fetcher=_upstream_only(lambda _b: {"data": {"r0": {**_NODE, field: value}}, "errors": [error]})
+    )
+
+    row = _stored(ds).loc[("feedstock", "fs000")]
+    assert {name: row[name] for name in _NEW} == {**_NEW, column: _LAST[column]}
+    assert row["last_error"] == "FORBIDDEN: SAML"
+    assert ds.staleness().reason == "repositories that failed: 1 (FORBIDDEN: SAML) -- they keep last-good"
+
+
+def test_an_error_that_names_none_counts_for_a_null_deep_in_the_answer(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    _seed(ds, [{"kind": "feedstock", "key": "fs000", "feedstock_name": "fs000", "last_error": None, **_LAST}])
+    node = {**_NODE, "defaultBranchRef": {"target": {"statusCheckRollup": None}}}
+
+    ds.fetch_github(
+        (), ["fs000"], fetcher=_upstream_only(lambda _b: {"data": {"r0": node}, "errors": [{"message": "a timeout"}]})
+    )
+
+    row = _stored(ds).loc[("feedstock", "fs000")]
+    assert row["ci_status"] == "success" and row["open_prs"] == 2 and row["last_error"] == "a timeout"
+    assert ds.staleness().reason == "repositories that failed: 1 (a timeout) -- they keep last-good"
+
+
+def test_a_null_github_means_is_no_refusal(tmp_path):
+    ds = _dataset(tmp_path, max_retries=0)
+    node = {**_NODE, "isArchived": None, "issues": None}
+    gone = {"type": "NOT_FOUND", "path": ["r0", "issues"], "message": "x"}
+
+    def fetch(body: dict[str, Any]) -> dict[str, Any]:
+        return {"data": {"r0": None}} if "releases" in body["query"] else {"data": {"r0": node}, "errors": [gone]}
+
+    ds.fetch_github((("p", "o", "r"),), ["fs000"], fetcher=_upstream_only(fetch))
+
+    stored = _stored(ds)
+    assert (
+        stored.loc[("feedstock", "fs000"), "last_error"] is None and not stored.loc[("feedstock", "fs000"), "archived"]
+    )
+    assert stored.loc[("feedstock", "fs000"), "archived"] is not None
+    assert stored.loc[("upstream", "p"), "last_error"] == "repository not found in response" and ds.staleness() is None

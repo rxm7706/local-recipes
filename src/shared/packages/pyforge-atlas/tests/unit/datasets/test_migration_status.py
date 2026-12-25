@@ -639,3 +639,169 @@ def test_readiness_writes_a_string_category_even_when_every_category_is_unknown(
     out.to_parquet(tmp_path / "r.parquet", index=False)
 
     assert str(pq.read_schema(tmp_path / "r.parquet").field("category").type) in {"string", "large_string"}
+
+
+# --- Story 10.9: a read's marker goes when a read finds the data, and never replaces a refresh's --
+
+
+def test_a_read_that_finds_the_partitions_removes_what_an_earlier_read_said(tmp_path, monkeypatch):
+    ds = _fresh_live_detail(tmp_path, monkeypatch, [])
+    ds.load()
+    pending = ds.staleness().reason
+    (tmp_path / "detail" / "python314.json").write_text(_json.dumps({"done": ["numpy"]}))  # copied in
+
+    assert pending == "no detail partitions yet (sweep pending)"
+    assert set(ds.load()) == {"python314"} and ds.staleness() is None
+
+
+def test_a_wired_category_read_with_its_list_drops_the_pending_marker(tmp_path):
+    ds = _cat(tmp_path, fetcher=lambda _url: {})
+    ds.load()
+    pending = ds.staleness().reason
+    ds._atomic_write(ds._store_path, _json.dumps({"python314": {}}))
+
+    assert pending.startswith("wired fetcher but category not yet populated")
+    assert ds.load() == {"python314": {}} and ds.staleness() is None
+
+
+def test_no_read_of_the_details_writes_over_or_removes_what_a_sweep_said(tmp_path, monkeypatch):
+    ds = _live_detail(tmp_path, monkeypatch, [])
+    ds.save(["gone"])
+    sweep = ds.staleness()
+
+    monkeypatch.setattr(public_sources, "live", lambda: False)
+    ds.load()
+    monkeypatch.setattr(public_sources, "live", lambda: True)
+
+    assert set(ds.load()) == {"closed_one"} and ds.staleness() == sweep
+
+
+def test_no_read_of_a_category_writes_over_or_removes_what_a_refresh_said(tmp_path):
+    ds = _cat(tmp_path)
+    ds._atomic_write(ds._store_path, _json.dumps({"python314": {}}))
+    ds.refresh(fetcher=lambda _url: None)
+    refresh = ds.staleness()
+
+    ds.load()  # offline
+    ds._fetcher = lambda _url: {}
+
+    assert ds.load() == {"python314": {}}  # wired
+    assert refresh.reason == "category fetch returned no data" and ds.staleness() == refresh
+
+
+def test_a_partition_that_cannot_be_read_is_said_until_it_can(tmp_path, monkeypatch):
+    ds = _live_detail(tmp_path, monkeypatch, [])
+    (tmp_path / "detail" / "python314.json").write_text("{")
+    loaded = ds.load()
+    marker = ds.staleness()
+    (tmp_path / "detail" / "python314.json").write_text("{}")
+
+    assert set(loaded) == {"closed_one"}
+    assert marker.reason == "1 of 2 detail partitions could not be read" and marker.last_good_exists
+    assert set(ds.load()) == {"closed_one", "python314"} and ds.staleness() is None
+
+
+def _offline_then_live(ds, monkeypatch, act) -> None:
+    """``act`` with no fetcher in reach, then the flag on again."""
+    monkeypatch.setattr(public_sources, "live", lambda: False)
+    act()
+    monkeypatch.setattr(public_sources, "live", lambda: True)
+
+
+@pytest.mark.parametrize("offline", ["load", "sweep"])
+@pytest.mark.parametrize("stored", [True, False], ids=["partitions", "empty"])
+def test_an_offline_marker_goes_at_the_next_read_with_the_flag_on(tmp_path, monkeypatch, offline, stored):
+    ds = (_live_detail if stored else _fresh_live_detail)(tmp_path, monkeypatch, [])
+    _offline_then_live(ds, monkeypatch, ds.load if offline == "load" else lambda: ds.save(["python314"]))
+    said = ds.staleness().reason
+    ds.load()
+
+    assert said.startswith("offline:")
+    assert (ds.staleness() and ds.staleness().reason) == (
+        None if stored else "no detail partitions yet (sweep pending)"
+    )
+
+
+def test_an_offline_sweep_does_not_write_over_what_a_sweep_said(tmp_path, monkeypatch):
+    ds = _live_detail(tmp_path, monkeypatch, [])
+    ds.save(["gone"])
+    sweep = ds.staleness()
+
+    _offline_then_live(ds, monkeypatch, lambda: ds.save(["gone"]))
+
+    assert sweep.reason.startswith("one or more") and ds.staleness() == sweep
+
+
+def test_a_category_read_replaces_what_an_earlier_read_said(tmp_path):
+    ds = _cat(tmp_path)
+    ds.load()
+    offline = ds.staleness().reason
+    ds._fetcher = lambda _url: {}
+    ds.load()
+    wired = ds.staleness().reason
+    ds._atomic_write(ds._store_path, "{")
+    ds.load()
+
+    assert offline.startswith("offline:") and wired.startswith("wired fetcher but category not yet populated")
+    assert ds.staleness().reason == "the stored list could not be read" and ds.staleness().last_good_exists
+
+    ds._atomic_write(ds._store_path, "[]")
+    assert ds.load() == [] and ds.staleness() is None
+
+
+def test_with_no_partition_that_can_be_read_the_marker_claims_no_last_good(tmp_path, monkeypatch):
+    ds = _fresh_live_detail(tmp_path, monkeypatch, [])
+    (tmp_path / "detail").mkdir(exist_ok=True)
+    (tmp_path / "detail" / "python314.json").write_text("{")
+
+    assert ds.load() == {}
+    marker = ds.staleness()
+    assert marker.reason == "1 of 1 detail partitions could not be read" and not marker.last_good_exists
+
+
+def test_a_read_that_cannot_write_its_marker_leaves_the_earlier_one(tmp_path, monkeypatch):
+    ds = _cat(tmp_path)
+    ds.load()
+    earlier = ds.staleness()
+    monkeypatch.setattr(ds, "_atomic_write", lambda *_a: (_ for _ in ()).throw(OSError(28, "No space left on device")))
+    ds._fetcher = lambda _url: {}
+    ds.load()
+
+    assert earlier is not None and ds.staleness() == earlier
+
+
+@pytest.mark.parametrize(
+    ("said", "now"),
+    [
+        ("offline: no GitHub-raw fetcher wired (consumer profile)", "no detail partitions yet (sweep pending)"),
+        ("one or more migration detail partitions could not refresh", None),
+    ],
+    ids=["offline", "a-failure"],
+)
+def test_a_marker_from_before_the_key_gives_way_only_when_it_says_offline(tmp_path, monkeypatch, said, now):
+    ds = _fresh_live_detail(tmp_path, monkeypatch, [])
+    (tmp_path / "detail").mkdir(exist_ok=True)
+    ds._staleness_path.write_text(_json.dumps({"stale": True, "reason": said}))
+
+    ds.load()
+
+    assert ds.staleness().reason == (now or said)
+
+
+def test_an_offline_marker_from_before_the_key_goes_when_the_partitions_are_read(tmp_path, monkeypatch):
+    ds = _live_detail(tmp_path, monkeypatch, [])
+    ds._staleness_path.write_text(_json.dumps({"stale": True, "reason": "offline: no GitHub-raw fetcher wired"}))
+
+    assert set(ds.load()) == {"closed_one"} and ds.staleness() is None
+
+
+def test_a_marker_that_cannot_be_removed_does_not_stop_the_read(tmp_path, monkeypatch):
+    ds = _live_detail(tmp_path, monkeypatch, [])
+    _offline_then_live(ds, monkeypatch, ds.load)
+
+    def read_only(*_args, **_kwargs) -> None:
+        raise OSError(30, "Read-only file system")
+
+    monkeypatch.setattr(type(ds._staleness_path), "unlink", read_only)
+
+    assert set(ds.load()) == {"closed_one"}

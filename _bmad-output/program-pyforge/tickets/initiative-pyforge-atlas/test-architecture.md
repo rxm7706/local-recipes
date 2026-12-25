@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: f53c543e00a2b713
-story_count: 193
+source_fingerprint: b218e152b7c29d15
+story_count: 194
 test_file_count: 198
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 193
+- **Stories parsed:** 194
 - **Epics parsed:** 58
 - **Test files inventoried:** 198 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f53c543e00a2b713`
+- **Source fingerprint:** `b218e152b7c29d15`
 
 ## Risk Assessment
 
@@ -347,6 +347,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 10.6 | Make run admission real, or stop claiming it | none observed |
 | 10.7 | the read tools date a refresh store by its file and show its stale marker | none observed |
 | 10.8 | the read tools give the reason of every stale marker | none observed |
+| 10.9 | three stores say when they are stale and only then | none observed |
 | 11.1 | kedro-skills audit-then-adopt (FR-61) | none observed |
 | 11.2 | Publish the real DAG continuously (FR-62) | none observed |
 | 11.3 | Record the `vscode-kedro` verdict (FR-63) | none observed |
