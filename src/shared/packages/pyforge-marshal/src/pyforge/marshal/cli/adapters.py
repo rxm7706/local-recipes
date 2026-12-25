@@ -2305,10 +2305,22 @@ def run_adapters_matrix(
     generated_at = now.isoformat()
     markdown = render_matrix_markdown(rows, hostname=hostname, generated_at=generated_at)
 
-    root = repo_root()
-    matrix_path = (
-        root / "_bmad-output" / "projects" / slug / "planning-artifacts" / "conformance" / "matrix" / f"{hostname}.md"
-    )
+    try:
+        initiative = planning_store.initiative_dir(repo_root(), slug)
+    except planning_store.PlanningStoreError as exc:
+        # The slug names no station, so there is no initiative folder to write in.
+        findings.append(
+            Finding(
+                code="MRS-MATRIX-002",
+                severity=Severity.ERROR,
+                message=(
+                    f"cannot write the tracked conformance matrix: {exc} -- "
+                    "the computed rows are still reported in data.rows"
+                ),
+            )
+        )
+        return _emit(args, data, findings, command="adapters matrix", renderer=_render_text_matrix)
+    matrix_path = initiative / "conformance" / "matrix" / f"{hostname}.md"
     data["path"] = str(matrix_path)
     try:
         fs.ensure_dir(matrix_path.parent)
@@ -2587,9 +2599,22 @@ def run_adapters_models(
     data["unchecked_providers"] = sorted(unchecked)
 
     today = date.today()
-    snapshot_dir = root / "_bmad-output" / "projects" / slug / "planning-artifacts" / "model-lists"
+    snapshot_dir: Path | None = None
+    try:
+        snapshot_dir = planning_store.initiative_dir(root, slug) / "model-lists"
+    except planning_store.PlanningStoreError as exc:
+        # The slug names no station, so there is no initiative folder: no snapshot to compare with, none to write.
+        if args.write:
+            findings.append(
+                Finding(
+                    code="MRS-MDL-004",
+                    severity=Severity.ERROR,
+                    message=f"cannot write the model-list snapshot: {exc}",
+                )
+            )
+    history = _load_snapshot_history(snapshot_dir, before=today) if snapshot_dir is not None else []
     snapshot_diff = None
-    prior_ok_ids = accumulate_last_ok_ids(_load_snapshot_history(snapshot_dir, before=today))
+    prior_ok_ids = accumulate_last_ok_ids(history)
     if prior_ok_ids:
         comparable = frozenset(name for name, result in harness_results.items() if result.status == "ok")
         comparable &= frozenset(prior_ok_ids.keys())
@@ -2609,10 +2634,10 @@ def run_adapters_models(
     def _scan_output(text: str) -> None:
         _scan_text_for_profile_secrets(text, profiles)
 
-    if args.write:
+    if args.write and snapshot_dir is not None:
         write_ids = dict(harness_ids)
         write_status: dict[str, HarnessListStatus] = {name: r.status for name, r in harness_results.items()}
-        last_ok = last_ok_blocks(_load_snapshot_history(snapshot_dir, before=today))
+        last_ok = last_ok_blocks(history)
         same_day_path = snapshot_dir / snapshot_filename_for_date(today)
         same_day_harnesses: Mapping[str, object] | None = None
         if same_day_path.is_file():

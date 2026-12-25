@@ -95,7 +95,7 @@ class RecordingFetch(ModelListFetchPort):
         return HttpGetResult(status_code=self.status, body=body)
 
 
-_SNAPSHOT_DIR = Path("_bmad-output/projects/pyforge-marshal/planning-artifacts/model-lists")
+_SNAPSHOT_DIR = planning_store.initiative_dir(Path(), "pyforge-marshal") / "model-lists"
 _TEST_KEY_ENV = "MODEL_LIST_TEST_KEY_84_2"
 
 
@@ -132,12 +132,13 @@ def _run_models_cli(
     fmt: str = "json",
     write: bool = False,
     overlay_errors: tuple[str, ...] = (),
+    slug: str = "pyforge-marshal",
 ) -> int:
     """``run_adapters_models`` against ``root`` with the fetch port injected
     (the handler parameter, Story 84.2) and a real filesystem."""
     monkeypatch.setattr(adapters_cli, "repo_root", lambda: root)
     monkeypatch.setattr(adapters_cli, "load_profiles", lambda _root: (profiles, overlay_errors))
-    args = argparse.Namespace(slug="pyforge-marshal", format=fmt, write=write)
+    args = argparse.Namespace(slug=slug, format=fmt, write=write)
     return adapters_cli.run_adapters_models(args, fs=LocalFs(), fetch=fetch)
 
 
@@ -682,6 +683,70 @@ def test_models_cli_write_snapshot(monkeypatch, tmp_path):
     assert code == 0
     payload = _read_snapshot(tmp_path, date.today())
     assert payload["harnesses"] == {"cursor": {"status": "ok", "ids": ["m1"]}}
+
+
+class _FirstDay(date):
+    @classmethod
+    def today(cls) -> date:
+        return date(2026, 1, 1)
+
+
+def test_models_cli_writes_in_the_initiative_folder_and_a_later_day_compares_with_it(monkeypatch, tmp_path, capsys):
+    """Marshal bug 139.31: the snapshot goes to the station's initiative folder, the run of a later day finds it
+    there, and neither leaves a ``projects/<slug>/planning-artifacts`` folder, the v6 store's place."""
+    planning_store.initiative_dir(tmp_path, "pyforge-marshal").mkdir(parents=True)
+    profiles = {"cursor": _cursor_profile()}
+    with monkeypatch.context() as first_day:
+        first_day.setattr(adapters_cli, "date", _FirstDay)
+        code = _run_models_cli(first_day, tmp_path, profiles, fetch=FakeFetch(command_output="a - A\n"), write=True)
+    first = json.loads(capsys.readouterr().out)
+    assert code == 0
+    assert first["data"]["snapshot_path"] == (_SNAPSHOT_DIR / "model-list-2026-01-01.json").as_posix()
+    assert _read_snapshot(tmp_path, date(2026, 1, 1))["harnesses"] == {"cursor": {"status": "ok", "ids": ["a"]}}
+
+    code = _run_models_cli(
+        monkeypatch, tmp_path, profiles, fetch=FakeFetch(command_output="a - A\nb - B\n"), write=True
+    )
+
+    second = json.loads(capsys.readouterr().out)
+    assert code == 0
+    assert "since previous snapshot:\n  [cursor]\n    + b" in second["data"]["report"]
+    assert not (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").exists()
+
+
+@pytest.mark.parametrize("write", [True, False])
+def test_models_cli_of_a_slug_that_names_no_station_writes_no_snapshot(monkeypatch, tmp_path, capsys, write):
+    """Marshal bug 139.31: such a slug has no initiative folder. The report is still made, a snapshot in the v6
+    store's place is not compared with, and ``--write`` ends in a finding instead of a file."""
+    v6 = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / "model-lists"
+    v6.mkdir(parents=True)
+    (v6 / "model-list-2026-01-01.json").write_text(
+        json.dumps({"date": "2026-01-01", "harnesses": {"cursor": {"status": "ok", "ids": ["a"]}}}), encoding="utf-8"
+    )
+    before = sorted(tmp_path.rglob("*"))
+
+    code = _run_models_cli(
+        monkeypatch,
+        tmp_path,
+        {"cursor": _cursor_profile()},
+        fetch=FakeFetch(command_output="a - A\nb - B\n"),
+        write=write,
+        slug="acme",
+    )
+
+    envelope = json.loads(capsys.readouterr().out)
+    assert "[cursor] listed 2 model id(s)" in envelope["data"]["report"]
+    assert "since previous snapshot" not in envelope["data"]["report"]
+    assert "snapshot_path" not in envelope["data"]
+    assert sorted(tmp_path.rglob("*")) == before
+    findings = [(f["code"], f["severity"]) for f in envelope["findings"]]
+    if write:
+        assert findings == [("MRS-MDL-004", "error")]
+        assert "'acme' names no initiative" in envelope["findings"][0]["message"]
+        assert code != 0
+    else:
+        assert findings == []
+        assert code == 0
 
 
 def test_models_cli_prior_snapshot_diff(monkeypatch, tmp_path, capsys):

@@ -12223,3 +12223,15 @@ status: open
   severity: low
   promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave bug 142.7
   status: open
+
+### DW-marshal-139-31-1: `marshal adapters matrix` and `models --write` still write under `_bmad-output/projects/<slug>/planning-artifacts/`, recreating the v6 folder, because marshal:AD-37 sets that place
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/bug-two-commands-leave-the-v6-folder-and-write-in-the-station-s-result.md`
+  summary: `marshal adapters matrix` and `models --write` still write under `_bmad-output/projects/<slug>/planning-artifacts/`, recreating the v6 folder, because marshal:AD-37 sets that place
+  evidence: 2026-12-18, lane M and the separate review of steward Story 165.9. marshal:AD-37 says the conformance matrix is a tracked artifact keyed by host at `planning-artifacts/conformance/matrix/<hostname>.md`; moving it to the initiative folder needs that AD change (`cli/adapters.py` lines 372 and 400 word it).
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:372
+  origin: DW-steward-165-9-7 (steward Story 165.9, 2026-12-18), written again here because the fix is in marshal's code
+  severity: medium
+  promoted: 2026-12-25 — written by hand from DW-steward-165-9-7, with an id the lead gave bug 139.31
+  status: resolved
+  resolution: 2026-12-25 — fixed: marshal bug 139.31. `adapters matrix` writes `conformance/matrix/<hostname>.md` in the station's initiative folder (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2309, src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2323) and `adapters models --write` writes `model-lists/` there (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2604), the place marshal:AD-37 now names. For a slug that names no station the first ends in `MRS-MATRIX-002` and the second in `MRS-MDL-004` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2610, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py:977), and neither writes a file. Tests `src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_matrix_is_written_in_the_stations_initiative_folder`, `src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_matrix_of_a_slug_that_names_no_station_writes_nothing_and_says_so`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_list_refresh.py::test_models_cli_writes_in_the_initiative_folder_and_a_later_day_compares_with_it`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_list_refresh.py::test_models_cli_of_a_slug_that_names_no_station_writes_no_snapshot`

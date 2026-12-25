@@ -11398,7 +11398,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 3911e80bca06 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-25 — duplicate of DW-marshal-139-31-1: the fix is in marshal's code (marshal bug 139.31, src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2323), so marshal's row names the tests and carries the proof
   verified: 2026-12-18 — still-open — `marshal adapters matrix` still writes under `planning-artifacts/conformance/matrix/` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:372, read 2026-12-18); moving it needs a change to marshal:AD-37, a requirement change in marshal's code, not this lane's
 
 ### DW-steward-165-9-8: `is_tracked_story_spec_path` knows only v6 story specs, so the pre-verify frontmatter collapse (MRS-GATE-022, Story 96.1) never runs on a ticket-tree plan
