@@ -5228,3 +5228,33 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: doctor Story 89.2, written by hand
   severity: low
   status: open
+
+### DW-doctor-89-6-1: The branch sweep deletes a branch on origin whatever commit it holds by then, so a commit pushed during a sweep is left on no ref there
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: The branch sweep deletes a branch on origin whatever commit it holds by then, so a commit pushed during a sweep is left on no ref there
+  evidence: 2026-12-24. `delete_remote_branch` runs `git push origin :<ref>` with no expected old value (`scripts/worktree_sweep.py:1418`). `classify_remote_branches` reads the heads first (`scripts/worktree_sweep.py:1152`), and `execute_remote_deletes` writes the archive twin for the tip it read (`scripts/worktree_sweep.py:1445`) before it deletes (`scripts/worktree_sweep.py:1456`); `run_retire_branches` does the same (`scripts/worktree_sweep.py:1533`, `:1541`). A probe on a throwaway bare repository, with a squash-merged branch and a `merged` pull request: a commit pushed before the sweep read the branch ended under `refs/tags/archive/heads/<branch>`; a commit pushed after that read and before the delete was on no ref of the bare repository afterwards, with no finding and the row still `DELETE`. The script at `7e5c93b2` gave the same two outcomes. The delete code is shared by each `DELETE` row, whatever its reason (read, not run for the other reasons). Possible fix, not tried: delete with `--force-with-lease=<ref>:<sha>`, so origin refuses when the branch has moved, and report that row as kept.
+  location: scripts/worktree_sweep.py:1418
+  origin: doctor bug 89.6, written by hand
+  severity: medium
+  status: open
+### DW-doctor-89-6-2: A checkout that lacks an epic's folder or its ticket list can still give a wrong DELETE in the branch sweep
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: A checkout that lacks an epic's folder or its ticket list can still give a wrong DELETE in the branch sweep
+  evidence: 2026-12-24. The reviewer's probe gave each station the key 24.2, open at steward and done at the others, and a closed pull request on a branch that names no station. With steward's whole epic folder gone, or its `tickets/` folder gone, the branch read DELETE and no station was named as unreadable; bug 89.6 covers the initiative's folder and list alone. A sparse or damaged checkout does this, and by reading so would a checkout behind `origin/main` that lacks a new epic. Counting each epic folder with no list as unreadable would not do as it stands: steward has five epics with no tickets yet.
+  location: scripts/worktree_sweep.py:313
+  origin: doctor bug 89.6, its independent review; written by hand
+  severity: low
+  status: open
+
+### DW-doctor-89-6-3: The branch sweep does not protect a branch that is the base of an open pull request
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: The branch sweep does not protect a branch that is the base of an open pull request
+  evidence: 2026-12-24. The script asks GitHub for the head branch of each pull request (`headRefName`) and never for its base, so a merged branch that another open pull request targets can read DELETE. Read in the code by the reviewer, not run.
+  location: scripts/worktree_sweep.py:1005
+  origin: doctor bug 89.6, its independent review; written by hand
+  severity: low
+  status: open
+

@@ -231,19 +231,19 @@ def _closed_pr_verdict(
     statuses: dict[str, str],
     unreadable: tuple[str, ...] = (),
 ):
-    """The verdict on a closed-PR ``branch`` over ticket trees where each station of ``statuses`` holds Story 24.2 and
-    the tree of each station in ``unreadable`` fails to read, through the script's own ``load_ledgers``; the ancestor
-    test reads false."""
-    monkeypatch.setattr(
-        ws.planning_store,
-        "initiative_dir",
-        lambda _root, station: tmp_path if station in statuses or station in unreadable else tmp_path / "absent",
-    )
+    """The verdict on a closed-PR ``branch`` over ticket trees where each station of ``statuses`` holds Story 24.2, the
+    tree of each station in ``unreadable`` fails to read and every other station holds no Story, through the script's own
+    ``load_ledgers``; the ancestor test reads false."""
+    for station in ws.STATIONS:
+        ticket_list = tmp_path / station / "tickets" / "tickets.toml"
+        ticket_list.parent.mkdir(parents=True, exist_ok=True)
+        ticket_list.write_text("", encoding="utf-8")
+    monkeypatch.setattr(ws.planning_store, "initiative_dir", lambda _root, station: tmp_path / station)
 
     def read_statuses(_root, station):
         if station in unreadable:
             raise ws.ticket_tree.TicketTreeError("made failure")
-        return [SimpleNamespace(ref="24.2", status=statuses[station])]
+        return [SimpleNamespace(ref="24.2", status=statuses[station])] if station in statuses else []
 
     monkeypatch.setattr(ws.ticket_tree, "read_statuses", read_statuses)
     monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
@@ -308,7 +308,7 @@ def test_a_branch_that_names_no_station_reads_every_holder_not_the_first_two(
         "named-station-lacks-the-key",
         "one-holder-open",
         "one-holder-done",
-        "no-station-has-a-tree",
+        "no-station-holds-24-2",
         "no-holder-of-the-key",
     ],
 )
@@ -326,7 +326,8 @@ def test_a_named_station_and_a_single_or_absent_holder_read_as_before(
         ("feature/24-2-some-story", {"atlas": "done", "mason": "done"},
          ("INSPECT", "pull request closed but story is done at atlas, done at mason, unreadable at steward")),
         ("feature/24-2-some-story", {"atlas": "blocked"}, ("INSPECT", "pull request closed but story is blocked")),
-        ("feature/24-2-some-story", {}, ("INSPECT", "pull request closed but story is not-in-ledger")),
+        ("feature/24-2-some-story", {},
+         ("INSPECT", "pull request closed but story is not-in-ledger, unreadable at steward")),
         ("dispatch/pyforge-atlas/24.2", {"atlas": "done"}, _DONE_VERDICT),
     ],
     ids=["one-done-holder", "two-done-holders", "one-open-holder", "no-readable-holder", "named-station"],
@@ -336,6 +337,237 @@ def test_a_station_whose_tree_cannot_be_read_may_hold_any_key(
 ):
     """Doctor bug 89.4: a branch that names no station does not read done while one station's tree cannot be read."""
     assert _closed_pr_verdict(monkeypatch, tmp_path, branch, statuses, unreadable=("steward",)) == expected
+
+
+def _pr(number: int, state: str, head: str = "feature-x") -> dict[str, object]:
+    return {"headRefName": head, "state": state, "number": number, "isCrossRepository": False}
+
+
+def _gh_reader(monkeypatch: pytest.MonkeyPatch, pull_requests: list[dict[str, object]]):
+    """``github_pr_reader`` over a made ``gh pr list``, which answers with ``pull_requests`` in the order given, each
+    cut to the fields ``--json`` asks for; also returns the command lines it was sent."""
+    asked: list[list[str]] = []
+
+    def run(command, **_kwargs):
+        asked.append(command)
+        fields = command[command.index("--json") + 1].split(",")
+        rows = [{key: value for key, value in entry.items() if key in fields} for entry in pull_requests]
+        return SimpleNamespace(stdout=json.dumps(rows))
+
+    monkeypatch.setattr(ws, "subprocess", SimpleNamespace(run=run, SubprocessError=subprocess.SubprocessError))
+    return ws.github_pr_reader(), asked
+
+
+def _made_pr_verdict(reader, branch: str = "feature-x") -> tuple[str, str]:
+    return ws.verdict_for_remote_branch(
+        branch,
+        "0" * 40,
+        pr_reader=reader,
+        checked_out=set(),
+        dispatch_live=set(),
+        ledgers={},
+        protected_prefixes=frozenset(),
+    )
+
+
+@pytest.mark.parametrize("others", [("MERGED",), ("CLOSED",), ("MERGED", "CLOSED")])
+def test_a_branch_with_an_open_pull_request_reads_keep(monkeypatch: pytest.MonkeyPatch, others: tuple[str, ...]):
+    """Doctor bug 89.6: the reader kept the last pull request listed for a branch name. Each order of the list, with
+    the open one older and newer than the rest."""
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    for open_number in (1, 9):
+        pull_requests = [_pr(open_number, "OPEN"), *(_pr(5 + i, state) for i, state in enumerate(others))]
+        for order in itertools.permutations(pull_requests):
+            reader, _ = _gh_reader(monkeypatch, list(order))
+            assert _made_pr_verdict(reader) == ("KEEP", "open pull request head"), order
+
+
+@pytest.mark.parametrize(
+    ("older", "newest", "expected"),
+    [
+        ("MERGED", "CLOSED", ("INSPECT", "pull request closed but story is not-in-ledger")),
+        ("CLOSED", "MERGED", ("DELETE", "pull request merged")),
+    ],
+)
+def test_with_no_open_pull_request_the_newest_one_decides(
+    monkeypatch: pytest.MonkeyPatch, older: str, newest: str, expected: tuple[str, str]
+):
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    pair = [_pr(3, older), _pr(12, newest)]
+    for order in (pair, pair[::-1]):
+        reader, _ = _gh_reader(monkeypatch, order)
+        assert _made_pr_verdict(reader) == expected, order
+
+
+@pytest.mark.parametrize("state", ["OPEN", "MERGED", "CLOSED"])
+def test_a_branch_with_one_pull_request_reads_as_before(monkeypatch: pytest.MonkeyPatch, state: str):
+    reader, _ = _gh_reader(monkeypatch, [_pr(4, state)])
+    assert reader("feature-x") == {"state": state.lower(), "head": "feature-x"}
+    assert reader("other") is None
+
+
+@pytest.mark.parametrize("ancestor", [False, True])
+def test_a_list_that_reaches_its_limit_deletes_no_branch(monkeypatch: pytest.MonkeyPatch, ancestor: bool):
+    """A list that reaches its limit may be cut, and a pull request outside it may be an open one."""
+    monkeypatch.setattr(ws, "PR_LIST_LIMIT", 2, raising=False)
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: ancestor)
+    reader, asked = _gh_reader(monkeypatch, [_pr(2, "MERGED", "merged-branch"), _pr(1, "OPEN", "open-branch")])
+    cut = ("INSPECT", "the pull request list reached its limit of 2, so an open pull request may be missing from it")
+    assert _made_pr_verdict(reader, "merged-branch") == cut
+    assert _made_pr_verdict(reader, "branch-with-no-listed-pull-request") == cut
+    assert _made_pr_verdict(reader, "open-branch") == ("KEEP", "open pull request head")
+    assert asked[0][asked[0].index("--limit") + 1] == "2"
+
+
+def test_a_list_below_its_limit_is_read_as_whole(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(ws, "PR_LIST_LIMIT", 3, raising=False)
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    reader, _ = _gh_reader(monkeypatch, [_pr(2, "MERGED", "merged-branch"), _pr(1, "OPEN", "open-branch")])
+    assert _made_pr_verdict(reader, "merged-branch") == ("DELETE", "pull request merged")
+    assert reader("branch-with-no-listed-pull-request") is None
+
+
+def _gh_on_path(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, body: str | None) -> None:
+    """PATH holds one ``gh``, a shell script that runs ``body``; for ``None`` it holds no ``gh``."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    if body is not None:
+        gh = bin_dir / "gh"
+        gh.write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+        gh.chmod(0o755)
+    monkeypatch.setenv("PATH", str(bin_dir))
+
+
+def _assert_no_delete_for_an_unread_list(monkeypatch: pytest.MonkeyPatch, how: str) -> None:
+    reader = ws.github_pr_reader()
+    reason = (
+        f"the pull request list could not be read from gh ({how}), so an open pull request may be missing from it: "
+        "check gh"
+    )
+    for ancestor in (True, False):
+        monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha, value=ancestor: value)
+        assert _made_pr_verdict(reader) == ("INSPECT", reason), ancestor
+    assert _made_pr_verdict(reader, "main")[0] == "KEEP"
+
+
+@pytest.mark.parametrize(
+    ("body", "how"),
+    [(None, "FileNotFoundError"), ("printf 'HTTP 502'", "JSONDecodeError"), ("exit 0", "JSONDecodeError")],
+    ids=["no-gh", "not-json", "no-output"],
+)
+def test_a_list_whose_read_raises_deletes_no_branch(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, body: str | None, how: str
+):
+    """Doctor bug 89.6: a failed read returned an empty list, so a tip on origin/main read DELETE."""
+    _gh_on_path(monkeypatch, tmp_path, body)
+    _assert_no_delete_for_an_unread_list(monkeypatch, how)
+
+
+def test_an_answer_that_is_not_a_list_deletes_no_branch(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    _gh_on_path(monkeypatch, tmp_path, """printf '{"message": "rate limited"}'""")
+    _assert_no_delete_for_an_unread_list(monkeypatch, "the answer is not a list")
+
+
+@pytest.mark.parametrize(
+    "body",
+    ["exit 1", """printf '[{"headRefName": "feature-x", "state": "MER'; exit 1""", "printf '[]'; exit 1"],
+    ids=["no-output", "part-of-a-list", "an-empty-list"],
+)
+def test_a_gh_that_exits_non_zero_deletes_no_branch(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, body: str):
+    _gh_on_path(monkeypatch, tmp_path, body)
+    _assert_no_delete_for_an_unread_list(monkeypatch, "CalledProcessError")
+
+
+def test_a_caller_s_own_facts_read_as_before(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """A caller that passes its own ``states`` or ``pr_reader`` needs no ``gh``."""
+    _gh_on_path(monkeypatch, tmp_path, None)
+    reader = ws.github_pr_reader({"feature-x": {"state": "merged", "head": "feature-x"}})
+    assert reader("other") is None
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    assert _made_pr_verdict(reader) == ("DELETE", "pull request merged")
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: True)
+    assert _made_pr_verdict(ws.github_pr_reader({}))[0] == "DELETE"
+    assert _made_pr_verdict(lambda _branch: None)[0] == "DELETE"
+
+
+def test_a_merged_or_closed_pull_request_from_a_fork_does_not_decide_a_branch_here(monkeypatch: pytest.MonkeyPatch):
+    """A fork's branch may carry the name of one on origin; its pull request says nothing of the commits here. An open
+    one still reads KEEP."""
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    fork_merged = {**_pr(9, "MERGED"), "isCrossRepository": True}
+    reader, _ = _gh_reader(monkeypatch, [fork_merged, _pr(3, "CLOSED")])
+    assert _made_pr_verdict(reader) == ("INSPECT", "pull request closed but story is not-in-ledger")
+    reader, _ = _gh_reader(monkeypatch, [fork_merged, {**_pr(10, "CLOSED"), "isCrossRepository": True}])
+    assert _made_pr_verdict(reader) == ("INSPECT", "unmerged with no open PR and no ledger decision")
+    reader, _ = _gh_reader(monkeypatch, [{**_pr(9, "OPEN"), "isCrossRepository": True}, _pr(3, "MERGED")])
+    assert _made_pr_verdict(reader) == ("KEEP", "open pull request head")
+
+
+def _every_station_holds_one_key(root: Path) -> None:
+    """A real store: each station holds Story 24.2, steward's blocked and the others done."""
+    from pyforge.testing_kit import ticket_store as kit
+
+    kit.build_store(
+        root,
+        [
+            kit.Initiative(
+                station,
+                [
+                    kit.Epic(
+                        24,
+                        "Shared",
+                        [
+                            kit.Entry(
+                                2, "Same key", story={}, plan=kit.Plan(status="blocked" if station == "steward" else "done")
+                            )
+                        ],
+                    )
+                ],
+            )
+            for station in ws.STATIONS
+        ],
+    )
+
+
+@pytest.mark.parametrize("lacks", ["nothing", "the initiative folder", "the ticket list"])
+def test_a_station_whose_initiative_or_ticket_list_is_missing_counts_as_unreadable(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys, lacks: str
+):
+    """Doctor bug 89.6: such a station held no key and was not counted, so a Story open there held no branch."""
+    _every_station_holds_one_key(tmp_path)
+    initiative = ws.planning_store.initiative_dir(tmp_path, "steward")
+    if lacks == "the initiative folder":
+        shutil.rmtree(initiative)
+    elif lacks == "the ticket list":
+        (initiative / "tickets" / "tickets.toml").unlink()
+    monkeypatch.setattr(ws, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    ledgers = ws.load_ledgers()
+
+    def verdict(branch: str) -> tuple[str, str]:
+        return ws.verdict_for_remote_branch(
+            branch,
+            "0" * 40,
+            pr_reader=lambda _branch: {"state": "closed"},
+            checked_out=set(),
+            dispatch_live=set(),
+            ledgers=ledgers,
+            protected_prefixes=frozenset(),
+        )
+
+    others = ", ".join(f"done at {station}" for station in sorted(ws.STATIONS) if station != "steward")
+    if lacks == "nothing":
+        holders = ", ".join(
+            f"{'blocked' if station == 'steward' else 'done'} at {station}" for station in sorted(ws.STATIONS)
+        )
+        absent_key = "not-in-ledger"
+    else:
+        holders = f"{others}, unreadable at steward"
+        absent_key = "not-in-ledger, unreadable at steward"
+    assert verdict("feature/24-2-x") == ("INSPECT", f"pull request closed but story is {holders}")
+    assert verdict("feature/99-9-x") == ("INSPECT", f"pull request closed but story is {absent_key}")
+    assert verdict("dispatch/pyforge-atlas/24.2") == _DONE_VERDICT
+    assert ("steward: could not read its ticket tree" in capsys.readouterr().err) == (lacks != "nothing")
 
 
 # --- git + bare-remote fixtures (Story 87.1) ---------------------------------
