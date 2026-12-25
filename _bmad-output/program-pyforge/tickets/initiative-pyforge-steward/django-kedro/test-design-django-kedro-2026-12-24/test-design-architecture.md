@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Architectural concerns, testability gaps and NFR requirements for the team that will build the first release. It is a contract between test design and engineering on what must exist before test development begins.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.8.0, spine 1.1.0 and rulings 27 to 42
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.9.0, spine 1.2.0, the design's version 1.2.0 and rulings 27 to 59
 **Author:** Murat, Master Test Architect
 **Status:** Architecture Review Pending
 **Project:** django-kedro (working name; the product has no name yet)
@@ -60,7 +60,7 @@ load stands in for it (ruling 35).
 - **Total risks**: 45
 - **High-priority (≥6)**: 27, of which 4 score 9. Rulings 39 to 42 moved none of them
   ([why](#scores-after-rulings-39-to-42))
-- **Test effort**: about 644 test cases in 76 scenarios; about 23 to 37 weeks for one engineer, 13 to 21 weeks for two
+- **Test effort**: about 652 test cases in 77 scenarios; about 23 to 37 weeks for one engineer, 13 to 21 weeks for two
   `[ASSUMPTION: a person writes the tests; nobody has estimated any epic]`
 
 ---
@@ -71,14 +71,17 @@ load stands in for it (ruling 35).
 
 **Pre-Implementation Critical Path** - these must be done before integration tests can be written.
 
-1. **R-015, R-027, R-028: trials before epics** - Build the thin path, run the containment trial and the reference run,
+1. **R-015, R-027, R-028: trials before the build** - Build the thin path, run the containment trial and the reference run,
    and record a pass or fail on every row before the rest of release Run is built. `E16`, with the sign-in and
-   registration it needs from `E22`, is built beside the thin path (ruling 30). The pass and fail lines are in the QA
+   registration it needs from `E22`, is built beside the thin path (ruling 30). Run is sliced into Stories before
+   the trials are read, and a trial's result may rewrite a Story (ruling 55). The pass and fail lines are in the QA
    document (recommended owner: Winston with the `E01` owner).
 2. **Testability seams** - Add the six seams in [Blockers to Fast Feedback](#1-blockers-to-fast-feedback-what-we-need-from-architecture) to the spine. Without them the time-based, crash-based and network-based rules cannot be tested on purpose (recommended owner: Winston).
-3. **R-044: test machines** - Name who runs a disposable virtual machine set up by the root step, and a second machine,
-   and where their lanes run. No stage waits for a host with SELinux: such a host is called untested until the
-   containment trial has passed on one (recommended owner: Steward and the operator).
+3. **R-044: second machine** - Ruling 48 settles the hosts of the trials: the estate workstation, and a local virtual
+   machine set up by the root step. The trials run there by hand, and a runner of the estate's own waits until the
+   product's folder has a private repository (ruling 59). Still open: name who runs the second
+   machine that Run needs at its end, and where its lanes run. No stage waits for a host with SELinux: such a host is
+   called untested until the containment trial has passed on one (recommended owner: Steward and the operator).
 4. **Missing pass lines** - Set what "size" means in INV-31, and, before release Prove, the run caps that let the
    reference load start (django-kedro:AD-22). The disk has its line now: the kernel holds the default limit and a
    ceiling (django-kedro:AD-9). Each OKR band is a proposal until its figure has been measured (ruling 35) (recommended
@@ -104,10 +107,10 @@ load stands in for it (ruling 35).
 
 ### INFO ONLY - Solutions Provided (Review, No Decisions Needed)
 
-1. **Test strategy**: unit and PostgreSQL tests on every change; real containers on every change in trial mode; a whole installed machine nightly; two machines weekly and before a stage.
+1. **Test strategy**: unit and PostgreSQL tests on every change; real containers on every change in trial mode; the two trials by hand (ruling 59); a whole installed machine nightly; two machines weekly and before a stage.
 2. **Tooling**: pytest, pytest-django, playwright-python (Chromium). The gaps are listed in the QA document.
 3. **Tiered CI/CD**: every change (about 15 minutes), nightly (about 3 hours), weekly (about 6 hours), before a stage (about 2 working days with the manual walks).
-4. **Coverage**: 76 scenarios, P0 to P3, with a map of all 31 invariants.
+4. **Coverage**: 77 scenarios, P0 to P3, with a map of all 31 invariants.
 5. **Quality gates**: 12 machine-checkable gates, `QG-001` to `QG-012`, in the QA document's Exit Criteria.
 
 **What we need from team:** review and acknowledge.
@@ -284,14 +287,14 @@ The rulings moved no score. The spine moved one: R-045.
    - **Impact if not fixed**: INV-31 has no pass line.
    - **Owner**: Winston, design. **Timeline**: Run.
 6. **Guild flag rule against the island**
-   - **Current problem**: the estate's test governance says to exercise both flag states through `pyforge.testing_kit.flags`; django-kedro:AD-1 forbids any `pyforge` import.
-   - **Required change**: rule that the product carries its own flag fixture, or allow a test-only exception.
-   - **Impact if not fixed**: one of the two rules is broken by the first flag test.
-   - **Owner**: Steward and operator. **Timeline**: `E22`.
+   - **Answered**: ruling 54. The estate's test governance names `pyforge.testing_kit.flags`, and django-kedro:AD-1 forbids
+     any `pyforge` import. So the product carries a flag fixture of its own, and tests every capability with its flag on
+     and off.
+   - **Owner**: `E22` owner. **Timeline**: `E22`.
 7. **Client version matrix**
    - **Current problem**: the client supports Python 3.11 and later (django-kedro:AD-28); every environment of the
      estate resolves Python 3.14 only.
-   - **Required change**: the product's own lock (django-kedro:AD-56) carries test environments for 3.11 to 3.13 and
+   - **Required change**: the product's own lock (ruling 49, django-kedro:AD-56) carries test environments for 3.11 to 3.13 and
      pandas 2 and 3.
    - **Impact if not fixed**: the client is untested where projects run.
    - **Owner**: Steward. **Timeline**: `E01`.
@@ -310,7 +313,7 @@ The rulings moved no score. The spine moved one: R-045.
 - Extension points are protocols with one suite each, so a test-only part can stand in (django-kedro:AD-7).
 - Import rules enforced in CI keep Kedro out of the service (django-kedro:AD-57, INV-1).
 - Refusals have one code list shared by API, console and command line, so they can be enumerated (INV-30).
-- The design gives each live state a sketch, and a focus order for each moment.
+- The design gives each run state its words in a table, most live states a sketch, and each moment a focus order.
 
 #### Accepted Trade-offs (No Action Required)
 
@@ -397,7 +400,7 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 **Mitigation Strategy:**
 
-1. Prove the sealed shape and the account split before any epic (containment trial).
+1. Prove the sealed shape and the account split before the rest of release Run is built (containment trial).
 2. Keep one container shape for every job kind (django-kedro:AD-9).
 3. If a row fails, take the spine's fallback for that row and run the trial again. A virtual machine is the last
    fallback of one row only, a job that reaches another job (ruling 40).
@@ -535,7 +538,8 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 2. Keep each secret to the project and the repository address that it was entered for (django-kedro:AD-12).
 3. From `E05` on, refuse every new run of a commit that an owner blocked (ruling 42, django-kedro:AD-46).
 
-**Owner:** `E01`, `E20`, `E05` owners. **Timeline:** branches in Run, addresses in Watch, blocked commits in Repeat.
+**Owner:** `E01`, `E20`, `E05` owners. **Timeline:** branches and addresses in Run, secrets kept to their address in
+Watch, blocked commits in Repeat.
 **Status:** Planned. **Verification:** commit by id from an unlisted branch, from page, API and timer; code from an
 earlier address; a blocked commit.
 
@@ -612,16 +616,17 @@ grants (ruling 29).
 
 #### Assumptions
 
-1. `[ASSUMPTION: the spine, version 1.1.0, is the architecture to be built; PRD 1.8.0 has taken over the six points in
-   which it departed from version 1.7.0]`
+1. `[ASSUMPTION: the spine, version 1.2.0, is the architecture to be built; its table of differences holds no row on PRD
+   1.9.0 since ruling 52]`
 2. `[ASSUMPTION: every control is planned, not satisfied, because no code exists; a risk is therefore scored from the gap statements and trial rows of the sources]`
-3. `[ASSUMPTION: the product's code and CI live in one folder of the foundry and are published to a public repository (django-kedro:AD-56)]`
+3. `[ASSUMPTION: the product's test lanes are defined in its folder, which stands in this public repository until it moves to the foundry (ruling 57, django-kedro:AD-56)]`
 
 #### Dependencies
 
 1. Thin path (root step, supervisor, door with relay, runner, the import of a file, a command that calls operations) -
    required before the containment trial. `E16` is built beside it (ruling 30).
-2. Disposable virtual machine, second machine - required before Run is declared done.
+2. The virtual machine of the trials (ruling 48) - required before the trials. A second machine, and a name for who runs
+   it - required before Run is declared done.
 3. An accessibility scanner, a Windows machine with NVDA and a Mac with VoiceOver - required before Run is declared done.
 4. The estate provider's offline access (spine open question) - required before Repeat.
 
@@ -630,7 +635,7 @@ grants (ruling 29).
 - **Risk**: the containment trial fails a row.
   - **Impact**: the job shape, account split or relay changes, and so do the tests built on it.
   - **Contingency**: take the spine's "Then" for that row; write tests at the door and operation level, which survive a change of container shape.
-- **Risk**: one maintainer and about 644 test cases.
+- **Risk**: one maintainer and about 652 test cases.
   - **Impact**: lanes are skipped to move on.
   - **Contingency**: build P0 rows of a stage before its P1 rows; gates refuse a stage without them.
 
@@ -641,7 +646,7 @@ grants (ruling 29).
 **Next Steps for Architecture Team:**
 
 1. Settle the five blockers.
-2. Settle what is open of the seven improvements: items 5, 6 and 7, and the matrix of item 4.
+2. Settle what is open of the seven improvements: items 5 and 7, and the matrix of item 4.
 3. Run the trials and record each row.
 
 **Next Steps for QA Team:**

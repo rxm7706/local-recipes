@@ -97,7 +97,7 @@ flowchart TD
 | A dataset | `/p/churn/datasets/scores/` | Datasets, a receipt | Its versions, and which one was in use on a day | E19 |
 | A dataset version | `/p/churn/datasets/scores/v31/` | Dataset, receipt, dashboard | Which run wrote it, what it holds, who reads it | E04, E19 |
 | Access | `/p/churn/access/` | Project tab | The project's reporting tokens; from `E05` on, who may see, run and manage, and which projects may read | E05, E16 |
-| Project settings | `/p/churn/settings/` | Project tab | Branches whose commits may run and, from `E05` on, blocked commits; packages that may be built from source; secrets, limits, places, own links, first page | E01, E05, E20, ruling 15 |
+| Project settings | `/p/churn/settings/` | Project tab | The repository address; branches whose commits may run and, from `E05` on, blocked commits; packages that may be built from source; secrets, limits, places, own links, first page | E01, E05, E20, ruling 15 |
 | Dashboards | `/p/churn/dashboards/` | Project tab | Dashboards of the project, with the versions each shows | Part, ruling 15 |
 | Kedro-Viz hand-off | `/p/churn/pipelines/scoring/explore/` | "Open in" | Leave for a page the project controls | E02, part |
 | Administration | `/administration/` | The person's menu | Health, people and sign-in, limits, record and audit, appearance | E01, E21, E22 |
@@ -214,7 +214,7 @@ Behaviour only. Looks are in [DESIGN.md](DESIGN.md#components); all sixteen are 
 | `waiting` | Waiting for an approver, since when (E09) | Cancel; an approver decides |
 | `waiting`, after a change | This request changed at 10:51, so its approval no longer counts (E09) | An approver decides again |
 | `rejected` | Rejected by whom, with the reason (E09) | Change and run |
-| `queued` | Queued, 2nd in line. All 4 places are busy | Cancel |
+| `queued` | Queued, 2nd in line, and why: the limits of the runs that are going fill the memory that runs have on this machine (`E01`, line 13) | Cancel |
 | `running` | Running, 4 of 8 nodes done, 1 min 12 s of 1 hour | Cancel, pause updates |
 | `running`, after a cancel | Cancelling. Its processes have up to 30 s to stop | Nothing |
 | `succeeded` | Succeeded, and how many versions it wrote | Replay, change and run, compare, export |
@@ -237,7 +237,7 @@ else the button is absent.
 reports no nodes, THEN the console shall mark every node "Not reported" and shall show no progress figure.
 
 **A refusal.** Each names its reason and one next act (INV-30), at the field, on the receipt or in the API's answer.
-Seven that no sketch shows:
+Eight that no sketch shows:
 
 | What is refused | The page says | The next act |
 |---|---|---|
@@ -248,6 +248,7 @@ Seven that no sketch shows:
 | A run of a commit on no listed branch (`E01`, line 16) | Commit c4a1f53 is on no branch that churn lists | Choose a commit on a listed branch |
 | A run of a blocked commit, from `E05` on (`E05`, line 14) | Mirela blocked commit 8e35b31 on 4 Nov 2027 at 10:02 | Choose another commit |
 | A replay (`E07`, line 2) | Run 418 cannot be replayed, and which cause it is: an input was pruned; its branch left the project's list; no listed branch at the new repository address holds its commit; an owner blocked its commit | Change and run |
+| A new repository address from somebody who may see churn and is no owner of it, from `E05` on (`E01`, line 23) | Only an owner of churn can change its repository address. Nothing was changed | An owner changes it in the project's settings |
 
 **A dataset version.** Held: the store has the rows. Pruned: the rows were removed on a day, by a rule; the record
 stays. Unpinned: the store was only told where it is, and it may have changed since.
@@ -295,6 +296,13 @@ which an owner prunes on the page of each dataset. The row then reads "8e35b31, 
 
 **A comparison.** Equal, Different with the rows and columns that changed, or Not comparable with the reason. The first
 sentence of the page counts them.
+
+**A new repository address** (ruling 44). An owner changes the address in *Project settings* (`E01`, line 23). Until
+`E05` that is the one account. For anyone else the button "Change the address" is absent. A dialog first says what
+follows. An earlier commit runs again, in a replay too, only if a listed branch at the new address holds it (`E05`, line
+11). From release Watch on, each secret that was entered for the old address counts as not set until an owner enters it
+again (`E20`, line 8). The address then carries "Changed by Mirela on 4 Nov 2027 at 10:02", and the change is an audit
+event.
 
 **A secret to enter again.** WHEN the repository address of a project has changed, *Project settings* shall show each
 secret that was entered for the old address as "Not set, since the address changed on 4 Nov 2027", and ask an owner to
@@ -679,7 +687,7 @@ outputs. The older run, or the original, stands at the left.
 day?"; the answer, with the run that wrote it; the versions.
 
 - A reviewer has a figure and a date, seldom a version id. The day question answers with what "latest" meant then: the
-  newest version from a run that succeeded, replays left out.
+  newest version from an import or from a run here that succeeded, replays left out (`E04`, line 19).
 - "Written by run churn 287" is the first and largest line on a version.
 - IF an owner imported a version while a run was adding to the one before it, THEN the newest version does not hold the
   import. The dataset page opens with a notice: "v32 does not hold what Ana imported as v31. Run churn 431 built it on
