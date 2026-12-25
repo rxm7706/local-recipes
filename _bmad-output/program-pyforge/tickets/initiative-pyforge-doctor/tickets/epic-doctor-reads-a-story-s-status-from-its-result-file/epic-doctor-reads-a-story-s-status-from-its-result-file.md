@@ -14,7 +14,7 @@ refined: true
 
 ## Description
 
-Minted 2026-12-24 from the station Dream's entry of that date, "A Story whose status sits in a result file is a Story the ledger checks cannot see". BMAD v7.3.0's build writes a result file where earlier builds wrote a plan. Doctor's reader of plan statuses in git history matches plan files only, so `ledger-regression`, a gate in CI, `ledger-direction` and marshal's durability check return nothing for a Story that has only a result file, and the specification linter reads a status from a plan only.
+Minted 2026-12-24 from the station Dream's entry of that date, "A Story whose status sits in a result file is a Story the ledger checks cannot see". BMAD v7.3.0's build writes a result file where earlier builds wrote a plan. Doctor's reader of plan statuses in git history matches plan files only, so `ledger-regression`, a gate in CI, and marshal's durability check return nothing for a Story that has only a result file, `ledger-direction` warns that such a Story is done but not merged (Story 88.1's review), and the specification linter reads a status from a plan only.
 
 ## Outcome
 
