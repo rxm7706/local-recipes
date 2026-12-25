@@ -3070,9 +3070,9 @@ Story 2.5 found a defect beside its question, and the ledger carries it as `DW-a
 
 So:
 
-- **A run that is not due leaves the GitHub store as it is, marker included** (ATLAS-REQ-73, ATLAS-CAP-65; the rule is AD-13's). It still fetches nothing. The marker goes when a refresh reads everything.
+- **A run that is not due leaves the GitHub store as it is, marker included** (ATLAS-REQ-73, ATLAS-CAP-65; the rule is AD-13's). It still fetches nothing. The marker goes with the next refresh that writes the store and leaves none of its own.
 - **A test drives the partly failed refresh and then a run inside the cadence**, and is shown red on the code as it stood.
 
-Not done here, and why: the store is not asked again before its cadence, as the hosts' and the registries' are. That would send the whole universe's requests again, on the operator's token, after any partly failed run, and the operator asked for the marker. The Basilisk store is not changed, since the operator said no other gate. Each is a deferral row of this Story: `DW-atlas-35-6` and `DW-atlas-35-6-2`.
+Not done here, and why: the store is not asked again before its cadence, as the hosts' and the registries' are. That would send the whole universe's requests again, on the operator's token, after any partly failed run, and the operator asked for the marker. The Basilisk store is not changed, since the operator said no other gate. Each is a deferral row of this Story: `DW-atlas-35-6` and `DW-atlas-35-6-2`. Its review found three more things beside the change, and each has a row.
 
 Owner `spec-pyforge-atlas` (Epic 35, Story 35.6; ATLAS-REQ-73 and ATLAS-CAP-65 stand as written).
