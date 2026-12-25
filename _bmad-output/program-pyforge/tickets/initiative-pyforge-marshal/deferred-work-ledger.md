@@ -12184,7 +12184,7 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
   summary: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself.
-  evidence: Doctor's two suites were not run again on this branch: they ran on `w46c-marshal-6`, whose doctor's package is the same files.
+  evidence: A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself. The block-clearing rule keeps an `MRS-DISP-005` block only where the checkout lacks the ticket (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149`), and this refusal is about the worktree, so each cycle clears the block and refuses again; `--max-cycles` is 0 by default. No session starts, and the drain goes on once the tree is repaired. Severity: low
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149
   origin: spec-deferred 0d3e8d684cbc — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
@@ -12195,9 +12195,31 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-plan-a-v7-3-0-build-wrote-into-is-read-as-its-result-file-result.md`
   summary: The refusal for a ticket file that is not UTF-8 names no file.
-  evidence: The supervisor in a worktree whose tree raises a file error, which `ticket_plan_path` does not catch: read in the code (tree `:245`), not run.
+  evidence: The refusal for a ticket file that is not UTF-8 names no file. The reader's error carries the bad bytes' position alone (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144` for a ticket's file, `:168` for a `tickets.toml`), so an operator has to look for the file among the station's. Severity: low
   location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144
-  origin: spec-deferred 321002147ea6 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  origin: spec-deferred 8281c94e34d1 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
   promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave Story 142.6
+  status: open
+
+### DW-marshal-142-7-1: A ticket file that starts with a byte-order mark and no banner hides its frontmatter from marshal's status reader, so a build's failed review in it is not read at the end of a run.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/bug-the-landing-that-ends-a-run-reads-the-build-s-review-result.md`
+  summary: A ticket file that starts with a byte-order mark and no banner hides its frontmatter from marshal's status reader, so a build's failed review in it is not read at the end of a run.
+  evidence: A ticket file that starts with a byte-order mark and no banner hides its frontmatter from marshal's status reader, so a build's failed review in it is not read at the end of a run. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:88` returns the text with the mark, while the ticket tree reads the same file as `built` and lets it land. No tracked file under `_bmad-output` starts with one, and no v7.3.0 text writes one. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:88
+  origin: spec-deferred 05f976b02301 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave bug 142.7
+  status: open
+
+### DW-marshal-142-7-2: An operator's repair of a verdict line that is not committed lets a relaunch land the text as it was committed.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/bug-the-landing-that-ends-a-run-reads-the-build-s-review-result.md`
+  summary: An operator's repair of a verdict line that is not committed lets a relaunch land the text as it was committed.
+  evidence: An operator's repair of a verdict line that is not committed lets a relaunch land the text as it was committed. The gate reads the working tree and the push takes commits (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:3680`), and the refusal's message does not say to commit; a warning, `MRS-DISP-036`, is all the operator sees. Older than this bug. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:3680
+  origin: spec-deferred f49af64601ab — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — written by hand from the bullet, with an id the lead gave bug 142.7
   status: open

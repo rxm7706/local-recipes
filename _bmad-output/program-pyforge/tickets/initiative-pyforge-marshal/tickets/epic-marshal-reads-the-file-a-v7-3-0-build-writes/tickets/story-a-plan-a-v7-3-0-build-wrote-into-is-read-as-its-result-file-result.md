@@ -226,7 +226,7 @@ The commands ran one at a time on this source, the ledger and the compiled skill
 
 - A session that writes a second file for its own ticket during its run, and stops `blocked` in it, gives no blocked signal. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:245` gives no file for a ticket whose tree cannot be read, and the tree refuses to join a plan and a result file to one ticket (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:270`), so the supervisor reads neither. In a probe in real git, with a stop in either file and with or without edits, the run ended `stopped_externally` with the finalize switch off. With the switch on, as shipped, the supervisor committed and pushed the dispatch branch and, where each verification command exits 0, called the landing. The third review ran the real landing in that state: it refused with `MRS-DISP-072`, since no plan joins the ticket, so nothing merged and the run ended `stopped_externally`. With the stop in a plan alone each of the four runs ended `blocked`. v7.3.0 is told to write one file (`.agents/skills/bmad-agent-dev/references/factory-contract.md:24`). Severity: low
 - A drain whose worktree's ticket tree cannot be read refuses the Story in every cycle and never ends by itself. The block-clearing rule keeps an `MRS-DISP-005` block only where the checkout lacks the ticket (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:149`), and this refusal is about the worktree, so each cycle clears the block and refuses again; `--max-cycles` is 0 by default. No session starts, and the drain goes on once the tree is repaired. Severity: low
-- The refusal for a ticket file that is not UTF-8 names no file. The reader's error carries the bad bytes' position alone (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144` for a ticket's file, `:169` for a `tickets.toml`), so an operator has to look for the file among the station's. Severity: low
+- The refusal for a ticket file that is not UTF-8 names no file. The reader's error carries the bad bytes' position alone (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:144` for a ticket's file, `:168` for a `tickets.toml`), so an operator has to look for the file among the station's. Severity: low
 
 ## Review
 
@@ -236,4 +236,7 @@ commit that extends the intake's test also writes the row's `fixed` line, so the
 DW-marshal-142-6-3 says what the real landing does; a neighbour's blocked file is judged in a test that fails without the ticket's reference; and the two minor code findings
 are the rows DW-marshal-142-6-4 and DW-marshal-142-6-5.
 
-Verdict: closed by the lead on 2026-12-24. The reviewer did not read the changes since `d28d0d79`, which touch tests and records alone.
+The check of the epic for its closure, by another reader that built nothing, then read those changes at `3a0b9a7f`: it took each fix out on a private copy and saw both
+tests fail, and found that the rows DW-marshal-142-6-4 and DW-marshal-142-6-5 carried the evidence of other lines, which is corrected.
+
+Verdict: closed by the lead on 2026-12-24, after a third review that failed on the proof of one row and that check.

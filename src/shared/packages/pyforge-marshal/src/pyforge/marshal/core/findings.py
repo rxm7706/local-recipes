@@ -1970,7 +1970,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-DISP-062",
         # Story 89.1: land-only re-dispatch refused — worktree spec not in-review/built/done, or its latest
         # Review Triage Log entry records a failed review (ERROR, exit before verify/land). Marshal Story 142.1:
-        # or the line that ends its last review section is `Verdict: FAIL`.
+        # or the line that ends its last review section is `Verdict: FAIL`. Marshal bug 142.7: that verdict refuses
+        # the landing that ends a run too, before any call of the forge.
         "MRS-DISP-063",
         # Story 93.1: scribe recall failed on factory dispatch -- WARN, launch proceeds.
         "MRS-DISP-064",
@@ -2003,7 +2004,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Marshal Story 142.1 (CAP-314): the land-only re-dispatch of a file with a `review` key where no exact line
         # states the review's verdict: the last review section does not end with `Verdict: PASS` or `Verdict: FAIL`, a
         # line of one only looks like a verdict, or a line below the last one is or looks like one (Story 142.5), or the
-        # text is nested too deep to read -- ERROR, exit before verify/land, as MRS-DISP-063 does.
+        # text is nested too deep to read -- ERROR, exit before verify/land, as MRS-DISP-063 does, and the landing that
+        # ends a run is refused too (bug 142.7).
         "MRS-DISP-074",
         # Story 28.2, the same layer on the OTHER engine: `marshal factory
         # spin` launches `bmad-loop run`, and bmad-loop -- not marshal --

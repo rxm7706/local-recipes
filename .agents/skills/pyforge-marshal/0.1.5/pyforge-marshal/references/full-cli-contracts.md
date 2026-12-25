@@ -77,8 +77,8 @@ tag to `origin` [SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L438].
 
 The landing commits on the story branch what it owes there: a follow-up review row in the station's
 `deferred-work-ledger.md`, and, where the branch's own files drifted from a surface stamp, a memlog line and a new
-stamp for each initiative that governs them [SRC:src/pyforge/marshal/dispatch_land.py:L1497]
-[SRC:src/pyforge/marshal/dispatch_land.py:L783]. It pushes the branch, opens or updates a pull request, waits for its
+stamp for each initiative that governs them [SRC:src/pyforge/marshal/dispatch_land.py:L1500]
+[SRC:src/pyforge/marshal/dispatch_land.py:L786]. It pushes the branch, opens or updates a pull request, waits for its
 checks and merges it, and it deletes the branch where `landing_branch_retirement` is on. It then marks the file `done`
 through the ticket tree (one commit by marshal, pushed to `origin/main`, that changes that file); a file the landing
 could not mark is `MRS-DISP-071`. It fast-forwards the primary checkout to `origin/main` when that checkout is
@@ -114,7 +114,8 @@ The land gate reads the review. With a `review` key that names a level, the last
 verdict line, `Verdict: PASS`. With any `review` key, a line below that section that is a verdict or looks like one
 refuses the file. The gate reads the sections with a Markdown parser, so a verdict inside a code block does not count.
 A failed review is `MRS-DISP-063`, and a verdict the gate cannot read `MRS-DISP-074`
-[SRC:src/pyforge/marshal/core/dispatch_harness_done.py:L698-L760].
+[SRC:src/pyforge/marshal/core/dispatch_harness_done.py:L723-L796]. The landing that ends a run refuses such a review too, with
+the same codes, before any call of the forge [SRC:src/pyforge/marshal/dispatch_land.py:L1655-L1677].
 
 `--stories K1,K2,…` chains an ordered sequence on one station through `factory drain`'s campaign machinery, its
 detached campaign supervisor with it (every key must already be eligible on the station's backlog, or the whole
