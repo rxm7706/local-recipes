@@ -8,7 +8,8 @@ of documents rather than one target. The briefs held leading questions and point
 reviews, and the lead session chose the reviewers' model. It is therefore recorded as an ad hoc pass. The staged review of the PRD and
 of the spine ran later the same day and has its own record, `review-egm-staged-2026-12-24.md`. These findings have been answered in the set since the check: EC-1, EC-2,
 EC-8, EC-10, EC-12, EK-3, ES-8, ES-9, ES-10 and EW-13. The blocks below describe the set as the reviewers read it,
-and each status is the one found at the check. No other finding has been answered.
+and each status is the one found at the check. No other finding had been answered when the staged review began;
+PRD version 1.7.0 answers more, and this page does not say which.
 
 Each finding was then checked against the files by reading them. Nothing was run. Line numbers are those the
 check saw on 2026-12-24; several have moved since, by the changes named above. The discrepancy and the

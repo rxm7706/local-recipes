@@ -235,7 +235,7 @@ fourth.
 
 | Release | What the estate can do when it is done | Epics | What must be proved before it starts |
 |---|---|---|---|
-| **Run** | See on one page every run of its project that starts here or reports itself, whoever started it. Run one real pipeline, `seed_gaps`, from a page and keep what it wrote | E22, E01, E16, E19 | The [containment trial and the reference run](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md#what-must-be-proved-first), for all but `E16` and the sign-in and registration it needs (ruling 30) |
+| **Run** | See on one page every run of its project that starts here or reports itself, whoever started it. Run one real pipeline, `seed_gaps`, from a page and keep what it wrote | E22, E01, E16, E19 | The [containment trial and the reference run](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md#what-must-be-proved-first), for all but the thin path, and `E16` with the sign-in and registration it needs (ruling 30) |
 | **Watch** | Leave the terminal for daily work: follow the graph and the log, change a parameter in a form, use credentials, put a pipeline on a timer, upgrade without losing the record | E02, E03, E20, E18, E21 | Which of Kedro's runners report their nodes (`E02`, line 5) |
 | **Repeat** | Keep dataset rows, sign in through a provider with roles, replay a run and see what changed, switch a part on or off | E04, E05, E07, E17 | The [store trial](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md#what-must-be-proved-first) |
 | **Prove** | Hand a reviewer one signed file, and install from one signed archive on a clean machine without internet | E08, E06 | A restore on a clean machine (`E21`) |
@@ -243,11 +243,11 @@ fourth.
 **First, the trials.** They belong to no release, because they decide whether Run can be built as planned. The first
 code of the product is the **thin path** that they need: the root step (`E22`, line 1); the part of the run engine that
 starts, limits and ends a container, the one connection out of that container, and the product's runner (`E01`); the
-import of a file (`E19`, line 1); and a command that signs in and calls the service, with no console. The containment
-trial and the reference run go through it. `E16`, with the sign-in and registration that it needs from `E22`, is built
-beside the thin path (ruling 30), because it needs no container and every result of the trials keeps it. Nothing else is
-built before both trials have been read. The hook and the run button still ship together, in Run. The Spec holds the thin
-path as `DJKDRO-CAP-1`, with an epic of its own.
+import of a file (`E19`, line 1, by command and without its page); and a command that signs in and calls the service,
+with no console. The containment trial and the reference run go through it. `E16`, with the sign-in and registration
+that it needs from `E22`, is built beside the thin path (ruling 30), because it needs no container and every result of
+the trials keeps it. Nothing else is built before both trials have been read. The hook and the run button still ship
+together, in Run. The Spec holds the thin path as `DJKDRO-CAP-1`, with an epic of its own.
 
 **Why this order.** Run puts the page's run button and the hook side by side, because ruling 11 ships them together.
 The hook gives the estate a use on the first day, since it needs no container. Kept files come before rows, because
@@ -289,9 +289,10 @@ in detail. In order, it needs this:
 | **Grow** | E15 DuckLake; E13 Reporting tools; E30 Meaning; E11 Cluster; E32 Parts by others | A dataset passes the size JSONB accepts; a tool must read the ledger; a second person asks what a column means; a team outgrows one machine; a team wants a part the product lacks |
 | **Start** | E12 New project; E14 Template updates | A team without a Kedro project; then ten projects made by `E12` |
 
-No epic yet, and a named user must ask first: an agent-to-agent protocol; a run of part of a pipeline; the MLflow run id
-in a run record; a mail or a chat message when a timed run fails, beside the notice in the console (`E18`, line 3);
-invitations and further local accounts, for a team without an identity provider (ruling 29).
+No epic yet, and a named user must ask first: an agent-to-agent protocol; a run of part of a pipeline; a mail or a chat
+message when a timed run fails or a timer pauses; invitations and further local accounts, for a team without an identity
+provider (ruling 29). The console shows a failed timed run in the list of runs, and says on the project's page why a
+timer paused (`E18`, line 3). The MLflow run id has a line of its own, which is held (`E08`, line 6).
 
 ### Never
 
@@ -569,9 +570,9 @@ write come later (`E32`).
 
 **What has a flag.** A **part** is whatever stands behind one of the six points. A **default** is a part that ships
 turned on; a **plug-in** ships turned off. Each part has one flag, the defaults included, and so has each group of acts
-that the service offers. A default can be turned off too: the acts that need it are then refused, and nothing takes its
-place in silence (INV-26). No flag turns off the seven things below, sign-in, masking, limits or the list of hosts
-(django-kedro:AD-5).
+that the service offers. A default can be turned off too: the acts that need it are then refused (INV-20), and nothing
+takes its place in silence (INV-26). No flag turns off the seven things below, sign-in, masking, limits or the list of
+hosts. The spine says so for grants, approval, audit, masking, limits and the list of hosts (django-kedro:AD-5).
 
 **Whatever is plugged in, the core keeps seven things:** the permission check, the fixed request, the approval, the
 audit event, the ledger, the marks for observed and reported, and the source printed on every export.
@@ -767,6 +768,7 @@ flowchart LR
     subgraph Repeat
       E04 --> E05
       E04 --> E07
+      E05 --> E07
       E04 --> E17
     end
     subgraph Prove
@@ -824,9 +826,10 @@ Saved for this epic:
     other account tries through every way in.*
 13. WHERE an administrator has lost the second factor, the installer shall give a new set-up code on the machine
     itself. *Check: get back in with the code, and once only.*
-14. The service shall let a person make, list and end API tokens of their own. A token is shown once, reaches no further
-    than its holder's grants, and expires after one year at most (django-kedro:AD-44). *Check: a token that asks for more,
-    one that has expired and one that was ended are each refused; making one and ending one each leave an audit event.*
+14. The service shall let a person make, list and end API tokens of their own. A token is shown once and reaches no
+    further than its holder's grants (django-kedro:AD-44), and it expires after one year at most. *Check: a token that
+    asks for more, one that has expired and one that was ended are each refused; making one and ending one each leave an
+    audit event.*
 
 ### E01: Run a pipeline from a page
 
@@ -879,9 +882,9 @@ Saved for this epic:
     and says why, and the log of a live run goes on.*
 16. The service shall fetch code only over HTTPS or SSH, from hosts that an administrator listed (django-kedro:AD-46). *Check: a
     file address, a private network address and an unlisted host are each refused.*
-17. From the first offer outside, no release shall change or remove a field of version 1 of the API while that version is
-    supported (django-kedro:AD-47). Before that, a release names each field that it changed. *Check: the build compares
-    the API's description with that of the last release.*
+17. From the first offer outside, no release shall change or remove a field of version 1 of the API while that version
+    is supported. Before that, a release names each field that it changed. The build shows every change either way
+    (django-kedro:AD-47). *Check: the build compares the API's description with that of the last release.*
 18. IF a run sends the service more log, rows, files or events than its limits allow, THEN the service shall stop the
     run and name the limit. The spine lists the default of each (django-kedro:AD-60). *Check: one sample that floods each;
     the service and the other runs go on.*
@@ -1249,7 +1252,7 @@ Saved for this epic:
 
 *Release Repeat.*
 
-- **Capability:** Run engine. **Moves:** OKR-4, OKR-13. **Needs:** the ledger from `E19` and `E04`.
+- **Capability:** Run engine. **Moves:** OKR-4, OKR-13. **Needs:** the ledger from `E19` and `E04`, and `E05`.
 - **Delivers:** a person starts a finished run again with the same ingredients, where they are still kept, and sees
   whether the result matches. The same comparison works for any two runs. It is how a replay is judged, so the two are one
   epic.
@@ -1822,7 +1825,7 @@ queue or the live page's stream, stand in the spine's
 
 | Option | What speaks for it | Why it is not the plan |
 |---|---|---|
-| **Record first**: ship the hook and the receipt, then the run button | It reaches teams whose jobs run in Databricks or Airflow, and it puts no code execution in the first release | Ruled (11): both ship together. Record first gives up the approval before a run, which is half of the promise. It stays the way back: if a run cannot be isolated on one machine, the record ships alone ([stop rules](#deferred-decisions-and-risks)) |
+| **Record first**: ship the hook and the receipt, then the run button | It reaches teams whose jobs run in Databricks or Airflow, and it puts no code execution in the first release | Ruled (11): both ship together. Record first gives up the approval before a run, which the stress test calls half of the promise; in this plan the approval itself comes later, with `E09`. It stays the way back: if a run cannot be isolated on one machine, the record ships alone ([stop rules](#deferred-decisions-and-risks)) |
 | **A console over Airflow, Argo or Dagster**, with Kedro's translators | They already schedule, retry and execute. Airflow and Argo include sign-in and roles at no charge | Rejected by author: the translators for Dagster and Airflow do not pass the values of a form to the job that they generate, and a run there cannot keep this document's isolation, limits or fixed environment, so its record can only repeat what it was told (django-kedro:AD-26). A team whose orchestrator already gives it enough does not need this product. The orchestrators come later, as places where a run executes (`E23`, `E24`) |
 | **The estate's own Dagster translation, put behind a sign-in** | It exists, with twelve schedules | Being weighed again (ruling 37). The architect compares it with the plan, what it would cost the estate and what it would lack, and the operator then chooses. The order of the first release may change |
 | **The console inside Kedro's server or Kedro-Viz** | That is where Kedro's users are | Ruled (32), for the server: not while Kedro calls it experimental. It serves one project for each process and leaves sign-in, queues and run history to others ([serving guide](https://docs.kedro.org/en/stable/extend/serving/)). Rejected by author, for Kedro-Viz: a maintainer wrote in 2024 that running pipelines there was [not the product vision](https://github.com/kedro-org/kedro-viz/issues/1753). Findings and fixes still go upstream, and the console stops if Kedro ships one with sign-in and history (stop rules) |
@@ -1834,7 +1837,7 @@ queue or the live page's stream, stand in the spine's
 |---|---|---|
 | **A process of its own for each run**, without a container | A start without the time that a container costs, which nobody has measured yet | Ruled (10): project code is untrusted, and each run gets a container. Processes of one account can read each other's keys and files (django-kedro:AD-59) |
 | **Docker** | Kedro teams already deploy to it | Rejected by author: its daemon runs as root, and Podman needs none (django-kedro:AD-8) |
-| **A virtual machine for each run** | A flaw in the Linux kernel or in Podman would not be enough to get out | Being weighed again (ruling 37). The architect compares it with a container for each run, its cost and what it lacks, and the operator then chooses; ruling 10 names a container. Meanwhile the spine keeps it as the way back if the containment trial fails |
+| **A virtual machine for each run** | A flaw in the Linux kernel or in Podman would not be enough to get out | Being weighed again (ruling 37). The architect compares it with a container for each run, its cost and what it lacks, and the operator then chooses; ruling 10 names a container. Meanwhile the spine names it as the last fallback for one row of the containment trial, a run that can reach another run |
 
 ### Where data is kept
 
@@ -1907,7 +1910,7 @@ The last column says when each one is needed. "Dream 3" means question 3 of the 
 | What "postgresql, duck db or parquet" means | Ruling 20: JSONB in PostgreSQL first, then DuckLake. The spine ships kept files and JSONB rows first, and DuckLake follows (django-kedro:AD-35, django-kedro:AD-66) |
 | Where a timed output waits | Ruling 21: a tray, up to 72 hours |
 | Who may register a project, and which branches a runner may run | Ruling 23 (`E05`, lines 10 and 11) |
-| The order of the first release | Ruling 25: Run, Watch, Repeat, Prove, as ordered, and the Run stage is sliced first |
+| The order of the first release | Ruling 25: Run, Watch, Repeat, Prove, as ordered, and the Run stage is sliced first. The choice under ruling 37 may change the order |
 | The right to build on the concept (Dream 10) | Ruling 26: the operator holds it. Whether any other private repository is an input stays open; none has been read |
 | Plug-ins in the first release | Ruling 24: seams and flags, with the product's own parts. So Dagster, Vizro and DuckLake wait, though the estate has the first two |
 | What could wait | Ruling 27: `E04` stays in Repeat, at the cost that [Scope](#scope-and-non-goals) names. The offline half of `E06` was not put to the operator, so ruling 11 keeps it |
@@ -1957,7 +1960,7 @@ The last six rows are the security and failure risks that a reader of this docum
 | Readers take "replay" as a promise that every result repeats | The page says otherwise beside every replay (`E07`, line 9), and unpinned data is marked (INV-3) |
 | Kept environments, files and records fill the disk. One environment of the reference project takes 2.1 GB, and one new lock a week would add about 110 GB a year | With less than 10 GB free no run starts and nothing more is saved, so the database keeps its space (`E01`, line 15). The administrator page shows the use and the day on which each disk fills (`E21`, line 5). An administrator can remove an environment (`E01`, line 11), and an owner can prune versions (`E19`, line 12) |
 | The framework ages: Django 6.2, the next long-term release, is [planned for April 2027](https://www.djangoproject.com/download/6.2/roadmap/) | Move to it when the estate does, before 5.2 loses support in April 2028 |
-| Hostile project code escapes its container through a flaw in the Linux kernel or in Podman | Runs belong to an account that owns nothing else, and the containment trial comes before Run (INV-4, INV-5; `E22`, line 1). If the trial fails, the record ships alone. What is left is accepted: a container is not a virtual machine, and the install guide says so |
+| Hostile project code escapes its container through a flaw in the Linux kernel or in Podman | Runs belong to an account that owns nothing else, and the containment trial comes before Run (INV-4, INV-5; `E22`, line 1). If the trial fails and no fallback that the spine names holds, the record ships alone. What is left is accepted: a container is not a virtual machine, and the install guide says so |
 | Project code sends data out through a host that an administrator listed | Every other host is blocked (INV-17; `E01`, line 9). What a listed host receives is accepted |
 | Whoever may push to a listed branch gets the project's secrets | Only listed branches run (`E05`, line 11), and an owner decides which. A person who may push to one is trusted with the secrets, and the guide says so |
 | A hostile package or repository attacks the build of an environment | Fetch, build and check run in containers, as runs do, and get none of the project's secrets but the one that fetches its code (`E20`, line 7; django-kedro:AD-12). No built environment is shared between projects (django-kedro:AD-61) |
@@ -1973,7 +1976,7 @@ Nobody has confirmed these. Each one stands until the operator, or the person na
 - **First customer:** `pyforge-atlas` is the estate's Kedro work. Its figures (12 pipelines, 34 dashboard pages, 485
   packages, up to 35 hosts) come from the tree and the spine as of 2026-12-24 and can change.
 - **Releases:** what stands in each of the four stages, and the order of the six later ones. Ruling 11 settles what
-  the first release holds, and ruling 25 the four stages and their order.
+  the first release holds, and ruling 25 the four stages and their order, which the choice under ruling 37 may change.
 - **Scope:** "no code editor", "no compliance certificate" and "no catalogue of a company's data" are added to the
   Dream's list. "No run of part of a pipeline" is added too, as later and not as never.
 - **Invariants:** INV-3, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 22 and 26 are drawn from the Dream's intent and not

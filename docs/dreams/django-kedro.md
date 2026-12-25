@@ -3,7 +3,7 @@ title: Every Kedro run can be watched, repeated and proved, by a person or by an
 type: dream
 owner: steward
 # owner: ruled by the operator on 2026-12-23 (ruling 9 below). Steward owns the platform host and the
-# foundry cutover, and this product is the first tenant built on both.
+# foundry cutover. The product is built in the foundry and stands alone from the platform host (ruling 31).
 status: dreamt
 fold-exemption: different-lifecycle   # the lead session's reading, not a ruling: a product with its own
                                       # users, releases and repository, which no station's chain can carry
@@ -197,8 +197,8 @@ the review left to the operator, and the words in quotation marks are the answer
 30. **The hook and the trials.** Asked whether the reporting hook, with the sign-in and registration it needs,
     may be built while the containment trial and the reference run are under way, of two offered: "Yes, beside
     the trials". The hook and the run button still ship together, in release Run.
-31. **Standing alone.** Open question 7, of three offered: "Stand alone". The product imports no code of the
-    estate's platform host and needs only PostgreSQL and Podman.
+31. **Standing alone.** Open question 7, of three offered: "Stand alone". The product imports no `pyforge` or
+    `django_pyforge` code and needs only PostgreSQL and Podman. It copies ideas, not code.
 32. **Kedro's own server.** Open question 8, of three offered: "No, not while experimental". The product does
     not depend on Kedro's server or service session while Kedro calls them experimental.
 33. **The oldest Kedro.** Of three offered: "1.9.0 and later". Kedro 1.9.0 and each later 1.x, and an older
@@ -212,8 +212,9 @@ the review left to the operator, and the words in quotation marks are the answer
     reference machine is set after the reference run. Every band stays a proposal until its figure has been
     measured; the team counts of OKR-2 are a guess, and OKR-10 reaches its top band only if the reference
     project's second environment is solved.
-36. **When release Run is cut.** Of three offered: "Set it with the estimate". The operator sets the size
-    together with the estimate for Run, after the trials. No number is written before that.
+36. **The size at which release Run is cut.** Of three offered: "Set it with the estimate". The operator sets
+    the size together with the estimate for Run, after the trials. No number is written before that, and until
+    then the PRD's own first cut stands: `E19` moves to Watch if Run runs late.
 37. **Two alternatives.** Asked how to settle two alternatives that had no recorded reason, the estate's own
     Dagster translation behind a sign-in and a virtual machine for each run, of three offered: "Weigh both
     again". The architect compares each with the plan, and the operator chooses after reading that. The order
@@ -381,8 +382,8 @@ An agent may propose a description or a term; a person accepts it, and the recor
   `docs/dreams/pyforge-herald.md`.
 - **2026-12-24, the staged review and rulings 27 to 38.** The PRD and the spine each went through the staged
   review of the EGM plugin, version 0.2.0, with a checkpoint for the operator after every stage: 106 findings on
-  the PRD and 98 on the spine. The operator then took twelve decisions, rulings 27 to 38 above, and ruled on the
-  PRD's findings one by one. PRD version 1.7.0 carries the result. The spine's findings are open. The spine, the
-  design, the test design and steward's ticket do not carry rulings 27 to 38 yet, and the record of the review
-  lists what each of them owes:
+  the PRD and 98 on the spine. The operator then took twelve decisions, rulings 27 to 38 above, and ruled one by
+  one on every finding of the PRD that had a proposed fix or a contest. PRD version 1.7.0 carries the result.
+  The spine's findings are open. The spine, the design, the test design and steward's ticket do not carry
+  rulings 27 to 38 yet, and the record of the review lists what each of them owes:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/reviews/review-egm-staged-2026-12-24.md`.
