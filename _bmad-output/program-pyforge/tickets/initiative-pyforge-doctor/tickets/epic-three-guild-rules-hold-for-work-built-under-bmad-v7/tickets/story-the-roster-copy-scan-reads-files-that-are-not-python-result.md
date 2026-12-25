@@ -44,6 +44,10 @@ shapes pass against the stub.
 
 | Gate | Exit | Output |
 |------|------|--------|
+| `detectors-ci`, first run | 1 | `tea_playwright_check` (doctor 89.4 and 89.5, marshal 142.6, guild 1.2, 3.14 and 4.15) and `docs-currency` (`docs/reference/roadmap.md` stale against its generator) |
+| `detectors-ci`, after doctor's `test-architecture.md` was regenerated | 1 | `tea_playwright_check` (marshal 142.6, guild 1.2, 3.14 and 4.15) and `docs-currency` (`docs/reference/roadmap.md`) |
+| `pyforge-doctor-live-test`, third run, after that regeneration | 1 | `1 failed, 1724 passed`: `test_the_source_reads_a_report_for_each_initiative_of_this_repository`, `timed out waiting for ticket store`; the task stopped before its speed-budget part |
+| `test_live_sources_ticket_trace.py` alone, after that run | 0 | `1 passed` |
 | `pyforge-doctor-live-test`, first run | 1 | `1725 passed`, then `1 failed, 3 passed`: `test_doctor_check_completes_within_the_five_second_budget`, median 5.88s of CPU against 5.0s, load average 19 |
 | `test_check_speed_budget.py` alone, after that run | 0 | `4 passed` |
 | steward's `test_station_tests_trigger_map.py` with one trigger glob per suffix (reverted, not committed) | 1 | `2 failed, 70 passed` |
@@ -59,6 +63,7 @@ shapes pass against the stub.
 - No mutation was run against each of the eight not-read shapes.
 - `spec_surface_check.py`, the full `pr-preflight` and the roadmap regeneration are the lead's and were not run.
 - The suites of the other stations were not run; steward's one test file named above was.
+- The test matrices of the marshal and guild initiatives, which `tea_playwright_check` also names, were not regenerated.
 - Neither scan reads a list that another word breaks. One such list is `--cli` before each station in the root
   `Containerfile`; `tests/packaging/test_containerfile_gates_present.py` holds it.
 - `.dockerignore` is not read; a comment in it lists the eight station CLIs.
