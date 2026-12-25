@@ -35,3 +35,15 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "36-3-the-query-plane-estate-source-has-a-producer"
+
+[[entry]]
+id = 4
+type = "story"
+title = "the Basilisk package store keeps the marker of a partial walk"
+description = "A run inside the cadence leaves the marker of a partial catalog walk in place. It deleted it, so a catalog cut short on a store with no last-good copy read as complete from the next run on. The run still fetches nothing."
+verify = "a test walks the catalog part way with no last-good store and then saves inside the cadence, and holds that the marker and its reason are still there and nothing was asked; it fails on the code as it stood; a marker of any other kind is still cleared by a run that is not due, since the operator may have refreshed the file by hand; `DW-atlas-35-6-2` carries a `fixed` line and its row proof exits 0."
+covers = ["ATLAS-REQ-74", "ATLAS-CAP-66"]
+after = []
+hitl = false
+risk = "low"
+refine = true

@@ -6038,3 +6038,14 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-atlas-2-6: An incremental dataset stamps each row with the time it was saved and not the time its source was fetched, so its staleness verdict tells a reader nothing about the age of the data, and thirteen TTL values in `params:ttls` inform nobody.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/story-the-ttl-contract-says-where-the-gate-before-a-fetch-stands-result.md`
+  summary: An incremental dataset stamps each row with the time it was saved and not the time its source was fetched, so its staleness verdict tells a reader nothing about the age of the data, and thirteen TTL values in `params:ttls` inform nobody.
+  evidence: 2026-12-25. What is left of `DW-atlas-2-4` after the contract was reworded (atlas Story 2.6). `IncrementalParquetDataset.save` stamps every row that comes with no fetch time (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:249`, `:250`), and none of the thirteen nodes that write one hands it a time (measured by Story 2.5), so rows read fresh after any run, whatever their source fetched. The contract now says so (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md:320`). Sixteen of the 36 TTL values are read as the cadence of a source store; seven more name raw sources (`DW-atlas-2-5-4`), and thirteen name incremental datasets and are read by the hook alone. Two ways to make them mean something, neither chosen: pass each source's fetch time through, so that the verdict is a reader's measure of age; or hand the thirteen values to the source stores as cadences. Not done in the Story: the operator chose the wording and no code. Severity low: nothing reads the verdict, and the contract no longer says that something does.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:250
+  origin: spec-deferred 7c30f7a1751d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-25 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

@@ -3094,3 +3094,24 @@ So:
 Not done here: 42 entries that keep a marker, the ten above among them, still do not show it, and one entry that fetches nothing still says `live-fetch`. The row `DW-atlas-10-7` carries both.
 
 Owner `spec-pyforge-atlas` (Epic 10, Story 10.7; no requirement changes).
+
+## 2026-12-25 — No stale marker is lost or hidden, and the TTL contract says where the gate stands
+
+Three rows that Stories 2.4, 35.6 and 10.7 left open. The operator chose them together on 2026-12-25: "can we do fix bassillik marker, Reword TTL contract, and story fow DW-atlas-10-7 for all entries that hide a marker together".
+
+**Found**, on the code as it stood, with no request sent:
+
+- A walk of the Basilisk package catalog that stops part way, with no last-good copy, writes the partial catalog and marks it stale. The next run inside the cadence deletes the marker, and the partial catalog reads as whole (`DW-atlas-35-6-2`). The save it inherits does that for every store of its class. For the others it is right: their failed refresh writes nothing, so a young store with a marker is one the operator refreshed by hand.
+- Of the 57 entries of atlas's catalog that can keep a stale marker, 42 answer the read tools that no provenance is available, and do not show it (`DW-atlas-10-7`).
+- Six of those are tables and tracked seeds whose marker is written by a read that found no file. A seed's was never removed: a file that came back would read as stale for ever.
+- ATLAS-CAP-3 and three lines of the catalog contract say that one dataset class decides what is fetched again, that nodes never read a TTL and that a node calls the mask. Story 2.5 measured that none of it holds (`DW-atlas-2-4`).
+
+So:
+
+- **The Basilisk store keeps the marker of a partial walk on a run that is not due** (Story 36.4). Any other marker on a young store is cleared as before.
+- **Every entry that keeps a marker gives its reason through the read tools, and no time** (Story 10.8). Some of these files are written by a run that fetched nothing, so a file's time is not its rows'. A test walks atlas's own catalog and fails when an entry hides its marker, so a new one cannot. A good read of a table or a seed removes the marker a degraded read left. The Anaconda downloads entry, whose read fetches nothing, no longer says `live-fetch`.
+- **The contract says where the gate stands** (Story 2.6): the source stores decide, by the cadence a refresh node hands them, and the incremental dataset's verdict gates nothing. This is wording; no code changes.
+
+Not done here: the incremental dataset still stamps the time of the save and not the time its source was fetched, so its verdict does not tell a reader how old a row's data is, and thirteen TTL values are read by nothing but the hook. A row of Story 2.6 carries both.
+
+Owner `spec-pyforge-atlas` (Epic 36, Story 36.4; Epic 10, Story 10.8; Epic 2, Story 2.6, which rewords ATLAS-CAP-3).
