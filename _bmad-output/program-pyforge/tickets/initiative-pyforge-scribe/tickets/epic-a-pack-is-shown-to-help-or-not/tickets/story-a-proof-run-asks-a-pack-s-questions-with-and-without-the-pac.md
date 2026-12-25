@@ -65,3 +65,4 @@ Verify: on recorded transcripts the grading test scores a run and marks a pack w
 ## Notes
 
 - Assumption: the script's name and the proofs file are the lead's design (AD-10).
+- Unknown: does the knowledge-packs product's Spec keep this Story as written? It describes tooling that product would hold, and the operator ruled on 2026-12-25: 'Hold until product Spec (Recommended)'. The lead removes this line, and the question on the entry, when that Spec says what this Story becomes.

@@ -75,3 +75,4 @@ Verify: on a scratch repository an applying `marshal seed adopt` lays the four a
 - Assumption: the flag's key is the lead's proposal. It is registered in the four places `docs/reference/story-spec-flag-block.md` names.
 - Unknown: how does the seed lay a folder of several files, and a whole file it does not render? Its manifest has no such kind today (review of 2026-12-25).
 - Unknown: have scribe Stories 50.2, 51.2 and 54.1 landed? They bring what the seed lays. The lead removes this line, and the entry's `unknown`, once it has.
+- Unknown: does the knowledge-packs product's Spec keep this Story as written? It describes tooling that product would hold, and the operator ruled on 2026-12-25: 'Hold until product Spec (Recommended)'. The lead removes this line, and the question on the entry, when that Spec says what this Story becomes.

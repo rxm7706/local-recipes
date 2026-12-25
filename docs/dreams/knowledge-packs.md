@@ -1,0 +1,259 @@
+---
+title: Any repository gives its agents current knowledge of the tools it uses, from one product it installs
+type: dream
+owner: steward
+# owner: the lead session's reading, not a ruling of its own. The operator asked for "the same pattern as the
+# django-kedro product" (ruling 9 below), and steward carries that product's chain by that Dream's ruling 9.
+# Ruling 11 puts a product's plan under a station and does not name the station (open question 19).
+status: dreamt
+fold-exemption: different-lifecycle   # the lead session's reading, as for django-kedro: a product with its own
+                                      # users and releases, which no station's chain can carry as a dated entry.
+---
+
+# Any repository gives its agents current knowledge of the tools it uses
+
+> **Seed Dream.** Captured on 2026-12-25 from the operator's words in one working session. It grows from a plan
+> for the estate's own knowledge bases that landed on `main` the same day. `knowledge-packs` is the working name
+> of this Dream only; what the product is called is open question 1.
+
+**Words used here.** The *operator* is the person who commissions this product. The *estate* is the operator's
+own repositories; this one holds the estate's plans. A *station* is one of the estate's work areas, each with a
+chain of Dream, Spec and Stories; *steward* is the station that provisions and deploys. A *Spec unit* is one
+product's or one topic's requirement lines inside a station's Spec. A *harness* is a coding agent's host
+program, such as Claude Code, Copilot, Cursor or Devin. A *tool* is a library, a framework or a method that a
+team works with. A *knowledge pack*, or *pack*, is one tool's knowledge in the form a harness loads as a skill.
+*The product* is what this Dream describes: what makes packs, checks them and keeps them current. *The first
+plan* is the estate's plan of 2026-12-25 for its own knowledge bases: dated entries on five station Dreams and
+the tickets under them. `python-foundry` is the estate's second repository, private, in which the estate's code
+is to be rebuilt from its plans; the *cutover* is the move of the root of record to it. *AD-10* is decision 10
+of scribe's architecture spine. `marshal seed` is the estate's command that lays a pattern's files into another
+repository. The *lead session* is the AI session that wrote this page with the operator.
+
+## The Dream
+
+A team opens a repository it has never prepared for agents. It installs one product. One command later the
+repository holds a place for knowledge, a first pack in draft, and a check.
+
+Someone on the team uses a library that changes fast. They name it, and a command lays a pack for it in the
+shape every other pack has. They fill it from the library's own sources and from what they ran. From then on
+every agent that works in the repository, on any harness, finds that pack in its skill list and opens it
+before it writes a line against the library.
+
+Months later the repository moves to a newer version of the library. The check goes red on the next pull
+request. It names the pack, the version the pack was verified against and the version the repository now
+holds, and it names the page that says what to do. Someone refreshes the pack, and the check goes green.
+Nobody had to remember that the knowledge existed.
+
+A second team, in another repository, in another company, does the same with the same product. A pack one team
+wrote can be taken by the other, because both keep the same shape.
+
+When someone asks whether the packs earn the room they take in a model's context, there is an answer. A proof
+asks a pack's own questions with the pack and without it, and the result is on a page.
+
+## Why now
+
+**The estate needs it.** Seven knowledge bases exist, each in its own shape, under a folder one harness names.
+The operator asked: "why is the nowledge bases sit under .claude/docs/ - what if i only have github copilot or
+devin".
+
+**The first plan is bound to this estate.** It gives the packs one shape and one check, and another
+repository can take a pack with the Skills CLI. Its tooling is another matter: it is spread over one station's
+tests, scripts of this repository, another station's diagnostics and a seed that copies four files into a
+repository that adopts the pattern. No repository can install that tooling.
+
+**The operator asked for a lasting ability.** "we need this standarization and ability to create, update and
+use knowledge bases for everything in this repo and the future..", and of the first plan: "making it easy to
+add new knoweldge, keep it current and make it easy to adopt in this repo and for others to take from here".
+
+**A first product set the pattern.** `django-kedro` was seeded on 2026-12-23 as the estate's first product,
+with a Dream of its own and a chain under steward. This is the second.
+
+## What is real
+
+Read in the tree on 2026-12-25, at `main` commit `d3b48930`.
+
+**The knowledge.** `.claude/docs/` holds seven knowledge bases, 9,233 lines: BMAD v7, conda-forge upstream,
+Kedro, the Kedro ecosystem, Kedro-Viz, Vizro and EGM. Two of them have a card under `docs/reference/`.
+
+**One currency test.** `.agents/skills/conda-forge-expert/tests/meta/test_upstream_snapshot_currency.py` holds
+one snapshot to five versions in the tree. The other six have no check.
+
+**A plan, and nothing built.** Scribe's Dream holds three entries of 2026-12-25, two of them on knowledge
+packs. Five stations hold nine capabilities for the first plan, and 21 Stories, spikes and bug entries, 15 of
+them for those capabilities. Scribe's architecture spine holds one decision for that plan, AD-10. It fixes a
+pack's layout, its record, its questions, the registry, the check, the marks and the pages, and four later
+additions: a scaffold, a coverage list, a proof and a rule for growth. Two independent reviews read the plan.
+No Story of it is built.
+
+**The first plan's tooling is the estate's.** The pack standard is a test in scribe's package. The currency
+check, the scaffold, the page generator and the proof are scripts of this repository. The watch for upstream
+releases is a source of doctor's. Recall from the packs is scribe's. Another repository gets the pattern when
+`marshal seed` copies a registry, a template pack, the check and a runbook into it.
+
+**A first product.** `docs/dreams/django-kedro.md` and the Spec unit `django-kedro` in steward's initiative.
+Its architecture spine puts the product's code in one folder, `src/domains/<name>/`. Its Dream's first open
+question, and a note on steward's ticket, ask whether a second product should bring a planning tier of its
+own. Its third open question reads: "The foundry is private and the product is open source. How does the code
+reach the public?"
+
+**The tree has slots it has not filled.** The target tree in
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/python-foundry-cutover/cutover.md` names
+`src/packages/` and `src/domains/<slug>/`.
+
+## Operator rulings (2026-12-25)
+
+Each is the operator's own words, or the operator's choice among options the lead session offered.
+
+1. **Every harness.** "why is the nowledge bases sit under .claude/docs/ - what if i only have github copilot
+   or devin"
+2. **What is wanted.** "what else is needed for consistency, repeatability and resiliency", then "we have
+   existinf libraries like graphifyy, cocoindex codegraph that we can use", and "this is only the time to add
+   missing cards, currency, and any other weaknesses".
+3. **Scope.** "yes, everything identified joins this effort - this is big one time cleanup making us future
+   proof, making it easy to add new knoweldge, keep it current and make it easy to adopt in this repo and for
+   others to take from here"
+4. **The form of a pack.** Of the forms offered: "Agent Skills (Recommended)".
+5. **How another repository takes it.** Of the routes offered for the first plan: "Skills CLI plus marshal seed
+   (Recommended)". Ruling 9 came later and asks for something another repository installs; open question 8
+   asks what the seed does then.
+6. **Publishing.** Of the three offered: "Full snapshots too".
+7. **Create, update, use.** "we need this standarization and ability to create, update and use knowledge bases
+   for everything in this repo and the future.."
+8. **Four more parts.** Asked which of four gaps join: "Scaffold command,Coverage list,Proof a pack helps,Growth
+   rule". And of the numbers for growth: "12 packs, 300 lines (Recommended)".
+9. **A product.** "i want the knowledge base creation and update to be the same pattern as the django-kedro
+   product, built here - and able to be installed / used by another repo - resuable independent product"
+10. **One repository.** Shown an option that gave each product a repository of its own: "ok this is a problem if
+    both need their own repository - i wanted everything to be in a single repository / monorepo style - built
+    here in local recipes and eventually python-foundary becomes the target state monorepo". The ruling speaks
+    of both products. This Dream records it for this one; the first product records it in its own Dream.
+11. **The pattern for products.** The sessions of the two products agreed one pattern and put it to the
+    operator with four questions. Steward's Dream holds it, in its entry of this date, *A product is built here, stands alone and moves as it is*,
+    and this Dream copies none of it. The four answers: "Spec unit under a station (Recommended)"; "<slug>-YYYY.M.D (Recommended)";
+    "Here until cutover, decide then (Recommended)"; "Moves as it is (Recommended)".
+12. **What is inside.** Of three offered: "All tooling (Recommended)". Its line read: the pack format and the
+    registry, the scaffold, the standard and currency check, the refresh procedure, the page generator, the
+    coverage list, the growth rule, the upstream watch, the proof, and a skill that teaches a harness to use
+    them; none of this estate's own packs.
+13. **Planning documents.** Of three offered: "Full django-kedro set". A PRD, a press release with its hard
+    questions, a naming study, an architecture spine, a design system, a test design and reviews.
+14. **Licence.** Of two offered: "Apache-2.0, open source (Recommended)".
+15. **The first plan's tooling.** Asked what happens to the ten Stories that describe tooling the product
+    would hold: "Hold until product Spec (Recommended)". Its line read: each is marked with an open question, which
+    blocks its build; the product is built first, and the estate then moves its packs with the installed
+    product.
+
+## What it looks like when real
+
+These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which
+is the lead session's design and where the Spec starts, not where it must end.
+
+**The pack.** One tool, or one family of tools, in one folder a harness loads as a skill. A short card says
+when to open the pack, how its sources rank and where each version is read. Behind the card sit dated
+snapshots, each with a record of what it was verified against, and the questions a model answers wrong from
+memory, each with the place in a snapshot that answers it.
+
+**Making one.** A person names a tool and one command lays the pack in draft. What it lays is what every pack
+has. The checks say what is still missing until it is filled.
+
+**Keeping it true.** The repository records, for each pack, where it holds the versions the pack speaks of. A
+check that needs no network compares the two and fails a pull request when the repository has moved past a
+pack. Its message names the next step. A gap that is known and accepted is written down, and the list of them
+only shrinks.
+
+**Refreshing one.** One page says how a pack is refreshed, step by step. A watch that a person starts names
+each upstream release no pack has read.
+
+**Growing.** One pack covers one family of tools, and the list of packs has a limit, so that a harness's skill
+list stays readable. A full list is answered by a family pack, not by a higher limit (ruling 8).
+
+**Knowing what is missing.** A catalog lists the tools a repository uses beside the packs that cover them, and
+the tools its owner wants covered next.
+
+**Knowing it helps.** On a person's ask, a proof asks a pack's questions with the pack and without it. The
+catalog shows the last result and marks a pack that gave no gain.
+
+**Reading it.** The catalog, each card and each snapshot are pages a person can read on a site (ruling 6).
+
+**Installing it.** Another repository installs the product, runs one command, and has the same parts.
+
+**The estate uses what it ships.** This repository's own packs are made, checked and refreshed with the
+installed product. It keeps no private copy of the tooling.
+
+## Constraints
+
+- One repository, monorepo style. This product's code is built in this repository, and `python-foundry`
+  eventually becomes the monorepo of the target state (ruling 10). No repository is made for it.
+- It is independent and reusable: another repository installs it and uses it (ruling 9).
+- It follows the estate's pattern for products (ruling 11): where its code sits, how it is released, where its
+  plan lives and how it reaches the target repository are in steward's Dream, not here.
+- It is open source under Apache-2.0 (ruling 14).
+- A pack is an Agent Skill, so that every harness loads it the way it loads any skill (rulings 1 and 4).
+- Its plan follows the pattern of the first product (ruling 9). The lead session reads that pattern as: a Dream
+  of its own, a Spec unit that steward carries, and planning documents written by the planning roles of the
+  BMAD method. The two products follow one pattern, which their sessions agree and the operator rules.
+- The pack contract of AD-10 is where the product's own contract starts. It was written for this estate and is
+  the lead session's design; the Spec may change it.
+- A step that starts a model session or sends anything outside the repository runs on a person's ask, each
+  time. The proof is such a step.
+
+## Non-goals
+
+- **Not the knowledge.** The product gives a pack its shape, its checks and its refresh. What a pack says about
+  a tool is written by the people and agents who use the tool.
+- **Not a memory for agents.** It keeps what is true of a tool's versions. What a team decided, and what a
+  session learned, stay where the estate keeps them.
+- **Not a harness.** It does not load skills. It writes what harnesses already load.
+- **Not a repository of its own** (ruling 10).
+
+## Open questions for the Spec
+
+1. What is the product called? `knowledge-packs` names both the product and the things it makes, which a name
+   of its own would end.
+2. Answered by ruling 12: all of the tooling, and none of this estate's own packs.
+3. Answered by the pattern (ruling 11): one folder under `src/domains/`.
+4. Partly answered by the pattern (ruling 11): a release carries a tag with the product's slug. Still open:
+   from which channel another repository installs it.
+5. Answered by the pattern (ruling 11): it imports nothing of the estate's own code.
+6. Answered by ruling 14: Apache-2.0.
+7. What becomes of the capabilities minted on 2026-12-25 for the estate's own tooling (the check, the scaffold,
+   the proof, the upstream watch, the seed's four files)? The lead session's reading: they become the estate's
+   use of the product, and the Spec says which lines stay, which change and which retire.
+8. What does `marshal seed` do for an adopting repository once a product can be installed (ruling 5)?
+9. What does a repository need that holds its versions in another kind of file than this estate does?
+10. Which harnesses does the product prove itself on, Copilot and Devin among them (ruling 1), and who runs
+    those proofs?
+11. Answered by ruling 13: the first product's full set.
+12. What is in the first release, and in what order?
+13. Answered by ruling 11: a Spec unit under a station, and no tier.
+14. Answered for now by ruling 11: this repository, which is public, until the cutover. Due again before the
+    root of record moves.
+15. Answered by ruling 11: its folder moves as it is, the named exception to the estate's rule.
+16. Does the product search its packs? Ruling 2 names libraries the estate holds that could; the first plan
+    gives recall to scribe and adds no index. Nothing is ruled.
+17. Are twelve packs and 300 lines (ruling 8) this estate's numbers or the product's, and may an adopting
+    repository set its own?
+18. Answered by ruling 15: they wait.
+19. Which station owns this product's Spec unit? The lead session put it under steward, as the first product
+    is. Scribe is the station whose subject is knowledge, and the first plan is mostly scribe's.
+
+## Kinships
+
+- [[pyforge-scribe]]: the estate's own packs and their recall; its entries of 2026-12-25 hold the first plan.
+- [[django-kedro]]: the first product, whose pattern this follows.
+- [[pyforge-steward]]: carries this product's chain, the estate's skill list and the cutover.
+- [[pyforge-doctor]]: diagnostics; the first plan put the upstream watch there.
+- [[pyforge-marshal]]: `marshal seed`, the route by which another repository takes a pattern today.
+- [[pyforge-herald]]: the docs site that carries the pages.
+- [[foundry-regenerate-not-fold]] and [[foundry-capability-ledger]]: how a capability reaches the target
+  repository, and the row each one gets.
+
+## Realization log
+
+- **2026-12-25.** Seeded. Nothing is built. The Spec unit `knowledge-packs` joins steward's initiative with no
+  capability line yet.
+- **2026-12-25, later.** The operator ruled the pattern for products, what is inside this one, its planning
+  documents, its licence and the hold (rulings 11 to 15). Ten entries of the first plan carry an open question
+  that blocks their build until this product's Spec says what they become: scribe Stories 50.1, 51.1, 51.2,
+  52.2, 52.3, 54.1, 54.2 and 55.1, doctor Story 90.1 and marshal Story 143.1. Scribe Story 50.2 waits behind
+  50.1.
