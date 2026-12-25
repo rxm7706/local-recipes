@@ -1,7 +1,7 @@
 ---
 title: "the read tools give the reason of every stale marker"
 ticket: 8
-status: in-progress
+status: done
 interactive: true
 review: none
 deferred:
@@ -56,8 +56,8 @@ deferred:
 | a good read of a refresh store removes what a degraded read said, and nothing a refresh said | `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:223`, `:310`, `:976` | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_no_stale_marker_is_hidden.py::test_a_good_read_of_a_refresh_store_removes_what_a_degraded_read_said_and_nothing_else` | red: `28 refresh stores answer a good read with a marker that is not true`; now none |
 | no marker holds a URL's user and password, written or read | `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/refresh.py:208` | `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_refresh_assets.py::test_a_marker_never_holds_the_user_and_password_of_a_url` (five cases, three of which hold what must stay) and the two cases of `test_read_dataset_never_dates_a_host_or_registry_store_by_its_file` | red: `4 failed, 57 passed`; pass now |
 | a good read with no marker deletes nothing | `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degraded_json.py:53`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degrading_parquet.py:69` | `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_story_27_2_degraded_datasets.py::test_a_good_read_with_no_marker_deletes_nothing` (two cases) | red in both on this Story's first fix; pass now |
-| both rows are proved at their fix commits | the ledger's `fixed` lines of `DW-atlas-10-7` and `DW-atlas-35-6-3` | `pyforge steward preflight prove-row <row> --station atlas --per-hunk` | @@PROVE2@@ |
-| both halves of atlas's suite | the three Stories of this change together | `pyforge-atlas-test` and `pyforge-atlas-live-test` in `-e pyforge-atlas` | @@SUITES@@ |
+| both rows are proved at their fix commits | the ledger's `fixed` lines of `DW-atlas-10-7` and `DW-atlas-35-6-3` | `pyforge steward preflight prove-row <row> --station atlas --per-hunk` | exit 0 each: `DW-atlas-10-7`, nine code hunks pinned and two import lines a pinned hunk uses; `DW-atlas-35-6-3`, seventeen pinned |
+| both halves of atlas's suite | the three Stories of this change together | `pyforge-atlas-test` and `pyforge-atlas-live-test` in `-e pyforge-atlas` | exit 0 each: `3100 passed, 19 skipped` and `59 passed, 5 skipped`; `390 passed`, `166 passed` and `103 passed` |
 
 ## Notes
 

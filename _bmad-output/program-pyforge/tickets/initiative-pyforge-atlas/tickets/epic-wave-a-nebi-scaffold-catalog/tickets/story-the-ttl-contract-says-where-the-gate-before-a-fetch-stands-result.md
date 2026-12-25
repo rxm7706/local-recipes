@@ -1,7 +1,7 @@
 ---
 title: "the TTL contract says where the gate before a fetch stands"
 ticket: 6
-status: in-progress
+status: done
 interactive: true
 review: none
 deferred:
