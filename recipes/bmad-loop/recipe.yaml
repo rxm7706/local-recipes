@@ -94,10 +94,9 @@ extra:
   cfe-pip-check: true
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-loop-feedstock
-  cfe-forge-recipe-updates-needed:
-    - restore-flattened-tui-and-opencode-extras-dropped-at-0.13.2
+  cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2026-12-25T05:35:22Z"
+  cfe-last-checked: "2026-12-25T13:14:04Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
   cfe-local-build-status: success
@@ -111,9 +110,9 @@ extra:
 #    # (recipe body verbatim) plus the win-64 change proposed to it. It replaces
 #    # the earlier SelfExplainML "estate" shape (ungated, no tmux/rich/httpx),
 #    # which existed only because the feedstock gated __unix and so shadowed the
-#    # estate build on win-64 under strict channel priority. Once the feedstock
-#    # publishes the __win variant, pixi.toml's `channel = "SelfExplainML"` pin on
-#    # bmad-loop (3 sites) can be removed and the estate build retired.
+#    # estate build on win-64 under strict channel priority. The feedstock now
+#    # publishes the __win variant, and pixi.toml's three bmad-loop lines no longer
+#    # pin the SelfExplainML channel.
 #    # conda-forge.yml alongside mirrors the feedstock root file (noarch_platforms
 #    # gains win_64; the five existing unix legs from feedstock PR #2 are kept).
 #    # variants.yaml is local-only (python_min for pipelines without global
@@ -128,12 +127,17 @@ extra:
 #    # the feedstock's). The feedstock moved to 0.13.2 by the autotick bot's PR #5,
 #    # which also dropped textual, tomlkit, pyte, rich and httpx from run; upstream's
 #    # pyproject at v0.13.2 still declares the tui and opencode extras with the same
-#    # floors, so this mirror keeps them flattened (skill rule G25) and the feedstock
-#    # needs them restored. The __win variant asked for on 2026-09-26 is published
-#    # (feedstock PR #4).
+#    # floors, so this mirror keeps them flattened (skill rule G25). The __win
+#    # variant asked for on 2026-09-26 is published (feedstock PR #4).
+#    # 2026-12-25: the feedstock has them again since its 0.13.2 build 1 (commit
+#    # 69a1f16), with the two test imports; the win-64 job ran both. Its
+#    # conda-forge.yml still sets run_deps_from_wheel: true, so the bot's next bump
+#    # drops the five again. The test imports then fail and the bump waits for a
+#    # person, who puts them back.
 # build:
-#    # number 1 (2026-12-24): same version as the published build 0, which lacks the
-#    # flattened extras, so the content differs and the number moves (G113).
+#    # number 1 (2026-12-24): same version as the published build 0, which lacked the
+#    # flattened extras, so the content differs and the number moves (G113). The
+#    # feedstock is at build 1 too since 2026-12-25.
 # run:
 #    # noarch:python with OS-specific run deps = the conda-forge "noarch packages
 #    # with OS-specific dependencies" pattern: one __unix variant (tmux) and one

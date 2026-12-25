@@ -18,7 +18,7 @@ source:
   sha256: 825b62685ac2390a7e413a13cb3e165c64b9f4e2ffdd828fe660ddfb876e3e39
 
 build:
-  number: 2
+  number: 3
   noarch: generic
 
 requirements:
@@ -108,7 +108,7 @@ about:
 
     Commands for a new repository, inside a pixi project (`pixi init`):
 
-        pixi add bmad-method bmad-loop bmad-eval-quality textual pyte rich tomlkit
+        pixi add bmad-method bmad-loop bmad-eval-quality
 
     Then use one of these.
 
@@ -123,8 +123,7 @@ about:
 
     `bmad-install-all --pinned -t claude-code,devin,universal --no-telemetry` is
     the short form of the second command. Both download the skills from GitHub.
-    Then ask your coding agent to run `bmad setup`. The packages `textual`,
-    `pyte`, `rich` and `tomlkit` are for the dashboard, `bmad-loop tui`.
+    Then ask your coding agent to run `bmad setup`.
   documentation: https://docs.bmad-method.org
   repository: https://github.com/bmad-code-org/bmad-installer
 
@@ -149,13 +148,13 @@ extra:
   cfe-pip-check: "false"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-method-feedstock
-  cfe-forge-recipe-updates-needed: [install-all-pinned-mode, new-repository-commands]
+  cfe-forge-recipe-updates-needed: [shorter-pixi-add-line-in-description]
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2026-12-25T05:35:22Z"
+  cfe-last-checked: "2026-12-25T13:14:04Z"
   cfe-generated-by-version: 8.81.0
   cfe-generated-at-datetime: 2026-08-18T08:22:37Z
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-25T05:39:00Z"
+  cfe-local-build-datetime: "2026-12-25T13:14:16Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
@@ -205,8 +204,12 @@ extra:
 #    # number 2 (2026-12-24): same version, new content (G113). bmad-install-all
 #    # gains --pinned: without a ref the installer takes the default branch of each
 #    # module, so two installs of one package version can lay different skills. The
-#    # description gains the commands for a new repository. The feedstock is at
-#    # build 1 and has neither.
+#    # description gains the commands for a new repository. The feedstock carries
+#    # both since its build 2 (2026-12-25, commit 0186259).
+#    # number 3 (2026-12-25): same version, new content (G113). The pixi add line in
+#    # the description drops textual, pyte, rich and tomlkit: bmad-loop 0.13.2 build 1
+#    # on conda-forge requires them. The feedstock's description keeps the longer
+#    # line, which still works; the shorter one can go with its next build.
 # tests:
 #    # bmad-install-all --help and --dry-run read agents.json and modules.yaml
 #    # from the installed package and exit 0 without a network call; zero agent
