@@ -10,7 +10,7 @@ the file repeats is read, and a refactor that folds two added copies into one he
 
 Doctor bug 77.3. A hunk may replace nothing but inert lines (an import's name, a bracket) with a line that says something:
 a name kept under a ``# noqa`` until a later commit takes the import out. It is undone when the lines it replaced are back,
-as any other hunk is, and not when both the old line and the new one are gone.
+as any other hunk is, and not when both the old line and the new one are gone; a blank line is not asked back.
 
 Row -3, ``--fail-unevaluable``. With the flag, which ``hunk-survival`` takes (and, since doctor Stories 84.3 and 84.4, ``ticket-trace`` and
 ``spec-lint``), the source's cannot-evaluate WARN and
@@ -316,7 +316,7 @@ def test_the_fixtures_change_what_they_say() -> None:
 # ---------------------------------------------------------------------------------------------------------------
 
 
-#: Bug 77.3: the fix calls another reader and marks the import it no longer uses; the lines between keep the two hunks
+#: Bug 77.3: the fix stops calling a reader and marks the import it no longer uses; the lines between keep the two hunks
 #: apart.
 _GATE_NAME = "    is_result_file,\n"
 _GATE_MARKED = "    is_result_file,  # noqa: F401 -- unused; a later commit takes it out\n"
@@ -585,11 +585,29 @@ def test_a_line_the_fix_removed_must_come_back_by_its_copies() -> None:
         (["    gate,", "    other,"], ["from m import (", "    other,", ")"], False),
         ([], ["from m import (", ")"], True),
         ([""], ["from m import (", ")"], True),
+        (["    pass"], ["from m import (", ")"], False),
     ],
-    ids=["both-gone", "back", "back-with-a-blank", "one-of-two-back", "pure-addition", "a-blank-replaced"],
+    ids=[
+        "both-gone",
+        "back",
+        "back-with-a-blank",
+        "one-of-two-back",
+        "pure-addition",
+        "a-blank-replaced",
+        "a-short-line-gone",
+    ],
 )
 def test_a_hunk_that_replaced_inert_lines_is_undone_when_they_are_back(replaced, head, undone) -> None:
     added = ["    gate,  # noqa: F401 -- unused"]
     hunk = _hunk(["from m import (", *replaced, ")"], ["from m import (", *added, ")"], replaced, added)
 
     assert _undone(head, hunk, ["from m import (", *added, ")"]) is undone
+
+
+def test_a_telling_line_back_is_enough_whatever_inert_line_stood_beside_it() -> None:
+    # The old call also stands in `g`, so the count rule stays silent and the membership rule alone decides.
+    replaced, added = ["    gate,", "    check(gate)"], ["    open_gate()"]
+    elsewhere = ["def g():", "    check(gate)"]
+    hunk = _hunk(["(", *replaced, ")"], ["(", *added, ")"], replaced, added)
+
+    assert _undone(["(", ")", *elsewhere], hunk, ["(", *added, ")", *elsewhere])

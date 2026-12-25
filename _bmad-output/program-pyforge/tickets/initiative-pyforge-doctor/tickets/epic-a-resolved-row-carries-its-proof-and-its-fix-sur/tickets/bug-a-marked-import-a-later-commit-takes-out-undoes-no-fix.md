@@ -14,11 +14,11 @@ risk: low
 
 ## Description
 
-`hunk-survival` reads a hunk as undone when what it added is gone and what it replaced is back. When the hunk replaced only lines that say nothing (an import's name, a bracket), the second half was not asked. So a fix that marks an import it no longer uses with a `# noqa` comment reads as undone once a later commit takes the import out, though its other hunks stand. Seen on 2026-12-24 on `DW-marshal-142-1-2`.
+`hunk-survival` reads a hunk as undone when what it added is gone and what it replaced is back. When the hunk replaced only lines that say nothing (an import's name, a bracket), the second half was not asked. So a fix that marks an import it no longer uses with a `# noqa` comment reads as undone once a later commit takes the import out, though no other hunk of it in that file reads as undone. Seen on 2026-12-24 on `DW-marshal-142-1-2`.
 
 ## Requirements
 
-Verify: a hunk that replaced nothing but untelling lines stands when old line and new line are both gone, and is undone when every replaced line is back; the case of a marked import taken out later is red on the code before the change
+Verify: a hunk that replaced nothing but untelling lines stands when old line and new line are both gone, and is undone when every replaced line that is not blank is back; the case of a marked import taken out later is red on the code before the change
 
 ## References
 
