@@ -5278,3 +5278,13 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   status: resolved
   resolution: 2026-12-24 — fixed: the scan reads the eight folders of `TEXT_FOLDERS` alone (src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py:143), steward's trigger map declares them for the module (src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1614, used at src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1892), and the workflow fires `doctor_live` for them in `doctor_live_paths` (.github/workflows/pyforge-station-tests.yml:348) and in both `paths` lists (.github/workflows/pyforge-station-tests.yml:52, .github/workflows/pyforge-station-tests.yml:130 and the entries for the other folders in the same lists), with `*.py` for a Python file at the root (.github/workflows/pyforge-station-tests.yml:120, .github/workflows/pyforge-station-tests.yml:198); that each named path fires its job is checked at src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:3026; proved by `src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py::test_the_workflow_starts_doctors_live_suite_for_each_folder_the_text_scan_reads`
+
+### DW-doctor-89-6-4: The branch sweep does not see a pull request opened while it runs, and no test holds the list's limit or a timeout of `gh`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/bug-the-branch-sweep-reads-every-pull-request-of-a-branch-and-a-result.md`
+  summary: The branch sweep does not see a pull request opened while it runs, and no test holds the list's limit or a timeout of `gh`
+  evidence: 2026-12-24, the closure check of Epic 89, from two points of the review of bug 89.6 that had no row. The sweep reads the pull request list once, before it judges and deletes, so one opened for a closed branch in between does not keep the branch. The value of the list's limit (`PR_LIST_LIMIT`) and what a timeout of `gh` does are read in the code and held by no test. Closes when the list is read again before a delete, or the limit is accepted, and when a test holds the two.
+  location: scripts/worktree_sweep.py:1002
+  origin: doctor bug 89.6, the closure check of its epic; written by hand
+  severity: low
+  status: open

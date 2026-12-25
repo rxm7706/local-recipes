@@ -20,7 +20,8 @@ A story's status is read from its station's initiative in the ticket tree
 (``pyforge.marshal.core.ticket_status``): "ledger-``done``" below means a status
 the table counts as done, and "live" one it counts as not started, in flight,
 built or blocked (marshal Story 139.18; the v6 ledger twins before). A station
-whose tree cannot be read has no statuses, so its worktrees go to INSPECT.
+whose tree cannot be read has no statuses, so its worktrees with unmerged commits or tracked edits (lock and
+manifest churn aside) go to INSPECT.
 
 Verdicts, in priority order (first match wins):
 
