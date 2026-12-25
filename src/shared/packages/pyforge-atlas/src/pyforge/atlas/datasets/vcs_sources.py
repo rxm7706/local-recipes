@@ -228,6 +228,28 @@ def _transient(exc: BaseException) -> bool:
     return status == 429 or status >= 500  # noqa: PLR2004
 
 
+def _no_answer(payload: Any) -> str | None:
+    """Story 10.10: why a body that came with status 200 and holds no version is no answer: it is no JSON document, such
+    as an error page, or it is an error object. ``None`` when the host answered that there is no version."""
+    if not isinstance(payload, (dict, list)):
+        return "no JSON in response"
+    return (
+        "an error in response"
+        if isinstance(payload, dict) and payload.keys() & {"error", "errors", "message"}
+        else None
+    )
+
+
+def _unread(exc: Exception) -> str | None:
+    """Story 10.10: why a request that raised says nothing about the version (:func:`_why`), or ``None`` when there is
+    nothing to read: the host answered that it is gone (404, 410), or no request can be made for the identifier (a path
+    builder's ``ValueError``)."""
+    status = _status_of(exc)
+    if status in (404, 410) or isinstance(exc, ValueError):
+        return None
+    return _why(exc)
+
+
 def _fetch_outcome(fetch: Callable[[], Any], spec: _EndpointSpec, budget: FailureBudget) -> _Outcome:
     """Story 50.1, the path that retries inside :func:`fetch_one_with_retry`: one identifier's
     version, or its error as before the story (``str(exc)``), with its failure charged to the run's

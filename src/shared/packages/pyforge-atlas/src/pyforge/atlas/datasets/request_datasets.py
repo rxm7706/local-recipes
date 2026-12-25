@@ -265,6 +265,11 @@ def _pypi_json_fanout_limit() -> int:
     return limit if limit > 0 else _DEFAULT_PYPI_JSON_FANOUT_LIMIT
 
 
+def _gone_from_pypi(failure: str) -> bool:
+    """Story 10.10: whether a failure of ``last_failures`` is PyPI's answer that it does not serve the project."""
+    return failure.startswith(("HTTP 404", "HTTP 410"))
+
+
 def _payload_to_pypi_json_row(name: str, payload: Any) -> dict[str, Any]:
     """Normalize one ``/pypi/<name>/json`` document to the node-facing row shape."""
     row: dict[str, Any] = {col: pd.NA for col in _PYPI_JSON_FRAME_COLUMNS}
