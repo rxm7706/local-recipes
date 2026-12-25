@@ -427,6 +427,19 @@ def test_a_list_below_its_limit_is_read_as_whole(monkeypatch: pytest.MonkeyPatch
     assert reader("branch-with-no-listed-pull-request") is None
 
 
+def test_a_merged_or_closed_pull_request_from_a_fork_does_not_decide_a_branch_here(monkeypatch: pytest.MonkeyPatch):
+    """A fork's branch may carry the name of one on origin; its pull request says nothing of the commits here. An open
+    one still reads KEEP."""
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+    fork_merged = {**_pr(9, "MERGED"), "isCrossRepository": True}
+    reader, _ = _gh_reader(monkeypatch, [fork_merged, _pr(3, "CLOSED")])
+    assert _made_pr_verdict(reader) == ("INSPECT", "pull request closed but story is not-in-ledger")
+    reader, _ = _gh_reader(monkeypatch, [fork_merged])
+    assert _made_pr_verdict(reader) == ("INSPECT", "unmerged with no open PR and no ledger decision")
+    reader, _ = _gh_reader(monkeypatch, [{**_pr(9, "OPEN"), "isCrossRepository": True}, _pr(3, "MERGED")])
+    assert _made_pr_verdict(reader) == ("KEEP", "open pull request head")
+
+
 def _every_station_holds_one_key(root: Path) -> None:
     """A real store: each station holds Story 24.2, steward's blocked and the others done."""
     from pyforge.testing_kit import ticket_store as kit

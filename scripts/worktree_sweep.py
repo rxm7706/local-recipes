@@ -992,7 +992,7 @@ def load_pr_states_from_github(*, timeout: int = 120) -> PrStates:
                 "--limit",
                 str(PR_LIST_LIMIT),
                 "--json",
-                "headRefName,state,number",
+                "headRefName,state,number,isCrossRepository",
             ],
             cwd=str(REPO_ROOT),
             capture_output=True,
@@ -1017,6 +1017,8 @@ def load_pr_states_from_github(*, timeout: int = 120) -> PrStates:
         normalized = state_raw.lower()
         if normalized not in ("open", "merged", "closed"):
             normalized = "closed"
+        if normalized != "open" and entry.get("isCrossRepository"):
+            continue  # a fork's branch of the same name: its commits are not the ones here
         number = entry.get("number")
         rank = (normalized == "open", number if isinstance(number, int) else 0)
         if head not in ranks or rank > ranks[head]:
