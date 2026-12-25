@@ -5890,3 +5890,14 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-atlas-2-4: No node asks an `IncrementalParquetDataset` whether its rows are stale, so the TTL each incremental dataset holds changes no fetch.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/story-the-ttl-hook-takes-the-call-kedro-makes-and-each-incremental-result.md`
+  summary: No node asks an `IncrementalParquetDataset` whether its rows are stale, so the TTL each incremental dataset holds changes no fetch.
+  evidence: 2026-12-24. Measured while building atlas Story 2.4, which made the TTL reach each of the 16 incremental entries on every plane. `git grep -n -w -I "stale_mask\|fresh_mask" -- src/shared/packages/pyforge-atlas/src` finds the two names in `datasets/incremental_parquet.py` and in no other file, and the two calls of `is_stale(` under `src/` are on another class and pass no frame (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py:810`, `:928`). So nothing reads the verdict the TTL feeds (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:313`). ATLAS-REQ-3 says the class shall preserve TTL gating, and ATLAS-CAP-3 that freshness, resumption and re-fetch decisions are made in the dataset class and never in a node: the class can give the verdict and no fetch asks for it. Not measured: what each pipeline that writes one of the 16 entries fetches on a second run, every row again or a part by some other gate. One node keeps a 30-day recheck of its own on the fetch stamp (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/pypi_intelligence/nodes.py:321`). Not fixed in the Story: which fetch gates on the dataset's verdict is a decision for each pipeline's port, and the fetches sit in source datasets, so it is more than a call added to a node. Severity medium: a requirement and a capability rest on a verdict nothing reads, and no live schedule fetches on a cadence yet (`DW-C1-1`).
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py:313
+  origin: spec-deferred c2c11c356527 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
