@@ -115,7 +115,7 @@
     "`flag:` block (spec-feature-flag-governance CAP-1, operator ruling Q2",
     "2026-09-28). scripts/flag_rule.py reads THIS list and nothing else -- the code holds no",
     "copy (one declared source), and a unit test fails a hard-coded value there. Adding,",
-    "renaming or removing a value here is a governance act, never a code change; the six",
+    "renaming or removing a value here is a governance act, never a code change; the seven",
     "are: flag-infrastructure (the flag rule's own machinery: the tree, its fixture, its",
     "gate), docs-only (the story changes prose and no behaviour), recipe-build (a",
     "conda-forge recipe build, which is not a runtime capability), planning-ledger-only (the",
@@ -125,8 +125,12 @@
     "meaning are the lead's: the story fixes, maintains or moves what is already there, or",
     "changes a tool the repository runs on itself, and adds no command, option, route, screen",
     "or setting that a user can reach at run time; a story that adds one carries a `flag:`",
-    "block). The block's shape and both spellings are written once in",
-    "docs/reference/story-spec-flag-block.md."
+    "block), standalone-product (added by the operator's ruling of 2026-12-25, number 58 of",
+    "docs/dreams/django-kedro.md, which chose the lead's recommendation: the story builds a",
+    "product that stands alone and is switched",
+    "by a flag of its own; the lead's addition: a story that changes something of the estate",
+    "carries another value or a `flag:` block). The block's shape and both spellings are",
+    "written once in docs/reference/story-spec-flag-block.md."
   ],
   "flag_exemptions": [
     "flag-infrastructure",
@@ -134,7 +138,8 @@
     "recipe-build",
     "planning-ledger-only",
     "detector-or-gate",
-    "no-new-user-surface"
+    "no-new-user-surface",
+    "standalone-product"
   ],
   "$comment_flag_retrofit_cover_exemptions": [
     "The closed-list values under which an EXEMPT retrofit story covers a runtime capability in Doctor's",

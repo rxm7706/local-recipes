@@ -8,7 +8,7 @@ sources:
   - scripts/fresh_clone_proof.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py
-verified: 2026-12-24
+verified: 2026-12-25
 ---
 
 # Cut over to BMAD v7, and the way back

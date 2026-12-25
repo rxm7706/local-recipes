@@ -70,6 +70,8 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 ## Notes
 
 - Decision: 2026-12-25 — the import of a file by command is part of the thin path (Epic 174), and this epic adds its page. The prune, with its preview, is `E19` line 12 and belongs here.
-- Waits on the product's name (ruling 5) because: no Story is minted before it.
+- Decision: 2026-12-25, later the same day — this epic is cut into Stories before the trials are read, and nothing of it is built before then. A trial's result may rewrite a Story (ruling 55).
+- Decision: 2026-12-25 — the sketch that the References name is redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins, and the design's `ux-system-django-kedro.md` lists what differs under *Sketches that are behind*.
+- Waits on the product's name (ruling 5) because: the PRD's decision *Name* makes it due before the first code, and it stands in the product's folder, packages, commands and tables. The Stories of this epic are cut without it, with `[NAME]` in its place (ruling 56).
 - Waits on the decision on personal data, before it ships, because: ruling 38 sets that date before release Run ships kept files, and the date stays if this epic moves to Watch.
 - Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.

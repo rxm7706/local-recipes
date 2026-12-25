@@ -27,7 +27,7 @@ This epic covers no Doctor capability. The guild's capability lines it serves ar
 
 ## Done when
 
-- Stories 89.1 to 89.3 and 89.5 and bugs 89.4, 89.6 and 89.7 are done.
+- Stories 89.1 to 89.3, 89.5 and 89.8 and bugs 89.4, 89.6 and 89.7 are done.
 - A test that scans tracked Python for a literal equal to a roster list reports none that no test holds to the roster.
 - A v7 Story of `type: story` minted from 2026-12-24 with no flag key is a finding of the flag gate, and marshal's dispatch refusal refuses it.
 - The chain standard names no path, skill or script that does not exist on the tree.

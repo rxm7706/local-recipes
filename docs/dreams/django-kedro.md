@@ -4,7 +4,7 @@ type: dream
 owner: steward
 # owner: ruled by the operator on 2026-12-23 (ruling 9 below). Steward owns the platform host and the
 # foundry cutover. The product is built in the foundry and stands alone from the platform host (ruling 31).
-status: dreamt
+status: specified
 fold-exemption: different-lifecycle   # the lead session's reading, not a ruling: a product with its own
                                       # users, releases and repository, which no station's chain can carry
                                       # as a dated entry.
@@ -240,6 +240,108 @@ the review left to the operator, and the words in quotation marks are the answer
     branch, of four offered: "No until E05, then yes". Until `E05` the one account can take the whole branch off
     the list. From `E05` on an owner blocks one commit by its id, and every run of it is refused.
 
+Rulings 43 to 46 were given on 2026-12-25, after the design, the test design and steward's ticket had caught up.
+Each answers one point that was still open for the operator, and the words in quotation marks are the answer as
+chosen. Each chosen answer was the one that the lead session had marked as its recommendation.
+
+43. **The stop rules.** Asked whether the four stop rules of the PRD are accepted, of four offered: "Accept,
+    unit becomes ready". Stop after release Repeat if Started here (OKR-12) stays under Passable for 8 weeks.
+    Ship the record alone if a run cannot be isolated on one machine. Stop the console and keep the record if
+    Kedro ships one with sign-in and history. Freeze, and say so, if no outside team uses the product six
+    months after it is offered. This was the last decision that kept the Spec unit a draft. Its capability
+    lines read ready from this date, and this Dream reads `specified`.
+44. **A project's repository address.** Asked who may change it, of three offered: "An owner of the project".
+    Until `E05` that is the one account. The change leaves an audit event, and what follows from a change is
+    what the PRD already says.
+45. **The cutover ledger.** Asked which mode the unit's rows take in the estate's capability ledger, of three
+    offered: "B-only". The product is built in the foundry alone and never existed in this repository. The
+    mode's rule asks for a live Story. The unit has epics and no Story yet, so the mode stands on this ruling
+    until the first Story is cut.
+46. **Sketches and rendered pages.** Asked what to do about sketches that show earlier text and two rendered
+    pages that hold older versions, of three offered: "Re-render pages, sketches per epic". The design as one
+    page and the stress test are rendered again from the current text. Each sketch is redrawn when its epic is
+    taken up.
+
+Rulings 47 to 56 were given on 2026-12-25, when the operator asked for everything that must be settled before
+the first code. The words in quotation marks are the answer as chosen. Rulings 49 to 52 are four points on which
+the documents already recommended an answer; the operator could take or leave each, and took all four.
+
+47. **The look.** Asked whether the design's one direction is the look, of three offered: "Yes for now, look
+    again". The first pages are built in it. The operator looks again when the first real page of `E16` exists,
+    before more pages follow.
+48. **The hosts of the trials.** Asked who runs the virtual machine of the two trials, and whether the estate's
+    continuous integration may use it, of three offered: "Workstation plus own CI runner". The trials run on the
+    estate's workstation and on a local virtual machine of 4 processors and 16 GB. That machine is also a runner
+    of the estate's own, so that the rows of a trial repeat on each change. Who runs the second machine that
+    release Run needs at its end stays open. The lead session adds, and the operator did not say: such a runner
+    serves a private repository only, because a runner that a public repository can reach runs a stranger's code
+    on the machine.
+49. **A lock of its own.** "Own lock in the foundry". The product's folder in the foundry has a lock of its own
+    beside the estate's (`django-kedro:AD-56`).
+50. **What the hook sends.** "Hook sends own events". The hook sends small events of the product's own, and the
+    service turns them into OpenLineage for others (`django-kedro:AD-27`).
+51. **The reference project.** "Reference project: pyforge-atlas". The estate's Kedro work of ruling 14 is
+    `pyforge-atlas`.
+52. **Root after the install.** "Root: the spine's four uses". After the install, root is used for a higher
+    ceiling of the disk limit, for another number of files in a workspace, for an upgrade to a release that
+    changes a unit or an account, and for a restore on a clean machine. This widens ruling 22, which spoke of
+    root once, at install.
+53. **The road to the public.** Open question 3, of three offered: "Decide later". It stays open until the first
+    public code is near; nothing before the first code depends on it.
+54. **Flag tests.** Asked how the product tests its flags on and off when it may import no code of the estate,
+    of two offered: "Own flag fixture". The product carries a fixture of its own and tests every capability with
+    its flag on and off.
+55. **How far to slice.** Asked how far the Run stage is cut into Stories now, of three offered: "All five Run
+    epics". The Spec had kept `E01`, `E19` and five lines of `E22` unsliced until both trials are read. Their
+    Stories are now cut too, and a trial's result may rewrite them. The rule on what may be built before the
+    trials are read stands.
+56. **Stories before the name.** Told that the epics let no Story be cut before the product has a name, and
+    cite ruling 5 for it, the operator answered: "cut them with [NAME] placeholder. i am still working with
+    this session and other sources to pick a NAME". Stories are cut with `[NAME]` in the place of the name.
+    By the PRD the name is still due before the first code.
+
+Rulings 57 to 59 were given on 2026-12-25, after the operator had asked why the product could not be built in
+this repository and moved to the foundry later. The operator said of that way: "this is pattern we have not
+tried -- but force us to build reusable / movable / installable products", and named Django's guide to reusable
+apps as the model. The words in quotation marks are the answer as chosen; each was the lead session's
+recommendation.
+
+57. **Where the code is built.** Of three offered: "Here, as movable package". The product's code is built in
+    this repository, in one folder with its own manifest, lock and tests, which imports nothing of the estate
+    and reads nothing outside itself. Every test lane builds the package, installs it into a clean environment
+    and runs from there. The folder later moves to the foundry as it is. This changes ruling 4, which made the
+    product a foundry product from its first code, ruling 45, whose ledger mode said that the product is built
+    in the foundry alone, and ruling 49, whose lock now stands here. The rows of the unit in the cutover ledger
+    stay in this repository until the root of record moves to the foundry.
+58. **Stories and the flag rule.** The estate's flag rule asks each new Story for a flag of the estate's own
+    tree or for one of six exemptions, and a product that stands alone carries flags of its own (rulings 31 and
+    54). Of three offered: "New value 'standalone-product'". The list of exemptions gains a seventh value: the
+    Story builds a product that stands alone and is switched by a flag of its own.
+59. **How the trials run.** This repository is public, and a runner that a public repository can reach runs a
+    stranger's code on the machine. Asked how the trials run if the product is built here, of three offered:
+    "By hand until private home". The two trials run by hand on the workstation and on the local virtual
+    machine, and their results are kept as files. The runner of ruling 48 comes when the product's folder has a
+    private repository.
+
+Ruling 60 was given on 2026-12-25 in the operator's own words, not chosen from offered answers.
+
+60. **One monorepo.** "one monorepo. django-kedro is built here in local-recipes as a standalone, installable
+    package. python-foundry becomes the target-state monorepo later. The product gets no repository of its own."
+    The operator named what stays: "ruling 31 (stands alone, imports no pyforge), Apache-2.0, a name of its own,
+    installable by another repository". The operator added that a second product exists, the knowledge-pack
+    tooling, and asked for one pattern that both follow: the slot in the tree, the chain home, the id prefix,
+    and how a product is released from the monorepo. The sessions are to agree it before either mints an id, and
+    then bring the operator one question. The lead session reads this ruling as changing ruling 53, which left a
+    public repository of the product's own open, and the condition of ruling 59 that the runner waits for a
+    private repository of the product's folder. It may also change the sentence of ruling 57 that has the folder
+    move to the foundry as it is. The header of this file, the PRD, the spine and steward's ticket do not carry
+    this ruling yet: they follow with the pattern.
+
+The name is not ruled. Offered the study's five, the operator answered: "something that goes with the Pyforge /
+Foundary theme is what id prefer". Offered four of the study's words from the casting floor and the workshop,
+the operator answered: "why so much focus on cert and mark ? doesnt gel with me at all - maybe look at purpose
+of kedro - kedro docs for better product names".
+
 ## What it looks like when real
 
 **The console.** One page lists projects, and each project lists its pipelines, runs and datasets. A run form
@@ -417,11 +519,24 @@ An agent may propose a description or a term; a person accepts it, and the recor
   design, the test design and steward's ticket are still behind, and nobody has said who may change a project's
   repository address.
 - **2026-12-25, the design, the test design and steward's ticket catch up.** The three now carry rulings 27 to
-  42, PRD 1.8.0 and spine 1.1.0. The design is version 1.1.0: it holds back the parts page (ruling 28), shows one
-  account until `E05` (ruling 29), and gives the block of a commit a place (ruling 42). The test design has 76
-  scenarios where it had 66. Steward's ticket gains `DJKDRO-CAP-40` for the block of a commit, and
+  42, PRD 1.8.0 and spine 1.1.0. The design is version 1.1.0: it holds back the parts page (ruling 28), shows
+  one account until `E05` (ruling 29), and gives the block of a commit a place (ruling 42). The test design has
+  76 scenarios where it had 66. Steward's ticket gains `DJKDRO-CAP-40` for the block of a commit, and
   `DJKDRO-CAP-8` now says that each fact is marked observed or reported. `E16` is built beside the trials, so
   its epic stands before the epic of the run button (ruling 30). The operator accepted the three drafts
   together, with their authors' choices where a question was open; none of those choices is a ruling. By the
   PRD's reading the four stop rules are now the one decision that keeps the unit from `ready`. Nobody has said
   who may change a project's repository address, and the record of the review lists what each file still owes.
+- **2026-12-25, the contract is ready and the product is to be built here.** The operator gave rulings 43 to 60
+  in one day. The stop rules are accepted, so the Spec unit reads ready: its 40 capability lines carry a ready
+  marker, and this Dream reads `specified`. An owner may change a project's repository address (PRD `E01`, line
+  23). The product's code is to be built in this repository, in one folder that is installed as a package in
+  every test lane (ruling 57), and the trials run by hand (ruling 59). The estate's list of flag exemptions
+  gains `standalone-product` for the Stories that build such a product (ruling 58; doctor Story 89.8). PRD
+  1.9.0, spine 1.2.0, design 1.2.0, the test design, the stress test 1.3.2 and steward's ticket carry rulings 43
+  to 59. Two things are not done. Ruling 60, one monorepo with no repository of the product's own, is recorded
+  above and carried by no other text yet. The Stories of the five Run epics (ruling 55) are mapped in a draft
+  and not cut. Both wait for the pattern that this product shares with the knowledge-pack tooling, which another
+  session defines first. Before the first code the operator still owes the name, the place of the check for the
+  earlier private proof, and an address and a response time for security reports. The record of the review lists
+  what each file still owes.

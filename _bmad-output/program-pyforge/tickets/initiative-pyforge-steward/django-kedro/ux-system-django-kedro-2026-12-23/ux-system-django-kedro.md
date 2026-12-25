@@ -2,7 +2,7 @@
 title: "The console: user-experience system"
 template: ux-system
 label: "System UX Design"
-version: 1.1.0
+version: 1.2.0
 category: ux-product
 status: draft
 created: "2026-12-23"
@@ -52,8 +52,12 @@ answers the [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md)
 takes over the points on which PRD 1.8.0 and the
 [spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md) 1.1.0 differed from it, and the
 Dream's [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) up to number 42.
-It keeps two things of its own: the word "Checked" for what the PRD calls observed, and five
-[slots](EXPERIENCE.md#optional-parts) for its six points. It changes text and [no sketch](#artifacts-and-handoffs).
+Version 1.2.0 adds who may change a project's repository address (ruling 44) and says when a sketch is redrawn (ruling
+46). It says that the operator has taken the design's one direction as the look for the first pages, and looks again
+(ruling 47). It follows the PRD on two points more: a queued run waits for memory (`E01`, line 13), and an import counts
+as latest (`E04`, line 19). The design keeps two things of its own: the word "Checked" for what the PRD calls observed,
+and five [slots](EXPERIENCE.md#optional-parts) for its six points. Neither version redraws a
+[sketch](#artifacts-and-handoffs).
 
 **The job.** The operator wants "a modern UI / intuitive User Experience" to be a selling point. The design takes that to
 mean five moments: fill in a typed form, watch the graph and the log together, read a finished run as a receipt, lay two
@@ -97,7 +101,7 @@ door: a page that a person may not see is answered like one that does not exist.
 
 [The places that are not one of the five moments](wireframes/the-rest-of-the-map.html) have sketches too, apart from the
 list of datasets, a person's own page, and three of the administration tabs: people and sign-in, limits, record and
-audit. Their epics draw them, and with them the rows and states that version 1.1.0 adds.
+audit. Their epics draw them, and with them the rows and states that versions 1.1.0 and 1.2.0 add.
 
 ## Component and state patterns
 
@@ -146,7 +150,7 @@ each. The eighth waits with the Parts page.
 
 | File | What it shows |
 |---|---|
-| [ux-system-django-kedro.html](ux-system-django-kedro.html) | This document and both companions as one page to explore |
+| [ux-system-django-kedro.html](ux-system-django-kedro.html) | This document and both companions as one page to explore, rendered from version 1.2.0 |
 | [mockups/run-form.html](mockups/run-form.html) | Fill in a typed form, 10 states |
 | [mockups/watch.html](mockups/watch.html) | Watch the graph and the log, 15 states; one of them plays |
 | [mockups/receipt.html](mockups/receipt.html) | Read a finished run as a receipt, 10 states |
@@ -155,7 +159,8 @@ each. The eighth waits with the Parts page.
 | [mockups/components.html](mockups/components.html) | The sixteen components in their states |
 | [wireframes/the-rest-of-the-map.html](wireframes/the-rest-of-the-map.html) | 34 screens for the other places, later ones marked |
 
-**Sketches that are behind.** Version 1.1.0 redraws nothing. These still show the earlier design, and the text wins:
+**Sketches that are behind.** Neither version 1.1.0 nor 1.2.0 redraws a sketch. Each one is redrawn when its epic is
+taken up (ruling 46). Until then these show the earlier design, and the text wins:
 
 | Sketch | What it still shows | What holds |
 |---|---|---|
@@ -163,9 +168,11 @@ each. The eighth waits with the Parts page.
 | [First sign-in](wireframes/the-rest-of-the-map.html#state=setup), [first run](wireframes/the-rest-of-the-map.html#state=first), [sign in](wireframes/the-rest-of-the-map.html#state=signin), [access](wireframes/the-rest-of-the-map.html#state=access) | An identity provider and several people; a runner who sets a timer | [One account until `E05`](EXPERIENCE.md#people-and-agents); an owner sets timers |
 | [The receipt](mockups/receipt.html), in five states | "Replay exactly" | "Replay run" |
 | [Preparing](mockups/watch.html#state=preparing), [packages would not install](mockups/watch.html#state=envfail) | Running, Failed | Requested, Refused |
+| [The list of all sketches](mockups/index.html) | "Failed: packages would not install" | Refused |
+| [The form](mockups/run-form.html#state=ready), in five states; [queued](mockups/watch.html#state=queued); [projects](wireframes/the-rest-of-the-map.html#state=projects) | "2 of 4 places are busy, so it starts at once"; "All 4 places on this machine are busy"; "1 waiting for a place" | The wait is counted [in memory](EXPERIENCE.md#state-patterns) (`E01`, line 13) |
+| [Found by day](mockups/dataset.html#state=day) | "Latest" comes from a run only | [An import counts too](EXPERIENCE.md#find-the-run-behind-a-version) (`E04`, line 19) |
 | [Set a timer](wireframes/the-rest-of-the-map.html#state=timer), [all timers](wireframes/the-rest-of-the-map.html#state=timers) | No late start; a pause as soon as a right has ended | [Timers](EXPERIENCE.md#timers) |
 | [Form](wireframes/the-rest-of-the-map.html#state=nform) and [session](wireframes/the-rest-of-the-map.html#state=session) of a run that keeps no data | 1 hour, and 30 minutes more at a press | [Runs that keep no data](EXPERIENCE.md#runs-that-keep-no-data) |
-| [This document as one page](ux-system-django-kedro.html) | The whole text of version 1.0.0 | This version |
 
 **Checked by script on 2026-12-24**, in headless Chromium: 85 states, at 1440, 820, 375 and 320px, in both themes. No
 request left a file, no text fell under 4.5 to 1, no control was under 24px or without a name, and nothing ran off the
@@ -207,7 +214,7 @@ eleven, and the last column says what the design does now.
 
 | Question | The design assumes | Who decides | When |
 |---|---|---|---|
-| Is this the look? One direction was drawn, and nobody has reacted to it | It stands | Operator | Before the first page of `E16` |
+| The look, a second time: is the one direction right for more pages? The first pages are built in it (ruling 47) | It stands | Operator | When the first real page of `E16` exists, before more pages follow |
 | Does a handed-over run also send its log? | No, the page links to it | Architect | When Dagster is plugged in |
 | What does a timed run do in a project that asks for approval? | Each one waits | `E09` owner | `E09` |
 | Is anyone told by mail when a timed run fails? | No. The timers page and the project page say so | Product Manager | After the first release |
@@ -219,7 +226,9 @@ eleven, and the last column says what the design does now.
 not: it is held until the first part that a team chooses (`E17`; ruling 28). A runner starts runs and cancels their
 own; an owner also cancels any run and sets timers; whoever may see a dataset may export it (`E05`, line 4). A fetch
 that works with a project's own credential shows the right to read its repository (django-kedro:AD-46). An
-administrator who lost the second factor gets a new set-up code from the machine (`E22`, line 13).
+administrator who lost the second factor gets a new set-up code from the machine (`E22`, line 13). An owner of a project
+changes its repository address (`E01`, line 23; ruling 44). The design's one direction is the look for the first pages
+(ruling 47).
 
 ## Assumptions
 
@@ -227,7 +236,7 @@ Nobody has confirmed these. Each stands until the person named changes it.
 
 | Assumption | Where | Who can settle it |
 |---|---|---|
-| The look, as one direction with no alternatives shown | [DESIGN.md](DESIGN.md#brand--style) | Operator |
+| The look beyond the first pages, as one direction with no alternatives shown (ruling 47) | [DESIGN.md](DESIGN.md#brand--style) | Operator, at the first real page of `E16` |
 | A beat every 5 seconds, 12 seconds of silence before "lost", ten updates of the log a second | [Live updates](EXPERIENCE.md#live-updates) | Architect, by measuring |
 | One announcement in 5 seconds; NVDA with Firefox and VoiceOver with Safari as the walks | [Accessibility floor](EXPERIENCE.md#accessibility-floor) | First screen-reader session |
 | At most 40 KB of script on a page; 60 and 300 nodes as the steps for a large graph | [How it is built](EXPERIENCE.md#how-it-is-built) | Architect, by measuring |

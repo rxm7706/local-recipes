@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 632eea7fdbee321f
-story_count: 269
+source_fingerprint: 08c07e69a6520e5d
+story_count: 270
 test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 269
+- **Stories parsed:** 270
 - **Epics parsed:** 89
 - **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `632eea7fdbee321f`
+- **Source fingerprint:** `08c07e69a6520e5d`
 
 ## Risk Assessment
 
@@ -563,6 +563,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 89.5 | the roster-copy scan reads files that are not Python | none observed |
 | 89.6 | the branch sweep reads every pull request of a branch, and a missing ticket l... | none observed |
 | 89.7 | the lists of the stations in pixi.toml are held to the roster | none observed |
+| 89.8 | the closed list of flag exemptions holds a value for a product that stands alone | none observed |
 | 90.1 | a watch a person starts names an upstream release no pack has read | none observed |
 
 ## Quality Gates

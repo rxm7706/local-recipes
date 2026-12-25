@@ -2,7 +2,7 @@
 title: "[NAME]: working backwards from the first public release"
 template: prfaq
 label: "PRFAQ (Working Backwards)"
-version: 1.3.1
+version: 1.3.2
 status: draft
 created: "2026-12-23"
 updated: "2026-12-25"
@@ -240,7 +240,7 @@ decide whether to move.
 
 **What would make the authors stop?**
 
-Proposed, for the operator to rule on:
+Proposed on 2026-12-23 for the operator to rule on (see [Open questions](#open-questions)):
 
 - After ten interviews, fewer than three outside teams commit to an early build: stop before the run engine.
 - Kedro announces a multi-project console with sign-in and history: stop the console and keep the record.
@@ -360,12 +360,12 @@ disciplined and keep the product off ground that schedulers and trackers already
 | Is project code trusted, and what isolates a run? | Architect proposes, operator rules | Before architecture |
 | Who is the first customer, and will three teams commit? | Analyst | Before the run engine is built |
 | Record first, or run button first? | Operator, after the interviews | Before the PRD is final |
-| Do runs started elsewhere belong in the record, by hook or by OpenLineage? They belong (the PRD's epic `E16`). What the hook sends is a row of the PRD's table [Decisions someone must take](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#decisions-someone-must-take) | PM | At the PRD |
+| Do runs started elsewhere belong in the record, by hook or by OpenLineage? They belong (the PRD's epic `E16`). The hook sends small events of the product's own: see the PRD's table [Settled since the first draft](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#settled-since-the-first-draft) | PM | Answered after this test: rulings 11 and 50 |
 | Does the record need tamper evidence? Some rules, such as the [DORA logging standard](https://publications.europa.eu/resource/celex/32024R1774) for financial firms, ask for it | PM with counsel | At the PRD |
 | At what table size does JSONB stop being sensible? | Architect | Before the PRD is final |
 | How is personal data deleted beside a lasting record? | PM with counsel | Before storage design |
 | Who is the second maintainer, and what pays for the work? | Operator | Before the first release |
-| Are the stop rules accepted, with these numbers? | Operator | Now |
+| Are the stop rules accepted, with these numbers? Three of the five are, in the PRD's words: isolation, a console from Kedro, and six months without an outside team. The PRD's table [Settled since the first draft](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#settled-since-the-first-draft) holds them, beside one rule of its own. The ten interviews and the second maintainer are rows of its table [Decisions someone must take](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#decisions-someone-must-take) | Operator | Answered in part after this test: ruling 43 |
 | Django 5.2 or 6.2 LTS? | Architect | Before April 2027 |
 | Is the right to build on the earlier proof confirmed? | Operator | Answered after this test: ruling 26 |
 | Does the product stand alone, and how does its code reach the public? | Architect and operator | At architecture |

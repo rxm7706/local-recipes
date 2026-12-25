@@ -1,6 +1,6 @@
 ---
 title: 'TEA Test Design → BMAD Handoff Document'
-version: '1.1'
+version: '1.2'
 workflowType: 'testarch-test-design-handoff'
 inputDocuments:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-architecture.md
@@ -15,7 +15,7 @@ projectName: 'django-kedro'
 
 ## Purpose
 
-For whoever slices the first release into Stories: which risks each epic carries, which gates close it, and the acceptance criteria that the P0 and P1 scenarios give. Run is sliced first (ruling 25). Nothing here mints a Story or an epic number; `E..` are the PRD's.
+For whoever slices the first release into Stories: which risks each epic carries, which gates close it, and the acceptance criteria that the P0 and P1 scenarios give. Run is sliced first (ruling 25), and the thin path and its four epics are sliced before the trials are read (ruling 55). A trial's result may rewrite a Story. What may be built before then does not change. Nothing here mints a Story or an epic number; `E..` are the PRD's.
 
 ## TEA Artifacts Inventory
 
@@ -34,7 +34,7 @@ Risks with a P0 or P1 scenario, by the epic that should carry their mitigation.
 | Stage | Epic | P0 risks | P1 risks |
 | --- | --- | --- | --- |
 | Run | E22 | R-026, R-033, R-021 | R-010, R-033, R-041 |
-| Run | E01 | R-015, R-027, R-028, R-030, R-031, R-032, R-036, R-043 | R-006, R-029, R-042 |
+| Run | E01 | R-015, R-027, R-028, R-030, R-031, R-032, R-033, R-036, R-043 | R-006, R-029, R-042 |
 | Run | E16 | R-013, R-020 | R-002 |
 | Run | E19 | R-004, R-025, R-038 | R-001, R-024 |
 | Watch | E02 | R-011, R-035 | R-009, R-012, R-016 |
@@ -54,7 +54,7 @@ Gate texts are in the QA document's Exit Criteria.
 
 | Epic | Gates | Before its first Story |
 | --- | --- | --- |
-| E22 | QG-001 to QG-007 | Access matrix (django-kedro:AD-59). The name decision of the PRD falls earlier, with the first code: the thin path or `E16` |
+| E22 | QG-001 to QG-007 | Access matrix (django-kedro:AD-59). The name decision of the PRD falls earlier, with the first code: the thin path or `E16`. So does the open point on the check of INV-23 (django-kedro:AD-56) |
 | E01 | QG-001 to QG-009 | Thin path, containment trial, reference run |
 | E16 | QG-001 to QG-003, QG-009 | No trial. It is built beside the thin path, with the sign-in and registration it needs from `E22` (ruling 30) |
 | E19 | QG-001 to QG-003, QG-009 | Reference run |
@@ -62,6 +62,8 @@ Gate texts are in the QA document's Exit Criteria.
 | E04 | QG-001 to QG-003, QG-011 | Store trial |
 | E05, E07, E17 | QG-001 to QG-007, QG-011 | Offline access proof (`E05`) |
 | E08, E06 | QG-001 to QG-007, QG-012 | Restore on a clean machine |
+
+For the Run epics, read: before a Story is built (ruling 55).
 
 ## Story-Level Integration Guidance
 
@@ -77,7 +79,8 @@ suite makes.
 - P0-017 (R-033): If a caller holds no grant, then the service shall refuse the operation through every way in.
 - P0-027: While a flag is off, the service shall refuse that capability's acts.
 - P0-027: While a flag is off, the service shall keep every permission, approval and audit check in force.
-- P0-028: The export to the public repository shall contain no known name or file of the concept repository.
+- P0-028: A commit that brings the product's code to this public repository shall contain no known name or file of the
+  concept repository.
 - P1-018: The service shall offer an API route for every console operation.
 - P1-021: When the service refuses or ends something, the service shall name the reason.
 - P1-021: When the service refuses or ends something, the service shall name one next act.
@@ -115,6 +118,11 @@ suite makes.
 - P0-016 (R-032): If a commit is on no listed branch, then the service shall refuse the run.
 - P0-016 (R-032): When an owner takes a branch off the list, the service shall refuse the commits that no other listed
   branch held.
+- P0-032 (R-033): If somebody who is no owner of a project tries to change its repository address, then the service shall
+  refuse it through every way in.
+- P0-032 (R-033): When an owner changes a project's repository address, the service shall record an audit event.
+- P0-032 (R-033): If no listed branch at a new repository address holds a commit, then the service shall refuse a new run
+  of it.
 - P0-020 (R-036): If a run exits zero and the pipeline did not end, then the supervisor shall set `failed` with reason `ended_early`.
 - P0-023 (R-043): When a project asks for a result that another project made, the service shall not serve it.
 - P0-024: The service processes shall load neither Kedro nor project code.
@@ -177,6 +185,8 @@ suite makes.
 - P0-007 (R-019): If a backup carries another signature than the install's own, then the restore shall refuse it.
 - P0-007 (R-019): When an upgrade runs, the service shall keep each connection that a live run holds through the relay.
 - P0-007 (R-019): Without the recovery key, a backup shall show nothing that can be read.
+- P0-007 (R-019): When a backup, or an upgrade that changes neither a unit nor an account, runs, the installer shall
+  need no root access.
 - P0-008 (R-020): When a stored secret's value appears in log text or an error message, the run engine shall mask it before anyone reads it.
 - P0-008 (R-020): The supervisor shall give a project's secrets to that project's `run` jobs only.
 - P0-018 (R-034): If a form value changes what the catalog reads, writes or loads beyond the two exceptions of django-kedro:AD-16, then the service shall refuse the request.
