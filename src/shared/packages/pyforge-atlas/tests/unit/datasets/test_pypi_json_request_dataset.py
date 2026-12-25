@@ -48,7 +48,7 @@ def test_load_many_acquires_a_token_per_project_request():
     ds = PyPIJsonRequestDataset(url="https://pypi.org", scheduler=sched)
 
     fetched = []
-    result = ds.load_many(["a", "b", "c"], fetcher=lambda key: fetched.append(key) or {"url": key})
+    result = ds.load_many(["a", "b", "c"], fetcher=lambda key: fetched.append(key) or {"info": {}})
 
     # 3 requests issued, each through the scheduler (bucket started at 2 -> 3rd waits)
     assert list(result.keys()) == ["a", "b", "c"]
@@ -65,7 +65,7 @@ def test_bucket_ge_n_never_spins_even_with_frozen_clock():
     # so a frozen clock (no advance) is safe. This asserts the documented escape hatch.
     frozen = RateLimitedScheduler(rps=3.0, bucket_capacity=5, clock=lambda: 0.0, sleep=lambda s: None)
     ds = PyPIJsonRequestDataset(url="https://pypi.org", scheduler=frozen)
-    result = ds.load_many(["a", "b", "c"], fetcher=lambda key: key)  # would spin if bucket < 3
+    result = ds.load_many(["a", "b", "c"], fetcher=lambda key: {"info": {}})  # would spin if bucket < 3
     assert len(result) == 3
 
 
@@ -100,7 +100,7 @@ def test_single_load_directs_to_load_many():
 def test_load_many_skips_missing_names():
     frozen = RateLimitedScheduler(rps=3.0, bucket_capacity=5, clock=lambda: 0.0, sleep=lambda s: None)
     ds = PyPIJsonRequestDataset(url="https://pypi.org", scheduler=frozen)
-    result = ds.load_many(["a", None, float("nan"), "b"], fetcher=lambda k: k)
+    result = ds.load_many(["a", None, float("nan"), "b"], fetcher=lambda k: {"info": {}})
     assert set(result.keys()) == {"a", "b"}  # None / NaN skipped, no crash
 
 
@@ -341,6 +341,7 @@ def test_fanout_pairs_unite_with_the_flat_cache_which_wins_on_conflict(tmp_path)
 def test_fanout_a_missing_project_is_a_per_project_miss_not_an_abort(tmp_path):
     """Story 34.2, found live: the bot's mapping carries a hash-like pypi_name PyPI
     does not serve; its 404 used to raise out of the fan-out and fail the run."""
+    import requests
     from kedro.io import DatasetError
 
     from pyforge.atlas.datasets import PyPIJsonFanOutDataset
@@ -351,7 +352,9 @@ def test_fanout_a_missing_project_is_a_per_project_miss_not_an_abort(tmp_path):
 
     def fetcher(key):
         if "/ghost/" in key:
-            raise DatasetError("Failed to fetch data")
+            response = requests.Response()
+            response.status_code = 404
+            raise DatasetError("Failed to fetch data") from requests.HTTPError("404 Not Found", response=response)
         return {"info": {"version": "1.0"}}
 
     out = ds.fetch_candidates(fetcher=fetcher, pairs=(("ghost", "ghost"), ("numpy", "numpy")))
