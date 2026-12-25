@@ -137,13 +137,12 @@ extra:
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list:
-    - "no build.bat, so the staged-recipes win-64 leg would run an empty build (G102)"
-    - "Windows activation and the win test branch have never run"
-  cfe-last-checked: 2026-12-23T22:01:01Z
+    - "build.bat, Windows activation and the win test branch have never run"
+  cfe-last-checked: "2026-12-25T05:35:22Z"
   cfe-generated-by-version: 8.110.0
   cfe-generated-at-datetime: 2026-12-16T17:42:21Z
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-24T17:59:55Z"
+  cfe-local-build-datetime: "2026-12-25T05:32:56Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
@@ -156,6 +155,9 @@ extra:
 #    # newer Python could solve. The skills need 3.11 or newer, not 3.11 only.
 # build:
 #  script:
+#    # build.bat (2026-12-24) is for a Windows host that builds this noarch recipe,
+#    # as staged-recipes does; without it that build packs nothing (G102). It
+#    # changes nothing in the Linux-built artifact, so the number stays.
 #    # Activation scripts set BMAD_INSTALLER_SOURCE_OVERRIDE to
 #    # share/bmad-method-skills. The bmad-method installer reads that variable
 #    # and takes core-tools, method, toolsmith, creative and founder from the

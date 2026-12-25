@@ -15,10 +15,11 @@ const pkg = readJson('package.json')
 
 // The entry points are a bash script on unix and a .bat on Windows; a shell
 // finds either. One command string, because shell + argv array is deprecated.
-function run(...words) {
-  const child = spawnSync(words.join(' '), { shell: true, encoding: 'utf8' })
+function runWith(env, ...words) {
+  const child = spawnSync(words.join(' '), { shell: true, encoding: 'utf8', env: { ...process.env, ...env } })
   return { status: child.status, stdout: child.stdout.trim(), text: `${child.stdout}${child.stderr}` }
 }
+const run = (...words) => runWith({}, ...words)
 
 const emptyDir = () => mkdtempSync(join(tmpdir(), 'bmad-test-'))
 const loadFailure = /ERR_MODULE_NOT_FOUND|Cannot find (module|package)|SyntaxError/
@@ -80,6 +81,41 @@ test('bmad-install-all names every module and every agent the CLI accepts', () =
   // Agents: checked against what the CLI itself lists.
   const listed = run('bmad-method', '--list-tools').stdout.split(/\r?\n/).map((line) => line.trim().split(/\s+/)[0])
   assert.deepEqual(listOf('-t').toSorted(), listed.filter(Boolean).toSorted())
+})
+
+test('bmad-install-all --pinned names every module at a release', () => {
+  const pinnedModules = (env = {}) => {
+    const { status, stdout, text } = runWith(env, 'bmad-install-all', '--pinned', '--dry-run')
+    assert.equal(status, 0, text)
+    assert.ok(!stdout.includes('--pinned'), stdout)
+    const words = stdout.split(' ')
+    return words[words.indexOf('-m') + 1].split(',')
+  }
+  const { parse } = createRequire(join(pkgDir, 'package.json'))('yaml')
+  const { modules } = parse(readFileSync(join(pkgDir, 'modules.yaml'), 'utf8'))
+  const wanted = modules.filter((module) => !module.deprecated)
+  const repoOf = (source) => source.split('/').slice(0, 2).join('/')
+  const methodRepo = 'bmad-code-org/BMAD-METHOD'
+
+  // A module upstream adds from a third repository fails here until it is pinned.
+  const others = {
+    tea: `tea#v${process.env.BMAD_TEA_VERSION}`,
+    'bmad-loop': `bmad-code-org/bmad-loop/src/bmad_loop/data/skills#v${process.env.BMAD_LOOP_VERSION}`,
+  }
+  const expected = (methodRef) =>
+    wanted.map(({ code, source }) => (repoOf(source) === methodRepo ? `${code}${methodRef}` : others[code]))
+  assert.deepEqual(pinnedModules(), expected(`#v${pkg.version}`))
+
+  // The override points BMAD-METHOD's modules at a folder, which has no refs.
+  assert.deepEqual(pinnedModules({ BMAD_INSTALLER_SOURCE_OVERRIDE: emptyDir() }), expected(''))
+})
+
+test('bmad-install-all --pinned refuses a module list it would not pin', () => {
+  for (const flag of ['-m method', '-mmethod', '-ym method', '--modules method', '--modules=method']) {
+    const { status, text } = run('bmad-install-all', '--pinned', '--dry-run', flag)
+    assert.equal(status, 1, text)
+    assert.match(text, /--pinned/)
+  }
 })
 
 test('bmad-install-all starts the real CLI and passes its exit status on', () => {
