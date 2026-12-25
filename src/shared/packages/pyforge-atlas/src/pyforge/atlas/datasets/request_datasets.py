@@ -109,6 +109,25 @@ class _Stopped(PyforgeError, RuntimeError):
 #: Story 35.3: the failure of a batch never sent because the run had stopped; it writes no row
 _UNSENT = "not sent: the run stopped"
 _NOT_IN_RESPONSE = "repository not found in response"
+_NO_TAGS = "no tags"
+
+
+def _refused(error: Any) -> bool:
+    """Whether a row's ``last_error`` says the run could not read the repository, or a field of it, which GitHub may
+    give next time. A repository that is gone, or that has no tags, was read."""
+    return isinstance(error, str) and error not in (_NO_TAGS, _NOT_IN_RESPONSE) and not error.startswith("NOT_FOUND")
+
+
+def _archived(node: dict[str, Any], error: Any) -> bool | None:
+    """GitHub's null for a field it refused says nothing, so it is no ``False``."""
+    value = node.get("isArchived")
+    return None if value is None and _refused(error) else bool(value)
+
+
+def _has_null(value: Any) -> bool:
+    """Whether GitHub left ``value``, or anything inside it, null."""
+    inside = value.values() if isinstance(value, dict) else value if isinstance(value, list) else ()
+    return value is None or any(_has_null(v) for v in inside)
 
 
 def _renumbered(by_alias: dict[Any, Any], offset: int) -> dict[str, Any]:
@@ -155,8 +174,10 @@ def normalize_release_tag(tag: str | None) -> str | None:
 
 def _graphql_errors(payload: Any) -> dict[str | None, str]:
     """GitHub GraphQL ``errors``: the first message per alias (``path[0]``), and the first message
-    of all under ``None`` (a body of errors and no data: rate limit, a bad query)."""
+    of all under ``None`` (a body of errors and no data: rate limit, a bad query). Story 10.9: an error
+    that names no alias is the error of every alias with a null in the answer (a query that timed out inside)."""
     out: dict[str | None, str] = {}
+    unnamed = ""
     errors = payload.get("errors") if isinstance(payload, dict) else None
     for err in errors if isinstance(errors, list) else []:
         if not isinstance(err, dict):
@@ -164,8 +185,13 @@ def _graphql_errors(payload: Any) -> dict[str | None, str]:
         message = str(err.get("type") or "") + (": " if err.get("type") else "") + str(err.get("message", ""))[:200]
         path = err.get("path")
         alias = path[0] if isinstance(path, list) and path and isinstance(path[0], (str, int)) else None
+        unnamed = unnamed or (message if alias is None else "")
         out.setdefault(str(alias) if alias is not None else None, message)
         out.setdefault(None, message)
+    data = payload.get("data") if unnamed else None
+    for alias, value in data.items() if isinstance(data, dict) else ():
+        if _has_null(value):
+            out.setdefault(alias, unnamed)
     return out
 
 
@@ -645,8 +671,9 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
         ZERO network calls — not even the harmless rate-limit probe (review fix #2;
         mirrors ``VcsHostSeedDataset``/``RegistryUpstreamDataset``'s empty-batch
         no-op: their ``for`` loop over an empty identifier list never calls
-        ``fetch_one``). A chunk that fails after retries degrades to per-repo error
-        rows for just that chunk (never the whole batch) rather than raising.
+        ``fetch_one``). A chunk that fails after retries fails only its own repositories
+        (never the whole batch) rather than raising. Story 10.9: in the store, a repository the
+        run could not read keeps its last-good values, and the marker says how many there are.
         Persists through the same last-good + ``StalenessMarker`` pattern as
         :class:`~pyforge.atlas.datasets.vcs_sources.VcsHostSeedDataset`, including its
         total-failure clobber-safety fix."""
@@ -655,6 +682,7 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
             self._persist(empty)
             return empty
         rows: list[dict[str, Any]] = []
+        failures: list[str] = []  # one for each repository the run could not read, or not wholly
         last_failure = ""
         stopped = False
         for chunk in chunk_queries(list(repos), GITHUB_BATCH_QUERY_MAX):
@@ -670,6 +698,7 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                 else:
                     last_failure = f"{type(exc).__name__}: {exc}"
                 logger.warning("GitHub batch fetch failed, keeping last-good: %s", last_failure)
+                failures += [f"HTTP {status}" if status else type(exc).__name__] * len(chunk)
                 for owner, name in chunk:
                     rows.append(
                         {
@@ -688,11 +717,14 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                 continue
             data = payload.get("data") if isinstance(payload, dict) else None
             alias_errors = _graphql_errors(payload)
-            general = alias_errors.get(None) if not isinstance(data, dict) else None
+            general = None if isinstance(data, dict) else alias_errors.get(None) or "no data"
             if general:  # a body of errors and no data: a rate limit, a bad query
                 last_failure = f"GraphQL error: {general}"
             for i, (owner, name) in enumerate(chunk):
                 repo = data.get(f"r{i}") if isinstance(data, dict) else None
+                error = alias_errors.get(f"r{i}") or general or _NOT_IN_RESPONSE
+                if _refused(error):
+                    failures.append(error)
                 if not isinstance(repo, dict):
                     rows.append(
                         {
@@ -702,7 +734,7 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                             "conda_name": pd.NA,
                             "archived": pd.NA,
                             "upstream_version": pd.NA,
-                            "last_error": alias_errors.get(f"r{i}") or general or "repository not found in response",
+                            "last_error": error,
                             "stars": pd.NA,
                             "last_commit": pd.NA,
                             "open_issues": pd.NA,
@@ -716,9 +748,9 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                         "key": name,
                         "feedstock_name": name,
                         "conda_name": pd.NA,
-                        "archived": bool(repo.get("isArchived")),
+                        "archived": _archived(repo, error),
                         "upstream_version": pd.NA,
-                        "last_error": None,
+                        "last_error": error if _refused(error) else None,
                         "stars": repo.get("stargazerCount"),
                         "last_commit": repo.get("pushedAt"),
                         "open_issues": issues.get("totalCount"),
@@ -727,17 +759,39 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
         frame = pd.DataFrame(rows, columns=list(self._COLUMNS))
         # AD-13 clobber-safety: a batch where every repo failed must not overwrite
         # last-good with an all-error result (mirrors the VcsHost/Registry fix).
-        has_success = bool(rows) and frame["last_error"].isna().any()
+        has_success = bool(self._holds_values(frame).any())
         if auth is not None and not has_success and last_failure:
             # Story 35.1: say why (a rejected token reads HTTP 401; no exception text, which could
             # quote a request header)
             self._mark_stale(f"every GitHub batch failed ({last_failure}) -- keeping last-good")
             return frame
-        self._persist(frame if has_success else empty)
-        if stopped and has_success:
+        if not has_success:
+            self._persist(empty)
+            return frame
+        reasons = []
+        if stopped:
             # the rows fetched before the refusal are kept, but the store is not current
-            self._mark_stale(f"stopped after {last_failure} -- the remaining batches keep last-good")
+            reasons.append(f"stopped after {last_failure} -- the remaining batches keep last-good")
+        elif failures:
+            reasons.append(f"repositories that failed: {len(failures)} ({failures[0]}) -- they keep last-good")
+        # the key is the name without its owner: of two owners' repositories the store keeps the one that was read, else
+        # the one that was refused, which has its last-good, else the one that is gone
+        rank = frame["last_error"].map(lambda error: 1 if _refused(error) else 0 if isinstance(error, str) else 2)
+        one_each = frame.loc[rank.sort_values(kind="stable").index].drop_duplicates(["kind", "key"], keep="last")
+        self._persist_partly(one_each, reasons)
         return frame
+
+    @staticmethod
+    def _holds_values(frame: pd.DataFrame) -> pd.Series:
+        """Which rows hold anything GitHub gave, beside the names the run asked for."""
+        names = ["kind", "key", "feedstock_name", "conda_name", "repo", "last_error"]
+        return frame.drop(columns=names).notna().any(axis=1)
+
+    def _persist_partly(self, frame: pd.DataFrame, reasons: list[str]) -> None:
+        """Story 10.9: write what the run read, then say what it could not; a write that failed has said so itself."""
+        self._persist(self._carried_forward(frame))
+        if reasons and self.staleness() is None:
+            self._mark_stale("; ".join(reasons))
 
     # -- Story 35.3: legacy's three GitHub reads (Phases K, N and E.5) -------------------------
 
@@ -790,17 +844,16 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
           not yet sent, in every thread (Story 35.1); a ``Retry-After`` pauses every thread.
         - A repository the run could not read keeps its last-good values, its ``last_error`` set
           (legacy Phase N sets ``gh_status_last_error`` and keeps the rest); one with no last-good
-          row gets an empty row with the error.
+          row gets an empty row with the error. One of which GitHub refused a field keeps that
+          field's last-good value beside the ones it gave (Story 10.9).
         - When no Phase K or N repository was read, nothing is written and last-good is kept.
         - The marker names what failed: a stop, the repositories that still failed, or an
           archived-listing page."""
         rows: list[dict[str, Any]] = []
-        failed_rows: set[tuple[str, str]] = set()
         lock = threading.Lock()
         mine = threading.local()  # the pause each thread has already waited out
         state: dict[str, Any] = {
             "failure": "",
-            "first_failure": "",
             "stopped": False,
             "pause_until": 0.0,
             "batches_failed_in_a_row": 0,
@@ -892,15 +945,12 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                 if len(failed) == len(chunk) and chunk:
                     first = next(iter(failed.values()))
                     state["failure"] = state["failure"] or first
-                    state["first_failure"] = state["first_failure"] or first
                     state["batches_failed_in_a_row"] += 1
                     if state["batches_failed_in_a_row"] >= self.FAILED_BATCHES_LIMIT and not state["stopped"]:
                         state["stopped"] = True
                         state["failure"] = f"{self.FAILED_BATCHES_LIMIT} batches failed in a row ({first})"
                 else:
                     state["batches_failed_in_a_row"] = 0
-                    if failed:
-                        state["first_failure"] = state["first_failure"] or next(iter(failed.values()))
 
         # Phase K: each distinct repo once (GitHub names ignore case), its version written to every
         # package that names it; the first spelling met is the one asked
@@ -924,19 +974,19 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                     error = failed[i]
                 else:
                     node = data.get(f"r{i}")
+                    error = errors.get(f"r{i}")
                     if isinstance(node, dict):
                         releases = (node.get("releases") or {}).get("nodes") or []
                         tags = (node.get("refs") or {}).get("nodes") or []
                         tag = releases[0].get("tagName") if releases and isinstance(releases[0], dict) else None
-                        if not tag and tags and isinstance(tags[0], dict):
+                        # a tag is no answer when GitHub refused the releases (Story 10.9)
+                        if not tag and not _refused(error) and tags and isinstance(tags[0], dict):
                             tag = tags[0].get("name")
                         version = normalize_release_tag(tag)
-                        error = None if version else "no tags"
+                        error = None if version else error or _NO_TAGS
                     else:
-                        error = errors.get(f"r{i}") or _NOT_IN_RESPONSE
+                        error = error or _NOT_IN_RESPONSE
                 for conda in packages[(owner, name)]:
-                    if i in failed:
-                        failed_rows.add(("upstream", conda))
                     rows.append(
                         {
                             "kind": "upstream",
@@ -964,33 +1014,24 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                         "feedstock_name": fs,
                         "repo": f"conda-forge/{fs}-feedstock",
                     }
-                    node = None if i in failed else data.get(f"r{i}")
+                    node = data.get(f"r{i}")
+                    error = failed.get(i) or errors.get(f"r{i}")
                     if isinstance(node, dict):
                         target = (node.get("defaultBranchRef") or {}).get("target") or {}
                         rollup = target.get("statusCheckRollup") if isinstance(target, dict) else None
                         ci = rollup.get("state") if isinstance(rollup, dict) else None
                         row.update(
                             last_commit=node.get("pushedAt"),
-                            archived=bool(node.get("isArchived")),
+                            archived=_archived(node, error),
                             open_issues=(node.get("issues") or {}).get("totalCount"),
                             open_prs=(node.get("pullRequests") or {}).get("totalCount"),
                             # legacy stores the rollup state lowercased (_row_from_payload), and the
                             # semantic layer's red states are "failure" and "error"
                             ci_status=str(ci).lower() if ci else None,
-                            last_error=None,
+                            last_error=error if _refused(error) else None,
                         )
-                    elif i in failed:
-                        row["last_error"] = failed[i]
-                        failed_rows.add(("feedstock", fs))
                     else:
-                        error = errors.get(f"r{i}") or _NOT_IN_RESPONSE
-                        row["last_error"] = error
-                        if not error.startswith("NOT_FOUND") and error != _NOT_IN_RESPONSE:
-                            # an error GitHub gave this repository alone: legacy Phase N sets only
-                            # gh_status_last_error and keeps the rest (CFA:6725-6733); a gone one clears
-                            failed_rows.add(("feedstock", fs))
-                            with lock:
-                                state["first_failure"] = state["first_failure"] or error
+                        row["last_error"] = error or _NOT_IN_RESPONSE
                     rows.append(row)
         # Phase E.5: the organization's archived repositories, page by page
         cursor: str | None = None
@@ -1021,75 +1062,76 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
 
         frame = pd.DataFrame(rows, columns=list(self._COLUMNS))
         asked = frame["kind"].isin(("upstream", "feedstock"))
-        read_any = bool(
-            (asked & ~frame.apply(lambda r: (r["kind"], r["key"]) in failed_rows, axis=1)).any()
-            if not frame.empty
-            else False
-        )
-        if not read_any:
+        refused = frame["last_error"].map(_refused).astype(bool)
+        first_failure = next(iter(frame.loc[refused, "last_error"]), "")
+        if not (asked & (~refused | self._holds_values(frame))).any():
             # AC4d: an archived listing alone is never a refresh: it would clear the marker and make the
             # store read fresh for its whole cadence
             if asked.any():
-                why = state["failure"] or state["first_failure"]
-                self._mark_stale(f"every GitHub batch failed ({why}) -- keeping last-good")
+                why = state["failure"] or first_failure
+                self._mark_stale(f"no GitHub repository could be read ({why}) -- keeping last-good")
             else:
                 listing = f"; {state['archived_failed']}" if state["archived_failed"] else ""
                 self._mark_stale(
                     f"nothing fetched (no Phase K or N repository was asked{listing}) -- keeping last-good"
                 )
             return frame
-        self._persist(self._carried_forward(frame, failed_rows))
         reasons = []
         if state["stopped"]:
             reasons.append(f"stopped after {state['failure']} -- the remaining batches keep last-good")
-        elif failed_rows:
-            reasons.append(
-                f"repositories that failed: {len(failed_rows)} ({state['first_failure']}) -- they keep last-good"
-            )
+        elif refused.any():
+            count = frame.loc[refused, "repo"].nunique()  # one repository can serve several packages
+            reasons.append(f"repositories that failed: {count} ({first_failure}) -- they keep last-good")
         if state["archived_failed"]:
             reasons.append(state["archived_failed"])
-        if reasons:
-            self._mark_stale("; ".join(reasons))
+        self._persist_partly(frame, reasons)
         return frame
 
-    def _carried_forward(self, frame: pd.DataFrame, failed_rows: set[tuple[str, str]]) -> pd.DataFrame:
+    def _carried_forward(self, frame: pd.DataFrame) -> pd.DataFrame:
         """Story 35.3: each row the run could not read takes its last-good values, keeping only its
-        new ``last_error`` (legacy Phase N's ``gh_status_last_error``); a row with no last-good stays
-        empty with its error."""
-        if not failed_rows or not self._store_exists():
+        new ``last_error`` (legacy Phase N's ``gh_status_last_error``, CFA:6725-6733); a row with no
+        last-good stays empty with its error, and a gone one clears. Story 10.9: a row the run read in
+        part takes them only where GitHub gave nothing."""
+        refused = frame["last_error"].map(_refused).astype(bool)
+        if not refused.any() or not self._store_exists():
             return frame
         try:
-            stored = pd.read_parquet(self._store_path)
+            stored = self._keyed(pd.read_parquet(self._store_path))
         except Exception:  # noqa: BLE001 -- an unreadable store carries nothing forward
-            return frame
-        if not {"kind", "key"} <= set(stored.columns):
             return frame
         stored = stored.drop_duplicates(["kind", "key"], keep="last").set_index(["kind", "key"])
         out = frame.astype(object)  # a column the run left all-null takes a stored string or number
-        for idx, row in out.iterrows():
+        for idx, row in out[refused].iterrows():
             ident = (row["kind"], row["key"])
-            if ident not in failed_rows or ident not in stored.index:
+            if ident not in stored.index:
                 continue
             last = stored.loc[ident]
             for column in out.columns:
-                if column not in ("kind", "key", "last_error") and column in stored.columns:
+                if column in stored.columns and pd.isna(row[column]):
                     out.at[idx, column] = last[column]
         return out
 
+    @staticmethod
+    def _keyed(stored: pd.DataFrame) -> pd.DataFrame:
+        """Story 35.3: a store written before that story has no ``kind`` or ``key``; its rows are the
+        identity health rows, so they take ``kind="health"`` and ``key=feedstock_name``."""
+        if "kind" not in stored.columns or "key" not in stored.columns:
+            for column in ("kind", "key"):
+                if column not in stored.columns:
+                    stored[column] = pd.Series(index=stored.index, dtype=object)
+            stored["kind"] = stored["kind"].fillna("health")
+            stored["key"] = stored["key"].fillna(stored["feedstock_name"])
+        return stored
+
     def _persist(self, frame: pd.DataFrame) -> None:
-        """Story 35.3: a store written before this story has no ``kind`` or ``key``; its rows are
-        the identity health rows, so they take ``kind="health"`` and ``key=feedstock_name`` before
-        the merge, rather than all collapsing onto one empty key."""
+        """Story 35.3: a store written before this story takes its ``kind`` and ``key`` before the
+        merge, rather than all its rows collapsing onto one empty key."""
         if self._store_exists():
             try:
                 existing = pd.read_parquet(self._store_path)
                 if "kind" not in existing.columns or "key" not in existing.columns:
-                    for column in ("kind", "key"):
-                        if column not in existing.columns:
-                            existing[column] = pd.Series(index=existing.index, dtype=object)
-                    existing["kind"] = existing["kind"].fillna("health")
-                    existing["key"] = existing["key"].fillna(existing["feedstock_name"])
-                    self._atomic_write(self._store_path, lambda p: existing.to_parquet(p, index=False))
+                    keyed = self._keyed(existing)
+                    self._atomic_write(self._store_path, lambda p: keyed.to_parquet(p, index=False))
             except Exception as exc:  # noqa: BLE001 -- the base merge then writes the batch alone
                 logger.warning("could not migrate %s to kind/key rows: %s", self._store_path, exc)
         super()._persist(frame)

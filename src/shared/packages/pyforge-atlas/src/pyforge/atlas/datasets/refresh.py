@@ -220,13 +220,23 @@ class StalenessMarker:
 _BY_A_READ = "by_a_read"
 
 
+def _marked_by_a_read(path: Path) -> bool | None:
+    """Whether a degraded read left the marker at ``path`` (a refresh did if not), or ``None``: no marker, or no object.
+    One written before the key existed is a read's when it says ``offline:``, since nothing was asked."""
+    try:
+        marker = json.loads(path.read_text(encoding="utf-8"))
+        return bool(marker.get(_BY_A_READ, str(marker.get("reason")).startswith("offline:")))
+    except OSError, ValueError, AttributeError, RecursionError:
+        return None
+
+
 def _clear_read_marker(path: Path) -> None:
     """Remove the marker a degraded read left, after a good one. A refresh's marker stays until a refresh answers it."""
     try:
-        if json.loads(path.read_text(encoding="utf-8")).get(_BY_A_READ):
+        if _marked_by_a_read(path):
             path.unlink(missing_ok=True)
-    except OSError, ValueError, AttributeError, RecursionError:
-        pass  # no marker, one that is no object, or a read-only mount
+    except OSError:
+        pass  # a read-only mount
 
 
 class ExternalRefreshDataset(AbstractDataset):
