@@ -25,7 +25,8 @@ that section, so one line form alone is a verdict there and the section must end
 with it (``last_review_verdict``), as ``_bmad/custom/bmad-agent-dev.toml`` tells a
 build. A markdown parser says where the section, its text and its code stand
 (marshal Story 142.5). A file with no ``review`` key is not read for a verdict. The
-old headings are still read where a file carries them, as they were.
+old headings are still read where a file carries them, and a ``blocked_reason`` is
+taken before an ``## Auto Run Result`` (marshal Story 142.6).
 """
 
 from __future__ import annotations

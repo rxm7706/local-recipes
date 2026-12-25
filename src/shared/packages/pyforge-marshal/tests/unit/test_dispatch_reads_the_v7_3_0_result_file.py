@@ -139,8 +139,14 @@ class _BlockedRun:
         return [entry["payload"] for entry in entries if entry["kind"] == kind and entry["phase"] == "outcome"]
 
 
-@pytest.mark.parametrize("kind", ["result", "plan"])
-@pytest.mark.parametrize("finalize", [True, False], ids=["finalize-on", "finalize-off"])
+#: What an earlier build's file holds, which v7.3.0 does not write.
+_RECORD = "## Auto Run Result\n\nStatus: done\n\nAn earlier build wrote this.\n"
+_KINDS = pytest.mark.parametrize("kind", ["result", "plan"])
+_FINALIZE = pytest.mark.parametrize("finalize", [True, False], ids=["finalize-on", "finalize-off"])
+
+
+@_KINDS
+@_FINALIZE
 @pytest.mark.parametrize("edits", [True, False], ids=["edits-kept", "no-edits"])
 def test_a_v7_3_0_build_that_stops_blocked_with_no_commit_is_read_as_blocked(
     tmp_path: Path,
@@ -168,6 +174,28 @@ def test_a_v7_3_0_build_that_stops_blocked_with_no_commit_is_read_as_blocked(
     assert (completion["verdict"], completion["stop_reason"]) == (DispatchSessionVerdict.BLOCKED.value, None)
     committed = _git_out(run.worktree, "show", f"HEAD:{file.relative_to(run.worktree).as_posix()}")
     assert "status: blocked" in committed
+
+
+@_KINDS
+@_FINALIZE
+@pytest.mark.parametrize("baseline", ["b" * 40, None], ids=["the-earlier-build-s-baseline", "no-baseline"])
+def test_a_stop_written_into_a_file_that_holds_an_earlier_build_s_record_is_read_as_blocked(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    clock: _FakeClock,  # noqa: F811
+    baseline: str | None,
+    finalize: bool,
+    kind: str,
+) -> None:
+    """A follow-up review of a Story an earlier build finished writes its stop below that build's ``## Auto Run
+    Result``, and keeps its ``baseline_revision``."""
+    monkeypatch.setattr(supervisor_main, "supervisor_shell_finalize_enabled", lambda: finalize)
+    run = _BlockedRun(tmp_path)
+    text = _result_file("blocked", reason=_REASON, baseline=baseline, body=_RECORD)
+    {"result": run.result, "plan": run.plan}[kind].write_text(text, "utf-8")
+
+    assert run.supervise() == DispatchSessionVerdict.BLOCKED.value
+    assert [blocked["reason"] for blocked in run.journaled(dispatch_core.KIND_DISPATCH_BLOCKED)] == [_REASON]
 
 
 def test_the_plan_of_an_earlier_build_that_stopped_blocked_is_read_as_blocked_too(
@@ -268,14 +296,16 @@ def _halt_reason(
     ["a" * 40, "b" * 40, None],
     ids=["this-run-s-baseline", "the-first-run-s-baseline", "no-baseline-yet"],
 )
-@pytest.mark.parametrize("kind", ["result", "plan"])
+@pytest.mark.parametrize("body", ["", _RECORD], ids=["no-record", "an-earlier-build-s-record"])
+@_KINDS
 def test_a_blocked_reason_is_this_run_s_whatever_baseline_its_file_names(
-    tmp_path: Path, baseline: str | None, kind: str
+    tmp_path: Path, baseline: str | None, kind: str, body: str
 ) -> None:
     """v7.3.0 keeps the first run's ``baseline_revision`` when a build resumes (``references/build.md``, section 2),
-    and a build that stops before it records one writes none. Marshal starts no session on a file that reads
-    ``blocked`` (``MRS-DISP-045``), so a blocked one was written during the run that ends on it."""
-    text = _result_file("blocked", reason=_REASON, baseline=baseline)
+    and a build that stops before it records one writes none. The launch reads the same file and starts no session
+    while it reads ``blocked`` (``test_dispatch_judges_the_file_the_supervisor_reads_live_tree.py``), so a blocked one
+    was written during the run that ends on it."""
+    text = _result_file("blocked", reason=_REASON, baseline=baseline, body=body)
     assert _halt_reason(tmp_path, text, kind=kind) == (_REASON, False)
 
 
@@ -316,22 +346,23 @@ def test_yaml_s_null_is_no_reason(tmp_path: Path, null: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("body", "run_baseline", "read"),
+    ("baseline", "read"),
     [
-        ("## Auto Run Result\n\nStatus: blocked\n", "b" * 40, (None, True)),
-        ("## Auto Run Result\n\nStatus: blocked\n", "a" * 40, (_REASON, False)),
-        ("", "b" * 40, (_REASON, False)),
-        ("", "a" * 40, (_REASON, False)),
+        ("a" * 40, ("harness halted on its own tracked spec's status: blocked", False)),
+        ("b" * 40, (None, True)),
+        (None, (None, False)),
     ],
-    ids=["another-run-s-block", "this-run-s-block", "no-auto-run-result", "no-auto-run-result-this-baseline"],
+    ids=["this-run-s-baseline", "another-run-s-baseline", "no-baseline"],
 )
-def test_a_plan_with_a_blocked_reason_is_read_by_its_auto_run_result_where_it_has_one(
-    tmp_path: Path, body: str, run_baseline: str, read: tuple[str | None, bool]
+@pytest.mark.parametrize("line", ["", "blocked_reason:\n"], ids=["no-key", "empty"])
+@_KINDS
+def test_a_file_with_auto_run_result_and_no_blocked_reason_is_read_by_its_baseline(
+    tmp_path: Path, kind: str, line: str, baseline: str | None, read: tuple[str | None, bool]
 ) -> None:
-    """A plan with ``## Auto Run Result`` is this run's block when it names this run's baseline, as Story 51.11 set it.
-    With no such heading a v7.3.0 build wrote the reason, and it is read as a result file's is (Story 142.6)."""
-    text = _result_file("blocked", reason=_REASON, baseline="a" * 40, review=None, body=body)
-    assert _halt_reason(tmp_path, text, run_baseline=run_baseline, kind="plan") == read
+    """The rule Story 51.11 set for the record of an earlier build, in either file."""
+    text = _result_file("blocked", baseline=baseline, review=None, body="## Auto Run Result\n\nStatus: blocked\n")
+    text = text.replace("interactive: false\n", f"{line}interactive: false\n")
+    assert _halt_reason(tmp_path, text, kind=kind) == read
 
 
 @pytest.mark.parametrize(

@@ -3562,6 +3562,12 @@ def dispatch_once(
             )
         )
         return _done()
+    if ticket is not None:
+        try:
+            spec_path = dispatch_core.ticket_file_in_worktree(worktree, slug, ticket.ref, spec_path)
+        except ticket_tree.TicketTreeError as exc:
+            findings.append(Finding(code=TICKET_NOT_FOUND_CODE, severity=Severity.ERROR, message=str(exc)))
+            return _done()
     data["spec_path"] = str(spec_path)
 
     try:
