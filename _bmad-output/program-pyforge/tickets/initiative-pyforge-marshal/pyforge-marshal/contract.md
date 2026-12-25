@@ -471,6 +471,7 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-MDL-001` | `warn` |
 | `MRS-MDL-002` | `warn` |
 | `MRS-MDL-003` | `warn` |
+| `MRS-MDL-004` | `error` |
 | `MRS-PLAN-001` | `warn` |
 | `MRS-POLICY-001` | `unevaluable` |
 | `MRS-POLICY-002` | `unevaluable` |

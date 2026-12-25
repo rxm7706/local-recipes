@@ -969,17 +969,17 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-SMOKE-005": Verdict.UNEVALUABLE,
     "MRS-SMOKE-006": Verdict.ERROR,
     "MRS-SMOKE-007": Verdict.WARN,
-    # Story 84.1 (operator-run model-list refresh, CAP-285): MRS-MDL-001
-    # (declared model id absent from live list and not an alias) at WARN --
-    # advisory drift, never blocks the rendered-report exit code.
+    # Story 84.1 (operator-run model-list refresh, CAP-285): MRS-MDL-001 to MRS-MDL-003 at WARN -- advisory, never
+    # blocks the rendered-report exit code. MRS-MDL-004 (`--write` with a slug that names no initiative) at ERROR.
     "MRS-MDL-001": Verdict.WARN,
     "MRS-MDL-002": Verdict.WARN,
     "MRS-MDL-003": Verdict.WARN,
+    "MRS-MDL-004": Verdict.ERROR,
     # Story 6.6 (the conformance matrix, FR-45/SM-6/AD-31/AD-37):
     # MRS-MATRIX-001 (a pre-existing adapter-probes.json/adapter-smoke.json
     # was malformed) at WARN, mirroring MRS-ADP-016/MRS-SMOKE-007's own
-    # "degrades to empty, never blocks" tier. MRS-MATRIX-002 (writing the
-    # tracked matrix file failed) at ERROR, mirroring MRS-ADP-015/
+    # "degrades to empty, never blocks" tier. MRS-MATRIX-002 (the tracked
+    # matrix file was not written) at ERROR, mirroring MRS-ADP-015/
     # MRS-SMOKE-006's own "a real write was attempted and failed" tier.
     "MRS-MATRIX-001": Verdict.WARN,
     "MRS-MATRIX-002": Verdict.ERROR,

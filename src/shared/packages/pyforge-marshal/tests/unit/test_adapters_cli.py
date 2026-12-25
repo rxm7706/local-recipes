@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
+from pyforge.core import planning_store
 
 from pyforge.marshal.adapters.fs_local import FsError, LocalFs
 from pyforge.marshal.adapters.harness_bmadloop import HarnessError
@@ -1803,10 +1804,8 @@ def _patch_matrix(monkeypatch):
     monkeypatch.setattr(adapters_cli, "_now_utc", lambda: _MATRIX_NOW)
 
 
-def _matrix_path(slug: str = "pyforge-marshal") -> Path:
-    return (
-        _MATRIX_ROOT / "_bmad-output" / "projects" / slug / "planning-artifacts" / "conformance" / "matrix" / "host1.md"
-    )
+def _matrix_path(slug: str = "pyforge-marshal", root: Path = _MATRIX_ROOT) -> Path:
+    return planning_store.initiative_dir(root, slug) / "conformance" / "matrix" / "host1.md"
 
 
 def test_matrix_malformed_slug_returns_error_finding(capsys, _patch_matrix):
@@ -1827,6 +1826,73 @@ def test_matrix_fresh_host_writes_empty_matrix(capsys, _patch_matrix):
     assert code == 0
     assert _matrix_path() in fs.texts
     assert "host1" in fs.texts[_matrix_path()]
+
+
+@pytest.mark.parametrize(
+    ("slug", "folder"), [("pyforge-marshal", "initiative-pyforge-marshal"), ("guild", "initiative-pyforge-guild")]
+)
+def test_matrix_is_written_in_the_stations_initiative_folder(
+    capsys, monkeypatch, _patch_matrix, tmp_path, slug, folder
+):
+    """Marshal bug 139.31: on a real tree the matrix goes to the station's initiative folder, or to the guild's for
+    ``guild``, and the run leaves no ``projects/<slug>/planning-artifacts`` folder, the v6 store's place."""
+    initiative = planning_store.initiative_dir(tmp_path, slug)
+    assert initiative.name == folder
+    initiative.mkdir(parents=True)
+    monkeypatch.setattr(adapters_cli, "repo_root", lambda: tmp_path)
+    monkeypatch.setattr(adapters_cli, "_machine_state_dir", lambda: tmp_path / "machine-state")
+
+    code = adapters_cli.run_adapters_matrix(_matrix_args(slug=slug), fs=LocalFs())
+
+    envelope = _envelope_from(capsys)
+    assert code == 0
+    assert envelope["findings"] == []
+    written = initiative / "conformance" / "matrix" / "host1.md"
+    assert envelope["data"]["path"] == str(written)
+    assert "host1" in written.read_text(encoding="utf-8")
+    assert not (tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts").exists()
+
+
+@pytest.mark.parametrize(
+    ("command", "written"), [("matrix", "conformance/matrix/<hostname>.md"), ("models", "model-lists/")]
+)
+def test_the_help_of_matrix_and_models_names_where_each_writes(capsys, monkeypatch, command, written):
+    """Marshal bug 139.31: the help names the initiative folder and says that ``guild`` has one, and it names no v6
+    place."""
+    monkeypatch.setenv("COLUMNS", "1000")
+    monkeypatch.setenv("NO_COLOR", "1")
+    parser = argparse.ArgumentParser()
+    adapters_cli.add_adapters_subparser(parser.add_subparsers())
+
+    with pytest.raises(SystemExit) as done:
+        parser.parse_args(["adapters", command, "--help"])
+
+    text = capsys.readouterr().out
+    assert done.value.code == 0
+    assert f"{written} in the named station's initiative folder" in text
+    assert "The station (short or pyforge- form), or `guild`, whose " in text
+    assert "planning-artifacts" not in text
+    assert "project slug" not in text
+
+
+def test_matrix_of_a_slug_that_names_no_station_writes_nothing_and_says_so(capsys, monkeypatch, _patch_matrix):
+    """Marshal bug 139.31: such a slug has no initiative folder. The computed rows are still reported."""
+    fs = FakeFs(
+        texts={
+            _SMOKE_STATE_PATH: json.dumps({"claude": {"status": "pass", "recorded_at": "2026-08-06T00:00:00+00:00"}})
+        }
+    )
+    before = dict(fs.texts)
+
+    code = adapters_cli.run_adapters_matrix(_matrix_args(slug="acme"), fs=fs)
+
+    envelope = _envelope_from(capsys)
+    assert code != 0
+    assert [f["code"] for f in envelope["findings"]] == ["MRS-MATRIX-002"]
+    assert "'acme' names no initiative" in envelope["findings"][0]["message"]
+    assert [row["adapter"] for row in envelope["data"]["rows"]] == ["claude"]
+    assert fs.texts == before
+    assert fs.dirs == set()
 
 
 def test_matrix_reports_pass_fail_unavailable_not_attempted(capsys, _patch_matrix):
