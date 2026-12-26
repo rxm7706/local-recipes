@@ -11,7 +11,7 @@ after = []
 hitl = false
 risk = "low"
 ledger_key = "139-1-one-resolver-and-one-reader-for-the-planning-store-in-pyforge-core"
-notes = ["needs: steward:164.3"]
+notes = ["needs: steward:164.2", "needs: steward:164.3"]
 
 [[entry]]
 id = 2
@@ -111,6 +111,7 @@ after = ["139.2"]
 hitl = false
 risk = "low"
 ledger_key = "139-9-marshal-s-build-session-rules-are-overrides-and-gates"
+notes = ["needs: steward:164.2"]
 
 [[entry]]
 id = 10
@@ -123,6 +124,7 @@ after = ["139.1"]
 hitl = false
 risk = "low"
 ledger_key = "139-10-a-dispatch-worktree-is-its-own-project-root"
+notes = ["needs: steward:164.2"]
 
 [[entry]]
 id = 11
@@ -198,6 +200,20 @@ after = ["139.1", "139.3"]
 hitl = false
 risk = "low"
 ledger_key = "139-16-the-test-matrix-reads-the-initiative-and-runs-from-scripts"
+notes = ["needs: steward:164.2"]
+
+[[entry]]
+id = 17
+type = "story"
+title = "the seed model names the program store, and a dispatch writes no marker and no top-level link"
+description = "the seed manifest, its templates and a dispatch to name the planning store and Tier 3 as the tree holds them\n\nAs a maintainer of the operating model marshal installs,\nI want the seed manifest, its templates and a dispatch to name the program store and Tier 3 as the tree holds them,\nSo that `marshal seed check` judges the estate as it is and a worktree holds no link to a folder nothing reads.\n\n**Type:** chore • **Effort:** L • **Deps:** S-139.1, S-139.10, steward:S-164.1 (the module set the estate installs) • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-201 and spec-pyforge-marshal:MARSHL-CAP-278; MARSHL-REQ-224; spec-pyforge-marshal:MARSHL-CAP-10, MARSHL-CAP-13, MARSHL-CAP-202 and MARSHL-CAP-273; AD-11 and AD-36\n**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)\n**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml`, the six templates under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/files/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/derive/projects_index.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py`, `scripts/bmad-loop-worktree`, `.marshal/seed-state.yml`, `.gitignore` (its `model-ignores` managed region), `README.md` (its `model-badge` managed region)\n**Given** a station is selected by `BMAD_ACTIVE_PROJECT` alone; the planning store is the program tree, `_bmad-output/program-pyforge/`, with one initiative for each station; and Tier 3 is `_bmad-output/projects/<slug>/implementation-artifacts/`\n**When** a dispatch seeds its worktree; `marshal seed check` and `marshal seed update` read the packaged manifest; and `scripts/bmad-loop-worktree` provisions a loop home\n**Then** a dispatch worktree holds no active-project marker and no top-level artifact link; the manifest's never-write set names the program store (`_bmad-output/program-*/**`, `_bmad-output/initiative-*/**`, `_bmad-output/backlog/**`) and Tier 3 (`**/implementation-artifacts/**`), and its referenced set is the module set the estate installs; `projects_index` derives the Projects table from the program's initiatives; `cli/seed.py` and `cli/adapters.py` read a station's policy through its initiative folder, and a seed verb resolves its slug from `--project`, then `BMAD_ACTIVE_PROJECT`; `scripts/bmad-loop-worktree` lays its loop home's Tier-3 backlink itself; the `model-ignores` region of `.gitignore` and the `model-badge` region of `README.md` equal their templates; and the tree holds no project switch script and no test module of one\n**And** the seed writes into neither the planning store nor Tier 3: both are in the manifest's never-write set\n**Status:** done"
+verify = "`pytest tests/unit/test_seed_model_follows_the_v7_store.py tests/unit/test_seed_state_follows_the_v7_store_live_tree.py tests/unit/test_seed_derive_projects_index.py \"tests/unit/test_dispatch.py::test_a_dispatch_worktree_holds_no_top_level_artifact_link\"`, run in `-e pyforge-marshal` from `src/shared/packages/pyforge-marshal`, exits 0; the `never_write` list of the packaged manifest holds `_bmad-output/program-*/**` and `**/implementation-artifacts/**`; `git ls-files scripts tests/scripts` names no project switch script and no test module of one"
+covers = ["MARSHL-CAP-10", "MARSHL-CAP-13", "MARSHL-CAP-201", "MARSHL-CAP-202", "MARSHL-CAP-273", "MARSHL-CAP-278", "MARSHL-REQ-224"]
+after = ["139.1", "139.10"]
+hitl = false
+risk = "low"
+ledger_key = "139-17-the-seed-model-names-the-program-store-and-a-dispatch-writes-no-marker-and-no-top-level-link"
+notes = ["needs: steward:164.1"]
 
 [[entry]]
 id = 18
@@ -269,11 +285,11 @@ title = "marshal's skill and persona read v7"
 description = "the compiled skill, its brief, the persona and the run-watch skill to describe marshal as the move left it\n\nAs an agent that reads marshal's skill before it runs a verb, or that addresses marshal as a persona,\nI want the compiled skill, its brief, the persona and the run-watch skill to describe marshal as the move left it,\nSo that no citation points at a line that moved, no instruction names a verb or a file the move parked or retired, and the persona loads on a v7 tree.\n\n**Type:** chore • **Effort:** M • **Deps:** S-139.1, S-139.2, S-139.3, S-139.4, S-139.5, S-139.6, S-139.7, S-139.8, S-139.9, S-139.10, S-139.11, S-139.12, S-139.13, S-139.14, S-139.15, S-139.16, S-139.17, S-139.18, S-139.19, S-139.21, S-139.22, steward:S-164.2 (setup, and the config every station persona reads after it), steward:S-164.7 (Skill Forge 12 beside v7), steward:S-164.9 (moves the estate's skills under `.agents/skills/` and holds the links with a check), steward:S-165.4 (the guard and its baseline) • **FR/AD:** spec-pyforge-marshal:CAP-157 (realized, the persona's \"watch a run\" menu; no text change); the verbs the skill describes, as spec-pyforge-marshal:CAP-159, CAP-229, CAP-307, CAP-309 and CAP-312 leave them (no further text change); spec-pyforge-unifying-strategy:CAP-15 and spec-pyforge-unifying-strategy:CAP-16 (realized, the station's content skill and persona; no text change); no AD moves\n**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)\n**Surface:** `.claude/skills/pyforge-marshal/` (a new version folder, `skill-brief.yaml`, the `active` link and the depth-1 `SKILL.md` link), `.claude/skills/bmad-agent-marshal/SKILL.md`, `.claude/skills/bmad-agent-marshal/customize.toml`, `.claude/skills/marshal-run-watch/SKILL.md`, `.claude/skills/.export-manifest.json` (each at its place under `.agents/skills/` once `steward:S-164.9` has moved the estate's skills; the paths here are today's), `src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_skf_domain_skill.py`, `AGENTS.md` (the SKF block, through `skf-export-skill` only), `docs/reference/bmad-estate-llms-full.md` (re-rendered if the skill's description moves), the baseline of `steward:S-165.4`'s guard (marshal's entries), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (its `surface:` line for the run-watch skill, by this Story's own render)\n**Given** the compiled skill 0.1.4 describes `factory loop` as a detached bmad-loop launch, `marshal status --reconcile-ledger`, the active-project marker as the fallback after `BMAD_ACTIVE_PROJECT`, challenge slices of an initiative ticket or `tickets.toml`, and `contract.md` under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`, and cites marshal's modules by line; `skill-brief.yaml`'s description names the same contract path; `.claude/skills/marshal-run-watch/SKILL.md` reads a station's story sequence from `tickets.toml` cross-checked against its `sprint-status-ledger.yaml`, and no Spec's `surface:` lists it (checked 2026-12-07); and whether Skill Forge 12 rebuilds beside v7 is `steward:S-164.7`'s to prove\n**When** the skill is rebuilt with `skf-update-skill` at the Forge tier from the sources Stories 139.1 to 139.19, 139.21 and 139.22 left, its [MANUAL] blocks preserved, written into its real folder under `.agents/skills/` with Skill Forge's output folder set there (operator ruling 2026-12-07 (bd): 'One real tree for everything'), and exported with `skf-export-skill`; the persona reads its config as steward Story 164.2 leaves every station persona's, and its forbidden list names a plan's status where it names sprint ledgers; the run-watch skill reads a station's stories through the verbs Story 139.18 moved, and this Story's render adds it to this Spec's `surface:`; and marshal's entries leave the baseline of `steward:S-165.4`'s guard\n**Then** every `[SRC]` and `[AST]` citation of the new version resolves at its line; `test_station_persona.py` and `test_skf_domain_skill.py` exit 0; `.claude/skills/pyforge-marshal` and `.devin/skills/pyforge-marshal` are links that resolve to the real folder, and `steward:S-164.9`'s check passes on marshal's three skills; `steward:S-165.4`'s guard exits 0 with no baseline entry in marshal's lane, or with each one left carrying its reason (a statement about history, or a parked seam that Story 139.7 names) for the rows of files this Story's Surface names; and `pixi run --frozen -e pyforge-guild bmad-estate-check` exits 0 after the catalog is re-rendered\nthe SKF block of `AGENTS.md` moves only through `skf-export-skill`, and the version folders already tracked are not edited; if Skill Forge 12 cannot rebuild on the v7 tree, the Story stops and asks and writes nothing by hand; both marshal suites and `lint-types` exit 0; amended 2026-12-12 (a decision of the lead session, docs/dreams/pyforge-marshal.md): the `[SRC:]` anchor of the compiled marshal skill that cites `cli/loop_run.py` (`SKILL.md` line 119 when read on 2026-12-12) and the skill's sentences that describe `factory loop` as a launch (lines 3, 113 and 114) follow Story 139.7\n**Status:** backlog (released by the operator on 2026-12-11; Story 139.20 also waits on every other Story of this Epic and on steward Stories 164.2, 164.7, 164.9 and 165.4)"
 verify = "both describe `factory loop`, `attach` and `resume` as parked, with the condition that ends it (CAP-309), and neither names `planning chain-regenerate`, which Story 139.22 removed, except as dated history"
 covers = ["MARSHL-CAP-157", "MARSHL-CAP-159", "MARSHL-CAP-229", "MARSHL-CAP-307", "MARSHL-CAP-309", "MARSHL-CAP-312", "UNIFY-CAP-15", "UNIFY-CAP-16"]
-after = ["139.1", "139.2", "139.3", "139.4", "139.5", "139.6", "139.7", "139.8", "139.9", "139.10", "139.11", "139.12", "139.13", "139.14", "139.15", "139.16", "139.18", "139.19", "139.21", "139.22"]
+after = ["139.1", "139.2", "139.3", "139.4", "139.5", "139.6", "139.7", "139.8", "139.9", "139.10", "139.11", "139.12", "139.13", "139.14", "139.15", "139.16", "139.17", "139.18", "139.19", "139.21", "139.22"]
 hitl = false
 risk = "low"
 ledger_key = "139-20-marshal-s-skill-and-persona-read-v7"
-notes = ["needs: steward:164.7", "needs: steward:164.9"]
+notes = ["needs: steward:164.2", "needs: steward:164.7", "needs: steward:164.9"]
 
 [[entry]]
 id = 24
@@ -300,6 +316,18 @@ risk = "medium"
 notes = ["closes: DW-marshal-139-6-4"]
 
 [[entry]]
+id = 26
+type = "story"
+title = "the drain reads the ticket tree only, and a station with no ticket breakdown is reported"
+description = "the drain to read one feed, the ticket tree, and to report a station whose initiative holds no ticket breakdown\n\nAs an operator who drains a station on the ticket tree,\nI want the drain to read the station's ticket tree and nothing beside it,\nSo that a drain reads one feed, and a station with no breakdown is named and not guessed at.\n\n**Type:** chore • **Effort:** M • **Deps:** S-139.18 (the status and fleet readers on the tree) and S-139.4 (the drain's ticket feed) • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-307 (marshal reads the stories, their order and their status from the ticket tree) and spec-pyforge-marshal:MARSHL-CAP-229 (a landing marks the ticket's plan `done`)\n**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)\n**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/drain_plan.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_prelaunch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py`, `tests/durations/pyforge-marshal.json`\n**Given** a station's feed is its initiative's ticket tree, read by `read_station_ticket_feed` (`cli/dispatch.py`)\n**When** `plan_station_cycle` or `factory drain` meets a station whose initiative holds no ticket breakdown\n**Then** `station_feed_path` names the breakdown file it looked for and the reason; `plan_station_cycle` returns a `StationCyclePlan` whose `ledger_error` reads `holds no ticket breakdown`, with no status and no backlog; `factory drain --station <slug> --stories <keys>` refuses with `MRS-DRAIN-015` naming the missing breakdown and provisions nothing; neither reads `origin/main` for another feed; and `git grep -n -e _station_ledger_statuses -e _parse_sprint_ledger_statuses -e station_ledger_path -e stage_index_paths -- src/shared/packages/pyforge-marshal` prints nothing\n**And** no exit code and no finding code is this Story's: the missing breakdown is the drain's feed finding, `MRS-DRAIN-015` under `--stories` and `MRS-DRAIN-003` in a cycle; `factory drain --plan` computes a station's queue through the same `plan_station_cycle`\n**Status:** done"
+verify = "`pytest \"tests/unit/test_dispatch_fleet.py::test_a_station_with_no_ticket_breakdown_is_reported_and_nothing_else_is_read\" \"tests/unit/test_dispatch_fleet.py::test_the_drain_names_the_missing_breakdown_for_stories_on_a_station\"`, run in `-e pyforge-marshal` from `src/shared/packages/pyforge-marshal`, exits 0; `git grep -n -e _station_ledger_statuses -e _parse_sprint_ledger_statuses -e station_ledger_path -e stage_index_paths -- src/shared/packages/pyforge-marshal` prints nothing"
+covers = ["MARSHL-CAP-229", "MARSHL-CAP-307"]
+after = []
+hitl = false
+risk = "low"
+notes = ["closes: DW-marshal-139-5, DW-marshal-139-22-3"]
+
+[[entry]]
 id = 27
 type = "story"
 title = "TicketRow carries notes, after and the description so three readers stop parsing the breakdown"
@@ -310,6 +338,18 @@ after = []
 hitl = false
 risk = "medium"
 notes = ["closes: DW-marshal-139-5-2, DW-steward-165-5"]
+
+[[entry]]
+id = 28
+type = "story"
+title = "the overlap guard and the cross-station advisory read an in-flight ticket's declaration from the ticket tree"
+description = "the parallel-dispatch overlap guard (`MRS-DISP-034`), the cross-station advisory (`MRS-DISP-022`) and the other readers of a ticket's declaration or of its run's status to read them where the ticket tree keeps them\n\nAs an operator who runs marshal with `max_parallel` above 1,\nI want a second ticket that overlaps an in-flight one in its declared surface to be refused, and a ticket I name with `--stories` to be planned,\nSo that the guard I rely on fires on the ticket tree, and every reader finds the declaration of a ticket that has a plan.\n\n**Type:** chore • **Effort:** M • **Deps:** S-139.2 (the launch on the tree), S-139.5 (the drain's readers) and S-139.6 (the landing's) • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-149 (the narrowed in-flight conflict: dependency, overlapping effective surface, same key), spec-pyforge-marshal:MARSHL-CAP-163 (one story in flight per station), spec-pyforge-marshal:MARSHL-CAP-274 (`drain --plan` reads what a cycle reads) and spec-pyforge-marshal:MARSHL-CAP-307 (marshal reads the ticket tree)\n**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)\n**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/drain_plan.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_station_guard.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_re_preflight.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py`\n**Given** two tickets of one station, one in flight under a live run journal and one the candidate, whose story files declare overlapping `surface` paths; marshal's own policy sets `max_parallel = 2`\n**When** `station_in_flight_conflict` judges the candidate; `cross_station_surface_overlap_advisories` reads the same two tickets in two stations; `factory drain --plan --stories <ref>` plans a ticket; and the re-preflight fingerprints it\n**Then** `dispatch_core.ticket_row` gives the row `pyforge.core.ticket_tree.read_statuses` holds for a story, with no process; `story_declared_text` reads the declaration from the file the launch reads, the story file first and the plan where the story file declares no surface, so the guard returns a conflict with code `MRS-DISP-034` naming both references and the overlapping paths, and `None` when the two surfaces are disjoint; the two stations' tickets give one `MRS-DISP-022` WARN; `station_story_block_facts` reads a run's status from the ticket's plan in its dispatch worktree, and reports a `status: blocked` with its blocking condition; `drain --plan --stories <ref>` plans a ticket that has no `ledger_key`, refuses a reference that names no ticket, and refuses with `MRS-DISP-070` a ticket the launch refuses; `drain --plan`'s environment check reads the difficulty the ticket declares; and `spec_fingerprint` of a ticket is `ticket:<ref>:story:<stamp>:plan:<stamp>`, which changes when its story file or its plan changes\n**And** no `MRS-DISP` code and no exit code is this Story's, and the registered codes keep their classes; `covers` omits MARSHL-CAP-149, the capability of the narrowed in-flight conflict, because the Epic's Requirements section does not declare it\n**Status:** done"
+verify = "`pytest \"tests/unit/test_dispatch_station_guard.py::test_a_ticket_whose_surface_overlaps_an_in_flight_ticket_is_refused_mrs_disp_034\" \"tests/unit/test_dispatch_station_guard.py::test_two_stations_tickets_with_overlapping_surfaces_give_one_mrs_disp_022\" \"tests/unit/test_dispatch_re_preflight.py::test_a_ticket_s_fingerprint_reads_its_story_file_and_its_plan\" \"tests/unit/test_ticket_dispatch_readers.py::test_a_ticket_whose_worktree_plan_reads_blocked_blocks_its_station_naming_the_condition\" \"tests/unit/test_drain_plan.py::test_check_env_reads_the_difficulty_the_ticket_declares\" tests/unit/test_drain_reads_the_ticket_tree.py`, run in `-e pyforge-marshal` from `src/shared/packages/pyforge-marshal`, exits 0"
+covers = ["MARSHL-CAP-163", "MARSHL-CAP-274", "MARSHL-CAP-307"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["closes: DW-marshal-139-2-2, DW-steward-165-12"]
 
 [[entry]]
 id = 29
@@ -335,3 +375,14 @@ hitl = false
 risk = "low"
 notes = ["from: churn rulings (cn)-(cp) of 2026-12-17"]
 
+[[entry]]
+id = 31
+type = "bug"
+title = "adapters matrix and adapters models write in the initiative folder"
+description = "`marshal adapters matrix <slug>` writes `conformance/matrix/<hostname>.md` in the station's initiative folder, the place marshal:AD-37 names, and `marshal adapters models <slug> --write` writes `model-lists/` beside it; `guild` names the guild's initiative folder. A slug that names no initiative has no such folder: there `adapters matrix` writes no file and ends in `MRS-MATRIX-002`, and `adapters models` writes no snapshot and, under `--write`, ends in `MRS-MDL-004`."
+verify = "`pytest \"tests/unit/test_adapters_cli.py::test_matrix_is_written_in_the_stations_initiative_folder\" \"tests/unit/test_adapters_cli.py::test_matrix_of_a_slug_that_names_no_station_writes_nothing_and_says_so\" \"tests/unit/test_adapters_cli.py::test_the_help_of_matrix_and_models_names_where_each_writes\" \"tests/unit/test_model_list_refresh.py::test_models_cli_writes_in_the_initiative_folder_and_a_later_day_compares_with_it\" \"tests/unit/test_model_list_refresh.py::test_models_cli_of_a_slug_that_names_no_station_writes_no_snapshot\"`, run in `-e pyforge-marshal` from `src/shared/packages/pyforge-marshal`, exits 0"
+covers = ["MARSHL-CAP-6"]
+after = []
+hitl = false
+risk = "low"
+notes = ["closes: DW-steward-165-9-7"]

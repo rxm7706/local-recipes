@@ -30,7 +30,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 139-14-the-fleet-scan-reads-the-ticket-tree-and-dates-the-chain-s-stages-from-it | blocked | no |
 | 139-15-the-drift-check-and-the-sync-runbook-follow-the-store | blocked | no |
 | 139-16-the-test-matrix-reads-the-initiative-and-runs-from-scripts | blocked | no |
-| 139-17-the-seed-model-follows-the-v7-store-and-the-marker-and-the-two-links-retire | blocked | no |
+| 139-17-the-seed-model-names-the-program-store-and-a-dispatch-writes-no-marker-and-no-top-level-link | blocked | no |
 | 139-18-fleet-picture-watch-and-status-read-the-ticket-tree | blocked | no |
 | 139-19-the-citation-check-and-the-governance-check-resolve-ids-and-names-after-the-fold | blocked | no |
 | 139-2-factory-dispatch-and-drain-run-one-ticket-on-the-v7-build-contract | blocked | no |
