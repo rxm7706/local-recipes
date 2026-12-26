@@ -198,7 +198,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 Landed on the wave's branch by cherry-pick: lane `v7-w2-steward-l`, 6 picks, `09ea71e2c8` (the plan, in progress) to
 `c0146bcf1e` (the plan, in review); then lane `v7-w2-fix-c`, 3 picks, `17c43a0d97` to `d01c967c47`.
 
-Stays open: six deferral entries in this plan: marshal's two (`dispatch.py:7088`, medium; `spin.py:1855`, low), the three low
+Stays open: six deferral entries in this plan: marshal's two (`dispatch.py:7088`, medium; `loop_run.py:1855`, low), the three low
 entries for Story 165.9 and the pre-existing fixture. Story 165.9 runs the proof again where a full-scope `pr-preflight` and
 `detectors-ci` exit 0 in the clone. No operator-run proof is owed.
 

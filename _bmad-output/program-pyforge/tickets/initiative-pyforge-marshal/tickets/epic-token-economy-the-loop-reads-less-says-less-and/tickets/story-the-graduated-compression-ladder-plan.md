@@ -225,7 +225,7 @@ Files changed (since `baseline_revision`):
 - `src/shared/packages/pyforge-marshal/tests/unit/test_supervise.py` — pure ladder + ordering tests
 - `src/shared/packages/pyforge-marshal/tests/unit/test_supervisor.py` — same-tick compression-before-budget-stop integration test
 - `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py` — threshold resolution tests
-- `src/shared/packages/pyforge-marshal/tests/unit/test_spin.py` — sidecar write test
+- `src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py` — sidecar write test
 - `src/shared/packages/pyforge-marshal/tests/meta/test_cap8_compression_ladder_seam.py` — static FR-51/gate seam guard
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-the-graduated-compression-ladder-plan.md` — this spec
 

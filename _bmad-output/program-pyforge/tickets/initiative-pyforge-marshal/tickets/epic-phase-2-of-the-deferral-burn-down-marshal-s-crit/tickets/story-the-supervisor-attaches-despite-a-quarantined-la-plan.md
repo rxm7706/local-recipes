@@ -122,7 +122,7 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M/`) unless rooted. Lin
   `build_entry` / `prepare_for_write`; observation kinds are free-form strings validated against `schemas/journal.json`.
 - Tests: `M/tests/unit/test_supervisor.py` (`FakeFs` `:68-117`, `FakeProcess`, `FakeHarness` `:287-350` records `stop_calls`, `_launch_outcome_line`
   `:474`; pins to change: `:922` missing sidecar blob, `:1119` and `:1156` append failure, `:5200` quarantined journal);
-  `M/tests/unit/test_publisher.py:329` (a second `FsPort` fake that drives `run_supervisor`, `:358`); `M/tests/unit/test_spin.py` (spawn tests,
+  `M/tests/unit/test_publisher.py:329` (a second `FsPort` fake that drives `run_supervisor`, `:358`); `M/tests/unit/test_loop_run.py` (spawn tests,
   `_fake_run_supervisor` at `:1604`); `M/tests/unit/test_fs_local.py`; `M/tests/unit/test_findings.py` (`:65` exact registry set);
   `M/tests/meta/test_ad9_supervisor_no_control_channel.py` (bans only `socket` and `multiprocessing`, so `import signal` is allowed).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- rows `DW-FU-3-4-3` (`:3545`), `DW-FU-3-4-6` (`:3585`),
@@ -151,7 +151,7 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M/`) unless rooted. Lin
   now also stops the run).
 - `M/tests/unit/test_supervisor.py` -- one new test per acceptance criterion below, each named for its criterion; signal tests drive the real handlers with
   `signal.raise_signal` from inside the injected `sleep` and assert the previous handlers are restored afterwards.
-- `M/tests/unit/test_spin.py` -- spawn success and `ProcessError` each journal exactly one `supervisor-spawn` entry for `run_loop` and for `run_resume`; a
+- `M/tests/unit/test_loop_run.py` -- spawn success and `ProcessError` each journal exactly one `supervisor-spawn` entry for `run_loop` and for `run_resume`; a
   failing journal append for it yields `MRS-LOOP-018` and an unchanged exit code.
 - `M/tests/unit/test_fs_local.py` -- `LocalFs` handle behaviour on a real `tmp_path`: append through the handle, same-file after other writers append,
   not-same-file after a rename-over, `present=False` after unlink, size shrink after truncate, `writable=False` after `chmod 0o444` while the held
@@ -304,7 +304,7 @@ Closes: DW-FU-3-4-3, DW-FU-3-4-6, DW-FU-3-4-7, DW-FU-3-4-8.
   - `[low]` `[reject]` (Intent Alignment 6) Every `FsError`/`ValueError` reaching the final handler fails closed, broader than "an append that fails" — carried: first pass's Intent Alignment 1 (a label difference over a path that already ended the supervisor with exit 1).
   - `[low]` `[reject]` (Intent Alignment 7) `os.access` read-only detection is true for root — carried: first pass's Intent Alignment 7.
   - `[low]` `[reject]` (Intent Alignment 8) The identity and size check misses a truncate-and-regrow within one tick and a same-size rewrite, has one tick of latency, and runs only while the watched process is alive — carried: first pass's Blind Hunter 7 (the intent's own stated limits, repeated under Residual risks).
-  - `[false]` `[reject]` (Intent Alignment 9) The spawn tests use fakes, the parent appends after the spawn so order against the sidecar's own appends is undefined, and the entry does not say the sidecar attached — Refuted: AC 4 asks for one entry recording the pid or the error, which `test_spin.py` pins; `append_line` is one `O_APPEND` write so interleaving cannot tear a line, the per-tick floor absorbs the growth, and "the sidecar attached" is the sidecar's own `supervisor-attach`.
+  - `[false]` `[reject]` (Intent Alignment 9) The spawn tests use fakes, the parent appends after the spawn so order against the sidecar's own appends is undefined, and the entry does not say the sidecar attached — Refuted: AC 4 asks for one entry recording the pid or the error, which `test_loop_run.py` pins; `append_line` is one `O_APPEND` write so interleaving cannot tear a line, the per-tick floor absorbs the growth, and "the sidecar attached" is the sidecar's own `supervisor-attach`.
   - `[false]` `[reject]` (Intent Alignment 10) The readers of the journal are unchanged: `status.py` ignores detach reasons and `_MARSHAL_INITIATED_DETACH_REASONS` lacks the new ones — carried: first pass's Blind Hunter 3 and Edge Case Hunter 14 (that set is fed by the dispatch journal's `stop_reason`, not by this supervisor's detach reasons); `cli/status.py` reads only `supervisor-attach` and `supervisor-heartbeat`, and the missing heartbeats of a detached supervisor correctly read as a stopped one.
   - `[false]` `[reject]` (Intent Alignment 11) The new detach reasons are not registered anywhere, only the four codes are — carried: first pass's Intent Alignment 6.
   - `[false]` `[reject]` (Intent Alignment 12) The mutation criterion is proved in prose, not by a repeatable artifact — carried: first pass's Intent Alignment 8.
@@ -359,7 +359,7 @@ Status: done
 - `src/pyforge/marshal/supervisor/__main__.py` -- unproven attach, signal handling, held descriptor, per-tick integrity check, `_fail_closed`, torn-tail terminator, module docstring.
 - `src/pyforge/marshal/cli/loop_run.py` -- `_journal_supervisor_spawn` for launch and resume, and the corrected `_writer_id` docstring.
 - `src/pyforge/marshal/core/findings.py`, `src/pyforge/marshal/core/verdict.py` -- `MRS-SUPV-011`, `MRS-SUPV-012`, `MRS-SUPV-013` and `MRS-LOOP-018`, all WARN.
-- `tests/unit/test_supervisor.py`, `test_publisher.py`, `test_spin.py`, `test_fs_local.py`, `test_findings.py` and `tests/meta/test_ad11_write_boundary.py` -- one test per acceptance criterion, real-`LocalFs` tamper tests, and the pins that counted two spin appends (now three).
+- `tests/unit/test_supervisor.py`, `test_publisher.py`, `test_loop_run.py`, `test_fs_local.py`, `test_findings.py` and `tests/meta/test_ad11_write_boundary.py` -- one test per acceptance criterion, real-`LocalFs` tamper tests, and the pins that counted two spin appends (now three).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- four rows closed with `resolved:` lines.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` and `.../spec-pyforge-core/.memlog.md` -- surface-reconcile `event` entries naming every governed path changed. No baseline was stamped.
 

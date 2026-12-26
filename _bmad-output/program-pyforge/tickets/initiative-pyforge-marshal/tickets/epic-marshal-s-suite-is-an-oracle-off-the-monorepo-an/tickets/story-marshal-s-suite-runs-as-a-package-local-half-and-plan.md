@@ -291,7 +291,7 @@ such runtime reads. No test changes in this story.
 - `unit/test_tier_routing.py` (1): `test_no_live_tier_renders_a_model_its_adapter_cannot_run` composes each
   station's tier map from the stations' tracked `marshal-policy.toml` under the root. Off the tree,
   `pyforge-herald` composes none.
-- `unit/test_spin.py` (1): `test_spin_states_the_wire_layer_disposition_on_every_run` composes the policy from the
+- `unit/test_loop_run.py` (1): `test_loop_states_the_wire_layer_disposition_on_every_run` composes the policy from the
   root. The repo-default layer, `_bmad-output/policy-defaults.toml`, sets `[context.wire]` to `auto`; off the tree
   that layer is absent, so the wire layer is not applied.
 - `meta/test_tool_surface_coverage.py` (5): `coverage.resolve_repo_root` needs `pixi.toml` and `.claude` at the

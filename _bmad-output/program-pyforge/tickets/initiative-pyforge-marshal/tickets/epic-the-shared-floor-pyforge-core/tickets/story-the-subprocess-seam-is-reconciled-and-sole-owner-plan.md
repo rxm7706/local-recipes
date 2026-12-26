@@ -74,7 +74,7 @@ sole-ownership meta-test.
 - `pyforge-core/tests/unit/test_process.py` (new) covers the moved primitive in isolation, adapted
   from Marshal's `tests/unit/test_process_posix.py`; every Marshal test file importing
   `ProcessPort`/`ProcessResult`/`PosixProcess`/`ProcessError` (`test_gate.py`, `test_land.py`,
-  `test_status.py`, `test_check.py`, `test_spin.py`, `test_deploy.py`, `test_egress.py`, `test_cli.py`,
+  `test_status.py`, `test_check.py`, `test_loop_run.py`, `test_deploy.py`, `test_egress.py`, `test_cli.py`,
   `test_supervisor.py`, `test_ad11_write_boundary.py`, `test_ad34_egress_registry_completeness.py`)
   updates its import path only -- no assertion changes, class names/shapes unchanged.
 - No new `pyforge-core` run-dependency wiring: Marshal (14.2) already depends on it; Doctor/Warden/
@@ -130,7 +130,7 @@ assumed.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/notify_file_desktop.py` -- its one call site calls `PosixProcess().run(...)`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/observer_mux.py` -- its 4 call sites call `PosixProcess().run(...)`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` -- `_run()`/`spin()`/`stop()` call `PosixProcess().run(...)`/`.spawn_detached(...)`; `attach()`/`run_foreground()`/`resume()`/`run_smoke()` stay unmigrated, each gains a short comment naming its capability gap.
-- `src/shared/packages/pyforge-marshal/tests/unit/{test_process_posix.py,test_gate.py,test_land.py,test_status.py,test_check.py,test_spin.py,test_deploy.py,test_egress.py,test_cli.py,test_supervisor.py}` -- import-path updates only (`test_process_posix.py` retires, superseded by pyforge-core's own).
+- `src/shared/packages/pyforge-marshal/tests/unit/{test_process_posix.py,test_gate.py,test_land.py,test_status.py,test_check.py,test_loop_run.py,test_deploy.py,test_egress.py,test_cli.py,test_supervisor.py}` -- import-path updates only (`test_process_posix.py` retires, superseded by pyforge-core's own).
 - `src/shared/packages/pyforge-marshal/tests/meta/{test_ad11_write_boundary.py,test_ad34_egress_registry_completeness.py,test_ad36_projection_mechanism_table.py,test_supervisor_run_path_agreement.py}` -- import-path/comment updates only, no assertion changes.
 
 ## Tasks & Acceptance

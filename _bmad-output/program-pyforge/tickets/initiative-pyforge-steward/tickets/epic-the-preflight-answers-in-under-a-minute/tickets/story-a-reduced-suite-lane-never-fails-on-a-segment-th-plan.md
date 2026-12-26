@@ -63,7 +63,7 @@ either, because the sets it compares are always empty.
   | core | no coverage gate | — |
 
   The marshal test is
-  `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_spin.py::test_spin_recovers_the_run_id_from_a_real_unbuffered_subprocess`
+  `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_launch.py::test_loop_recovers_the_run_id_from_a_real_unbuffered_subprocess`
   (`@pytest.mark.slow` at `:251`), which `pyforge-marshal-test`'s `-m "not slow"` (`pixi.toml:736`) excludes.
 - **Observed in a live run** on 2026-10-08, on a one-file herald branch (`hygiene-herald-shelf-two-headings`):
   - `pixi run --frozen -e pyforge-guild pr-preflight -- --keep-going` journaled `pyforge-herald-test` exit 5 after
@@ -227,7 +227,7 @@ each Spec `spec-surface-check` names, then one scoped stamp each (AGENTS.md § P
   `no-tests-selected`, `pyforge-herald-coverage-gate` is `ok`, and the run exits 0.
 - The same on one-file doctor, scribe and warden branches. Expected: each reduced lane is `ok`.
 - On a one-file marshal branch, run the same. Expected: the marshal suite lane's log does not contain
-  `test_spin_recovers_the_run_id_from_a_real_unbuffered_subprocess`.
+  `test_loop_recovers_the_run_id_from_a_real_unbuffered_subprocess`.
 - `pixi run --frozen -e pyforge-steward python -m pytest
   src/shared/packages/pyforge-steward/tests/unit/test_preflight_suite_reduction.py -q -rA`. Expected: pass, with
   `test_reduced_and_gate_collections_partition_task` comparing non-empty sets.
@@ -282,7 +282,7 @@ tests under `src/shared/packages/pyforge-steward/tests/unit/`
 **Given** `875f418334`, where the reduced lane is one `bash -lc` of segments joined by ` && `, the gate-directory segment runs `-m slow` with
 no task marker and also when the task's marker equals the gate's `not slow`, and `collect_pytest_node_ids` returns empty sets (its doubled `-q`);
 measured: doctor's and scribe's reduced lanes are that one segment (exit 5), herald and warden reach it after `integration` (exit 5), and
-marshal's runs `test_spin_recovers_the_run_id_from_a_real_unbuffered_subprocess`, which `pyforge-marshal-test` excludes
+marshal's runs `test_loop_recovers_the_run_id_from_a_real_unbuffered_subprocess`, which `pyforge-marshal-test` excludes
 **When** a reduced suite lane runs
 **Then** its segments run as separate processes in order; a segment's pytest exit 5 is `no-tests-selected` and passes, any other non-zero
 exit ends the lane with that code and later segments are `not-run`; when every segment selected nothing the station task's own

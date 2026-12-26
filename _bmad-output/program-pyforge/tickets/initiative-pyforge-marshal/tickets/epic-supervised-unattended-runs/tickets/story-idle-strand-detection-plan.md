@@ -75,8 +75,8 @@ final_revision: 'ec5f418104269fbbc9a4fd8f61bd0b5acf661d4e'
 - `src/pyforge/marshal/tests/unit/test_supervise.py` -- NEW. Full ladder-transition matrix against synthetic `Sample` sequences, millisecond runtime.
 - `src/pyforge/marshal/tests/unit/test_supervisor.py` -- EDIT. Wire ladder execution into the existing fake-port harness; new tests per the I/O matrix above.
 - `src/pyforge/marshal/tests/unit/test_observer_mux.py` -- EDIT. `send_text` tests; window-resolution tests (single window, multiple windows, zero windows).
-- `src/pyforge/marshal/tests/unit/test_harness_bmadloop_spin.py` -- EDIT (or a sibling `test_harness_bmadloop_stop_resume.py`). `stop`/`resume` tests.
-- `src/pyforge/marshal/tests/unit/test_spin.py` -- EDIT. Supervisor-spawn argv grows to 6 elements (the new `idle_threshold_minutes`); update the existing argv-contract test and its companion in `test_supervisor.py`'s `test_the_supervisor_accepts_the_argv_spin_actually_builds`.
+- `src/pyforge/marshal/tests/unit/test_harness_bmadloop_launch.py` -- EDIT (or a sibling `test_harness_bmadloop_stop_resume.py`). `stop`/`resume` tests.
+- `src/pyforge/marshal/tests/unit/test_loop_run.py` -- EDIT. Supervisor-spawn argv grows to 6 elements (the new `idle_threshold_minutes`); update the existing argv-contract test and its companion in `test_supervisor.py`'s `test_the_supervisor_accepts_the_argv_spin_actually_builds`.
 - `src/pyforge/marshal/tests/unit/test_policy.py`, `tests/unit/test_cli.py` -- EDIT. New field's compose/validation/rendering coverage; update the hardcoded `9`/"9-key" assertions to 10.
 - `_bmad-output/implementation-artifacts/deferred-work.md` -- EDIT. Update the AD-34 pane-redaction entry's status from latent to live; log any new Never-clause follow-ups this pass raises.
 

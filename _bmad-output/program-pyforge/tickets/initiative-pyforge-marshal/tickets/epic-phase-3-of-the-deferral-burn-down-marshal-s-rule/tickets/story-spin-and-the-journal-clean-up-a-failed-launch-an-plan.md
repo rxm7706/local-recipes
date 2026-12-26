@@ -51,7 +51,7 @@ Type / Effort / Deps: fix / M / —.
 - `DW-FU-3-3-11` — On a failed launch-intent append, run_loop removes the run directory it just created (fs.remove_empty_dir, best effort) and still reports MRS-LOOP-003; add a test using the failing-append fake.
 - `DW-FU-3-3-9` — loop's launch intent and dispatch's dispatch-launch intent (cli/dispatch.py:2905-2911) payloads carry marshal_version and harness_version (from HarnessPort.harness_version()), closing DW-FU-3-3-9 and DW-1-9-2.
 - `DW-FU-3-4-10` — LocalFs.read_text opens with O_RDONLY|O_NONBLOCK, fstat-checks S_ISREG and raises FsError for a non-regular file; add a FIFO test for the journal and sidecar reads.
-- `DW-FU-3-5-2` — _compose_spin_policy appends the read failure (PolicyIOError.finding, or a generic MRS-POLICY-004 for other exceptions) to its returned findings, so run_loop reports it under the existing MRS-LOOP-008 WARN; add a unit test.
+- `DW-FU-3-5-2` — _compose_loop_policy appends the read failure (PolicyIOError.finding, or a generic MRS-POLICY-004 for other exceptions) to its returned findings, so run_loop reports it under the existing MRS-LOOP-008 WARN; add a unit test.
 - `DW-FU-3-2` — The fleet-drain cycle writer id (cli/dispatch.py:5286) gains deploy's random token, like _deploy_writer_id, with a test that two cycles in one campaign mint distinct ids.
 
 ## Binding

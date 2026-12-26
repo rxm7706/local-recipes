@@ -162,8 +162,8 @@ plus one more.
   They need the same script.
 - `unit/test_harness_policy_render.py`: 2 tests moved to the new `unit/test_harness_policy_render_live_tree.py`.
   They check `repo_root()`'s `pixi.toml` and the convention layer's project policy.
-- `unit/test_spin.py`: `test_spin_states_the_wire_layer_disposition_on_every_run` moved to the existing
-  `unit/test_spin_live_tree.py`. It needs the repository default `[context.wire]`.
+- `unit/test_loop_run.py`: `test_loop_states_the_wire_layer_disposition_on_every_run` moved to the existing
+  `unit/test_loop_run_live_tree.py`. It needs the repository default `[context.wire]`.
 - `unit/test_status.py`: `TestRunDetail::test_run_status_with_default_ports_and_run_flag_does_not_crash` moved to
   the new `unit/test_status_live_tree.py`. Its default `GitVcs` reads the repository of the working directory. It
   is the test Story 116.2's list did not have: that copy ran from inside a git repository.
@@ -181,7 +181,7 @@ system (`from pyforge import marshal as marshal_package`; `Path(marshal_package.
 `meta/test_manifest_sync.py`, `meta/test_seed_manifest_scope_invariants.py`, `unit/test_cli.py`,
 `unit/test_conformance_schema.py`, `unit/test_egress.py`, `unit/test_gate_record.py`, `unit/test_harness_profile.py`,
 `unit/test_init.py`, `unit/test_journal.py`, `unit/test_landing_ci_pauses.py`, `unit/test_loop_runner_hook.py`,
-`unit/test_marshal_recall_plugin.py`, `unit/test_spin.py`, `unit/test_status.py`, `unit/test_supervisor.py`,
+`unit/test_marshal_recall_plugin.py`, `unit/test_loop_run.py`, `unit/test_status.py`, `unit/test_supervisor.py`,
 `unit/test_verify_scope.py`, and `unit/test_mcp_story_103.py`. That last one's fastmcp scan passed off the tree only
 because it scanned nothing.
 
@@ -252,7 +252,7 @@ story.
   this story edits it along with the other modules above. The closer's surface reconcile names them.
 - Name-only, still true: `cli/config.py`'s `repo_root()` docstring and `specs/spec-82-1-*.md` name
   `test_conventional_project_policy_path_lands_on_the_repo_root`. `specs/spec-46-4-*.md` names
-  `test_spin_states_the_wire_layer_disposition_on_every_run`. `specs/spec-92-1-*.md` names
+  `test_loop_states_the_wire_layer_disposition_on_every_run`. `specs/spec-92-1-*.md` names
   `test_run_status_with_default_ports_and_run_flag_does_not_crash`. The marshal `deferred-work-ledger.md` names
   the first. Each now sits in a live sibling.
 

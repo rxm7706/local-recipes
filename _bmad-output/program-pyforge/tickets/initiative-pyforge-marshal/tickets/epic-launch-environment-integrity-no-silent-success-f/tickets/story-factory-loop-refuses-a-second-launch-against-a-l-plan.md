@@ -91,16 +91,16 @@ one" precedent for dispatch's own guard.
 ### 2026-09-10 — Review pass
 - verdicts: 2 findings — high 0, medium 0, low 1, false 1, maybe-false 0
 - findings:
-  - `[low]` `[reject]` Guard lives in `cli/loop_run.py` rather than `harness_bmadloop.py` before `Popen` — acceptable: `run_loop` is the sole production caller of `HarnessPort.spin`, so the launch path is guarded before any subprocess spawn.
+  - `[low]` `[reject]` Guard lives in `cli/loop_run.py` rather than `harness_bmadloop.py` before `Popen` — acceptable: `run_loop` is the sole production caller of `HarnessPort.launch_loop`, so the launch path is guarded before any subprocess spawn.
   - `[false]` `[reject]` `--foreground` spin bypasses the guard — foreground mode blocks the invoking shell, so the 2026-09-10 double-detached-launch incident cannot recur through that path.
 
 ## Auto Run Result
 
-- **Summary:** Added `spin_loop_home_in_flight_conflict` in `cli/dispatch.py`, a narrowed call into `station_in_flight_conflict` plus a walk of the loop home's `runs/` journals. `run_loop` invokes it before minting a run id or spawning `bmad-loop run`, surfacing `MRS-DISP-021` with the live run id and pid.
+- **Summary:** Added `loop_home_in_flight_conflict` in `cli/dispatch.py`, a narrowed call into `station_in_flight_conflict` plus a walk of the loop home's `runs/` journals. `run_loop` invokes it before minting a run id or spawning `bmad-loop run`, surfacing `MRS-DISP-021` with the live run id and pid.
 - **Files changed:**
-  - `cli/dispatch.py` — `spin_loop_home_in_flight_conflict` and `_iter_spin_run_dirs`
+  - `cli/dispatch.py` — `loop_home_in_flight_conflict` and `_iter_loop_run_dirs`
   - `cli/loop_run.py` — pre-launch guard in `run_loop`
-  - `tests/unit/test_spin.py` — four matrix fixtures (live refusal, terminal prior, different station, rapid second call)
+  - `tests/unit/test_loop_run.py` — four matrix fixtures (live refusal, terminal prior, different station, rapid second call)
 - **Review:** 0 patches applied; 2 findings rejected (see triage log).
 - **Follow-up review recommended:** false
 - **Verification:** `pixi run -e pyforge-marshal pyforge-marshal-test` — 7724 passed, 12 deselected (41.77s); targeted spin guard tests — 4 passed.

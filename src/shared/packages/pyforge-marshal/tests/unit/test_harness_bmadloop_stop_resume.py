@@ -1,7 +1,7 @@
 """Unit tests for ``pyforge.marshal.adapters.harness_bmadloop.BmadLoopHarness``'s
 Story 3.5 additions (``stop``/``resume``, AD-9/AD-20) -- the idle ladder's
 ``stop-and-retry`` primitive. Monkeypatches ``subprocess.run``/``Popen``
-directly, mirroring ``test_harness_bmadloop_attach.py``'s own convention for
+directly, mirroring ``test_harness_bmadloop_launch.py``'s own convention for
 ``attach`` -- a real launch would try to drive a
 full ``bmad-loop`` process this suite does not provision.
 """

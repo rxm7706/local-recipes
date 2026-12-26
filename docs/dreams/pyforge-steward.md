@@ -1020,7 +1020,7 @@ Drift — orphaned between stations.
   Herald and warden run their `integration` tests first, then the empty segment (exit 5: 1738 and 2001 deselected).
   Marshal's task already passes `-m "not slow"`, the gate's own marker, and for an equal marker the complement is
   still `slow` (`:196`-`:197`), so its reduced lane runs a test `pyforge-marshal-test` excludes:
-  `tests/unit/test_harness_bmadloop_spin.py::test_spin_recovers_the_run_id_from_a_real_unbuffered_subprocess`
+  `tests/unit/test_harness_bmadloop_launch.py::test_loop_recovers_the_run_id_from_a_real_unbuffered_subprocess`
   (`:251`-`:252`). Steward, atlas and mason are not reduced (a `scripts/` import, or a two-command task), and core
   has no gate. 71.4's partition test (`test_preflight_suite_reduction.py:66`) could not catch either:
   `collect_pytest_node_ids` (`:383`) adds `--collect-only -q` to a command that already passes `-q`, so pytest

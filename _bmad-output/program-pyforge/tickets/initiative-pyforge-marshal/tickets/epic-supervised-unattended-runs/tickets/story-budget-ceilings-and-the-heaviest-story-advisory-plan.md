@@ -69,8 +69,8 @@ final_revision: '013b754ad7cfd40b0c45e73610b8e0a10d02212d'
 - `src/pyforge/marshal/core/findings.py` / `core/verdict.py` -- EDIT. `MRS-SUPV-004` (approaching), `MRS-SUPV-005` (breach/stop failure), `MRS-SUPV-006` (stale-evidence); `MRS-LOOP-009` (preflight advisory). All classify `Verdict.WARN`.
 - `src/pyforge/marshal/tests/unit/test_supervise.py` -- EDIT. `evaluate_ceiling` transition matrix.
 - `src/pyforge/marshal/tests/unit/test_supervisor.py` -- EDIT. New ceiling wiring, staleness, story-transition tests against the fake-port harness.
-- `src/pyforge/marshal/tests/unit/test_harness_bmadloop_spin.py` (or a sibling) -- EDIT. `usage_snapshot` tests against synthetic `state.json` fixtures (single/zero/multiple non-terminal tasks, malformed file).
-- `src/pyforge/marshal/tests/unit/test_spin.py` -- EDIT. Argv grows to 10 positionals; `MRS-LOOP-009` preflight tests.
+- `src/pyforge/marshal/tests/unit/test_harness_bmadloop_launch.py` (or a sibling) -- EDIT. `usage_snapshot` tests against synthetic `state.json` fixtures (single/zero/multiple non-terminal tasks, malformed file).
+- `src/pyforge/marshal/tests/unit/test_loop_run.py` -- EDIT. Argv grows to 10 positionals; `MRS-LOOP-009` preflight tests.
 - `src/pyforge/marshal/tests/unit/test_policy.py`, `tests/unit/test_cli.py` -- EDIT. 4 new fields' compose/validation/rendering coverage; update hardcoded `10`/"10-key" assertions to 14.
 - `_bmad-output/implementation-artifacts/deferred-work.md` -- EDIT. Log the "declared difficulty" FR-14 gap as a named follow-up.
 

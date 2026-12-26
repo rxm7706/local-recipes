@@ -16,7 +16,7 @@ deferred:
       `marshal check` surfaces it today.
     evidence: |-
       Problem statement says "at admission time"; spec approach limits to
-      marshal check. No hook in spin.py or preflight path.
+      marshal check. No hook in loop_run.py or preflight path.
     severity: medium
 ---
 

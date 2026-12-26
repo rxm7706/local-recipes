@@ -126,7 +126,7 @@ Status: done
 
 **Verification:** 29 targeted pytest cases passed (dispatch retry + escalation + COMPLETED-reset suite).
 
-**Residual risks:** Review-cycle axis and `escalated_stories` remain spin-only by design; `stopped_externally` streak semantics unset; fleet-wide empty `difficulty:` beyond spec-11 trio not addressed.
+**Residual risks:** Review-cycle axis and `escalated_stories` remain loop-home-only by design; `stopped_externally` streak semantics unset; fleet-wide empty `difficulty:` beyond spec-11 trio not addressed.
 
 ## Verification
 

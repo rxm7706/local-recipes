@@ -64,7 +64,7 @@ Contract recovered from `tickets.toml` Story 46.7 (Intent + ACs) so `marshal fac
 - `.claude/skills/bmad-agent-dev/SKILL.md` -- the skill note agents load on bare invocation; needed the default-vs-unmeasured contrast added directly after its render-command instructions.
 - `CLAUDE.md` -- § Skill Reference, the `bmad-agent-dev` table row, inside the existing `governance-currency:ignore-start`/`ignore-end` block (lines 153–157) — edited in place, block markers preserved verbatim.
 - `AGENTS.md` -- § Dream-first workflow, numbered item 3 ("Autonomy") — amended in place rather than inserting a new list item, since item 5 ("Spec → Story before code") is cross-referenced by number from `docs/dreams/library-catalog-manifest-sync.md` and `docs/dreams/pyforge-marshal.md`; renumbering would have broken those citations.
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/{main.py,spin.py,dispatch.py}` -- read-only: confirmed the real `marshal factory dispatch` (Story 22.1) / `drain` (Story 22.7) / `loop` (Story 3.3) grammar to cite accurately; not modified.
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/{main.py,loop_run.py,dispatch.py}` -- read-only: confirmed the real `marshal factory dispatch` (Story 22.1) / `drain` (Story 22.7) / `loop` (Story 3.3) grammar to cite accurately; not modified.
 
 ## Tasks & Acceptance
 

@@ -541,7 +541,7 @@ scoped-stamp convention exists to prevent. Left unstamped deliberately.
 
 `pyforge-marshal/spec-pyforge-marshal` (the station umbrella spec) does list this story's
 new files among its `drift: fail` lines. That spec was **already failing before this
-commit**: its fail list is dominated by paths this story never touched (`test_spin.py`,
+commit**: its fail list is dominated by paths this story never touched (`test_loop_run.py`,
 `test_vcs_git.py`, `harness_bmadloop.py`, `cli/config.py`, `dispatch_fleet.py`, and ~25
 more), so its memlog is stale across many prior stories. Reconciling it is station-wide
 maintenance, not this story's work, and stamping it from here would silently baseline all

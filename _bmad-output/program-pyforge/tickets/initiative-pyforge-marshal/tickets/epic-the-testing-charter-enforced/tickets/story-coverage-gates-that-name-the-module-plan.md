@@ -69,7 +69,7 @@ deferred:
 
 ## Verification
 
-- Fixture / CLI: below-threshold evaluate names `pyforge.marshal.cli.spin` (exit 1)
+- Fixture / CLI: below-threshold evaluate names `pyforge.marshal.cli.loop_run` (exit 1)
 - `pixi run --frozen -e pyforge-marshal pytest …/test_coverage_gate_names_module.py …/test_coverage_gates_ci_driver.py …/test_ad3_ad4_import_linter.py -q` — 36 passed
 - Does not implement 19.4
 
@@ -104,7 +104,7 @@ Files changed:
 
 Review findings: 7 patches applied; 3 deferred; 4 rejected (noise / R2-aligned scope). Follow-up review recommended: true (3 high patches; score from highs).
 
-Verification: 36 meta tests passed; CLI evaluate below-floor names `pyforge.marshal.cli.spin` exit 1.
+Verification: 36 meta tests passed; CLI evaluate below-floor names `pyforge.marshal.cli.loop_run` exit 1.
 
 Residual risks: PR CI gates marshal only until matrix expansion; full-package pixi task may still red historically under-covered modules (MARSHL-CAP-4 non-goal).
 

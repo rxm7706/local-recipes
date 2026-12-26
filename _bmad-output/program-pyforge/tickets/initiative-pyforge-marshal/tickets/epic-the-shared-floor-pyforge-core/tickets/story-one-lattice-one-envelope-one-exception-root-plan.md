@@ -90,7 +90,7 @@ mason for the first time (both were untouched by Story 14.2).
     call validates against `compose(BASE_ENVELOPE_SCHEMA, _packaged_schema())` instead.
   - `doctor/__main__.py::_emit_json`: same swap for its `jsonschema.validate(document, _report_schema())` call.
   - `marshal` validates `envelope.v1.json` only in tests today (no production `jsonschema` import) —
-    its 5 test call sites (`test_model.py`, `test_cli.py` ×3, `test_init.py`, `test_spin.py`,
+    its 5 test call sites (`test_model.py`, `test_cli.py` ×3, `test_init.py`, `test_loop_run.py`,
     `test_status.py`) wrap their existing schema load with `compose(...)` the same way.
   - Each station's own `additionalProperties` policy (warden/doctor open, marshal `false`) is
     UNCHANGED — the base never declares `additionalProperties`, so it can neither open nor close
@@ -276,7 +276,7 @@ investigation.
   untouched.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/{spec_surface.py,seed/model/manifest.py,seed/model/version.py,adapters/vcs_git.py,core/identity.py,adapters/process_posix.py,adapters/fs_local.py,core/spec_difficulty.py,cli/config.py,core/findings.py,cli/adapters.py,adapters/harness_bmadloop.py,ports/forge.py,core/journal.py}`
   -- 16 family-root exception classes gain `PyforgeError` (see Boundaries roster).
-- `src/shared/packages/pyforge-marshal/tests/unit/{test_model.py,test_cli.py,test_init.py,test_spin.py,test_status.py}`
+- `src/shared/packages/pyforge-marshal/tests/unit/{test_model.py,test_cli.py,test_init.py,test_loop_run.py,test_status.py}`
   -- wrap `envelope.v1.json` validation with `compose(...)`.
 - `src/shared/packages/pyforge-atlas/src/pyforge/atlas/{datasets/request_datasets.py,mcp/tools.py,rag/store.py,a2a/transport.py,a2a/schema.py,factory/lasuite.py,validation.py,datasets/rate_limit.py,publish/emitter.py,pipelines/universal_sbom/nodes.py,admission.py,pipelines/universal_sbom/gate.py}`
   -- 13 family-root exception classes gain `PyforgeError` (see Boundaries roster).

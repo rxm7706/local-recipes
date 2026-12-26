@@ -106,7 +106,7 @@ Line anchors re-verified at HEAD 3df4ea57b7 (the contract's anchors still hold).
 - `tests/unit/test_supervise.py`, `tests/unit/test_supervisor.py` (`FakeObserver` `:211`, `AdvancingClock` `:169`,
   existing guards `test_an_unobservable_session_is_never_treated_as_idle` `:1640`,
   `test_a_flaky_pane_capture_never_re_arms_the_idle_window` `:1689`,
-  `test_a_channel_that_breaks_mid_run_is_never_treated_as_idle` `:2360`), `tests/unit/test_spin.py`,
+  `test_a_channel_that_breaks_mid_run_is_never_treated_as_idle` `:2360`), `tests/unit/test_loop_run.py`,
   `tests/unit/test_cli.py`, `tests/unit/test_policy.py` -- the argv shape is asserted in the last three.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- DW rows at `:3711`, `:3752`,
   `:3891`, `:3905`, `:3933`.
@@ -151,7 +151,7 @@ Read-only evidence driving the design:
   `shows_fresh_output` in the trim -- ACs 1-7
 - `core/findings.py`, `core/verdict.py` -- register `MRS-SUPV-014` (story budget breach) and `MRS-SUPV-015` (idle channels
   unobservable), both WARN -- boundary rule
-- `tests/unit/test_supervise.py`, `tests/unit/test_supervisor.py`, `tests/unit/test_spin.py`, `tests/unit/test_cli.py`,
+- `tests/unit/test_supervise.py`, `tests/unit/test_supervisor.py`, `tests/unit/test_loop_run.py`, `tests/unit/test_cli.py`,
   `tests/unit/test_policy.py` -- one failing-on-revert test per fix; `FakeObserver` default moves off `inf`; argv
   assertions gain the new value -- AC 8
 - `deferred-work-ledger.md` -- close DW-FU-3-6-5, DW-FU-3-6-6, DW-FU-3-6-8, DW-FU-3-5-6, DW-FU-3-5-9 with a `resolved:`

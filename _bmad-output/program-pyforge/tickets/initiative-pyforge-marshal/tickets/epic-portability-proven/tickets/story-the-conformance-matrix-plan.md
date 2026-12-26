@@ -46,7 +46,7 @@ precedent on `render_policy_toml`/`write_policy_toml`. `cli/adapters.py::
 run_adapters_smoke` is the one caller that now supplies both: `harness.
 harness_version()` (an EXISTING `HarnessPort` method, never raises) and a
 UTC ISO-8601 timestamp from a new local `_now_utc()` helper (mirrors `cli/
-spin.py`'s/`cli/retire.py`'s own identically-named, un-injected helpers --
+loop_run.py`'s/`cli/retire.py`'s own identically-named, un-injected helpers --
 no `ClockPort` precedent exists for this file, and this story's own effort
 does not introduce one).
 

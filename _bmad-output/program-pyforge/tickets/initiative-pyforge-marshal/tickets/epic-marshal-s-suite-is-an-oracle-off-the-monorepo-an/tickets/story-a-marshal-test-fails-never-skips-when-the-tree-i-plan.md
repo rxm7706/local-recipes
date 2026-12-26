@@ -20,7 +20,7 @@ surface:
   - src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_model_cost.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_policy.py
-  - src/shared/packages/pyforge-marshal/tests/unit/test_spin.py
+  - src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_bmad_loop_status_vocabulary.py
@@ -30,7 +30,7 @@ surface:
   - src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_model_cost_live_tree.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_policy_live_tree.py
-  - src/shared/packages/pyforge-marshal/tests/unit/test_spin_live_tree.py
+  - src/shared/packages/pyforge-marshal/tests/unit/test_loop_run_live_tree.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups_live_tree.py
 context:
@@ -93,7 +93,7 @@ Ledger key: `116-1-a-marshal-test-fails-never-skips-when-the-tree-it-reads-is-ab
 - **AC4 — Every new module is marked live_tree at module level.**
 
   ```bash
-  for f in src/shared/packages/pyforge-marshal/tests/unit/test_chain_regen_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_model_cost_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_policy_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_spin_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups_live_tree.py; do grep -q '^pytestmark = pytest.mark.live_tree' $f || exit 1; done
+  for f in src/shared/packages/pyforge-marshal/tests/unit/test_chain_regen_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_model_cost_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_policy_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_loop_run_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups_live_tree.py; do grep -q '^pytestmark = pytest.mark.live_tree' $f || exit 1; done
   ```
 
   Expected: exit 0.
@@ -147,7 +147,7 @@ So that the suite cannot report green on a tree that is not this one.
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** realizes part of spec-pyforge-marshal:MARSHL-CAP-305 (FR-247, written by Story 114.1); mechanism spec-pyforge-steward:STEWRD-CAP-175; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `src/shared/packages/pyforge-marshal/pyproject.toml` (the `live_tree` marker), `tests/integration/test_local_recipes_empty_plan.py`, `tests/meta/test_derived_context_skill_contract.py`, `tests/meta/test_planning_graph_skill_contract.py`, `tests/unit/test_chain_regen.py`, `test_dispatch.py`, `test_dispatch_verification.py`, `test_model_cost.py`, `test_policy.py`, `test_spin.py`, `test_upstream_cli.py`, `test_land_epic_rollups.py`, `test_bmad_loop_status_vocabulary.py`, `test_harness_policy_render.py`, and their new `*_live_tree.py` siblings (`test_chain_regen_live_tree.py`, `test_dispatch_live_tree.py`, `test_dispatch_verification_live_tree.py`, `test_model_cost_live_tree.py`, `test_policy_live_tree.py`, `test_spin_live_tree.py`, `test_upstream_cli_live_tree.py`, `test_land_epic_rollups_live_tree.py`), all under `src/shared/packages/pyforge-marshal/tests/`
+**Surface:** `src/shared/packages/pyforge-marshal/pyproject.toml` (the `live_tree` marker), `tests/integration/test_local_recipes_empty_plan.py`, `tests/meta/test_derived_context_skill_contract.py`, `tests/meta/test_planning_graph_skill_contract.py`, `tests/unit/test_chain_regen.py`, `test_dispatch.py`, `test_dispatch_verification.py`, `test_model_cost.py`, `test_policy.py`, `test_loop_run.py`, `test_upstream_cli.py`, `test_land_epic_rollups.py`, `test_bmad_loop_status_vocabulary.py`, `test_harness_policy_render.py`, and their new `*_live_tree.py` siblings (`test_chain_regen_live_tree.py`, `test_dispatch_live_tree.py`, `test_dispatch_verification_live_tree.py`, `test_model_cost_live_tree.py`, `test_policy_live_tree.py`, `test_loop_run_live_tree.py`, `test_upstream_cli_live_tree.py`, `test_land_epic_rollups_live_tree.py`), all under `src/shared/packages/pyforge-marshal/tests/`
 **Given** at `82a2b18828` 13 `pytest.skip` sites fire when a live-tree file is missing, 2 `importorskip` sites skip when Doctor is not importable and 11 when bmad-loop is not, and `pyproject.toml` registers no `live_tree` marker
 **When** the marker is registered once (steward's text), the tree-reading tests of the large unit modules move to `*_live_tree.py` siblings marked at module level with an assertion in place of each skip, and bmad-loop becomes a plain import (a declared dependency)
 **Then** no test skips on a missing live-tree file or a missing Doctor or bmad-loop import, and the Doctor ledger-regression test runs Doctor's own command in the marshal env and passes

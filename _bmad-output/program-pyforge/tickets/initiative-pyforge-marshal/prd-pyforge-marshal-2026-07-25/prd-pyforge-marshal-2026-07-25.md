@@ -2396,7 +2396,7 @@ Cursor ran out of usage on 2026-09-18 (operator ruling). Every station's `marsha
 that named the 2026-09-13 Cursor Ultra ladder moved back to `harness_preference = ["claude"]`
 with the sonnet-dev / opus-review tier map (herald PR #1458 first; marshal and doctor with this
 reconcile). FR-198 exists so the next such flip needs no policy PR. The tests that pinned the
-Cursor ids (`test_dispatch_retry.py`, `test_spin.py`) now assert the shape the station's own
+Cursor ids (`test_dispatch_retry.py`, `test_loop_run.py`) now assert the shape the station's own
 tier map declares — a pinned ladder had turned marshal's own verify command red on `main`.
 
 **Ledger state at this stamp** (measured with `fleet_scan.parse_sprint_status`, not a regex):

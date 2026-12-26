@@ -102,7 +102,7 @@ this tree), steward:S-164.3 (on this tree: the conversion output is the provisio
    the lane, then reverted). It is a `deferred:` entry for Story 139.6.
 9. **The tests this Story repairs.** Six live-tree modules read marshal's or every station's tracked policy, or the
    upstream register, at the pre-move place, and were red on `b04c01cc82`; they now read it through `initiative_dir`
-   or through the code (`test_policy_live_tree.py`, `test_model_cost_live_tree.py`, `test_spin_live_tree.py`,
+   or through the code (`test_policy_live_tree.py`, `test_model_cost_live_tree.py`, `test_loop_run_live_tree.py`,
    `test_upstream_cli_live_tree.py`, and through `conventional_project_policy_path`, `test_tier_routing.py` and
    `test_factory_challenge_live_tree.py`). `test_harness_policy_render_live_tree.py` held the pre-move path and is
    restated to the initiative folder; `test_upstream_cli.py`'s fake register path likewise. Each restated test is red

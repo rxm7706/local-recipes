@@ -76,18 +76,18 @@ wrapping mechanism outside the named `adapters/profile.py` seam.
 
 ## Auto Run Result
 
-**Summary:** Folded `read_repo_policy_defaults()` into `factory loop` via `_compose_spin_policy`
+**Summary:** Folded `read_repo_policy_defaults()` into `factory loop` via `_compose_loop_policy`
 (closing DW-FU-28-2-3). Implemented the bmad-loop profile-overlay wire shim
-(`attempt_spin_wire_layer`): when the wire layer is enabled and headroom resolves, spin writes
+(`attempt_loop_wire_layer`): when the wire layer is enabled and headroom resolves, spin writes
 `.bmad-loop/profiles/<adapter>.toml` before launch and reports `wire.applied=True`. Recorded the
 dated ruling in the Dream realization log and this spec's memlog — wire acts on spin; spin is not
 declared a two-layer-only engine.
 
 **Files changed:**
-- `cli/loop_run.py` — `_compose_spin_policy`, wire overlay attempt, supervisor wire reporting
-- `adapters/harness_bmadloop.py` — `attempt_spin_wire_layer`, overlay render/write helpers
+- `cli/loop_run.py` — `_compose_loop_policy`, wire overlay attempt, supervisor wire reporting
+- `adapters/harness_bmadloop.py` — `attempt_loop_wire_layer`, overlay render/write helpers
 - `core/harness_profile.py` — `PROFILE_BY_BMADLOOP_ADAPTER`
-- `tests/unit/test_spin.py` — wire apply/degrade/resume tests updated for 33.3
+- `tests/unit/test_loop_run.py` — wire apply/degrade/resume tests updated for 33.3
 - `docs/dreams/marshal-token-economy.md` — matrix + realization log ruling
 
 **Review:** 0 patches. 0 deferred.

@@ -221,8 +221,8 @@ retire's Tier-3 paths), `5149873414` (the skill's line anchors).
   `test_status.py::TestBuildFleetRow::test_no_run_yet_is_idle_no_finding` hold the new code and fields;
   `test_harness_policy_render_live_tree.py` holds the refusal, and its convention-layer render runs with the switch
   off as `..._once_unparked`. These three are red on the pre-change source (3 failed). `test_init.py`,
-  `test_refresh.py` and `test_spin.py` run with the switch off through one autouse fixture each, as does
-  `test_harness_policy_render.py::test_cli_write_harness_policy_warns_when_no_counterpart_exists`; `test_spin.py`'s
+  `test_refresh.py` and `test_loop_run.py` run with the switch off through one autouse fixture each, as does
+  `test_harness_policy_render.py::test_cli_write_harness_policy_warns_when_no_counterpart_exists`; `test_loop_run.py`'s
   handler check reads `args.handler.__wrapped__`.
 - Story 139.10's tests: `tests/unit/test_dispatch_project_root.py` and
   `tests/integration/test_dispatch_worktree_project_root.py` pass.
