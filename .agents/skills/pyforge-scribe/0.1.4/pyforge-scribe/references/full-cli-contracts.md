@@ -134,7 +134,7 @@ catalogs, generated from in-tree sources and never hand-written. `bmad-estate` r
 offline and with no station internals [SRC:src/pyforge/scribe/catalog.py:L1-L46]:
 - the tracked `skills-lock.json`, each locked skill's source, ref, commit and content hash
   [AST:src/pyforge/scribe/catalog.py:L322], and Skill Forge's own record of its install,
-  `_bmad/_config/skf-manifest.yaml`, for the skills it lays outside the lock
+  `skf-manifest.yaml`, for the skills it lays outside the lock, where the tree holds one
   [AST:src/pyforge/scribe/catalog.py:L348];
 - the `SKILL.md` of each skill folder git lists (tracked, or untracked and not ignored; a
   versioned skill's `active/*/SKILL.md`) in the one real tree, `.agents/skills/`, never a
