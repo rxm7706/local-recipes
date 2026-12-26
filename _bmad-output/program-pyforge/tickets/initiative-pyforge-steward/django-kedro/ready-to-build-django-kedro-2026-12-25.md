@@ -79,7 +79,7 @@ passed. Marshal's landing waits only for the check runs that exist, so it does n
 | Trials | 174.28, 174.29 | Say who runs each trial by hand, and sign its file | The operator |
 | Trials | 174.30 | Read each row, decide each failed one, set the size of release Run and say "continue" | The operator |
 | Before most pages | 177.5 | Look at the first real page in both themes. 175.10, 175.12 and 175.13 wait for it | The operator |
-| After 177.3 lands | Atlas 60.1, 60.2 | Build and land atlas's two Stories (ruling 106), minted on 2026-12-26. 177.10 names them as `needs: atlas:60.*` | Atlas |
+| After 177.3 lands | Atlas 60.1, 60.2 | Approve atlas's two Stories (ruling 106), then build and land them. They were minted on 2026-12-26, are not yet approved (`refined: false`), and 177.10 names them as `needs: atlas:60.*` | The operator approves; atlas builds |
 | Before 177.10 | 177.10 | The measured week of the reference project, with its weekly job run once on the operator's machine, and its record | The keeper of the reference project; the operator signs |
 | With the pages | 175.15, 177.11, 176.22 | Walk the pages by keyboard, and sign | The operator names who |
 | With the machine lanes | 176.19, 178.12 | Start the second machine by hand | The operator |

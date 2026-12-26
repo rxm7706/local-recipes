@@ -634,7 +634,10 @@ options offered, and each line quoted is that option's line.
      building, 6 that can wait. I was told you chose to fix everything in the first two lists. That is done. Record that
      as your choice?" "Yes, record it (Recommended)", line: "I write a ruling in the product's Dream that names what was
      compared and what you chose. The shared page asks for it before building." What was compared, and each item's
-     outcome, stand in the review file `review-release-run-against-the-bar-2026-12-25.md` of the planning folder.
+     outcome, stand in the review file `review-release-run-against-the-bar-2026-12-25.md` of the planning folder. A check
+     made after the answer found all nine misses fixed. Of the eleven, eight are fixed, two wait for an act that cannot
+     come yet (B2, the product's test task after Story 174.1; B11, the tag ruleset before 178.16), and one is the
+     estate's own file and not this product's (B3).
 123. **The approval of release Run's Stories.** "Do you approve the 98 Stories of release Run at commit e39dc15a
      (local, not pushed yet)? Exceptions you accept with it: no screen-reader walks; one kind of weak test has no
      failing check; sandbox and two-machine checks have no CI job yet; no package index; the E19 part may move to the
