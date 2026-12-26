@@ -1,5 +1,5 @@
-"""The ledger-regression gather filter -- Doctor's verdict on the tracked
-sprint ledger's own regression-freedom (Story 6.4, FR-15).
+"""The ledger-regression gather filter -- Doctor's verdict that no commit
+un-finishes a story in its plan's status (Story 6.4, FR-15).
 
 **Why this module exists, and why it is HERE rather than in ``pyforge.marshal``.**
 
@@ -23,7 +23,7 @@ whole revision range, including regressions that already landed on a branch. Nei
 supersedes the other; a regression could in principle be caught by only one
 depending on when it is measured.
 
-The pair does NOT currently agree on the "I cannot see any ledger at all" case:
+The pair does NOT currently agree on the "I cannot see any plan at all" case:
 the sibling reports WARN (``check="ledger-inventory"``), this module reports OK.
 That divergence is recorded in ``deferred-work.md`` rather than resolved here —
 named in this paragraph because this paragraph exists precisely so a maintainer
@@ -31,8 +31,8 @@ comparing the two guards is not surprised by them.
 
 **The independence rule, which is the entire point of this module:**
 
-    This module reads the DURABLE ARTIFACTS — tracked ledgers at two revisions,
-    via ``git show``/``git ls-tree`` — and never imports ``pyforge.marshal`` (or
+    This module reads the DURABLE ARTIFACTS — tracked plans at two revisions,
+    through git — and never imports ``pyforge.marshal`` (or
     any other station package).
 
 Mirrors ``sources/marshal.py``'s own independence rationale exactly: a regression

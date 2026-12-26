@@ -44,7 +44,6 @@ redesign"); each stays exactly as strict or as lenient as its own original.
 from __future__ import annotations
 
 import contextlib
-import http.server
 import importlib.util
 import json
 import re
@@ -1154,108 +1153,15 @@ def _gather_dashboard_drift(target: Path) -> tuple[Finding, ...]:
 
 
 # === gather_check_layout =====================================================
-#
-# This section once held a full browser-driven layout gate, ported from
-# docs/dashboard/check_layout.py: it launched chromium over a served
-# docs/dashboard/, measured the Guildhall console bar at five widths x five
-# font-pressures, and kept "could not measure" and "measured, and it is broken"
-# on deliberately separate verdicts. See that origin script's own module
-# docstring, and this file's git history, for the rationale and the two live
-# incidents behind it (a broken status chip surviving three green gates; the
-# fix for it trading one visual bug for another).
-#
-# DELETED 2026-09-14 (DW-DASHBOARD-DEAD-CODE-1). The Guildhall console retired;
-# docs/dashboard/{generate.py,data.js,index.html} are gone and
-# `retired-console-check` FAILS CI if any returns. `gather_check_layout` below
-# had already been reduced to a pure retirement assertion -- FAIL if a retired
-# path reappears, OK otherwise -- and an AST call-graph pass proved the whole
-# orchestration island beneath it (`_run_check_layout`, `_serve_layout_dir`,
-# `_check_layout_geometry`, `_layout_chip_rows`, `_suppress_close` and the ten
-# `_LAYOUT_*` probe constants) had NO live caller at all: `_run_check_layout`
-# had no caller, and everything else only by it. The same pass found a
-# second orphan island on the dashboard-drift side (`_check_dashboard_drift` ->
-# `_check_project_dashboard_drift` -> `_drift_epics_md_ids`, plus `_load_data_js`
-# and `_board_projects`), deleted with it -- 494 lines, zero behaviour change,
-# verified by byte-comparing this module's `--json` findings before and after.
-#
-# Nothing registered was touched: both gathers, their DISPATCH entries, their
-# `Source` members and `report-schema.json` are unchanged. Only `_LAYOUT_CHECK`
-# survives here, because the live gather still emits it as the check name.
-#
-# If the console is ever revived, this is a rewrite against whatever replaces
-# it, not a revert -- the deleted code measured a bar that no longer exists.
 
 _LAYOUT_CHECK = "console-bar-layout"
 
-# --- ported verbatim from docs/dashboard/check_layout.py's own module-level
-# constants (see that script's history, recoverable via
-# `git show HEAD~1:docs/dashboard/check_layout.py` after this story's
-# deletion commit) -- values and comments carried unchanged.
-
-# Widths above the 720px collapse breakpoint, where the three-column grid is
-# live and all four assertions apply; plus one below it, where stacking is the
-# designed behaviour and only no-overlap/in-bounds are meaningful.
-# demand -- carried verbatim; unused in the origin too (dead there already,
-# not a porting artifact).
-
-# Chips inside the status row. `#chip-gen` deliberately excluded -- it lives in
-# `.cbrow` now, and treating it as a row member made the gate report a phantom
-# "bar wrapped to 2 rows" (the two elements are in different containers, at the
-# same one-line bar height of 34px).
-
-# Font sizes in px applied to `.cchip`. 11 is the design size; the rest simulate
-# a wider font face or a zoomed browser, which is how the operator hits at 11px
-# what a runner does not. Above 11 the bar is EXPECTED to grow taller as the
-# outer chips wrap -- that is the correct degradation -- so the one-row assertion
-# is scoped to the design size only. Centring and non-overlap must hold at ALL
-# sizes; they are the invariants.
-
-
-class _LayoutQuietHandler(http.server.SimpleHTTPRequestHandler):
-    """SimpleHTTPRequestHandler logs every GET to stderr, which buries the one
-    line a detector is supposed to emit. A gate's output is its whole product.
-
-    Ported verbatim from the origin's own ``_QuietHandler``; renamed only to
-    keep this module's ``_Layout*``/``_layout_*`` prefix consistent now that
-    it lives beside ``board.py``'s other sources."""
-
-    def log_message(self, *_args):  # noqa: D102
-        pass
-
-
-def _layout_warn(message: str, target: Path) -> tuple[Finding, ...]:
-    return (
-        Finding(
-            source=Source.CHECK_LAYOUT,
-            check=_LAYOUT_CHECK,
-            status=DoctorStatus.WARN,
-            message=message,
-            evidence={"target": str(target)},
-        ),
-    )
-
 
 def gather_check_layout(target: Path) -> tuple[Finding, ...]:
-    """Judge whether the Guildhall console bar's status chips actually
-    render without overlapping, clipping, or escaping the bar -- the library
-    form of ``docs/dashboard/check_layout.py``'s own ``main()``, minus the
-    print/exit CLI surface.
+    """Judge that no part of the Guildhall console is back in the tree.
 
-    NEVER CLAIMS GREEN IT DID NOT MEASURE, mirroring the original's own
-    contract (its docstring: "a detector that cannot run reports unknown,
-    never green"). A missing ``data.js``, an unimportable ``playwright``, no
-    launchable chromium, or a bar that never rendered at any width all
-    degrade to exactly ONE WARN ``Finding`` -- never a FAIL, never a raised
-    exception. An INDIVIDUAL width that could not be measured while others
-    were adds one WARN ``Finding`` of its own and leaves the measured
-    widths' real verdict intact (see ``_run_check_layout`` for why
-    cannot-measure must not be reported as a layout FAIL). ``playwright``
-    stays an optional, try/except-guarded import here: this package's pixi
-    env does not install it (Boundaries).
-
-    Story 6.9: no longer gates on loading ``check_layout.py`` -- the
-    assertions are permanent code in this module now (see the section header
-    above), so there is nothing left to fail to load.
+    The layout gate this source stands for retired with the generator, so an OK row says that nothing was
+    measured, never that a layout is right. A console blob or generator that returns is one FAIL.
     """
     retired = target / "docs" / "dashboard" / "data.js"
     generator = target / "docs" / "dashboard" / "generate.py"
