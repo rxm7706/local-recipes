@@ -10,7 +10,6 @@ import pytest
 from django.test import RequestFactory
 from django_marshal_portal import mcp_asgi as marshal_mcp
 from django_marshal_portal import views as marshal_views
-from django_pyforge.assertion import client as portal_client
 from django_pyforge.assertion.client import PortalClient
 from django_pyforge.roles import group_claim_name
 
@@ -25,24 +24,58 @@ PORTAL = (
 _HTTP_TOPLEVEL = frozenset({"httpx", "requests", "http.client"})
 
 
-def _provision(root: Path, slug: str, marker: str | None = None) -> None:
-    home = root / slug
-    marker_path = home / portal_client._MARKER  # noqa: SLF001
-    marker_path.parent.mkdir(parents=True, exist_ok=True)
-    marker_path.write_text(marker if marker is not None else slug, encoding="utf-8")
+def _provision(root: Path, slug: str, target: str | None = None) -> None:
+    """A loop home as ``marshal init`` leaves it: the top-level link that names its
+    station's project folder."""
+    link = root / slug / "_bmad-output" / "implementation-artifacts"
+    link.parent.mkdir(parents=True, exist_ok=True)
+    link.symlink_to(target or f"projects/{slug}/implementation-artifacts")
 
 
-def test_portal_client_lists_only_marked_homes(
+def test_portal_client_lists_only_provisioned_homes(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A home is listed under its folder's name, with the station its link names."""
+    monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(tmp_path))
+    _provision(tmp_path, "pyforge-herald")
+    _provision(tmp_path, "atlas-two", "projects/pyforge-atlas/implementation-artifacts")
+    (tmp_path / "scratch.txt").write_text("no", encoding="utf-8")
+    (tmp_path / "not-provisioned").mkdir()
+    homes = PortalClient().list_loop_homes()
+    assert [(row["slug"], row["project"]) for row in homes] == [
+        ("atlas-two", "pyforge-atlas"),
+        ("pyforge-herald", "pyforge-herald"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "projects/pyforge-x",
+        "elsewhere/pyforge-x/implementation-artifacts",
+        "/abs/projects/pyforge-x/implementation-artifacts",
+    ],
+)
+def test_portal_client_skips_a_link_that_names_no_project(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    target: str,
+) -> None:
+    monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(tmp_path))
+    _provision(tmp_path, "pyforge-x", target)
+    assert PortalClient().list_loop_homes() == []
+
+
+def test_portal_client_skips_a_folder_where_the_link_belongs(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(tmp_path))
-    _provision(tmp_path, "pyforge-herald")
-    (tmp_path / "scratch.txt").write_text("no", encoding="utf-8")
-    (tmp_path / "not-provisioned").mkdir()
-    homes = PortalClient().list_loop_homes()
-    assert [row["slug"] for row in homes] == ["pyforge-herald"]
-    assert homes[0]["active_project"] == "pyforge-herald"
+    (tmp_path / "pyforge-x" / "_bmad-output" / "implementation-artifacts").mkdir(
+        parents=True,
+    )
+    assert PortalClient().list_loop_homes() == []
 
 
 def test_portal_client_empty_root_is_empty_list(
@@ -59,7 +92,7 @@ def test_portal_client_without_declared_root_lists_nothing(
 ) -> None:
     """No BMAD_LOOP_HOME_ROOT means no loop homes -- never a home-directory scrape.
 
-    HOME holds a marked loop home under its default root (marshal Story 136.1),
+    HOME holds a provisioned loop home under its default root (marshal Story 136.1),
     so a client that fell back to the home default would list it.
     """
     home = tmp_path / "home"
