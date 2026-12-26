@@ -1,14 +1,14 @@
 ---
-title: "pyforge-warden: the former text of each capability line"
+title: "pyforge-warden: the full text of each capability line"
 type: companion
 parent: initiative-pyforge-warden
 created: '2026-12-18'
 ---
 
-# pyforge-warden: the former text of each capability line
+# pyforge-warden: the full text of each capability line
 
 Companion to `initiative-pyforge-warden.md`. Each capability line of the ticket states its intent as one EARS clause;
-the line's former text, its intent and its `Success:` clause, is kept here byte for byte under the capability's id
+the line's full text, its intent and its `Success:` clause, is held here under the capability's id
 (operator ruling 2026-12-18 (dm), 'Companion file (Recommended)'; warden Story 39.1, spec-pyforge-steward:STEWRD-CAP-200).
 A change to a capability's text goes through `bmad-agent-po`, its decision first on the initiative's `.memlog.md`.
 
