@@ -216,7 +216,7 @@ optional confirmation, not the measure.
      `review_required` — promised by FR9 and the acceptance matrix — occurs **zero** times
      in shipped `src/`/`tests/`; and marshal's PRD still carried four questions (its
      Q-4..Q-7) that the Spec's 2026-09-09 operator pass had already answered. A sweep that
-     only re-stamped would have found none of them.
+     only moves a date finds none of them.
   2. **Number translation between a Spec and its PRD is a real hazard.** marshal's Spec
      Q-11..Q-14 are the PRD's Q-4..Q-7. The mapping is now a table in that PRD's § 19;
      without it the next sweep re-derives it or misses the answers entirely.
@@ -252,7 +252,7 @@ optional confirmation, not the measure.
   live-Artifactory-transport commit). Exit state: `chain-layers-audit-check --project
   pyforge-atlas` verdict `ok`, all four checkpoints pass. Remedy: the PRD's fold was
   citation-only (CAP provenance tags, no FR semantics changed) plus the Epic 12–25 →
-  11–24 rekey, so the arch spine's AD-3 *(Amended 2026-08-26 …)* parenthetical — a
+  11–24 rekey, so the arch spine's AD-3 dated parenthetical — a
   live rule, not dated narrative — was corrected in place from old Epic 13/15 to
   post-rekey Epic 12/14; the 2026-08-26 dated section's own Epic citations were left
   as written per the historical-prose convention. A new `## Currency reconciliation —
@@ -280,8 +280,8 @@ optional confirmation, not the measure.
   Exit: `chain_currency_sweep_check.py --project pyforge-marshal` current. Remedy: PRD § 38 and the spine's
   `## Currency reconciliation — 2026-10-07` fold the 34 memlog entries since the 2026-10-04 re-stamp (four fix mints
   that day, the 2026-10-04..06 landings and surface reconciles, the 2026-10-06 and 2026-10-07 landing-gap mints); no
-  FR or AD change. Epics re-stamped 2026-10-07 in the same commit so `arch→epics` stays inside the window. Deviation:
-  the 2026-10-06 mint (22.13, 22.14, 53.4, 85.6) had not re-stamped epics, so this stamp names those stories too.
+  FR or AD change. The epics take the same date in the same commit so `arch→epics` stays inside the window. Deviation:
+  the 2026-10-06 mint (22.13, 22.14, 53.4, 85.6) left the epics' date behind, so this stamp names those stories too.
 
 - **Run 2026-10-08 — 1 finding cleared, single station.** Entry: pyforge-herald `staleness`, `behind-code` on the PRD and
   the spine (dated 2026-10-07; Story 32.1, CAP-57, moved the package `pyproject.toml` to 2026-10-08 on
