@@ -1009,7 +1009,7 @@ def test_the_override_check_child_is_launched_through_core_process_never_the_raw
 def test_every_home_marshal_reports_parked_is_counted_parked_and_the_gate_passes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
-    """Every one of the eight homes is parked. None is refreshed or asked, none passes,
+    """The eight homes parked while `factory loop` is off. None is refreshed or asked, none passes,
     none fails, and the report says how many are parked."""
     repo = _repo(tmp_path)
     homes = _make_homes(tmp_path / "loops")

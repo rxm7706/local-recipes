@@ -406,8 +406,8 @@ evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py:
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py"
 touch = "both"
 handling = "repaired"
-story = "marshal 139.7 (attach and resume are parked and refuse before this read)"
-entry = "marshal factory attach | resume; the run folder that gate, land, retire and status read"
+story = "marshal 139.7 (loop, attach and resume are parked and refuse before this read)"
+entry = "marshal factory loop | attach | resume; the run folder that gate, land, retire and status read"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1056 -- a loop home without its Tier-3 backlink is an MRS-LOOP-002 error that names the path; the run folder globs read an absent folder as empty (:669, :809)"
 
 [[reader]]
@@ -568,7 +568,7 @@ evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templat
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py"
 touch = "both"
 handling = "degrades"
-entry = "python -m pyforge.marshal.supervisor (spawned by marshal factory resume)"
+entry = "python -m pyforge.marshal.supervisor (spawned by marshal factory loop | resume)"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py:1163 -- fs.read_text(journal) returns None when absent -> lines = [] -> inert exit 0 (:1163); appends need the run dir spin made"
 
 [[reader]]
