@@ -41,7 +41,7 @@ nowhere. Line numbers are at `03a7aff5d9`.
   `.claude/skills/pyforge-<station>/SKILL.md`, a path SKF never writes; the code reads
   `.claude/skills/pyforge-<station>/active/pyforge-<station>/SKILL.md` first (`station_skill_path`,
   `cli/challenge.py:234-243`) (cluster MAR-CL10: MAR-E1, MAR-D-C1).
-- The Dream lists story specs in the audit at `docs/dreams/pyforge-marshal.md:13740` and leaves them out at `:13799`;
+- The Dream lists story specs in the audit at `docs/dreams/pyforge-marshal.md:10332` and leaves them out at `:10391`;
   the operator ruled on 2026-11-01 that `--audit` leaves story specs to the readiness stage.
 
 **Approach:**

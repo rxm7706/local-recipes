@@ -11,7 +11,7 @@ headless: true
 ## Epic summary
 
 - Tickets: Stories 142.1 to 142.6 read `done` (`tickets.py status`: total 6, done 6). No `built` row and no pending ticket.
-- Sources checked: the epic file and `tickets/tickets.toml`; the result files (142.6 whole, the others' review, follow-up and not-run sections); the Dream's four entries from `docs/dreams/pyforge-marshal.md:16185`; marshal's `.memlog.md` lines on Epic 142; its ledger rows `DW-marshal-142-*`; the reports of 19 review passes; the briefs of Story 142.6; the callers of the land gate. The drift stage was skipped: `pyforge.marshal.egm_retro_drift` defaults to off.
+- Sources checked: the epic file and `tickets/tickets.toml`; the result files (142.6 whole, the others' review, follow-up and not-run sections); the Dream's four entries from `docs/dreams/pyforge-marshal.md:12719`; marshal's `.memlog.md` lines on Epic 142; its ledger rows `DW-marshal-142-*`; the reports of 19 review passes; the briefs of Story 142.6; the callers of the land gate. The drift stage was skipped: `pyforge.marshal.egm_retro_drift` defaults to off.
 - Reviews: seven of the 19 passes failed on code, seven on wording and five passed (142.1 two passes, 142.2 four, 142.3 four, 142.4 two, 142.5 four, 142.6 three).
 - The epic was minted with three Stories (`.memlog.md:4711`). Story 142.4 came from the build of 142.1 (`:4714`), 142.5 from its second review (`:4719`), 142.6 from a review of the closeout (`:4725`, `:4726`).
 

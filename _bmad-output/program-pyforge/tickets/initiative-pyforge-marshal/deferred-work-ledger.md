@@ -7036,7 +7036,7 @@ status: open
   promoted: 2026-09-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   ruling: Operator ruling 2026-10-03 (deferral burn-down Phase 3): keep -- Blocked on an operator-only act: the attended, egress-blocked CRC deployment with NetworkPolicies active, which no unattended session can run. The automated mechanism tier already landed (Story 33.13, done), so this attended exercise is all that remains. Repoint the stale owner from steward 49.8 to the operator's attended run when the row is next touched.
-  verified: 2026-10-01 — NEEDS-DECISION — The exercise was never run: steward Story 49.8 is done (steward ledger :211) but its spec's Residual risks say the live CAP-17 criterion at a deployed namespace with no operator home 'was not manually exercised'; marshal spec-33-12 (:122, :266, :333) keeps it 'tracked separately', and docs/dreams/pyforge-marshal.md:4922 still quotes 'deployed egress-blocked proof unexercised'. (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — NEEDS-DECISION — The exercise was never run: steward Story 49.8 is done (steward ledger :211) but its spec's Residual risks say the live CAP-17 criterion at a deployed namespace with no operator home 'was not manually exercised'; marshal spec-33-12 (:122, :266, :333) keeps it 'tracked separately', and docs/dreams/pyforge-marshal.md:9658 still quotes 'deployed egress-blocked proof unexercised'. (2026-09-30 deferral burn-down triage)
   decision: Will the operator run the attended, egress-blocked deployed CRC proof, or accept the structural evidence and close CAP-3's deployed clause as documentary?
 
 ### DW-FU-33-12-2: CAP-5 deployed-profile device-code/PKCE login against a real IdP not implemented.

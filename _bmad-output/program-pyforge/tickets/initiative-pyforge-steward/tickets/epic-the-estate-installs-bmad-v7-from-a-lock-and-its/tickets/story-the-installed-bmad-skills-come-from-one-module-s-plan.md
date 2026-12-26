@@ -22,7 +22,7 @@ deferred:
       Four documents that name a retired skill are on no Story of the move: the exemplar standard and three docs pages.
     evidence: |-
       2026-12-11, found by the lead session's mapping of the lanes Story 164.1 leaves red. `_bmad-output/EXEMPLAR-STANDARD.md`
-      lines 170, 171 and 390 name `bmad-agent-pm` and `bmad-agent-architect` (three of the 25 references `governance-currency`
+      lines 232, 234, 264 and 265 name `bmad-agent-pm` and `bmad-agent-architect` (three of the 25 references `governance-currency`
       reports); `docs/how-to/one-chain-station-ops.md:47`, `docs/explanation/one-chain-lock-and-mop.md:17` and
       `docs/explanation/the-tier-model-and-data-flow.md:26` name `bmad-agent-po` (`docs-currency`). A grep of the steward,
       marshal, doctor, scribe and herald epics finds no Story of Epics 44, 74, 83, 139, 164 or 165 that lists any of the
@@ -30,7 +30,7 @@ deferred:
       green only when all four of its documents are repaired), doctor's Story 83.14 for the two pages doctor owns in
       `docs/map.yaml`, and steward's Story 165.11 for the third. Closes when each file is on a Story's Surface, or
       repaired.
-    location: _bmad-output/EXEMPLAR-STANDARD.md:170
+    location: _bmad-output/EXEMPLAR-STANDARD.md:232
     severity: medium
   - summary: >-
       The lock holds bmad-loop's three skills at v0.13.2 while the cfe and Guild environments install bmad-loop 0.12.0,

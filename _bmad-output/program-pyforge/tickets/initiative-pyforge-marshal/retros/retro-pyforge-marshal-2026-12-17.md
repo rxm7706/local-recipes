@@ -122,7 +122,7 @@ its cause.
 
 | Story | What the review found | Cause | Source |
 |---|---|---|---|
-| 139.1, 139.3 | three new reads of two live tests fired none of their CI jobs, so one case of steward's trigger-map test was red; eight reader rules and the kit's behaviours had no test | a consumer of the change (the workflow's path filters) was outside the lane's bar; rules asserted by reading, not by a test | docs/dreams/pyforge-marshal.md:15295; `kept:handback-marshal-a2` |
+| 139.1, 139.3 | three new reads of two live tests fired none of their CI jobs, so one case of steward's trigger-map test was red; eight reader rules and the kit's behaviours had no test | a consumer of the change (the workflow's path filters) was outside the lane's bar; rules asserted by reading, not by a test | docs/dreams/pyforge-marshal.md:11872; `kept:handback-marshal-a2` |
 | 139.8 | the policy content's re-targeted memlog glob matched 31 memlogs where the old globs meant 14: a write boundary loosened (`fnmatch` `*` spans `/`) | a mechanical rewrite was judged by "each glob matches something", not by what else it matches | `kept:review-integ-b-139-8-15` |
 | 139.11 | one count in the plan was wrong ("eleven" where the pins hold sixteen) | a plan sentence | `kept:review-marshal-h-139-11` |
 | 139.16 | the plan said neither `pyforge-ci` nor `pyforge-marshal` carries `uv`; `pyforge-ci` does; four mutants survived | a plan sentence; untested rules | `kept:review-marshal-d-139-16` |
@@ -152,7 +152,7 @@ its cause.
     action item 7 (a decision that asks for derived rows names the derivation and the expected count).
 13. **Two fix rounds were not re-read.** Sources: 139.11 (a text fix, the reviewer advised no code re-review) and 139.22
     (three lines the review named, applied at the landing with the reviewer's check, `4349a66ada`;
-    docs/dreams/pyforge-marshal.md:15724). The 2026-12-06 retro asked that a fix after a FAIL be re-read first. *Instance:*
+    docs/dreams/pyforge-marshal.md:12281). The 2026-12-06 retro asked that a fix after a FAIL be re-read first. *Instance:*
     accept; both were decisions of the lead, recorded as such. *Prevention:* none; the carried lesson stands.
 14. **Process slips, each caught.** A reviewer ran `pkill -f` on a pytest pattern and may have signalled another lane's
     run (`kept:review-marshal-h-139-11`, "PROCESS"); a builder typed the retired launcher's name before the hook stopped
@@ -195,7 +195,7 @@ its cause.
     95 low, 11 minor or unrated); g3's intake wrote 113 ledger rows with ids `DW-marshal-139-*` (112 open, 20 medium).
     The two counts were not reconciled here; one cause may be rows that belong to other initiatives' ledgers (the subject
     of g3's commit `deba38b7ba` names five initiatives' ledgers). Medium rows with no owner named: 1,043 done tickets still read
-    "no merge seen on main" in `marshal status` (docs/dreams/pyforge-marshal.md:15628, `kept:handback-marshal-m-139-18-fix`).
+    "no merge seen on main" in `marshal status` (docs/dreams/pyforge-marshal.md:12188, `kept:handback-marshal-m-139-18-fix`).
     *Instance:* accept; `deferred-work-check` is g3's. *Prevention:* none.
 
 ## Behavior verification
