@@ -8,7 +8,7 @@ sources:
   - .agents/memory/reference/fleet-landing-pass-liveness.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py
   - .agents/skills/bmad-sprint-ledger-query/SKILL.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to Monitor the Fleet
@@ -21,7 +21,7 @@ Three neighbouring reads have their own pages: package health in [How to diagnos
 
 ## Generate a Fleet Picture
 
-The most comprehensive way to monitor the fleet is by generating the Fleet Picture. It reads each station's initiative in the **tracked** ticket tree of the BMAD v7 program store (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`, through `pyforge.core.ticket_tree` — never the gitignored Tier-3 feed, and never an ad-hoc regex over commit subjects) and aggregates every station into one report: done / built / completeness / projection / blocked counts per station and per epic, a live state column, plus an `ATTENTION` block naming anything that needs a human (for example an escalation, a dead or stale run, idle-with-backlog, an open PR, a Pages deploy more than a day behind its inputs, herald's decks and docs pages drifting from the tree, judged by doctor's `deck-currency` source, or gaps in the ticket trace, one line from doctor's `ticket-trace` source that stays advisory). Running stations are detected live from `marshal status --format json`.
+The most comprehensive way to monitor the fleet is by generating the Fleet Picture. It reads each station's initiative in the **tracked** ticket tree of the program store (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`, through `pyforge.core.ticket_tree` — never the gitignored Tier-3 feed, and never an ad-hoc regex over commit subjects) and aggregates every station into one report: done / built / completeness / projection / blocked counts per station and per epic, a live state column, plus an `ATTENTION` block naming anything that needs a human (for example an escalation, a dead or stale run, idle-with-backlog, an open PR, a Pages deploy more than a day behind its inputs, herald's decks and docs pages drifting from the tree, judged by doctor's `deck-currency` source, or gaps in the ticket trace, one line from doctor's `ticket-trace` source that stays advisory). Running stations are detected live from `marshal status --format json`.
 
 ```bash
 pixi run -e pyforge-guild fleet-picture
@@ -39,11 +39,11 @@ pixi run -e pyforge-guild marshal status --project <slug>     # one station
 pixi run -e pyforge-guild marshal watch --fleet               # ground-truth + delta + next-check delay
 ```
 
-`marshal status` derives everything from run journals and state, never from a hand-maintained file. `UNSUPERVISED` means no Marshal supervisor sidecar, not that the engine is dead — before re-spinning, confirm liveness with `bmad-loop status <run_id> --json` and `bmad-loop list --json` in the loop home (`.agents/memory/reference/fleet-landing-pass-liveness.md`).
+`marshal status` derives everything from run journals and state, never from a hand-maintained file. `UNSUPERVISED` means no Marshal supervisor sidecar, not that the engine is dead — before starting anything in its place, confirm liveness with `bmad-loop status <run_id> --json` and `bmad-loop list --json` in the loop home (`.agents/memory/reference/fleet-landing-pass-liveness.md`).
 
 ## Done / Running / Next in one call
 
-`fleet-picture` gives totals, `marshal watch --fleet` gives what is live, and the ticket tree gives every story's status — answering "what's done, what's running, and what's queued next" used to mean joining all three by hand. The `sprint-ledger-query` CLI (`.agents/skills/bmad-sprint-ledger-query/SKILL.md`, engine at `sprint_ledger_query.py`) does it in one call: every story carries a `next` field — `done`, `running` (a live dispatch or loop run confirmed on that story's station), `ready` (backlog with every declared dep `done` — `get_runnable_backlog()`'s own predicate, the same one Marshal's dispatch selection uses), `waits on 1.2[, …]` (bare canonical dep keys, never an `S-` prefix, naming the unmet deps), `blocked`, or `?` (the running fact was unavailable).
+`fleet-picture` gives totals, `marshal watch --fleet` gives what is live, and the ticket tree gives every story's status — answering "what's done, what's running, and what's queued next" joins all three. The `sprint-ledger-query` CLI (`.agents/skills/bmad-sprint-ledger-query/SKILL.md`, engine at `sprint_ledger_query.py`) does it in one call: every story carries a `next` field — `done`, `running` (a live dispatch or loop run confirmed on that story's station), `ready` (backlog with every declared dep `done` — `get_runnable_backlog()`'s own predicate, the same one Marshal's dispatch selection uses), `waits on 1.2[, …]` (bare canonical dep keys, never an `S-` prefix, naming the unmet deps), `blocked`, or `?` (the running fact was unavailable).
 
 ```bash
 pixi run -e pyforge-guild sprint-ledger-query -- --unimplemented --format table   # the next column

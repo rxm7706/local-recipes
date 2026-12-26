@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-herald/src/pyforge/herald/db.py
   - src/platform/config/station_api.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/local_ship.py
-verified: 2026-12-19
+verified: 2026-12-26
 ---
 
 # Herald webhook endpoint

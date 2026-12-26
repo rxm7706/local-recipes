@@ -247,7 +247,7 @@ names what holds this page.
 
 - F-recipe-17. `sha256` and/or `md5`; `sha1` is an unknown field (RF:73) **[run]**. An empty `sha256: ""` is a placeholder that makes the build report the real sum (RF:79-83).
 - F-recipe-18. `file_name` disables archive extraction (RF:117-120) **[run]**. `url` may be a list of mirrors (SCHEMA UrlSource).
-- F-recipe-19. `attestations` (renamed from `attestation`, old name is an error, no `--experimental`) verifies Sigstore publishers (PARSER/source.rs:541-549; v0.81.0).
+- F-recipe-19. `attestations` (the singular `attestation` is an error; no `--experimental`) verifies Sigstore publishers (PARSER/source.rs:541-549; v0.81.0).
 - F-recipe-20. `filter` works on path, url and git sources (RF:392-397). `submodules` defaults true, `lfs` false, `use_gitignore` true. `expected_commit` needs `--experimental`. `depth: 1` with a `tag` or a `rev` builds at 0.81.0, for a tag and a rev two commits behind HEAD, though the docs call it invalid (RF:181-189). `tag` and `rev` in one mapping is the error. **[run] [corrected]**
 - F-recipe-21. `patches` may use `${{ SRC_DIR }}`, `RECIPE_DIR`, `BUILD_DIR`; `license_file` also `PREFIX`, `BUILD_PREFIX`, with globs (RF:260-284, 1815-1836).
 

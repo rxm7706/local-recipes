@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
   - docs/governance/bmad-module-set.toml
   - presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # Herald's manticore studio
@@ -51,7 +51,7 @@ pixi run -e pyforge-guild bmad-method install --directory "$HOME/pyforge-studio"
 If you set `$PYFORGE_STUDIO_ROOT`, pass that path to `--directory` instead. `v7.3.0` is the `ref` of the row `core-tools` in `docs/governance/bmad-module-set.toml`; without a ref, the installer takes the module from the default branch of its repository. Pass the ids of the coding agents you use to `--tools`; `pixi run -e pyforge-guild bmad-method install --list-tools` prints them. The command runs without prompts and exits `0`. It installs the `core-tools` module, which carries the `bmad` skill, and it does not create `_bmad/`: its closing line says to start your coding agent in the studio root and say `bmad setup`.
 
 :::caution
-Use the installer the lock carries, as shown. The Node package-runner form of the same command is an ad hoc install, and this repository's session hook denies it. The 6.x installer's `--custom-source` flag is gone from `bmad-method` 7.3.0: it stops with "--custom-source is gone. Install those with npx skills add <source>."
+Use the installer the lock carries, as shown. The Node package-runner form of the same command is an ad hoc install, and this repository's session hook denies it.
 :::
 
 ### 3. Add the manticore skills with the Skills CLI
@@ -102,54 +102,15 @@ mc-cut    mc-graphics mc-new       mc-outline  mc-package
 mc-pipeline mc-retro  mc-script    mc-setup    mc-stream-pack
 ```
 
-Step 4 adds `_bmad/`. The 7.x installer writes no `_bmad/_config/manifest.yaml` and no `[modules.manticore]` table of its own.
+Step 4 adds `_bmad/`.
 
 :::caution[Unpinned]
 The module installs from the `main` branch of its repository. Re-running the command later can install a different manticore; `skills-lock.json` names the commit you got. The conda package of the same name (`recipes/bmad-manticore`) is a separate path with its own recipe version; no environment of this repository installs it (steward Story 173.2).
 :::
 
-## What the 6.x installer wrote
+## A worked render
 
-This section is a dated record of the 6.x command, which `bmad-method` 7.3.0 no longer takes. On the operator's macOS laptop on 2026-11-18 the install, with the lock's `bmad-method` 6.12.2, wrote 55 MB under `~/pyforge-studio`:
-
-- `_bmad/manticore/config.yaml`, the module's own config.
-- `_bmad/config.toml`, with an `[agents.mc-agent]` section for the studio's front-door agent.
-- `_bmad/_config/manifest.yaml`, the install record: a `modules:` entry with `name: manticore`, `version: main`, `source: custom` and `channel: next`, and an `ides:` list of the 48 tool ids.
-- `.claude/skills/`, holding 23 skills: eight BMad Core skills and the fifteen manticore skills.
-
-Every other tool id got its skills in its own directory (`.agents/skills`, `.cline/skills`, `.kiro/skills` and so on). The 2026-09-07 run found no `[modules.manticore]` table anywhere in the studio, and the installer did not write to the studio's `_bmad/custom/config.toml`.
-
-## Why the 6.x command needed those flags
-
-This is the record behind the command the page no longer gives. With the 6.x installer, both `--directory` and `--yes --tools <ids>` were required for a run without prompts. Steward Story 46.6 found this over three attempts on Linux on 2026-09-07:
-
-1. The bare command, run from the studio root, stopped at an `Installation directory:` prompt and wrote nothing.
-2. With `--yes --tools …` but no `--directory`, it stopped at the same prompt. `--yes` does not suppress it.
-3. With `--directory` added, it completed with all 48 tool integrations.
-
-`--tools` took the full id list from the installer's own `--list-tools` output, and its `--help` marked `--tools` as required for a fresh `--yes` install. The 48-id list matched `--list-tools` in bmad-method 6.12.2 on 2026-11-18. In 7.3.0, `--tools` takes the ids you want and `--directory` defaults to the current directory.
-
-## Record of the first render
-
-This section is a dated record, not a procedure. Both runs below were on the operator's Linux workstation on 2026-09-07, and the render figures can be checked only on that machine, against the real file with `ffprobe`.
-
-### Isolation (steward Story 46.6)
-
-A digest of this repository's `_bmad/` and `_bmad-output/` was taken immediately before and after the install:
-
-```
-find "$REPO_ROOT/_bmad" "$REPO_ROOT/_bmad-output" -type f | sort | xargs -r sha256sum | sha256sum
-```
-
-Both snapshots were `d6619ecbb6b081f9b4ad2e5cd06fe02df525730e547700e10ca377aa762cecea`. The install wrote two modules and 48 tool integrations under the studio root and nothing into this repository. Count `mc-*` skills before and after; both counts are 0:
-
-```
-ls -d "$REPO_ROOT"/.claude/skills/mc-* 2>/dev/null | wc -l
-```
-
-That run installed `BMad Manticore v3.1.0` beside BMad Core `v6.12.0`.
-
-### The render (herald Story 18.1)
+One station deck has been rendered end to end: the figures below are from the operator's Linux workstation on 2026-09-07 (herald Story 18.1), and can be checked only on that machine, against the real file with `ffprobe`. They show what each stage does and where it can stop.
 
 The pipeline ran end to end on project `warden-never-false-green` (format `voiceover-explainer`), narrating the Warden deck's speaker notes as they stood on that date, `presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md`; the file has been edited since, so the figures below are the render's, not the current text's. `ffmpeg` was supplied on that machine by hand.
 
@@ -163,4 +124,4 @@ The pipeline ran end to end on project `warden-never-false-green` (format `voice
 
 The result was `renders/final.mp4`: h264 1920x1080 at 30 fps with aac 48 kHz stereo, 473.40s, 16,643,022 bytes, loudness normalized from -20.6 LUFS to the -14.0 LUFS target. The 39s between the narration and the render is the 149 silence trims.
 
-All four gates (outline, cutplan, beats, final) were approved by the operating agent, because no human creator was present. That is a limit of this walkthrough: a production render should have a person approve at least the cutplan gate and the final gate. The repository digest was taken again after every stage and never changed.
+All four gates (outline, cutplan, beats, final) were approved by the operating agent, because no human creator was present. That is a limit of this walkthrough: a production render should have a person approve at least the cutplan gate and the final gate.

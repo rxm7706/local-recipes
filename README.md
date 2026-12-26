@@ -31,11 +31,11 @@ This repository is the PyForge control plane and the host of its BMAD-driven dev
 | Build and test recipes | [`docs/how-to/recipe-testing-and-builds.md`](docs/how-to/recipe-testing-and-builds.md) |
 | Understand the recipe CI behind the badges | [`docs/how-to/github-actions-recipe-ci.md`](docs/how-to/github-actions-recipe-ci.md) |
 
-Two pixi environments cover most work: `pyforge-guild` is the default for station code, detectors and docs; `local-recipes` is the recipe factory.
+Two pixi environments cover most work: `pyforge-guild` is the default for station code, detectors and docs; `cfe` is the recipe factory.
 
 ## Recipes
 
-Recipes are written in either the modern Rattler Build format (`recipe.yaml`) or the legacy conda-build format (`meta.yaml`). Do not mix the two formats in one build run: the tooling rejects it.
+Recipes are written in either the modern Rattler Build format (`recipe.yaml`) or the conda-build format (`meta.yaml`). Do not mix the two formats in one build run: the tooling rejects it.
 
 The build helpers at the repository root (`build-locally.py`, `test-recipes.py`, `.ci_support/build_all.py`, `.scripts/`, `conda_build_config.yaml`, `environment.yaml`) are explained in the tutorial and the how-to guide linked above.
 
@@ -52,18 +52,19 @@ local-recipes/
 │  ├─ tutorials/, how-to/, reference/, explanation/
 │  ├─ dreams/                      # Dreams: the starting point of every effort
 │  ├─ governance/, foundry/        # Fleet standards; the capability ledger
-│  └─ intake/, dashboard/          # Brownfield intake; generated publish root
+│  └─ intake/, dashboard/          # Inbox for raw imports; publish root of the dashboards
 ├─ docs-site/                      # Astro Starlight build of docs/
 ├─ _bmad/                          # BMAD installation and custom overrides
 ├─ _bmad-output/
 │  ├─ PROJECTS.md                  # Project index
-│  └─ projects/<slug>/             # Planning and implementation artifacts per station
+│  ├─ program-pyforge/             # Planning store: one initiative per station and the guild's
+│  └─ projects/<slug>/             # Run output per station, gitignored
 ├─ src/
 │  ├─ platform/                    # Django + Wagtail host
 │  └─ shared/packages/             # pyforge-* station and kernel packages, django-* portals
 ├─ recipes/
 │  ├─ <recipe>/recipe.yaml         # Rattler Build format (modern)
-│  └─ <recipe>/meta.yaml           # conda-build format (legacy)
+│  └─ <recipe>/meta.yaml           # conda-build format
 ├─ .ci_support/                    # build_all.py and per-platform variant configs
 ├─ .scripts/                       # Platform build runners (Linux, macOS, Windows)
 ├─ build-locally.py                # Cross-platform build dispatcher
@@ -72,7 +73,6 @@ local-recipes/
 ├─ conda_build_config.yaml         # Global pinning and variants
 ├─ scripts/                        # Detectors, generators and repo helpers
 ├─ presentations/                  # Decks rendered from Dreams
-├─ archive/                        # Retired documents, kept for history
 └─ .github/workflows/              # CI: recipe builds, station tests, detectors, Pages
 ```
 
