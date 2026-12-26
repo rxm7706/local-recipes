@@ -1,8 +1,8 @@
 """Story 17.2: the herald portal reaches herald through ``PortalClient`` only.
 
-The portal imports no
-``pyforge.*`` and no raw HTTP client outside its deck-export projection, the deck-export refresh reaches herald through
-``PortalClient``, the home is a chrome projection, and no herald portal test under ``src/platform`` imports ``pyforge``.
+The portal imports no ``pyforge.*`` and no raw HTTP client outside its deck-export projection, the deck-export refresh
+reaches herald through ``PortalClient``, the home is a chrome projection, and no herald portal test under
+``src/platform`` imports ``pyforge``.
 """
 
 from __future__ import annotations
