@@ -326,5 +326,5 @@ unowned.
 **FR/AD:** FR-28 (spec-pyforge-steward STEWRD-CAP-58) • **Effort:** M • **Deps:** S-8.1
 **Given** one human change **Then** N round-trips produce exactly ONE propagation, not N —
 demonstrated by test, never asserted.
-**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): sprint-status-ledger.yaml
+**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): the station's ledger
 already carried this as `done`; this inline line was simply never updated.*

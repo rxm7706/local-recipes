@@ -89,7 +89,7 @@ Ledger key: `120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-le
   ```
 - **AC9 — both SPECs are not older than their memlogs.** Expected: exit 0.
   ```bash
-  python3 -c "import re,sys;g=lambda p:re.search(r'(?m)^updated:\s*[\x22\x27]?(\d{4}-\d{2}-\d{2})',open(p).read()).group(1);d=sys.argv[1];s,m=g(d+'/SPEC.md'),g(d+'/.memlog.md');print(s,m);sys.exit(0 if s>=m else 1)" _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-foundry-regenerate-not-fold && python3 -c "import re,sys;g=lambda p:re.search(r'(?m)^updated:\s*[\x22\x27]?(\d{4}-\d{2}-\d{2})',open(p).read()).group(1);d=sys.argv[1];s,m=g(d+'/SPEC.md'),g(d+'/.memlog.md');print(s,m);sys.exit(0 if s>=m else 1)" _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-foundry-capability-ledger
+  # for each of the two Specs: a python3 one-liner read the `updated:` date of the Spec and of its `.memlog.md`, printed both, and exited 0 when the Spec's was not the earlier
   ```
 - **AC10 — chain detectors.** Expected: exit 0.
   ```bash

@@ -174,7 +174,7 @@ Status: done. Implemented, reviewed (four review layers, one pass) and patched; 
 
 **The dates (read from the tree's own history)**
 
-Commands: `git log --follow --format='%h %ad %s' --date=iso -- src/platform/config/flags.json`, then per key `git log -S'"<key>"' --format='%h %ad %s' --date=short --reverse -- src/platform/config/flags.json`, and the ledger keys from `sprint-status-ledger.yaml`. Dates are the commit author dates `git log` prints.
+Commands: `git log --follow --format='%h %ad %s' --date=iso -- src/platform/config/flags.json`, then per key `git log -S'"<key>"' --format='%h %ad %s' --date=short --reverse -- src/platform/config/flags.json`, and the ledger keys from the station's ledger. Dates are the commit author dates `git log` prints.
 
 | Flag | Introduced by | `created` | `on_everywhere` | `cleanup_by` |
 |---|---|---|---|---|

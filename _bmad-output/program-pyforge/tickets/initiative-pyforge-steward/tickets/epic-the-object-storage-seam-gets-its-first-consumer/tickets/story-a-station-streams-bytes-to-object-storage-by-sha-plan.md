@@ -144,7 +144,7 @@ Type / Effort / Deps: feature / M / —.
   herald's (Stories 29.1 / 29.2).
 - Do not import `pyforge.*` from `src/platform/`, or `config` from `django_pyforge`.
 - Do not add a new process, a new pixi environment or a PostgreSQL pin move (fnd:CUTOVR-CAP-12).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket; do not flip herald's `blocked` rows.
+- Do not hand-edit an initiative ticket or a plan's `status`; do not flip herald's `blocked` rows.
 
 ## I/O & Edge-Case Matrix
 

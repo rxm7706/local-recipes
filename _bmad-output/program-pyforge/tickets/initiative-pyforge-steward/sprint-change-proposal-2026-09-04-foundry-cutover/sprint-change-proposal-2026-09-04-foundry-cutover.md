@@ -101,7 +101,7 @@ run** in this iteration.
 - **Epics** — Epic 44 appended before the currency note; ten `### Story` headings with
   Given/When/Then ACs; `inputDocuments` extended; dated addendum.
 - **Ledger** — ten `blocked` keys, `epic-44`, retrospective; Tier-3 feed written then
-  `sprint-ledger-sync --project steward` (tracked twin regenerated, header true).
+  synced (tracked twin regenerated, header true).
 - **Deferred-work ledger** — `DW-RT-2026-09-02-1` promoted → 44.7; `-7/-8/-9` promoted →
   44.2; `-2..-6` carried with a dated disposition (Epic 45 candidate); new
   `DW-CC-2026-09-04-1` (worktree residue → 44.10).
@@ -141,7 +141,7 @@ then let `bmad-agent-dev` draft its story spec.
 - `docs/dreams/pyforge-unifying-strategy.md` (+ archive pointer)
 - `../spec-python-foundry-cutover/{the initiative ticket,cutover.md,.memlog.md}`; `../specs/README.md`
 - `architecture/architecture-python-foundry-cutover-2026-09-04/{ARCHITECTURE-SPINE.md,.memlog.md,reviews/*}`
-- `tickets.toml` Epic 44 + addendum; `sprint-status-ledger.yaml` (10 + 2 keys)
+- `tickets.toml` Epic 44 + addendum; the ledger (10 + 2 keys)
 - `deferred-work-ledger.md` dispositions + `DW-CC-2026-09-04-1`
 - `marshal-policy.toml` `"44"`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md` § 14
 - this proposal
@@ -220,7 +220,7 @@ Order: 44.13 → 44.1 ∥ 44.2 ∥ 44.15 → 44.3 → 44.11 ∥ 44.12 → 44.14 
 order → flip → 44.6 ∥ 44.7 → 44.8 → 44.9 → 44.10.
 
 **Next → done 2026-09-04.** No iteration is pending. The first flip landed on this branch:
-`44-13-memlog-fidelity` `blocked` → `backlog` after the pre-flight (`sprint-ledger-sync --project
-steward --repair-feed`: unchanged, 256 keys; `story-status-check`: ok), promoted to the tracked twin.
+`44-13-memlog-fidelity` `blocked` → `backlog` after the pre-flight (a feed-repairing
+status sync: unchanged, 256 keys; `story-status-check`: ok), promoted to the tracked twin.
 Phase 4 is open for that one story; `bmad-agent-dev` drafts its story spec next. 44.1 ∥ 44.2 ∥ 44.15
 stay `blocked` until flipped.

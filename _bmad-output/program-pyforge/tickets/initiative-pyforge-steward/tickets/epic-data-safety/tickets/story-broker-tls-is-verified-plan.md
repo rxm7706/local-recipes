@@ -240,7 +240,7 @@ second; never `verify=False` semantics in a deployed profile.
 
 - [x] Settings change + stage-1 check
 - [x] Tests: production/local matrix
-- [x] Ledger `41-4-broker-tls-is-verified` → `review`; **`done` is the landing step's** (the Tier-3 feed `sprint-ledger-sync` promotes from does not exist in a dispatch worktree, so the tracked twin carries the row directly).
+- [x] Ledger `41-4-broker-tls-is-verified` → `review`; **`done` is the landing step's** (the Tier-3 feed a status is promoted from does not exist in a dispatch worktree, so the tracked twin carries the row directly).
 
 ## Verification
 

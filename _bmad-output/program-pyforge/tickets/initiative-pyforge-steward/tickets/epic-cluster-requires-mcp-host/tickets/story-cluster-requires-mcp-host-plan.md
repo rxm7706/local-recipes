@@ -63,8 +63,7 @@ station. Remint unifying-strategy architecture.
 - [x] Test: no `mcpHost.enabled`; existing mcp-host chart ACs still green.
 - [x] Django system check for production/cluster only.
 - [x] `cluster-bringup.md` (and overlay comment) names mcp-host as required.
-- [x] Ledger `35-1-cluster-requires-mcp-host` → `review` then `done` via
-      `sprint-ledger-sync`.
+- [x] Ledger `35-1-cluster-requires-mcp-host` → `review` then `done`.
 
 ## Design notes
 

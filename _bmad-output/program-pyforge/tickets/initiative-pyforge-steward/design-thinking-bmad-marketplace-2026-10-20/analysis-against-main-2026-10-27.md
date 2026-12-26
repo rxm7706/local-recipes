@@ -80,7 +80,7 @@ These three are pending rxm7706. This note does not decide them.
 |---|---|
 | Which internal GitHub or GHES mirror of local-recipes, and is mirroring the full repository allowed at work? | Leave `edit_store.mirrors` empty until rxm7706 names the host. Do not mirror the full tree, recipes included, before that. The Claude sparse checkout only needs `docs/foundry/marketplace/.claude-plugin` and `docs/foundry/marketplace/skills`. |
 | Apply the `maintenance` label? | Closed 2026-10-28: the label is on PR #2274. The diff is outside `recipes/`, and § Policy requires it. |
-| Story specs 109.4 and 109.5 said `ready-for-dev` while the epic status lines and the sprint ledger said `backlog`. | Closed 2026-10-28: commit `40d02b7da9` set both story specs to `backlog`, and STEWRD-CAP-172 and STEWRD-CAP-173 render their arrows as `(backlog)`. No `sprint-ledger-sync` was run. |
+| Story specs 109.4 and 109.5 said `ready-for-dev` while the epic status lines and the sprint ledger said `backlog`. | Closed 2026-10-28: commit `40d02b7da9` set both story specs to `backlog`, and STEWRD-CAP-172 and STEWRD-CAP-173 render their arrows as `(backlog)`. No status sync was run. |
 
 The rest, recommended and unchanged:
 

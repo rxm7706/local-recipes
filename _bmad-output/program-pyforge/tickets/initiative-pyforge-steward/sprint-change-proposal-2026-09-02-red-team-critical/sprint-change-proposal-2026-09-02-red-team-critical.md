@@ -58,7 +58,7 @@ these two land.
 | 4.4 | Selected path | Done | **Option 1 — Direct Adjustment**, operator-chosen. |
 | 5.x | Proposal components | Done | Sections 3–5 below. |
 | 6.3 | Explicit approval | Done | Operator 2026-09-02: "approve steward Epics 40 through 43 and Mason Epic 13". |
-| 6.4 | Ledger | Done | `40-1-…`, `40-2-…` = `backlog`; `epic-40` = `backlog`; `epic-40-retrospective` = `optional`. Hand-inserted in the tracked twin (Tier-3 feed absent in this clone); `sprint-ledger-sync` is monotonic and will not regress them. |
+| 6.4 | Ledger | Done | `40-1-…`, `40-2-…` = `backlog`; `epic-40` = `backlog`; `epic-40-retrospective` = `optional`. Hand-inserted in the tracked twin (Tier-3 feed absent in this clone); the status sync is monotonic and will not regress them. |
 
 ## 3. Recommended approach
 
@@ -129,7 +129,7 @@ RFC-2 row — append: "2026-09-02: broker durable + bounded (Story 40.2); cache 
 RFC-3 row — append: "2026-09-02: mint verifies the IdP bearer against OIDC_JWKS_URL/OIDC_ISSUER/OIDC_AUDIENCE (Story 40.1); Token Exchange still deferred."
 ```
 
-### Sibling SPEC (`spec-local-ocp-hybrid-environment/SPEC.md` CAP-3)
+### Sibling SPEC (`spec-local-ocp-hybrid-environment` CAP-3)
 
 ```
 OLD:  CAP-3 — Redis hardened, ephemeral kept (→ Story 12.6). emptyDir stays (Celery re-queues) …
@@ -153,7 +153,7 @@ NEW:  (unchanged) + Superseded for the BROKER role 2026-09-02 by steward Story 4
 
 - Append Epic 40 with Stories 40.1 / 40.2 before the currency notes.
 
-### Ledger (`sprint-status-ledger.yaml`)
+### Ledger
 
 - `40-1-idp-bearer-is-verified-before-mint: backlog`
 - `40-2-redis-broker-is-durable-and-bounded: backlog`
@@ -166,7 +166,7 @@ NEW:  (unchanged) + Superseded for the BROKER role 2026-09-02 by steward Story 4
 | Role | Responsibility |
 |---|---|
 | Operator (Rxm7706) | Yes/no on the two drafts; pick dispatch order (recommended 40.1 first). |
-| Developer agent (`bmad-agent-dev` + spec) | Implement each story; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger `review` → `done` via `sprint-ledger-sync`. |
+| Developer agent (`bmad-agent-dev` + spec) | Implement each story; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger `review` → `done`. |
 | Steward (owner) | Chart/values/bring-up docs review; CRC re-probe optional, not a stamp gate. |
 | Warden | PR gate as usual; no second verdict. |
 
@@ -180,10 +180,10 @@ review's HIGH set (R-4 … R-16) goes through a second correct-course.
 - `../tickets/epic-red-team-criticals-verified-mint-durable-broker/tickets/story-idp-bearer-is-verified-before-mint-plan.md` (ready-for-dev)
 - `../tickets/epic-red-team-criticals-verified-mint-durable-broker/tickets/story-redis-broker-is-durable-and-bounded-plan.md` (ready-for-dev)
 - `tickets.toml` Epic 40 / 40.1 / 40.2
-- `sprint-status-ledger.yaml` four keys
+- Ledger: four keys
 - `initiative-pyforge-steward.md` STEWRD-CAP-6, STEWRD-CAP-11 correct-course notes
 - `pyforge-unifying-strategy/resilience-invariants.md` RFC-2, RFC-3 notes
-- `spec-local-ocp-hybrid-environment/SPEC.md` CAP-3 supersession note
+- `spec-local-ocp-hybrid-environment` CAP-3 supersession note
 - `docs/dreams/pyforge-unifying-strategy.md` Grounding bullet + Realization entry
 - PRD § 14 dated paragraph
 - `implementation-readiness-report-2026-09-02-red-team-critical.md`

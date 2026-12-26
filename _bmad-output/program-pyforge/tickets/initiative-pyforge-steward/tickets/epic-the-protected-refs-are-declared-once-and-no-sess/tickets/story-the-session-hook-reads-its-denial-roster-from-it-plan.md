@@ -173,7 +173,7 @@ Type / Effort / Deps: fix / S / —.
   `scripts/commit_msg_hook.py` from the hook's tree.
 - Never add a rule, a count or a sentence to AGENTS.md § Session guardrails; the guardrail list stays sixteen.
 - Never change `.claude/settings.json` or `.cursor/hooks.json`.
-- Never edit the initiative ticket or `sprint-status-ledger.yaml` by hand.
+- Never edit the initiative ticket or a plan's `status` by hand.
 
 **At landing:** on `20b7e853c3` no Spec's surface in `scripts/.spec-surface-baseline.json` names
 `.claude/hooks/pre-shell.py` or `tests/scripts/test_pre_shell_hook.py`; both are allowlisted (`.claude/**` and

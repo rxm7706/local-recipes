@@ -73,7 +73,7 @@ memlog, 2026-10-10.)
 
 ## Closed — 2026-10-11
 
-Herald's effect epic closed: herald Epic 19 reads `done` on main (19.1-19.4 `done`). Story 19.2 (one real ship records itself against a persistent store, host plus mcp-host sidecar on 127.0.0.1) landed as PR #2123, and Story 36.1 (the disabled CI live-demo workflow moved to `archive/`) landed as PR #2128. The index row closes under the operator's pre-authorisation, 2026-10-11 verbatim: "steward 49.11 (herald realization gate) blocked Your pre-authorization: I mark it done once 36.1 lands - authorized". The ledger key moved `blocked -> done` through a worktree-local Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression`, which named this key only; `epic-49` rolled to `done`. AC5's live-host proof on the primary checkout stays the operator's (herald 19.2's deferred row). Same shape as index row 49.13 (closed 2026-10-10 when scribe Epic 8 closed).
+Herald's effect epic closed: herald Epic 19 reads `done` on main (19.1-19.4 `done`). Story 19.2 (one real ship records itself against a persistent store, host plus mcp-host sidecar on 127.0.0.1) landed as PR #2123, and Story 36.1 (the disabled CI live-demo workflow moved to `archive/`) landed as PR #2128. The index row closes under the operator's pre-authorisation, 2026-10-11 verbatim: "steward 49.11 (herald realization gate) blocked Your pre-authorization: I mark it done once 36.1 lands - authorized". The ledger key moved `blocked -> done` through a worktree-local Tier-3 feed, in a sync that named this key only; `epic-49` rolled to `done`. AC5's live-host proof on the primary checkout stays the operator's (herald 19.2's deferred row). Same shape as index row 49.13 (closed 2026-10-10 when scribe Epic 8 closed).
 
 ## Criteria (Story 49.11)
 

@@ -11,7 +11,7 @@ head: fe4025ea90
 **Scope.** `docs/dreams/pyforge-unifying-strategy.md` (613 lines) and its chain —
 `spec-pyforge-unifying-strategy/{the initiative ticket, stack.md, convergence.md, resilience-invariants.md,
 architecture-diagrams.md, console-parity-inventory.md}`, `spec-python-foundry-cutover/`, steward
-`tickets.toml` / `sprint-status-ledger.yaml` — against live code at `main` `fe4025ea90`.
+`tickets.toml` and status ledger — against live code at `main` `fe4025ea90`.
 
 **Method.** Four independent read-only audits (Dream factual claims; the cutover section; chain
 self-consistency and CAP-1..19 status; sibling-Dream impact), each instructed to treat the ledger as

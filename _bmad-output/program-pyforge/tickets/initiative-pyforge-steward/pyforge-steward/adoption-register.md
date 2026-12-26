@@ -1,8 +1,8 @@
 # Adoption register — every bmad-suite member has a verdict and a wielder
 
 Companion of `spec-bmad-suite-lifecycle` (CAP-1, CAP-3). Baseline 2026-09-06; a row's own date governs.
-Since the move to BMAD v7 (steward Story 164.6, 2026-12-11) § 1 holds the six active members and § 4 the seven
-that left the suite's active set, each keeping its row number.
+§ 1 holds the six active members and § 4 the seven
+that left the suite's active set (steward Story 164.6, 2026-12-11), each keeping its row number.
 A member's wiring changes only by changing its row; this table supersedes `spec-bmad-suite-channel-product`'s
 "never wire-everything" constraint and closes `one-front-door` row 6. The tests in
 `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` hold § 1 and § 4 to the tree: each version
@@ -36,7 +36,7 @@ Deprecated (recipes kept as catalog rows, never metapackage run deps): `bmad-met
 | `bmad-os-diataxis`, `bmad-os-audit-file-refs`, `bmad-os-editorial-review-translation` | utility-skills | scribe | `bmad-agent-scribe` (persona skill = the durable home; one AGENTS pointer line, AD-2) | scribe 7.1 |
 | `bmad-os-gh-triage` | utility-skills | marshal | `bmad-agent-marshal` (persona skill = the durable home; one AGENTS pointer line, AD-2) | marshal 31.6 |
 | `bmad-os-skill-to-bundle` | utility-skills | steward | `bmad-agent-steward` (persona skill = the durable home; one AGENTS pointer line, AD-2) | 46.2 |
-| `bmad-tea`, `bmad-tea-*` (8 workflows), `bmod-tea` | TEA | marshal (workflows, review lens); warden (advisory) | marshal harness policy; `bmad-agent-warden`. Since the move to BMAD v7 the ten come from the committed lock at TEA v4.10.3 (Story 164.1), named `bmad-tea-*` where TEA 1.x named its workflows `bmad-testarch-*`; no environment holds TEA's command-line tools since Story 173.2, and the lens `tea-test-review` runs the skill `bmad-tea-test-review` | marshal 31.1–31.3, warden 11.2, 164.1, 173.2 |
+| `bmad-tea`, `bmad-tea-*` (8 workflows), `bmod-tea` | TEA | marshal (workflows, review lens); warden (advisory) | marshal harness policy; `bmad-agent-warden`. The ten come from the committed lock at TEA v4.10.3 (Story 164.1), named `bmad-tea-*`; no environment holds TEA's command-line tools (Story 173.2), and the lens `tea-test-review` runs the skill `bmad-tea-test-review` | marshal 31.1–31.3, warden 11.2, 164.1, 173.2 |
 | `bmad-toolsmith`, `bmad-eval` | bmad-method (the module-set row `toolsmith`) | steward | `bmad-agent-steward` (persona skill = the durable home; one AGENTS pointer line, AD-2). | 46.4, 164.1, 173.3 |
 | `mc-*` (15) | manticore | herald (studio only) | `bmad-agent-herald` | herald 18.1 |
 | `mcp-builder` | labs | atlas | `bmad-agent-atlas` | atlas 24.1 |
@@ -54,10 +54,10 @@ Deprecated (recipes kept as catalog rows, never metapackage run deps): `bmad-met
 - `one-front-door` row 6 ("triage — keep or drop?") — closed: utility-skills, manticore adopted;
   labs by consent; module-template authoring-tool-only (52.1).
 
-## 4. Members that left the suite's active set at the move to BMAD v7 (2026-12-11)
+## 4. Members that left the suite's active set (2026-12-11)
 
 Steward Story 164.6 marked these seven `deprecated: true` in `recipes/bmad-suite/suite-members.yaml`; their recipes
-stay, and the metapackage no longer names them. `bmad-dashboard` and `bmad-module-template`: the second 2026-12-06 Dream
+stay, and the metapackage does not name them. `bmad-dashboard` and `bmad-module-template`: the second 2026-12-06 Dream
 entry's ruling (b). `mybmad-dashboard`, `bmad-builder` and `bmad-creative-intelligence-suite`: operator ruling
 2026-12-07 (aq), 'All four leave (Recommended)'; Toolsmith and Creative take the builder's and the creative suite's
 places inside BMAD-METHOD and come from the Skills CLI lock. `bmad-utility-skills` and `bmad-labs-skills`: operator
@@ -67,7 +67,7 @@ on 2026-12-24: the version cells, the Provisioning path cells, row 8's Install c
 row 12's npm owner in the Hazards cells, and the Status cells of rows 12 and 13. A version cell is what the test reads
 in the three sources, and a row whose member none of them holds names no version. A Provisioning path cell names a
 command of this tree or says that there is none. A Wired cell that begins with `was` is the value the row held at the
-move, kept as history for a member the live wired probe no longer finds; every other Wired cell is what that probe reads
+move, kept as history for a member the live wired probe does not find; every other Wired cell is what that probe reads
 (a test in `tests/meta/test_adoption_register.py` holds the two to each other). No pixi environment installs the two
 dashboards: `bmad-ui`, which did on request, left the workspace with their packages (steward Story 173.2, 2026-12-24).
 

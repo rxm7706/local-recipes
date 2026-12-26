@@ -20,7 +20,7 @@ architecture, epics) read this; the brief does not repeat it.
 
 ## Corrections carried forward from the pre-audit draft
 
-The 2026-08-23 draft is superseded, but it is worth recording *what* it got wrong, because several
+The 2026-08-23 draft does not stand, but it is worth recording *what* it got wrong, because several
 errors are the kind a downstream pass would reintroduce from the Dream's own prose.
 
 | Draft claimed | Actual | Consequence |

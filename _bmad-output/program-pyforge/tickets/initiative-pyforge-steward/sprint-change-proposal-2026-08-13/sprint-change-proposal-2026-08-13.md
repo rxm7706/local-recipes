@@ -116,7 +116,7 @@ does not re-litigate a non-conflict.
 - Rename `8-5-explicit-status-vocabulary-translation` → `8-6-explicit-status-vocabulary-
   translation: backlog` (was `blocked`)
 
-### 5.3 `spec-jira-github-projects-sync/SPEC.md`
+### 5.3 `spec-jira-github-projects-sync`
 
 No change — CAP-4 and CAP-5's `intent`/`success` text already describes exactly what the
 renumbered 8-5 and 8-6 build; the new 8-4 is architecture-decomposition, not a new capability,
@@ -135,7 +135,7 @@ re-scoping needed since architecture is unchanged) for `tickets.toml` + ledger e
 Spec's normal dispatch flow picks up the three stories in order.
 
 **Success criteria:** `tickets.toml` shows 6 stories in Epic 8 with the new 8-4 first; both
-Tier-3 and tracked `sprint-status-ledger.yaml` show `8-4-the-schedule-trigger-...: backlog`,
+the Tier-3 feed and the tracked ledger show `8-4-the-schedule-trigger-...: backlog`,
 `8-5-fail-loud-fail-alone: backlog`, `8-6-explicit-status-vocabulary-translation: backlog`
 (no `blocked` remaining in Epic 8); `forward-dependency-check` and `chain-completeness-check`
 both clean for pyforge-steward afterward.

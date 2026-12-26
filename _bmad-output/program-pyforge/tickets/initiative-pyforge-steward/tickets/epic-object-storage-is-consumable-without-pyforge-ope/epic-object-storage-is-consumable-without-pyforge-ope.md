@@ -18,7 +18,7 @@ Minted 2026-09-10 via `bmad-agent-po`
 (`sprint-change-proposal-2026-09-10-ad-1-object-storage-exception.md`, seeded from
 `docs/dreams/platform-object-storage-kind.md`). **STEWRD-CAP-94** (the AD-1 exception itself) is
 **already landed** by that correct-course pass, not a separate story: `spec-pyforge-
-unifying-strategy/SPEC.md`'s AD-1 gained a dated, bounded exception bullet — S3-compatible
+unifying-strategy`'s AD-1 gained a dated, bounded exception bullet — S3-compatible
 object storage is permitted **consumed**, never **self-hosted** — production target NetApp
 StorageGRID (ops-provided, externally operated), and `stack.md`'s own "Never" line was
 qualified to match. Stories 50.1-50.3 below decompose the Spec's remaining STEWRD-CAP-95..4:

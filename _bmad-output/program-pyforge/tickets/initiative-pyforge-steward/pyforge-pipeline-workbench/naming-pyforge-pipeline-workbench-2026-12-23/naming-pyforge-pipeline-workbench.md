@@ -12,7 +12,7 @@ status: proposal
 > read the first round and asked for other words. The operator took none of the names of the two rounds. What was
 > ruled in their place is in [the last section](#the-name-that-was-chosen-2026-12-25).
 
-**This round's pick was Cuelight (superseded on 2026-12-25; not chosen).** It is the backstage lamp that tells a crew to stand by, then to go. It shows the two things a user sees most: a run happening, and a run waiting for approval. It does not say "proof", so the tagline has to. This is the first round. The name ruled on 2026-12-25 is in [the last section](#the-name-that-was-chosen-2026-12-25).
+**This round's pick was Cuelight (not chosen).** It is the backstage lamp that tells a crew to stand by, then to go. It shows the two things a user sees most: a run happening, and a run waiting for approval. It does not say "proof", so the tagline has to. This is the first round. The name ruled on 2026-12-25 is in [the last section](#the-name-that-was-chosen-2026-12-25).
 
 Method: Clio's activation, headless. Her menu sends name ideation to the `bmad-brainstorming` skill, which I read and used in its headless, coach-generates form (metaphor mapping and cross-pollination). Title sampling from her `PACKAGE` reference cut the obvious first answers. No creative record holds a voice bible or audience notes yet, so the judgments below rest on the Dream alone.
 
@@ -239,7 +239,7 @@ If the family must speak casting floor only, Cuelight does not belong. In that c
 
 ## Second round, 2026-12-25
 
-**This round's pick was Pipeworks, and its runner-up Sightglass (superseded on 2026-12-25; not chosen).** The operator took none of this round's names; the name that was ruled is in [the last section](#the-name-that-was-chosen-2026-12-25). Kedro is for building pipelines, and a pipeworks is where pipe is made. The name joins both worlds and needs no story. It does not say "watch", "replay" or "prove", so the tagline has to.
+**This round's pick was Pipeworks, and its runner-up Sightglass (not chosen).** The operator took none of this round's names; the name that was ruled is in [the last section](#the-name-that-was-chosen-2026-12-25). Kedro is for building pipelines, and a pipeworks is where pipe is made. The name joins both worlds and needs no story. It does not say "watch", "replay" or "prove", so the tagline has to.
 
 The operator read the first round and answered in their own words, as the Dream records them after its rulings: "something that goes with the Pyforge / Foundary theme is what id prefer"; and "why so much focus on cert and mark ? doesnt gel with me at all - maybe look at purpose of kedro - kedro docs for better product names". This study reads that as a theme and a place to start from, and not as a list of rules. This round drops every compound of that kind and every word that sounds like paperwork.
 
@@ -419,7 +419,7 @@ No name here leads with proving. The words that say "proved" outright are the on
 - **One line:** Pulpit for Kedro: the control room for every run.
 - **Tagline:** The whole line, from one place.
 
-### This round's pick and runner-up (superseded)
+### This round's pick and runner-up (not chosen)
 
 **Pipeworks**, which leads with control: the place where pipelines are run. It is the only name here that a Kedro user and a foundry worker would both understand without being told. Being understood at first hearing is worth more to a new open-source tool than a clever story, and the tagline can say what the name leaves out.
 

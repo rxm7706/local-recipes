@@ -409,7 +409,7 @@ pick this up alongside the other AD-4 N-round-trip gap already on the ledger fro
 **FR/AD:** FR-29 (spec-pyforge-steward STEWRD-CAP-59) • **Effort:** S • **Deps:** S-8.1
 **Given** an identical payload delivered twice **Then** both systems are byte-identical to
 a single delivery.
-**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): sprint-status-ledger.yaml
+**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): the station's ledger
 already carried this as `done`; this inline line was simply never updated. The "nothing in the
 suite proves AD-9 rule 2" residual noted above is a real, separate test-coverage gap, not a
 decomposition gap.*

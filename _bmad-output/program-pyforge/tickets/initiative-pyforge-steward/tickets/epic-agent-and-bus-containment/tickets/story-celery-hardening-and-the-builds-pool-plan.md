@@ -84,7 +84,7 @@ Ledger key `42-4-celery-hardening-and-the-builds-pool`. Host never imports `pyfo
 - [x] Chart: second worker Deployment + values
 - [x] Supervisor sweep task
 - [x] Tests
-- [x] Ledger `42-4-celery-hardening-and-the-builds-pool` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `42-4-celery-hardening-and-the-builds-pool` → `review` then `done`.
 
 ## Verification
 

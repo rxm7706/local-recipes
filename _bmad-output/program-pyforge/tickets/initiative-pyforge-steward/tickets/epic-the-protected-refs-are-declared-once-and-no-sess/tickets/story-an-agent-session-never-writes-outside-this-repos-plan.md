@@ -275,7 +275,7 @@ Type / Effort / Deps: feature / M / —.
   `mason-feedstock-platform-expansion` `:406`, `:437`; `mason-feedstock-failure-remediation` `:277`). Rewording them to
   hand the operator the command is mason's chain: CFE edits carry the retro and semver rule. It is named here as a
   follow-up.
-- Never edit the initiative ticket or `sprint-status-ledger.yaml` by hand.
+- Never edit the initiative ticket or a plan's `status` by hand.
 
 **At landing:** the roster, the hook and AGENTS.md sit in several Specs' surfaces (`spec-pyforge-steward`,
 `spec-pyforge-scribe` for AGENTS.md, and others `spec-surface-check` names). Append the reconcile to each named Spec,

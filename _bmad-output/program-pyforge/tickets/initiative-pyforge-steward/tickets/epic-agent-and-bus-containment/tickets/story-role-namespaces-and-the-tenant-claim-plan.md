@@ -68,7 +68,7 @@ token per request (canopy:AD-15). Mint (40.1) reads the same parser.
 - [x] `RunState.tenant` migration via changelog
 - [x] CloudEvents extension
 - [x] Tests + Dream matrix
-- [x] Ledger `42-5-role-namespaces-and-the-tenant-claim` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `42-5-role-namespaces-and-the-tenant-claim` → `review` then `done`.
 
 ## Verification
 

@@ -482,7 +482,7 @@ never through a pipe.
   after), tea-playwright-check, ad-citation, frontmatter-duplicate-keys, governance-currency and llms-full-check, each
   exit 0; `python scripts/ci_surface_gates.py --check` exit 0. `bmad_tea_playwright.py --project pyforge-steward`
   exit 0 (388 stories, 140 test files).
-- `sprint-ledger-sync -- --project steward` from a worktree-local feed seeded from the tracked twin: exit 0, `wrote
+- the status sync for steward, from a worktree-local feed seeded from the tracked twin: exit 0, `wrote
   steward (604)`; `story-status-check` exit 0 after it.
 - `spec-surface-check`: exit 0, last, after the memlog entries on `spec-pyforge-steward` and `spec-pyforge-core` (the
   two Specs whose surfaces hold the changed paths) and one scoped stamp each; the baseline moves only those Specs'

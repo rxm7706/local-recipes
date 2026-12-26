@@ -38,7 +38,7 @@ deferred: []
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py` — STEWRD-CAP-10 `apply_bmad_core_upgrade` + custom fingerprint / branch helpers extending 14.1
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — `--apply` / `--branch` / `--installer` on `upgrade bmad-core`
 - `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py` — branch-first, refuse-legacy, custom preservation / clobber report
-- Parent: `spec-bmad-method-core-upgrade/SPEC.md` STEWRD-CAP-10 + `failure-modes.md`
+- Parent: `spec-bmad-method-core-upgrade` STEWRD-CAP-10 + `failure-modes.md`
 
 ## Design Notes
 

@@ -96,7 +96,7 @@ order). Route to Product Owner / Developer.
 | Atlas | 41.2 writer declaration; 43.5 option (b) if chosen. |
 | Scribe | 41.3 driver assert-only path. |
 | Doctor | 43.1 hygiene finding; 42.3 consumer for `remedy.requested`. |
-| Developer agent (`bmad-agent-dev`) | One story per session; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger via `sprint-ledger-sync`. |
+| Developer agent (`bmad-agent-dev`) | One story per session; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger through the status sync. |
 | Warden | PR gate as usual; no second verdict. |
 
 **Success criteria.** Each story's fail-without/pass-with test exists; per
@@ -109,7 +109,7 @@ may start.
 
 - `specs/spec-41-1 … 43-5` (fourteen files, `ready-for-dev`)
 - `tickets.toml` Epics 41–43
-- `sprint-status-ledger.yaml` (14 story keys, 3 epics, 3 retrospectives)
+- Ledger (14 story keys, 3 epics, 3 retrospectives)
 - `initiative-pyforge-steward.md` Constraints block
 - `deferred-work-ledger.md` DW-RT-2026-09-02-1..9
 - `docs/dreams/pyforge-unifying-strategy.md` Grounding + Realization

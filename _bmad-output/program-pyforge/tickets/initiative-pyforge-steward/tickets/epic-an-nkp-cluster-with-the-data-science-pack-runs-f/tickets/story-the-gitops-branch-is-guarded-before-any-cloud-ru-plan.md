@@ -115,7 +115,7 @@ Summary (2026-11-27, hand-built in the landing worktree `gitops-guard-2026-11-27
 
 Command exit codes (2026-11-27, read from `$?`, never through a pipe):
 
-- `pixi run -e pyforge-guild sprint-ledger-sync -- --project steward` — 0 (wrote the 118-9 key; it also carried `117-30-…: done` from the shared feed, a story merged to `origin/main` as 43e89b275a after this branch's base).
+- the status sync for steward, from the worktree's feed — 0 (wrote the 118-9 key; it also carried `117-30-…: done` from the shared feed, a story merged to `origin/main` as 43e89b275a after this branch's base).
 - `pixi run --frozen -e pyforge-guild story-status-check` — 0.
 - `pixi run --frozen -e pyforge-guild python _bmad/scripts/bmad_tea_playwright.py --project pyforge-steward` — 0; `… --check` — 0 (546 story ids).
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — 0 (2273 passed, 3 skipped).

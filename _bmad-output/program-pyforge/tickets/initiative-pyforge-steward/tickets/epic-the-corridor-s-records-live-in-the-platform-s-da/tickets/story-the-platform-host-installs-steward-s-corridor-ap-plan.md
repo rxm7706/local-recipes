@@ -45,7 +45,7 @@ Ledger key: `127-1-the-platform-host-installs-steward-s-corridor-app`.
 - Reach station code from the platform only through a portal package or `pyforge.core.station_port`.
 
 **Never:**
-- Never import `pyforge.*` from `src/platform/`, move a PostgreSQL or driver pin, or hand-edit an initiative ticket, a generated page or `sprint-status-ledger.yaml`.
+- Never import `pyforge.*` from `src/platform/`, move a PostgreSQL or driver pin, or hand-edit an initiative ticket, a generated page or a plan's `status`.
 
 ## Acceptance Criteria
 

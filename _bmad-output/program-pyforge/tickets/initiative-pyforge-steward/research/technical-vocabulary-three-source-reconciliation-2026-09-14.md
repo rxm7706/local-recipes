@@ -71,7 +71,7 @@ Accountability Plane (Guards/Gates/Tracks)* — explicitly "never 'four layers'"
 | File | Line | Reads |
 |---|---|---|
 | `docs/dreams/pyforge-charter.md` | 606 | seven names, incl. Organizational Memory |
-| `spec-intelligence-hub/SPEC.md` | 48, 68 | same seven, in § Why and CAP-1 intent |
+| `spec-intelligence-hub` | 48, 68 | same seven, in § Why and CAP-1 intent |
 | `spec-intelligence-hub/vocabulary-map.md` | table | Organizational Memory as a peer row |
 
 The Charter is Tier 0 and changes *only by recorded amendment*, so this is an amendment, not an
@@ -83,7 +83,7 @@ is wrong.
 Whitepaper §5.5 "Seven Categories of Guards", canonical order and Title Case:
 **1 Algorithmic · 2 Source-Grounding · 3 Consensus · 4 Expert · 5 Policy & Safety ·
 6 Regression & Drift · 7 Outcome.** We recorded Source-Grounding sixth
-(`spec-intelligence-hub/SPEC.md:192-199`). Our *substantive* B7 finding — that Source-Grounding
+(`spec-intelligence-hub`). Our *substantive* B7 finding — that Source-Grounding
 exists at exactly one site and Outcome is absent — stands; only the ordinal was wrong. That
 matters because "Source-Grounding goes first" is upstream's own ranking, not just our preference.
 
@@ -131,14 +131,14 @@ says `review`, the story spec says `in-review` — same concept, two spellings.
 
 ### 3.3 Our ledger is more conformant than it looked
 
-Measured fleet-wide, our `sprint-status-ledger.yaml` uses five values:
+Measured fleet-wide, our ledger uses five values:
 `done` 1122 · `optional` 183 · `backlog` 16 · `blocked` 13 · `in-progress` 5.
 
 Read against upstream's *two* lattices this is mostly correct, not sprawl: `done`/`backlog`/
 `in-progress` are the story lattice, and `optional` is the **retrospective** lattice applied
 exactly where it belongs (`epic-N-retrospective` rows). Only **`blocked` is net-new local**, and
-we never use upstream's `ready-for-dev` or `review` at all. Our filename also differs —
-`sprint-status-ledger.yaml` vs upstream `tickets.toml`.
+we never use upstream's `ready-for-dev` or `review` at all. Our filename also differs
+from upstream's `tickets.toml`.
 
 ---
 

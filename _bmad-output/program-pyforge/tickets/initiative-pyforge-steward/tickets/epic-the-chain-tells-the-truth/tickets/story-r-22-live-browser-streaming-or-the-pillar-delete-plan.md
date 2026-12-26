@@ -35,7 +35,7 @@ declared_low_risk: false
 
 **Always:** Tail-read the main stream only — never join station XREADGROUP consumer groups or ACK entries on behalf of browsers. Per-sub filter compares verified JWT `sub` to `event["data"]["subject"]`; events without `data.subject` are dropped silently. Assertion verification reuses `django_pyforge.assertion.verify.verify_assertion_claims` with audience `mcp:events` (new constant beside existing `mcp:` audiences). Consumer code lives under `pyforge.steward.dashboard` (the `[dashboard]` extra). Platform `asgi.py` lazy-imports the consumer and closes with code 4403 when the extra is absent. Update `docs/dreams/pyforge-unifying-strategy.md` § Capability checklist to record the ruling and the live `/ws/events/` surface.
 
-**Never:** Do not delete the archive topology pillar text (historical). Do not add HTMX badge UI in this story — transport only. Do not change NetworkPolicy (48.3), observability contract (48.5), or event publish/consume semantics (42.x). Do not hand-edit `sprint-status-ledger.yaml`.
+**Never:** Do not delete the archive topology pillar text (historical). Do not add HTMX badge UI in this story — transport only. Do not change NetworkPolicy (48.3), observability contract (48.5), or event publish/consume semantics (42.x). Do not change a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

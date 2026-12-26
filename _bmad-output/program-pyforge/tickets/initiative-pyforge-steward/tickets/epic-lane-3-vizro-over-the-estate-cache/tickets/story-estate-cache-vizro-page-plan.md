@@ -38,7 +38,7 @@ deferred: []
 
 - [x] `PAGE_INVENTORY` + `build_dashboard` wire `estate-cache`.
 - [x] Dry-run test: page present; loader equals independent BSL query.
-- [x] Ledger via `sprint-ledger-sync`.
+- [x] Story status moved.
 
 ## Verification
 

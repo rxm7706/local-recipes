@@ -40,7 +40,7 @@ deferred: []
 
 - [x] `extract_real_arrays_onto_plane` + `open_plane_rag_store` on `connect_writer`.
 - [x] Tests: planted NN; no INSTALL; filename is `atlas.duckdb` only.
-- [x] Ledger → `done` via `sprint-ledger-sync`.
+- [x] Ledger → `done`.
 
 ## Verification
 

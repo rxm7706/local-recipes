@@ -78,7 +78,7 @@ Ledger key: `133-1-suite-advance-refuses-before-it-edits-and-steward-s-exit-code
 - **AC3 — Defect 3: a missing `--spec` is a failed duty, not a crash.** Expected: exit 1, the path named on the output, no traceback.
 
   ```bash
-  pixi run --frozen -e pyforge-steward pyforge steward guards lacking --spec /nonexistent/SPEC.md
+  pixi run --frozen -e pyforge-steward pyforge steward guards lacking --spec /nonexistent/ticket.md
   ```
 
 - **AC4 — Defect 3, held by a test.** Expected: exit 0.

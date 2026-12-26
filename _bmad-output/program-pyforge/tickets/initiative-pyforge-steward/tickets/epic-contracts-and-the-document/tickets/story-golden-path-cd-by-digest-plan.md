@@ -70,7 +70,7 @@ stays relocatable (STEWRD-CAP-6).
 - [x] Chart `required` + refusal test
 - [x] Deploy workflow
 - [x] 12.9 gating
-- [x] Ledger `43-4-golden-path-cd-by-digest` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-4-golden-path-cd-by-digest` → `review` then `done`.
 
 ## Review Triage Log
 
@@ -106,7 +106,7 @@ Follow-up review recommendation: false (1 low patch; score 1 < 5).
 Verification:
 - `82 passed` — `src/platform/tests/test_chart_invariants.py` (platform-dev helm on PATH)
 - `actionlint` clean on `platform-deploy.yml`; `platform-ci.yml` only pre-existing shellcheck infos
-- `pixi run -e local-recipes sprint-ledger-sync --project steward` — wrote steward (239)
+- the status sync for steward — wrote steward (239)
 
 Residual risks: `golden-path-promotion` adds a third docker build pass on every platform-ci run; live registry push path not exercised without `PLATFORM_CI_PUSH_REGISTRY` + `PLATFORM_CI_REGISTRY`; GitOps/Argo profile still deferred.
 

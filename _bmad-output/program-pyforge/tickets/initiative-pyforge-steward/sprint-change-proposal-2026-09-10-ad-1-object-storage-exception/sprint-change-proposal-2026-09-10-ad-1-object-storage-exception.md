@@ -176,5 +176,5 @@ default local-dev backend, Garage the pluggable alternative.
 - Dream `docs/dreams/platform-object-storage-kind.md`: Realization-log entry,
   `status: pitched` → `specified` (§4.2).
 - `tickets.toml`: Epic 50 minted, Stories 50.1-50.3 (§4.3).
-- `sprint-status-ledger.yaml`: `50-1-...`, `50-2-...`, `50-3-...` minted `backlog`.
+- Ledger: `50-1-...`, `50-2-...`, `50-3-...` minted `backlog`.
 - Spec-surface baseline re-stamped scoped to the specs whose sources changed.

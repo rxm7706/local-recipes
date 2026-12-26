@@ -418,7 +418,7 @@ the scratch copy): `cutover-readiness.md` G5 and P10 cells updated
 its `updated:` frontmatter bumped); `../../../.memlog.md`
 gained one relayed finding entry (it has its own `.memlog.md` — confirmed
 present before writing, per the Code Map's own instruction to check
-first); `sprint-status-ledger.yaml`'s `47-2-...` row flipped
+first); the ledger's `47-2-...` row flipped
 `backlog` → `done`.
 
 **Test suite.** `pixi run -e pyforge-steward pyforge-steward-test` from

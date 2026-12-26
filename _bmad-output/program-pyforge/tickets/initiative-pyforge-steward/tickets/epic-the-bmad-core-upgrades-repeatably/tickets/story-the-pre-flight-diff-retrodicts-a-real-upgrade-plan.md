@@ -49,7 +49,7 @@ Fixture: pointed at the 6.10.0→6.11.0 pair, retrodicts the 2026-08-21 findings
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — seventh duty `upgrade` / verb `bmad-core`
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.11.0.yaml` — curated release catalog
 - `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py` — 6.10→6.11 trap retrodiction
-- Parent: `spec-bmad-method-core-upgrade/SPEC.md` STEWRD-CAP-9 + `failure-modes.md` traps 1–4, 9, 11
+- Parent: `spec-bmad-method-core-upgrade` STEWRD-CAP-9 + `failure-modes.md` traps 1–4, 9, 11
 
 ## Design Notes
 

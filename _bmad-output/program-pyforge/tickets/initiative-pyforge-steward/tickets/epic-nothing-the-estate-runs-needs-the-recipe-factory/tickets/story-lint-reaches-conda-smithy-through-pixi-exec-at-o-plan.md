@@ -44,7 +44,7 @@ Ledger key: `159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-it
 
 **Always:** the CFE edits land as a `retro(cfe):` commit that moves the skill's `CHANGELOG.md`; no suite request reaches GitHub.
 
-**Never:** install `conda-smithy` in `cfe`; spell the pin twice; hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+**Never:** install `conda-smithy` in `cfe`; spell the pin twice; hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

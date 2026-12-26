@@ -138,8 +138,8 @@ value from either reviewer's report.
   - `[low]` `[patch]` (Blind Hunter + Edge Case Hunter, corroborated) `_LIST_PROJECT_ITEMS_QUERY`
     still requested `fieldValues(first: 50)` per node even though the rewritten loop no longer
     reads any field value -- removed the now-dead `fieldValues` block from the query string.
-  - `[medium]` `[defer]` (Blind Hunter) this worktree's local `tickets.toml`/tracked
-    `sprint-status-ledger.yaml` are 60 commits stale against `main`'s 2026-08-13 correct-course
+  - `[medium]` `[defer]` (Blind Hunter) this worktree's local `tickets.toml` and tracked
+    ledger are 60 commits stale against `main`'s 2026-08-13 correct-course
     renumbering, and misled Blind Hunter itself into rating this story's own correct labeling as
     its highest-severity finding ("mislabeled as 8.5, should be 8.4"). Verified false against the
     correct-course proposal document, the Tier-3 `tickets.toml` backlink, and the git
@@ -254,5 +254,5 @@ architecture-level concerns explicitly out of this story's scope per its frozen 
 **FR/AD:** FR-30 (spec-pyforge-steward STEWRD-CAP-60) • **Effort:** XS • **Deps:** S-8.1, S-8.4
 **Given** a batch containing one unlinked item **Then** every other item completes and the
 unlinked one emits a named, greppable error.
-**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): sprint-status-ledger.yaml
+**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): the station's ledger
 already carried this as `done`; this inline line was simply never updated.*

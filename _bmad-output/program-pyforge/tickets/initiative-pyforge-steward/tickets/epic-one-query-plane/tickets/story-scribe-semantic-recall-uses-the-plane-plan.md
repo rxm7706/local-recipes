@@ -39,7 +39,7 @@ deferred: []
 
 - [x] `graph_store_plane.py` + STEWRD-CAP-18 plugin (owner `atlas`).
 - [x] Tests: no-overlap hit; no isinstance; lexical unchanged; chroma / memory refused.
-- [x] Ledger → `done` via `sprint-ledger-sync`.
+- [x] Ledger → `done`.
 
 ## Verification
 

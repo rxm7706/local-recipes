@@ -929,7 +929,7 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
 ### pyforge-pipeline-workbench:AD-28 — One client package, and the service brings its own copy into a run
 
 - **Binds:** E01, E04, E16, E19, from Run
-- **Prevents:** Three packages that disagree, and a lock that no longer "names every package".
+- **Prevents:** Three packages that disagree, and a lock that does not "name every package".
 - **Rule:** The client package, `pyforge-pipeline-workbench-client`, holds the runner, the hook, the store dataset, the
   laptop loader and the command line, so the command `pyforge-pipeline-workbench` comes with it (ruling 71). It is pure
   Python for Python 3.11 and later, the oldest that Kedro 1.9.0 runs on (*source*), needs only the standard library, and

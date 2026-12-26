@@ -201,7 +201,7 @@ Status: done
 - `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py`
 - `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py`
 
-**Residual risks:** Manual `pr-preflight` on docs/docsite diffs not run in this session; ledger key still `backlog` until Tier-3 feed + `sprint-ledger-sync` at land time.
+**Residual risks:** Manual `pr-preflight` on docs/docsite diffs not run in this session; ledger key still `backlog` until the Tier-3 feed is promoted at land time.
 
 ## Criteria (Story 88.1)
 

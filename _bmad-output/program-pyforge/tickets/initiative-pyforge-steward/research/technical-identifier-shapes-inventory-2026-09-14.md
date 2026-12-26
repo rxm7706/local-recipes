@@ -52,7 +52,7 @@ The doctor finding codes are the second-cleanest: **124 distinct codes, 124 matc
 | Place | Shape | Count |
 |---|---|---|
 | `tickets.toml` heading | `### Story <E>.<S>: <Title Case prose>` | 952 |
-| `sprint-status-ledger.yaml` key | `<E>-<S>-<lowercase-slug>:` | 952 |
+| Story key in a station's ledger | `<E>-<S>-<lowercase-slug>:` | 952 |
 | `specs/` filename | `spec-<E>-<S>-<lowercase-slug>.md` | 856 |
 
 The same story, in three files, three spellings:
@@ -270,7 +270,7 @@ them, and the record that the work was ever done. That is the only reason this s
    `followup_review_recommended` 700). Named the initiative ticket files use **7 kebab** against **4 snake**
    (`owner-dream` 164, `surface-drift-exclude` 20 — but `open_questions` 139). Both conventions
    appear **in the same file**: every initiative ticket carries `owner-dream:` and `open_questions:`.
-2. **Named specs: 164 are `spec-<slug>/SPEC.md`, 6 are flat `spec-<slug>.md`** (5 marshal,
+2. **Named specs: 164 are a folder `spec-<slug>/` that holds the Spec file, 6 are flat `spec-<slug>.md`** (5 marshal,
    1 steward). Inverted for numbered specs: 855 flat files, **1 directory** —
    `pyforge-doctor/…/spec-19-1-the-suite-watched-set…/`, which is also the only spec directory in
    the estate with no initiative ticket inside.

@@ -44,7 +44,7 @@ Ledger key `34-1-read-only-live-attach`. Host never imports `pyforge.*`.
 - [x] Named attach helper in `pyforge-atlas` (plane connection + `ATTACH … READ_ONLY`).
 - [x] Fixture Postgres: two schemas, no `pgvector`.
 - [x] Tests: federated read green; write refused; no `SQLQueryDataSet`; no `INSTALL` in the consumer path (string/AST gate acceptable).
-- [x] Ledger `34-1-read-only-live-attach` → `review` then `done` via `sprint-ledger-sync` (do not hand-edit the tracked twin as the only write).
+- [x] Ledger `34-1-read-only-live-attach` → `review` then `done` (do not hand-edit the tracked twin as the only write).
 
 ## Design notes
 

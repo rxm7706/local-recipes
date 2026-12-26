@@ -45,7 +45,7 @@ declared_low_risk: false
 Parent Spec capability: `named on the story in tickets.toml`.
 Surface: this file only (the index row). Scribe's own artifacts are **named, never edited** by steward
 Ledger key: `49-13-index-scribe-realization-gate-effect-stories`.
-Ledger status at mint: `blocked`. Flipped `blocked` → `done` 2026-10-10 by the operator's ruling, through the Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression` (one run with the day's three `blocked` → `backlog` flips; this key's move to `done` is not a regression).
+Ledger status at mint: `blocked`. Flipped `blocked` → `done` 2026-10-10 by the operator's ruling, through the Tier-3 feed (one run with the day's three `blocked` → `backlog` flips; this key's move to `done` is not a regression).
 
 ## Epic excerpt
 

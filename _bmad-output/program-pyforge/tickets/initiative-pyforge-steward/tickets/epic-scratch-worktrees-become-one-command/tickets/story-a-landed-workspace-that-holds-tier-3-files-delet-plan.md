@@ -149,7 +149,7 @@ the listing-warning rule above, which only refuses); add a flag.
   `_bmad-output/` refuses, quoted in the reason); the `_landed_note_text` docstring names the warning rule; a FIFO or
   socket is not moved. Tests: `test_workspace_delete_tier3.py` (18); each round-2 fix caught by a mutation.
 - 2026-10-25: promoted to `done` in the landing PR after its review round 2 fixes, with its ledger key (a worktree-local
-  feed and `sprint-ledger-sync`), so the merged story never sits at `backlog` on `main`.
+  feed), so the merged story never sits at `backlog` on `main`.
 
 ## Criteria (Story 13.7)
 

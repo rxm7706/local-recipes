@@ -60,7 +60,7 @@ Metapackage population stays `recipes/bmad-suite/suite-members.yaml` (13 active)
 - `pixi.toml` — add `[feature.bmad-suite-full]` (+ channels/deps comment citing `spec-bmad-suite-metapackage` CAP-4); add lean `[environments.bmad-suite-full]` proof env; do **not** alter `[feature.local-recipes.dependencies]` bmad block or `[environments.local-recipes]` feature list.
 - `pixi.lock` — lockfile delta for the new feature/env only (minimal regeneration).
 - `tests/packaging/test_bmad_suite_full_feature.py` — new: tomllib structural tests (feature exists, local-recipes does not compose it, local-recipes pins preserved, bmad-ui untouched); optional subprocess guard skipping `pixi lock --check` when pixi absent.
-- Read-only references: `recipes/bmad-suite/recipe.yaml`, `recipes/bmad-suite/suite-members.yaml`, `spec-bmad-suite-metapackage/SPEC.md`.
+- Read-only references: `recipes/bmad-suite/recipe.yaml`, `recipes/bmad-suite/suite-members.yaml`, `spec-bmad-suite-metapackage`.
 
 ## Tasks & Acceptance
 

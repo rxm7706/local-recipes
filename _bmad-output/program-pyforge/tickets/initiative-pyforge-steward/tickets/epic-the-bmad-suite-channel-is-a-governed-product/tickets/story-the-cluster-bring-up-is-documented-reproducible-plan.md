@@ -33,7 +33,7 @@ warnings: []
 - No chart template changes (Stories 12.5–12.7).
 - No live-cluster verification claims (Story 12.7).
 - No secrets committed; no `steward keys encrypt` automation in this story.
-- No sprint-status-ledger edits.
+- No Story-status edits.
 
 ## I/O & Edge-Case Matrix
 

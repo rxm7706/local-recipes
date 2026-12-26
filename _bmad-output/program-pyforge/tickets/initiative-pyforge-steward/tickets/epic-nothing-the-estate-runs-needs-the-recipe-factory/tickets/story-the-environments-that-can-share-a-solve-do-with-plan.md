@@ -53,7 +53,7 @@ Ledger key: `159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-an
 
 **Always:** the lock is rewritten once, in the same change as the manifest, with `environment.yaml` regenerated; the edge list is derived, never kept by hand.
 
-**Never:** lower a pin or add a hold to make the solve pass; open an upstream row (ruling 20: both stay drafted); hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+**Never:** lower a pin or add a hold to make the solve pass; open an upstream row (ruling 20: both stay drafted); hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

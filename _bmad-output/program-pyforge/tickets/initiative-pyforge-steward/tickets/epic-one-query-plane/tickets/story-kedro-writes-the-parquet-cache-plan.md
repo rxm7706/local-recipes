@@ -44,7 +44,7 @@ deferred: []
 - [x] Named `query_plane_cache` pipeline + catalog entries (`query_plane_estate_source`, `query_plane_estate`).
 - [x] Scan helper that reads Parquet only (no OLTP writer DSN).
 - [x] Tests: cache exists after run; scan unused writer DSN; no Airflow / `01_raw`.
-- [x] Catalog prefix/count fixtures updated. Ledger → `done` via `sprint-ledger-sync`.
+- [x] Catalog prefix/count fixtures updated. Ledger → `done`.
 
 ## Design notes
 

@@ -60,7 +60,7 @@ paths (AD-7). Import boundary test stays green.
 - [x] Profile switch
 - [x] Non-atomic sweep + policy test
 - [x] Loopback-call test
-- [x] Ledger `43-3-in-process-station-port-no-self-call` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-3-in-process-station-port-no-self-call` → `review` then `done`.
 
 ## Review Triage Log
 

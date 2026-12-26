@@ -94,10 +94,10 @@ re-distillation, not just one), first recorded as a cutover-project memlog
 | `tickets.toml` Story 44.5's acceptance | Gains one new `**And**` clause describing the fnd:AD-10 in-story check against `cutover-readiness.md` P11/P12, with the trailing prose "after marshal 30.5 and 30.2" |
 | `tickets.toml` Story 44.13's acceptance | Gains one new `**And**` clause: "and every spine `.memlog.md` re-distills through `bmad-agent-architect` without loss" |
 | `tickets.toml` Story 44.12 | Unchanged (see Design Notes finding) |
-| `sprint-status-ledger.yaml` `44-5-move-the-estate` | Unchanged: stays `backlog` (still gated by its own same-station deps, unrelated to this story's cross-station gate, which is confirmed already satisfied) |
+| Story status `44-5-move-the-estate` | Unchanged: stays `backlog` (still gated by its own same-station deps, unrelated to this story's cross-station gate, which is confirmed already satisfied) |
 | Cutover memlog (`../../../.memlog.md`) | Gains, in order: (1) a `(note)` recording 44.13's new acceptance clause BEFORE the tickets.toml edit; (2) an `(event)`/`(note)` recording the fnd:AD-10 cross-station gate check for 44.5 (14.9/30.5/30.2 all confirmed `done`) |
 | `cutover-readiness.md` G2, G3, G6 | State cells: dated, read relayed-and-landed |
-| `sprint-status-ledger.yaml` `47-5-...` | `blocked` → `done` |
+| Story status `47-5-...` | `blocked` → `done` |
 
 </intent-contract>
 
@@ -140,7 +140,7 @@ re-distillation, not just one), first recorded as a cutover-project memlog
      line position in the file).
 4. **Update `cutover-readiness.md` G2/G3/G6 only.**
    - AC: `git diff` on this file shows only those three rows changed.
-5. **Leave `sprint-status-ledger.yaml`'s `44-5-move-the-estate` at
+5. **Leave the ledger key `44-5-move-the-estate` at
    `backlog`** (a deliberate non-change, not an oversight) **and flip
    `47-5-...` to `done`.**
    - AC: both confirmed via diff.
@@ -151,9 +151,9 @@ re-distillation, not just one), first recorded as a cutover-project memlog
   Epic 44's current `tickets.toml` text for Stories 44.4/44.5/44.11/44.12/
   44.13 in full, fnd:AD-10's complete definition in the lifecycle
   architecture spine (confirming it explicitly names 44.5's own P11/P12
-  check as its worked example), the current `sprint-status-ledger.yaml`
+  check as its worked example), the current ledger
   state for `14-9`/`30-2`(steward)/`44-4`/`44-5`/`44-11`/`44-12`/`44-13`/
-  `47-5`, and marshal's own `sprint-status-ledger.yaml` for its OWN
+  `47-5`, and marshal's own ledger for its OWN
   `30-2`/`30-5` keys (confirming both `done`, live, not assumed from the
   original task's own claim) — a coincidental story-number collision
   exists between steward's own unrelated `30-2` story and marshal's

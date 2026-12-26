@@ -109,7 +109,7 @@ mode (`lexical` or `semantic`) the criterion is graded against, and records that
 ### 2026-09-11 — Review pass
 - verdicts: 16 findings — high 0, medium 0, low 0, false 6, maybe-false 0, reject 10
 - findings:
-  - `[false]` `[reject]` sprint-status-ledger not updated — ledger sync is a separate operator step outside this story's code/doc scope; story spec change log records completion.
+  - `[false]` `[reject]` the Story's ledger status not updated — ledger sync is a separate operator step outside this story's code/doc scope; story spec change log records completion.
   - `[false]` `[reject]` stale line anchors inside intent-contract — `<intent-contract>` is read-only per build-auto step-03; corrected anchors live in Spec Change Log (`recall.py:114`).
   - `[false]` `[reject]` intent-contract still reads as open fork — read-only block; decision recorded in Spec Change Log and parent SPEC `graded mode: lexical`.
   - `[false]` `[reject]` STEWRD-CAP-19 contradicts STEWRD-CAP-14 graded mode — STEWRD-CAP-19 names plane infrastructure for opt-in semantic path; STEWRD-CAP-14 grades lexical default; not contradictory.

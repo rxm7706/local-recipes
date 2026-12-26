@@ -89,7 +89,7 @@ final_revision: '6f2a86fc1b9c6b28079e250fed1e08caedb545e2'
 
 Rejected (verified, not fixed): `module_install_states` reports `installed` from key presence alone without validating the value looks like `merge-config.py`'s own `module_section` dict shape — by design, per this spec's own Design Notes evidence trail; deeper validation is Story 6.3's declared scope ("exited 0 but left the module unimportable"), and the only way to produce a differently-shaped value is hand-corrupting `_bmad/config.yaml` outside any real code path this story wraps. Same reasoning for the claim that `--list-modules` should cross-reference the module's backend `skill_dir` (a third state) — explicitly rejected by this spec's own "why two states, not three" Design Note. The precedence test hand-builds an `argparse.Namespace` instead of going through real argparse — matches `test_provision_module.py`'s own existing `test_provision_module_takes_precedence_over_verify_and_list` precedent verbatim, not a gap. A `_bmad/config.yaml` key differing only in case (`BMB` vs `bmb`) reporting `available` — not reachable via any real code path: `module.yaml`'s own `code:` field is fixed lowercase and never case-transformed anywhere in the pipeline; only manual file corruption could produce it. `--list-m` becoming an ambiguous argparse abbreviation against `--list`/`--list-modules` — real but low-consequence (a clear "ambiguous option" argparse error, not silent misbehavior), and the proposed `allow_abbrev=False` fix is a repo-wide parser change with blast radius disproportionate to an XS story. One reviewer's claim that no "story spec Design Notes" file exists anywhere in the checkout (and that `implementation-artifacts/` doesn't exist) is factually false — verified directly: `_bmad-output/implementation-artifacts/spec-6-2-provision-list-modules.md` and `spec-6-1-provision-module-name.md` both exist with populated `## Design Notes` sections; likely a verification failure in that reviewer's own environment (the Tier-3 backlink resolves outside this worktree).
 
-Deferred: the parent capability spec `spec-bmad-module-provisioning/SPEC.md` still has `status: draft` and an unresolved `open_questions` entry about installed-vs-available design, even though this story (plus Story 6.1) has now shipped 2 of its 3 capabilities and concretely resolved that exact open question. Pre-existing since Story 6.1 (which also didn't update either field); fixing it means deciding how/when a capability-spec's own status/open_questions should move as child stories land incrementally, which is bigger than this XS story's scope. Logged to `deferred-work.md`.
+Deferred: the parent capability spec `spec-bmad-module-provisioning` still has `status: draft` and an unresolved `open_questions` entry about installed-vs-available design, even though this story (plus Story 6.1) has now shipped 2 of its 3 capabilities and concretely resolved that exact open question. Pre-existing since Story 6.1 (which also didn't update either field); fixing it means deciding how/when a capability-spec's own status/open_questions should move as child stories land incrementally, which is bigger than this XS story's scope. Logged to `deferred-work.md`.
 
 ## Design Notes
 
@@ -117,7 +117,7 @@ Deferred: the parent capability spec `spec-bmad-module-provisioning/SPEC.md` sti
   `ProvisionDuty.run()`'s existing exception boundary and honors `--json` on error.
   `format_module_states()` mirrors `format_environments`'s text/JSON split. Review pass on
   2026-08-09 found 4 patch findings (0 high, 1 medium, 3 low), all fixed; 1 item deferred
-  (parent `spec-bmad-module-provisioning/SPEC.md`'s stale `status`/`open_questions`,
+  (parent `spec-bmad-module-provisioning`'s stale `status`/`open_questions`,
   pre-existing since Story 6.1); 6 findings rejected as verified non-issues (including one
   reviewer's factually-incorrect claim that no story-spec Design Notes exist in this
   checkout).
@@ -151,7 +151,7 @@ Deferred: the parent capability spec `spec-bmad-module-provisioning/SPEC.md` sti
   PATH) were not run in this unattended session, consistent with the spec marking them
   manual rather than a gating verification command -- same posture Story 6.1's own dev
   session took. The deferred parent-SPEC.md staleness (above) means an operator reading
-  `spec-bmad-module-provisioning/SPEC.md` in isolation would not yet see it reflect that
+  `spec-bmad-module-provisioning` in isolation would not yet see it reflect that
   STEWRD-CAP-18/STEWRD-CAP-19 are shipped or that the installed-vs-available design question is resolved
   -- the `.memlog.md` entries are the accurate record in the interim.
 

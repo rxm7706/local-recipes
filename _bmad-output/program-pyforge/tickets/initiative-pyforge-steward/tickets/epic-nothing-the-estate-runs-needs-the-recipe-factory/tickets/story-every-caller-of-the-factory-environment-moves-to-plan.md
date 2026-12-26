@@ -65,7 +65,7 @@ Ledger key: `159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-g
 
 **Always:** each caller names `cfe` or the Guild; the guard's exemptions name only files that cite the environment on purpose, each with its reason; every new test is shown red first.
 
-**Never:** write the operator's `~/.claude.json` (the operator re-points its two entries, `gemini` and `conda_forge_server`); hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+**Never:** write the operator's `~/.claude.json` (the operator re-points its two entries, `gemini` and `conda_forge_server`); hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

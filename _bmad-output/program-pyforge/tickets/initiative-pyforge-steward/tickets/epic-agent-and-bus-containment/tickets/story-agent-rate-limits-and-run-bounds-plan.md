@@ -372,7 +372,7 @@ Ledger key `42-2-agent-rate-limits-and-run-bounds`. Host never imports `pyforge.
 - [x] Revoke duty + Celery `sub` header
 - [x] Retention task
 - [x] Tests
-- [ ] Ledger `42-2-agent-rate-limits-and-run-bounds` → `review` then `done` via `sprint-ledger-sync`.
+- [ ] Ledger `42-2-agent-rate-limits-and-run-bounds` → `review` then `done`.
 
 ## Verification
 
@@ -458,8 +458,8 @@ against a baseline worktree, never read as this story's regression.
   would depend on collection order. Clearing keeps the *real* limiter in the
   path instead of stubbing it out.
 - **Ledger not advanced**, for the same reason recorded on Story 42.1: this
-  dispatch worktree has no `implementation-artifacts/` feed for
-  `sprint-ledger-sync` to promote, and the tracked twin is a GENERATED file.
+  dispatch worktree has no `implementation-artifacts/` feed to promote
+  from, and the tracked twin is a GENERATED file.
   That is the landing/marshal step.
 
 **Verification run (2026-09-02).** `src/platform` suite under `platform-ci-test`

@@ -238,7 +238,7 @@ Type / Effort / Deps: feature / M / S-67.3 (done).
   `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-10 (upstream to-dos) entry (the re-scope).
 - Ledger key: `67-4-upstream-tickets-for-the-gaps-that-need-one`.
 - Ledger status: minted `blocked` 2026-09-25. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling,
-  through the Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression`; the memlogs of both Specs
+  through the Tier-3 feed; the memlogs of both Specs
   record it.
 - Spec: `../../../.memlog.md` and `../../../.memlog.md` record the ruling, the binding
   and the re-scope. No initiative ticket text changed, and no CAP was minted. The cutover Spec's Constraints sentence naming

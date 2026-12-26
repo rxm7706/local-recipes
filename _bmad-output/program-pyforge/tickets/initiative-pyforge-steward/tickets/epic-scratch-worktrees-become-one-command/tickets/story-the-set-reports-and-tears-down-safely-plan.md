@@ -37,7 +37,7 @@ baseline_revision: 0c5002f42f705b43582e677a1b0db5f1f7915cc1
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py` — `status_repo_set` / `clean_repo_set` / `open_repo_set_members`
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — `workspace status|clean <feature>` routes registered repo sets
 - `src/shared/packages/pyforge-steward/tests/unit/test_workspace_repo_set_status_teardown.py` — dirty refusal naming, `--merged-only` archive-not-delete, own-worktrees-only set-wide
-- Parent: [spec-multi-repo-workspaces/SPEC.md](./spec-multi-repo-workspaces/SPEC.md) STEWRD-CAP-77
+- Parent: `spec-multi-repo-workspaces` STEWRD-CAP-77
 
 ## Verification
 

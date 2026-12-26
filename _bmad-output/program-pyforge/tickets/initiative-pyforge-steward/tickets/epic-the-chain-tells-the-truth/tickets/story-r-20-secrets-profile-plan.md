@@ -32,7 +32,7 @@ declared_low_risk: false
 
 **Always:** Chart AD-12 invariant holds — the core chart never renders `kind: Secret` or embeds credential values; overlays are examples only. ExternalSecret example must target the same key names the chart expects (`DJANGO_SECRET_KEY`, `DATABASE_URL`, `MIGRATION_DATABASE_URL`, `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, plus optional assertion PEM keys documented for future chart wiring). Age custody must name who holds the key, where it lives, and how rotation is triggered (`steward keys rotate`). Assertion rotation runbook must describe dual-key verify: verifiers accept the previous public PEM until in-flight five-minute assertions expire, then cut over the minter private key.
 
-**Never:** Do not add Vault HTTP clients to the platform image (canopy:AD-19). Do not commit real secret values, age private keys, or PEM material. Do not change network policies (Story 48.3). Do not wire Keycloak/OIDC (Story 48.9). Do not hand-edit `sprint-status-ledger.yaml` without sync.
+**Never:** Do not add Vault HTTP clients to the platform image (canopy:AD-19). Do not commit real secret values, age private keys, or PEM material. Do not change network policies (Story 48.3). Do not wire Keycloak/OIDC (Story 48.9). Do not change a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 
@@ -107,7 +107,7 @@ Files changed:
 - `src/platform/deploy/README.md` — secrets profile pointer
 - `src/platform/tests/test_chart_invariants.py` — Story 48.4 invariant test
 - `spec-48-4-r-20-secrets-profile.md` — story spec
-- `sprint-status-ledger.yaml` — 48-4 promoted to `done`
+- Story status — 48-4 promoted to `done`
 
 Verification: `pytest -c /dev/null src/platform/tests/test_chart_invariants.py -q -k story_48_4` — 1 passed
 

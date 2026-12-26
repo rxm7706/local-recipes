@@ -110,7 +110,7 @@ Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / 
   - AC1 needed more than the new page: the branch's earlier commits had made 21 pages stale. A source they cite moved after their `verified:` date: `pixi.toml`'s new task, `scripts/detectors.py`, doctor's `chain.py`, `sources/__init__.py` and `contract.md`, and steward's `cli.py` help. Each page was read against what moved and re-verified 2026-11-30.
   - Two of those pages gain a sentence: `docs/tutorials/onboard-a-machine.md` (its dated 2026-11-25 capture predates the two new readiness rows) and `docs/how-to/run-and-understand-detectors.md` (the four blocking Detectors steps).
   - `docs/reference/roadmap.md` is regenerated (`docs-roadmap`). Later commits that move those sources again are re-checked before the PR.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
 ## Criteria (Story 155.4)
 

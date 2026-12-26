@@ -64,7 +64,7 @@ the realization gate as Epic 49 — sixteen stories, ledger keys minted by `spri
 `marshal-policy.toml` (the "47" list plus each epic's own globs); every `Deps:` field parses
 (`forward-dependency` green in the 28/28 suite); `marshal factory drain --station pyforge-steward`
 reads the tracked ledger in the order above. Steward's `verify_commands` runs the steward package
-suite; 48.1 additionally runs marshal's `test_promote_sprint_status_regressions.py`.
+suite; 48.1 additionally runs marshal's regression test of the status syncer.
 
 `BMAD_ACTIVE_PROJECT=pyforge-steward` (the switch is on steward as of this session). Physical
 paths only. Detectors: 28/28 green at this gate.

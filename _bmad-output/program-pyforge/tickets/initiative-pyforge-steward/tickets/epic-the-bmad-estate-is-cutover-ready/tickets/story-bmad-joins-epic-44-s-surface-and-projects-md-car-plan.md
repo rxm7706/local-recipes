@@ -62,7 +62,7 @@ just re-rooted, rather than being replaced or left behind.
 | `cutover-readiness.md` G1 | State cell: `_bmad/**` added, dated |
 | `cutover-readiness.md` G8 | State cell: PROJECTS.md subsection added, dated, naming the two sections no longer left silently un-cross-referenced |
 | `.memlog.md` (spec-bmad-suite-lifecycle) | One new event |
-| `sprint-status-ledger.yaml` | `47-3-...: backlog` → `done` |
+| Story status | `47-3-...: backlog` → `done` |
 
 </intent-contract>
 
@@ -85,7 +85,7 @@ just re-rooted, rather than being replaced or left behind.
     missing cross-reference, it does not correct an error in the existing
     two sections).
 - `.memlog.md` for `spec-bmad-suite-lifecycle`: one event.
-- `sprint-status-ledger.yaml`: `47-3-...: backlog` → `done`.
+- Story status: `47-3-...: backlog` → `done`.
 
 ## Tasks & Acceptance
 

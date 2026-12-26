@@ -64,7 +64,7 @@ them names any `bmad-*` package.
 | `cutover-readiness.md` G9 | State cell: dated, records the row addition |
 | `.memlog.md` (spec-bmad-suite-lifecycle) | One new event |
 | `.memlog.md` (this architecture's own, `architecture-python-foundry-cutover-2026-09-04/.memlog.md`) | Optionally, a follow-on `(event)` line noting the 2026-09-06 decision was rendered (not required by the Surface line, but keeps that memlog's own decision-to-render trail closed — a judgment call, documented if applied) |
-| `sprint-status-ledger.yaml` | `47-4-...: backlog` → `done` |
+| Story status | `47-4-...: backlog` → `done` |
 
 </intent-contract>
 
@@ -81,7 +81,7 @@ them names any `bmad-*` package.
     or similar is consistent style).
   - G9 row: state cell dated, records the addition.
 - `.memlog.md` for `spec-bmad-suite-lifecycle`: one event.
-- `sprint-status-ledger.yaml`: `47-4-...: backlog` → `done`.
+- Story status: `47-4-...: backlog` → `done`.
 
 ## Tasks & Acceptance
 
@@ -166,7 +166,7 @@ Post-review verification: `pixi run -e pyforge-steward pyforge-steward-test`
   I/O Matrix's optional item, one follow-on `(event)` line in the
   architecture's own `.memlog.md` closing the 2026-09-06 decision's
   render trail.
-- `sprint-status-ledger.yaml` key `47-4-the-foundry-stack-carries-a-bmad-floor-row`
+- Ledger key `47-4-the-foundry-stack-carries-a-bmad-floor-row`
   flipped `backlog` → `done`.
 - `pyforge-steward-test` re-run clean afterward — no source code touched
   this story, so the suite's pass count is unchanged from before this

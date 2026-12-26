@@ -23,7 +23,7 @@ entry, re-deriving from the memlog silently loses that decision — the exact fa
 drill exists to catch. Today at least one Spec (the unifying strategy Spec) is known to have been
 hand-edited past its memlog, carrying a "never re-derive" exception.
 
-**Approach:** For every `specs/spec-*/SPEC.md` across all eight stations, re-derive it from its
+**Approach:** For every Spec across all eight stations, re-derive it from its
 memlog into a scratch folder via `bmad-agent-po` and diff against the rendered file. Every
 difference becomes a memlog entry, and the re-derive is repeated until byte-equivalent. The
 unifying strategy Spec is reconciled first and its "never re-derive" exception retired. Every
@@ -71,7 +71,7 @@ must land before the cutover's package fold begins.
 - Unifying strategy Spec — reconcile first via `bmad-agent-po` re-derive into a scratch folder,
   record any diff as a memlog entry, repeat until byte-equivalent, retire the "never re-derive"
   exception — docs
-- Every other `specs/spec-*/SPEC.md` across all eight stations — same re-derive-and-reconcile
+- Every other Spec across all eight stations — same re-derive-and-reconcile
   loop — docs
 - Every station's `ARCHITECTURE-SPINE.md` — re-distill through `bmad-agent-architect` from its own
   `.memlog.md` — docs
@@ -79,7 +79,7 @@ must land before the cutover's package fold begins.
   story's closeout, named explicitly — docs
 
 **Acceptance Criteria:**
-- Given every `specs/spec-*/SPEC.md` across the eight stations, when `bmad-agent-po` re-derives it
+- Given every Spec across the eight stations, when `bmad-agent-po` re-derives it
   from its memlog into a scratch folder, then the result is byte-equivalent to the rendered
   file, or every difference is recorded as a memlog entry and the re-derive repeated until
   equivalent
@@ -161,7 +161,7 @@ I want every hand-edit in a rendered the initiative ticket folded back into its 
 So that Dreams plus memlogs can seed foundry and nothing decided is lost in the re-derivation.
 
 **Type:** docs • **Effort:** M • **Deps:** none • **FR/AD:** fnd:CUTOVR-CAP-2 (prerequisite), fnd:CUTOVR-CAP-9 • fnd:AD-20
-**Given** every `specs/spec-*/SPEC.md` across the eight stations **When** `bmad-agent-po` re-derives it from its memlog into a scratch folder **Then** the result is byte-equivalent to the rendered file, or every difference is recorded as a memlog entry and the re-derive is repeated until equivalent
+**Given** every Spec across the eight stations **When** `bmad-agent-po` re-derives it from its memlog into a scratch folder **Then** the result is byte-equivalent to the rendered file, or every difference is recorded as a memlog entry and the re-derive is repeated until equivalent
 **And** the unifying strategy Spec, hand-edited past its memlog today, is reconciled first and its "never re-derive" exception is retired
 **And** this runs in `local-recipes` before Phase 0; a Spec that cannot be made to re-render without loss is a review-blocking finding, not a silent carry
 **And** every spine's own `.memlog.md` re-distills through `bmad-agent-architect` without loss (closing G6 — 44.13's own scope previously only exercised one re-derive, 44.14's)

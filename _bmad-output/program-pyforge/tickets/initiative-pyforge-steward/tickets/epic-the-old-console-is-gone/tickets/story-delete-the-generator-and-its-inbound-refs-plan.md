@@ -46,7 +46,7 @@ deferred: []
 | Four tasks gone | `pixi.toml` | No `dashboard-gen/watch/check/dashboard-drift-check` task tables | Test fails if a table returns |
 | Schedule gone | `dashboard.yml` | No `schedule:` cron; Pages still uploads `docs/dashboard` (Kedro-Viz) | No error |
 | Kedro-Viz kept | Same tree | `docs/dashboard/kedro-viz/` and `kedro-viz-publish.yml` present | Test fails if either vanished |
-| Parser migrate | `sprint-ledger-sync` / chain-layers | No import of `docs/dashboard/generate.py` | Fail if the retired path is loaded |
+| Parser migrate | the status sync / chain-layers | No import of `docs/dashboard/generate.py` | Fail if the retired path is loaded |
 | Reintroduce | File or pixi task comes back | Doctor `dashboard-drift` FAIL | Finding, not crash |
 | Host boundary | `src/platform/` | No `import pyforge` | Existing meta test stays green |
 
@@ -60,7 +60,7 @@ deferred: []
 - `pixi.toml` — drop four tasks; rewrite descriptions that name them
 - `scripts/fleet_scan.py` — parsers extracted from generate.py (chain/fleet/sprint)
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py` — chain-layers uses fleet_scan; dashboard-drift/check-layout become reintroduction gates
-- `scripts/promote_sprint_status.py` — stop loading generate.py
+- the status syncer script — stop loading generate.py
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/deploy.py` — repo marker + no-op build (Kedro-Viz staged by atlas)
 - `src/shared/packages/pyforge-atlas/tools/normalize_viz_build.py` — same marker change
 - `src/platform/tests/test_console_parity_homes.py` — invert generator-kept; add reintroduction gate

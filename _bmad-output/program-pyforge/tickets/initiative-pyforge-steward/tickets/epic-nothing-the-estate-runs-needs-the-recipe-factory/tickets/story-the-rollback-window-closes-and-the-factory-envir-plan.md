@@ -44,7 +44,7 @@ Ledger key: `159-6-the-rollback-window-closes-and-the-factory-environment-compos
 
 **Always:** `pixi.toml` keeps `local-recipes` and `[feature.local-recipes.dependencies]`; a change to `session_denials` lands with its matcher.
 
-**Never:** shrink or edit the lab's dependency table (the operator's, ruling 18); hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+**Never:** shrink or edit the lab's dependency table (the operator's, ruling 18); hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

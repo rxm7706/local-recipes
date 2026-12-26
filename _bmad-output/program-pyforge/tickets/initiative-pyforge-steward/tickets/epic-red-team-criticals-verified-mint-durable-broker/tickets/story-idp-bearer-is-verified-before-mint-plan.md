@@ -171,8 +171,7 @@ Logging a bearer or an assertion body.
 - [x] `resilience-invariants.md` RFC-3 row: append "Mint verifies the IdP
       bearer (Story 40.1)"; SPEC STEWRD-CAP-6 success line unchanged (it already
       says "independently verify").
-- [x] Ledger `40-1-idp-bearer-is-verified-before-mint` → `review` then `done`
-      via `sprint-ledger-sync`.
+- [x] Ledger `40-1-idp-bearer-is-verified-before-mint` → `review` then `done`.
 
 ## Design notes
 

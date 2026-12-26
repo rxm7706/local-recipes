@@ -60,7 +60,7 @@ file. Realization log stays.
 - [x] README + link sweep
 - [x] Detector finding + fixture
 - [x] Realization entry
-- [x] Ledger `43-1-split-the-dream` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-1-split-the-dream` → `review` then `done`.
 
 ## Verification
 
@@ -91,7 +91,7 @@ Split `pyforge-unifying-strategy` into a 393-line living Dream (build-target mer
 | `docs/dreams/README.md` | Table blurb points at archive |
 | `pyforge/doctor/sources/chain.py` | `historical-section-too-long` check |
 | `test_sources_chain_dreams_hygiene.py` | Fixture + regression tests |
-| `sprint-status-ledger.yaml` | `43-1-split-the-dream: review` |
+| Story status | `43-1-split-the-dream: review` |
 
 ### Review Triage Log
 

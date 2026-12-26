@@ -33,7 +33,7 @@ baseline_revision: f17a8f704f
 
 ## Code Map
 
-- Parent: `spec-developer-machine-bootstrap/SPEC.md` (STEWRD-CAP-48, 17.1 scope)
+- Parent: `spec-developer-machine-bootstrap` (STEWRD-CAP-48, 17.1 scope)
 - `src/shared/packages/pyforge-steward/` CLI verbs: `init`, `shell-init`
 - Floors: `scripts/pixi_version_registry.py`
 - Tests: prereq detection, remedy text, shell-init output, `--json`

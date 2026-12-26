@@ -234,7 +234,7 @@ Type / Effort / Deps: feature / S / — (cross-station gate: herald 37.1, held a
   - The PR carries the `maintenance` label.
   - The landing stops at a draft PR (`landing_review: 'required'`, dispatched with `--hold-landing`) until an
     independent review against this spec passes.
-  - On landing, the ledger key becomes `done` through the Tier-3 feed and `sprint-ledger-sync`.
+  - On landing, the ledger key becomes `done` through the Tier-3 feed.
 
 ## Boundaries & Constraints
 
@@ -266,7 +266,7 @@ Type / Effort / Deps: feature / S / — (cross-station gate: herald 37.1, held a
 - Never change `/stations/<name>/`, any portal's answer, the switcher, or 87.1's record or log.
 - Never add a model, migration, dependency, setting or environment variable.
 - Never turn the flag ON in staging or production.
-- Never hand-edit the initiative ticket, the PRD, the spine or `sprint-status-ledger.yaml`. Never edit herald's code, specs or
+- Never hand-edit the initiative ticket, the PRD, the spine or a plan's `status`. Never edit herald's code, specs or
   ledger.
 
 ## I/O & Edge-Case Matrix

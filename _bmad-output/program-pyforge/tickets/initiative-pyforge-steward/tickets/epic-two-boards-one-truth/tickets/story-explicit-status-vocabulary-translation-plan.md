@@ -169,7 +169,7 @@ follow direct, already-established precedent in this same module.
 ### 2026-08-13 — Baseline metadata correction (dev-2 recovery)
 
 The first dev attempt stamped `baseline_revision` to `124a143a1e` (the commit it created
-mid-session to sync `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml`/`sprint-status-ledger.yaml` with main's Epic 8
+mid-session to sync `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml` and the station's ledger with main's Epic 8
 correct-course, *before* recording the spec's baseline) instead of the true session-start commit
 `4e2418749b2b`. The orchestrator's baseline gate compares `baseline_revision` against its own
 recorded start commit and only tolerates the claimed value being an *older* ancestor (a
@@ -300,7 +300,7 @@ before triage.
     accepted one-wasted-write tradeoff, same as the prior pass's reject; an empty-string
     `status_mapping` value writing a blank GitHub status uncaught (Edge Case Hunter) -- re-
     verified as matching the frozen "Never" boundary's explicit no-vocabulary-validation scope,
-    same conclusion as the prior pass's reject; the `sprint-status-ledger.yaml` diff also flipping
+    same conclusion as the prior pass's reject; the ledger diff also flipping
     `9-6`/`9-7` from `backlog` to `done` with no proposal-document record (Blind Hunter) --
     verified both stories are genuinely done (Tier-3 `tickets.toml`'s own annotations, and
     already-merged commits in this branch's ancestry), a pre-existing Tier-2/Tier-3 drift
@@ -474,5 +474,5 @@ none is a defect in this story's own delivered behavior.
 **FR/AD:** FR-31 (spec-pyforge-steward STEWRD-CAP-61) • **Effort:** S • **Deps:** S-8.1
 **Given** any status crossing the boundary **Then** it passes through a reviewable mapping;
 an unmapped value is a hard logged failure, never a pass-through inventing a state.
-**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): sprint-status-ledger.yaml
+**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): the station's ledger
 already carried this as `done`; this inline line was simply never updated.*

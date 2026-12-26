@@ -94,7 +94,7 @@ Type / Effort / Deps: fix / S / — (cross-station gate above).
 Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-160 (FR-33).
 Dream: `docs/dreams/pyforge-steward.md` § Realization log → *2026-09-28 — Proposed: Mason's skill cell is two skills, and the Guild environment answers `pyforge mason`*.
 Ledger key: `72-2-mason-s-five-tier-skill-cell-requires-its-station-skill-and-conda-forge-expert`.
-Ledger status at mint: `blocked`, until mason Story 19.1 has landed; the operator flips it. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (19.1 `done`), through the Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression`.
+Ledger status at mint: `blocked`, until mason Story 19.1 has landed; the operator flips it. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (19.1 `done`), through the Tier-3 feed.
 Deps: — . Cross-station gate: mason Story 19.1 (`spec-pyforge-mason:MASON-CAP-29`).
 Minted 2026-09-28 so `marshal factory dispatch` can resolve this spec once the operator unblocks it.
 
