@@ -584,7 +584,19 @@ name `pyforge` taken on PyPI by another author. A web search that day found no t
 product called "Pipeline Workbench", which is no clearance. None of this was repeated for this record. It says what was
 found on that day, and it reserves nothing.
 
-> **To be added by the lead session:** how this change was reviewed, and what ran on it.
+**How this change was checked.** An independent reviewer read the documents' edits once. That reading failed on 6
+Major and 8 Minor points. All were taken, three of them in the lead session's wording, and no reviewer read the
+corrected texts as a whole again. A second reviewer read the edits to the ticket, the epics, the Stories, the
+memlogs and herald's texts twice: the first reading failed on 2 Major and 7 Minor points, all taken, and the second
+passed with 1 Minor, taken.
+
+On the tree the lead session ran, each with exit 0: the ticket tool's trace for steward's and herald's initiatives,
+the citation detector, the flag gate, the scripts library tests, scribe's `tests/meta`, `steward cutover plan
+--check`, and the light detector suite, after one scoped spec-surface stamp of the guild's charter for the Dreams
+index. No file here records these runs. Both pages were rendered again from their sources and opened once: no page
+error, no outside request, nothing wider than the window. No full gate had run when this was written. No reviewer
+ran the store's tools or a detector, and no test of the product ran, since none of it is built. The lead session did
+not read every edit word by word.
 
 ## What other files owe
 
@@ -608,7 +620,7 @@ epics names those. What each file still owes:
 | The reference project, `orchestration/definitions.py` | Keeper of the reference project | Its comments say that a running daemon enforces the time tag of each step. Dagster 1.13.28 reads that tag from the run's tags only, and the project sets it on steps, so nothing enforces it |
 | The reference project's station, atlas | Atlas | A chain of its own for the hook in the reference project (ruling 51): the hook in its lock and settings, its marks and its run counter. Story 177.10 waits on it, and no Story of atlas is minted yet |
 | The Dream, `docs/dreams/django-kedro.md` | Lead session | Nothing owed: it carries rulings 60 to 68 |
-| Herald's Epic 76 and its texts on this product | Herald | They still say that the product has no name: the epic's Notes, Stories 76.2 to 76.5, *Feature Group 18* of herald's PRD and `HERALD-CAP-68`. Stories 76.2, 76.3 and 76.4 carry a blocked mark for that reason, and only the operator lifts a mark |
+| Herald's Epic 76 and its texts on this product | Herald | They carry the name (rulings 65 to 68). Still open: whether herald's surfaces for this product may show the name before a trademark search has cleared it, which is the operator's and which Stories 76.2 and 76.5 wait for; and whether the poster joins the gallery and the deck families on the Pages site, also the operator's, before Story 76.3 lands. Stories 76.2, 76.3 and 76.4 stay marked as blocked, because no search has cleared the name, and only the operator lifts a mark |
 | The cutover ledger | Steward | The unit's rows read `A-only` with the expiry `flip` until the root of record moves (ruling 57). The folder moves as it is (ruling 64), and no mode names a move. The expiry raises the question of the rows' mode at the flip. Steward's ticket asks the operator which mode and which expiry they take, before the root of record moves |
 
 ## What was not checked
