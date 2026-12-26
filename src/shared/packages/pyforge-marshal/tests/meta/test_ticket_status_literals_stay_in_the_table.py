@@ -47,7 +47,7 @@ PINS: dict[str, int] = {
     "data/bmad_loop_plugins/marshal-recall/marshal_recall_plugin.py": 1,
     "supervisor/durability.py": 1,
     # Another vocabulary: a step's, a report's, a kit item's or a publish's own state (`done`, `blocked`, `planned`).
-    "cli/init.py": 2,
+    "cli/init.py": 4,  # two are bmad-loop's own actionable words, which the preflight compares its story feed by
     "cli/refresh.py": 1,
     "core/publish.py": 1,
     "core/refresh.py": 2,
