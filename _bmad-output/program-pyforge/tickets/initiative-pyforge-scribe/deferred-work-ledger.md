@@ -922,7 +922,7 @@ sibling ledgers and the detector both use.
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — already fixed by scribe Story 44.9 (done): the record that BMAD v7 is not installed is in the archive folder of reference records (bmad-v7-is-not-installed-here-before-any-work-that-names-v7.md:1) and its hub line is gone, so `.claude/memory/hubs/skills-tooling.md:25` names only the record that v7 is installed.
+  resolution: 2026-12-18 — already fixed by scribe Story 44.9 (done): the record that BMAD v7 is not installed is in the archive folder of reference records and its hub line is gone, so the skills-tooling hub (.agents/memory/hubs/skills-tooling.md:28) names only the record that v7 is installed.
 
 ### DW-scribe-44-12: `pyforge.core.ticket_tree` reads each story file and plan strictly (`read_text(encoding="utf-8-sig")`), so an invalid byte raises a bare `UnicodeDecodeError` that names no file, and it reads an initiative whole, so one bad file fails `read_statuses` for every ticket of that initiative. The compile now degrades that initiative's ticket index and in-flight plans to one warning naming the file; a finer cost, only the bad file's own ticket, needs the reader to raise `TicketTreeError` naming the file... [truncated, 541 chars total]
 
