@@ -28,14 +28,14 @@ Their journal kinds, in order: `dispatch-launch`, `dispatch-supervisor-attach`, 
 `dispatch-ruff-format`, `dispatch-spec-frontmatter`, `dispatch-verification` (refused, then one
 `dispatch-verify-fix` turn, then verified), `dispatch-finalize`, `dispatch-land`,
 `dispatch-completion`, `dispatch-timing`, then `land-sprint-ledger-promotion` and
-`dispatch-land-finalize-resync`. The mint precedes the journal; the hand ledger sync follows it.
+`dispatch-land-finalize-resync`. The mint precedes the journal.
 
 Node ids are repo-relative pytest paths on A. `oracle gap` means A has no test of that step; the
 gap is carried by `DW-steward-121-4`, never filled by inventing a row.
 
 | step | A verb or detector | capability | A test nodeid or `oracle gap` |
 |---|---|---|---|
-| mint the story | the Story's `### Story` block in `tickets.toml`, its Tier-3 feed key then `pixi run -e pyforge-guild sprint-ledger-sync -- --project <station>`, and its tracked story spec (CHAIN-STANDARD § 3 step 5); `chain-completeness-check` holds story ids and ledger keys equal | `spec-one-chain-per-station:CHNSTN-CAP-9` | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py::test_an_entry_whose_plan_file_is_missing_fails_story_without_ledger_key` |
+| mint the story | the Story's entry in its epic's `tickets.toml`, which `tickets.py add` writes, and its story file (CHAIN-STANDARD § 3 step 5); `chain-completeness-check` holds entries, story files and plans to each other | `spec-one-chain-per-station:CHNSTN-CAP-9` | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py::test_an_entry_whose_plan_file_is_missing_fails_story_without_ledger_key` |
 | dispatch | `pixi run -e pyforge-guild marshal factory dispatch <station> <key>` — journal `dispatch-launch`: a fresh worktree, the story spec `backlog` to `ready-for-dev`, the session launched detached | `spec-pyforge-marshal:MARSHL-CAP-159` | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py::test_run_dispatch_journals_and_returns` |
 | build and review | the dispatch supervisor watches the detached session — journal `dispatch-supervisor-attach` | `spec-pyforge-marshal:MARSHL-CAP-164` | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_survival.py::test_reconcile_unsupervised_verdict_from_git_merge` |
 | build and review | the branch reaches `origin` before verify — journal `dispatch-push` | `spec-pyforge-marshal:MARSHL-CAP-138` | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_push.py::test_run_and_journal_dispatch_push_pushes_before_verify` |
@@ -48,7 +48,6 @@ gap is carried by `DW-steward-121-4`, never filled by inventing a row.
 | merge | journal `dispatch-land`: a merge commit with the templated subject `Merge <station>/<key> into main`, verification verdict `verified` | `spec-pyforge-marshal:MARSHL-CAP-143` | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_landing.py::test_merge_subject_is_marshal_native_with_policy_template` |
 | finalize | `python -m pyforge.marshal.dispatch_land_finalize`, spawned by the landing — journal `dispatch-land-finalize-resync`: tracked story spec and feed row promoted, landing corroborated | `spec-pyforge-marshal:MARSHL-CAP-162` | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize.py::test_finalize_resyncs_the_primary_after_the_mark` |
 | ledger sync | journal `land-sprint-ledger-promotion`: the tracked ledger promoted on the remote tip (`marshal: promote sprint-status ledger for '<slug>'`), never the operator checkout | `spec-pyforge-marshal:MARSHL-CAP-233` | oracle gap |
-| ledger sync | `pixi run -e pyforge-guild sprint-ledger-sync -- --project <station>`, by hand after the merge | `spec-pyforge-marshal:MARSHL-CAP-265` | `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py::test_main_bare_sync_doctor_24_2_fixture` |
 | ledger sync | `pixi run -e pyforge-guild story-status-check`: no story reads `done` without having landed | `spec-pyforge-doctor:DOCTOR-CAP-93` | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_marshal_story_status.py::test_false_green_story_reports_fail` |
 
 Notes on the table:
@@ -63,8 +62,7 @@ Notes on the table:
   `spec-one-chain-per-station:CHNSTN-CAP-9`, `spec-pyforge-doctor:DOCTOR-CAP-93`, `spec-pyforge-marshal:MARSHL-CAP-138`,
   `spec-pyforge-marshal:MARSHL-CAP-141`, `spec-pyforge-marshal:MARSHL-CAP-143`, `spec-pyforge-marshal:MARSHL-CAP-159`,
   `spec-pyforge-marshal:MARSHL-CAP-160`, `spec-pyforge-marshal:MARSHL-CAP-162`, `spec-pyforge-marshal:MARSHL-CAP-164`,
-  `spec-pyforge-marshal:MARSHL-CAP-169`, `spec-pyforge-marshal:MARSHL-CAP-209`, `spec-pyforge-marshal:MARSHL-CAP-233` and
-  `spec-pyforge-marshal:MARSHL-CAP-265`. Story 121.7 marks them; `depends_on` stays empty in this change
+  `spec-pyforge-marshal:MARSHL-CAP-169`, `spec-pyforge-marshal:MARSHL-CAP-209` and `spec-pyforge-marshal:MARSHL-CAP-233`. Story 121.7 marks them; `depends_on` stays empty in this change
   (`spec-foundry-capability-ledger:CAPBLT-CAP-1`).
 - **The case list.** Every step with an A test has a row in
   `spec-foundry-regenerate-not-fold` `case-list.md` (Story 120.5); a row reaches

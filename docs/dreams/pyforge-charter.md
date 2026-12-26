@@ -665,7 +665,7 @@ onto** this Lexicon; they **do not join** it.
 | BMAD term | Nearest Lexicon / estate surface |
 |---|---|
 | Epic | a capability grouping inside a Spec's decomposition, recorded in that station's `tickets.toml` |
-| Story | the numbered unit BMAD's chain produces from a Spec, tracked as a row in that station's `sprint-status-ledger.yaml` |
+| Story | the numbered unit BMAD's chain produces from a Spec, tracked as an entry of that station's ticket tree, its status in its plan or its result file |
 | Sprint | a batch of Stories drawn for one `marshal factory loop` pass, tracked implicitly through that pass's own rows in the station's `sprint-status-ledger.yaml` — not a distinct artifact of its own |
 | PRD | a decomposition artifact beside the Spec, in the station's initiative folder, produced only for product/platform scope |
 | Retrospective | the mechanism that re-forges a Skill once an effort closes (Lexicon noun 6's Rule 2: "a skill sharpened by one effort upgrades **every future wielder**") |
