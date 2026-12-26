@@ -17,6 +17,8 @@ capability_prefix = "PPLWKB (Recommended)"
 marshal_verbs = "keep both verbs, restore marshal factory spin as parked"
 marshal_loop_verb = "factory loop (Recommended)"
 done_stories = "Retire by rule, re-key what lives. No bypass"
+present_tense = "We want a single PR - that's easily reviewable the 6700 lines stay in PR 57"
+pixi_and_refresh = "Refresh with pixi can be its own pr after 57"
 
 [products.pyforge-knowledge-packs]
 display = "PyForge Knowledge Packs"
@@ -45,6 +47,26 @@ verbs = "docs/reference/station-cheat-sheet.md"
 # `marshal factory loop`, the bmad-loop engine over a station's Stories in its loop home (parked).
 
 [check]
+# Dated records: logs of events. A `state_only` term tells of the past, and is not judged in a file one of these globs
+# names (`*` matches across folders). Every other term is judged in them as in any file.
+records = [
+    "*.memlog.md",
+    "*deferred-work-ledger.md",
+    "*/retros/*",
+    "*/research/*",
+    "*/reviews/*",
+    "*retrospective*",
+    "*readiness*",
+    "*/rekey-*.md",
+    "*/retired-*.md",
+    "_bmad-output/program-pyforge/tickets/*/tickets/*",
+    "_bmad-output/brainstorming/*",
+    "docs/dreams/*",
+    "*CHANGELOG.md",
+    ".steward/*",
+    ".agents/memory/*",
+    "docs/foundry/capability-id-map.yaml",
+]
 # Paths the check never reads, each with its reason.
 [[check.skip]]
 path = "docs/governance/canonical-names.toml"
@@ -170,6 +192,18 @@ use = "presentations/<slug>/ in this repository (docs/how-to/presentation-deck.m
 # The skills catalog quotes each skill's own description, and a pinned upstream skill names that product among the
 # tools it can bridge to.
 exempt = ["docs/reference/skills-catalog.md"]
+
+[[term]]
+id = "transition-wording"
+state_only = true
+pattern = '(?i)\bno longer\b|\bused to (be|read|write|run|live|hold|name|call|sit|point)\b|\b(since|after|before|during|until) the move to BMAD\b|\bthe move to BMAD v7\b|\bv7 move\b|\ban earlier (revision|version|name|form)\b|\bearlier name\b|\bwas (renamed|moved|retired|deleted|removed|replaced)\b|\bported from\b|\bre-grounded\b|RE-STAMPED|\bamended [0-9]{4}\b'
+use = "say what is true now; a dated record, a file the records list names, may tell what happened"
+
+[[term]]
+id = "legacy-wording"
+state_only = true
+pattern = '(?i)\bsuperseded\b|\bretired (on|in|with|by) |\b(the|a|its|their|this|that|each|any|no) legacy\b|\blegacy (name|path|form|layout|store|file|alias|shim|code|term|skill|key|flag|field|format|folder|tree|script|check|test)s?\b'
+use = "name the thing that stands today; where code still handles an old form, remove the handling or name it for what it reads"
 
 [[term]]
 id = "history-phrase"
