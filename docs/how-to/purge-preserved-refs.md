@@ -16,7 +16,7 @@ Nothing in this repository shows this runbook run end to end. `docs/governance/p
 
 ## Normal purge
 
-1. Decide what is purged: the commit shas, the paths, or both. The protected namespaces, and the one protected tag `pre-bmad-v7`, are the `protected_refs` list in `docs/governance/guild-roster.json`.
+1. Decide what is purged: the commit shas, the paths, or both. The protected namespaces are the `protected_refs` list in `docs/governance/guild-roster.json`.
 2. Add each sha to `commit_shas` and each path to `paths` in `docs/governance/preserve-purge-list.json`, and land that change through its own PR before you delete anything. This file is the record the tooling reads: once it is on `main`, the content gate refuses any tag that descends from a listed sha or touches a listed path, so the purged content cannot be pushed back. A change to the list is the operator's decision; an agent asks first. You may also capture the decision in team memory (`pixi run -e pyforge-guild scribe capture --type project --text "…"`), but no tool reads that entry.
 3. Delete tags on `origin` with an explicit refspec per tag (never `git push --tags`).
 4. Request a GitHub cache purge when purged blobs must leave the public cache.
