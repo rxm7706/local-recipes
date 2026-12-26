@@ -40,6 +40,7 @@ Task-oriented documentation: "how do I do X?" operational instructions.
 | [`disaster-recovery.md`](disaster-recovery.md) | Recovery contract for the platform Helm release |
 | [`restore-operations.md`](restore-operations.md) | Restore the platform PostgreSQL database from backups |
 | [`adopt-the-operating-model-with-marshal-seed.md`](adopt-the-operating-model-with-marshal-seed.md) | Adopt the operating model in another repository with `marshal seed` |
+| [`plan-and-build-a-pyforge-product.md`](plan-and-build-a-pyforge-product.md) | Plan, design, test and release a product that stands alone |
 | [`use-marshal-in-an-air-gapped-site.md`](use-marshal-in-an-air-gapped-site.md) | Use Marshal's seed and substrate bootstrap in an air-gapped site |
 | [`run-atlas-pipelines-and-read-datasets.md`](run-atlas-pipelines-and-read-datasets.md) | Run the atlas pipelines and read their datasets |
 | [`diagnose-with-doctor.md`](diagnose-with-doctor.md) | Pre-flight check, fleet watch, and reading a doctor prescription |

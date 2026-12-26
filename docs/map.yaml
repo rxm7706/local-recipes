@@ -163,6 +163,10 @@ pages:
     quadrant: how-to
     owner: steward
     kind: authored
+  - path: how-to/plan-and-build-a-pyforge-product.md
+    quadrant: how-to
+    owner: scribe
+    kind: authored
   - path: how-to/build-a-story-on-the-bmad-v7-execution-branch.md
     quadrant: how-to
     owner: steward
