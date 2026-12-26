@@ -13546,7 +13546,7 @@ So:
 
 - **The shared page gains three rules under Stories**, on surfaces, on paths not created yet and on workflow
   paths. The wording is the lead
-  session's and awaits the operator's word.
+  session's; asked to approve the three rules, the operator answered "Approve and merge (Recommended)".
 - **The estate's pack tickets gain their surfaces** and each epic its matching policy entry.
 
 Out of scope: changing how marshal reads a surface.

@@ -54,7 +54,7 @@ deep later releases must be planned before the first release starts building, of
 So a plan has two levels. The wording of lines 1 to 7 is the lead session's reading of those words, which the operator
 approved on 2026-12-25 ("Approve and merge"). Lines 4 and 7 have since been tightened, lines 8 and 9 and the list
 below added and the test rules edited. Asked on 2026-12-26 for their word on that wording, the operator answered
-"merge pr 54". A rule added after that says so.
+"merge pr 54". A rule added after that says when.
 
 ### Level 1: the first release is ready to build
 
@@ -126,14 +126,14 @@ word ("merge pr 54", 2026-12-26).
 - Every Story file declares its `surface` on one line, and the station's `marshal-policy.toml` lists the same strings
   under `[epic_surfaces]` for its epic. Marshal refuses to dispatch a Story with no `surface` (`MRS-DISP-070`). A
   changed path outside the two lists is reported and does not refuse the landing while the station's scope mode is
-  `warn`, the default. A clean `tickets.py next` does not show that a Story can be dispatched. (Added 2026-12-26;
-  awaits the operator's word.)
+  `warn`, the default. A clean `tickets.py next` does not show that a Story can be dispatched. (Added 2026-12-26; approved
+  by the operator the same day.)
 - A string that matches no tracked file yet is left out of the policy, since marshal's policy test refuses it, and is
-  added once the path exists. Until then a landing that changes the path reports it and proceeds. (Added 2026-12-26;
-  awaits the operator's word.)
+  added once the path exists. Until then a landing that changes the path reports it and proceeds. (Added 2026-12-26; approved
+  by the operator the same day.)
 - A Story that adds or changes a workflow or a job also names, in both places, `docs/governance/ci-surfaces.yaml`,
-  `docs/reference/github-workflows.md`, `scripts/pixi_version_registry.py` and steward's memlog. (Added 2026-12-26;
-  awaits the operator's word.)
+  `docs/reference/github-workflows.md`, `scripts/pixi_version_registry.py` and steward's memlog. (Added 2026-12-26; approved
+  by the operator the same day.)
 
 ### What a user meets
 
