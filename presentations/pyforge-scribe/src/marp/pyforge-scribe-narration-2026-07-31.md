@@ -36,7 +36,7 @@ Where Scribe runs. Every session: root CLAUDE.md imports the hub index, and AGEN
 
 ## Scene 09 — Memory that stays true
 
-The differentiator: curation. A memory that only accumulates becomes a landfill that misleads. Scribe never deletes: the compile ends a superseded record's validity and keeps it queryable — the capture flag that declares one is next. It withholds a node whose source moved since the compile, and never answers without a citation — a wrong memory gets corrected at the source, on the record.
+The differentiator: curation. A memory that only accumulates becomes a landfill that misleads. Scribe never deletes: the compile ends the validity of a record a later one supersedes and keeps it queryable — the capture flag that names the earlier record is next. It withholds a node whose source moved since the compile, and never answers without a citation — a wrong memory gets corrected at the source, on the record.
 
 ## Scene 10 — What the team knows, every agent knows
 

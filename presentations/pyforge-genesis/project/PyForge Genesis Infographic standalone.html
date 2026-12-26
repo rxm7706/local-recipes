@@ -304,7 +304,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:20px;">
       <div class="doctrine"><div class="q">The hand that builds is never the gate that judges.</div><div class="w">Mason's build passes when Warden's gate says so. Marshal sequences on verdicts it never authors — reading another station's durable, revision-pinned verdict artifact, never invoking the judging station and never re-deriving its answer.</div></div>
       <div class="doctrine"><div class="q">Execution has one owner.</div><div class="w">Marshal alone runs the line. Skills are the unit of execution; the harness — gates, sandboxes, CI verify, no-LLM tools — is the unit of governance and is deliberately <i>not</i> a skill, so the thing that governs the agent is never a thing the agent authors.</div></div>
-      <div class="doctrine"><div class="q">Amendment, never silent edit.</div><div class="w">A constitutional change lands as a dated Realization-log entry naming what it superseded and why, with the superseded text quoted rather than deleted. A reader can reconstruct every change from the log alone.</div></div>
+      <div class="doctrine"><div class="q">Amendment, never silent edit.</div><div class="w">A constitutional change lands as a dated Realization-log entry naming what it replaces and why, with the replaced text quoted rather than deleted. A reader can reconstruct every change from the log alone.</div></div>
       <div class="doctrine"><div class="q">The station is the post, not the person.</div><div class="w">A dev session can die mid-story and the station holds: its verdicts stay valid, committed work stays recoverable, the frozen contracts stand. Swapping the model swaps the being at the post; the obligations do not move.</div></div>
       <div class="doctrine"><div class="q">Constants have exactly one home.</div><div class="w">The stations, the <span class="code">guild</span> Dreams and the Dream vocabulary are declared once in <span class="code">docs/governance/guild-roster.json</span> and read everywhere. A hardcoded copy is a finding on sight, never a maintenance obligation.</div></div>
       <div class="doctrine"><div class="q">Every Dream is owned by exactly one station.</div><div class="w">Ownership is not a label on Tier 0; it is the through-line carried onto every downstream row. An unowned Dream is work with no accountable post — precisely the condition the station model exists to make impossible.</div></div>
@@ -326,7 +326,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <table class="tbl">
       <thead><tr><th>Capability</th><th>What it demands</th><th>How it is judged</th><th>Standing today</th></tr></thead>
       <tbody>
-        <tr><td><b>Amendment, never silent edit</b></td><td>every substantive change lands as a dated Realization-log entry naming what it superseded and why</td><td>a reader can reconstruct every constitutional change from the log alone</td><td>held — the superseded text is quoted, not deleted, on every amendment recorded</td></tr>
+        <tr><td><b>Amendment, never silent edit</b></td><td>every substantive change lands as a dated Realization-log entry naming what it replaces and why</td><td>a reader can reconstruct every constitutional change from the log alone</td><td>held — the replaced text is quoted, not deleted, on every amendment recorded</td></tr>
         <tr class="hi"><td><b>Claims are backed</b></td><td>the Charter never asserts enforcement that does not exist</td><td>each "enforced, not merely asserted" claim names a check, and that check fails when the claim is violated</td><td>the binding constraint on everything below it — and the reason one capability is marked short rather than green</td></tr>
         <tr><td><b>Constants have one home</b></td><td>the stations, the <span class="code">guild</span> Dreams and the Dream vocabulary are declared once and read everywhere</td><td>a hardcoded copy is a finding on sight — not a maintenance obligation</td><td>held — the roster is the sole declaration, and the ownership check reads it there, with a named warning if it cannot</td></tr>
         <tr><td><b>The Lexicon stays exhaustive</b></td><td>a new organizational concept either maps to an existing noun or the Lexicon gains an entry — never a synonym smuggled into prose</td><td>every noun does one job; every job has one noun</td><td>held, with a standing ruling that an overlapping outside vocabulary is cross-walked and never merged</td></tr>
@@ -409,7 +409,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <h3>Scribe</h3>
         <div class="role">Knowledge Curator &amp; Team Memory Keeper</div>
         <div class="motto">"Capture the decision. Keep the graph. Answer from memory."</div>
-        <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">The inward voice: where Herald tells the world, Scribe tells the team. It is the cure for a specific disease — knowledge is lossy, the graph is there, nobody writes it down. Every load-bearing decision, rejected tradeoff and small-hours runbook lands in the record as it happens, is deduplicated, superseded and linked so memory stays true rather than becoming a landfill, and is compiled into a graph any session can answer from. A grounded miss is explicit; recall never invents an uncited answer.</p>
+        <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">The inward voice: where Herald tells the world, Scribe tells the team. It is the cure for a specific disease — knowledge is lossy, the graph is there, nobody writes it down. Every load-bearing decision, rejected tradeoff and small-hours runbook lands in the record as it happens, is deduplicated, linked and ended by the record that supersedes it, so memory stays true rather than becoming a landfill, and is compiled into a graph any session can answer from. A grounded miss is explicit; recall never invents an uncited answer.</p>
         <div class="verbs code">scribe capture · graph compile · recall</div>
       </div>
       <div class="station">
@@ -620,7 +620,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <tr><td><b><span class="code">pitched</span></b></td><td class="muted">no row</td><td>the case was made; a deck exists</td><td>the derivation produces no count for this status, so the poster prints none — a status without a row is named, never guessed</td></tr>
         <tr class="hi"><td><b><span class="code">specified</span></b></td><td><span data-fact="dreams_specified">13</span></td><td>the contract exists and is settled — a Spec past draft, with its open questions answered</td><td>not "a Spec file exists": every Dream carries one from birth, so existence cannot separate this from <span class="code">dreamt</span></td></tr>
         <tr><td><b><span class="code">realized</span></b></td><td><span data-fact="dreams_realized">3</span></td><td>it runs</td><td>not exempt from the chain — work that runs without a contract gets its contract backfilled rather than grandfathered</td></tr>
-        <tr><td><b><span class="code">archived</span></b></td><td class="muted">no row</td><td>it ended — finished, superseded or consolidated into a parent</td><td>not "abandoned": the work may have been folded into a station's one chain and carried on there</td></tr>
+        <tr><td><b><span class="code">archived</span></b></td><td class="muted">no row</td><td>it ended — finished, replaced or consolidated into a parent</td><td>not "abandoned": the work may have been folded into a station's one chain and carried on there</td></tr>
         <tr><td><b>All Dreams</b></td><td><b><span data-fact="dreams_total">17</span></b></td><td>every file carrying a frontmatter status</td><td>the total is the tier, not the backlog — perpetual practices sit outside the lifecycle entirely, tended and never finished</td></tr>
       </tbody>
     </table>
@@ -841,7 +841,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       </div>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:34px; padding-top:20px; border-top:2px solid var(--color-bg); font-size:13.5px; font-weight:600;">
-      <span>Each of the three is a Charter rule, and each change to one lands as a recorded amendment with the superseded text quoted.</span>
+      <span>Each of the three is a Charter rule, and each change to one lands as a recorded amendment with the replaced text quoted.</span>
       <span style="opacity:0.75;">Amendment, never silent edit.</span>
     </div>
   </div>
@@ -907,7 +907,7 @@ table.tbl tr.hi td { background:#fbe4de; }
             <tr class="hi"><td><b>Escalation</b></td><td>a session meets a contradiction or a gap its frozen contract cannot settle</td><td>a human, in an interactive session that disambiguates the spec so the story can be re-driven</td></tr>
             <tr><td><b>Deferred work</b></td><td>a real finding surfaces that is outside this story's contract — recorded, never silently done and never silently dropped</td><td>a triage pass that verifies every open entry against the actual code before anything is bundled into a new story</td></tr>
             <tr><td><b>The plan's status</b></td><td>always — it is the one statement of a story's state, from draft to done</td><td><span class="code">tickets.py mark</span>, never a hand edit; a build ends at built and marshal marks done</td></tr>
-            <tr><td><b>Course correction</b></td><td>something material changes mid-sprint and the plan no longer describes the work</td><td>a written impact assessment across the PRD, epics, architecture and UX — a proposal, not a quiet re-scope</td></tr>
+            <tr><td><b>Course correction</b></td><td>something material changes mid-sprint and the plan does not describe the work</td><td>a written impact assessment across the PRD, epics, architecture and UX — a proposal, not a quiet re-scope</td></tr>
           </tbody>
         </table>
       </div>

@@ -40,7 +40,7 @@ The refresh run: one command re-derives the facts, the Infographic Deck and the 
 
 ## Scene 10 — The check
 
-The check judges structural drift only: a command, flag or path a page cites that the tree no longer has, a roster or verb list that moved, a retired capability shown live, a history marker, a derived file whose inputs changed. A count that moves with every merge is reported, never judged. It needs only the standard library and PyYAML, so it runs from a blobless clone; doctor runs it from its own checkout and holds the verdict.
+The check judges structural drift only: a command, flag or path a page cites that the tree does not have, a roster or verb list that moved, a retired capability shown live, a history marker, a derived file whose inputs changed. A count that moves with every merge is reported, never judged. It needs only the standard library and PyYAML, so it runs from a blobless clone; doctor runs it from its own checkout and holds the verdict.
 
 ## Scene 11 — Act IV — The product
 

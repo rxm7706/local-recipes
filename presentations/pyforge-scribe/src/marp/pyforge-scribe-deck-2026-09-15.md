@@ -57,7 +57,7 @@ Every handoff drops context. **An agent without the record makes it up — hallu
 
 The cure is a loop, run for a whole team: **capture → curate → compile → answer.**
 
-Each decision lands in the record as it happens; stale nodes are withheld, and a superseded record ends without being deleted (built into the compile; the capture flag is next); every named surface is rebuilt into one graph each night — no LLM, no network, no hand edits; and recall answers with a citation, or says plainly there is none.
+Each decision lands in the record as it happens; stale nodes are withheld, and a record a later one supersedes ends without being deleted (built into the compile; the capture flag is next); every named surface is rebuilt into one graph each night — no LLM, no network, no hand edits; and recall answers with a citation, or says plainly there is none.
 
 ---
 
@@ -111,7 +111,7 @@ Read at every start. **Rebuilt every night.**
 
 The differentiator: **curation**. A memory that only accumulates becomes a landfill that misleads.
 
-Scribe **never deletes**: the compile ends a superseded record's validity and keeps it queryable — the capture flag that declares one is next. It withholds a node whose source moved since the compile, and never answers without a citation — a wrong memory is corrected at the source, on the record.
+Scribe **never deletes**: the compile ends the validity of a record a later one supersedes and keeps it queryable — the capture flag that names the earlier record is next. It withholds a node whose source moved since the compile, and never answers without a citation — a wrong memory is corrected at the source, on the record.
 
 ---
 

@@ -60,7 +60,7 @@ The Pages site through one workflow, the pixi estate on one pin policy, the plat
 
 ## The promise
 
-Nothing the factory needs is missing — and nothing it no longer needs stays privileged.
+Nothing the factory needs is missing — and nothing it does not need stays privileged.
 
 **Provision the line. Hold the keys. Keep the lights on.**
 

@@ -40,7 +40,7 @@ One command files a rule into team memory, committed with the code; an index of 
 Memory, memlogs, retros, Specs, deck facts, git history and transcripts are rebuilt into one graph every night, unattended — derived, disposable, re-computable from the record.
 
 **Memory that stays true**
-One cited answer, the same for every operator and worktree. A superseded record ends and never vanishes (built into the compile; the capture flag is next); a node whose source moved since the compile is withheld rather than served stale.
+One cited answer, the same for every operator and worktree. A record a later one supersedes ends and never vanishes (built into the compile; the capture flag is next); a node whose source moved since the compile is withheld rather than served stale.
 
 ---
 

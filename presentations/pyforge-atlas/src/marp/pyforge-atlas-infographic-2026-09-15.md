@@ -34,7 +34,7 @@ Kedro dataflow over DuckDB and Parquet, scheduled by Dagster — **one plane** b
 
 # The road ahead
 
-**Now** the plane, the faces and the boards run; the kill switches retire on their cleanup date. **Next** nothing queued: the one recorded run and the estate source producer are blocked until the operator moves them; the attended events wait on an operator. **Later** the legacy retires on signed parity, and B rebuilds Atlas from its foundry seed, with A as its oracle.
+**Now** the plane, the faces and the boards run; the kill switches retire on their cleanup date. **Next** nothing queued: the one recorded run and the estate source producer are blocked until the operator moves them; the attended events wait on an operator. **Later** the `conda_forge_atlas` orchestrator retires on signed parity, and B rebuilds Atlas from its foundry seed, with A as its oracle.
 
 <!-- herald-ledger-band -->
 

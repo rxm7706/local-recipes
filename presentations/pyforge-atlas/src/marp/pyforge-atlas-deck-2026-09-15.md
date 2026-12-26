@@ -47,7 +47,7 @@ What a procedural orchestrator costs, and the declared dataflow Atlas is.
 
 ## The problem
 
-The legacy `conda_forge_atlas` orchestrator — still in the conda-forge-expert skill until recorded parity retires it — **ships real signal, but the cost is chronic.** Every phase hand-wires its own checkpointing, TTL and backoff; lineage is implicit; a coarse timeout can drop a phase and still score the run green.
+The `conda_forge_atlas` orchestrator — still in the conda-forge-expert skill until recorded parity retires it — **ships real signal, but the cost is chronic.** Every phase hand-wires its own checkpointing, TTL and backoff; lineage is implicit; a coarse timeout can drop a phase and still score the run green.
 
 Agents cannot safely extend a procedural monolith. **Agent-maintainability, not speed,** is why Atlas is a DAG.
 
@@ -204,7 +204,7 @@ Now, next and later — then the creed.
 
 **Next** — nothing queued. Blocked until the operator moves it: the one recorded run; a producer for the estate source; NFR citations. The attended events wait on an operator.
 
-**Later** — the legacy retires on signed parity; B rebuilds Atlas from its foundry seed with A as oracle; a new ecosystem arrives as a pipeline plus a module.
+**Later** — the `conda_forge_atlas` orchestrator retires on signed parity; B rebuilds Atlas from its foundry seed with A as oracle; a new ecosystem arrives as a pipeline plus a module.
 
 ---
 
