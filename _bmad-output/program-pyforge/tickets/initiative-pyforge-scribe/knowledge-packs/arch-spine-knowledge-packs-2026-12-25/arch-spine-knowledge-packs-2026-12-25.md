@@ -91,9 +91,10 @@ marks a ruling that another session says the operator gave and that no file on `
 | Twelve packs and 300 lines are defaults a repository may change, and the check prints the numbers in force | Rulings 8 and 21 | knowledge-packs:AD-4, knowledge-packs:AD-8 |
 | A step that starts a model session or sends anything outside runs on a person's ask, each time | The Dream's last Constraint; INV-3 | knowledge-packs:AD-3, knowledge-packs:AD-19, knowledge-packs:AD-20 |
 
-**Every invariant has a decision.** INV-1: AD-1. INV-2 and INV-6: AD-14. INV-3, INV-4 and INV-9: AD-3. INV-5: AD-1.
-INV-7, INV-8 and INV-14: AD-8. INV-10: AD-9. INV-11: AD-16. INV-12: AD-4. INV-13 and INV-15 to INV-18: AD-5. Each of
-these is a `knowledge-packs:` decision.
+**Every invariant has a decision.** INV-1: knowledge-packs:AD-1. INV-2 and INV-6: knowledge-packs:AD-14. INV-3,
+INV-4 and INV-9: knowledge-packs:AD-3. INV-5: knowledge-packs:AD-1. INV-7, INV-8 and INV-14: knowledge-packs:AD-8.
+INV-10: knowledge-packs:AD-9. INV-11: knowledge-packs:AD-16. INV-12: knowledge-packs:AD-4. INV-13 and INV-15 to
+INV-18: knowledge-packs:AD-5.
 
 **The folder and the tag carry the prefix (*reported*).** The first product's session reports that the operator ruled
 on 2026-12-25, for every product, that a product's folder under `src/domains/` and its release tag carry the
