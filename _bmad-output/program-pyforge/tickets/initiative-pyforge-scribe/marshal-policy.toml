@@ -314,6 +314,7 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml",
   "docs/reference/station-verify-commands.md",
   "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
 ]
 "56" = [
   "src/domains/pyforge-knowledge-packs/**",

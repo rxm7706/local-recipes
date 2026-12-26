@@ -3,8 +3,9 @@
 Each glob in a policy's ``[epic_surfaces]`` and ``[[landing_rules]].trigger_path_glob`` matches at least one tracked
 file (with the gate's own matcher, ``fnmatch``) or is listed below with its reason. A glob under a harness folder of
 links (``.claude/skills/``, ``.devin/skills/``) reds whatever it matches, since git tracks the link and nothing below
-it; the one exception is another station's skill-path line, listed with the Story that owns it. Both lists only
-shrink: an entry whose glob has left its file, or now matches, reds as stale.
+it; the one exception is another station's skill-path line, listed with the Story that owns it. Both lists
+shrink, but for a path a planned Story makes: an entry whose glob has left its file, or now matches, reds as
+stale.
 
 A glob that follows the store can still follow it too far: a Spec's memlog is now its initiative's ``.memlog.md``, and
 ``initiative-pyforge-*/.memlog.md`` also matches the memlogs of the PRD, architecture and brief folders (``*`` spans a
