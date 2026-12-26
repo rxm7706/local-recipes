@@ -1326,7 +1326,7 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   owner: warden
   severity: medium
   promoted: 2026-11-10 — cutover readiness plan (Story 26.2)
-  reason: Story 26.2 writes no new product test and edits no the initiative ticket (its Never); the SBOM half needs a ruling or a re-derive.
+  reason: Story 26.2 writes no new product test and edits no initiative ticket (its Never); the SBOM half needs a ruling or a re-derive.
   status: open
   verified: 2026-11-11 — still-open — `git grep -n -e job_report -e report_json -e sbom_json -- src/platform/tests 'src/shared/packages/*/tests'` exits 0 and every hit sets `report_json` by hand in src/platform/tests/test_warden_fleet_proposals.py; tasks.py:174 still returns `report_json, "{}", int(code)`.
 

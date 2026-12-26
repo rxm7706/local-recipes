@@ -80,7 +80,7 @@ deferred:
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py:1419
     severity: low
   - summary: >-
-      `test_challenge_harness.py`'s deny-glob table lost its case that a the initiative ticket is readable when lane M re-pointed it
+      `test_challenge_harness.py`'s deny-glob table lost its case that an initiative ticket is readable when lane M re-pointed it
     evidence: >-
       2026-12-18, the separate review of steward Story 165.9: the "not forbidden" the initiative ticket case became an initiative
       ticket path (line 155), while the commit said no assertion changed.
@@ -155,7 +155,7 @@ none (`type: chore`).
 `pyforge.core.planning_store`; the copy writes outside every checkout.
 
 **Never:** a tag, a push, a write in the primary checkout, a loop home or B; a hand edit of the `bmad:context` block,
-a the initiative ticket, a memlog, a Dream, a deferred-work ledger, a `tickets.toml`, a generated page or `.claude/hooks/pre-shell.py`.
+an initiative ticket, a memlog, a Dream, a deferred-work ledger, a `tickets.toml`, a generated page or `.claude/hooks/pre-shell.py`.
 
 ## Acceptance Criteria
 

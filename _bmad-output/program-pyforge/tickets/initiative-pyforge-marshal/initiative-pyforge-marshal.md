@@ -512,7 +512,7 @@ fold-exemption:
 - MARSHL-CAP-213: Marshal shall fold a detected non-loop completion into the tracked ledger, advancing the story's key out of `backlog` in `sprint-status-ledger.yaml`
 - MARSHL-CAP-214: A quick-dev'd story's spec shall receive the same durability guarantee that Story 4.1 gives a loop-landed story's spec
 - MARSHL-CAP-215: Marshal shall let an operator hand-pick a backlog story for `bmad-agent-dev` while that station's `bmad-loop` run is between stories or on a different story
-- MARSHL-CAP-216: Every the initiative ticket shall declare `surface:`, the repo paths and globs it governs, with existing kernels retrofitted
+- MARSHL-CAP-216: Every initiative ticket shall declare `surface:`, the repo paths and globs it governs, with existing kernels retrofitted
 - MARSHL-CAP-217: Marshal shall write a `bmad-agent-po` for each realized Dream in the wave order of `waves.md`, pilot first
 - MARSHL-CAP-218: A deterministic script shall report coverage, every tracked source file mapped to a spec surface or allowlist entry, and drift of governed files
 - MARSHL-CAP-219: Marshal shall prove regenerability by rebuilding a deleted governed module from its spec alone and passing the same verification the original passed

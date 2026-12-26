@@ -78,7 +78,7 @@ Each is cut from the card, not added to `AGENTS.md`: the root has no bytes to sp
 | 6a full local preflight before any push | Pre-PR Pre-flight Checklist | "before any push"; "PYFORGE_PREFLIGHT_SCOPE=full" |
 | 7a a station's two suites in its own env | Pre-PR Pre-flight Checklist | "Run both halves of the station's suite"; "-e pyforge-<station>" |
 | 7b `TMPDIR` on disk | Pre-PR Pre-flight Checklist (step 5) | "~/.cache/pyforge-preflight-tmp" |
-| 8a no hand edit of the initiative ticket, the ledger or the block | Policy; Pre-PR Pre-flight Checklist | "Never hand-edit a the initiative ticket"; "Never hand-edit `sprint-status-ledger.yaml`"; "refresh it with the skill, never by hand" |
+| 8a no hand edit of the initiative ticket, the ledger or the block | Policy; Pre-PR Pre-flight Checklist | "Never hand-edit an initiative ticket"; "Never hand-edit `sprint-status-ledger.yaml`"; "refresh it with the skill, never by hand" |
 | 8b memlog, then re-derive | Policy | "re-derive with `bmad-agent-po`" |
 | 9a review in another session | Behavioural guidelines | "never run as one persona in one session" |
 | 9b a failed review sends the story back | Behavioural guidelines | "a failed review sends the story back" |

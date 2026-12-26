@@ -59,7 +59,7 @@ Ticket: entry 2 of `tickets/tickets.toml` in this epic. Closes DW-steward-165-6.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never edit `pixi.toml`, `docs/how-to/pixi-tasks.md`, a the initiative ticket, a memlog, a Dream or a `tickets.toml`.
+- Never edit `pixi.toml`, `docs/how-to/pixi-tasks.md`, an initiative ticket, a memlog, a Dream or a `tickets.toml`.
 - Never write a store path literal in `src/`: the folder comes from `pyforge.core.planning_store.initiative_dir`.
 
 ## Acceptance Criteria

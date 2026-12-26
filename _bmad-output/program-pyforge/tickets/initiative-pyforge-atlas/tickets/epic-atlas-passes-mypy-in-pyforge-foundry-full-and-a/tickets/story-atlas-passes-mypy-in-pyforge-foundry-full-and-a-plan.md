@@ -304,7 +304,7 @@ Re-stamp them with a dated Currency reconciliation note, as
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-20 (AD-32), a `fix`, so no CAP is minted and no the initiative ticket text
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-20 (AD-32), a `fix`, so no CAP is minted and no initiative ticket text
   changes. Co-cited: `spec-pyforge-steward:STEWRD-CAP-153` (the lint/types gate), `spec-pyforge-steward:STEWRD-CAP-159` (the
   `pr-preflight` lane list) and `fnd:CUTOVR-CAP-13` (the laptop gate).
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-14 (foundry-full mypy) entry.

@@ -170,7 +170,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159: the preflight runs the lanes a PR gates on, each after its own
   dependencies (Story 88.1), selected from CI's rules (Story 71.2), with CI pauses (Story 99.5) and a touched scope
   (Story 103.6). This story refuses the one run shape in which a lane could never start. It mints no CAP and changes
-  no the initiative ticket.
+  no initiative ticket.
 - **Governance.** `preflight.py` and the two new tests are on `spec-pyforge-steward`'s surface, `preflight.py` also on
   `spec-pyforge-core`'s (every station's `src/`); `pixi.toml` has the co-governors `spec-surface-check` names; herald's
   four meta tests are on `spec-pyforge-herald`'s.
@@ -285,7 +285,7 @@ install and lane runner raise if reached. AC7 reads the live `pixi.toml`. No tes
 ## Binding
 
 - Parent Spec capability: a fix under `spec-pyforge-steward` STEWRD-CAP-159 (the preflight's run contract). No CAP is minted,
-  and no the initiative ticket text changes.
+  and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-16 (a selected lane strands its dependency)
   entry.
 - Epic: Epic 107 (new), Story 107.1; `epic-107` and `epic-107-retrospective` are minted with it. A new epic because

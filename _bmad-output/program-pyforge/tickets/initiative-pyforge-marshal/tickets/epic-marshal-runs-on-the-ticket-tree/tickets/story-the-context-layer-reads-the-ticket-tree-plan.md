@@ -87,7 +87,7 @@ tree. The `scribe=` seam takes fakes only; pin nothing on scribe's real node cou
 **Always:** each test first and red, its log in the lane's scratch; a fixture ticket tree is built with
 `pyforge.testing_kit.ticket_store`; no store-path literal in marshal's source (the one-resolver guard).
 
-**Never:** edit a the initiative ticket, memlog, `contract.md`, ledger, Dream, `tickets.toml` or `integration-layers.md` (its new
+**Never:** edit an initiative ticket, memlog, `contract.md`, ledger, Dream, `tickets.toml` or `integration-layers.md` (its new
 text goes to the lead); change 139.9's files; remove the Tier-3 path helpers doctor's Tier-3 table cites
 (`implementation_artifacts_relpath`, `epic_context_output_relpath`, `continuity_output_relpath`) without doctor's rows.
 

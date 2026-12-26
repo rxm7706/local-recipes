@@ -51,7 +51,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes steward's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the fold this story corrects.
-- No `spec-pyforge-steward` CAP is minted, and no the initiative ticket text changes.
+- No `spec-pyforge-steward` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, the 2026-10-25 (FR-1..FR-31 never got their arrows) entry; the operator's ruling of 2026-10-25 "Do rows 1-5 in one PR".
 
 ## Acceptance Criteria
@@ -87,7 +87,7 @@ Type / Effort / Deps: chore / S / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no the initiative ticket text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-25 (FR-1..FR-31 never got their arrows) entry.
 - Epic: Epic 110 (new), minted with this story. `epic-110` and `epic-110-retrospective` are minted with it. Epic 109
   is claimed by the open draft PR #2274.

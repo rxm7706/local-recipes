@@ -68,7 +68,7 @@ two listings whose equivalence is harder to show; the one-pattern change already
 **Never:**
 - Never move `_BUDGET_SECONDS = 5.0` (`test_check_speed_budget.py:74`) or change how the test measures.
 - Never drop a check, skip a plan or change a finding.
-- Never edit a the initiative ticket, a `.memlog.md`, a Dream, a `tickets.toml` or a deferred-work ledger from this build.
+- Never edit an initiative ticket, a `.memlog.md`, a Dream, a `tickets.toml` or a deferred-work ledger from this build.
 
 ## Acceptance Criteria
 

@@ -49,7 +49,7 @@ Type / Effort / Deps: chore / M / —.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, an initiative ticket or `sprint-status-ledger.yaml`.
 - Never run a bare `spec_surface_check.py --write-baseline`; Story 59.8 stamps each governing Spec scoped, once, last.
 - Never move a station's code, CLI or capability to make a page true: fix the page.
 

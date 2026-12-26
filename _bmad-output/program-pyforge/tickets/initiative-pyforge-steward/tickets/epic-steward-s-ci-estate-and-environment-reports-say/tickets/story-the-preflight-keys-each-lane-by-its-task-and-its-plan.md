@@ -116,7 +116,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (Stories 71.1-71.3, 71.6, 71.7, 71.8, 71.10, 99.5): the lane
   list read from `pixi.toml`, the lanes CI's rules select, concurrent lanes that share no mutable state, a journal of
   every lane's wall time and exit code, and the budget check that reads it. This story makes each of those hold for
-  two lanes of one task. It mints no CAP and changes no the initiative ticket.
+  two lanes of one task. It mints no CAP and changes no initiative ticket.
 - **Governance.** The four modules are on `spec-pyforge-steward`'s and `spec-pyforge-core`'s surfaces; the tests on
   `spec-pyforge-steward`'s (`scripts/.spec-surface-baseline.json`).
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
@@ -208,7 +208,7 @@ injected lane runners or `subprocess_argv_for_lane` scripts. None runs pixi.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-159 (the preflight: lane list, selection, concurrent runner,
-  journal, budget). No CAP is minted, and no the initiative ticket text changes.
+  journal, budget). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, its
   preflight lane identity addition.
 - Epic: Epic 103. Epics 71, 88, 90 and 98, which shipped STEWRD-CAP-159 and its fixes, are `done`.

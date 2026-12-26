@@ -70,7 +70,7 @@ requires the PyPI distribution `playwright`, which only `playwright-python` inst
 ### Living CAP citations
 
 - **Shipped behaviour.** `spec-pyforge-mason` MASON-CAP-18 (the local mirror as source of truth) and MASON-CAP-23 (recipe
-  lifecycle machinery), as for Story 29.1. No CAP is minted, and no the initiative ticket text changes.
+  lifecycle machinery), as for Story 29.1. No CAP is minted, and no initiative ticket text changes.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1).
 - **Origin.** `docs/dreams/pyforge-mason.md` Realization log, the 2026-10-12 (later) entry. Operator ask 2026-10-12:
   "Do this task here: Audit 16 recipes that depend on conda playwright".

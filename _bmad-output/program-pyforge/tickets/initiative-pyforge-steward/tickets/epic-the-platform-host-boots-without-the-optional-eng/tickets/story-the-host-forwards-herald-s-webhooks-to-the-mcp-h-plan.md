@@ -273,7 +273,7 @@ by the same ruling (its spec's banner).
   its own row, `blocked`. That flip is herald's write; this story never touches herald's ledger.
 - Deferred: `DW-steward-87-3-1` (the trigger that ends the split) is recorded with this mint and stays open.
 - Spec: the `spec-pyforge-steward`, `spec-pyforge-unifying-strategy`, `spec-python-foundry-cutover` and
-  `spec-mcp-era-isolation` memlogs record the ruling, the retirement of 87.2 and this mint. No the initiative ticket changes.
+  `spec-mcp-era-isolation` memlogs record the ruling, the retirement of 87.2 and this mint. No initiative ticket changes.
 - Surface: Epic 87's `[epic_surfaces]` entry holds every path in the Always list.
 
 ## Verification

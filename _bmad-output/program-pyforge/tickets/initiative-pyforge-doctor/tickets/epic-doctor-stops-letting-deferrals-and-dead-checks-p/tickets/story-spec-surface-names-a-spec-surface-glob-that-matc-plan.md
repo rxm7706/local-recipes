@@ -80,7 +80,7 @@ Type / Effort / Deps: feature / S / S-38.1.
 **Never:**
 - Do not change any Spec's `surface:` list here.
 - Do not change the existing drift, coverage or `stale-allowlist` findings.
-- Do not hand-edit any the initiative ticket.
+- Do not hand-edit any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -94,7 +94,7 @@ Type / Effort / Deps: feature / S / S-38.1.
 
 ## Code Map
 
-- `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` -- `_collect_surfaces` (l.2096) fills `specs[name]` with `globs` and a parallel compiled `res`; a Spec whose the initiative ticket fails to parse never enters `specs`, so it is never judged. `_check_spec_surface` (l.2191) returns `(findings, presumed)`; `gather_spec_surface` emits `presumed` as WARN rows and still emits the OK verdict when `findings` is empty. `_glob_to_re` (l.1663) is the one governing matcher: no brace expansion, a trailing `/` matches no file.
+- `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` -- `_collect_surfaces` (l.2096) fills `specs[name]` with `globs` and a parallel compiled `res`; a Spec whose initiative ticket fails to parse never enters `specs`, so it is never judged. `_check_spec_surface` (l.2191) returns `(findings, presumed)`; `gather_spec_surface` emits `presumed` as WARN rows and still emits the OK verdict when `findings` is empty. `_glob_to_re` (l.1663) is the one governing matcher: no brace expansion, a trailing `/` matches no file.
 - `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py` -- real tmp-git-repo fixtures (`_write_spec`, `_write_allowlist`, `_add_commit`); `test_stale_allowlist_entry_reports_fail` (l.169) is the sibling to mirror.
 - `pixi.toml` l.1357 -- `spec-surface-check` runs `python -m pyforge.doctor.sources spec-surface`, so AC 4 exercises this code. `scripts/spec_surface_check.py` is the mutation-only baseline script: out of scope.
 
@@ -167,7 +167,7 @@ Minted 2026-10-01 by operator ruling: the deferral burn-down's "stop the inflow"
 
 Status: done
 
-**Summary.** `spec-surface` now reports each `surface:` glob of a readable Spec that matches no tracked file as one non-gating `stale-surface` WARN naming the Spec and the glob. The new rows ride `presumed`, so the OK verdict, the exit code and every drift, coverage and `stale-allowlist` finding are unchanged. A glob is judged by `_glob_to_re`, the matcher governance itself uses, so trailing-slash and brace globs report dead. A Spec whose the initiative ticket could not be read is never in `specs` and is not judged. `pixi run -e pyforge-guild spec-surface-check` lists 25 `stale-surface` rows across 7 Specs and exits 0.
+**Summary.** `spec-surface` now reports each `surface:` glob of a readable Spec that matches no tracked file as one non-gating `stale-surface` WARN naming the Spec and the glob. The new rows ride `presumed`, so the OK verdict, the exit code and every drift, coverage and `stale-allowlist` finding are unchanged. A glob is judged by `_glob_to_re`, the matcher governance itself uses, so trailing-slash and brace globs report dead. A Spec whose initiative ticket could not be read is never in `specs` and is not judged. `pixi run -e pyforge-guild spec-surface-check` lists 25 `stale-surface` rows across 7 Specs and exits 0.
 
 **Files changed.**
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` — `_stale_surface_findings` plus its one call in `_check_spec_surface`; docstring note on `gather_spec_surface`.

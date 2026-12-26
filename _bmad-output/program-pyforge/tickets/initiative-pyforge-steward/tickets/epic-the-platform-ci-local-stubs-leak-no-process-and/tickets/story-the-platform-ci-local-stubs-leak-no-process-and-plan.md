@@ -128,7 +128,7 @@ Type / Effort / Deps: fix / S / none.
   from `pyforge-guild` (Story 63.6). Story 63.7 serialised its runs with a machine-wide lock and gave them a stub root
   to test against. Story 89.1 made a killed run unable to block the next, and made a timed-out wait name its holders.
   Story 96.1 synced its envs. This story fixes the leak in 63.7's stubs and the cost of 89.1's holder listing. It mints
-  no CAP and changes no the initiative ticket.
+  no CAP and changes no initiative ticket.
 - **Governance.** `scripts/platform-ci-local.sh` and the three test files are on `spec-pyforge-steward`'s surface
   (`scripts/.spec-surface-baseline.json`). No other Spec governs them.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag. It restores intended behaviour, and a flag
@@ -254,7 +254,7 @@ it started.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-152 (no station code assumes the `local-recipes` environment at
-  runtime), realized for this script by Stories 63.6, 63.7, 89.1 and 96.1. No CAP is minted, and no the initiative ticket text
+  runtime), realized for this script by Stories 63.6, 63.7, 89.1 and 96.1. No CAP is minted, and no initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (platform-ci-local stub leak) entry.
 - Epic: Epic 101 (new). Epics 63, 89 and 96, which shipped the script's lock, its kill safety and its env sync under

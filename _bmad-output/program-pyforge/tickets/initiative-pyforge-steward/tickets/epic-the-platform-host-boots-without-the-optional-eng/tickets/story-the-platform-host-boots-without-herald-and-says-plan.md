@@ -103,7 +103,7 @@ Type / Effort / Deps: fix / S / —.
 
 - **Shipped behaviour:** `spec-pyforge-unifying-strategy` UNIFY-CAP-10, "Failure is contained": a failing dependency degrades
   its caller instead of cascading. An optional station whose package is absent takes the whole host down today. The
-  seam is STEWRD-CAP-6's versioned station API (Story 43.2). This story mints no CAP and changes no the initiative ticket text.
+  seam is STEWRD-CAP-6's versioned station API (Story 43.2). This story mints no CAP and changes no initiative ticket text.
 - **pap:AD-2** (the host never imports `pyforge.*`): the helper takes module names as strings. The import-linter
   contract (`src/platform/pyproject.toml` `[tool.importlinter]`) reads import statements, so a string is outside its
   scope, as Story 19.1's load already is.

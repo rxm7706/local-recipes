@@ -177,7 +177,7 @@ deferred:
 ## Boundaries & Constraints
 
 - Epic 165's HARD boundaries and the converted-tree rules: no network step in any test, no real apply, no installer,
-  no edit of a the initiative ticket, memlog, ledger or `tickets.toml`; capability amendments are handed to the lead.
+  no edit of an initiative ticket, memlog, ledger or `tickets.toml`; capability amendments are handed to the lead.
 - The duty count does not move; no verb is added; `prove-landed` (STEWRD-CAP-13) and its gate stay Story 165.2's.
 - Provisioning's paths and refusals are Story 165.3's; Skill Forge's proof is Story 164.7's.
 - `contract.md` and `failure-modes.md` live under `_bmad-output/`, where this lane commits nothing but this plan: their
@@ -315,7 +315,7 @@ Built on lane `v7-w2-steward-b` from the base `b04c01cc82`; nothing under `_bmad
 
 ## Spec Change Log
 
-Handed to the lead, not applied here (this lane edits no the initiative ticket): STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-14 and STEWRD-CAP-15
+Handed to the lead, not applied here (this lane edits no initiative ticket): STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-14 and STEWRD-CAP-15
 amended for the v7 route; STEWRD-CAP-16 and STEWRD-CAP-17 retired, superseded by STEWRD-CAP-196; STEWRD-CAP-37's success restated for the v7
 rehearsal (the lead's call). Companion edits, each proven on a scratch copy: `contract.md` (the bmad-core row, the
 environment prose and rows, two dependency rows), `oracle-map.md` (STEWRD-CAP-9, 11, 15, 16, 17, 196), the `@next` section of

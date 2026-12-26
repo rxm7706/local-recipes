@@ -121,7 +121,7 @@ dataset already fetches.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-19 entry (the Vizro boards read their data).
 - Epic: Epic 37 (in progress). Closes DW-atlas-37-8-1.
 - Ledger key: `37-8-the-export-purls-lists-the-purl-artifacts`.

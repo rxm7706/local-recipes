@@ -74,7 +74,7 @@ finding 4), so a pool thread that sees a stop flag always finds its cause.
   - Story 88.1: a dependent of a red lane is journaled `cancelled` with `cancelled_by` the red lane;
   - Story 103.5: `cancelled_by_environment`, the red lane's environment; an interrupt names none.
 
-  This fix mints no CAP and changes no the initiative ticket text.
+  This fix mints no CAP and changes no initiative ticket text.
 - **Replaces Story 71.10 AC (4), and Story 105.1's matching clause.** A never-started lane now names the stop's
   cause. AC (4) held only for a lane the scheduler never submitted: the pool already named the cause for a lane it
   turned away. So one lane's journal differed by scheduling. Story 105.1 restated it for a deferred docs-site lane
@@ -207,7 +207,7 @@ each (AGENTS.md § Pre-PR item 5).
    the matrix and the Never clause, and pinned by
    `test_a_dependent_of_a_lane_turned_away_on_an_interrupt_names_interrupt` (both `--keep-going` states, ordered by
    events), red on `9fc4cb1c2b`.
-3. **should-fix, fixed.** The mint memlog entry said "No the initiative ticket, PRD or spine change" and listed neither the PRD
+3. **should-fix, fixed.** The mint memlog entry said "No initiative ticket, PRD or spine change" and listed neither the PRD
    and spine re-stamps nor the TEA matrix; a later memlog entry corrects it (the memlog is append-only).
 4. **nit, fixed.** `_on_sigint` set `cancel` before it recorded the cause; it now records the cause first, as the red
    path does.

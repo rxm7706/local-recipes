@@ -41,7 +41,7 @@ deferred: []
 - **The table is the contract.** `spec-pyforge-atlas`'s memlog carries the approved re-map (the 2026-10-25 decision
   entry "the approved re-map for Story 39.1", amended for the FR-6 row by the "amendment to the approved re-map"
   entry after the round-1 review): 23 headings, each `FR-n <- <new> (was CAP-k) [evidence]`. It was
-  derived from each CAP's full intent and success text at `86d1cdf3ee^` (this Spec's the initiative ticket cut those bullets to
+  derived from each CAP's full intent and success text at `86d1cdf3ee^` (this Spec's initiative ticket cut those bullets to
   their first line at the fold), the FR title and body, and, for FR-61..FR-68, the source Specs'
   own capabilities mapped through the `← spec-<old> CAP-k` provenance lines.
 - **The rewrite.** Each of the 23 headings' arrow is replaced, nothing else on the line. Two more fold-written lines
@@ -64,7 +64,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes atlas's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the atlas fold this story corrects.
-- No `spec-pyforge-atlas` CAP is minted, and no the initiative ticket text changes.
+- No `spec-pyforge-atlas` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-atlas.md` Realization log, the 2026-10-25 (the PRD's FR arrows were counted, not
   traced) entry; the operator's rulings of 2026-10-25.
 
@@ -107,7 +107,7 @@ Type / Effort / Deps: chore / S / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no the initiative ticket text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-25 (the PRD's FR arrows were counted, not
   traced) entry.
 - Epic: Epic 39 (new), minted with this story. `epic-39` and `epic-39-retrospective` are minted with it.

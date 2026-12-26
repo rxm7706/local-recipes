@@ -49,7 +49,7 @@ next one.
    2026-11-10 found it (MUST 3, which names the two places that still cite them: the Spec's "Consolidated 2026-08-02"
    note, line 96 then and 98 now, and spec-pyforge-herald:HERALD-CAP-30). The fold lost more than the three sections,
    and none of the rest was a typed entry of herald's memlog, so a re-derive from that memlog could not recover it.
-   From herald's own the initiative ticket at `4251c42229^`: the two station-level constraints and the two
+   From herald's own initiative ticket at `4251c42229^`: the two station-level constraints and the two
    station-level non-goals the consolidation note calls unchanged ("both Constraints/two of the Non-goals below");
    five more 2026-08-02 items of its Constraints and Non-goals (the constraints "Multi-surface readiness" and "No
    silent shipping", the non-goals "Replacing Moment 1", "Implementing automation yet" and "Marketing proclamation");

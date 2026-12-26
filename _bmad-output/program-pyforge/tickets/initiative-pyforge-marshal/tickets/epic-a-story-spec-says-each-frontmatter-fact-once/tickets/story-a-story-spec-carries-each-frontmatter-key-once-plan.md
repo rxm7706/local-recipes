@@ -92,7 +92,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 
 - **Shipped behaviour.** `spec-pyforge-marshal` MARSHL-CAP-161 (← `spec-marshal-single-story-dispatch` CAP-3): verification
   is marshal's, and Stories 83.9, 83.15 and 91.1 run their pre-verify steps under it. MARSHL-CAP-169 (← CAP-11) and CAP-275
-  read `followup_review_recommended` from the spec this step collapses. No CAP is minted and no the initiative ticket text
+  read `followup_review_recommended` from the spec this step collapses. No CAP is minted and no initiative ticket text
   changes.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: a spec whose keys mean two things is
   the defect, and a flag would keep it reachable.
@@ -156,7 +156,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 **Never:**
 - Never edit a file under `.claude/skills/` (installer-owned; `bmad-method install --action update` overwrites it).
 - Never round-trip a spec through a YAML serializer; the edit is line removal checked by a parse.
-- Never change a `status:`, `landing_review:` or ledger key to get past a gate, and never hand-edit a the initiative ticket or a
+- Never change a `status:`, `landing_review:` or ledger key to get past a gate, and never hand-edit an initiative ticket or a
   `sprint-status-ledger.yaml`.
 - Never change `_frontmatter_scalar`, the harness-done gate, `MRS-GATE-015` or the ruff and `environment.yaml` steps
   here.
@@ -185,7 +185,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-161 (← `spec-marshal-single-story-dispatch` CAP-3), with
-  MARSHL-CAP-169 (← CAP-11) and CAP-275. No CAP is minted, and no the initiative ticket text changes.
+  MARSHL-CAP-169 (← CAP-11) and CAP-275. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-11 (duplicate frontmatter keys in story
   specs) entry.
 - Architecture: AD-4, AD-8 and AD-33, unchanged.

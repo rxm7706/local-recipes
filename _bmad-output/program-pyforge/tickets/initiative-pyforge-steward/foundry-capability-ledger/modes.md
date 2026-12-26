@@ -133,7 +133,7 @@ written empty.
 | `spec` | derived | the Spec folder name without `spec-` |
 | `station` | derived | `extract.md` § Station rule |
 | `heading` | derived | the heading as `extract.md` normalises it |
-| `path` | derived | the Spec's the initiative ticket, relative to the repository root |
+| `path` | derived | the Spec's initiative ticket, relative to the repository root |
 | `mode` | decided | one of `modes`, by § The rules of 2026-11-10 |
 | `expiry` | decided | `A-only` rows only; a quoted string (§ Expiry) |
 | `state` | decided | `rebuild` rows only; one of `states`; `planned` until B starts |

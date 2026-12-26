@@ -47,7 +47,7 @@ silently accumulating.
   terminal Spec and a finding).
 - Content corrections (the `spec-golden-path-conda-blind-spot` open-question list, the
   `spec-intelligence-hub` rationale clause) are corrected to match what the named
-  Spec's own the initiative ticket says today, not restated from memory.
+  Spec's own initiative ticket says today, not restated from memory.
 - The new unit test resolves each entry's Spec status live (reads the tracked
   the initiative ticket), not against a frozen fixture, so it catches the next inert entry rather
   than only today's three.

@@ -133,7 +133,7 @@ Type / Effort / Deps: fix / M / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-152: `platform-ci-local` is a task a station shells to,
   reachable from `pyforge-guild` (Story 63.6). Story 63.7 made overlapping runs serialise on this lock, and its epics
   block promised that "a holder that died never blocks a later run". This story fixes the realization of shipped
-  behaviour, so it mints no CAP and changes no the initiative ticket.
+  behaviour, so it mints no CAP and changes no initiative ticket.
 - **Governance.** `scripts/platform-ci-local.sh` is on `spec-pyforge-steward`'s `surface:`.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the bug reachable.

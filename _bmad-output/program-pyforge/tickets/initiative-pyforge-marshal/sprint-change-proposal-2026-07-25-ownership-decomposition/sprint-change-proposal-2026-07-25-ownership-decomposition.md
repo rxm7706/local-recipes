@@ -48,7 +48,7 @@ A reader had no way to tell which number was live.
 | `tickets.toml` | New Epic 15 (delegating), Wave 6 row, Epic 10 corrections, 14 → 15 epics / 232 → 239 stories |
 | Five product projects | **None** — deliberately. Epic 15 cites them; it does not restate them. |
 | `architecture.md` | **Not modified** — and correctly so: the one defect reported against it was **retracted**, see § 5. |
-| Any the initiative ticket | **Not modified** — `bmad-agent-po` is their single writer. |
+| Any initiative ticket | **Not modified** — `bmad-agent-po` is their single writer. |
 
 ## 3. Recommended Approach — Direct Adjustment (chosen)
 

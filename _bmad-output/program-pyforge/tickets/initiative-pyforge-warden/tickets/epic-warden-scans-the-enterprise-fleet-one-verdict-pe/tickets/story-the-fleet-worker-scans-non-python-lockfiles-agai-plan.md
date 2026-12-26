@@ -72,7 +72,7 @@ Type / Effort / Deps: fix / M / S-16.6 (both change the queue in `proposals.py`)
   finding, while a PyPI or conda `vuln:` outcome in the same run still queues one.
 - **AC5 — Offline.** The scan runs osv-scanner with `--offline`; the suite opens no socket (fixture databases only).
 - **AC6 — The contract follows.** WARDEN-CAP-26 success names the per-ecosystem offline database and the ruled non-Python
-  proposal outcome through a `bmad-agent-po` re-derive; no the initiative ticket hand edit.
+  proposal outcome through a `bmad-agent-po` re-derive; no initiative ticket hand edit.
 - **AC7 — Green.** `pixi run -e pyforge-guild platform-ci-local -- --test` and
   `pixi run --frozen -e pyforge-warden pyforge-warden-test` pass.
 

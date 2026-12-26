@@ -51,7 +51,7 @@ the numbers.
 
 - **Shipped behaviour.** `spec-pyforge-doctor` DOCTOR-CAP-1 (the fast `doctor check` pre-flight) and NFR-4 (`doctor
   check`'s default run stays within the five-second pre-flight promise, and a benchmark test guards it). Story 1.5
-  shipped the benchmark, and Story 41.4 moved it to a warm median. No CAP is minted, and no the initiative ticket text changes.
+  shipped the benchmark, and Story 41.4 moved it to a warm median. No CAP is minted, and no initiative ticket text changes.
 - **No flag.** This is a test-only `fix` (`spec-feature-flag-governance` Q1).
 - **Origin.** `docs/dreams/pyforge-doctor.md` Realization log, 2026-10-12 (the speed budget under preflight load),
   and the operator's ask the same day: "yes, chain the doctor budget test fix too".
@@ -111,7 +111,7 @@ the numbers.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-doctor` DOCTOR-CAP-1 and NFR-4. No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capabilities: `spec-pyforge-doctor` DOCTOR-CAP-1 and NFR-4. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-12 (the speed budget under preflight load)
   entry.
 - Epic: Epic 44 (new), minted with this story.

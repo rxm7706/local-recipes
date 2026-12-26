@@ -102,7 +102,7 @@ Mode: in the EGM landing PR (marshal Story 113.7).
 
 **Never:**
 
-- Edit the PRD, re-derive MASON-CAP-4, or hand-edit any the initiative ticket or `sprint-status-ledger.yaml`.
+- Edit the PRD, re-derive MASON-CAP-4, or hand-edit any initiative ticket or `sprint-status-ledger.yaml`.
 - Append a repeated `--to`: an outward ship takes its targets from one flag only.
 - Change `--output`'s required shape or any other verb's flags.
 

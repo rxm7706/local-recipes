@@ -990,7 +990,7 @@ cutover.
 - **One decision is left to Story 83.1:** whether "a source reaches the planning store only through the adapter" is
   written as an AD when it lands, or stays a capability rule held by its guard. This section does not add it.
 - **What the spine names that the move retires.** The `sources/` modules listed in the dated counts above read
-  `tickets.toml`, a the initiative ticket, a sprint ledger or a story spec today; those counts and lists stay as written, as dated
+  `tickets.toml`, an initiative ticket, a sprint ledger or a story spec today; those counts and lists stay as written, as dated
   record. The Story that moves a module records it in its own reconciliation.
 - **Read-only holds (NFR-1).** Neither new source writes; the trace baseline is a tracked data file a Story stamps,
   never a source.

@@ -110,7 +110,7 @@ that govern it, then stamp scoped (AGENTS.md pre-PR item 5). Read every verdict 
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-34 (FR-56). No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-34 (FR-56). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-22 entry (CFE's tests never fetch
   conda-smithy's remote lint data).
 - Epic: Epic 26 (done). Story 26.2 is minted `done`, so `epic-26` stays `done` (operator rule 2026-10-04: a fix story

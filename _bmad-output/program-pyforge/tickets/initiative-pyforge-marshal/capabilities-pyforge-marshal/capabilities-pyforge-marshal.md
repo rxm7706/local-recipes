@@ -304,7 +304,7 @@ Replace the placeholder sentence with a real per-station role description in all
 
 ## MARSHL-CAP-72
 
-Regenerate Mason's and Herald's `project-context.md` in place (each is the sole copy at its path). Live re-check at execution time found the Dream's cited "real" counts (Mason 4/38, Herald 4/17) had themselves gone stale — the ledgers now show Mason 4/48 and Herald 4/27 (story inventories grew after the Dream's 2026-08-02 audit). Both files were also fabricated beyond the count: a generic "Choreography & Story Executor" /"Presentation Deck & Infographic Layer" role label, and reference paths pointing at a the initiative ticket/`architecture.md` that don't exist at those locations. Regenerated both with accurate role descriptions, live counts from `sprint-status-ledger.yaml`, and correct file paths. Success: Both files' claimed counts match `sprint-status-ledger.yaml`; all referenced paths exist.
+Regenerate Mason's and Herald's `project-context.md` in place (each is the sole copy at its path). Live re-check at execution time found the Dream's cited "real" counts (Mason 4/38, Herald 4/17) had themselves gone stale — the ledgers now show Mason 4/48 and Herald 4/27 (story inventories grew after the Dream's 2026-08-02 audit). Both files were also fabricated beyond the count: a generic "Choreography & Story Executor" /"Presentation Deck & Infographic Layer" role label, and reference paths pointing at an initiative ticket/`architecture.md` that don't exist at those locations. Regenerated both with accurate role descriptions, live counts from `sprint-status-ledger.yaml`, and correct file paths. Success: Both files' claimed counts match `sprint-status-ledger.yaml`; all referenced paths exist.
 
 ## MARSHL-CAP-73
 
@@ -882,7 +882,7 @@ An operator can hand-pick any backlog story for `bmad-agent-dev` while that stat
 
 ## MARSHL-CAP-216
 
-every the initiative ticket declares `surface:` — the repo paths/globs it governs; existing kernels (multi-loop-isolation, design-code-bridge) are retrofitted. Success: the checker (MARSHL-CAP-3) can enumerate every spec's surface; no spec without one.
+every initiative ticket declares `surface:` — the repo paths/globs it governs; existing kernels (multi-loop-isolation, design-code-bridge) are retrofitted. Success: the checker (MARSHL-CAP-3) can enumerate every spec's surface; no spec without one.
 
 ## MARSHL-CAP-217
 

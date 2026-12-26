@@ -62,7 +62,7 @@ Type / Effort / Deps: fix / XS / —.
 ### Living CAP citations
 
 - **Shipped behaviour.** `spec-pyforge-mason` MASON-CAP-23 (recipe lifecycle machinery): its success line is "the skill's
-  own meta-test suite is green". No CAP is minted, no FR moves, and no the initiative ticket text changes.
+  own meta-test suite is green". No CAP is minted, no FR moves, and no initiative ticket text changes.
 - **Cross-station.** `pyforge-doctor:DOCTOR-CAP-89` (Story 45.1) built the probe this test now stubs. No doctor file changes;
   a one-line follow-up note sits on `spec-pyforge-doctor`'s memlog.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` FTFLAG-CAP-1, Q1).

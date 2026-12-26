@@ -158,7 +158,7 @@ Type / Effort / Deps: fix / M / none.
 - **`spec-pyforge-steward` STEWRD-CAP-159** (the preflight runs the lanes CI's own rules select, read from
   `.github/workflows/*.yml`, never a second list). Story 71.2 built the reader and runs each workflow's `changes` job;
   this story makes those rules complete for the station-tests lane, so CI and `pr-preflight` both run a suite when what
-  it reads changes. It changes no behaviour STEWRD-CAP-159 names, so it needs no new CAP and no the initiative ticket change.
+  it reads changes. It changes no behaviour STEWRD-CAP-159 names, so it needs no new CAP and no initiative ticket change.
 - **Kinship, as Story 71.2 bound them:** `spec-pyforge-core` CORE-CAP-8 and CORE-CAP-10 (the station-tests lane, `core-test`'s
   gate and the full-ref base) and `spec-pyforge-testing-charter` TEST-CAP-3 (`testing-kit-test`'s gate). Their meta-tests
   read this workflow and must stay green; their rules are kept, not rewritten.
@@ -266,7 +266,7 @@ Type / Effort / Deps: fix / M / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-159, as built by Story 71.2 (lanes read from the workflows). No
-  CAP is minted, and no the initiative ticket text changes. Kinship: `spec-pyforge-core` CORE-CAP-8 / CORE-CAP-10 and
+  CAP is minted, and no initiative ticket text changes. Kinship: `spec-pyforge-core` CORE-CAP-8 / CORE-CAP-10 and
   `spec-pyforge-testing-charter` TEST-CAP-3.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-12 (station tests run when what they read
   changes) entry.

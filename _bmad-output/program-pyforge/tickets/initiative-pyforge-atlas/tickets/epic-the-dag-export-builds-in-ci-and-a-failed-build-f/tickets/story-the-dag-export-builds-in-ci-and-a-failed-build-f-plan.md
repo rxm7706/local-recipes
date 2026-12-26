@@ -255,7 +255,7 @@ was reconciled and stamped scoped, one `--spec` each):
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-62 (FR-70), a `fix`, so no CAP is minted and no the initiative ticket text
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-62 (FR-70), a `fix`, so no CAP is minted and no initiative ticket text
   changes by hand.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-17 entry (kedro-viz-publish's stub credentials
   drifted).

@@ -74,7 +74,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Acceptance Criteria
 
-- Given a fixture chain whose PRD is dated 2026-10-03, whose the initiative ticket is dated 2026-09-28, and whose memlog's contract
+- Given a fixture chain whose PRD is dated 2026-10-03, whose initiative ticket is dated 2026-09-28, and whose memlog's contract
   entries were committed on 2026-10-04 or earlier, followed by an `(event) Surface reconcile 2026-10-07 …` entry with
   frontmatter `updated: 2026-10-07T09:00` When `_currency` runs for 2026-10-07 Then there is no `feeds spec→prd`
   finding.

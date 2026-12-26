@@ -98,7 +98,7 @@ Flag: none (a chore).
 
 **Never:**
 - Never run `marshal adapters sync` or `conform` on a real loop home.
-- Never edit `pyforge.testing_kit.cfe_surface` (steward's), a the initiative ticket, a memlog or a ledger.
+- Never edit `pyforge.testing_kit.cfe_surface` (steward's), an initiative ticket, a memlog or a ledger.
 
 ## Acceptance Criteria
 

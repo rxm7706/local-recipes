@@ -26,7 +26,7 @@ because Epic 106, the last STEWRD-CAP-159 fix, is `done`. *(Revised at review, 2
 dependency in; the orchestrator's ruling dropped that for the refusal alone. The re-review added the
 `--ignore-ci-pauses` case. The story spec's change log records why.)*
 **HARD boundaries:**
-- A fix: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), no the initiative ticket change.
+- A fix: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), no initiative ticket change.
 - The lanes CI's rules select, the journal and the exit codes do not change: a stranded run is refused with
   `EXIT_CONFIG` (2), the code every config refusal already uses, before any install or lane, and journals nothing. The
   run set is never widened beyond the selection, and the scheduler loop is not restructured.

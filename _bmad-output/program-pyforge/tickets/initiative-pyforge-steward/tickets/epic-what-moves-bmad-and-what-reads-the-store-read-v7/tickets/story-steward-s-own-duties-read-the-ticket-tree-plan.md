@@ -89,7 +89,7 @@ S-164.10, marshal:S-139.1. Flag: none (`type: chore`).
 
 **Always:** each new test red first, its log in the lane's scratch folder; the store reached through the resolver.
 
-**Never:** edit a the initiative ticket, memlog, initiative ticket, companion, ledger or `tickets.toml`; touch another lane's
+**Never:** edit an initiative ticket, memlog, initiative ticket, companion, ledger or `tickets.toml`; touch another lane's
 baseline group; weaken, skip or delete a test.
 
 ## Acceptance Criteria

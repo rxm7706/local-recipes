@@ -268,7 +268,7 @@ a way that breaks a uniform regex, HALT with blocking condition
   — the governing the initiative ticket (MASON-CAP-21). Its `open_questions` entry
   ("Catalog file home: `.claude/skills/conda-forge-expert/config/` vs
   `data/` — decide at 7.1 (it is derived+tracked, so config-side).") is
-  RESOLVED by this spec: `config/`. No the initiative ticket edit needed by this story —
+  RESOLVED by this spec: `config/`. No initiative ticket edit needed by this story —
   the resolution is recorded here in the Design Notes below for traceability.
 
 ## Tasks & Acceptance

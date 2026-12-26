@@ -159,7 +159,7 @@ PRD loaded and read completely: `../prd-pyforge-marshal-2026-07-25/prd-pyforge-m
 - FR-57: Version and capability reporting (Marshal + harness).
 - FR-58: Upstream contribution register. *(Updated 2026-08-01: non-POSIX-multiplexer entry closed as delivered — upstream v0.9.0 shipped a Windows psmux backend.)*
 
-**Total FRs: 60** (FR-1..FR-58 + FR-59, FR-60; no gaps, no reused numbers, IDs stable per the initiative ticket's CAP-N discipline).
+**Total FRs: 60** (FR-1..FR-58 + FR-59, FR-60; no gaps, no reused numbers, IDs stable per initiative ticket's CAP-N discipline).
 
 ### Non-Functional Requirements Extracted
 

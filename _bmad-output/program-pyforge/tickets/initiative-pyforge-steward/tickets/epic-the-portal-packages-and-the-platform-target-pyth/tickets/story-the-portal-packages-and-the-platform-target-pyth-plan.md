@@ -275,7 +275,7 @@ Type / Effort / Deps: feature / M / S-93.1.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-153, as built by Story 66.1 and extended by Story 93.1; pap:PLTFRM-CAP-5
-  for the platform environment. No CAP is minted, and no the initiative ticket text changes.
+  for the platform environment. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (Python 3.14 floor for the portal packages
   and the platform) entry.
 - Epic: Epic 95 (new). Epic 66, which built the check, is `done`, so this story opens its own epic. `epic-95` and

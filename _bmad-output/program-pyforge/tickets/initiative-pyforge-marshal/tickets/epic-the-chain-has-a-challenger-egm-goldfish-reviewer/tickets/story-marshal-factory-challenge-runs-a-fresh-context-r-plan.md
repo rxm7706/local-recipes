@@ -63,7 +63,7 @@ Type / Effort / Deps: feature / L / none.
 - Read the key only through `pyforge.core.flags`; spell it literally at the read site.
 
 **Never:**
-- Never make a model call from Marshal; never invoke an EGM skill through `Skill`; never pass `AGENTS.md`, `CLAUDE.md`, a memlog or session text to a reviewer; never mint a new exit code; never write a ledger, a the initiative ticket or a story spec's `status`; never run `egm-bootstrap`.
+- Never make a model call from Marshal; never invoke an EGM skill through `Skill`; never pass `AGENTS.md`, `CLAUDE.md`, a memlog or session text to a reviewer; never mint a new exit code; never write a ledger, an initiative ticket or a story spec's `status`; never run `egm-bootstrap`.
 
 </intent-contract>
 

@@ -650,7 +650,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
     initiative ticket or `sprint-status-ledger.yaml`; no flag, since ruling (d) lands the move in one pull request.
     **Ruled later the same day** (steward's entry "The operator rules how the move's Stories are built, landed and
     judged", which records the operator's rulings (l) to (p)): the question this entry left first, what the rule
-    "Never hand-edit a the initiative ticket" becomes when the container ticket is the Spec, is answered by (n),
+    "Never hand-edit an initiative ticket" becomes when the container ticket is the Spec, is answered by (n),
     "Through bmad-agent-po (Recommended)". The text under that choice, the choice's text (scribe's proposal, which the
     question named as the first option; the plan reads the pick of that option as ruling it, the session's reading,
     and the operator's confirmation (q) does not cover it): a container ticket's requirement and invariant lines are
@@ -752,9 +752,9 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   scribe's compiled skill by a `.claude/skills/` path, and Story 44.11 re-points that reader with scribe's others
   (ruling (bd)). The PRD amends FR-16, FR-53, FR-57, FR-58 and FR-59 in place and
   registers none. Epic 44 keeps its eleven Stories and their keys; Stories 44.3, 44.7 and 44.10 are retitled, and a
-  key keeps the slug of the title it was minted with. Epic 45 is new, with Stories 45.1 and 45.2. The the initiative ticket render
+  key keeps the slug of the title it was minted with. Epic 45 is new, with Stories 45.1 and 45.2. The initiative ticket render
   is prepared as a script with a `--check` mode and is not written by this entry's session.
-  **Constraints:** those of the entry above hold, and: a ruling is cited by its label; no the initiative ticket and no ledger is
+  **Constraints:** those of the entry above hold, and: a ruling is cited by its label; no initiative ticket and no ledger is
   edited by hand, and no `blocked` key is flipped; scribe writes no real folder into a harness folder and no link at
   all, the links being the Skills CLI's and steward's Story 164.9's; the layout and its check are steward's and are
   not repeated in scribe's suite; the prefix table is cited from steward's Story 164.4 and never copied; a dated

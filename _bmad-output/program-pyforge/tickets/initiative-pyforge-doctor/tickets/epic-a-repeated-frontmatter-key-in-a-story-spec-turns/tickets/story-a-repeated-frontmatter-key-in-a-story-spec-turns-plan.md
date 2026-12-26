@@ -116,7 +116,7 @@ The source tests build real temporary git repositories with tracked specs, as
 **Never:**
 - Never edit a story spec to clear a finding here; the cleanup is marshal Story 96.1's.
 - Never change `_frontmatter_parse_text`, `_frontmatter_parse` or any existing source's verdict.
-- Never hand-edit a generated docs page, a the initiative ticket or a `sprint-status-ledger.yaml`.
+- Never hand-edit a generated docs page, an initiative ticket or a `sprint-status-ledger.yaml`.
 
 **Residual risk:**
 - A story spec that `git ls-files` cannot see (a Tier-3 draft) is not read. It is checked once it is promoted into
@@ -132,13 +132,13 @@ The source tests build real temporary git repositories with tracked specs, as
 | `"status":` and `status:` | one FAIL | 1 |
 | the fence never closes, or the block does not load | one WARN `frontmatter-unreadable` | 0 |
 | no frontmatter at all | nothing | 0 |
-| an untracked spec, a the initiative ticket or a file outside `specs/` with a repeat | nothing | 0 |
+| an untracked spec, an initiative ticket or a file outside `specs/` with a repeat | nothing | 0 |
 
 </intent-contract>
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-doctor` DOCTOR-CAP-81, with DOCTOR-CAP-86. No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capabilities: `spec-pyforge-doctor` DOCTOR-CAP-81, with DOCTOR-CAP-86. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-11 (duplicate frontmatter keys in story
   specs) entry.
 - Epic: Epic 42 (new). Epic 28, which shipped DOCTOR-CAP-81's reader, is `done`, and this story waits on another station, so
@@ -240,7 +240,7 @@ So that a repeat never lands again, whoever wrote it.
 **Given** `a21524e9d6`, where a duplicate-key-detecting YAML loader finds 40 repeats in 37 of the 1,407 tracked story specs with frontmatter (`followup_review_recommended` 29, `review_loop_iteration` 11; doctor's own `spec-21-7`, `spec-34-6`, `spec-41-4`, `spec-41-6` and `spec-6-13` among them) and none in the other 900 tracked frontmatter files under `_bmad-output/` and `docs/`; herald 29.2 reads `followup_review_recommended: true`, then `false`, so `deferred-work` (DOCTOR-CAP-86) reads `false` where marshal reads `true`; and no source reports a repeat
 **When** `detectors-ci` runs on a tree with a tracked story spec that repeats a frontmatter key, at any depth or in either quoting
 **Then** the new `frontmatter-duplicate-keys` source fails once per repeat, naming the file, the key (a dotted path when nested), both lines and both values, with marshal Story 96.1's remedy; `detectors-ci` exits 1; a block it cannot bound or load is one WARN naming the file; a clean tree gives the OK row
-**And** an untracked spec, a the initiative ticket and a file outside `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` are not read; after marshal 96.1 the live tree, `detectors-ci` and `docs-currency-check` exit 0; every existing source's verdict is unchanged; removing the check, dropping the registry row, or reporting a repeat as WARN each fails a test (mutation)
+**And** an untracked spec, an initiative ticket and a file outside `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` are not read; after marshal 96.1 the live tree, `detectors-ci` and `docs-currency-check` exit 0; every existing source's verdict is unchanged; removing the check, dropping the registry row, or reporting a repeat as WARN each fails a test (mutation)
 **Status:** done (marshal 96.1 landed on `main` 2026-10-11; flipped from `blocked` under the operator's 2026-10-11 pre-authorization "authorized - flip 42.1 once 96.1 lands")
 
 ## Covers

@@ -87,7 +87,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not rewrite any ledger line.
 - Do not fail a line dated before the cutoff.
-- Do not hand-edit any the initiative ticket.
+- Do not hand-edit any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 

@@ -195,7 +195,7 @@ Type / Effort / Deps: fix / S / none.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-9, a `fix`, so no CAP is minted and no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-9, a `fix`, so no CAP is minted and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-18 entry (the atlas CLI has no verbs).
 - Epic 33 / Story 33.1 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`; ledger keys `epic-33`, `epic-33-retrospective`,
   `33-1-the-atlas-cli-reaches-the-verbs-its-contracts-name`.

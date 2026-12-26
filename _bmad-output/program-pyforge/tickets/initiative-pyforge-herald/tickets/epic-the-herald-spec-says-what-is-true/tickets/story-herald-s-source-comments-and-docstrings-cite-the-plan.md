@@ -201,7 +201,7 @@ in the same change, because `deferred-work-check` refuses a frontmatter deferral
 
 The map used at build. In this section a bare `CAP-n` is spec-pyforge-herald's, and a pre-fold id carries its own
 Spec's name. Each pre-fold id became the spec-pyforge-herald id that absorbed it. The 2026-09-17 remint table
-(`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/rekey-2026-09-17.md`, and the `←` provenance on each the initiative ticket CAP heading) gives:
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/rekey-2026-09-17.md`, and the `←` provenance on each initiative ticket CAP heading) gives:
 
 - spec-design-sync-loop CAP-1, CAP-2, CAP-3, CAP-5, CAP-6 and CAP-8 → HERALD-CAP-29, HERALD-CAP-30, HERALD-CAP-31, HERALD-CAP-33, HERALD-CAP-34 and
   HERALD-CAP-36.

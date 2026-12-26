@@ -52,7 +52,7 @@ passes on the tree it lands on.
 
 - **Shipped behaviour.** `spec-pyforge-doctor` DOCTOR-CAP-89 (Story 45.1, the ci-pause-drift source and its `fleet-picture`
   probe, the first one this test missed) and DOCTOR-CAP-91 (Story 48.2, the Pages-liveness probe, the second). No CAP is
-  minted, and no the initiative ticket text changes. The PRD and the architecture spine each gain a dated currency section and no
+  minted, and no initiative ticket text changes. The PRD and the architecture spine each gain a dated currency section and no
   FR or AD (the spec-to-PRD edge went stale on this mint).
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1).
 - **conda-forge-expert Rule 2.** The test sits under `.claude/skills/conda-forge-expert/`, so the CFE retro lands with
@@ -116,7 +116,7 @@ passes on the tree it lands on.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-89 (Story 45.1). No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-89 (Story 45.1). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-22 (the fleet-picture probe guard) entry.
 - Epic: Epic 45 (done). Story 45.3 is minted `done`, so `epic-45` stays `done`. 45.2 was the unlanded branch's number.
 - Ledger key: `45-3-the-fleet-picture-meta-test-names-every-probe-main-calls`.

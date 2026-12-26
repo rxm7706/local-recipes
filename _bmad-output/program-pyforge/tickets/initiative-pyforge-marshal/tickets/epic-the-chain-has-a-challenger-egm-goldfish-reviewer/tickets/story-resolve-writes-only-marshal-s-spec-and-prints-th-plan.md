@@ -206,7 +206,7 @@ plus the two this story appended). No write outside `spec-pyforge-marshal`; no n
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. The review's one failure, AC6, is closed except for the the initiative ticket render and the two self-validate
+Status: blocked. The review's one failure, AC6, is closed except for the initiative ticket render and the two self-validate
 passes that follow it. This is the blocker Stories 113.8, 113.10, 113.11 and 113.12 hit. Earlier in this session the
 auto-mode classifier refused the script-render route (`[Auto-Mode Bypass]`, Story 113.8's fix). That route is the only
 way a `bmad-agent-po` render reaches the initiative ticket under the `pre-shell.py` hook, and it needs the operator's go-ahead (the
@@ -234,7 +234,7 @@ PR #1605 precedent). This round did not attempt the write. No code changed.
     - The Constraints at `the initiative ticket:1154` and `:1158` are unchanged (the script asserts both, once, before and after).
   - The anchor-asserting render script is
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_13.py`.
-    It takes the the initiative ticket path as its argument; `--dry-run` checks without writing. It changes 4 lines: the
+    It takes the initiative ticket path as its argument; `--dry-run` checks without writing. It changes 4 lines: the
     frontmatter `updated:` note and MARSHL-CAP-303's definition, intent and success lines.
   - The script asserts:
     - every needle occurs once; the intent and success needles are the two lines after MARSHL-CAP-303's definition;

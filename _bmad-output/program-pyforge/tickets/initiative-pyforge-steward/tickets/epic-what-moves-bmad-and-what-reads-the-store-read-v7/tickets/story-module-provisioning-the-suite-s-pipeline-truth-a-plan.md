@@ -185,7 +185,7 @@ Ledger key: `165-3-module-provisioning-the-suite-s-pipeline-truth-and-the-sessio
 **Never:**
 - Never run a real provisioning, install, setup, Skill Forge compile or the Skills CLI; never write under `.agents/skills/`, `_bmad/`, the lock or a module record of the worktree.
 - Never weaken the lock rule of Story 164.13: no steward writer overwrites a locked name.
-- Never edit a the initiative ticket, memlog, ledger, `tickets.toml`, `contract.md`, `oracle-map.md`, the adoption register, `install-class-playbook.md` or `install-matrix.md`: the lead applies the rows handed back.
+- Never edit an initiative ticket, memlog, ledger, `tickets.toml`, `contract.md`, `oracle-map.md`, the adoption register, `install-class-playbook.md` or `install-matrix.md`: the lead applies the rows handed back.
 - Never touch `upgrade.py` (Story 165.1's lane), `pixi.toml`, `pixi.lock` or `environment.yaml`.
 
 ## Acceptance Criteria

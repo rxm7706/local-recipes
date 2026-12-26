@@ -106,7 +106,7 @@ Flag: none (`type: chore`).
 - The clone lives in the lane's clones folder on disk and is deleted before the hand-back.
 
 **Never:**
-- Edit `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, a settings or permission file, a the initiative ticket,
+- Edit `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, a settings or permission file, an initiative ticket,
   a memlog, an archive or a ledger; build Story 165.9's full gates or its way back.
 
 ## Acceptance Criteria

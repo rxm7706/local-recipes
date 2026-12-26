@@ -529,7 +529,7 @@ secret-leak rewrite is left behind by construction. Red-team MEDIUM band: **R-17
 by steward ("Epic **48** candidate" — 45–47 went to eval-quality and the bmad-suite lifecycle; the
 five `DW-RT-2026-09-02-2..6` entries still say 45 and are owner-less until re-pointed) and never
 block Phase 1. The evergreen Spec is not
-re-derived: its the initiative ticket is hand-edited past its memlog and `bmad-agent-po` is its single writer.
+re-derived: its initiative ticket is hand-edited past its memlog and `bmad-agent-po` is its single writer.
 
 | Phase | Story | Do | Done when | Gate |
 |---|---|---|---|---|

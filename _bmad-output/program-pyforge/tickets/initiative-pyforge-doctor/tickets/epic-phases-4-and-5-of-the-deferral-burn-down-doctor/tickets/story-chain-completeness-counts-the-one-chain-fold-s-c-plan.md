@@ -71,7 +71,7 @@ Type / Effort / Deps: fix / S / —.
 ## Acceptance Criteria
 
 - Given the live tree When `board.gather_chain_completeness(repo_root)` runs Then no `spec-not-decomposed` finding
-  names `spec-pyforge-warden`, while warden's DOCTOR-CAP-23..DOCTOR-CAP-26 still read `ready` in its the initiative ticket. None names
+  names `spec-pyforge-warden`, while warden's DOCTOR-CAP-23..DOCTOR-CAP-26 still read `ready` in its initiative ticket. None names
   `spec-pyforge-atlas`, `spec-pyforge-doctor`, `spec-pyforge-marshal`, `spec-pyforge-scribe` or
   `spec-pyforge-steward` either. A live-tree test in `tests/unit/test_sources_board.py` asserts it.
 - Given a project whose Spec declares DOCTOR-CAP-1..3 and whose `tickets.toml` `## Fold provenance (2026-09-17)` section cites

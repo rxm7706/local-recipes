@@ -36,7 +36,7 @@ guild initiative and keep the `governance` row.
 
 ## Boundaries & Constraints
 
-- No edit to the ticket tree, the id map, a the initiative ticket, a memlog or `docs/map.yaml` (its `sources:` row for the page is
+- No edit to the ticket tree, the id map, an initiative ticket, a memlog or `docs/map.yaml` (its `sources:` row for the page is
   handed to the lead).
 - A fixture store is built with `pyforge.testing_kit.ticket_store`, never by hand.
 

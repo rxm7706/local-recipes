@@ -138,7 +138,7 @@ Type / Effort / Deps: feature / S / — (cross-station gate: herald 37.1, held a
 - **STEWRD-CAP-12** (Access is revocable). Who sees a row comes from the request's IdP roles, as for every portal page.
 - **STEWRD-CAP-13** (Behaviour flips without a redeploy). The flag is read per request from the one tree (canopy:AD-11).
 - **pap:AD-2.** `src/platform/` never imports `pyforge.*`.
-- **No CAP is minted,** and no the initiative ticket text changes. The story is `type: feature`, a new page, so it carries a flag
+- **No CAP is minted,** and no initiative ticket text changes. The story is `type: feature`, a new page, so it carries a flag
   under `spec-feature-flag-governance` Q1, and none of the `flag-exempt` values fits.
 - **Origin.** The steward Dream's 2026-10-11 (stations index) entry.
 
@@ -289,7 +289,7 @@ Type / Effort / Deps: feature / S / — (cross-station gate: herald 37.1, held a
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-unifying-strategy` UNIFY-CAP-3 (the portals), with STEWRD-CAP-10 (the absent reason),
-  STEWRD-CAP-12 (who sees a row) and STEWRD-CAP-13 (the flag). No CAP is minted, and no the initiative ticket text changes.
+  STEWRD-CAP-12 (who sees a row) and STEWRD-CAP-13 (the flag). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (stations index) entry.
 - Architecture: pap:AD-2 and canopy:AD-11, unchanged.
 - Epic: Epic 91 (new). Epic 87 holds fixes that let the host boot without an optional engine, and this is a feature

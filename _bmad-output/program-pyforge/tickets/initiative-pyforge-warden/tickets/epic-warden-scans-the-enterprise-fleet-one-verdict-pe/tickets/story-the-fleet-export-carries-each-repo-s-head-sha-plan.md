@@ -146,7 +146,7 @@ ACs: AC1 (`test_inventory_three_repos`, `test_real_client_run_is_get_only_and_ne
 `test_real_client_failure_never_carries_the_token` and `test_any_other_tip_read_failure_fails_the_whole_listing`);
 AC3 (`test_a_repo_with_no_tip_is_skipped_never_listed`, `test_a_repo_with_no_tip_is_skipped_with_its_reason`);
 AC4 (`test_export_meets_the_atlas_sensor_acceptance_rule`); AC5 (leak-guard tests green; fixtures name `example-org`
-only); AC6 (memlog event appended stating the WARDEN-CAP-26 success change for the `bmad-agent-po` re-derive; no the initiative ticket edit);
+only); AC6 (memlog event appended stating the WARDEN-CAP-26 success change for the `bmad-agent-po` re-derive; no initiative ticket edit);
 AC7 (below).
 
 Commands (exit codes read from `$?`):

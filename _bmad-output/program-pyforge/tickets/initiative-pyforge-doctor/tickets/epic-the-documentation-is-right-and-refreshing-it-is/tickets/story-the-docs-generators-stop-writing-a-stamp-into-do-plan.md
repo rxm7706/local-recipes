@@ -56,7 +56,7 @@ docs-map schema no longer names `stamp`, so a stray one is a schema error and no
 `tree` with its `-dirty` rule, `head_stamp` and `stamped_render` unchanged); remove the existing `stamp:` keys by a
 script, not by hand.
 
-**Never:** edit a the initiative ticket, a memlog, `.claude/memory/`, `AGENTS.md`, a generated page or `docs/MAP.md` (the lead
+**Never:** edit an initiative ticket, a memlog, `.claude/memory/`, `AGENTS.md`, a generated page or `docs/MAP.md` (the lead
 regenerates); touch `scripts/docs_bmad_estate.py` (its generator is scribe's CLI and never wrote a map stamp); change
 doctor's `sources/store.py`, `board.py` or `capability_effect.py`, `scripts/flag_inventory.py` (lane b).
 

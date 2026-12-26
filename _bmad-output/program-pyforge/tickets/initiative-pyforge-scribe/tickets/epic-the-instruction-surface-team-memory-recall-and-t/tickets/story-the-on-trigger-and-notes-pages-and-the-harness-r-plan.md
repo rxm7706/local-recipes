@@ -234,7 +234,7 @@ live 391 passed, 1 skipped, 0 failing (24 new cases). New failing ids: none. Rep
   `bmad-agent-po`, never with story specs.` -> `it starts with a Dream seed, the initiative ticket and its memlog, never
   with plans.`; line 140, the kept `When` cell `(`bmad-agent-pm`, `bmad-agent-po`, persona planning)` ->
   `(`bmad-agent-pm`, `bmad-agent-po`, persona planning)`; line 26, inside the `bmad:context` block (through
-  `bmad-project-context` only): `Never hand-edit a the initiative ticket; append to its `.memlog.md` and re-derive with
+  `bmad-project-context` only): `Never hand-edit an initiative ticket; append to its `.memlog.md` and re-derive with
   `bmad-agent-po`.` -> `Never hand-edit a container ticket's requirement or invariant lines; they change only through
   `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first.`
 - `.github/workflows/pyforge-station-tests.yml`, `scribe_live_paths` and the `paths:` lists: add

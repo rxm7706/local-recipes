@@ -29,7 +29,7 @@ The refresh run after the move. The dossier, the ten station decks (the eight st
 `pyforge-unifying-strategy`), the agentic-SDLC deck and herald's eight docs pages describe the chain the estate runs
 on: the foundry seed is the Dream, the initiative ticket and that ticket's memlog; the program holds nine initiatives
 and eighteen Specs; a skill is named at its path under `.agents/skills/`; a capability is cited by its prefixed id.
-No page teaches a sprint ledger, an `tickets.toml` or a the initiative ticket that no longer exists. `herald deck sync-all`
+No page teaches a sprint ledger, an `tickets.toml` or an initiative ticket that no longer exists. `herald deck sync-all`
 re-derives every file whose inputs moved, a second run writes nothing, and `scripts/deck_currency.py --root . --json`
 prints the verdict `current`. A new wording test holds the dossier, each station deck's `facts.yaml`, `README.md` and
 `src/` files and the eight docs pages to no retired name outside a tracked kept list that only shrinks.

@@ -59,4 +59,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 44-9-mason-submits-to-conda-forge | blocked | yes |
 | 87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it | blocked | yes |
 
-No the initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
