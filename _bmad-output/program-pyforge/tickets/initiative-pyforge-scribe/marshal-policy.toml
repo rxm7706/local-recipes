@@ -299,13 +299,15 @@ verify_commands = [
 
 # Knowledge packs, the product built in its own folder (epics 56 to 70). Each Story file declares a
 # `surface`, and marshal narrows this entry by exact string: a path a Story adds goes in both places.
+# Two strings of the Stories are not here yet, `src/domains/pyforge-knowledge-packs/**` and
+# `.github/workflows/pyforge-knowledge-packs*`: marshal's test of policy globs wants a tracked file
+# behind each. Add both to these entries on Story 69.1's branch, which makes the folder and the first
+# workflow. Until then marshal reports those paths as an advisory (scope mode `warn`).
 "69" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
-  ".github/workflows/pyforge-knowledge-packs*",
   "docs/governance/ci-surfaces.yaml",
   "docs/reference/github-workflows.md",
   "scripts/pixi_version_registry.py",
@@ -315,123 +317,104 @@ verify_commands = [
   "docs/reference/station-verify-commands.md",
 ]
 "56" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
-  ".github/workflows/pyforge-knowledge-packs*",
   "docs/governance/ci-surfaces.yaml",
   "docs/reference/github-workflows.md",
   "scripts/pixi_version_registry.py",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 "57" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "58" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "59" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "60" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "61" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "62" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "70" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
-  ".github/workflows/pyforge-knowledge-packs*",
   "docs/governance/ci-surfaces.yaml",
   "docs/reference/github-workflows.md",
   "scripts/pixi_version_registry.py",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 "63" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "64" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
-  ".github/workflows/pyforge-knowledge-packs*",
   "docs/governance/ci-surfaces.yaml",
   "docs/reference/github-workflows.md",
   "scripts/pixi_version_registry.py",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 "65" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "66" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "67" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
-  ".github/workflows/pyforge-knowledge-packs*",
   "docs/governance/ci-surfaces.yaml",
   "docs/reference/github-workflows.md",
   "scripts/pixi_version_registry.py",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 "68" = [
-  "src/domains/pyforge-knowledge-packs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
-  ".github/workflows/pyforge-knowledge-packs*",
   "docs/governance/ci-surfaces.yaml",
   "docs/reference/github-workflows.md",
   "scripts/pixi_version_registry.py",

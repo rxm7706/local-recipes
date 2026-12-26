@@ -46,6 +46,11 @@ narrows the epic's entry in scribe's `marshal-policy.toml` to the strings that b
 53 Stories of the four releases declare one, and epics 56 to 70 have their entries. A new Story needs a `surface`
 line, and a new path goes in both places. This was checked with marshal's own parsers on 2026-12-26, not by a dispatch.
 
+Two strings are still missing from the entries, `src/domains/pyforge-knowledge-packs/**` and
+`.github/workflows/pyforge-knowledge-packs*`: marshal's test of policy globs wants a tracked file behind each. Whoever
+dispatched Story 69.1 adds both to the entries of epics 56 to 70 on its branch, before the merge. Story 69.1's own run
+reports those paths as an advisory and is not blocked.
+
 A Story that adds a workflow or a job also adds its rows to `docs/governance/ci-surfaces.yaml` with each job's pause
 condition, regenerates `docs/reference/github-workflows.md`, registers each `setup-pixi` step in
 `scripts/pixi_version_registry.py` and adds a reconcile line to steward's memlog. The surfaces hold those paths.
