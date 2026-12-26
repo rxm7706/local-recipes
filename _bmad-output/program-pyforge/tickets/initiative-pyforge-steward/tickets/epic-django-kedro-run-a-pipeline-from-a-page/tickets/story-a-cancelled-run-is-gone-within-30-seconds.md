@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-5, E01-L07]
 invariants: [INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/watch.html]
 after: [4]
-refined: false
+refined: true
 hitl: false
 risk: medium
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ A person presses Cancel, and within 30 seconds no process of the run is left, ev
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test of a cancel that the run ignores, the hostile case `cancel-ignore`, passes (this Story's part of `P1-025`, for line 7 of `E01`); 30 seconds after the cancel (proposed) no process of a run that ignores the stop signal is left on the host; while the processes stop, the page says Cancelling and offers nothing more to press, and afterwards it says Cancelled and by whom; the run becomes `cancelled` once every process is gone, and it does not go on reading `running` after that (INV-6); a run that is still `requested` or `queued` ends as `cancelled`, and its container is never started; a cancel in the console and one through the API do the same, and a caller without a grant on the project is refused by both; every sample of this Story that ignores the stop runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included; the test lane built the product's packages, installed them into a clean environment and ran from there; where the registry names a flag for the cancel, a call of it answers `capability_off` while that flag is off; the scan of the page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test of a cancel that the run ignores, the hostile case `cancel-ignore`, passes (this Story's part of `P1-025`, for line 7 of `E01`); 30 seconds after the cancel (proposed) no process of a run that ignores the stop signal is left on the host; while the processes stop, the page says Cancelling and offers nothing more to press, and afterwards it says Cancelled and by whom; the run becomes `cancelled` once every process is gone, and it does not go on reading `running` after that (INV-6); a run that is still `requested` or `queued` ends as `cancelled`, and its container is never started; a cancel in the console and one through the API do the same, and a caller without a grant on the project is refused by both; every sample of this Story that ignores the stop runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included; on the disposable machine, `pixi run test-machine 176.9`, the task of 174.2 in the product's folder, runs every test of this Story and exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there; a person can cancel a run with every flag off, because it carries none (ruling 82); the scan of the page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
 
 ## References
 
@@ -32,7 +33,3 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, section Components
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, sections State Patterns and Watch the graph and the log
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/watch.html, state `cancelling`
-
-## Notes
-
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)

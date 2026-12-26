@@ -1,0 +1,190 @@
+[[entry]]
+id = 1
+type = "story"
+title = "A person gives each agent a credential under its own name, and ends it"
+description = "A person makes a credential for one agent, under a name of its own, and can end it. It reaches no further than the person's own rights."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of making, listing and ending an agent's credential pass (this Story's part of `P2-010`); a person makes a credential for one agent under a name of its own, which, where it is a token, is shown once and stored as a hash (E10-L09, `django-kedro:AD-44`); two agents of one person stand apart in the list and in each audit event, each name beside the person's (E10-L05); the credential does no more than its person may (INV-7), and it cannot approve a run (INV-10); once the person ends it, its next call is refused with the reason and one next act, while the person's other agents and their tokens go on (E10-L07); making and ending a credential each leave one audit event; where the registry names a flag for making an agent's credential, that call answers `capability_off` while the flag is off; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-25", "E10-L05", "E10-L07", "E10-L09"]
+invariants = ["INV-7", "INV-10", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = ["193.1", "193.3"]
+hitl = false
+risk = "high"
+unknown = "the architect says what an agent's identity and its credential are, a kind of token or not, with which scopes and which expiry (spine, *Explicitly deferred decisions*); the designer says on which page a person makes, lists and ends one; the product manager, with the architect, says which acts the credential is refused, those that switch off what holds its runs first"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E10: Let an agent work through the same door, lines 5, 7 and 9", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-7 and INV-10", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-43`, `django-kedro:AD-44`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Explicitly deferred decisions, the row E10", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section People and Agents"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "The agent door lists only what is open to agents"
+description = "An agent reaches the product through the agent door, which speaks the Model Context Protocol. It lists projects and their pipelines, and says nothing about a project that its owner has not opened to agents."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests with the protocol's own test client, and the walk through the registry with the agent door as a way in, pass (this Story's part of `P0-017` and `P0-027`); the door follows the Model Context Protocol revision 2026-07-28, which the protocol's own test client confirms (E10-L01); each tool of the door is a registered operation with the same permission check and audit event as every other way in (INV-8, `django-kedro:AD-48`); an agent lists the projects and lists a project's pipelines (E10-R01); it gets nothing about a project that its owner has not opened to agents (E10-L06), and nothing about one on which its person holds no grant, each as for a thing that does not exist; an owner opens a project to agents, on a page and through the API, nobody else can, and the act leaves one audit event; an install ships the agent door turned off, as every plug-in; an administrator turns it on by command, and while it is off each tool answers `capability_off` (INV-20); with the door stopped, a call that needs it is refused and nothing else of the service changes (INV-26); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-25", "DJKDRO-CAP-10", "E10-L01", "E10-L06", "E10-R01"]
+invariants = ["INV-7", "INV-8", "INV-20", "INV-26"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "docs/dreams/django-kedro.md"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "the architect says which library serves this revision of the protocol and its tasks extension, and by which transport and address the door answers; the designer says on which page an owner opens a project to agents; the product manager says whether an owner can close it again, and what then becomes of the runs that agents have asked for"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E10: Let an agent work through the same door, lines 1 and 6", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Shared nouns and seams, Extension points", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-8, INV-20 and INV-26", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-4`, `django-kedro:AD-5`, `django-kedro:AD-7`, `django-kedro:AD-48`", "dream — docs/dreams/django-kedro.md, section Operator rulings, rulings 24 and 31"]
+notes = ["In the recommended order it is the first part that a team chooses, so the parts page comes with this epic (PRD `E17`; ruling 28; 194.8)."]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "An agent reads what a parameter means, and project text comes back as data"
+description = "An agent reads what each parameter of a pipeline means. Text that a project wrote reaches it as data, and never inside the description of a tool."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests with a pipeline whose description holds an instruction pass; an agent reads of a parameter its name, its type, its limits, its description and its value, as the service holds them, and of a sensitive parameter its name with no value (E10-R01); the instruction comes back in the data of a result and stands in no tool's name, description or input schema (E10-L03); the same holds for log text and dataset values that hold an instruction; the door checks the caller's grants before it fetches any text; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-25", "E10-L03", "E10-R01"]
+invariants = ["INV-7"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [2]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E10: Let an agent work through the same door, line 3", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-14`, `django-kedro:AD-48`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section AI and probabilistic boundaries"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "An agent asks for a run, and the run waits for a person"
+description = "A run that an agent asks for waits for a person's approval, unless the project owner has turned that off for the pipeline. The record names the agent and its person."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a request by each way in, with the hold on and off, pass (this Story's part of `P2-010` and `P1-016`); an agent asks for a run with one changed value through the agent door, and with its own credential at the API, and each time the run is `waiting` and its record names the agent beside the person (E10-L02, E10-L05); only an owner of the project turns the hold off, on a page and through the API, nobody else can, and the change leaves one audit event; once an owner has turned it off for one pipeline, an agent's run of it starts with no approval, unless the project itself asks for approval; the agent cannot approve, and the person for whom it acts cannot approve either unless the owner has allowed it (INV-10, E09-L02.2); a run that is asked at the API with the person's own API token counts as the person's and is not held by this line, and the guide of the release says so (E10-L09); a run that is asked through the agent door is held, as line 2 says, whatever credential the door is shown (E10-L02); the approver's page says that an agent asks, for whom and by which way in, and shows the agent's own explanation, if it gives one, as a quotation marked 'In its own words, not checked'; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-25", "DJKDRO-CAP-24", "E10-L02", "E10-L05", "E10-L09", "E09-L02.2", "E10-R01"]
+invariants = ["INV-8", "INV-10", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html"]
+after = [2, "193.3", "193.5"]
+hitl = false
+risk = "high"
+unknown = "the designer says on which page an owner turns the hold off for a pipeline"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E10: Let an agent work through the same door, lines 2, 5 and 9", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E09: Approve a run before it starts, line 2", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Journeys, Ana's agent asks", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-15`, `django-kedro:AD-43`, `django-kedro:AD-48`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section People and Agents", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the state approve", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P2-010"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "An agent comes back to its run as a task and reads the run's state"
+description = "Each run that an agent asks for is a task that it can leave and come back to. It reads the run's own state beside the task's state, and can cancel its own run."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests with the protocol's test client, with one run in each end state, pass; each run that the agent door answers about is presented as a task of the protocol's tasks extension (E10-L01.2); the answer gives the run's own state beside the task's state, for a run in each end state (E10-L08); an agent leaves while its run waits, comes back and finds it waiting, going on or ended with the versions that it wrote (E10-R01); the agent cancels its own run, and cancels no run that its person may not cancel; a person ends the agent's access while a run goes on, and the agent's next call is refused (E10-L07); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-25", "E10-L01.2", "E10-L07", "E10-L08", "E10-R01"]
+invariants = ["INV-6", "INV-9"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [4]
+hitl = false
+risk = "high"
+unknown = "the architect says how the states of a run map to the states of a task (spine, *Explicitly deferred decisions*); the product manager says what becomes of a run that waits or goes on when its agent's access ends"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E10: Let an agent work through the same door, lines 1, 7 and 8", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Shared nouns and seams, the states of a run", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-17`, `django-kedro:AD-48`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Explicitly deferred decisions, the row E10"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "An agent says why a run failed, compares two and finds the run behind a version"
+description = "An agent reads why a run failed, compares it with the run before and finds the run that wrote a dataset version, all within its person's rights."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of each of the three acts, by an agent whose person may and may not read, pass; for a failed run an agent reads its state, the node, the error and the log lines, each as data (E10-L03); it compares a run with the one before it and gets each output as equal, different or not comparable, as `E07` gives it (E10-R01); it finds the run or the upload that made a dataset version; it gets nothing that its person may not read, as for a thing that does not exist (INV-7); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-25", "E10-L03", "E10-R01"]
+invariants = ["INV-7"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [3]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E10: Let an agent work through the same door, the ten tasks and line 3", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E07: Replay a run and see what changed", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-48`, `django-kedro:AD-63`"]
+notes = ["The comparison is `E07`'s, of release Repeat, and the versions are `E19`'s, of release Run."]
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Each person's agents are held to a limit of requests a minute"
+description = "The agent door takes only so many requests a minute from all the agents of one person."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the limit, with two agents of one person, pass; the 61st request within a minute from the agents of one person, two agents together, is refused with the reason and one next act, the figure being the PRD's proposal (E10-L04, INV-30); another person's agents go on; the count is kept in the service's database and needs no further service (`django-kedro:AD-47`); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-25", "DJKDRO-CAP-10", "E10-L04"]
+invariants = ["INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [2]
+hitl = false
+risk = "medium"
+unknown = "the product manager says whether calls that an agent makes at the API with its own credential count towards the limit, and how this limit stands beside the limit on run requests of line 12 of `E05`"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E10: Let an agent work through the same door, line 4", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-47`", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E05: Give each person the access they need, line 12"]
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "An administrator sees the parts and turns one on or off on a page"
+description = "An administrator finds every part on one page, reads what each changes, and turns one on or off. Before turning one off, the page names the projects that depend on it."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the parts page and of the names of dependent projects pass; under Administration, Parts, an administrator finds each part with what it changes, and turns one on after reading that, giving its address where it has one and checking the connection (E17-R01); before a part is turned off the page first names the projects that depend on it, two projects that keep rows in PostgreSQL among the test's cases (E17-L02); the page holds the table of what the product can promise in each place where a run can execute; each change leaves one audit event, as the same change by command does; a person who is no administrator is refused; with a part off, no page but this one shows a sign of it (line 3 of `E17`); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-21", "E17-L02", "E17-R01"]
+invariants = ["INV-20", "INV-26", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html", "docs/dreams/django-kedro.md"]
+after = [2]
+hitl = false
+risk = "medium"
+unknown = "the designer redraws the sketches of the parts page (ruling 46) and says what it shows for a part with no address; the product owner says whether another part has brought this page already"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E17: See and switch the parts", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Shared nouns and seams, Extension points", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-5`, `django-kedro:AD-7`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Optional Parts, *Which parts are on*", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the states parts, turnon and turnoff", "dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 28"]
+notes = ["Ruling 28 holds the page until the first part that a team chooses, which in the recommended order is the agent door. If another part has brought the page first, this Story, 194.9 and 194.12 are dropped at the revisit."]
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "Everyone can read which parts are on"
+description = "The foot of every page names the parts that are on, and one page says in one line what each changes for its reader."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests with each part on and off pass; the foot of every page names the parts that are on and links to 'What is on here', which says in one line what each changes for the reader (E17-R01); no page names a part that is off; a change by command or on the parts page shows on the next page that is opened; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-21", "E17-R01"]
+invariants = ["INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html"]
+after = [8]
+hitl = false
+risk = "low"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E17: See and switch the parts, Delivers", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Optional Parts, *Which parts are on*", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the state whatson"]
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "Two agent clients finish the agent's journey, and their tasks are counted"
+description = "Two different agent clients go through the agent's journey of the PRD, with a person giving the approvals, and the number of its ten tasks that each finishes goes on record."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless the trial finds a fault, and each fix made here comes with a test; two different agent clients each finish the agent's journey of the PRD, with a person giving the approvals, and the record of the run names both the agent and its person (E10-R01); a scripted trial counts, for each client, how many of the ten tasks under `E10` it finishes through the agent door alone (E10-M1); the count stands on record with commit, date and client beside the bands of OKR-9 (proposed); the trial's project holds invented data and no secret, its service runs on the virtual machine, marked disposable, and no client is started without the operator's word, since it starts a model session outside the product; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-25", "E10-M1", "E10-R01"]
+okrs = ["OKR-9"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [4, 5, 6, 7]
+hitl = true
+risk = "medium"
+unknown = "the operator says which two agent clients are used and gives the word to start them"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E10: Let an agent work through the same door, Done when and the ten tasks", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the row OKR-9", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Journeys, Ana's agent asks"]
+refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "People finish the pages for agents and parts by keyboard and by screen reader"
+description = "People walk every page of this epic by keyboard and by screen reader and sign the record, and what they find is fixed."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault is fixed here and gets a test; the tests of `P0-003` for the epic's pages stay green; the pages are those for an agent's credential, for opening a project to agents and the hold on a pipeline, the approver's page of a request that an agent made, the parts page and 'What is on here'; the scan of each, in both themes, finds nothing (INV-19); a keyboard walk through each ends, and a screen-reader walk is made on both pairs of the test design, and every step can be finished; each walk leaves a signed record with commit, date, pages and result, and none names a failure (`QG-006`); each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-11"]
+invariants = ["INV-19", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [1, 4, 8, 9]
+hitl = true
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-19", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0-003, and Exit Criteria, gate QG-006", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor"]
+refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "People turn a part on and say what it changed"
+description = "Administrators who have not seen the parts page find it, turn a part on and name one thing that is different. What they manage goes on record."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a session finds a fault, and each fix made here comes with a test; in watched sessions each person, with no help, finds Parts, turns a part on and names one thing that is different now; the task fails when they expect old runs to change; a signed record with commit, date and result says how many took part, how many passed and whether that is 8 of 10 (OKR-13, band proposed) (E10-M2), and names no person; while the estate is the only user the result is a finding and fails no build; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-21", "E10-M2"]
+okrs = ["OKR-13"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [11]
+hitl = true
+risk = "low"
+unknown = "the operator says who takes part"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the row OKR-13 and What counts while the estate is the only user", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Testing with Outside People, the last task"]
+refine = true

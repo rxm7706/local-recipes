@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: 738644457e75d35c
-story_count: 196
+source_fingerprint: 0070b97dc023db63
+story_count: 198
 test_file_count: 199
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 196
-- **Epics parsed:** 58
+- **Stories parsed:** 198
+- **Epics parsed:** 59
 - **Test files inventoried:** 199 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `738644457e75d35c`
+- **Source fingerprint:** `0070b97dc023db63`
 
 ## Risk Assessment
 
@@ -91,6 +91,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 57: The kedro-viz prototype mirror retires
 - Epic 58: Atlas's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
 - Epic 59: Atlas runs on Vizro 1.0.1 and Kedro 1.9.0 (ATLAS-REQ-79, ATLAS-REQ-80)
+- Epic 60: Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself (ATLAS-REQ-81, ATLAS-REQ-82)
 
 ### Low-risk epics
 
@@ -500,6 +501,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 58.2 | atlas's plans and entries pass the ticket trace | none observed |
 | 59.1 | the dashboard builds and renders on Vizro 1.0.1, and a failing page load fail... | none observed |
 | 59.2 | atlas makes no deprecated Kedro call, and the kedro-skills tasks name 0.3.0's... | none observed |
+| 60.1 | atlas's runs report themselves to the workbench once an address and a token a... | none observed |
+| 60.2 | atlas counts each of its runs in a file of its own | none observed |
 
 ## Quality Gates
 

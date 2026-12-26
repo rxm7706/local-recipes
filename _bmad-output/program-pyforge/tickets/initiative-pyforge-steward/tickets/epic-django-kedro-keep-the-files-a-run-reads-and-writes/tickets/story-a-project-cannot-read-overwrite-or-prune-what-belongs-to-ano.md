@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-9]
 invariants: [INV-14]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md]
 after: [2, 8]
-refined: false
+refined: true
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ A project cannot read another project's dataset without a grant, and cannot over
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of another project's load, save and prune against the `file` backend fail with the check taken out and pass with it (this Story's part of `P0-026`); a scripted client on a run's door asks for another project's dataset by its name, to load it without a grant and to save over it with and without one, and is refused each time; a prune of another project's version is refused, with or without a grant on the dataset that the suite gives in a database of its own; after each refusal the other project's ledger rows and files are as before; a scripted client without the product's client package gets the same refusals, so that a process outside the run decides; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of another project's load, save and prune against the `file` backend fail with the check taken out and pass with it (this Story's part of `P0-026`); a scripted client on a run's door asks for another project's dataset by its name, to load it without a grant and to save over it with and without one, and is refused each time; a prune of another project's version is refused, with or without a grant on the dataset that the suite gives in a database of its own; after each refusal the other project's ledger rows and files are as before; a scripted client without the product's client package gets the same refusals, so that a process outside the run decides; `pixi run test 178.9`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

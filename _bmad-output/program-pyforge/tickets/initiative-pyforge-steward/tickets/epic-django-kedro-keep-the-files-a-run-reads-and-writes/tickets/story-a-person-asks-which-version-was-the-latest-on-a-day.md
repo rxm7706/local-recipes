@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-9, DJKDRO-CAP-11, E19-L06]
 invariants: [INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html]
 after: [3]
-refined: false
+refined: true
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ A person who has a dataset's name and a day reads which version was the latest a
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the day question over made-up histories pass (this Story's part of `P0-001`); with three versions over two days, the dataset's page names for a chosen day the version that was latest at the end of that day and the run or upload that made it, which one step opens; over made-up histories with replays, failed runs, imports, two days and a change of daylight saving time, the answer is always the newest version held by the end of that day from an import or from a succeeded run here that is no replay; for a day before the first such version the page says what was searched and where to look instead; the page names the time zone in which it reads the day; the run or upload that the answer names is the one on that version's one ledger row; the test lane built the product's packages, installed them into a clean environment and ran from there; where the registry names a flag for the day question, a call of it answers `capability_off` while that flag is off; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the day question over made-up histories pass (this Story's part of `P0-001`); with three versions over two days, the dataset's page names for a chosen day the version that was latest at the end of that day and the run or upload that made it, which one step opens; over made-up histories with replays, failed runs, imports, two days and a change of daylight saving time, the answer is always the newest version held by the end of that day from an import or from a succeeded run here that is no replay; for a day before the first such version the page says what was searched and where to look instead; the page names the time zone in which it reads the day; the run or upload that the answer names is the one on that version's one ledger row; `pixi run test 178.4`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there; a person can ask the day question with every flag off, because reading carries none (ruling 82); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
 
 ## References
 
@@ -39,5 +40,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)
 - Check beyond the criteria: of two runs of one pipeline that end in another order than they started, the one whose version was held last gives the latest version (source: spine, `django-kedro:AD-32`).

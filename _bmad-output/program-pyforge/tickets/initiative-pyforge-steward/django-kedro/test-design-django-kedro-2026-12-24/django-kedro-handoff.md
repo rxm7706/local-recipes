@@ -54,10 +54,10 @@ Gate texts are in the QA document's Exit Criteria.
 
 | Epic | Gates | Before its first Story |
 | --- | --- | --- |
-| E22 | QG-001 to QG-007 | Access matrix (django-kedro:AD-59). The name decision of the PRD falls earlier, with the first code: the thin path or `E16`. So does the open point on the check of INV-23 (django-kedro:AD-56) |
+| E22 | QG-001 to QG-007 | Access matrix (django-kedro:AD-59). The trademark search of the PRD's decision *Name* falls before release Run publishes anything (rulings 70 and 111). The check of INV-23 falls earlier: the operator runs it before each push, from the first code on (ruling 73, django-kedro:AD-56), as a pre-push hook on the operator's machine (ruling 108) |
 | E01 | QG-001 to QG-009 | Thin path, containment trial, reference run |
-| E16 | QG-001 to QG-003, QG-009 | No trial. It is built beside the thin path, with the sign-in and registration it needs from `E22` (ruling 30) |
-| E19 | QG-001 to QG-003, QG-009 | Reference run |
+| E16 | QG-001 to QG-007, QG-009 | No trial. It is built beside the thin path, with the sign-in and registration it needs from `E22` (ruling 30) |
+| E19 | QG-001 to QG-007, QG-009 | Reference run |
 | E02, E03, E20, E18, E21 | QG-001 to QG-007, QG-010 | Runner proof (`E02` line 5) |
 | E04 | QG-001 to QG-003, QG-011 | Store trial |
 | E05, E07, E17 | QG-001 to QG-007, QG-011 | Offline access proof (`E05`) |
@@ -126,12 +126,14 @@ suite makes.
 - P0-020 (R-036): If a run exits zero and the pipeline did not end, then the supervisor shall set `failed` with reason `ended_early`.
 - P0-023 (R-043): When a project asks for a result that another project made, the service shall not serve it.
 - P0-024: The service processes shall load neither Kedro nor project code.
-- P0-025: If the commit, package lock, parameters or a pinned input version is not fixed, then the run engine shall refuse the run.
+- P0-025: If the commit, package lock, parameters or a pinned input version is not fixed, then the run engine shall refuse the run. For the parameters no refusal is tested: the next
+  line is the proof (ruling 101).
 - P0-025: When a run starts, the job shall receive the values of its fixed request.
 - P0-025: If the code, a file or the rows that a job gets are not those that its orders name, then the runner shall fail
   the run.
 - P1-003 (R-006): If the processes of a run are gone, then the supervisor shall set an end state within 5 minutes while the service is up.
-- P1-010 (R-029): If a run passes a limit or quota, then the supervisor shall stop that run and name the limit. For the
+- P1-010 (R-029): If a run passes a limit or quota other than the processor limit, then the supervisor shall stop that run
+  and name the limit. At the processor limit the run is slowed down, and only its time limit ends it (ruling 83). For the
   disk this holds only if the containment trial has found a way to read what a job uses.
 - P1-010 (R-029): While the supervisor is down, the kernel shall hold the default disk limit and the ceiling.
 - P1-010 (R-029): If a request asks for more memory than the machine's budget, or a disk limit for more than the
@@ -175,7 +177,7 @@ suite makes.
 - P1-009 (R-024): If the whole ceiling is not free, then a run with a raised disk limit shall wait in the queue and say
   why.
 - P1-016: If an import comes with a token or an old sign-in, then the service shall refuse it.
-- P1-017: When retention removes a version's rows, the store shall keep its ledger row marked as pruned.
+- P1-017: When an owner's prune removes a version's data, the store shall keep its ledger row marked as pruned.
 - P1-017: When an owner orders a prune, the store shall first show what will go, and then remove nothing else.
 
 #### Watch: E02, E03, E20, E18, E21

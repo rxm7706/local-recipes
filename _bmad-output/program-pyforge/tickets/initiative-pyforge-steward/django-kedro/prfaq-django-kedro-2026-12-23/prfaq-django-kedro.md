@@ -32,6 +32,16 @@ sources:
 > title and on a page the product is PyForge Pipeline Workbench (ruling 68). This text stands as written and
 > keeps `[NAME]`. No trademark register has been searched.
 >
+> **Read on 2026-12-25, for builders.** Rulings 27 to 114 also came after this test. Do not build from this
+> text: where it differs from a ruling, the PRD, the spine or a Story, they govern. For release Run: there is one
+> local account, and no provider sign-in until `E05` (ruling 29); the installer brings PostgreSQL (PRD `E22`);
+> Kedro is 1.9.0 or a later 1.x (ruling 33); a project's address may be on any host that an administrator listed
+> (`django-kedro:AD-46`); kept files come in release Run and kept rows in Repeat (PRD `E19` and `E04`); approval
+> and the agent door come after the first release (ruling 11); Kedro's usage reporting is off unless an
+> administrator allows it for a project (ruling 95); the audit events are chained (`django-kedro:AD-45`); no
+> interview holds the run engine (ruling 14); and the release goes to GitHub alone (ruling 110), after the search for
+> its name (ruling 111), with a warning to put no personal data in (ruling 112).
+>
 > A rendered copy stands beside this file: [prfaq-django-kedro.html](prfaq-django-kedro.html).
 
 ## Press release
@@ -360,20 +370,20 @@ disciplined and keep the product off ground that schedulers and trackers already
 | Question | Who | By when |
 |---|---|---|
 | What is the product called? | Operator | Answered after this test: rulings 65 and 68 |
-| Which licence? | Operator | Before the product's first commit |
-| Is project code trusted, and what isolates a run? | Architect proposes, operator rules | Before architecture |
-| Who is the first customer, and will three teams commit? | Analyst | Before the run engine is built |
-| Record first, or run button first? | Operator, after the interviews | Before the PRD is final |
+| Which licence? | Operator | Answered after this test: ruling 13 |
+| Is project code trusted, and what isolates a run? | Architect proposes, operator rules | Answered after this test: rulings 10 and 40 |
+| Who is the first customer, and will three teams commit? The first customer is the estate's own Kedro work (ruling 14). The interviews and the three teams do not hold the run engine: the PRD's table [Decisions someone must take](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#decisions-someone-must-take) puts them before anyone is offered the product | Analyst | Answered in part after this test: ruling 14 |
+| Record first, or run button first? | Operator, after the interviews | Answered after this test: rulings 11 and 14 |
 | Do runs started elsewhere belong in the record, by hook or by OpenLineage? They belong (the PRD's epic `E16`). The hook sends small events of the product's own: see the PRD's table [Settled since the first draft](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#settled-since-the-first-draft) | PM | Answered after this test: rulings 11 and 50 |
-| Does the record need tamper evidence? Some rules, such as the [DORA logging standard](https://publications.europa.eu/resource/celex/32024R1774) for financial firms, ask for it | PM with counsel | At the PRD |
+| Does the record need tamper evidence? Some rules, such as the [DORA logging standard](https://publications.europa.eu/resource/celex/32024R1774) for financial firms, ask for it. The audit events are chained from release Run on (`django-kedro:AD-45`); an outside witness is in the PRD's table [Decisions someone must take](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#decisions-someone-must-take) | PM with counsel | Answered in part after this test: the PRD and the spine |
 | At what table size does JSONB stop being sensible? | Architect | Before the PRD is final |
-| How is personal data deleted beside a lasting record? | PM with counsel | Before storage design |
-| Who is the second maintainer, and what pays for the work? | Operator | Before the first release |
+| How is personal data deleted beside a lasting record? | PM with counsel | Answered in part after this test: rulings 38, 99 and 112. Counsel still reads the rule, and release Run ships with a warning |
+| Who is the second maintainer, and what pays for the work? | Operator | Before anyone outside the estate is offered the product (the PRD's decision table) |
 | Are the stop rules accepted, with these numbers? Three of the five are, in the PRD's words: isolation, a console from Kedro, and six months without an outside team. The PRD's table [Settled since the first draft](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#settled-since-the-first-draft) holds them, beside one rule of its own. The ten interviews and the second maintainer are rows of its table [Decisions someone must take](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#decisions-someone-must-take) | Operator | Answered in part after this test: ruling 43 |
-| Django 5.2 or 6.2 LTS? | Architect | Before April 2027 |
+| Django 5.2 or 6.2 LTS? | Architect | Answered after this test for the first release: 5.2 (the PRD's table Supported versions) |
 | Is the right to build on the earlier proof confirmed? | Operator | Answered after this test: ruling 26 |
 | Does the product stand alone, and how does its code reach the public? It stands alone, and its code is public in this repository until the root of record moves to the foundry. Where the public source stands after that is open | Architect and operator | Answered in part after this test: rulings 31, 57, 60 and 63 |
-| Which lock formats and git hosts are supported? | PM and architect | At the PRD |
+| Which lock formats and git hosts are supported? `pixi.lock` from release Run and `uv.lock` before release Prove ends; an `https` or `ssh` address on any host that an administrator listed (`django-kedro:AD-46`) | PM and architect | Answered after this test: ruling 33 and the spine |
 | How does this compare with open-source lineage and metadata catalogues? The research did not look | Analyst | Before the PRD |
 
 ## Assumptions

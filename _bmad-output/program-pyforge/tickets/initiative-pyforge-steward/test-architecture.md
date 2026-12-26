@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 6d0d664d8898ab91
-story_count: 785
+source_fingerprint: 4b4b9443725c637f
+story_count: 1051
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 785
-- **Epics parsed:** 181
+- **Stories parsed:** 1051
+- **Epics parsed:** 210
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `6d0d664d8898ab91`
+- **Source fingerprint:** `4b4b9443725c637f`
 
 ## Risk Assessment
 
@@ -42,6 +42,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 87: The platform host boots without the optional engines it mounts (fix under unifying CAP-10)
 - Epic 102: The Pages deploy workflow is steward's duct (spec-pyforge-steward STEWRD-CAP-168)
 - Epic 158: The session hook reaches every first-class harness, one live denial at a time (spec-pyforge-steward STEWRD-CAP-165 and STEWRD-CAP-183, amended)
+- Epic 184: Use a project's secrets (django-kedro E20; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15)
+- Epic 191: Export a run as evidence (django-kedro E08; DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22)
+- Epic 194: Let an agent work through the same door (django-kedro E10; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25)
 
 ### Medium-risk epics
 
@@ -204,6 +207,32 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 179: A capability's marker moves to shipped through a tool (STEWRD-CAP-215)
 - Epic 180: Atlas's environments lock the newest Kedro and Vizro (STEWRD-REQ-88)
 - Epic 181: The estate knows the knowledge packs (STEWRD-CAP-216)
+- Epic 182: Watch a run as it happens (django-kedro E02; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13)
+- Epic 183: Start a run from a typed form (django-kedro E03; DJKDRO-CAP-3, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-14)
+- Epic 185: Start a pipeline on a timer (django-kedro E18; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16)
+- Epic 186: Upgrade, back up and restore (django-kedro E21; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17)
+- Epic 187: Keep every dataset version (django-kedro E04; DJKDRO-CAP-6, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-18)
+- Epic 188: Give each person the access they need (django-kedro E05; DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, DJKDRO-CAP-40)
+- Epic 189: Replay a run and see what changed (django-kedro E07; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-20)
+- Epic 190: See and switch the parts (django-kedro E17; DJKDRO-CAP-10, DJKDRO-CAP-21)
+- Epic 192: Install on one machine, with or without the internet (django-kedro E06; DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23)
+- Epic 193: Approve a run before it starts (django-kedro E09; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22, DJKDRO-CAP-24)
+- Epic 195: Take a run away as a workbook or a deck (django-kedro E27; DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 196: Read a project page that nobody wrote (django-kedro E28; DJKDRO-CAP-27, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 197: Walk from a figure back to its sources (django-kedro E29; DJKDRO-CAP-28, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 198: Open a dashboard as a signed-in person (django-kedro E25; DJKDRO-CAP-29, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 199: Let one agent write, run and show (django-kedro E26; DJKDRO-CAP-30, DJKDRO-CAP-10)
+- Epic 200: Learn the product from a public site (django-kedro E33; DJKDRO-CAP-39)
+- Epic 201: Run a pipeline that keeps no data (django-kedro E31; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31)
+- Epic 202: Run a pipeline in Dagster (django-kedro E23; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)
+- Epic 203: Run a pipeline in Airflow (django-kedro E24; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)
+- Epic 204: Keep large datasets in DuckLake (django-kedro E15; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-33)
+- Epic 205: Read the ledger from reporting tools (django-kedro E13; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-34)
+- Epic 206: Say what the data means (django-kedro E30; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35)
+- Epic 207: Install on a cluster (django-kedro E11; DJKDRO-CAP-10, DJKDRO-CAP-36)
+- Epic 208: Add a part that someone else wrote (django-kedro E32; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-37)
+- Epic 209: Start a project from a template (django-kedro E12; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-38)
+- Epic 210: Keep projects current with their template (django-kedro E14; DJKDRO-CAP-10, DJKDRO-CAP-38)
 
 ### Low-risk epics
 
@@ -1166,6 +1195,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 174.28 | What holds when a hostile project runs beside an honest one? | none observed |
 | 174.29 | What does a run of the reference pipeline cost, and are its outputs equal? | none observed |
 | 174.30 | Both trials are read, and each failed row has its replacement | none observed |
+| 174.31 | The test lane scans the code, the lock and the files, and a planted finding f... | none observed |
+| 174.32 | The disposable virtual machine stands, and a session can start its tests there | none observed |
+| 174.33 | A command checks a signed record, and says what the record lacks | none observed |
 | 175.1 | A capability is switched by its flag, and off removes no check | none observed |
 | 175.2 | An install makes its own secrets and answers on its own machine only | none observed |
 | 175.3 | The console opens on a sign-in page in one look, for keyboard and screen reader | none observed |
@@ -1180,7 +1212,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 175.12 | An administrator who lost the second factor gets back in from the machine | none observed |
 | 175.13 | A person makes, lists and ends API tokens that reach no further than their ow... | none observed |
 | 175.14 | A build fails on a licence key, a paid tier or another party's mark | none observed |
-| 175.15 | People finish the pages of the install by keyboard and by screen reader | none observed |
+| 175.15 | People finish the pages of the install by keyboard | none observed |
 | 176.1 | A registration counts only when the service has fetched the project | none observed |
 | 176.2 | An owner says on which branches a commit may run | none observed |
 | 176.3 | A person starts a pipeline at a commit from its page | none observed |
@@ -1202,7 +1234,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 176.19 | A hostile project is contained while the service goes on answering | none observed |
 | 176.20 | The sample project finishes on a clean machine, and the minutes are on record | none observed |
 | 176.21 | The reference project's pipelines run here, and the equal ones are counted | none observed |
-| 176.22 | People finish the pages of a run by keyboard and by screen reader | none observed |
+| 176.22 | People finish the pages of a run by keyboard | none observed |
 | 176.23 | People say what the service did not check of a reported run | none observed |
 | 177.1 | A project's reporting token can report on that project and do nothing else | none observed |
 | 177.2 | The service takes a run's reports and marks each fact as reported | none observed |
@@ -1214,7 +1246,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 177.8 | Reports from the release before are accepted | none observed |
 | 177.9 | An owner handles a project's reporting tokens on its access page | none observed |
 | 177.10 | A week of the reference project's runs stands beside the project's own count | none observed |
-| 177.11 | People read the pages of reported runs by keyboard and by screen reader | none observed |
+| 177.11 | People read the pages of reported runs by keyboard | none observed |
 | 178.1 | A run leaves one version of each dataset it finished, and none of the rest | none observed |
 | 178.2 | A run finds the fixed version of each input at its usual path | none observed |
 | 178.3 | A dataset's page lists its versions and the run that made each | none observed |
@@ -1226,11 +1258,274 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 178.9 | A project cannot read, overwrite or prune what belongs to another | none observed |
 | 178.10 | The estate's pipeline keeps its four reports, and people get from a figure to... | none observed |
 | 178.11 | Every numbered line of the release has a test or a signed review | none observed |
+| 178.12 | At the estate's own load the pages of release Run open within their band | none observed |
+| 178.13 | The guide of release Run says how to install it, use it and what it does not do | none observed |
+| 178.14 | The gates of release Run pass at one commit | none observed |
+| 178.15 | A person installs release Run by hand from its files and uses it | none observed |
+| 178.16 | Release Run is published on GitHub, and the estate installs it | none observed |
 | 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
 | 181.1 | the estate's list names the knowledge packs | none observed |
 | 181.2 | the estate refresh names the check, and the live probe asks for the packs | none observed |
+| 182.1 | Revisit release Watch before any of it is built | none observed |
+| 182.2 | Which of Kedro's runners report their nodes? | none observed |
+| 182.3 | Does Kedro-Viz draw under the viewer policy? | none observed |
+| 182.4 | The run record keeps each node's state under every runner | none observed |
+| 182.5 | A run's page draws the pipeline's graph beside a list of the same facts | none observed |
+| 182.6 | A run's page follows the run live, and says what it last knew | none observed |
+| 182.7 | A watcher who comes back gets every line after the last one received | none observed |
+| 182.8 | A screen reader hears what changed in a run, and not too often | none observed |
+| 182.9 | A person builds Kedro-Viz for a project in a container of its own | none observed |
+| 182.10 | Kedro-Viz opens under a host name of its own, with no right of the console | none observed |
+| 182.11 | No page of the console sends more than its share of compressed script | none observed |
+| 182.12 | At the estate's own load the run page opens and a line arrives within their b... | none observed |
+| 182.13 | People follow a run and say what it is doing, by eye, keyboard and screen reader | none observed |
+| 183.1 | The list of projects shows every project a person may see | none observed |
+| 183.2 | Past runs are found by project, pipeline, person and state | none observed |
+| 183.3 | The form shows a field for each typed parameter of a pipeline | none observed |
+| 183.4 | A request with values names the commit that the form shows | none observed |
+| 183.5 | A value out of its limit makes no run | none observed |
+| 183.6 | A value that would change what the catalog reads or writes is refused | none observed |
+| 183.7 | A value for a sensitive parameter is refused and kept nowhere | none observed |
+| 183.8 | A project with two Kedro configurations asks which one to use | none observed |
+| 183.9 | A person starts again from a past run, with its values filled in | none observed |
+| 183.10 | Tags on a request stand on every version that the run writes | none observed |
+| 183.11 | At the estate's own load the project and form pages open within their band | none observed |
+| 183.12 | People change a parameter, run and find the result without help | none observed |
+| 184.1 | An owner saves a secret that nobody can read back | none observed |
+| 184.2 | Each private repository is fetched with a credential made for it alone | none observed |
+| 184.3 | A run gets its project's secrets under the names its catalog uses | none observed |
+| 184.4 | A secret that a run prints is masked before anyone reads it | none observed |
+| 184.5 | A run names each credential that nobody has set | none observed |
+| 184.6 | A new repository address unsets every secret entered for the old one | none observed |
+| 184.7 | A private repository's pipeline runs with its token, found in no image, log o... | none observed |
+| 184.8 | People save a secret and mend what a refusal names, by keyboard and screen re... | none observed |
+| 185.1 | An owner gives a pipeline one timer in words and sees its next starts | none observed |
+| 185.2 | A due timer requests its run with the rights that its setter holds at that mo... | none observed |
+| 185.3 | A start that cannot happen is skipped and listed with its reason | none observed |
+| 185.4 | Three starts refused for a cause that only a person can remove pause the timer | none observed |
+| 185.5 | After downtime a timer starts once at most, and lists every other missed time | none observed |
+| 185.6 | A timer keeps its time of day when the clocks change | none observed |
+| 185.7 | The share of the reference project's runs that started here is counted | none observed |
+| 185.8 | One pipeline starts from its timer for four weeks, and each missed time is named | none observed |
+| 185.9 | People set and read a timer by keyboard and by screen reader | none observed |
+| 186.1 | A backup holds the database, the files and the keys, and opens with one key | none observed |
+| 186.2 | A failed upgrade leaves the earlier release running with its data | none observed |
+| 186.3 | A run that is going on during an upgrade ends with a complete log | none observed |
+| 186.4 | A restore on a clean machine opens an old run and marks live runs as lost | none observed |
+| 186.5 | A named place for backups gets one each day, and the console warns without one | none observed |
+| 186.6 | The administration page says which part is down and what still works | none observed |
+| 186.7 | The administration page shows the disk that is used and the day each disk fills | none observed |
+| 186.8 | The administration page shows what the install measures about itself | none observed |
+| 186.9 | The administration page gives the last backup and the last tested restore | none observed |
+| 186.10 | A timed rehearsal restores a clean reference machine within its hours | none observed |
+| 186.11 | People run the administration page by keyboard and by screen reader | none observed |
+| 186.12 | Every numbered line of release Watch has a test or a signed review | none observed |
+| 187.1 | Revisit release Repeat before any of it is built | none observed |
+| 187.2 | A store dataset's rows reach PostgreSQL through the door, as the store trial ... | none observed |
+| 187.3 | The store trial says what rows cost and which values come back changed | none observed |
+| 187.4 | The store trial is read, and each failed row has its replacement | none observed |
+| 187.5 | A dataset takes a new shape with no change to the database, and a broken save... | none observed |
+| 187.6 | A dataset saved in several parts is one version, and a failed node leaves non... | none observed |
+| 187.7 | A loaded version has what was saved, or the save is refused by column | none observed |
+| 187.8 | A version's ledger row says what made it and what it holds, an empty one too | none observed |
+| 187.9 | One table has one digest, however it was saved | none observed |
+| 187.10 | A load gets the run's own write or its pinned version, and a pinned input is ... | none observed |
+| 187.11 | A project loads the latest, every, a tagged or one named version | none observed |
+| 187.12 | Latest is never a failed run or a replay | none observed |
+| 187.13 | Every process of a run reaches the store, and the run holds no database login | none observed |
+| 187.14 | Keeping the last N counts versions of the same tags and leaves replays out | none observed |
+| 187.15 | The command line lists a dataset's versions and orders their prune | none observed |
+| 187.16 | The store warns above one dataset size and refuses above another | none observed |
+| 187.17 | A run that sends more rows than its limits allow is stopped | none observed |
+| 187.18 | A run outside the product loads a store dataset and stops before it would save | none observed |
+| 187.19 | A project cannot read, overwrite or prune the rows of another | none observed |
+| 187.20 | People read a version kept as rows by keyboard and by screen reader | none observed |
+| 188.1 | The estate's identity provider is proved to give offline access | none observed |
+| 188.2 | A team connects its identity provider, and one recovery account stays | none observed |
+| 188.3 | An owner gives a person or a group one of three roles, and each act asks for ... | none observed |
+| 188.4 | Only a person or a group with the granted right registers a project | none observed |
+| 188.5 | A thing that is not there and a thing a person may not see get one answer | none observed |
+| 188.6 | A person moved out of a group loses the access within 5 minutes | none observed |
+| 188.7 | A person whom the provider does not confirm is refused until it does | none observed |
+| 188.8 | A person who loses a grant loses the open live pages within 60 seconds | none observed |
+| 188.9 | A project's token reaches no further than its role and ends | none observed |
+| 188.10 | An owner lets another project read a dataset, and nothing more | none observed |
+| 188.11 | Each person and each token is held to 60 run requests an hour | none observed |
+| 188.12 | An owner blocks a commit, and no new run of it starts | none observed |
+| 188.13 | A commit once fetched from a listed branch runs while that branch is listed a... | none observed |
+| 188.14 | People finish the pages of sign-in, access and blocks by keyboard and by scre... | none observed |
+| 188.15 | A person connects the estate's own identity provider once, and the record say... | none observed |
+| 189.1 | A run's record holds the fingerprint of each file it read outside the store | none observed |
+| 189.2 | A person replays a finished run with the same ingredients | none observed |
+| 189.3 | A replay is refused by its cause when an input, a branch, an address or a com... | none observed |
+| 189.4 | Before a replay the page names each unpinned input and each target outside th... | none observed |
+| 189.5 | A replay's versions never become latest, count for the last N or feed the nex... | none observed |
+| 189.6 | Two runs stand side by side, and equal outputs are told by their digests | none observed |
+| 189.7 | An output that differs shows the rows and columns that changed | none observed |
+| 189.8 | The comparison says when an outside file or a rebuilt environment may explain... | none observed |
+| 189.9 | A nightly reference set counts the replays whose digests match | none observed |
+| 189.10 | People finish the replay and comparison pages by keyboard and by screen reader | none observed |
+| 189.11 | People explain a replay that differs and say what changed between two runs | none observed |
+| 190.1 | Each of the six extension points is one seam, and a build refuses code that g... | none observed |
+| 190.2 | One test suite for each point runs against every part behind it | none observed |
+| 190.3 | An administrator lists the parts and turns one on or off by command | none observed |
+| 190.4 | A part that is off shows no sign of itself to anyone but an administrator | none observed |
+| 190.5 | A part that is off or does not answer stops the act, and what it weakens is n... | none observed |
+| 190.6 | The pages of release Repeat stay within their times at the estate's own load | none observed |
+| 190.7 | Every numbered line of release Repeat has a test or a signed review | none observed |
+| 191.1 | Revisit release Prove before any of it is built | none observed |
+| 191.2 | A reviewer exports a run as one file of its record, events and package list | none observed |
+| 191.3 | The bundle holds what changed since the original or the run before | none observed |
+| 191.4 | Rows, files and the log go into a bundle only when a reader asks | none observed |
+| 191.5 | The install signs each bundle, and another machine checks it | none observed |
+| 191.6 | Every signed-in person can read the signing key's fingerprint | none observed |
+| 191.7 | An administrator replaces the signing key, and older bundles still check | none observed |
+| 191.8 | The bundle's first page says what it does not prove | none observed |
+| 191.9 | Records and audit events stay until an administrator sets a period | none observed |
+| 191.10 | A shorter period reaches only later events, and a short one warns | none observed |
+| 191.11 | An administrator exports the audit events of a period | none observed |
+| 191.12 | People finish the export and retention pages by keyboard and by screen reader | none observed |
+| 191.13 | Three reviewers answer five questions from a bundle alone | none observed |
+| 192.1 | A release is one signed archive with a list of all it holds | none observed |
+| 192.2 | The installer stops when a release's signature does not match its files | none observed |
+| 192.3 | The archive holds all that the service needs, and the whole suite passes with... | none observed |
+| 192.4 | An administrator packs a project's environment into one file | none observed |
+| 192.5 | A loaded environment serves every run that it matches, without the internet | none observed |
+| 192.6 | A project with a uv.lock runs as one with a pixi.lock does | none observed |
+| 192.7 | Each release is tested with the oldest and the newest Kedro, and says so | none observed |
+| 192.8 | Each release carries the guides to install, run and use it | none observed |
+| 192.9 | A person who did not build the product installs it from the guide, with the n... | none observed |
+| 192.10 | At the reference load the pages and the log stay in their bands | none observed |
+| 192.11 | Release Prove closes with every line checked and its gate passed | none observed |
+| 193.1 | Revisit release Ask before any of it is built | none observed |
+| 193.2 | A project owner says which runs wait for approval, and such a run waits | none observed |
+| 193.3 | An approver sees what will run and says yes or no, after confirming who they are | none observed |
+| 193.4 | A request that changed has no approval | none observed |
+| 193.5 | A requester cannot approve their own run unless the owner allows it | none observed |
+| 193.6 | A timer's run waits for approval too | none observed |
+| 193.7 | An approver is told which versions the approval does not cover | none observed |
+| 193.8 | The bundle of an approved run names the approver | none observed |
+| 193.9 | People finish the pages of an approval by keyboard and by screen reader | none observed |
+| 193.10 | A reviewer says who approved a run from its bundle alone | none observed |
+| 194.1 | A person gives each agent a credential under its own name, and ends it | none observed |
+| 194.2 | The agent door lists only what is open to agents | none observed |
+| 194.3 | An agent reads what a parameter means, and project text comes back as data | none observed |
+| 194.4 | An agent asks for a run, and the run waits for a person | none observed |
+| 194.5 | An agent comes back to its run as a task and reads the run's state | none observed |
+| 194.6 | An agent says why a run failed, compares two and finds the run behind a version | none observed |
+| 194.7 | Each person's agents are held to a limit of requests a minute | none observed |
+| 194.8 | An administrator sees the parts and turns one on or off on a page | none observed |
+| 194.9 | Everyone can read which parts are on | none observed |
+| 194.10 | Two agent clients finish the agent's journey, and their tasks are counted | none observed |
+| 194.11 | People finish the pages for agents and parts by keyboard and by screen reader | none observed |
+| 194.12 | People turn a part on and say what it changed | none observed |
+| 195.1 | Revisit release Show before any of it is built | none observed |
+| 195.2 | A run leaves as a workbook that names its source | none observed |
+| 195.3 | Project text stays text in a workbook, and a long table says what was left out | none observed |
+| 195.4 | An export holds only what the person who asked may read | none observed |
+| 195.5 | Can a picture on a slide carry a text alternative? | none observed |
+| 195.6 | A run, a comparison or a dataset leaves as a slide deck that can be read aloud | none observed |
+| 195.7 | A run, a comparison or a dataset leaves as a Markdown deck | none observed |
+| 195.8 | A person who holds an exported file opens it and reaches the run | none observed |
+| 196.1 | A project's page lists its pipelines and parameters, each with its origin | none observed |
+| 196.2 | A column that a run adds stands on the page with the run that added it | none observed |
+| 196.3 | A person's own text stays beside the facts and survives the next run | none observed |
+| 196.4 | The project page opens in time at the reference load | none observed |
+| 196.5 | People finish the project page by keyboard and screen reader, and an agent sa... | none observed |
+| 197.1 | From a dataset version a person walks back to the first inputs and forward to... | none observed |
+| 197.2 | A path ends with a mark where the service cannot see further | none observed |
+| 197.3 | A step in a project that the reader may not see shows only that it exists | none observed |
+| 197.4 | A run's events name datasets and runs as OpenLineage asks | none observed |
+| 197.5 | One named catalogue holds the run, beside the list of the fields it dropped | none observed |
+| 197.6 | A person walks from a figure of the reference project to its source | none observed |
+| 198.1 | The product passes its tests with Vizro absent, and a dashboard is a part beh... | none observed |
+| 198.2 | What does the reference project's dashboard need to run behind one socket? | none observed |
+| 198.3 | A dashboard runs in a container of its own, over the versions it shows | none observed |
+| 198.4 | A dashboard opens for a signed-in person with a grant, at an address of its own | none observed |
+| 198.5 | A dashboard closes when its person loses the grant | none observed |
+| 198.6 | A dashboard that nobody uses ends | none observed |
+| 198.7 | From a run or a version a person opens the dashboard, reads what it shows and... | none observed |
+| 198.8 | The reference project's dashboard opens for a person with a grant and for nob... | none observed |
+| 199.1 | Do Kedro's and Vizro's own agent tools start beside the agent door? | none observed |
+| 199.2 | A project carries the agent settings, with no token and no person's address i... | none observed |
+| 199.3 | A sample agent takes a new pipeline from its merge to a dashboard through the... | none observed |
+| 199.4 | One agent writes, runs and shows on the reference project, with two agent cli... | none observed |
+| 200.1 | The site is built from the product's folder as pages that load nothing from e... | none observed |
+| 200.2 | The site has the pages that a newcomer needs, and a reference that leaves not... | none observed |
+| 200.3 | The landing page promises no more than the product does, and every page says ... | none observed |
+| 200.4 | An agent reads the whole site from its llms.txt index | none observed |
+| 200.5 | A link that leads nowhere refuses the change | none observed |
+| 200.6 | A release publishes its notes, and without them it stops | none observed |
+| 200.7 | Every page of the site passes the scan in each build | none observed |
+| 200.8 | A person who did not build the product finishes a sample run with the site alone | none observed |
+| 200.9 | The site stands at one public address | none observed |
+| 201.1 | Revisit release Leave nothing before any of it is built | none observed |
+| 201.2 | Can DuckLake write, read and prune one dataset of the reference project? | none observed |
+| 201.3 | An owner marks a pipeline that keeps no data, and a run that would write else... | none observed |
+| 201.4 | The form of such a pipeline says what removed does not cover and asks what to... | none observed |
+| 201.5 | A run that keeps no data works in a private lake behind its door | none observed |
+| 201.6 | A session ends at the first of its ends, and the host holds nothing of it | none observed |
+| 201.7 | The log of such a run goes with its session | none observed |
+| 201.8 | The receipt of such a run says that no rows were kept and what it cannot do | none observed |
+| 201.9 | Such a run offers run again and no replay, and none of its versions is latest | none observed |
+| 201.10 | While a session is open a person looks at its dashboard and takes files from it | none observed |
+| 201.11 | A timed run leaves its files in a tray, and the tray is emptied | none observed |
+| 201.12 | People finish the pages of a run that keeps no data by keyboard and by screen... | none observed |
+| 202.1 | Revisit release Hand over before any of it is built | none observed |
+| 202.2 | An administrator turns Dagster on by its address and is told that it has no s... | none observed |
+| 202.3 | The client's run command carries out a fixed request that another system hand... | none observed |
+| 202.4 | A run asked for on a page executes in Dagster, and its record says what that ... | none observed |
+| 202.5 | A person cancels a handed-over run, and a silent Dagster reads as of its last... | none observed |
+| 202.6 | A replay of a handed-over run goes to the product's own container and says so | none observed |
+| 202.7 | A handed-over timer fires here until Dagster confirms its own schedule | none observed |
+| 202.8 | Turning Dagster off leaves its timers paused until a person turns each on | none observed |
+| 202.9 | The estate's pipeline runs on its own Dagster, from a page and by its timer | none observed |
+| 202.10 | People finish the pages of a handed-over run by keyboard and by screen reader | none observed |
+| 203.1 | An Airflow 3 takes a whole run through the same calls as Dagster | none observed |
+| 203.2 | A cancelled Airflow run reads as cancelled, and the page says that Airflow li... | none observed |
+| 203.3 | A timer, a part turned off and a replay behave on Airflow as they do on Dagster | none observed |
+| 203.4 | An outside team's own Airflow passes the checks of the hand-over | none observed |
+| 204.1 | Revisit release Grow before any of it is built | none observed |
+| 204.2 | A dataset kept in DuckLake saves and loads as versions of the same ledger | none observed |
+| 204.3 | Only the store writes a lake, and only the ledger says which version a run used | none observed |
+| 204.4 | Data whose ledger row never came is removed from the lake | none observed |
+| 204.5 | A prune takes a version's Parquet files off the disk | none observed |
+| 204.6 | An owner moves a dataset to DuckLake, and each version keeps its digest | none observed |
+| 204.7 | The release carries DuckLake and its extensions, and fetches nothing while it... | none observed |
+| 205.1 | An owner publishes a dataset as a typed view of its latest version | none observed |
+| 205.2 | A refreshed view is swapped in whole, and a reader never waits or sees half | none observed |
+| 205.3 | A view that cannot be built leaves the data and the old view, and the run pag... | none observed |
+| 205.4 | A reader's database role sees the published views and nothing else | none observed |
+| 205.5 | An ended grant stops the reader's next query | none observed |
+| 205.6 | A team's dashboard keeps answering while its dataset is written, and its figu... | none observed |
+| 206.1 | A person records who owns a dataset, what it and its columns mean, and how th... | none observed |
+| 206.2 | A classification gives nobody more access, and a personal column stays out of... | none observed |
+| 206.3 | An agent proposes a description or a term, and it is a proposal until a perso... | none observed |
+| 206.4 | A team keeps a glossary of its terms and how they relate | none observed |
+| 206.5 | A dataset's description leaves as a data contract file that other tools read | none observed |
+| 206.6 | An agent proposes a description of every column of one reference dataset, and... | none observed |
+| 207.1 | How does a job run on a cluster, and what does a cluster change in the guaran... | none observed |
+| 207.2 | One chart installs the service on a cluster, with a database and a sign-in th... | none observed |
+| 207.3 | A run goes to a machine of the cluster in a container of its own, and its rec... | none observed |
+| 207.4 | A cluster with no internet installs from a registry inside its network | none observed |
+| 207.5 | A machine taken away during a run leaves a true end state, and the other runs... | none observed |
+| 207.6 | The minutes from the chart's install to a finished sample run are on record | none observed |
+| 208.1 | A developer outside the product tests a part of their own with the suite that... | none observed |
+| 208.2 | An administrator lists a package, is told that it runs as trusted code, and o... | none observed |
+| 208.3 | A part written for another version of its extension point is refused | none observed |
+| 208.4 | A storage part from outside stands on the parts page with what it weakens, an... | none observed |
+| 209.1 | Revisit release Start before any of it is built | none observed |
+| 209.2 | A person picks a template beside registering a project and answers its questions | none observed |
+| 209.3 | A template is rendered in a sealed job, and each project records it | none observed |
+| 209.4 | The new project arrives as a pull request opened with the person's own rights | none observed |
+| 209.5 | A merged project from a template runs its first pipeline with no edit by hand | none observed |
+| 209.6 | People start a project from a template by keyboard and by screen reader | none observed |
+| 210.1 | The product knows which projects a template made and sees when the template c... | none observed |
+| 210.2 | A template change reaches each project as a pull request that keeps its own e... | none observed |
+| 210.3 | Where a template change meets a project's own edit, the pull request shows both | none observed |
+| 210.4 | A template fix reaches ten projects as ten pull requests that keep their edits | none observed |
 
 ## Quality Gates
 

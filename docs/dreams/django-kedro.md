@@ -371,8 +371,9 @@ operator's choice between two names.
     free on each. On PyPI the bare name `pyforge` is another author's package.
 
 Rulings 66 to 68 were given the same day, on one card of three questions. Each answer is the operator's choice
-among the options offered. Three things about the name are still not ruled: the name of the client's package, the
-names under which the packages are imported, and a shorter form of the name for a sentence on a page.
+among the options offered. They left three things about the name open: the name of the client's package, the
+names under which the packages are imported, and a shorter form of the name for a sentence on a page. Ruling 71
+gives the first two, and the third is still not ruled.
 
 66. **Folder and release tag.** Asked for every product whether its folder and its release tag carry the prefix
     like the package: "With prefix (Recommended)". This product's folder is
@@ -383,6 +384,272 @@ names under which the packages are imported, and a shorter form of the name for 
     option added that a short alias can be added later without renaming anything. None is chosen.
 68. **The name in a title and on a page.** "PyForge Pipeline Workbench (Recommended)". The package stays
     lowercase with hyphens.
+
+69. **Every release is planned now.** On 2026-12-25 the operator was asked how far "all planning complete"
+    should reach, of three offered: "Run ready", "Whole first release" and "Every PRD epic". The operator
+    answered in words of their own, beside them: "All of it - I want to reach a point where the entire product
+    and all releases and planning complete - we can always edit and enhance as we progress and check / refine
+    with every release - e.g revisit at run ready". So every epic of the PRD is cut into Stories now, and, in
+    the lead session's reading, each release after Run is revisited before any of it is built. The lead session
+    reads this as changing ruling 25's "Sofia slices Run first", and the rule drawn from it that a stage is
+    sliced when the one before it is in use. The order of the stages stands. What "planning complete" holds is
+    the lead session's reading: for every epic its requirement lines, its Stories with their checks, and its
+    open questions, each with who answers and when. The sketches are still redrawn epic by epic (ruling 46), and
+    the test design is looked at again with each release.
+
+70. **The trademark search no longer holds the first code.** Asked by the session that plans the estate's second
+    product how the trademark block on the first Story should be lifted, the operator answered "Lift the block -
+    dont worry about trademark blocks, we can rename later if needed". Asked in this session to confirm, the
+    operator chose "Yes, lift it (Recommended)", whose line read "Building may start; the trademark search moves
+    to before the first release. I record your words as a ruling." So the search is due before the first
+    release. Story 174.1 is no longer blocked for it. The question was about the first code Story of this
+    product: herald's blocks for the same search were not asked about and stay.
+
+Rulings 71 to 74 were given on 2026-12-25 on one card of four questions, asked so that the first code Story can
+be built. Each answer is the operator's choice among the options offered, and each line quoted is that option's
+line.
+
+71. **The client package and the command.** "-client, command in it (Recommended)", line: "Client is
+    pyforge-pipeline-workbench-client, imports pyforge_pipeline_workbench(_client). The command ships with the
+    client, as the spine already says." So the service's package is `pyforge-pipeline-workbench`, imported as
+    `pyforge_pipeline_workbench`, and the client's is `pyforge-pipeline-workbench-client`, imported as
+    `pyforge_pipeline_workbench_client`. The command `pyforge-pipeline-workbench` comes with the client's
+    package.
+72. **Security reports.** "GitHub private reports (Recommended)", line: "Turn on this repository's private
+    vulnerability reporting; no email address needed. Answer within 14 days." The setting is not yet turned on.
+73. **The check for the earlier private proof.** "On your machine (Recommended)", line: "A script you run before
+    each push; the list stays in a private file outside the repository. Nothing private reaches GitHub."
+74. **The product's test lanes.** "Own CI job, yes (Recommended)", line: "A new workflow job that runs only when
+    the product folder changes, and the lock carries those test environments." The environments are those of the
+    question: Python 3.11 to 3.13, and pandas 2 and 3.
+
+Rulings 75 to 107 were given on 2026-12-25 on one card of three questions. Rulings 75 and 76 are each the
+operator's choice among the options offered, and each line quoted is that option's line. For rulings 77 to 107
+the operator approved a list of 31 proposed answers to the questions that release Run still had, one ruling for
+each: "Approve all 31 (Recommended)", line: "I record them as a ruling each and carry them into the documents
+and Stories; change any later." The card named rulings 82 and 83 as the two that need the operator's eye. The
+words of these 31 are the list's and not the operator's.
+
+75. **Who writes the check's script.** "A session, you keep the list (Recommended)", line: "A session writes the
+    script outside this repository; only you write and hold the list of names." The script is that of ruling 73.
+76. **The load test.** "Add one Story (Recommended)", line: "One Story at the end of release Run builds the load
+    seeder and runs the load test."
+77. **Tests that fill, flood or fork.** May the trial tests that fill a disk, flood the service or start
+    processes without end run on the operator's workstation? No. They run on the virtual machine that is marked
+    disposable, and nowhere else.
+78. **Tests that read the host or reach out.** May the trial tests that try to read the host's files, or to
+    reach other hosts, run on the workstation? No, the same as ruling 77. In the trial's result these rows read
+    "not run there" for the workstation. The workstation keeps the rows that do none of this, such as the start of
+    the 2.1 GB environment in the 20th slot.
+79. **The second machine.** Who runs the second machine that the tests need at the end of release Run? The
+    operator, by hand, as a second virtual machine on the same workstation. It gets processors of its own and an
+    isolated network between the two.
+80. **Windows and a Mac.** Who lends a Windows computer and a Mac for the tests with a screen reader? The
+    operator sets up Windows in a virtual machine on the workstation for the walk with NVDA and Firefox, and
+    borrows a Mac for a day for the walk with VoiceOver and Safari. If there is none, that one walk gets a
+    written waiver that ends before anyone outside the estate is offered the product.
+81. **Six aids for the tests.** Does the architecture take the six aids that make the service testable: one
+    clock, named failure points, a replaceable name resolver, a scripted stand-in for containers, a load
+    generator, and stored times for each phase of a run? Yes, all six, as one new decision of the spine. Failure
+    points, the test certificate and the load generator stay out of a release archive.
+82. **Which actions have a flag.** Which groups of actions can be switched off, which action belongs to which
+    group, and can a token still be ended while its group is off? Five flags, all on at install. `run-here`:
+    request a run, and read a branch or a tag for the form. `kept-files`: import or upload a file.
+    `reported-runs`: take a report, and make a reporting token. `api-tokens`: make a token of one's own.
+    `project-setup`: register a project, change its address, add a branch, allow a source-only package, attach a
+    folder of the host, and mark a dataset. No flag switches off sign-in, set-up and recovery, a page or API call
+    that only reads, limits and lists of hosts, the switch itself, a person's time zone, or an action that only
+    ends, stops or removes: end a token, cancel a run, take a branch off, prune, remove an environment. Yes, a
+    token can always be listed and ended.
+83. **Too much processor time, too many processes.** What happens to a run that uses too much processor time or
+    starts too many processes? Too many processes: the kernel refuses the new process and counts the refusal;
+    the supervisor reads that count every 5 seconds and ends the run as `stopped`, with the limit's name. Too
+    much processor time: nothing ends the run; the kernel slows it down, and the time limit ends it if it then
+    takes too long. This departs from the check of PRD `E01` line 6, which had a run stop at its processor limit
+    too.
+84. **Reading how much disk a run uses.** Can the service read how much disk a run uses while it runs? Nothing
+    to decide now: the trial's row says yes or no, and Story 174.30 writes the answer into the PRD. Until then
+    only two disk limits hold, the default and the ceiling.
+85. **The trial install.** How does an engineer choose the trial install, the one without root access? With the
+    option `--trial` on the same install command. Without root and without that option, the installer names root
+    access as missing, changes nothing, and names the option as the other way.
+86. **An install over an install.** If someone runs the installer again on a machine that already has the
+    service, may it start the database afresh? Never. The installer finds the existing database, changes
+    nothing, says so, and names the next step.
+87. **Set-up codes.** Does a wrong set-up code count against the limit on failed attempts, and does a code that
+    nobody has used stop working? Yes to both. A wrong code counts like a failed sign-in, 10 a minute from one
+    address; an unused code ends after 24 hours (*proposed*), and a new code ends the one before it.
+88. **The lost second factor.** When an administrator has got back in with a new code, does the lost second
+    factor still work? No. It stops at the moment the new one is set, and every open sign-in of that account
+    ends. API tokens stay, because each can be ended on its own.
+89. **The top bar and the list of projects.** What do the bar at the top and the list of projects show in the
+    first release? Only what works: the bar has the product's name, Projects and the person's page, Runs joins
+    with Story 177.5, and the find box and Help are absent until they lead somewhere. The list shows each
+    project's name, repository address, directory and the day it was registered; "Last run", "Going now" and
+    "Your role" come later.
+90. **The space for the name.** How does the space for the brand hold the long product name, and may a sentence
+    use a shorter one? The full name stands in one line from 760 pixels up, and below that it has a row of its
+    own, with the places in the row under it. No shorter form for now: every sentence uses PyForge Pipeline
+    Workbench.
+91. **The second look.** After the first real page exists, is the look right for the pages that follow? Nothing
+    to decide now: the look is an appointment and no question. The operator looks at the page of Story 177.5, in
+    both themes, as that Story's closing act, and the other pages wait by their order. Stories 175.10, 175.12 and
+    175.13 do not come after 177.5 by their order, so they get it in their `after`.
+92. **A project registered before the service could fetch.** What happens to such a project if its repository
+    later turns out to be unreachable? It stays in the list, marked "Not read yet" with the reason, and its
+    reported runs stay and go on arriving; no run starts here until a fetch has worked. The service tries once
+    when the release with `E01` first starts, and again when someone asks.
+93. **A new address needs a fresh sign-in.** Must a person confirm their sign-in again before they change a
+    project's repository address? Yes, a sign-in confirmed in the last 10 minutes, on the page and through the
+    API.
+94. **A queued run and a new address.** What happens to a run that is waiting in the queue when its project gets
+    a new repository address? It ends as `cancelled` before it starts, with the reason that the address changed,
+    and the person asks again. A run that is already going on is not stopped.
+95. **Kedro's usage reporting.** When an administrator allows Kedro to report its own usage, is it for one
+    project or for the whole install? For one project, on its settings page, off by default. The project's own
+    `.telemetry` file still decides inside it.
+96. **The end of a run of several processes.** When several processes report as one run, when is that run over,
+    and which end does it show if they disagree? It is over when every process that was heard has ended or gone
+    silent, and no new one has started for 3 minutes. It reads `failed` if any process failed, else `lost` if
+    any went silent, else `succeeded`; its end time is that of the last process, and a process that comes later
+    is kept beside the closed record. A run of one process without a shared key still ends at its own end event.
+97. **A file in the commit.** A run can read a file that is part of the commit. Is that file marked "unpinned",
+    or just recorded as part of the commit? Recorded under the commit, and not marked unpinned.
+98. **The path of a dataset.** Which setting in a project's catalog counts as a dataset's file path, and what if
+    two entries name the same file? Until the reference run answers it: the fields `filepath`, `path` and
+    `filename`, in that order, at any depth of an entry. Entries that lead to the same path are one dataset with
+    one line of versions, and the page shows all their names.
+99. **Personal data beside a lasting record.** How is personal data removed, when the record of a run is meant
+    to last? For the estate's own use, by the PRD's recommendation: an owner prunes the versions that hold such
+    data, now, with Story 178.8, and an administrator can later blank a named value in a parameter, a name or a
+    log, which leaves an audit event. The blanking becomes a Story of its own, built before anyone outside the estate is offered the product. Counsel
+    reads the rule, and until counsel has answered, the guide says that this is not solved.
+100. **Four rules that no program can check fully.** How are INV-18, INV-21, INV-23 and INV-31 checked? INV-18:
+     the build searches for licence keys and paid tiers, and a person signs a short review for each release that
+     no feature is held back. INV-21: the build searches for known marks, and a written name review stands
+     before the first public package. INV-23: ruling 73, and a person also reads the first commit and large
+     additions. INV-31: the build checks the properties that `DESIGN.md` has tokens for, which are colour, type,
+     corner, spacing, shadow and motion; line widths, the page widths at which the layout changes, and the
+     places and sizes in a drawn graph are left out.
+101. **Parameters that are not fixed.** What proves that a run is refused when its parameters are not fixed? The
+     comparison that the Stories already make: the values that the job receives equal those in the stored
+     request. No separate test of a refusal is asked for.
+102. **The accessibility scanner.** Which program checks the pages for accessibility faults? `axe-core`, one
+     file of a fixed version with its digest and its licence text, in the product's test folder, driven by the
+     Playwright that the estate already has. It never goes into a release archive, and the library catalog gets
+     an entry.
+103. **The list of numbered lines and the signed reviews.** Where does the report on the numbered requirements
+     get its list, and where do the signed reviews stand? The list is a small file in the product's folder,
+     `contracts/numbered-lines.toml`, with each id, its release, and whether it moved or is held, and with the
+     PRD version it was copied from. Signed reviews stand in `evidence/<commit>/reviews/` in the same folder.
+104. **DuckDB beside Ibis.** Which version of the DuckDB database does the reference project use beside its Ibis
+     library? DuckDB 2.0.1 with Ibis 12.0.0, as the project's floors and the lock have it today. No change for
+     the trials.
+105. **The independent count of runs.** Who builds the independent count of the reference project's runs,
+     against which the product's own record is measured? Atlas builds it, as a small hook of its own in its
+     settings. At the start of each run it adds one line to a file: the time, the pipeline and how the run was
+     started. It uses nothing of the product.
+106. **Atlas's two Stories.** Which piece of work adds the reporting hook to the reference project, and when?
+     One new epic in atlas with two Stories: the reporting hook in its lock and settings, and the counter of
+     ruling 105. They are written now through atlas's product owner, built after Story 177.3, and landed before
+     the measured week of 177.10 begins.
+107. **The size of release Run.** Above which size is the first release cut? Nothing to decide now. The operator
+     sets the number in Story 174.30, with the estimate beside it.
+
+Rulings 108 and 109 were given on 2026-12-25 in answer to two questions. Each is the operator's choice among the
+options offered, and each line quoted is that option's line.
+
+108. **The check before an agent's push.** "The private-proof scan runs before each push you make. Should it also run
+     before a push that an agent session makes from your machine?" "Yes, a git hook (Recommended)", line: "Installed
+     as a pre-push hook on this machine, so every push from it runs the scan, agents included. Anyone else's pull
+     request waits for your own run." The scan is the script of rulings 73 and 75.
+109. **The screen-reader walks of release Run.** "The screen-reader walks need Windows (NVDA) and a Mac (VoiceOver).
+     Which is true?" "Waive both walks", line: "No screen-reader walk in release Run; dated waiver, due at the next
+     release." The walks are those of Stories 175.15, 176.22, 177.11 and 178.10. The waiver is dated 2026-12-25, its
+     owner is the operator and it expires at the next release, Watch. Its reason, in the lead session's reading of the
+     answer: the operator has no Windows or Mac machine to walk on in release Run. Keyboard walks, scans and every
+     other check stay. For release Run this takes the place of ruling 80, which stands from release Watch on.
+
+Rulings 110 to 113 were given on 2026-12-25, after five reviews of release Run, in answer to four questions. Each is
+the operator's choice among the options offered, and each line quoted is that option's line.
+
+110. **What release Run publishes.** "The bar also wants a publication Story, and none exists. What does release Run
+     publish?" "GitHub release only (Recommended)", line: "A tag pyforge-pipeline-workbench-YYYY.M.D with notes and
+     built files on GitHub. Package indexes come with a later release, after the name search."
+111. **The first release of ruling 70.** "Ruling 70 puts the trademark search \"before the first release\". Which
+     release is that?" "Release Run (Recommended)", line: "The search is due before Run publishes anything."
+112. **Kept files before counsel answers.** "Release Run keeps files that may hold personal data, and how data is
+     removed still needs counsel. What does Run do?" "Ship, with a warning (Recommended)", line: "Kept files ship in
+     Run; the product says no personal data may be put in until removal is decided." The question for counsel stays
+     open and stops no Story of release Run.
+113. **What counts as a signed record.** "Several gates are passed by a \"signed record\" a command checks. What counts
+     as signed?" "Your own commit (Recommended)", line: "A dated file committed by you; the gate command checks the
+     author of that commit." The lead session states one limit, and told the operator on 2026-12-25: an agent session
+     on the operator's machine commits under the operator's name, so this check cannot tell the operator's record from
+     one an agent wrote. It is one of the ways to green without judging that the test design lists.
+
+Ruling 114 was given on 2026-12-25 in answer to a question that another session of the operator's asked. That session
+passed the question, the option and its line on; this one did not see it asked.
+
+114. **Who starts a Story.** "How may the fresh session start Story builds?" "Per release go-ahead", line: "One yes per
+     release; it dispatches that release's Stories itself." The lead session reads it so: the approval of a release's
+     Stories at one commit and this yes are two acts, and a Story that waits for a person still waits.
+
+Rulings 115 to 121 were given on 2026-12-26 about release Run, in answer to seven questions. Each is the operator's
+choice among the options offered, and each line quoted is that option's line.
+
+115. **The reference project's weekly job.** "Workbench release Run must record the reference project's (atlas) weekly
+     job for one measured week. That job runs on GitHub's machines, which cannot reach the service on your machine. How
+     do its runs get in?" "Run it on your machine (Recommended)", line: "You start the weekly command once that week
+     where the service runs. GitHub's own weekly run goes on and is not counted."
+116. **The licences of what the release brings.** "The release file of workbench release Run brings other people's
+     software with it. Which licences do you accept there?" "Strict libs, open programs (Recommended)", line:
+     "Libraries our code imports: permissive, LGPL or MPL. Separate programs beside it, like PostgreSQL: any
+     open-source licence. All listed." Counsel has not read it.
+117. **The release tags.** "Should GitHub refuse to move or delete the workbench's release tags
+     (pyforge-pipeline-workbench-*)? You would add the rule yourself before the first release." "Yes, add the rule
+     (Recommended)", line: "A published version then always means the same code." Adding the rule on GitHub is the
+     operator's act, due before Story 178.16.
+118. **How the first Story is built.** "The first code Story (174.1) pushes to the public repository. You read the whole
+     first commit (ruling 100). When, and how is it built?" "Read before push (Recommended)", line: "One interactive
+     session builds 174.1, shows you the commit, and pushes only after your yes. Later Stories go through marshal."
+119. **Root on the throwaway machine.** "The page's new section asks who runs a Story that needs a machine. Four
+     workbench Stories install as root on the throwaway virtual machine (175.9, 176.20, 176.21, 178.13). May a build
+     session use root without a password on that machine only?" "Yes, on that VM (Recommended)", line: "Story 174.32
+     sets the account up. The four Stories run unattended. Your workstation gets no such account."
+120. **The one way to green with no test.** "The page lists ways a check can turn green without judging. One has no
+     test: a test that still passes when its change is taken out. Name it as a known limit for release Run?" "Name it
+     as a limit (Recommended)", line: "Each Story still shows its tests failing first; no program checks that
+     afterwards."
+121. **Stale records.** "Walks and trials leave signed records. The page says a record speaks only for the released code:
+     any later change to product source or lock voids it. Release Run follows that?" "Follow the page (Recommended)",
+     line: "Old records are redone, or you sign a dated waiver with a reason. Honest, but more of your time near
+     release."
+
+Rulings 122 to 125 were given on 2026-12-26, in answer to four questions. Each is the operator's choice among the
+options offered, and each line quoted is that option's line.
+
+122. **The comparison of release Run.** "On 2026-12-25 another session compared release Run of
+     pyforge-pipeline-workbench with the shared page and with knowledge-packs: 9 misses, 11 worth adding before
+     building, 6 that can wait. I was told you chose to fix everything in the first two lists. That is done. Record that
+     as your choice?" "Yes, record it (Recommended)", line: "I write a ruling in the product's Dream that names what was
+     compared and what you chose. The shared page asks for it before building." What was compared, and each item's
+     outcome, stand in the review file `review-release-run-against-the-bar-2026-12-25.md` of the planning folder. A check
+     made after the answer found all nine misses fixed. Of the eleven, eight are fixed, two wait for an act that cannot
+     come yet (B2, the product's test task after Story 174.1; B11, the tag ruleset before 178.16), and one is the
+     estate's own file and not this product's (B3).
+123. **The approval of release Run's Stories.** "Do you approve the 98 Stories of release Run at commit e39dc15a
+     (local, not pushed yet)? Exceptions you accept with it: no screen-reader walks; one kind of weak test has no
+     failing check; sandbox and two-machine checks have no CI job yet; no package index; the E19 part may move to the
+     next release; Epic 177 may be built beside the trials; later releases open with a revisit Story; plan lines sit in
+     steward's ticket." "Approve at e39dc15a (Recommended)", line: "I record the approval and mark the Stories ready.
+     Building still needs your separate go-ahead." The go-ahead of ruling 114 is not given by this answer.
+124. **Merging pull request 51.** "Pull request 51 carries release Run's planning. Earlier you said 'Let me look
+     first'. When the full local gate and CI are green on the new commits, may I merge it?" "Merge when green
+     (Recommended)", line: "I push, wait for the gate and CI, then merge with a merge commit."
+125. **The risk of Epic 177.** "Epic 177 (record a run started elsewhere) is marked medium risk, but the test design
+     scores one of its risks, a secret reaching a reader, at 9. Raise the epic to high?" "Raise to high (Recommended)",
+     line: "The epic's mark then matches the test design. No Story's wording changes."
 
 Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
 operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
@@ -480,8 +747,10 @@ An agent may propose a description or a term; a person accepts it, and the recor
    there is no tier for products.
 2. Answered by rulings 65 to 68: the package, the folder and the command are `pyforge-pipeline-workbench`, a
    release's tag starts with that name, and in a title and on a page the product is PyForge Pipeline Workbench.
-   The name of the client's package, the names under which the packages are imported and a shorter form for a
-   sentence on a page are not ruled. No trademark register has been searched.
+   The client's package is `pyforge-pipeline-workbench-client`, the two are imported as
+   `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client`, and the command comes with the client's
+   package (ruling 71). No shorter form for a sentence on a page for now (ruling 90). No trademark register has been
+   searched.
 3. Answered in part by rulings 57, 60 and 63: this repository is public and holds the code until the root of
    record moves to the foundry, and the product gets no repository of its own. Where the public source stands
    after that is open. The operator decides it before the root of record moves, because the foundry is private.
@@ -616,3 +885,60 @@ An agent may propose a description or a term; a person accepts it, and the recor
   of the check for the earlier private proof. Steward owes what starts the product's test lanes here, and its
   word on whether the product's lock may carry the test environments. The record of the review lists what each
   file still owes.
+- **2026-12-25, rulings 71 to 74, for the first code.** The client's package is
+  `pyforge-pipeline-workbench-client`, and the command comes with it. The two packages are imported as
+  `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client`. People report a security problem through
+  GitHub's private vulnerability reporting on this repository, and a report is answered within 14 days; the
+  setting is not turned on yet. The check for the earlier private proof is a script that the operator runs
+  before each push, with its list in a private file outside the repository. The product's tests run in a CI job
+  of their own, which starts only when the product's folder changes, and the product's lock carries test
+  environments for Python 3.11 to 3.13 and pandas 2 and 3. PRD 1.13.0, spine 1.5.0, the test design, steward's
+  ticket, Epic 174 and the Stories that waited for these answers carry the rulings. Story 174.1, the first code,
+  keeps one open question: who writes the script, and whether it also runs before a push that an agent or another
+  person makes. Before its code is pushed the operator answers it, turns that setting on and runs the check.
+  Nothing is built. The record of the review lists what each file still owes.
+- **2026-12-25, rulings 75 to 107, for release Run.** The operator approved a list of 31 answers to the
+  questions that release Run still had, and gave two more: a session writes the script of ruling 73, whose list
+  of names only the operator holds, and one Story at the end of release Run builds the load seeder and runs the
+  load test. PRD 1.14.0, spine 1.6.0, the design 1.4.0, the test design, steward's ticket, the five Run epics
+  and their Stories carry the rulings. The spine gains one decision, `django-kedro:AD-72`, for the six aids that
+  make the service testable. A run that wants more processor time than its limit is slowed down and not stopped,
+  where the PRD had it stop. Release Run has 91 Stories now. Eight of them keep a question: whether the script
+  also runs before a push that an agent or another person makes (174.1); the second look at the first real page,
+  which three pages of the install cannot wait for by their order alone (175.10, 175.12 and 175.13), and whose
+  approved `after` line was not written, because the ticket check refuses it; and the
+  Windows machine and the Mac for the four screen-reader walks. Counsel still reads the rule on personal data
+  before kept files ship. Atlas owes an epic with two Stories. Nothing is built. The record of the review lists
+  what each file still owes.
+- **2026-12-25, rulings 108 and 109.** The check for the earlier private proof is to be installed as a pre-push hook on
+  the operator's machine, so every push from it runs the scan, an agent session's too, and anyone else's pull
+  request waits for the operator's own run. Release Run makes no screen-reader walk: both walks are waived until
+  release Watch. PRD `INV-19` and `INV-23`, the spine, the design, the test design, steward's ticket, the Run epics
+  and their Stories carry the two rulings. Three Stories of release Run keep a question, the second look at the
+  first real page (175.10, 175.12 and 175.13). Nothing is built.
+- **2026-12-25, private vulnerability reporting is on.** The operator turned the setting of ruling 72 on. The lead
+  session read it from the GitHub API that day: enabled for this repository. Story 174.1 still checks it.
+- **2026-12-25, rulings 110 to 113, after five reviews of release Run.** The press release, the naming study, the
+  design system, the test design and release Run's Stories were each reviewed by a session that wrote none of them.
+  The operator then ruled that release Run publishes a GitHub release only, that release Run is the first release of
+  ruling 70, that kept files ship with a warning against personal data, and that a signed record is a dated file the
+  operator commits. The fixes and the review files follow this entry.
+- **2026-12-26, ruling 114, and a reading of release Run against the shared page.** The operator gives one yes for each
+  release, and the building session then dispatches its Stories itself (ruling 114). One reader held release Run against
+  the bar of `docs/how-to/plan-and-build-a-pyforge-product.md`, and the operator had every point of parts A and B fixed
+  before any building. PRD 1.15.0, spine 1.7.0, the design 1.5.0, the test design, steward's ticket, the five Run epics
+  and their Stories carry that and rulings 110 to 113. Release Run has 98 Stories. Three questions for the operator are
+  open: how the runs of the reference project's weekly job get on record, which licences the release archive may bring,
+  and whether a ruleset protects the release tags. The first holds Story 177.10 and the three that close the release.
+  The entry above on the name says that the trademark search is owed before the first code. Rulings 70 and 111 moved it:
+  it is due before release Run publishes anything. Nothing is built.
+- **2026-12-26, rulings 115 to 121, and release Run brought to the shared page's bar.** After rulings 110 to 113 one
+  session turned five reviews and a reading against the bar into changes, and three others that wrote none of them
+  reviewed the result, one against the page's section *What every first release carries*. Release Run has 98 Stories.
+  Atlas has its Epic 60 with two Stories. The operator ruled the weekly job, the licences, the release tags, how Story
+  174.1 is built, root on the throwaway machine, the one way to green with no test, and stale records. The operator has
+  not yet approved the Stories.
+- **2026-12-26, rulings 122 to 125: the Stories of release Run are approved.** The operator recorded their choice from
+  the comparison of release Run with the shared page, approved the 98 Stories at commit `e39dc15a` with the named
+  exceptions, said pull request 51 is merged once the full local gate and CI are green, and raised Epic 177 to high risk.
+  Nothing is built. The go-ahead to build release Run is still to be given.

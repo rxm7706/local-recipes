@@ -220,10 +220,10 @@ Its square corners and 2px rules stay behind too: they suit a slide, not a table
 **The place for a brand.** `{components.brand-slot}` is a mark up to 24px square with a name beside it, in the top bar,
 on the sign-in page and at the head of a printed receipt. It was drawn for a name of 5 to 11 letters, the range of the
 five names in the first round of the [naming study](../naming-django-kedro-2026-12-23/naming-django-kedro.md). The name
-is PyForge Pipeline Workbench (ruling 68), 24 letters in three words, so the slot does not fit it as drawn. How the
-slot changes is an [open question](ux-system-django-kedro.md#open-questions). Nothing else in the design refers to
-a lamp, a stamp, a mill or a broadcast. A brand may bring one hue. It may colour the mark and nothing else, and it
-must reach 3.0 against the top bar in both modes.
+is PyForge Pipeline Workbench (ruling 68), 24 letters in three words, so the slot changes (ruling 90): the full name
+stands in one line from 760px up, and below that it has a row of its own, with the places in the row under it. There is
+no shorter form for now. Nothing else in the design refers to a lamp, a stamp, a mill or a broadcast. A brand may bring one hue.
+It may colour the mark and nothing else, and it must reach 3.0 against the top bar in both modes.
 
 ## Colors
 
@@ -360,8 +360,9 @@ may plug in is in [EXPERIENCE.md](EXPERIENCE.md#optional-parts).
   every sheet and slide of an export.
 - **Tabs.** *Slot: Dashboards.* `{components.tabs}`: links with a 2px underline on the current one.
 - **Dialog.** `{components.dialog}`: for confirming one act. Never a form, never on top of another dialog.
-- **Top bar.** The brand slot, two or three places, the find box, help and the person's own page. It does not stick
-  to the top while a page scrolls.
+- **Top bar.** The brand slot, two or three places, the find box, help and the person's own page. In release Run it
+  holds only what works: the name, Projects, Runs from the first page of runs on, and the person's page (ruling 89). It
+  does not stick to the top while a page scrolls.
 
 ## Do's and Don'ts
 
