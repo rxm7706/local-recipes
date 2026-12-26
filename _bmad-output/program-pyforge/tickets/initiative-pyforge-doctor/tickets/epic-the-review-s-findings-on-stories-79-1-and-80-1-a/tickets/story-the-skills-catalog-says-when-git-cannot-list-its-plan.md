@@ -63,7 +63,7 @@ Ledger key: `81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-tw
 **Never:**
 - Never fall back to reading every directory when the listing fails inside a work tree. That would render ignored skills again.
 - Never move `DW-doctor-80-1-1`'s `location:` or close the row. Its fix is still open work.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

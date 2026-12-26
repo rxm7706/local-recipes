@@ -32,7 +32,7 @@ declared_low_risk: false
 **Never:**
 - Do not move the data directory out of the checkout.
 - Do not flip any Epic 44 `blocked` key.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 - Do not start a server inside the unit test.
 
 ## I/O & Edge-Case Matrix

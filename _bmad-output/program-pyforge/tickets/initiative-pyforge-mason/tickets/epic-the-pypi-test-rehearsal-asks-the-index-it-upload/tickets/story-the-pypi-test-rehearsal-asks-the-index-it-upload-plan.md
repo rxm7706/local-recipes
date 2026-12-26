@@ -59,7 +59,7 @@ Ledger key: `41-1-the-pypi-test-rehearsal-asks-the-index-it-uploads-to-and-a-wra
 - Never change an exit code or add one: projecting a failed wrapped tool to exit 1 is an operator decision with its own Dream entry.
 - Never reach a real index from a test; the package half runs with no network.
 - Never add a flag, a ship target, an option or an environment variable.
-- Never hand-edit an initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

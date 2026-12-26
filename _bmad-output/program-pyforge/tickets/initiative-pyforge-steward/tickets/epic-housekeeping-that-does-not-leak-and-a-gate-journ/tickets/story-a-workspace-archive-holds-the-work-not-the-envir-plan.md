@@ -43,7 +43,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not delete a worktree without archiving its non-env content.
 - Do not change `--merged-only` semantics (merged into the record's own `source`).
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

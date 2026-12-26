@@ -62,7 +62,7 @@ Type / Effort / Deps: retro / S / S-19.4.
 **Never:**
 - Do not demote CFE, move a gotcha out of it, or mark it superseded; do not SKF-compile or version-nest it.
 - Do not touch `src/shared/packages/pyforge-mason/**` or any Mason skill in the retro commit.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

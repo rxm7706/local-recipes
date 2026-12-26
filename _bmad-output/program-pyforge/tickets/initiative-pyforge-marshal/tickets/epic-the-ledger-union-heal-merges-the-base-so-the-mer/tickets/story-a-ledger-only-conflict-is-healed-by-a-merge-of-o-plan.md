@@ -64,7 +64,7 @@ All of these run against a bare remote, the real `GitVcs`, and a forge fake that
 **Never:**
 - Do not change `_try_local_main_advance`.
 - Do not force-push anything.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 - Do not start a commit subject with `Story N.M:`, or with anything a landing-evidence parser reads as `Merge … into main`.
 
 ## I/O & Edge-Case Matrix

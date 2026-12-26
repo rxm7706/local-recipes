@@ -423,7 +423,7 @@ double hold reachable).
   name another row's node in place of one of the ten.
 - Never change a caller or a caller's timeout, except `run_reconcile_completions`' lock path, which moves to the
   ledger file, and `sprint-ledger-sync`'s win32 branch, which keeps its direct write.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

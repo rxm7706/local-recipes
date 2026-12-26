@@ -78,7 +78,7 @@ Type / Effort / Deps: feature / S / S-74.1.
 **Never:**
 - Do not render an object-store Deployment, StatefulSet or sidecar, in any overlay.
 - Do not open egress for any workload other than web and worker, or to anything but the configured endpoint.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

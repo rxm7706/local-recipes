@@ -22,4 +22,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 33-2-every-mason-nfr-names-the-capabilities-it-bounds | backlog | yes |
 | 39-2-conda-forge-expert-gets-its-own-spec-after-the-root-of-record-flips | blocked | yes |
 
-No initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No initiative ticket and no plan's `status` is edited by hand. No `blocked` key is flipped.

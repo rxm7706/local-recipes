@@ -68,7 +68,7 @@ Type / Effort / Deps: fix / S / —.
 
 **Never:**
 - Do not change `--merged-only` semantics, the confirm prompt, or the `.missing.txt` path.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

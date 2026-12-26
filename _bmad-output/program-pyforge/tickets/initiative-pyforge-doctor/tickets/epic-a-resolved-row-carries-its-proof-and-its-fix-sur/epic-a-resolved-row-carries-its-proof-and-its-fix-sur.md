@@ -21,7 +21,7 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "a resolved r
 - The citation cutoff is the landing date, so `main` stays green on its own ledgers; older lines are grandfathered and counted, never failed.
 - Hunk survival reads plain git only: no station environment and no import of a station package.
 - `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green).
-- No hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or of a plan's `status`.
 
 ## Outcome
 

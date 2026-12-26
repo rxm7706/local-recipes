@@ -97,7 +97,7 @@ process.
 - Never make `proc_lock` or the `cancel` event reentrant, or replace either.
 - Never change what one SIGINT does, the exit codes, the journal or the scheduler.
 - Never ignore a SIGINT that arrives after the handler has returned.
-- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and
 `test_preflight_concurrency.py` in `spec-pyforge-steward`'s. Append the reconcile to each Spec `spec-surface-check`

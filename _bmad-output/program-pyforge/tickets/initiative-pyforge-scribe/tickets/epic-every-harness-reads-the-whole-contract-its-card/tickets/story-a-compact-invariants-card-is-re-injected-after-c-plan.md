@@ -158,7 +158,7 @@ Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Ty
 - Never let the card pass 2,048 bytes; cut a line instead.
 - Never write a hook file for Codex, Copilot or Devin in this Story; those files are Stories 158.3, 158.4 and 158.5 (blocked, D31).
 - Never change the existing `SessionStart` entries.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

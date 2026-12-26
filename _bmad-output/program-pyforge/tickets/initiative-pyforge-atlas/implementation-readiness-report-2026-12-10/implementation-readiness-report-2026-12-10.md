@@ -22,4 +22,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 41-3-every-atlas-nfr-names-the-capabilities-it-bounds | blocked | yes |
 | 42-4-the-retrofit-kill-switches-retire-on-their-cleanup-date | backlog | yes |
 
-No initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No initiative ticket and no plan's `status` is edited by hand. No `blocked` key is flipped.

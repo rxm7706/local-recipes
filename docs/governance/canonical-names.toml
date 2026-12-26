@@ -119,12 +119,12 @@ use = "the installed skill: bmad, bmad-agent-po, bmad-agent-dev, bmad-agent-pm, 
 
 [[term]]
 id = "planning-store-path"
-pattern = 'sprint-status\.yaml|(?<!dated-)planning-artifacts|(?<![A-Za-z0-9_-])epics\.md|(?<![A-Za-z0-9_./-])SPEC\.md|_bmad/(bmm|core|_config)(?![A-Za-z0-9_-])|bmad-switch|\.active-project'
+pattern = 'sprint-status\.yaml|(?<!dated-)planning-artifacts|(?<![A-Za-z0-9_-])epics\.md|(?<![A-Za-z0-9_-])SPEC\.md|_bmad/(bmm|core|_config)(?![A-Za-z0-9_-])|bmad-switch|\.active-project'
 use = "the program tree: _bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/ (ticket, memlog, tickets.toml, Story plan or result file)"
 
 [[term]]
 id = "bmad-major-6"
-pattern = '(?<![A-Za-z0-9.@-])v6(\.[0-9]+)*(?![A-Za-z0-9])|BMAD 6(?![0-9])|bmad_v7_fold|bmad_v7_convert|bmad_v7_verify|v6_planning_path|migration-v6-v7|cut-over-to-bmad-v7|legacy_preserve|bmad-v7-conversion-judgments|archive-v6'
+pattern = '(?<![A-Za-z0-9.@-])v6(\.[0-9]+)*(?![A-Za-z0-9])|BMAD 6(?![0-9])|BMad 6(?![0-9])|BMAD-METHOD 6(?![0-9])|bmad-method 6\.[0-9]|bmad_v7_fold|bmad_v7_convert|bmad_v7_verify|v6_planning_path|migration-v6-v7|cut-over-to-bmad-v7|legacy_preserve|bmad-v7-conversion-judgments|archive-v6'
 use = ""
 
 [[term]]
@@ -141,6 +141,11 @@ use = "conda_forge_atlas (the database conda_forge_atlas.db; the tasks build-con
 id = "marshal-verb"
 pattern = 'factory spin(?![a-z])|marshal spin(?![a-z])|MRS-SPIN-[0-9]+'
 use = "marshal factory loop (parked: it refuses with MRS-LOOP-019; its codes are MRS-LOOP-NNN). marshal factory dispatch runs a Story today"
+
+[[term]]
+id = "sprint-ledger"
+pattern = 'sprint-status-ledger|sprint-ledger-sync|promote_sprint_status'
+use = "a Story's status is the `status` of its plan, or of its result file where it has no plan; `_bmad/method/scripts/tickets.py` and marshal's landing move it"
 
 [[term]]
 id = "deck-round-trip"

@@ -52,7 +52,7 @@ Ledger key: `136-9-marshal-preflight-checks-a-loop-home-without-writing`. Type /
 - Never change what the verb does without `--check`: its writes, its output keys, its finding codes and its exit codes stay.
 - Never treat a seed file that is absent, or a kit item that is missing or stale, as a finding in `--check`: a run without `--check` repairs both, so they are reported in the data and do not fail the check. The kit's other findings pass through as a run reports them.
 - Never start a declared MCP server under `--check`: the server would run in the home and may write there. Its command is resolved as in a run and its handshake is reported as not run, so a server that would not start is not found by a check.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

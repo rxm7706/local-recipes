@@ -103,7 +103,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not copy `scripts/fleet_scan.py` or `scripts/pixi_env_matrix.py` into the package.
 - Do not change which ledger transitions count as regressions when both refs resolve.
 - Do not delete or weaken an existing test.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 

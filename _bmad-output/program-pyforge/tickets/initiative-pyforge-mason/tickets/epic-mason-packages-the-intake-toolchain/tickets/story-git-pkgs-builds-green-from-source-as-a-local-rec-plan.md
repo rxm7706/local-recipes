@@ -116,7 +116,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`: packaging is not
   adopting. Warden and Atlas wire it on their own chains.
 - Do not repackage the release tarballs; the source build is feasible.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

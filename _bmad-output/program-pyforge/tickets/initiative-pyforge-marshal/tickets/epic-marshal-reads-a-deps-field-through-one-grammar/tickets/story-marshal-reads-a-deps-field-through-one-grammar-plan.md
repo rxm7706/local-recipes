@@ -50,7 +50,7 @@ Ledger key: `138-1-marshal-reads-a-deps-field-through-one-grammar`. Type / Effor
 **Never:**
 - Never add a second Deps regex anywhere in marshal.
 - Never touch the text of MARSHL-CAP-187 or MARSHL-CAP-152 in the initiative ticket.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

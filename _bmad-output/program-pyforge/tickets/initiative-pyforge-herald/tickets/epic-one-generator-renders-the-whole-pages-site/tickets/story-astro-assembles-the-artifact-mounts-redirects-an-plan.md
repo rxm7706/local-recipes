@@ -120,7 +120,7 @@ Type / Effort / Deps: feature / M / 43.2, 42.2.
 - Do not load a third-party origin or relax the CSP meta to admit one (AD-21).
 - Do not commit anything under `docs-site/public/` that the population script writes, or under `docs-site/build/`.
 - Do not delete `assemble_pages.py` here (Story 43.7); with the flag off it must run unchanged.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

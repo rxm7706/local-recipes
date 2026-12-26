@@ -149,7 +149,7 @@ hand order 136.3 then 158.3. Flag: `flag-exempt: detector-or-gate`.
 - Never change the `[workspace_trust]` schema or the trust adapter for Codex's store without the operator's ruling.
 - Never pass `--dangerously-bypass-hook-trust` without the operator's ruling.
 - Never guess a model map or an authcheck pattern.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

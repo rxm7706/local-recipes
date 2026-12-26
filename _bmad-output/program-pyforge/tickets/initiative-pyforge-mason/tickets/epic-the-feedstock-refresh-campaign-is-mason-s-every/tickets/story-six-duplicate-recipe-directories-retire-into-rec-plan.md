@@ -302,7 +302,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not build the duplicate-output guard. AC 9 files it.
 - Do not edit any CFE file outside the `retro(cfe):` commit. Do not touch `src/shared/packages/pyforge-mason/`,
   `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

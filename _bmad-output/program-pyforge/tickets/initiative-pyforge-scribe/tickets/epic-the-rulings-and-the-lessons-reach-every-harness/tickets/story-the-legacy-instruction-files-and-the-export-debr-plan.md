@@ -55,7 +55,7 @@ Ledger key: `42-4-the-legacy-instruction-files-and-the-export-debris-retire`. Ty
 **Never:**
 - Never delete a file a live check or code path reads.
 - Never edit `_bmad/skf/config.yaml`'s `ides`.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

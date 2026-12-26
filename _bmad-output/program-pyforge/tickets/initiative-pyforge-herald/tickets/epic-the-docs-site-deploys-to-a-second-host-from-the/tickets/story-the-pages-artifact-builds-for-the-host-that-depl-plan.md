@@ -93,7 +93,7 @@ Type / Effort / Deps: feature / S / S-27.2.
 - Do not add a second workflow, assembler or artifact definition.
 - Do not add any runtime call to the platform or another origin, and no CORS rule anywhere.
 - Do not add a second flag file or read flags from environment variables as a provider.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

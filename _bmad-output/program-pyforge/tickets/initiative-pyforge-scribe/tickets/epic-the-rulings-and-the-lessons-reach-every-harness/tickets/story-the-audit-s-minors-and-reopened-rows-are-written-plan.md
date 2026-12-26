@@ -55,7 +55,7 @@ Ledger key: `42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-st
 **Never:**
 - Never drop a finding because it is minor.
 - Never write a row into a ledger the finding's code does not belong to.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

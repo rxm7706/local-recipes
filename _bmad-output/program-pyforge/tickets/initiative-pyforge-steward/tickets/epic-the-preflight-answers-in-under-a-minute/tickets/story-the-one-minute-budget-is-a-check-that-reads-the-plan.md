@@ -58,7 +58,7 @@ Type / Effort / Deps: feature / S / S-71.2, S-71.3, S-71.4, S-71.5, S-71.6.
 **Never:**
 - Do not make the check a `depends-on` of `pr-preflight`, a step of the `pre-push` hook, a detector, or a CI lane.
 - Do not red a shared-surface run for its length.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

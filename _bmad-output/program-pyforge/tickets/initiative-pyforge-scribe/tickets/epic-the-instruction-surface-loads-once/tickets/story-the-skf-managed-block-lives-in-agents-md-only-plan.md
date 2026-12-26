@@ -32,7 +32,7 @@ declared_low_risk: false
 **Never:**
 - Do not hand-edit the SKF block in `AGENTS.md`.
 - Do not change `skills_output_folder`, `snippet_skill_root_override` or `forge_data_folder`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

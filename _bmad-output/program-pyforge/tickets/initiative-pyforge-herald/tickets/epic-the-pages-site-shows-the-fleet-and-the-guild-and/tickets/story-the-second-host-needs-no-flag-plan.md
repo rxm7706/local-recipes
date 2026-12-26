@@ -126,7 +126,7 @@ Type / Effort / Deps: feature / S / steward 102.5 (drops the host-env workflow s
   second artifact (AD-21).
 - Do not leave a dead flag key in `flags.json` or an overlay "for safety"; Q4 says the owning station removes it.
 - Do not change `combine_pages_host`'s normalization (the trailing-slash and duplicate-path rules Story 31.1 tested).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

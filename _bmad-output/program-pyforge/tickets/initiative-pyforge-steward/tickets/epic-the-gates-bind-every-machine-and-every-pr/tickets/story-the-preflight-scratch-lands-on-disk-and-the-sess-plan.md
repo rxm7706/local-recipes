@@ -56,7 +56,7 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
 **Never:**
 - Never kill or clean another run's scratch.
 - Never let a hook failure exit 0 or 1.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

@@ -84,7 +84,7 @@ Ledger key: `43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and
 **Never:**
 - Never skip a clause for a harness that is not installed; an unverified profile asserts nothing by design, and that is not a skip.
 - Never write a profile's `hook_live_verified` field; only a live denial writes it (D9).
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

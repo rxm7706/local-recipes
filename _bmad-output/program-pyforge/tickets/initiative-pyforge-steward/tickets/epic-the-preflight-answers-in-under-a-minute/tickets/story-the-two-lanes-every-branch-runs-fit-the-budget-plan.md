@@ -51,7 +51,7 @@ Type / Effort / Deps: feature / M / S-71.1.
 - Do not change `detectors.yml` or which detectors are blocking on the runner.
 - Do not skip, deselect or `xfail` a test to make it xdist-safe.
 - Do not add runtime libraries to `pyforge-ci`.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

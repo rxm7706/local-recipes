@@ -61,7 +61,7 @@ Type / Effort / Deps: feature / S / S-19.2.
 **Never:**
 - Do not change Mason's code or the CFE surface.
 - Do not SKF-compile this skill or nest it under `.claude/skills/pyforge-mason/`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

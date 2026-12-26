@@ -79,7 +79,7 @@ Type / Effort / Deps: feature / S / S-76.1.
 **Never:**
 - Do not remove a flag or file its removal story here; do not implement the Guild's gate (doctor's STEWRD-CAP-2 stories).
 - Do not add a metadata field outside the five without a Guild memlog entry (the gate reads exactly these).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

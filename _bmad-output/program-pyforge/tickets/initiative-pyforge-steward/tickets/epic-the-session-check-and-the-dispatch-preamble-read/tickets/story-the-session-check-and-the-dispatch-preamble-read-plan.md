@@ -82,7 +82,7 @@ Type / Effort / Deps: fix / S / — (lands with Story 73.1).
 **Never:**
 - Do not change steward `main()`'s stream for a failed duty's summary; other duties and their tests depend on it.
 - Do not relax AC5: a `layer-off`, missing or stale kit entry stays non-ok.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

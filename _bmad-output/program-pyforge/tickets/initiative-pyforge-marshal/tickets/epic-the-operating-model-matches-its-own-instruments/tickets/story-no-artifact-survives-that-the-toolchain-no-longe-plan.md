@@ -33,7 +33,7 @@ Type / Effort / Deps: chore / S / —.
 **Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
+- Do not mint a new story key or change a plan's `status` by hand.
 - Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix

@@ -90,7 +90,7 @@ precedent, rather than picking a verdict to avoid halting.
 - Never touch `cfe_rebuild_guard_check.py`'s clause logic (including the clause (d) Story
   12.4 adds) — this story only writes campaign-state.yaml's re-scope note, same as Story
   6.4's own boundary.
-- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

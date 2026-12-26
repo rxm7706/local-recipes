@@ -53,7 +53,7 @@ Ledger key: `156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-w
 **Never:**
 - Never write a ledger row.
 - Never run a test outside its station's environment.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

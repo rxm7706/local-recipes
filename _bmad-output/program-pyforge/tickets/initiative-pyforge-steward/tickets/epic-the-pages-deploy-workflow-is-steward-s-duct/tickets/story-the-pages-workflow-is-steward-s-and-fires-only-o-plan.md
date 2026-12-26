@@ -158,7 +158,7 @@ Type / Effort / Deps: feature / S / —.
   `kedro-viz-publish.yml` beyond its comment (atlas's file).
 - Do not touch `docsite/**`, `docs-site/**` or any herald code beyond the names this story corrects.
 - Do not widen `fetch-depth` or the sparse set without recording what needed it.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

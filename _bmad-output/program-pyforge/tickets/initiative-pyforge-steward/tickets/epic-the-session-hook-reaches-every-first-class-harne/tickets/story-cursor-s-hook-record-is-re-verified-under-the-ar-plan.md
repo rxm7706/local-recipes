@@ -101,7 +101,7 @@ Ledger key: `158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-di
 - Never make a live submission call with arguments the server could act on.
 - Never edit `~/.cursor`, its MCP approval store included: removing the probe's `conda_forge_server` approval afterwards is the operator's step (M3).
 - Never add a `session_denials` id.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

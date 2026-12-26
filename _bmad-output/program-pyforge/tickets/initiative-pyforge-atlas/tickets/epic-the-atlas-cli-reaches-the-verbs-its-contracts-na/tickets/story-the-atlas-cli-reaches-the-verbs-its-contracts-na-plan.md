@@ -162,7 +162,7 @@ Type / Effort / Deps: fix / S / none.
 - Never reimplement Kedro's routing, add a verb, or widen the surface to Kedro's global or plugin commands (that would
   put verbs on the binary the parity gate does not count).
 - Never change a pipeline, a dataset, a catalog entry, an MCP tool's behaviour or the `--version` intercept.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **Residual risk:**
 - **Relative paths given to `run`.** `--config ./x.yml`, a relative `--conf-source` or a relative `PYFORGE_ATLAS_*`

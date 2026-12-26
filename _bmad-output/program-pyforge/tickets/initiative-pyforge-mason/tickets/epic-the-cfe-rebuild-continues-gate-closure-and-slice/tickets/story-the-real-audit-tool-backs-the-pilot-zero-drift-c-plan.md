@@ -95,7 +95,7 @@ inventing another substitute.
   this story never writes to it.
 - Never suppress a real drift finding to preserve the existing `equivalence: "green"` label —
   doing so would defeat this story's entire purpose.
-- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

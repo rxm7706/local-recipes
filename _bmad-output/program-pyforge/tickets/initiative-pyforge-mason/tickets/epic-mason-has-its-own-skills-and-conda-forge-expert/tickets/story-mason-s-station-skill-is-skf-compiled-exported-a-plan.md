@@ -98,7 +98,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not edit `docs/foundry/frames/**` — the Mason Frame's "Do not SKF-compile" line is B's (operator-owned B-side follow-up).
 - Do not touch `src/shared/packages/pyforge-mason/src/**` except `README.md` if the compile needs the CFE routing there.
 - Do not change `five_tier.py` (steward Story 72.2) or `pixi.toml`'s Guild feature (steward Story 72.1).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -132,7 +132,7 @@ BLOCKED-then-retry precedent.
   campaign-end only; this story's compiled replacement runs in parallel, unused by any real
   caller yet.
 - Never weaken or delete slice 2's existing tests to make them pass against the replacement.
-- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

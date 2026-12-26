@@ -52,7 +52,7 @@ Type / Effort / Deps: feature / M / S-71.2.
 - Do not change which lanes run (Story 71.2) or what a lane runs (Stories 71.4–71.6).
 - Do not start Postgres or any other service — scribe's Postgres stays on the not-covered list (`scribe-pg-up` first); the not-covered list does not grow.
 - Do not write outside `.steward/` and the lanes' own scratch dirs.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

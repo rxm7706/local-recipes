@@ -123,7 +123,7 @@ separate decision rather than silently expanding this story's scope.
   detector while claiming pre-condition (a) closed without saying so explicitly — scope the
   change to `cfe_rebuild_guard_check` specifically, or record explicitly that a broader change
   was made and why.
-- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

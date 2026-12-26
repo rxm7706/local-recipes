@@ -111,7 +111,7 @@ not pick a verdict" discipline) rather than silently assuming mason owns everyth
   change.
 - Never let this story alone unblock Story 12.6 — 12.6's Deps also name 12.2/12.3/12.4; this
   story closes only pre-condition (d).
-- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

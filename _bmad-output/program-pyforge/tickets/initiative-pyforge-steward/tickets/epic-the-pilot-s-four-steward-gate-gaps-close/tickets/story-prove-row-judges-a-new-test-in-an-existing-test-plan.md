@@ -134,7 +134,7 @@ Ledger key: `157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-prov
 - Never judge a row's own earlier fix-writing commit as its preparation, and never rewrite history to squash a fix: the row's fix-writing commits are one fix (D64).
 - Never bound the window by a previous closure, end it before the row's last fix commit, drop a merge from it, or judge only the `location:` files: the window starts at the merge-base and ends at the last fix commit's parent, a test-only follow-up being the last fix commit when it is the newest (M1), a merge is read by its `--remerge-diff`, and a commit that touches the fix commit's judged `.py` files or adds a name they use is judged too (G4; the fifth look's Mediums).
 - Never write a ledger row from the verb.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

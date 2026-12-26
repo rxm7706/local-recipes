@@ -75,7 +75,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not edit any station's `verify_commands` list.
 - Do not change the `"22"`/`"28"` globs or remove those entries.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

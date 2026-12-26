@@ -61,7 +61,7 @@ Type / Effort / Deps: fix / S / —.
 
 **Never:**
 - Do not change what is fetched, pushed or merged when no shadow exists.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -117,7 +117,7 @@ Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent`. Type / Effo
 - Never make a live submission call with arguments the server could act on.
 - Never answer Claude Code's project-server approval prompt, or write a file under a loop home, on the operator's behalf.
 - Never deny a non-gated tool for an unknown payload, or add a `session_denials` id.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

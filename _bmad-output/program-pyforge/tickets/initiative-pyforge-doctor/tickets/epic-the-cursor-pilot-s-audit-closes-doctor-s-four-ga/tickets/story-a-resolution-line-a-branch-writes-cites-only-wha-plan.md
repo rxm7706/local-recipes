@@ -333,7 +333,7 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
 - Never rewrite a ledger row's lines that `main` holds to make the check pass. A line this branch wrote and `main` does not yet hold may be corrected in place (operator ruling D69 of 2026-12-01): the citation pass judges only the lines that stand on the row at head, each attributed to the first commit in the range that wrote that exact text. Any other failing row is corrected, re-cited or reopened by its owning station.
 - Never list `docs/how-to/run-a-deferral-burn-down.md` in this spec's `context:`. That would make it a burn-down story
   under Story 78.3's check.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 </intent-contract>
 

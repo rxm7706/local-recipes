@@ -158,7 +158,7 @@ Type / Effort / Deps: feature / M / — (cross-station, prose: steward 102.2 and
 - Do not patch kedro-viz's `index.html` or the `build/` output beyond the existing normalizer and the manifest.
 - Do not import Dagster, `kedro-mcp`, `pyforge.steward` or `subprocess` under `src/pyforge/atlas` (the `git` calls live
   in `tools/`, outside the package the no-inline-IO gate scans, or go through `pyforge.core.process`).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 **The consumers the removal breaks (landed with herald 42.2 in one PR, operator 2026-10-15):**
 AC1's removal of the tracked export breaks every reader that required `docs/dashboard/kedro-viz/` on a

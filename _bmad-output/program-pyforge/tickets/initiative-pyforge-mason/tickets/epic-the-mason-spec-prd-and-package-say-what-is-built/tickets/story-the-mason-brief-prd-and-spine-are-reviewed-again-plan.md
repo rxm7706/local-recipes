@@ -55,7 +55,7 @@ Type / Effort / Deps: chore / L / S-37.1, S-37.3.
 **Never:**
 - Never build beside Story 33.2: it edits the same `prd.md` (its 16 NFR arrows stay with it).
 - Never touch `docs/governance/fr-baseline.json`.
-- Never hand-edit an initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a plan's `status`.
 - Never append a `Surface reconcile` line to another Spec's memlog and never run `spec_surface_check.py --write-baseline`: Story 37.4 writes mason's reconcile event, each other Spec's closer writes its own, and doctor Story 58.4 runs every scoped stamp once, after the last edit (cutover readiness plan, integration 2026-11-10).
 
 ## Acceptance Criteria

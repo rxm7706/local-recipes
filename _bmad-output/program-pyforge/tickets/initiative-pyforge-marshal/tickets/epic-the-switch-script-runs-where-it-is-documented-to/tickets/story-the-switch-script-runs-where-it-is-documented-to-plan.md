@@ -54,7 +54,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not rewrite `scope.py` into a Python 3.12-parseable form, or copy its check into the script.
 - Do not change `cmd_switch`, `cmd_clear`, `repoint_links`, `ensure_tier3_backlink` or the marker-last ordering.
 - Do not re-execute on any failure other than the primitive failing to load (a scope drift is exit 2, as today).
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 
 ## I/O & Edge-Case Matrix

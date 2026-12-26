@@ -100,7 +100,7 @@ Type / Effort / Deps: feature / M / S-28.2, S-29.1.
 - Do not parse `.pptx` in the browser, and add no PPTXjs, jQuery or JSZip.
 - Do not publish a twin that fails the scan, or loosen the scan to let one through.
 - Do not change a deck's content or design; only where its fonts and images load from.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

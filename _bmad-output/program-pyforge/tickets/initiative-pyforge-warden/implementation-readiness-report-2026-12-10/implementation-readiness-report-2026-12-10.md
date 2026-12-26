@@ -19,4 +19,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 |---|---|---|
 | — | — | — |
 
-No initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No initiative ticket and no plan's `status` is edited by hand. No `blocked` key is flipped.

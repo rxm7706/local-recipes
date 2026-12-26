@@ -118,7 +118,7 @@ Type / Effort / Deps: feature / S / S-23.1, S-22.2.
 - Do not put the fixtures under `recipes/`. The repo-wide recipe meta-tests would red on them.
 - Do not edit any `recipes/**` file.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

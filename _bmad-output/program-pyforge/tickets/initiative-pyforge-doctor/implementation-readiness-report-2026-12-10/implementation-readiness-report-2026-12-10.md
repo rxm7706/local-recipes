@@ -30,4 +30,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 83-8-the-drift-check-and-the-hygiene-sweep-know-the-ticket-tree-s-shapes | blocked | no |
 | 83-9-the-version-drift-check-reads-the-skills-lock-and-the-module-records | blocked | no |
 
-No initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No initiative ticket and no plan's `status` is edited by hand. No `blocked` key is flipped.

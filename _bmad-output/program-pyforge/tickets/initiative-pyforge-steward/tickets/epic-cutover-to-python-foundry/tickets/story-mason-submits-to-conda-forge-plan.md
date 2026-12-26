@@ -34,7 +34,7 @@ declared_low_risk: false
 
 **Never:**
 - Do not mint a new story or change `tickets.toml` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 - Do not flip ledger key `44-9-mason-submits-to-conda-forge` off `blocked` (operator confirmation required).
 - Do not dispatch outward Foundry/archive/conda-forge work without operator confirmation.

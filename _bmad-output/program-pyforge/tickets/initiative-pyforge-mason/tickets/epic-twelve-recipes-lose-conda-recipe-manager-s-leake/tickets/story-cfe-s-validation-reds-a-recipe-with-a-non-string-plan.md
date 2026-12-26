@@ -116,7 +116,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not add a repo-wide corpus check here. It would red `main` until 22.1 lands. The corpus check is 22.1's.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`.
 - Do not change the v0 `meta.yaml` path or the external-lint path (`run_external_lint`).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

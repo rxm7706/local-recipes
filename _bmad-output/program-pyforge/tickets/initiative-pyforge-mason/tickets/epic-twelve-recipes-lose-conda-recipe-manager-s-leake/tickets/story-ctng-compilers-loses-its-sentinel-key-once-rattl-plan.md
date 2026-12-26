@@ -100,7 +100,7 @@ Reporting the cycle upstream (a rattler-build issue) is outward work and waits f
 - Do not build ctng-compilers (heavyweight).
 - Do not open a feedstock, staged-recipes, upstream or rattler-build PR or issue without an explicit ask.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 

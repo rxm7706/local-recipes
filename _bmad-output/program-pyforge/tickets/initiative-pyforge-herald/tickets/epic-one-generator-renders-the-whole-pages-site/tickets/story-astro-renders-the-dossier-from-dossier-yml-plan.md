@@ -147,7 +147,7 @@ Type / Effort / Deps: feature / L / 41.1 (the `md_inline` restore loop the golde
   macros.
 - Do not edit the vendored validators or `site-url.mjs`; do not hand-edit `docs-site/src/sidebar.generated.json`.
 - Do not import `pyforge.*` from `docs-site/` or add a pyforge dependency to the `site` env.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

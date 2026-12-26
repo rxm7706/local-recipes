@@ -108,7 +108,7 @@ Ledger key: `158-1-the-session-hook-knows-a-submission-tool-under-any-server-nam
 - Never change `claude.toml`'s `argv`, `verified` or any field but `hook_live_verified` and its evidence, and never add a permission flag to the session that its profile does not pass.
 - Never edit `cursor.toml` or run a Cursor probe in this Story: Cursor's record stands until Story 158.7 (D57).
 - Never keep a home path, an email address or a token in the kept stream.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

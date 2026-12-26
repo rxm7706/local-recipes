@@ -88,7 +88,7 @@ Ledger key: `157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither
 - Never deny `pyforge steward preflight receipt post`, a GET of a status, or `PYFORGE_PREFLIGHT_SKIP=1 git push`.
 - Never loosen another matcher.
 - Never post a status by hand to prove the step; the full preflight posts it.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

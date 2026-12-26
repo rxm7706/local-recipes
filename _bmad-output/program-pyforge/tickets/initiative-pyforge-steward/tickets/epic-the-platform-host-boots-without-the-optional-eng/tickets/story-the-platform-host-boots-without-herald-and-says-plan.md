@@ -169,7 +169,7 @@ Type / Effort / Deps: fix / S / —.
 - Never answer 200 from a herald route when herald is absent.
 - Never change the unknown-station 404 body.
 - Never catch a bare `ImportError` or `Exception` around the load.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

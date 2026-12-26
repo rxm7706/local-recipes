@@ -124,7 +124,7 @@ Type / Effort / Deps: feature / M / 43.1, 42.1, steward 102.2 (the Guild steps t
 - Do not replace the hand-maintained `*-llms-full.md` catalogues (`scribe catalog` owns them); `/llms-full.txt` is the
   published site's text, not a second catalogue.
 - Do not load a third-party origin (AD-21); the feed's links are the artifact's own.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

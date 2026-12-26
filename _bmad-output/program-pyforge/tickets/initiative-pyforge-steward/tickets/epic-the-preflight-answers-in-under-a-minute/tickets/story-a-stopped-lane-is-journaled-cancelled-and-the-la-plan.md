@@ -141,7 +141,7 @@ Type / Effort / Deps: fix / S / S-71.9.
 - Never journal a terminated lane `red`, and never journal a lane that failed on its own `cancelled`.
 - Never count a cancelled lane toward the verdict, and never drop an observed exit code or seconds.
 - Never change the journal path or remove a field. `cancelled_by` is additive.
-- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and
 `test_preflight_concurrency.py` in `spec-pyforge-steward`'s. Append the reconcile to each Spec

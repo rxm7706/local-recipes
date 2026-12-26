@@ -135,7 +135,7 @@ Ledger key: `100-15-the-suite-metapackage-carries-the-pin-policy-s-cap-and-passe
 - Never run `pixi add`, `pixi update`, `pixi upgrade` or `pixi lock`, and never change `pixi.toml`.
 - Never upload a package to a channel, and never open a feedstock, staged-recipes or upstream pull request.
 - Never mix `meta.yaml` and `recipe.yaml` recipes in one build run.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

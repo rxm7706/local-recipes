@@ -128,7 +128,7 @@ Ledger key: `43-3-the-curated-skills-reach-every-harness-through-one-generator`.
 - Never touch the SKF-managed files of a station skill (`active`, the version directories, `skill-brief.yaml`); the generator writes only the `SKILL.md` link beside them.
 - Never run `marshal adapters sync` against a live loop home in this Story.
 - Never add a skill to the curated set beyond D11's and D33's lists without the operator's ruling.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

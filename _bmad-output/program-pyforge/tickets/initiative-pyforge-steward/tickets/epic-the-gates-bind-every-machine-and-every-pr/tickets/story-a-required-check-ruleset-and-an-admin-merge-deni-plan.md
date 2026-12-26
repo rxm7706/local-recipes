@@ -60,7 +60,7 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
 **Never:**
 - Never apply a ruleset with `gh api`; the operator does.
 - Never loosen another matcher.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

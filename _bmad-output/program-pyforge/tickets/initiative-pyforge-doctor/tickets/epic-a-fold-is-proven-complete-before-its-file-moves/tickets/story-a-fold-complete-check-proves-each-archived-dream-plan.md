@@ -109,7 +109,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not FAIL on archived Dreams still in `docs/dreams/`: that is the WARN countdown.
 - Do not import any station's internals.
 - Do not move, edit or fold any Dream in this story.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

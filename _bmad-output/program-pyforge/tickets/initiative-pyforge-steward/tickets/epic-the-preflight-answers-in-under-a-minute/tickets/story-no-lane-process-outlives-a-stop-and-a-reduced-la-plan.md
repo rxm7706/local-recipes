@@ -153,7 +153,7 @@ Type / Effort / Deps: fix / S / S-71.10.
   `--keep-going`.
 - Never journal `ok` for a lane that did not run every segment, or `red` for a lane the coordinator stopped.
 - Never let a hook default to anything but `None`, or let `main()` pass one.
-- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and
 `test_preflight_concurrency.py` in `spec-pyforge-steward`'s. Append the reconcile to each Spec

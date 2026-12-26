@@ -43,7 +43,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not add a skip the hook cannot prove — under pre-commit it sees one ref.
 - Do not add a second opt-out variable.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

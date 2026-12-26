@@ -54,7 +54,7 @@ Ledger key: `159-1-a-guard-names-every-active-reference-to-the-factory-environme
 **Never:**
 - Never write the operator's `~/.claude.json`.
 - Never read prose, comments or docstrings in the guard.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

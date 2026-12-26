@@ -85,7 +85,7 @@ Type / Effort / Deps: chore / S / —.
 - Do not move or edit `docs/how-to/presentation-deck.md` in this story.
 - Do not re-render any deck poster or export.
 - Do not change a `pixi.toml` dependency or task command; descriptions only.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
