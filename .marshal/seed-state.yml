@@ -16,14 +16,14 @@
 model_version: 1.0.0
 seed_model_version: 0.1.0
 adopted_at: '2026-10-11T08:57:57Z'
-last_update: '2026-12-26T14:53:16Z'
+last_update: '2026-12-26T16:14:33Z'
 mode: adopt
 agents: []
 managed:
 - id: bmad-loop-worktree
   path: scripts/bmad-loop-worktree
   class: copied-managed
-  body_sha: 62e4dbaf
+  body_sha: 04a57b9b
   inserted_region_spans: []
 - id: detector-registry
   path: scripts/detectors.py
@@ -96,3 +96,13 @@ acceptances:
   head: fcb077edeb5ba4aa3c497153bab30c0f50e7f2fc
   reason: marshal Story 139.17 made the provisioner lay its own Tier-3 backlink now
     the switch launcher retires; the edit is intended, the baseline follows it
+- id: bmad-loop-worktree
+  region: null
+  path: scripts/bmad-loop-worktree
+  previous_sha: 62e4dbaf
+  accepted_sha: 04a57b9b
+  accepted_at: '2026-12-26T16:14:33Z'
+  accepted_by: rxm7706 <95496360+rxm7706@users.noreply.github.com>
+  head: 6613a239683e9104c86d512d6b571fb4faa8056d
+  reason: The provisioner's comments and names follow the names of today; the edit
+    is intended, the baseline follows it
