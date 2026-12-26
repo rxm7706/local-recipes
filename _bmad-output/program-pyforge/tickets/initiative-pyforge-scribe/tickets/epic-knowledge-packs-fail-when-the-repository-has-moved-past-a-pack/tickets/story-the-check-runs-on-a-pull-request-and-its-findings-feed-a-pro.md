@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The documented step for a workflow and the local pre-commit hook, and the JSON a tool reads without importing the product.
+The step for a workflow and the local pre-commit hook, both written in the folder's `README.md`, and the JSON a tool reads without importing the product.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On a fixture repository the documented workflow step is green, then red after a version moves; a local hook runs `check`; a test that imports nothing of the product parses the JSON and finds what the text holds.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On a fixture repository the workflow step written in the folder's `README.md` exits 0, then 1 with `pin-moved` after a version moves; the local hook exits 0 on that fixture and 1 after the version moves; a test that imports nothing of the product parses the JSON and finds what the text holds.
 
 ## References
 

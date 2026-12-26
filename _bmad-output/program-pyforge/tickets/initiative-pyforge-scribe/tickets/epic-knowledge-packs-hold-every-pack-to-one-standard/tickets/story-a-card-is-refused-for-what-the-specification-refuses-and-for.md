@@ -6,7 +6,7 @@ parent: epic-knowledge-packs-hold-every-pack-to-one-standard
 covers: [KNWPCK-CAP-2, E02-L01, E02-L08]
 invariants: [INV-13, INV-16, INV-17]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t4-harness-loading.md]
-after: [1]
+after: [1, "56.3"]
 refined: true
 hitl: false
 risk: medium
@@ -21,7 +21,7 @@ The card's rules: the Agent Skills specification's, no field outside it, no `all
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. One failing fixture for each rule of the specification that T4 lists, and one passing card; `allowed-tools`, a field of one harness's own and a `scripts` folder are each refused; a description of 401 characters and a card of 151 lines are refused; a relative link that leaves the pack is refused, and a snapshot whose prose names a file of its repository is not; nothing found in a pack is executed or imported; the specification's reference validator accepts every fixture that the standard accepts.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. One failing fixture for each rule of the specification that T4 lists exits 1 with `card-invalid`, and one passing card exits 0; `allowed-tools` and a field of one harness's own are each exit 1 with `field-not-allowed`; a `scripts` folder is exit 1 with `scripts-folder`; a description of 401 characters and a card of 151 lines are exit 1 with `card-over-limit`; a relative link that leaves the pack is exit 1 with `link-leaves-pack`, and a snapshot whose prose names a file of its repository exits 0; a fixture pack with a file at its root that would write a marker file if it were run or imported exits 0 and leaves no marker; the specification's reference validator, `skills-ref` 0.1.1 as a test dependency only, accepts every fixture that the standard accepts. Until Story 60.1 builds `check`, these tests call the library and assert the returned items and the exit that the one exit function in `cli` gives for them.
 
 ## References
 

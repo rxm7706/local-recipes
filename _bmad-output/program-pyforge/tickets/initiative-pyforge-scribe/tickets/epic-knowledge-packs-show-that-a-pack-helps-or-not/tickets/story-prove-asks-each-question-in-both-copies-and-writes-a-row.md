@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-10, E10-L01, E10-L02, E10-L03, E10-L08]
 invariants: [INV-3, INV-10, INV-15]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [1]
-refined: true
+refined: false
 hitl: false
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ The run: two scratch copies of the tracked files outside the repository, each qu
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. With a fixture adapter that replays transcripts, a listing shows that neither copy holds the questions file and the second holds no file of the pack; a question whose transcript shows a read outside its copy counts for neither side and the row says how many; an adapter that cannot limit tools or list opened files is not started; the catalog shows the row and `--check` exits 1 after a row changes; without `--ask` nothing starts and the exit is 2; a draft has no proof. `run.toml` is written before any session; a scratch folder inside the repository, a harness the table does not list and a config with no `proofs-file` each exit 2 with no copy and no session; for a harness with no adapter both copies and the run file are laid, the hand route is printed and the exit is 2. With a fixture adapter the model is in `run.toml` and in the row, and `prove --grade` on the same folder leaves one row.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. With a fixture adapter that replays transcripts, a listing shows that neither copy holds the questions file and the second holds no file of the pack; a question whose transcript shows a read outside its copy counts for neither side and the row says how many; an adapter that cannot limit tools or list opened files is not started, and the run takes the hand route and exits 2; the catalog shows the row and `--check` exits 1 after a row changes; without `--ask` nothing starts and the exit is 2 with the sentence that asks for it; a draft has no proof. `run.toml` is written before any session; a scratch folder inside the repository, a harness the table does not list and a config with no `proofs-file` each exit 2 with the design system's sentence, with no copy and no session; for a harness with no adapter both copies and the run file are laid, the hand route is printed and the exit is 2. With a fixture adapter the model is in `run.toml` and in the row, and `prove --grade` on the same folder leaves one row.
 
 ## References
 

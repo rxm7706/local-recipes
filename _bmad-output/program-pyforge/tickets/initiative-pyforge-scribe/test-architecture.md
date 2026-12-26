@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: f84e1c2ea37b7910
-story_count: 179
+source_fingerprint: 52f1518822121b53
+story_count: 182
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 179
+- **Stories parsed:** 182
 - **Epics parsed:** 70
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f84e1c2ea37b7910`
+- **Source fingerprint:** `52f1518822121b53`
 
 ## Risk Assessment
 
@@ -79,9 +79,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 47: Every harness finds current BMAD v7 knowledge (SCRIBE-CAP-44)
 - Epic 48: Every harness finds current conda-forge facts (SCRIBE-CAP-45)
 - Epic 49: `AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)
-- Epic 51: One check keeps every knowledge pack current (SCRIBE-CAP-47)
 - Epic 53: `AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)
-- Epic 54: A new knowledge pack is one command (SCRIBE-CAP-49)
 - Epic 69: Prove the thin path (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)
 - Epic 56: Install the product and prepare a repository (knowledge-packs E01; KNWPCK-CAP-1)
 - Epic 57: Hold every pack to one standard (knowledge-packs E02; KNWPCK-CAP-2)
@@ -90,11 +88,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 60: Fail when the repository has moved past a pack (knowledge-packs E05; KNWPCK-CAP-5)
 - Epic 61: Refresh a pack by one procedure (knowledge-packs E06; KNWPCK-CAP-6)
 - Epic 62: Teach a harness to use the product (knowledge-packs E07; KNWPCK-CAP-7)
-- Epic 70: Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-7)
+- Epic 70: Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1)
 - Epic 63: Publish the catalog, each card and each snapshot as pages (knowledge-packs E08; KNWPCK-CAP-8)
 - Epic 64: Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)
 - Epic 66: Name each upstream release no pack has read (knowledge-packs E11; KNWPCK-CAP-11)
 - Epic 68: Take a pack from another repository (knowledge-packs E13; KNWPCK-CAP-13)
+- Epic 51: One check keeps every knowledge pack current (SCRIBE-CAP-47)
+- Epic 54: A new knowledge pack is one command (SCRIBE-CAP-49)
 
 ### Low-risk epics
 
@@ -103,10 +103,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 19: The session contract reaches every harness
 - Epic 33: Scribe's suite is an oracle a second root can run (spec-pyforge-scribe SCRIBE-CAP-28, SCRIBE-CAP-31; relay of spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 37: Every session loads the hubs, not every record (spec-pyforge-scribe SCRIBE-CAP-36, SCRIBE-CAP-1)
+- Epic 65: Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)
 - Epic 50: A knowledge base is a pack every harness loads (SCRIBE-CAP-46)
 - Epic 52: The packs answer recall and are published (SCRIBE-CAP-48)
 - Epic 55: A pack is shown to help, or not (SCRIBE-CAP-50)
-- Epic 65: Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)
 
 ## Test Inventory
 
@@ -322,6 +322,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 64.1 | Declared names are read from manifests or from a list file | none observed |
 | 64.2 | The catalog lists each tool with its pack or none | none observed |
 | 64.3 | Release Show passes its gates and is published | none observed |
+| 64.4 | Release Show is rehearsed by hand on a copy of this repository | none observed |
 | 65.1 | Recorded transcripts are graded into one row | none observed |
 | 65.2 | `prove` asks each question in both copies and writes a row | none observed |
 | 65.3 | The Claude Code adapter | none observed |
@@ -329,9 +330,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 66.1 | The watch reads public release lists on a person's ask | none observed |
 | 67.1 | The harness table grows levels and evidence | none observed |
 | 67.2 | Release Prove passes its gates and is published | none observed |
+| 67.3 | Release Prove is rehearsed by hand on a scratch repository | none observed |
 | 68.1 | `adopt` adds a block whose pins a person maps | none observed |
 | 68.2 | A pack travels from a pixi repository to a uv one | none observed |
 | 68.3 | Release Share passes its gates and is published | none observed |
+| 68.4 | Release Share is rehearsed by hand between two scratch repositories | none observed |
 | 69.1 | The product's folder builds by itself and its tests run from the installed pa... | none observed |
 | 69.2 | One model of a finding, one way to an exit code, in text and in JSON | none observed |
 | 69.3 | Thin path: the lock readers give the right sightings on real locks | none observed |

@@ -35,11 +35,75 @@ persona writes it. A fresh session reviews it before the operator is asked to ap
 | 8 | Test design | Risks, levels, coverage by line and invariant, gates |
 | 9 | Tickets | Capability lines, epics, Stories; then a fresh review; then the operator approves the wording |
 
-Plan all releases before the first is built, and **revisit a release's plan before its first Story is built**, against
-what the earlier releases taught (operator, 2026-12-25).
+Outline all releases before the first is built, lock the first release, and **revisit a release's plan before its
+first Story is built**, against what the earlier releases taught ([the two levels](#when-building-may-start)).
 
 Ask the operator's choices as short multiple-choice questions that stand alone. Record an answer word for word, with
 the line of the option chosen; label your own reading as yours.
+
+A trademark search does not hold up building. The operator, 2026-12-25: "Lift the block - dont worry about trademark blocks, we can rename later if needed". As the lead session
+reads it, no build Story waits on a name search, and a search may stay a condition of publishing. A ticket or Story
+that still carries the wait is changed by the session that owns it.
+
+## When building may start
+
+The operator, 2026-12-25: "Fix all blockers, make the entire product buildable for both Knowledge-Packs and Pipeline-Workbench - constantly communicate up to the pattern and rules of the shared way to plan a PyForge product. Refine product epics, stories and roadmaps after every release." And then: "while the whole product needs to be planned, its more important to get to buildable first, and lock down the first release". Asked how
+deep later releases must be planned before the first release starts building, of three offered the operator chose
+"Outline only", whose line read "Later epics and shaping decisions now; their Stories at each revisit".
+
+So a plan has two levels. **The wording of the lines below is the lead session's reading of those words and awaits
+the operator's word.**
+
+### Level 1: the first release is ready to build
+
+Building starts when every line holds, and the first release is then locked.
+
+| # | It holds when | Check |
+|---|---|---|
+| 1 | The release's scope is frozen: its epics and Stories are listed, and something new goes to a later release unless the operator says otherwise | Each of its epics names the release; the approval of line 6 names the commit, and a Story added after it cites the operator's word |
+| 2 | The PRD, spine, design system, test design and Stories cover the release. The PRD, press release, naming study, spine, design system, test design and Stories each have a review file that names what it read, and every finding has an outcome | The review files exist; each finding has an outcome |
+| 3 | At least one Story each covers the release's gates, its rehearsal by hand and its publication | Count them on the board |
+| 4 | Every Story names its check and what passes it (an exit code, or a signed record a command checks), says how a test is shown failing, and waits on the Stories it uses | Read each Story |
+| 5 | No Story of the release is blocked, no open question of the Dream, PRD or tickets stops one from starting, and every `unknown` names who answers it | List every `unknown` and open question with its answerer; no result file of a release Story reads `status: blocked` or carries a `blocked_reason` |
+| 6 | The operator has approved every Story of the release, and approves a Story again when its wording changes | The ruling in the product's Dream names the commit approved, and no Story's wording differs from it |
+| 7 | It follows this page's rules and steward's pattern, and each exception is named | A review walks each rule |
+
+### Level 2: the whole product is planned
+
+This runs beside building.
+
+- Every later release has its epics, and the decisions that shape the first release, so that building it does not lead
+  to a rebuild.
+- A later release's Stories, its test design and its detail are finished at its revisit, before its first Story. Stories
+  already written stay.
+- A finding about a later release delays the first one only if the first would have to be rebuilt.
+
+## After each release
+
+Refine the product's epics, Stories and roadmap after every release (the operator's words above). Each later release
+is revisited before it is built (`docs/dreams/knowledge-packs.md`, ruling 30). The operator, 2026-12-25, of the running
+of the products: "a new session that coordinates between the shared way to plan a PyForge product and the two products, products builds and release communicate up to the main session - constantly refining the shared methodology ; ebabling consistency and resuse".
+
+The lead session's reading, not ruled: a lesson that binds more than one product comes to this page, and a lesson on
+the pattern goes to steward's Dream. One session writes this page; a product session proposes a change and does not make
+it. An operator's ruling applies at once; any other change here applies at a product's next revisit.
+
+## Building side by side
+
+The operator, 2026-12-25: "being able to build both products (and in the future additional products) in parallel - with this same pattern is our goal". And of the two:
+"while being able to build and release and progress on  Knowledge-packs and Pipeline-workbench independently". By the pattern the products share no code.
+On 2026-12-25 they still waited on each other, and this is not solved:
+
+- One full local gate runs at a time on the development machine, so sessions queue.
+- Every planning change of both products lands on one `main`, and a gate is run again when `main` has moved.
+- Both edit the same files: `docs/reference/roadmap.md` (generated); `scripts/.spec-surface-baseline.json`;
+  `scripts/.cap-citation-baseline.json`, which names a file and line in steward's ticket and memlog, so a line added above
+  one moves it; and steward's ticket, memlog and Dream. A unit kept in another station's ticket, as `knowledge-packs` is
+  in scribe's, shares less.
+- The estate's shared rules, such as the flag exemption a product's Stories carry, change for both at once.
+
+Proposed, and not ruled: keep a product's lines out of the ticket that holds the shared rules, and point a baseline at a
+heading or an id and not at a line number.
 
 ## Review rules
 

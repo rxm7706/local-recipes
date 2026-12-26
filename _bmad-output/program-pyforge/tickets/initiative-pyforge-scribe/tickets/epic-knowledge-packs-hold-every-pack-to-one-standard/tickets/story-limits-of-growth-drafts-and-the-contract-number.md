@@ -21,7 +21,7 @@ The limit on packs and its family-pack message, the repository's own numbers pri
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Fixtures at the limit and one over, with the default and with a set number; the numbers in force are printed; a draft passes with a list of what it lacks and still fails for another broken rule; an unlisted contract exits 2 and names `page move`; a skill without the contract key is no pack to the standard.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A fixture at the limit exits 0 and one over is exit 1 with `too-many-packs`, with the default and with a set number; the note `limits-in-force` prints the numbers; a draft exits 0 with its `draft-lacks` notes and is exit 1 with that rule's code for another broken rule; an unlisted contract is exit 2 with `contract-unknown` and names `page move`; a skill without the contract key is no pack to the standard. Until Story 60.1 builds `check`, these tests call the library and assert the returned items and the exit that the one exit function in `cli` gives for them.
 
 ## References
 
