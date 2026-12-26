@@ -38,7 +38,7 @@ sources:
 > are later releases, and each answer below that touches one says so.
 >
 > The first product's test came before its PRD. This one comes after: the
-> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.4.1, and the operator has
+> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.4.2, and the operator has
 > ruled the channel (17), the harnesses (18 and 24), the first release (19), search (20), the two numbers (21), the
 > name (22), the first offer (23) and three stop rules (25). So this
 > document does not ask what to build. It asks whether the PRD's promise survives being said aloud to a stranger, and

@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.4.1
+version: 1.4.2
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -446,7 +446,7 @@ capabilities and its Stories have it.
 | The card | At most 150 lines; `name` equal to the folder; `description`; `compatibility` only where a pack serves one harness; `metadata` with `draft: true`; it says where each version is read (the companion of SCRIBE-CAP-46) | The same limits. `compatibility` is allowed, and which packs carry it stays a test of the repository's own. Every value of `metadata` is a string, so the mark is `draft: "true"`. A cap on the length of `description` (`E02`, line 8). The card may say where each version is read by pointing at the registry | The specification defines `metadata` as a map of strings to strings (T4). Which pack serves one harness is a fact of the repository that the product cannot judge. Where a version is held differs from one repository to the next, so a card that points at the registry stays true when the pack is taken |
 | What a pack may hold | A card and `references/`; nothing is said of other fields or folders | Only the card fields that the specification defines, and of those not `allowed-tools`; no `scripts/` folder (INV-16) | A pack of knowledge needs to ask a harness for nothing |
 | Snapshots | Under the file name each had in `.claude/docs/`, body unchanged but for the lines that name a sibling snapshot's file | Any file name, directly under `references/` | The old names belong to the estate's move. The specification asks for references one level deep (T4) |
-| The record | `captured`, `refresh`, `verified-against` | Unchanged, and a pack that is no draft names at least one pin in each record and has at least one pin that the repository holds (`E02`, line 4) | A pack with no pin to judge is never judged and reads as current for ever |
+| The record | `captured`, `refresh`, `verified-against` | Unchanged, and a pack that is no draft names at least one pin in each record and has at least one pin that the repository holds (`E02`, line 4). How a snapshot is refreshed stands in the record alone, not in the registry as well (knowledge-packs:AD-4) | A pack with no pin to judge is never judged and reads as current for ever |
 | Questions | `Answer:`, `Source:`, `Expect:`; at least ten; a draft is exempt | Unchanged | |
 | What a pack says of its tool | Upstream sources, and the packages and tools a pack covers, are rows of the registry. A package that the estate's library catalog lacks is a finding | They arrive with a pack that is taken (`E13`): the spine puts them in the pack, in `pack.toml` (knowledge-packs:AD-5). A package that a pack names and the repository does not use is listed, and is no finding (`E09`, line 2) | They are true of the tool, not of the repository, and a taken pack must not arrive without them. A family pack names packages that not every repository uses |
 | The registry | `docs/governance/knowledge-packs.toml`; six kinds of source, each a file of the estate | A path the repository names, with a default the spine sets. Sources are readers: named ones for lock formats, and general ones that follow a key in a TOML, JSON or YAML file, or a pattern in a text file, and that can choose one row of a list by the value of a field | The product cannot know an estate's files. Five of the estate's six kinds are in no package lock (T5); a general reader covers them without naming them |
@@ -524,8 +524,9 @@ for each harness, and taking a pack. The Spec gives each capability its id; this
 
 **Try the riskiest part first, as a thin path on fixtures:** one reader (`E04`, lines 1 to 4) and the join (`E05`,
 line 1), against fixture packs made by hand. It answers whether one check can be right about versions in files it has
-never seen (T2). The epics then build in the order of the diagram, and each epic's "Done when" needs nothing of a
-later one.
+never seen (T2). The spine widens the thin path to four trials, on fixtures and on a copy of this repository (its
+section *What must be proved first*). The epics then build in the order of the diagram, and each epic's "Done when"
+needs nothing of a later one.
 
 **Least certain:** `E10`. Three of the seven harnesses had a binary on the operator's machine on 2026-12-19, Claude
 Code, Cursor and Antigravity, and none has a live run on record (`docs/how-to/configure-your-coding-agent.md`). A
