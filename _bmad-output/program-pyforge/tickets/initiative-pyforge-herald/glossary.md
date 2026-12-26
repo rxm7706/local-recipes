@@ -39,7 +39,7 @@ Spine below means `_bmad-output/program-pyforge/tickets/initiative-pyforge-heral
 - **The ten families** — the deck families the gallery shows, one per `site.yml` `infographics` include: HERALD-CAP-35, HERALD-CAP-61.
 - **HTML twin** — a deck's self-contained browser copy: HERALD-CAP-55. It is not CHAIN-STANDARD § 0's *Twin*.
 - **Design twin** — an HTML page exported from a Design project and kept under `presentations/<slug>/project/` (a poster `site.yml` `infographics` includes, or a deck family's Infographic Deck or Executive Summary), published unmodified but for its font links at `/herald/twins/…`: HERALD-CAP-61; `docs-site/scripts/populate-public.mts`, `docs-site/README.md` § *Adding or removing an infographic*.
-- **Poster, fact ledger** — `infographic-standard.md` and `facts-ledger.md` beside this file; **the trio**, HERALD-CAP-20; the six acts, `six-act-framework.md`; the retired Design bridge (HERALD-CAP-4), `bridge-protocol.md`, kept as its record.
+- **Poster, fact ledger** — `infographic-standard.md` and `facts-ledger.md` beside this file; **the trio**, HERALD-CAP-20; the six acts, `six-act-framework.md`; how a deck moves between the repository and a published artifact, `bridge-protocol.md`.
 
 ## The record
 

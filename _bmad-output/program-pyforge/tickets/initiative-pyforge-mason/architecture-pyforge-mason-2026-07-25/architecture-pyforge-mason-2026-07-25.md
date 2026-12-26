@@ -577,8 +577,8 @@ persona-consults-CFE, portal-last-diagnose). Reconciled against
 governs a genuinely different product from the `mason` CLI above: an air-gapped, conda-forge-native
 repackaging of the third-party Presenton AI deck-generation app for Red Hat OpenShift. Its owning
 Dream (`docs/dreams/presenton-pixi-image.md`) carries `status: archived`, `archived-reason: blocked`,
-`blocked-on: Phase-0 decision gate (Epic 1)` — no story has entered implementation, and the PRD's
-Phase-0 exit criteria (see the Satellite section of the merged PRD) remain unresolved.
+`blocked-on: Phase-0 decision gate (Epic 1)` — no story has entered implementation, and its
+Phase-0 exit criteria remain unresolved.
 
 **Contradiction flagged.** This satellite's own governing Spec (`spec-presenton-pixi-image`, prior to this
 consolidation) was rewritten 2026-08-02 into an archived retirement record that names, as an explicit non-goal,

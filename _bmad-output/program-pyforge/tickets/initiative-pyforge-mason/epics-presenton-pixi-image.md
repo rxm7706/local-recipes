@@ -5,10 +5,7 @@ stepsCompleted:
   - step-03-create-stories
   - step-04-final-validation
 inputDocuments:
-  # NOTE (2026-08-02): the brief/PRD/architecture/Spec below were consolidated into
-  # pyforge-mason's own single planning-chain documents; paths here now point at the
-  # archived originals (moved, not deleted) plus the merged primary docs' "Satellite:
-  # Presenton" sections. Epics content itself is untouched by that consolidation.
+  # The planning-chain documents of pyforge-mason and the two research reports this breakdown was cut from.
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/brief-pyforge-mason-2026-07-25/brief-pyforge-mason-2026-07-25.md"
@@ -24,6 +21,10 @@ epics_role: historical
 ---
 
 # presenton-pixi-image — Epic Breakdown
+
+> **Standing:** the Presenton image work is retired and was never built: MASON-CAP-8 to MASON-CAP-13 read
+> `(retired, never built)` in `initiative-pyforge-mason.md`, and no Story below is in the ticket tree. The tree holds
+> one local recipe, `recipes/presenton/`. This file is the breakdown as it was planned; it feeds no ledger key.
 
 ## Overview
 
@@ -236,7 +237,7 @@ So that Risk R3's actual status (materialized / partially materialized / infrast
 
 As the platform engineer,
 I want a committed decision on whether `mem0ai` + `fastembed-vectorstore` become two additional v1 recipes or the memory/chat-history subsystem ships disabled,
-So that Epic 5's pre-wired feature flag (AD-7) has a resolved default before the image ships, and Epics 2–4's recipe count is no longer "five, plus up to two."
+So that Epic 5's pre-wired feature flag (AD-7) has a resolved default before the image ships, and Epics 2–4's recipe count is settled, not "five, plus up to two."
 
 **Type:** decision • **Effort:** M • **Deps:** Story 1.4 (informs cost of the "add two more recipes" branch) • **FR/AD:** FR16, AD-7
 
