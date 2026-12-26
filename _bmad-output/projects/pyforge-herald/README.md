@@ -1,69 +1,29 @@
-# PyForge Station: herald
+# PyForge station: herald
 
-**Status**: Active  
-**Created**: 2026-08-02  
-**Component**: PyForge Guild
+Herald is the PyForge station for derived docs, decks and the docs site (`herald`).
 
-## Overview
-
-herald is the **visual media & communications** station in the PyForge
-factory, responsible for the Design↔Code bridge (`herald seed/pull`), deck
-and infographic production, and the Guild's presentation surfaces.
-
-## Structure
-
-Planning for this station lives in the program tree (BMAD v7, steward Story 164.3):
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`
-holds its initiative ticket, PRD, architecture, test architecture, deferred-work ledger, epics, stories and plans.
-This folder keeps the project's config and its Tier-3 output:
+This folder holds the project's BMAD config and its execution output:
 
 ```
 _bmad-output/projects/pyforge-herald/
-├── implementation-artifacts/       — Local-only (gitignored)
-├── .bmad-config.toml                — Team config (checked in)
-└── .bmad-config.user.toml           — User config (gitignored)
+├── .bmad-config.toml               team config, tracked
+├── .bmad-config.user.toml          user config, gitignored
+└── implementation-artifacts/       Tier 3 output, gitignored
 ```
 
-Real unit/integration/meta tests live at `src/shared/packages/pyforge-herald/tests/`,
-not in this folder — this project has no `pytest.ini`, `playwright.config.ts`,
-or `tests/` of its own.
+| What | Where |
+|---|---|
+| Dream (Tier 0) | `docs/dreams/pyforge-herald.md` |
+| Spec (Tier 2) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`, the initiative ticket |
+| Decision record | `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md` |
+| PRD, architecture, test architecture | the same initiative folder |
+| Epics, Stories and plans | `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/`; a Story's status is in its plan or result file |
+| Deferred work | `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` |
+| Package and its tests | `src/shared/packages/pyforge-herald/` |
 
-## Tiers
-
-- **Tier 0 (Dream)**: `docs/dreams/pyforge-herald*.md`
-- **Tier 2 (Planning)**: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`
-- **Tier 3 (Execution)**: `_bmad-output/projects/pyforge-herald/implementation-artifacts/` (gitignored)
-
-## Key Documents
-
-- **Dream** (Tier 0): Vision, problem statement, success criteria
-- **Spec** (Tier 2): the initiative ticket, where the v7 move folded the Spec (steward Story 164.4)
-- **PRD** (Tier 2): Product requirements
-- **Architecture** (Tier 2): Design specifications
-- **Epics** (Tier 2): the epic folders and `tickets/tickets.toml` of the initiative
-- **Test Architecture** (Tier 2): Test strategy, coverage targets, fixtures
-- **Story status**: each plan's `status` (the Tier-3 sprint feed in `implementation-artifacts/`, gitignored, stays a run record)
-
-## Getting Started
-
-1. Read the Dream (`docs/dreams/pyforge-herald*.md`) to understand the vision
-2. Review the Spec and PRD for the product contract
-3. Check the Epics and Stories for implementation scope
-4. Look at Test Architecture for coverage expectations
-5. Run the real test suite: `pixi run -e local-recipes pytest src/shared/packages/pyforge-herald/tests/`
-
-## Testing
+Run the station's two suites from the repository root:
 
 ```bash
-pixi run -e local-recipes pytest src/shared/packages/pyforge-herald/tests/ -v
+pixi run -e pyforge-herald pyforge-herald-test
+pixi run -e pyforge-herald pyforge-herald-live-test
 ```
-
-See `src/shared/packages/pyforge-herald/README.md` for the full test/coverage setup.
-
-## Next Steps
-
-See the initiative's `tickets/` folder (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/`) for its epics, stories and plans.
-
----
-
-**Last updated**: 2026-08-02

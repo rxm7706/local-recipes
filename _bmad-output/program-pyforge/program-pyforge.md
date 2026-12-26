@@ -18,8 +18,8 @@ shares.
 
 ## Outcome
 
-Every Story of every station is one ticket in one tree that BMAD v7's `tickets.py` reads, so the factory plans,
-builds and reports on v7.
+Every Story of every station is one ticket in one tree that `_bmad/method/scripts/tickets.py` reads, so the factory
+plans, builds and reports from one source.
 
 ## Capabilities
 
@@ -45,4 +45,4 @@ builds and reports on v7.
 
 ## Notes
 
-- Written by hand (steward Story 164.3, spec-pyforge-steward CAP-194); the station initiatives under `tickets/` are the conversion script's output.
+- Decision: one program holds every initiative, the stations' and the guild's (STEWRD-CAP-194).

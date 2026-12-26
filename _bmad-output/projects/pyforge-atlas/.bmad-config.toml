@@ -2,7 +2,7 @@ output_folder = "_bmad-output/projects/pyforge-atlas"
 
 [project]
 slug = "pyforge-atlas"
-description = "Kedro/Dagster/DuckDB migration of the conda_forge_atlas orchestrator (~10k LOC, 23 cataloged phases) with a Vizro/Vizro-AI read surface, Boring Semantic Layer, and MCP/A2A agent interface. Intake spec: docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.6, analysis complete)."
+description = "Atlas — the conda-forge data factory on Kedro, Dagster and DuckDB, with a Vizro/Vizro-AI read surface, Boring Semantic Layer, and MCP/A2A agent interface."
 status = "active"
 
 [tea]
