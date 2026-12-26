@@ -3,14 +3,10 @@
 
 [workspace]
 name = "staged-recipes"
-preview = ["pixi-build"]  # enable the pixi build backend for the ./src/shared/packages/pyforge-warden workspace member (Option B). Only unlocks [package]/build tables; does not change the rattler-build recipe workflow.
-# NOTE: Gemini PR#49 suggested a `[workspace] members = [...]` key, but pixi
-# (through 0.72.2) has no such key — workspace members are declared via path
-# dependencies (see [feature.pyforge-warden.dependencies]).
-requires-pixi = ">=0.85.0"  # single pixi floor for the workspace. The sites that carry a pixi version are listed in ONE place: SITES in scripts/pixi_version_registry.py. This comment states no total as a rule, because every total written here went stale; run `pixi run -e pyforge-guild pixi-version-check` for the live count (counted 2026-11-18: 18 registered sites carrying 24 pins, all at 0.80.0). pixi-version-check fails on any drift; `pixi run -e pyforge-guild bump-pixi-version -- <version>` rewrites every site and regenerates environment.yaml.
-
-# History, superseded by the registry (the two comment lines below describe earlier states, not the present):
-# Read that sentence as the CURRENT STATE, not as history: an earlier revision said "NINE places … ALL NINE ARE 0.76.1", the state DW-7-1-2 recorded and resolved on 2026-08-09, and everything except the root Containerfile has since moved to 0.76.2. The TOTAL has now been wrong three times: it omitted herald-live-demo.yml's three pins, then Story 10.3 added a site of its own, then a revision numbered the list correctly while leaving the headline at THIRTEEN — the numeral is the part that rots, which is why counting the enumeration beats reading the total. DW-7-1-2 itself is RESOLVED (see the pyforge-steward deferred-work ledger); what survives it is its residual, restated here: the four-plus EXACT sites are the sharp ones — any one below this floor installs a pixi that refuses to parse this manifest, which is exactly the failure `sync-pypi-mappings` shipped at 0.73.0. 0.71+ is a hard floor regardless: the named platform entry `osx-arm64-min` ({ name, platform, macos }) replaced the deprecated [system-requirements] table and older pixi cannot read it. The pin sites should follow the LOCK'S PRODUCER, the rule pages.yml states for itself ("pixi-version stays pinned to the lock's producer... Bump it in step with pixi.lock"). NOTHING ENFORCES ANY OF THIS — the equality is comment-maintained, which is how it drifted three ways before, how the herald pins and the root Containerfile went unnoticed, and how this very sentence's own total went stale three times; a detector is the durable fix -- and, as of the dbgpt-sidecar Containerfile's discovery (a FOURTH drift, an entire unregistered site rather than a stale numeral), finally exists: see the requires-pixi comment above.
+preview = ["pixi-build"]  # enables the pixi build backend for the member packages under ./src/shared/packages/pyforge-*. It only unlocks their [package] tables; the rattler-build recipe workflow does not depend on it.
+# Workspace members are declared as path dependencies (see
+# [feature.pyforge-warden.dependencies]); pixi has no `[workspace] members` key.
+requires-pixi = ">=0.85.0"  # the one pixi floor for the workspace. Every site that carries a pixi version is listed in SITES in scripts/pixi_version_registry.py. `pixi run -e pyforge-guild pixi-version-check` counts the sites and fails on any drift; `pixi run -e pyforge-guild bump-pixi-version -- <version>` rewrites every site and regenerates environment.yaml.
 description = "The entry point to conda-forge"
 version = "0.2.0"
 license = "BSD-3-Clause"
@@ -19,17 +15,12 @@ authors = ["@conda-forge/core"]
 channels = ["conda-forge", "SelfExplainML"]
 platforms = [
     "linux-64", "win-64",
-    # "osx-arm64-min" = the osx-arm64 subdir with a declared minimum macOS
-    # (a virtual-package FLOOR, not a pin: it states the oldest Mac the lock
-    # must support; newer macOS always satisfies it). Currently 14.5 (Sonoma),
-    # the exact minimum demanded by mlx 0.31.2+ (__osx >=14.5); bump only when
-    # a dependency requires it. This named-entry form is the pixi 0.71+
-    # replacement for the deprecated [system-requirements] table; feature
-    # `platforms` lists must reference it by name — a plain "osx-arm64"
-    # entry would error.
-    { name = "osx-arm64-min", subdir = "osx-arm64", macos = "14.5" },  # `subdir`, not the `platform` key pixi 0.85.0 deprecates
-    # TODO: add osx-64 / linux-aarch64 / win-arm64 (+ in the features below)
-    # when the full dep set resolves on them.
+    # "osx-arm64-min" is the osx-arm64 subdir with a declared minimum macOS: a
+    # virtual-package FLOOR, not a pin. It states the oldest macOS the lock must
+    # install on, and any newer macOS satisfies it. The floor is 14.5 (Sonoma),
+    # the minimum mlx 0.31.2+ demands (__osx >=14.5). A feature's `platforms`
+    # list names this entry, "osx-arm64-min"; a plain "osx-arm64" there is an error.
+    { name = "osx-arm64-min", subdir = "osx-arm64", macos = "14.5" },
 ]
 
 # The estate's Python, declared once (steward Story 148.1, STEWRD-CAP-153). Every environment
@@ -54,7 +45,7 @@ nodejs = "24.22.3.*"
 pixi = ">=0.85.0"                 # Pixi package & environment manager
 gh = ">=2.108.0"                  # GitHub CLI for PR / issue / repo automation
 gitpython = ">=3.2.1"            # Pythonic Git wrapper for complex repo interactions
-pnpm = ">=12.30.0"                 # Fast disk-efficient Node package manager (moved here from `local-recipes`, Story 67.1: one declaration, reaching the laptop SBOM)
+pnpm = ">=12.30.0"                 # Fast disk-efficient Node package manager (declared once, here, so it reaches the laptop SBOM; Story 67.1)
 bmad-method = ">=7.3.0,<8"        # BMAD v7 installer (the `bmad-method` CLI; 7.3.0 ships no `bmad` binary). The package carries no skill sources: it installs skills from git through the Skills CLI it bundles. Capped below 8: the next major moves by the operator's ruling (pin-policy.yaml, Story 164.5; floor 7.3.0, Story 170.4)
 truststore = ">=0.10.5"           # OS trust store for corporate CA / JFrog TLS
 # Estate pin holds: docs/governance/pin-policy.yaml — render upgrade: python scripts/pin_policy_check.py --render-command
@@ -74,15 +65,12 @@ conda-index = ">=0.3.0"           # repodata.json index generator
 conda-forge-ci-setup = ">=4.9.3,<5.0"  # conda-forge CI bootstrap scripts (CI fidelity)
 conda-forge-pinning = "*"         # global conda-forge version pinning manifest
 frozendict = "*"                  # immutable dict (transitive build dep)
-networkx = ">=3.0"                # REQUIRED by .ci_support/build_all.py (`import networkx as nx`, line 8), which
+networkx = ">=3.0"                # REQUIRED by .ci_support/build_all.py (`import networkx as nx`), which
                                   # `.scripts/build_steps.sh` runs from THIS env -- it installs
-                                  # `environment.yaml`, exported from [feature.build]. Commented out until
-                                  # 2026-09-09, which is a third, independent reason the Linux Docker lane could
-                                  # never build anything here (see build_steps.sh's own header for the other two):
-                                  # every run died on `ModuleNotFoundError: No module named 'networkx'` before it
-                                  # reached a single recipe. Restored WITHOUT the old `2.4.*` pin -- that ceiling
-                                  # dates to 2019 and its stated reason ("conda-build compat") no longer holds;
-                                  # build_all.py uses only DiGraph/topological_sort, stable since 2.x.
+                                  # `environment.yaml`, exported from [feature.build]. Without it the Linux
+                                  # Docker lane stops on `ModuleNotFoundError: No module named 'networkx'`
+                                  # before it reaches a recipe. No ceiling: build_all.py uses only
+                                  # DiGraph/topological_sort, stable since 2.x.
 rattler-build-conda-compat = ">=1.2.0,<2.0.0a0"  # rattler-build ↔ conda-build compat shims
 
 [feature.linux]
@@ -116,16 +104,14 @@ MINIFORGE_HOME = "$CONDA_PREFIX"
 [feature.grayskull.dependencies]
 grayskull = ">=2.7.3"             # auto-generate conda recipes from PyPI / CRAN
 [feature.crm.dependencies]
-# crm+feedrattler isolated in [feature.crm.dependencies] 2026-08-30: crm 0.10.5's
-# exact click pin walled headroom-ai + the dbt trio out of local-recipes. Today crm
-# 0.10.6 (feedstock PR #46) and upstream cap click >=8.2.1,<=8.4.1; feedstock PR
-# #44 closed unmerged 2026-09-01 (maintainers declined to unpin click). local-recipes
-# resolves crm 0.10.6 through grayskull 3.1.1 with click 8.4.1; latest click is
-# 8.5.0 — lifting <=8.4.1 is Story 67.4 sbom-crm-click-cap. Only the standalone
+# conda-recipe-manager (crm) and feedrattler have this feature to themselves. crm
+# 0.10.6 caps click >=8.2.1,<=8.4.1, and its maintainers decline to unpin it;
+# local-recipes resolves crm 0.10.6 through grayskull 3.1.1 with click 8.4.1.
+# Lifting <=8.4.1 is Story 67.4 sbom-crm-click-cap. Only the standalone
 # grayskull ENV composes this feature; migrations run via
 # `pixi run -e grayskull conda-recipe-manager convert …` / `… feedrattler …`.
 conda-recipe-manager = ">=0.8.0"  # lint + migrate v0 ↔ v1 conda recipes
-feedrattler = ">=0.3.14"          # Convert conda-forge feedstocks to rattler-build (v1) format (moved here with crm — it requires conda-recipe-manager >=0.4.0)
+feedrattler = ">=0.3.14"          # Convert conda-forge feedstocks to rattler-build (v1) format (here with crm: it requires conda-recipe-manager >=0.4.0)
 [feature.grayskull.tasks.pypi]
 description = "generate a v1 (rattler-build) recipe for a PyPI package name with `grayskull`"
 cmd = "cd recipes && grayskull pypi --strict-conda-forge --use-v1-format"
@@ -186,12 +172,9 @@ dependencies.google-cloud-sdk = ">=596.0.1"
 #
 # `slowapi` (transitive via langflow -> langflow-base -> slowapi) comes from
 # conda-forge, whose 0.1.10 solves with `redis-py >=6.0.0` (checked
-# 2026-12-04 against redis-py 8.2.0). Until then conda-forge carried only
-# 0.1.9, whose stale `run_constrained: redis-py >=3.4.1,<4.0.0` forced a
-# relaxed SelfExplainML 0.1.10 build and a feature-scoped
-# `channel-priority = "flexible"` to reach it (this story's Spec Change
-# Log); both left on 2026-12-04 (operator ruling), so this feature solves
-# under the workspace's strict priority like every other.
+# 2026-12-04 against redis-py 8.2.0), so this feature solves under the
+# workspace's strict channel priority like every other (operator ruling
+# 2026-12-04).
 # win-64 is omitted: langflow, dbgpt and dbgpt-serve are not published for
 # win-64 on conda-forge at these pins, so this feature cannot solve there.
 platforms = ["linux-64", "osx-arm64-min"]
@@ -244,8 +227,8 @@ wagtail = ">=8.1"                 # steward 20.1 / canopy AD-13: Lane 1 CMS on t
 # author recipes here — openfeature-flagd-core and -provider-flagd are on
 # SelfExplainML; openfeature-flagd-api and cachebox are on conda-forge. Provider
 # >=0.5.2 (protobuf 7): langflow >=1.12.3's closure (openlayer -> pyarrow ->
-# libabseil 20260526) is protobuf-7-only, so 0.5.0 (protobuf 6) no longer
-# solves here (steward 26.5, 2026-09-26; was held at 0.5.0 by 26.3). Enforced by
+# libabseil 20260526) is protobuf-7-only, so the protobuf-6 provider 0.5.0 does
+# not solve here (steward 26.5). Enforced by
 # src/platform/tests/policy/test_openfeature_channel_policy.py.
 # FILE provider / flags.json is Story 26.4.
 openfeature-sdk = ">=0.11.0"      #
@@ -274,7 +257,7 @@ pgjdbc = ">=42.7.15"              #
 # django-allauth MFA extras are conda run-deps listed here (fido2, qrcode).
 # whitenoise: cookiecutter 6.9.0 was never on conda-forge (6.7 → 6.11).
 python-slugify = ">=9.2.1"        #
-rcssmin = ">=1.3.0"               # django-compressor CSS filter; the former `build = "py312*"` pin (3.12 era) locked a cp312 build into this 3.14 env, so it never imported
+rcssmin = ">=1.3.0"               # django-compressor CSS filter; no build-string pin: a `py312*` build cannot be imported in this 3.14 env
 whitenoise = ">=6.12.0"           #
 hiredis = ">=3.4.2"               #
 django-celery-beat = ">=2.8.1"    #
@@ -296,7 +279,7 @@ django-timezone-field = ">=7.2.2"  #
 python-crontab = ">=3.4.0"        #
 cron-descriptor = ">=2.3.21"       #
 django-appconf = ">=1.2.0"        #
-rjsmin = ">=1.2.5"                # django-compressor JS filter; same dead cp312 pin -- `manage.py compress` in the image died "rjsmin.jsmin couldn't be imported" (Platform CI, 2026-09-04)
+rjsmin = ">=1.2.5"                # django-compressor JS filter; no build-string pin, as for rcssmin: with a cp312 build `manage.py compress` fails with "rjsmin.jsmin couldn't be imported"
 text-unidecode = ">=1.3"          #
 fido2 = ">=2.2.1"                 #
 qrcode = ">=8.3.1"                  #
@@ -363,7 +346,7 @@ django-debug-toolbar = ">=9.0.0"  # Story 56.1 / pdl:CAP-1: config.settings.loca
 platforms = ["linux-64"]  # container-only: the Containerfile pins --platform=linux/amd64, same reason as python-agent-platform's own linux-64 entry
 
 [feature.dbgpt-sidecar.dependencies]
-pytz = ">=2026.6"                 # dbgpt_serve.agent.hub.db.plugin_hub_db imports pytz; pandas 3.x dropped its pytz run-dep, so the sidecar lost it transitively and /api/health never came up (Platform CI container-dbgpt, 2026-09-04)
+pytz = ">=2026.6"                 # dbgpt_serve.agent.hub.db.plugin_hub_db imports pytz, and pandas 3.x does not bring it; without this pin the sidecar's /api/health never comes up
 dbgpt-app = ">=0.8.3"  # the FastAPI server app (webserver CLI + AgenticData text-to-SQL router); pulls its dozen pin_subpackage'd dbgpt-* siblings transitively
 libpq = ">=17.11,<18"             # Story 67.1: PostgreSQL 17 client library everywhere -- every psycopg-c/psycopg2 build also ships a libpq-18 variant the solver would otherwise pick
 # Story 11.2: NOT for `[service.web.database]` (that metadata store stays
@@ -410,8 +393,7 @@ mcp-host-serve = { cmd = "uvicorn mcp_host.app:app --host 127.0.0.1 --port 8090"
 # CAP-5). NOT platform-dev / python-agent-platform (no langflow, dbgpt, factory
 # tooling). Install: `pixi install -e platform-ci-test` (CI uses setup-pixi).
 # Stays a separate solve from the image (psycopg3 here vs image psycopg2).
-# The former src/platform/requirements/{base,production,local}.txt chain is
-# retired — do not resurrect it. Guard:
+# There is no src/platform/requirements/*.txt chain; do not add one. Guard:
 #   pixi run -e pyforge-guild platform-ci-test-requirements-check
 platforms = ["linux-64", "osx-arm64-min"]
 
@@ -445,7 +427,7 @@ websockets = ">=17.4"             # uvicorn[standard]
 uvicorn-worker = ">=0.4.0"        #
 fastapi = ">=0.168.3"             #
 django-health-check = ">=4.10.0"   #
-django = ">=5.2.17,<6"            # steward 20.1: wagtail 7.4.3 requires django>=5.2 (was 5.1.11)
+django = ">=5.2.17,<6"            # steward 20.1: wagtail requires django>=5.2
 django-environ = ">=0.14.0"       #
 django-model-utils = ">=5.0.0"    #
 django-allauth = ">=65.23.2"      #
@@ -552,9 +534,9 @@ conda-forge-metadata = ">=2026.12.4"  # Story 16.1: CFE_IMPORT_FLOOR (`cfe.py`) 
 hatchling = ">=1.33.0"            # Python build backend (drives both conda + wheel/sdist)
 python-build = ">=1.6.1"          # PyPA `python -m build` frontend (wheel + sdist)
 pytest = ">=9.2.0"                # test runner
-pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Declared in only pyforge-marshal and local-recipes until 2026-09-07, so seven station envs could not run a coverage gate at all -- verified live against scribe, which exited 1 with "unrecognized arguments: --cov".
+pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Every station env declares it: without it `pytest --cov` exits 1 with "unrecognized arguments: --cov".
 rattler-build = ">=0.81.0"        # Story 16.2: the build engine `native-build.sh` (CFE's own script, invoked by `recipe.py::build()` via `bash`) shells out to bare `rattler-build` on PATH -- mason's own env must carry it for `mason recipe build` to actually run, not just for `mason doctor` to report the verb available (mirrors [feature.local-recipes.dependencies]'s identical pin).
-packaging = ">=26.4"              # spec-library-catalog-manifest-sync CAP-1: mirrors this station's own pixi.toml [package.run-dependencies] pin; engines/pep517.py + package.py + engines/__init__.py's own run-dep, undocumented in root pixi.toml until 2026-09-12
+packaging = ">=26.4"              # spec-library-catalog-manifest-sync CAP-1: mirrors this station's own pixi.toml [package.run-dependencies] pin; engines/pep517.py + package.py + engines/__init__.py's own run-dep
 
 [feature.pyforge-mason.tasks.pyforge-mason-build-conda]
 description = "Build the pyforge-mason conda package via pixi-build-python."
@@ -627,7 +609,7 @@ pyforge-testing-kit = { path = "src/shared/packages/pyforge-testing-kit" }  # re
 hatchling = ">=1.33.0"            # Python build backend (drives both conda + wheel/sdist)
 python-build = ">=1.6.1"          # PyPA `python -m build` frontend (wheel + sdist)
 pytest = ">=9.2.0"                # test runner
-pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Declared in only pyforge-marshal and local-recipes until 2026-09-07, so seven station envs could not run a coverage gate at all -- verified live against scribe, which exited 1 with "unrecognized arguments: --cov".
+pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Every station env declares it: without it `pytest --cov` exits 1 with "unrecognized arguments: --cov".
 pytest-xdist = ">=3.9.0"          # Story 117.1 (STEWRD-CAP-175): parallel station suite in pyforge-steward-test
 pytest-split = ">=0.11.0"         # Story 117.10 (STEWRD-CAP-175): --splits N --group K shards the CI matrix; the local preflight runs the suite unsharded
 jsonschema = ">=4.26.0"           # Story 100.2: estate journal/plan schema validation in tests/unit/test_estate.py (same floor as pin-policy scripts / pyforge-doctor)
@@ -640,7 +622,7 @@ pyjwt = ">=2.15.0"                # Story 48.6: EventsStreamConsumer verifies RS
 redis-py = ">=8.2.1"              # Story 48.6: browser relay tail-read tests (imports as `redis`)
 kubernetes-client = ">=1.38.0"    # Story 118.7 (STEWRD-CAP-176/STEWRD-CAP-177, pap:AD-16): `deploy nic up`'s pack step shells kubectl; same floor as [feature.platform-dev.dependencies]
 kubernetes-helm = ">=4.3.3"       # Story 118.7: the pack step's `helm pull` chart-digest read; same floor as [feature.platform-dev.dependencies]
-bmad-eval-quality = ">=10.3.0"     # DW-OPS-2026-09-20-1 (2026-09-20): steward WIELDS eval-quality (suite.py's adoption-register live probe, Story 45.1) but the CLI was pinned only in local-recipes + pyforge-guild, so under `-e pyforge-steward` shutil.which never saw it and suite.py fell back to <repo>/.pixi/envs/local-recipes/bin -- present on the primary checkout, absent in every fresh worktree (test_wired_column_agrees_with_live_pipeline_truth failed there, 2026-09-20). Same floor as the Guild/local-recipes pins; keep the three in step.
+bmad-eval-quality = ">=10.3.0"     # DW-OPS-2026-09-20-1: steward WIELDS eval-quality (suite.py's adoption-register live probe, Story 45.1), so this env carries the CLI: under `-e pyforge-steward` shutil.which must find it here, in a fresh worktree as on the primary checkout (test_wired_column_agrees_with_live_pipeline_truth). Same floor as the Guild/local-recipes pins; keep the three in step.
 nebari-infrastructure-core = ">=0.20.0"  # Story 118.1 (CAP-176): `nic`, the binary `deploy nic` shells. Story 151.1: from conda-forge (nebari-infrastructure-core-feedstock), on every platform this feature solves: the feedstock publishes 0.18.0 for linux-64, linux-aarch64, osx-64, osx-arm64, win-64 and win-arm64 (build 1, 2026-11-28, feedstock PR #1), so no channel pin and no per-platform target table (operator ruling 2026-11-28: "Widen to all platforms"). No upper cap (operator ruling 2026-11-01: no hold, latest-up)
 
 [feature.pyforge-steward.tasks.pyforge-steward-build-conda]
@@ -772,7 +754,7 @@ pytest-xdist = ">=3.9.0"          # Story 71.6 (CAP-159): parallel station suite
 pytest-split = ">=0.11.0"         # Story 117.10 (STEWRD-CAP-175): --splits N --group K shards the CI matrix; the local preflight runs the suite unsharded
 import-linter = ">=2.17"          # enforces the AD-3 seam + AD-4 purity contracts (pyproject.toml's [tool.importlinter])
 # spec-library-catalog-manifest-sync CAP-1: mirror this station's own pixi.toml
-# [package.run-dependencies] pins, undocumented in root pixi.toml until 2026-09-12.
+# [package.run-dependencies] pins.
 packaging = ">=26.4"              # seed/engine/copier.py, seed/detect/referenced_deps.py
 jsonschema = ">=4.26.0"           # seed/state/store.py
 psutil = ">=7.2.2"                # process introspection
@@ -783,8 +765,7 @@ ruff = ">=0.17.8"                 # Story 95.1: real-ruff dispatch pre-verify or
 # (TmuxMultiplexer). Without it on PATH, `bmad-loop mux` reports no available
 # backend on this platform (psmux needs pwsh + Windows/WSL) and every loop
 # run finishes instantly with 0 stories done, no error surfaced to the
-# caller. Found live 2026-09-10 after a host reset removed the system tmux
-# package that verb relies on. linux-64/osx-arm64 only, same
+# caller. linux-64/osx-arm64 only, same
 # shape as pyforge-atlas's duckdb-server scoping above: conda-forge doesn't
 # ship tmux for win-64.
 tmux = ">=3.8a_"                  # tmux is a terminal multiplexer. It lets you switch easily between several programs in one terminal, detach them (they keep running in the background) and reattach them to a different terminal.
@@ -854,13 +835,10 @@ cmd = "python scripts/run_station_coverage_gate.py --station marshal"
 description = "Smoke-test the INSTALLED pyforge-marshal conda artifact (FR-56): marshal --help proves the console script and its subparser tree work; marshal --version always exits 0 (informational, never a gate), so the actual harness-resolvable proof is grepping its output for a real 'bmad-loop <version>' line rather than trusting the exit code -- against the SAME lean pyforge-marshal pixi-build-python-installed environment (no separate throwaway env), which already carries the built package plus its pinned bmad-loop run-dependency. Supported smoke targets: linux-64 and osx-arm64 (Windows is WSL-first)."
 cmd = "marshal --help && marshal --version | tee /dev/stderr | grep -qE '^bmad-loop [0-9]'"
 
-# The OPERATOR path to a loop home's harness policy. Story 1.10 correctly made
-# `.bmad-loop/policy.toml` a derived artifact (AD-12/AD-35) and gitignored it,
-# closing the F-1 cross-project bleed -- but nothing reachable RENDERED it: the
-# writer's only callers were its own tests, `marshal config` merely printed, and no
-# task called either. Merging the story then DELETED the file from
-# pyforge-marshal's own loop home, leaving it with no policy at all, which is the
-# exact state 1.10's own SEQUENCING (hard) note forbade. This closes that.
+# The OPERATOR path to a loop home's harness policy. `.bmad-loop/policy.toml` is
+# a derived, gitignored artifact (AD-12/AD-35, Story 1.10), so a loop home has a
+# policy only when something renders it: this task is that renderer
+# (`marshal config` only prints).
 #
 # Composes AD-16's chain (Marshal defaults -> the TRACKED
 # marshal-policy.toml of the station's initiative folder, found by convention -> flags) and writes
@@ -941,11 +919,11 @@ cmd = "python -m pytest tests/scripts -q -n auto --dist loadgroup"
 # of the recipe factory, which runs in `cfe` (steward Story 159.2; `local-recipes` is the operator's
 # personal lab and runs no task). Tasks MOVE, never duplicate (Spec Constraint CAP-5): a task name
 # exists in one feature. Deps live HERE, not in guild-tasks -- see the banner at the task blocks.
-# The token-economy kit is on the floor by construction (CAP-5 corrected 2026-09-16 after
-# probing the lean pyforge-marshal env: no headroom; caveman is a per-harness skill, so the
+# The token-economy kit is on the floor by construction (CAP-5: the lean pyforge-marshal
+# env has no headroom; caveman is a per-harness skill, so the
 # env guarantees nodejs for `npx skills add` via the python feature): headroom-ai is declared
 # here explicitly so wire `auto` never degrades to MRS-DISP-033 for want of a binary.
-# Scribe capture/recall run here too since 2026-09-19 (Story 19.2, the core package only); `scribe graph compile` with the graphify/cocoindex/postgres extras stays `-e pyforge-scribe` (those are heavy and already per-env).
+# Scribe capture/recall run here too (Story 19.2, the core package only); `scribe graph compile` with the graphify/cocoindex/postgres extras stays `-e pyforge-scribe` (those are heavy and already per-env).
 # Foundry mode: rebuild -- python-foundry re-derives the same split.
 [feature.pyforge-guild.dependencies]
 conda-forge-pinning = "*"         # steward Story 159.2 (STEWRD-CAP-190, ruling 13): a recipe build reads the pinning from its own prefix
@@ -956,10 +934,10 @@ playwright = ">=1.64.0,<1.65"     # steward Story 131.1: one driver estate-wide 
 playwright-chromium-headless-shell = ">=156.0.8078.4,<157"
 pyforge-core = { path = "src/shared/packages/pyforge-core" }
 pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }      # run-deps bring jsonschema, pyyaml, mcp, pyforge-core
-# pyforge-warden is deliberately NOT here (found at the first solve, 2026-09-16): warden range-pins
-# its engine to the empirically-verified minor (`osv-scanner >=2.4.0,<2.5`, package.run-dependencies,
-# meta-test-enforced) while the factory pins `osv-scanner >=2.5.1`, so a warden-carrying feature
-# could not be included by the old factory env. Doctor does not require warden at runtime (its run-deps are
+# pyforge-warden is deliberately NOT here: warden range-pins its engine to the empirically-verified
+# minor (`osv-scanner >=2.4.0,<2.5`, package.run-dependencies, meta-test-enforced), a range that
+# cannot share a solve with a floating `osv-scanner` such as [feature.local-recipes.dependencies]'s
+# `>=2.8.0`. Doctor does not require warden at runtime (its run-deps are
 # jsonschema, pyyaml, mcp, pyforge-core) and degrades that seam to cannot-evaluate -- exactly how
 # detectors-ci runs in the Guild. The warden seam stays `-e pyforge-doctor` / `-e pyforge-warden`.
 # pyforge-atlas is deliberately NOT here (operator decision 2026-09-28, spec-pyforge-steward/.memlog.md): it solves in
@@ -987,8 +965,8 @@ onnxruntime = ">=1.32.0"
 transformers = ">=5.17.0,<6.0"
 watchdog = ">=6.0.0"
 sqlite-vec-python = ">=0.1.9"     # the extra's sqlite-vec >=0.1.6 (headroom's memory index imports sqlite_vec and calls
-#   sqlite_vec.load): conda-forge's Python binding over libsqlite-vec since 2026-12-04 (operator ruling); it was
-#   the PyPI wheel in [feature.pyforge-guild.pypi-dependencies], which this change empties and removes
+#   sqlite_vec.load): conda-forge's Python binding over libsqlite-vec (operator ruling 2026-12-04), so this
+#   feature has no pypi-dependencies table
 # Story 66.1 / 66.2 (STEWRD-CAP-153 / STEWRD-CAP-154, 2026-09-20): the lint / type gate and the
 # pre-commit set run from the session default, so `pixi run -e pyforge-guild ruff|ruff-format|mypy` is the
 # same invocation CI runs and `steward setup`'s hooks step can `pre-commit install` from here.
@@ -1014,12 +992,12 @@ jsonschema = ">=4.26.0"
 pytest = ">=9.2.0"                # pyforge-station-coverage-gates' scripts/coverage_gates_ci.py
 pytest-cov = ">=7.1.0"
 pytest-xdist = ">=3.9.0"          # steward Story 117.16 / mason Story 48.1 (STEWRD-CAP-175): scripts-lib-test and test-ci-meta run -n auto in the Guild environment; execnet is its one new package there
-pptxgenjs-plus = ">=4.4.2"       # Story 32.1 (CAP-57): from conda-forge since 2026-12-04 (operator ruling), which builds every 4.3.x for node 24 (nodejs >=24.22.3,<25) on linux-64, osx-arm64 and win-64; the SelfExplainML 4.2.1 channel pin it replaces existed because 4.3.4 then came only for node 26
-marp-cli = ">=4.2.3"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either: the estate is on nodejs 24 until the finding:nodejs-26-lts items in docs/foundry/upstream-todos.yaml close. Bump both sites together then.
+pptxgenjs-plus = ">=4.4.2"       # Story 32.1 (CAP-57): from conda-forge (operator ruling 2026-12-04), which builds every 4.3.x for node 24 (nodejs >=24.22.3,<25) on linux-64, osx-arm64 and win-64
+marp-cli = ">=4.2.3"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary here: without it scripts/deck_export.py exits 1 ('marp' not on PATH), and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either: the estate is on nodejs 24 until the finding:nodejs-26-lts items in docs/foundry/upstream-todos.yaml close. Bump both sites together then.
 
 [feature.pyforge-guild.target.linux-64.dependencies]
-tmux = ">=3.8a_"                    # bmad-loop's session multiplexer (see feature.pyforge-marshal.target.linux-64 for the 2026-09-10 incident)
-codegraph = ">=1.6.7"             # Story 77.1 (MARSHL-CAP-282): `marshal factory dispatch` runs in this env and seeds each worktree's `structure-graph` index from the primary checkout's `.codegraph/` (`codegraph sync -q`), or builds one (`codegraph init -y`) when there is no base -- without the binary here the layer the policy enables fleet-wide never engaged on the dispatch path. Mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin; conda-forge, no channel pin. linux-64 only here for now. Its conda build depends on `nodejs >=24.21.0,<25.0a0`, which is why this pin moved nodejs 26.10.0 to 24.21.0 in pyforge-guild, pyforge-foundry-full and pyforge-foundry-full-stack (consistent with the caveman-installer nodejs-24 variant note beside it).
+tmux = ">=3.8a_"                    # bmad-loop's session multiplexer (see feature.pyforge-marshal.target.linux-64)
+codegraph = ">=1.6.7"             # Story 77.1 (MARSHL-CAP-282): `marshal factory dispatch` runs in this env and seeds each worktree's `structure-graph` index from the primary checkout's `.codegraph/` (`codegraph sync -q`), or builds one (`codegraph init -y`) when there is no base -- without the binary here the layer the policy enables fleet-wide never engaged on the dispatch path. Mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin; conda-forge, no channel pin. linux-64 only here for now. Its conda build depends on `nodejs >=24.21.0,<25.0a0`, which holds pyforge-guild, pyforge-foundry-full and pyforge-foundry-full-stack on nodejs 24 (consistent with the caveman-installer nodejs-24 variant note beside it).
 caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill installer (~65% output-token cut). `caveman-install` is what `marshal seed kit`'s caveman-skill item probes for (kit.py KIT_ITEMS) and what `MRS-DISP-042` names when absent -- resolved by binary name, not package name (see detect/kit.py). It is in this env because without it the `output` layer skips, and every `marshal factory dispatch` runs unwrapped with no local way to get the token savings. linux-64 only here for now. From conda-forge: build 2 (2026-09-25) ships a nodejs-24 variant on every platform, which is what `pyforge-foundry-full` needs -- that env unions pyforge-atlas's dagster/protobuf chain (libabseil 20260107), and conda-forge's nodejs >=26.4 builds link libabseil 20260526.
 
 # The Detectors workflow's environment (operator decision 2026-09-04, PR #1043): pixi
@@ -1032,9 +1010,8 @@ caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill i
 # pip fallback list in the workflow mirrors this table and exists only for a runner
 # where pixi cannot be set up.
 [feature.detectors.dependencies]
-# steward Story 117.32: no browser. check-layout, the one detector that launched Chromium, retired with the Guildhall
-# console and now only refuses its blob's return (pyforge.doctor.sources.board.gather_check_layout); the browsers were
-# 680 MB of this environment's 1.1 GB.
+# steward Story 117.32: no browser. check-layout launches no Chromium: it only refuses its blob's return
+# (pyforge.doctor.sources.board.gather_check_layout), which keeps 680 MB of browsers out of this environment.
 pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }  # -> built conda pkg; its run-deps bring python, jsonschema, pyyaml, mcp, pyforge-core
 pyforge-scribe = { path = "src/shared/packages/pyforge-scribe" }  # scribe Story 24.2 (SCRIBE-CAP-32): bmad_estate_check.py shells `python -m pyforge.scribe.cli catalog bmad-estate --check`; without the package here the detector reads could-not-run (2) in CI, never a false green -- the review caught it as a false drift (run 2026-09-29)
 "ruamel.yaml" = ">=0.19.1"        # failure_catalog_generator.py, the subprocess behind failure_catalog_check (missing -> UNKNOWN, run 33906009816)
@@ -1042,17 +1019,17 @@ playwright-python = ">=1.66.1"    # check-layout's browser probe (unimportable -
 playwright = ">=1.64.0,<1.65"     # steward Story 131.1: one driver estate-wide; it fixes the browser revisions the playwright-* packages carry
 
 # --- PyForge Pages site ------------------------------------------------------
-# docs-site/ is the one generator of the Pages artifact (herald Story 43.7 retired docsite/):
+# docs-site/ is the one generator of the Pages artifact (herald Story 43.7):
 # the Starlight shelf, the herald pages, the status pages and the machine surfaces, built by
 # Astro into docs-site/build/site/. The published copy is built in CI by pages.yml (a repo has
 # ONE Pages deployment, so this never deploys itself); these tasks are the local loop.
 [feature.site.dependencies]
-jinja2 = ">=3.1.6"                # no reader since herald Story 43.7 retired docsite/; leaves at the next estate refresh (a lock change)
+jinja2 = ">=3.1.6"                # no reader (herald Story 43.7); leaves at the next estate refresh (a lock change)
 pyyaml = ">=6.0.5"                # docs-site/scripts/verify_claims.py reads docs-site/src/content/dossier/dossier.yml
 
 # Every depends-on entry of a site task names environment = "site" (steward Story 107.1, DW-steward-45-1-1): pixi
-# looks a bare dependency up in the environment the run was invoked in, where these tasks do not exist, so
-# `pixi run -e pyforge-guild pr-preflight-lanes` stopped at "could not find the task 'pages-build'". Pinned by
+# looks a bare dependency up in the environment the run was invoked in, where these tasks do not exist: without
+# it `pixi run -e pyforge-guild pr-preflight-lanes` stops at "could not find the task 'pages-build'". Pinned by
 # src/shared/packages/pyforge-steward/tests/meta/test_pr_preflight_lanes_resolve_under_pixi.py.
 [feature.site.tasks.docs-site-install]
 description = "Install docs-site npm dependencies (npm ci in docs-site/)."
@@ -1093,13 +1070,13 @@ description = "Story 27.4: vendored BMAD doc link + sidebar validators and the d
 depends-on = [{ task = "docs-site-validate-links", environment = "site" }, { task = "docs-site-validate-sidebar", environment = "site" }]
 
 # host-tools (steward Story 126.2, STEWRD-CAP-175, STEWRD-CAP-5; operator ruling 2026-11-18: macOS is a
-# first-class development host). No station environment carried `git`, so inside `pixi run` it resolved to
-# whatever the host had: on a macOS laptop pixi's global trampoline, which aborts on a non-UTF-8 argument, or the
-# Xcode stub. Every station and Guild environment now carries the git the lock names. Stock macOS ships bash 3.2
+# first-class development host). Every station and Guild environment carries the git the lock names; without it
+# `git` inside `pixi run` resolves to whatever the host has: on a macOS laptop pixi's global trampoline, which
+# aborts on a non-UTF-8 argument, or the Xcode stub. Stock macOS ships bash 3.2
 # and BSD find; the workflows' `changes` steps the preflight evaluates need bash 4 (`declare -A`) and the tests
 # that run workflow lines need GNU `find -printf`, so osx-arm64 carries both. Linux runners already have them.
 [feature.host-tools.dependencies]
-git = ">=2.56.1"                  # the git every station suite and the preflight run; one version, named by the lock (2.55.0 on 2026-11-18, the version local-recipes already locked, so adding it moved no unrelated pin)
+git = ">=2.56.1"                  # the git every station suite and the preflight run; one version, named by the lock
 
 [feature.host-tools.target.osx-arm64.dependencies]
 bash = ">=5.3"                    # bash 4+ for the workflows' `declare -A` changes steps (stock macOS ships 3.2)
@@ -1135,13 +1112,13 @@ osx = { features = ["interpreter", "node", "osx", "python", "spec-kit", "build"]
 win = { features = ["interpreter", "node", "win", "python", "spec-kit", "build"], solve-group = "estate" }
 build = { features = ["interpreter", "node", "python", "spec-kit", "build"], solve-group = "estate" }
 grayskull = ["interpreter", "node", "python", "spec-kit", "grayskull", "crm"]
-# conda-smithy: the environment is retired (operator ruling of 2026-12-03, steward Epic 159). The lint runs
+# conda-smithy: it has no environment (operator ruling of 2026-12-03, steward Epic 159). The lint runs
 # conda-smithy through `pixi exec` at the one pin `CFE_CONDA_SMITHY_SPEC`, from `cfe`; the `conda-smithy` and
 # `shellcheck` features stay as the data `docs/foundry/sbom-gaps.md` and `sbom-conda-smithy-co-solve` read.
 # local-recipes: the operator's personal lab (operator ruling of 2026-12-03). It stays defined and composes no
 # task feature, and nothing the estate runs invokes it (STEWRD-CAP-187, steward Epic 159): the
 # recipe factory runs in `cfe`. Its dependency table is the operator's; four readers parse it as data.
-# It also composes the `conda-smithy` and `shellcheck` features, whose environment was retired: they stay as
+# It also composes the `conda-smithy` and `shellcheck` features, which have no environment of their own: they stay as
 # the data `docs/foundry/sbom-gaps.md` and `sbom-conda-smithy-co-solve` read, and an unused feature warns on
 # every pixi command.
 local-recipes = ["interpreter", "node", "python", "spec-kit", "build", "conda-smithy", "shellcheck", "local-recipes"]
@@ -1167,8 +1144,8 @@ gcloud = { features = ["interpreter", "node", "python", "spec-kit", "gcloud-sdk"
 #     owner's row in test_pyforge_ci_is_stdlib_only.py's PINNED_EXCEPTIONS: `apscheduler` (the three
 #     apscheduler tests in test_scribe_install_nightly_trigger.py; scribe's DW-scribe-103-3-1).
 #     Its tests skip in every scripts-suite step. Warden's exit-code domain is held by
-#     pyforge-warden-test (meta/test_verdict_reads_the_exit_declaration.py), so the skipping
-#     warden test and its pin are gone (DW-warden-103-3-1).
+#     pyforge-warden-test (meta/test_verdict_reads_the_exit_declaration.py), not by a test here
+#     (DW-warden-103-3-1).
 #   - No runtime library is importable here: none of yaml, jsonschema, ruamel, mcp, pydantic, httpx or
 #     openfeature. That is why it composes `python` but not the `spec-kit` feature, whose `mcp` brings
 #     jsonschema, PyYAML, pydantic and httpx in; every other env that composes `python` composes it.
@@ -1182,11 +1159,10 @@ gcloud = { features = ["interpreter", "node", "python", "spec-kit", "gcloud-sdk"
 #   tests/scripts/test_pyforge_ci_is_stdlib_only.py pins the composition, the importable set, the library
 #   tasks and, in pyforge-guild, that every library their files guard imports there.
 #
-# Why it exists: CI should always have pixi, but the only env exposing the tooling
-# was local-recipes at 1102 packages / ~9.8 GB — a download per Pages deploy against
-# a 10 GB cache ceiling. The health detectors never needed it at all (stdlib + git;
-# generate.py now runs them directly — see _run_detector), so this env carries the
-# build/publish surface without the 9.8 GB.
+# Why it exists: CI always has pixi, and local-recipes (1102 packages, ~9.8 GB) is too
+# large to download per Pages deploy against a 10 GB cache ceiling. The health detectors
+# need only stdlib + git (generate.py runs them directly — see _run_detector), so this
+# env carries the build/publish surface without the 9.8 GB.
 #
 # Named to match the eight sibling pyforge-* envs so it sorts with the family.
 pyforge-ci = { features = ["interpreter", "node", "python", "pyforge-ci", "host-tools"], no-default-feature = true, solve-group = "estate" }
@@ -1280,9 +1256,8 @@ platform-dev = { features = ["interpreter", "python-agent-platform", "platform-d
 # builder stage; not part of any developer's local dev baseline.
 dbgpt-sidecar = { features = ["interpreter", "dbgpt-sidecar"], no-default-feature = true }
 mcp-host = { features = ["interpreter", "node", "mcp-host"], no-default-feature = true, solve-group = "estate" }
-# platform-ci-test: slim conda env for Platform CI's `test` job only --
-# mirrors the retired requirements/{base,production,local}.txt pin set.
-# (Story 16.1: legacy pip backend removed — pixi platform-ci-test only.)
+# platform-ci-test: slim conda env for Platform CI's `test` job only; the job has
+# no pip backend (Story 16.1).
 platform-ci-test = { features = ["interpreter", "node", "platform-ci-test", "host-tools"], no-default-feature = true, solve-group = "estate" }  # host-tools (Story 128.1): git for the station-CLI tests on macOS, where /usr/bin/git is the Xcode stub
 # site — the doc-site build loop: python + jinja2 + pyyaml, nothing else.
 # cfe (steward Story 159.2, STEWRD-CAP-188): the recipe factory -- the conda-forge-expert scripts,
@@ -1331,12 +1306,7 @@ cmd = "python .agents/scripts/conda-forge-expert/my_feedstocks.py"
 # --- Guild / planning tasks live in feature.guild-tasks (steward Story 63.1, CAP-5) -----------
 # Detectors, ledger sync, surface stamps, fleet-picture and the three preflight aggregates.
 # guild-tasks carries TASKS ONLY (no dependencies) and is included by `-e pyforge-guild`
-# (the session default; deps come from feature.pyforge-guild) and the foundry union envs. It was
-# split from pyforge-guild because a deps-carrying feature could not be included by the old
-# factory env: station packages range-pin their engines to the empirically-verified minor
-# (pyforge-marshal `tomlkit >=0.13,<0.13.3`, pyforge-warden `osv-scanner >=2.4,<2.5`) while the
-# factory floats (`tomlkit >=0.15.1`, `osv-scanner >=2.5.1`) -- both found at the first solve,
-# 2026-09-16 (marshal's tomlkit range widened to `>=0.13,!=0.13.3,<1` on 2026-12-04, steward Story 162.1).
+# (the session default; deps come from feature.pyforge-guild) and the foundry union envs.
 # One name, one feature: never re-add a copy under another feature (steward Story 159.2 test).
 # Interleaved with the factory tasks on purpose -- the move is a header rename, so
 # `git blame` on every description survives.
@@ -1507,7 +1477,7 @@ cmd = "pytest tests/scripts/test_docs_gen_common.py tests/scripts/test_docs_pixi
 # that every library they guard imports here. The Detectors `scripts-suite` job and pr-preflight call it verbatim.
 # tests/scripts/test_detectors_doctor_sources.py is the one library-needing file not listed: its stdlib tests run in
 # `pyforge-ci`, and `pyforge-doctor-aggregate-scripts-test` runs it whole in `pyforge-doctor`. It runs under
-# pytest-xdist (steward Story 117.16; 107 s on one process before it). The files are listed one
+# pytest-xdist (steward Story 117.16; 107 s on one process). The files are listed one
 # per line in tests/scripts/scripts-lib-test.txt, the one argument file pytest
 # reads (`@path`). That file is the single home of the list
 # test_pyforge_ci_is_stdlib_only.py checks. A new file guarded this way goes
@@ -1520,11 +1490,11 @@ cmd = "pytest .agents/skills/conda-forge-expert/tests/meta -q -n auto --dist loa
 description = "steward Story 103.3 (STEWRD-CAP-5): the tests/scripts files that need a library pyforge-ci does not carry (PyYAML, jsonschema, ruamel.yaml, openfeature, the doctor and scribe station packages; requests and packaging where a script needs them), listed in tests/scripts/scripts-lib-test.txt and run in pyforge-guild, which declares them, with tests/scripts/test_pyforge_ci_is_stdlib_only.py checking every library they guard imports here. In pyforge-ci, which is stdlib-only, each file skips on its pytest.importorskip. The Detectors scripts-suite job and pr-preflight call this task verbatim."
 cmd = "python -m pytest @tests/scripts/scripts-lib-test.txt -q -n auto --dist loadgroup"
 
-# Steward Story 63.6 (STEWRD-CAP-152, 2026-09-20): tasks station code shells to at
-# runtime moved here from [feature.local-recipes.tasks] -- only pyforge-guild exists at runtime.
+# Steward Story 63.6 (STEWRD-CAP-152): tasks station code shells to at
+# runtime live here -- only pyforge-guild exists at runtime.
 # deck-export / deck-facts / deck-trio need pyforge-herald (pinned below in the Guild feature);
-# deck-export also runs the `marp` binary: marp-cli is pinned in [feature.pyforge-guild.dependencies] since
-# Story 63.8 (2026-10-14) -- before that only local-recipes carried it, and the task exited 1 from the Guild env.
+# deck-export also runs the `marp` binary: marp-cli is pinned in [feature.pyforge-guild.dependencies]
+# (Story 63.8).
 # platform-ci-local is a bash wrapper that provisions and uses the platform envs' own bins.
 [feature.guild-tasks.tasks.deck-export]
 description = "Regenerate a presentation deck's derived export artifacts (standalone infographic HTML + PPTX) from its Marp .md sources via marp -- keeps the § Standard export set reproducible. Usage: pixi run -e pyforge-guild deck-export <slug> [html|deck-pptx|infographic-pptx ...] [--force] (default: every stale target). Each export's <artifact>.stamp.json (pyforge.herald.stamps, herald Story 67.5) records the sha256 of every input that shapes its bytes -- for the HTML and both PPTX alike, its Marp source plus the bundled fonts.json and the faces it lists, which the render inlines -- and the tools that derived it: the deck_export.py script and the herald modules that rewrite its bytes (pyforge.herald.refresh; for the HTML also pyforge.herald.twins), each by content hash, and the marp-cli and headless-shell versions. A target whose stamp still matches is not re-exported; --force re-exports anyway. The PPTX targets render in the pinned Playwright headless shell this environment carries (steward Story 152.3), never a system Chrome; without it they report `derive-skipped: no chrome` and the run exits 0. See docs/how-to/presentation-deck.md."
@@ -2306,12 +2276,12 @@ libpq = ">=17.11,<18"             # Story 67.1: PostgreSQL 17 client library eve
 pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }  # -> built conda pkg
 # kedro-dagster depenency pins
 # No tomlkit ceiling below 1.0 remains: dagster-dg-core 1.13.28 asks `tomlkit <0.16,!=0.13.3`,
-# and pyforge-marshal asks `tomlkit >=0.13,!=0.13.3,<1` (steward Story 162.1 lifted its <0.13.3).
+# and pyforge-marshal asks `tomlkit >=0.13,!=0.13.3,<1` (steward Story 162.1).
 tomlkit = ">=0.15.3"              # TOML parser and writer library
 # boring-semantic-layer dependency pins (package itself is conda SelfExplainML >=0.3.18)
-# BSL v0.3.16 moved xorq to an OPTIONAL extra (`boring-semantic-layer[xorq]`); we install
-# it bare, so xorq's structlog<26 / sqlglot<28.7.0 ceilings no longer bind. Floors kept.
-structlog = ">=26.1.0"            # structured logging (was ceilinged by xorq)
+# From BSL v0.3.16 xorq is an OPTIONAL extra (`boring-semantic-layer[xorq]`); we install
+# it bare, so xorq's structlog<26 / sqlglot<28.7.0 ceilings do not bind.
+structlog = ">=26.1.0"            # structured logging
 sqlglot = ">=30.41.0"             # SQL parser + transpiler (for feedstock analysis)
 pyarrow = ">=24.0.0"              # Apache Arrow Python bindings
 pandas = ">=3.1.2"                # DataFrame library for tabular data
@@ -2333,7 +2303,6 @@ frozendict = "*"                  # immutable dict (transitive build dep)
 rattler-build-conda-compat = ">=1.2.0,<2.0.0a0"  # rattler-build ↔ conda-build compat shims
 ##[feature.grayskull.dependencies]
 grayskull = ">=2.7.3"             # auto-generate conda recipes from PyPI / CRAN
-#conda-recipe-manager = ">=0.8.0" # REMOVED from local-recipes 2026-08-30 (disposition: stale-here): nothing in this repo invokes crm/conda_recipe_manager (verified — zero task/script/source hits). The 2026-08-30 wall was crm 0.10.5's exact click pin; today crm 0.10.6 (feedstock PR #46) caps click >=8.2.1,<=8.4.1 and feedstock PR #44 closed unmerged 2026-09-01. local-recipes still resolves crm 0.10.6 through grayskull 3.1.1 with click 8.4.1. Still available via `pixi run -e grayskull crm …` ([feature.crm.dependencies]). Restore here only if a local-recipes task grows a real crm call.
 ##[feature.conda-smithy.dependencies]
 conda-smithy = ">=3.44.6,<4"      # feedstock generator + recipe linter
 ##[feature.shellcheck]
@@ -2365,10 +2334,9 @@ conda-lock = ">=4.0.5"            # Generate cross-platform lockfiles for conda 
 conda-pack = ">=0.9.2"            # Bundle a conda env into a relocatable archive
 conda-pypi = ">=26.12.0"           # Better PyPI interoperability for the conda ecosystem
 #conda-tree = ">=1.2.0"            # Visualize conda dependency tree #NOTE numpy <2.0
-#feedrattler = ">=0.3.14"         # moved to [feature.crm.dependencies] 2026-08-30: requires conda-recipe-manager >=0.4.0; crm's click cap (>=8.2.1,<=8.4.1 on 0.10.6) stays in that feature, not local-recipes. Still available via `pixi run -e grayskull feedrattler …` (zero in-repo invocations — interactive/agent tool only).
 ### Extensions Pixi - enabling all Python, C,C++, Rust, CMake Projects
 pixi = ">=0.85.0"                 # Pixi package & environment manager
-# pixitainer moved to [feature.local-recipes.target.linux-64.dependencies] (Story 10.2):
+# pixitainer is in [feature.local-recipes.target.linux-64.dependencies] (Story 10.2):
 # its own recipe is `build.skip: "not linux"`, so an unscoped placement here breaks
 # the win-64/osx-arm64-min solves.
 rattler-build = ">=0.81.0"        # Rust-native v1 conda recipe build engine
@@ -2395,7 +2363,7 @@ py-rattler = ">=0.22.0"           # Python bindings for the Rust rattler conda l
 py-rattler-build = ">=0.81.0"     # Python bindings for rattler-build
 ## Nebi - local-first workspace management for Pixi (CLI + Desktop)
 nebi-cli = ">=0.16"               # Local-first workspace management for Pixi
-#nebi-desktop = ">=0.11"           # Nebi desktop application - local-first workspace management for Pixi #NOTE webkit2gtk4.1 2.48.5 would require __glibc >=2.34,<3.0.a0, for which no candidates were found
+# nebi-desktop (the Nebi desktop application) is not declared: its webkit2gtk4.1 2.48.5 requires __glibc >=2.34,<3.0.a0, for which the solve finds no candidate.
 ## BMAD Method + loop orchestration (docs/specs/bmad-loop-adoption.md)
 bmad-method = ">=7.3.0,<8"        # BMAD Method v7 installer/CLI; the same clause as the `python` feature's declaration, and the two move together (pin-policy.yaml, Story 164.5; floor 7.3.0, Story 170.4)
 # tmux lives in the linux-64/osx-arm64 target tables (no win-64 build; bmad-loop is Linux/macOS — Windows via WSL)
@@ -2405,9 +2373,8 @@ bmad-loop = ">=0.13.2"            # deterministic ralph-loop orchestrator (+TUI)
 #bmalph = ">=2.11.0"               # BMAD phases + Ralph loop CLI  current # PR #33557 # https://github.com/LarsCowe/bmalph
 #bmad-autopilot = ">=0.1.0"        # community precursor loop w/ PR-lifecycle automation # unix-only (skip: win) # https://github.com/martin-janci/autopilot
 #claude-mem = "*"                  # Persistent context across sessions for coding agents - captures, compresses, and re-injects session memory.
-#caveman = "*"                     # moved to [feature.local-recipes.target.linux-64.dependencies] 2026-08-30 (SelfExplainML build is linux-64-only, like codegraph)
 #codegraph = ">=1.4.1"             # Pre-indexed code knowledge graph for coding agents - fewer tokens, fewer tool calls, 100% local.
-headroom-ai = ">=0.42.0"          # Context-optimization layer (headroom CLI + lib, Rust core). UNBLOCKED 2026-08-30: needs click >=8.3.3; crm 0.10.5's exact click pin walled this env until crm+feedrattler moved to [feature.crm.dependencies] (crm 0.10.6 caps click >=8.2.1,<=8.4.1; feedstock PR #44 closed unmerged 2026-09-01; open cap lift: Story 67.4 sbom-crm-click-cap). Promoted cross-platform 2026-08-30 (operator edit); also listed in the linux-64 target table with the other token-economy instruments.
+headroom-ai = ">=0.42.0"          # Context-optimization layer (headroom CLI + lib, Rust core). Needs click >=8.3.3, which crm's cap allows (crm 0.10.6 caps click >=8.2.1,<=8.4.1; open cap lift: Story 67.4 sbom-crm-click-cap). Cross-platform here (operator edit); also listed in the linux-64 target table with the other token-economy instruments.
 cocoindex = ">=1.3.1"            # Incremental engine for long horizon agents
 graphifyy = ">=0.9.126"            # AI coding assistant skill that turns any folder of code, docs, papers, images, or videos into a queryable knowledge graph.
 ppt-master = ">=5.1.0"            # Claude skill for creating professional PowerPoint presentations using SVG-based templates
@@ -2422,28 +2389,15 @@ dagster = ">=1.13.28"             # The data orchestration platform built for pr
 dagster-pipes = ">=1.13.28"       # Toolkit for Dagster integrations with transform logic outside of Dagster
 dagster-webserver = ">=1.13.28"   # Web UI for dagster.
 dask-core = ">=2026.11.0"          # Parallel computing with task scheduling (pandas-on-Dask, delayed, distributed)
-# --- dbt / dlt: blocked, root causes verified 2026-07-26 -----------------------
-# dbt trio: UNBLOCKED 2026-08-30. Was blocked by a `click` conflict inside THIS
-# env: dbt-core >=1.11.11 requires click >=8.3.0,<9.0, but crm 0.10.5's exact
-# click pin walled the solve. crm+feedrattler moved to [feature.crm.dependencies];
-# local-recipes resolves crm 0.10.6 through grayskull 3.1.1 with click 8.4.1
-# (feedstock PR #46 caps >=8.2.1,<=8.4.1; feedstock PR #44 closed unmerged
-# 2026-09-01). Latest click is 8.5.0; lifting <=8.4.1 is Story 67.4
-# sbom-crm-click-cap.
+# --- dbt / dlt ------------------------------------------------------------------
+# dbt trio: dbt-core >=1.11.11 requires click >=8.3.0,<9.0. local-recipes
+# resolves crm 0.10.6 through grayskull 3.1.1 with click 8.4.1 (crm caps click
+# >=8.2.1,<=8.4.1); lifting <=8.4.1 is Story 67.4 sbom-crm-click-cap.
 dbt-core = ">=1.12.8"             # With dbt, data analysts and engineers can build analytics the way engineers build applications.
 dbt-duckdb = ">=1.12.0"           # dbt DuckDB adapter
 dbt-postgres = ">=1.11.0"         # dbt PostgreSQL adapter
-# dlt: genuinely blocked on python 3.14, in two stages.
-# (1) conda-forge dlt is 1.28.2, which caps `python >=3.10,<3.14`. Upstream dlt
-#     1.29.1 already declares requires-python `<3.15,>=3.10`, so a feedstock bump
-#     to 1.29.1 lifts the cap.
-# (2) On py3.14 dlt needs `pendulum>=3.0.0` (its own marker: python_version > "3.13").
-#     conda-forge dlt-pendulum 3.0.2 is compiled and tops out at py313 — no py314
-#     build exists, so it needs the python314 migration first.
-# NOTE: the old "dlt-pendulum is linux-64 only" comment here was STALE — dlt-pendulum
-# now ships linux-64, linux-aarch64, osx-64, osx-arm64 and win-64. Platform is no
-# longer the issue; the py314 gap is.
-#dlt = ">=1.28.1"                  # dlt is an open-source python-first scalable data loading library that does not require any backend to run.
+# dlt is not declared in this table; [feature.python-agent-platform.dependencies]
+# carries it (`dlt >=1.30.0`, locked on this estate's Python 3.14).
 great-expectations = ">=1.25.0"   # GE data contracts in Kedro nodes
 pandera = ">=0.37.0"              # Statistical data validation for Pandas, Dask, and Spark
 duckdb = ">=2.0.1"                # Embedded analytical SQL database
@@ -2452,7 +2406,7 @@ gql = ">=4.0.0"                   # GraphQL client (v4.0.0+ has no websockets de
 ibis-framework = ">=12.0.0"       # The portable Python dataframe library
 boring-semantic-layer = ">=0.2.0" # The Boring Semantic Layer (BSL) is a lightweight semantic layer based on Ibis. SelfExplainML (conda-forge tops out at 0.2.0).
 kedro = ">=1.9.0"                 # Kedro helps you build production-ready data and analytics pipelines.
-kedro-mcp = ">=0.1.2"             # An MCP (Model Context Protocol) server that helps AI assistants (such as VS Code Copilot or Cursor) work consistently with Kedro projects. Resolves from conda-forge against conda-forge's fastmcp 4.x (mcp 2.x); the SelfExplainML build carrying a local mcp-SDK source patch (2026-08-29, recipes/kedro-mcp) is no longer needed for a solve. kedro-org/kedro discussion #5387: MCP support stays out of Kedro core. It RESOLVES but does not IMPORT: with fastmcp 4.2.11, `import kedro_mcp.server` raises ModuleNotFoundError (No module named 'fastmcp.prompts.prompt'; measured 2026-12-24, steward Story 180.2), and 0.1.2 is the newest release. Nothing in the estate loads it, and no cap on fastmcp is written for it: docs/foundry/upstream-todos.yaml, kedro-mcp-fastmcp-4-import.
+kedro-mcp = ">=0.1.2"             # An MCP (Model Context Protocol) server that helps AI assistants (such as VS Code Copilot or Cursor) work consistently with Kedro projects. Resolves from conda-forge against conda-forge's fastmcp 4.x (mcp 2.x). kedro-org/kedro discussion #5387: MCP support stays out of Kedro core. It RESOLVES but does not IMPORT: with fastmcp 4.2.11, `import kedro_mcp.server` raises ModuleNotFoundError (No module named 'fastmcp.prompts.prompt'; measured 2026-12-24, steward Story 180.2), and 0.1.2 is the newest release. Nothing in the estate loads it, and no cap on fastmcp is written for it: docs/foundry/upstream-todos.yaml, kedro-mcp-fastmcp-4-import.
 kedro-skills = ">=0.3.0"          # Distribute AI coding skills to Kedro projects.
 kedro-dagster = ">=0.8.1"         # Kedro-Dagster makes it easy to deploy Kedro projects to Dagster # TODO PY314 conda-forge compat check;
 kedro-datasets = ">=9.6.0"        # Kedro-Datasets is where you can find all of Kedro's data connectors.
@@ -2539,7 +2493,7 @@ mypy = ">=2.5.0"                  # static type checker for Python
 pyrefly = ">=1.5.3"               # Meta's fast Rust-based Python type checker
 # spec-library-catalog-manifest-sync CAP-1: station mirrors -- each already a direct
 # run-dep of the named station's own src/shared/packages/pyforge-<station>/pixi.toml
-# [package.run-dependencies] (undocumented in root pixi.toml until 2026-09-12).
+# [package.run-dependencies].
 packaging = ">=26.4"              # pyforge-marshal (seed/detect/referenced_deps.py), pyforge-mason (engines/pep517.py), pyforge-warden (hygiene.py, engines.py, extract/*.py)
 jsonschema = ">=4.26.0"           # pyforge-doctor (__main__.py), pyforge-marshal (seed/state/store.py), pyforge-warden (report.py)
 psutil = ">=7.2.2"                # pyforge-marshal process introspection
@@ -2562,9 +2516,9 @@ claude-agent-acp = ">=0.118.1"     # bridges the Claude Agent SDK to the Agent C
 diffusers = ">=0.39.0"            # Hugging Face diffusion model library
 django-mcp-server = ">=0.5.7"     # Django integration for the Model Context Protocol
 fasta2a = ">=2.1.1"               # FastAPI-style implementation of the A2A protocol
-# conda-forge ships fastmcp / fastmcp-slim 4.x on mcp 2.x (4.0.10, 2026-09-26),
-# so the SelfExplainML channel pin (DW-10-2-2) is gone. kedro-mcp run-depends
-# fastmcp, so these are not optional placeholders.
+# conda-forge ships fastmcp / fastmcp-slim 4.x on mcp 2.x, so neither carries a
+# channel pin (DW-10-2-2). kedro-mcp run-depends fastmcp, so these are not
+# optional placeholders.
 fastmcp = ">=4.2.10"              # Pythonic framework for building MCP servers and clients; kedro-mcp's run-dep
 fastmcp-slim = ">=4.2.10"         # fastmcp's minimal core (fastmcp pins it to the same version)
 github-copilot-sdk =">=1.0.35"    # GitHub Copilot Python SDK
@@ -2572,7 +2526,7 @@ langchain-anthropic = ">=1.3.1"   # LangChain integration for Anthropic Claude
 langchain-mcp-adapters = ">=0.3.1"  # LangChain ↔ MCP tool/resource adapters
 #langflow = ">=1.10.3"             # LangChain visual workflow builder,   name: bcrypt > "5.0.0", #setuptools = ">=81.0.0", #rich = ">=14.3.4"
 lumen-ai-anthropic = ">=1.4.1"    # Lumen AI's Anthropic backend integration
-mcp = ">=2.4.0"                   # Official Model Context Protocol Python SDK. Ceiling lifted 2026-08-29: the conda-forge and Gemini MCP servers (the "factory FastMCP servers" the old <2.0 ceiling existed for; the first now lives at .agents/mcp/conda_forge_server.py, the second left under the archive rule) migrated off the third-party `fastmcp` package onto the official SDK's own `mcp.server.fastmcp.FastMCP`/`Context` -- same decorator API (`@mcp.tool()`, `Context.info()`, `mcp.run()`), verified with a live stdio initialize handshake. `fastmcp` is no longer a dependency of this feature at all.
+mcp = ">=2.4.0"                   # Official Model Context Protocol Python SDK. No ceiling: the conda-forge MCP server (.agents/mcp/conda_forge_server.py) runs on the SDK's own `mcp.server.fastmcp.FastMCP`/`Context` (`@mcp.tool()`, `Context.info()`, `mcp.run()`), not on the third-party `fastmcp` package.
 ollama = ">=0.40.22"              # Ollama Go server (local LLM runtime)
 pydantic-ai = ">=2.83.0"          # Pydantic-AI agent framework
 "llama.cpp" = ">=12767"           # llama.cpp local LLM inference engine
@@ -2642,13 +2596,13 @@ ocrmypdf = ">=17.15.1"            # OCR text layer for scanned PDFs. linux-64 on
                                   # linux-64/osx-64 (no osx-arm64, no win-64).
 pixitainer = ">=0.9.0"            # Containerize your Pixi workspace with a single command. linux-64 only here:
                                   # its own recipe is `build.skip: "not linux"` -- placing it in the cross-platform
-                                  # [feature.local-recipes.dependencies] table (its former, stale ">=0.7.1" home)
+                                  # [feature.local-recipes.dependencies] table
                                   # breaks win-64/osx-arm64-min solves (Story 10.2, Story 10.3's pixitainer eval).
 caveman-installer = ">=5.1.0"     # Claude Code token-compression skill (~65% output-token cut). From conda-forge: build 2 (2026-09-25) ships nodejs-24 and nodejs-26 variants on every platform, so it coexists with codegraph's nodejs-24 build here and no SelfExplainML channel pin is needed.
 cocoindex = ">=1.0.20"            # Incremental engine for long horizon agents
-codegraph = ">=1.6.7"             # Pre-indexed code knowledge graph for coding agents - fewer tokens, fewer tool calls, 100% local. On conda-forge (all platforms, nodejs 24) since 2026-09-25; linux-64 only here for now.
+codegraph = ">=1.6.7"             # Pre-indexed code knowledge graph for coding agents - fewer tokens, fewer tool calls, 100% local. On conda-forge (all platforms, nodejs 24); linux-64 only here for now.
 graphifyy = ">=0.9.51"            # AI coding assistant skill that turns any folder of code, docs, papers, images, or videos into a queryable knowledge graph.
-headroom-ai = ">=0.37.0"          # Context-optimization layer (headroom CLI + lib, Rust core). UNBLOCKED 2026-08-30: needs click >=8.3.3; crm 0.10.5's exact click pin walled this env until crm+feedrattler moved to [feature.crm.dependencies] (crm 0.10.6 caps click >=8.2.1,<=8.4.1; feedstock PR #44 closed unmerged 2026-09-01; open cap lift: Story 67.4 sbom-crm-click-cap). linux-64 here by operator preference (grouped with the token-economy instruments; solves cross-platform if ever promoted).
+headroom-ai = ">=0.37.0"          # Context-optimization layer (headroom CLI + lib, Rust core). Needs click >=8.3.3, which crm's cap allows (crm 0.10.6 caps click >=8.2.1,<=8.4.1; open cap lift: Story 67.4 sbom-crm-click-cap). linux-64 here by operator preference (grouped with the token-economy instruments; solves cross-platform if ever promoted).
 
 [feature.local-recipes.target.win-64.dependencies]
 
@@ -2719,14 +2673,14 @@ pyforge-testing-kit = { path = "src/shared/packages/pyforge-testing-kit" }  # re
 hatchling = ">=1.33.0"            # Python build backend (drives both conda + wheel/sdist)
 python-build = ">=1.6.1"          # PyPA `python -m build` frontend (wheel + sdist)
 pytest = ">=9.2.0"                # test runner
-pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Declared in only pyforge-marshal and local-recipes until 2026-09-07, so seven station envs could not run a coverage gate at all -- verified live against scribe, which exited 1 with "unrecognized arguments: --cov".
+pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Every station env declares it: without it `pytest --cov` exits 1 with "unrecognized arguments: --cov".
 pytest-xdist = ">=3.9.0"          # Story 71.6 (CAP-159): parallel station suite in pyforge-warden-test
 pytest-split = ">=0.11.0"         # Story 117.38 (STEWRD-CAP-175): --splits 2 --group K shards warden-test in CI; the local preflight runs the suite unsharded
-py-rattler = ">=0.28.1"           # test-only oracle for extract/lockfiles.py (Story 2.6); NEVER a pyforge-warden runtime dep. 2026-09-20 (steward Story 63.5): floor back to 0.25.0 -- the 0.26.0 bump was a catalog sync (8beb582d30), not an API need (LockFile.from_path / CondaLockedPackage / PypiLockedPackage exist in 0.25), and conda's rattler-solver variant (the only conda that tolerates ruamel.yaml 0.19, which mason's deps need) caps py-rattler <0.26 -- the pyforge-foundry-full union solve surfaced it
+py-rattler = ">=0.28.1"           # test-only oracle for extract/lockfiles.py (Story 2.6); NEVER a pyforge-warden runtime dep. The floor is 0.25.0 (steward Story 63.5): LockFile.from_path / CondaLockedPackage / PypiLockedPackage exist in 0.25, and conda's rattler-solver variant (the only conda that tolerates ruamel.yaml 0.19, which mason's deps need) caps py-rattler <0.26, which binds in the pyforge-foundry-full union solve
 py-rattler-build = ">=0.81.0"     # test-only differential-oracle for extract/recipe_v1.py (Story 2.2, v1 recipe.yaml render); NEVER a pyforge-warden runtime dep
 conda-build = ">=25.3.1"          # test-only differential-oracle for extract/meta_v0.py (Story 2.2, v0 meta.yaml render); NEVER a pyforge-warden runtime dep
 # spec-library-catalog-manifest-sync CAP-1: mirror this station's own pixi.toml
-# [package.run-dependencies] pins, undocumented in root pixi.toml until 2026-09-12.
+# [package.run-dependencies] pins.
 packaging = ">=26.4"              # hygiene.py, engines.py, extract/_identity.py, extract/pyproject.py
 jsonschema = ">=4.26.0"           # report.py
 packageurl-python = ">=0.17.6"    # sbom.py, sources.py, eligibility_sbom.py; imports as `packageurl`
@@ -2813,11 +2767,11 @@ pyforge-testing-kit = { path = "src/shared/packages/pyforge-testing-kit" }  # re
 hatchling = ">=1.33.0"            # Python build backend (drives both conda + wheel/sdist)
 python-build = ">=1.6.1"          # PyPA `python -m build` frontend (wheel + sdist)
 pytest = ">=9.2.0"                # test runner (kedro-test)
-pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Declared in only pyforge-marshal and local-recipes until 2026-09-07, so seven station envs could not run a coverage gate at all -- verified live against scribe, which exited 1 with "unrecognized arguments: --cov".
+pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Every station env declares it: without it `pytest --cov` exits 1 with "unrecognized arguments: --cov".
 pytest-xdist = ">=3.9.0"          # Story 71.6 (CAP-159): parallel station suite in pyforge-atlas-test
 pytest-split = ">=0.11.0"         # Story 117.10 (STEWRD-CAP-175): --splits N --group K shards the CI matrix; the local preflight runs the suite unsharded
-attrs = ">=26.1.0"                # spec-library-catalog-manifest-sync CAP-1: mirrors this station's own pixi.toml [package.run-dependencies] pin; observability.py's own run-dep, undocumented in root pixi.toml until 2026-09-12
-filelock = ">=3.32.6"             # spec-library-catalog-manifest-sync CAP-1 (scoping correction): duckdb_writer.py + admission.py's own run-dep, undocumented in root pixi.toml until 2026-09-12 -- distinct from the separate marshal/scribe filelock *adoption* question tracked in pyforge-unifying-strategy's Estate leverage table
+attrs = ">=26.1.0"                # spec-library-catalog-manifest-sync CAP-1: mirrors this station's own pixi.toml [package.run-dependencies] pin; observability.py's own run-dep
+filelock = ">=3.32.6"             # spec-library-catalog-manifest-sync CAP-1 (scoping correction): duckdb_writer.py + admission.py's own run-dep -- distinct from the separate marshal/scribe filelock *adoption* question tracked in pyforge-unifying-strategy's Estate leverage table
 kedro-viz = ">=12.6.0"            # C2 `viz` task + test_viz_loadable smoke — NOT a pyforge-atlas run-dep so not pulled transitively; the lean no-default-feature env needs it explicitly (Gemini #85)
 kedro-telemetry = ">=0.9.0"       # steward Story 180.1 (STEWRD-REQ-88): reaches the environment through kedro-viz, and no manifest named it, so the lock kept 0.8.0; atlas never imports it. 0.9.0 lets plugins send events: atlas's project tracks `.telemetry` with `consent: false`, and its tests set KEDRO_DISABLE_TELEMETRY and DO_NOT_TRACK.
 # AUD-ATLAS-010 (2026-07-27): G1 `wasm-smoke` + the D2 dashboard e2e test drive headless
@@ -2826,7 +2780,7 @@ kedro-telemetry = ">=0.9.0"       # steward Story 180.1 (STEWRD-REQ-88): reaches
 # BOTH are required and they are different things: conda-forge `playwright` ships only the
 # CLI/browser driver (bin/playwright, no site-packages module), while the Python bindings
 # `import playwright` come from `playwright-python`. Declaring only the former resolves
-# cleanly and still fails at import — which is exactly how this was missed.
+# cleanly and still fails at import.
 playwright = ">=1.64.0,<1.65"      # CLI + browser driver; steward Story 131.1: one driver estate-wide
 playwright-python = ">=1.66.1"     # the `import playwright` bindings
 # Story 14.3 (CAP-2, review-pass patch): tests/views/test_live.py hard-imports
@@ -2866,10 +2820,9 @@ boring-semantic-layer = ">=0.2.0" # A boring semantic layer built with ibis
 # Import name is "pkg", NOT "duckdb_server" (recipes/duckdb-server G7 note).
 # Floor confirmed against the solve 2026-08-27: conda-forge carries 0.27.0–0.31.0.
 duckdb-server = ">=0.31.0"
-# Story 25.1 (CAP-61): git-pkgs CLI, from conda-forge since 2026-12-04 (operator ruling; it was the
-# SelfExplainML 0.21.0 build of mason 21.1). The range mirrors pyforge.atlas.datasets.dependency_history's
-# GIT_PKGS_MIN_VERSION/GIT_PKGS_MAX_VERSION; 0.22.0's `history --format json` matched 0.21.0's on every
-# field atlas reads (fixture probe, 2026-12-04).
+# Story 25.1 (CAP-61): git-pkgs CLI, from conda-forge (operator ruling 2026-12-04). The range mirrors
+# pyforge.atlas.datasets.dependency_history's GIT_PKGS_MIN_VERSION/GIT_PKGS_MAX_VERSION; 0.22.0's
+# `history --format json` carries every field atlas reads (fixture probe, 2026-12-04).
 git-pkgs = ">=0.22.0,<0.23"
 
 [feature.pyforge-atlas.tasks.pyforge-atlas-test]
@@ -3041,11 +2994,11 @@ pyforge-core = { path = "src/shared/packages/pyforge-core" }  # Story 14.3, CAP-
 pyforge-testing-kit = { path = "src/shared/packages/pyforge-testing-kit" }  # Story 19.2 / FR-130: first non-seed consumer station imports the shared kit (test-time only; not a package run-dep)
 mcp = ">=2.4.0"                   # MCP SDK -- Story 2.1's atlas Watch-axis transport (sources/atlas.py; also a package run-dep)
 pyyaml = ">=6.0.5"                # PyYAML -- Story 6.6's sources/chain.py frontmatter parser (also a package run-dep; a library add, not a feature union)
-jsonschema = ">=4.26.0"           # spec-library-catalog-manifest-sync CAP-1: mirrors this station's own pixi.toml [package.run-dependencies] pin; __main__.py's own run-dep, undocumented in root pixi.toml until 2026-09-12
+jsonschema = ">=4.26.0"           # spec-library-catalog-manifest-sync CAP-1: mirrors this station's own pixi.toml [package.run-dependencies] pin; __main__.py's own run-dep
 hatchling = ">=1.32.4"            # Python build backend (drives both conda + wheel/sdist); one floor with the package's pyproject.toml [build-system] and pixi.toml host dependency (DW-1-1-3), held in docs/governance/pin-policy.yaml
 python-build = ">=1.6.1"          # PyPA `python -m build` frontend (wheel + sdist)
 pytest = ">=9.2.0"                # test runner
-pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Declared in only pyforge-marshal and local-recipes until 2026-09-07, so seven station envs could not run a coverage gate at all -- verified live against scribe, which exited 1 with "unrecognized arguments: --cov".
+pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Every station env declares it: without it `pytest --cov` exits 1 with "unrecognized arguments: --cov".
 pytest-xdist = ">=3.9.0"          # Story 71.6 (CAP-159): parallel station suite in pyforge-doctor-test
 pytest-split = ">=0.11.0"         # Story 117.10 (STEWRD-CAP-175): --splits N --group K shards the CI matrix; the local preflight runs the suite unsharded
 # --- pyforge-scribe (Scribe): pixi build workspace member (warden mirror, Story 1.1) --
@@ -3068,7 +3021,7 @@ libpq = ">=17.11,<18"             # Story 67.1: PostgreSQL 17 client library eve
 hatchling = ">=1.33.0"            # Python build backend (drives both conda + wheel/sdist)
 python-build = ">=1.6.1"          # PyPA `python -m build` frontend (wheel + sdist)
 pytest = ">=9.2.0"                # test runner
-pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Declared in only pyforge-marshal and local-recipes until 2026-09-07, so seven station envs could not run a coverage gate at all -- verified live against scribe, which exited 1 with "unrecognized arguments: --cov".
+pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Every station env declares it: without it `pytest --cov` exits 1 with "unrecognized arguments: --cov".
 python-crontab = ">=3.4.0"        # Story 8.1: scribe_install_nightly_trigger.py's DEFAULT `crontab` backend -- pure-Python crontab read/write, no systemctl/loginctl needed (standard cron ignores session/linger state)
 apscheduler = ">=3.11.3"          # Story 8.1: the opt-in `apscheduler` backend (PYFORGE_SCRIBE_TRIGGER_BACKEND=apscheduler) -- in-process only, does not persist across logout/reboot on its own; see the installer's own printed caveat
 # --- pyforge-herald (Herald): pixi build workspace member (warden/atlas mirror, Story 1.1) --
@@ -3087,11 +3040,9 @@ apscheduler = ">=3.11.3"          # Story 8.1: the opt-in `apscheduler` backend 
 # `pyforge-scribe` ships only the CLIENT (`psycopg`). Its durable GraphStore tests
 # (Story 28.1) fail LOUDLY rather than skipping when no server answers on
 # 127.0.0.1:5433 -- deliberate, so an absent database can never read as a green
-# suite -- but nothing in this repo provisioned one. CI supplies a
-# `pgvector/pgvector:pg17` service container, so the gap was invisible there and
-# only bit locally, where the sole recourse was hand-rolling a container. That
-# contradicts `platform-dev`'s own pap:AD-16 posture: "all pixi-provisioned, zero
-# containers or managed services".
+# suite. CI supplies a `pgvector/pgvector:pg17` service container; on a laptop
+# this feature provisions the server, which keeps `platform-dev`'s own pap:AD-16
+# posture: "all pixi-provisioned, zero containers or managed services".
 #
 # A SEPARATE feature, deliberately not folded into `pyforge-scribe`, for one hard
 # reason: `pgvector` has NO win-64 conda-forge build and the scribe feature
@@ -3103,10 +3054,9 @@ platforms = ["linux-64", "osx-arm64-min"]
 [feature.scribe-pg.dependencies]
 postgresql = ">=17.11,<18"        # server binaries: initdb / pg_ctl / psql / pg_isready.
                                   # PostgreSQL 17, like every other pin in the estate (Story
-                                  # 67.1, operator ruling 2026-09-25). It sat on 18 only because
-                                  # scribe's psycopg >=3.3.4 pulled a psycopg-c needing libpq 18;
-                                  # pyforge-scribe now caps psycopg <3.2.11 (the last libpq-17
-                                  # builds). Never bump Postgres to clear a solve.
+                                  # 67.1, operator ruling 2026-09-25). pyforge-scribe caps psycopg
+                                  # <3.2.11, the last line with libpq-17 builds: a newer psycopg-c
+                                  # needs libpq 18. Never bump Postgres to clear a solve.
 pgvector = ">=0.8.1,<0.8.2"       # the `vector` extension conftest.py requires by name. Capped
                                   # (measured 2026-09-26): linux-64/osx-arm64 builds from 0.8.2 need libpq 18
 
@@ -3137,7 +3087,7 @@ cmd = "python scripts/scribe_pg.py status"
 platforms = ["linux-64"]  # only platform with both silo (SelfExplainML, Story 50.1) and garage verified live
 
 [feature.platform-object-storage.dependencies]
-silo = ">=2026.9.16.0.0.0"     # default backend -- on conda-forge (date-versioned); the SelfExplainML 20260903131801 build (Story 50.1) is superseded
+silo = ">=2026.9.16.0.0.0"     # default backend -- on conda-forge (date-versioned)
 garage = ">=2.5.0"                # alternative backend -- already on conda-forge; no win-64 build (live-verified 2.4.1 config/CLI shape)
 seaweedfs = ">=4.58"              # alternative backend -- already on conda-forge; SeaweedFS is a distributed storage system for object storage (S3), file systems, and Iceberg tables, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.
 
@@ -3171,14 +3121,14 @@ uv = ">=0.13.9"                  # the SKF validators herald's skill meta-test r
 pyforge-herald = { path = "src/shared/packages/pyforge-herald" }  # -> built conda pkg
 pyforge-core = { path = "src/shared/packages/pyforge-core" }  # Story 14.2, CAP-2: claims.py/deck_pipeline.py/notices.py/progress.py/registry.py's mandatory run-dep
 pyforge-testing-kit = { path = "src/shared/packages/pyforge-testing-kit" }  # retro-2026-09-04 action item 11: branch_diff_guard.py shared by tests/meta/*.py (test-time only; not a package run-dep)
-httpx2 = ">=2.18.1"               # Story 6.4 evidence-link HTTP client (also a package run-dep); steward Story 152.3 drops `mcp`, the SDK of the Design transport herald Story 67.3 retired
-pyyaml = ">=6.0.5"                # test-only: tests/unit/test_dossier_structure.py reads docs-site/src/content/dossier/dossier.yml (Story 26.1; moved by Story 43.7); not a package run-dep
+httpx2 = ">=2.18.1"               # Story 6.4 evidence-link HTTP client (also a package run-dep). `mcp` is not declared here: herald has no Design transport (herald Story 67.3, steward Story 152.3)
+pyyaml = ">=6.0.5"                # test-only: tests/unit/test_dossier_structure.py reads docs-site/src/content/dossier/dossier.yml (Story 26.1); not a package run-dep
 hatchling = ">=1.33.0"            # Python build backend (drives both conda + wheel/sdist)
 python-build = ">=1.6.1"          # PyPA `python -m build` frontend (wheel + sdist)
 pytest = ">=9.2.0"                # test runner
 pytest-split = ">=0.11.0"         # Story 117.10 (STEWRD-CAP-175; herald's xdist is its own Story H.1): --splits N --group K shards the CI matrix; the local preflight runs the suite unsharded
 pytest-xdist = ">=3.9.0"          # herald Story 58.1 (STEWRD-CAP-175): both halves of herald's suite run -n auto --dist loadgroup; since herald Story 59.1 each worker builds the site in its own copy of docs-site/
-pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Declared in only pyforge-marshal and local-recipes until 2026-09-07, so seven station envs could not run a coverage gate at all -- verified live against scribe, which exited 1 with "unrecognized arguments: --cov".
+pytest-cov = ">=7.1.0"            # Story 32.7 (TEST-CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Every station env declares it: without it `pytest --cov` exits 1 with "unrecognized arguments: --cov".
 daphne = ">=4.2.3"                # Story 13.6: the ASGI host `webhook_host.py` mounts behind (`webhook-host` extra) -- MUST stay byte-identical to pyproject.toml's `webhook-host` extra pin, itself byte-identical to [feature.pyforge-steward.dependencies]'s own daphne pin (line ~174) and to this file's pre-existing wagtail-stack pin in [feature.local-recipes.dependencies]
 # Story 14.2: deck_qa.py's headless-render gate drives Chromium via playwright
 # and composes a Pillow contact sheet from the captured PNGs. BOTH playwright
@@ -3331,7 +3281,7 @@ depends-on = [{ task = "docs-site-install", environment = "site" }, { task = "py
 # the script, not this task, so CI never runs the install with the gate, and pr-preflight's reader selects this lane
 # on diffs where nothing selects the install (scripts/coverage_gate.py alone fires every station's gate and not
 # herald's suite job). A depends-on here would strand the lane on those diffs, and the preflight refuses such a run
-# with exit 2 before any install (steward Story 107.1; before it, the run hung, DW-steward-103-6-1). The gate runs
+# with exit 2 before any install (steward Story 107.1, DW-steward-103-6-1). The gate runs
 # herald's tests only when the branch touches a herald module; herald's suite job then fires too, and the preflight
 # runs the install first (a kept docs-site lane brings it; it is declared before the station suites in
 # pr-preflight-lanes).
