@@ -381,7 +381,7 @@ def relocated_spec_path(spec_path: Path, repo_root: Path, worktree: Path) -> Pat
 
 
 #: Story 83.8: the build routes on story-spec frontmatter and
-#: HALTs on ``backlog``; ledger mints at ``backlog`` anyway. Dispatch rewrites
+#: HALTs on ``backlog``. Dispatch rewrites
 #: only the worktree copy before launch. Both spellings are the status table's (Story 139.11).
 _LAUNCH_SPEC_STATUS = ticket_status.READY_FOR_DEV
 

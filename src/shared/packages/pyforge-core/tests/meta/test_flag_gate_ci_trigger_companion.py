@@ -1,5 +1,5 @@
 """CI-trigger companion to doctor's FTFLAG-CAP-2 structural contract (Story 34.2,
-``docs/governance/spec-feature-flag-governance/SPEC.md``).
+``initiative-pyforge-guild``).
 
 The canonical, fully-documented, exhaustively-tested contract lives at
 ``pyforge-doctor/tests/meta/test_flag_gate_stays_outside_every_station.py`` -- read that module's

@@ -866,12 +866,9 @@ def test_rekey_map_already_on_base_is_inert(tmp_path: Path) -> None:
 
 # --- Story 41.5: a new story reopens its done epic ------------------------
 #
-# The sync rolled `epic-N` from its stories (`promote_sprint_status.apply_epic_rollups`),
-# so adding a story to a done epic wrote `epic-N: in-progress`. Doctor Story 83.5: a plan
-# carries a story's status and never an epic's, so the checks compare story keys only; the
-# cases that judged an `epic-N` row alone left with the sprint ledger, and every story key
-# is still judged. `epic_reopened_by_new_story`, the rule that excused a roll-up's reopen,
-# left with them: no plan key is an `epic-N` row, so nothing called it.
+# A plan carries a story's status and never an epic's (doctor Story 83.5), so the checks compare
+# story keys only: adding a story to a done epic reopens no `epic-N` row, because no plan key is one,
+# and every story key is still judged.
 
 _DONE_EPIC = {"epic-9": "done", "9-1-first": "done", "9-2-second": "done"}
 

@@ -1,4 +1,4 @@
-"""``gather_forward_dependency`` on the ticket tree (doctor Story 83.2; Story 6.7's port of forward_dependency_check).
+"""``gather_forward_dependency`` on the ticket tree (doctor Story 83.2; Story 6.7).
 
 Every tree here is a BMAD v7 program built under ``tmp_path`` by the testing kit's builder
 (``pyforge.testing_kit.ticket_store``). The source reads each entry's ``after`` in build order (epics as

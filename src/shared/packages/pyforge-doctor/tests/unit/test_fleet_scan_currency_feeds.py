@@ -1,13 +1,9 @@
-"""``scripts/fleet_scan.py::_currency`` feeds edges — the retired ``epics→sprint`` pair.
+"""``scripts/fleet_scan.py::_currency`` feeds edges -- ``epics→sprint`` is not one.
 
-Retired 2026-09-04 (PR #1043). The tracked sprint ledger is a GENERATED twin of the
-gitignored Tier-3 feed: no frontmatter, so ``_artifact_dates`` falls through to git
-last-touch, and ``sprint-ledger-sync`` writes nothing when no status changed. On an
-idle station the ledger therefore cannot move, and a currency-only epics
-re-stamp produced a permanent "epics newer than sprint" finding that no honest act
-could clear (scribe, 2026-09-04). "Did the ledger follow the epics?" is answered by
-content by chain-completeness INV-B (epics story ids == ledger keys), so the
-date-based edge is redundant where it is right and wrong where it is not.
+Both stages are the ticket tree's own breakdowns (``_merged_stages``), so a date-based
+edge between them would compare a file with itself and could fire on a currency-only
+epics re-stamp, a finding no honest act could clear. Whether the breakdowns agree is
+answered by content by chain-completeness (entries against plans), not by dates.
 
 Loads the real ``scripts/fleet_scan.py`` the same way ``sources/board.py`` does.
 """
