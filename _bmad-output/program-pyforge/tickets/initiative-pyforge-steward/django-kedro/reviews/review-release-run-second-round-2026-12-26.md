@@ -128,9 +128,9 @@ says that atlas's Stories are still to be minted, and rulings 115 to 121 stand i
   id or e-mail address. Of the earlier private concept they say only that it exists. No relative link in an added file
   is broken.
 
-One thing outside the three reviews is owed before the operator approves. Level 1, line 9 of the page asks for a ruling
-in the product's Dream that names what the release was compared with and what the operator chose to fix. The page says
-that the comparison was made on 2026-12-25. No such ruling was found in the Dream.
+One thing outside the three reviews was owed before the operator approved: level 1, line 9 of the page asks for a ruling
+in the product's Dream that names what the release was compared with and what the operator chose to fix. The operator
+gave it on 2026-12-26 (ruling 122).
 
 ## What was not read
 

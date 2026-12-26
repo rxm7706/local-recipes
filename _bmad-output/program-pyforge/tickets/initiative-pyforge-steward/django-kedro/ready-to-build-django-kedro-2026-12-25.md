@@ -17,8 +17,9 @@ Release Run is five epics and 98 Stories, listed in steward's `tickets.toml` in 
 operator has read both (174.30). Story 178.14 builds the gates, 178.15 is the rehearsal by hand and 178.16 is the
 publication, on GitHub alone (ruling 110). Something new goes to a later release unless the operator says otherwise.
 
-**The operator approved the Stories of release Run at commit `________`.** Not filled in: no approval is given yet.
-Whoever records it writes the commit here, and the operator's words as a ruling in the product's Dream.
+**The operator approved the Stories of release Run at commit `e39dc15a`** (2026-12-26, ruling 123 in the product's Dream),
+with the exceptions named below. All 98 are marked `refined: true`. The comparison that the page's line 9 asks for is
+ruling 122. This approval is not the go-ahead to build (ruling 114), which is still to be given.
 
 Releases after Run are not approved, and each is revisited first. Before a session dispatches, it reads the lines
 of the page's level 1 again. A Story whose wording has moved since that commit needs a new approval, except where only
@@ -54,8 +55,7 @@ run proves, is never dispatched without that option. The command starts from `or
 
 Marshal starts a ticket only if its Story file declares a `surface`, and checks the change against the paths that
 stand both there and in the epic's entry of steward's `marshal-policy.toml`. Both are written for the 98 Stories. It also
-starts none that the tree lists as ready to refine (`MRS-DISP-070`), and all 98 say `refined: false`. Once the operator
-has approved them, `bmad-agent-po` sets `refined: true` on each, which moves no approved wording.
+starts none that the tree lists as ready to refine (`MRS-DISP-070`), and none of the 98 is listed so.
 
 The operator gives one yes for each release, and the building session then dispatches that release's Stories itself
 (ruling 114 in the product's Dream, passed on by another session). That yes for release Run is not given yet either.
@@ -104,10 +104,8 @@ settled how 174.1 is built, root on the disposable machine, the one way to green
 | Which licences may the parts have that the release archive brings? | Libraries that the product imports: permissive ones, the LGPL or the MPL. Separate programs: any open-source licence. All of them are listed (ruling 116, 175.14) |
 | Does a ruleset on GitHub keep the product's release tags from being moved or deleted? | Yes. The operator adds it before the first release (ruling 117, 178.16) |
 
-Five more touch the product, are open, and stop no Story of release Run:
+Four more touch the product, are open, and stop no Story of release Run:
 
-- Is the risk of Epic 177 raised to match the test design's score of 9 for a secret that reaches a reader? The
-  operator says.
 - May herald's surfaces show the product's name before a trademark search has cleared it, and if not, what do they call
   it? Herald's Story 76.2 carries that question, and 76.3 and 76.4 wait through it.
 - What does the estate's own runner wait for (ruling 48)? Until that is said, the lanes of the installed machine are

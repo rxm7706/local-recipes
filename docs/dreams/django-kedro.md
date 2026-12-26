@@ -626,6 +626,28 @@ choice among the options offered, and each line quoted is that option's line.
      line: "Old records are redone, or you sign a dated waiver with a reason. Honest, but more of your time near
      release."
 
+Rulings 122 to 125 were given on 2026-12-26, in answer to four questions. Each is the operator's choice among the
+options offered, and each line quoted is that option's line.
+
+122. **The comparison of release Run.** "On 2026-12-25 another session compared release Run of
+     pyforge-pipeline-workbench with the shared page and with knowledge-packs: 9 misses, 11 worth adding before
+     building, 6 that can wait. I was told you chose to fix everything in the first two lists. That is done. Record that
+     as your choice?" "Yes, record it (Recommended)", line: "I write a ruling in the product's Dream that names what was
+     compared and what you chose. The shared page asks for it before building." What was compared, and each item's
+     outcome, stand in the review file `review-release-run-against-the-bar-2026-12-25.md` of the planning folder.
+123. **The approval of release Run's Stories.** "Do you approve the 98 Stories of release Run at commit e39dc15a
+     (local, not pushed yet)? Exceptions you accept with it: no screen-reader walks; one kind of weak test has no
+     failing check; sandbox and two-machine checks have no CI job yet; no package index; the E19 part may move to the
+     next release; Epic 177 may be built beside the trials; later releases open with a revisit Story; plan lines sit in
+     steward's ticket." "Approve at e39dc15a (Recommended)", line: "I record the approval and mark the Stories ready.
+     Building still needs your separate go-ahead." The go-ahead of ruling 114 is not given by this answer.
+124. **Merging pull request 51.** "Pull request 51 carries release Run's planning. Earlier you said 'Let me look
+     first'. When the full local gate and CI are green on the new commits, may I merge it?" "Merge when green
+     (Recommended)", line: "I push, wait for the gate and CI, then merge with a merge commit."
+125. **The risk of Epic 177.** "Epic 177 (record a run started elsewhere) is marked medium risk, but the test design
+     scores one of its risks, a secret reaching a reader, at 9. Raise the epic to high?" "Raise to high (Recommended)",
+     line: "The epic's mark then matches the test design. No Story's wording changes."
+
 Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
 operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
 the study's words from the casting floor and the workshop, the operator answered: "why so much focus on cert and
@@ -913,3 +935,7 @@ An agent may propose a description or a term; a person accepts it, and the recor
   Atlas has its Epic 60 with two Stories. The operator ruled the weekly job, the licences, the release tags, how Story
   174.1 is built, root on the throwaway machine, the one way to green with no test, and stale records. The operator has
   not yet approved the Stories.
+- **2026-12-26, rulings 122 to 125: the Stories of release Run are approved.** The operator recorded their choice from
+  the comparison of release Run with the shared page, approved the 98 Stories at commit `e39dc15a` with the named
+  exceptions, said pull request 51 is merged once the full local gate and CI are green, and raised Epic 177 to high risk.
+  Nothing is built. The go-ahead to build release Run is still to be given.

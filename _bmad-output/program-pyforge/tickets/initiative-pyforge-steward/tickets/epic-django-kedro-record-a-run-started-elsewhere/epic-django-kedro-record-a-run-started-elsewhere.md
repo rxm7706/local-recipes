@@ -9,7 +9,7 @@ sources: [docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/init
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
 after: []
 refined: true
-risk: medium
+risk: high
 ---
 
 # Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
@@ -106,4 +106,5 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Decision: 2026-12-25, after the operator's list for release Run — rulings 81, 82, 91, 96, 102, 105 and 106 answer the questions that held the Stories of this epic. One is left: the walks of 177.11 wait for the Windows machine and the Mac (ruling 80).
 - Decision: 2026-12-25, after ruling 109 — the screen-reader walks of 177.11 are waived for release Run. One question holds a Story of this epic: 177.10 waits for the operator's answer on how the runs of the project's weekly job, which runs on a hosted runner of GitHub, get on record, and for atlas's Stories 60.1 and 60.2 to land (minted 2026-12-26, ruling 106). Through 177.10 it holds 178.14 to 178.16, which gate, rehearse and publish the release. No other Story waits for it.
 - Decision: 2026-12-26 — ruling 115: the weekly job is run once on the machine that holds the service, and its run on GitHub's runner is not counted. Atlas's Stories 60.1 and 60.2 are minted. 177.10 waits for them to land, and no question of the operator's holds it.
+- Decision: 2026-12-26 — ruling 125: the risk is raised to high in this file, which matches the score of Story 177.3.
 - Decision: 2026-12-26 — a Story that needs a person carries `hitl` and says in its Unknown line whom and what it waits for, as the ticket rules of `docs/how-to/plan-and-build-a-pyforge-product.md` ask. The ticket tool shows an approved Story with such a line as blocked until the line is cleared, which happens when its turn has come and the person has answered: through `bmad-agent-po`, with a line on this epic's memlog. Clearing it changes neither the description nor the Verify that the operator approved.
