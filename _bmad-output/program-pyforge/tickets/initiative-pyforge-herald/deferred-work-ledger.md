@@ -1066,18 +1066,6 @@ deployment.
   resolution: Story 35.1 (`35-1-the-deck-transport-sync-all-deck-tooling-and-docs-site-close-their-open-deferrals`)
   verified: 2026-10-03 — `scripts/deck_facts.py:830` prints discovery notes once from `check()`; `tests/scripts/test_deck_facts.py:846` pins `--check`-only stderr.
 
-### DW-FU-23-1: sprint-status-ledger.yaml still reads `backlog` for this story's key even though implementation, verification and review are complete.
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-the-account-is-enumerated-and-reconciled-against-plan.md`
-  summary: sprint-status-ledger.yaml still reads `backlog` for this story's key even though implementation, verification and review are complete.
-  evidence: This workflow's own step files never touch sprint-status-ledger.yaml -- that sync is owned by dedicated ledger-sync tooling run separately, not a hand-edit inside bmad-agent-dev. A stale `backlog` row left against a story whose spec already reads `done` has previously caused indefinite redispatch in this repo (auto-memory: "Merged story + backlog ledger row respawns forever").
-  origin: spec-deferred 410df0b002cb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-09-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: done 2026-09-18
-
-  verified: 2026-09-18 — RESOLVED by the landing itself. `marshal factory dispatch`'s land-finalize promoted the row (`7fd7a6f944 marshal: promote sprint-status ledger for 'pyforge-herald' (1 key(s) -> done)`, on origin/main 44 s after PR #1459 merged as `1dd017bc21 Merge pyforge-herald/23-1 into main`); the tracked ledger reads `done` for `23-1-the-account-is-enumerated-and-reconciled-against-the-registry`. The respawn the deferral feared did fire once inside that 44 s window (run pyforge-herald-20260918T151511146Z-3f6a3426, which correctly refused as already-merged) — a dispatch-supervisor race, not a ledger gap, and no work was duplicated.
-
 ### DW-FU-23-2: _windowed_read has no guard against a server that repeatedly returns a non-advancing last_line, which would loop forever.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-every-presentation-has-a-local-twin-design-syste-plan.md`
