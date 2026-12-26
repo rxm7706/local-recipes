@@ -169,3 +169,12 @@ N10. `PF:284` "or do not call it a product" sits badly with ruling 9 (`DREAM:125
 | N8 | Fixed. Marked as recollection, and T3's finding on reserved names is added |
 | N9 | Fixed. "As I recall", and the trial is said to have been made by hand |
 | N10 | Fixed: "or say plainly on the product's first page that one person carries it" |
+
+## After the operator's answers
+
+On the same day the operator named the package and the command `pyforge-knowledge-packs`, put the first offer outside
+the estate with the first release, left Copilot and Devin to be seen later, and accepted the three stop rules
+(rulings 22 to 25 of the Dream). The press release is at version 1.2.0 for that, the naming study has a last section,
+and the PRD is at version 1.4.0. The answer to B1, S1 and S2 above is thereby replaced: the press release is again
+written for the first release, without a proof in its quote, and each later release is named where an answer touches
+one. No session has reviewed these changes.

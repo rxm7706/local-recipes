@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.3.1
+version: 1.4.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -25,8 +25,9 @@ sources:
 
 # Knowledge packs a repository can make, keep current and prove
 
-`knowledge-packs` is a working name. This document says "the product" until the product has a name of its own, and
-writes its command as `[NAME]`. The verbs after it, such as `check`, are placeholders that the design system names.
+The operator named the product's package and its command on 2026-12-25: `pyforge-knowledge-packs` (ruling 22). This
+document keeps saying "the product" in its prose. `knowledge-packs` stays the name of the Spec unit and of its
+planning folder. The verbs after the command, such as `check`, are placeholders that the design system names.
 
 **What to read, and what to skip.**
 
@@ -56,9 +57,10 @@ writes its command as `[NAME]`. The verbs after it, such as `check`, are placeho
 **For** the people who will design this, slice it into tickets and build it. It builds on four things:
 
 - the Dream, [Any repository gives its agents current knowledge of the tools it uses](../../../../../../docs/dreams/knowledge-packs.md).
-  Its twenty-one [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
+  Its twenty-five [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
   are settled, and "ruling 9" here means number 9 there. Rulings 17 to 21 answer the five questions that version
-  1.2.0 of this document carried to the operator;
+  1.2.0 of this document carried to the operator, and rulings 22 to 25 came after the naming study and the press
+  release;
 - the pattern for products, in [steward's Dream](../../../../../../docs/dreams/pyforge-steward.md), entry of 2026-12-25,
   *A product is built here, stands alone and moves as it is*. It binds this product, and
   [What the pattern fixes](#what-the-pattern-fixes) lists what it settles;
@@ -198,7 +200,7 @@ the tooling.**
 **What the bands rest on.** OKR-6 and OKR-9 are guesses: nobody has measured demand, or how fast one maintainer
 writes a pack. OKR-7 is a guess too, and its questions are chosen to be hard without the pack, so it flatters; read it
 beside its counter-metric. OKR-8's Passable and Good follow ruling 18: the three installed harnesses, then Copilot and Devin, which ruling 1
-names. On 2026-12-19 three of the seven had a
+names. Ruling 24 sets no day for those two. On 2026-12-19 three of the seven had a
 binary on the operator's machine, Claude Code, Cursor and Antigravity, and no live run of any was on record
 (`docs/how-to/configure-your-coding-agent.md`).
 
@@ -256,6 +258,7 @@ the three later releases hold, and their order are *proposed*.
 | **Prove** | Measure, on a person's ask, whether a pack helps; hear of upstream releases no pack has read; read on which harnesses a pack was seen to load | E10, E11, E12 |
 | **Share** | Take a pack that another repository wrote and hold it to its own versions | E13 |
 
+The product is offered to repositories outside the estate with release Keep (ruling 23, "With the first release").
 Release Keep is the first because six of the estate's ten held entries wait for it, and because a pack without the
 check is a file that other tools already install.
 
@@ -326,7 +329,9 @@ each title is where the rule comes from; "proposed" means this document.
 - **INV-1 — Stands alone** (the pattern): The product's folder shall import nothing of the estate and read nothing
   outside itself: it builds, and its tests run, with no other file of this repository present. *Check: copy the folder
   alone to an empty place, build the package, install it into a clean environment and run every test lane from there;
-  a scan of the built package finds no import of `pyforge`.*
+  a scan of the built package finds no import of the estate's `pyforge` namespace.* The package is called
+  `pyforge-knowledge-packs` (ruling 22), and the estate's own code is imported as `pyforge`, so the product's import
+  name must sit outside that namespace; the [decision table](#decisions-someone-must-take) has the row.
 - **INV-2 — Installed, never copied** (the pattern): Another repository shall use the product as a built package of a
   release, never as files copied from this repository or as a path into it. *Check: the release's install
   instructions name a built package only; the estate's own use is an entry in its lock.*
@@ -465,10 +470,10 @@ capabilities and its Stories have it.
 ## Journeys
 
 **Imre moves Kedro's knowledge under the product.** Imre installs the product in the estate's environment and runs
-`[NAME] init`. He lays `kedro-knowledge` with `[NAME] new`, moves three snapshots into it, and writes in each record
+`pyforge-knowledge-packs init`. He lays `kedro-knowledge` with `pyforge-knowledge-packs new`, moves three snapshots into it, and writes in each record
 the versions of `kedro`, `kedro-datasets` and `kedro-viz` that he verified against. He writes ten questions, names in
 the registry where `pixi.lock` holds each of the three for the environments that run them, and removes the draft
-mark. `[NAME] check` exits 0. A week later a lock refresh moves `kedro-datasets`. The pull request goes red: the
+mark. `pyforge-knowledge-packs check` exits 0. A week later a lock refresh moves `kedro-datasets`. The pull request goes red: the
 message names the pack, the snapshot, the pin, both versions, the environment and the refresh page. Imre reads what
 changed upstream, corrects the snapshot, moves the record, and the check goes green.
 
@@ -482,7 +487,7 @@ for the first and the real folder serves the second (T4).
 skills. The card says when to open the pack and where the answer to each kind of question sits, and the agent opens
 one section of one snapshot before it writes. The product is not running: it wrote what the harness loads.
 
-**Noor asks for proof.** Noor asks whether the Kedro pack earns its room. Imre runs `[NAME] prove kedro-knowledge` and
+**Noor asks for proof.** Noor asks whether the Kedro pack earns its room. Imre runs `pyforge-knowledge-packs prove kedro-knowledge` and
 gives his ask on the call. The product makes two scratch copies outside the repository, one with the pack and one
 without, asks the pack's ten questions in each, and writes one row: ten questions, nine as expected with the pack,
 three without. The catalog shows the row. Another pack scores four and four; the catalog marks it as giving no gain,
@@ -561,7 +566,7 @@ flowchart LR
 *Release Keep.*
 
 - **Capabilities:** Install. **Moves:** OKR-2, OKR-4, OKR-6. **Needs:** the channel of ruling 17, PyPI first.
-- **Delivers:** a person installs a built package of a release and runs `[NAME] init`. The repository then holds a
+- **Delivers:** a person installs a built package of a release and runs `pyforge-knowledge-packs init`. The repository then holds a
   registry and the settings that name the skills root, the link folders and the pages folder. From `E03` on, `init`
   with a tool's name also lays that tool's pack in draft, which is the Dream's "One command".
 - **Done when:** on a clean fixture repository the installed product answers `--version`, `init` leaves a registry and
@@ -586,7 +591,7 @@ Saved for this epic:
 *Release Keep.*
 
 - **Capabilities:** Pack format and standard, with the growth rule. **Moves:** OKR-1, OKR-2, OKR-4. **Needs:** `E01`.
-- **Delivers:** `[NAME] check` judges the form of every pack: the card, the snapshots, the records, the questions, the
+- **Delivers:** `pyforge-knowledge-packs check` judges the form of every pack: the card, the snapshots, the records, the questions, the
   marks and the limits of growth.
 - **Done when:** a fixture pack made by hand fails for each rule, with a message that names the rule, and a fixture
   draft passes with a list of what it lacks.
@@ -623,7 +628,7 @@ Saved for this epic:
 *Release Keep.*
 
 - **Capabilities:** Scaffold. **Moves:** OKR-2, OKR-4. **Needs:** `E02`.
-- **Delivers:** `[NAME] new <tool>` lays a draft: the card, one snapshot whose record holds `captured`, `refresh` and
+- **Delivers:** `pyforge-knowledge-packs new <tool>` lays a draft: the card, one snapshot whose record holds `captured`, `refresh` and
   an empty `verified-against`, the questions file with placeholders, the registry row and the links (AD-10).
 - **Done when:** on a fixture repository the command lays a pack on which the standard passes as a draft.
 
@@ -672,7 +677,7 @@ Saved for this epic:
 *Release Keep.*
 
 - **Capabilities:** Currency check. **Moves:** OKR-1, OKR-2, OKR-3. **Needs:** `E02`, `E04`.
-- **Delivers:** `[NAME] check` joins each record with the registry and the repository's versions, and answers as INV-7
+- **Delivers:** `pyforge-knowledge-packs check` joins each record with the registry and the repository's versions, and answers as INV-7
   and INV-8 say.
 - **Done when:** on a fixture for each reader the check exits 0, then 1 after one version moves, with the message of
   INV-8; and it exits 2 on an unreadable registry.
@@ -706,7 +711,7 @@ Saved for this epic:
 
 Saved for this epic:
 
-1. `[NAME] refresh <pack>` shall print what moved since each record: the pin, both versions, and the upstream page of
+1. `pyforge-knowledge-packs refresh <pack>` shall print what moved since each record: the pin, both versions, and the upstream page of
    changes where the pack names one. It shall change no file. *Check: a fixture with two moved pins.*
 2. The page shall say that the record moves last, after the snapshot was read against the new version, and never
    alone. The message of the estate's one currency test ends: "Do not move the record alone."
@@ -740,7 +745,7 @@ Saved for this epic:
 *Release Show.*
 
 - **Capabilities:** Page generator. **Moves:** OKR-2, OKR-9. **Needs:** `E05`.
-- **Delivers:** `[NAME] pages` writes, into the pages folder, a catalog, a page for each card and a page for each
+- **Delivers:** `pyforge-knowledge-packs pages` writes, into the pages folder, a catalog, a page for each card and a page for each
   snapshot (ruling 6, "Full snapshots too"), as plain Markdown.
 - **Done when:** `--check` exits 0 on a fixture tree, and 1 after the registry or a pack changes, and writes nothing.
 
@@ -780,7 +785,7 @@ Saved for this epic:
 *Release Prove. Least certain.*
 
 - **Capabilities:** Proof. **Moves:** OKR-2, OKR-7. **Needs:** `E08`.
-- **Delivers:** on a person's ask, `[NAME] prove <pack>` asks each of the pack's questions in a session that has the
+- **Delivers:** on a person's ask, `pyforge-knowledge-packs prove <pack>` asks each of the pack's questions in a session that has the
   pack and in one that does not, and writes one row. The catalog shows the last row for each pack.
 - **Done when:** on recorded transcripts the grading scores a run and marks a pack with no gain; one real run on one
   harness, on the operator's ask, writes a row; and the catalog's `--check` exits 1 after a proof row changes.
@@ -811,7 +816,7 @@ Saved for this epic:
 
 - **Capabilities:** Upstream watch. **Moves:** OKR-2. Its own worth has no measure yet; the
   [decision table](#decisions-someone-must-take) asks for one. **Needs:** `E02`, `E04`.
-- **Delivers:** on a person's ask, `[NAME] watch` reads the upstream sources that each pack names and lists each
+- **Delivers:** on a person's ask, `pyforge-knowledge-packs watch` reads the upstream sources that each pack names and lists each
   pack whose upstream holds a release newer than its record.
 - **Done when:** on a recorded upstream answer the command names the pack, its recorded version and the newer release;
   with the network cut it exits 2 and names what it could not read.
@@ -833,8 +838,9 @@ Saved for this epic:
   **Documented:** the vendor's page lists the folder, with the date the page was read. **Seen:** a person listed the
   skills in that harness and a pack was there, with the harness's version and the date. **Measured:** a proof run was
   made on that harness, whatever it found; the row names the proof rows.
-- **Done when:** the table's rows for the five harnesses of ruling 18 each hold the evidence of their level, Copilot
-  and Devin before the first offer outside the estate; and no page of the product claims more than the table.
+- **Done when:** the table's rows for Claude Code, Cursor and Antigravity hold the evidence of "seen" (ruling 18);
+  Copilot and Devin stand as documented until someone runs them (ruling 24); and no page of the product claims more
+  than the table.
 
 Saved for this epic:
 
@@ -850,7 +856,7 @@ Saved for this epic:
 *Release Share.*
 
 - **Capabilities:** Taking a pack. **Moves:** OKR-6. **Needs:** `E05`.
-- **Delivers:** `[NAME] adopt <pack>` takes a pack whose folder is already in the skills root, brought by the Skills
+- **Delivers:** `pyforge-knowledge-packs adopt <pack>` takes a pack whose folder is already in the skills root, brought by the Skills
   CLI or by a copy, and writes its registry row. It lists each pin that the pack's records name and asks where this
   repository holds it. The pack brings its own upstream sources and covered tools (the contract, *What travels*).
 - **Done when:** a fixture pack made in one fixture repository with a `pixi.lock` is held to the versions of another
@@ -962,7 +968,7 @@ this document, and the operator can overturn it.
 
 "Question 4" means question 4 of the Dream's
 [open questions](../../../../../../docs/dreams/knowledge-packs.md#open-questions-for-the-spec). Questions 2, 3, 5, 6,
-11, 13, 15, 18 and 19 were answered in the Dream before this document; the table has the others. Question 1, the name, waits for the operator's choice from the naming study.
+11, 13, 15, 18 and 19 were answered in the Dream before this document; the table has the others. Question 1, the name, is answered by ruling 22.
 
 | Question | Where this document stands |
 |---|---|
@@ -984,7 +990,7 @@ the recommendation first, and the operator's answer word for word. The Dream hol
 | Question | Options offered | The operator's answer |
 |---|---|---|
 | **4. From which channel does another repository install the product?** | (a) PyPI first, conda-forge later on the operator's ask. (b) conda-forge only. (c) The files attached to each release on GitHub, and no index. (d) Decide with the name | "PyPI, then conda-forge (Recommended)" (ruling 17) |
-| **10. On which harnesses must a pack have been seen before the product is offered outside the estate, and who runs those sessions?** | (a) The three installed ones in the first release, and Copilot and Devin before the first offer outside; the operator, or someone the operator names, runs each by hand. (b) The three installed ones only. (c) All seven. (d) Claude Code only | "Installed 3, then Copilot, Devin (Recommended)" (ruling 18) |
+| **10. On which harnesses must a pack have been seen before the product is offered outside the estate, and who runs those sessions?** | (a) The three installed ones in the first release, and Copilot and Devin before the first offer outside; the operator, or someone the operator names, runs each by hand. (b) The three installed ones only. (c) All seven. (d) Claude Code only | "Installed 3, then Copilot, Devin (Recommended)" (ruling 18). Ruling 24 later moved Copilot and Devin: see the next table |
 | **12. What does the first release hold?** | (a) Keep: `E01` to `E07`. (b) Thinner: the registry, the readers and the check first, then the standard, the scaffold and the skill. (c) Keep and Show together | "Keep: E01 to E07 (Recommended)" (ruling 19) |
 | **16. Does the product search its packs?** | (a) No index in the product. (b) A plain find command over the packs, with no index. (c) An index, built on a library such as those ruling 2 names, as an optional part of a later release | "No index (Recommended)" (ruling 20) |
 | **17. Are twelve packs and 300 lines the product's or the estate's?** | (a) The product's defaults; a repository may set its own in its registry, and the check prints the numbers in force. (b) Fixed for every repository. (c) The estate's alone: the product ships no numbers | "Defaults, changeable (Recommended)" (ruling 21) |
@@ -996,13 +1002,24 @@ allows only on an explicit ask, and a recipe that takes its source from PyPI, so
 another product's tag (T3). Ruling 17 is given for this product; the pattern leaves the channel open for each product,
 so the first product's stays its own to ask. Copilot and Devin each need an account and a person's time.
 
+**Answered after the naming study and the press release** (rulings 22 to 25).
+
+| Question | Options offered | The operator's answer |
+|---|---|---|
+| **What is the product called?** | Four names of the study's shortlist: Driftpin, Toolcrib, Trueup, Gaugeblock. Then, for the form of the name: (a) `knowledge-packs`, (b) Knowledge, as `pyforge-knowledge`, (c) Knowledge Forge, (d) a new round | "Knowledge", then "Knowledge, as pyforge-knowledge", then in the operator's own words "pyforge-knowledge-packs" (ruling 22) |
+| **When is the product first offered to repositories outside the estate?** | (a) After the third release. (b) With the first release. (c) After the second release | "With the first release" (ruling 23) |
+| **What holds for Copilot and Devin at that first offer?** | (a) Seen later: they stand as documented until someone runs them. (b) Run before the first release | "Seen later (Recommended)" (ruling 24) |
+| **Are the three stop rules of the press release accepted?** | (a) Accept all three. (b) Rules yes, numbers later. (c) No stop rules | "Accept all three (Recommended)" (ruling 25) |
+
 ### Decisions someone must take
 
 | Decision | Recommendation | What it costs | Who decides | Needed before |
 |---|---|---|---|---|
-| **The name** (question 1) | Choose from the [naming study](../naming-knowledge-packs-2026-12-25/naming-knowledge-packs.md), which screens 68 words in four registries and picks one, and have the name cleared before it is used | A late change renames a package, a command, an index project and the registry's default path | Operator | The first code |
-| **The PyPI project and its publisher** (ruling 17) | Register the project once the name is ruled, with a publisher entry and an environment for this product alone (T3) | A name taken on PyPI by someone else changes the product's name or its package's | Operator | The first release |
-| **The first offer outside, and three stop rules** | As the [press release](../prfaq-knowledge-packs-2026-12-25/prfaq-knowledge-packs.md) proposes: the product is offered outside the estate after release Prove, and three stop rules decide whether it is | An earlier offer goes out before a pack was seen on Copilot and Devin (ruling 18) and before any proof | Operator | Before the first release is announced anywhere |
+| **Clearing the name** (ruling 22) | Search trademark registers, domains and the web for `pyforge-knowledge-packs` before the first release. The name is free in the four package registries that were asked. A project named `pyforge` stands on PyPI, and whose it is was not looked up | A name that must change after a release renames a package, a command and every install line | Operator | The first release |
+| **The unit's slug, folder and tag** | Keep `knowledge-packs` for the Spec unit, the folder `src/domains/knowledge-packs/` and the tag `knowledge-packs-YYYY.M.D`; the package and the command are `pyforge-knowledge-packs` | Two names for one product. Renaming the unit instead touches scribe's ticket, the Dream's file name and the planning folder | Operator | The first code |
+| **The import name** | A top-level module of the product's own, such as `pyforge_knowledge_packs`, outside the estate's `pyforge` namespace, so that INV-1 can be checked. The estate's own command is `pyforge`, with a station after it; the product's command is the one word `pyforge-knowledge-packs` | Inside that namespace the product would be imported as a part of the estate, and the estate's checks that count its `pyforge-<station>` packages would have to tell a product from a station | Architect | The spine |
+| **The PyPI project and its publisher** (ruling 17) | Register `pyforge-knowledge-packs`, with a publisher entry and an environment for this product alone (T3) | A name that PyPI refuses, or that someone takes first, changes the package's name | Operator | The first release |
+| **What stop rules 1 and 2 lead to** (ruling 25) | As the [press release](../prfaq-knowledge-packs-2026-12-25/prfaq-knowledge-packs.md) rewords them: its triggers are ruled, and what follows each was written for an offer after the third release, which ruling 23 moved to the first | A rule with no agreed consequence is only a count | Operator | The first measurement |
 | **The id prefix** | Six capitals, registered in the capability id map and in steward's test of the prefix table before the first capability line | None, if it comes first | Product owner | The first capability line |
 | **May a person add a known gap after a repository's first adoption?** | Yes, with a reason and a date, as INV-14 has it. The first plan's own Story 51.2 names a gap where a page is behind | The Dream says the list "only shrinks". A list that people may lengthen needs the counter-metric of OKR-1 to stay honest | Operator | `E05` |
 | **Where the public source stands after the cutover** (question 14) | Nothing now; it is due before `pyforge.cutover_root` flips | An open-source product whose root of record is private needs a public home | Operator | The cutover |
@@ -1017,7 +1034,7 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | Risk | What follows | What this document does about it |
 |---|---|---|
 | Nobody outside the estate wants it | An open-source project with one user and one maintainer | OKR-6 waits for outside repositories and is never graded on the estate. Release Keep is cut to what the estate needs anyway |
-| Packs do not help | The product keeps current something of no use | The proof can say so for each pack, the catalog marks it, and the counter-metric of OKR-7 counts packs left unreviewed |
+| Packs do not help | The product keeps current something of no use | The proof can say so for each pack, the catalog marks it, and the counter-metric of OKR-7 counts packs left unreviewed. The second of three stop rules, which the operator accepted (ruling 25), says what follows; the press release holds them |
 | A vendor ships the check | The product's main part is in a tool with far more users | The contract stays close to the specification, so a pack remains a plain skill that any such tool can read. The field moves: one tool had dependency matching and removed it within five months (T1) |
 | Harnesses change how they load skills | A pack that loaded last month does not load today | `E12` dates every row and marks old ones; the product writes only folders that a vendor's page names |
 | A lock format changes | The check reads a file wrongly | A reader refuses a format version it does not know (`E04`, line 3). `pixi.lock` has had seven format versions (T2) |

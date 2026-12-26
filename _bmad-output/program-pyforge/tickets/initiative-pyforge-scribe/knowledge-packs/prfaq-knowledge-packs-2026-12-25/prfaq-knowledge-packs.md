@@ -1,8 +1,8 @@
 ---
-title: "[NAME]: working backwards from the first offer outside the estate"
+title: "pyforge-knowledge-packs: working backwards from its first release"
 template: prfaq
 label: "PRFAQ (Working Backwards)"
-version: 1.1.0
+version: 1.2.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -20,67 +20,68 @@ sources:
   - ../research/t5-estate-prior-art.md
 ---
 
-# [NAME]: working backwards from the first offer outside the estate
+# pyforge-knowledge-packs: working backwards from its first release
 
-> This tests a product idea, as of 2026-12-25. Nothing here is built. `[NAME]` stands for a name that is not
-> chosen; the [naming study](../naming-knowledge-packs-2026-12-25/naming-knowledge-packs.md) proposes one. Both quotes
+> This tests a product idea, as of 2026-12-25. Nothing here is built. The operator named the package and its command
+> `pyforge-knowledge-packs` (ruling 22), after the
+> [naming study](../naming-knowledge-packs-2026-12-25/naming-knowledge-packs.md) had proposed another name. Both quotes
 > in the press release are invented for the test, and so is the team in the second; nobody said them. Facts come from
 > five research digests of 2026-12-25, cited as T1 to T5 as the PRD cites them; the pages behind T1 to T4 were not
 > re-opened for this document. The seed is [the Dream](../../../../../../docs/dreams/knowledge-packs.md), and "ruling
 > 17" means number 17 of its operator rulings.
 >
-> **Two days, not one.** The *first release*, Keep, is ruled (ruling 19). It is published for the estate's own use.
-> The *first offer outside* is the later day on which the project invites other repositories. This document puts
-> that day after the third release, Prove, for two reasons: ruling 18 asks that a pack be seen on Copilot and Devin
-> before it, and the second stop rule below needs the proof. That order is this document's proposal. The press
-> release is written for that later day, so it speaks of the first three releases as shipped and of the fourth as
-> still to come.
+> **One day.** The first release, Keep (ruling 19), is also the day on which the product is offered to repositories
+> outside the estate (ruling 23, "With the first release"). Version 1.1.0 of this document proposed to wait for the
+> third release; the operator ruled otherwise. On that day a person has seen a pack on Claude Code, Cursor and
+> Antigravity, and Copilot and Devin stand on their vendors' pages (rulings 18 and 24). The press release therefore
+> speaks of the first release alone. The pages, the coverage list, the proof, the upstream watch and taking a pack
+> are later releases, and each answer below that touches one says so.
 >
 > The first product's test came before its PRD. This one comes after: the
-> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.3.1, and the operator has
-> ruled the channel (17), the harnesses (18), the first release (19), search (20) and the two numbers (21). So this
+> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.4.0, and the operator has
+> ruled the channel (17), the harnesses (18 and 24), the first release (19), search (20), the two numbers (21), the
+> name (22), the first offer (23) and three stop rules (25). So this
 > document does not ask what to build. It asks whether the PRD's promise survives being said aloud to a stranger, and
 > what must be true before the product is offered to one. One independent session read version 1.0.0 of this
-> document; [its findings and their answers](../reviews/review-naming-prfaq-2026-12-25.md) are beside it. No rendered
-> copy stands beside this file.
+> document; [its findings and their answers](../reviews/review-naming-prfaq-2026-12-25.md) are beside it. Nobody has
+> reviewed what rulings 22 to 25 changed here. No rendered copy stands beside this file.
 
 ## Press release
 
-### [NAME] fails the pull request that moves a library past your agents' notes on it
+### pyforge-knowledge-packs fails the pull request that moves a library past your agents' notes on it
 
 **Teams whose coding agents work from written notes on fast-moving tools can now be told, on the pull request that
 moves a version, which notes that version has left behind.**
 
-*First offer outside its home, 2027; day not yet set.* The [NAME] project today invited other repositories to use
-[NAME], an open-source command-line tool under the Apache-2.0 licence. There is no paid edition and no hosted
-service.
+*First release, 2027; day not yet set.* The pyforge-knowledge-packs project today released its first version and invited other
+repositories to use it. It is an open-source command-line tool under the Apache-2.0 licence. There is no paid edition
+and no hosted service.
 
 A coding agent knows a library as it was when its model was trained. Teams that work with libraries which change
 quickly write down what is true at the version they use, and their agents read it. Then someone upgrades the library.
 The notes still read as true, nothing says otherwise, and the next agent writes code against a version the repository
 no longer has.
 
-With [NAME], those notes become a knowledge pack: a folder in the form that coding agents already load as a skill,
+With pyforge-knowledge-packs, those notes become a knowledge pack: a folder in the form that coding agents already load as a skill,
 with a short card, dated snapshots, and a record in each snapshot of the versions it was verified against. The team
-says once where its repository holds those versions. From then on `[NAME] check` compares the two, needs no network,
+says once where its repository holds those versions. From then on `pyforge-knowledge-packs check` compares the two, needs no network,
 and fails the pull request that moves a version past a pack. Its message names the pack, the version the pack was
 verified against, the version the repository now holds, and the page that says how to refresh.
 
-"A note about a library is true of one version," said a [NAME] maintainer. "We wanted the repository to know which
+"A note about a library is true of one version," said a pyforge-knowledge-packs maintainer. "We wanted the repository to know which
 one, and to say so on the day it stopped being that version, not three weeks later in a review."
 
-[NAME] does not write the notes, and it does not load them. People and agents who use a tool write what is true of
-it; the agent's own host program loads the pack as it loads any skill. [NAME] gives the pack its shape, holds it to
+pyforge-knowledge-packs does not write the notes, and it does not load them. People and agents who use a tool write what is true of
+it; the agent's own host program loads the pack as it loads any skill. pyforge-knowledge-packs gives the pack its shape, holds it to
 one standard, and says when it has fallen behind. It sends nothing to its authors, and it starts no AI model unless
 you ask it to on that call.
 
 "We had four pages on our pipeline framework and no idea which lines the last upgrade had broken," said the lead of a
-small data team. "Now the upgrade's own pull request tells us which pack to read again. We ran the proof on our
-packs. Two of them scored no better with the pack than without, and we know that too."
+small data team. "Now the upgrade's own pull request tells us which pack to read again."
 
-**To start,** install [NAME] from PyPI and run `[NAME] init` with the name of one library. It leaves a registry, a
+**To start,** install pyforge-knowledge-packs from PyPI and run `pyforge-knowledge-packs init` with the name of one library. It leaves a registry, a
 first pack in draft, and a check that says what the draft still lacks. Fill the pack, name where your lock holds the
-library's version, and add `[NAME] check` to your pull requests. [NAME] reads `pixi.lock`, `uv.lock`, `pylock.toml`,
+library's version, and add `pyforge-knowledge-packs check` to your pull requests. pyforge-knowledge-packs reads `pixi.lock`, `uv.lock`, `pylock.toml`,
 `poetry.lock`, a requirements file of exact pins and `package-lock.json`, and any version that sits under a key in a
 TOML, JSON or YAML file or that a pattern finds in a text file.
 
@@ -97,13 +98,13 @@ them reliably, you may need no pack for that library.
 **My library ships its own skill inside its package. Do I still need this?**
 
 Maybe not for that library. At least two tools link the skills that libraries ship in their own packages, at the
-version you have installed (T1). Where a library ships a good one, use it: its version always matches. [NAME] is for
+version you have installed (T1). Where a library ships a good one, use it: its version always matches. pyforge-knowledge-packs is for
 the libraries that ship none, and for what upstream does not say, such as how your own project uses the library.
 
 **I already install skills with the Skills CLI. What does this add?**
 
 The check. The Skills CLI installs, locks and updates skills across many agents; it validates no skill and checks no
-dependency version (T1). Keep it. [NAME] leaves the moving of skill folders to it, and starts where the folder has
+dependency version (T1). Keep it. pyforge-knowledge-packs leaves the moving of skill folders to it, and starts where the folder has
 arrived.
 
 **What must a pack hold before the check accepts it?**
@@ -138,51 +139,53 @@ results did lead to a change of text, and holds a third rule ready if that numbe
 
 The six named above, any TOML, JSON or YAML file where a version sits under a key, and a text file where a pattern
 finds it. Other lock formats, more than a dozen of them, wait for a reader of their own (T2). In many lock formats
-one package stands at several versions, by environment, platform or marker (T2). [NAME] therefore reports every
-version it finds and where, and a pin says which of them it speaks for. A lock in a format version that [NAME] does
+one package stands at several versions, by environment, platform or marker (T2). pyforge-knowledge-packs therefore reports every
+version it finds and where, and a pin says which of them it speaks for. A lock in a format version that pyforge-knowledge-packs does
 not know is refused, never guessed at.
 
 **Which coding agents does it work with?**
 
 A pack is an Agent Skill, the form that most coding agents load. The vendors do not agree on the folder: most document
 `.agents/skills/`, one documents only its own folder and follows a link into it, and two products list other folders
-(T4). [NAME] keeps one real folder and a link for each agent you name. It publishes a table with three levels for each
-agent: documented by the vendor, seen by a person in the agent's own skill list, and measured by a proof run. On this
-day the table shows a pack seen on Claude Code, Cursor, Antigravity, Copilot and Devin (ruling 18). Read "documented"
-as a promise of the vendor's page and nothing more.
+(T4). pyforge-knowledge-packs keeps one real folder and a link for each agent you name, and ships a table of the folder that each
+vendor documents. On this day a person has seen a pack in the skill list of Claude Code, Cursor and Antigravity
+(ruling 18). Copilot and Devin stand as documented, on their vendors' pages, until someone runs them (ruling 24). Read
+"documented" as a promise of the vendor's page and nothing more. The third release grows the table to three levels:
+documented, seen, and measured by a proof run.
 
 **Does a pack make my agent better?**
 
 Nobody can promise that. Scribe's Dream records one study in which instruction files gave agents no reliable gain and
 cost about a fifth more; it says no more of the study than that, and an instruction file is always loaded where a
-pack is opened on demand. [NAME] does not argue with it. The proof command, when you ask, puts a pack's own questions
-to an agent with the pack and without it, and writes down both counts. That is all it measures: not real tasks, and
-not cost. The questions are ones a model answers wrong from memory, so the result flatters the pack; it shows that
-the pack carries the answers and that the agent finds them. A pack that scores no better with than without is marked,
-and you decide whether to keep it.
+pack is opened on demand. pyforge-knowledge-packs does not argue with it, and in this first release it cannot answer it either. The
+proof command comes in the third release. When you ask, it will put a pack's own questions to an agent with the pack
+and without it, and write down both counts. That is all it will measure: not real tasks, and not cost. The questions
+are ones a model answers wrong from memory, so the result will flatter the pack; it shows that the pack carries the
+answers and that the agent finds them. A pack that scores no better with than without will be marked, and you decide
+whether to keep it.
 
 **How much of my agent's context does it take?**
 
 Where a vendor documents it, an agent reads at most each skill's name and description at the start of a session, and
-the rest when the skill is opened (T4). [NAME] caps a pack's description at 400 characters and the number of packs at
+the rest when the skill is opened (T4). pyforge-knowledge-packs caps a pack's description at 400 characters and the number of packs at
 twelve, which a repository may change (ruling 21). At those numbers the descriptions add 4,800 characters at most.
 When the list is full, the answer is one pack for a family of tools, not a longer list.
 
 **Does it call an AI model, or send my code anywhere?**
 
-The check, the standard, the page generator and the scaffold open no network connection and start no other program.
-Two commands reach outside, and only when you ask on that call: the proof, which starts an agent session, and the
-upstream watch, which asks a public list of releases. [NAME] sends no usage data.
+Nothing in this release does. The check, the standard and the scaffold open no network connection and start no other
+program. Two commands of the third release will reach outside, and only when you ask on that call: the proof, which
+starts an agent session, and the upstream watch, which asks a public list of releases. pyforge-knowledge-packs sends no usage data.
 
 **Who writes the pack? Can an AI write it?**
 
-You do, with whatever help you choose. No command of [NAME] writes a pack's content with a model. You may draft one
-with any tool; several build skills from a library's documents (T1). [NAME] then holds the result to the same standard
+You do, with whatever help you choose. No command of pyforge-knowledge-packs writes a pack's content with a model. You may draft one
+with any tool; several build skills from a library's documents (T1). pyforge-knowledge-packs then holds the result to the same standard
 and the same check as a pack written by hand.
 
 **Can I use a pack that another team wrote? Is that safe?**
 
-Not yet with [NAME]'s help: that is the fourth release, still to come. A pack carries what it was verified against,
+Not yet with its help: that is the fourth release, still to come. A pack carries what it was verified against,
 and your repository will say where it holds those versions. A pack may hold a card and files to read; the standard
 refuses a pack with scripts or one that asks for tools. That narrows what a pack can do. It does not make its text
 true: words in a pack can still steer an agent wrongly, so read a pack you take as you would read code you take.
@@ -194,7 +197,7 @@ plain file in your repository. Nothing is hosted, so nothing is switched off.
 
 **Is it only for Python projects?**
 
-No. [NAME] is written in Python and installed as a tool, not as a dependency of your project. A repository with no
+No. pyforge-knowledge-packs is written in Python and installed as a tool, not as a dependency of your project. A repository with no
 Python in it is one of its test cases.
 
 ## Internal FAQ
@@ -214,9 +217,9 @@ is what they want. *Proposed; nobody has agreed to do it.*
 
 **When is the product first offered outside?**
 
-After the third release, by this document's proposal. The first release is published on PyPI, because that is where
-the estate installs it from (ruling 17), but nobody is invited. The invitation waits for the proof, for a pack seen
-on Copilot and Devin (ruling 18), and for the stop rules below to have had their say.
+With the first release. That is ruled (ruling 23); version 1.1.0 of this document proposed to wait for the third.
+It buys earlier word from other repositories. It costs three things: the offer goes out with no proof run, with
+Copilot and Devin on their vendors' pages (ruling 24), and before the first two stop rules have been measured.
 
 **Why build it, and not add the check to a tool that exists?**
 
@@ -271,10 +274,13 @@ Almost everything we know is a vendor's page read on one day. No agent was start
 documents had moved to another host by that day, and one agent had stopped showing skill descriptions to its model
 by default (T4). Who holds the accounts for the Copilot and Devin sessions is not settled beyond ruling 18's words.
 
-**Why is the name still open?**
+**Is the name settled?**
 
-The naming study screened 68 words in four registries and picks one. No trademark register, domain or web search was
-done, and the operator has not chosen.
+The package and the command are ruled: `pyforge-knowledge-packs` (ruling 22). The naming study had screened 68 words and picked
+another. The ruled name is free in the four package registries that were asked. No trademark register, domain or
+web page was searched. A project named `pyforge` stands on PyPI, and whose it is was not looked up. The estate's own
+command is `pyforge`, so the name reads as a part of the estate; the option that the operator chose from said so in
+its own line.
 
 ## Verdict
 
@@ -311,28 +317,32 @@ operator has ruled the channel, the first release and the limits, so the first r
 - **Which readers ship, and how a general reader chooses a row** (blocks the first release). Fix: the thin path on
   fixtures, before the rest of Keep.
 - **How loud the check is** (accepted until measured). Fix: three months of the estate's own use, counted.
-- **Who the outside user is** (blocks the first offer outside). Fix: five conversations.
-- **The name** (blocks the first code). Fix: the operator chooses, and someone clears it.
+- **Who the outside user is** (the first offer now comes with the first release). Fix: five conversations before it,
+  or count the first release as the first of them.
+- **Whether the name is clear to use** (blocks the first release). Fix: someone searches the registers and the web.
 
 ### What could sink it
 
 - **Packs do not help.** Fix: apply the second stop rule honestly.
 - **Nobody comes.** Fix: apply the third, and keep the product as the estate's own tool without shame.
 - **A false green.** Fix: fixtures for every reader, refusal of what is not understood, and the counter-metrics.
-- **One person carries it.** Fix: a second maintainer before the first offer outside, or say plainly on the
-  product's first page that one person carries it.
+- **One person carries it.** Fix: a second maintainer, or say plainly on the product's first page that one person
+  carries it.
 
 ### Three stop rules
 
-*Proposed. The operator has not accepted them.*
+*Ruled: the operator accepted all three, with their numbers (ruling 25). What each rule leads to was written for an
+offer after the third release. Ruling 23 moved the offer to the first release, so the last sentence of rules 1 and 2
+is reworded here, and that rewording is this document's and is not ruled.*
 
 1. **The check is noise.** Of the first ten red results on the estate's pull requests, or of all red results in the
    first three months if that is more, fewer than half led to a change of a snapshot's text. Then the pin rules are
-   reworked before any offer outside. With fewer than ten red results the count runs on.
+   reworked before the next release, and its notes say that the check was found too loud. With fewer than ten red
+   results the count runs on.
 2. **Packs do not help.** In the first proof run on each of the estate's five packs, on Claude Code, fewer than three
    packs reach a gain of 40 points, which is the PRD's Good band. The questions are chosen to favour the pack, so a
-   pack that cannot reach it is not carrying its own answers. Then the product is not offered outside as knowledge
-   that helps: it is offered as the check alone, or not at all.
+   pack that cannot reach it is not carrying its own answers. Then the product stops presenting packs as
+   knowledge that helps: its pages present the check alone, or the offer is withdrawn.
 3. **Nobody comes.** Six months after the first offer outside, no repository outside the estate has kept a pack under
    the check for 30 days and said so in public, which is how the PRD counts them. Then the work for outside users
    stops, and the product stays the estate's tool.
@@ -341,23 +351,21 @@ operator has ruled the channel, the first release and the limits, so the first r
 
 | Question | Who | By when |
 |---|---|---|
-| What is the product called? | Operator, from the naming study | Before the first code |
-| Is the first offer outside after the third release, as this document proposes? | Operator | Before the first release is announced anywhere |
-| Are the three stop rules accepted, with these numbers? | Operator | Before the first offer outside |
-| Will five teams that keep such notes say they want a red pull request? | Analyst | Before the first offer outside |
-| Who runs the Copilot and Devin sessions, and on whose accounts? | Operator (ruling 18 says the operator, or someone the operator names) | Before the first offer outside |
+| Is the name `pyforge-knowledge-packs` clear to use? No trademark register, domain or web page was searched, and a project named `pyforge` stands on PyPI | Operator | Before the first release |
+| Do the reworded last sentences of stop rules 1 and 2 stand? | Operator | Before the first measurement |
+| Will five teams that keep such notes say they want a red pull request? | Analyst | Before the first release |
+| Who runs the Copilot and Devin sessions, on whose accounts, and when? | Operator (ruling 18 says the operator, or someone the operator names; ruling 24 sets no day) | Not set |
 | Does the proof hold against a session that reads outside its copy? | Architect | The spine |
 | Which readers ship in the first release, and how does a general reader choose one row of a list? | Architect | The spine |
 | May a person add a known gap after a repository's first adoption? | Operator | Before the check is built |
-| Who is the second maintainer? | Operator | Before the first offer outside |
+| Who is the second maintainer? | Operator | Before the first release |
 | Where does the public source stand after the cutover? | Operator | Before the root of record moves |
 
 ## Assumptions
 
 No person was present. These are the product manager's, and none is confirmed.
 
-- [ASSUMPTION: the first offer outside comes after the third release, in 2027.] The note at the head, press release,
-  internal FAQ.
+- [ASSUMPTION: the first release is in 2027.] Press release.
 - [ASSUMPTION: the first outside customer leads a small team that already keeps written notes on a fast library and
   runs agents on more than one host program.] Press release, both FAQs.
 - [ASSUMPTION: the PRD's proposals stand as written: the readers of its epic `E04`; what the second, third and fourth
@@ -368,8 +376,8 @@ No person was present. These are the product manager's, and none is confirmed.
   Press release.
 - [ASSUMPTION: a known gap may be written down at any time. The PRD carries that question to the operator.] Customer
   FAQ.
-- [ASSUMPTION: five conversations, ten red results, three months, 40 points, three packs of five and six months are
-  proposed figures.] Internal FAQ, verdict.
-- [ASSUMPTION: a second maintainer is needed before the product is offered outside. The PRD lists one maintainer as a
-  risk and sets no such condition.] Verdict.
+- [ASSUMPTION: five conversations is a proposed figure. The numbers of the stop rules are ruled (ruling 25); the
+  reworded last sentences of rules 1 and 2 are not.] Internal FAQ, verdict.
+- [ASSUMPTION: a second maintainer is needed. The PRD lists one maintainer as a risk and sets no such condition.]
+  Verdict.
 - [ASSUMPTION: if a vendor's tool does the estate's job, the estate should use it.] Internal FAQ.

@@ -3,10 +3,14 @@ title: Name and positioning study for the product seeded as knowledge-packs
 date: 2026-12-25
 author: Clio, Creative Director (headless run)
 dream: docs/dreams/knowledge-packs.md
-status: proposal
+status: the operator named the product on 2026-12-25 (ruling 22); the study's own pick was not taken
 ---
 
 # Name and positioning study
+
+> **The operator chose on 2026-12-25.** The package and the command are `pyforge-knowledge-packs` (ruling 22 of the
+> product's Dream). None of the study's names was taken. The study is kept below as it was written, and
+> [its last section](#7-the-operators-choice-2026-12-25) records the choice and what it leaves to check.
 
 **My pick is Driftpin. The runner-up is Toolcrib.** A drift pin is the tapered pin an ironworker drives through two
 plates to bring their holes into line. The name says the trouble, which is drift, and the cure, which is bringing two
@@ -313,3 +317,42 @@ proposal; nobody has ruled it.
 - **PyPI's own rule.** A free name can still be refused for sitting too close to another. Only an attempt to register
   shows it, and that is the operator's act (the PRD's decision table, *The PyPI project and its publisher*).
 - **The trade meanings.** All of them are my recollection.
+
+## 7. The operator's choice, 2026-12-25
+
+Offered the first four names of the shortlist, the operator typed an answer of their own: "Knowledge". The exact name
+`knowledge` is taken on PyPI and npm, so four forms were offered: `knowledge-packs`, Knowledge as `pyforge-knowledge`,
+Knowledge Forge, or a new round. The operator chose "Knowledge, as pyforge-knowledge", and minutes later wrote, in
+their own words: "pyforge-knowledge-packs". The Dream holds all three answers as ruling 22. The planning documents
+read the last as the name of the package and of the command.
+
+**What the registries say.** The same script asked for the names of this round on the same day.
+
+| Name | PyPI | conda-forge | npm | GitHub | Note |
+|---|---|---|---|---|---|
+| pyforge-knowledge-packs | free | free | free | free | The ruled name. |
+| pyforge-knowledge | free | free | free | free | The form chosen first. |
+| knowledge | taken | free | taken | taken | Why a form had to be chosen. |
+| knowledge-packs | free | free | free | free | The working name; it stays the name of the Spec unit. |
+| knowledge-forge | free | free | free | taken | |
+| pyforge | taken | free | free | taken | A project of this name stands on PyPI. Whose it is was not looked up. |
+| pyforge-core | free | free | free | free | The estate's own package of this name is not on PyPI. |
+
+**What the choice sets aside.** The study asked for a name from the works that is not built on "pack"; that was the
+study's reading of the Dream's question 1 and of words the operator gave for the first product. The operator's
+choice says the subject plainly, names the family and keeps "packs". It is the operator's to make, and it ends the
+question.
+
+**What it leaves to check.**
+
+- **Clearance.** No trademark register, domain or web page was searched for the ruled name either.
+- **The project named `pyforge` on PyPI.** A package whose name begins with another project's name can be taken for a
+  part of it, and PyPI may refuse a name it finds too close (my recollection). Someone should look at whose project it
+  is before the first release.
+- **Reading as a part of the estate.** The estate's own packages are `pyforge-<station>`, its command is `pyforge`
+  with a station after it, and its code is imported as `pyforge`. The product stands alone by the pattern for
+  products. The option the operator chose from said this in its own line; the PRD carries the import name to the
+  architect.
+- **Length.** The command has 23 characters. Whether it gets a short second name is the design system's call.
+- **The positioning of section 4** still holds with the ruled name in place of Driftpin, except its first paragraph on
+  what the name itself says.

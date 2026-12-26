@@ -13,7 +13,7 @@ fold-exemption: different-lifecycle   # the lead session's reading, as for djang
 
 > **Seed Dream.** Captured on 2026-12-25 from the operator's words in one working session. It grows from a plan
 > for the estate's own knowledge bases that landed on `main` the same day. `knowledge-packs` is the working name
-> of this Dream only; what the product is called is open question 1.
+> of this Dream only; what the product is called was open question 1, which ruling 22 answers.
 
 **Words used here.** The *operator* is the person who commissions this product. The *estate* is the operator's
 own repositories; this one holds the estate's plans. A *station* is one of the estate's work areas, each with a
@@ -156,7 +156,8 @@ operator answered*.
 18. **The harnesses.** Asked on which harnesses a person must have seen a pack load before the product is offered
     outside the estate, and who runs those sessions, of four offered: "Installed 3, then Copilot, Devin
     (Recommended)". Its line read: Claude Code, Cursor and Antigravity in the first release; Copilot and Devin before
-    the first offer outside. You, or someone you name, run each session by hand.
+    the first offer outside. You, or someone you name, run each session by hand. Ruling 24 came later and changes
+    this for Copilot and Devin.
 19. **The first release.** Of three offered: "Keep: E01 to E07 (Recommended)". Its line read: install, the standard,
     the scaffold, the registry and its readers, the currency check, the refresh page and the skill. Six of the ten
     held entries wait for exactly this. `E01` to `E07` are epics of the product's PRD.
@@ -166,6 +167,30 @@ operator answered*.
 21. **The two numbers.** Asked whether twelve packs and 300 lines are limits for every repository that uses the
     product, or defaults, of three offered: "Defaults, changeable (Recommended)". Its line read: the product ships 12
     and 300. A repository may set its own in its registry, and the check prints the numbers in force.
+
+Rulings 22 to 25 were given the same day, after the product's naming study and its press release had been written and
+reviewed. The PRD holds the options of each, in its section *Questions the operator answered*.
+
+22. **The name.** Offered four names from the naming study, Driftpin, Toolcrib, Trueup and Gaugeblock, the operator
+    typed an answer of their own: "Knowledge". Told that the exact name `knowledge` is taken on PyPI and npm, and
+    asked which form, of four offered: "Knowledge, as pyforge-knowledge". Its line read: called Knowledge; package and
+    command `pyforge-knowledge`, free in all four registries. Ties the name to the estate's own packages, though the
+    product stands alone. Minutes later, in the operator's own words: "pyforge-knowledge-packs". The session that
+    wrote the PRD reads the last as the name of the package and of the command, in place of `pyforge-knowledge`.
+    Whether the product is still called Knowledge in prose is not said.
+23. **The first offer outside.** Asked when the product is first offered to repositories outside the estate, of three
+    offered: "With the first release". Its line read: invite others as soon as Keep ships. Earlier feedback; no proof
+    yet, and Copilot and Devin rest on vendor pages.
+24. **Copilot and Devin at the first offer.** Shown that ruling 18 put Copilot and Devin "before the first offer
+    outside", and asked what holds now that the first offer comes with the first release, of two offered: "Seen later
+    (Recommended)". Its line read: the first offer goes out with Claude Code, Cursor and Antigravity seen. Copilot and
+    Devin stand as 'documented', on their vendors' pages, until someone runs them. This is the line of the option you
+    chose.
+25. **Stop rules.** Asked whether three stop rules that the product's press release proposes are accepted, of three
+    offered: "Accept all three (Recommended)". The question named them: the check is noise (under half of ten red
+    results led to a text change), packs do not help (under three of five packs gain 40 points in the proof), nobody
+    comes (no outside repository six months after the first offer). Its line read: the three rules stand with their
+    numbers; each can still be changed once its figure has been measured.
 
 ## What it looks like when real
 
@@ -232,8 +257,9 @@ installed product. It keeps no private copy of the tooling.
 
 ## Open questions for the Spec
 
-1. What is the product called? `knowledge-packs` names both the product and the things it makes, which a name
-   of its own would end.
+1. Answered by ruling 22: the package and the command are `pyforge-knowledge-packs`. The name was searched in four
+   package registries and in no trademark register; a project named `pyforge` stands on PyPI, and whose it is was
+   not looked up. `knowledge-packs` stays the name of the Spec unit.
 2. Answered by ruling 12: all of the tooling, and none of this estate's own packs.
 3. Answered by the pattern (ruling 11): one folder under `src/domains/`.
 4. Answered by the pattern (ruling 11) and by ruling 17: a release carries a tag with the product's slug, and
@@ -248,8 +274,9 @@ installed product. It keeps no private copy of the tooling.
    product's PRD proposes that the seed verifies the product as a dependency and lays no copy of it; not ruled.
 9. What does a repository need that holds its versions in another kind of file than this estate does? The
    product's PRD proposes readers, in its epic `E04`; which ones is its architecture spine's to fix.
-10. Answered by ruling 18: Claude Code, Cursor and Antigravity in the first release, and Copilot and Devin before
-    the first offer outside the estate; the operator, or someone the operator names, runs each session by hand.
+10. Answered by rulings 18 and 24: Claude Code, Cursor and Antigravity in the first release; Copilot and Devin
+    stand on their vendors' pages until someone runs them; the operator, or someone the operator names, runs each
+    session by hand.
 11. Answered by ruling 13: the first product's full set.
 12. Answered by ruling 19 for the first release: `E01` to `E07` of the product's PRD. What the later releases
     hold, and their order, is the PRD's proposal.
@@ -289,3 +316,6 @@ installed product. It keeps no private copy of the tooling.
 - **2026-12-25, the PRD.** The product's research and its PRD were written under scribe's initiative, in the folder
   `knowledge-packs/`, and read twice by independent sessions. The operator answered the five questions that the PRD
   carried (rulings 17 to 21). Nothing is built, and no capability line is minted.
+- **2026-12-25, the name and the first offer.** A naming study and a press release with its hard questions were
+  written and read by an independent session. The operator named the package and the command, put the first offer
+  outside the estate with the first release, and accepted three stop rules (rulings 22 to 25).
