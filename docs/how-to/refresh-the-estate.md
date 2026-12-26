@@ -16,9 +16,8 @@ verified: 2026-12-25
 
 # How to refresh the estate
 
-Library pins and BMAD floors in `pixi.toml` / `pixi.lock` used to move through a six-step hand
-sequence (upgrade, update, install, then regenerate derived files and run suites from memory). That
-path is retired: one policy file, one steward duty, and six verbs in order.
+Library pins and BMAD floors in `pixi.toml` / `pixi.lock` move through one policy file, one steward
+duty, and six verbs in order.
 
 This guide is the operator and agent entry point. For BMAD core releases after a refresh, continue
 with `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md`
@@ -46,8 +45,7 @@ journal. The BMAD table has one row per BMAD package in `pixi.toml`:
 - **pinned** — the package's floor in `pixi.toml`.
 - **installed** — for `bmad-method`, the applied core version: `[bmod] version` in
   `.agents/skills/bmod-core-tools/bmod.toml`, else the ref `skills-lock.json` holds the
-  BMAD-METHOD skills at. BMAD v7 writes no `_bmad/_config/manifest.yaml`, and the table does not
-  read one.
+  BMAD-METHOD skills at.
 - **locked** — the ref `skills-lock.json` holds the package's skills at, for the source
   `docs/governance/bmad-module-set.toml` names for it (`bmad-method` is
   `bmad-code-org/BMAD-METHOD`); `n/a` for a package the module set names no source for; `mixed`

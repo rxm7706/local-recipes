@@ -141,8 +141,6 @@ The hook runs `pixi run --frozen -e pyforge-guild pr-preflight` on every push an
 
 The hook neither sets nor drops `PYFORGE_PREFLIGHT_BASE`. A push runs against `main` unless the environment you push from names a base, which `pr-preflight` reads as step 2 says.
 
-Until the BMAD v7 move merged into `main` on 2026-12-18 (`abee5b826d`), the hook had two cases for the move's execution branch, `refs/heads/bmad-v7-execution-2026-12-11` ([the procedure](build-a-story-on-the-bmad-v7-execution-branch.md)). A push of that branch alone ran the `touched` scope. A push of one branch bound for it, by `git config branch.<name>.pyforge-base` or by the base of its open pull request (read with `gh pr list`), exported `PYFORGE_PREFLIGHT_BASE=bmad-v7-execution-2026-12-11` for the run (steward Story 71.15), and a push of `main` or of the execution branch dropped a base the environment carried. `DW-steward-165-9-2` removed both cases.
-
 ### 5. Skip it only on purpose
 
 ```bash

@@ -49,7 +49,7 @@ Herald's record-keeping commands have their own pages: [How to record progress, 
 
 ## Scribe Data Recall
 
-The Scribe station maintains team memory (`.agents/memory/`) and its compiled knowledge graph. It is frequently accessed by developers and agents to recall context. Since scribe Story 19.2 the core `scribe` package is in `pyforge-guild`, so capture and recall run from the session default; only `scribe graph compile` with its heavy extras (graphifyy, cocoindex, psycopg) needs `-e pyforge-scribe`.
+The Scribe station maintains team memory (`.agents/memory/`) and its compiled knowledge graph. It is frequently accessed by developers and agents to recall context. The core `scribe` package is in `pyforge-guild`, so capture and recall run from the session default; only `scribe graph compile` with its heavy extras (graphifyy, cocoindex, psycopg) needs `-e pyforge-scribe`.
 
 To retrieve a team decision or fact (the answer always carries a resolvable citation, or reports no grounded coverage — it never invents one):
 ```bash

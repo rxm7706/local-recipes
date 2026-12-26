@@ -123,7 +123,7 @@ Three things worth knowing before enabling a layer:
 - **A first index build is slow.** With the `structure-graph` layer enabled and no index yet, this runs a real `codegraph init` unattended; the ceiling is 900s (an incremental resync, 300s). A timeout degrades into a named finding, never a hang.
 - **`marshal seed check` verifies it.** The kit's three checks appear in the report (text and `--json`) whenever the target's `[context]` resolves, including the passing and declared-off ones.
 
-Which project's policy supplies the `[context]` declaration is resolved from `--project`, then `BMAD_ACTIVE_PROJECT`; no active-project marker is read after the move to BMAD v7, so pass one of the two.
+Which project's policy supplies the `[context]` declaration is resolved from `--project`, then `BMAD_ACTIVE_PROJECT`; nothing else names one, so pass one of the two.
 
 ### 6. Wire `check` into CI
 

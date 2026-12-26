@@ -282,7 +282,6 @@ a shallow one.
 | `cited-flag` | a cited station command uses a flag the cited station's own `contract.md` does not name for it (`--help`, `--version` and the kernel's shared output flags belong to every station) |
 | `cited-task` | a `pixi run` names an environment or a task `pixi.toml` does not declare |
 | `missing-path` | a repository path in a code span is not in the tree (a gitignored path is not judged) |
-| `moved-path` | a code span cites a path inside a retired v6 per-project planning folder, which the conversion moved into the ticket tree |
 | `retired-cap` | a capability the capability id map marks retired is cited where the line does not say so, by its prefixed id (`HERALD-CAP-12`), as `spec-<slug>:CAP-n`, or bare |
 | `history-marker` | running text names a story, epic or pull-request id, or shows an unmarked date |
 | `roster-drift`, `verbs-drift` | a deck's recorded station roster or verb list differs from the roster or the station's `contract.md` |

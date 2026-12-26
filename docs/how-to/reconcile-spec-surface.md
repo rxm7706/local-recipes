@@ -26,7 +26,7 @@ In this example, the governing Spec is `pyforge-doctor`, folded into the `doctor
 
 ## Step 2: Append a Memlog Event
 
-You must explicitly document *why* the file changed by appending a `Surface reconcile` event to the Spec's `.memlog.md`, which since the move to BMAD v7 is the memlog of the initiative the Spec is folded into, in the program store (operator ruling 2026-12-07 (ak)); the line names the Spec's slug, bare, as `spec-<slug>` or as `<initiative>/<slug>`, and each changed path in full. Several Specs of one initiative share its memlog, so a line for one Spec does not move another's. Use the append-only `memlog.py` utility rather than editing the file by hand (it is atomic and never rewrites history; the one exception is a memlog with no frontmatter, which `memlog.py` refuses — append that one by hand in the same one-line shape).
+You must explicitly document *why* the file changed by appending a `Surface reconcile` event to the Spec's `.memlog.md`, which is the memlog of the initiative that holds the Spec, in the program store (operator ruling 2026-12-07 (ak)); the line names the Spec's slug, bare, as `spec-<slug>` or as `<initiative>/<slug>`, and each changed path in full. Several Specs of one initiative share its memlog, so a line for one Spec does not move another's. Use the append-only `memlog.py` utility rather than editing the file by hand (it is atomic and never rewrites history; the one exception is a memlog with no frontmatter, which `memlog.py` refuses — append that one by hand in the same one-line shape).
 
 ```bash
 python scripts/memlog.py append \

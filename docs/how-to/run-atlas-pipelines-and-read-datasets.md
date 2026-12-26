@@ -21,7 +21,7 @@ Use the `pyforge atlas` CLI to build atlas's conda-forge intelligence datasets o
 
 ## When to skip this
 
-- You want the legacy `cf_atlas.db` that `pyforge doctor monitor` reads. That is a different store, built by the `build-cf-atlas` task; see [How to diagnose with doctor](diagnose-with-doctor.md).
+- You want the `conda_forge_atlas.db` that `pyforge doctor monitor` reads. That is a different store, built by the `build-conda-forge-atlas` task; see [How to diagnose with doctor](diagnose-with-doctor.md).
 - You are changing atlas's code. Read `src/shared/packages/pyforge-atlas/AGENTS.md` first; it holds the subtree's own rules.
 
 :::note
