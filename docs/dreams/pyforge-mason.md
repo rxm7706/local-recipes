@@ -1175,7 +1175,8 @@ license constraint that decides what may be mirrored at all).
 ### Realization log
 
 - **2026** — staged-recipes #32522 rejected on the LICENSE.md §2 clause.
-- **2026-07-25** — **ARCHIVED (blocked)** during the Dream-lifecycle reconciliation.
+- **2026-07-25** — **ARCHIVED (blocked)** during the Dream-lifecycle reconciliation;
+  until then a hardcoded console entry with no Dream file behind it.
 
 ## 2026-10-26 — DB-GPT on conda-forge — the multi-output agent stack (folded from db-gpt-packaging)
 
@@ -1211,7 +1212,8 @@ Spec: `docs/specs/db-gpt-conda-forge.md` (TERMINAL — do not re-run BMAD on it)
 ### Realization log
 
 - **2026-07-01** — all 5 prerequisites merged; db-gpt delivered via #33883.
-- **2026-07-25** — **ARCHIVED (terminal)** during the Dream-lifecycle reconciliation.
+- **2026-07-25** — **ARCHIVED (terminal)** during the Dream-lifecycle reconciliation;
+  until then a hardcoded console entry with no Dream file behind it.
 
 ## 2026-10-26 — A Django-service scaffolding engine, if this repo ever births new Django-based stations (folded from django-accelerator-framework)
 

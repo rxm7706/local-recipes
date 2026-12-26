@@ -2398,7 +2398,8 @@ would have executed it) · [[pyforge-atlas]] (the discovery engine).
 ### Realization log
 
 - **2026-06** — org audit scoped, ~10–14 recipes identified across 3 waves.
-- **2026-07-25** — **ARCHIVED (absorbed)** into trendshift Track B during the Dream-lifecycle reconciliation.
+- **2026-07-25** — **ARCHIVED (absorbed)** into trendshift Track B during the Dream-lifecycle reconciliation;
+  until then a hardcoded console entry with no Dream file behind it.
 
 ## 2026-10-26 — Dream — PyForge Atlas Intelligence Platform (folded from pyforge-atlas-intelligence-platform)
 
@@ -2879,11 +2880,14 @@ full-scope `pr-preflight` exit 0.
   the ticket tree"** (type chore, no flag, risk low; covers `ATLAS-CAP-8`, whose text has the factory-status page
   honest about its state, and `ATLAS-CAP-69`, whose text lists `factory-status` among the twelve wired boards;
   `after` none). It closes `DW-steward-165-6` (open, medium). **The gap** (read in this tree at `a19a4a270c` on
-  2026-12-17): `dashboard/factory_status.py:63-69` (`_default_paths`) names two files that do not exist, so
-  `build_factory_status_frame` (:109-139) finds neither and the page lists its build-stamp row only. The two paths
-  run on through `dashboard/app.py:921-932`, `:1014-1015` and `:1331-1332`, `dashboard/static_export.py:248-249` and
-  `:281-282`, and fourteen files of atlas's source and tests in all, in code or in a comment. **What the Story
-  builds:** the frame reads `pyforge.core.ticket_tree.read_statuses(root, "atlas")` and the initiative ticket's
+  2026-12-17): `dashboard/factory_status.py:63-69` (`_default_paths`) names the earlier store's sprint ledger file
+  (:67) and its epics file (:68). The conversion moved both to the initiative's archive folder and the planning
+  folder that held them is gone, so `build_factory_status_frame` (:109-139) finds neither and the page lists its
+  build-stamp row only. The two paths run on through `dashboard/app.py:921-932`, `:1014-1015` and `:1331-1332`,
+  `dashboard/static_export.py:248-249` and `:281-282`, and fourteen files of atlas's source and tests in all, in
+  code or in a comment. Six rows of the baseline of the guard on the earlier store's paths (lines 39 to 43 and 45)
+  each wait on this Story. **What the Story builds:** the frame reads
+  `pyforge.core.ticket_tree.read_statuses(root, "atlas")` and the initiative ticket's
   `status`, through one `planning_root` parameter in place of the two paths; the tests build their fixtures with
   `pyforge.testing_kit.ticket_store`; `contract.md`'s row "The planning tree" and the
   `dashboard-dryrun` task description say so. Its Thens are a new test red first, the atlas unit and dashboard
@@ -2916,8 +2920,9 @@ full-scope `pr-preflight` exit 0.
 Atlas's Story 54.2 (Epic 54) is built, reviewed and `done` on the wave-3 integration branch of the move to BMAD v7,
 `bmad-v7-wave-3-2026-12-17`, released by operator ruling (cs). The factory-status page takes one `planning_root`
 and builds its frame from the build stamp (row 0, AD-17), one row for each ticket
-`pyforge.core.ticket_tree.read_statuses` gives for atlas, and the initiative ticket's own `status`; on the real
-tree the frame holds 185 rows.
+`pyforge.core.ticket_tree.read_statuses` gives for atlas, and the initiative ticket's own `status`, in place of the
+earlier store's sprint ledger and epics file, which the conversion archived; on the real tree the frame holds 185
+rows. Six atlas rows leave the path guard's baseline.
 
 Its one full review, by a separate session (operator ruling (bx)), passed it with no send-back and four low deferrals.
 These are decisions of the lead session, made on 2026-12-17 under the operator's standing word of 2026-12-11,

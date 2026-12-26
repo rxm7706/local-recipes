@@ -829,8 +829,9 @@ The model this Charter constitutes is not only *ours*. It is three things at onc
   day zero; and **brownfield**, layering the model onto an existing repo without
   disturbing what already runs. **This repo was the first brownfield adoption.**
 
-What is real: the **master vision deck** (`presentations/pyforge-genesis/`, a
-published artifact); the plan that set this repo up — *"greenfield + brownfield,
+What is real: the **master vision deck** (`presentations/pyforge-genesis/`,
+retained under its original directory name as a published artifact); the
+**origin document**, the plan that set this repo up — *"greenfield + brownfield,
 multi-project, unattended"* — of which the seed is the generalization beyond one
 repo; and the operating model itself, proven in production here.
 
@@ -944,9 +945,12 @@ herald broadcast slack,email --channel engineering-updates
   so a reader meeting either in isolation has no context to disambiguate from. `Gate`'s three
   senses all live inside the estate, where context usually supplies the answer. Applied this
   pass to the surfaces we own: the 20 legacy intake-spec header rows in `docs/specs/` and the
-  live slide fragment. The two dated `src/marp/*-2026-0*.md` snapshots keep their original
-  wording, historical prose keeping its original names. Closes `DW-VOCAB-2026-09-14-9`'s carried
-  half.
+  live slide fragment. **Deliberately not applied** to `presentations/agentic-sdlc/project/*` —
+  those were byte-pulls from the design service, and editing them locally would have
+  manufactured exactly the Design↔repo drift the 2026-08-01 amendment was written to stop; the
+  Design side had to change first. The two dated `src/marp/*-2026-0*.md` snapshots keep their
+  original wording, historical prose keeping its original names. Closes
+  `DW-VOCAB-2026-09-14-9`'s carried half.
 
 - **2026-09-14 (amendment, scope narrowing)** — **the "kernel" ban is narrowed to its one real
   target.** § Branding banned the word outright; the estate then went on using it in four senses,

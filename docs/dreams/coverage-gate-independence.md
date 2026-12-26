@@ -123,9 +123,10 @@ Measured 2026-09-14, not remembered:
 - **2026-09-14 (later the same day)** — **Ruled and `specified`.** The operator answered all five
   questions with one decision: the narrow Charter §5 amendment (`owner: guild` widens to "a gate
   that judges all eight Smiths"; the test is structural — no Smith *can* be accountable, not merely
-  none is). This Dream is owned by `guild`, `guild_dreams` in `guild-roster.json` enumerates it,
-  and the Spec sits with the guild at `ready`. Doctor remains the Smith for the **mechanism** (§5's
-  outcome/mechanism rule): its stories move `coverage_gate.py` and `coverage_thresholds.toml` under
+  none is). This Dream is re-owned from doctor to `guild`, `guild_dreams` in `guild-roster.json`
+  enumerates it, and the Spec moves from doctor's Specs to the guild's at `ready`. Doctor remains
+  the Smith for the **mechanism** (§5's outcome/mechanism rule): its stories move
+  `coverage_gate.py` and `coverage_thresholds.toml` under
   the governance Spec's surface, amend the AD-3/AD-4 contract deliberately, and add the CAP-3
   import-linter rule — recorded in doctor's `tickets.toml`, not executed here, per "Spec → Story
   before code". The two rejected shapes are recorded in the questions above so they are not
