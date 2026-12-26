@@ -575,7 +575,7 @@ A filter is dynamic when at least one target uses a loader function, the selecto
 type is numerical, categorical, date, datetime or hierarchical, and the selector is not a `TimePicker` (`Filter.pre_build`). Then:
 - its options or bounds are worked out again on every page load, and when a `data_frame` parameter changes (a `DateTimePicker`
   refreshes its dates, not its times);
-- the user's choice is kept, and is added to the options if it is no longer in the data;
+- the user's choice is kept, and is added to the options if it is not in the data;
 - the column must keep its type while the dashboard runs, or "has changed type" is raised (date and datetime may change places);
 - the selector is built invisible and shown once the callback answers. This repository met that as an empty control in browser
   tests, and pins a frame to avoid it (`atlas/src/pyforge/atlas/dashboard/app.py:_data_page`).

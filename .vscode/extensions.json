@@ -17,10 +17,8 @@
   // - BMAD Dashboard — a .vsix in no environment here, not a gallery ID; its recipe
   //   is recipes/bmad-dashboard.
   // - MyBMAD — a web app (recipes/mybmad-dashboard), not a VS Code extension.
-  // - copilot-bridge — sideload-only .vsix, no marketplace (NG1);
-  //   docs/specs/copilot-bridge-vscode-extension.md (superseded / absorbed).
-  // - @bmad Copilot adapter — not a shipped extension; upstream brief into
-  //   the official BMAD UI; docs/specs/bmad-copilot-adapter-upstream.md.
+  // - copilot-bridge — sideload-only .vsix, no marketplace.
+  // - @bmad Copilot adapter — not a shipped extension.
   // - Classic Anaconda extension pack — conda is channel/build here; day-to-day
   //   Python is pixi (use pixi-code above instead).
   // - Agents (GitHub Copilot, Claude, Continue, etc.) — product / account
