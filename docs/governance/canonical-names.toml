@@ -118,7 +118,7 @@ use = "the installed skill: bmad, bmad-agent-po, bmad-agent-dev, bmad-agent-pm, 
 
 [[term]]
 id = "planning-store-path"
-pattern = 'sprint-status\.yaml|planning-artifacts|(?<![A-Za-z0-9_-])epics\.md|(?<![A-Za-z0-9_./-])SPEC\.md|_bmad/(bmm|core|_config)(?![A-Za-z0-9_-])|bmad-switch|\.active-project'
+pattern = 'sprint-status\.yaml|(?<!dated-)planning-artifacts|(?<![A-Za-z0-9_-])epics\.md|(?<![A-Za-z0-9_./-])SPEC\.md|_bmad/(bmm|core|_config)(?![A-Za-z0-9_-])|bmad-switch|\.active-project'
 use = "the program tree: _bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/ (ticket, memlog, tickets.toml, Story plan or result file)"
 
 [[term]]

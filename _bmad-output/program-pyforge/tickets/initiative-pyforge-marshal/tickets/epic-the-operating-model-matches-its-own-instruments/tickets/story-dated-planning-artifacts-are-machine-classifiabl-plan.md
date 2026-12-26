@@ -16,7 +16,7 @@ deferred: []
 
 **Problem:** Dated planning artifacts are machine-classifiable (contract recovered from tickets.toml Intent + ACs).
 
-
+Ledger key: `32-3-dated-planning-artifacts-are-machine-classifiable`.
 Ledger status (do not edit the ledger): `done`. Type / Effort / Deps:
 chore / S / —.
 

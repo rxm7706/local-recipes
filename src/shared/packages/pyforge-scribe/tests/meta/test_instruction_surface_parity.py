@@ -358,7 +358,7 @@ def test_agents_md_states_the_session_close_ritual_with_hygiene() -> None:
         "GEMINI.md",
         ".github/copilot-instructions.md",
         ".cursor/rules/trunk-worktree-pr.mdc",
-        ".agents/skills/pyforge-marshal/0.1.3/pyforge-marshal/SKILL.md",
+        ".agents/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md",
         ".agents/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md",
     ),
 )

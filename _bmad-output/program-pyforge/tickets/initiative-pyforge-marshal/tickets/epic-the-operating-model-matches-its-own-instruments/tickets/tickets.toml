@@ -34,6 +34,7 @@ covers = ["MARSHL-CAP-110"]
 after = []
 hitl = false
 risk = "low"
+ledger_key = "32-3-dated-planning-artifacts-are-machine-classifiable"
 
 [[entry]]
 id = 4
