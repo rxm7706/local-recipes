@@ -77,7 +77,7 @@ CAPABILITY_ID = (
     r"[A-Z][A-Z0-9]{0,5}-CAP-\d+"  # a capability prefixed id: `CORE-CAP-12` (docs/foundry/capability-id-map.yaml)
 )
 CITATION = re.compile(rf"\b(?:spec-[a-z0-9-]+|fnd):({CAPABILITY_ID})\b")
-V6_CITATION = re.compile(r"\b(?:spec-[a-z0-9-]+|fnd):CAP-\d+\b")  # the form before the v7 move: no prefix
+UNPREFIXED_CITATION = re.compile(r"\b(?:spec-[a-z0-9-]+|fnd):CAP-\d+\b")  # an id with no Spec prefix names no row
 REQUIREMENT_LINE = re.compile(rf"^- ({CAPABILITY_ID}):", re.MULTILINE)
 MODULE_HEADING = re.compile(r"### `pyforge\.core\.(\w+)`")
 TABLE_SEPARATOR = re.compile(r"\|[\s:|-]+\|")
@@ -387,8 +387,8 @@ def parse_contract(text: str) -> Contract:
         f"no 'Governed by:' paragraph under {module} in contract.md" for module in seen if module not in governed
     )
     problems.extend(
-        f"cites a capability in the v6 form, with no prefix (use its id from capability-id-map.yaml): {citation}"
-        for citation in dict.fromkeys(V6_CITATION.findall(text))
+        f"cites a capability with no prefix (use its id from capability-id-map.yaml): {citation}"
+        for citation in dict.fromkeys(UNPREFIXED_CITATION.findall(text))
     )
     citations = tuple(dict.fromkeys(CITATION.findall(text)))
     return Contract(frozenset(items), frozenset(estate), citations, frozenset(TOKEN.findall(text)), tuple(problems))
@@ -718,9 +718,9 @@ def test_a_citation_naming_no_defined_capability_is_reported(tmp_path: Path) -> 
     ]
 
 
-def test_a_citation_in_the_v6_form_is_a_problem(tmp_path: Path) -> None:
-    """The v7 move gave every capability a prefixed id; a bare `spec-<x>:CAP-n` in the contract is stale."""
+def test_a_citation_with_no_prefix_is_a_problem(tmp_path: Path) -> None:
+    """Every capability has a prefixed id; a bare `spec-<x>:CAP-n` in the contract names none."""
     contract = _contract("Governed by: spec-demo:DEMO-CAP-1.", "Governed by: spec-demo:CAP-1.")
     assert _synthetic(tmp_path, contract=contract) == [
-        "cites a capability in the v6 form, with no prefix (use its id from capability-id-map.yaml): spec-demo:CAP-1"
+        "cites a capability with no prefix (use its id from capability-id-map.yaml): spec-demo:CAP-1"
     ]

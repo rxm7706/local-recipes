@@ -2,7 +2,7 @@
 
 Operator ruling 2026-12-19 (ek), principles P2 and P4: every rule names what enforces it, and a record's cited paths
 exist. This guard reads every live record under ``.agents/memory/`` (``feedback/``, ``project/`` and ``reference/``,
-its description and its text; never ``archive/.claude/memory/``, never a hub, never ``MEMORY.md``) and names, for each
+its description and its text; never a hub, never ``MEMORY.md``) and names, for each
 fault, the record and the cause:
 
 * **A cited path that is gone.** A path is *cited* when a backticked span or a fenced line holds it, or a link targets
@@ -10,12 +10,10 @@ fault, the record and the cause:
   ``:L12``, a ``#anchor``, a ``::test`` suffix and a trailing ``'s`` are cut first). A token holding a placeholder
   (``<name>``, ``*``, ``{``, ``$``) or a ``..`` is not a path. A path
   that does not exist is a finding, unless ``.gitignore`` covers it (a build folder, a runtime stub, a Tier-3 link:
-  git neither tracks nor ships it, so no checkout can show it), or the closed list of
-  ``test_team_memory_retired_names.py`` names it in a span that test reads: a record's description and a non-project
-  record's *How to apply*. A retired name there is that test's to judge, with its own kept list, and a second verdict
-  on the same text would only say it twice; a retired-named path in a *Why* paragraph, the lead paragraph or a project
-  record's body is read by neither test unless this one judges it, so it is judged by existence like any other. This
-  module reads that test's list and its *How to apply* reader through its own loader and copies none of it.
+  git neither tracks nor ships it, so no checkout can show it).
+* **A skill cited below a harness folder.** A skill's files are real under ``.agents/skills/`` (operator ruling
+  2026-12-07 (bd), 'One real tree for everything'), and git neither stages nor diffs a path below a harness folder's
+  link, so a record's description and its *How to apply* name none (SCRIBE-CAP-38).
 * **An enforcement line that is missing or wrong.** A ``feedback`` record carries exactly one line
   ``Enforcement: <tier> — <enforcer>``. The tier is ``detector`` (a detector ``scripts/detectors.py`` registers by its
   name, its doctor-source name or its pixi task, or the path of an existing ``test_*.py`` or ``*_check.py`` file inside
@@ -58,14 +56,15 @@ pytestmark = pytest.mark.live_tree
 
 HERE = Path(__file__).resolve().parent
 DATA_FILE = HERE / "data" / "team_memory_currency_kept.toml"
-#: The module whose closed list of retired names this guard reads; it is loaded by path, never copied.
-RETIRED_NAMES_TEST = HERE / "test_team_memory_retired_names.py"
+#: A path below a harness folder's skill links, and a record's *How to apply* text, to the next label or the end.
+_HARNESS_SKILL = re.compile(r"(?<![\w-])\.(?:claude|devin)/skills/[\w<*{$.][^\s`)]*")
+_TO_APPLY = re.compile(r"How to apply:(.*?)(?=(?:\*\*)?(?:Why|Source|Enforcement):|\Z)", re.DOTALL)
 
 TIERS = ("detector", "hook", "prose")
 HOLDS = ("enforcement", "path")
-#: The kept list's bound is the list: the number of rows it held when Story 46.3 landed. Lower it with the list; the
+#: The kept list's bound is the list: the number of rows it holds. Lower it with the list; the
 #: bound test fails when the list is shorter than its bound, so the list cannot grow back to a bound it left.
-KEPT_ROW_LIMIT = 273
+KEPT_ROW_LIMIT = 272
 #: What the live reader must have found to judge anything: a wrong memory path, a registry the loader could not read
 #: or a roster with no denials would otherwise judge nothing and pass.
 RECORD_FLOOR = 200
@@ -321,7 +320,6 @@ def record_findings(
     root: Path,
     memory: Path,
     registry: Registry,
-    retired: Sequence[re.Pattern[str]],
     ignored: Callable[[str], bool],
 ) -> tuple[list[Finding], int]:
     """Every fault of every live record under ``memory``, and how many records were read."""
@@ -337,13 +335,16 @@ def record_findings(
                 findings.append(Finding(rel, BAD_LINE, "", f"could not be read, so its text was not judged: {exc}"))
                 continue
             read += 1
-            retired_judged = set(cited_paths(retired_names_text(kind, record), top_level))
             for cited in cited_paths(f"{record.description}\n{record.text}", top_level):
                 if _exists(root, cited) or ignored(cited):
                     continue
-                if cited in retired_judged and any(pattern.search(cited) for pattern in retired):
-                    continue  # a retired name in a span the retired-names test reads is that test's to judge
                 findings.append(Finding(rel, PATH, cited, f"cites `{cited}`, which does not exist in the tree"))
+            findings += [
+                Finding(rel, BAD_LINE, cited, f"cites `{cited}`, a path below a harness folder's link")
+                for cited in dict.fromkeys(
+                    _HARNESS_SKILL.findall("\n".join([record.description, *_TO_APPLY.findall(record.text)]))
+                )
+            ]
             findings += _enforcement_findings(rel, kind, record.text, root, registry)
     return findings, read
 
@@ -424,33 +425,6 @@ def _load_module(name: str, path: Path) -> ModuleType:
 
 
 @cache
-def retired_module() -> ModuleType:
-    """The retired-names test, loaded by path: its loader, its matcher and its *How to apply* reader are read, not copied."""
-    return _load_module("_team_memory_retired_names_reader", RETIRED_NAMES_TEST)
-
-
-@cache
-def retired_patterns() -> tuple[re.Pattern[str], ...]:
-    """The closed list of retired names, each as the retired-names test matches it, read through that test's loader."""
-    module = retired_module()
-    retired, _ = module.load(module.DATA_FILE)
-    return tuple(entry.pattern() for entry in retired)
-
-
-def retired_names_text(kind: str, record: CaptureRecord) -> str:
-    """The text of a record the retired-names test judges: its description, and a non-project record's *How to apply*.
-
-    That test reads nothing else of a record (a *Why* paragraph, the lead paragraph and a project record's body stay as
-    written), so a gone path a retired name matches is its to judge only in these spans; anywhere else this check
-    judges it by existence like every other path.
-    """
-    text = record.description
-    if kind != "project":
-        text += "\n" + retired_module().how_to_apply(record.text)
-    return text
-
-
-@cache
 def read_registry(root: Path) -> Registry:
     """The detectors ``scripts/detectors.py`` registers and the roster's session denials, read from ``root``."""
     detectors = _load_module("_team_memory_detectors_reader", root / "scripts" / "detectors.py")
@@ -488,7 +462,7 @@ def live_findings(root: Path) -> list[str]:
     """Every fault of the live team memory the kept list does not hold, floors included."""
     memory = root / ".agents" / "memory"
     registry = read_registry(root)
-    found, records = record_findings(root, memory, registry, retired_patterns(), git_ignored(root))
+    found, records = record_findings(root, memory, registry, git_ignored(root))
     return kept_findings(memory, found, load_kept(DATA_FILE)) + read_floor_findings(registry, records)
 
 
@@ -518,12 +492,11 @@ def test_each_kept_row_names_a_record_and_a_reason() -> None:
     assert all(row.path.split("/", 1)[0] in CAPTURE_TYPES for row in kept)
 
 
-def test_the_live_registry_and_closed_list_are_read() -> None:
+def test_the_live_registry_is_read() -> None:
     root = _repo_root()
     registry = read_registry(root)
     assert {"spec-surface", "flag_gate_check", "hunk-survival"} <= registry.detectors
     assert {"git-push-to-main", "gh-pr-merge-squash"} <= registry.denials
-    assert any(pattern.search("SPEC.md") for pattern in retired_patterns())
 
 
 def test_gitignore_covers_the_tier_3_link_and_a_folder_rule_and_not_a_tracked_script() -> None:
@@ -737,10 +710,9 @@ def _plant_clean_tree(root: Path) -> Path:
     return memory
 
 
-def _findings(root: Path, kept: Sequence[Kept] = (), retired: Sequence[re.Pattern[str]] | None = None) -> list[str]:
+def _findings(root: Path, kept: Sequence[Kept] = ()) -> list[str]:
     memory = root / ".agents" / "memory"
-    patterns = retired_patterns() if retired is None else retired
-    found, _ = record_findings(root, memory, REGISTRY, patterns, _ignored)
+    found, _ = record_findings(root, memory, REGISTRY, _ignored)
     return kept_findings(memory, found, kept)
 
 
@@ -859,27 +831,27 @@ def _plant_two_lines_on_a_reference_record(root: Path) -> list[str]:
     return ["reference/a-fact.md has 2 `Enforcement:` lines; it must have exactly one"]
 
 
-def _plant_a_retired_name_in_a_why_paragraph(root: Path) -> list[str]:
+def _plant_missing_path_in_the_lead_paragraph(root: Path) -> list[str]:
     _rewrite(
-        root,
-        "feedback",
-        "a-rule",
-        body="The rule.\n\n**Why:** on a date `docs/SPEC.md` rendered.\n\n**How to apply:** go on.",
+        root, "feedback", "a-rule", body="Read `docs/gone.md` first.\n\n**Why:** it held.\n\n**How to apply:** go on."
     )
-    return ["feedback/a-rule.md cites `docs/SPEC.md`, which does not exist in the tree"]
+    return ["feedback/a-rule.md cites `docs/gone.md`, which does not exist in the tree"]
 
 
-def _plant_a_retired_name_in_the_lead_paragraph(root: Path) -> list[str]:
-    _rewrite(
-        root, "feedback", "a-rule", body="Read `docs/SPEC.md` first.\n\n**Why:** it held.\n\n**How to apply:** go on."
-    )
-    return ["feedback/a-rule.md cites `docs/SPEC.md`, which does not exist in the tree"]
-
-
-def _plant_a_retired_name_in_a_project_body(root: Path) -> list[str]:
-    body = "Decided on a date: the page `docs/SPEC.md` moves.\n\n**How to apply:** read `docs/SPEC.md`."
+def _plant_missing_path_in_a_project_body(root: Path) -> list[str]:
+    body = "Decided on a date: the page `docs/gone.md` moves.\n\n**How to apply:** read `docs/gone.md`."
     _rewrite(root, "project", "a-decision", body=body)
-    return ["project/a-decision.md cites `docs/SPEC.md`, which does not exist in the tree"]
+    return ["project/a-decision.md cites `docs/gone.md`, which does not exist in the tree"]
+
+
+def _plant_a_harness_skill_path_to_apply(root: Path) -> list[str]:
+    _rewrite(root, "feedback", "a-rule", body=_body("read .claude/skills/x/SKILL.md first."))
+    return ["feedback/a-rule.md cites `.claude/skills/x/SKILL.md`, a path below a harness folder's link"]
+
+
+def _plant_a_harness_skill_path_in_a_description(root: Path) -> list[str]:
+    _rewrite(root, "project", "a-decision", description="The links in .devin/skills/pyforge-x stay")
+    return ["project/a-decision.md cites `.devin/skills/pyforge-x`, a path below a harness folder's link"]
 
 
 def _plant_a_detector_that_is_no_test_or_check_file(root: Path) -> list[str]:
@@ -937,9 +909,10 @@ _PLANTS: dict[str, Callable[[Path], list[str]]] = {
     "detector-file-that-is-no-test-or-check": _plant_a_detector_that_is_no_test_or_check_file,
     "detector-file-outside-the-repository": _plant_a_detector_file_outside_the_repository,
     "detector-file-that-climbs-out": _plant_a_detector_file_that_climbs_out_of_the_repository,
-    "retired-name-in-a-why-paragraph": _plant_a_retired_name_in_a_why_paragraph,
-    "retired-name-in-the-lead-paragraph": _plant_a_retired_name_in_the_lead_paragraph,
-    "retired-name-in-a-project-body": _plant_a_retired_name_in_a_project_body,
+    "missing-path-in-the-lead-paragraph": _plant_missing_path_in_the_lead_paragraph,
+    "missing-path-in-a-project-body": _plant_missing_path_in_a_project_body,
+    "harness-skill-path-to-apply": _plant_a_harness_skill_path_to_apply,
+    "harness-skill-path-in-a-description": _plant_a_harness_skill_path_in_a_description,
 }
 
 
@@ -966,6 +939,7 @@ def test_a_planted_fault_is_named(plant: Callable[[Path], list[str]], tmp_path: 
         (_body("read `elsewhere/x.md`, `docs`, `README.md` and `$ROOT/docs/gone.md`."), _PROSE),
         (_body("read `scratch/gone.txt`, a folder `.gitignore` covers."), _PROSE),
         (_body("read docs/gone.md with no backtick."), _PROSE),
+        ("The rule.\n\n**Why:** a link at .claude/skills/x/ hid it.\n\n**How to apply:** go on.", _PROSE),
         (_body("go on."), "Enforcement: detector — spec-surface"),
         (_body("go on."), "Enforcement: detector — spec-surface, flag_gate_check, capability-ledger-check"),
         (_body("go on."), "Enforcement: detector — tests/test_real.py"),
@@ -979,6 +953,7 @@ def test_a_planted_fault_is_named(plant: Callable[[Path], list[str]], tmp_path: 
         "not-a-top-level-path",
         "ignored-path",
         "unbackticked-path",
+        "harness-skill-path-in-a-why-paragraph",
         "registered-detector",
         "three-registered-detectors",
         "existing-test-file",
@@ -1000,31 +975,9 @@ def test_a_project_and_a_reference_record_need_no_line(tmp_path: Path) -> None:
     assert _findings(tmp_path) == []
 
 
-@pytest.mark.parametrize(
-    ("kind", "description", "body"),
-    [
-        ("feedback", None, _body("read `docs/SPEC.md`.")),
-        ("feedback", "Read `docs/SPEC.md` first", None),
-        ("project", "Decided to move `docs/SPEC.md`", None),
-    ],
-    ids=["how-to-apply", "feedback-description", "project-description"],
-)
-def test_a_retired_name_in_a_span_the_retired_names_test_judges_is_its_to_judge(
-    kind: CaptureType, description: str | None, body: str | None, tmp_path: Path
-) -> None:
+def test_a_folder_an_archive_holds_is_never_read(tmp_path: Path) -> None:
     _plant_clean_tree(tmp_path)
-    slug = _CLEAN[kind]
-    _rewrite(tmp_path, kind, slug, body=body, description=description)
-    assert _findings(tmp_path) == []
-    twin = _findings(tmp_path, retired=())
-    assert twin == [f"{kind}/{slug}.md cites `docs/SPEC.md`, which does not exist in the tree"]
-
-
-@pytest.mark.parametrize("former_home", [".claude", ".agents"])
-def test_a_folder_the_archive_holds_is_never_read(tmp_path: Path, former_home: str) -> None:
-    """``.claude`` is the folder before scribe Story 46.5, ``.agents`` the prune destination since."""
-    _plant_clean_tree(tmp_path)
-    archive = tmp_path / "archive" / former_home / "memory" / "feedback"
+    archive = tmp_path / "archive" / ".agents" / "memory" / "feedback"
     archive.mkdir(parents=True)
     (archive / "old.md").write_text(_record("feedback", "old", body="Read `docs/gone.md`.", line=""), "utf-8")
     assert _findings(tmp_path) == []

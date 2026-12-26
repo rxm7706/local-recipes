@@ -328,7 +328,7 @@ def test_dep001_block_confidence_default_and_toml_override(tmp_path):
 
 
 def test_no_cli_flag_parameter_exists_for_dep001_block_confidence():
-    """TOML-only key (Design Notes): epics.md spells CLI flags for exactly
+    """TOML-only key (Design Notes): the Story spells CLI flags for exactly
     --fail-on/--fail-under-coverage, never dep001-block-confidence."""
     params = inspect.signature(ConfigLoader.load).parameters
     assert "cli_dep001_block_confidence" not in params

@@ -174,10 +174,10 @@ prefixes:
     ledger_prefix: "pyforge-charter"
     folded_by: "steward:164.10"
 
-# `dated_forms`: forms a dated record cites that no row's `cited_as` can carry (a form there makes the fold's
-# `--repair` rewrite the dated records that hold it). Derived, never typed, by
+# `dated_forms`: forms a dated record cites that no row's `cited_as` carries: `cited_as` holds the forms a rewrite
+# of citations replaces, and a dated record is not rewritten. Derived, never typed, by
 # `python scripts/ad_citation_check.py --write-dated-forms` from the remode table's "The Unifying rename";
-# `--repair` ignores this key and `write_map` keeps it with the rest of the head (marshal Story 139.19).
+# `scripts/ad_citation_check.py` reads each as the id it names (marshal Story 139.19).
 dated_forms:
   - form: "pap:CAP-7"
     id: "UNIFY-CAP-7"

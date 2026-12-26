@@ -8,7 +8,7 @@ consumes in ``--offline`` mode from a directory of readable OSV JSON records:
 (empirically confirmed against osv-scanner 2.4.0 / osv-scalibr 0.4.5 by
 reproducing the tree its own ``--download-offline-databases`` writes, and by
 matching a seeded advisory offline — see
-``planning-artifacts/osv-db-offline-provisioning-decision.md`` § 11).
+``osv-db-offline-provisioning-decision.md`` § 11 in warden's initiative folder).
 
 The build is **deterministic**: every zip entry is **stored uncompressed**
 (``ZIP_STORED``) with a fixed DOS-epoch timestamp (``1980-01-01``) and fixed

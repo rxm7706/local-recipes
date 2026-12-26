@@ -66,15 +66,10 @@ class ProvenanceEntry:
     """One deduplicated ``(source, locator)`` observation contributing to an
     ``EligibilityResult``.
 
-    Deliberately omits the Dream's ``metadata`` field: the tracked Tier-2
-    spec (``archive/_bmad-output/projects/pyforge-warden/planning-artifacts/specs/
-    spec-package-inventory-eligibility/SPEC.md``, CAP-2 -- the durable
-    source of record) and ``epic-7-context.md`` (its Tier-3, regeneratable
-    compilation -- the sibling Dream is pattern-reference only, not a
-    requirements source) both state only "every result must carry
-    ``ProvenanceEntry`` trails (source + timestamp)"; adding an unrequested,
-    untested ``metadata`` field would be speculative surface Simplicity
-    First forbids. ``locator`` is kept (present for free on every
+    Deliberately omits the Dream's ``metadata`` field: the capability states
+    only "every result must carry ``ProvenanceEntry`` trails (source +
+    timestamp)"; adding an unrequested, untested ``metadata`` field would be
+    speculative surface Simplicity First forbids. ``locator`` is kept (present for free on every
     ``SourceEvidence``) because "reproducible from provenance alone"
     requires knowing WHERE each contributing observation came from, not
     just which source type observed it.

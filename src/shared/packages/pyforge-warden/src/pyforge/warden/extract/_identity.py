@@ -140,7 +140,7 @@ def _resolve_conda_pypi_identity(
     name: str,
 ) -> tuple[PypiIdentity, str | None] | None:
     """Consult the conda->pypi map (Story 2.1) for ``name`` -- ``None`` on a
-    miss. This defensively reads the two columns epics.md's own AC text
+    miss. This defensively reads the two columns the Story's own AC text
     names (``pypi_name`` and ``match_confidence``) and falls back to a miss
     on anything else -- never guessed, never crashes."""
     entry = load_conda_pypi_map().get(name)

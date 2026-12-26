@@ -168,7 +168,7 @@ def _restore_the_checked_in_flag_tree():
 
 
 def _no_client_expected():
-    pytest.fail("the client factory was called: nothing should have reached the client")
+    pytest.fail("the client factory ran: nothing should have reached the client")
 
 
 @pytest.fixture

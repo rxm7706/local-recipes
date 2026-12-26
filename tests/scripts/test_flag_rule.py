@@ -17,7 +17,6 @@ import json
 import re
 import subprocess
 import sys
-from datetime import date
 from pathlib import Path
 
 import pytest
@@ -535,31 +534,31 @@ def test_a_spec_with_no_type_or_no_frontmatter_is_out_of_scope(tmp_path: Path):
 # --- the population ------------------------------------------------------------------------
 
 
-def test_a_story_files_build_type_is_its_v6_type_not_its_ticket_kind(tmp_path: Path):
-    """Doctor Story 83.6: a story file's `type` names its ticket's kind (`story`); a converted one keeps the build
-    type of its v6 story spec as `v6_type`, which the rule reads first."""
-    assert flag_rule.in_scope({"type": "story", "v6_type": "feature"}) is True
-    assert flag_rule.in_scope({"type": "story", "v6_type": "chore"}) is False
+def test_a_story_files_stated_build_type_wins_over_its_ticket_kind(tmp_path: Path):
+    """Doctor Story 83.6: a story file's `type` names its ticket's kind (`story`); one that states its build type
+    states it as `build_type`, which the rule reads first."""
+    assert flag_rule.in_scope({"type": "story", "build_type": "feature"}) is True
+    assert flag_rule.in_scope({"type": "story", "build_type": "chore"}) is False
     assert flag_rule.in_scope({"type": "story"}) is False
     assert flag_rule.in_scope({"type": "feature"}) is True
     story = tmp_path / "story-a.md"
-    story.write_text("---\nid: 1\ntype: story\nv6_type: feature\n---\n\n# A\n", encoding="utf-8")
+    story.write_text("---\nid: 1\ntype: story\nbuild_type: feature\n---\n\n# A\n", encoding="utf-8")
     assert flag_rule.in_scope(story) is True
 
 
-def test_a_v7_story_is_in_scope_unless_the_baseline_lists_it_or_it_came_from_v6():
+def test_a_v7_story_is_in_scope_unless_the_baseline_lists_it_or_its_entry_is_keyed():
     """Doctor Story 89.2 (FTFLAG-CAP-1): under BMAD v7 a Story of `type: story` is in the rule's scope from
     2026-12-24. The baseline lists the ones of before by reference; a spike and a bug are not in it."""
     listed = frozenset({"doctor:88.1"})
 
-    assert flag_rule.in_v7_scope("story", ref="doctor:89.2", from_v6=False, listed=listed) is True
-    assert flag_rule.in_v7_scope("story", ref="doctor:88.1", from_v6=False, listed=listed) is False
-    assert flag_rule.in_v7_scope("story", ref="doctor:89.2", from_v6=True, listed=listed) is False
+    assert flag_rule.in_v7_scope("story", ref="doctor:89.2", keyed=False, listed=listed) is True
+    assert flag_rule.in_v7_scope("story", ref="doctor:88.1", keyed=False, listed=listed) is False
+    assert flag_rule.in_v7_scope("story", ref="doctor:89.2", keyed=True, listed=listed) is False
     for kind in ("spike", "bug"):
-        assert flag_rule.in_v7_scope(kind, ref="doctor:89.2", from_v6=False, listed=listed) is False
+        assert flag_rule.in_v7_scope(kind, ref="doctor:89.2", keyed=False, listed=listed) is False
     # A kind v7 does not write is judged as a Story's is, and not passed over.
     for kind in ("Story", "task", ""):
-        assert flag_rule.in_v7_scope(kind, ref="doctor:89.2", from_v6=False, listed=listed) is True
+        assert flag_rule.in_v7_scope(kind, ref="doctor:89.2", keyed=False, listed=listed) is True
 
 
 def test_the_kinds_of_a_v7_ticket_are_the_ones_the_ticket_tree_reads():
@@ -627,112 +626,32 @@ def test_flag_rule_never_exits():
     assert not [c for c in calls if c in {"sys.exit", "exit", "quit", "os._exit"}]
 
 
-# --- the stamper (doctor Story 83.6: the v6 baseline is stamped once in the v7 form) --------
+# --- the stamper (doctor Story 83.6) --------------------------------------------------------
 
 
 import flag_gate_check  # noqa: E402
 
 kit = pytest.importorskip("pyforge.testing_kit.ticket_store")
 
-_V6_ROOT = "_bmad-output/projects/{project}/planning-artifacts/specs/spec-{key}.md"
-
-
-def _v6_row(project: str, key: str) -> str:
-    return _V6_ROOT.format(project=project, key=key)
-
-
-def _store_repo(tmp_path: Path, rows: list[str]) -> tuple[Path, object]:
-    """A repo whose v6 baseline holds ``rows`` and whose store holds doctor entries 1.1 (plan, v6 key ``1-1-old``),
-    1.2 (story file only, ``1-2-unstarted``), 1.3 (plan, ``1-3-minted-after``, no v6 row) and marshal 1.1 (plan,
-    ``1-1-old``)."""
-    root = _repo(tmp_path, baseline=rows)
-    doctor = kit.Initiative(
-        name="doctor",
-        epics=(
-            kit.Epic(
-                id=1,
-                title="E",
-                entries=(
-                    kit.Entry(id=1, title="Old", v6_key="1-1-old", plan=kit.Plan(status="done")),
-                    kit.Entry(id=2, title="Unstarted", v6_key="1-2-unstarted", story={"v6_type": "feature"}),
-                    kit.Entry(id=3, title="Minted after", v6_key="1-3-minted-after", plan=kit.Plan()),
-                ),
-            ),
-        ),
+def _store_repo(tmp_path: Path) -> tuple[Path, object]:
+    """A repo whose store holds doctor entries 1.1 (plan), 1.2 (story file only) and 1.3 (plan), and whose baseline
+    lists the first two."""
+    entries = (
+        kit.Entry(id=1, title="Old", v6_key="1-1-old", plan=kit.Plan(status="done")),
+        kit.Entry(id=2, title="Unstarted", v6_key="1-2-unstarted", story={"build_type": "feature"}),
+        kit.Entry(id=3, title="Minted after", v6_key="1-3-minted-after", plan=kit.Plan()),
     )
-    marshal = kit.Initiative(
-        name="marshal",
-        epics=(kit.Epic(id=1, title="E", entries=(kit.Entry(id=1, title="Old", v6_key="1-1-old", plan=kit.Plan()),)),),
-    )
-    data = json.loads((root / flag_rule.BASELINE_REL).read_text(encoding="utf-8"))
-    data.update(ruling_sha="0" * 40, rule_date="2026-09-28")
-    (root / flag_rule.BASELINE_REL).write_text(json.dumps(data), encoding="utf-8")
-    return root, kit.build_store(root, (doctor, marshal))
+    built = kit.build_store(tmp_path, (kit.Initiative(name="doctor", epics=(kit.Epic(id=1, title="E", entries=entries),)),))
+    listed = [built.plans["doctor:1.1"], built.story_files["doctor:1.2"]]
+    root = _repo(tmp_path, baseline=sorted(path.relative_to(tmp_path).as_posix() for path in listed))
+    path = root / flag_rule.BASELINE_REL
+    data = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(json.dumps({"ruling_sha": "0" * 40, "rule_date": "2026-09-28", **data}), encoding="utf-8")
+    return root, built
 
 
-def test_convert_stamps_each_v6_row_as_the_story_of_its_entry_and_drops_the_rest(tmp_path: Path, capsys):
-    rows = [
-        _v6_row("pyforge-doctor", "1-1-old"),
-        _v6_row("pyforge-doctor", "1-2-unstarted"),
-        _v6_row("pyforge-doctor", "9-9-gone"),
-        _v6_row("pyforge-herald", "1-1-old"),
-    ]
-    root, built = _store_repo(tmp_path, rows)
-    rel = {ref: path.relative_to(root).as_posix() for ref, path in {**built.plans, **built.story_files}.items()}
-
-    assert flag_rule_baseline.main(["--convert"], repo_root=root) == 0
-
-    data = json.loads((root / flag_rule.BASELINE_REL).read_text(encoding="utf-8"))
-    assert data["specs"] == sorted([rel["doctor:1.1"], rel["doctor:1.2"]])
-    assert data["converted_from"] == {rel["doctor:1.1"]: rows[0], rel["doctor:1.2"]: rows[1]}
-    assert (data["ruling_sha"], data["rule_date"]) == ("0" * 40, "2026-09-28")
-    out = capsys.readouterr().out
-    assert "2 of 4" in out and rows[2] in out and rows[3] in out
-    # No row for a story the v6 baseline did not hold, nor for another station's entry with the same key.
-    assert flag_rule.is_post_rule(rel["doctor:1.3"], repo_root=root) is True
-    assert flag_rule.is_post_rule(rel["marshal:1.1"], repo_root=root) is True
-    assert flag_rule.is_post_rule(rel["doctor:1.1"], repo_root=root) is False
-
-
-def test_convert_records_the_day_it_ran(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    class _Day(date):
-        @classmethod
-        def today(cls) -> "_Day":
-            return cls(2027, 1, 2)
-
-    monkeypatch.setattr(flag_rule_baseline, "date", _Day)
-    root, _built = _store_repo(tmp_path, [_v6_row("pyforge-doctor", "1-1-old")])
-
-    assert flag_rule_baseline.main(["--convert"], repo_root=root) == 0
-    assert json.loads((root / flag_rule.BASELINE_REL).read_text(encoding="utf-8"))["converted_on"] == "2027-01-02"
-
-
-def test_convert_is_stamped_once(tmp_path: Path, capsys):
-    root, _built = _store_repo(tmp_path, [_v6_row("pyforge-doctor", "1-1-old")])
-    assert flag_rule_baseline.main(["--convert"], repo_root=root) == 0
-    before = (root / flag_rule.BASELINE_REL).read_text(encoding="utf-8")
-    capsys.readouterr()
-
-    assert flag_rule_baseline.main(["--convert"], repo_root=root) == 1
-    assert "already converted" in capsys.readouterr().out
-    assert (root / flag_rule.BASELINE_REL).read_text(encoding="utf-8") == before
-
-
-def test_convert_with_no_planning_store_exits_2_and_writes_nothing(tmp_path: Path, capsys):
-    root = _repo(tmp_path, baseline=[_v6_row("pyforge-doctor", "1-1-old")])
-    before = (root / flag_rule.BASELINE_REL).read_text(encoding="utf-8")
-
-    assert flag_rule_baseline.main(["--convert"], repo_root=root) == 2
-    assert "planning store cannot be read" in capsys.readouterr().out
-    assert (root / flag_rule.BASELINE_REL).read_text(encoding="utf-8") == before
-
-
-def test_prune_only_removes_a_path_that_no_longer_exists_and_its_v6_row(tmp_path: Path, capsys):
-    root, built = _store_repo(
-        tmp_path, [_v6_row("pyforge-doctor", "1-1-old"), _v6_row("pyforge-doctor", "1-2-unstarted")]
-    )
-    flag_rule_baseline.main(["--convert"], repo_root=root)
-    capsys.readouterr()
+def test_prune_only_removes_a_path_that_no_longer_exists(tmp_path: Path, capsys):
+    root, built = _store_repo(tmp_path)
 
     assert flag_rule_baseline.main(["--prune"], repo_root=root) == 0
     assert "nothing to remove" in capsys.readouterr().out
@@ -740,17 +659,30 @@ def test_prune_only_removes_a_path_that_no_longer_exists_and_its_v6_row(tmp_path
     built.story_files["doctor:1.2"].unlink()
     assert flag_rule_baseline.main(["--prune"], repo_root=root) == 0
     data = json.loads((root / flag_rule.BASELINE_REL).read_text(encoding="utf-8"))
-    kept = built.plans["doctor:1.1"].relative_to(root).as_posix()
-    assert (data["specs"], list(data["converted_from"])) == ([kept], [kept])
+    assert data["specs"] == [built.plans["doctor:1.1"].relative_to(root).as_posix()]
+    assert (data["ruling_sha"], data["rule_date"]) == ("0" * 40, "2026-09-28")
 
 
 def test_prune_never_adds_a_path(tmp_path: Path):
-    root, built = _store_repo(tmp_path, [_v6_row("pyforge-doctor", "1-1-old")])
-    flag_rule_baseline.main(["--convert"], repo_root=root)
+    root, built = _store_repo(tmp_path)
 
     flag_rule_baseline.main(["--prune"], repo_root=root)
 
     assert built.plans["doctor:1.3"].relative_to(root).as_posix() not in flag_rule.load_baseline(root)
+
+
+def test_prune_writes_the_baselines_own_keys_alone(tmp_path: Path):
+    root, _built = _store_repo(tmp_path)
+    path = root / flag_rule.BASELINE_REL
+    before = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(json.dumps({**before, "$comment": ["old"], "another": 1}), encoding="utf-8")
+
+    assert flag_rule_baseline.main(["--prune"], repo_root=root) == 0
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert list(data) == ["$comment", "ruling_sha", "rule_date", "specs"]
+    assert data["$comment"] == flag_rule_baseline._COMMENT
+    assert data["specs"] == before["specs"]
 
 
 def test_prune_without_a_baseline_exits_2(tmp_path: Path):
@@ -772,13 +704,13 @@ def _v7_epic(*entries):
 
 
 def _v7_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """A repository whose first commit holds doctor 1.1 (a v7 Story), 1.2 (a v7 entry with no file), 1.3 (from v6),
+    """A repository whose first commit holds doctor 1.1 (a v7 Story), 1.2 (a v7 entry with no file), 1.3 (a keyed entry),
     1.4 (a spike) and 1.5 (a bug), and whose working tree holds 1.6 too; the stamp's commit is the first one."""
     root = _repo(tmp_path, baseline=["a/pre-rule.md"])
     before = (
         kit.Entry(id=1, title="Before", story={}),
         kit.Entry(id=2, title="Bare before"),
-        kit.Entry(id=3, title="From v6", v6_key="1-3-from-v6", story={}),
+        kit.Entry(id=3, title="Keyed", v6_key="1-3-keyed", story={}),
         kit.Entry(id=4, title="Spike", type="spike", story={}),
         kit.Entry(id=5, title="Bug", type="bug", story={}),
     )
@@ -856,42 +788,32 @@ def test_the_live_v7_list_is_what_the_stamped_commit_holds():
     assert sorted(set(listed) - set(flag_rule_baseline.v7_stories_at(REPO_ROOT, data["v7_sha"]))) == []
 
 
-def test_the_live_baseline_records_the_ruling_sha_and_a_sorted_population_each_row_from_a_v6_row():
+def test_the_live_baseline_records_the_ruling_sha_and_a_sorted_population():
     data = flag_rule.read_baseline()
 
     assert data["ruling_sha"] == flag_rule_baseline.RULING_SHA
     assert data["rule_date"] == flag_rule_baseline.RULE_DATE
     assert data["specs"] == sorted(data["specs"])
     assert len(set(data["specs"])) == len(data["specs"])
-    assert sorted(data["converted_from"]) == data["specs"]
-    v6 = re.compile(r"^_bmad-output/projects/[^/]+/planning-artifacts/specs/spec-\d+-\d+-[^/]*\.md$")
-    assert [row for row in data["converted_from"].values() if not v6.match(row)] == []
 
 
-def test_each_live_row_is_the_story_of_the_entry_its_v6_row_names():
-    """Each row is justified against the v6 baseline: the row is the story the gate judges for the entry of the v6
-    row's station whose `v6_key` names the v6 row's file; and each v6 row was in the ruling commit's tree."""
-    data = flag_rule.read_baseline()
-    by_rel = {subject.rel: subject for subject in flag_gate_check.subjects(REPO_ROOT)}
-    unjustified = [
-        rel
-        for rel, row in data["converted_from"].items()
-        if rel not in by_rel
-        or flag_rule_baseline.v6_identity(row) != (by_rel[rel].station, by_rel[rel].v6_key)
-    ]
-    assert unjustified == []
-    sha = flag_rule_baseline.RULING_SHA
-    probe = subprocess.run(
-        ["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=REPO_ROOT, capture_output=True, check=False
-    )
-    if probe.returncode:
-        pytest.skip(f"ruling commit {sha} is not in this clone")
-    names = set(
-        subprocess.run(
-            ["git", "ls-tree", "-r", "-z", "--name-only", sha], cwd=REPO_ROOT, capture_output=True, check=True
-        ).stdout.decode("utf-8").split("\0")
-    )
-    assert [row for row in data["converted_from"].values() if row not in names] == [], "a v6 row was hand-added"
+def test_each_live_row_is_the_story_the_gate_judges_for_a_keyed_entry():
+    """Each row is a story the gate judges, of an entry that carries a ledger key: a Story minted under BMAD v7 carries
+    none, so a hand-added row of one is a finding."""
+    keyed = {subject.rel for subject in flag_gate_check.subjects(REPO_ROOT) if subject.v6_key}
+    assert [rel for rel in flag_rule.read_baseline()["specs"] if rel not in keyed] == []
+
+
+def test_each_live_keyed_story_judged_from_its_story_file_states_its_build_type():
+    """A keyed Story's build type decides its scope (`in_scope`), and its Story file's `type` is its ticket's kind. One
+    that states no build type would leave the rule's scope and no finding would say so."""
+    silent = []
+    for subject in flag_gate_check.subjects(REPO_ROOT):
+        frontmatter, _why = flag_rule.read_frontmatter(subject.rel, repo_root=REPO_ROOT)
+        judged_as_a_kind = frontmatter is not None and frontmatter.get("type") in flag_rule.V7_KINDS
+        if subject.v6_key and judged_as_a_kind and not frontmatter.get(flag_rule.BUILD_TYPE_FIELD):
+            silent.append(subject.rel)
+    assert silent == []
 
 
 def test_the_reference_pages_yaml_examples_classify_as_written(tmp_path: Path):

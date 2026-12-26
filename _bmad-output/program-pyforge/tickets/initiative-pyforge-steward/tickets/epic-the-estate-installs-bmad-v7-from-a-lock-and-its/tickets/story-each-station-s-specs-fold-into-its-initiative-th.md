@@ -4,6 +4,8 @@ type: story
 parent: epic-the-estate-installs-bmad-v7-from-a-lock-and-its
 after: ['164.3']
 hitl: false
+build_type: chore
+v6_status: in-review
 created: '2026-12-12'
 story: 164-4-each-station-s-specs-fold-into-its-initiative-the-citations-are-repaired-and-one-map-joins-the-ids
 spec: spec-pyforge-steward

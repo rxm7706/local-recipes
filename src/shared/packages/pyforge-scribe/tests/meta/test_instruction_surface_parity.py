@@ -6,13 +6,13 @@ addenda only. Copies are the failure mode: the Copilot cloud agent and Devin's K
 ingest `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and every `.mdc` together, so a mirrored
 section loads two or three times and contradicts on the next edit. This test is the gate
 CAP-27 names -- a missing pointer, a duplicated section, an oversized per-tool file or a
-dangling team-memory path reds the scribe suite. Research (every harness's live docs,
-2026-09-19): `planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md`.
+dangling team-memory path reds the scribe suite.
 """
 
 from __future__ import annotations
 
 import functools
+import hashlib
 import importlib.util
 import json
 import os
@@ -1141,17 +1141,22 @@ def test_d6_guard_names_each_broken_limit(raw: bytes, expected: list[str]) -> No
     assert d6_breaks(raw) == expected
 
 
-#: Story 44.5 (SCRIBE-CAP-27; operator rulings 2026-12-07 (bd), 'One real tree for everything', and the move's removal
-#: of the v6 planning skills): the two kept `When` cells reworded once each, old text -> new text. A kept cell counts as
-#: kept when the root carries it unchanged or as recorded here; any other wording is a dropped row.
-KEPT_WHEN_REWORDINGS: dict[str, str] = {
-    "Adding a script under `.claude/skills/conda-forge-expert/scripts/` (the three-place rule: script, CLI wrapper, "
-    "pixi task + meta-test entry)": "Adding a script under `.agents/skills/conda-forge-expert/scripts/` (the three-place "
-    "rule: script, CLI wrapper, pixi task + meta-test entry)",
-    "Scoping or planning a conda-forge story (`bmad-prd`, `bmad-create-epics-and-stories`, persona planning)": (
-        "Scoping or planning a conda-forge story (`bmad-agent-po`, persona planning)"
+#: The kept rows a change of the root rewords or takes out, each by its old cell's fingerprint (the first 16 hex digits
+#: of the SHA-256 of its text): the new cell, or None where the row goes. A kept cell counts as kept when the root
+#: carries it unchanged or as recorded here; any other wording is a dropped row. A row leaves this table once the
+#: change is on `origin/main`, whose merge-base holds the new cell.
+KEPT_WHEN_REWORDINGS: dict[str, str | None] = {
+    "74a656a567161616": (
+        "Decks and infographics — repo-first: author and check them under `presentations/<slug>/`; publishing one as an "
+        "artifact is the operator's act"
     ),
+    "29cf5610c0fbed27": "The full multi-project mechanics",
+    "cc4e81931aa4e6d4": None,
 }
+
+
+def _fingerprint(cell: str) -> str:
+    return hashlib.sha256(cell.encode()).hexdigest()[:16]
 
 
 def _when(row: str) -> str:
@@ -1177,15 +1182,15 @@ def on_trigger_breaks(agents_text: str, kept_when: list[str], page_text: str | N
     problems: list[str] = []
     rows = _table_rows(_section(agents_text, "Read on trigger") or "")
     pointers = [row for row in rows if ON_TRIGGER_PAGE in row]
-    if len(rows) != len(kept_when) + 1:
-        problems.append(f"the Read-on-trigger table has {len(rows)} rows, not {len(kept_when)} kept plus one pointer")
+    have = [_when(row) for row in rows if row not in pointers]
+    recorded = {cell: KEPT_WHEN_REWORDINGS.get(_fingerprint(cell), cell) for cell in kept_when}
+    kept = [cell for cell in kept_when if cell in have or recorded[cell] is not None]
+    if len(rows) != len(kept) + 1:
+        problems.append(f"the Read-on-trigger table has {len(rows)} rows, not {len(kept)} kept plus one pointer")
     if len(pointers) != 1:
         problems.append(f"{len(pointers)} Read-on-trigger rows name {ON_TRIGGER_PAGE}, not exactly one")
-    have = [_when(row) for row in rows if row not in pointers]
     problems += [
-        f"kept row dropped or reworded: {cell}"
-        for cell in kept_when
-        if cell not in have and KEPT_WHEN_REWORDINGS.get(cell) not in have
+        f"kept row dropped or reworded: {cell}" for cell in kept if cell not in have and recorded[cell] not in have
     ]
     index = _section(page_text, "Index")
     if index is None:
@@ -1218,7 +1223,7 @@ ORIGIN_MAIN = "refs/remotes/origin/main"
 
 
 def _kept_when_cells() -> list[str]:
-    """The nine ``When`` cells of the root's Read-on-trigger table at the branch's merge-base with ``origin/main``.
+    """The kept ``When`` cells of the root's Read-on-trigger table at the branch's merge-base with ``origin/main``.
 
     ``origin/main`` is read by its full refname, so a stray local branch of that name never stands in for it (marshal
     Story 62.1). A checkout without it skips loudly, as the testing kit's branch-diff guards do: CI checks a pull
@@ -1244,7 +1249,7 @@ def test_agents_md_points_once_at_the_on_trigger_index() -> None:
     page = _repo_root() / ON_TRIGGER_PAGE
     page_text = page.read_text(encoding="utf-8") if page.is_file() else None
     kept = _kept_when_cells()
-    assert len(kept) == 9, f"the merge-base's Read-on-trigger table holds {len(kept)} rows, not nine"
+    assert len(kept) >= 8, f"the merge-base's Read-on-trigger table holds {len(kept)} rows, fewer than eight"
     problems = on_trigger_breaks(_agents_md().read_text(encoding="utf-8"), kept, page_text)
     assert problems == [], "\n".join(problems)
 
@@ -2433,28 +2438,17 @@ def test_no_tracked_file_shadows_agents_md() -> None:
 
 # ---------------------------------------------------------------- Story 44.5: the root states the ticket-tree chain
 # Story 44.5 (SCRIBE-CAP-27 as amended 2026-12-06 and 2026-12-07; operator rulings 2026-12-06 (b) and (n), 2026-12-07
-# (aj), (ak), (ao), (as), (bd) and (be)): the root, `CLAUDE.md` and the invariants card state the v7 chain. Guideline 6
-# ends `in-review → built → done`; the card's item 8 names `bmad-agent-po` and no v6 file; and no live line of the
+# (aj), (ak), (ao), (as), (bd) and (be)): the root, `CLAUDE.md` and the invariants card state the ticket-tree chain.
+# Guideline 6 ends `in-review → built → done`; the card's item 8 names `bmad-agent-po`; and no live line of the
 # three (the root's SKF block aside: its `root:` lines move only through `skf-export-skill`) names a skill by a
-# `.claude/skills/` path, a repo-root `scripts/` path the tree does not track, a capability in a colon or slug form or
-# with a prefix the id map lacks, or a v6 planning step. The retired launcher ruling (ao) removed is caught as an
-# untracked `scripts/` path: the module never spells its name, which the session hook refuses.
+# `.claude/skills/` path, a repo-root `scripts/` path the tree does not track, or a capability in a colon or slug form
+# or with a prefix the id map lacks.
 
 ROOT_FILES = ("AGENTS.md", "CLAUDE.md", INVARIANTS_CARD)
 _SKF_BEGIN = re.compile(r"^<!-- SKF:BEGIN\b")
 _SKF_END = re.compile(r"^<!-- SKF:END -->")
 #: A repo-root `scripts/` path: not one inside another folder (`.agents/scripts/…`, `_bmad/method/scripts/…`).
 _ROOT_SCRIPT = re.compile(r"(?<![\w./-])scripts/([A-Za-z0-9_.-]+)")
-#: The v6 planning steps the move retired; a live line of the three names none of them (SCRIBE-CAP-27).
-RETIRED_STEPS = (
-    "bmad-spec",
-    "bmad-create-epics-and-stories",
-    "bmad-sprint-planning",
-    "epics.md",
-    "sprint-status-ledger.yaml",
-    "sprint-ledger-sync",
-    "Tier-3 feed",
-)
 LADDER_TAIL = re.compile(r"in-review\s*→\s*built\s*→\s*done")
 
 
@@ -2477,7 +2471,7 @@ def _is_tracked(path: str, tracked: frozenset[str]) -> bool:
 
 
 def root_line_breaks(texts: Mapping[str, str], prefixes: frozenset[str], tracked: Iterable[str]) -> list[str]:
-    """Each live line of the root, the card or `CLAUDE.md` that the v7 chain rules out, named by file and line."""
+    """Each live line of the root, the card or `CLAUDE.md` that the chain rules out, named by file and line."""
     known = frozenset(tracked)
     problems: list[str] = []
     for rel, text in texts.items():
@@ -2488,11 +2482,10 @@ def root_line_breaks(texts: Mapping[str, str], prefixes: frozenset[str], tracked
                 path = f"scripts/{m.group(1).rstrip('.')}"
                 if not _is_tracked(path, known):
                     problems.append(f"{rel}:{n}: names {path}, which the tree does not track")
-            problems += [f"{rel}:{n}: names the retired {name}" for name in RETIRED_STEPS if name in line]
     return problems
 
 
-def test_no_live_root_line_names_a_retired_path_step_or_capability_form() -> None:
+def test_no_live_root_line_names_a_missing_path_or_capability_form() -> None:
     root = _repo_root()
     problems = root_line_breaks(
         {rel: (root / rel).read_text(encoding="utf-8") for rel in ROOT_FILES},
@@ -2521,8 +2514,8 @@ _FIXTURE_TRACKED = ("scripts/kept_tool.py", "scripts/kept_dir/helper.py")
         ),
         (
             "CLAUDE.md",
-            "set the project, then run `scripts/retired-launcher`",
-            ["CLAUDE.md:3: names scripts/retired-launcher, which the tree does not track"],
+            "set the project, then run `scripts/no-such-launcher`",
+            ["CLAUDE.md:3: names scripts/no-such-launcher, which the tree does not track"],
         ),
         ("AGENTS.md", "the CFE wrappers sit in `.agents/scripts/conda-forge-expert/`", []),
         (
@@ -2545,28 +2538,6 @@ _FIXTURE_TRACKED = ("scripts/kept_tool.py", "scripts/kept_dir/helper.py")
             "a rule (FOO-CAP-3)",
             [f"AGENTS.md:3: cites FOO-CAP-3 with a prefix {ID_MAP} does not hold"],
         ),
-        (
-            "AGENTS.md",
-            "distilled by `bmad-spec` into `epics.md`",
-            ["AGENTS.md:3: names the retired bmad-spec", "AGENTS.md:3: names the retired epics.md"],
-        ),
-        (
-            "CLAUDE.md",
-            "write the Tier-3 feed, then run `sprint-ledger-sync` over `sprint-status-ledger.yaml`",
-            [
-                "CLAUDE.md:3: names the retired sprint-status-ledger.yaml",
-                "CLAUDE.md:3: names the retired sprint-ledger-sync",
-                "CLAUDE.md:3: names the retired Tier-3 feed",
-            ],
-        ),
-        (
-            INVARIANTS_CARD,
-            "plan with `bmad-create-epics-and-stories` and `bmad-sprint-planning`",
-            [
-                f"{INVARIANTS_CARD}:3: names the retired bmad-create-epics-and-stories",
-                f"{INVARIANTS_CARD}:3: names the retired bmad-sprint-planning",
-            ],
-        ),
     ],
     ids=[
         "clean",
@@ -2577,9 +2548,6 @@ _FIXTURE_TRACKED = ("scripts/kept_tool.py", "scripts/kept_dir/helper.py")
         "slug-cap",
         "spec-colon-cap",
         "unknown-prefix",
-        "retired-skill-and-file",
-        "retired-ledger-steps",
-        "retired-planning-skills",
     ],
 )
 def test_root_line_guard_names_each_break(rel: str, line: str, expected: list[str]) -> None:
@@ -2664,24 +2632,15 @@ def test_ladder_guard_reads_only_item_six() -> None:
     assert ladder_breaks(moved) == ["guideline 6's ladder lacks `built` between `in-review` and `done`"]
 
 
-#: The v6 files the card's item 8 no longer names as not to hand-edit (SCRIBE-CAP-27; ruling (n)).
-CARD_ITEM_EIGHT_RETIRED = ("SPEC.md", "sprint-status-ledger.yaml")
-
-
 def card_item_eight_breaks(card: str) -> list[str]:
-    """The card's item 8 names `bmad-agent-po` and neither v6 file."""
+    """The card's item 8 names `bmad-agent-po` (SCRIBE-CAP-27; ruling (n))."""
     item = next((text for number, text in re.findall(r"^(\d+)\. (.+)$", card, re.M) if number == "8"), None)
     if item is None:
         return ["the invariants card has no item 8"]
-    breaks = [] if "`bmad-agent-po`" in item else ["the card's item 8 does not name `bmad-agent-po`"]
-    return breaks + [
-        f"the card's item 8 names `{name}` as a file not to hand-edit"
-        for name in CARD_ITEM_EIGHT_RETIRED
-        if name in item
-    ]
+    return [] if "`bmad-agent-po`" in item else ["the card's item 8 does not name `bmad-agent-po`"]
 
 
-def test_card_item_eight_names_bmad_agent_po_and_no_v6_file() -> None:
+def test_card_item_eight_names_bmad_agent_po() -> None:
     assert card_item_eight_breaks(_card_text()) == []
 
 
@@ -2700,45 +2659,41 @@ _ITEM_EIGHT = (
             _ITEM_EIGHT.replace("`bmad-agent-po`", "the product owner"),
             ["the card's item 8 does not name `bmad-agent-po`"],
         ),
-        (
-            _ITEM_EIGHT.replace("a container ticket's", "`SPEC.md`, a container ticket's"),
-            ["the card's item 8 names `SPEC.md` as a file not to hand-edit"],
-        ),
-        (
-            _ITEM_EIGHT.replace("or the `bmad:context`", "or `sprint-status-ledger.yaml` or the `bmad:context`"),
-            ["the card's item 8 names `sprint-status-ledger.yaml` as a file not to hand-edit"],
-        ),
         (_ITEM_EIGHT.replace("8. Never", "8 Never"), ["the invariants card has no item 8"]),
     ],
-    ids=["clean", "no-bmad-agent-po", "names-spec-md", "names-the-sprint-ledger", "no-item-8"],
+    ids=["clean", "no-bmad-agent-po", "no-item-8"],
 )
 def test_card_item_eight_guard_names_each_break(card: str, expected: list[str]) -> None:
     assert card_item_eight_breaks(card) == expected
 
 
-_KEPT_ROT = "## Read on trigger\n\n| When | Read |\n|---|---|\n| {cell} | x |\n| index | `{page}` |\n\n## Next\n"
+_KEPT_ROT = "## Read on trigger\n\n| When | Read |\n|---|---|\n{row}| index | `{page}` |\n\n## Next\n"
 
 
 @pytest.mark.parametrize(
-    ("old", "new"), list(KEPT_WHEN_REWORDINGS.items()), ids=["cfe-scripts", "conda-forge-planning"]
+    ("recorded", "cell", "expected"),
+    [
+        ("new words", "old words", []),
+        ("new words", "new words", []),
+        ("new words", "new words, reworded again", ["kept row dropped or reworded: old words"]),
+        (None, "old words", []),
+        (None, None, []),
+        (None, "new words", ["the Read-on-trigger table has 2 rows, not 0 kept plus one pointer"]),
+    ],
+    ids=["unchanged", "as-recorded", "another-wording", "not-yet-taken-out", "taken-out", "taken-out-row-reworded"],
 )
-def test_a_kept_cell_moves_only_by_its_recorded_rewording(old: str, new: str) -> None:
-    """Unchanged or as recorded, a kept cell is kept; any other wording, the other cell's among them, is named."""
-    other = next(v for k, v in KEPT_WHEN_REWORDINGS.items() if k != old)
-    for cell, expected in (
-        (old, []),
-        (new, []),
-        (f"{new}, reworded again", [f"kept row dropped or reworded: {old}"]),
-        (other, [f"kept row dropped or reworded: {old}"]),
-    ):
-        assert on_trigger_breaks(_KEPT_ROT.format(cell=cell, page=ON_TRIGGER_PAGE), [old], _PAGE) == expected, cell
+def test_a_kept_cell_moves_only_as_recorded(
+    monkeypatch: pytest.MonkeyPatch, recorded: str | None, cell: str | None, expected: list[str]
+) -> None:
+    monkeypatch.setitem(KEPT_WHEN_REWORDINGS, _fingerprint("old words"), recorded)
+    row = f"| {cell} | x |\n" if cell else ""
+    assert on_trigger_breaks(_KEPT_ROT.format(row=row, page=ON_TRIGGER_PAGE), ["old words"], _PAGE) == expected
 
 
-def test_each_recorded_rewording_rewords_a_kept_cell_once() -> None:
-    """Two rewordings, each of a different cell, neither the identity: the Story's two recorded moves."""
-    assert len(KEPT_WHEN_REWORDINGS) == 2
-    assert all(old != new for old, new in KEPT_WHEN_REWORDINGS.items())
-    assert len(set(KEPT_WHEN_REWORDINGS.values())) == 2
+def test_a_kept_cell_with_no_record_stays_as_it_is() -> None:
+    for row, problems in (("| old words | x |\n", 0), ("| new words | x |\n", 1), ("", 2)):
+        found = on_trigger_breaks(_KEPT_ROT.format(row=row, page=ON_TRIGGER_PAGE), ["old words"], _PAGE)
+        assert len(found) == problems, found
 
 
 # ---------------------------------------------------------------- Story 46.4: the team-memory index in every harness
@@ -2977,14 +2932,12 @@ def test_the_index_text_is_in_neither_agents_md_nor_the_invariants_card() -> Non
     assert len((_repo_root() / INVARIANTS_CARD).read_bytes()) <= CARD_MAX_BYTES
 
 
-# ---------------------------------------------------------------- Story 49.1: where a status sits, and `spin` parked
+# ---------------------------------------------------------------- Story 49.1: where a status sits
 # Story 49.1 (SCRIBE-REQ-29, SCRIBE-CAP-27; operator ruling 2026-12-24, 'Reword both (Recommended)'): a build may
-# record a Story's status in its result file, and `marshal factory spin` refuses while marshal's loop homes are parked
-# (MARSHL-CAP-309). So no live instruction line says a status is the plan's alone without naming the result file, and
-# none names the `spin` verb without saying that the verb is parked. The package READMEs and the team memory are held
-# to the first rule too. No how-to or explanation page is: this module's CI job does not fire on them. A sentence wraps
-# over lines on the on-trigger page and in `CLAUDE.md`, so each list item, table row or paragraph is read whole. The
-# Story that un-parks the loop homes removes the `spin` rule.
+# record a Story's status in its result file, so no live instruction line, package README or team-memory record says a
+# status is the plan's alone without naming the result file. No how-to or explanation page is held to it: this
+# module's CI job does not fire on them. A sentence wraps over lines on the on-trigger page and in `CLAUDE.md`, so
+# each list item, table row or paragraph is read whole.
 
 PLAN_FILE_NAME = "story-<slug>-plan.md"
 RESULT_FILE_NAME = "story-<slug>-result.md"
@@ -2996,16 +2949,6 @@ _STATUS_IS_THE_PLANS = re.compile(
     r"\b(?:stor(?:y|ies)|ticket)(?:'s|s')?\s+(?:status|state)\s+(?:is\s+kept\s+in|is|kept\s+in|sits\s+in|lives\s+in)\s+"
     r"(?:the\s+`status:?`?\s+(?:of|in)\s+)?(?:its|the|a)\s+plan\b"
     r"|\bit\s+moves\s+on\s+(?:its|the)\s+plan\b",
-    re.I,
-)
-_SPIN_VERB = re.compile(r"\bfactory spin\b|`spin`")
-#: "parked" said of the verb itself: right after it (an aside, a "which is" clause or one appositive may stand between),
-#: or "parked with" it. A "parked" that is only near, about another tool or another clause, does not count.
-_SPIN_SAID_PARKED = re.compile(
-    r"(?:\bfactory spin\b|`spin\b)`?"
-    r"(?:\s*\([^()]*\))?"
-    r"(?:,?\s+which\s+(?:is|stays|remains)\s+parked\b|(?:,[^,;.]*,)?\s+(?:is|stays|remains)\s+parked\b)"
-    r"|\bparked\s+with\s+`?(?:marshal\s+)?(?:factory\s+)?spin\b",
     re.I,
 )
 _BLOCK_OPENER = re.compile(r"^\s*(?:[-*+] |\d+\. |#|\|)")
@@ -3040,16 +2983,6 @@ def status_breaks(rel: str, numbered: Iterable[tuple[int, str]]) -> list[str]:
     return problems
 
 
-def status_and_spin_breaks(rel: str, numbered: Iterable[tuple[int, str]]) -> list[str]:
-    """`status_breaks`, then each block that names the `spin` verb and does not say it is parked."""
-    lines = list(numbered)
-    problems = status_breaks(rel, lines)
-    for n, block in _blocks(lines):
-        if _SPIN_VERB.search(block) and not _SPIN_SAID_PARKED.search(block):
-            problems.append(f"{rel}:{n}: names the spin verb and does not say it is parked")
-    return problems
-
-
 def status_texts(root: Path) -> dict[str, list[tuple[int, str]]]:
     """The live files outside the instruction surfaces that say where a status sits and that this module's CI job
     fires on: each package's README and the team memory."""
@@ -3066,27 +2999,25 @@ def test_no_readme_or_memory_record_says_a_status_is_only_its_plans() -> None:
     assert problems == [], "\n".join(problems)
 
 
-def test_no_live_instruction_line_names_an_old_status_holder_or_offers_spin() -> None:
+def test_no_live_instruction_line_says_a_status_is_only_its_plans() -> None:
     root = _repo_root()
     surfaces = dict.fromkeys((*INSTRUCTION_FILES, *PER_HARNESS_FILES, ON_TRIGGER_PAGE, NOTES_PAGE))
     problems = [
         problem
         for rel in surfaces
-        for problem in status_and_spin_breaks(rel, live_lines((root / rel).read_text(encoding="utf-8")))
+        for problem in status_breaks(rel, live_lines((root / rel).read_text(encoding="utf-8")))
     ]
     assert problems == [], "\n".join(problems)
 
 
-def test_dream_first_items_name_the_result_file_and_say_spin_is_parked() -> None:
+def test_dream_first_item_two_names_the_plan_and_the_result_file() -> None:
     section = _section_named(_agents_md().read_text(encoding="utf-8"), "Dream-first workflow")
     assert section is not None, "AGENTS.md has no Dream-first workflow section"
     items = dict(_PAGE_ITEM.findall(section))
     assert PLAN_FILE_NAME in items["2"] and RESULT_FILE_NAME in items["2"], items["2"]
-    assert _SPIN_SAID_PARKED.search(items["3"]), items["3"]
 
 
 _NO_RESULT = 'says "only status" and does not name the result file'
-_NOT_PARKED = "names the spin verb and does not say it is parked"
 _PLANS_STATUS = "says a status is its plan's and does not name the result file"
 
 
@@ -3095,16 +3026,6 @@ _PLANS_STATUS = "says a status is its plan's and does not name the result file"
     [
         ("2. A Story's plan, `story-<slug>-plan.md`, holds its only status.", [f"f:1: {_NO_RESULT}"]),
         ("  the Story, whose plan's own `status` is the only\n  status.", [f"f:1: {_NO_RESULT}"]),
-        ("3. Run a story with `marshal factory dispatch` or `spin`.", [f"f:1: {_NOT_PARKED}"]),
-        ("`marshal factory spin` drives a whole epic.", [f"f:1: {_NOT_PARKED}"]),
-        ("- `marshal factory spin` is\n  parked.", []),
-        ("1. Use `spin`.\n2. The loop homes are parked.", [f"f:1: {_NOT_PARKED}"]),
-        ("Use `spin`.\n\nThe loop homes are parked.", [f"f:1: {_NOT_PARKED}"]),
-        ("`marshal factory spin` also works; `bmad-loop` is parked.", [f"f:1: {_NOT_PARKED}"]),
-        ("`marshal factory spin` is not parked.", [f"f:1: {_NOT_PARKED}"]),
-        ("`marshal factory spin`, unlike `bmad-loop`, which is parked, works.", [f"f:1: {_NOT_PARKED}"]),
-        ("Run `marshal factory spin`, the multi-story path, is parked.", []),
-        ("`bmad-loop` drains an epic. Parked with `factory spin`.", []),
         ("Its only status sits in its plan, or in `story-<slug>-result.md`.", []),
         ("A Story's status is the `status:` of its plan, under the station's folder.", [f"f:1: {_PLANS_STATUS}"]),
         ("a story's status is its plan's `status:` in the tree.", [f"f:1: {_PLANS_STATUS}"]),
@@ -3117,16 +3038,6 @@ _PLANS_STATUS = "says a status is its plan's and does not name the result file"
     ids=[
         "plan-only",
         "wrapped-only-status",
-        "spin-offered",
-        "factory-spin-offered",
-        "wrapped-parked",
-        "parked-in-the-next-item",
-        "parked-in-the-next-paragraph",
-        "parked-said-of-another-thing",
-        "not-parked",
-        "parked-said-of-another-verb",
-        "parked-after-an-appositive",
-        "parked-with-spin",
         "result-file-named",
         "status-of-its-plan",
         "status-is-its-plans",
@@ -3137,8 +3048,8 @@ _PLANS_STATUS = "says a status is its plan's and does not name the result file"
         "plans-or-result-files",
     ],
 )
-def test_status_and_spin_guard_names_each_break(text: str, expected: list[str]) -> None:
-    assert status_and_spin_breaks("f", _numbered(text)) == expected
+def test_status_guard_names_each_break(text: str, expected: list[str]) -> None:
+    assert status_breaks("f", _numbered(text)) == expected
 
 
 # Guidelines 6 and 7 say which file a harness run writes. Operator ruling 2026-12-24, 'Reword it too (Recommended)':

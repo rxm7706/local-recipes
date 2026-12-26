@@ -129,7 +129,7 @@ def test_no_allowlist_line_names_a_path_below_a_harness_link() -> None:
     ("line", "below"),
     [
         (".claude/skills/conda-forge-expert/**   # a planted line", True),
-        (".devin/skills/bmad-build/SKILL.md", True),
+        (".devin/skills/bmad-review/SKILL.md", True),
         (".devin/skills/**   # the links", False),
         (".agents/skills/conda-forge-expert/**", False),
     ],

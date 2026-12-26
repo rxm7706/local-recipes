@@ -3,7 +3,6 @@ sources:
   - AGENTS.md
   - .pre-commit-config.yaml
   - scripts/pre_push_preflight.sh
-  - scripts/promote_sprint_status.py
   - src/platform/config/flag-overlays.json
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py

@@ -4,6 +4,8 @@ type: story
 parent: epic-the-mason-spec-s-capability-text-is-whole-again
 after: ['33.1']
 hitl: false
+build_type: chore
+v6_status: backlog
 created: '2026-10-26'
 review_loop_iteration: 0
 followup_review_recommended: false

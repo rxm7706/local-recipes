@@ -1,8 +1,7 @@
 """GitHub-trending discovery ingest — CAP-1's dataset (Story 13.1, FR-64).
 
 Epic 13 (Upstream discovery) starts with CAP-1: nothing today ingests GitHub-trending
-Python repos into the shipped Kedro/Dagster/DuckDB dataflow — the legacy
-``archive/docs/specs/trendshift-conda-forge.md`` "Phase T" never shipped. This module owns the
+Python repos into the Kedro/Dagster/DuckDB dataflow. This module owns the
 whole IO/degradation contract for the ``trending_candidates`` catalog entry:
 
 - :class:`TrendingSnapshotDataset` — subclasses :class:`ExternalRefreshDataset` (the same

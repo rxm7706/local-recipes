@@ -4,6 +4,8 @@ type: story
 parent: epic-an-nkp-cluster-with-the-data-science-pack-runs-f
 after: ['118.1', '118.2', '118.8', '118.9']
 hitl: false
+build_type: feature
+v6_status: backlog
 created: '2026-10-31'
 review_loop_iteration: 0
 followup_review_recommended: false

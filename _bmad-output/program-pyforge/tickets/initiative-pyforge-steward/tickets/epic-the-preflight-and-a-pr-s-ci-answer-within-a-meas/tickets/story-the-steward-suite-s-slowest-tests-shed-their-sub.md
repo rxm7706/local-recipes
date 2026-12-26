@@ -4,6 +4,8 @@ type: story
 parent: epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas
 after: ['117.1']
 hitl: false
+build_type: chore
+v6_status: backlog
 created: '2026-10-27'
 review_loop_iteration: 0
 followup_review_recommended: false

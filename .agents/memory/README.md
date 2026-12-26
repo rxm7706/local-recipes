@@ -187,14 +187,6 @@ classifies any stubbed entry `already-promoted` and skips it — no
 re-proposal, no re-write, no duplicate `.agents/memory/` file. Promotion is
 therefore safe to re-invoke.
 
-## Retired planning artifacts
-
-The same file's kept list names the files that still carry such a name, each with
-its reason (Story 44.9 left only records kept as written, a ruling or a rule held
-until the Tier-3 feed retires, and the hub lines that carry their descriptions), and
-only shrinks: when a file stops naming a retired artifact, remove its name from the
-row in the same change.
-
 ## Currency: cited paths and the enforcement line
 
 `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py` holds
@@ -207,7 +199,11 @@ and fails, naming the record, on:
   `src/…`) cites it; a `:line` suffix, a `#anchor` and a `::test` suffix are cut first,
   and a path with a placeholder or glob (`<name>`, `*`, `{a,b}`) names no one file.
   A path `.gitignore` covers (a build folder, a Tier-3 link, a runtime stub) is not
-  judged, and nor is a retired name of the closed list above: that test judges those.
+  judged.
+- **A skill cited below a harness folder.** Every skill is real under `.agents/skills/`,
+  and git neither stages nor diffs a path below a harness folder's link, so a record's
+  description or *How to apply* names no path below `.claude/skills/` or
+  `.devin/skills/`. A *Why* paragraph stays as written.
 - **An enforcement line that is missing or wrong.** A `feedback` record ends with one
   line, `Enforcement: <tier> — <enforcer>`, and a record of another type may carry one:
   - `detector` names a detector `scripts/detectors.py` registers (its script name,

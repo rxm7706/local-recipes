@@ -495,8 +495,6 @@ jobs:
             _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
             _bmad/scripts/resolve_customization.py
             _bmad/skf
-            archive/docs/specs/feedstock-failure-remediation.md
-            archive/docs/specs/feedstock-platform-expansion.md
             docs/how-to/feedstock-failure-remediation.md
             docs/how-to/feedstock-platform-expansion.md
             docs/reference/agent-instruction-notes.md
@@ -539,7 +537,6 @@ jobs:
             _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml
             _bmad/custom/config.toml
             _bmad/scripts/resolve_customization.py
-            archive/docs/intake/sentinel
             docs/dreams/README.md
             docs/foundry/capability-id-map.yaml
             docs/governance

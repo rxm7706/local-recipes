@@ -610,8 +610,8 @@ def test_a_commented_out_step_reads_as_absent() -> None:
 
 def test_every_pinned_exception_still_guards_its_library_and_has_its_row() -> None:
     """A pin is honest: its file exists and still guards the pinned library, its owner's ledger carries the row, and
-    the definition in ``pixi.toml`` names the row. The owner's ledger moved from ``projects/<project>/planning-artifacts``
-    into the project's initiative folder of the v7 planning store, so the test asks ``planning_store`` for it."""
+    the definition in ``pixi.toml`` names the row. The owner's ledger is in its
+    initiative folder of the planning store, so the test asks ``planning_store`` for it."""
     sources = _live_sources()
     definition = (REPO_ROOT / "pixi.toml").read_text(encoding="utf-8")
     problems = []

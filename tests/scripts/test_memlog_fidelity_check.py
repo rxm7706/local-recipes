@@ -156,11 +156,7 @@ def test_the_recipe_names_no_retired_skill_and_no_removed_script(
     retired = tomllib.loads(RETIRED.read_text(encoding="utf-8"))
     names = [*retired["removed"], *(row["from"] for row in retired["renamed"])]
     assert [name for name in names if name in hints] == []
-    assert (
-        "memlog.py" not in hints
-        and "render_skill.py" not in hints
-        and "SPEC.md" not in hints
-    )
+    assert "memlog.py" not in hints and "render_skill.py" not in hints
     assert "bmad-agent-po" in hints and ".memlog.md" in hints
 
 

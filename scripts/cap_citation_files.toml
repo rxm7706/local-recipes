@@ -25,8 +25,6 @@
 [dated]
 "docs/dreams/**" = "a Dream: its entries are dated"
 "**/*.memlog.md" = "a memlog"
-"**/archive/**" = "an archive copy"
-"**/archive-*/**" = "an archive copy (an initiative's archive-v6 among them)"
 "**/retros/**" = "a retro"
 "**/CHANGELOG*" = "a change log"
 "**/*[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*" = "a file named by its date"

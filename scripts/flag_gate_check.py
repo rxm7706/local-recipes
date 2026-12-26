@@ -94,7 +94,7 @@ retirement path, memlog 2026-10-15): a story spec declares ``retires-flag: <key>
   (``reader_files``). Every mention counts, comments and docstrings included. Not readers: prose (``*.md``),
   tests (``tests``/``test`` folders, ``test_*.py``, ``*_test.py``, ``conftest.py``, and JS/TS test code
   ``*.test.<js|ts…>`` / ``*.spec.<js|ts…>``), binary files, the planning and history record (``_bmad-output/``,
-  ``archive/``, ``docs/dreams/``, ``presentations/``, ``.agents/memory/``), the recipe factory (``recipes/``),
+  ``docs/dreams/``, ``presentations/``, ``.agents/memory/``), the recipe factory (``recipes/``),
   the spec-surface baseline, and the tree and its overlays. One exception inside ``_bmad-output/``: each
   initiative's ``marshal-policy.toml`` (its folder named by the store adapter) is runtime config (dispatch runs
   its ``verify_commands``), so its values are read; its comments are the planning record and are not. A retiring story's own absence test
@@ -168,7 +168,6 @@ _NON_READER_PARTS = frozenset({"tests", "test", "docs", "fixtures"})
 SURFACE_BASELINE_REL = "scripts/.spec-surface-baseline.json"
 _RETIRED_READ_SKIPPED_ROOTS = (
     "_bmad-output/",
-    "archive/",
     "docs/dreams/",
     "presentations/",
     ".agents/memory/",
@@ -249,7 +248,7 @@ class Subject:
     rel: str  # repo-relative posix path of the file read
     station: str  # ``pyforge-<initiative>``
     order: tuple[int, int]  # (epic id, entry id), for ordering declarations (Story 34.6)
-    v6_key: str  # the entry's ``v6_key`` (``""`` for a story minted after the move)
+    v6_key: str  # the entry's ledger key (``""`` for a story whose entry carries none)
     v7: bool = False  # a Story minted under BMAD v7 that is in the rule's scope (doctor Story 89.2)
     ref: str = ""  # ``<initiative>:<epic id>.<entry id>``; ``""`` for a file that joins no entry
     record: str = ""  # the result file or plan that stands beside the Story file judged, or ``""``
@@ -394,14 +393,14 @@ def _loose_subject(rel: str, station: str, frontmatter: Mapping[str, Any] | None
 
     A plan and a result file name their ``ticket``; a file that names none is a Story file, which the ticket tree joins
     by its ``type``. One whose type BMAD v7 does not write is kept with what it says (doctor Story 89.2). Otherwise it
-    is a v7 Story in scope when it is of ``type: story`` and came from no v6 spec: it has no reference the baseline
+    is a v7 Story in scope when it is of ``type: story`` and states no build type: it has no reference the baseline
     could list it by."""
     if frontmatter is None:
         return Subject(rel, station, (0, 0), "")
     kind = frontmatter.get("type")
     if "ticket" not in frontmatter and kind not in flag_rule.V7_KINDS:
         return Subject(rel, station, (0, 0), "", odd_type="no `type`" if kind is None else f"`type: {kind}`")
-    v7 = kind == "story" and flag_rule.V6_TYPE_FIELD not in frontmatter
+    v7 = kind == "story" and flag_rule.BUILD_TYPE_FIELD not in frontmatter
     return Subject(rel, station, (0, 0), "", v7=v7)
 
 
@@ -434,7 +433,7 @@ def subjects(root: Path) -> list[Subject]:
                     misread.add((path.parent.parent, str(frontmatter.get("id"))))
             for entry in entries:
                 ref = f"{name}:{entry.ref}"
-                v7 = flag_rule.in_v7_scope(_kind(entry), ref=ref, from_v6=entry.v6_key is not None, listed=listed)
+                v7 = flag_rule.in_v7_scope(_kind(entry), ref=ref, keyed=entry.v6_key is not None, listed=listed)
                 subject = _entry_subject(root, store, name, entry, v7=v7, tracked=tracked)
                 if subject is None or (not subject.carries_key and (entry.epic.folder, entry.id) in misread):
                     continue
@@ -456,7 +455,7 @@ def v7_stories(root: Path) -> list[str]:
             f"{name}:{entry.ref}"
             for name in store.initiatives(root)
             for entry in store.entries(root, name)
-            if flag_rule.in_v7_scope(_kind(entry), ref="", from_v6=entry.v6_key is not None, listed=())
+            if flag_rule.in_v7_scope(_kind(entry), ref="", keyed=entry.v6_key is not None, listed=())
         )
     except store.StoreUnavailable as exc:
         raise StoreUnreadable(f"the planning store cannot be read: {exc}") from exc

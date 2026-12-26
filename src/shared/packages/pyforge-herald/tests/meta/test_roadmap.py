@@ -190,24 +190,9 @@ def _emit(root: Path) -> dict:
     return json.loads(done.stdout)
 
 
-def test_the_generator_names_no_v6_store_file() -> None:
-    """Story 74.1: no string constant of the generator, its docstrings among them, names a file or folder of the v6
-    store, nor the governance Specs' old folders."""
-    v6 = ("SPEC.md", "sprint-status-ledger.yaml", "epics.md", "planning-artifacts", "docs/governance/spec-")
-    tree = ast.parse(GENERATOR.read_text(encoding="utf-8"))
-    found = [
-        f"{GENERATOR.name}:{node.lineno}: names {name!r}"
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Constant) and isinstance(node.value, str)
-        for name in v6
-        if name in node.value
-    ]
-    assert found == []
-
-
 def test_the_maps_row_for_the_page_declares_what_the_generator_reads() -> None:
     """DW-herald-74-1: ``docs/map.yaml``'s ``sources`` for ``reference/roadmap.md`` scope the page's dirty stamp; they
-    name the program store and each ``*_REL`` file the generator reads, and no folder of the v6 store."""
+    name the program store and each ``*_REL`` file the generator reads, and nothing else."""
     read = {
         node.targets[0].id: node.value.value
         for node in ast.parse(GENERATOR.read_text(encoding="utf-8")).body

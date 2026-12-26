@@ -10,7 +10,7 @@ any of them:
     `X != "core"` — the general form of "for any of the eight stations"
     (SPEC-pyforge-core Design Notes: a strict superset of enumerating eight
     literal names, and correct regardless of whether a ninth station is ever
-    added, deliberately not taking a position on SPEC.md's Q1 station-roster
+    added, deliberately not taking a position on the Spec's Q1 station-roster
     question);
 (b) imports anything that is neither in `sys.stdlib_module_names` nor the
     `pyforge` namespace itself — pyforge-core declares zero third-party

@@ -4,6 +4,8 @@ type: story
 parent: epic-the-reset-bmad-marketplace-is-a-skill-store-on-t
 after: ['109.3', '109.5']
 hitl: false
+build_type: feature
+v6_status: backlog
 created: '2026-10-21'
 baseline_revision: '53aed16fe1957ab340c6146cb7bf0c3f810c1746'
 flag:

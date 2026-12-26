@@ -9,8 +9,7 @@ PyForge fleet progress: done / built / completeness / projection / blocked, per 
 
 Measured from each station's initiative in the tracked ticket tree, read through
 ``pyforge.core.ticket_tree`` and marshal's status table
-(``pyforge.marshal.core.ticket_status``; marshal Story 139.18, which retired the
-v6 ledger twin this report read before) — never from an ad-hoc regex over commit
+(``pyforge.marshal.core.ticket_status``; marshal Story 139.18) — never from an ad-hoc regex over commit
 subjects, and never from the board, which lags until a merge to main. A station
 whose initiative the checkout does not hold has no row.
 
@@ -37,8 +36,8 @@ harness count), not marshal's raw ``running`` count.
 
 UNSUPERVISED rows (no Marshal supervisor sidecar) are supervision state, not
 engine liveness — the ATTENTION block names the CAP-2 follow-up before any
-restart (`reference/fleet-landing-pass-liveness.md`). Preferred restart is
-``marshal factory dispatch`` (bmad-agent-dev), not ``factory spin``. Live
+restart (`reference/fleet-landing-pass-liveness.md`). The restart is
+``marshal factory dispatch`` (bmad-agent-dev). Live
 run ops belong on ``marshal watch --fleet`` / ``marshal watch --project``;
 this report stays the ticket board.
 """
@@ -374,11 +373,9 @@ def station_state(*, running: bool, story: str, hstate: str, done: int,
     if running:
         # `dispatch_verification_verdict` is dispatch-specific state that
         # persists on the row until the NEXT dispatch run overwrites it --
-        # it does NOT get cleared when a different engine (spin) starts
-        # running on the same station. Found live 2026-09-10: a station
-        # whose current live run was a `factory spin` session still carried
-        # a `refused` verdict from an unrelated `factory dispatch` attempt
-        # 10 days earlier, mislabeling a healthy running spin as STUCK.
+        # it does NOT get cleared when a different engine (bmad-loop) starts
+        # running on the same station, so an old `refused` verdict would
+        # mislabel a healthy running loop as STUCK.
         # `dispatch_phase` is only ever set while dispatch itself is the
         # live engine (see BUILDING/VERIFY/CHAIN below), so requiring it
         # here scopes the refused verdict to the run it actually describes.
@@ -984,8 +981,7 @@ def _baseline_drift_needs_lines(findings: list[dict]) -> list[str]:
         f"work stranded by bmad-loop's stuck-orchestrator bug "
         f"(e.g. {slug}/{story} run {run}: real {real} != drifted {drifted}; "
         f"{recover}) -- run `pixi run -e pyforge-guild baseline-drift-check` "
-        f"for the full list, then recover per "
-        f"archive/docs/dreams/bmad-loop-baseline-drift.md"
+        f"for the full list and the way to recover"
     ]
 
 
@@ -1274,9 +1270,9 @@ def main() -> int:
                 f"prefer `marshal factory dispatch pyforge-{slug}` "
                 f"(bmad-agent-dev) when ready"
             )
-        # Marshal Story 139.18: the ticket tree has no parked-story status (the
-        # v6 ledger's `awaiting-operator`; the live-run case still shows in the
-        # state column above). A built story waits on its landing.
+        # Marshal Story 139.18: the ticket tree has no parked-story status (a
+        # live run that waits on the operator shows in the state column above).
+        # A built story waits on its landing.
         if built:
             watch.append(f"{slug}: {built} story(ies) built, awaiting landing "
                          f"-- counted in no done figure")

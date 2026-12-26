@@ -49,12 +49,10 @@ SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 # Shorter fix sentences ("Quote the version.") are a gist, not a copy.
 MIN_COPIED_SENTENCE_CHARS = 60
 
-# Story 19.6: each campaign how-to and its archived stub point at their skill.
+# Story 19.6: each campaign how-to points at its skill.
 CAMPAIGN_POINTERS: dict[str, str] = {
     "docs/how-to/feedstock-platform-expansion.md": "mason-feedstock-platform-expansion",
     "docs/how-to/feedstock-failure-remediation.md": "mason-feedstock-failure-remediation",
-    "archive/docs/specs/feedstock-platform-expansion.md": "mason-feedstock-platform-expansion",
-    "archive/docs/specs/feedstock-failure-remediation.md": "mason-feedstock-failure-remediation",
 }
 
 MASON_HAND_AUTHORED_SKILLS: tuple[dict[str, object], ...] = (
@@ -349,7 +347,7 @@ def test_skill_tier_scan_is_not_vacuous(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(("rel", "skill"), sorted(CAMPAIGN_POINTERS.items()), ids=lambda v: str(v))
-def test_campaign_how_to_and_stub_link_their_skill(rel: str, skill: str) -> None:
+def test_campaign_how_to_links_its_skill(rel: str, skill: str) -> None:
     violation = pointer_violation(_repo_root() / rel, skill)
     assert violation is None, violation
 

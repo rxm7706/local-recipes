@@ -497,7 +497,7 @@ def test_a_store_that_cannot_be_read_exits_2_naming_it(tmp_path: Path, capsys: p
 def test_the_open_specs_are_the_prefixes_of_the_tickets_capability_lines_under_their_id_map_slugs(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
-    """Doctor Story 83.15: a Spec folder in the initiative is not read; each prefix of a capability line is an open
+    """Doctor Story 83.15: a companion of the ticket is not read; each prefix of a capability line is an open
     Spec, named by the id map's slug (else by the prefix), with the ticket's status; a requirement line of another
     kind is no capability."""
     root = _fixture(tmp_path)
@@ -508,7 +508,7 @@ def test_the_open_specs_are_the_prefixes_of_the_tickets_capability_lines_under_t
     _build_store(root)
     _write(
         root,
-        f"{_initiative('atlas')}/spec-v6/SPEC.md",
+        f"{_initiative('atlas')}/gamma/capabilities.md",
         "---\nstatus: ready\n---\n\n## Capabilities\n\n- **CAP-9 - x.**\n",
     )
 
@@ -523,7 +523,7 @@ def test_the_open_specs_are_the_prefixes_of_the_tickets_capability_lines_under_t
         "| BETA-CAP-1",
     ]
     assert "Open Specs read: 3." in report
-    assert "spec-v6" not in report
+    assert "gamma" not in report
     assert "CAP-9" not in report
     assert "REQ" not in report
 
@@ -771,7 +771,7 @@ def test_another_stations_retirement_leaves_the_key_reading_not_in_tree(
 
 
 def test_flag_cell_keeps_naming_an_unretired_missing_key_beside_a_retired_one() -> None:
-    retired = {"pyforge.test.gone": "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-9-9-retire.md"}
+    retired = {"pyforge.test.gone": "_bmad-output/program-pyforge/tickets/x/spec-9-9-retire.md"}
     cell = flag_inventory.flag_cell(["pyforge.test.gone", "pyforge.test.typo"], {}, retired)
     assert cell == "none (key pyforge.test.typo not in tree; retired by 9-9-retire)"
     assert flag_inventory.flag_cell(["pyforge.test.gone"], {"pyforge.test.gone": {}}, retired) == "`pyforge.test.gone`"
@@ -1178,7 +1178,7 @@ def test_a_warned_storys_status_is_read_from_the_result_file_beside_its_story_fi
     """Doctor Story 89.2: a Story file carries no status; the result file a build of BMAD v7.3.0 writes does."""
     root = _fixture(tmp_path)
     title = "old feature"
-    ticket = _Ticket(title=title, v6_key="3-2-old-feature", story={"v6_type": "feature"})
+    ticket = _Ticket(title=title, v6_key="3-2-old-feature", story={"build_type": "feature"})
     _add_ticket(root, "atlas", ticket, 3, 2)
     [story] = root.glob("_bmad-output/**/story-old-feature.md")
     story.with_name("story-old-feature-result.md").write_text(

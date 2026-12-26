@@ -12,16 +12,7 @@
 # The list only shrinks. A row whose record has gained its line, no longer cites the path or has moved fails the test,
 # and the test holds the row count to KEPT_ROW_LIMIT; remove the row and lower the bound in the same change. A record
 # that is given its line leaves the list; a row is never added for a record that could be corrected, only for one that
-# is kept as written or older than the rule. The retired-name half is test_team_memory_retired_names.py's, with its own
-# kept list in data/team_memory_retired_names.toml.
-#
-# 2026-12-19, at Story 46.3's landing: 274 rows, 273 `enforcement` and 1 `path`.
-
-[[kept]]
-path = "reference/a-loop-home-needs-the-top-level-bmad-output-implementation-a.md"
-holds = "path"
-cites = ["_bmad/bmm/config.yaml"]
-reason = "kept as written until marshal Story 139.24 settles what a v7 loop reads in place of the removed config it cites (deferred-work row DW-scribe-44-9-2; scripts/v6_planning_path_baseline.toml holds the record too); correcting it now would decide that Story"
+# is kept as written or older than the rule.
 
 [[kept]]
 path = "feedback/a-bmad-apply-lays-skill-forge-s-skills-skf-and-the-shared-an.md"
