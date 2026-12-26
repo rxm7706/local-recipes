@@ -27,7 +27,7 @@ deferred:
     evidence: |-
       2026-12-12, the separate review of Story 139.10 and the lead session's decision 3 on it. The narrower form is
       `missing_project_root_files` at line 720 of `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py`. The unconditional form would refuse every
-      dispatch test that builds a fixture worktree with no `_bmad/`: 153 of 2,240 dispatch, drain and spin unit tests
+      dispatch test that builds a fixture worktree with no `_bmad/`: 153 of 2,240 dispatch, drain and loop unit tests
       fail under it. No owner Story is named.
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:720
     severity: low
@@ -212,7 +212,7 @@ pyforge-marshal: exit 0. The store guard: exit 0. Mutations of Story 139.10: 20 
 **The lead session's decisions on this Story**, made under the operator's standing word of 2026-12-11, 'Pre-approve,
 keep final gate (Recommended)' (they are not the operator's words):
 - The refusal stands in the narrower form of reading 1: for a file the dispatching checkout holds and the worktree
-  lacks. In the unconditional form 153 of 2,240 dispatch, drain and spin unit tests fail, since their fixture
+  lacks. In the unconditional form 153 of 2,240 dispatch, drain and loop unit tests fail, since their fixture
   worktrees have no `_bmad/`. The gap that follows is the first deferral added to this plan. MARSHL-CAP-311 gains the
   builder's sentence.
 - The two lines of `core/verdict.py` are required, since `classify` raises for a registered code with no table member.

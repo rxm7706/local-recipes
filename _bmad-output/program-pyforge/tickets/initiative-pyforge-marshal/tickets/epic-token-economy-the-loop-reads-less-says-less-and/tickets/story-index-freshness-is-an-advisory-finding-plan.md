@@ -12,7 +12,7 @@ context:
 warnings: []
 deferred:
   - summary: >-
-      Index freshness is not wired into spin/preflight admission verbs; only
+      Index freshness is not wired into loop/preflight admission verbs; only
       `marshal check` surfaces it today.
     evidence: |-
       Problem statement says "at admission time"; spec approach limits to
@@ -175,7 +175,7 @@ Status: done
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test -- -k "index_freshness or malformed_structured or empty_structured or partial_malformed"` — 21 passed
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — 118 passed, 1 skipped
 
-**Residual risks:** Runtime detector reads `~/.bmad-loops` loop homes (scope=runtime); CI excludes it via detectors-ci. Staleness is advisory-only at `marshal check` — not auto-wired into spin/preflight (deferred: admission-path hook). End-to-end `marshal check` → real detectors subprocess not covered in tests (marshal side uses _FakeProcess; detector side now has run_one integration).
+**Residual risks:** Runtime detector reads `~/.bmad-loops` loop homes (scope=runtime); CI excludes it via detectors-ci. Staleness is advisory-only at `marshal check` — not auto-wired into loop/preflight (deferred: admission-path hook). End-to-end `marshal check` → real detectors subprocess not covered in tests (marshal side uses _FakeProcess; detector side now has run_one integration).
 
 ## Status reconcile 2026-09-20
 

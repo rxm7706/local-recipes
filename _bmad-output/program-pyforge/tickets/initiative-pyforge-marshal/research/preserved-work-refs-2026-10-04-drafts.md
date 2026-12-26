@@ -45,7 +45,7 @@ Insert directly above the `2026-10-04 (later)` entry, which is the newest:
   that prefix. Tags are unprotected server-side. The unpushed-work detector reports 0 dangling
   commits because `git fsck` exits 1, while 20,135 exist, 19,412 of them marshal's own merged-check
   objects. `marshal land` and Story 87.1's `--retire` both delete refs the new ruleset protects.
-  **What it looks like when fixed:** one rule in every mode (spin, dispatch on every harness, drain,
+  **What it looks like when fixed:** one rule in every mode (loop, dispatch on every harness, drain,
   bare bmad-loop, bmad-agent-dev, bmad-agent-dev, hand `land/*` rebuilds, steward workspaces, Claude
   Code and Cursor agent worktrees). Work outlives its working copy only as a commit reachable from an
   annotated `preserve/` tag on `origin`. Nothing removes a working copy whose unique content has no
@@ -98,7 +98,7 @@ Insert directly above the `2026-10-04 (later)` entry, which is the newest:
     cleanup deleted the loop homes, `loop/*` and 33 `attempt-preserve/*` on `origin`, and the
     research measured 98 deleted tips reachable from nothing.)
   - **success:** against real git repositories with a bare `origin` and harness fakes, no network:
-    - each producer (spin intent gap, bmad-loop promotion, dispatch failed / stopped / blocked,
+    - each producer (loop intent gap, bmad-loop promotion, dispatch failed / stopped / blocked,
       drain cycle, sweeper, the `build` fact) yields exactly one well-formed annotated tag on
       `origin` per preserved commit, with every trailer;
     - a dirty tree is snapshotted with its untracked files and no branch moves;

@@ -1131,8 +1131,9 @@ herald broadcast slack,email --channel engineering-updates
 - **2026-08-01** — housekeeping: two Design-side Lexicon artifacts in the `agentic-sdlc` deck (the summary slide and the "Lexicon → Charter → repo" worked-example slide, plus their two standalone poster exports) were found still describing the **pre-2026-07-25** six-noun model — "Forgemasters," no Spec row, a stale 25-Dream count. Corrected to the current seven-noun Lexicon and pulled into the repo for the first time (they had existed only in Design since 2026-07-25, never pulled — the exact class of drift the byte-exact-pull discipline in `docs/how-to/presentation-deck.md` exists to catch). No constitutional content changed; this is a downstream artifact catching up to an amendment already three entries above it.
 - **2026-08-02** — housekeeping, not a constitutional change: this Dream's own Spec kernel
   (`spec-pyforge-charter`) moved to `docs/governance/spec-pyforge-charter/`, alongside the
-  Lexicon's, when the `pyforge-genesis` BMAD project dissolved (see that Dream's Realization log and
-  `_bmad-output/EXEMPLAR-STANDARD.md`'s amendment). No Smith absorbed it — the Charter still names
+  Lexicon's, when the `pyforge-genesis` BMAD project dissolved (see the 2026-08-08 entry of this
+  log, and `_bmad-output/EXEMPLAR-STANDARD.md` § *INV-2*, which names the guild's initiative as
+  the home of the Charter's chain). No Smith absorbed it — the Charter still names
   no station accountable for itself. The Charter's own text is unchanged.
 - **2026-09-09 (status correction, not an amendment)** — `pitched` → `specified`, per the
   fleet-readiness decision batch 2026-09-09 (row guild-B1 and Table A). This Dream's own Spec

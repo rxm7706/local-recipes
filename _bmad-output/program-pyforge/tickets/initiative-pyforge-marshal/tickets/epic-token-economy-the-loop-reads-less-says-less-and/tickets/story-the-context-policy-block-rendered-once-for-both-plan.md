@@ -29,7 +29,7 @@ factory dispatch's launch env/profile resolution). Absent block = every layer of
 
 - Given a policy with no `[context]` block, when a run launches, then every layer is off and
   rendered output/behavior is byte-identical to today.
-- Given a `[context]` block, when bmad-loop spin renders `policy.toml` and when factory
+- Given a `[context]` block, when factory loop renders `policy.toml` and when factory
   dispatch resolves its launch, then both resolve the same declaration from one composition
   site (no second parser, no engine-specific fork).
 - Given `schemas/policy.json`, when the block is present, then it validates, and policy
@@ -103,5 +103,5 @@ So that compression and indexing are policy, not per-home hand-configuration.
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-174
 **Given** a policy with no `[context]` block **When** a run launches **Then** every layer is off and behavior is byte-identical to today
-**And** with a block present, bmad-loop spin and factory dispatch resolve the same declaration from one composition site
+**And** with a block present, factory loop and factory dispatch resolve the same declaration from one composition site
 **And** `schemas/policy.json` validates the block and provenance reporting covers its keys

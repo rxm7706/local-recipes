@@ -1,5 +1,5 @@
 ---
-title: 'The layers are enabled on `factory loop`, or spin is declared a two-layer engine'
+title: 'The layers are enabled on `factory loop`, or loop is declared a two-layer engine'
 type: chore
 ticket: 3
 created: '2026-09-09'
@@ -40,8 +40,8 @@ wrapping mechanism outside the named `adapters/profile.py` seam.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Wire-layer shim succeeds | bmad-loop's profile seam accepts a wrapped launch | Wire layer acts on spin; the Dream's five-layer matrix is corrected | No error expected |
-| Wire-layer shim fails | seam cannot carry the wrap | Attempt recorded as unavailable with its reason; spin declared a two-layer engine (output, structure-graph) | Recorded, not silent |
+| Wire-layer shim succeeds | bmad-loop's profile seam accepts a wrapped launch | Wire layer acts on `factory loop`; the Dream's five-layer matrix is corrected | No error expected |
+| Wire-layer shim fails | seam cannot carry the wrap | Attempt recorded as unavailable with its reason; loop declared a two-layer engine (output, structure-graph) | Recorded, not silent |
 
 </intent-contract>
 
@@ -62,8 +62,8 @@ wrapping mechanism outside the named `adapters/profile.py` seam.
 - This spec's memlog -- record the same ruling
 
 **Acceptance Criteria:**
-- Given the fold is missing on spin today, when this story lands, then `read_repo_policy_defaults()` is folded on both `cli/dispatch.py` and `cli/loop_run.py`
-- Given the shim attempt, when it succeeds, then the wire layer acts on spin and the five-layer matrix is corrected in the Dream; when it fails, then spin is declared a two-layer engine on the record, with cost-sensitive work routed to `factory dispatch`
+- Given the fold is missing on `factory loop` today, when this story lands, then `read_repo_policy_defaults()` is folded on both `cli/dispatch.py` and `cli/loop_run.py`
+- Given the shim attempt, when it succeeds, then the wire layer acts on `factory loop` and the five-layer matrix is corrected in the Dream; when it fails, then loop is declared a two-layer engine on the record, with cost-sensitive work routed to `factory dispatch`
 - Given either outcome, when the story closes, then a dated ruling exists in both the Dream's Realization log and this Spec's memlog
 
 ## Spec Change Log
@@ -78,9 +78,9 @@ wrapping mechanism outside the named `adapters/profile.py` seam.
 
 **Summary:** Folded `read_repo_policy_defaults()` into `factory loop` via `_compose_loop_policy`
 (closing DW-FU-28-2-3). Implemented the bmad-loop profile-overlay wire shim
-(`attempt_loop_wire_layer`): when the wire layer is enabled and headroom resolves, spin writes
+(`attempt_loop_wire_layer`): when the wire layer is enabled and headroom resolves, `factory loop` writes
 `.bmad-loop/profiles/<adapter>.toml` before launch and reports `wire.applied=True`. Recorded the
-dated ruling in the Dream realization log and this spec's memlog — wire acts on spin; spin is not
+dated ruling in the Dream realization log and this spec's memlog — wire acts on `factory loop`; `factory loop` is not
 declared a two-layer-only engine.
 
 **Files changed:**
@@ -112,5 +112,5 @@ declared a two-layer-only engine.
 
 **Type:** decision+feature • **Effort:** M • **Deps:** S-33.2 • **FR/AD:** spec-marshal-token-economy CAP-1 • `DW-FU-28-2`, `DW-FU-28-2-3`
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py`, `core/harness_profile.py`, `adapters/harness_bmadloop.py`, the eight `~/.bmad-loops/*/.bmad-loop/profiles/*.toml` overlays marshal already writes, `docs/dreams/marshal-token-economy.md` § *Addendum* matrix
-**Given** on `factory loop` marshal launches `bmad-loop run` and bmad-loop launches the coding CLI, so there is no argv to prefix (`DW-FU-28-2`), and `cli/dispatch.py:318` folds `read_repo_policy_defaults()` while `cli/loop_run.py` does not (`DW-FU-28-2-3`) — a repo-wide `[context]` block would act on one engine and vanish silently on the other **When** the fold is added to `cli/loop_run.py` and the loop-home launcher shim is attempted through the seam `DW-FU-28-2` already names (bmad-loop's `adapters/profile.py` exposes `binary` / `launch_args` / `env`, and `.bmad-loop/profiles/*.toml` is an overlay marshal writes) **Then** either the wire layer acts on spin and the Dream's five-layer matrix is corrected, **or** the attempt is recorded as unavailable with its reason and **spin is declared a two-layer engine on the record** — output and structure-graph only, with the drain routed to `factory dispatch` whenever cost is the objective
+**Given** on `factory loop` marshal launches `bmad-loop run` and bmad-loop launches the coding CLI, so there is no argv to prefix (`DW-FU-28-2`), and `cli/dispatch.py:318` folds `read_repo_policy_defaults()` while `cli/loop_run.py` does not (`DW-FU-28-2-3`) — a repo-wide `[context]` block would act on one engine and vanish silently on the other **When** the fold is added to `cli/loop_run.py` and the loop-home launcher shim is attempted through the seam `DW-FU-28-2` already names (bmad-loop's `adapters/profile.py` exposes `binary` / `launch_args` / `env`, and `.bmad-loop/profiles/*.toml` is an overlay marshal writes) **Then** either the wire layer acts on `factory loop` and the Dream's five-layer matrix is corrected, **or** the attempt is recorded as unavailable with its reason and **loop is declared a two-layer engine on the record** — output and structure-graph only, with the drain routed to `factory dispatch` whenever cost is the objective
 **And** the decision is the deliverable either way: a dated ruling lands in the Dream's Realization log and in the Spec's memlog, and `read_repo_policy_defaults()` is folded on both engines regardless of which branch is taken, so a repo-wide block can never again act on one engine and vanish on the other

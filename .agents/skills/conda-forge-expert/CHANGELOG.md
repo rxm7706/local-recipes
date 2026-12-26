@@ -1,5 +1,7 @@
 # Version History
 
+Recorded 2026-12-26. A meta test's docstring names marshal's bmad-loop engine by its verb, `factory loop`: `tests/meta/test_fleet_picture_dispatch_phase.py` says a loop session where it describes the station whose live run is not a dispatch. No test's judgement changed, no script's behaviour changed and no version number moved.
+
 Recorded 2026-12-26. `tests/meta/test_forward_dependency_check.py` judges doctor's forward-dependency source on this repository's own ticket tree: it reports no failure, no station reads unmeasured, and the last finding carries the coverage. The parser of a text form that no document holds is gone from doctor, and the tests of that parser are gone with it.
 
 Recorded 2026-12-26. The skill's text, code comments and tests state the present: they name the installed BMAD skills, the ticket tree and this repository's live paths, and the entries below for this skill's own releases before 7.0.0 write the version without a `v`. **Tests:** three meta tests are gone with what they judged. `scripts/fleet_scan.py` reads the ticket tree and holds no project-path resolver or story timing, and the BMAD skill names are held for every tracked file by `docs/governance/canonical-names.toml` and its check. No script's behaviour changed and no version number moved.

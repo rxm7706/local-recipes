@@ -280,7 +280,7 @@ Expected volume is about 1–2k tags a year, which git and GitHub handle comfort
 | Mode | As drafted | Gap or fix |
 |---|---|---|
 | bmad-loop bare | Prune stopped by `preserve_keep = 0`. No promotion without a supervisor, so refs stay local | Reported as debt only when status runs on that home. Promotion by reconcile scan (minor 7) |
-| spin | Yes, after 87.4 and 87.7 | B2: a local tag must suffice for teardown |
+| loop | Yes, after 87.4 and 87.7 | B2: a local tag must suffice for teardown |
 | dispatch, every harness profile | Yes for failed, stopped and blocked. Committed work is already pushed pre-verify | B1 content gate for untracked files. M1 for the push |
 | drain | Records only | OK |
 | bmad-agent-dev bare, bmad-agent-dev | **Instruction only** (`persistent_facts`). bmad-agent-dev says "NEVER auto-push" (`step-05-present.md:9`) | The fact creates a *local* tag (pending). Pushing is the operator's step |

@@ -24,7 +24,7 @@ is ~50× cheaper than frontier-class — and some tokens are effectively pre-pai
 go to the cheap provider, drain the flat-rate pool first."
 
 **Approach:** Extend the `model_tier_map` stage-entry vocabulary so an entry can name a
-(harness profile, model) pair, and teach launch resolution (spin and dispatch — one
+(harness profile, model) pair, and teach launch resolution (loop and dispatch — one
 composition site, Story 28.1's discipline) to apply it: resolve difficulty → tier →
 (harness, model), prefer subscription-marked pools (catalog from Story 28.10) before
 metered API, journal which pool served, fall through when a pool is exhausted or
@@ -102,7 +102,7 @@ degradation in Story 28.1–28.3), never a mid-run surprise.
 - defer: 0
 - reject: 0
 - addressed_findings:
-  - `[low]` `[patch]` Include `serving_pool` in `_tiering_journal_fields` so spin outcome journals match dispatch.
+  - `[low]` `[patch]` Include `serving_pool` in `_tiering_journal_fields` so loop outcome journals match dispatch.
 
 ## Auto Run Result
 
@@ -121,7 +121,7 @@ Status: done
 
 **Verification:** Implementation agent reported `pyforge-marshal-test` 7333 passed and `pyforge-deps-test` 118 passed. Re-run locally to confirm in this environment.
 
-**Residual risks:** Transient pool exclusion keys off `harness_preference[0]`, not the tier-resolved harness. Cursor/devin tier entries have no bmad-loop adapter on the spin engine (existing MRS-LOOP-014 behavior).
+**Residual risks:** Transient pool exclusion keys off `harness_preference[0]`, not the tier-resolved harness. Cursor/devin tier entries have no bmad-loop adapter on the loop engine (existing MRS-LOOP-014 behavior).
 
 ## Spec Change Log
 

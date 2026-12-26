@@ -84,7 +84,7 @@ second independent `scribe recall` call.
   - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` — co-governor reconcile for `recall_feedback.py`
 - **Review:** 0 patches; 1 defer (integration caller outside this story’s harness surface).
 - **Verification:** `pyforge-marshal-test` pass; `pyforge-marshal-test -k recall` 54 passed; `pyforge-deps-test` 130 passed; `python scripts/spec_surface_reconcile.py` OK after memlog reconcile (no `--write-baseline`).
-- **Residual risk:** Story 47.1 remains `blocked` on intent gaps (grounding + dev reader); this branch does not land spin-time inject or bmad-loop engine wiring. Live loops gain review parity only once a session launcher calls the augment helper.
+- **Residual risk:** Story 47.1 remains `blocked` on intent gaps (grounding + dev reader); this branch does not land loop-time inject or bmad-loop engine wiring. Live loops gain review parity only once a session launcher calls the augment helper.
 
 ## Criteria (Story 47.2)
 

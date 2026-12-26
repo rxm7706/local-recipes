@@ -48,7 +48,7 @@ an earlier commit added. Line numbers are at `d287eceb0a`.
   fixtures and in two steward story specs. All of it is already public. So any preserve built on today's `main` is
   refused. On 2026-10-25 the gate refused 25 of the 29 preserve and archive tags that exist only locally. Every
   refusal named a file that is on `origin/main` or in its history. Turning `pyforge.marshal.preserve_refs` on would
-  push 4 and refuse the rest. Every dispatch, spin and sweep preserve would be refused the same way.
+  push 4 and refuse the rest. Every dispatch, loop and sweep preserve would be refused the same way.
 - **The gap.** A blob that an intermediate unpushed commit added and a later commit removed is never read, although
   the push sends it. Neither the annotated tag object being pushed nor the sent commit messages are read.
 - **The cost.** Two processes per blob is about 80 s per tag on this repository: `preserve/unbound/hand-6069fa46`'s
@@ -96,7 +96,7 @@ an earlier commit added. Line numbers are at `d287eceb0a`.
 6. **Callers.** `push_preserve_ref` passes its `remote` and the tag's refname through. Its caps, its one-refspec push
    and its `ls-remote` verification do not change. The other callers gain the fix with no change of their own:
    - `marshal preserve push`;
-   - the dispatch and spin supervisors;
+   - the dispatch and loop supervisors;
    - steward's `workspace.py:1195`;
    - `scripts/worktree_sweep.py`, including `write_and_push_archive_twin` (`:1099`), which runs on
      `--remote`/`--retire --execute` and is not flag-gated.

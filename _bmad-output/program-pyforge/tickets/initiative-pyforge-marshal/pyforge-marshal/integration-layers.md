@@ -44,7 +44,7 @@ Bonus (out of this spec's scope, noted for operators): `recipes/rtk/` shrinks
 | CAP | Seam |
 |---|---|
 | MARSHL-CAP-1 | `core/policy.py` (`EffectivePolicy` + `render_policy_toml`), `schemas/policy.json` |
-| MARSHL-CAP-2 | `core/harness_profile.py`, `data/harness_profiles/*.toml`, spin/dispatch launch path |
+| MARSHL-CAP-2 | `core/harness_profile.py`, `data/harness_profiles/*.toml`, loop/dispatch launch path |
 | MARSHL-CAP-3, MARSHL-CAP-4 | `seed/` (Genesis apply + check), loop-home provisioning |
 | MARSHL-CAP-5, MARSHL-CAP-6 | bmad-agent-dev step-01 / epic-context compile (skill-side), marshal renders the flags |
 | MARSHL-CAP-7, MARSHL-CAP-8 | `supervisor/` tick + `core/supervise.py`, journal kinds, `cli/status.py` rendering |

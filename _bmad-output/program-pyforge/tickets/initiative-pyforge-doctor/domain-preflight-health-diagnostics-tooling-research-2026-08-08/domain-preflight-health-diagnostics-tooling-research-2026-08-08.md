@@ -124,7 +124,7 @@ is invoked by default, as `brew doctor` is by Homebrew's own CI).
 
 ## Open Questions (fresh)
 
-- Who owns wiring `doctor check` into Marshal's pre-spin sequence, and does that story
+- Who owns wiring `doctor check` into Marshal's pre-loop sequence, and does that story
   belong to Doctor (a v1.x story) or Marshal (a policy/config change)? The domain
   evidence says the value is unrealized until this exists.
 - The reactive use case the 07-25 report asked to document ("run `doctor check` after a

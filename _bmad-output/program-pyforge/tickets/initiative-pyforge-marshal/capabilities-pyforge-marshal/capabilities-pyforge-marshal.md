@@ -469,7 +469,7 @@ When a skill is renamed, a script retired or a path moved, the governance docume
 
 ## MARSHL-CAP-113
 
-When `supervisor_alive is False`, `derive_home_state`'s caller consults a second, independent liveness signal for the run's engine before settling on `"unsupervised"`, so a dead sidecar behind a demonstrably live engine is distinguishable from a run that actually needs a re-spin. Success: Reproducing the 2026-08-11 scenario (a run resumed with no supervisor sidecar, engine still active) no longer reports `"unsupervised"` on an active run; a run whose engine is also gone still does.
+When `supervisor_alive is False`, `derive_home_state`'s caller consults a second, independent liveness signal for the run's engine before settling on `"unsupervised"`, so a dead sidecar behind a demonstrably live engine is distinguishable from a run that actually needs a restart. Success: Reproducing the 2026-08-11 scenario (a run resumed with no supervisor sidecar, engine still active) no longer reports `"unsupervised"` on an active run; a run whose engine is also gone still does.
 
 ## MARSHL-CAP-114
 
@@ -593,7 +593,7 @@ A session that claims done (or leaves a commitable dirty worktree) but cannot in
 
 ## MARSHL-CAP-144
 
-Reuse `cli/dispatch.py`'s `station_in_flight_conflict` check (a narrowed call, never a re-derived guard) so a second `factory loop <slug>` refuses before launching anything while a prior spin run for that slug is still live, naming the live run's id/pid. Success: A fixture reproduces the exact 2026-09-10 race (two launches six seconds apart) and asserts the second refuses. (Story 34.1.)
+Reuse `cli/dispatch.py`'s `station_in_flight_conflict` check (a narrowed call, never a re-derived guard) so a second `factory loop <slug>` refuses before launching anything while a prior loop run for that slug is still live, naming the live run's id/pid. Success: A fixture reproduces the exact 2026-09-10 race (two launches six seconds apart) and asserts the second refuses. (Story 34.1.)
 
 ## MARSHL-CAP-145
 
@@ -629,7 +629,7 @@ A **wave scheduler** on `factory drain` / fleet-supervisor ticks: among backlog 
 
 ## MARSHL-CAP-153
 
-Factory fan-out gets its **own `dispatch.max_parallel` policy key**, resolved by `cli/dispatch.py:893-902` independently of bmad-loop's `scm.max_parallel` (`core/policy.py:513`), which it falls back to today. One knob stops governing two unrelated concurrency models, and raising the dispatch cap stops firing `_max_parallel_clamp_finding` (`core/policy.py:1537-1551`) — whose message names `bmad_loop 0.9.0`, a false-context warn on the dispatch path. Success: A station declaring `dispatch.max_parallel = N` forms waves of up to N with no bmad-loop clamp advisory; a station declaring nothing behaves exactly as today (`1`); the bmad-loop knob continues to govern the spin engine alone.
+Factory fan-out gets its **own `dispatch.max_parallel` policy key**, resolved by `cli/dispatch.py:893-902` independently of bmad-loop's `scm.max_parallel` (`core/policy.py:513`), which it falls back to today. One knob stops governing two unrelated concurrency models, and raising the dispatch cap stops firing `_max_parallel_clamp_finding` (`core/policy.py:1537-1551`) — whose message names `bmad_loop 0.9.0`, a false-context warn on the dispatch path. Success: A station declaring `dispatch.max_parallel = N` forms waves of up to N with no bmad-loop clamp advisory; a station declaring nothing behaves exactly as today (`1`); the bmad-loop knob continues to govern the loop engine alone.
 
 ## MARSHL-CAP-154
 
@@ -703,7 +703,7 @@ MARSHL-CAP-3's bound verify command is a floor, not a ceiling: it stays the fixe
 
 ## MARSHL-CAP-171
 
-A status read for a run whose journal-poll timed out (`harness_run_id: null`) recovers the real bmad-loop run id via the same `.bmad-loop/runs/` filesystem discovery `cli/loop_run.py::_latest_run_dir` already performs, rather than permanently reporting `unknown`. Success: Given a run whose journal entry has `harness_run_id: null` but whose `.bmad-loop/runs/<id>/` directory exists and is readable, `marshal status` reports the run's real state (`running`/`idle`/`stopped`), not `unknown` — reproduced against the live 2026-08-15 case (`pyforge-doctor` story 9.1's spin).
+A status read for a run whose journal-poll timed out (`harness_run_id: null`) recovers the real bmad-loop run id via the same `.bmad-loop/runs/` filesystem discovery `cli/loop_run.py::_latest_run_dir` already performs, rather than permanently reporting `unknown`. Success: Given a run whose journal entry has `harness_run_id: null` but whose `.bmad-loop/runs/<id>/` directory exists and is readable, `marshal status` reports the run's real state (`running`/`idle`/`stopped`), not `unknown` — reproduced against the live 2026-08-15 case (`pyforge-doctor` story 9.1's loop run).
 
 ## MARSHL-CAP-172
 
@@ -715,7 +715,7 @@ A templated-form merge subject is trusted as `project_slug`'s own merged key onl
 
 ## MARSHL-CAP-174
 
-A declared context pipeline: a `[context]` block in `EffectivePolicy`, rendered into every launch surface identically for both engines (bmad-loop spin and bmad-agent-dev dispatch) — which layers are on, aggressiveness, store paths. Success: Rendered output carries the block from one composition site; a run on either engine resolves the same declaration; an absent block means every layer off and today's behavior byte-identical.
+A declared context pipeline: a `[context]` block in `EffectivePolicy`, rendered into every launch surface identically for both engines (`factory loop` on bmad-loop and dispatch on bmad-agent-dev) — which layers are on, aggressiveness, store paths. Success: Rendered output carries the block from one composition site; a run on either engine resolves the same declaration; an absent block means every layer off and today's behavior byte-identical.
 
 ## MARSHL-CAP-175
 
@@ -791,7 +791,7 @@ One substrate, many harnesses (the session-path fold, primary — the 2026-09-16
 
 ## MARSHL-CAP-193
 
-Silent saves — a repo default that no-ops honestly. `_bmad-output/policy-defaults.toml` carries the repo-default `[context]` block so both engines (spin and dispatch) gain the harness-agnostic layers by default (Story 33.3's single declaration point). Wire is declared `enabled = "auto"`: a tri-state (`true`/`false`/`"auto"`) that resolves against the running harness profile's declared `[wrapper]` — on when the harness can take it, honestly absent when it cannot. Per-station `marshal-policy.toml` is a force-override, never the primary mechanism. The journal taxonomy distinguishes silent saves (repo default) from configured layers, and the savings rollup reports each harness's binding currency (USD for Claude, quota-burn for Cursor/Copilot, request-count for Gemini, ACUs for Devin) — never one blended token number. An interactive session whose layers would lapse gets a persistence advisory. Success: A fresh loop home with zero station config journals the harness-agnostic layers; `auto` on a wrapper-less harness (Cursor) is a clean skip, never a journaled wrap it cannot perform; wrapper declared but binary missing stays a WARN (`MRS-DISP-033` class), never silent; the rollup output is keyed per harness × currency.
+Silent saves — a repo default that no-ops honestly. `_bmad-output/policy-defaults.toml` carries the repo-default `[context]` block so both engines (loop and dispatch) gain the harness-agnostic layers by default (Story 33.3's single declaration point). Wire is declared `enabled = "auto"`: a tri-state (`true`/`false`/`"auto"`) that resolves against the running harness profile's declared `[wrapper]` — on when the harness can take it, honestly absent when it cannot. Per-station `marshal-policy.toml` is a force-override, never the primary mechanism. The journal taxonomy distinguishes silent saves (repo default) from configured layers, and the savings rollup reports each harness's binding currency (USD for Claude, quota-burn for Cursor/Copilot, request-count for Gemini, ACUs for Devin) — never one blended token number. An interactive session whose layers would lapse gets a persistence advisory. Success: A fresh loop home with zero station config journals the harness-agnostic layers; `auto` on a wrapper-less harness (Cursor) is a clean skip, never a journaled wrap it cannot perform; wrapper declared but binary missing stays a WARN (`MRS-DISP-033` class), never silent; the rollup output is keyed per harness × currency.
 
 ## MARSHL-CAP-194
 
@@ -1223,7 +1223,7 @@ the gap or contradiction a dev session would escalate on is found before the ses
 
 ## MARSHL-CAP-301
 
-at epic close someone who has never seen the epic reads the code against the story specs and the Spec's success lines and says where meaning drifted, so that the retro's findings come from a cold read and not from the implementer's summary. Success: `marshal factory challenge --project <station> --stage drift --epic <n>` (the form `_bmad/custom/bmad-retrospective.toml` passes) runs the `codebase-details` and `zoom-out` personas over the epic's story specs and the `src/` paths they name, writes the report under Tier 3, refuses with the usage code, before any spawn, a `model` that, aliases normalised, a `marshal factory loop` session can author with (the `dev` and `review` models of the policy spin renders for each tier and for no declared difficulty, as the policy stands at the run; bmad-loop has no Cursor adapter, so on a Cursor-first station that declares a catalog that render holds the `[adapter]` baselines), and refuses when that policy cannot render, because `drift`'s whole target is what dev sessions wrote; another stage's target is a planning or rules file a dev session can touch but does not author whole, and those stages keep MARSHL-CAP-299's rule, and `bmad-retrospective`'s team override `_bmad/custom/bmad-retrospective.toml` names that verb and the `pyforge.marshal.egm_retro_drift` switch as an activation step, so a retro on a marshal epic cites the report as an input (pyforge-marshal's `tests/unit/test_factory_challenge.py` pins the override and the switch, `test_the_retrospective_override_names_the_drift_verb` and `test_pyforge_marshal_egm_retro_drift`, and `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` exits 0; that a retro cites the report is checked at review, never by a command); `spec-surface` (hashes) and `bmad-drift` (marshal planning docs) are unchanged and the report is advisory. Kill switch `pyforge.marshal.egm_retro_drift`, default off; off, the retro runs as before.
+at epic close someone who has never seen the epic reads the code against the story specs and the Spec's success lines and says where meaning drifted, so that the retro's findings come from a cold read and not from the implementer's summary. Success: `marshal factory challenge --project <station> --stage drift --epic <n>` (the form `_bmad/custom/bmad-retrospective.toml` passes) runs the `codebase-details` and `zoom-out` personas over the epic's story specs and the `src/` paths they name, writes the report under Tier 3, refuses with the usage code, before any spawn, a `model` that, aliases normalised, a `marshal factory loop` session can author with (the `dev` and `review` models of the policy `factory loop` renders for each tier and for no declared difficulty, as the policy stands at the run; bmad-loop has no Cursor adapter, so on a Cursor-first station that declares a catalog that render holds the `[adapter]` baselines), and refuses when that policy cannot render, because `drift`'s whole target is what dev sessions wrote; another stage's target is a planning or rules file a dev session can touch but does not author whole, and those stages keep MARSHL-CAP-299's rule, and `bmad-retrospective`'s team override `_bmad/custom/bmad-retrospective.toml` names that verb and the `pyforge.marshal.egm_retro_drift` switch as an activation step, so a retro on a marshal epic cites the report as an input (pyforge-marshal's `tests/unit/test_factory_challenge.py` pins the override and the switch, `test_the_retrospective_override_names_the_drift_verb` and `test_pyforge_marshal_egm_retro_drift`, and `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` exits 0; that a retro cites the report is checked at review, never by a command); `spec-surface` (hashes) and `bmad-drift` (marshal planning docs) are unchanged and the report is advisory. Kill switch `pyforge.marshal.egm_retro_drift`, default off; off, the retro runs as before.
 
 ## MARSHL-CAP-302
 

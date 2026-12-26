@@ -12,7 +12,7 @@ flag:
   provider: openfeature-file
   default: {production: off, staging: off, dev: off}
   scope: global
-  fallback: "spin keeps today's behaviour: the intent gap parks an attempt-preserve/* branch or a changes.patch, and no engine preserve is promoted"
+  fallback: "`factory loop` keeps today's behaviour: the intent gap parks an attempt-preserve/* branch or a changes.patch, and no engine preserve is promoted"
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
@@ -103,7 +103,7 @@ Verification: `pyforge-marshal-test`, `pyforge-deps-test`, `lint-types`, and `py
 
 ## Criteria (Story 87.4)
 
-As the operator whose spin attempts were parked under a prefix bmad-loop prunes, and only on one disk,
+As the operator whose loop attempts were parked under a prefix bmad-loop prunes, and only on one disk,
 I want the supervisor to promote every engine preserve and every intent-gap park into a `preserve/` tag,
 So that no attempt depends on a scratch name surviving the next run start.
 

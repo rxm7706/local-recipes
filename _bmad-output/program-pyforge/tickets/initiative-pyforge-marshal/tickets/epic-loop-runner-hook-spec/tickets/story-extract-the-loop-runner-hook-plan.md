@@ -50,7 +50,7 @@ deferred: []
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` — `BmadLoopHarness` (~L851) is today's runner and the default plugin: add `hook_spec`, `owner`, `plugin_id`, `call`; add `LOOP_RUNNER_HOOK_SPEC`, `DEFAULT_LOOP_RUNNER_PLUGIN_ID`, `resolve_loop_runner()`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/harness.py` — **read-only** `HarnessPort` shape. Resolver returns this port; do not add a second harness protocol.
 - `src/shared/packages/pyforge-marshal/pyproject.toml` — `[project.entry-points."pyforge.core.hooks"]` `bmad-loop = "pyforge.marshal.adapters.harness_bmadloop:BmadLoopHarness"`. `pyforge-core` already in `dependencies`. No new group. AD-3 import-linter unchanged.
-- Production defaults `else BmadLoopHarness()` → `else resolve_loop_runner()` in `cli/{init,spin,status,land,deploy,retire,adapters}.py` and `supervisor/__main__.py`. Leave `cli/main.py` `_version_text` on `BmadLoopHarness()` (monkeypatch).
+- Production defaults `else BmadLoopHarness()` → `else resolve_loop_runner()` in `cli/{init,loop_run,status,land,deploy,retire,adapters}.py` and `supervisor/__main__.py`. Leave `cli/main.py` `_version_text` on `BmadLoopHarness()` (monkeypatch).
 - `src/shared/packages/pyforge-marshal/tests/unit/test_loop_runner_hook.py` — **new.** Matrix rows.
 - `src/shared/packages/pyforge-core/src/pyforge/core/` — **do not add files.** Epic 14 floor already exists.
 
@@ -59,7 +59,7 @@ deferred: []
 **Execution:**
 - `adapters/harness_bmadloop.py` -- plugin attributes + `call` + `resolve_loop_runner` -- default plugin on S-32.1
 - `pyproject.toml` -- `pyforge.core.hooks` entry point `bmad-loop` -- install-time registration
-- `cli/{init,spin,status,land,deploy,retire,adapters}.py` + `supervisor/__main__.py` -- default `HarnessPort` via resolver -- swap without fork
+- `cli/{init,loop_run,status,land,deploy,retire,adapters}.py` + `supervisor/__main__.py` -- default `HarnessPort` via resolver -- swap without fork
 - `tests/unit/test_loop_runner_hook.py` -- matrix coverage -- registration, invoke, second-verdict, no Warden publish
 
 **Acceptance Criteria:**
@@ -91,11 +91,11 @@ Summary: Today's `BmadLoopHarness` is the default `pyforge.core.hooks` plugin (`
 Files changed:
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` — plugin attrs, `call`, `resolve_loop_runner`
 - `src/shared/packages/pyforge-marshal/pyproject.toml` — `pyforge.core.hooks` entry point `bmad-loop`
-- `cli/{init,spin,status,land,deploy,retire,adapters}.py`, `supervisor/__main__.py` — default harness via resolver
+- `cli/{init,loop_run,status,land,deploy,retire,adapters}.py`, `supervisor/__main__.py` — default harness via resolver
 - `tests/unit/test_loop_runner_hook.py` — I/O matrix
 - this spec
 
-Review: 3 low patches applied. Rejected CLI plugin selector, wrapping production spin in `invoke`, ACP extract as a second spec, swallowing `load_entry_points` errors, and editing read-only `ports/harness.py`. Follow-up score: 3 low → false.
+Review: 3 low patches applied. Rejected CLI plugin selector, wrapping production `factory loop` in `invoke`, ACP extract as a second spec, swallowing `load_entry_points` errors, and editing read-only `ports/harness.py`. Follow-up score: 3 low → false.
 
 Verification:
 - `test_loop_runner_hook.py` — 8 passed

@@ -4,7 +4,7 @@
 id = 1
 type = "story"
 title = "The 7 non-marshal stations stop overriding `[context]` and inherit the clean default"
-description = "the 7 non-marshal stations' `marshal-policy.toml` to stop declaring a partial `[context]` override, now that Story 28.31 (dispatch-cost spike) and Story 28.33 (spin wiring) have both shipped"
+description = "the 7 non-marshal stations' `marshal-policy.toml` to stop declaring a partial `[context]` override, now that Story 28.31 (dispatch-cost spike) and Story 28.33 (loop wiring) have both shipped"
 verify = "`marshal factory dispatch` for any of the 7 stations resolves all 5 context layers the same way `marshal`'s own dispatches already do (`wire` auto-resolved per harness, `structure-graph` on) — verified live per station via the same `context: {...}` block a dispatch launch already reports"
 covers = ["MARSHL-CAP-176"]
 after = ["28.31", "28.33"]

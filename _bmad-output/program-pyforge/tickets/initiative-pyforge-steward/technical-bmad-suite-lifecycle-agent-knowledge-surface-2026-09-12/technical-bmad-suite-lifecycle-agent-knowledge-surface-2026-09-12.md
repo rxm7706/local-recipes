@@ -181,7 +181,7 @@ rows: wds-expansion, bmad-autopilot, bmad-dashboard-extension, bmalph.
   schema `policy.json`). Harness range `>=0.11.0,<0.12`. `[dev] skill = "bmad-agent-dev"` is a
   **permanent adapter discriminator**, never the invoked skill name. Marshal verbs:
   `adapters benchmark chain check checkpoint config context deploy dispatch gate init land
-  planning refresh retire seed spin status upstream`.
+  loop planning refresh retire seed status upstream`.
 - **Mason** refreshes the suite recipes (`generate-bmad-suite`, `build-bmad-suite`).
   **Herald / Scribe / Warden / Atlas** wield adopted skills per the register.
 

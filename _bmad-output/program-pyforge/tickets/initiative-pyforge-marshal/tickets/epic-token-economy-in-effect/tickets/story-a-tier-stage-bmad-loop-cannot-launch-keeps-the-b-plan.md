@@ -42,10 +42,10 @@ Ledger key: `33-16-a-tier-stage-bmad-loop-cannot-launch-keeps-the-baseline`. Typ
 - **AC2 — Fall-through works.** A list-form `dev` stage of a Cursor candidate then a Claude candidate resolves to the Claude
   candidate. A `review` stage holds to its first candidate's model, so the same list keeps the review baseline.
 - **AC3 — The baseline, with no catalog.** With no catalog, a Cursor tier renders `[adapter].model` and `[adapter.review].model`
-  at their baselines and writes no `[adapter.dev]`, whether the render resolves the tier itself or spin hands it the resolution.
+  at their baselines and writes no `[adapter.dev]`, whether the render resolves the tier itself or `factory loop` hands it the resolution.
 - **AC4 — The journal tells the truth.** Spin's journaled `resolved_models` is empty for a Cursor tier, and the
-  `policy.toml` spin writes holds the baselines.
-- **AC5 — The live policies.** Across all eight stations and every tier, the spin render holds no Cursor model, and marshal's
+  `policy.toml` `factory loop` writes holds the baselines.
+- **AC5 — The live policies.** Across all eight stations and every tier, the loop render holds no Cursor model, and marshal's
   `frontier` tier still renders `claude-fable-5-1`.
 - **AC6 — Dispatch does not change.** `resolve_tier_harness` still resolves the Cursor model: `marshal factory dispatch`
   launches Cursor itself.
@@ -85,7 +85,7 @@ pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   the bare-string exception and the `review` stage's fall-through were missing from the claims; the render's third branch,
   which could no longer write anything, is deleted; the live test now fails a station that composes no tier map, checks the
   adapter name and `triage`, and reads `frontier`'s model from the policy; the render docstring names the rule. Not taken: a
-  second filter in the render for a caller that hands it a dispatch resolution, because only spin and `loop_models` pass one.
+  second filter in the render for a caller that hands it a dispatch resolution, because only `factory loop` and `loop_models` pass one.
 
 ## Criteria (Story 33.16)
 

@@ -660,7 +660,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | --- | --- | --- | --- |
 | 495 | MARSHL-CAP-191 | 115 | Marshal shall publish bmad-loop and dispatch run state and per-layer savings telemetry to `django_pyforge.supervisor` over one supervisor-side hop |
 | 496 | MARSHL-CAP-192 | 179 | Marshal shall serve every harness from one shared substrate that amortizes understanding once |
-| 497 | MARSHL-CAP-193 | 166 | `_bmad-output/policy-defaults.toml` shall carry the repo-default `[context]` block, so both engines, spin and dispatch, gain the harness-agnostic savings |
+| 497 | MARSHL-CAP-193 | 166 | `_bmad-output/policy-defaults.toml` shall carry the repo-default `[context]` block, so both engines, loop and dispatch, gain the harness-agnostic savings |
 | 498 | MARSHL-CAP-194 | 83 | The docs rule shall name `marshal factory dispatch` and `loop` as the default way stories execute |
 | 499 | MARSHL-CAP-195 | 88 | The docs shall document dispatch as the measured path and interactive Claude on the shared checkout as a sanctioned convenience path |
 | 500 | MARSHL-CAP-196 | 120 | `marshal benchmark compare` shall gain per-layer legs, one layer at a time, each reporting the prompt-cache hit rate |

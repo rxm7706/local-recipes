@@ -247,7 +247,7 @@ Blocking a seed on a missing optional instrument.
 
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/` (Genesis apply/check/derive)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py`
-- loop-home provisioning path in `cli/init.py` / spin preflight
+- loop-home provisioning path in `cli/init.py` / loop preflight
 
 ## Tasks & Acceptance
 

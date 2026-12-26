@@ -43,7 +43,7 @@ unrecoverable instead of degrading immediately.
 **Always:** A run the port reports terminal shows a finished state with a WARN naming the gap
 (mirroring `journal_unreadable`'s own shape) — never a healthy state with no signal. `pyforge-steward`'s
 existing home (`.bmad-loop/runs/20260820-140536-988f`) is the acceptance fixture: it must read as
-finished after this story, with no re-spin.
+finished after this story, with no restart.
 
 **Never:** `cli/status.py` and `core/status.py` learn no bmad-loop journal kind — no
 harness-specific string appears outside the adapter (the seam this story routes through exists
@@ -81,7 +81,7 @@ positive and must never weaken a destructive guard.
 - Given a loop-home run with no `run-launch`/`run-resume` entry, when `_gather_run_journal_facts` returns `launch_pid=None`, then the derivation consults the new `HarnessPort` capability rather than degrading on the spot
 - Given a run the port reports terminal, then the row reports finished with a WARN naming the gap, never a healthy state with no signal
 - Given a run the port cannot classify or reports non-terminal, then the row stays `unknown` and `is_run_live` stays conservatively live
-- Given `pyforge-steward`'s existing home as the acceptance fixture, when this story lands, then it reads as finished without a re-spin
+- Given `pyforge-steward`'s existing home as the acceptance fixture, when this story lands, then it reads as finished without a restart
 
 ## Spec Change Log
 
@@ -141,7 +141,7 @@ itself, and `fleet-picture` can assert that station's liveness again.
 **Type:** feature • **Effort:** M • **Deps:** S-5.1, S-5.8 • **FR/AD:** FR-196; AD-5
 **Surface:** `core/status.py`, `cli/status.py`, `ports/harness.py`, `adapters/harness_bmadloop.py`
 
-**Why now.** `pyforge-steward` has read `UNKNOWN — 18 left, needs re-spin` since 2026-08-20, and
+**Why now.** `pyforge-steward` has read `UNKNOWN - 18 left, needs dispatch` since 2026-08-20, and
 `DW-STATUS-2026-09-08-1` traced it end to end. Its newest loop-home run
 (`.bmad-loop/runs/20260820-140536-988f`) carries 32 journal events in bmad-loop's OWN vocabulary
 — `run-start`, `story-start`, `session-start`/`session-end`, `story-done`, and a graceful
@@ -177,7 +177,7 @@ the adapter
 **Then** the row stays `unknown` and `is_run_live` keeps it conservatively live — this narrows a
 false positive and must not weaken any destructive guard
 **And** `pyforge-steward`'s existing home is the acceptance fixture: it reads as finished after
-this story, without a re-spin
+this story, without a restart
 
 ## Covers
 

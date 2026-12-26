@@ -82,7 +82,7 @@ bounded and idempotent. Close DW-3-12-1 and DW-3-12-3 in `deferred-work-ledger.m
 `resolved:` line naming this story).
 
 **Never:** Do not re-run `policy.compose()` at resume. Do not write bmad-loop's own run state. Do not change the
-spin guards (Story 82.7's surface).
+loop guards (Story 82.7's surface).
 
 </intent-contract>
 
@@ -102,8 +102,8 @@ All under `src/shared/packages/pyforge-marshal/`.
 
 - `src/pyforge/marshal/cli/loop_run.py:647` `_resolve_model_tiering` -- resolves tier, renders, then writes `policy.toml` itself
   (`write_policy_toml` `:771`, MRS-LOOP-015 `:778`); `attempt_loop_wire_layer` follows (`:797`). Only `run_loop` calls it.
-- `cli/loop_run.py:1770` `run_loop` -- tiering call, then the spin guard (`:1773`, 82.7's surface, do not touch), then
-  `mint_run_id` `:1800`, `create_dir_exclusive` `:1806`, launch intent `:1819` (`fsync=True`), `harness.spin` `:1854`.
+- `cli/loop_run.py:1770` `run_loop` -- tiering call, then the loop guard (`:1773`, 82.7's surface, do not touch), then
+  `mint_run_id` `:1800`, `create_dir_exclusive` `:1806`, launch intent `:1819` (`fsync=True`), `harness.launch_loop` `:1854`.
 - `cli/loop_run.py:2058` `_apply_retry_escalation` -- reads on-disk `policy.toml` (`:2105`), takes ceilings from its `[limits]`
   (`:2117-2141`), floor-raises `[adapter].model` and writes via `write_policy_document` (`:2163`, MRS-LOOP-016).
 - `cli/loop_run.py:2412` `run_resume` -- escalation call, then `mint_run_id` `:2426`, `create_dir_exclusive` `:2432`, intent
@@ -124,7 +124,7 @@ All under `src/shared/packages/pyforge-marshal/`.
 - `src/pyforge/marshal/cli/loop_run.py` -- `_resolve_model_tiering` stops writing: it returns `(refuse, plan)` where `plan`
   (a frozen `_TierPolicyWrite`: effective policy, difficulty, adapter, tier resolution, rendered `[limits]`, change record)
   is applied by a new `_write_tier_policy` -- the MRS-LOOP-015 degrade moves there unchanged -- RATIONALE: DW-3-12-3.
-- `cli/loop_run.py` `run_loop` -- apply the plan after the intent append succeeds and before `harness.spin`; the intent
+- `cli/loop_run.py` `run_loop` -- apply the plan after the intent append succeeds and before `harness.launch_loop`; the intent
   payload gains `limits` (plan ceilings, else the on-disk file's, else absent) and `policy_change`
   (`from_model`, `to_model`, `governing_difficulty`, `stories`) when a plan exists.
 - `cli/loop_run.py` -- split `_apply_retry_escalation` into `_plan_retry_escalation` (decide, no write) and
@@ -148,9 +148,9 @@ All under `src/shared/packages/pyforge-marshal/`.
   failed escalation write after a durable intent is therefore reported, not hidden: MRS-LOOP-016 fires, the report says
   `escalated: False`, and the resume outcome carries `escalation_applied: false`.
 - A malformed recorded `limits` counts as "recorded none" and falls back to the on-disk file, like a launch from before this
-  story. A failed spin write after a durable intent can leave the recorded ceilings those of the render that never landed;
+  story. A failed `factory loop` write after a durable intent can leave the recorded ceilings those of the render that never landed;
   MRS-LOOP-015 already says the harness then runs on the prior file, and the same loop home could not run it either way.
-- Deferring the tiering write also stops a refused spin guard (82.7) from leaving a rewritten `policy.toml` behind. That is
+- Deferring the tiering write also stops a refused loop guard (82.7) from leaving a rewritten `policy.toml` behind. That is
   a consequence of the reorder, not a change to the guard.
 - Out of scope: DW-3-12-2 (naming a newly crossing story once already escalated) and DW-3-12-4 (an unwrapped
   `tomlkit.dumps` ahead of the atomic write) stay open; neither is in this story's `Closes:`.
@@ -169,7 +169,7 @@ All under `src/shared/packages/pyforge-marshal/`.
   - `[low]` `[reject]` BH1 launch ceilings can be recorded for a policy.toml that was never written (MRS-LOOP-015) — needs a failed write after a durable intent AND ceilings that differ from the file on disk; an unwritable loop home also defeats the later resume's own write (MRS-LOOP-016); the fix adds a journal field and a branch; accepted in Design Notes and carried to Auto Run Result as a residual risk.
   - `[maybe-false]` `[defer]` BH2 a chained resume judges counters against the launch's ceilings, not those the earlier resume ran under — would settle on whether `bmad-loop resume` re-reads policy.toml or keeps the run's snapshot; if true, medium (unverified); recorded under `deferred`.
   - `[low]` `[reject]` BH3 the resume intent's `escalated` now means "planned" — the intent mandated by this story is write-ahead by definition and `escalation_applied` on the outcome carries the fact; no consumer reads the field (dispatch.py's `escalated` is its own entry); a rename is public surface.
-  - `[low]` `[reject]` BH4 spin has no `escalation_applied` equivalent — before this story the spin write left no journal record at all; the finding stays in the report as MRS-LOOP-015; a new outcome field is public surface for an unlikely failure.
+  - `[low]` `[reject]` BH4 `factory loop` has no `escalation_applied` equivalent — before this story the `factory loop` write left no journal record at all; the finding stays in the report as MRS-LOOP-015; a new outcome field is public surface for an unlikely failure.
   - `[low]` `[reject]` BH5 `policy_change` appears when nothing changes and names only the dev stage — a from==to record is accurate, and the outcome entry already journals `resolved_models` for every stage; the contract asks for "from and to model".
   - `[false]` `[reject]` BH6 no recorded evidence for AC6 or the verification commands in the spec — the Triage Log and Auto Run Result are written by this step; the evidence is recorded below.
   - `[low]` `[patch]` BH7 stale references to `_apply_retry_escalation` — the only live one was the docstring at test_loop_run.py:3239, fixed; the ledger rows, tickets.toml story sections, change-history and the dream are dated history and stay.
@@ -178,7 +178,7 @@ All under `src/shared/packages/pyforge-marshal/`.
   - `[false]` `[reject]` BH10 spec-surface stamp left pending — `scripts/spec_surface_reconcile.py` and `spec-surface-check` both exit 0; the run forbids `--write-baseline`; both memlogs name every governed path changed.
   - `[low]` `[reject]` BH11 API-shape nits (tuple return, frozen dataclass holding dicts, a second policy read, a redundant `int()`) — cosmetic; no caller can diverge.
   - `[false]` `[reject]` EC1 `tier_plan.limits` None falls back to the on-disk file while a rewrite is pending — `render_policy_toml` seeds both `[limits]` keys unconditionally and refuses a value below 1, so `limits` is non-None whenever a plan exists.
-  - `[low]` `[reject]` EC2 a failed `_write_tier_policy` leaves limits and `policy_change` journaled with no spin outcome field — same root cause as BH1 and BH4.
+  - `[low]` `[reject]` EC2 a failed `_write_tier_policy` leaves limits and `policy_change` journaled with no loop outcome field — same root cause as BH1 and BH4.
   - `[low]` `[reject]` EC3 policy.toml edited between the plan read and the write — a read-modify-write race that existed before; the window grew by one directory creation and one append; the fix re-reads and compares.
   - `[low]` `[reject]` EC4 `from_model` is read at plan time, not at the write — same root cause as EC3.
   - `[low]` `[reject]` EC5 a crash between the resume intent and the write leaves `escalated: true` unapplied — inherent in a write-ahead intent; same root cause as BH3.
@@ -192,13 +192,13 @@ All under `src/shared/packages/pyforge-marshal/`.
   - `[low]` `[reject]` EC13 the Design Notes sentence "the same loop home could not run it either way" is imprecise — the fix is editing this build's spec; the underlying mismatch is BH1.
   - `[low]` `[reject]` EC14 "no model change exists without a record" overstates, since `policy_change` is dev-only — the outcome's `resolved_models` records every stage; same root cause as BH5.
   - `[low]` `[patch]` VG1 the resume launch-failure outcome's `escalation_applied` is unpinned (removing it left test_loop_run.py green, mutation-demonstrated by the layer) — fixed: `test_resume_launch_failure_outcome_carries_escalation_applied` (write took effect, write failed); mutation D (the field removed from that branch) fails both cases on two runs.
-  - `[medium]` `[patch]` VG2 nothing pins that the policy.toml write lands before `harness.spin` / `harness.resume` (deferring both writes past the spawn left the suite green, mutation-demonstrated by the layer) — fixed: the two ordering tests log the write to the shared `events` list and assert it precedes "spin" / "resume".
-  - `[low]` `[reject]` IA1 `escalated` means "attempted" in the intent and spin has no applied flag — same root cause as BH3 and BH4.
+  - `[medium]` `[patch]` VG2 nothing pins that the policy.toml write lands before `harness.launch_loop` / `harness.resume` (deferring both writes past the spawn left the suite green, mutation-demonstrated by the layer) — fixed: the two ordering tests log the write to the shared `events` list and assert it precedes "loop" / "resume".
+  - `[low]` `[reject]` IA1 `escalated` means "attempted" in the intent and `factory loop` has no applied flag — same root cause as BH3 and BH4.
   - `[false]` `[reject]` IA2 `policy_change` attaches whenever a plan exists, not only when the model changes — same as EC8.
   - `[low]` `[reject]` IA3 loop's from/to model is dev-stage only and `stories` is the whole preview — same root cause as BH5; the story spec's "stories that triggered it" are the selected stories the render was resolved for.
   - `[low]` `[reject]` IA4 recorded ceilings may not be what the harness ran under after a degraded write — same root cause as BH1.
   - `[low]` `[reject]` IA5 other policy.toml writers (config, refresh, adapters) stay unjournaled — pre-existing, operator-initiated re-renders; the Approach scopes the journaling to the two launching commands.
-  - `[false]` `[reject]` IA6 AC6 mutation evidence is prose only — re-verified this pass: mutations A (ceilings from the on-disk file only), B (resume writes at plan time) and C (spin writes inside the tiering decision) fail 4, 5 and 3 tests in test_loop_run.py; D fails the 2 new cases.
+  - `[false]` `[reject]` IA6 AC6 mutation evidence is prose only — re-verified this pass: mutations A (ceilings from the on-disk file only), B (resume writes at plan time) and C (`factory loop` writes inside the tiering decision) fail 4, 5 and 3 tests in test_loop_run.py; D fails the 2 new cases.
   - `[false]` `[reject]` IA7 AC1 and AC2 are tested at `run_resume`, not through argparse — `test_resume_cli_accepts_slug_and_format` asserts `args.handler is run_resume` (test_loop_run.py:3124), a one-hop mapping.
 
 ## Auto Run Result
@@ -233,11 +233,11 @@ All exit codes read directly, never through a pipe, on the patched tree:
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` -- exit 0, 10033 passed, 1 skipped, 12 deselected.
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` -- exit 0, 130 passed, 3 skipped.
 - `pixi run --frozen -e pyforge-guild lint-types`, `spec-surface-check`, `story-status-check`, `deferred-work-check` -- exit 0 each; `python scripts/spec_surface_reconcile.py` -- exit 0 ("every tracked file governed or allowlisted; no drift").
-- Mutation checks (AC6), each applied to `cli/loop_run.py`, `test_loop_run.py` run, source restored and byte-compared: A (ceilings from the on-disk file only) 4 failed; B (resume writes at plan time) 5 failed; C (spin writes inside the tiering decision) 3 failed; D (`escalation_applied` dropped from the launch-failure outcome) 2 failed on two runs.
+- Mutation checks (AC6), each applied to `cli/loop_run.py`, `test_loop_run.py` run, source restored and byte-compared: A (ceilings from the on-disk file only) 4 failed; B (resume writes at plan time) 5 failed; C (`factory loop` writes inside the tiering decision) 3 failed; D (`escalation_applied` dropped from the launch-failure outcome) 2 failed on two runs.
 
 ### Residual risks
 
-- **Degraded spin write.** If `_write_tier_policy` fails (MRS-LOOP-015) after the durable intent, the journaled `limits` and `policy_change` describe a render that never landed, the harness runs on the prior file, and no spin outcome field says so. Rejected as low (BH1, BH4, EC2, EC12, IA4): it needs a failed write plus differing ceilings, and a loop home too broken to write is too broken for the later resume's own write. The Design Notes sentence "the same loop home could not run it either way" overstates this; it does not hold when the failure is transient.
+- **Degraded `factory loop` write.** If `_write_tier_policy` fails (MRS-LOOP-015) after the durable intent, the journaled `limits` and `policy_change` describe a render that never landed, the harness runs on the prior file, and no loop outcome field says so. Rejected as low (BH1, BH4, EC2, EC12, IA4): it needs a failed write plus differing ceilings, and a loop home too broken to write is too broken for the later resume's own write. The Design Notes sentence "the same loop home could not run it either way" overstates this; it does not hold when the failure is transient.
 - **Wire overlay and chained-resume ceilings** are the two deferred items above.
 - **Review-pass history.** An auto-checkpoint commit (`b0673f5108`) captured mutation A while it was applied; the next checkpoint (`144c224471`) holds the restored file. `HEAD` has no tree difference against the last pre-mutation commit (`af06ac1750`).
 
@@ -251,7 +251,7 @@ So that a re-rendered policy cannot cancel an escalation the story earned, and n
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** Story 3.12 (FR-183; AD-26, AD-28); `spec-pyforge-marshal` MARSHL-CAP-20
 (a struggling story's next attempt runs under a stronger model) and MARSHL-CAP-19 (the model-tiering policy write) • **Surface:**
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` (`run_loop`, `run_resume`,
-`_apply_retry_escalation`, `_resolve_model_tiering`), `src/shared/packages/pyforge-marshal/tests/unit/` (the spin tests)
+`_apply_retry_escalation`, `_resolve_model_tiering`), `src/shared/packages/pyforge-marshal/tests/unit/` (the loop tests)
 **Given** a run launched under `max_dev_attempts = 2` whose story deferred after two attempts, and a loop-home
 `policy.toml` re-rendered since with `max_dev_attempts = 4`
 **When** `marshal factory resume` runs

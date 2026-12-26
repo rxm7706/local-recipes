@@ -17,7 +17,7 @@ risk: low
 Minted 2026-09-24 from the station Dream's token-economy sub-thread, 2026-09-24 entry. Story 28.32 (done,
 fleet rollout) deliberately rolled out only `derived-context`+`output` to all 8 stations, leaving
 `wire`+`structure-graph` declared-off pending two named blockers — Story 28.31 (dispatch-worktree
-provisioning-cost spike) and Story 28.33 (spin reference wiring). Both shipped (2026-09-10 and
+provisioning-cost spike) and Story 28.33 (loop reference wiring). Both shipped (2026-09-10 and
 2026-09-20), but nobody returned to finish 28.32's own deferred scope. A new epic because Epic 28 is
 `done` (a done key never moves). **HARD boundaries:** deletion, not addition — the 3 declared
 `[context.X]` blocks each station carries are byte-identical no-ops against `policy-defaults.toml`'s

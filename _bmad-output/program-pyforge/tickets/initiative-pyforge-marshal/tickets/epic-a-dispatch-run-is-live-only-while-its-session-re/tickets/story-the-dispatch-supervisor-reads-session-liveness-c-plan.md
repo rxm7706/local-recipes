@@ -463,7 +463,7 @@ under `src/shared/packages/pyforge-marshal/` unless they start with `scripts/` o
 - The tests that asserted the stale-run `064` now assert `065`:
   - `tests/unit/test_dispatch_stale_worktree.py`: the guard test, renamed
     `test_the_guard_neither_raises_nor_refuses_on_a_stale_run_and_warns_mrs_disp_065`, plus the own-story test and
-    the spin test;
+    the loop test;
   - `tests/unit/test_dispatch_station_guard.py`: `test_a_stale_run_on_the_station_warns_mrs_disp_064_and_dispatch_proceeds`
     is renamed `..._warns_mrs_disp_065_...`. The iteration-1 M3 entry below names it by its old name.
 - That CLI test now also asserts that exactly one finding names the stale run, coded `065`, and that every `064`
@@ -525,7 +525,7 @@ branches). Each is information only.
 |---|---|
 | `_is_dispatch_session_alive` returns false for a dead leader before any group read (m1) | the m1 test (1) |
 | `_ensure_dispatch_supervision` without the stale refusal (m2) | the m2 test, `resume` and `attach` (2) |
-| The stale-run WARN back on `MRS-DISP-064` (N1) | the guard, own-story and spin tests; the CLI stale-run test (4) |
+| The stale-run WARN back on `MRS-DISP-064` (N1) | the guard, own-story and loop tests; the CLI stale-run test (4) |
 | The stale run reported under both `065` and `064` (N1) | the same four; the CLI test fails on the new "exactly one finding names the run" assertion (4) |
 | The stale early return drops the in-flight list (I1) | the I1 test (1) |
 | The row skips the in-flight list when no overlay applies (I1) | the I1 test (1) |
@@ -668,7 +668,7 @@ mutated.
 | No identity check in the fallback | AC3 reused pid (unreadable start, cmdline not the binary); the binary-match tests (5) |
 | Drop the divergence rule for `story_merged_on_main` | AC6 templated-key test; AC1 merge assertion; the subject oracle; the follow-up real-git test (4) |
 | Skip the finalize after a dirty exit | AC1; AC4 (both); AC7 `test_supervisor_finalizes_verifies_and_lands_a_finished_harness_session`; 16 more (20) |
-| Drop the vanished-worktree rule | AC8 guard, readers, candidate 86.6, spin; AC9 status JSON and text; the CLI dispatch test (9) |
+| Drop the vanished-worktree rule | AC8 guard, readers, candidate 86.6, loop; AC9 status JSON and text; the CLI dispatch test (9) |
 | `_live_dispatch_evidence` raises again | AC8 broken-worktree test; the rule-disabled test (2) |
 | Drop the pid-reuse rule (M4) | the fake and real-host reused-pid tests; two Story 83.1 tests (4) |
 | Overlay a stale latest run in status (M1) | AC9 JSON and text; AC8 overlay reader (3) |

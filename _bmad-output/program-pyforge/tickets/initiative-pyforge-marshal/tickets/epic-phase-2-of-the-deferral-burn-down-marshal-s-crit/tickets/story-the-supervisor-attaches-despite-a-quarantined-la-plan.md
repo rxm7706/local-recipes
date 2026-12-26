@@ -359,7 +359,7 @@ Status: done
 - `src/pyforge/marshal/supervisor/__main__.py` -- unproven attach, signal handling, held descriptor, per-tick integrity check, `_fail_closed`, torn-tail terminator, module docstring.
 - `src/pyforge/marshal/cli/loop_run.py` -- `_journal_supervisor_spawn` for launch and resume, and the corrected `_writer_id` docstring.
 - `src/pyforge/marshal/core/findings.py`, `src/pyforge/marshal/core/verdict.py` -- `MRS-SUPV-011`, `MRS-SUPV-012`, `MRS-SUPV-013` and `MRS-LOOP-018`, all WARN.
-- `tests/unit/test_supervisor.py`, `test_publisher.py`, `test_loop_run.py`, `test_fs_local.py`, `test_findings.py` and `tests/meta/test_ad11_write_boundary.py` -- one test per acceptance criterion, real-`LocalFs` tamper tests, and the pins that counted two spin appends (now three).
+- `tests/unit/test_supervisor.py`, `test_publisher.py`, `test_loop_run.py`, `test_fs_local.py`, `test_findings.py` and `tests/meta/test_ad11_write_boundary.py` -- one test per acceptance criterion, real-`LocalFs` tamper tests, and the pins that counted two loop appends (now three).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- four rows closed with `resolved:` lines.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` and `.../spec-pyforge-core/.memlog.md` -- surface-reconcile `event` entries naming every governed path changed. No baseline was stamped.
 
@@ -430,7 +430,7 @@ MARSHL-CAP-2 (a run is watched from outside by something the session cannot disa
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py`,
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`,
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`,
-`src/shared/packages/pyforge-marshal/tests/unit/` (the supervisor and spin tests)
+`src/shared/packages/pyforge-marshal/tests/unit/` (the supervisor and loop tests)
 **Given** a Marshal-started run whose `run-launch` journal line `core.journal.fold` quarantines
 **When** the supervisor starts (`supervisor/__main__.py:928-967`, today an inert `return 0` with one stderr line)
 **Then** it attaches and supervises, journaling a `supervisor-attach` that carries the quarantine count and a new MRS-SUPV

@@ -88,7 +88,7 @@ deferred:
 
 
 **Approach:** copy scribe Story 44.11's method. The persona and the run-watch skill read v7 (the first build's commits, from the
-lane `v7-w2-marshal-q`, cherry-picked); the brief is re-pointed (contract and glossary at their ticket-tree place, spin parked in
+lane `v7-w2-marshal-q`, cherry-picked); the brief is re-pointed (contract and glossary at their ticket-tree place, `factory loop` parked in
 the description, version 0.1.5, a Carry note and the body's layout); the skill is rebuilt from it with `skf-update-skill` and
 exported with `skf-export-skill` (headless, by a Sonnet helper session on the lane; no hand edit of the skill's generated text but
 the one Overview sentence named below); its body is reshaped, then sharded with `skf-shard-body.py`, to fit skill-check's limits; the
@@ -110,7 +110,7 @@ Stories 164.2, 164.7, 164.9 and 165.4 (done). Flag: none (a chore).
 2. **The harness folder in tests.** Marshal's package names `.claude/skills/` in 171 places because the adapter projection writes the
    harness folders (its own domain), so the package-wide "names no harness skill path" check scribe added has no meaning here; this
    Story holds the persona's files, the run-watch skill, the compiled skill, its brief and the Skill Forge compile path instead.
-3. **The deferred rows this Story closes** (the ledger is the lead's): DW-marshal-139-7-5 (the `cli/loop_run.py` citation and the spin
+3. **The deferred rows this Story closes** (the ledger is the lead's): DW-marshal-139-7-5 (the `cli/loop_run.py` citation and the `factory loop`
    sentences), DW-marshal-139-12 (the `resolve` prose and the six `idmap` signatures), DW-marshal-139-13-4 (`retrieve` and `refresh`),
    DW-marshal-139-17-3 (the marker fallback) and, for the comments and docstrings it names, DW-marshal-139-13-7 (the last entry of
    deferral 3 above stays open).

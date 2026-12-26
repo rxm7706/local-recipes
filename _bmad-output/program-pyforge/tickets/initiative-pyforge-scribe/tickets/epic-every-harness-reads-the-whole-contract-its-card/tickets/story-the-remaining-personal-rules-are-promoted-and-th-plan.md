@@ -68,7 +68,7 @@ The 16, each with its ground from the classification of 2026-11-29 (`04-memory-c
 | `feedback_dispatch_merges_past_nonrequired_red_checks` | premise fixed by marshal Story 80.1: landing waits for every PR check |
 | `feedback_dream_level_only_consolidation` | completed by the one-chain consolidation and archive mop (2026-10-26/27) |
 | `feedback_emit_full_contract_or_nothing` | the dashboard generator it names no longer exists |
-| `feedback_factory_spin_does_not_serialize` | guard shipped: `cli/loop_run.py:1886` refuses a second spin against a live loop home |
+| `feedback_factory_spin_does_not_serialize` | guard shipped: `cli/loop_run.py:1886` refuses a second loop run against a live loop home |
 | `feedback_marshal_dispatch_completion_false_positive` | self-marked FIXED 2026-08-28 (PR #900, Story 22.10) |
 | `session_2026-08-02_dashboard_clarity_and_artifact_commit` | a session log of 2026-08-02; the generator it names is gone |
 

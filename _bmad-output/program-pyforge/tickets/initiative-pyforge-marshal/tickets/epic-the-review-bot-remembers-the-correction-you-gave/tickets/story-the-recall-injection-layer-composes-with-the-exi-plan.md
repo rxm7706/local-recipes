@@ -14,7 +14,7 @@ deferred:
       augment_bmad_loop_session_prompt_with_recall (pre-existing 47.1/47.2 seam).
     evidence: |-
       Layer gate is implemented when context_layers is supplied; None keeps
-      backward-compatible enabled behavior until spin/dispatch wires the payload.
+      backward-compatible enabled behavior until loop/dispatch wires the payload.
     location: >-
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
     severity: medium

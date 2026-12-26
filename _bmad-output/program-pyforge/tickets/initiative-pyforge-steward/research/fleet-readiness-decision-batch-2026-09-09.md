@@ -219,7 +219,7 @@ pass found twelve more `done`-but-not-in-effect capabilities with no vessel:
 
 | Capability | Owner | Evidence |
 |---|---|---|
-| `adaptive-model-tiering` (fed on 2 of 8 stations; floor-raise only on spin) | marshal | Unifying table row, corrected 2026-09-09 |
+| `adaptive-model-tiering` (fed on 2 of 8 stations; floor-raise only on `factory loop`) | marshal | Unifying table row, corrected 2026-09-09 |
 | `risk-tiered-review-depth` (zero callers) | marshal | `core/gate.py:724,768` |
 | `marshal-parallel-dispatch-fanout` (`max_parallel = 1` everywhere; no live wave) | marshal | `cli/dispatch.py:902` |
 | two Epic-20 watchdogs + Story 3.12 floor-raise observe `~/.bmad-loops`, dormant since 2026-08-22 | marshal | marshal-A headline |

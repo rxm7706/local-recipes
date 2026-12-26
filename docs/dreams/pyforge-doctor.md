@@ -2231,7 +2231,7 @@ the whole landscape visible in one place first.
 **Exemplar is the load-bearing concept, not one category among six —
 and it already has a real document, not just a memory of one.**
 `_bmad-output/EXEMPLAR-STANDARD.md` (see Category 5) designates
-`pyforge-atlas` as the exemplar for the whole planning-artifact shape and
+`initiative-pyforge-mason` as the exemplar for the whole planning-artifact shape and
 states the invariants + conformance table that define "done and clean"
 structurally, fleet-wide. Categories 1-4 and 6 answer "is X true /
 tracked / fresh / bug-free" — necessary, but none of them say what "fully
@@ -2325,7 +2325,7 @@ the evidence.
   stations' `loop/pyforge-<slug>` branches 55-60 commits behind
   `origin/main` (confirmed pure ancestors, fast-forwarded by hand after
   explicit user authorization). Nothing watches for this — a station
-  could re-spin from a stale branch and silently miss weeks of fixes to
+  could restart from a stale branch and silently miss weeks of fixes to
   shared infrastructure (the exact `spec-django-accelerator-framework`
   spec-surface-drift-blind bug earlier this session was independently
   rediscovered by 3 stations *because* their branches hadn't caught up).
@@ -2364,14 +2364,14 @@ has already designated several artifacts as the standard other work
 should match.
 
 **The primary one is not a memory entry — it's a real, structured
-document: `EXEMPLAR-STANDARD.md`.** It designates `pyforge-atlas`'s
-planning tree as the single exemplar for the entire 16-stage
+document: `EXEMPLAR-STANDARD.md`.** It designates `initiative-pyforge-mason`
+as the single exemplar for the entire 16-stage
 Dream-to-Code chain (Dream · Deck · Spec · Rsch · Brief · PRD · UX ·
-Arch · Context · Epics · Sprint · TEA · Gates · Code · Tested · Retro),
-states five binding invariants (INV-0..INV-5 — one Spec per Dream, one
+Arch · Context · Epics · Sprint · TEA · Gates · Code · Verified · Retro),
+states six binding invariants (INV-0..INV-5 — one Spec per Dream, one
 build-tree shape, detector self-ownership, one canonical convention
-register), carries an explicit conformance table scoring every other
-station against it, and names doctor's `dream-chain` detector as the
+register), carries an explicit conformance table scoring every
+initiative against its requirements, and names doctor's `dream-chain` detector as the
 mechanical arbiter.
 
 This is not aspirational prose — it's the closest thing this repo has to

@@ -588,7 +588,7 @@ the *work* itself.
    hour and left 98 tips reachable from nothing, 83 of them under no protected name. The upstream engine
    prunes the prefix this repo parked durable work under, and a detector's printed remedy minted 682 public
    tags without review, 23 of which re-preserved purged history.
-2. **Solution, extended.** One rule in every mode Marshal runs (spin, dispatch on every harness, drain, bare
+2. **Solution, extended.** One rule in every mode Marshal runs (loop, dispatch on every harness, drain, bare
    bmad-loop under its rendered policy, the build skills, hand rebuilds): work outlives its working copy only
    as a commit reachable from an annotated `preserve/` tag, written by one grammar module in `pyforge.core`,
    pushed only through a content gate, and never deleted; retirement keeps reachability. Steward co-governs

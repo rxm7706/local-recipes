@@ -59,9 +59,9 @@ next one.
    *Instance:* defer, `DW-marshal-116-4-1`; Story 116.5's render moves markers only. *Prevention:* a contract change a
    review finds is minted into a story that owns the Spec's memlog and render, never left to a closer whose spec does
    not name it.
-3. **Three registered finding codes have no verdict-lattice member.** Source: `spec-114-3-...` § Planned deferral;
-   `contract.md` rows `MRS-CHAIN-005`, `MRS-PREFLIGHT-016`, `MRS-REFRESH-008` read `unclassified`;
-   `grep -n` of the three in `core/verdict.py` prints nothing (2026-11-13). `classify` raises `ValueError` on them.
+3. **Two registered finding codes have no verdict-lattice member.** Source: `spec-114-3-...` § Planned deferral;
+   `contract.md` rows `MRS-CHAIN-005` and `MRS-PREFLIGHT-016` read `unclassified`;
+   `grep -n` of the two in `core/verdict.py` prints nothing (2026-11-13). `classify` raises `ValueError` on them.
    *Instance:* defer, `DW-marshal-114-3-2`. *Prevention:* `tests/meta/test_public_contract.py` already reds the
    Verdict cell when a row is added, so the fix cannot land half-done.
 4. **Story 46.2 shipped without the flag it declared.** Source: `spec-114-1-...` § Integrator note (BUILD-3 gate):
@@ -167,7 +167,7 @@ All proposed; none is applied by this retrospective.
 | # | Action | Owner | Kind |
 |---|---|---|---|
 | 1 | Amend `spec-pyforge-marshal:MARSHL-CAP-305`'s guard clause to name the off-tree start (memlog change entry and render), closing `DW-marshal-116-4-1`. | marshal (next Spec story) | spec reconciliation |
-| 2 | Add `_CLASSIFY_TABLE` rows for `MRS-CHAIN-005`, `MRS-PREFLIGHT-016`, `MRS-REFRESH-008` and update `contract.md`'s Verdict cells, closing `DW-marshal-114-3-2`. | marshal | remediation |
+| 2 | Add `_CLASSIFY_TABLE` rows for `MRS-CHAIN-005` and `MRS-PREFLIGHT-016` and update `contract.md`'s Verdict cells, closing `DW-marshal-114-3-2`. | marshal | remediation |
 | 3 | Drop the two dead `ALLOW` entries in `test_spec_names_live_paths.py`, closing `DW-marshal-114-2-3`. | marshal | remediation |
 | 4 | Let `scripts/deferred_work_intake.py --project` accept the long project slug, or mint acceptance text with the short one; a Story under the Spec that owns the script. | the script's owning Spec | tooling |
 | 5 | Mint acceptance commands by running each once on the branch (`--frozen`, a baseline at the story's own parent) (finding 11). | marshal (plan mint) | process lesson |

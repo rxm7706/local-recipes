@@ -131,7 +131,7 @@ Parent: `spec-pyforge-marshal:MARSHL-CAP-304` (memlog 2026-11-10; rendered by St
 
 ## Planned deferral (written at build)
 
-- Three registered finding codes have no lattice member: `pyforge.marshal.core.verdict.classify` raises `ValueError` for `MRS-CHAIN-005` (emitted by `cli/planning.py`), `MRS-PREFLIGHT-016` (`cli/init.py`) and `MRS-REFRESH-008` (`cli/refresh.py`), so a verdict computed over any of them raises instead of projecting an exit code (spec-pyforge-marshal:MARSHL-CAP-13, marshal's AD-31: `classify` is meant to be total). The fix is a `_CLASSIFY_TABLE` row for each in `core/verdict.py`, outside this story's surface; `contract.md` records the three as `unclassified`, so the row that fixes them also changes their *Verdict* cell and `test_public_contract.py` reds until it does. The station closer (Story 116.5) writes the ledger row.
+- Two registered finding codes have no lattice member: `pyforge.marshal.core.verdict.classify` raises `ValueError` for `MRS-CHAIN-005` (emitted by `cli/planning.py`) and `MRS-PREFLIGHT-016` (`cli/init.py`), so a verdict computed over either of them raises instead of projecting an exit code (spec-pyforge-marshal:MARSHL-CAP-13, marshal's AD-31: `classify` is meant to be total). The fix is a `_CLASSIFY_TABLE` row for each in `core/verdict.py`, outside this story's surface; `contract.md` records both as `unclassified`, so the row that fixes them also changes their *Verdict* cell and `test_public_contract.py` reds until it does. The station closer (Story 116.5) writes the ledger row.
 
 ## Criteria (Story 114.3)
 

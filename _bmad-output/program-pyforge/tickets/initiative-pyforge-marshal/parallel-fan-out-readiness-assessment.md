@@ -118,10 +118,10 @@ the spawn shape: `run_loop`'s order-of-operations names `ProcessPort.spawn_detac
 supervisor sidecar "as the LAST step, whether or not the outcome append itself succeeded"
 (`cli/loop_run.py:41-43`), and Story 3.4's own paragraph spells out exactly what that launches:
 "`spawn_detached` launches `python -m pyforge.marshal.supervisor <home> <slug> <run_id>
-<spin_result.pid> <supervisor_log>` detached" (`cli/loop_run.py:48-50`) -- one sidecar process spawned
-per successful spin invocation, watching that invocation's one `harness.spin()` PID.
+<launch_result.pid> <supervisor_log>` detached" (`cli/loop_run.py:48-50`) -- one sidecar process spawned
+per successful `factory loop` invocation, watching that invocation's one `harness.launch_loop()` PID.
 
-**No registry of live supervisors, and no concurrent-spin guard.** `run_loop`'s own precondition
+**No registry of live supervisors, and no concurrent-loop guard.** `run_loop`'s own precondition
 chain (`cli/loop_run.py:1166-1466`, `MRS-LOOP-001` slug shape, `MRS-LOOP-002` loop home provisioned,
 `MRS-LOOP-005` story feed readable) checks nothing about whether another `marshal factory loop`
 is already running against the *same* loop home. Nothing in this tree maintains a registry of

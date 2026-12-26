@@ -19,7 +19,7 @@ declared_low_risk: true
 
 **Problem:** Marshal's unattended MARSHL-CAP-4 land path (`gate_mode: none`) can commit, push, open a PR, verify, and merge a story entirely on its own when nothing needs operator judgment. The operator's own primary checkout has no signal this happened and silently drifts behind `origin/main` — discovered live 2026-09-10 only because the operator happened to run an explicit `git fetch` + `rev-list --count`. `fleet_picture.py` already detects this exact class of staleness for loop homes (`loop_home_staleness()`), just not for the one checkout that matters most: the operator's own.
 
-**Approach:** Add a small, symmetric `primary_checkout_staleness()` function using the same live-fetch-then-`rev-list --count` idiom as `loop_home_staleness()`, and surface it as its own ATTENTION line. Use a much lower threshold than loop homes' `STALE_BEHIND_THRESHOLD = 20` — any drift on the primary checkout is worth surfacing (it's where the next push/merge/worktree-creation happens), unlike a loop home which only matters right before its next spin.
+**Approach:** Add a small, symmetric `primary_checkout_staleness()` function using the same live-fetch-then-`rev-list --count` idiom as `loop_home_staleness()`, and surface it as its own ATTENTION line. Use a much lower threshold than loop homes' `STALE_BEHIND_THRESHOLD = 20` — any drift on the primary checkout is worth surfacing (it's where the next push/merge/worktree-creation happens), unlike a loop home which only matters right before its next loop run.
 
 ## Boundaries & Constraints
 
@@ -101,7 +101,7 @@ happens.
 behind origin/main — run `git pull`"), on its own line separate from the per-loop-home staleness
 lines, using a lower threshold than loop homes' 20 (any drift on the operator's own working
 checkout is worth surfacing immediately, unlike a loop home which only matters right before its
-next spin)
+next loop run)
 **And** a checkout already current with `origin/main` produces no such line
 **And** the check live-fetches before measuring and degrades silently on any fetch/rev-list
 failure (network error, no `origin` remote, detached HEAD) — the same fault-tolerant idiom

@@ -99,7 +99,7 @@ launch machinery (`run_loop`, `run_attach`, `run_resume`) stays, unreached, for 
 and `marshal status` give each home `home_state: "parked"` and the reason; `marshal refresh` reports its render step
 `skipped` with the reason and never calls `write_policy_toml`; `marshal preflight` reports the parked finding in place
 of the story-feed check and its Tier-3 drift check; `marshal config --write-harness-policy` refuses with the same code.
-The Tier-3 paths of spin, the supervisor and retire answer through `pyforge.core.planning_store.execution_dir`.
+The Tier-3 paths of `factory loop`, the supervisor and retire answer through `pyforge.core.planning_store.execution_dir`.
 
 Ledger key: `139-7-factory-spin-refuses-by-name-and-the-loop-homes-are-parked`. Type / Effort / Deps: chore / M /
 steward:S-164.8 (done on this tree). Flag: none (a chore).
@@ -169,7 +169,7 @@ steward:S-164.8 (done on this tree). Flag: none (a chore).
 
 ## Acceptance Criteria
 
-**Given** the rendered policy names `[stories] source = "sprint-status"`, spin checks the feed through
+**Given** the rendered policy names `[stories] source = "sprint-status"`, `factory loop` checks the feed through
 `HarnessPort.story_feed_error` and `story_feed_keys`, and there are eight loop homes
 **When** the three verbs refuse with one registered finding naming the reason and both conditions; `marshal homes` and
 `marshal status` give each home `parked`; `marshal refresh` fast-forwards and skips the render; `marshal preflight`

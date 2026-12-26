@@ -231,7 +231,7 @@ None is edited here. The closer (Story 116.5 / 58.4) or each file's owner can re
   `specs/spec-54-1-*.md`, `test-architecture.md` (352) and `docs/governance/flag-inventory/pyforge-marshal.md`
   (MARSHL-CAP-132, MARSHL-CAP-134) cite it too. So do `scripts/.spec-surface-baseline.json` and the history in the steward
   research and proposal files. The module still exists at that path.
-- Node id moved. `docs/dreams/pyforge-marshal.md:1481` and
+- Node id moved. `docs/dreams/pyforge-marshal.md:1471` and
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-local-preflight-judges-marshal-s-tests-the-w/tickets/story-two-marshal-tests-stop-failing-every-local-prefl-plan.md`
   (lines 44 and 118; 118 is a runnable command) cite
   `tests/unit/test_dispatch_verification.py::test_evaluate_dispatch_verification_pre_existing_packaging_gate_warns`.
@@ -326,7 +326,7 @@ An independent reviewer failed the first build. Each finding, then what this rou
    them in 116.3's modules. The paragraph names all 36 other tests, their 8 modules and the read each one makes,
    and hands them to Story 116.4. No test changed. The reviewer is right. The first copy imported `pyforge.marshal`
    from the worktree's editable install, which hid these reads.
-3. **Minor.** Where: `docs/dreams/pyforge-marshal.md:1481`, marshal `specs/spec-98-1-*.md` (44, 118), steward
+3. **Minor.** Where: `docs/dreams/pyforge-marshal.md:1471`, marshal `specs/spec-98-1-*.md` (44, 118), steward
    `tickets.toml:3171` and `specs/spec-48-1-*.md`. Problem: they cite node ids or paths that moved, and the outside list
    omitted them. Fixed: *Outside this story's files* now lists them, and a `git grep` of every moved test name
    across tracked files adds the rest. Each entry says whether it still resolves. With finding 1's fix, every

@@ -105,7 +105,7 @@ output-compression (MARSHL-CAP-176) and contract artifacts are untouched.
 
 - 2026-08-30: drafted from tickets.toml Epic 28 for fleet-drain preflight (Dream/Spec chain: docs/dreams/marshal-token-economy.md → spec-marshal-token-economy)
 - 2026-08-30: ladder made compression-only — the original "may lower the model floor" clause conflicted with spec-adaptive-model-tiering's floor-raise-only constraint (found in the tiering/strategy fold-in analysis)
-- 2026-09-01: implemented MARSHL-CAP-181 — compression ladder in supervise/supervisor/policy/spin; added meta seam guard + sidecar test; status blocked pending verification commands (agent shell unavailable)
+- 2026-09-01: implemented MARSHL-CAP-181 — compression ladder in supervise/supervisor/policy/loop_run; added meta seam guard + sidecar test; status blocked pending verification commands (agent shell unavailable)
 - 2026-09-01: bmad-agent-dev re-run — static review confirms AC coverage; verification still blocked (shell rejected in session)
 - 2026-09-01: bmad-agent-dev Cursor dispatch — implementation confirmed present; verification still blocked (shell rejected in session)
 - 2026-09-01: bmad-agent-dev Cursor dispatch (completion) — verification green for story AC coverage + pyforge-deps-test; full suite has one pre-existing CFE drift meta failure (deferred)

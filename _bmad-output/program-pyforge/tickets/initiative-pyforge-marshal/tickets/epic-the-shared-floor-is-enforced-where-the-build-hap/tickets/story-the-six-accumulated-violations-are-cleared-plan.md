@@ -26,7 +26,7 @@ declared_low_risk: false
 **Always:**
 - `pyforge-core-test` → 0 failed; `pyforge-marshal-test`, `pyforge-warden-test`, `pyforge-testing-kit-test` and `pyforge-deps-test` stay green.
 - Every re-parented class keeps every existing base (`RuntimeError` / `Exception`) so `except RuntimeError` / `except Exception` sites behave identically; each gains an `issubclass(X, PyforgeError)` + original-base pin test (the `test_seed_error_is_a_pyforge_error_and_an_exception` pattern). Verified during planning: no `except PyforgeError` clause in marshal (`cli/dispatch.py:452` — skill-deploy file ops) or warden (`config.py`, `sbom.py`) lies on a path that raises any of the four, so nothing widens.
-- `_mint_local_token` and `_sync_status_step` keep their observable contracts: non-zero exit → `RuntimeError(message)` / `MRS-REFRESH-008` finding exactly as today; a launch failure (`ProcessError`) maps to the same outcome the raw `OSError`/`TimeoutExpired` did.
+- `_mint_local_token` keeps its observable contract: non-zero exit → `RuntimeError(message)` exactly as today; a launch failure (`ProcessError`) maps to the same outcome the raw `OSError`/`TimeoutExpired` did.
 - The testing-kit opt-out carries an inline comment in `_EXEMPT_RELATIVE_PATHS` naming the capability gap (stdlib leaf by declaration) — the same shape as the five existing file-level exemptions.
 - Tests fake `PosixProcess.run` via `monkeypatch.setattr(PosixProcess, "run", ...)` (the `test_harness_bmadloop_engine_liveness.py` convention), never `subprocess`.
 
@@ -42,8 +42,6 @@ declared_low_risk: false
 | mint succeeds | `PosixProcess.run` returns `returncode 0`, stdout `tok\n` | `_mint_local_token` returns `"tok"` | No error expected |
 | mint exits non-zero | `returncode 1`, stderr `boom` | `RuntimeError("boom")` | as today |
 | mint cannot launch | `PosixProcess.run` raises `ProcessError` | `RuntimeError` whose message names the launch failure | no raw `OSError` escapes |
-| sync-status launch fails | `PosixProcess.run` raises `ProcessError` | `RefreshStep(..., "failed", ...)` + `MRS-REFRESH-008` finding | as today (was `OSError`/`TimeoutExpired`) |
-| sync-status non-zero | `returncode 1`, stderr `boom` | `failed` + `MRS-REFRESH-008` | as today |
 | re-parented class raised | `raise ProbeError("git", "x")` | caught by `except ProbeError`, `except RuntimeError`, `except PyforgeError` | no behaviour change for existing sites |
 | sole-ownership scan | the six files as changed | `test_exception_root_sole_ownership` / `test_no_second_subprocess_implementation` pass; `branch_diff_guard.py` skipped by the exemption table | — |
 
@@ -57,7 +55,6 @@ declared_low_risk: false
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/oidc_pkce.py:24` -- `class PkceLoginError(Exception)`; caught at `cli/login.py:123` only.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:45,:54` -- `LoopCliError(RuntimeError)`, `ProbeError(RuntimeError)`; caught at `:708,:718,:738,:795` by exact class. `PosixProcess`/`ProcessError` already imported at `:24`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/login.py:63-90` -- `_mint_local_token`: `subprocess.run([sys.executable, "-c", script, persona], cwd=repo_root, env=env, ...)`; `env` only adds `PYTHONPATH=<repo_root/_PLATFORM_SRC>` + two `setdefault`s the script already performs itself. Tests stub `_mint_local_token` (`tests/unit/test_login.py:26,:53`), so no test stubs `subprocess` here.
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py:190-216` -- `_sync_status_step`: `subprocess.run(argv, cwd=git_repo_root, capture_output=True, text=True, timeout=_SYNC_STATUS_TIMEOUT_S)`; `except (OSError, subprocess.TimeoutExpired)` → `MRS-REFRESH-008`. Tests at `tests/unit/test_refresh.py:297-360` stub `refresh_mod.subprocess.run` (four tests) — must move to `PosixProcess.run`.
 - `src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py:91` -- `class TeaRosterMissingError(RuntimeError)`; caught by exact class at `:365` and `cli.py:1442`. Warden already imports `PyforgeError` in `actuator.py`, `config.py`, `waiver.py` (dependency edge exists). Its `subprocess.run` at `:153` is NOT flagged — warden is station-excluded from the subprocess guard (`engines.py` is its sanctioned seam).
 - `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/branch_diff_guard.py` -- eight `subprocess.run`/`check_output` git calls; package `pyproject.toml:12-16` declares `dependencies = []` ("stdlib leaf. Never a station runtime dependency"), enforced by `tests/packaging/test_dependency_completeness.py`.
 - `src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py:150-158` -- `_EXEMPT_RELATIVE_PATHS` (five file-level exemptions, each commented with its capability gap) — the sanctioned opt-out mechanism; `:303` pins `_OUT_OF_SCOPE_STATIONS` (unchanged).
@@ -80,7 +77,7 @@ declared_low_risk: false
 **Acceptance Criteria:**
 - Given the six files as changed, when `pixi run --frozen -e pyforge-core pyforge-core-test` runs, then 0 failed (six previously-failing parametrized cases now pass) and the exemption pin test still passes.
 - Given each re-parented class, when `issubclass` is checked against `PyforgeError` and its original base, then both are true, and every pre-existing `except <ExactClass>` site is untouched.
-- Given `PosixProcess.run` faked to raise `ProcessError`, when `_mint_local_token` / `_sync_status_step` run, then the caller-visible outcome equals today's launch-failure outcome (`RuntimeError` / `MRS-REFRESH-008`).
+- Given `PosixProcess.run` faked to raise `ProcessError`, when `_mint_local_token` runs, then the caller-visible outcome equals today's launch-failure outcome (`RuntimeError`).
 - Given the station suites, when `pyforge-marshal-test`, `pyforge-warden-test`, `pyforge-testing-kit-test`, `pyforge-deps-test` run, then all green.
 
 ## Spec Change Log

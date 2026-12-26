@@ -40,8 +40,8 @@ ledger_key = "34-3-factory-drain-tells-a-crashed-session-apart-from-a-genuinely-
 id = 4
 type = "story"
 title = "The ATTENTION-block's own refused-verdict check gets the same test coverage its `station_state()` sibling has"
-description = "a fixture pins: (1) a station with a live run, a `dispatch_phase` set, and a `refused` verdict produces the `dispatch verify REFUSED` ATTENTION line; (2) the SAME refused verdict with `dispatch_phase=None` (a different engine live, e.g. spin) produces NO such line — the exact regression this story guards against recurring"
-verify = "a fixture pins: (1) a station with a live run, a `dispatch_phase` set, and a `refused` verdict produces the `dispatch verify REFUSED` ATTENTION line; (2) the SAME refused verdict with `dispatch_phase=None` (a different engine live, e.g. spin) produces NO such line — the exact regression this story guards against recurring"
+description = "a fixture pins: (1) a station with a live run, a `dispatch_phase` set, and a `refused` verdict produces the `dispatch verify REFUSED` ATTENTION line; (2) the SAME refused verdict with `dispatch_phase=None` (a different engine live, e.g. loop) produces NO such line — the exact regression this story guards against recurring"
+verify = "a fixture pins: (1) a station with a live run, a `dispatch_phase` set, and a `refused` verdict produces the `dispatch verify REFUSED` ATTENTION line; (2) the SAME refused verdict with `dispatch_phase=None` (a different engine live, e.g. loop) produces NO such line — the exact regression this story guards against recurring"
 covers = []
 after = []
 hitl = false

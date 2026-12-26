@@ -24,7 +24,7 @@ deferred:
       launches the coding CLI, so this seam has no argv to prefix. Confirmed reachable
       rather than impossible: bmad-loop's `adapters/profile.py` exposes `binary` /
       `launch_args` / `env`, `.bmad-loop/profiles/*.toml` is an overlay marshal already
-      reads, and marshal already writes into the loop home at spin time. The missing
+      reads, and marshal already writes into the loop home at loop time. The missing
       piece is a loop-home-provisioned launcher shim, which tickets.toml places in Story
       28.3 ("Genesis seeds the token-economy kit ... verifies caveman-skill deployment,
       CCR store dir"). Mitigating: `factory dispatch --fleet` is the drain engine, and
@@ -58,10 +58,10 @@ deferred:
       `cli/loop_run.py`'s `policy.compose(project_slug=slug, project=..., flags={})` does
       not. A `[context.wire] enabled = true` in `_bmad-output/policy-defaults.toml`
       therefore wraps a factory dispatch and produces neither a wrap nor an
-      `MRS-LOOP-017` on spin — the silent no-op this story set out to eliminate. The
+      `MRS-LOOP-017` on `factory loop` — the silent no-op this story set out to eliminate. The
       asymmetry PRE-DATES this story (the same shape feeds Story 28.1's
       `render_policy_toml` block); this change is what makes it produce a wrong report.
-      Fixing it properly changes resolution for all 30 policy keys on spin, which is
+      Fixing it properly changes resolution for all 30 policy keys on `factory loop`, which is
       out of proportion to this seam. No test covers the repo-defaults layer for
       `[context]` on either engine.
     location: >-
@@ -161,14 +161,14 @@ uncompressed — the dominant, unbounded per-iteration token sink. Marshal's har
 launch the coding CLI bare.
 
 **Approach:** Harness profiles gain an optional wrapper field (e.g. `headroom wrap <cli>` /
-transparent proxy for base-URL-only tools), applied at spin/dispatch when the `[context]`
+transparent proxy for base-URL-only tools), applied at loop/dispatch when the `[context]`
 wire layer is enabled (Story 28.1's block). The CCR (compress-cache-retrieve) store is
 loop-home-scoped, torn down with the worktree. The wrapper is injectable so the seam is
 testable without the real instrument.
 
 ## Acceptance Criteria
 
-- Given an enabled wire layer, when spin/dispatch launches a session, then the launched
+- Given an enabled wire layer, when loop/dispatch launches a session, then the launched
   command is demonstrably wrapped (profile-resolved, journal-visible) and the CCR store path
   is inside the loop home.
 - Given a compressed artifact in the CCR store, when retrieved, then it is byte-exact to the
@@ -361,7 +361,7 @@ must be declared true, and `wrapper.argv` must name the profile's own `binary`.
 - `src/.../core/findings.py`, `core/verdict.py` — the two new codes, both `WARN`.
 - `src/.../data/harness_profiles/claude.toml` — the one packaged wrapper.
 - `.gitignore` — `**/.marshal/wire/` (the CCR store only, not the seed namespace).
-- `tests/unit/{test_harness_profile,test_harness_bmadbuild,test_dispatch,test_spin,test_findings}.py`
+- `tests/unit/{test_harness_profile,test_harness_bmadbuild,test_dispatch,test_loop_run,test_findings}.py`
   and `tests/meta/test_wire_store_ignored_not_the_seed_namespace.py` — station-owned coverage.
 
 ### Review findings breakdown
@@ -384,7 +384,7 @@ is ≥ 5. No high-severity patch was applied; the recommendation rests on volume
 - Mutation checks: reverting each guard individually fails exactly its own tests and nothing
   else (wire branch in `render_dispatch_argv` → 4; re-broadened `.gitignore` → 3; removed
   binary binding → 6; removed reversibility re-check → 2; removed pre-launch `wire` seed → 1;
-  re-hand-spelled spin payload → 2). All restored and re-verified green.
+  re-hand-spelled loop payload → 2). All restored and re-verified green.
 - Vendor claims re-verified against the installed headroom-ai 0.37.0 rather than trusted:
   `paths.py::workspace_dir`, `cache/compression_store.py::_create_default_ccr_backend`,
   `cli/wrap.py:658-661` (`HEADROOM_MODE` → `--mode`), and `wrap claude --help`'s `--` passthrough
@@ -423,7 +423,7 @@ I want sessions launched through the wire-compression layer when policy enables 
 So that tool outputs, logs, and file reads compress before the provider call — reversibly.
 
 **Type:** feature • **Effort:** L • **Deps:** S-28.1 • **FR/AD:** token-economy MARSHL-CAP-175
-**Given** an enabled `[context]` wire layer **When** spin/dispatch launches a session **Then** the harness-profile wrapper demonstrably wraps the CLI and the CCR store is loop-home-scoped
+**Given** an enabled `[context]` wire layer **When** loop/dispatch launches a session **Then** the harness-profile wrapper demonstrably wraps the CLI and the CCR store is loop-home-scoped
 **And** a compressed artifact is retrievable byte-exact via the store
 **And** the prompt prefix (system prompt, tool defs, older turns) is byte-identical wrapped vs unwrapped
 **And** when the instrument is unavailable the layer disables with a named finding, never a blocked run
