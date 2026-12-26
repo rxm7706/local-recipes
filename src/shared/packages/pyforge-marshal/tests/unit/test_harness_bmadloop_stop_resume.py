@@ -120,8 +120,9 @@ def test_resume_builds_the_expected_argv_and_returns_the_new_pid(harness, tmp_pa
 
 
 def test_resume_appends_to_the_log_and_never_truncates_it(harness, tmp_path, monkeypatch):
-    """Review finding: a ``resume`` that opened its ``log_path`` with mode
-    ``"wb"`` would truncate it. The file it is handed is the WEDGED run's
+    """Review finding: ``resume`` opened its ``log_path`` with mode ``"wb"``,
+    copied from ``launch_loop``'s own detach recipe. But the file ``launch_loop`` opens is
+    brand new, while the one ``resume`` is handed is the WEDGED run's
     existing ``harness.log`` -- everything the original engine attempt wrote
     for however long it ran. Truncating it destroyed the only record of what
     the run was doing when it stopped producing output, at exactly the
@@ -162,7 +163,7 @@ def test_resume_forces_pythonunbuffered_on_the_child_env(harness, tmp_path, monk
 
 
 def test_resume_never_waits_on_the_child(harness, tmp_path, monkeypatch):
-    """The detached-launch contract: a resumed engine run
+    """Mirrors ``launch_loop``'s own detached-launch contract: a resumed engine run
     is synchronous and unbounded IN THE CHILD (confirmed live against the
     installed 0.9.0 ``_resume_paused_run``), so this method must never call
     ``.wait()``/``.communicate()`` on the ``Popen`` handle."""

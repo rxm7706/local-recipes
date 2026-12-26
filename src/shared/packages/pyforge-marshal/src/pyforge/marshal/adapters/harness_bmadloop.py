@@ -1886,7 +1886,7 @@ class BmadLoopHarness:
             # chaining from a bare `None` (Story 14.4 review finding, mirrors
             # vcs_git.py/forge_gh.py's own `_run`).
             if str(exc).startswith("cannot open log"):
-                raise HarnessError(f"cannot open loop run log {log_path}: {cause or exc}") from (cause or exc)
+                raise HarnessError(f"cannot open loop log {log_path}: {cause or exc}") from (cause or exc)
             raise HarnessError(f"cannot launch bmad-loop run: {cause or exc}") from (cause or exc)
 
         harness_run_id = self._poll_for_harness_run_id(log_path, pid)

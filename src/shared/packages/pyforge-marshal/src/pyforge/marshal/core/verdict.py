@@ -838,6 +838,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-PREFLIGHT-002": Verdict.ERROR,
     "MRS-PREFLIGHT-003": Verdict.ERROR,
     "MRS-PREFLIGHT-004": Verdict.ERROR,
+    "MRS-PREFLIGHT-005": Verdict.ERROR,
     "MRS-PREFLIGHT-006": Verdict.ERROR,
     "MRS-PREFLIGHT-007": Verdict.ERROR,
     "MRS-PREFLIGHT-008": Verdict.ERROR,

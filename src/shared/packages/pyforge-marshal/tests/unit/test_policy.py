@@ -1667,7 +1667,7 @@ def test_idle_threshold_minutes_accepts_a_fractional_value():
         # rendered as the effective policy, and was then rejected by the
         # supervisor's own `threshold_s` guard one process later. The
         # sidecar exits 1 immediately and silently (its stderr goes only to
-        # supervisor.log) while `resume` has already printed a
+        # supervisor.log) while `loop` has already printed a
         # `supervisor_pid` and exited 0 -- the operator is told the run is
         # supervised when nothing is watching it. Rejecting it here makes it
         # the ordinary, visible malformed-value finding instead.
@@ -1739,7 +1739,7 @@ def test_budget_ceiling_rejects_an_arbitrary_precision_int_without_raising(key):
     ``idle_threshold_minutes``, a minutes value.
 
     The blast radius is what makes this worth a test rather than a shrug:
-    ``cli/loop_run.py::run_resume`` calls ``compose()`` only AFTER ``harness.resume()``
+    ``cli/loop_run.py::run_loop`` calls ``compose()`` only AFTER ``harness.launch_loop()``
     has launched the run and journaled its ``run-launch`` outcome, so the
     escaping traceback left a LIVE, UNSUPERVISED harness behind a non-zero
     exit -- inviting a retrying caller to double-dispatch the story the live

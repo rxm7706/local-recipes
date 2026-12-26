@@ -1454,6 +1454,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-PREFLIGHT-002",
         "MRS-PREFLIGHT-003",
         "MRS-PREFLIGHT-004",
+        "MRS-PREFLIGHT-005",
         "MRS-PREFLIGHT-006",
         "MRS-PREFLIGHT-007",
         "MRS-PREFLIGHT-008",

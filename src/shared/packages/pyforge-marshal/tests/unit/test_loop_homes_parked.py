@@ -1,6 +1,6 @@
 """Story 139.7 (MARSHL-CAP-309): the loop homes are parked.
 
-``marshal factory attach`` and ``resume`` refuse with ``MRS-LOOP-019`` and marshal's usage exit code, and
+``marshal factory loop``, ``attach`` and ``resume`` refuse with ``MRS-LOOP-019`` and marshal's usage exit code, and
 ``--help`` marks each ``[parked]``; ``marshal homes`` gives each home ``home_state: "parked"`` and the reason;
 ``marshal refresh`` fast-forwards a home and writes no ``.bmad-loop/policy.toml``; ``marshal preflight`` on a parked,
 otherwise sound home exits 0 with the parked finding and no story-feed error; ``marshal config
@@ -41,27 +41,27 @@ from pyforge.marshal.core.model import Severity, Verdict
 from pyforge.marshal.core.verdict import EXIT_OK, EXIT_USAGE, classify
 from pyforge.marshal.ports.vcs import WorktreeEntry
 
-_VERBS = ("attach", "resume")
+_VERBS = ("loop", "attach", "resume")
 
 
 def test_the_parked_code_is_registered_warn_and_names_the_reason_and_both_conditions():
-    assert status_core.TICKET_MODE_VERIFIED is False
+    assert status_core.LOOP_HOMES_PARKED is True
     assert "MRS-LOOP-019" in REGISTERED_CODES
     assert classify("MRS-LOOP-019") == Verdict.WARN
     finding = status_core.parked_finding()
     assert (finding.code, finding.severity) == ("MRS-LOOP-019", Severity.WARN)
     reason = status_core.PARKED_REASON
-    assert "story feed" in reason and "ticket mode" in reason
+    assert "sprint-status" in reason and "ticket mode" in reason
     assert "released bmad-loop" in reason and "harness range" in reason
-    assert "marshal factory dispatch" in reason
+    assert "marshal factory loop" in reason and "one home" in reason
 
 
 def test_the_parked_reason_names_the_missing_build_skill_and_the_skill_the_release_must_drive():
-    """Story 141.3 (MARSHL-CAP-309 as amended 2026-12-23): the released bmad-loop drives a build skill the estate does
-    not carry, so the one finding names that second cause and the release that ends it."""
+    """Story 141.3 (MARSHL-CAP-309 as amended 2026-12-23): the released bmad-loop drives a build skill the estate no
+    longer carries (steward Story 170.5), so the one finding names that second cause and the release that ends it."""
     cause, separator, remedy = status_core.PARKED_REASON.partition("They un-park after")
     assert separator
-    assert "build skill the estate does not carry" in cause
+    assert "build skill the estate no longer carries" in cause
     assert "`bmad-agent-dev`" in remedy and "released bmad-loop" in remedy
 
 
@@ -102,7 +102,7 @@ def test_the_parked_handler_never_reaches_the_launch_and_delegates_once_unparked
     assert calls == []
     assert "MRS-LOOP-019" in capsys.readouterr().err
 
-    monkeypatch.setattr(status_core, "TICKET_MODE_VERIFIED", True)
+    monkeypatch.setattr(status_core, "LOOP_HOMES_PARKED", False)
     assert handler(args) == EXIT_OK
     assert calls == [args]
 
@@ -182,6 +182,7 @@ def test_preflight_on_a_parked_sound_home_exits_ok_with_the_parked_finding_and_n
     fs = FakeFs(project_dirs={home})
     vcs = FakeVcs(repo_root=repo_root)
     harness = _converged_harness()
+    harness.feed_error = "sprint status file not found: /nowhere/feed"
     _seed_acknowledged(fs, tmp_path, ["claude"])
     captured = io.StringIO()
     old_stdout, sys.stdout = sys.stdout, captured
@@ -194,6 +195,8 @@ def test_preflight_on_a_parked_sound_home_exits_ok_with_the_parked_finding_and_n
     assert exit_code == EXIT_OK
     assert codes == ["MRS-LOOP-019"]
     assert payload["data"]["story_feed"] == {"parked": True, "reason": status_core.PARKED_REASON}
+    assert "story_feed_error" not in harness.calls
+    assert not any(call.startswith("feed_story_statuses") for call in harness.calls)
 
 
 def test_preflight_text_prints_the_parked_line_in_place_of_the_feed(repo_root, tmp_path, capsys):  # noqa: F811
@@ -223,7 +226,7 @@ def test_config_write_harness_policy_refuses_with_the_parked_code(tmp_path, caps
 # --- the Tier-3 paths answer through the planning store (reading 7) ---------------------------------------------
 
 
-def test_loop_run_supervisor_and_retire_tier3_paths_answer_through_execution_dir(tmp_path):
+def test_loop_supervisor_and_retire_tier3_paths_answer_through_execution_dir(tmp_path):
     from pyforge.core.planning_store import execution_dir
 
     from pyforge.marshal.cli import retire as retire_mod

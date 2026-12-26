@@ -3883,7 +3883,8 @@ def test_story_transition_with_zero_weighted_tokens_journals_a_null_cost_estimat
 
 
 def test_single_story_run_with_no_transition_still_journals_one_budget_usage_entry():
-    """Review finding: a single-story run (a common shape) NEVER observes a story-key transition
+    """Review finding: a `marshal factory loop --story <key>` launch (a
+    common, single-story invocation) NEVER observes a story-key transition
     -- the run's only story is current from the first tick to the process's
     own exit. Before the run-end flush fix, this shape produced ZERO
     `budget-usage` entries at all, silently failing this story's own
@@ -5212,7 +5213,7 @@ def test_main_rejects_a_run_id_that_escapes_the_run_directory(capsys):
         assert "invalid run id" in capsys.readouterr().err.lower()
 
 
-def test_main_accepts_a_real_minted_run_id(monkeypatch):
+def test_main_accepts_a_real_loop_minted_run_id(monkeypatch):
     """Negative control for the two guards above -- the real ``run_id``
     shape ``cli/loop_run.py`` mints (``<slug>-<timestamp>-<suffix>``) must still
     pass, or the guards would have broken every genuine invocation."""

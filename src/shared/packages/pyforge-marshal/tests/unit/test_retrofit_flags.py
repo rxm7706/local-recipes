@@ -87,6 +87,16 @@ def _assert_verb_switch(key: str, on: bool, tmp_path: Path, monkeypatch: pytest.
             assert raised.value.key == key
 
 
+@flag_states("pyforge.marshal.loop_homes")
+def test_pyforge_marshal_loop_homes(
+    flag_provider: dict[str, bool], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """loop homes and isolation (MARSHL-CAP-1, Story 110.2): `marshal factory loop` is listed disabled and refuses with usage code 2."""
+    _assert_verb_switch(
+        "pyforge.marshal.loop_homes", flag_provider["pyforge.marshal.loop_homes"], tmp_path, monkeypatch
+    )
+
+
 # --- verb and invariant switches -------------------------------------------------------------------------------
 
 

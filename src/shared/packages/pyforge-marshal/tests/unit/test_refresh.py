@@ -156,13 +156,13 @@ def _stub_policy_write(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _ticket_mode_verified(monkeypatch: pytest.MonkeyPatch) -> None:
+def _loop_homes_unparked(monkeypatch: pytest.MonkeyPatch) -> None:
     """Story 139.7 (MARSHL-CAP-309): the loop homes are parked, and every test here holds the
     machinery that stays, unreached, for the Story that un-parks (the harness-policy render step); each runs it with the switch off.
     ``test_loop_homes_parked.py`` holds the parked behaviour."""
     from pyforge.marshal.core import status as status_core
 
-    monkeypatch.setattr(status_core, "TICKET_MODE_VERIFIED", True)
+    monkeypatch.setattr(status_core, "LOOP_HOMES_PARKED", False)
 
 
 def test_refresh_reports_behind_for_all_loop_homes(tmp_path, capsys, monkeypatch):
