@@ -304,7 +304,7 @@ re-stamp and the scoped stamp, then `chain-currency-sweep-check` and `chain-comp
     - `scripts/lint_types.py ruff`, `ruff-format` and `mypy` each exit 0.
   - Boundaries: `provider_declaring_model` is reused, and the catalog is not parsed a second way. The challenger stays
     on the packaged claude profile. No `[challenge]` block ships. There is no author-model fallback: an empty `model`
-    refuses at render. No flag was added, and no the initiative ticket was touched.
+    refuses at render. No flag was added, and no initiative ticket was touched.
   - Failures: none.
 
 - 2026-11-01 — reviewer: independent session, second review. I did not write this work. I judged the committed code

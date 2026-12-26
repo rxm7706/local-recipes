@@ -99,6 +99,12 @@ N/A — Doctor is a non-interactive backend CLI (no UI surface to instrument wit
 ## Recommended BMAD → TEA Workflow Sequence
 
 1. **TEA Test Design** (this handoff) → produced this document, scoped to Epic 20.
+2. **BMAD epic/story refinement** → fold R-4's conformance-test requirement and R-6's
+   absent-vs-malformed split into Stories 20.2/20.3's acceptance criteria before
+   dispatch (`marshal factory loop pyforge-doctor` or direct `bmad-agent-dev`/
+   `bmad-agent-dev`, matching every prior epic's own dispatch convention).
+3. **Implementation** (`bmad-agent-dev` / `marshal factory loop`) → developers
+   implement Stories 20.1–20.3/20.5 now, 20.4 once steward 46.2 unblocks.
 4. **`bmad-tea-test-review` / `bmad-tea-trace`** (not run in this session —
    out of scope for `bmad-tea-test-design`) → validate coverage once Epic 20's
    implementation evidence exists.

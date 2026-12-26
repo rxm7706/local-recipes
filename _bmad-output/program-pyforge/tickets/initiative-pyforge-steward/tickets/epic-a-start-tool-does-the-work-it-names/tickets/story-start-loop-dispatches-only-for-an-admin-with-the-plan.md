@@ -55,7 +55,7 @@ Ledger key: `119-4-start-loop-dispatches-only-for-an-admin-with-the-flag-on`. Ty
 - Turning the flag on is the operator's act. No story here turns it on, and no real dispatch runs from this chain.
 
 **Never:**
-- Never add `spin`, `drain` or `challenge` to the table.
+- Never add `loop`, `drain` or `challenge` to the table.
 - Never check the role only in the worker: by then a run row exists.
 
 </intent-contract>

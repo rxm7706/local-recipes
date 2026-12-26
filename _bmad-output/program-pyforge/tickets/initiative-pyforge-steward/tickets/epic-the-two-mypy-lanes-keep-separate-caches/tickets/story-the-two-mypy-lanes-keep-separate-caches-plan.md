@@ -101,7 +101,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (Stories 71.1-71.3, 71.6-71.8, 71.10, 99.5, 103.5, 103.6,
   104.1): concurrent lanes that share no mutable state. Story 71.3 gave each lane its own temp dir, pytest basetemp
   and cache dir, and coverage file, and Story 71.8 moved them out of the checkout. This story extends that property to
-  mypy's cache. It mints no CAP and changes no the initiative ticket.
+  mypy's cache. It mints no CAP and changes no initiative ticket.
 - **Why STEWRD-CAP-159, not STEWRD-CAP-153.** The change sits in STEWRD-CAP-153's task script, but STEWRD-CAP-153's intent and success (the tasks,
   one CI lane and one preflight leg that run them, a planted violation red in both) hold before and after. The rule
   the shared cache breaks is STEWRD-CAP-159's, and it arises because STEWRD-CAP-159 runs the two lanes at once.
@@ -192,7 +192,7 @@ live `pixi.toml`, workflow and `.gitignore`. None runs pixi or mypy.
 ## Binding
 
 - Parent Spec capability: a fix under `spec-pyforge-steward` STEWRD-CAP-159 (concurrent lanes share no mutable state), in
-  STEWRD-CAP-153's task script. No CAP is minted, and no the initiative ticket text changes.
+  STEWRD-CAP-153's task script. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-16 (the two mypy lanes share one cache)
   entry.
 - Epic: Epic 106 (new), Story 106.1; `epic-106` and `epic-106-retrospective` are minted with it. Epic 106, not 105:

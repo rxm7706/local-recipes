@@ -106,7 +106,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-herald` HERALD-CAP-55 (FR-10.3; D5): a deck's HTML twins are self-contained and
   published. Story 30.1 vendored the 14 React decks' fonts and built the twin publisher; Story 30.2 shows a twin in
   the portal. This story fixes the dependency 30.1 declared and the locks it left behind. It mints no CAP and changes
-  no the initiative ticket.
+  no initiative ticket.
 - **Governance.** `scripts/.spec-surface-baseline.json` names `spec-pyforge-herald` and `spec-modernist-identity` as
   the governors of `presentations/*/package.json`, `package-lock.json`, `src/main.jsx` and `src/index.css`, and
   `spec-pyforge-herald` as the governor of the herald package's `tests/meta/`.
@@ -172,7 +172,7 @@ portal.
 - Never track `node_modules/`, `dist/`, a shim or a font binary.
 - Never hand-edit a `package-lock.json`; npm writes it.
 - Never change a deck's slides, fragments, weights, `index.html` or `vite.config.js`, or agentic-sdlc's sources.
-- Never touch `pixi.toml`, `pixi.lock`, the prover, the scan, `deck_publish`, a the initiative ticket or `sprint-status-ledger.yaml`.
+- Never touch `pixi.toml`, `pixi.lock`, the prover, the scan, `deck_publish`, an initiative ticket or `sprint-status-ledger.yaml`.
 
 **Residual risk:**
 - The lock test proves the lock resolves the manifest, not that the registry still serves every entry; `npm ci` in
@@ -201,7 +201,7 @@ portal.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-herald` HERALD-CAP-55 (FR-10.3; D5), realized by Stories 30.1 and 30.2. No CAP is
-  minted, and no the initiative ticket text changes.
+  minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-herald.md` § *Realization log*, the 2026-10-14 (archivo-expanded) entry.
 - Epic: Epic 30. It is `done`, and the operator's rule of 2026-10-04 puts a fix-forward story under the epic it belongs
   to, never a new one; `epic-30` re-opens `done → in-progress` with this not-done story (doctor Story 41.5's reopen

@@ -91,7 +91,7 @@ Ledger key: `164-15-related-stories-of-one-station-share-a-build-session-and-a-r
 
 **Never:**
 - Never change a script, a hook, a check, a roster row or a flag.
-- Never edit a the initiative ticket, a memlog, a ledger, `tickets.toml`, a Dream, `docs/map.yaml`, `docs/MAP.md` or the spec-surface baseline: the lead session reconciles them.
+- Never edit an initiative ticket, a memlog, a ledger, `tickets.toml`, a Dream, `docs/map.yaml`, `docs/MAP.md` or the spec-surface baseline: the lead session reconciles them.
 - Never flip a `blocked` key; never write `done`.
 
 ## Acceptance Criteria

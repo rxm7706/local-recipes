@@ -96,7 +96,7 @@ lines live in the program store, which this lane does not commit: they are hande
 
 **Ask First:** none (the lead decides the store patch).
 
-**Never:** commit a file under `_bmad-output/` but this plan; edit `scripts/canonical_names_check.py`, a the initiative ticket, a
+**Never:** commit a file under `_bmad-output/` but this plan; edit `scripts/canonical_names_check.py`, an initiative ticket, a
 memlog, a ledger, the spec-surface baseline, the id map or a Dream; change marshal's `dispatch_cfe_commit.py` (Story
 139.21), herald's, scribe's or doctor's lines; push, merge or run `pr-preflight` or `detectors-ci`.
 

@@ -84,7 +84,7 @@ AD-81 grammar in `pyforge.core.preserve_refs`.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234). No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-22 entry (the legacy promoter dies on one
   commit's bytes, and misses nested refs).
 - Epic: Epic 87 (done). Story 87.18 is minted `done`, so `epic-87` stays `done`.

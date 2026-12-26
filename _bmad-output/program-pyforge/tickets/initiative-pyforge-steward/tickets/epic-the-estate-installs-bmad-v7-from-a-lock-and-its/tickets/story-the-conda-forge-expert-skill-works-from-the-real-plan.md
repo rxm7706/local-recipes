@@ -212,7 +212,7 @@ through .agents/skills/: .agents/data/conda-forge-expert: 29, .claude/data/conda
 
 **Never:**
 - Never run setup, the upgrade duty, `steward provision`, Skill Forge, `pr-preflight` or `detectors-ci`; never change `_bmad/`.
-- Never change a the initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline, the roadmap, the docs map or a Dream; in `docs/foundry/capability-ledger.yaml` only the `cells:` line that names the skill's path.
+- Never change an initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline, the roadmap, the docs map or a Dream; in `docs/foundry/capability-ledger.yaml` only the `cells:` line that names the skill's path.
 - Never change marshal's `dispatch_cfe_commit.py`, `scripts/harness_projection.py` or `scripts/docs_skills_catalog.py`, and no surface glob, filter or policy line keyed on `.claude/skills` (Story 164.11's).
 - Never build a recipe for upload, upload anything, or refresh the CVE database or the atlas by hand; never weaken or skip a conda-forge-expert test.
 

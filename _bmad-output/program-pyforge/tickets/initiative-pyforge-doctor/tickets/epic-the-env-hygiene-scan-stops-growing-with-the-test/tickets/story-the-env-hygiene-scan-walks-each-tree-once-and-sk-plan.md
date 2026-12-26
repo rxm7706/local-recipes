@@ -61,7 +61,7 @@ Nothing depends on the dropped findings: steward's keys audit uses its own `pyfo
 ### Living CAP citations
 
 - **Shipped behaviour.** `spec-pyforge-doctor` DOCTOR-CAP-1 (the fast `doctor check` pre-flight, with its env-hygiene
-  detector) and NFR-4 (the five-second budget). No CAP is minted, and no the initiative ticket text changes.
+  detector) and NFR-4 (the five-second budget). No CAP is minted, and no initiative ticket text changes.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1): it restores NFR-4's margin. The scope change is the
   operator's ruling.
 - **Origin.** `DW-doctor-44-1` (Story 44.1). `docs/dreams/pyforge-doctor.md` Realization log, 2026-10-12 (the
@@ -121,7 +121,7 @@ Nothing depends on the dropped findings: steward's keys audit uses its own `pyfo
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-1 and NFR-4. No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-1 and NFR-4. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-12 (the env-hygiene scan stops growing with the
   test suite) entry.
 - Deferral closed: `DW-doctor-44-1`.

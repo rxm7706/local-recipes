@@ -246,7 +246,14 @@ non-blocking one.
   `MRS-ADP-013` (missing/blank `--adapter`), `MRS-ADP-014` (`adapter_probe` raised
   `HarnessError`), `MRS-ADP-015` (writing the machine-scoped record failed),
   `MRS-ADP-016` (a pre-existing `adapter-probes.json` was malformed JSON).
-- `src/pyforge/marshal/core/verdict.py` -- EDIT.
+- `src/pyforge/marshal/core/verdict.py` -- EDIT. Classify `MRS-ADP-013` at
+  `Verdict.UNEVALUABLE` (mirrors `MRS-STATUS-003`'s own "a required companion
+  argument is missing, checked before any I/O" tier), `MRS-ADP-014` at
+  `Verdict.UNEVALUABLE` (mirrors `MRS-LOOP-014`'s own "an adapter name could not be
+  resolved to a real profile" tier), `MRS-ADP-015` at `Verdict.ERROR` (mirrors
+  `MRS-ADP-006`/`008`'s own "a real write was attempted and failed" tier), `MRS-ADP-016`
+  at `Verdict.WARN` (mirrors `MRS-ADP-009`'s own "malformed bookkeeping degrades,
+  never blocks" tier).
 - `tests/unit/test_harness_bmadloop_probe.py` -- NEW. `adapter_probe` matrix: binary
   present + versioned + probe JSON captured; binary absent (no subprocess calls at
   all, asserted via a spy `_run`); `--version` failure degrades `binary_version` only;

@@ -129,7 +129,7 @@ does not introduce one).
   socket`; `from datetime import datetime, timezone`; `from .config import
   repo_root` (extends the existing `from .config import
   _suppress_downstream_pipe_close` import). New `_now_utc() -> datetime`
-  helper (mirrors `cli/spin.py`/`cli/retire.py`'s own identical helpers).
+  helper (mirrors `cli/loop_run.py`/`cli/retire.py`'s own identical helpers).
   New constant `_MATRIX_STALE_AFTER_DAYS_DEFAULT = 30`. New
   `add_adapters_subparser` nested action `matrix` (`marshal adapters matrix
   <slug> [--stale-after-days N] [--format]`). New `_render_text_matrix(data,

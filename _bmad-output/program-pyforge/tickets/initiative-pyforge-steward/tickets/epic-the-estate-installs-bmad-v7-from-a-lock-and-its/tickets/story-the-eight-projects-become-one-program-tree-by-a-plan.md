@@ -58,7 +58,7 @@ spec becomes a story file, ruling (ag)), J18 (a baseline is trustworthy only as 
 
 **Never:**
 - Never flip a ticket into or out of `blocked`; never relabel a story `built` or `done`.
-- Never hand-edit a the initiative ticket, a memlog, a ledger, `tickets.toml` or a Dream; never write `done`.
+- Never hand-edit an initiative ticket, a memlog, a ledger, `tickets.toml` or a Dream; never write `done`.
 - Never change a file of the 164.12, 164.13 or scribe lanes; in `_bmad/custom/config.toml` change only `modules.tea.test_artifacts`.
 
 ## Acceptance Criteria

@@ -169,12 +169,21 @@ _SHAPE_TABLE: tuple[_ShapeRow, ...] = (
         "session-advisories",
     ),
     _ShapeRow(
-        # The story spec a run drafts into Tier-3, and the conformance-smoke home's fixture spec.
+        # The story spec a run drafts into Tier-3 (``loop_run.py``) and the conformance-smoke
+        # home's fixture spec.
         ("spec-{}-{}{}.md", "spec-1-1-marshal-conformance-smoke.md"),
         "implementation-artifacts/spec-97-2-some-story.md",
         "tracked:spec",
+        MARSHAL_SRC / "cli" / "loop_run.py",
+        'stem = f"spec-{render_filename_slug(key)}"',
+    ),
+    _ShapeRow(
+        # The feed's name comes from the harness (``HarnessPort.story_feed_path``), so the scan sees no literal.
+        (),
+        "implementation-artifacts/sprint-status-pyforge-marshal.yaml",
+        "local:sprint-feed",
         MARSHAL_SRC / "cli" / "adapters.py",
-        '_SMOKE_SPEC_FILENAME = f"spec-{_SMOKE_STORY_KEY}.md"',
+        "harness.story_feed_path(home, impl_dir)",
     ),
     _ShapeRow(
         ("token-economy-benchmark-{}.json",),
@@ -257,6 +266,7 @@ _WRITER_TOKENS: dict[str, str | tuple[str, ...]] = {
     r"^fleet-drain-runs/[A-Za-z0-9._-]+/.*": "_FLEET_RUNS_DIRNAME",
     r"^fleet-drain-runs/campaign\.lock$": '/ "campaign"',
     r"^epic-\d+-context\.md": "-context.md",
+    r"^sprint-status(-[a-z0-9-]+)?\.yaml": "harness.story_feed_path(home, impl_dir)",
     r"^worktree-verdicts-\d{4}-\d{2}-\d{2}\.json": "implementation-artifacts/worktree-verdicts-",
     r"^recall-feedback__[^/]+__[^/]+\.md": "recall_feedback_artifact_stem",
     r"^recall-feedback__[^/]+__[^/]+\.md\.query-ran": '.query-ran"',
@@ -508,7 +518,8 @@ class _Scope:
         if returned is not None:
             return _Scope(module, self.index, (_locals_of(fn),)).render(returned, depth + 1)
         # Doctor Story 83.8: marshal's Tier-3 helpers return ``execution_dir(...)`` and, for a slug that names no
-        # station, the folder it always had (``core/dispatch.py``'s ``execution_rel``). A function whose every return renders to a Tier-3 directory returns one.
+        # station, the folder it always had (``cli/loop_run.py``'s ``_tier3_path``, ``core/dispatch.py``'s
+        # ``execution_rel``). A function whose every return renders to a Tier-3 directory returns one.
         rendered = [
             _Scope(module, self.index, (_locals_of(fn),)).render(node.value, depth + 1)
             for node in _own_nodes(fn)
@@ -540,7 +551,7 @@ class _Scope:
             return self._render_return(chosen, depth)
         # Otherwise every same-named top-level function in the tree: one definition, or
         # several that all render the same template (``_tier3_path`` is duplicated
-        # verbatim in two of marshal's modules).
+        # verbatim in ``cli/loop_run.py`` and ``supervisor/__main__.py``).
         rendered = {self._render_return(d, depth) for d in self.index.functions.get(name, [])}
         if len(rendered) == 1 and None not in rendered:
             return rendered.pop()
@@ -877,8 +888,8 @@ _TIER3_HELPER = (
     ],
 )
 def test_fixture_helper_defined_twice_still_resolves(tmp_path: Path, files: dict[str, str], where: str) -> None:
-    """``cli/gate.py`` builds ``sessions/`` through ``_tier3_path``, which two of marshal's
-    modules define: the scan follows the calling module's
+    """``cli/gate.py`` builds ``sessions/`` through ``_tier3_path``, which ``cli/loop_run.py``
+    and ``supervisor/__main__.py`` both define: the scan follows the calling module's
     import, or accepts several definitions that render the same (review iteration 2)."""
     fake_src = tmp_path / "marshal"
     fake_src.mkdir()

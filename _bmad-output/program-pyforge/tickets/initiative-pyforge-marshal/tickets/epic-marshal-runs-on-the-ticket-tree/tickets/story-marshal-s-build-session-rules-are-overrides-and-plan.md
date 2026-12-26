@@ -115,7 +115,7 @@ Ledger key: `139-9-marshal-s-build-session-rules-are-overrides-and-gates`. Type 
 `_bmad/scripts/render_skill.py` with the suite's interpreter (`uv run` would fetch `jinja2`); a fixture copy lives in
 the test's `tmp_path`; the rendered snapshot of the live tree lands under `_bmad/render/`, which git ignores.
 
-**Never:** edit a file of the installed skill, a the initiative ticket, memlog, ledger, Dream or `tickets.toml`; change the override
+**Never:** edit a file of the installed skill, an initiative ticket, memlog, ledger, Dream or `tickets.toml`; change the override
 unless a rule must move into it (none must: Story 164.2 converted all eight); run a build session or a challenge stage
 against a model; commit under `_bmad-output/` except this plan.
 
@@ -176,7 +176,7 @@ payload carries `risk` where it carried `declared_low_risk`). The readiness chal
 | a `built` plan whose flag is `false` is never dispatched again; `true` is dispatched once | `tests/unit/test_dispatch_harness_done.py::test_a_built_or_done_plan_whose_flag_is_false_is_never_dispatched_again`, `::test_a_built_or_done_plan_whose_flag_is_true_is_dispatched_once`, `::test_the_one_follow_up_rule_asks_its_callers_whether_the_review_already_ran`; `tests/unit/test_ticket_dispatch_readers.py::test_a_plan_asks_for_one_more_review_only_when_its_flag_is_literally_true` | `rf-4-units-before-code.log` (untouched code: all red) |
 | the review-weight classifier reads `risk` | `tests/unit/test_spec_low_risk.py` (restated), `tests/unit/test_gate.py::test_classify_review_tier_*`, `tests/unit/test_cli.py::test_gate_evaluate_story_*`, `tests/unit/test_deferred_work.py::test_review_budget_followup_capture_is_identical_regardless_of_review_tier` | `rf-4-units-before-code.log` (untouched code: red; `test_spec_low_risk.py` failed to import) |
 | the challenge's standards are files v7 installs | `tests/unit/test_factory_challenge.py::test_each_stage_names_its_own_default_standard`, `::test_a_decompose_run_reads_the_station_spec_and_never_the_mint_template`; `tests/unit/test_challenge_harness.py::test_run_one_hands_the_runner_the_stage_s_ceiling` | `rf-4-units-before-code.log` (untouched code: red) |
-| this Spec's `surface:` names no file of the installed build skill | the lead's change (never edit a the initiative ticket): the four `.claude/skills/bmad-agent-dev/*` lines go to the lead as exact text | not a test of this lane |
+| this Spec's `surface:` names no file of the installed build skill | the lead's change (never edit an initiative ticket): the four `.claude/skills/bmad-agent-dev/*` lines go to the lead as exact text | not a test of this lane |
 
 
 **The bar at `fa274555fe` against `ddac409f0e`, id for id with junit** (the lane's scratch, `bar/`):

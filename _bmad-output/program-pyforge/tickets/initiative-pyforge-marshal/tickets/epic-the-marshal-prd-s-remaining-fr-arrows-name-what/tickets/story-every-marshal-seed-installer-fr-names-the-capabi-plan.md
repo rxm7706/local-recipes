@@ -59,7 +59,7 @@ Type / Effort / Deps: chore / M / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes § 15's names exist.
 - **`spec-one-chain-per-station` CHNSTN-CAP-8** (the marshal pilot): the fold that left § 15 without arrows.
-- No `spec-pyforge-marshal` CAP is minted, and no the initiative ticket text changes.
+- No `spec-pyforge-marshal` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the seed installer's FRs never got their arrows) entry; the operator's rulings of 2026-10-25 "Do rows 1-5 in one PR" and "Cite the constraint (Recommended)".
 
 ## Acceptance Criteria
@@ -100,7 +100,7 @@ Type / Effort / Deps: chore / M / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-8. No CAP is minted, and no the initiative ticket text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-8. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the seed installer's FRs never got their arrows) entry.
 - Epic: Epic 106 (new), minted with this story. `epic-106` and `epic-106-retrospective` are minted with it; Story
   106.2 joins it.

@@ -73,7 +73,7 @@ Type / Effort / Deps: fix / M / S-97.1.
 - **Shipped behaviour.** `spec-pyforge-marshal` MARSHL-CAP-15 (`seed update` writes a plan and changes nothing until
   `--run`), MARSHL-CAP-12 (Story 86.2's adoption of this repo, whose AC6 and AC8 this story makes true for `update`) and
   MARSHL-CAP-279 (Story 70.1's slug renderer and loop-home scope, which `check` and `adopt` already use). No CAP is minted,
-  and no the initiative ticket text changes.
+  and no initiative ticket text changes.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: a dry run that plans actions its own
   `--run` cannot apply is the defect.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-12 (seed accept and repo-owned managed
@@ -151,7 +151,7 @@ Type / Effort / Deps: fix / M / S-97.1.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-15, MARSHL-CAP-12 and MARSHL-CAP-279. No CAP is minted, and no the initiative ticket
+- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-15, MARSHL-CAP-12 and MARSHL-CAP-279. No CAP is minted, and no initiative ticket
   text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-12 (seed accept and repo-owned managed
   artifacts) entry.

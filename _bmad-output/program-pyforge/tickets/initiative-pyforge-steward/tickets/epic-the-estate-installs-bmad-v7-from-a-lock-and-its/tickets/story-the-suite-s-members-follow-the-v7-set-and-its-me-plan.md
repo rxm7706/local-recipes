@@ -152,7 +152,7 @@ Ledger key: `164-6-the-suite-s-members-follow-the-v7-set-and-its-metapackage-bui
 
 ### Living CAP citations
 
-- spec-pyforge-steward STEWRD-CAP-26, STEWRD-CAP-40 and STEWRD-CAP-41: their texts name 13 members; this Story moves the count to six and hands the lead session each sentence to amend. STEWRD-CAP-124 (the module template) loses its object; the amendment is handed back too. STEWRD-CAP-21 also names 13. No the initiative ticket is edited here.
+- spec-pyforge-steward STEWRD-CAP-26, STEWRD-CAP-40 and STEWRD-CAP-41: their texts name 13 members; this Story moves the count to six and hands the lead session each sentence to amend. STEWRD-CAP-124 (the module template) loses its object; the amendment is handed back too. STEWRD-CAP-21 also names 13. No initiative ticket is edited here.
 - spec-pyforge-steward STEWRD-CAP-167 and STEWRD-CAP-196, realized with no text change: no policy row moves and `bmad-method` keeps `>=7.2.1,<8`.
 
 ## Boundaries & Constraints
@@ -165,7 +165,7 @@ Ledger key: `164-6-the-suite-s-members-follow-the-v7-set-and-its-metapackage-bui
 
 **Never:**
 - Never upload a package or open a feedstock, staged-recipes or upstream pull request; never add a local channel to the workspace.
-- Never edit a the initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline, a Dream, `_bmad/`, `.gitignore`, `skills-lock.json` or a skill folder.
+- Never edit an initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline, a Dream, `_bmad/`, `.gitignore`, `skills-lock.json` or a skill folder.
 - Never run `pixi add`, `pixi update` or `pixi upgrade`, and never lower or hold another pin to pass a solve.
 - Never weaken another lane's test; name the lane and the Story that repairs it.
 
@@ -255,7 +255,7 @@ CUT=de74abb034
 - Dream: `docs/dreams/pyforge-steward.md`, the entries of 2026-12-06 and 2026-12-07 that record rulings (b), (h), (aq) and (ar), and the 2026-12-11 entry that targets 7.2.1 (ruling (by)) and releases the Story (ruling (cb)).
 - Epic: Epic 164, wave 1 of the execution branch (`bmad-v7-wave-1-2026-12-11`); this Story's branch is `v7-w1-s164-6`, cut from the wave's branch at `de74abb034`.
 - Bar: operator ruling 2026-12-06 (p), 'One bar (Recommended)'.
-- Spec surface, ledger key, `tickets.toml` Status line, the the initiative ticket renders and `done`: the lead session's, for the wave.
+- Spec surface, ledger key, `tickets.toml` Status line, the initiative ticket renders and `done`: the lead session's, for the wave.
 
 ## Verification
 
@@ -287,7 +287,7 @@ Measured on 2026-12-11 on `v7-w1-s164-6`, merged with Story 164.1's lane (`dd80d
 
 **Pins that could not follow.** No workspace channel holds TEA 4.10.3, `bmad-manticore` 4.0.0, `bmad-eval-quality` 10.3.0 or `bmad-suite` 2026.12.11; SelfExplainML holds TEA 1.27.2, `bmad-eval-quality` 4.3.0, `bmad-manticore` 3.1.0.dev0 and `bmad-suite` 2026.9.26. So the Guild's floors (TEA `>=1.27.2`, `bmad-manticore >=3.1.0.dev0`, `bmad-eval-quality >=4.3.0`), the steward feature's `bmad-eval-quality >=4.3.0` and the `bmad-suite-full` floor (`>=2026.9.26`) stay. They follow once the operator uploads TEA 4.10.3, `bmad-manticore` 4.0.0 and `bmad-eval-quality` 10.3.0, then `bmad-suite` 2026.12.11. `bmad-method` 7.2.1 is already on conda-forge.
 
-**Capability sentences handed to the lead** (spec-pyforge-steward the initiative ticket, current text then proposed text; this Story edits no the initiative ticket).
+**Capability sentences handed to the lead** (spec-pyforge-steward the initiative ticket, current text then proposed text; this Story edits no initiative ticket).
 
 - STEWRD-CAP-21 intent. Current: "one command reports, for each of the 13 packages: upstream latest (npm AND GitHub, per its class), recipe version, channel version, installed version, wired-or-not — drift named per stage." Proposed: "one command reports, for each active suite package (six since the move to BMAD v7, steward Story 164.6; 13 before): upstream latest (npm AND GitHub, per its class), recipe version, channel version, installed version, wired-or-not — drift named per stage; `--baseline` replays the dated record over the 13 packages of its date."
 - STEWRD-CAP-26 intent. Current: "one conda metapackage (`bmad-suite`) plus canonical manifest install all 13 channel products at upstream-aligned pins; the generator refreshes from the registry class per member." Proposed: "one conda metapackage (`bmad-suite`) plus canonical manifest install every active channel product (six since the move to BMAD v7, steward Story 164.6; 13 before) at upstream-aligned pins; the generator refreshes from the registry class per member."

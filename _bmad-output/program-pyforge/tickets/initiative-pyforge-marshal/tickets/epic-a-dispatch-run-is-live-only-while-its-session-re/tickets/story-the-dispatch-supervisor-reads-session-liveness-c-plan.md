@@ -233,7 +233,7 @@ stays `done`, but its code was reverted on 2026-10-11. This table maps each of i
   - CAP-5 (fleet visibility: anything needing a human surfaced first), under which `marshal status` and
     `fleet-picture` report a stale run.
   
-  This story fixes their realization, so it mints no CAP and changes no the initiative ticket.
+  This story fixes their realization, so it mints no CAP and changes no initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag. It restores intended behaviour, and a
   flag would keep a run's completion reachable while its session still writes.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-10 (a dead run read as live) entry. The
@@ -574,7 +574,9 @@ Paths are under `src/shared/packages/pyforge-marshal/` unless they start with `s
   (`adapters/session_group_psutil.py::process_cmdline`), which also works on a host without `/proc`.
   `gather_dispatch_journal_facts` reads `session_liveness_error` off the latest heartbeat or the completion
   INTENT, and `marshal status` shows it as `dispatch_session_liveness_error` (JSON) and `LIVENESS_ERROR=…` (text).
-- Tests:
+- **M3** (MRS-DISP-064 was never shown). `dispatch_once` passes `preflight_advisories=findings`.
+  `spin_loop_home_in_flight_conflict` gains the same parameter, and `marshal factory loop` passes its findings.
+  `live_dispatch_conflict` has no production caller and is unchanged. Tests:
   - `tests/unit/test_dispatch_station_guard.py::test_a_stale_run_on_the_station_warns_mrs_disp_064_and_dispatch_proceeds`
     drives `run_dispatch` end to end;
   - `tests/unit/test_dispatch_stale_worktree.py` was rewritten on the real `GitVcs` over a `tmp_path` repository

@@ -153,7 +153,7 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
     notes the retirement, keeping the file internally consistent.
   - `[medium]` `[patch]` (Edge Case Hunter) `spec-durable-runs/.memlog.md`'s 2026-08-09 entry
     asserted "both files exist and run" — now false for `loop_push_watch.py`. Fixed: appended a
-    dated correction entry, matching the the initiative ticket correction's own pattern.
+    dated correction entry, matching the initiative ticket correction's own pattern.
   - `[low]` `[patch]` (both reviewers) `spec-durable-runs/SPEC.md`'s "What carries forward"
     line stated both scripts "remain live, unmodified" directly above the new Correction
     paragraph stating the opposite for one of them — a stark, avoidable contradiction. Fixed:

@@ -116,9 +116,11 @@ Insert directly above the `2026-10-04 (later)` entry, which is the newest:
 ### Five fields (the neutral contract `bmad-agent-po` distils)
 
 **1. Intent.** Make "is this work saved?" a reachability fact with one answer in every mode, and stop
-every tool, skill and hand path from creating a preserve that is not durable or deleting one that is.
-The skills are bmad-agent-dev and bmad-agent-dev. The hand paths are `land/*` rebuilds and agent
-worktrees. Steward's hook, roster, rulesets and workspace clean are the co-governed half.
+every tool, skill and hand path from creating a preserve that is not durable or deleting one that
+is. The tools covered are marshal loop, dispatch and drain, bare bmad-loop under marshal's rendered
+policy, the sweeper, the detectors, and status. The skills are bmad-agent-dev and bmad-agent-dev. The
+hand paths are `land/*` rebuilds and agent worktrees. Steward's hook, roster, rulesets and workspace
+clean are the co-governed half.
 
 **2. Acceptance criteria.** Each is machine-checkable; the oracle for each is in field 4.
 

@@ -123,7 +123,7 @@ Flag: none (a chore).
 **Never:**
 - Never write a `blocked` status or mark a ticket from the command; never edit `ticket_tree.py`, `cli/dispatch.py`,
   `cli/gate.py`, `cli/deploy.py`, `adapters/vcs_git.py`, a doctor file or a steward file (other lanes own them).
-- Never edit a the initiative ticket, a memlog, a Dream, a `tickets.toml`, a generated page or `pixi.toml`.
+- Never edit an initiative ticket, a memlog, a Dream, a `tickets.toml`, a generated page or `pixi.toml`.
 
 ## Acceptance Criteria
 

@@ -17,6 +17,22 @@ warnings:
     the design constraint did not.
 deferred:
   - summary: >-
+      The bmad-loop engine (`marshal factory loop`) is never wrapped; an enabled wire
+      layer only reports its own inapplicability there.
+    evidence: |-
+      Marshal launches `bmad-loop run` on that engine and bmad-loop, not marshal,
+      launches the coding CLI, so this seam has no argv to prefix. Confirmed reachable
+      rather than impossible: bmad-loop's `adapters/profile.py` exposes `binary` /
+      `launch_args` / `env`, `.bmad-loop/profiles/*.toml` is an overlay marshal already
+      reads, and marshal already writes into the loop home at spin time. The missing
+      piece is a loop-home-provisioned launcher shim, which tickets.toml places in Story
+      28.3 ("Genesis seeds the token-economy kit ... verifies caveman-skill deployment,
+      CCR store dir"). Mitigating: `factory dispatch --fleet` is the drain engine, and
+      it IS wrapped.
+    location: >-
+      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
+    severity: medium
+  - summary: >-
       Two concurrent wrapped dispatches share the first launcher's proxy and therefore
       its CCR store, so the second session's store is not inside its own loop home.
     evidence: |-
@@ -33,6 +49,23 @@ deferred:
       Blast radius today is zero — the layer ships disabled by default.
     location: >-
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
+    severity: medium
+  - summary: >-
+      `factory loop` composes policy without the repo-defaults layer, so a repo-wide
+      `[context.wire]` is invisible AND unreported there while dispatch acts on it.
+    evidence: |-
+      `cli/dispatch.py::_compose_policy` folds in `read_repo_policy_defaults()`;
+      `cli/loop_run.py`'s `policy.compose(project_slug=slug, project=..., flags={})` does
+      not. A `[context.wire] enabled = true` in `_bmad-output/policy-defaults.toml`
+      therefore wraps a factory dispatch and produces neither a wrap nor an
+      `MRS-LOOP-017` on spin — the silent no-op this story set out to eliminate. The
+      asymmetry PRE-DATES this story (the same shape feeds Story 28.1's
+      `render_policy_toml` block); this change is what makes it produce a wrong report.
+      Fixing it properly changes resolution for all 30 policy keys on spin, which is
+      out of proportion to this seam. No test covers the repo-defaults layer for
+      `[context]` on either engine.
+    location: >-
+      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
     severity: medium
   - summary: >-
       A `[wrapper]` may legally declare no store at all, in which case headroom falls
@@ -168,12 +201,12 @@ store-of-record by the back door; Scribe's capture/recall (`.claude/memory/` +
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/*.toml`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py` (the one launch path that composes a coding-CLI argv, so the only one this seam can prefix)
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` + `cli/dispatch.py`
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` + `cli/dispatch.py`
 
 Corrected at review (2026-08-31): the draft also listed
 `adapters/harness_bmadloop.py` as a launch path this story would touch. It is not — that
 adapter launches `bmad-loop run`, not a coding CLI, so it carries no argv for a harness-seam
-wrapper to prefix. The story leaves it untouched and `cli/spin.py` reports the layer's
+wrapper to prefix. The story leaves it untouched and `cli/loop_run.py` reports the layer's
 inapplicability instead; see the dated SCOPE NOTE in the Change Log and the `deferred:`
 entry for the bmad-loop engine.
 
@@ -205,22 +238,27 @@ harness-profile packaging convention (Story 1.10 / harness_profile.py precedent)
 - 2026-08-31: implemented. The seam is a profile-level `[wrapper]` table
   (`core/harness_profile.py`: `HarnessWrapper`/`parse_wrapper`, `WireWrap`/`resolve_wire_wrap`,
   `WIRE_LAYER_NAME`), applied by `adapters/harness_bmadbuild.py::dispatch` when Story 28.1's
-  `[context]` `wire` layer resolves enabled; the packaged `claude` profile declares `headroom
-  wrap claude --code-memory none --` with the CCR store pinned to `<loop home>/.marshal/wire`
-  via `HEADROOM_WORKSPACE_DIR` (both key names verified against the installed headroom-ai
-  0.37.0: `paths.py::workspace_dir`, `cache/compression_store.py::_create_default_ccr_backend`,
-  and — corrected at review — the `HEADROOM_MODE` read at `cli/wrap.py:658-661`, which forwards
-  it as `--mode` when it starts the proxy; `cli/proxy.py`'s `--mode` option carries no
-  `envvar=` binding, so citing that file as the evidence would send the next re-verifier to a
-  dead end). Two of the spec's constraints are enforced STRUCTURALLY at parse time rather than
-  by convention: a wrapper `argv` token carrying any launch placeholder is a
-  `HarnessProfileError` (NFR-14 — the wrapper is a prefix, never a re-render), and `reversible`
-  must be declared `true` (reversible-or-absent).
-- Marshal launches `bmad-loop run` there and bmad-loop, not marshal, launches the coding CLI,
-  so there is no coding-CLI argv for a harness-seam wrapper to prefix. Making it real there
-  needs a loop-home-provisioned launcher shim plus a bmad-loop profile overlay pointing its
-  `binary` at that shim (bmad-loop's own `adapters/profile.py` exposes `binary`/`env`, so it
-  is reachable) — loop-home provisioning is Story 28.3's surface, not this seam's.
+  `[context]` `wire` layer resolves enabled; the packaged `claude` profile declares
+  `headroom wrap claude --code-memory none --` with the CCR store pinned to
+  `<loop home>/.marshal/wire` via `HEADROOM_WORKSPACE_DIR` (both key names verified against
+  the installed headroom-ai 0.37.0: `paths.py::workspace_dir`,
+  `cache/compression_store.py::_create_default_ccr_backend`, and — corrected at review — the
+  `HEADROOM_MODE` read at `cli/wrap.py:658-661`, which forwards it as `--mode` when it starts
+  the proxy; `cli/proxy.py`'s `--mode` option carries no `envvar=` binding, so citing that
+  file as the evidence would send the next re-verifier to a dead end). Two of the spec's
+  constraints are enforced STRUCTURALLY at parse time rather than by
+  convention: a wrapper `argv` token carrying any launch placeholder is a
+  `HarnessProfileError` (NFR-14 — the wrapper is a prefix, never a re-render), and
+  `reversible` must be declared `true` (reversible-or-absent). Degradation is reported as
+  `MRS-DISP-033` (WARN) on factory dispatch and `MRS-LOOP-017` (WARN) on `factory loop`.
+- 2026-08-31: SCOPE NOTE — `marshal factory loop` cannot apply this seam. Marshal launches
+  `bmad-loop run` there and bmad-loop, not marshal, launches the coding CLI, so there is no
+  coding-CLI argv for a harness-seam wrapper to prefix. An enabled wire layer on that engine
+  therefore reports what did NOT happen (`MRS-LOOP-017`, WARN, run proceeds unwrapped) rather
+  than silently no-op'ing. Making it real there needs a loop-home-provisioned launcher shim
+  plus a bmad-loop profile overlay pointing its `binary` at that shim (bmad-loop's own
+  `adapters/profile.py` exposes `binary`/`env`, so it is reachable) — loop-home provisioning
+  is Story 28.3's surface, not this seam's.
 - 2026-08-31: TEST-SCOPE NOTE — the AC "prompt prefix byte-identical wrapped vs unwrapped" is
   proven in marshal's own terms (everything marshal composes after the prefix crosses
   byte-identically, asserted on encoded bytes) rather than against a live provider call; the
@@ -275,7 +313,7 @@ harness-profile packaging convention (Story 1.10 / harness_profile.py precedent)
     `dispatch()` would turn a compression misconfiguration into a failed dispatch).
   - `[low]` `[patch]` `cli/dispatch.py` omitted `data["wire"]` on the `BuildHarnessError`
     path, contradicting `ports/build_harness.py`'s "a recorded fact of every dispatch" and
-    diverging from spin's unconditional echo. The off-payload is now seeded as soon as the
+    diverging from loop's unconditional echo. The off-payload is now seeded as soon as the
     `[context]` payload it derives from exists, then overwritten by the real decision.
   - `[low]` `[patch]` The off/degraded payload dict was hand-spelled at three sites beside a
     `WireWrap.journal_payload()` that produces exactly it, so a new `WireWrap` field would
@@ -318,6 +356,8 @@ must be declared true, and `wrapper.argv` must name the profile's own `binary`.
   `DispatchLaunchResult`, `wire_layer` on the port method.
 - `src/.../cli/dispatch.py` — passes only the `wire` entry to the seam; echoes and journals the
   decision on every envelope; raises `MRS-DISP-033` (WARN) on degradation.
+- `src/.../cli/loop_run.py` — states the layer's disposition in JSON and text; raises
+  `MRS-LOOP-017` (WARN) when an enabled layer cannot apply on the bmad-loop engine.
 - `src/.../core/findings.py`, `core/verdict.py` — the two new codes, both `WARN`.
 - `src/.../data/harness_profiles/claude.toml` — the one packaged wrapper.
 - `.gitignore` — `**/.marshal/wire/` (the CCR store only, not the seed namespace).
@@ -357,6 +397,10 @@ is ≥ 5. No high-severity patch was applied; the recommendation rests on volume
 
 The nine `deferred:` entries carry the full detail. The three that matter most:
 
+1. **The bmad-loop engine is never wrapped.** AC 1 is satisfied on factory dispatch only.
+   `factory loop` reports `MRS-LOOP-017` instead of silently no-op'ing, and the launcher-shim
+   provisioning it needs is tickets.toml Story 28.3's surface. `factory dispatch --fleet` is the
+   drain engine, so the wrapped engine is the one the fleet actually runs on.
 2. **Concurrent wrapped dispatches share the first launcher's proxy and CCR store**, so the
    second session's store is not inside its own loop home and dies when the first worktree is
    torn down. Not scopable through the declarative wrapper surface (no `envvar=` on `--port`).

@@ -24,7 +24,7 @@ is a new epic because the concern is the PRD's traceability, not any capability 
 - Only the 23 approved arrows change, plus the two fold-written lines the rulings name; no FR title, body or number
   moves.
 - FR-15, FR-61 and FR-63 keep their arrows until the operator decides their source capability.
-- No the initiative ticket change, no detector rule change, and no satellite FR is touched.
+- No initiative ticket change, no detector rule change, and no satellite FR is touched.
 
 ## Outcome
 

@@ -88,7 +88,7 @@ Ledger key: `44-3-the-estate-catalog-reads-the-skills-lock-and-the-module-record
 - Run the scribe write verb only through this worktree's own environment, from its root.
 
 **Never:**
-- Never edit a the initiative ticket, a memlog, `tickets.toml`, a ledger, a Dream or the spec-surface baseline.
+- Never edit an initiative ticket, a memlog, `tickets.toml`, a ledger, a Dream or the spec-surface baseline.
 - Never change `skills-lock.json`, `docs/governance/bmad-module-set.toml`, `docs/governance/estate-skills.toml`, `scripts/skill_lock_check.py`, or a file Stories 44.8 and 44.7 changed.
 - Never import upstream's scripts into scribe; read the records with scribe's own TOML reading.
 - Never hand-edit `docs/reference/bmad-estate-llms-full.md`.

@@ -28,7 +28,7 @@ risk: low
 
 ## Description
 
-The refresh run after the move: the dossier, the ten station decks, the agentic-SDLC deck and herald's docs pages describe the chain the estate runs on. No page teaches a sprint ledger, an `tickets.toml` or a the initiative ticket that no longer exists.
+The refresh run after the move: the dossier, the ten station decks, the agentic-SDLC deck and herald's docs pages describe the chain the estate runs on. No page teaches a sprint ledger, an `tickets.toml` or an initiative ticket that no longer exists.
 
 ## Requirements
 

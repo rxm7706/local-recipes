@@ -7,8 +7,8 @@ node receives already-fetched frames via the catalog and only transforms them.
 
 Each node carries a ``# legacy: Phase <ID>`` provenance comment (spine naming
 convention). Legacy source = ``.claude/skills/conda-forge-expert/scripts/
-conda_forge_atlas.py`` (``CFA``) @ commit b18cbb5, at the cited lines; the binding
-per-phase contracts are cf-atlas-legacy ``references/engineering-contracts.md``.
+conda_forge_atlas.py`` (``CFA``) @ commit b18cbb5, at the cited lines; each node's
+docstring states the contract of its phase.
 """
 
 from __future__ import annotations

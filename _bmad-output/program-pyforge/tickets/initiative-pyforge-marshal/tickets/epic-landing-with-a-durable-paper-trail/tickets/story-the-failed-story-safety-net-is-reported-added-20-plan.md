@@ -46,7 +46,7 @@ determined, raises exactly one WARN naming it. No failed patches anywhere yields
 only (AD-33). Never re-derives a second merge-subject-classification mechanism -- reuses
 `core.promotion.merged_story_keys` exactly as `_reconcile_ledger`/`cli/deploy.py`/`cli/land.py`
 already do. Never adds a new `FsPort` directory-listing primitive for this one read-only caller
--- bare `Path.glob`, mirroring `cli/spin.py::_latest_run_dir`'s own documented precedent. Never
+-- bare `Path.glob`, mirroring `cli/loop_run.py::_latest_run_dir`'s own documented precedent. Never
 blocks or changes `marshal status`'s exit code over a failed-patch finding -- WARN tier only,
 same as `unpushed_work`'s sibling findings. Never scans a home that isn't a `loop/<slug>`
 worktree in this sweep.
@@ -381,7 +381,7 @@ all-unknown sweep rendering `pending=0` (indistinguishable from all-landed) in `
   - `[medium]` `[patch]` A fourth inline copy of the best-effort story-key renderer, in a story
     whose stated discipline is "one owner" -- `core/status.py::_render_story_key_best_effort`
     already is that function, and `cli` may import `core` (only the reverse direction is
-    AD-3/AD-4-forbidden, which is why that helper cannot import `cli/spin.py`'s twin). Fixed by
+    AD-3/AD-4-forbidden, which is why that helper cannot import `cli/loop_run.py`'s twin). Fixed by
     reusing it: the same correction pass 1 applied to `_merged_keys_for_slug`.
   - `[low]` `[patch]` The exit-code guard tested `Finding.severity`, but the Boundary it defends
     is decided by `core/verdict.py`'s `_CLASSIFY_TABLE`; the two are only accidentally aligned
@@ -416,6 +416,8 @@ all-unknown sweep rendering `pending=0` (indistinguishable from all-landed) in `
     sanitization concern, re-verified and still true.
   - `[reject]` (Edge Case Hunter) A `.bmad-loop` or `runs/<id>` symlink pointing into another
     home would double-count a patch and classify the copy against the wrong project's policy.
+    Contrived: loop homes are created by `marshal factory loop`, never hand-symlinked, and no
+    such layout exists anywhere in the live fleet.
   - `[reject]` (Blind Hunter) The default view is now permanently non-clean with two thirds of
     its live alarms known-false and no acknowledgement path. Both halves are already deferred --
     the known-false ratio to the `core/promotion.py` classifier story, the missing disposition

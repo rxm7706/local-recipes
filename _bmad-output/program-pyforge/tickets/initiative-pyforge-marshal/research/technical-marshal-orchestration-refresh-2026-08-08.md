@@ -76,7 +76,7 @@ Worth stating before the debt, because it is unusual and load-bearing:
    (item 1) is also the mitigation here — render the template, run
    `bmad-loop validate` against it.
 3. **The resolve-context-once refactor is knowingly half-done.**
-   `cli/main.py` documents that `run_spin`/`run_status`/`run_land` accept
+   `cli/main.py` documents that `run_loop`/`run_status`/`run_land` accept
    `context=` but still re-derive policy and home paths internally; the
    slug-validate → policy-path → OSError-probe sequence is copy-pasted in
    `cli/status.py`, `cli/land.py`, `cli/retire.py`, `cli/gate.py`, and
@@ -84,7 +84,7 @@ Worth stating before the debt, because it is unusual and load-bearing:
    copy). Story 5.6 named `MarshalContext` a "deliberately scoped-down first
    step"; the second step has no story.
 4. **CLI-layer megafiles.** `cli/deploy.py` 3,278 lines (five handlers),
-   `cli/init.py` 2,404 (four commands), `cli/spin.py` 2,319,
+   `cli/init.py` 2,404 (four commands), `cli/loop_run.py` 2,319,
    `supervisor/__main__.py` 2,499 with `run_supervisor` a ~1,700-line
    function, `cli/adapters.py` 1,988. The core stayed clean because AD-4
    polices it; the CLI layer has no equivalent size discipline. Splitting
@@ -99,7 +99,7 @@ Worth stating before the debt, because it is unusual and load-bearing:
    (`vcs_git.py`, `forge_gh.py` — whose docstring admits it "mirrors
    `vcs_git.py`'s own `_run()` almost exactly" — `harness_bmadloop.py`,
    `observer_mux.py`, `notify_file_desktop.py`), and `SystemClock`
-   duplicating `cli/spin.py::_now_utc`. Fleet-wide this same wrapper exists
+   duplicating `cli/loop_run.py::_now_utc`. Fleet-wide this same wrapper exists
    in 7+ variants across stations — the unification doc § 7 ranks it.
 7. **Small hygiene**: `__version__ = "0.1.0"` in `cli/main.py` hand-synced
    with pyproject; `tomlkit>=0.13,<0.13.3` upper bound copied from the root

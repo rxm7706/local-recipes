@@ -91,7 +91,9 @@ starts, `doctor monitor` for the weekly pulse, `doctor diagnose --prescribe` whe
 something specific needs triage. Doctor adds almost no new detection capability in v1
 — one new check category (credential/environment hygiene) — its value is integration
 completeness and ranking quality: turning scattered, unranked signal into one
-trusted, explainable worklist.
+trusted, explainable worklist. If it succeeds, "run `doctor check` first" becomes as
+automatic here as `brew doctor` is for a broken Homebrew install, and Marshal (the
+bmad-loop orchestrator) runs it unprompted before every factory run.
 
 ## 2. Target User
 
@@ -711,7 +713,7 @@ after 66.2's backfill the source reports none and `deferred-work-check` exits 0;
 
 Added 2026-09-28 (night, operator ruling). The capability-ledger source (`fcl:CAPBLT-CAP-2`, Story 55.2) inventories only live
 Specs: its CAP extract reads `ready` and `in-progress` the initiative ticket files, as steward's `spec-foundry-capability-ledger`
-extract contract says. Its post-PIN check, though, warned `post-PIN Spec without a ledger row --append` for every the initiative ticket
+extract contract says. Its post-PIN check, though, warned `post-PIN Spec without a ledger row --append` for every initiative ticket
 added after the ledger's `source_sha`, whatever its status. A Spec that is absorbed or still a draft has no extract, so it
 can never be classified. On `main` that was eight permanent WARNs (seven `absorbed`, one `draft`). Doctor warns only for a
 post-PIN Spec that is live and that no row names.

@@ -24,6 +24,26 @@ structurally exempt from AD-29's promotion-reachability predicate (AD-37) and
 leaves no residue, reporting `pass | fail | unavailable` with the failing
 stage named.
 
+**Approach:** `HarnessPort` (`ports/harness.py`) gains one new value type,
+`SmokeRunResult` (mirroring `AdapterProbe`/`UsageSnapshot`'s own "facts the
+caller could not have known in advance" convention), and one new method,
+`run_smoke(project, *, adapter_name, story, timeout_s, log_path) ->
+SmokeRunResult` -- reusing the EXISTING `_get_profile` seam (raises
+`HarnessError` for an unknown adapter or an unimportable `bmad_loop`,
+identical to `adapter_probe`/`adapter_binary`), then a SINGLE bounded
+`bmad-loop run --story <story> --max-stories 1` subprocess call (the SAME
+`_run_argv` builder `loop`/`run_foreground` already share), redirected to
+`log_path` and bounded by `timeout_s` (there is no Marshal supervisor
+watching an unattended ephemeral run, unlike `marshal factory loop`'s own
+sidecar) -- an absent binary short-circuits to no subprocess at all
+(`binary_present=False`), mirroring `adapter_probe`'s identical "an absent
+binary is not an error" convention. `render_policy_toml`/`write_policy_toml`
+(Story 1.10, already shipped) gain one new keyword parameter, `adapter: str |
+None = None` -- when given, sets `[adapter].name` in the rendered policy
+(today hardcoded `"claude"` in `_POLICY_TEMPLATE`, confirmed live: no
+existing seam lets a caller choose a DIFFERENT configured adapter at all, an
+ungapped fact this story is the first to need), mirroring the EXISTING
+`difficulty` parameter's own "additive, backward-compatible keyword" shape.
 
 `core/conformance.py` (already this epic's home for adapter-facts status
 vocabulary) gains a THIRD, independent closed status pair --
@@ -162,7 +182,7 @@ never from adapter-internal introspection.
   (capabilities/subprocess never touched); if present, ONE
   `subprocess.run(self._run_argv(epic=None, story=story, max_count=1), cwd=
   project, stdout=log_file, stderr=log_file, timeout=timeout_s)` call
-  (mirrors `spin`'s own log-redirection recipe, but bounded and synchronous
+  (mirrors `loop`'s own log-redirection recipe, but bounded and synchronous
   rather than detached), catching `subprocess.TimeoutExpired` (`timed_out=
   True`) and `OSError` (`launched=False`) as the two non-raising degrades;
   a clean return normalizes the return code via the EXISTING

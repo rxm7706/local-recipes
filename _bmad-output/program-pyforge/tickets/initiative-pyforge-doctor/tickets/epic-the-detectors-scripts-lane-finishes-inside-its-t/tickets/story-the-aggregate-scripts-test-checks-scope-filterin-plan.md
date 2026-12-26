@@ -54,7 +54,7 @@ The real gathers are already judged where they belong: the `detectors` job runs 
 
 - **Shipped behaviour.** `spec-pyforge-doctor` DOCTOR-CAP-42 and DOCTOR-CAP-43, the pair Epic 39 cites for
   `pyforge-doctor-aggregate-scripts-test` (Stories 38.3, 38.5 and 39.1; Story 41.1 added the second file), with FR-15
-  (Story 6.9, the real run path `_run_doctor_sources` this test pins). No CAP is minted, and no the initiative ticket text changes.
+  (Story 6.9, the real run path `_run_doctor_sources` this test pins). No CAP is minted, and no initiative ticket text changes.
 - **No NFR moves.** NFR-4 is `doctor check`'s five-second budget; this story does not touch `doctor check`, so NFR-4
   is unchanged and is not this story's rule. The lane's limit is the workflow's `timeout-minutes`.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1): it restores the lane's intended run. Q2's closed
@@ -116,7 +116,7 @@ The real gathers are already judged where they belong: the `detectors` job runs 
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-42 and DOCTOR-CAP-43, with FR-15. No CAP is minted, and no the initiative ticket text
+- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-42 and DOCTOR-CAP-43, with FR-15. No CAP is minted, and no initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-14 (the Detectors scripts lane outgrew its
   timeout) entry.

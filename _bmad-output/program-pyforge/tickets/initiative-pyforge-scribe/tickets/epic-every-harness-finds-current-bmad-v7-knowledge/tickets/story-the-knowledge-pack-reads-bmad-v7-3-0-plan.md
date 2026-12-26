@@ -38,7 +38,7 @@ The build session left no Result. These rows were read on 2026-12-23, after an i
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| SCRIBE-CAP-44 — the card | `docs/reference/bmad-v7-agent-card.md:43` names `bmad-agent-dev` and the parked `spin`; `:44` the plan or the result file; `:48` Doctor's linter; `:41` `bmad-distill` | read; `python -m pyforge.doctor.bmad_spec_lint.spec_lint --help` | pass; the command exists |
+| SCRIBE-CAP-44 — the card | `docs/reference/bmad-v7-agent-card.md:43` names `bmad-agent-dev` and the parked `loop`; `:44` the plan or the result file; `:48` Doctor's linter; `:41` `bmad-distill` | read; `python -m pyforge.doctor.bmad_spec_lint.spec_lint --help` | pass; the command exists |
 | SCRIBE-REQ-27 — the snapshot | `.claude/docs/bmad-v7-knowledge-base.md:8` sends an agent to section 17 first; `:1399` the four rows it replaces | read | pass |
 | instruction files | `AGENTS.md:9` names `bmad-agent-dev`; `docs/reference/agents-md-on-trigger.md:191` names section 17 | `governance-currency`; `docs-currency`; scribe `tests/meta/test_instruction_surface_parity.py` | ok; exit 0; 266 passed |
 

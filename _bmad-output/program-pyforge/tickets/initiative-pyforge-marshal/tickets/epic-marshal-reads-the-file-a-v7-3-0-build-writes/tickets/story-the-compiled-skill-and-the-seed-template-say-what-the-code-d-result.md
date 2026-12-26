@@ -24,7 +24,7 @@ The paths are short. `SKILL.md` and `contracts` are `SKILL.md` and `references/f
 | the seed templates name the result file beside the plan | `F` `dream-first-workflow.md.j2:7`, `tiers.md.j2:4` | U `:147` | before: exit 1, 2 failed; now: passed |
 | the seed templates name the skill that writes the spec and what marshal runs | `F` `dream-first-workflow.md.j2:3`, `:11`, `portability-contract.md.j2:5` | U `:155`, `:167`; `git grep -n "docs/dreams" -- src/shared/packages/pyforge-marshal/src ':(exclude)*/seed/*'` | before: exit 1, 3 failed; now: passed; the search prints `cli/challenge.py:84` and `core/dispatch_reverify.py:98` |
 | no seed template names a station of this repository | `F` `tiers.md.j2:3`, `portability-contract.md.j2:17` | U `:159` | at the review: exit 1, `Herald` in both; now: passed |
-| the README's verb table says which factory verbs are parked | `src/shared/packages/pyforge-marshal/README.md:44` | read against `marshal factory --help` | `spin`, `attach` and `resume` start `[parked]` |
+| the README's verb table says which factory verbs are parked | `src/shared/packages/pyforge-marshal/README.md:44` | read against `marshal factory --help` | `loop`, `attach` and `resume` start `[parked]` |
 | marshal's two suites | | `pyforge-marshal-test`, `pyforge-marshal-live-test` | at e53dbc73, one after the other: exit 0, 14581 passed, 17 skipped, then 27 passed, 4 skipped; exit 0, 757 passed. NOT VERIFIED at the head: not run after the review |
 
 The writes of each verb the skill describes, read from the code: a branch created, moved or deleted, a merge, a push, a pull request, a commit, a session started. The number beside a verb is the line of its paragraph in `contracts`. "The same" is the verb of the row above.
@@ -62,6 +62,7 @@ The writes of each verb the skill describes, read from the code: a branch create
 | `factory drain`, `factory dispatch --stories` (`:121`, `:115`) | the launch of a dispatch for each story, with the writes above | `cli/dispatch.py:6359` |
 | `factory drain` alone | a review session for an open follow-up review row, by the same call; the rows join the backlog at `:5874` | `cli/dispatch.py:6359` |
 | the same | starts the campaign supervisor | `cli/dispatch.py:7107`, `:6742` |
+| `factory loop`, `attach`, `resume` (`:134`) | none: they refuse while parked | `cli/loop_run.py:1123` |
 | `factory challenge` (`:164`) | starts a paid review session; `--audit` one for each review; no commit | `cli/challenge.py:722`, `:1032`, `adapters/challenge_harness.py:280` |
 | `factory challenge resolve` (`:164`) | none | `cli/challenge.py:1096` |
 | `context`, its six sub-verbs (`:192`) | none | no such call in `cli/context.py`, `cli/context_bootstrap.py`, `adapters/scribe_cli.py` and `adapters/substrate_store.py` |

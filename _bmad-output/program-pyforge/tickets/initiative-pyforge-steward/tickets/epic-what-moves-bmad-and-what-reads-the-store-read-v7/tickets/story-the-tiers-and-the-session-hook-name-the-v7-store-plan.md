@@ -117,7 +117,7 @@ S-164.10, S-165.5, marshal:S-139.1, marshal:S-139.17. Flag: none (`type: chore`)
 
 **Never:**
 - Edit `.claude/hooks/pre-shell.py`, the denial rows of `docs/governance/guild-roster.json`, a permission or settings
-  file, the `bmad:context` block of an `AGENTS.md`, a the initiative ticket, a memlog, the id map or a ledger.
+  file, the `bmad:context` block of an `AGENTS.md`, an initiative ticket, a memlog, the id map or a ledger.
 - Edit the tiers sentence of `AGENTS.md` or the invariants card: scribe's (Story 44.5), by the Story's And.
 
 ## Acceptance Criteria

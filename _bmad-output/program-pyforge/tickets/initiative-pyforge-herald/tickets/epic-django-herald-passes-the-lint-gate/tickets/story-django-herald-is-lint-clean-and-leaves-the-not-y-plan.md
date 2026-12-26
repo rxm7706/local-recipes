@@ -75,7 +75,7 @@ Type / Effort / Deps: fix / S / cross-station gate on steward 93.1 (a ledger `bl
   django-herald portal, and Stories 30.2 and 37.1 edited it under this CAP. **HERALD-CAP-54** (each current export is also
   kept in object storage) covers the deck-export projection files Story 29.2 added: `deck_export_routes.py`,
   `deck_export_sync.py` and `management/commands/refresh_deck_exports.py`. A lint fix changes neither CAP's behaviour,
-  so no CAP is minted and no the initiative ticket text changes.
+  so no CAP is minted and no initiative ticket text changes.
 - **The gate:** `spec-pyforge-steward:STEWRD-CAP-153`, through steward Story 93.1, which ships the table and the list.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag.
 - **Origin.** `docs/dreams/pyforge-herald.md` Realization log, 2026-10-11 (django-herald lint clean). The operator's

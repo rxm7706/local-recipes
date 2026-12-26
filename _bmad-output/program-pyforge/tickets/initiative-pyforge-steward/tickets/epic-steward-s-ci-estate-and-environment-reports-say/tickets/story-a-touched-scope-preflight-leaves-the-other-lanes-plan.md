@@ -142,7 +142,7 @@ Type / Effort / Deps: feature / M / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (Stories 71.1-71.3, 71.6, 71.7, 71.8, 71.10, 99.5, 103.5): the
   lane list read from `pixi.toml`, the lanes CI's rules select, concurrent lanes, the journal and the budget check
   that reads it. This story adds a second scope to the same runner and a duty that reads its journal. It mints no CAP
-  and changes no the initiative ticket. STEWRD-CAP-154 (the pre-push hook) is unchanged.
+  and changes no initiative ticket. STEWRD-CAP-154 (the pre-push hook) is unchanged.
 - **Governance.** The steward modules and tests are on `spec-pyforge-steward`'s surface, and `spec-pyforge-core`
   co-governs every station's `src/`; the core flag test is on `spec-pyforge-core`'s; the flag tree, the overlay and
   the platform test are on the platform's and the flag governance Spec's (`scripts/.spec-surface-baseline.json`).
@@ -264,7 +264,7 @@ fixture `pixi.toml` files, fixture repositories and injected lane runners. None 
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-159 (the preflight: lane list, selection, concurrent runner,
-  journal, budget). No CAP is minted, and no the initiative ticket text changes.
+  journal, budget). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, its
   2026-10-15 addition (CI arbitrates the deferred lanes).
 - Epic: Epic 103, whose heading now names this feature. Epics 71, 88, 90 and 98, which shipped STEWRD-CAP-159, are `done`.

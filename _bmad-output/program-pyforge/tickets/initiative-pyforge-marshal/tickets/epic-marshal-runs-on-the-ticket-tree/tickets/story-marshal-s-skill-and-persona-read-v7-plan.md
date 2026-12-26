@@ -41,6 +41,16 @@ deferred:
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/scribe_cli.py:194
     severity: low
   - summary: >-
+      The generated snippet names no gotcha for the park, and the Full API Reference does not mark `run_loop`, `run_resume`
+      and `run_attach` as parked.
+    evidence: |-
+      2026-12-18. `context-snippet.md` carries "run from repo root under -e pyforge-guild; challenge is a paid session behind
+      egm_* switches" (the gotchas the export resolved from the skill): an agent that reads only AGENTS.md's Skill Forge row
+      is not told that `factory loop`, `attach` and `resume` refuse with MRS-LOOP-019. The listing's first sentences are the
+      source docstrings, which do not say it. Both are generated: the next export or a docstring change closes them.
+    location: .agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/context-snippet.md:3
+    severity: low
+  - summary: >-
       The skill test's `[SRC]` citation check holds only that a cited file exists and the cited lines are in range,
       not that the lines say what the sentence cites.
     evidence: |-
@@ -96,7 +106,7 @@ Stories 164.2, 164.7, 164.9 and 165.4 (done). Flag: none (a chore).
 2. **The harness folder in tests.** Marshal's package names `.claude/skills/` in 171 places because the adapter projection writes the
    harness folders (its own domain), so the package-wide "names no harness skill path" check scribe added has no meaning here; this
    Story holds the persona's files, the run-watch skill, the compiled skill, its brief and the Skill Forge compile path instead.
-3. **The deferred rows this Story closes** (the ledger is the lead's): DW-marshal-139-7-5 (the `cli/spin.py` citation and the spin
+3. **The deferred rows this Story closes** (the ledger is the lead's): DW-marshal-139-7-5 (the `cli/loop_run.py` citation and the spin
    sentences), DW-marshal-139-12 (the `resolve` prose and the six `idmap` signatures), DW-marshal-139-13-4 (`retrieve` and `refresh`),
    DW-marshal-139-17-3 (the marker fallback) and, for the comments and docstrings it names, DW-marshal-139-13-7 (the last entry of
    deferral 3 above stays open).
@@ -111,7 +121,7 @@ Stories 164.2, 164.7, 164.9 and 165.4 (done). Flag: none (a chore).
 
 **Never:**
 - Never write a link or a real folder into `.claude/skills/` or `.devin/skills/`.
-- Never edit a the initiative ticket, a memlog, a ledger, a Dream, a `tickets.toml` or a generated page; never hand-edit the compiled skill's
+- Never edit an initiative ticket, a memlog, a ledger, a Dream, a `tickets.toml` or a generated page; never hand-edit the compiled skill's
   generated text, its anchors or the SKF block.
 - Never run a tool from the package runner's cache (`skill-check` is the operator's step).
 
@@ -193,6 +203,13 @@ Logs are in the build session's scratch folder `w3-marshal-139-20/`.
   (`end-ratchet-core.log`): 18 passed. Steward's trigger-map ratchet (`end-ratchet-steward.log`): 66 passed, 3 failed, one cause:
   `test_skill_follows_the_v7_store.py` hands the repository root to `initiative_dir` and is not in `ROOT_HANDOFF_INPUTS` (the other two
   failing ids restate it); the entry is the lead's, in the hand-back.
+- **Guards.** `python scripts/canonical_names_check.py` exit 0 (marshal's lane: 160 rows before, 2 with a reason; 154 after, 24 with a
+  reason: the six version folders' rows and the brief's and the persona test's carry theirs; deferral 1); `python scripts/skill_lock_check.py` exit 0
+  (marshal's three skills real under `.agents/skills/`, linked from both harness folders); `python scripts/bmad_estate_check.py` exit 1,
+  the `skills` section drifted, as it must: the marshal row's description moved ("factory loop (parked: ...)") and the date; a dry
+  render of the catalog differs from the page by nine lines (the marshal description, the date, the digest and the page's own
+  SCRIBE-CAP-32 wording the scribe lane left); the lead re-renders (`scribe catalog bmad-estate --write`). `ruff check` and `ruff format --check`
+  on the six changed Python files, exit 0; `mypy -p pyforge.marshal` in the package, exit 0 (217 files).
 - **Review.** Separate session; a failed review sends the Story back.
 
 ### Reviews and `done`, 2026-12-18 (the lead session)

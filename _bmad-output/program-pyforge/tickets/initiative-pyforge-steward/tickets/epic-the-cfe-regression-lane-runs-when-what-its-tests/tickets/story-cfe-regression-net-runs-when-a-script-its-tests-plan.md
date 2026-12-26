@@ -93,7 +93,7 @@ the list from the CFE tests' own source and fails when a filter misses one — t
 
 ## Binding
 
-- Parent Spec capability: a fix under `spec-pyforge-steward` STEWRD-CAP-159; no CAP minted; no the initiative ticket change.
+- Parent Spec capability: a fix under `spec-pyforge-steward` STEWRD-CAP-159; no CAP minted; no initiative ticket change.
 - Dream: `docs/dreams/pyforge-steward.md` § Realization log, the 2026-10-14 (the CFE regression lane runs when what its
   tests load changes) entry.
 - Epic: Epic 104 (new), Story 104.1. `epic-104` and `epic-104-retrospective` are minted with it.

@@ -28,7 +28,7 @@ Harness goes through the FR-52 adapter seam (second engine), never scattered sub
 
 ## Boundaries & Constraints
 
-Never busy-wait in foreground. Never fork-style agent launch. Finalize marshal ledger only. Do not touch steward 17-2.
+**Never:** Replace `marshal factory loop`/`resume` or bmad-loop. Never busy-wait in foreground. Never fork-style agent launch. Finalize marshal ledger only. Do not touch steward 17-2.
 
 </intent-contract>
 
@@ -55,7 +55,7 @@ Summary: Added `marshal factory dispatch` (Story 22.1, FR-193 MARSHL-CAP-159): p
 Files:
 - `cli/dispatch.py`, `core/dispatch.py` — dispatch verb, path helpers, model/budget resolution
 - `ports/build_harness.py`, `adapters/harness_bmadbuild.py` — FR-52 second engine seam
-- `cli/spin.py`, `cli/status.py`, `core/status.py` — factory subcommand wiring + fleet overlay
+- `cli/loop_run.py`, `cli/status.py`, `core/status.py` — factory subcommand wiring + fleet overlay
 - `core/findings.py`, `core/verdict.py`, `core/egress.py` — MRS-DISP-001..010, BuildHarnessPort registry
 - `tests/unit/test_dispatch.py` — launch/journal/status unit coverage
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` — **6066 passed**, 12 deselected.

@@ -65,7 +65,7 @@ id = 6
 type = "story"
 title = "A resumed run escalates against the ceilings it launched under and journals before it rewrites policy"
 description = "retry escalation judged against the ceilings that run was launched under, and every policy rewrite journaled before it reaches disk"
-verify = "escalation fires, because `_apply_retry_escalation` (`cli/spin.py:1928`; today it reads the on-disk `policy.toml`"
+verify = "escalation fires, because `_apply_retry_escalation` (`cli/loop_run.py:1928`; today it reads the on-disk `policy.toml`"
 covers = ["MARSHL-REQ-33"]
 after = []
 hitl = false
@@ -75,7 +75,7 @@ ledger_key = "82-6-a-resumed-run-escalates-against-the-ceilings-it-launched-unde
 [[entry]]
 id = 7
 type = "story"
-title = "Factory spin refuses a second live run and reports a child that dies before it starts"
+title = "Factory loop refuses a second live run and reports a child that dies before it starts"
 description = "a launch whose child dies before it starts reported as failed"
 verify = "the poll ends at once (today `_poll_for_harness_run_id(self, log_path)` never asks whether the child is alive) and"
 covers = ["MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9"]

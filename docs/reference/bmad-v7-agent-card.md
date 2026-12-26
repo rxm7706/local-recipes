@@ -40,7 +40,7 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 | Write a PRD, UX or architecture document | John (`bmad-agent-pm`), Sally (`bmad-agent-ux-designer`), Winston (`bmad-agent-architect`) |
 | Research, brief, business case | Mary (`bmad-agent-analyst`), `bmad-deep-recon`, `bmad-brainstorming`, `bmad-forge-idea`, `bmad-distill` |
 | Find the next ready story | `uv run _bmad/method/scripts/tickets.py next [dir]`, or ask Sofia "what's next?" |
-| Build one story unattended | `bmad-agent-dev` in auto mode. This repo's measured front door is `marshal factory dispatch` |
+| Build one story unattended | `bmad-agent-dev` in auto mode. This repo's measured front door is `marshal factory dispatch`, one session per Story; `marshal factory loop`, which runs the bmad-loop engine over a station's Stories, is parked and refuses with `MRS-LOOP-019` |
 | Read a build's result | The frontmatter of the Story's plan, or of the result file beside its ticket (`<stem>-result.md`) where it has no plan: `status`, `blocked_reason`, `review`, `baseline_revision` |
 | Accept a built story | `tickets.py mark <ref> done`, or tell Sofia. The build skill never writes `done` |
 | Review code | `bmad-code-review`. Implementation and review stay separate sessions |

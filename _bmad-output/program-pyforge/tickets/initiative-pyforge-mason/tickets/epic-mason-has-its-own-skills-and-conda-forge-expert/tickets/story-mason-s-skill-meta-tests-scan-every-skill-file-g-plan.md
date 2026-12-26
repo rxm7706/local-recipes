@@ -108,7 +108,7 @@ Mode: in the EGM landing PR (marshal Story 113.7).
 - Hand-edit `.claude/skills/pyforge-mason/**` or `AGENTS.md`'s SKF block; regenerate through `skf-update-skill` /
   `skf-export-skill` if a check finds a real gap.
 - Rewrite a gotcha pointer that carries a one-line gist, or move any CFE gotcha.
-- Touch any CFE-surface path, so there is no `retro(cfe):` commit; hand-edit any the initiative ticket or
+- Touch any CFE-surface path, so there is no `retro(cfe):` commit; hand-edit any initiative ticket or
   `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
@@ -194,7 +194,7 @@ two-token pointer repair; nothing committed.
   second states MASON-CAP-29's new success behaviour for `mason-c01`'s `bmad-agent-po` re-derive.
 
 **Not touched:** `.claude/skills/pyforge-mason/**` (all 12 verbs are already present, so no SKF regeneration was
-needed), `AGENTS.md`, any CFE path, any the initiative ticket or ledger.
+needed), `AGENTS.md`, any CFE path, any initiative ticket or ledger.
 
 **Commands run (exit codes)**
 

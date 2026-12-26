@@ -58,4 +58,4 @@ decks in the same change.
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Steward Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 8 tables · 61 marks over 40 facts rows · 275,290 B | as of the tree `facts.yaml` records; page 24,503 px at 1240 px, no remote request; Infographic Deck derived from it (40 slides) |
+| `PyForge Steward Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 8 tables · 61 marks over 40 facts rows · 275,254 B | as of the tree `facts.yaml` records; page 24,503 px at 1240 px, no remote request; Infographic Deck derived from it (40 slides) |

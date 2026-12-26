@@ -61,7 +61,7 @@ Ledger key: `44-7-the-curated-skills-name-skills-the-v7-install-holds` (the slug
 2. **The clauses, in the order the guard reads them for each skill and harness.** `no link`: a harness folder other than the real tree has no entry for the skill. `elsewhere`: its entry is a link that resolves elsewhere than the skill's real folder. `no SKILL.md`: the `SKILL.md` the harness reaches is not a file. `second SKILL.md`: that file lies outside the skill's real folder (a real copy in a harness folder, or a `SKILL.md` that links out of its folder). `names another directory`: that file's `name:` is not the skill's folder name. `foreign`: a tracked tree other than the three (`.github/skills`, `.cursor/skills`, `.codex/skills`) holds a skill. Each finding names the clause, the skill and the harness (the tree, for `foreign`).
 3. **The station skills.** The guard of the depth-1 link names the eight stations as a tuple (the script's tuple leaves). Each station's `.agents/skills/pyforge-<s>/SKILL.md` must be a tracked link whose text is `active/pyforge-<s>/SKILL.md`, its `active` a link, and every harness must reach the file under `active/`. Skill Forge writes those links; no generator does.
 4. **Which repository root marker.** The rewritten `test_harness_projection.py` finds the root by `.agents/rules` rather than `.claude/skills`, so it names no skills folder; the parity module's other tests that name `.claude/skills` (its root marker, the SKF end-state guard, the retired export result) are Story 44.11's.
-5. **What is not changed here.** Scribe's governed surface: the two globs leave in the fold of steward Story 164.4, and the lead writes them (this Story edits no the initiative ticket). Steward's trigger-map test declares reads for `test_harness_projection.py` that now overstate them (`.agents/skills/**`, `.claude/skills/*/SKILL.md`); it is steward's file and passes either way, so it is reported, not changed. Marshal's projection into a loop home (spec-pyforge-marshal:MARSHL-CAP-6) is marshal's; each loop home's `marshal adapters sync` stays an operator act, recorded as a deferred row and not run.
+5. **What is not changed here.** Scribe's governed surface: the two globs leave in the fold of steward Story 164.4, and the lead writes them (this Story edits no initiative ticket). Steward's trigger-map test declares reads for `test_harness_projection.py` that now overstate them (`.agents/skills/**`, `.claude/skills/*/SKILL.md`); it is steward's file and passes either way, so it is reported, not changed. Marshal's projection into a loop home (spec-pyforge-marshal:MARSHL-CAP-6) is marshal's; each loop home's `marshal adapters sync` stays an operator act, recorded as a deferred row and not run.
 
 ### Living CAP citations
 
@@ -75,7 +75,7 @@ Ledger key: `44-7-the-curated-skills-name-skills-the-v7-install-holds` (the slug
 
 **Never:**
 - Never write a link or a skill folder; never run the Skills CLI, setup or `--write` on the live tree.
-- Never edit a the initiative ticket, a memlog, `tickets.toml`, a ledger, a Dream or the spec-surface baseline.
+- Never edit an initiative ticket, a memlog, `tickets.toml`, a ledger, a Dream or the spec-surface baseline.
 - Never change steward's, marshal's or the workflow's files to hide a red; name the lane and the Story.
 
 ## Acceptance Criteria

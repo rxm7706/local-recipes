@@ -140,7 +140,7 @@ table. Three of its warnings read this page: `dream-readme-missing` (a Dream fil
 |---|---|---|
 | [`pyforge-atlas.md`](pyforge-atlas.md) | specified | The intelligence layer as Kedro/Dagster/DuckDB dataflow an agent workforce maintains. |
 | [`pyforge-warden.md`](pyforge-warden.md) | realized | The compliance gate that never false-greens — six axes of dependency trust. |
-| [`pyforge-marshal.md`](pyforge-marshal.md) | specified | Graduated autonomy a human can trust — dispatch, gates and escalation. |
+| [`pyforge-marshal.md`](pyforge-marshal.md) | specified | Graduated autonomy a human can trust — dispatch, the bmad-loop engine, gates and escalation. |
 | [`pyforge-mason.md`](pyforge-mason.md) | specified | **Mason** — the Artisan Builder's station: the `mason` CLI (recipe / package / environment), seam-by-capability over the conda-forge-expert craft. |
 | [`pyforge-doctor.md`](pyforge-doctor.md) | realized | One bedside manner over the fleet's vitals — pre-flight diagnostics, continuous monitoring and prescriptions. |
 | [`pyforge-herald.md`](pyforge-herald.md) | realized | The outward voice and design surface — decks, telemetry imagery, proclamations. |

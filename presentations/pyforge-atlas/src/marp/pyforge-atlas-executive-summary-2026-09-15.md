@@ -49,7 +49,7 @@ One semantic layer feeds every consumer — Vizro boards and their static export
 | Measure | Value |
 | --- | --- |
 | Capabilities shipped | **<span data-fact="caps_shipped">53</span>** of <span data-fact="spec_capabilities">ATLAS-CAP-1..73</span> (<span data-fact="caps_ready">2</span> ready, <span data-fact="caps_retired">18</span> retired) |
-| Stories done | **<span data-fact="stories_done_total">192/198</span>** (<span data-fact="epics_done_total">54/59</span> epics) |
+| Stories done | **<span data-fact="stories_done_total">190/196</span>** (<span data-fact="epics_done_total">52/57</span> epics) |
 | Package | `pyforge-atlas` <span data-fact="package_version">0.1.0</span> |
 | Run it | `pyforge atlas run --pipelines core` · `POST /stations/atlas/mcp` |
 
@@ -71,4 +71,4 @@ Atlas · PyForge family · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2341/2816</span>

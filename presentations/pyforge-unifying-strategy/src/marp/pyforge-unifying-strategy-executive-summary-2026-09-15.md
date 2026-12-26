@@ -57,7 +57,7 @@ PyForge's stations are each an excellent command-line tool. Foundry Platform (`s
 - **Later:** `python-foundry` regenerates each station from its foundry seed — the Dream, the initiative ticket and its memlog; this repository stays the control plane and is **never archived**.
 - **Held lines:** no ninth station · no farm of services · no fourth infrastructure kind · one merge verdict (Warden; scanners as plugins) · no station command absorbed.
 
-<span data-fact="guild_stations">8</span> stations in every form · <span data-fact="spec_capabilities">21</span> capabilities · Spec <span data-fact="spec_status">in-progress</span> · steward stories <span data-fact="steward_stories_done_total">670/1050</span> done.
+<span data-fact="guild_stations">8</span> stations in every form · <span data-fact="spec_capabilities">21</span> capabilities · Spec <span data-fact="spec_status">in-progress</span> · steward stories <span data-fact="steward_stories_done_total">665/1045</span> done.
 
 <!-- herald-ledger-band -->
 
@@ -65,4 +65,4 @@ PyForge's stations are each an excellent command-line tool. Foundry Platform (`s
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2341/2816</span>

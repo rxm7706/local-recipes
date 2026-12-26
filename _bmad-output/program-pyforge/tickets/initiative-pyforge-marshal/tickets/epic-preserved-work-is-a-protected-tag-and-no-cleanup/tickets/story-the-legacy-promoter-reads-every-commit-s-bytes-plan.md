@@ -78,7 +78,7 @@ operator-gated rows stay rows). Turn on `pyforge.marshal.preserve_refs` here.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234). No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-22 entry (the legacy promoter dies on one
   commit's bytes).
 - Epic: Epic 87 (done). Story 87.17 is minted `done`, so `epic-87` stays `done` (operator rule 2026-10-04: a fix story

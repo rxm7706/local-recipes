@@ -145,7 +145,7 @@ Ledger key: `164-9-every-skill-is-a-real-folder-under-agents-skills-and-each-har
 
 **Never:**
 - Never run setup, the cleanup, `steward estate realize`, `steward provision`, `bmad-tea-install`, `pr-preflight` or `detectors-ci`; never change `_bmad/`.
-- Never change a surface glob, a the initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline, the roadmap, the docs map or a Dream.
+- Never change a surface glob, an initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline, the roadmap, the docs map or a Dream.
 - Never change `scripts/lint_types.py`, `docs/map.yaml`, `docs/foundry/creative/` or `docs/foundry/founder/` (Story 164.2's).
 - Never weaken a test of another lane that fails because the tree moved; name the lane and the Story that repairs it.
 

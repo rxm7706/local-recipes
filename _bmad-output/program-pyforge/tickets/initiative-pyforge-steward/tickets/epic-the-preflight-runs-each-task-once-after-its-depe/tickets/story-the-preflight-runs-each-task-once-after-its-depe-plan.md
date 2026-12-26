@@ -89,7 +89,7 @@ Type / Effort / Deps: fix / M / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (FR-32; Epic 71): Story 71.1's lane list and journal,
   Story 71.2's selection, Story 71.3's concurrent lanes that "share no mutable state", Story 71.10's `cancelled`
   journaling and Story 71.11's process cleanup. This story fixes the realization of shipped behaviour, so it needs no
-  new CAP and no the initiative ticket change.
+  new CAP and no initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the bug reachable.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-10 (preflight deps run twice). Operator

@@ -91,7 +91,7 @@ at all, contra the draft's OBS-R1).
 |---|---|---|
 | 1 (12) | 1.2, 1.7, 1.10 | Surface files verified: `core/identity.py`+`tests/unit/test_identity.py`; `cli/init.py`+`adapters/harness_bmadloop.py`+`ports/harness.py`; `tests/meta/test_rendered_policy_untracked.py` |
 | 2 (7) | 2.1, 2.2, 2.5 | Surface files verified: `core/gate.py`, `core/verdict.py`+`tests/unit/test_verdict.py`, `core/policy.py` |
-| 3 (10) | 3.1, 3.2, 3.8 | Surface files verified: `core/journal.py`+`schemas/journal.json`, `tests/unit/test_fold.py`, `supervisor/durability.py`+`cli/spin.py` |
+| 3 (10) | 3.1, 3.2, 3.8 | Surface files verified: `core/journal.py`+`schemas/journal.json`, `tests/unit/test_fold.py`, `supervisor/durability.py`+`cli/loop_run.py` |
 | 4 (15) | 4.12, 4.13, 4.15 | **Landing evidence** (no Surface lines): Phase 0D patch-id matches (`f93a4f7f2b`, `ad4f274f60`, `5947637ebc`), Epic-4 closure PR #387; 4.12's code present at `cli/land.py:87`, `adapters/vcs_git.py:1003` |
 | 5 (7) | 5.1, 5.3, 5.6 | Surface files verified: `core/status.py`+`cli/status.py` (5.1 and 5.3 declare identical surfaces — the suite's status-contract tests are the differentiator), `cli/check.py`+`core/context.py` |
 | 6 (9) | 6.2, 6.4, 6.5 | Surface files verified: `cli/adapters.py`, `adapters/harness_bmadloop.py`, `core/conformance.py` |

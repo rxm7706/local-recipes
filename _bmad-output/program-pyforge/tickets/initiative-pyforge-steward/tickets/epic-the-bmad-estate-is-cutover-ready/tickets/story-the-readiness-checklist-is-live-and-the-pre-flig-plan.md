@@ -46,7 +46,7 @@ re-derived from memory.
 - **P13's "5 of 7 ungoverned" is independently re-derived, not assumed.**
   Checked every one of the nine total P7-evidence files (eight
   `local_customizations` + the one `locally_modified`) against every
-  `surface:` field in every project's every the initiative ticket in this repo (a
+  `surface:` field in every project's every initiative ticket in this repo (a
   full-repo grep, not scoped to one project — these are shared BMAD-core
   skill files any project's spec could plausibly govern). Found: FOUR are
   genuinely governed —

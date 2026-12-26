@@ -52,7 +52,7 @@ three `dream_log_*` dates), discarded everything after, and authored real conten
 six acts, 37 numbered sections (floor 18), 4 inline SVG diagrams (floor 3), 20 tables (floor 3),
 92,582 bytes total (floor 90,000). Every count/version/status/date on the page is a `data-fact`
 span backed by a `presentations/presenton-pixi-image/facts.yaml` row. Content is drawn from the
-Dream, the Satellite Spec folded into `pyforge-mason`'s own the initiative ticket, the frozen epics/PRD/
+Dream, the Satellite Spec folded into `pyforge-mason`'s own initiative ticket, the frozen epics/PRD/
 architecture-spine documents, and the domain + technical research reports — not invented; a
 handful of structural facts with no `facts.yaml` row (the epic/story/FR/NFR/CAP counts, recipe
 count, MVP/Growth-gate numbers) are presented as attributed prose/tables instead of `data-fact`

@@ -34,7 +34,7 @@ declared_low_risk: false
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| new Spec | authoring a new the initiative ticket | status is not in-progress | n/a |
+| new Spec | authoring a new initiative ticket | status is not in-progress | n/a |
 | live in-progress | existing file already in-progress | unchanged until next edit | n/a |
 
 </intent-contract>

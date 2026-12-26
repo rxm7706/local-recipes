@@ -155,7 +155,7 @@ Type / Effort / Deps: fix / M / none.
   composition (STEWRD-CAP-5's constraint). No steward CAP names `pyforge-ci` (`grep -n pyforge-ci` of steward's the initiative ticket
   finds none); STEWRD-CAP-5 is the CAP whose rules govern this composition, and it already names the `python` feature in the
   Guild's. This story moves one package between features and keeps every other environment's package set. It mints
-  no CAP and changes no the initiative ticket.
+  no CAP and changes no initiative ticket.
 - **Governance.** `pixi.toml` is on seven Specs' surfaces (`spec-pixi-candidate-currency`, `spec-deck-family-currency`,
   `spec-deck-family-lockstep`, `spec-pyforge-pages`, `spec-pyforge-core`, `spec-pyforge-marshal`,
   `spec-pyforge-unifying-strategy`); `pixi.lock` on `spec-pixi-candidate-currency`'s; `environment.yaml` on
@@ -303,7 +303,7 @@ Type / Effort / Deps: fix / M / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-5 (the environment and task registry: features composed by name,
-  tasks in one feature). No CAP is minted, and no the initiative ticket text changes.
+  tasks in one feature). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, item 3.
 - Epic: Epic 103 (new). Epic 63, which shipped STEWRD-CAP-5's Guild environment, is `done`.
 - Ledger key: `103-3-pyforge-ci-is-stdlib-only-as-its-tasks-say`.

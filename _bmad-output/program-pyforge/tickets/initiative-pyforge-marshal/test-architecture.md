@@ -782,6 +782,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 32.9 | governance currency does not check a cited path under `.agents/` | none observed |
 | 33.1 | Measurement first — the benchmark artifact, with real savings getters | none observed |
 | 33.2 | The layers are enabled on `factory dispatch` | none observed |
+| 33.3 | The layers are enabled on `factory loop`, or spin is declared a two-layer engine | none observed |
 | 33.4 | CAP-18 — one publisher: run state and savings telemetry reach the supervisor | none observed |
 | 33.5 | Risk-tiered review depth gets a producer and a caller | none observed |
 | 33.6 | Adaptive tiering is fed on all eight stations, and the floor-raise reaches di... | none observed |
@@ -795,7 +796,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 33.14 | CAP-5's deployed profile — a real device-code/PKCE `pyforge login` | none observed |
 | 33.15 | The tier map names Cursor models before any unattended drain | none observed |
 | 33.16 | A tier stage bmad-loop cannot launch keeps the baseline | none observed |
-| 34.2 | A dispatch/spin session's worktree is checkpointed before it can be lost to a... | none observed |
+| 34.1 | `factory loop` refuses a second launch against a live loop home | none observed |
+| 34.2 | A dispatch/loop session's worktree is checkpointed before it can be lost to a... | none observed |
 | 34.3 | `factory drain` tells a crashed session apart from a genuinely failed one | none observed |
 | 34.4 | The ATTENTION-block's own refused-verdict check gets the same test coverage i... | none observed |
 | 35.1 | A templated-form merge subject is corroborated against the querying project's... | none observed |
@@ -915,7 +917,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 82.4 | The supervisor attaches despite a quarantined launch, journals its spawn and ... | none observed |
 | 82.5 | Budget and idle signals judge staleness monotonically, keep a story's breach ... | none observed |
 | 82.6 | A resumed run escalates against the ceilings it launched under and journals b... | none observed |
-| 82.7 | Factory spin refuses a second live run and reports a child that dies before i... | none observed |
+| 82.7 | Factory loop refuses a second live run and reports a child that dies before i... | none observed |
 | 82.8 | Status reads landings the way deploy does and filters findings with rows, and... | none observed |
 | 82.9 | VCS commit text is declared egress and gate evaluate writes a redacted gate r... | none observed |
 | 82.10 | A parallel wave journals each member's own outcome and refuse predicate | none observed |
@@ -1070,7 +1072,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 113.14 | a challenge run has a ceiling, and --audit a section selector | none observed |
 | 113.15 | the challenge session can write its report | none observed |
 | 113.16 | a Sonnet can challenge every station | none observed |
-| 113.17 | drift refuses a model a spin session can run on | none observed |
+| 113.17 | drift refuses a model a loop session can run on | none observed |
 | 113.18 | The first automated audit lands its residue | none observed |
 | 113.19 | An audit run reads the Dream entry its slice cites | none observed |
 | 113.20 | do the EGM plugin's 0.2.0 adapters keep what marshal assumes | none observed |
@@ -1134,6 +1136,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 139.4 | the story feed and the story key come from the ticket tree | none observed |
 | 139.5 | a dependency on another station's story holds a ticket back | none observed |
 | 139.6 | a landing marks the plan done and reads no feed or ledger | none observed |
+| 139.7 | factory loop refuses by name and the loop homes are parked | none observed |
 | 139.8 | the station policy lives in the initiative folder | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py` |
 | 139.9 | marshal's build-session rules are overrides and gates | `src/shared/packages/pyforge-marshal/tests/meta/test_derived_context_skill_contract.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_planning_graph_skill_contract.py` |
 | 139.10 | a dispatch worktree is its own project root | none observed |

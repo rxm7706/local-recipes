@@ -191,7 +191,7 @@ as the Spec, a ticket-tree entry as the Story, each plan's own `status` as the o
 ready-for-dev → in-progress → in-review → built → done`, where a build's last status is `built` and marshal marks
 `done`. The Read-on-trigger table stays nine rows and one pointer row, and the invariants card at most 2,048 bytes.
 The on-trigger page, the notes page and each harness's rule files follow the root. The rule that replaces "Never
-hand-edit a the initiative ticket" is the operator's ruling (n) of 2026-12-06, "Through bmad-agent-po": a container
+hand-edit an initiative ticket" is the operator's ruling (n) of 2026-12-06, "Through bmad-agent-po": a container
 ticket's requirement and invariant lines are never edited by hand and change only through `bmad-agent-po`, which
 records the decision in the ticket's `.memlog.md` first; the Policy line and the invariants card state it (amended
 2026-12-06 with SCRIBE-CAP-27, and on 2026-12-07 with ruling (n); each clause is built, 2026-12-12 (Stories 44.5 and
@@ -805,7 +805,7 @@ FR-58 carries where the planning ones now live. FR-53 and FR-54 are unchanged: w
 after the move follows the operator's ruling on the hand-edit rule, which is open, and FR-54's companion keeps its
 name. No FR is renumbered or removed, and no AD moves. FR-60 is the next free id.
 
-**Open, the operator's.** What the rule "Never hand-edit a the initiative ticket" becomes when the container ticket is the Spec;
+**Open, the operator's.** What the rule "Never hand-edit an initiative ticket" becomes when the container ticket is the Spec;
 the wording of the rewritten rule lines of `AGENTS.md`; which v7 skills join the curated set; the fate of the two 6.x
 files beside the BMAD v7 snapshot; and each archive of a team-memory record. The Spec's memlog holds each as a
 question.
@@ -819,7 +819,7 @@ change for the move to BMAD v7. Operator ruling 2026-12-06 (n), "Through bmad-ag
 `docs/dreams/pyforge-steward.md`, closed the question OQ-CAP-27-1 that the section above left open: a container
 ticket's requirement and invariant lines are never edited by hand and change only through `bmad-agent-po`, which
 records the decision in the ticket's `.memlog.md` first (the choice's text (scribe's proposal, which the question named as the first option; the plan reads the pick of that option as ruling it, the session's reading, and the operator's confirmation (q) does not cover it)). SCRIBE-CAP-27's clause on that rule states it, SCRIBE-CAP-35 gains a clause tagged unbuilt for Story 44.4,
-and SCRIBE-CAP-13 cites ruling (a) by its picked label. The the initiative ticket render was written on the operator's approval in session ("Approve all five", 2026-12-07).*
+and SCRIBE-CAP-13 cites ruling (a) by its picked label. The initiative ticket render was written on the operator's approval in session ("Approve all five", 2026-12-07).*
 
 **FR delta.** FR-16's sentence on the hand-edit rule states the ruled rule. FR-53 gains its v7 clause: the suite
 fails, naming the ticket and the entry, when a ticket's memlog holds a decision its lines have not followed; it is
@@ -837,7 +837,7 @@ form of the four Guild Specs. The Spec's memlog holds each as a question.
 *`spec→prd` edge: later on 2026-12-07 the Spec's memlog took eleven decisions on the operator's rulings (s) to (bf) of
 that day, recorded on `docs/dreams/pyforge-steward.md`, the entry "The operator answers what the plan of the move to
 BMAD v7 left open". Seven capabilities gain or change a clause (CAP-2, CAP-13, CAP-27, CAP-28, CAP-32, CAP-35 and
-SCRIBE-CAP-38); none is minted and no status moves. Three of the questions the section above listed are closed. The the initiative ticket
+SCRIBE-CAP-38); none is minted and no status moves. Three of the questions the section above listed are closed. The initiative ticket
 render is prepared as a script with a check mode and is the lead session's to write.*
 
 **FR delta.** FR-16 loses its sentence on curated skills ("and the curated skills name skills the v7 install holds")

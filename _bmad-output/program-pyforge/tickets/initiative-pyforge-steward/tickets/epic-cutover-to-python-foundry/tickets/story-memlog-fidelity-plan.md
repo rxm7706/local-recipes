@@ -36,7 +36,7 @@ story's own first pass only exercised for 44.14's Spec-only case.
 not concurrent cutover work. Reconcile the unifying strategy Spec first, retiring its "never
 re-derive" exception as part of that reconciliation. Treat a Spec that cannot be made to
 re-render without loss as a review-blocking finding, not a silent carry. Re-distill every
-spine's `.memlog.md` through `bmad-agent-architect` in addition to every Spec's the initiative ticket through
+spine's `.memlog.md` through `bmad-agent-architect` in addition to every Spec's initiative ticket through
 `bmad-agent-po`.
 
 **Never:** Edit a rendered the initiative ticket or `ARCHITECTURE-SPINE.md` directly to make it match the

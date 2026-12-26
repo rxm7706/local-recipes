@@ -259,7 +259,7 @@ does not move.
 ## Currency reconciliation — 2026-12-07 (the hand-edit rule is ruled)
 
 *`spec→brief` read: on 2026-12-07 the Spec's memlog recorded the operator's ruling (n) of 2026-12-06, "Through
-bmad-agent-po (Recommended)", on what replaces the rule "Never hand-edit a the initiative ticket" after the move. No research
+bmad-agent-po (Recommended)", on what replaces the rule "Never hand-edit an initiative ticket" after the move. No research
 file was added.*
 
 **What moved upstream.** After the move a container ticket's requirement and invariant lines change only through

@@ -98,7 +98,7 @@ Type / Effort / Deps: fix / S / 34.12.
 
 - `spec-pyforge-atlas` ATLAS-CAP-63 (amended 2026-10-19: the Pages producer builds the public data first) and ATLAS-CAP-64 (an
   unreachable endpoint keeps last-good and marks stale, AD-13). The job's fresh root voided ATLAS-CAP-64's promise on Pages.
-  This is a defect, so there is no new CAP and no the initiative ticket text change. Epic 34's rule holds: a fix restores what was
+  This is a defect, so there is no new CAP and no initiative ticket text change. Epic 34's rule holds: a fix restores what was
   meant to work and needs no new flag. The two steps sit behind Story 30.2's `pyforge.atlas.vizro_static_boards`, as
   every step of the job does.
 - AD-11 (public-only, operator ruling "Public-only Pages"); AD-13 (last-good under a marker); AD-17 (provenance comes

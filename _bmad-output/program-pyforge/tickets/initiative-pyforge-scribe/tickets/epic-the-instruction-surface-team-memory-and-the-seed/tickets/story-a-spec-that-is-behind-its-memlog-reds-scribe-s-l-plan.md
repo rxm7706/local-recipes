@@ -34,7 +34,7 @@ Spec is behind. Nothing reds that today.
 
 **Approach:** A test-only oracle in scribe's suite; no product code, no new verb, no new detector.
 
-- For each live Spec folder (a the initiative ticket whose status is not absorbed, archived or superseded: station Specs, declared
+- For each live Spec folder (an initiative ticket whose status is not absorbed, archived or superseded: station Specs, declared
   seams and the Guild Specs under `docs/governance/`), C = `git log -1 --format=%H -- <folder>/SPEC.md`; old = the
   entries of `git show C:<folder>/.memlog.md`; an entry of the working-tree memlog that is not in old and is not
   bookkeeping is behind. No date is read from an entry's text or from frontmatter.

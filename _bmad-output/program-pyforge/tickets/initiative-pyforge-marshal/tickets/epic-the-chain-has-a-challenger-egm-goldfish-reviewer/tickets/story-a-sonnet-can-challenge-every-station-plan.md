@@ -54,6 +54,8 @@ Ledger key: `113-16-a-sonnet-can-challenge-every-station`. Type / Effort / Deps:
 
 - `same_model`, `alias_of` and `render_refusals` do not change: only what the station's session models are.
 - No station's `[challenge]` block, flag or tier map changes.
+- `drift` is Story 113.17's: its whole target is what dev sessions wrote, so it compares what `marshal factory loop` really
+  runs on.
 
 ## Binding
 
@@ -77,8 +79,9 @@ pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   all fixed here: "a stage every tier sets never falls to its baseline" overstated the code (the accepted gap now names the
   paths past the tiers), a dispatch that dropped its model override compared nothing (it now refuses), and a fallthrough-list
   tier stage's models were not session models (they now are).
-- 2026-11-04: the operator ruled the accepted gap closed. Story 113.17 narrows it, and that story's spec carries what
-  remains.
+- 2026-11-04: the operator ruled the accepted gap closed. It was misdescribed here as rare fail-safe paths: bmad-loop has no
+  Cursor adapter, so on marshal every tier but `frontier` runs `marshal factory loop` on the baselines, and `drift` does read
+  what those sessions wrote. Story 113.17 narrows it, and that story's spec carries what remains.
 
 ## Criteria (Story 113.16)
 

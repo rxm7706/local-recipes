@@ -107,7 +107,7 @@ Ledger key: `164-1-the-installed-bmad-skills-come-from-one-module-set-and-a-comm
 - Never run `npx skills add` or any versioned `npx` form, `pixi lock`, `pixi add` or `pixi update`.
 - Never run setup's fix or cleanup, `steward estate realize`, `pr-preflight` or `detectors-ci`; never change `_bmad/`.
 - Never change `scripts/harness_projection.py`, marshal's projection, the estate's own skills' location (Story 164.9), `recipes/`, the BMAD member pins, `pixi.lock`, `environment.yaml` or `suite.py` (Story 164.6).
-- Never edit a ledger, `tickets.toml`, a the initiative ticket, a memlog, the spec-surface baseline, the roadmap, the docs map or a Dream: the lead session reconciles those for the wave.
+- Never edit a ledger, `tickets.toml`, an initiative ticket, a memlog, the spec-surface baseline, the roadmap, the docs map or a Dream: the lead session reconciles those for the wave.
 - Never weaken a test of another lane that fails because the tree moved; name the lane and the Story that repairs it.
 
 ## Acceptance Criteria

@@ -208,7 +208,7 @@ spec-pyforge-steward STEWRD-CAP-193 (Skill Forge runs beside v7, and a station s
 - Never run an installer, `bmad setup`, a provisioning or upgrade command, a Skill Forge compile, export or update,
   or the Skills CLI; never write under `.agents/skills/`, `.claude/skills/`, `_bmad/`, a skills lock or a module
   record.
-- Never edit a the initiative ticket, a memlog, a ledger, `tickets.toml`, `contract.md`, `oracle-map.md` or the adoption
+- Never edit an initiative ticket, a memlog, a ledger, `tickets.toml`, `contract.md`, `oracle-map.md` or the adoption
   register.
 
 ## Acceptance Criteria

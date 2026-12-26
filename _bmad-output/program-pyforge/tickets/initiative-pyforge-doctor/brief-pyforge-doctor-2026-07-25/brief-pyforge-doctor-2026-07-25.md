@@ -138,7 +138,10 @@ keep; the bar is genuinely higher-quality triage, not just fewer keystrokes.
 
 ## Success Criteria
 
-- **[ASSUMPTION — measurable target for PRD]**: zero mid-build failures attributable to
+- `doctor check --env --engines` becomes the pre-flight step Marshal/bmad-loop runs
+  before every factory run, and a missing engine or bad credential-scope config is
+  caught there — not surfaced later as a confusing mid-build failure.
+  **[ASSUMPTION — measurable target for PRD]**: zero mid-build failures attributable to
   an environment/engine condition `doctor check` could have caught, measured over the
   first N factory runs after adoption.
 - `doctor monitor --fleet` replaces the operator's manual multi-CLI weekly-glance
@@ -261,7 +264,9 @@ refresh §1):
 
 **Success criteria, as measured at the refresh:** the consolidation half is structurally
 delivered (one CLI, one schema-versioned `DoctorReport`, `--json` everywhere, the 5-second
-budget guarded by a benchmark that also asserts a minimum findings count).
+budget guarded by a benchmark that also asserts a minimum findings count). The *adoption*
+half — Marshal running `doctor check` unprompted before every factory run — was the
+open item as of 2026-08-08; its wiring lives outside Doctor's own stories.
 
 **Scope statement is now historical.** This brief bounded v1 to consolidation over
 warden + atlas. The station has since grown far past that boundary under later planning

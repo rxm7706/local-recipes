@@ -5,7 +5,7 @@ source modules that realize it, where its proof runs and the test files that pro
 capability on a second root can tell which tests judge it, and which capabilities have no package test at all. A
 second table names the capabilities of other Specs this package realizes; a third lists any steward test module no
 capability claims, with the reason. Bootstrapped on 2026-11-12 from the test modules' docstrings (the Story ids they
-cite), the Stories' FR/AD lines in `tickets.toml`, the provenance the the initiative ticket headings carry for the absorbed Specs'
+cite), the Stories' FR/AD lines in `tickets.toml`, the provenance the initiative ticket headings carry for the absorbed Specs'
 ids, and `contract.md` (verb to capability); then checked by hand against the tree.
 
 The guard is `src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py` (a live-tree test). It judges the map

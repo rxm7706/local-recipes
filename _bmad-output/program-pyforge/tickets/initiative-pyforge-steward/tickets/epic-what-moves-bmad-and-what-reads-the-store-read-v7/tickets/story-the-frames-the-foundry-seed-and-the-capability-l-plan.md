@@ -88,7 +88,7 @@ deferred:
 
 ## Intent
 
-**Problem:** after the conversion (Story 164.3) and the fold (Stories 164.4 and 164.10) no the initiative ticket of a
+**Problem:** after the conversion (Story 164.3) and the fold (Stories 164.4 and 164.10) no initiative ticket of a
 live Spec remains.
 
 
@@ -221,7 +221,7 @@ the trigger-map ids (the lead's integration), `test_no_station_assumes_local_rec
 
 **Texts for the lead (where; current; proposed):**
 
-1. `foundry-capability-ledger/extract.md` § Scope. Current: "A Spec is in the inventory when its the initiative ticket sits at
+1. `foundry-capability-ledger/extract.md` § Scope. Current: "A Spec is in the inventory when its initiative ticket sits at
    ... and is live: its frontmatter `status:` reads `ready` or `in-progress` ...". Proposed: "A capability is in the
    inventory when its requirement line, `- <PREFIX>-CAP-<n>:` under `## Requirements`, sits in the ticket of one of
    the nine initiatives (`pyforge.core.planning_store.initiatives()`, the guild's among them) and the ticket is live:
@@ -234,7 +234,7 @@ the trigger-map ids (the lead's integration), `test_no_station_assumes_local_rec
    and refused by `--check` (`unprefixed-id`). A row's `spec` and number are the map's." § Station rule, proposed:
    "A row's `station` is its initiative's long form (`pyforge-<station>`), so the kernel rows read
    `pyforge-marshal`; the guild initiative's rows read `station: governance`."
-3. `foundry-capability-ledger/modes.md` § Rows, the `path` row. Current: "the Spec's the initiative ticket, relative
+3. `foundry-capability-ledger/modes.md` § Rows, the `path` row. Current: "the Spec's initiative ticket, relative
    to the repository root". Proposed: "the initiative ticket that holds the capability's requirement line, relative to
    the repository root".
 4. `foundry-regenerate-not-fold/ab-sync.md`, the table's seed row.

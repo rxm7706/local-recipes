@@ -34,7 +34,7 @@ declared_low_risk: false
 
 ## Boundaries
 
-- No code, no flag, no the initiative ticket capability beyond the STEWRD-CAP-169 line this epic's chain commit adds.
+- No code, no flag, no initiative ticket capability beyond the STEWRD-CAP-169 line this epic's chain commit adds.
 - No new Dream file.
 
 </intent-contract>

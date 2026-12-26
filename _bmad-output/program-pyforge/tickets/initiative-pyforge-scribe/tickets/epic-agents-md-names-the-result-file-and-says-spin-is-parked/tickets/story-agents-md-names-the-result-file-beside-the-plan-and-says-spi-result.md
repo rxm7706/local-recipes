@@ -1,5 +1,5 @@
 ---
-title: "`AGENTS.md` names the result file beside the plan, and says `spin` is parked"
+title: "`AGENTS.md` names the result file beside the plan, and says `loop` is parked"
 ticket: 1
 status: done
 baseline_revision: "dab3ff93975bf8163a434dfd9dc1c9b4dbb47136"
@@ -7,15 +7,17 @@ baseline_revision: "dab3ff93975bf8163a434dfd9dc1c9b4dbb47136"
 
 ## What changed
 
-The Story covers SCRIBE-REQ-29 (`AGENTS.md` names a Story's result file beside its plan, and names `spin` as parked)
+The Story covers SCRIBE-REQ-29 (`AGENTS.md` names a Story's result file beside its plan, and names `loop` as parked)
 under SCRIBE-CAP-27 (`AGENTS.md` is the one place the cross-tool contract is written).
 
-`AGENTS.md` item 2 of the Dream-first workflow says a Story's only status sits in its plan where it has one, else in
-its result file. `_bmad/method/scripts/tickets.py` reads it that way: `plan_path` returns the joined file, else
-`<stem>-result.md`, and `join_plans` refuses two files for one ticket.
+`AGENTS.md` item 2 of the Dream-first workflow says a Story's only status sits in its plan where it has one, else in its
+result file. `_bmad/method/scripts/tickets.py` reads it that way: `plan_path` returns the joined file, else
+`<stem>-result.md`, and `join_plans` refuses two files for one ticket. Item 3 says `loop` is parked, with its code
+`MRS-LOOP-019`. `pixi run --frozen -e pyforge-guild marshal factory loop pyforge-scribe` printed that refusal and
+exited 2 on 2026-12-24.
 
 The longer forms of items 2 and 3 in `docs/reference/agents-md-on-trigger.md` say the same, and the longer form of
-behavioural guideline 6 there says `spin` is parked where it lists the drivers. `CLAUDE.md`, `.cursor/rules/specs.mdc`
+behavioural guideline 6 there says `loop` is parked where it lists the drivers. `CLAUDE.md`, `.cursor/rules/specs.mdc`
 and `docs/reference/agent-instruction-notes.md` were changed for the same reason, and so were the tier-model page,
 the backlog page and the cost-saving session page. Two comments of
 `test_instruction_surface_parity.py` say the Skills CLI is given three ids for the seven harnesses. The invariants card
@@ -55,7 +57,7 @@ What they led to:
   row for a record you could correct", and its retired-names check reads *How to apply* as a live rule. So the one
   sentence was corrected, the record got its enforcement line, its row left the kept list and `KEPT_ROW_LIMIT` went from
   274 to 273.
-- The guard asked only that "parked" be near the `spin` verb. It now asks that the word be said of the verb.
+- The guard asked only that "parked" be near the `loop` verb. It now asks that the word be said of the verb.
 - The guard's status rule asked only about the words "only status". It now also fails a line that says a status is the
   plan's alone, and reads the package READMEs and the team memory for both.
 
@@ -94,7 +96,7 @@ status_and_spin'`: exit 1, `2 failed, 8 passed, 266 deselected`, naming `AGENTS.
 
 After the review, each change to the guard was run red first, with `K`:
 
-- Three planted lines that offer `spin` with "parked" said of something else, run with the old rule: exit 1,
+- Three planted lines that offer `loop` with "parked" said of something else, run with the old rule: exit 1,
   `3 failed, 12 passed, 266 deselected`. With the new rule: exit 0, `15 passed`.
 - Six planted lines in the review's wordings, before the new status pattern: exit 1, `6 failed, 17 passed,
   266 deselected`. With the pattern and before any page changed: exit 1, `1 failed, 22 passed`, naming nine lines, the
@@ -108,9 +110,10 @@ After the review, each change to the guard was run red first, with `K`:
 | V3: `AGENTS.md` within its byte budget | `AGENTS.md:8`, `AGENTS.md:9` | `wc -c AGENTS.md; wc -l AGENTS.md`; the run of V1 | 16048 bytes of 16384, 185 lines of 199. |
 | V4: the invariants card within 2,048 bytes | `.agents/rules/invariants-card.md` (unchanged) | `wc -c .agents/rules/invariants-card.md`; the run of V1 | 1541 bytes. |
 | V5: no line says a plan holds a Story's only status | `AGENTS.md:8`, `.cursor/rules/specs.mdc:10`, the lines listed above | The three searches above; `T:3082`, `T:3090` | Each line the searches print that sets out which file holds a status names the result file, apart from the lines listed above. Behavioural guideline 6, among them, still names the plan alone and is not this Story's to change. |
+| V6: no line offers `loop` without saying it is parked | `AGENTS.md:9`, `CLAUDE.md:14`, `docs/reference/agents-md-on-trigger.md:75` and `:237`, `docs/reference/agent-instruction-notes.md:470`, `docs/how-to/driving-a-pyforge-station-backlog.md:34` and `:40`, `docs/how-to/launch-a-cost-saving-interactive-session.md:65` | ``git grep -nIE 'factory loop\|`loop`\|dispatch`?/`?spin\|dispatch ?/ ?spin' -- SURF ':(exclude)docs/reference/roadmap.md'``; `T:3090` | No match offers `loop` as usable. Four matches do not say "parked" and offer nothing: `agent-instruction-notes.md:194` and `:327` list what the `pyforge-guild` environment holds, `.claude/docs/bmad-v7-knowledge-base.md:727` says what the verbs read, and `docs/how-to/bootstrap-a-machine-with-steward.md:160` says which checks need them. |
 | V7: the two comments | `T:1881`, `T:2768` | Read against `docs/governance/bmad-module-set.toml` lines 17 to 23 | The module set names seven harnesses and the three install ids `claude-code`, `devin` and `universal`. |
 
-The guard's `spin` rule reads `AGENTS.md`, `CLAUDE.md`, the invariants card, the per-harness files, the on-trigger page
+The guard's `loop` rule reads `AGENTS.md`, `CLAUDE.md`, the invariants card, the per-harness files, the on-trigger page
 and the notes page, outside `governance-currency:ignore` fences. The notes row at `agent-instruction-notes.md:470` is
 inside a fence.
 
@@ -220,7 +223,8 @@ Second independent review, 2026-12-24, by another session that had built none of
 
 - `AGENTS.md` changes only in items 2 and 3 of the Dream-first workflow and in behavioural guidelines 6 and 7; its `bmad:context` block is identical to the base's; it is 16,152 bytes. The reviewer ran the parity module (296 passed), the currency and index tests (112 and 19 passed) and steward's trigger-map test (69 passed), and saw the guards of the head fail on the base's text.
 - Of the first review's findings, 1, 2 and 4 are answered and 3 in part.
-- Minor 1: the guards still accept some false sentences.
+- Minor 1: the guards still accept some false sentences. The reviewer's probe returned no finding for "A Story's plan holds its status.", for "moving its plan's `status`." and for "`marshal factory loop` is parked no longer." So line 65 of this file and the comment at line 3004 of the test say the guards catch more than they do.
+- Minor 2: `src/shared/packages/pyforge-marshal/README.md:44` lists `factory loop` without saying it is parked.
 - Minor 3: `docs/reference/agents-md-on-trigger.md:433-434` still calls only the plan the source of record, and this file does not list it among what was left.
 - Minor 4: line 76 of this file, "Guideline 6 still says", is no longer so on the head, since the section on the operator's ruling changed it; the counts at lines 112 and 114 are those of an earlier head.
 - Two smaller points: the team-memory record's line 12 still says a build writes its plan, and line 55 of the execution-branch how-to says more than the Policy line it rests on.

@@ -124,7 +124,7 @@ logic; hand-edit the initiative ticket or the ledger.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a `fix`; no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a `fix`; no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-18 entry (atlas fills its own data), R8.
 - Epic 34 / Story 34.1 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 

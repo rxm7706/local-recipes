@@ -50,7 +50,7 @@ Claude Code's auto-memory is per-machine and per-operator, invisible to teammate
 | **Recall** (CAP-3, CAP-14, CAP-16, CAP-21–25) | a cited answer or the explicit miss; `--mode`, `--scope`, `--kind`; the same for every caller |
 | **The contract and its reach** (CAP-4, CAP-27, CAP-31, CAP-32) | one written `contract.md`; one `AGENTS.md` for every harness; the local cluster; the derived BMAD-estate catalog |
 
-<span data-fact="caps_shipped">43</span> shipped · <span data-fact="caps_ready">6</span> ready · Spec <span data-fact="spec_status">in-progress</span>
+<span data-fact="caps_shipped">41</span> shipped · <span data-fact="caps_ready">6</span> ready · Spec <span data-fact="spec_status">in-progress</span>
 
 ---
 
@@ -110,4 +110,4 @@ The doctrine: append-only is the single source of truth; supersede, never delete
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2341/2816</span>

@@ -23,7 +23,7 @@ This Spec uses the second flow.
 
 ## Scope
 
-A Spec is in the inventory when its the initiative ticket sits at
+A Spec is in the inventory when its initiative ticket sits at
 
 - `docs/governance/spec-<slug>/SPEC.md`,
 

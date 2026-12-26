@@ -26,7 +26,7 @@ deferred:
 
 ## Intent
 
-**Problem:** As an agent choosing how to run a story, I want AGENTS.md / CLAUDE.md / station skill notes to name `marshal factory dispatch` / `spin` as the default execution path and bare `bmad-agent-dev` as the sanctioned-but-unmeasured path, So that the instrumented path is the default and the bare path is a conscious choice.
+**Problem:** As an agent choosing how to run a story, I want AGENTS.md / CLAUDE.md / station skill notes to name `marshal factory dispatch` / `loop` as the default execution path and bare `bmad-agent-dev` as the sanctioned-but-unmeasured path, So that the instrumented path is the default and the bare path is a conscious choice.
 
 **Approach:** AGENTS.md, CLAUDE.md, and the bmad-agent-dev skill note; an advisory (never gating) doctor detector may flag a bare dispatch.
 
@@ -70,16 +70,17 @@ Contract recovered from `tickets.toml` Story 46.7 (Intent + ACs) so `marshal fac
 - `.claude/skills/bmad-agent-dev/SKILL.md` -- the skill note agents load on bare invocation; needed the default-vs-unmeasured contrast added directly after its render-command instructions.
 - `CLAUDE.md` -- § Skill Reference, the `bmad-agent-dev`/`bmad-agent-dev` table row, inside the existing `governance-currency:ignore-start`/`ignore-end` block (lines 153–157) — edited in place, block markers preserved verbatim.
 - `AGENTS.md` -- § Dream-first workflow, numbered item 3 ("Autonomy") — amended in place rather than inserting a new list item, since item 5 ("Spec → Story before code") is cross-referenced by number from `docs/dreams/library-catalog-manifest-sync.md` and `docs/dreams/pyforge-marshal.md`; renumbering would have broken those citations.
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/{main.py,spin.py,dispatch.py}` -- read-only: confirmed the real `marshal factory dispatch` (Story 22.1) / `drain` (Story 22.7) / `spin` (Story 3.3) grammar to cite accurately; not modified.
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/{main.py,spin.py,dispatch.py}` -- read-only: confirmed the real `marshal factory dispatch` (Story 22.1) / `drain` (Story 22.7) / `loop` (Story 3.3) grammar to cite accurately; not modified.
 
 ## Tasks & Acceptance
 
 **Execution:**
-- `.claude/skills/bmad-agent-dev/SKILL.md` -- append a "Default execution path" note -- names `marshal factory dispatch`/`spin` as default and bare invocation as sanctioned-but-unmeasured, at the point an agent following this skill would read it.
+- `.claude/skills/bmad-agent-dev/SKILL.md` -- append a "Default execution path" note -- names `marshal factory dispatch`/`loop` as default and bare invocation as sanctioned-but-unmeasured, at the point an agent following this skill would read it.
 - `CLAUDE.md` -- amend the `bmad-agent-dev`/`bmad-agent-dev` row -- same contrast at the doc every Claude Code session loads by default.
 - `AGENTS.md` -- amend Dream-first item 3 -- same contrast in the cross-tool contract every harness reads.
 
 **Acceptance Criteria:**
+- Given an agent reads `AGENTS.md`, `CLAUDE.md`, or the `bmad-agent-dev` skill note, when it chooses how to run a story, then all three name `marshal factory dispatch` (single story) / `marshal factory loop` (multi-story) as the default execution path and state what bare `bmad-agent-dev` invocation forgoes (the substrate/compression layers, the journal entry, the per-harness savings benchmark).
 - Given this is a docs-only change to three already-tracked files, when the two named verification commands run, then neither turns red because of this story.
 
 ## Spec Change Log
@@ -90,7 +91,9 @@ Contract recovered from `tickets.toml` Story 46.7 (Intent + ACs) so `marshal fac
 - verdicts: 5 findings — high 0, medium 0, low 3, false 2, maybe-false 0
 - findings:
   - `[low]` `[patch]` Design Notes described the advisory-doctor-detector scope-out only in prose; sibling specs (`spec-22-9-...`, `spec-28-2-...`) record such scope-outs as a `deferred:` frontmatter entry — added a `deferred:` list item for it.
-  - `[false]` `[reject]` Claimed `.claude/skills/bmad-agent-dev/SKILL.md` (the sibling `bmad-agent-dev` skill) has the same bare-invocation boilerplate and got no equivalent default-execution-path note — refuted: `marshal factory dispatch`/`spin` launch `bmad-agent-dev` sessions specifically (`cli/dispatch.py` docstring: "launch exactly one detached bmad-agent-dev story session"), not `bmad-agent-dev`, so that skill has no analogous bare-invocation gap to document, and the Approach line names this one skill by name.
+  - `[false]` `[reject]` Claimed CLAUDE.md's new sentence sits inside a `governance-currency:ignore-start/end` block scoped to removed/renamed skill names while AGENTS.md's identical sentence is unguarded, creating a detection asymmetry — refuted: `scripts/governance_currency_check.py` does not pattern-match `` `marshal factory dispatch` ``/`` `marshal factory loop` `` in either file (it only resolves backticked `bmad-*`/`skf-*` skill tokens and specific repo-relative paths), so neither file is scanned for this phrasing and there is no asymmetry to fix.
+  - `[low]` `[patch]` Code Map attributed `marshal factory loop`'s grammar to "Stories 22.1/22.7," but `cli/loop_run.py`'s own docstring cites Story 3.3 (22.1/22.7 belong to `dispatch`/`drain` per `cli/dispatch.py`'s docstring) — corrected the citation.
+  - `[false]` `[reject]` Claimed `.claude/skills/bmad-agent-dev/SKILL.md` (the sibling `bmad-agent-dev` skill) has the same bare-invocation boilerplate and got no equivalent default-execution-path note — refuted: `marshal factory dispatch`/`loop` launch `bmad-agent-dev` sessions specifically (`cli/dispatch.py` docstring: "launch exactly one detached bmad-agent-dev story session"), not `bmad-agent-dev`, so that skill has no analogous bare-invocation gap to document, and the Approach line names this one skill by name.
   - `[low]` `[patch]` Design Notes claimed "No pytest in this repo asserts markdown prose content in `AGENTS.md`/`CLAUDE.md`/a skill note," but `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` does assert markdown-content properties of exactly these files (e.g. the bare `@AGENTS.md` import line, named team-memory paths, `bmad:context` block intactness) — reworded to name that test and clarify it doesn't cover this story's specific new phrasing.
 
 ## Design Notes
@@ -123,7 +126,7 @@ with no code-level I/O.
 
 ## Auto Run Result
 
-No code, ledger, or CI-gate changes.
+**Summary:** `AGENTS.md`, `CLAUDE.md`, and `.claude/skills/bmad-agent-dev/SKILL.md` now name `marshal factory dispatch` (single story) / `marshal factory loop` (multi-story) as the default execution path for a story, and state what a bare `bmad-agent-dev` invocation forgoes (the substrate/compression layers, the journal entry, the per-harness savings benchmark). No code, ledger, or CI-gate changes.
 
 **Files changed:**
 - `.claude/skills/bmad-agent-dev/SKILL.md` — added a "Default execution path" paragraph after the render-command instructions.
@@ -132,8 +135,8 @@ No code, ledger, or CI-gate changes.
 - This spec file — added `## Code Map` / `## Tasks & Acceptance` / `## Spec Change Log` / `## Review Triage Log` / `## Design Notes`, a `deferred:` frontmatter entry, and the frontmatter lifecycle fields (`baseline_revision`, `followup_review_recommended`, `status`).
 
 **Review findings breakdown** (2026-09-20 pass, 5 findings, all from the Blind Hunter layer — Edge Case Hunter and Verification Gap Reviewer reported none; the Intent Alignment Auditor's descriptive report raised no separate finding):
-- Patched (3, all `low`): the `deferred:` frontmatter entry for the out-of-scope advisory detector (previously prose-only); the Code Map's `spin` story citation (corrected from 22.1/22.7 to 3.3, its actual docstring citation); the Design Notes' test-coverage sentence (named `test_instruction_surface_parity.py` instead of claiming no such test exists, and clarified it doesn't cover this story's specific phrasing).
-- Rejected (2, both `false`): a claimed governance-currency ignore-block detection asymmetry between CLAUDE.md and AGENTS.md — refuted, since that detector doesn't pattern-match this story's phrasing in either file; a claimed missing default-execution-path note on `bmad-agent-dev/SKILL.md` — refuted, since `marshal factory dispatch`/`spin` wrap `bmad-agent-dev` sessions specifically, not `bmad-agent-dev`, so that sibling skill has no analogous gap.
+- Patched (3, all `low`): the `deferred:` frontmatter entry for the out-of-scope advisory detector (previously prose-only); the Code Map's `loop` story citation (corrected from 22.1/22.7 to 3.3, its actual docstring citation); the Design Notes' test-coverage sentence (named `test_instruction_surface_parity.py` instead of claiming no such test exists, and clarified it doesn't cover this story's specific phrasing).
+- Rejected (2, both `false`): a claimed governance-currency ignore-block detection asymmetry between CLAUDE.md and AGENTS.md — refuted, since that detector doesn't pattern-match this story's phrasing in either file; a claimed missing default-execution-path note on `bmad-agent-dev/SKILL.md` — refuted, since `marshal factory dispatch`/`loop` wrap `bmad-agent-dev` sessions specifically, not `bmad-agent-dev`, so that sibling skill has no analogous gap.
 - No `intent_gap` or `bad_spec` findings; no `defer`-routed findings.
 - Process note: the 3 patches were applied directly rather than by re-engaging the step-03 subagent, since all three were self-contained edits to this spec file's own supporting sections (Code Map/Design Notes/`deferred:`) rather than to the three doc files the subagent had authored — re-engagement would have been redundant.
 
@@ -151,7 +154,7 @@ No code, ledger, or CI-gate changes.
 
 As an agent choosing how to run a story,
 I want AGENTS.md / CLAUDE.md / station skill notes to name `marshal factory
-dispatch` / `spin` as the default execution path and bare `bmad-agent-dev` as
+dispatch` / `loop` as the default execution path and bare `bmad-agent-dev` as
 the sanctioned-but-unmeasured path,
 So that the instrumented path is the default and the bare path is a conscious
 choice.

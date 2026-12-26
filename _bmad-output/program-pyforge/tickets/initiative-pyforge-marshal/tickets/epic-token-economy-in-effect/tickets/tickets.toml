@@ -25,6 +25,18 @@ risk = "low"
 ledger_key = "33-2-the-layers-are-enabled-on-factory-dispatch"
 
 [[entry]]
+id = 3
+type = "story"
+title = "The layers are enabled on `factory loop`, or spin is declared a two-layer engine"
+description = "either the wire layer acts on spin and the Dream's five-layer matrix is corrected, or the attempt is recorded as unavailable with its reason and spin is declared a two-layer engine on the record — output and structure-graph only, with the drain routed to `factory dispatch` whenever cost is the objective"
+verify = "either the wire layer acts on spin and the Dream's five-layer matrix is corrected, or the attempt is recorded as unavailable with its reason and spin is declared a two-layer engine on the record — output and structure-graph only, with the drain routed to `factory dispatch` whenever cost is the objective"
+covers = []
+after = ["33.2"]
+hitl = false
+risk = "low"
+ledger_key = "33-3-the-layers-are-enabled-on-factory-spin-or-spin-is-declared-a-two-layer-engine"
+
+[[entry]]
 id = 4
 type = "story"
 title = "CAP-18 — one publisher: run state and savings telemetry reach the supervisor"
@@ -172,8 +184,8 @@ ledger_key = "33-15-the-tier-map-names-cursor-models-before-any-unattended-drain
 id = 16
 type = "story"
 title = "A tier stage bmad-loop cannot launch keeps the baseline"
-description = "a `marshal factory spin` launch to run only models its adapter can start"
-verify = "a launch bmad-loop runs resolves through `resolve_bmadloop_tier_launch`, where a harness with no bmad-loop adapter is unavailable, so a `dev` stage falls through to its next launchable candidate, a stage left with none keeps the `[adapter]` baseline, and spin's journaled `resolved_models` names no model on such a harness"
+description = "a `marshal factory loop` launch to run only models its adapter can start"
+verify = "a launch bmad-loop runs resolves through `resolve_bmadloop_tier_launch`, where a harness with no bmad-loop adapter is unavailable, so a `dev` stage falls through to its next launchable candidate, a stage left with none keeps the `[adapter]` baseline, and loop's journaled `resolved_models` names no model on such a harness"
 covers = ["MARSHL-CAP-79", "MARSHL-CAP-87"]
 after = []
 hitl = false

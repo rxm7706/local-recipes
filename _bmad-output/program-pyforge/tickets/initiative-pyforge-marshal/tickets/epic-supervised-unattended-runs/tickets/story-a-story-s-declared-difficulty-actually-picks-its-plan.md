@@ -17,17 +17,17 @@ final_revision: '6f8d81d627'
 
 ## Intent
 
-**Problem:** Story 6.1 shipped the full `model_tier_map` consumption chain (`core/policy.py`'s field, `render_policy_toml`'s tier-batching, `cli/spin.py`'s `_story_declared_difficulty`/`_resolve_governing_difficulty`/`_resolve_model_tiering`) but it has never been fed real data: grep-confirmed zero of the 8 loop-home `marshal-policy.toml` files declare a non-empty `model_tier_map`, zero tracked story specs declare `difficulty:`, and pyforge-marshal's own policy file still carries the pre-Story-6.1 placeholder comment ("vocabulary does not exist yet").
+**Problem:** Story 6.1 shipped the full `model_tier_map` consumption chain (`core/policy.py`'s field, `render_policy_toml`'s tier-batching, `cli/loop_run.py`'s `_story_declared_difficulty`/`_resolve_governing_difficulty`/`_resolve_model_tiering`) but it has never been fed real data: grep-confirmed zero of the 8 loop-home `marshal-policy.toml` files declare a non-empty `model_tier_map`, zero tracked story specs declare `difficulty:`, and pyforge-marshal's own policy file still carries the pre-Story-6.1 placeholder comment ("vocabulary does not exist yet").
 
 **Approach:** Populate pyforge-marshal's own `marshal-policy.toml` with a real two-tier `model_tier_map` (`heavy`/`easy`, reusing Story 6.1's own test-fixture shape), add a documented, authored `difficulty:` frontmatter field to both story-spec templates (`bmad-agent-dev`/`bmad-agent-dev` — the only two skills whose output `_story_declared_difficulty` reads), declare this spec's own `difficulty: heavy` as the first real end-to-end declaration, and add a regression test proving a populated-map launch renders differently from an empty-map one for the identical story set. No change to the already-shipped resolution chain.
 
 ## Boundaries & Constraints
 
-**Always:** treat `core/policy.py`'s `model_tier_map` shape, `render_policy_toml`'s tier-batching (`harness_bmadloop.py:462-471`), and `cli/spin.py`'s resolution chain (`:455-730`) as complete and correct (Story 6.1) — feed it real data, never re-implement it. `difficulty:` is authored (human or drafting agent) in a story's own Tier-3 spec frontmatter, never derived from `tickets.toml`'s separate PM-time `Effort:` field. One difficulty governs a whole launch; a mismatched story in a batch is still reported via the existing `batching_report`/`model_tier_batching` mechanism, unchanged.
+**Always:** treat `core/policy.py`'s `model_tier_map` shape, `render_policy_toml`'s tier-batching (`harness_bmadloop.py:462-471`), and `cli/loop_run.py`'s resolution chain (`:455-730`) as complete and correct (Story 6.1) — feed it real data, never re-implement it. `difficulty:` is authored (human or drafting agent) in a story's own Tier-3 spec frontmatter, never derived from `tickets.toml`'s separate PM-time `Effort:` field. One difficulty governs a whole launch; a mismatched story in a batch is still reported via the existing `batching_report`/`model_tier_batching` mechanism, unchanged.
 
 **Block If:** nothing identified — this story edits two skill templates, one project policy file, one test file, and this spec's own frontmatter; none requires a human decision mid-implementation.
 
-**Never:** touch `core/policy.py`, `core/spec_difficulty.py`, `harness_bmadloop.py`'s tier-batching logic, or `cli/spin.py`'s resolution functions — all four are already correct per Story 6.1. Never invent a closed enum of difficulty/model names — both stay free-form strings, matching the existing validator. Never add `difficulty:` to `bmad-agent-po`'s generic template — Marshal's `_story_declared_difficulty` only reads Tier-3 `spec-<key>*.md` files, which `bmad-agent-po` does not produce.
+**Never:** touch `core/policy.py`, `core/spec_difficulty.py`, `harness_bmadloop.py`'s tier-batching logic, or `cli/loop_run.py`'s resolution functions — all four are already correct per Story 6.1. Never invent a closed enum of difficulty/model names — both stay free-form strings, matching the existing validator. Never add `difficulty:` to `bmad-agent-po`'s generic template — Marshal's `_story_declared_difficulty` only reads Tier-3 `spec-<key>*.md` files, which `bmad-agent-po` does not produce.
 
 ## I/O & Edge-Case Matrix
 
@@ -45,7 +45,7 @@ final_revision: '6f8d81d627'
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml` -- EDIT. Replace the stale `model_tier_map` "deliberately ABSENT" placeholder bullet (lines 20-24) with a real `[model_tier_map.heavy]` (`dev = "opus"`, `review = "opus"`) / `[model_tier_map.easy]` (`dev = "haiku"`) block placed AFTER the `[[landing_rules]]` array-of-tables at the file's end (TOML scopes a bare `key = value` line to the most recently opened table — placing it earlier would silently swallow `verify_commands`/`gate_mode` into `model_tier_map.easy`; verified live). Also correct the comment's stale "`[adapter.review] model = 'fable'`" claim to the real baseline, `"opus"` (`harness_bmadloop.py:302`).
 - `.claude/skills/bmad-agent-dev/spec-template.md` -- EDIT. Add `difficulty: ''` to the frontmatter block after `warnings: []`, documented inline: optional, free-form, matches a `model_tier_map` key, authored not derived, absent = mechanical default.
 - `.claude/skills/bmad-agent-dev/spec-template.md` -- EDIT. Mirror the same field into its shorter frontmatter block, after `context: []`.
-- `src/shared/packages/pyforge-marshal/tests/unit/test_spin.py` -- EDIT. New regression test reusing the real `_model_tier_map_policy_path` fixture (Story 6.1's own `heavy`/`easy` shape, `:3242-3256`) to prove a populated-map `run_spin` launch renders a different `.bmad-loop/policy.toml` than an empty-map launch for the identical declared-`heavy` story, and that the populated-map run's journaled outcome carries `resolved_models`/`adapter_name` via the existing `_tiering_journal_fields` echo (`:717-730`, called at `:1614` and `:1651`).
+- `src/shared/packages/pyforge-marshal/tests/unit/test_spin.py` -- EDIT. New regression test reusing the real `_model_tier_map_policy_path` fixture (Story 6.1's own `heavy`/`easy` shape, `:3242-3256`) to prove a populated-map `run_loop` launch renders a different `.bmad-loop/policy.toml` than an empty-map launch for the identical declared-`heavy` story, and that the populated-map run's journaled outcome carries `resolved_models`/`adapter_name` via the existing `_tiering_journal_fields` echo (`:717-730`, called at `:1614` and `:1651`).
 - This spec file's own frontmatter -- already declares `difficulty: 'heavy'` (see above) — the "at least one real story declares a real difficulty end to end" demonstration the AC asks for.
 
 ## Tasks & Acceptance
@@ -75,7 +75,7 @@ final_revision: '6f8d81d627'
 - defer: 0
 - reject: 6 (low 6)
 - addressed_findings:
-  - Fixed: reworded both templates to say "OMIT THE WHOLE LINE" and explicitly flag the bare-key trap.
+  - `[medium]` `[patch]` Both `spec-template.md`'s `difficulty:` field comment said "leave blank/omit" for the mechanical default, but writing `difficulty:` with no inline value (as opposed to omitting the whole line) is a *different* case (`spec_difficulty.py`'s multi-line-block form) that raises `DifficultyParseError` → `MRS-LOOP-013` WARN, not the documented silent no-override. Fixed: reworded both templates to say "OMIT THE WHOLE LINE" and explicitly flag the bare-key trap.
   - `[medium]` `[patch]` No test guarded the *real, committed* `marshal-policy.toml` against the TOML table-ordering footgun the file's own new comment warns about, and the `easy` tier was never driven end-to-end (only `heavy` was, via the populated-vs-empty test). Fixed: new `test_the_real_pyforge_marshal_policy_declares_a_working_model_tier_map` in `test_spin.py` reads the real file directly, asserts root-level keys (`gate_mode`/`verify_commands`/`landing_rules`) survived the table placement, and renders the `easy` tier through `render_policy_toml` confirming `dev→haiku` while `review` stays at its own `opus` baseline.
   - `[low]` `[patch]` `marshal-policy.toml`'s new comment claimed "an absent stage still inherits `[adapter].model`" — false for `review`, which carries its own `[adapter.review]` baseline table distinct from `[adapter].model`; the `easy` tier (dev-only) therefore leaves review at `opus`, not a comment-implied fallback to the dev baseline. Fixed: reworded to name `review`'s own baseline explicitly and cite `easy` as the live example.
   - `[low]` `[reject]` This story's own Tier-3 spec (the "real story declares a real difficulty end to end" demonstration) lives in gitignored `implementation-artifacts/` and isn't promoted to tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` within this diff. Not a gap: per this repo's own established convention, promotion happens as a separate post-merge action — sibling stories 3.12/3.13 (already `done`) have not been promoted either as of this pass, confirming this is normal sequencing, not something this story's own diff owns.
@@ -147,10 +147,10 @@ So that FR-51's tiering mechanism stops being a fully-built, permanently-unused 
 
 **Type:** feature • **Effort:** M • **Deps:** S-1.3, S-6.1 • **FR/AD:** FR-182; AD-19
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml`,
-`cli/spin.py`, docs/skill surface for story authoring
+`cli/loop_run.py`, docs/skill surface for story authoring
 
 **Why now.** Story 6.1 shipped `model_tier_map`'s full consumption chain — `core/spec_difficulty.py`,
-`cli/spin.py::_story_declared_difficulty`/`_resolve_governing_difficulty`/`_resolve_model_tiering`,
+`cli/loop_run.py::_story_declared_difficulty`/`_resolve_governing_difficulty`/`_resolve_model_tiering`,
 and `render_policy_toml`'s tier-batching — but grep across every one of the 8 loop-home projects'
 `marshal-policy.toml` and every story spec finds zero real `model_tier_map` entries and zero
 declared `difficulty:` values. `pyforge-marshal`'s own policy file still carries the placeholder

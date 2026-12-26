@@ -118,7 +118,7 @@ resolved to its real path before git is asked for its date; the catalog lists th
 **Always:** show each new or restated test red first; read every verdict from its exit code; keep every check code and
 every finding's shape (only a path inside it moves to the real tree); count the catalog's skills before and after.
 
-**Never:** regenerate a generated page; edit a the initiative ticket, a memlog, a ledger, a Dream, the capability id map or an
+**Never:** regenerate a generated page; edit an initiative ticket, a memlog, a ledger, a Dream, the capability id map or an
 initiative ticket; stamp the spec-surface baseline; add a second resolver for the store.
 
 ## Acceptance Criteria
@@ -208,7 +208,7 @@ changes.
 - Contract row `bmad-drift` (line 447 of `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`, a row Story 83.8
   rewrites, so not edited here): the Factory source now reads `.agents/skills/`. Current: "...; `.claude/skills/`; `docs/dreams/`..."
   Proposed: the same row with `.agents/skills/` in place of `.claude/skills/`.
-- No the initiative ticket sentence changes: DOCTOR-CAP-84, DOCTOR-CAP-17, DOCTOR-CAP-11 and DOCTOR-CAP-62 are realized with no text change.
+- No initiative ticket sentence changes: DOCTOR-CAP-84, DOCTOR-CAP-17, DOCTOR-CAP-11 and DOCTOR-CAP-62 are realized with no text change.
 - Surface reconcile line for `spec-pyforge-doctor`, the paths that moved: the files under `src/shared/packages/pyforge-doctor/` named
   above, `scripts/docs_skills_catalog.py`, `tests/scripts/test_docs_skills_catalog.py`, `pixi.toml`, `docs/map.yaml`, `docs/_STYLE_GUIDE.md`,
   `docs/how-to/monitor-the-fleet.md`, `docs/how-to/troubleshoot-bmad-agent-loops.md`, `docs/how-to/troubleshooting-recipe-builds.md`,

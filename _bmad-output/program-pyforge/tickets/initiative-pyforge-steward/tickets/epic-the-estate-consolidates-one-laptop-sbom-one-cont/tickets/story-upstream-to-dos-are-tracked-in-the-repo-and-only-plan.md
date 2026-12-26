@@ -241,7 +241,7 @@ Type / Effort / Deps: feature / M / S-67.3 (done).
   through the Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression`; the memlogs of both Specs
   record it.
 - Spec: `../../../.memlog.md` and `../../../.memlog.md` record the ruling, the binding
-  and the re-scope. No the initiative ticket text changed, and no CAP was minted. The cutover Spec's Constraints sentence naming
+  and the re-scope. No initiative ticket text changed, and no CAP was minted. The cutover Spec's Constraints sentence naming
   "STEWRD-CAP-13's upstream filing (Story 67.4)" among the outward items is corrected at its next `bmad-agent-po` pass, per that
   memlog.
 - Surface: `docs/foundry/**`, `pixi.toml`, `environment.yaml` and the specs are already in Epic 67's `[epic_surfaces]`.

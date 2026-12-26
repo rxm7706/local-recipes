@@ -58,7 +58,7 @@ with an AST scan for a string constant that holds `.bmad-loops` with no whitespa
 
 - **The override, anchored.** Marshal: `cli/init.py:276` (`ENV_LOOP_HOME_ROOT`) and `:362-374` (`_loop_home_root`:
   the variable, `~` expanded, a relative value anchored at the working directory). Its callers import
-  `_loop_home_root` or `_home_path` (`cli/watch.py:38`, `cli/adapters.py:139`, `cli/gate.py:219`, `cli/spin.py:353`,
+  `_loop_home_root` or `_home_path` (`cli/watch.py:38`, `cli/adapters.py:139`, `cli/gate.py:219`, `cli/loop_run.py:353`,
   `cli/checkpoint.py:19`, `cli/land.py:466`, `cli/deploy.py:2054`).
 - **The override, not anchored.** Steward: `cutover.py:175-182` (`LOOP_HOME_ROOT_ENV`, `_loop_home_root`: stripped,
   expanded, left relative). `scripts/fleet_scan.py:516` (the variable with a `~/.bmad-loops` default, not expanded).

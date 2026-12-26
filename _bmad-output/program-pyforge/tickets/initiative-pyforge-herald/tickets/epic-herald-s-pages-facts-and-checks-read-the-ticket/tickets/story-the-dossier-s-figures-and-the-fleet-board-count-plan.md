@@ -144,7 +144,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    `test_dossier_structure.py`, and 74.5's skill rebuild reads what Stories 74.1 to 74.4 leave.
 2. The two entries this plan held from the build are those links and that comment, so they are removed as closed.
 3. The re-review's two low deferrals are entered above. A third, the `deck-facts` description in `pixi.toml` (line 1548), is held
-   by the plan of Story 74.3; a fourth, the the initiative ticket source of `one-chain-lock-and-mop.md`, is cleared by `7ae69f2fba`.
+   by the plan of Story 74.3; a fourth, the initiative ticket source of `one-chain-lock-and-mop.md`, is cleared by `7ae69f2fba`.
 4. HERALD-CAP-46 and HERALD-CAP-60: the four status tags that name this Story read built, by the decision line of this close on
    herald's memlog. No other word of either capability moves.
 

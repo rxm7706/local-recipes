@@ -56,12 +56,12 @@ Type / Effort / Deps: chore / L / S-38.1, S-38.2, S-38.3, S-39.1.
 ## Boundaries & Constraints
 
 **Always:**
-- Build on the the initiative ticket the mint and Stories 38.1 to 39.1 leave; it is this change's one build-phase writer of the initiative ticket and of `.memlog.md` before Story 37.4.
+- Build on the initiative ticket the mint and Stories 38.1 to 39.1 leave; it is this change's one build-phase writer of the initiative ticket and of `.memlog.md` before Story 37.4.
 - Check every marker date against git before writing it.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit (render through the anchored script) a the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit (render through the anchored script) an initiative ticket or `sprint-status-ledger.yaml`.
 - Never rewrite a dated record; correct it by appending.
 - Never change code.
 - Never append a `Surface reconcile` line to another Spec's memlog and never run `spec_surface_check.py --write-baseline`: Story 37.4 writes mason's reconcile event, each other Spec's closer writes its own, and doctor Story 58.4 runs every scoped stamp once, after the last edit (cutover readiness plan, integration 2026-11-10).
@@ -354,7 +354,7 @@ So that a reader and a detector see the same 37 capabilities, and none reads shi
 **Type:** chore • **Effort:** L • **Deps:** S-38.1, S-38.2, S-38.3, S-39.1 • **FR/AD:** spec-pyforge-mason MASON-CAP-37 (FR-59) and the final markers of MASON-CAP-5, MASON-CAP-7 and MASON-CAP-36; MASON-CAP-2 and spec-pyforge-mason:MASON-CAP-8..MASON-CAP-35 amended or re-marked; operator rulings 2026-11-10
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md`
-**Given** the memlog's 2026-11-10 entries, which record every amendment, and a the initiative ticket where MASON-CAP-14..MASON-CAP-27 are defined twice and only MASON-CAP-1..MASON-CAP-7, MASON-CAP-36 and MASON-CAP-37 sit in the bullet form
+**Given** the memlog's 2026-11-10 entries, which record every amendment, and an initiative ticket where MASON-CAP-14..MASON-CAP-27 are defined twice and only MASON-CAP-1..MASON-CAP-7, MASON-CAP-36 and MASON-CAP-37 sit in the bullet form
 **When** the initiative ticket is re-derived through the anchor-asserting script render
 **Then** MASON-CAP-1..MASON-CAP-37 are each defined once as a `- **CAP-n — <title>**` bullet inside `## Capabilities`, with one dated marker each: the Presenton set, MASON-CAP-14..MASON-CAP-17, MASON-CAP-31 and MASON-CAP-35 retired, MASON-CAP-32 ready, every other shipped
 **And** no intent or success sentence of MASON-CAP-18..MASON-CAP-27 is lost, the stale sentences leave the contract text, a `### Correction — 2026-11-1x` subsection records the status words, `surface:` claims Mason's hand-authored skills and the rebuild guard, and both self-validate passes are logged

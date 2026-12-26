@@ -59,7 +59,7 @@ Ledger key: `61-1-the-shelf-the-front-doors-and-the-dossier-say-what-the-tree-do
 
 **Never:**
 - Never change a detector, a generator, station code or a CLI in this story.
-- Never hand-edit a the initiative ticket, a generated page or a `bmad:context` block.
+- Never hand-edit an initiative ticket, a generated page or a `bmad:context` block.
 
 ## Acceptance Criteria
 

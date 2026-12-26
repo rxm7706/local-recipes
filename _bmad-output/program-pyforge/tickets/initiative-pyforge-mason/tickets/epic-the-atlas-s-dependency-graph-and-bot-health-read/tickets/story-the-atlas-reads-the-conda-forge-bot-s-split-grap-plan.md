@@ -156,7 +156,7 @@ Rebuild the full atlas. Make Phases H, J or M download (they stay offline reader
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-24 (atlas intelligence). No CAP is minted, and no the initiative ticket text
+- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-24 (atlas intelligence). No CAP is minted, and no initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-26 entry (the atlas's dependency graph and bot
   health read the conda-forge bot's split repos again).

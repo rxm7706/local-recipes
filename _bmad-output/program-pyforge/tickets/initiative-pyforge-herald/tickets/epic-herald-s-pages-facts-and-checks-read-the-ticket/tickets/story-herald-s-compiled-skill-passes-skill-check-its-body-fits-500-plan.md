@@ -71,7 +71,7 @@ and the long sections are `references/*.md` files the body links, with no fact d
   The tracked version folders 0.1.0 to 0.1.10 are not edited; the new one is 0.1.11, the `active` link and the brief move.
 - No tool is run from the package runner's cache; skill-check stays the operator's step after the merge (ruling (cw)). The body is
   measured by script as skill-check counts it: lines of the body after the frontmatter, whitespace-split tokens.
-- No the initiative ticket, memlog, Dream, ledger, `tickets.toml`, generated page or settings file is edited.
+- No initiative ticket, memlog, Dream, ledger, `tickets.toml`, generated page or settings file is edited.
 
 ## Acceptance Criteria
 

@@ -107,7 +107,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-5: `pyforge-guild` is the default environment for every agent,
   and the Guild tasks live in it (Story 63.1). STEWRD-CAP-152: no station code assumes `local-recipes` at runtime, so
   `deck-export` moved into `guild-tasks` with its `pyforge-herald` import (Story 63.6). This story closes the one
-  dependency that move missed. It mints no CAP and changes no the initiative ticket.
+  dependency that move missed. It mints no CAP and changes no initiative ticket.
 - **Governance.** `pixi.toml` is on the surface of `spec-pyforge-unifying-strategy`, `spec-pyforge-core`,
   `spec-pyforge-marshal`, `spec-pixi-candidate-currency`, `spec-deck-family-currency`, `spec-deck-family-lockstep`
   and `spec-pyforge-pages`; `scripts/deck_export.py` is on `spec-design-code-bridge`'s and `spec-modernist-identity`'s;
@@ -195,7 +195,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-5 (`pyforge-guild` is the default for every agent; Story 63.1),
-  with STEWRD-CAP-152 (Story 63.6) for the task's move. No CAP is minted, and no the initiative ticket text changes.
+  with STEWRD-CAP-152 (Story 63.6) for the task's move. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (marp in the Guild env) entry.
 - Epic: Epic 63 (`done` before this mint). A fix-forward story goes under the epic it belongs to, never a new epic
   (operator rule 2026-10-04); doctor Story 41.5's `epic_reopened_by_new_story` rule lets `epic-63` leave `done` with

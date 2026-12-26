@@ -206,7 +206,7 @@ Commands run (exit codes read from `$?`):
   - The four warden platform test files alone, against a private PostgreSQL: 106 passed, 1 skipped (the designated-organisation leak guard, which needs an operator-local `.warden/fleet-target.toml`).
   - Mutations: dropping `fixed_version_candidates=` turns 4 red, including the AC2 delivery test; dropping `require_manifest_fix=True` turns the AC3 removal case red; dropping `manifest_locations=` turns 3 red; storing the subject as the target turns the AC1 and AC2 tests red.
   - Deviation accepted: the fake forge sits at the `urllib` seam instead of `run_actuator`'s `client` parameter, because `src/platform` must not import `pyforge.*`; it records the real client's Git Data sequence (one blob, tree, commit, `warden/fix/` ref, draft pull).
-  - AC5: the memlog decision records the queue-then-re-solve handoff; no the initiative ticket edit.
+  - AC5: the memlog decision records the queue-then-re-solve handoff; no initiative ticket edit.
   - Observations for the session owner, not failures: the queue still creates removal (`hygiene:DEP002`) proposals that no approve can now deliver (each records `failed`, 'a removal fix has no manifest edit'); the approve can open at a higher floor than `FixProposal.target` shows when the re-solve rejects the stored lowest candidate.
   - Failures: none.
 

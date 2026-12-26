@@ -57,7 +57,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-pyforge-atlas` ATLAS-CAP-70, ATLAS-CAP-71** (restored by this story): the capabilities FR-61 and FR-63 derive from.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs) and **CHNSTN-CAP-3** (the station fold procedure): the fold
   that dropped them.
-- No the initiative ticket text changes except the capabilities this story restores, rendered from the memlog decision.
+- No initiative ticket text changes except the capabilities this story restores, rendered from the memlog decision.
 - **Origin.** `docs/dreams/pyforge-atlas.md` Realization log, the 2026-10-25 (FR-15, FR-61 and FR-63 had no capability to name) entry; the operator's rulings of 2026-10-25 on DW-atlas-39-1, "Restore 2 atlas CAPs (Recommended)" and "Cite the constraint (Recommended)".
 
 ## Acceptance Criteria

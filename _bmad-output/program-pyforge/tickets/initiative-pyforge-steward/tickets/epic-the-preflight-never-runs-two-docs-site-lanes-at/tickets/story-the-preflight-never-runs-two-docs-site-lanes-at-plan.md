@@ -187,7 +187,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (Stories 71.1-71.3, 71.10, 88.1, 103.5). Its intent says
   concurrent lanes share no mutable state, and that lanes sharing a CI service container never overlap. The
   `docs-site/` tree is mutable state two lanes share, so this story restores the intent as written. It mints no CAP
-  and changes no the initiative ticket text.
+  and changes no initiative ticket text.
 - **Governance.** `preflight.py` is on `spec-pyforge-steward`'s and `spec-pyforge-core`'s surfaces, and steward's
   tests are on `spec-pyforge-steward`'s (`scripts/.spec-surface-baseline.json`).
 - **Flag.** None: under `spec-feature-flag-governance` Q1 a `fix` needs no flag. The spec also carries
@@ -355,7 +355,7 @@ and herald's tests.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-159 (concurrent lanes share no mutable state). No CAP is minted,
-  and no the initiative ticket text changes.
+  and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-15 entry (the preflight runs two docs-site
   lanes at once).
 - Epic: Epic 105 (new; Epics 71, 88, 90 and 104 are `done`, and Epic 103's theme is steward's reports).
