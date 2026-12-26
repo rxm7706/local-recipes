@@ -38,7 +38,7 @@ pyforge-mason/21-1 into main"), is an ancestor of `origin/main` (`git merge-base
 exits 0 at `2d90c634f3`), and mason's ledger row `21-1-git-pkgs-builds-green-from-source-as-a-local-recipe` reads `done`.
 `recipes/git-pkgs/recipe.yaml` is on main at version `0.21.0`. The operator ruled the same day (verbatim): "yes flip the
 six cleared stories and dispatch them". The ledger key moved `blocked -> backlog` through a worktree-local Tier-3 feed
-and `sprint-ledger-sync --project atlas --allow-regression`; this spec is `ready-for-dev`.
+and a hand sync with regression allowed; this spec is `ready-for-dev`.
 
 **Resolved later on 2026-10-10: the package now resolves** (Spec Change Log, iteration 2). When the gate cleared, the
 second half of the condition above did not hold: `git-pkgs` was in no channel the workspace solves from
@@ -134,7 +134,7 @@ Type / Effort / Deps: feature / L / — (cross-station: mason Story 21.1).
 Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-61 (FR-69).
 Dream: `docs/dreams/pyforge-atlas.md` § Realization log → *2026-09-28 (night) — Proposed: Atlas keeps each scanned repo's dependency history, so a fix knows when a dependency arrived and which other repos carry it*.
 Ledger key: `25-1-a-per-repo-dependency-history-dataset-from-git-pkgs-and-an-estate-pixi-parser`.
-Ledger status at mint: `blocked` — until mason Story 21.1 (the git-pkgs conda package) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (21.1 `done`), through the Tier-3 feed and `sprint-ledger-sync --project atlas --allow-regression`.
+Ledger status at mint: `blocked` — until mason Story 21.1 (the git-pkgs conda package) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (21.1 `done`), through the Tier-3 feed and a hand sync with regression allowed.
 Deps: — (cross-station: mason Story 21.1).
 
 ## Verification

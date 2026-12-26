@@ -111,7 +111,7 @@ Type / Effort / Deps: fix / M / —.
 - Never add a completeness clause. The fresh-digest loop already reds a dropped section.
 - Never change the catalog's sources or its other sections. Epic 25's byte-identical boundary holds after this
   story's one re-render, which drops the `pipeline-truth` digest line.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`; never run a bare `spec_surface_check.py --write-baseline`.
+- Never hand-edit the initiative ticket or a Story's status; never run a bare `spec_surface_check.py --write-baseline`.
 
 ## I/O & Edge-Case Matrix
 

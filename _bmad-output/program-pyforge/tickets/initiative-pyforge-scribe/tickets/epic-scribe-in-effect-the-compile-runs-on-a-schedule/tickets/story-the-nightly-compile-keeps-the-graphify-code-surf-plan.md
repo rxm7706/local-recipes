@@ -117,7 +117,7 @@ Interactive `scribe graph compile` stays off-by-default (AD-6).
   and `tickets.toml` Story 8.2. Implementation landed in the same session as the
   story mint (adapter unwrap, pixi dep, trigger `setdefault`). Sprint tracking
   regenerated with `sprint_plan.py generate` (21 stories, 8 epics, `in_sync`);
-  ledger synced via `sprint-ledger-sync --project scribe`. Live
+  ledger synced via a hand sync. Live
   `scribe index build` in `pyforge-scribe` env wrote 37464 `code:` nodes.
   Follow-on `pyforge-scribe-nightly-compile` exited 0: compiled 37834
   nodes, 0 invalidated, 1003 stale — 37464 still `kind=code`.

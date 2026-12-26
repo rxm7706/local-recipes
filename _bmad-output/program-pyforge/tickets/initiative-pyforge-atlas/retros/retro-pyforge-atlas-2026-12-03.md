@@ -32,7 +32,7 @@ evidence:
   lapsed blocker held close*, ATLAS-CAP-43, ATLAS-CAP-54, ATLAS-CAP-55, ATLAS-CAP-73), 54 (exit codes held to the declared domain;
   `spec-pyforge-steward:STEWRD-CAP-184`, STEWRD-CAP-69), 55 (EGM sample finding S60), 56 (*The deferral burn-down closes what is done
   and fixes what is small*). Source: `tickets.toml` lines 3475-3571 and 3814-3956.
-- **Stories:** eleven, all `done` in the tracked ledger (`sprint-status-ledger.yaml` lines 169 and 173-182); the eight
+- **Stories:** eleven, all `done` in the tracked ledger (lines 169 and 173-182); the eight
   epic keys are `done` (lines 280-297).
 
 | Epic | Stories, landing | Verdict |
@@ -219,7 +219,7 @@ two readers the change broke (Finding 4). Action 1 clears it on the branch.
 
 - Written by hand, as the 2026-10-25 retro was; the `bmad-retrospective` skill was not run, and no Tier-3 file or
   ledger key was written. The `epic-49-retrospective` to `epic-56-retrospective` keys stay `optional`; they move only
-  through the Tier-3 feed and `sprint-ledger-sync`.
+  through the Tier-3 feed and a hand sync.
 - Row counts come from a scratch parser over each `##` and `###` DW heading's `status:` line, at `f3b1c2f384` and in
   the working tree.
 - The worktree is shared with a concurrent session; at the time of reading it held uncommitted changes to `pixi.toml`,

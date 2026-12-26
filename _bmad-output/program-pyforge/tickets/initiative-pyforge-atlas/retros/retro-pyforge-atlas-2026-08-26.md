@@ -14,7 +14,7 @@ basis: "git log --oneline --since=2026-08-02 -- src/shared/packages/pyforge-atla
   spec-10..19 story specs); research/technical-*-2026-08-08.md (both);
   _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-unifying-strategy/
   (the initiative ticket, stack.md, convergence.md); implementation-readiness-report-2026-08-10.md;
-  sprint-status-ledger.yaml (tracked twin, read-only)"
+  the tracked ledger (tracked twin, read-only)"
 ---
 
 # Retro — pyforge-atlas, 2026-08-02 → 2026-08-26

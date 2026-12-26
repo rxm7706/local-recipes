@@ -562,7 +562,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
+and let the hand sync roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
 check ran.*
 
@@ -890,7 +890,7 @@ plans at `status: done`, Stories 44.1 to 44.8, 44.10 and 44.12; Stories 44.9 and
   (`tickets.toml`, entry 12). The Spec text that Story 44.12 proposes for CAP-10 and CAP-20 (the ticket index as
   numbered parts of one pointer, a warning that names a file the compile cannot read) is held for the lead session's
   spec-text pass and is not rendered, so no FR sentence rests on it. The readings the entries keep open (the index
-  pointer cut at 4,000 characters before Story 44.12; fourteen live `spec-*/SPEC.md` folders until steward Story
+  pointer cut at 4,000 characters before Story 44.12; fourteen live `spec-*` Spec folders until steward Story
   164.4's fold; the guild's initiative, which holds no `tickets/` folder here, so yields no ticket-index pointer) are
   the lead session's and need no sentence in an FR. FR-57 is unchanged: its text names no record, so the one Story
   44.9 now adds (the record that gives the 6.x upgrade command, false since steward Story 165.1) needs no change here.

@@ -54,19 +54,19 @@ NICE TO UPDATE
 - 86 of 109 `tests/…` citations inside the package point at the pre-`tests/unit/` layout; 123 `spec §` citations point at the archived intake spec.
 - SKILL.md: every line citation checked resolves; one scoped commit since. context-snippet and root AGENTS block list 11 of 13 tools.
 - the initiative ticket:921,953,1064 still say "32 stories", "status: shipped", Story 25.3 "backlog". PRD/spine `updated` 2026-11-05 are 16–17 re-stamps; `currency_review` 2026-08-01/02.
-- `observability.py:84` PRODUCER URL path does not exist; ledger header says `-e local-recipes sprint-ledger-sync`; `tests/durations/pyforge-atlas.json` cited by CI is absent.
+- `observability.py:84` PRODUCER URL path does not exist; the ledger header names its sync task under `-e local-recipes`; `tests/durations/pyforge-atlas.json` cited by CI is absent.
 
 EVIDENCE
 | Finding | path:line | V/I | How |
 |---|---|---|---|
-| Satellites "no code" yet shipped | SPEC/SPEC.md:148, 209-250 | VERIFIED | read + grep src |
+| Satellites "no code" yet shipped | the initiative ticket:148, 209-250 | VERIFIED | read + grep src |
 | Parity seeds, no sign-off | PKG/tests/unit/parity/fixtures/*; PKG/src/pyforge/atlas/parity/evidence.py:51,64 | VERIFIED | grep |
-| 12 pipelines, 9 default | PKG/src/pyforge/atlas/pipeline_registry.py:10-17; SPEC/SPEC.md:160 | VERIFIED | read |
+| 12 pipelines, 9 default | PKG/src/pyforge/atlas/pipeline_registry.py:10-17; the initiative ticket:160 | VERIFIED | read |
 | 147 datasets vs 86 | PKG/tests/unit/catalog/conftest.py:106-120; SPEC/catalog-contract.md:22-33 | VERIFIED | yaml count |
 | Companions frozen 2026-07-29 | SPEC/{catalog,gate,degradation}-contract.md, signals.md | VERIFIED | git log |
-| Hollow ATLAS-CAP-51/52 | SPEC/SPEC.md:308-313 | VERIFIED | read |
-| Archive-only cites | SPEC/SPEC.md:286,318,321,324,567,574 | VERIFIED | script vs git ls-files |
-| Stale test path in ATLAS-CAP-59 | SPEC/SPEC.md:334; SPEC/catalog-contract.md:120 | VERIFIED | script |
+| Hollow ATLAS-CAP-51/52 | the initiative ticket:308-313 | VERIFIED | read |
+| Archive-only cites | the initiative ticket:286,318,321,324,567,574 | VERIFIED | script vs git ls-files |
+| Stale test path in ATLAS-CAP-59 | the initiative ticket:334; SPEC/catalog-contract.md:120 | VERIFIED | script |
 | seed_root → CFE skill | PKG/conf/base/globals.yml:165 | VERIFIED | read |
 | conda_forge_atlas.db bridge | PKG/src/pyforge/atlas/views/cli_bridge.py:1-22,64 | VERIFIED | read |
 | vuln-db / env_inspect shell-outs | PKG/src/pyforge/atlas/dashboard/scan_submit.py:45-47; datasets/refresh.py:460 | VERIFIED | read |

@@ -19,7 +19,7 @@ deferred:
     evidence: |-
       Confirmed by grep: tickets.toml:1801 reads "Status: backlog" for Story 20.2, and 20.1's
       entry (tickets.toml:1791) shows the same staleness despite 20.1 being fully done
-      (sprint-status-ledger.yaml + its spec file both say done). This story's own commits
+      (the tracked ledger + its spec file both say done). This story's own commits
       don't touch tickets.toml's Status field either -- that field is evidently synced on a
       separate, coarser cadence than per-story implementation work.
     location: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml:1791,1801
@@ -160,7 +160,7 @@ Reject rationale (representative, not exhaustive): duplicated protocol-helper co
 no shared comparison framework); the `tests/query_plane/` subdirectory is spec-mandated (Code
 Map explicitly calls for it), not a convention fragmentation; the AC's "filesystem-less
 consumers bind to the HTTP face" clause is ATLAS-CAP-19 background rationale restated in the AC
-prose, not an operationalized matrix row for this story to test; the sprint-status-ledger
+prose, not an operationalized matrix row for this story to test; the ledger
 key not being updated in this diff matches the established pattern (Story 20.1's ledger entry
 was updated in a separate follow-up docs commit, not its implementation commit); the
 sequential-vs-concurrent comparison approach is the only physically possible one given

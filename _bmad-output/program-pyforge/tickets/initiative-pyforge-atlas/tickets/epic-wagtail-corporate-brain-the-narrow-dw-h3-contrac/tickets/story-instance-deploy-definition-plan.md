@@ -287,7 +287,7 @@ introduced.
   dependency) have explicit, concrete answers; the four routes + Bearer-auth shape are restated
   exactly, not altered; air-gap requirements are stated (mirrored channel, zero CDN, env-only
   credential); the Steward credential-minting gap is named rather than silently assumed solved.
-- Confirm `spec-wagtail-corporate-brain/SPEC.md`'s `open_questions` now cross-reference this spec
+- Confirm the `spec-wagtail-corporate-brain` Spec's `open_questions` now cross-reference this spec
   for the two resolved items, and the DW-H3 ledger entry carries the short resolution annotation
   without its `status` changing.
 
@@ -301,7 +301,7 @@ session. This session's only job was a repair: bmad-loop's external S-13.7 spec-
 annotation) without that spec's own `.memlog.md` being reconciled. Fixed by adding a dated
 `.memlog.md` entry naming the change and re-stamping that spec's baseline in isolation
 (`--spec pyforge-atlas/spec-wagtail-corporate-brain`). No content from Story 16.1's own diff
-(`deferred-work-ledger.md`, `spec-wagtail-corporate-brain/SPEC.md`, `factory/lasuite.py`) was
+(`deferred-work-ledger.md`, the `spec-wagtail-corporate-brain` Spec, `factory/lasuite.py`) was
 touched.
 
 **Files changed (this repair, commit `9c5d3aa94e`):**

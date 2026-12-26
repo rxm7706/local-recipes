@@ -28,7 +28,7 @@ two test-harness fixes, and a type gate run against the libraries atlas ships wi
 **Method.** Written by hand in the shape of the 2026-09-14 station retro, not by `bmad-retrospective -H`. That skill
 reviews one epic, writes into Tier-3 `implementation-artifacts/` and marks its own retro key with `sprint_status.py`.
 This retro covers six epics, lands tracked under `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/retros/` (see this directory's README), and
-moves ledger keys through the Tier-3 feed and `sprint-ledger-sync`. It keeps the skill's rules: every finding names its
+moves ledger keys through the Tier-3 feed and a hand sync. It keeps the skill's rules: every finding names its
 source, and each epic gets a verdict in the skill's spelling.
 
 ## What shipped (from the ledger, the merge log and the PRs)

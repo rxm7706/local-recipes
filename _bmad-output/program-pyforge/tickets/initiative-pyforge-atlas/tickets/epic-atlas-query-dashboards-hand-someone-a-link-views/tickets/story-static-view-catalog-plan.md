@@ -165,7 +165,7 @@ interactive layer, Story 14.3).
 - `pixi run -e pyforge-atlas python -m pytest src/shared/packages/pyforge-atlas/tests/singularity -q` -- 3 passed (F1 gate still green)
 - `pixi install -e pyforge-atlas` -- bokeh 3.9.2 solved cleanly
 
-**Residual risks:** none blocking. Noted-but-rejected: the `sys.modules`/`sys.path` global-mutation pattern (inherited from an existing repo precedent, no concurrent callers today — worth revisiting if Story 14.3's WebSocket layer adds concurrent view loads); the epic-level `spec-atlas-query-dashboards/SPEC.md` still narratively calls `conda_forge_atlas.db` "DuckDB" even though it's SQLite — this story's own Design Notes correct the record for implementation purposes, but the epic Spec artifact itself is unchanged (out of this diff's scope).
+**Residual risks:** none blocking. Noted-but-rejected: the `sys.modules`/`sys.path` global-mutation pattern (inherited from an existing repo precedent, no concurrent callers today — worth revisiting if Story 14.3's WebSocket layer adds concurrent view loads); the epic-level `spec-atlas-query-dashboards` Spec still narratively calls `conda_forge_atlas.db` "DuckDB" even though it's SQLite — this story's own Design Notes correct the record for implementation purposes, but the epic Spec artifact itself is unchanged (out of this diff's scope).
 
 ## Criteria (Story 13.1)
 

@@ -35,7 +35,7 @@ Spec is behind. Nothing reds that today.
 **Approach:** A test-only oracle in scribe's suite; no product code, no new verb, no new detector.
 
 - For each live Spec folder (an initiative ticket whose status is not absorbed, archived or superseded: station Specs, declared
-  seams and the Guild Specs under `docs/governance/`), C = `git log -1 --format=%H -- <folder>/SPEC.md`; old = the
+  seams and the Guild Specs under `docs/governance/`), C = the last commit that touched the folder's Spec file (`git log -1 --format=%H`); old = the
   entries of `git show C:<folder>/.memlog.md`; an entry of the working-tree memlog that is not in old and is not
   bookkeeping is behind. No date is read from an entry's text or from frontmatter.
 - Entries are parsed and classified with `_parse_memlog_body` and `_memlog_entry_is_bookkeeping` imported from
@@ -87,7 +87,7 @@ Type / Effort / Deps: feature (flag-exempt: detector-or-gate) / M / none.
 - **AC3 — Scribe's own Spec is judged with no known row allowed.**
   `PYTHONPATH=src/shared/packages/pyforge-scribe/src:scripts pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py -q -k scribe_spec` exits 0 and its summary line reads `1 passed`.
 - **AC4 — The known-rows file has the stated shape.**
-  `python3 -c "import json,sys,os;b=json.load(open('src/shared/packages/pyforge-scribe/tests/meta/data/spec_behind_memlog_known.json'));own={'atlas','doctor','herald','marshal','mason','scribe','steward-station','warden','core-kit','control-plane','governance'};ok=all(os.path.isfile(k+'/SPEC.md') and isinstance(v,list) and v and all(set(r)=={'fingerprint','kind','committed','owner'} and r['owner'] in own for r in v) for k,v in b.items());print(sum(len(v) for v in b.values()));sys.exit(0 if ok else 1)"`
+  A one-line `python3 -c` check of `src/shared/packages/pyforge-scribe/tests/meta/data/spec_behind_memlog_known.json` (each key is a folder that holds its Spec file; each value is a non-empty list of rows whose keys are exactly `fingerprint`, `kind`, `committed` and `owner`, the owner one of `atlas`, `doctor`, `herald`, `marshal`, `mason`, `scribe`, `steward-station`, `warden`, `core-kit`, `control-plane` and `governance`)
   exits 0 and prints the number of rows (43 at plan time, in 8 folders).
 - **AC5 — One classifier in the repository.**
   `git grep -c 'from fleet_scan import' -- src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py && ! git grep -nE 'def _?(memlog_entry_)?is_bookkeeping' -- src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py` exits 0.

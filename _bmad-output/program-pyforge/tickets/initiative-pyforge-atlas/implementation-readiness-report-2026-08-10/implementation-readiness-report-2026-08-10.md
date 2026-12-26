@@ -17,7 +17,7 @@ all corrections applied below.
 
 | # | Finding | Action |
 |---|---|---|
-| A-1 | Ledger rollups `epic-12`/`epic-13` stale; **three rollup keys absent entirely** (epic-10-retrospective — whose retro exists on disk — epic-12/13-retrospective) | **Fixed** — values + missing keys via Tier-3 + `sprint-ledger-sync` |
+| A-1 | Ledger rollups `epic-12`/`epic-13` stale; **three rollup keys absent entirely** (epic-10-retrospective — whose retro exists on disk — epic-12/13-retrospective) | **Fixed** — values + missing keys via Tier-3 + a hand sync |
 | A-2 | **8 done-story specs unpromoted** (12-1..12-3, 13-1..13-5; byte-identical promotion verified by reviewer; fleet total recovered: 19) | **Fixed** + statuses normalized to the station's `shipped` convention (AUD-ATLAS-045); 3 spec-10-x files lack frontmatter entirely → re-plan item |
 | A-3 | 8 false `**Status:** backlog` lines in tickets.toml | **Fixed** → done |
 | A-4 | test-architecture.md scoped to "38 stories… 930 tests" vs 46/1073 (**Epics 12-13** missing) | → `bmad-project-context` at re-plan |

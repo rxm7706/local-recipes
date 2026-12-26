@@ -649,7 +649,7 @@ by this story):
 - `pixi run -e pyforge-atlas kedro-catalog-check` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
 **Manual checks (if no CLI):**
-- Confirm `spec-wagtail-corporate-brain/SPEC.md`'s `open_questions` now has 2 items (items 1-2
+- Confirm the `spec-wagtail-corporate-brain` Spec's `open_questions` now has 2 items (items 1-2
   verbatim, unchanged) and the prose resolves item 3 as described above.
 - Confirm the DW-H3 ledger entry's `status` field still reads `open`.
 

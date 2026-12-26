@@ -79,7 +79,7 @@ Type / Effort / Deps: chore / M / 31.1, 31.2, 31.3, 32.1, 32.2, 32.3, 33.1, 33.2
 - Judge the known rows with full history (`git rev-parse --is-shallow-repository` prints false).
 
 **Never:**
-- Do not write `sprint-status-ledger.yaml` or the Tier-3 feed.
+- Do not write the sprint ledger or the Tier-3 feed.
 - Do not run `spec_surface_check.py --write-baseline`.
 - Do not hand-edit either catalog or the `bmad:context` block.
 

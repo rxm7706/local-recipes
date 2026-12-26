@@ -24,7 +24,7 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, Specs and ledg
 - A capability crosses to B by its mode in the mode table, `docs/foundry/capability-ledger.yaml`.
 - Never mix `meta.yaml` and `recipe.yaml` recipes in one build run.
 - Never hand-edit an initiative ticket; append to its `.memlog.md` and re-derive with `bmad-agent-po`.
-- Never hand-edit `sprint-status-ledger.yaml`; write the Tier-3 feed, then run `sprint-ledger-sync`.
+- Never hand-edit the sprint ledger; write the Tier-3 feed, then run its sync task.
 - Never track anything under `implementation-artifacts/`.
 - Never run a bare `spec_surface_check.py --write-baseline`.
 - `src/platform/` never imports `pyforge.*`; it reaches station code through `pyforge.core.station_port`.

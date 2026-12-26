@@ -92,7 +92,7 @@ Implemented 2026-09-26 in an interactive session, through `bmad-project-context`
 
 1. MEDIUM, fixed. The orientation misstated Epic 44: 44.4–44.6 are parked and never dispatched, and 44.10 is retired. Its "A is the oracle until the flip" disagreed with the per-capability oracle. It now follows the Spec and the dossier.
 2. MEDIUM, fixed. The writer-lock and modes lines are now the first two Policy bullets, and the preamble shrank to one line, so the file opens with A's identity.
-3. MEDIUM, fixed. Principle 7 now names a harness run's own ledgers. Dream-first item 5 writes the ledger through the Tier-3 feed and `sprint-ledger-sync`, not by hand.
+3. MEDIUM, fixed. Principle 7 now names a harness run's own ledgers. Dream-first item 5 writes the ledger through the Tier-3 feed and a hand sync, not by hand.
 4. MEDIUM, fixed.
 5. MEDIUM, fixed. Always-on rules the move had put out of view are back:
    - in the block: Rule 1's CFE-tree trigger and "the skill wins over a conflicting story", and Rule 2's gating (not deferrable, semver bump, a no-findings retro still writes its CHANGELOG entry);

@@ -156,7 +156,7 @@ code. Touch `dashboard/` (the separate, untouched Vizro module). Change any `STA
     "vacuous" characterization of the two structural-pin assertions as a standalone complaint
     (the real coverage gap it points at was patched above; the pins themselves match this
     file's own pre-existing `FORBIDDEN_MARKERS` convention for `ws://`/`wss://`/etc.);
-    `sprint-status-ledger.yaml:35` and `tickets.toml`'s Story 14.4 entry still reading
+    the tracked ledger's row and `tickets.toml`'s Story 14.4 entry still reading
     stale/backlog status (neither is touched by any step in this workflow — Stories
     14.1-14.3's "done" entries were evidently set by a downstream, post-merge process, and
     tickets.toml sync is explicitly the responsibility of separate reconciler skills per this

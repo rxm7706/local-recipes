@@ -112,7 +112,7 @@ start commit), steward:S-165.7 and doctor:S-83.4 (landed, see the warning). Flag
 ## Acceptance Criteria
 
 **Given** `AGENTS.md` matches the retired-name pattern on 17 lines (12 outside the block, 5 inside); guideline 6's
-ladder ends `in-review → done`; the card's item 8 names the initiative ticket, `sprint-status-ledger.yaml` and the memlog;
+ladder ends `in-review → done`; the card's item 8 names the initiative ticket, the sprint ledger and the memlog;
 `CLAUDE.md` names `tickets.toml` once and cites capabilities on four lines; the root cites `fnd:CUTOVR-CAP-12` in the block and
 names a skill by a `.claude/skills/` path on ten lines; the root is 15,438 bytes and 184 lines on `f50c5a3519`
 **When** the prose outside the block states the ticket-tree chain; guideline 6 reads `draft → ready-for-dev →
@@ -124,7 +124,7 @@ guideline 6 without `built` between `in-review` and `done`; the Read-on-trigger 
 row; a kept `When` cell moved other than by its recorded rewording; a live line of the root outside the SKF block, of
 the card or of `CLAUDE.md` naming a `.claude/skills/` path, an untracked `scripts/` path, or a capability in a colon
 or slug form or with an unknown prefix; the root past 16,384 bytes or 199 lines; the card past 2,048 bytes or with an
-unanchored clause; the card's item 8 without `bmad-agent-po` or naming the initiative ticket or `sprint-status-ledger.yaml`; the
+unanchored clause; the card's item 8 without `bmad-agent-po` or naming the initiative ticket or the sprint ledger; the
 block carrying `TODO:` or a typed count. `test_cutover_wording.py` requires the seed clause naming the Dream, the
 initiative ticket and its memlog, and names the clause that goes missing. `governance-currency` exits 0 on `AGENTS.md`
 and `CLAUDE.md` once the block is refreshed
@@ -243,7 +243,7 @@ SCRIBE-CAP-32 hold with no text change; FR-16 (amended with SCRIBE-CAP-27); no A
 lines, pre-PR items 5 and 6, and one Read-on-trigger row) and 5 inside the `bmad:context` block (the line on the seed,
 the Policy lines on the initiative ticket, the sprint ledger and `implementation-artifacts/`, and one pitfall).
 Guideline 6's ladder is `draft → ready-for-dev → in-progress → in-review → done`. The card's item 8 names the
-initiative ticket, `sprint-status-ledger.yaml` and the memlog. `CLAUDE.md` names `tickets.toml` once.
+initiative ticket, the sprint ledger and the memlog. `CLAUDE.md` names `tickets.toml` once.
 `test_cutover_wording.py` requires the seed clause "Dream plus memlog". The root was 15,022 bytes and 183 lines on
 2026-12-07 at `0c3827120e`, before the freeze-notice line the planning change of that date adds (rulings (s) and (t)).
 Counted the same day: the root cites one capability, `fnd:CUTOVR-CAP-12`, inside the block, and `CLAUDE.md` cites
@@ -285,14 +285,14 @@ root outside the SKF block, of the card or of `CLAUDE.md` names a skill by a `.c
 launcher under `scripts/` [its name elided here], or cites a capability in a colon or slug form (`spec-<slug>:CAP-n`,
 `spec-<slug> CAP-n`, `fnd:CAP-n`) or with a prefix the table of steward Story 164.4 does not hold; when the root
 passes 16,384 bytes or 199 lines; when the card passes 2,048 bytes or carries a clause no `AGENTS.md` section anchors;
-when the card's item 8 does not name `bmad-agent-po`, or names the initiative ticket or `sprint-status-ledger.yaml` as
+when the card's item 8 does not name `bmad-agent-po`, or names the initiative ticket or the sprint ledger as
 a file not to hand-edit; or when the block carries a `TODO:` or a typed estate count. `test_cutover_wording.py` holds
 the seed clause as steward Story 165.7, which re-points the foundry seed and the Frames, words it, naming the Dream,
 the initiative ticket and its memlog (ruling (as)), and fails naming a clause that goes missing. `pixi run -e
 pyforge-guild governance-currency`, as marshal Story 139.19 leaves it, exits 0 on `AGENTS.md` and `CLAUDE.md` **And**
 one grep of the retired names over the three root sections and over `dream-first-workflow.md.j2`, `tiers.md.j2` and
-`portability-contract.md.j2` finds none in either; no line of the root, the card or `CLAUDE.md` names `bmad-agent-po`,
-`bmad-agent-po`, `tickets.toml`, `sprint-status-ledger.yaml`, `sprint-ledger-sync` or the Tier-3 feed
+`portability-contract.md.j2` finds none in either; no line of the root, the card or `CLAUDE.md` names a retired planning skill,
+the epic list file, the sprint ledger, its sync task or the Tier-3 feed
 as a step to take; the SKF block is byte-identical unless `skf-export-skill` re-exported it; the block's provenance
 line is re-stamped by the skill; every other station's test that reads `AGENTS.md` is run on the branch head before
 and after this Story, none that passed before fails after, and the Story's evidence names each that was red before

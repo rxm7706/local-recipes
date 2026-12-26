@@ -177,7 +177,7 @@ moved AC3 to Story 34.15; not committed). AC3 is that story's; every other AC is
   returns without raising, which is what `kedro run` turns into exit 0.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`: `DW-atlas-37-2-1` reads
   `status: closed` with a `resolved:` line naming this story's change and test (AC7).
-- Planning: the Tier-3 feed key `34-14-...` moved `backlog` -> `in-progress` and `sprint-ledger-sync` promoted it;
+- Planning: the Tier-3 feed key `34-14-...` moved `backlog` -> `in-progress` and a hand sync promoted it;
   without that, `tests/meta/test_planning_record.py::test_epics_per_story_status_matches_sprint_ledger` reds on the
   epics Status line this amendment set.
 - AC4: both pipelines stay registered with nodes (the AC1 test and the retrofit test), and `kedro run --pipelines
@@ -200,7 +200,7 @@ moved AC3 to Story 34.15; not committed). AC3 is that story's; every other AC is
   files: `tuple-drops-query-plane-cache` (the tuple without `query_plane_cache`): exit 1, the AC1 test and all four
   integration cases fail, the run stopping on `query_plane_estate_source`; `sum-ignores-tuple` (the pre-34.14 sum):
   exit 1, the AC1 test, the AC5 bootstrap-job test and all four integration cases fail.
-- `pixi run -e pyforge-guild sprint-ledger-sync -- --project atlas`: exit 0; `pixi run --frozen -e pyforge-guild
+- The hand sync for atlas: exit 0; `pixi run --frozen -e pyforge-guild
   story-status-check`: exit 0; `pixi run --frozen -e pyforge-guild deferred-work-check`: exit 0.
 
 ### Earlier pass: blocked (2026-11-01)

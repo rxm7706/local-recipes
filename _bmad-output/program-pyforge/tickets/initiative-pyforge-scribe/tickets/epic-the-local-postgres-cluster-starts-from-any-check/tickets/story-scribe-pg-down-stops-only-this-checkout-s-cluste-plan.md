@@ -77,7 +77,7 @@ Type / Effort / Deps: fix / S / —.
 - Never stop, signal or touch another checkout's server or data directory.
 - Never start a container.
 - Never hand-edit the initiative ticket; SCRIBE-CAP-31's text moves only through marshal Story 113.7's memlog event and re-derive.
-- Never hand-edit `sprint-status-ledger.yaml`, and never run a bare `spec_surface_check.py --write-baseline`.
+- Never hand-edit a Story's status, and never run a bare `spec_surface_check.py --write-baseline`.
 
 ## I/O & Edge-Case Matrix
 

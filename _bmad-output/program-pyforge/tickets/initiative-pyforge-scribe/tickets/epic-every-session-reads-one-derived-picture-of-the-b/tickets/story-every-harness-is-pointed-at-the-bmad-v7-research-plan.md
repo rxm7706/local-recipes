@@ -60,7 +60,7 @@ Ledger key: `24-4-every-harness-is-pointed-at-the-bmad-v7-research-once`. Type /
 **Never:**
 - Never run a BMAD install, `bmad setup` or a migration in this Story.
 - Never add a row to the root `AGENTS.md` Read-on-trigger table, and never reword one of its `When` cells.
-- Never hand-edit the initiative ticket, `sprint-status-ledger.yaml` or `docs/reference/bmad-estate-llms-full.md`.
+- Never hand-edit the initiative ticket, a Story's status or `docs/reference/bmad-estate-llms-full.md`.
 - Never do the move to v7 here, and never cap the `bmad-method` pin here: both are steward's. This Story only seeds them on steward's Dream.
 
 ## Acceptance Criteria
@@ -168,7 +168,7 @@ Ledger key: `24-4-every-harness-is-pointed-at-the-bmad-v7-research-once`. Type /
   - The pin has a live owner record: a dated seed on `docs/dreams/pyforge-steward.md`, in two parts (the cap, then the move), not yet distilled.
   - The documentation note's last wording fix landed after the first stamp, and `spec-surface-check` exited 2 on it. A third `Surface reconcile` line names the page, and the Spec was stamped again.
   - **Green on the final content.** AC1 exit 0 (126 passed), AC2, AC3 and AC4 exit 0, AC5 exit 0 (18 passed), AC6 exit 0, AC7 exit 0, AC8 exit 0 (468 passed, 5 skipped), AC9 exit 0 (293 passed, 1 skipped). AC10 is read from the full local preflight this branch runs before its PR, after `docs/reference/roadmap.md` is regenerated for the new story.
-- 2026-12-06: status `done`, the last change before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the worktree's own Tier-3 feed and `sprint-ledger-sync`, the roll-up closes the epic key again, the tickets.toml Status line reads done, and the station's TEA matrix lists the story.
+- 2026-12-06: status `done`, the last change before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the worktree's own Tier-3 feed and a hand sync, the roll-up closes the epic key again, the tickets.toml Status line reads done, and the station's TEA matrix lists the story.
 
 ## Criteria (Story 24.4)
 

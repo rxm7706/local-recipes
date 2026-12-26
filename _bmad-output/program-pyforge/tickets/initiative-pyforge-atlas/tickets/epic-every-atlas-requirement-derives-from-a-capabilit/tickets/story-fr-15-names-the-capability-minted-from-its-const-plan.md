@@ -27,7 +27,7 @@ context:
 **Approach:**
 - **Mint, then point.** The Constraint "Conda-forge-only, pixi-managed, py3.14-floored provisioning" promises a guarantee an operator can see (the stack resolves at its pins on 3.14; `llms-full-check`; both air-gap routing layers), so it is minted as ATLAS-CAP-72 through the memlog decision of 2026-10-26 and an anchor-asserting script render after ATLAS-CAP-71 (the #1605 route; both self-validate passes logged). FR-15's arrow becomes `← ATLAS-CAP-72`; the Constraint stays as ATLAS-CAP-72's provenance.
 - **The AD carries the Constraint.** AD-16 gains an *Implements* line naming the Constraint and ATLAS-CAP-72 (CHAIN-STANDARD § 12).
-- **Restore the cut text.** Every capability block whose intent or success is a strict prefix of its pre-fold source block (`git show 86d1cdf3ee^:…/spec-pyforge-atlas/SPEC.md`) is rejoined to the full source text by script; the memlog `correction` entries of 2026-10-26 record the method and counts. No id, order or provenance line moves.
+- **Restore the cut text.** Every capability block whose intent or success is a strict prefix of its pre-fold source block (the `spec-pyforge-atlas` Spec as it stood at `86d1cdf3ee^`) is rejoined to the full source text by script; the memlog `correction` entries of 2026-10-26 record the method and counts. No id, order or provenance line moves.
 - **The ledger.** `docs/foundry/capability-ledger.yaml` gains the ATLAS-CAP-72 row, mode `rebuild` (`fcl` ATLAS-CAP-2 makes an unclassified CAP HARD).
 - **`type: chore`, no flag.** Planning artifacts only; built in the chain PR, not dispatched.
 

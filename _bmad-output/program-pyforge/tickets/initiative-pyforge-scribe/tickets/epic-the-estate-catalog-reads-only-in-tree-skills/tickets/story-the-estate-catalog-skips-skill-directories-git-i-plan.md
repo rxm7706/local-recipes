@@ -88,7 +88,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not delete, move or `.gitignore` anything under `.claude/skills/`; the leftovers are the operator's to clean.
 - Do not import any `pyforge.<station>` module and make no network call.
-- Do not hand-edit `docs/reference/bmad-estate-llms-full.md`, `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit `docs/reference/bmad-estate-llms-full.md`, a Story's status or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 

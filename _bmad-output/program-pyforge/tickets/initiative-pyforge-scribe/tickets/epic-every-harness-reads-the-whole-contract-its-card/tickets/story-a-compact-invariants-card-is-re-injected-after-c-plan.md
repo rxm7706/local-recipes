@@ -78,7 +78,7 @@ Each is cut from the card, not added to `AGENTS.md`: the root has no bytes to sp
 | 6a full local preflight before any push | Pre-PR Pre-flight Checklist | "before any push"; "PYFORGE_PREFLIGHT_SCOPE=full" |
 | 7a a station's two suites in its own env | Pre-PR Pre-flight Checklist | "Run both halves of the station's suite"; "-e pyforge-<station>" |
 | 7b `TMPDIR` on disk | Pre-PR Pre-flight Checklist (step 5) | "~/.cache/pyforge-preflight-tmp" |
-| 8a no hand edit of the initiative ticket, the ledger or the block | Policy; Pre-PR Pre-flight Checklist | "Never hand-edit an initiative ticket"; "Never hand-edit `sprint-status-ledger.yaml`"; "refresh it with the skill, never by hand" |
+| 8a no hand edit of the initiative ticket, the ledger or the block | Policy; Pre-PR Pre-flight Checklist | "Never hand-edit an initiative ticket"; the Policy line against a hand edit of the sprint ledger; "refresh it with the skill, never by hand" |
 | 8b memlog, then re-derive | Policy | "re-derive with `bmad-agent-po`" |
 | 9a review in another session | Behavioural guidelines | "never run as one persona in one session" |
 | 9b a failed review sends the story back | Behavioural guidelines | "a failed review sends the story back" |
@@ -131,7 +131,7 @@ description: The invariants every session keeps after compaction; AGENTS.md is t
 5. Close a row only on file:line evidence read in this session; your own earlier claim is not evidence.
 6. Before any push, run the full local `pr-preflight` (`PYFORGE_PREFLIGHT_SCOPE=full`) to exit 0.
 7. Run a station's two suites in its own env (`-e pyforge-<station>`); put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`) before a full preflight.
-8. Never hand-edit the initiative ticket, `sprint-status-ledger.yaml` or the `bmad:context` block; append a memlog line and re-derive.
+8. Never hand-edit the initiative ticket, the sprint ledger or the `bmad:context` block; append a memlog line and re-derive.
 9. Review in a session other than the one that implemented; a failed review sends the story back.
 10. No `Co-Authored-By` line and no AI attribution in a commit.
 11. No feedstock, staged-recipes or upstream PR without an explicit ask; no ledger `blocked` key flip without the operator.

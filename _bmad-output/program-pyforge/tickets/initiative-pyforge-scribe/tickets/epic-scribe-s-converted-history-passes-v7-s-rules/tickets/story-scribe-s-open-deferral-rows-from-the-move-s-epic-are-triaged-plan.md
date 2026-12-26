@@ -130,7 +130,7 @@ waiting, and a commit message is not rewritten.)
 | `DW-scribe-44-8` | low | obsolete | the bound follows the list; `KEPT_ROW_LIMIT` is 7 (src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py:47) and the ... |
 | `DW-scribe-44-8-2` | low | obsolete | the live test asserts a floor on what it read; `HUB_FLOOR` is 10 and `RECORD_FLOOR` is 200 ... |
 | `DW-scribe-44-9` | low | kept open | the twenty records are team memory under `.claude/memory/` (for instance .claude/memory/feedback/parallel-mint-agents-brief.md:8), a shared path ... |
-| `DW-scribe-44-9-2` | low | kept open | the Tier-3 feed has not retired: the task `sprint-ledger-sync` is still at pixi.toml:1914 and scripts/promote_sprint_status.py still exists, so ... |
+| `DW-scribe-44-9-2` | low | kept open | the Tier-3 feed has not retired: its sync task is still in pixi.toml and its promote script still exists, so ... |
 | `DW-scribe-44-9-3` | low | kept open | a watch with nothing seen: no classifier refusal of a write to a ticket's requirement lines has shown up in this lane's Stories (read 2026-12-19), ... |
 | `DW-scribe-44-9-4` | low | pinned | the index test now judges each hub entry's text against its record's description (`_hub_line_findings`, ... |
 

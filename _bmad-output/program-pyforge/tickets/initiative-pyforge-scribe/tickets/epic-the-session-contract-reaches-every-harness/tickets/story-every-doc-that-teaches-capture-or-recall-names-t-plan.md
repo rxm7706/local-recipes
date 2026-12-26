@@ -98,7 +98,7 @@ Type / Effort / Deps: fix / S / — (cross-station, same PR: steward 29.4; marsh
 - Never edit `AGENTS.md`'s `bmad:context` block; its env line rides marshal Story 113.7's `bmad-project-context`
   refresh.
 - Never add a heavy extra (`graphifyy`, `cocoindex`, `psycopg`) to the Guild feature, and never touch `pixi.toml`.
-- Never hand-edit the initiative ticket, a `.memlog.md` outside `memlog.py append`, or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket, a `.memlog.md` outside `memlog.py append`, or a Story's status.
 - Never run a bare `spec_surface_check.py --write-baseline`.
 
 ## I/O & Edge-Case Matrix
@@ -302,7 +302,7 @@ Failures: none.
 
 Left for the session owner, none of them an AC:
 - The ledger row `19-4-…` is still `backlog`. Promote it through the Tier-3 feed, then
-  `sprint-ledger-sync -- --project pyforge-scribe`, then `story-status-check`. A merged story left at `backlog`
+  a hand sync, then `story-status-check`. A merged story left at `backlog`
   respawns.
 - Self-validate Pass 2 (2026-11-01) left Story 19.4's SCRIBE-CAP-28 success event unrendered while 19.4 was in progress. SCRIBE-CAP-28's
   current success wording ("a governance doc") still covers the widened guard, so whether to render it is the session

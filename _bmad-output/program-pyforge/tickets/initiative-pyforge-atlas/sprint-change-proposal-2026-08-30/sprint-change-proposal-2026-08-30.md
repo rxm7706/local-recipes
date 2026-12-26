@@ -70,7 +70,7 @@ genuine gap in the plan (no story owned workbook retirement).
   2026-08-12 row counts).
 - `verification-matrix.md` — "Excel workbook tabs" moved from *stays outside* to
   *retired by 23.8/23.9*.
-- `tickets.toml`, `stories.yaml`, tracked `sprint-status-ledger.yaml` (+ Tier-3 feed) —
+- `tickets.toml`, `stories.yaml`, the tracked ledger (+ Tier-3 feed) —
   updated as above; dated course-correction note appended to tickets.toml.
 - `docs/reference/…_replay.md` — 21.3's scope paragraph added on the PR branch before
   merge (states the workbook is still required until 23.8/23.9).
@@ -126,7 +126,7 @@ All applied in this PR; before/after in the diff. Summary of each edit:
 6. **the initiative ticket / complete-export-contract.md / verification-matrix.md** — as in § 2.
 7. **spec-23-4** — Spec Change Log entry (row grain + deps).
 8. **Ledger** — Tier-3 feed + tracked twin: `21-3 → done`; `23-8-workbook-free-metrics-universe`,
-   `23-9-quartet-workbook-retirement` added as `backlog` (via `sprint-ledger-sync --project atlas`).
+   `23-9-quartet-workbook-retirement` added as `backlog` (via a hand sync).
 9. **Marshal** — `fleet-drain-queue.yaml` (order below); `epic_surfaces` widened (PR #942).
 
 ## 5. Implementation Handoff

@@ -524,8 +524,8 @@ spec, not left to a human decision at dev time.
 
 ## Spec Change Log
 
-- 2026-08-30: Initial draft, promoted from `stories.yaml` S-21.3 (`spec-atlas-
-  kedro-catalog-expansion/SPEC.md` ATLAS-CAP-37/ATLAS-CAP-39, phase C0). Scope narrowed from
+- 2026-08-30: Initial draft, promoted from `stories.yaml` S-21.3 (`spec-atlas-kedro-catalog-expansion`
+  ATLAS-CAP-37/ATLAS-CAP-39, phase C0). Scope narrowed from
   `catalog-sources.md`'s full Tier-0 table (7 entries, including AD-13 hardening
   of the raw dataset classes and the not-yet-built `purl_associator_mappings_raw`/
   `ot_project_1_board_raw`) to exactly what this story's own

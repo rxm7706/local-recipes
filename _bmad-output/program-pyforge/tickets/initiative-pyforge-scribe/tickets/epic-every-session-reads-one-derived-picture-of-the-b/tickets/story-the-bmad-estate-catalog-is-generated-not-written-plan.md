@@ -36,7 +36,7 @@ No agent-facing file states the installed core version or the suite verbs; upstr
 - Co-governor reconcile before landing: a memlog entry on every Spec `spec-surface-check` names, `git add`, then a scoped `--write-baseline --spec` per named Spec; re-run the check and read its exit code.
 
 **Never:**
-- Do not hand-edit `docs/reference/bmad-estate-llms-full.md`, `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit `docs/reference/bmad-estate-llms-full.md`, a Story's status or any initiative ticket.
 - Do not touch `docs/reference/library-llms-full.md` or `scripts/llms_full_check.py`.
 - Do not write into `AGENTS.md` (Story 24.3's surface).
 

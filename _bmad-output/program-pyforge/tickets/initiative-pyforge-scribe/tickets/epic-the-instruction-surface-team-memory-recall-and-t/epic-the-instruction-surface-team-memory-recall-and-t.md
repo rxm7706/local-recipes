@@ -68,7 +68,7 @@ Every Story is minted `blocked` and no story spec is minted yet (the precedent i
 - One real skill tree (operator rulings 2026-12-07 (x), (aa) and (bd)). Scribe writes no real folder into a harness folder and no link at all: the links are the Skills CLI's and steward Story 164.9's. The layout's check is that Story's and is not repeated in scribe's suite. Each filter of scribe's that git evaluates (a surface glob, a `marshal-policy.toml` line, a listing) names `.agents/skills`, since git matches no path below a link.
 - Ids (operator rulings 2026-12-07 (aj) and (be)). The prefix table's one home is steward Story 164.4; a Story here cites it and never copies it, and every prefix's spelling is this plan's proposal until the operator reviews it. The Stories of this block cite capabilities in today's forms, which today's detectors read; the conversion and the repair rewrite them with the store.
 - A ruling is cited by its label. The text under a choice is the session's unless ruling (bf) confirmed it, and a Story that leans on such a text says "this plan reads".
-- Only the operator flips a `blocked` key. No hand edit of the initiative ticket or `sprint-status-ledger.yaml` while they exist, and none of a container ticket's requirement or invariant lines after the conversion (ruling (n)).
+- Only the operator flips a `blocked` key. No hand edit of the initiative ticket or a Story's status while they exist, and none of a container ticket's requirement or invariant lines after the conversion (ruling (n)).
 
 ## Outcome
 

@@ -138,6 +138,6 @@ Carried: `DW-atlas-37-2-1` (waits for 36.3), `DW-atlas-36-1-1`, and the eight ow
 ## Ledger and Rule 2 note
 
 `epic-30`, `-32`, `-33`, `-34`, `-35`, `-37` and `-38` have every story `done`, and this retro covers them, so their
-`-retrospective` keys move `optional` → `done` through the Tier-3 feed and `sprint-ledger-sync` (this file moves
+`-retrospective` keys move `optional` → `done` through the Tier-3 feed and a hand sync (this file moves
 none). `epic-36` (36.3 blocked) and `epic-24` (24.2 blocked) do not; `epic-27-retrospective` is already `done`. No
 atlas landing touched `recipes/` or the conda-forge-expert directories, so no CFE retro is due.

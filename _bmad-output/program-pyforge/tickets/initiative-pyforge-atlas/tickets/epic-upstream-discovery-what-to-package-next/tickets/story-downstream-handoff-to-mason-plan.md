@@ -54,7 +54,7 @@ Any ineligible or under-specified input is refused, never silently passed.
   (`stars_total` desc / `repo_full_name` asc / `period` asc).
 
 **Block If:** Mason (`pyforge-mason`) already has a committed, documented intake
-format/location for candidate handoff data. Verified live for this spec: `spec-packaging-factory/SPEC.md`
+format/location for candidate handoff data. Verified live for this spec: the `spec-packaging-factory` Spec
 and `tickets.toml` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` contain zero
 references to "trending"/"candidate"/"campaign machinery"/"intake" — no such contract
 exists today, so this does not currently block. If a future run finds one, HALT rather
