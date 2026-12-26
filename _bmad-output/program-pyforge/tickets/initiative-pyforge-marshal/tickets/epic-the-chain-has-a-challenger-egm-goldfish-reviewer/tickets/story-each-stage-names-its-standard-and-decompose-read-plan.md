@@ -420,7 +420,7 @@ this round.
 
 ## Criteria (Story 113.12)
 
-As a reviewer reading a Spec or an `tickets.toml` cold,
+As a reviewer reading a Spec or a `tickets.toml` cold,
 I want the decompose stage to receive the station Spec it decomposes and the mint stage the `bmad-agent-po` template, and the Spec to name each stage's reviewers and standard and to separate target from context,
 So that a decompose reviewer can check stories against the capabilities they claim, and the goldfish context rule says what the code does.
 

@@ -49,7 +49,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Acceptance Criteria
 
-- Given an `tickets.toml` citing `specs/spec-a1-old-name.md`, a file that exists nowhere When the code-linkage verify runs Then it counts that cite missing and names it; a fixture test pins it, and removing the path rule fails the test
+- Given a `tickets.toml` citing `specs/spec-a1-old-name.md`, a file that exists nowhere When the code-linkage verify runs Then it counts that cite missing and names it; a fixture test pins it, and removing the path rule fails the test
 - Given marshal's `spec-template` prose mention When the verify runs Then it is still not counted (no `.md`-suffix keying)
 - Given the live tree after the repairs When the verify runs across every station Then no station reports a missing cite that names a stale or folded spec
 - Given lint-types When it runs Then there is no unused-section note for `pyforge.marshal.cli.chain`

@@ -29,7 +29,7 @@ final_revision: '1ff4b6d212084d74e3be6112221a4261822d74f0'
 
 ## Intent
 
-**Problem:** eight stations each keep a tracked `sprint-status-ledger.yaml` and an `tickets.toml`;
+**Problem:** eight stations each keep a tracked `sprint-status-ledger.yaml` and a `tickets.toml`;
 operators, agent tools, execution runners and dashboards read them by ad-hoc scans, and every
 consumer that wants a different shape (Herald facts, an Atlas dataset, Jira, GitHub Projects,
 Marshal's runnable set) re-implements the parse.

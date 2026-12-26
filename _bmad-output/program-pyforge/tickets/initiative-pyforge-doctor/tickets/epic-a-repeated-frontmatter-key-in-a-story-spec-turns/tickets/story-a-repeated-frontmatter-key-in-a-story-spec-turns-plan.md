@@ -86,7 +86,7 @@ The source tests build real temporary git repositories with tracked specs, as
 - **AC2 — Every depth, every spelling.** A key repeated inside a nested mapping (`flag:` holding `key:` twice) fails
   with the dotted path `flag.key`. A quoted and a bare spelling of one key (`"status":` and `status:`) fail as one
   repeat. A block below a `<!-- … -->` provenance banner is read.
-- **AC3 — Scope.** An untracked story spec with a repeat, a tracked the initiative ticket with a repeat and a tracked file outside
+- **AC3 — Scope.** An untracked story spec with a repeat, a tracked initiative ticket with a repeat and a tracked file outside
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` each give no finding. A tracked story spec under any project's `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/`
   is read.
 - **AC4 — Unreadable is not clean.** A tracked story spec whose fence never closes, or whose block does not load,

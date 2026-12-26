@@ -227,7 +227,7 @@ the trigger-map ids (the lead's integration), `test_no_station_assumes_local_rec
    the nine initiatives (`pyforge.core.planning_store.initiatives()`, the guild's among them) and the ticket is live:
    its frontmatter `status:` reads `ready` or `in-progress` (a trailing `# comment` is ignored). The line is joined to
    its Spec, number, handle and dated marker by `docs/foundry/capability-id-map.yaml`; a line the map lacks and a map
-   row no live ticket holds are findings. Nothing archived is read: an archived the initiative ticket is history."
+   row no live ticket holds are findings. Nothing archived is read: an archived initiative ticket is history."
 2. Same file, § Id rule. Proposed in place of the list: "A row's id is the map's prefixed id (`STEWRD-CAP-191`,
    `CUTOVR-CAP-9`, `PLTFRM-CAP-1`, `ACCEL-CAP-1`). The form of before the move (the Spec's slug, or one of the short
    prefixes `fnd`, `fnr`, `fcl`, `pap` and `daf`, then a colon and the bare number) is the map's `ledger` column; a ledger row written in it is re-keyed by `--regenerate`

@@ -235,7 +235,7 @@ either end (package 14014, live 713, as the lane measured).
 
 **Lane G** (merged as `0e861ff425`): the guard's closed list of removed `_bmad/` paths grows from 12 to 29 with the
 Skill Forge files an apply removed (`04d9ccc40c`; `_bmad/render/.gitignore` stays off it, since the v7 render folder
-still holds that file), and a Python file that spells a store path, an `tickets.toml` or a sprint-status file by `+`
+still holds that file), and a Python file that spells a store path, a `tickets.toml` or a sprint-status file by `+`
 of constants is read (`83515e7acb`; every tracked Python file is a candidate, about two seconds more on the real
 tree).
 

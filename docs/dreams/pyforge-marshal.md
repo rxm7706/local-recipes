@@ -6064,7 +6064,7 @@ marshal <verb>   # greenfield: a new repo born Dream-first
 > into Marshal's CLI. The name `genesis-installer` records the project this Dream was
 > *carved out of* in the 2026-07-28 Charter §5 split — and that split completed on
 > 2026-07-30, leaving **zero shared artifacts**: `pyforge-genesis` now holds only the two
-> constitutive Dreams and an `tickets.toml` beginning *"No epics, and that is the contract"*,
+> constitutive Dreams and a `tickets.toml` beginning *"No epics, and that is the contract"*,
 > while this installer's whole chain lives under `pyforge-marshal`. The product is
 > therefore named after a project deliberately separated from it, on the Charter's own
 > grounds that *"constitutive records and the machine that installs them are different
