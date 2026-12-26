@@ -20,7 +20,7 @@ final_revision: '96d8407ad23d03ef406fc48d0b40b6a089fd20e3'
 supervisor_alive is False: return "unsupervised"`) fires before checking whether the harness
 engine itself has any in-flight task, so a run whose supervisor sidecar died (crash,
 `--foreground`, a bare `bmad-loop resume` that never spawns a fresh one) but whose engine is
-still working reads identically to one that actually needs a re-spin (2026-08-11 incident: 5
+still working reads identically to one that actually needs a restart (2026-08-11 incident: 5
 live stations misreported for a full session).
 
 **Approach:** thread the engine's own already-recovered pid (`cli/status.py`'s
@@ -201,7 +201,7 @@ Status: done
 
 As the operator,
 I want a home whose supervisor sidecar is dead but whose engine is still running to read
-differently from one that actually needs a re-spin,
+differently from one that actually needs a restart,
 So that I stop needing a manual `ps`/`tmux ls`/`state.json` cross-check every time a
 sidecar goes missing.
 
@@ -209,7 +209,7 @@ sidecar goes missing.
 **Surface:** `core/status.py`, `cli/status.py`
 
 **Why now.** On 2026-08-11, five stations resumed via bare `bmad-loop resume` (which never
-spawns a fresh supervisor sidecar) reported `unsupervised — needs re-spin` for the rest of
+spawns a fresh supervisor sidecar) reported `UNSUPERVISED - <n> left, needs dispatch` for the rest of
 their run's life, although each was independently verified alive and working. The operator
 ran the same manual cross-check by hand three separate times in one session before
 recognizing the pattern. `derive_home_state`'s first branch (`if not finished and

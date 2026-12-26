@@ -762,7 +762,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 32.9 | governance currency does not check a cited path under `.agents/` | none observed |
 | 33.1 | Measurement first — the benchmark artifact, with real savings getters | none observed |
 | 33.2 | The layers are enabled on `factory dispatch` | none observed |
-| 33.3 | The layers are enabled on `factory loop`, or spin is declared a two-layer engine | none observed |
+| 33.3 | The layers are enabled on `factory loop`, or loop is declared a two-layer engine | none observed |
 | 33.4 | CAP-18 — one publisher: run state and savings telemetry reach the supervisor | none observed |
 | 33.5 | Risk-tiered review depth gets a producer and a caller | none observed |
 | 33.6 | Adaptive tiering is fed on all eight stations, and the floor-raise reaches di... | none observed |

@@ -83,7 +83,7 @@ Contract recovered from `tickets.toml` Story 46.3 (Intent + ACs) so `marshal fac
   carve-out -- one-line pointer added, a pure pointer with no restatement (matches every other
   pointer file's shape). Ungoverned by any spec surface.
 - `_bmad/custom/bmad-agent-dev.toml` `[workflow] persistent_facts` -- a second fact appended naming
-  the session-close ritual, mirroring the existing dispatch/spin fact's own style. Ungoverned by
+  the session-close ritual, mirroring the existing dispatch/loop fact's own style. Ungoverned by
   any spec surface (confirmed via `python scripts/spec_surface_reconcile.py`, which allowlists it
   with no drift).
 - `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` -- the MARSHL-CAP-27
@@ -94,7 +94,7 @@ Contract recovered from `tickets.toml` Story 46.3 (Intent + ACs) so `marshal fac
   covering every pointer file and station skill note this story touches) for Matrix Test Audit
   coverage of this story's own I/O row (no change to the guard's existing logic). Not covered:
   `_bmad/custom/bmad-agent-dev.toml`'s `persistent_facts` content has no automated test anywhere
-  in the tree (same as the pre-existing dispatch/spin fact it now sits beside) -- a residual risk,
+  in the tree (same as the pre-existing dispatch/loop fact it now sits beside) -- a residual risk,
   not this story's to close.
 - `scripts/spec_surface_reconcile.py` / `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md` (`surface:` list, read-only) -- `AGENTS.md`, `GEMINI.md`,
   `.github/copilot-instructions.md` are governed by `spec-pyforge-scribe`, the sole co-governor
@@ -120,7 +120,7 @@ Contract recovered from `tickets.toml` Story 46.3 (Intent + ACs) so `marshal fac
   notes" clause for the story's own station (marshal) and the station that owns the `scribe capture`
   command itself (scribe).
 - `_bmad/custom/bmad-agent-dev.toml` `persistent_facts` -- add a second entry naming the
-  session-close ritual, mirroring the existing dispatch/spin entry's style; this is "the same docs
+  session-close ritual, mirroring the existing dispatch/loop entry's style; this is "the same docs
   that name the front door" per Story 46.7's own landing (the front-door fact lives here, not in an
   installer-owned `SKILL.md`, because `bmad-method install --action update` overwrites the latter).
 - `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` -- extend
@@ -200,7 +200,7 @@ fired; `review_loop_iteration` stays 0. Full per-finding table: `## Review Triag
 risk:** `_bmad/custom/bmad-agent-dev.toml`'s `persistent_facts` list has no automated test
 anywhere in the tree covering its content (confirmed via a repo-wide grep for
 `bmad-agent-dev.toml` / `persistent_facts` under every package's `tests/`) — the same gap the
-pre-existing dispatch/spin fact already had. A future edit to either entry's wording would go
+pre-existing dispatch/loop fact already had. A future edit to either entry's wording would go
 undetected by any test.
 
 **Verification performed:** all four `## Verification` commands re-run against the fully patched

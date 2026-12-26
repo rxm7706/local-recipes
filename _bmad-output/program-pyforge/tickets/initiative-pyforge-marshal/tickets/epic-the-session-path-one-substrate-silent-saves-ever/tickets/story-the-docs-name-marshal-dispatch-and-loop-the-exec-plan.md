@@ -35,7 +35,7 @@ Type / Effort / Deps: docs / S / —.
 
 ## Acceptance Criteria
 
-- Given an agent reads the repo's entry docs When it chooses an execution path for a story Then the docs point at marshal dispatch/spin as default and explain what the bare path forgoes (the layers, the journal, the benchmark) And nothing new turns red in CI because of this story
+- Given an agent reads the repo's entry docs When it chooses an execution path for a story Then the docs point at marshal dispatch/loop as default and explain what the bare path forgoes (the layers, the journal, the benchmark) And nothing new turns red in CI because of this story
 
 ## Boundaries & Constraints
 
@@ -51,7 +51,7 @@ Type / Effort / Deps: docs / S / —.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| an agent reads the repo's entry docs | it chooses an execution path for a story | the docs point at marshal dispatch/spin as default and explain what the bare pat | named finding / refuse |
+| an agent reads the repo's entry docs | it chooses an execution path for a story | the docs point at marshal dispatch/loop as default and explain what the bare pat | named finding / refuse |
 
 </intent-contract>
 
@@ -105,7 +105,7 @@ restates the AC as a table row rather than describing a runtime I/O scenario, an
 Output/Behavior" cell is truncated mid-word. `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`
 asserts markdown-content properties of `AGENTS.md`/`CLAUDE.md` (the `@AGENTS.md` import line,
 named team-memory paths, `bmad:context` block intactness) but has no assertion covering this
-story's specific new "default execution path" / "marshal factory dispatch/spin" phrasing, and no
+story's specific new "default execution path" / "marshal factory dispatch/loop" phrasing, and no
 test in this repo touches `bmad-agent-dev/SKILL.md` at all — so there is no dedicated automated
 test to point the Matrix Test Audit at for this row. The audit for this row was performed by
 direct inspection instead: the diff since `baseline_revision` was read in full and confirms the
@@ -158,7 +158,7 @@ choice.
 advisory (never gating) doctor detector may flag a bare dispatch.
 **Given** an agent reads the repo's entry docs
 **When** it chooses an execution path for a story
-**Then** the docs point at marshal dispatch/spin as default and explain what the
+**Then** the docs point at marshal dispatch/loop as default and explain what the
 bare path forgoes (the layers, the journal, the benchmark)
 **And** nothing new turns red in CI because of this story
 **Status:** done

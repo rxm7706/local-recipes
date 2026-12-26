@@ -18,7 +18,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Five spin and journal defects the operator ruled to fix: a failed launch-intent append leaves an empty run directory that becomes the newest run (resume refuses MRS-LOOP-011, retire skips the home); launch intents carry no marshal or harness version (FR-57); `LocalFs.read_text` can block on a FIFO in the supervisor's journal reads; spin swallows a project-policy read failure silently; and the fleet-drain campaign journal's pid-only writer id can repeat across cycles.
+**Problem:** Five loop and journal defects the operator ruled to fix: a failed launch-intent append leaves an empty run directory that becomes the newest run (resume refuses MRS-LOOP-011, retire skips the home); launch intents carry no marshal or harness version (FR-57); `LocalFs.read_text` can block on a FIFO in the supervisor's journal reads; `factory loop` swallows a project-policy read failure silently; and the fleet-drain campaign journal's pid-only writer id can repeat across cycles.
 
 **Approach:** Remove the run directory on a failed intent append (best effort, still MRS-LOOP-003); write `marshal_version` and `harness_version` into loop's and dispatch's launch intents; open reads O_NONBLOCK and refuse a non-regular file; surface a policy read failure under MRS-LOOP-008; give the fleet-drain cycle writer id deploy's random token.
 

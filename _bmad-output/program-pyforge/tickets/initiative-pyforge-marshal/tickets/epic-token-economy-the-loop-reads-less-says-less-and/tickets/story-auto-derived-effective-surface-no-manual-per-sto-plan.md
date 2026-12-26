@@ -232,7 +232,7 @@ A declared entry, even an empty one, is always used outright and never merged wi
 ## Criteria (Story 28.14)
 
 As a marshal operator,
-I want `policy_surface` resolution to auto-derive a safe per-station default at spin/dispatch time,
+I want `policy_surface` resolution to auto-derive a safe per-station default at loop/dispatch time,
 So that `MRS-GATE-007` never requires hand-widening `[epic_surfaces]` per story to let legitimate, within-station work land.
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-189

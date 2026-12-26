@@ -15,7 +15,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** four marshal capabilities are `done` and not in effect — `adaptive-model-tiering` (fed on 2 of 8 stations; the floor-raise applies only on spin), `risk-tiered-review-depth` (zero callers outside `tests/unit/test_gate.py`; `core/gate.py:724,:768`), `marshal-parallel-dispatch-fanout` (`max_parallel = 1` everywhere, `cli/dispatch.py:902`; no live wave has run), and the two Epic-20 watchdogs plus Sto…
+**Problem:** four marshal capabilities are `done` and not in effect — `adaptive-model-tiering` (fed on 2 of 8 stations; the floor-raise applies only on `factory loop`), `risk-tiered-review-depth` (zero callers outside `tests/unit/test_gate.py`; `core/gate.py:724,:768`), `marshal-parallel-dispatch-fanout` (`max_parallel = 1` everywhere, `cli/dispatch.py:902`; no live wave has run), and the two Epic-20 watchdogs plus Sto…
 
 **Approach:** this row flips `done` and `capability-effect-check` stops reporting them
 
@@ -34,7 +34,7 @@ declared_low_risk: false
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
-| four marshal capabilities are `done` and not in effect — `adaptive-model-tiering` (fed on 2 of 8 stations; the floor-raise applies only on spin), `risk-tiered-… | marshal's Epic 33 lands their effect stories (the `bmad-agent-po` already scheduled there also carries token-econ… | this row flips `done` and `capability-effect-check` stops reporting them | fail loud; never silent skip |
+| four marshal capabilities are `done` and not in effect — `adaptive-model-tiering` (fed on 2 of 8 stations; the floor-raise applies only on `factory loop`), `risk-tiered-… | marshal's Epic 33 lands their effect stories (the `bmad-agent-po` already scheduled there also carries token-econ… | this row flips `done` and `capability-effect-check` stops reporting them | fail loud; never silent skip |
 | And-clause from tickets.toml | when the story lands | steward's only action is this row plus the citation — the work, the surfaces and the retro are marshal's | n/a |
 
 </intent-contract>
@@ -50,7 +50,7 @@ Ledger status at mint (unchanged): `done`.
 
 **Type:** index • **Effort:** S • **Deps:** S-49.2; cross-station: marshal Epic 33 (ledger `blocked` until that epic closes — never a foreign-station `Deps:` token) • **FR/AD:** fleet readiness 2026-09-09 § 2.3 C6
 **Surface:** this file only (the index row). Marshal's own `tickets.toml` / Specs are **named, never edited** by steward
-**Given** four marshal capabilities are `done` and not in effect — `adaptive-model-tiering` (fed on 2 of 8 stations; the floor-raise applies only on spin), `risk-tiered-review-depth` (zero callers outside `tests/unit/test_gate.py`; `core/gate.py:724,:768`), `marshal-parallel-dispatch-fanout` (`max_parallel = 1` everywhere, `cli/dispatch.py:902`; no live wave has run), and the two Epic-20 watchdogs plus Story 3.12's floor-raise, which observe `~/.bmad-loops` and have been dormant since 2026-08-22 **When** marshal's Epic 33 lands their effect stories (the `bmad-agent-po` already scheduled there also carries token-economy STEWRD-CAP-18 and the risk-tiered wiring story) **Then** this row flips `done` and `capability-effect-check` stops reporting them
+**Given** four marshal capabilities are `done` and not in effect — `adaptive-model-tiering` (fed on 2 of 8 stations; the floor-raise applies only on `factory loop`), `risk-tiered-review-depth` (zero callers outside `tests/unit/test_gate.py`; `core/gate.py:724,:768`), `marshal-parallel-dispatch-fanout` (`max_parallel = 1` everywhere, `cli/dispatch.py:902`; no live wave has run), and the two Epic-20 watchdogs plus Story 3.12's floor-raise, which observe `~/.bmad-loops` and have been dormant since 2026-08-22 **When** marshal's Epic 33 lands their effect stories (the `bmad-agent-po` already scheduled there also carries token-economy STEWRD-CAP-18 and the risk-tiered wiring story) **Then** this row flips `done` and `capability-effect-check` stops reporting them
 **And** steward's only action is this row plus the citation — the work, the surfaces and the retro are marshal's
 **Status:** done
 **Outcome (2026-09-13):** marshal's own ledger confirms Stories 33.5 (risk-tiered-review-depth producer+caller), 33.6 (adaptive tiering fed on all eight stations), 33.7 (Epic-20 watchdogs observe the real plane), and 33.8 (first live fan-out wave) are all `done`. Citing marshal Epic 33 as closed for these four capabilities; ledger was never flipped after the work landed.
@@ -72,7 +72,7 @@ Ledger status at mint (unchanged): `done`.
 
 **Type:** index • **Effort:** S • **Deps:** S-49.2; cross-station: marshal Epic 33 (ledger `blocked` until that epic closes — never a foreign-station `Deps:` token) • **FR/AD:** fleet readiness 2026-09-09 § 2.3 C6
 **Surface:** this file only (the index row). Marshal's own `tickets.toml` / Specs are **named, never edited** by steward
-**Given** four marshal capabilities are `done` and not in effect — `adaptive-model-tiering` (fed on 2 of 8 stations; the floor-raise applies only on spin), `risk-tiered-review-depth` (zero callers outside `tests/unit/test_gate.py`; `core/gate.py:724,:768`), `marshal-parallel-dispatch-fanout` (`max_parallel = 1` everywhere, `cli/dispatch.py:902`; no live wave has run), and the two Epic-20 watchdogs plus Story 3.12's floor-raise, which observe `~/.bmad-loops` and have been dormant since 2026-08-22 **When** marshal's Epic 33 lands their effect stories (the `bmad-agent-po` already scheduled there also carries token-economy STEWRD-CAP-18 and the risk-tiered wiring story) **Then** this row flips `done` and `capability-effect-check` stops reporting them
+**Given** four marshal capabilities are `done` and not in effect — `adaptive-model-tiering` (fed on 2 of 8 stations; the floor-raise applies only on `factory loop`), `risk-tiered-review-depth` (zero callers outside `tests/unit/test_gate.py`; `core/gate.py:724,:768`), `marshal-parallel-dispatch-fanout` (`max_parallel = 1` everywhere, `cli/dispatch.py:902`; no live wave has run), and the two Epic-20 watchdogs plus Story 3.12's floor-raise, which observe `~/.bmad-loops` and have been dormant since 2026-08-22 **When** marshal's Epic 33 lands their effect stories (the `bmad-agent-po` already scheduled there also carries token-economy STEWRD-CAP-18 and the risk-tiered wiring story) **Then** this row flips `done` and `capability-effect-check` stops reporting them
 **And** steward's only action is this row plus the citation — the work, the surfaces and the retro are marshal's
 **Status:** done
 **Outcome (2026-09-13):** marshal's own ledger confirms Stories 33.5 (risk-tiered-review-depth producer+caller), 33.6 (adaptive tiering fed on all eight stations), 33.7 (Epic-20 watchdogs observe the real plane), and 33.8 (first live fan-out wave) are all `done`. Citing marshal Epic 33 as closed for these four capabilities; ledger was never flipped after the work landed.

@@ -22,7 +22,7 @@ declared_low_risk: false
 Reproduced live 2026-09-10: two `marshal factory loop pyforge-mason` calls six seconds apart both
 launched cleanly — no refusal, no warning — producing two live `bmad-loop run` processes and two
 live supervisors against the SAME loop-home checkout simultaneously. This is a sharper risk than
-dispatch's version of the same mistake: spin operates directly on the loop home's single working
+dispatch's version of the same mistake: `factory loop` operates directly on the loop home's single working
 tree (not a per-story worktree), so a genuine concurrent run risks two sessions writing the same
 tree, not just wasted compute.
 
@@ -42,9 +42,9 @@ one" precedent for dispatch's own guard.
   re-derived.
 
 **Never:**
-- Never weakens or duplicates the existing dispatch-side guard — spin calls the same check,
+- Never weakens or duplicates the existing dispatch-side guard — `factory loop` calls the same check,
   it does not get its own separate implementation that could drift from dispatch's.
-- Never blocks a spin call for a DIFFERENT station while another station's spin is live —
+- Never blocks a `factory loop` call for a DIFFERENT station while another station's loop run is live —
   scope is per-station, matching dispatch's own scoping.
 
 ## I/O & Edge-Case Matrix
@@ -63,15 +63,15 @@ one" precedent for dispatch's own guard.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` — loop's `subprocess.Popen` launch site; add the guard call before it.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` — `station_in_flight_conflict`, reused not re-derived.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` — surfaces the refusal finding.
-- `src/shared/packages/pyforge-marshal/tests/unit/test_*spin*.py` — new fixture reproducing the exact 2026-09-10 race.
+- `src/shared/packages/pyforge-marshal/tests/unit/test_loop_run*.py` — new fixture reproducing the exact 2026-09-10 race.
 
 ## Tasks & Acceptance
 
 **Execution:**
 - `fix` — call `station_in_flight_conflict` (or equivalent) from loop's launch path before `subprocess.Popen`.
 - `fix` — surface a refusal finding naming the live run's id/pid when the check fires.
-- `feature` — add a unit fixture reproducing two rapid-succession spin calls on the same station and asserting the second refuses.
-- `feature` — add a fixture confirming a DIFFERENT station's spin is unaffected, and that a terminal prior run does not block a new one.
+- `feature` — add a unit fixture reproducing two rapid-succession `factory loop` calls on the same station and asserting the second refuses.
+- `feature` — add a fixture confirming a DIFFERENT station's loop run is unaffected, and that a terminal prior run does not block a new one.
 
 **Acceptance Criteria:**
 - Given two `marshal factory loop pyforge-mason` calls six seconds apart launched cleanly on 2026-09-10 with no refusal, producing two live `bmad-loop run` processes against the same loop home, when `factory loop <slug>` is invoked while a prior loop run for that same slug is still live, then the second call refuses before launching anything, naming the live run's id/pid, using the same `station_in_flight_conflict` check `factory dispatch` already applies.
@@ -80,7 +80,7 @@ one" precedent for dispatch's own guard.
 ## Verification
 
 **Commands:**
-- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: full suite green, including the new spin-concurrency-guard tests
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: full suite green, including the new loop-concurrency-guard tests
 
 ## Spec Change Log
 
@@ -92,7 +92,7 @@ one" precedent for dispatch's own guard.
 - verdicts: 2 findings — high 0, medium 0, low 1, false 1, maybe-false 0
 - findings:
   - `[low]` `[reject]` Guard lives in `cli/loop_run.py` rather than `harness_bmadloop.py` before `Popen` — acceptable: `run_loop` is the sole production caller of `HarnessPort.launch_loop`, so the launch path is guarded before any subprocess spawn.
-  - `[false]` `[reject]` `--foreground` spin bypasses the guard — foreground mode blocks the invoking shell, so the 2026-09-10 double-detached-launch incident cannot recur through that path.
+  - `[false]` `[reject]` `factory loop --foreground` bypasses the guard — foreground mode blocks the invoking shell, so the 2026-09-10 double-detached-launch incident cannot recur through that path.
 
 ## Auto Run Result
 
@@ -103,14 +103,14 @@ one" precedent for dispatch's own guard.
   - `tests/unit/test_loop_run.py` — four matrix fixtures (live refusal, terminal prior, different station, rapid second call)
 - **Review:** 0 patches applied; 2 findings rejected (see triage log).
 - **Follow-up review recommended:** false
-- **Verification:** `pixi run -e pyforge-marshal pyforge-marshal-test` — 7724 passed, 12 deselected (41.77s); targeted spin guard tests — 4 passed.
+- **Verification:** `pixi run -e pyforge-marshal pyforge-marshal-test` — 7724 passed, 12 deselected (41.77s); targeted loop guard tests — 4 passed.
 - **Residual risks:** `--foreground` mode is intentionally unguarded (shell-blocking); a future story could extend the guard if needed.
 
 ## Criteria (Story 34.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `docs/dreams/marshal-parallel-dispatch-fanout.md` 2026-09-10 addendum
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (loop's `subprocess.Popen` launch site), `cli/dispatch.py` (`station_in_flight_conflict`, reused not re-derived), `cli/loop_run.py`, `tests/unit/test_*spin*.py`
-**Given** two `marshal factory loop pyforge-mason` calls six seconds apart both launched cleanly on 2026-09-10 — no refusal, no warning — producing two live `bmad-loop run` processes and two live supervisors against the SAME loop-home checkout simultaneously, a real risk (not just wasted compute) since spin operates directly on the loop home's single working tree rather than a per-story worktree
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (loop's `subprocess.Popen` launch site), `cli/dispatch.py` (`station_in_flight_conflict`, reused not re-derived), `cli/loop_run.py`, `tests/unit/test_loop_run*.py`
+**Given** two `marshal factory loop pyforge-mason` calls six seconds apart both launched cleanly on 2026-09-10 — no refusal, no warning — producing two live `bmad-loop run` processes and two live supervisors against the SAME loop-home checkout simultaneously, a real risk (not just wasted compute) since `factory loop` operates directly on the loop home's single working tree rather than a per-story worktree
 **When** `factory loop <slug>` is invoked while a prior loop run for that same `<slug>` is still live (session or supervisor process alive, run not yet terminal)
 **Then** the second call refuses before launching anything, naming the live run's id/pid, using the SAME `station_in_flight_conflict` check `factory dispatch` already applies — not a second, independently-drifting implementation
-**And** a fixture reproduces the exact 2026-09-10 race (two spin calls in rapid succession) and asserts the second refuses
+**And** a fixture reproduces the exact 2026-09-10 race (two `factory loop` calls in rapid succession) and asserts the second refuses

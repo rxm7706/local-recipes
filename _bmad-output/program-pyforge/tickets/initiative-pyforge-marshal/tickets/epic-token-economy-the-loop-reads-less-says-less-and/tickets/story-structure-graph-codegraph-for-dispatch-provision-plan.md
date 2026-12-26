@@ -48,7 +48,7 @@ acceptance criterion. This story does not pre-commit to writing follow-on code.
   separate, scoped follow-on story, filed by the spike's own findings.
 - Never touch Story 28.33's already-shipped loop-home wiring — this spike's scope is strictly the
   dispatch-worktree provisioning-cost question, narrowed 2026-09-10 when 28.33 split off the
-  spin/loop-home half.
+  loop-home half.
 
 ## I/O & Edge-Case Matrix
 
@@ -113,9 +113,9 @@ As a marshal operator,
 I want a documented decision on whether a per-dispatch-worktree codegraph index is worth building, before any code assumes the answer is yes,
 So that dispatch does not pay an index-build cost that exceeds what a single story's own navigation would have spent without it.
 
-**Type:** spike • **Effort:** M • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-3 (structure-graph half; spin half already shipped, Story 28.3)
+**Type:** spike • **Effort:** M • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-3 (structure-graph half; loop half already shipped, Story 28.3)
 **Note:** Unlike `output` (a skill-file deploy, cheap and clearly net-positive), `structure-graph` needs a real index (`codegraph init -y`), and Story 28.3's own docstring already flags "a first codegraph index build runs unattended and can take minutes" — for a LOOP HOME running many stories across its lifetime, that one-time cost amortizes; for a DISPATCH worktree living one story's lifetime, it may not.
-**Scope narrowed 2026-09-10 (Story 28.33 split):** this spike is DISPATCH-ONLY now. The spin/loop-home half no longer waits on it — Story 28.33 wires the step-01 reference to the loop-home index directly, since that index already exists and needs no cost question answered (confirmed live: `marshal preflight pyforge-marshal` built a real 229MB `.codegraph/codegraph.db` for that loop home in ~21s, well under the 900s ceiling). This story's own remaining scope is strictly the DISPATCH-worktree provisioning-cost question — whether to build one per dispatch worktree at all, given a worktree's one-story lifetime.
+**Scope narrowed 2026-09-10 (Story 28.33 split):** this spike is DISPATCH-ONLY now. The loop-home half no longer waits on it — Story 28.33 wires the step-01 reference to the loop-home index directly, since that index already exists and needs no cost question answered (confirmed live: `marshal preflight pyforge-marshal` built a real 229MB `.codegraph/codegraph.db` for that loop home in ~21s, well under the 900s ceiling). This story's own remaining scope is strictly the DISPATCH-worktree provisioning-cost question — whether to build one per dispatch worktree at all, given a worktree's one-story lifetime.
 **Given** a representative dispatch worktree and a representative story **When** the spike measures (a) `codegraph init -y`'s wall-clock/token cost for this repo's actual size and (b) the token cost the SAME story's own file-navigation would have spent without a graph **Then** the comparison is recorded as a real artifact (matching Story 28.5's own benchmark-artifact precedent), not an assumption
 **And** the spike's own recommendation — build it per-worktree, share a repo-level index across worktrees (if codegraph supports incremental sync from a shared base, matching `kit.py`'s existing `init`-vs-`sync` split), or leave this layer loop-home-only — is the acceptance criterion, not a specific implementation
 **And** if the recommendation is "build it," the follow-on implementation story is filed separately, scoped by the spike's own findings — this story does not pre-commit to writing that code

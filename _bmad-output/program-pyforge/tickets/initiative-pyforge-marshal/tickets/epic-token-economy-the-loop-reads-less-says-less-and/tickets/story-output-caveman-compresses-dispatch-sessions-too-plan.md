@@ -97,7 +97,7 @@ As a marshal operator,
 I want the caveman skill genesis-seeded into every dispatch worktree and `bmad-agent-dev`'s own skill files to reference it,
 So that a dispatched story's own dev-session speech compresses the same way a spun story's already does — verdicts, journals, and escalation context still fully articulated.
 
-**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-3 (dispatch half; spin half already shipped, Story 28.3)
+**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-3 (dispatch half; loop half already shipped, Story 28.3)
 **Note:** Confirmed live 2026-09-10: `.claude/skills/bmad-agent-dev/*.md` has zero references to caveman today (unlike `derived-context`/`planning-graph`, which ARE wired into `step-01-clarify-and-route.md`) — this is a real gap, not a proven-but-off layer like 28.27's. `seed/verbs/kit.py::_apply_caveman_skill` already knows how to deploy `<home>/.claude/skills/caveman/SKILL.md` for a loop home; the dispatch worktree equivalent needs the same deployment at worktree-creation time in `cli/dispatch.py`, gated on `[context].output.enabled`.
 **Given** a dispatch worktree for a project with `[context].output.enabled = true` **When** the worktree is created (`dispatch_once`'s existing worktree-seed step) **Then** `<worktree>/.claude/skills/caveman/SKILL.md` is deployed from the same packaged payload `seed/verbs/kit.py` uses, and `bmad-agent-dev`'s own skill files reference it the way `step-01-clarify-and-route.md` already references `derived-context`/`planning-graph` (a new instruction block, same file)
 **And** a project with the layer declared off deploys nothing — today's behavior, byte-identical

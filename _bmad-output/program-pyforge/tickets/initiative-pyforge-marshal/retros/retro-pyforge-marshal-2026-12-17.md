@@ -225,7 +225,7 @@ line. The marshal environment is not installed in this worktree, so the two halv
   removed): `chain_currency_sweep_check.py --project pyforge-marshal` exit 0,
   no finding; the whole sweep exit 0, all eight stations current. On the same merge left uncommitted the four other
   stations read `feeds arch->epics`, because an uncommitted epic file is dated by its last commit; commit before reading.
-- **Not exercised:** a real dispatch, drain, land, deploy, refresh, preflight or spin (every lane's brief forbids them); the
+- **Not exercised:** a real dispatch, drain, land, deploy, refresh, preflight or loop (every lane's brief forbids them); the
   marshal suite's two halves; `detectors-ci` and `pr-preflight` (outside this run's brief); the wave pull request's CI.
 
 ## Previous-retro follow-through

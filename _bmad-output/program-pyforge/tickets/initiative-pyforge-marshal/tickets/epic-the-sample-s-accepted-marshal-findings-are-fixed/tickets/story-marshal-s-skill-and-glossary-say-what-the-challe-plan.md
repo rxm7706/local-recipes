@@ -24,7 +24,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** EGM sample finding(s) S25, S28, S29, S30 (2026-11-28, accepted by the operator the same day): the skill omits that drift refuses a spin-session model and what `challenge resolve` records, its description names verbs the body does not centre on, and the glossary never glosses `--harness`.
+**Problem:** EGM sample finding(s) S25, S28, S29, S30 (2026-11-28, accepted by the operator the same day): the skill omits that drift refuses a loop-session model and what `challenge resolve` records, its description names verbs the body does not centre on, and the glossary never glosses `--harness`.
 
 **Approach:** the [MANUAL] notes, the description (and the brief that keeps it) and the glossary are corrected by hand. Each finding is re-verified against the tree before it is fixed.
 
@@ -64,7 +64,7 @@ So that the text and the code say what is true.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-298 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/skills/pyforge-marshal/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/glossary.md`
-**Given** the skill omits that drift refuses a spin-session model and what `challenge resolve` records, its description names verbs the body does not centre on, and the glossary never glosses `--harness`
+**Given** the skill omits that drift refuses a loop-session model and what `challenge resolve` records, its description names verbs the body does not centre on, and the glossary never glosses `--harness`
 **When** the [MANUAL] notes, the description (and the brief that keeps it) and the glossary are corrected by hand
 **Then** the marshal skill's meta-tests pass and no compiled section moves
 **And** each finding is recorded fixed in the story spec with its sample id

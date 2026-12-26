@@ -283,7 +283,7 @@ MRS-GATE-011 never refuses on a byte-mismatch, per Story 33.4's own recovered le
   - `[medium]` `[defer]` CAP-5 deployed-profile login deferred — local `pyforge login` only; memlog names deferral.
   - `[medium]` `[defer]` MCP ASGI held-tool integration tests missing — supervisor + client tests cover core; platform ASGI path deferred.
   - `[low]` `[reject]` Steward memlog surface claim missing — doctor memlog records incoming django-pyforge surface claim per story task 7; steward memlog not required for this cross-station note.
-  - `[false]` `[reject]` `published_story_tasks()` unwired in init — init `_gather_home_facts` reads worktree markers, not loop-home run state; helper is the published-plane API for callers (doctor/spin use `fetch_story_tasks` directly).
+  - `[false]` `[reject]` `published_story_tasks()` unwired in init — init `_gather_home_facts` reads worktree markers, not loop-home run state; helper is the published-plane API for callers (doctor/loop use `fetch_story_tasks` directly).
   - `[false]` `[reject]` CAP-4 guard not fleet-wide — spec acceptance names `src/`; meta guard scopes marshal package + doctor marshal source by design for this story's enforcement seam.
   - `[false]` `[reject]` Held-run tests under platform not django-pyforge package — platform tests import supervisor module; acceptable test placement.
   - `[false]` `[reject]` `list_loop_story_tasks` passes unused assertion in MCP args — HTTP layer already enforces station scope; extra field harmless.
@@ -303,12 +303,12 @@ minimum) is live and verified.
 
 Status: done
 
-**Summary:** Story 33.12 lands CAP-1 held-run lifecycle in `django_pyforge.supervisor` with MCP tools on `/stations/marshal/mcp`, CAP-2 identity via `pyforge:station:marshal` realm role + local-dev persona, CAP-4 published-plane reader + kind-aware guard + doctor/spin re-pointing, and CAP-5 local-profile `pyforge login`. Story 33.4's `HostPublisher` now reaches live held-run tools.
+**Summary:** Story 33.12 lands CAP-1 held-run lifecycle in `django_pyforge.supervisor` with MCP tools on `/stations/marshal/mcp`, CAP-2 identity via `pyforge:station:marshal` realm role + local-dev persona, CAP-4 published-plane reader + kind-aware guard + doctor/loop re-pointing, and CAP-5 local-profile `pyforge login`. Story 33.4's `HostPublisher` now reaches live held-run tools.
 
 **Files changed (high level):**
 - `django_pyforge/supervisor.py` — held-run publish/heartbeat/complete, sweep, bound override, story-task listing
 - `django_marshal_portal/mcp_asgi.py` — MCP tool registration for loop publish/heartbeat/complete/list
-- `pyforge.core.published_loop` + doctor/spin consumers — published-plane reads with loop-home fallback
+- `pyforge.core.published_loop` + doctor/loop consumers — published-plane reads with loop-home fallback
 - `pyforge.marshal.cli.login` — bearer-by-reference local login
 - Platform realm/personas — marshal station role
 - Tests across marshal, doctor, platform

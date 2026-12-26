@@ -49,14 +49,14 @@ Type / Effort / Deps: feature / M / —.
 - Given a profile with no source, a missing binary, an unset credential variable, a non-2xx response or a timeout When the refresh runs Then that harness reports `unavailable` with the reason and every other harness still reports
 - Given any run When the snapshot, the report and the journal are written Then no credential value appears in any of them
 - Given drift When the command exits Then the exit code is the one for a rendered report (drift never changes it)
-- Given dispatch, drain, spin or policy load When they run Then none of them reads a live model list
+- Given dispatch, drain, loop or policy load When they run Then none of them reads a live model list
 - Given the alias rule removed When its new test runs Then it fails (mutation)
 
 ## Boundaries & Constraints
 
 **Always:** Declare each source in the harness profile (a `model_list` table in the packaged profiles, overridable by a project-local profile overlay, for example to point an HTTP source at an internal mirror). Run commands and HTTP requests through injected ports with fakes in the tests. Keep the parsing, the comparison, the snapshot diff and the report rendering in `core/` with no I/O.
 
-**Never:** Never branch on a harness name. Never import an LLM client or the Copilot SDK, and never make a model call. Never write prices or edit `model_cost_catalog` (operator ruling 2026-10-02: the catalog keeps only priced models; the snapshot records every live id). Never call a live endpoint from the test suite. Never read a live list from dispatch, drain, spin or policy load. Never package or install the Gemini or Copilot CLIs (operator ruling 2026-10-02).
+**Never:** Never branch on a harness name. Never import an LLM client or the Copilot SDK, and never make a model call. Never write prices or edit `model_cost_catalog` (operator ruling 2026-10-02: the catalog keeps only priced models; the snapshot records every live id). Never call a live endpoint from the test suite. Never read a live list from dispatch, drain, loop or policy load. Never package or install the Gemini or Copilot CLIs (operator ruling 2026-10-02).
 
 </intent-contract>
 
@@ -126,7 +126,7 @@ The earlier findings: the finding code is registered (fixed) and the cursor over
 
 **Low**
 - **8** Require `credential_env` to match `^[A-Z_][A-Z0-9_]*$`, so a pasted key is never echoed as a variable name.
-- **9** A meta-test that only `cli/adapters.py` imports `adapters.model_list_live` (dispatch, drain, spin and policy load never read a live list).
+- **9** A meta-test that only `cli/adapters.py` imports `adapters.model_list_live` (dispatch, drain, loop and policy load never read a live list).
 - **10** `provider_for_harness_name` is still unused; the `model_map` refs always name the packaged profile path even when an overlay declared the map; the review-fix memlog entry names `adapters/oidc_pkce.py`, which the diff does not touch; take the fetch port as a handler parameter instead of monkeypatching module globals; the new team-memory entry claims the review gaps were closed, so amend or drop it.
 
 ### 2026-10-03 — Landing review (operator session, independent adversarial review) — sent back
@@ -206,7 +206,7 @@ profile names is `unchecked`; `--write` writes a dated snapshot of every id read
 removed since the previous snapshot; a harness with no source or an unreadable source is `unavailable` with the reason
 and the others still report
 **And** no credential value appears in the snapshot, the report or the journal; drift never changes the exit code;
-nothing in dispatch, drain, spin or policy load reads a live list; tests against fakes cover a command source, both
+nothing in dispatch, drain, loop or policy load reads a live list; tests against fakes cover a command source, both
 paging schemes, Gemini's `generateContent` filter, alias handling, an unmapped provider, the snapshot diff and every
 `unavailable` reason; removing the alias rule fails its new test (mutation); `pixi run --frozen -e pyforge-marshal
 pyforge-marshal-test` green

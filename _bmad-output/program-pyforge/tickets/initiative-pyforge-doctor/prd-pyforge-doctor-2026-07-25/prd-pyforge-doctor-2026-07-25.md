@@ -1225,7 +1225,7 @@ as an index of everything Doctor now does.
 
 **Success metrics status.** SM-4 met (env-hygiene live, JFROG_API_KEY worked example
 caught). SM-1/SM-2/SM-3 are qualitative by design; the 2026-08-08 domain refresh flagged
-that SM-1's premise (Marshal invoking `doctor check` unprompted pre-spin) is wiring
+that SM-1's premise (Marshal invoking `doctor check` unprompted pre-loop) is wiring
 outside Doctor's own stories and was not yet institutional habit at that date.
 Counter-metrics held: SM-C1's 5-second budget survived Epic 6's source additions
 (re-profiled in Story 6.1; the benchmark asserts a minimum findings count so

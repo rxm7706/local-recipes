@@ -158,7 +158,7 @@ rule.
 | b#14 | No Gemini pull-request reviews (2026-07-17) | `.claude/memory/project/operator-ruling-of-2026-07-17-in-the-operator-s-words-no-mor.md` |
 | b#21 | At most two concurrent dispatch drains | `.claude/memory/feedback/run-one-marshal-dispatch-drain-at-a-time-two-at-most-never-t.md` |
 | b#26 | pixi run waits while another worktree solves | `.claude/memory/feedback/while-one-worktree-runs-pixi-lock-or-pixi-install-pixi-run-i.md` |
-| b#33 | Prefer quick-dev over the loop for one story | contradicted: AGENTS.md's measured front door is marshal dispatch or spin, and the named skills are gone |
+| b#33 | Prefer quick-dev over the loop for one story | contradicted: AGENTS.md's measured front door is marshal dispatch or loop, and the named skills are gone |
 | b#34 | Preflight churn working rules (cn) to (cq) | `.claude/memory/project/four-working-rules-for-every-change-from-the-churn-analysis.md` |
 | b#43 | Resolve every Gemini review thread | contradicted by the later ruling of 2026-07-17, now `.claude/memory/project/operator-ruling-of-2026-07-17-in-the-operator-s-words-no-mor.md` |
 | b#46 | Return to main after a merge: residual | held: hand deletion of a worktree's .pixi is hand-rolled cleanup (`.claude/memory/feedback/never-hand-roll-worktree-or-branch-cleanup.md`); a merged remote branch's deletion is governed by `.claude/memory/feedback/the-session-hook-refuses-git-push-origin-delete-branch-for-a.md`; the worktree-exit steps are one harness's (personal) |

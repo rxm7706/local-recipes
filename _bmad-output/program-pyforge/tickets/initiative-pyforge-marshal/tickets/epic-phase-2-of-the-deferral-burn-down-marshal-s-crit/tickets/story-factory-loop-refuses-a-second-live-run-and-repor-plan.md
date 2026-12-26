@@ -18,13 +18,13 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** `adapters/harness_bmadloop.py::spin` spawns the `bmad-loop run` child and then polls the log for its
+**Problem:** `adapters/harness_bmadloop.py::launch_loop` spawns the `bmad-loop run` child and then polls the log for its
 starting line with `_poll_for_harness_run_id(self, log_path)` (`adapters/harness_bmadloop.py:1526`, called at `:1588`),
 which never asks whether the child is still alive. A child that exits at once (most often `cmd_run`'s `worktree_clean`
 refusal, before its starting line) burns the whole poll window and is reported as a launch: `MRS-LOOP-004` WARN, exit 0,
 the dead pid in the `outcome` entry, the real error unread in `harness.log` (DW-FU-3-3-4).
 
-**Scope ruling (operator, 2026-10-02):** the title's first half, refusing a second spin while the project's run is
+**Scope ruling (operator, 2026-10-02):** the title's first half, refusing a second loop run while the project's run is
 live, already ships. `cli/loop_run.py::run_loop` calls `cli/dispatch.py::loop_home_in_flight_conflict` before a run id
 is minted (the "Story 34.1" block, from Story 28.24's 2026-09-10 fix) and refuses with `MRS-DISP-021`, naming the run and
 its pids; `tests/unit/test_loop_run.py` covers it. This story keeps that guard unchanged and adds no second gate and no
@@ -48,7 +48,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Acceptance Criteria
 
-- Given a spawned child that exits with status 1 before printing its starting line When loop runs Then the poll ends without waiting out its window and spin reports a failed launch (`MRS-LOOP-003`) quoting the log tail, with a non-zero exit and an `outcome` entry that says the process exited
+- Given a spawned child that exits with status 1 before printing its starting line When loop runs Then the poll ends without waiting out its window and `factory loop` reports a failed launch (`MRS-LOOP-003`) quoting the log tail, with a non-zero exit and an `outcome` entry that says the process exited
 - Given a child still alive when the poll window ends without a starting line When loop runs Then it reports `MRS-LOOP-004` WARN and exit 0 as today
 - Given a loop home whose run is live When a second loop runs Then it still refuses with `MRS-DISP-021` (Story 34.1's guard, unchanged)
 - Given the liveness check removed from the poll When its new test runs Then it fails (mutation)
@@ -59,7 +59,7 @@ Type / Effort / Deps: fix / S / —.
 `deferred-work-ledger.md` when the story lands (status `closed`, a `resolution:` line naming this story, a `verified:`
 line citing `path:line` or a command with its exit code).
 
-**Never:** Do not add a second spin-vs-spin gate, a lock file or a second liveness model; do not change Story 34.1's
+**Never:** Do not add a second loop-vs-loop gate, a lock file or a second liveness model; do not change Story 34.1's
 guard or `MRS-DISP-021`. Do not change `marshal factory resume`. Do not touch retry escalation or the policy writes
 (Story 82.6's surface).
 
@@ -81,7 +81,7 @@ All paths under `src/shared/packages/pyforge-marshal/` unless stated.
   (`cannot launch bmad-loop run: {exc}`), journals a FAILED `outcome` entry with `"error": str(exc)` and `pid: None`, and
   `_emit` returns the non-zero exit. `:2004` `MRS-LOOP-004` WARN stays the live-but-slow path. The guard
   `loop_home_in_flight_conflict` (`cli/dispatch.py`, called from `run_loop` before a run id is minted) is Story 34.1's
-  and is not touched; `marshal factory resume` has no `harness.spin` call.
+  and is not touched; `marshal factory resume` has no `harness.launch_loop` call.
 - `src/pyforge/marshal/ports/harness.py:662-672` -- `HarnessPort.launch_loop` docstring: "Raises `HarnessError` only if the process
   could not be LAUNCHED at all"; widen to name the early exit.
 - `src/pyforge/marshal/core/findings.py:169` and `src/pyforge/marshal/core/verdict.py:121` -- prose that defines
@@ -156,7 +156,7 @@ Closes: DW-FU-3-3-4 (DW-FU-3-3-2 closed by the 2026-10-02 ruling).
 - verdicts: 28 findings — high 0, medium 6, low 15, false 7, maybe-false 0
 - findings:
   - `[low]` `[reject]` (Blind Hunter) `_child_exited` discards the `waitpid` status, so exit 0, exit 1 and a signal death read alike, and an exit 0 before the starting line would read as "cannot launch" — a real child exiting 0 before `cmd_run`'s starting line is not reachable (the line is printed before any work, and the only early exits are refusals with status 1); the log tail already carries the cause. A status field needs a changed return type for a private probe; not worth the extra surface. Rejected with EH3.
-  - `[medium]` `[patch]` (Blind Hunter) the quoted log tail is neither redacted nor control-character-safe, and the one-line test pins only `"\n"` — verified: `HarnessError` text lands in the `MRS-LOOP-003` finding, stdout and the durable journal `error` field, and `BmadLoopHarness._redact_text` (AD-34) was not applied; `\x1b` survived `_log_tail`. The `log_path` quoting claim is false (the path is Marshal's own `run_dir` path, and `cannot open spin log {log_path}` quotes it the same way). Fix applied: `_poll_for_harness_run_id` redacts the whole log text before `_log_tail`, quoting `(withheld: redaction failed)` on a `None`; `_log_tail` collapses control-character runs to one space; real-child tests pin both (a `ghp_` token and `\x1b[31m`).
+  - `[medium]` `[patch]` (Blind Hunter) the quoted log tail is neither redacted nor control-character-safe, and the one-line test pins only `"\n"` — verified: `HarnessError` text lands in the `MRS-LOOP-003` finding, stdout and the durable journal `error` field, and `BmadLoopHarness._redact_text` (AD-34) was not applied; `\x1b` survived `_log_tail`. The `log_path` quoting claim is false (the path is Marshal's own `run_dir` path, and `cannot open loop log {log_path}` quotes it the same way). Fix applied: `_poll_for_harness_run_id` redacts the whole log text before `_log_tail`, quoting `(withheld: redaction failed)` on a `None`; `_log_tail` collapses control-character runs to one space; real-child tests pin both (a `ghp_` token and `\x1b[31m`).
   - `[low]` `[reject]` (Blind Hunter) an unreadable `harness.log` reads as an empty one (`tail: (empty)`) — the parent opened and truncated that file itself in `spawn_detached`, so an `OSError` on the read after the child exited is not reachable in practice, and a distinct wording adds a branch. Rejected with EH4.
   - `[low]` `[patch]` (Blind Hunter) `test_spin_bounds_the_quoted_log_tail` never reaches the 500-character cap and its `+ 400` bound passes with the cap deleted — verified by the verification-gap layer's mutations. Fix applied: the test is replaced by `test_loop_quotes_the_end_of_the_log_not_its_head`, and direct `_log_tail` tests pin 5 lines, 500 characters (503 with the marker), the exact-500 boundary, empty text and control-character collapse with literal numbers.
   - `[low]` `[patch]` (Blind Hunter) `test_loop_returns_the_run_id_of_a_child_that_prints_its_line_and_exits` runs under the autouse 0.2 s window while a real interpreter starts — a loaded CI box can pass the deadline first. Fix applied: the test pins `_LOOP_LOG_POLL_TIMEOUT_S` to 10.0, as the sibling real-child tests do.
@@ -224,16 +224,16 @@ So that a CI wrapper never reads a dead launch as success.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** Story 3.3 (FR-9, FR-10, FR-52; AD-3, AD-22); `spec-pyforge-marshal`
 MARSHL-CAP-2 • **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (`loop`,
 `_poll_for_harness_run_id`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` (`run_loop`'s launch
-outcome), `src/shared/packages/pyforge-marshal/tests/unit/` (the spin and harness-adapter tests)
+outcome), `src/shared/packages/pyforge-marshal/tests/unit/` (the loop and harness-adapter tests)
 **Scope ruling (2026-10-02):** the title's first half already ships. Story 34.1's guard (`cli/loop_run.py::run_loop` calls
-`cli/dispatch.py::loop_home_in_flight_conflict`, MRS-DISP-021) refuses a second spin against a live loop home; this
+`cli/dispatch.py::loop_home_in_flight_conflict`, MRS-DISP-021) refuses a second loop run against a live loop home; this
 story keeps it unchanged and adds no second gate (DW-FU-3-3-2 is closed as resolved by Stories 28.24 and 34.1).
 **Given** a `bmad-loop run` child that exits before printing its starting line
 **When** `marshal factory loop <slug>` polls for its run id
 **Then** the poll ends at once (today `_poll_for_harness_run_id(self, log_path)` never asks whether the child is alive) and
-spin reports a failed launch (`MRS-LOOP-003`) quoting the tail of `harness.log`, with a non-zero exit and an `outcome`
+`factory loop` reports a failed launch (`MRS-LOOP-003`) quoting the tail of `harness.log`, with a non-zero exit and an `outcome`
 entry that says the process exited
-**And** a slow but live child keeps today's `MRS-LOOP-004` WARN; a second spin against a live run still refuses with
+**And** a slow but live child keeps today's `MRS-LOOP-004` WARN; a second loop run against a live run still refuses with
 MRS-DISP-021; removing the liveness check fails its new test (mutation); the story closes DW-FU-3-3-4 in
 `deferred-work-ledger.md` (status `closed`, a `resolution:` line naming this story); `pixi run --frozen -e
 pyforge-marshal pyforge-marshal-test` green

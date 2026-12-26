@@ -663,7 +663,7 @@ landing_reverify = "on-code-change"
 #  the first table header on 2026-09-02; see its comment there for why.)
 
 # context (Story 28.34, token-economy CAP-3): this station declares NO
-# [context] block -- 28.31 (dispatch-cost spike) and 28.33 (spin reference
+# [context] block -- 28.31 (dispatch-cost spike) and 28.33 (loop reference
 # wiring) both landed 2026-09-10/20, so the two layers this file used to
 # hold declared-off (wire, structure-graph) are no longer blocked. Per
 # policy-defaults.toml's own composition rule (declaring ANY part of

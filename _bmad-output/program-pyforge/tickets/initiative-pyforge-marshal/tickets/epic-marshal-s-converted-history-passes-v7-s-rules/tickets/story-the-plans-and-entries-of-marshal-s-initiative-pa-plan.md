@@ -650,7 +650,7 @@ Entry waits kept as notes by ruling (dr), Story 6.5's by ruling (ec) (entry, `af
 - `story-a-landing-marks-the-plan-done-and-reads-no-feed-plan.md`
 - `story-deploy-s-spec-promotion-recover-spec-refresh-fee-plan.md`
 - `story-factory-dispatch-and-drain-run-one-ticket-on-the-plan.md`
-- `story-factory-spin-refuses-by-name-and-the-loop-homes-plan.md`
+- `story-factory-loop-refuses-by-name-and-the-loop-homes-plan.md`
 - `story-marshal-planning-chain-regenerate-retires-with-i-plan.md`
 - `story-marshal-s-build-session-rules-are-overrides-and-plan.md`
 - `story-marshal-s-skill-projection-takes-agents-skills-a-plan.md`

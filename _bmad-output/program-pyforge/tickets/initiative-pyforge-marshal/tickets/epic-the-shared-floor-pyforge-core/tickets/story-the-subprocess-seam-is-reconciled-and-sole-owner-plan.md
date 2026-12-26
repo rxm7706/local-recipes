@@ -44,7 +44,7 @@ sole-ownership meta-test.
   each `raise ... from exc`, so `isinstance(exc.__cause__, subprocess.TimeoutExpired)`-style
   downstream checks keep working). No non-stdlib import (leaf constraint, CAP-1).
 - Marshal retires `ports/process.py` + `adapters/process_posix.py` entirely; its 9 already-gated
-  production consumers (`core/status.py`, `core/gate.py`, `cli/{gate,land,check,spin,status,deploy}.py`,
+  production consumers (`core/status.py`, `core/gate.py`, `cli/{gate,land,check,loop_run,status,deploy}.py`,
   `supervisor/__main__.py`) re-point imports to `pyforge.core.process`, no other change --
   `core/status.py`/`core/gate.py` keep importing ONLY `ProcessResult`, never `PosixProcess`
   (preserves AD-4's `core/**` purity; the existing import-linter contract is unchanged).
@@ -108,7 +108,7 @@ assumed.
 |----------|--------------|---------------------------|----------------|
 | vcs_git checkout timeout | `_run(...)` via `PosixProcess().run(...)` exceeds timeout | `ProcessError` raised, `__cause__` is `subprocess.TimeoutExpired` | `vcs_git.py`'s existing `isinstance(exc.__cause__, subprocess.TimeoutExpired)` branch still fires, same partial-state message |
 | observer_mux tmux capture-pane, non-zero exit | tmux exits 1 (no such pane) | `ProcessResult(returncode=1, ...)` returned, no exception | `observer_mux.py`'s own returncode check maps to `None`/`False` as before |
-| harness spin, detached launch | `spin()` calls `PosixProcess().spawn_detached(...)` | pid returned, log truncated fresh (matches current behavior) | `ProcessError` on launch failure, unchanged message shape |
+| harness launch_loop, detached launch | `launch_loop()` calls `PosixProcess().spawn_detached(...)` | pid returned, log truncated fresh (matches current behavior) | `ProcessError` on launch failure, unchanged message shape |
 | harness resume, append-mode log | `resume()`'s own direct `Popen` (unmigrated) | log opened `"ab"`, prior wedged-run content preserved | unchanged from current behavior |
 | harness attach, interactive | `attach()`'s own direct `subprocess.run` (unmigrated) | inherits parent stdio, operator can type into the session | unchanged from current behavior |
 | Sole-ownership guard, synthetic violation | a fixture file with a raw `subprocess.run(...)` outside pyforge-core and outside excluded stations/files | flagged as a violation | guard is alive, not vacuous |
@@ -129,7 +129,7 @@ assumed.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/forge_gh.py` -- `_run()` calls `PosixProcess().run(...)`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/notify_file_desktop.py` -- its one call site calls `PosixProcess().run(...)`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/observer_mux.py` -- its 4 call sites call `PosixProcess().run(...)`.
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` -- `_run()`/`spin()`/`stop()` call `PosixProcess().run(...)`/`.spawn_detached(...)`; `attach()`/`run_foreground()`/`resume()`/`run_smoke()` stay unmigrated, each gains a short comment naming its capability gap.
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` -- `_run()`/`launch_loop()`/`stop()` call `PosixProcess().run(...)`/`.spawn_detached(...)`; `attach()`/`run_foreground()`/`resume()`/`run_smoke()` stay unmigrated, each gains a short comment naming its capability gap.
 - `src/shared/packages/pyforge-marshal/tests/unit/{test_process_posix.py,test_gate.py,test_land.py,test_status.py,test_check.py,test_loop_run.py,test_deploy.py,test_egress.py,test_cli.py,test_supervisor.py}` -- import-path updates only (`test_process_posix.py` retires, superseded by pyforge-core's own).
 - `src/shared/packages/pyforge-marshal/tests/meta/{test_ad11_write_boundary.py,test_ad34_egress_registry_completeness.py,test_ad36_projection_mechanism_table.py,test_supervisor_run_path_agreement.py}` -- import-path/comment updates only, no assertion changes.
 
@@ -205,7 +205,7 @@ assumed.
     touched file.
 - rejected (4, with reasoning):
   - `[medium]` Blind Hunter's cross-package string-prefix error dispatch concern --
-    `harness_bmadloop.py::spin`'s `str(exc).startswith("cannot open log")` classifies a
+    `harness_bmadloop.py::launch_loop`'s `str(exc).startswith("cannot open log")` classifies a
     `pyforge.core.process.ProcessError` by message text across a package boundary, which would
     silently misclassify if pyforge-core's wording ever changes. Real, but the textbook fix (a
     `ProcessError.kind` attribute) would expand the shared primitive's contract for exactly one
@@ -243,7 +243,7 @@ assumed.
 - defer: 0
 - reject: 4: (medium 2, low 2)
 - addressed_findings:
-  - `[low]` `[patch]` Edge Case Hunter: `harness_bmadloop.py::spin`'s `except ProcessError as exc:
+  - `[low]` `[patch]` Edge Case Hunter: `harness_bmadloop.py::launch_loop`'s `except ProcessError as exc:
     ... raise HarnessError(...) from cause` branches lacked the `cause or exc` fallback the prior
     review pass already added to `vcs_git.py::_run` and `forge_gh.py::_run` for the identical
     empty-argv-guard gap (`cause` is `None` when `PosixProcess`'s own empty-argv guard raises with
@@ -263,7 +263,7 @@ assumed.
     is test files). Removed the unverified number; the entry now points to `spec-pyforge-marshal`'s
     own memlog for the itemized detail instead of restating an uncomputed count.
 - rejected (4, with reasoning):
-  - `[medium]` Blind Hunter's `spin()` string-prefix error-dispatch concern -- identical in substance
+  - `[medium]` Blind Hunter's `launch_loop()` string-prefix error-dispatch concern -- identical in substance
     to the prior review pass's own rejected finding on the same line (`str(exc).startswith("cannot
     open log")` classifying by message text across the `pyforge.core.process` package boundary).
     Already accepted as a bounded tradeoff of the spec's own "no primitive earns a place on one
@@ -340,18 +340,18 @@ fixed in this same pass (see the new Review Triage Log entry above).
   entry for the ruff-fix hash change.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`,
   `spec-adaptive-model-tiering/.memlog.md`, `spec-horizontal-run-concurrency/.memlog.md` -- each
-  gained a follow-up entry reconciling the `harness_bmadloop.py` hash change from the `spin()` fix
+  gained a follow-up entry reconciling the `harness_bmadloop.py` hash change from the `launch_loop()` fix
   below (all three govern that file).
 - `scripts/.spec-surface-baseline.json` -- re-stamped, scoped to exactly the 4 specs above.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` --
-  `spin()`'s two `except ProcessError` branches gained the `cause or exc` fallback
+  `launch_loop()`'s two `except ProcessError` branches gained the `cause or exc` fallback
   `vcs_git.py::_run`/`forge_gh.py::_run` already carry for the identical empty-argv-guard gap
   (`__cause__` is `None` when `PosixProcess`'s own guard raises with no `from` clause); the prior
   review pass fixed the two adapters it checked but missed `loop`'s own use of the same pattern.
 - `src/shared/packages/pyforge-core/tests/unit/test_process.py` -- `ruff check --fix` applied
   (import-order only, no assertion change).
 
-**Review findings breakdown (this pass):** 3 patched (all low severity: the `spin()` fix, and two
+**Review findings breakdown (this pass):** 3 patched (all low severity: the `launch_loop()` fix, and two
 factual corrections to this pass's own new memlog prose), 0 deferred, 4 rejected (2 medium, 2 low
 -- all either duplicates of findings the story's original review pass already triaged and rejected
 with recorded reasoning, or the guard's already-disclosed "Bounded, not aspirational" limitation).

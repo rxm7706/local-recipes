@@ -2325,7 +2325,7 @@ the evidence.
   stations' `loop/pyforge-<slug>` branches 55-60 commits behind
   `origin/main` (confirmed pure ancestors, fast-forwarded by hand after
   explicit user authorization). Nothing watches for this — a station
-  could re-spin from a stale branch and silently miss weeks of fixes to
+  could restart from a stale branch and silently miss weeks of fixes to
   shared infrastructure (the exact `spec-django-accelerator-framework`
   spec-surface-drift-blind bug earlier this session was independently
   rediscovered by 3 stations *because* their branches hadn't caught up).

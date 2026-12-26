@@ -14,7 +14,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** As a fleet operator, I want `marshal status` to recover the real run id from `.bmad-loop/runs/` when the journal field is null, So that a spin-time poll timeout cannot permanently blind status to a healthy run.
+**Problem:** As a fleet operator, I want `marshal status` to recover the real run id from `.bmad-loop/runs/` when the journal field is null, So that a loop-time poll timeout cannot permanently blind status to a healthy run.
 
 **Approach:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`
 
@@ -68,7 +68,7 @@ Contract recovered from `tickets.toml` Story 39.1 (Intent + ACs) so `marshal fac
 As a fleet operator,
 I want `marshal status` to recover the real run id from `.bmad-loop/runs/` when the journal
 field is null,
-So that a spin-time poll timeout cannot permanently blind status to a healthy run.
+So that a loop-time poll timeout cannot permanently blind status to a healthy run.
 
 **Type:** bugfix • **Effort:** S • **Deps:** — • **FR/AD:** spec-marshal-status-harness-run-id-poisoning CAP-1
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`
@@ -78,7 +78,7 @@ this story lands **Then** a timestamp-correlated `.bmad-loop/runs/` scan recover
 id, the same discovery `cli/loop_run.py::_latest_run_dir` already did
 **And** status reports real state (`running`/`idle`/`stopped`) instead of `unknown`
 **Status:** done — shipped `e7039b9ee6` (2026-08-15); reproduced against the live case
-(`pyforge-doctor` story 9.1's spin, a healthy ~40-minute run that `marshal status`,
+(`pyforge-doctor` story 9.1's loop run, a healthy ~40-minute run that `marshal status`,
 `fleet-picture` and `dashboard-gen`'s in-flight card had all been blind to).
 `test_poisoned_harness_run_id_recovers_via_filesystem_discovery` passes. *(The Spec cites
 this function at two different line numbers, `:659` and `:700` — both are drifted; cite

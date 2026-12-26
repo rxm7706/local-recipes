@@ -459,13 +459,13 @@ Preflight refuses a loop home that is behind `main`, and reports one that has di
 - Any probe failure yields no finding: a diagnostic must never become a refusal.
 
 #### FR-181: A dead supervisor sidecar doesn't hide a live engine *(added 2026-08-11 — `docs/dreams/fleet-status-supervisor-fallback.md`)* ← MARSHL-CAP-113, MARSHL-CAP-114
-When the supervisor sidecar is dead, `derive_home_state` consults a second, independent liveness signal for the run's engine before reporting `"unsupervised"`, so a dead sidecar behind a demonstrably live engine reads differently from a run that actually needs a re-spin.
+When the supervisor sidecar is dead, `derive_home_state` consults a second, independent liveness signal for the run's engine before reporting `"unsupervised"`, so a dead sidecar behind a demonstrably live engine reads differently from a run that actually needs a restart.
 **Consequences:**
 - `derive_home_state`'s first branch (`if not finished and supervisor_alive is False: return "unsupervised"`) returns before ever checking whether the harness itself has an in-flight task; `supervisor_alive` probes only the sidecar Marshal spawns, never the underlying `bmad-loop` engine process it watches.
 - **Narrows a false positive, never softens a real one.** A run whose engine is also gone still reports `"unsupervised"` — the existing rule that a dead supervisor is never reported as healthy stays intact.
 - The fallback signal is itself derived from journals/process state (AD-5), never a hand-maintained flag or an operator override.
 - The two failure shapes (sidecar-dead-engine-alive vs. sidecar-dead-engine-dead) are distinguishable from `marshal status`/`fleet-picture`'s own output, so an operator never again needs the `ps`/`tmux ls`/`state.json` cross-check by hand.
-- *Motivating evidence: measured 2026-08-11 — 5 stations resumed via bare `bmad-loop resume` (which never spawns a fresh sidecar) reported `unsupervised — needs re-spin` for the rest of their run's life, although each was independently verified alive via `ps`/`tmux ls`/`state.json`. Story 5.8 (Epic 5) queues the implementation; the concrete fallback signal is a story-level design decision, not resolved here.*
+- *Motivating evidence: measured 2026-08-11 — 5 stations resumed via bare `bmad-loop resume` (which never spawns a fresh sidecar) reported `UNSUPERVISED - <n> left, needs dispatch` for the rest of their run's life, although each was independently verified alive via `ps`/`tmux ls`/`state.json`. Story 5.8 (Epic 5) queues the implementation; the concrete fallback signal is a story-level design decision, not resolved here.*
 
 #### FR-182: A story's declared difficulty actually picks its model *(added 2026-08-14 backfill — `docs/dreams/adaptive-model-tiering.md`; shipped via Story 3.11)* ← MARSHL-CAP-19
 A project's declared `model_tier_map` and a story's declared `difficulty:` change which model runs each stage: the rendered `policy.toml` differs from the undeclared baseline in exactly the mapped stages, and the resolution is journaled at launch.
@@ -3810,10 +3810,10 @@ unchanged, and the FR space stays FR-1..FR-245.
 
 ## Currency reconciliation — 2026-11-04 (Story 113.17)
 
-`spec-pyforge-marshal`'s memlog (2026-11-04) carries the operator's ruling closing the spin gap, and MARSHL-CAP-301 is re-derived:
+`spec-pyforge-marshal`'s memlog (2026-11-04) carries the operator's ruling closing the loop gap, and MARSHL-CAP-301 is re-derived:
 
 - **FR-243 ← MARSHL-CAP-301:** `drift` is the one stage that reads what a dev session wrote, so it refuses a `model` a
-  `marshal factory loop` session can author with, read from the policy spin renders. The body above follows.
+  `marshal factory loop` session can author with, read from the policy `factory loop` renders. The body above follows.
 
 **Content changed:** this section, the FR-243 body above, and `updated:`. No FR is added or renumbered. Every arrow is
 unchanged, and the FR space stays FR-1..FR-245.

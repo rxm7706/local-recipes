@@ -45,7 +45,7 @@ deferred: []
 |----------|--------------|---------------------------|----------------|
 | Parked-only run | tasks: 1 done + 1 awaiting-operator, not finished, supervisor alive | `derive_home_state` → `"awaiting-operator"`; `current_story` = parked key; text/fleet-picture show `awaiting-operator (run bmad-loop confirm)` | No error |
 | Parked + active | tasks: 1 awaiting-operator + 1 dev-running | `"running"`, current = the active story (parked never shown as current) | No error |
-| Parked + finished | finished=True, 1 awaiting-operator task | `"awaiting-operator"` (outranks `stopped` — the confirm is the next action, not a re-spin) | No error |
+| Parked + finished | finished=True, 1 awaiting-operator task | `"awaiting-operator"` (outranks `stopped` — the confirm is the next action, not a restart) | No error |
 | Parked + dead supervisor | supervisor_alive=False, engine not alive, parked-only | `"awaiting-operator"` (never `"unsupervised"`/dead) | No error |
 | Parked + escalation pause | paused_stage="escalation", parked-only, not finished | `"paused-on-escalation"` (escalation outranks) | No error |
 | Stall-check parked | live quiet run, all tasks terminal, ≥1 awaiting-operator | reported distinctly as `awaiting-operator (run bmad-loop confirm)` with parked keys; NOT counted stalled; exit 0 | No error |

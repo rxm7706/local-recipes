@@ -28,7 +28,7 @@ declared_low_risk: false
 
 **Always:** Verify each station's `derived-context` retrieval genuinely reports `mode: incremental` with zero findings, not just that the policy flag is set. Fix the carve-out detection bug BEFORE rolling `output` out further — rolling onto broken detection would just multiply the bug.
 
-**Never:** Touch `wire`/`structure-graph` policy for any station in this story — `wire` stays documented-incompatible (28.29) and `structure-graph` splits into 28.31 (dispatch spike, unresolved) / 28.33 (spin reference, this same pass).
+**Never:** Touch `wire`/`structure-graph` policy for any station in this story — `wire` stays documented-incompatible (28.29) and `structure-graph` splits into 28.31 (dispatch spike, unresolved) / 28.33 (loop reference, this same pass).
 
 ## I/O & Edge-Case Matrix
 

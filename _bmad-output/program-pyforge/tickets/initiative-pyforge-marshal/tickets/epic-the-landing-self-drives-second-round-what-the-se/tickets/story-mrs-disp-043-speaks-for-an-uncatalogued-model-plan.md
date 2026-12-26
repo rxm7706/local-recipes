@@ -9,9 +9,9 @@ followup_review_recommended: true
 context: []
 deferred:
   - summary: >-
-      The spin-engine sibling guard in `adapters/harness_bmadloop.py::render_policy_toml`
+      The loop-engine sibling guard in `adapters/harness_bmadloop.py::render_policy_toml`
       was not widened alongside this story's dispatch-engine guard, so a genuinely
-      foreign or mistyped tier-mapped model can still reach a live spin-engine launch
+      foreign or mistyped tier-mapped model can still reach a live loop-engine launch
       unwarned.
     evidence: |-
       Both the Edge Case Hunter and the Verification Gap Reviewer independently
@@ -80,9 +80,9 @@ Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a 
   - `[low]` `[false]` Blind Hunter: `is_harness_default_model` is harness-agnostic (flat allowlist, no `resolution.profile` check) and could misclassify a future harness with a differently-scoped native default id. Every currently configured harness profile (`data/harness_profiles/*.toml`) either passes `sonnet`/`opus`/`haiku` through verbatim or maps them, so no live harness config reaches the described misclassification today; the fix (threading harness identity through the predicate) would add a parameter and branches for a situation the program cannot currently reach — rejected as speculative, not a demonstrated defect.
   - `[low]` `[patch]` Blind Hunter: no test exercises `haiku` specifically, the third `HARNESS_DEFAULT_MODEL_IDS` member — only `sonnet` was covered. Fixed: added `test_dispatch_tier_mapped_haiku_on_claude_is_byte_identical`, parallel to the existing sonnet test.
   - `[low]` `[patch]` Blind Hunter: the new no-provider test asserted only finding count/severity, never `.message`, and the WARN message text was identical for "no catalog at all" and "catalog declared but model missing" — ambiguous between two distinct root causes. Resolved as a side effect of the `catalog_declared` fix above (the branch now only fires for the latter case); tightened the message wording ("despite a declared cost catalog") and added `.message` content assertions to the existing test.
-  - `[medium]` `[defer]` Edge Case Hunter: the sibling guard in `adapters/harness_bmadloop.py::render_policy_toml` (spin engine) was not widened alongside this story's dispatch-engine guard, so a genuinely foreign/mistyped model can still reach a live spin-engine launch unwarned. Confirmed unchanged by this diff and not in this story's declared Surface; the gap is identical in shape to how the dispatch guard read before Story 51.5, so it pre-dates this change rather than being caused by it — deferred, not patched.
+  - `[medium]` `[defer]` Edge Case Hunter: the sibling guard in `adapters/harness_bmadloop.py::render_policy_toml` (loop engine) was not widened alongside this story's dispatch-engine guard, so a genuinely foreign/mistyped model can still reach a live loop-engine launch unwarned. Confirmed unchanged by this diff and not in this story's declared Surface; the gap is identical in shape to how the dispatch guard read before Story 51.5, so it pre-dates this change rather than being caused by it — deferred, not patched.
   - `[high]` `[patch]` Verification Gap Reviewer: same root cause as the first Blind Hunter finding above — pre-verified via a live `dispatch_once` run against the atlas-shaped fixture (cursor harness + cursor model, no catalog), confirming the model override was dropped and a spurious MRS-DISP-043 WARN raised for a correctly configured dispatch. Same fix as above.
-  - `[medium]` `[defer]` Verification Gap Reviewer (Other findings): same spin-engine gap as the Edge Case Hunter finding above — same route.
+  - `[medium]` `[defer]` Verification Gap Reviewer (Other findings): same loop-engine gap as the Edge Case Hunter finding above — same route.
   - `[low]` `[reject]` Intent Alignment Auditor: intent's phrase "the harness's own default" is ambiguous between a harness-scoped reading (Reading B) and the harness-agnostic reading the diff implements (Reading A); no live harness profile makes the two readings diverge today — same reasoning and disposition as the `is_harness_default_model` finding above.
   - `[low]` `[patch]` Intent Alignment Auditor: the `haiku` addition is sourced from `claude.toml`'s own comment rather than from the Problem statement or `provider_declaring_model`'s (pre-fix) docstring, which named only sonnet/opus — same root cause as the docstring-staleness finding above, same fix.
   - `[low]` `[reject]` Intent Alignment Auditor: the spec's I/O & Edge-Case Matrix row is generic boilerplate ("the named fixture" / "the Then holds") rather than a concrete worked scenario. Pre-existing in `<intent-contract>` as minted, and any fix would mean editing this build's own spec's intent-contract — rejected per the rule against fixes that edit this build's spec.
@@ -108,7 +108,7 @@ Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a 
 - Targeted `-k` run of all 8 Story-51.5-relevant tests (the 2 no-provider/no-catalog cases, sonnet/haiku byte-identical, cross-provider, and the 3 re-fixtured escalation tests): 8 passed (exit 0).
 - Manual check: Story 51.5's Then/And hold on the named fixture — confirmed via the passing `test_dispatch_drops_a_tier_mapped_model_catalogued_under_no_provider` (uncatalogued model raises MRS-DISP-043, override dropped) and `test_dispatch_tier_mapped_sonnet_on_claude_is_byte_identical` (harness default stays silent, override survives).
 
-**Residual risks:** the real-policy-file follow-up named above; the deferred spin-engine sibling-guard gap (medium, tracked in frontmatter `deferred`).
+**Residual risks:** the real-policy-file follow-up named above; the deferred loop-engine sibling-guard gap (medium, tracked in frontmatter `deferred`).
 
 ## Criteria (Story 51.5)
 

@@ -61,7 +61,7 @@ on demand.
 
 ## Code Map
 
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/supervise.py` — the dispatch/spin supervisor's own polling loop; add checkpoint detection + commit.
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/supervise.py` — the dispatch/loop supervisor's own polling loop; add checkpoint detection + commit.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py` — the commit primitive.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` or a new `cli/checkpoint.py` — the explicit `factory checkpoint <slug>` entrypoint.
 - `src/shared/packages/pyforge-marshal/tests/unit/test_supervise*.py` — new fixtures.
@@ -94,25 +94,25 @@ on demand.
 - verdicts: 12 findings — high 0, medium 2, low 3, false 2, maybe-false 0, reject 5
 - findings:
   - `[medium]` `[patch]` FakeVcs lacked checkpoint port methods, breaking two NUDGE supervisor tests — extended FakeVcs with has_uncommitted_changes/changed_files/commit_paths stubs.
-  - `[medium]` `[defer]` No supervisor tick-loop integration tests for dispatch/spin auto-checkpoint — core helper and crash fixture covered; supervisor wiring deferred to follow-up.
+  - `[medium]` `[defer]` No supervisor tick-loop integration tests for dispatch/loop auto-checkpoint — core helper and crash fixture covered; supervisor wiring deferred to follow-up.
   - `[low]` `[reject]` Legacy pre-verify WIP message shape differs from auto-checkpoint format — pre-existing path, out of story scope.
   - `[low]` `[reject]` Spin checkpoint uses NUDGE ladder gate instead of should_checkpoint_on_idle — equivalent idle threshold at first rung; acceptable for v1.
   - `[low]` `[reject]` Dispatch idle keyed on session.log not worktree mtime — pragmatic proxy for build-auto sessions; file-write-without-log edge deferred.
-  - `[false]` `[reject]` Checkpoint runs while deferred=True on spin — deferred path ends the tick loop; checkpoint block is inside not-deferred branch.
+  - `[false]` `[reject]` Checkpoint runs while deferred=True on `factory loop` — deferred path ends the tick loop; checkpoint block is inside not-deferred branch.
   - `[false]` `[reject]` No journal on checkpoint failure — intentional best-effort safety net; failures return skipped_reason to caller.
   - `[patch]` `[patch]` CLI factory checkpoint untested — deferred; handler is thin wrapper over tested commit_worktree_checkpoint.
-  - `[defer]` `[defer]` Explicit CLI falls back to slug as story_key for spin homes — minor message divergence vs feed-key form.
+  - `[defer]` `[defer]` Explicit CLI falls back to slug as story_key for loop homes — minor message divergence vs feed-key form.
   - `[defer]` `[defer]` No checkpoint after session process dies — post-crash dirty state needs operator explicit checkpoint or 34.3 drain work.
   - `[defer]` `[defer]` Missing worktree.is_dir guard on explicit checkpoint — VcsCommandError surfaces via commit_paths skip reason.
-  - `[defer]` `[defer]` Incomplete dispatch journal falls through to spin home — _load_latest_dispatch_context requires complete journal before dispatch path.
+  - `[defer]` `[defer]` Incomplete dispatch journal falls through to loop home — _load_latest_dispatch_context requires complete journal before dispatch path.
 
 ## Auto Run Result
 
-- **Summary:** Added local-only worktree auto-checkpointing for dispatch and spin supervisors plus `marshal factory checkpoint <slug>`.
+- **Summary:** Added local-only worktree auto-checkpointing for dispatch and loop supervisors plus `marshal factory checkpoint <slug>`.
 - **Files changed:**
   - `core/worktree_checkpoint.py` — checkpoint message, idle gate helper, commit primitive
   - `dispatch_supervisor/__main__.py` — idle session-log checkpoint in poll loop
-  - `supervisor/__main__.py` — NUDGE-idle checkpoint in spin poll loop
+  - `supervisor/__main__.py` — NUDGE-idle checkpoint in the loop supervisor's poll loop
   - `cli/checkpoint.py` — explicit factory checkpoint command
   - `cli/loop_run.py` — register checkpoint subcommand
   - `tests/unit/test_worktree_checkpoint.py` — unit + crash-recovery fixture
@@ -125,7 +125,7 @@ on demand.
 ## Criteria (Story 34.2)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** `docs/dreams/marshal-launch-environment-integrity.md` § *No mid-session checkpointing*
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/supervise.py` (or the dispatch/spin supervisor's own polling loop), `adapters/vcs_git.py`, `tests/unit/test_supervise*.py`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/supervise.py` (or the dispatch/loop supervisor's own polling loop), `adapters/vcs_git.py`, `tests/unit/test_supervise*.py`
 **Given** four separate crash recoveries in one session (doctor 21.1 ×2, herald 19.1, steward 48.6 ×2) each required the OPERATOR to notice uncommitted worktree changes and manually `git add -A && git commit` a recovery checkpoint before the story could be safely relaunched — real, substantial progress (a completed story once, hundreds of lines of a WebSocket-streaming feature another time) sat one worktree cleanup away from silent loss each time, and marshal's own supervisor was already polling these sessions for completion without ever checkpointing their in-flight state
 **When** the supervisor's own poll loop detects the worktree has uncommitted changes and the session has been idle past a threshold, or on an explicit `factory checkpoint <slug>` call
 **Then** it commits a local-only `wip: <story> (auto-checkpoint)` commit in the story's own worktree — never pushed, never opens a PR, purely a local safety net — so a subsequent crash can never lose more than the checkpoint interval's worth of work

@@ -1473,7 +1473,7 @@ the invariant.
   strings, each with a documented false-negative mode (the fleet landing-pass trap).
 - **Rule:** Marshal owns the missing liveness primitive (24.1); the operator answer is
   **one documented command** (24.2); an UNSUPERVISED row carries a cheap, documented
-  double-check before any re-spin (24.3), and a dead supervisor sidecar never hides a live
+  double-check before any restart (24.3), and a dead supervisor sidecar never hides a live
   engine (FR-181, Story 5.8's fallback signal). No consumer infers liveness from pid files
   or process-name greps.
 
@@ -2131,7 +2131,7 @@ reports drift.* Checked against every AD:
   report are pure `core/` functions; the command and HTTP calls sit behind injected ports with one adapter each.
 - AD-34: the credential named by a profile is read from the environment at the port and never reaches the snapshot,
   the report or the journal.
-- The refresh is operator-run only. Dispatch, drain, spin and policy load never read a live list, so the air-gap
+- The refresh is operator-run only. Dispatch, drain, loop and policy load never read a live list, so the air-gap
   posture of the decision path is unchanged, and prices stay a declared snapshot.
 
 **Content changed:** this section only. `updated:` bumped. No AD added, amended or removed.

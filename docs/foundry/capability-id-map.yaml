@@ -8007,7 +8007,7 @@ capabilities:
     cited_as: ["spec-pyforge-marshal CAP-301", "spec-pyforge-marshal:CAP-301", "pyforge-marshal:CAP-301"]
     handle: "the drift stage reads an epic's code against its Spec at retro time"
     marker: "(shipped 2026-11-05)"
-    provenance: "Dream entry 2026-11-01; operator answer 2026-11-01 (3) all five stages in v1; re-derived 2026-11-01, Story 113.12 (the drift form names `--project`); EGM audit findings MAR-M-Z4, MAR-M-D4, MAR-D-R6 (re-derived 2026-11-01, Story 113.7: the retro citation as a check); the operator's ruling of 2026-11-04 closing the spin gap (re-derived 2026-11-04, Story 113.17)"
+    provenance: "Dream entry 2026-11-01; operator answer 2026-11-01 (3) all five stages in v1; re-derived 2026-11-01, Story 113.12 (the drift form names `--project`); EGM audit findings MAR-M-Z4, MAR-M-D4, MAR-D-R6 (re-derived 2026-11-01, Story 113.7: the retro citation as a check); the operator's ruling of 2026-11-04 closing the loop gap (re-derived 2026-11-04, Story 113.17)"
   - id: "MARSHL-CAP-302"
     spec: "pyforge-marshal"
     n: "302"

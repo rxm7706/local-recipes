@@ -15,7 +15,7 @@ warnings:
   - "gemini model ids are hang-sensitive: the retired gemini-2.5-flash id made -p HANG past 180s (no error); the shipped map is probe-verified (gemini-3-flash-preview end-to-end; gemini-3-pro-preview accepted by the service but 429-quota-blocked on this account's free tier at probe time)."
   - "pre-existing suite red, untouched: tests/meta/test_skf_domain_skill.py::test_context_files_not_hand_edited fails on origin/main itself (CLAUDE.md carries a committed SKF block); fixing it requires editing CLAUDE.md, outside this story's permitted surface."
 deferred:
-  - "Wire the repo-defaults policy layer into the remaining compose() call sites (spin, gate, land, deploy, init, retire, adapters smoke, dispatch_verify) -- inert today because policy-defaults.toml carries only values equal to code defaults for the keys those paths read; recorded in Design Notes."
+  - "Wire the repo-defaults policy layer into the remaining compose() call sites (loop_run, gate, land, deploy, init, retire, adapters smoke, dispatch_verify) -- inert today because policy-defaults.toml carries only values equal to code defaults for the keys those paths read; recorded in Design Notes."
 ---
 
 <intent-contract>

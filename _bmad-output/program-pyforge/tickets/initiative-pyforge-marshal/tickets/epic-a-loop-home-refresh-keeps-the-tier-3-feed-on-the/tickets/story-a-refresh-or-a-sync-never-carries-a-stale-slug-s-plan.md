@@ -241,7 +241,7 @@ feed, and `sprint-ledger-sync -- --project <station>` reports `unchanged`.
 
 As the operator whose loop spins and ledger syncs read the shared Tier-3 feed,
 I want `marshal refresh` to sync the feed from the tracked ledger, and every sync to drop a story key the ledger carries under another slug,
-So that no spin sees a finished story as actionable and no sync adds a duplicate key to a tracked ledger.
+So that no loop run sees a finished story as actionable and no sync adds a duplicate key to a tracked ledger.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-265 (the hand sync repairs feed drift itself), MARSHL-CAP-132 and MARSHL-CAP-134 (← spec-loop-home-fleet-refresh CAP-1 and CAP-3, FR-133..FR-135); AD-21 • Dream 2026-10-25 (the refresh writes keys the ledger does not carry) • operator direction 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)

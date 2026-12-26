@@ -88,10 +88,10 @@ Lines the searches still print without a result file, and why each was left:
 
 `T` is `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`. `K` is
 ``pixi run --frozen -e pyforge-scribe python -m pytest T -q -k 'old_status_holder or dream_first_items or
-status_and_spin or live_page'``, the command of the red runs after the review.
+status_and_loop or live_page'``, the command of the red runs after the review.
 
 The first guard was run before any instruction line changed, with `-k 'old_status_holder or dream_first_items or
-status_and_spin'`: exit 1, `2 failed, 8 passed, 266 deselected`, naming `AGENTS.md:8`, `AGENTS.md:9`, `CLAUDE.md:13`,
+status_and_loop'`: exit 1, `2 failed, 8 passed, 266 deselected`, naming `AGENTS.md:8`, `AGENTS.md:9`, `CLAUDE.md:13`,
 `.cursor/rules/specs.mdc:8` and lines 61, 71 and 234 of the on-trigger page.
 
 After the review, each change to the guard was run red first, with `K`:
@@ -110,7 +110,7 @@ After the review, each change to the guard was run red first, with `K`:
 | V3: `AGENTS.md` within its byte budget | `AGENTS.md:8`, `AGENTS.md:9` | `wc -c AGENTS.md; wc -l AGENTS.md`; the run of V1 | 16048 bytes of 16384, 185 lines of 199. |
 | V4: the invariants card within 2,048 bytes | `.agents/rules/invariants-card.md` (unchanged) | `wc -c .agents/rules/invariants-card.md`; the run of V1 | 1541 bytes. |
 | V5: no line says a plan holds a Story's only status | `AGENTS.md:8`, `.cursor/rules/specs.mdc:10`, the lines listed above | The three searches above; `T:3082`, `T:3090` | Each line the searches print that sets out which file holds a status names the result file, apart from the lines listed above. Behavioural guideline 6, among them, still names the plan alone and is not this Story's to change. |
-| V6: no line offers `loop` without saying it is parked | `AGENTS.md:9`, `CLAUDE.md:14`, `docs/reference/agents-md-on-trigger.md:75` and `:237`, `docs/reference/agent-instruction-notes.md:470`, `docs/how-to/driving-a-pyforge-station-backlog.md:34` and `:40`, `docs/how-to/launch-a-cost-saving-interactive-session.md:65` | ``git grep -nIE 'factory loop\|`loop`\|dispatch`?/`?spin\|dispatch ?/ ?spin' -- SURF ':(exclude)docs/reference/roadmap.md'``; `T:3090` | No match offers `loop` as usable. Four matches do not say "parked" and offer nothing: `agent-instruction-notes.md:194` and `:327` list what the `pyforge-guild` environment holds, `.claude/docs/bmad-v7-knowledge-base.md:727` says what the verbs read, and `docs/how-to/bootstrap-a-machine-with-steward.md:160` says which checks need them. |
+| V6: no line offers `loop` without saying it is parked | `AGENTS.md:9`, `CLAUDE.md:14`, `docs/reference/agents-md-on-trigger.md:75` and `:237`, `docs/reference/agent-instruction-notes.md:470`, `docs/how-to/driving-a-pyforge-station-backlog.md:34` and `:40`, `docs/how-to/launch-a-cost-saving-interactive-session.md:65` | ``git grep -nIE 'factory loop\|`loop`\|dispatch`?/`?loop\|dispatch ?/ ?loop' -- SURF ':(exclude)docs/reference/roadmap.md'``; `T:3090` | No match offers `loop` as usable. Four matches do not say "parked" and offer nothing: `agent-instruction-notes.md:194` and `:327` list what the `pyforge-guild` environment holds, `.claude/docs/bmad-v7-knowledge-base.md:727` says what the verbs read, and `docs/how-to/bootstrap-a-machine-with-steward.md:160` says which checks need them. |
 | V7: the two comments | `T:1881`, `T:2768` | Read against `docs/governance/bmad-module-set.toml` lines 17 to 23 | The module set names seven harnesses and the three install ids `claude-code`, `devin` and `universal`. |
 
 The guard's `loop` rule reads `AGENTS.md`, `CLAUDE.md`, the invariants card, the per-harness files, the on-trigger page

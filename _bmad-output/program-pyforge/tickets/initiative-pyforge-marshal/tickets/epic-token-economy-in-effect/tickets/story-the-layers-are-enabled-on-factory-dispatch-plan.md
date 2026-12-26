@@ -38,7 +38,7 @@ unavailable reason, never `None`). Write under `_bmad-output/projects/pyforge-ma
 literally; `BMAD_ACTIVE_PROJECT=pyforge-marshal` only.
 
 **Never:** Do not enable layers on `factory loop` (Story 33.3). Do not fold
-`read_repo_policy_defaults()` into spin (33.3). Do not run a live fan-out wave (33.8). Do
+`read_repo_policy_defaults()` into `factory loop` (33.3). Do not run a live fan-out wave (33.8). Do
 not change verdict/gate/reviewer behavior — layers-on must be equivalence-safe with the
 off-leg contract.
 

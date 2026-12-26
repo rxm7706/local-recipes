@@ -41,7 +41,7 @@ mechanisms landed with 8.1; each story's deliverable is its demonstration test, 
 frozen 8-1 spec sequenced (`spec-8-1-bidirectional-propagation.md:116-120`); 8.2's test must
 also cover the non-atomic baseline-refresh failure path (`sync.py:869-880`). A stale Tier-3
 `blocked` record for 8.2 predates the AD-5 amendment — clear it at loop-home preflight before
-re-spin.
+the restart.
 
 **RESPEC resolved (`bmad-agent-po`, 2026-08-13 —
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-13/sprint-change-proposal-2026-08-13.md`).** The original 8.4/8.5

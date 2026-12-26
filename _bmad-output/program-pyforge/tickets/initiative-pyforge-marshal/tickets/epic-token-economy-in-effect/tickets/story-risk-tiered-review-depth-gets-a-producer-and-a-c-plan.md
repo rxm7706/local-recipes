@@ -37,7 +37,7 @@ facts and the resolved cycle allowance appear in the gate envelope whenever `--s
 resolves. Absent `declared_low_risk` frontmatter means `false`.
 
 **Never:** No third tier, no CLI flag alternative, no change to `max_followup_reviews`,
-no harness/spin policy render changes in this story (gate evidence only). Do not read
+no harness/loop policy render changes in this story (gate evidence only). Do not read
 spec frontmatter inside `core/gate.py` (AD-4).
 
 ## I/O & Edge-Case Matrix
@@ -84,7 +84,7 @@ spec frontmatter inside `core/gate.py` (AD-4).
 ### 2026-09-09 — Review pass
 - verdicts: 4 findings — high 0, medium 0, low 1, false 3, maybe-false 0
 - findings:
-  - `[false]` `[reject]` Harness/spin not wired — spec Never clause scopes gate evidence only; AC satisfied via envelope
+  - `[false]` `[reject]` Harness/loop not wired — spec Never clause scopes gate evidence only; AC satisfied via envelope
   - `[false]` `[reject]` bmad-agent-po template unchanged — stories-schema documents the key; bmad-agent-dev template is the producer
   - `[low]` `[patch]` Untracked new modules omitted from first diff — spec_low_risk.py and test_spec_low_risk.py included before HALT
   - `[false]` `[reject]` Missing integration with render_policy_toml — explicitly out of scope per intent-contract Never

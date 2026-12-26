@@ -82,7 +82,7 @@ verdict says it plainly: *the fleet is built; it is not switched on.*
 | # | Item | Status | Finding |
 |---|---|---|---|
 | 1.1 | Triggering story | Done | None — the trigger is the Dream's own 2026-09-09 addendum plus batch rows C5/C6. Root causes span shipped Epics 20, 23, 24 and 28, `cli/loop_run.py` vs `cli/dispatch.py` asymmetry, and five stub getters in one adapter. |
-| 1.2 | Problem type | Done | Mixed: *misunderstanding of done* (mechanism ≠ effect — the dominant one), *technical limitation* (spin has no argv to prefix; the dispatch supervisor has no provider meter), *documentation drift* (a Spec's CAP axis colliding with another spine's). Not a newly discovered requirement: every capability here is already contracted. |
+| 1.2 | Problem type | Done | Mixed: *misunderstanding of done* (mechanism ≠ effect — the dominant one), *technical limitation* (`factory loop` has no argv to prefix; the dispatch supervisor has no provider meter), *documentation drift* (a Spec's CAP axis colliding with another spine's). Not a newly discovered requirement: every capability here is already contracted. |
 | 1.3 | Evidence | Done | Dream § *Addendum (2026-09-09)* with file:line for every claim; the fleet-readiness batch § 2.3 C5/C6 and § 2.4 D6/D9; both marshal readiness reports (Tables A/B, Sections C–E), each claim re-verified by the reviewing session (batch § 6). |
 | 2.1 | Current epics completable | Done | Epics 1–32 unchanged; nothing reopened. Epic 30 (`backlog` rows 30.1–30.5 are all `done`) and Epic 31 (31.4/31.5 `backlog`, 31.6 `blocked`) are untouched except 31.4's AC text (§ 4.4). |
 | 2.2 | Epic-level change | Done | **Add Epic 33 — "Token economy in effect."** One epic, not two: every story here is the same act (turn on a capability that is already built) and they share one measurement gate. |
@@ -129,7 +129,7 @@ the on-leg's per-layer rows are null whatever the layers do.
 `1-1-marshal-conformance-smoke`; the off-leg is a re-run of an existing story, not new code).
 33.2 **S** (fold `resolve_wire_wrap` on the dispatch path; the composition site already exists).
 33.3 **M** (`DW-FU-28-2`'s loop-home launcher shim — the only story here that needs a new seam, and
-the one most likely to come back as "spin stays a two-layer engine", which is an acceptable outcome
+the one most likely to come back as "loop stays a two-layer engine", which is an acceptable outcome
 recorded rather than a failure). 33.4 **L** (the publisher; crosses into `django_pyforge` for the
 first time and carries steward 49.8 with it). 33.5 **M**, 33.6 **M**, 33.7 **S**, 33.8 **M**,
 33.9 **S**, 33.10 **S**. Risk **Medium**, concentrated in 33.4 (a new cross-package dependency
@@ -183,7 +183,7 @@ output-compression seeding); savings telemetry is this Spec's **CAP-7**; and run
 > a false-context warn on the dispatch path.
 > **Success:** a station declaring `dispatch.max_parallel = N` forms waves of up to N with no
 > bmad-loop clamp advisory; a station declaring nothing behaves exactly as today (1); the bmad-loop
-> knob continues to govern the spin engine alone.
+> knob continues to govern the loop engine alone.
 
 ### 4.3 `tickets.toml` — Epic 33
 
@@ -231,7 +231,7 @@ Record: `sprint-change-proposal-2026-09-09-token-economy-enablement.md`.
 ### 4.7 Deferred-work ledger
 
 Three entries stop being incidental debt and become story-bound:
-`DW-FU-28-2` (spin is never wrapped) → **33.3**; `DW-FU-28-2-3` (`cli/loop_run.py` does not fold repo
+`DW-FU-28-2` (`factory loop` is never wrapped) → **33.3**; `DW-FU-28-2-3` (`cli/loop_run.py` does not fold repo
 defaults) → **33.3**; `DW-FU-28-2-2` (`headroom wrap` attaches to a running proxy on port 8787, so
 two concurrent wrapped dispatches share the first launcher's CCR store — the fleet-parallel case) →
 **33.8**. `DW-FU-2-8-2` / `DW-FU-2-8-4` (risk-tiered review has no producer and no caller) → **33.5**;
@@ -254,7 +254,7 @@ on it — one publisher, landed once, by whichever of the two dispatches first w
 
 | Role | Responsibility |
 |---|---|
-| Operator (Rxm7706) | Approved as batch § 0 rows C5 + C6. Remaining call: whether 33.3 may close as *"spin stays a two-layer engine"* if the launcher shim proves unavailable — the story is written to accept that as an outcome, recorded, not as a failure. |
+| Operator (Rxm7706) | Approved as batch § 0 rows C5 + C6. Remaining call: whether 33.3 may close as *"loop stays a two-layer engine"* if the launcher shim proves unavailable — the story is written to accept that as an outcome, recorded, not as a failure. |
 | Marshal (owner) | All ten stories. 33.4 jointly with steward 49.8. |
 | Steward | 49.8 lands with 33.4; Epic 49 carries the index row for marshal's effect stories (batch C6). |
 | Doctor | Consumes 33.4's published plane (`sources/marshal.py:544`) and records the incoming surface claim in `spec-pyforge-doctor`'s memlog **before** 33.4's code lands, or `spec-surface-check` reds the merge. 33.7's two watchdogs stay marshal-owned scripts. |
