@@ -7,9 +7,12 @@ owner of the error-to-exit-code projection -- mirroring
 via ``isinstance``, so a narrower subclass can be given its own entry above
 a broader ancestor's without disturbing it.
 
-Herald reaches no remote deck store, so it has no transport error and no exit
-code ``3`` or ``4``. No error message in this package ever carries token
-material.
+Herald reaches no remote deck store: the repository is the only source of
+every deck (HERALD-CAP-4, HERALD-CAP-34, HERALD-CAP-48; herald Story 67.3).
+So the hierarchy has no transport error and no read-back or pagination error,
+and the projection never answers exit code ``3`` or ``4``.
+No error message in this package ever
+carries token material.
 """
 
 from __future__ import annotations

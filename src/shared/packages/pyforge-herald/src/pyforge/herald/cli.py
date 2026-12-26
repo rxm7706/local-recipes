@@ -4,11 +4,15 @@ Moment subcommands, shared global flags, the operator-role write gate, and
 inline help).
 
 ``deck``'s verbs derive, check, publish and export decks from their tracked
-sources under ``presentations/``, the only source of every deck.
+sources under ``presentations/``. The repository is the only source of every
+deck (herald Story 67.3): no verb pulls a deck from a remote store or pushes
+one to it, and each derived file is written into the deck's own
+folder.
 ``progress``/``success``/``notice`` are all real as of Epics
 8/9/10: each is local-storage-backed (``progress.py``/``claims.py``/
 ``notices.py``, all scaled down from the epics doc's live-database/
-webhook/cron design), with an explicit CLI
+webhook/cron design -- a CLI run needs no server and no
+scheduler), with an explicit CLI
 command as the primary, operator-run record-creation path. Epic 13 (Story
 13.4) added a second, HMAC-verified path -- ``webhook.py``'s
 ``on-ship``/``on-pr-close`` ASGI3 handlers, calling straight through to
@@ -1215,7 +1219,8 @@ def _run_progress_update(args: argparse.Namespace, station: str) -> None:
     (AD-16 names ``herald progress --update`` explicitly as a future
     operator-gated write in ``auth.py``'s own docstring). Records today's
     progress from explicit flags -- the scoped-down interpretation of the
-    original AC's "extracted from bmad-loop journal / CI webhook payload"."""
+    original AC's "extracted from bmad-loop journal / CI webhook payload":
+    whoever runs the verb states the values."""
     auth.require_operator_role(auth.resolve_auth_context(), action="herald progress --update")
     _validate_station(station)
     on_date = datetime.now(UTC).date().isoformat()

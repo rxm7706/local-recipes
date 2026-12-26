@@ -2,7 +2,8 @@
 
 The CFE-agent-facing MCP surface, re-authored over the KEDRO APIs directly
 (``KedroSession`` / ``DataCatalog``) — NOT over ``kedro-mcp``, which is
-wrapped-where-helpful, never load-bearing (FR-7, AD-1).
+wrapped-where-helpful, never load-bearing: the surface works with it absent
+(FR-7, AD-1).
 
 Design invariants honored here:
 

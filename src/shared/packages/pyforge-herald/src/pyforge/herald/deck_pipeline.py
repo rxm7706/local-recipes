@@ -15,7 +15,10 @@ derivation, which ``herald deck sync-all`` (``sync_all.py``) composes:
   on disk, which ``sync_all`` fingerprints to tell whether a derive changed
   anything.
 
-The repository is the only source of every deck (herald Story 67.3).
+The repository is the only source of every deck (herald Story 67.3): each
+function here reads the deck's files under ``presentations/<slug>/`` and
+writes there too, and none of them reads a deck from a remote store or
+sends one to it.
 """
 
 from __future__ import annotations
