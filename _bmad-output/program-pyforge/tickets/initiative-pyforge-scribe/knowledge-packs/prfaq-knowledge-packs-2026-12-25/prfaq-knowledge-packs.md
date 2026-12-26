@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: working backwards from its first release"
 template: prfaq
 label: "PRFAQ (Working Backwards)"
-version: 1.2.0
+version: 1.2.1
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -38,7 +38,7 @@ sources:
 > are later releases, and each answer below that touches one says so.
 >
 > The first product's test came before its PRD. This one comes after: the
-> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.4.0, and the operator has
+> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.4.1, and the operator has
 > ruled the channel (17), the harnesses (18 and 24), the first release (19), search (20), the two numbers (21), the
 > name (22), the first offer (23) and three stop rules (25). So this
 > document does not ask what to build. It asks whether the PRD's promise survives being said aloud to a stranger, and
@@ -129,8 +129,9 @@ those, every time. And it never tells you that what a pack says is right.
 **Will it be red all the time?**
 
 That depends on the pins you choose. A pin held with the rule `equal` goes red every time your repository takes a new
-release of the library, patch releases too. A pin held with the rule `floor` stays green while the library moves up,
-and so it also stays silent when a newer version breaks what the pack says. A difference that you accept for a
+release of the library, patch releases too. A pin with the rule `floor` looks at the lowest version that your manifest
+allows, and goes red only when that rises above the version the pack was verified against; so it stays silent when
+your lock takes a newer version that breaks what the pack says. A difference that you accept for a
 reason can be written down as a known gap, with its date; whether new gaps may still be added once a repository is
 set up is not settled. If a check is red too often people stop reading it, so the project counts how many red
 results did lead to a change of text, and holds a third rule ready if that number is low.

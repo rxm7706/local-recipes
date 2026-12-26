@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.4.0
+version: 1.4.1
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -19,6 +19,7 @@ sources:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/reviews/review-prd-2026-12-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/naming-knowledge-packs-2026-12-25/naming-knowledge-packs.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prfaq-knowledge-packs-2026-12-25/prfaq-knowledge-packs.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md
   - docs/how-to/configure-your-coding-agent.md
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md (the first product's PRD, read for form only)"
 ---
@@ -74,7 +75,8 @@ planning folder. The verbs after the command, such as `check`, are placeholders 
 
 One independent session read version 1.0.0 against the Dream, the pattern and the tree, and a second one checked
 version 1.1.0. [Their findings](../reviews/review-prd-2026-12-25.md), and what became of each, are beside this
-document.
+document. The [architecture spine](../arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md)
+fixes what the epics share; its decisions are cited `knowledge-packs:AD-n`.
 
 The **operator** is the person who commissioned the product. The **estate** is the operator's own repositories; this
 one holds the estate's plans. **Scribe** is the estate's work area for its knowledge, and it carries this plan (ruling
@@ -245,6 +247,10 @@ The pattern is steward's to state and this document's to keep. For this product 
 - a release carries the tag `<slug>-YYYY.M.D` and builds that folder's own packages (INV-6), and another repository
   installs the built package, never the path (INV-2);
 - the public source is this repository until the cutover, and the folder moves to `python-foundry` as it is;
+- the folder and the tag carry the `pyforge-` prefix, as the package does: the first product's session reports that
+  the operator ruled this for every product on 2026-12-25 and is writing it into steward's record, which did not hold
+  it on `main` when this was written. So the folder is `src/domains/pyforge-knowledge-packs/` and the tag
+  `pyforge-knowledge-packs-YYYY.M.D`, and the Spec unit keeps its slug;
 - a Story that builds the product carries `flag-exempt: standalone-product`, and the unit's rows in the capability
   ledger get their paragraph in the mode rules when they are minted.
 
@@ -423,8 +429,8 @@ page that lists every pack, every tool and the last proof.
 
 **What travels and what stays.** What is true of the tool must arrive with a pack that another repository takes: its
 records, its questions, its upstream sources and the packages and tools it covers. What is true of the repository
-stays in its registry: where each pin is held, the owner, the known gaps and the wanted tools. Whether the upstream
-sources and the covered packages live in the pack, or in the registry with a copy that `adopt` makes, is the spine's.
+stays in its registry: where each pin is held, the owner, the known gaps and the wanted tools. The spine puts the
+upstream sources and the covered packages in the pack, in a file named `pack.toml` (knowledge-packs:AD-5).
 
 **Where the contract starts, and where it leaves AD-10.** AD-10 was written for this estate; the Dream's Constraints
 say the Spec may change it. The product keeps AD-10's own split between the record, in the pack, and the registry, in
@@ -442,7 +448,7 @@ capabilities and its Stories have it.
 | Snapshots | Under the file name each had in `.claude/docs/`, body unchanged but for the lines that name a sibling snapshot's file | Any file name, directly under `references/` | The old names belong to the estate's move. The specification asks for references one level deep (T4) |
 | The record | `captured`, `refresh`, `verified-against` | Unchanged, and a pack that is no draft names at least one pin in each record and has at least one pin that the repository holds (`E02`, line 4) | A pack with no pin to judge is never judged and reads as current for ever |
 | Questions | `Answer:`, `Source:`, `Expect:`; at least ten; a draft is exempt | Unchanged | |
-| What a pack says of its tool | Upstream sources, and the packages and tools a pack covers, are rows of the registry. A package that the estate's library catalog lacks is a finding | They arrive with a pack that is taken (`E13`). Whether they live in the pack, or in the registry with a copy that `adopt` makes, is the spine's. A package that a pack names and the repository does not use is listed, and is no finding (`E09`, line 2) | They are true of the tool, not of the repository, and a taken pack must not arrive without them. A family pack names packages that not every repository uses |
+| What a pack says of its tool | Upstream sources, and the packages and tools a pack covers, are rows of the registry. A package that the estate's library catalog lacks is a finding | They arrive with a pack that is taken (`E13`): the spine puts them in the pack, in `pack.toml` (knowledge-packs:AD-5). A package that a pack names and the repository does not use is listed, and is no finding (`E09`, line 2) | They are true of the tool, not of the repository, and a taken pack must not arrive without them. A family pack names packages that not every repository uses |
 | The registry | `docs/governance/knowledge-packs.toml`; six kinds of source, each a file of the estate | A path the repository names, with a default the spine sets. Sources are readers: named ones for lock formats, and general ones that follow a key in a TOML, JSON or YAML file, or a pattern in a text file, and that can choose one row of a list by the value of a field | The product cannot know an estate's files. Five of the estate's six kinds are in no package lock (T5); a general reader covers them without naming them |
 | A pin and its places | A lock pin speaks only for the environments and platforms it names | The same rule for every reader: a pin speaks for the places it names. A pin that names none is judged when the reader finds one version, and cannot be judged when it finds several | In most of the lock formats read, one package can stand at several versions by environment, platform, marker, group or path (T2). The rule for one version spares a repository that has one environment |
 | Known gaps | `[[known-gap]]` rows, in "a list that only shrinks" (the companion of SCRIBE-CAP-47) | Unchanged in shape (INV-12). The check fails on a gap that has closed, and no command adds one (INV-14) | The first plan names no mechanism for the shrinking |
@@ -567,7 +573,8 @@ flowchart LR
 
 - **Capabilities:** Install. **Moves:** OKR-2, OKR-4, OKR-6. **Needs:** the channel of ruling 17, PyPI first.
 - **Delivers:** a person installs a built package of a release and runs `pyforge-knowledge-packs init`. The repository then holds a
-  registry and the settings that name the skills root, the link folders and the pages folder. From `E03` on, `init`
+  registry and the settings that name the skills root, the link folders and the pages folder; the spine keeps both in
+  one file (knowledge-packs:AD-4). From `E03` on, `init`
   with a tool's name also lays that tool's pack in draft, which is the Dream's "One command".
 - **Done when:** on a clean fixture repository the installed product answers `--version`, `init` leaves a registry and
   settings, and a second `init` changes nothing.
@@ -891,10 +898,10 @@ stays or changes with it. No file that AD-10 names as a script of this repositor
 
 | Lines | What they become |
 |---|---|
-| SCRIBE-CAP-47 and SCRIBE-REQ-31, one registry, one offline check and one runbook | Stay. The registry is in the product's form at the estate's own path. The check is the installed product's. The one runbook is the estate's page: the estate's settings name it, the check's message names it (INV-8), and it points to the product's page for the general steps. The companion's clause that puts upstream sources in the registry follows the spine's choice |
+| SCRIBE-CAP-47 and SCRIBE-REQ-31, one registry, one offline check and one runbook | Stay. The registry is in the product's form at the estate's own path. The check is the installed product's. The one runbook is the estate's page: the estate's settings name it, the check's message names it (INV-8), and it points to the product's page for the general steps. The companion's clause that puts upstream sources in the registry changes: the spine puts them in the pack (knowledge-packs:AD-5) |
 | SCRIBE-CAP-49 and SCRIBE-REQ-35, one command lays a new pack | Stay. The one command is a task of the estate that calls the product's scaffold and then writes the pack's name into the estate's skill list. The other way is that the estate's skill check learns to read the product's registry; the rewrite of Story 54.1 chooses. Three clauses of the companion change: the script, the template folder, and the refusal of a name that does not end in `-knowledge`, which the estate may keep as a rule of its own task |
 | SCRIBE-CAP-50 and SCRIBE-REQ-37, a pack's questions with and without the pack | Stay. The estate runs the product's proof on the operator's ask and keeps the rows. The companion's rule for a session's tools stands (`E10`, line 3) |
-| DOCTOR-CAP-116 and DOCTOR-REQ-45, name each upstream release no pack has read | Stay. Doctor's source calls the installed product's watch and reports what it says, as advice. The companion's clause that scribe's registry names the upstream sources follows the spine's choice |
+| DOCTOR-CAP-116 and DOCTOR-REQ-45, name each upstream release no pack has read | Stay. Doctor's source calls the installed product's watch and reports what it says, as advice. The companion's clause that scribe's registry names the upstream sources changes: the spine puts them in the pack (knowledge-packs:AD-5) |
 | MARSHL-CAP-315 and MARSHL-REQ-271, `marshal seed` lays the knowledge-pack pattern | Both texts change, because both name four files the seed no longer lays. The seed names the product as a dependency that it verifies and never installs, and tells an adopter the product's first command |
 
 **Two more capabilities, whose companions name a tool the product now holds.** The brief of this document named
@@ -1016,8 +1023,8 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | Decision | Recommendation | What it costs | Who decides | Needed before |
 |---|---|---|---|---|
 | **Clearing the name** (ruling 22) | Search trademark registers, domains and the web for `pyforge-knowledge-packs` before the first release. The name is free in the four package registries that were asked. A project named `pyforge` stands on PyPI, and whose it is was not looked up | A name that must change after a release renames a package, a command and every install line | Operator | The first release |
-| **The unit's slug, folder and tag** | Keep `knowledge-packs` for the Spec unit, the folder `src/domains/knowledge-packs/` and the tag `knowledge-packs-YYYY.M.D`; the package and the command are `pyforge-knowledge-packs` | Two names for one product. Renaming the unit instead touches scribe's ticket, the Dream's file name and the planning folder | Operator | The first code |
-| **The import name** | A top-level module of the product's own, such as `pyforge_knowledge_packs`, outside the estate's `pyforge` namespace, so that INV-1 can be checked. The estate's own command is `pyforge`, with a station after it; the product's command is the one word `pyforge-knowledge-packs` | Inside that namespace the product would be imported as a part of the estate, and the estate's checks that count its `pyforge-<station>` packages would have to tell a product from a station | Architect | The spine |
+| **The folder and the tag** | They carry the prefix, as [What the pattern fixes](#what-the-pattern-fixes) reports. The Spec unit keeps its slug, `knowledge-packs` | If steward's record lands with other words, the spine's decisions on the folder and on the release change with it | Steward's record of the pattern; the operator has ruled it in the first product's session | The first code |
+| **The import name** | Fixed by the spine (knowledge-packs:AD-2): `pyforge_knowledge_packs`, a top-level package outside the estate's `pyforge` namespace. The estate's own command is `pyforge`, with a station after it; the product's command is the one word `pyforge-knowledge-packs` | The estate's checks that count its `pyforge-<station>` packages must tell a product from a station | Architect; steward for the estate's checks | The first code |
 | **The PyPI project and its publisher** (ruling 17) | Register `pyforge-knowledge-packs`, with a publisher entry and an environment for this product alone (T3) | A name that PyPI refuses, or that someone takes first, changes the package's name | Operator | The first release |
 | **What stop rules 1 and 2 lead to** (ruling 25) | As the [press release](../prfaq-knowledge-packs-2026-12-25/prfaq-knowledge-packs.md) rewords them: its triggers are ruled, and what follows each was written for an offer after the third release, which ruling 23 moved to the first | A rule with no agreed consequence is only a count | Operator | The first measurement |
 | **The id prefix** | Six capitals, registered in the capability id map and in steward's test of the prefix table before the first capability line | None, if it comes first | Product owner | The first capability line |
@@ -1026,7 +1033,7 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | **A measure for the upstream watch** | None yet. A candidate: days between an upstream release of a pinned tool and the day a record or a known gap accounts for it | Ruling 12 puts the watch in the product, and only OKR-2 moves when it ships | Product manager, with the operator | Release Prove |
 | **Supported Python versions and systems** | As [Supported](#supported) proposes | A wide range costs test lanes | Architect | The spine |
 | **The readers of the first release** | As `E04`, line 6 proposes | Each reader is code and a fixture to keep; each one left out is a repository that cannot start | Architect | `E04` |
-| **A third rule for a pin** | None until OKR-3 has been measured | An exact pin goes red every time the repository takes a patch release; a floor never goes red on a breaking change | Architect, after three months of the estate's use | Release Show |
+| **A third rule for a pin** | None until OKR-3 has been measured | An exact pin goes red every time the repository takes a patch release. A floor looks only at the lowest version the repository's manifest allows, so it says nothing when the lock takes a version that breaks what the pack says (knowledge-packs:AD-7) | Architect, after three months of the estate's use | Release Show |
 | **Whether adopters publish snapshots** | Let each repository choose (`E08`, line 4) | A published snapshot can hold another project's text | Each repository; the operator for the estate, who ruled (6) | `E08` |
 
 ### Risks to the whole
