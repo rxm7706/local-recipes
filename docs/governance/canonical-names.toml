@@ -56,7 +56,9 @@ records = [
     "*/research/*",
     "*/reviews/*",
     "*retrospective*",
-    "*readiness*",
+    "*readiness-report*",
+    "*readiness-audit*",
+    "*readiness-assessment*",
     "*/rekey-*.md",
     "*/retired-*.md",
     "_bmad-output/program-pyforge/tickets/*/tickets/*",
@@ -77,10 +79,10 @@ records = [
     "*-evidence.md",
     "*epics-regenerable-factory.md",
     "*/test-architecture.md",
-    "*capabilities-pyforge-*.md",
     "*test-design*",
     "*design-thinking-*",
     "*/specs/*-draft.txt",
+    "*campaign-state.yaml",
 ]
 
 # A dated record inside a state document: from a heading that starts with `heading` to the next heading of its
