@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Test execution recipe for whoever writes and runs the tests of the first release, and for the owner who slices it into stories. What to test, how, and what is needed from others.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.14.0, spine 1.6.0, the design's version 1.4.0 and rulings 27 to 107
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.14.0, spine 1.6.0, the design's version 1.4.0 and rulings 27 to 109
 **Author:** Murat, Master Test Architect
 **Status:** Draft
 **Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
@@ -350,7 +350,7 @@ Evidence is stored for each release under one folder named by its commit, `evide
 | Performance: start | Claim to first node ≤10 s at p95 (proposed) | 20 warm reference runs | harness / E2E | `phases.csv` | P2 |
 | Reliability | OKR-5 ≤5 min (Passable); INV-6 | Kill matrix | harness / E2E | `true-state.json` | P1 |
 | Recovery | Old run opens after restore, within 4 hours, with one day lost at most (`E21` lines 9 and 10, *proposed*) | Restore on a clean machine | manual start, scripted check / E2E | `restore.json` | P0 |
-| Accessibility | INV-19, WCAG 2.2 AA | Scan, keyboard walk, two screen-reader walks | axe-core (ruling 102), playwright-python, manual / E2E | `a11y/` with signed walk records | P0 |
+| Accessibility | INV-19, WCAG 2.2 AA | Scan, keyboard walk, two screen-reader walks (none at Run, ruling 109) | axe-core (ruling 102), playwright-python, manual / E2E | `a11y/` with signed walk records | P0 |
 | Maintainability | Import rules; contracts unchanged unless accepted; coverage of P0 and P1 lines | `import-linter`, contract diff, coverage manifest | CI / Unit | `manifest.json` | P1 |
 
 **Missing thresholds or evidence sources:** availability, timer lateness, run caps, store size limits, an accessibility
@@ -403,7 +403,7 @@ second machine, so the driver takes no processor from the one measured. Caps of 
 | Manual WCAG 2.2 checks | Every page type | Reflow at 320 pixels, 24-pixel targets, focus not hidden, sign-in with pasted or auto-filled code | |
 | Screen-reader walk | NVDA with Firefox, VoiceOver with Safari; ends with the listener naming which node failed and why | What a listener gets on those two pairs | Other pairs, or other people |
 
-Needs Windows, in a virtual machine on the workstation, and a Mac, borrowed for a day (ruling 80); neither is part of the estate's lanes. The estate holds Chromium only, so Firefox, Safari and Edge support is checked by hand until those builds are added.
+Release Run makes neither screen-reader walk (ruling 109; `QG-006`). From release Watch on the walks need Windows, in a virtual machine on the workstation, and a Mac, borrowed for a day (ruling 80); neither is part of the estate's lanes. The estate holds Chromium only, so Firefox, Safari and Edge support is checked by hand until those builds are added.
 
 ---
 
@@ -434,7 +434,7 @@ pages or steps, and result; the gate checks that the record exists and names no 
 | `QG-003` | All | A coverage manifest finds a passing test or a signed review for every numbered line of the stage's epics (Run 61, Watch 46, Repeat 44, Prove 18; moved and held lines left out) and every invariant in scope. The list of the lines is `contracts/numbered-lines.toml` in the product's folder (ruling 103). A test names what it covers by a marker, such as `E01.7` or `INV-4` |
 | `QG-004` | All | Every hostile case in scope reports "contained" with its record of the attempt, and its control run reports success |
 | `QG-005` | All | No risk that scores 9 is open; each score-6 risk of the stage has its verification passed or a waiver by the operator with expiry; no open defect fails a P0 or P1 scenario |
-| `QG-006` | All | For every page the stage ships: 0 scan violations in both themes, the keyboard walk passes, and signed screen-reader records exist for both pairs; without a Mac, the record of VoiceOver with Safari is a written waiver that ends before anyone outside the estate is offered the product (ruling 80) |
+| `QG-006` | All | For every page the stage ships: 0 scan violations in both themes, the keyboard walk passes, and signed screen-reader records exist for both pairs; without a Mac, the record of VoiceOver with Safari is a written waiver that ends before anyone outside the estate is offered the product (ruling 80). At Run no screen-reader record is asked: the operator waived both walks on 2026-12-25, for want, in the lead session's reading of that answer, of a Windows or Mac machine; the waiver expires at release Watch, where the records of both pairs cover Run's pages too (ruling 109) |
 | `QG-007` | All | Scans, import rules and contract diffs pass; every lane ran from the installed packages, in a clean environment (ruling 57); every capability's tests ran with its flag on and off; statement coverage of service and client code is at least 80 % `[ASSUMPTION: the usual target; the sources set none]`; evidence names the released commit and lock digest |
 | `QG-008` | Run | Every row of the containment trial passes on each host that it runs on (the Kedro-Viz row at Watch), and every row of the reference run. The row on what a job uses may miss its bar: the record then names what holds without it (django-kedro:AD-9) |
 | `QG-009` | Run | Every kill case reaches a true state within 5 minutes; `seed_gaps` from page and API holds four versions; runs from a terminal, an agent's tool and the weekly job appear as reported; with the service off, the pipeline's exit code is unchanged and it ends at most 5 seconds later; the load test, with four saves at once, at the estate's own load (ruling 35): OKR-7 ≤1 s on the pages that Run has (the live log, and with it OKR-8, comes with `E02`) |
@@ -483,7 +483,7 @@ The PRD's success of the first release on the estate (OKR-10, OKR-11, OKR-12 at 
 | **P0-025** | A run is refused when an input of its fixed request is missing, and the job sees exactly what was fixed (INV-2, `E01` lines 2, 5, django-kedro:AD-11) | API | - | 9 | Missing commit, lock, input version; value from a variable changed after the request; branch moved after request. A scripted door gives the runner another archive, another file and other rows than its orders name: the run fails, for the first two before project code starts. This shows a mix-up caught, and no protection from a gateway that somebody has taken over (ruling 41) |
 | **P0-026** | The store refuses another project's read without a grant and its overwrite or prune always, on both backends (INV-14) | Integration | - | 6 | Catalog that names another project; grant given and taken, by the suite until `E05` (ruling 29) |
 | **P0-027** | A flag that is off refuses its acts and removes no check (INV-20) | API | - | 4 | Walk with each flag off, as an administrator sets it on the command line (ruling 28); nothing newly allowed |
-| **P0-028** | Nothing of the concept repository is published (INV-23, django-kedro:AD-56) | Unit | - | 2 | Name and file-hash search by a script that the operator runs before each push, the first one included, as INV-23 asks (ruling 73); neither the search nor its list is in this public repository, and the list is a private file (django-kedro:AD-56) |
+| **P0-028** | Nothing of the concept repository is published (INV-23, django-kedro:AD-56) | Unit | - | 2 | Name and file-hash search by a script that the operator runs before each push, the first one included, as INV-23 asks (ruling 73), installed as a pre-push hook on the operator's machine (ruling 108); neither the search nor its list is in this public repository, and the list is a private file (django-kedro:AD-56) |
 | **P0-029** | The value of a parameter that the project names as sensitive is stored nowhere (`E03` line 10, `E16` line 13, django-kedro:AD-14, django-kedro:AD-15) | Integration | R-020 | 7 | Form, API, timer and hook to the database. The request is refused and points to the project's secrets; the hook sends the name alone; then a search of database, snapshot and viewer files for the value. A timer whose newest commit names its parameter as sensitive: the value is erased, the name stays, and the third refused start pauses the timer. The code archive may hold a value that the commit itself contains. Harm: a credential in a lasting record |
 | **P0-030** | After a new repository address no secret that was entered for the old one reaches a job until an owner enters it again, and an old commit runs only if a listed branch at the new address holds it (`E20` line 8, `E05` line 11, `E07` line 2, django-kedro:AD-12) | E2E | R-032 | 5 | Two git hosts, and an owner who changes the address (`E01` line 23). `secret-old-address`: a job whose code came from the old address gets an empty entry, and the record names it; one secret entered again reaches the next run; a replay fetches its commit from the new address, or is refused with that cause. Harm: secrets to code from elsewhere |
 | **P0-031** | From `E05` on no new run of a commit that an owner blocked starts, by any way in, until the block is lifted (`E05` line 14, `E07` line 2, ruling 42, django-kedro:AD-46) | E2E | R-032 | 9 | Request from page and API, timer and replay each refused; a `queued` run, and a `waiting` one from seeded rows, end as `cancelled`; one that goes on is not stopped; both acts leave an audit event; the commit runs again after the lift. The block covers neither the commits built on it nor the versions it wrote, and no case claims that it does. Harm: code known to be bad gets the secrets |
@@ -646,7 +646,7 @@ watches disk growth.
 
 ### Before a stage: special hosts and people (~2 working days)
 
-Restore on a clean machine, timed, offline install and OKR-1, trials, screen-reader and keyboard walks, acceptance of
+Restore on a clean machine, timed, offline install and OKR-1, trials, keyboard walks, screen-reader walks (from Watch, ruling 109), acceptance of
 visual differences, review records.
 
 **Where CI lives:** the product's lanes are defined in its folder, which stands in this repository until it moves (ruling
@@ -693,7 +693,7 @@ that starts them yet, because the estate has no runner of its own (ruling 59).
 | A runner of the estate's own on that machine | Steward | Open: the operator says what it waits for | Rulings 48, 59 and 60 |
 | Second machine, a virtual machine on the workstation, run by hand (ruling 79) | Operator | End of Run | R-044 |
 | axe-core added to the catalog, its licence checked (ruling 102) | Steward | Run | `QG-006` |
-| Windows in a virtual machine and a borrowed Mac for screen-reader walks, or a waiver for the Mac (ruling 80) | Operator | Run | `QG-006` |
+| Windows in a virtual machine and a borrowed Mac for screen-reader walks, or a waiver for the Mac (ruling 80); Run's walks are waived (ruling 109) | Operator | Watch | `QG-006` |
 | Independent run counter in the reference project | Atlas (rulings 105 and 106) | End of Run | OKR-11 |
 | Product lock with Python 3.11 to 3.13 and pandas 2 and 3 (ruling 74) | Steward | Run | R-042 |
 
@@ -707,7 +707,7 @@ The estate holds `pytest`, `pytest-django`, `pytest-xdist`, `pytest-split`, `pyt
 | --- | --- | --- | --- |
 | Podman (host package) | Every container lane | Test hosts | Ready on the workstation; not in the catalog |
 | axe-core, vendored | Automated accessibility | Chosen (ruling 102); licence check and a catalog entry | Pending |
-| NVDA on Windows, VoiceOver on a Mac | Screen-reader walks | A Windows virtual machine, a borrowed Mac and a person (ruling 80) | Pending |
+| NVDA on Windows, VoiceOver on a Mac | Screen-reader walks | A Windows virtual machine, a borrowed Mac and a person (ruling 80), from Watch on (ruling 109) | Pending |
 | Firefox and WebKit builds; Edge; Safari | Supported browsers | Catalog recipe or manual | Pending |
 | `pytest-timeout` | Bound hanging tests | Catalog | Pending |
 | `hypothesis` | Generated frames, door messages, histories | Catalog | Pending |
@@ -722,7 +722,7 @@ The estate holds `pytest`, `pytest-django`, `pytest-xdist`, `pytest-split`, `pyt
 **Access requests needed:**
 
 - [ ] A second virtual machine for the end of Run, which the operator runs by hand (ruling 79). Ruling 48 settles the virtual machine of the trials. What the estate's own runner waits for is open (rulings 59 and 60)
-- [ ] Windows in a virtual machine and a borrowed Mac for the walks, or the Mac's waiver (ruling 80)
+- [ ] From release Watch on: Windows in a virtual machine and a borrowed Mac for the screen-reader walks, or the Mac's waiver (rulings 80 and 109)
 - [ ] The estate's identity provider for one manual pass with offline access
 
 ---

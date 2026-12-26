@@ -611,6 +611,8 @@ screen-reader walk through the same five, with NVDA in Firefox and VoiceOver in 
 saying which node failed and why. [ASSUMPTION: these two pairs] The scan is `axe-core` (ruling 102). The first walk is
 made in Windows in a virtual machine and the second on a borrowed Mac, or has a written waiver that ends before anyone
 outside the estate is offered the product (ruling 80).
+ Release Run
+makes neither screen-reader walk: the operator waived both, and they are due at release Watch (ruling 109).
 
 ## Key Screens
 

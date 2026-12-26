@@ -62,9 +62,9 @@ folder that holds this plan.
 **For** the people who will design this, slice it into tickets and build it. It builds on five documents:
 
 - the Dream, [Every Kedro run can be watched, repeated and proved](../../../../../../docs/dreams/django-kedro.md). Its
-  107 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) are settled, and
+  109 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) are settled, and
   "ruling 11" here means number 11 there. Rulings 27 to 38 were given on 2026-12-24, after the review of this document,
-  rulings 39 to 42 on the same day, after the review of the spine, and rulings 43 to 107 on 2026-12-25;
+  rulings 39 to 42 on the same day, after the review of the spine, and rulings 43 to 109 on 2026-12-25;
 - the [architecture spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md), whose
   architecture decisions (AD) are cited as `django-kedro:AD-n`, because a bare `AD-n` in this initiative is steward's
   own;
@@ -224,7 +224,7 @@ user, what its own people show is a finding and fails no build.
 | People read the pages correctly: which run made a figure, what changed, what was only reported | Watched sessions, Design tasks passed (OKR-13) | It falls below Passable, once ten people from outside have been watched |
 | Every refusal says why and what to do next | A test for each refusal code (INV-30) | One code has no reason or no next act |
 | No page claims more than the service knows | A test with a cut connection, and one with a reported run (INV-24; `E02`, line 7) | A page says "running" with no time or source |
-| A keyboard or a screen reader is enough | A scan, a keyboard walk and a screen-reader walk (INV-19) | One step of a journey cannot be finished |
+| A keyboard or a screen reader is enough | A scan, a keyboard walk and a screen-reader walk (INV-19). Release Run has no screen-reader walk: it is waived until release Watch (ruling 109) | One step of a journey cannot be finished |
 | Every page uses the design's tokens and matches its five moments | A build check on the design's tokens, and a visual comparison of its [five moments](../ux-system-django-kedro-2026-12-23/EXPERIENCE.md#key-screens) in both themes at 1440, 820 and 375 pixels (INV-31) | One value comes from outside the tokens, or a difference that nobody accepted |
 | With every optional part off, the pages are whole | The same comparison with every flag off (`E17`, line 3) | A page shows a gap, a greyed control or the name of a part |
 
@@ -431,7 +431,9 @@ django-kedro:AD-26, django-kedro:AD-27).
 - **INV-19 — Usable by keyboard and screen reader:** The console shall meet level AA of the Web Content Accessibility
   Guidelines 2.2 on every page of its own. A page that Kedro-Viz or a dashboard draws is not its own, and the console
   says so before it opens one. *Check: an automated scan of every page, a keyboard-only walk and a screen-reader walk
-  through the console steps of the journeys, each release.*
+  through the console steps of the journeys, each release. Release Run makes no screen-reader walk: the operator waived
+  both on 2026-12-25, for want, in the lead session's reading of that answer, of a Windows or Mac machine, and they are due at release Watch
+  (ruling 109).*
 - **INV-20 — Behind a flag:** WHILE the flag of a capability is off, the service shall refuse the acts of that
   capability, with every permission, approval and audit check still in force. A capability here is a part, or a group of
   acts, that has one flag ([Extension points](#extension-points)). *Check: turn each flag off in turn; its acts are
@@ -452,7 +454,8 @@ django-kedro:AD-26, django-kedro:AD-27).
   (ruling 73). The script and its list stay outside the public repository, and the list is a private file, so that the
   check does not publish the names. It takes the place of a scan on every merge. A session writes the script, and only
   the operator writes and holds the list (ruling 75). A person also reads the first commit and large additions (ruling
-  100). Whether the script also runs before a push that an agent or another person makes is open.*
+  100). The script is installed as a pre-push hook on that machine, so every push from it runs the check, an agent
+  session's too, and a pull request that anyone else made waits for the operator's own run (ruling 108).*
 - **INV-24 — Observed or reported:** The service shall mark each fact in a run record as observed by the service or as
   reported to it (django-kedro:AD-18). *Check: a hook that sends a false result; the record shows the result as reported, on every
   page and in every export.*
@@ -2041,7 +2044,7 @@ The last column says when each one is needed. "Dream 3" means question 3 of the 
 | How far to slice before the trials are read | Ruling 55: the thin path and all four epics of Run, which are steward's five Run epics. What may be built before then does not change (ruling 30), and a trial's result may rewrite a Story |
 | Whether Stories are cut before the product has a name | Ruling 56: yes, with `[NAME]` in its place. The name came later the same day (ruling 65) |
 | Name (Dream 2) | Rulings 65 to 68 and 71: the package is `pyforge-pipeline-workbench`, with the estate's brand as a prefix, as every product's package has it. The folder, the command that a person types and the start of a release's tag are the same. The client's package is `pyforge-pipeline-workbench-client`, and the command comes with it (71). The two packages are imported as `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client` (71). In a title and on a page the name is PyForge Pipeline Workbench. The lead session reads ruling 65 as changing ruling 5, which asked for a new brand. None of the names of the [naming study](../naming-django-kedro-2026-12-23/naming-django-kedro.md) was taken. What is still to do is a row of the [table above](#decisions-someone-must-take) |
-| Where people report a security problem, and in what time it is answered | Ruling 72: through GitHub's private vulnerability reporting on this repository, with no e-mail address needed, and within 14 days. The setting was not turned on when the ruling was given. Turning it on is the operator's act, due with the first public code, which since ruling 57 is the first code |
+| Where people report a security problem, and in what time it is answered | Ruling 72: through GitHub's private vulnerability reporting on this repository, with no e-mail address needed, and within 14 days. The setting was not turned on when the ruling was given. The operator has turned it on since: the GitHub API answered that it is enabled on 2026-12-25. Story 174.1 checks it |
 | Where the product is built | Ruling 57, which changes ruling 4, and ruling 60: in this repository, in one folder with its own manifest, lock and tests, and in no repository of its own. The folder imports nothing of the estate and reads nothing outside itself, and every test lane runs from the installed packages (django-kedro:AD-56). The lanes that a hosted runner can do start in a CI job of their own, only when the folder changes, and the lock carries test environments for Python 3.11 to 3.13 and pandas 2 and 3 (ruling 74). It later moves to the foundry as it is (ruling 64). Its releases carry tags of their own (ruling 62). What every product of the estate shares is in [steward's record](../../../../../../docs/dreams/pyforge-steward.md#2026-12-25--a-product-is-built-here-stands-alone-and-moves-as-it-is) |
 | A tier for products (rest of Dream 1) | Ruling 61: none. This plan stays a Spec unit under steward |
 | Who counts the runs for Runs on record (OKR-11) | Ruling 105: the reference project's station, atlas, builds the counter, as a small hook of its own that adds one line to a file at the start of each run and uses nothing of the product. A count by the product's hook would read 100% whatever the hook missed. Ruling 106: atlas gets one epic with two Stories for it, the reporting hook and the counter |

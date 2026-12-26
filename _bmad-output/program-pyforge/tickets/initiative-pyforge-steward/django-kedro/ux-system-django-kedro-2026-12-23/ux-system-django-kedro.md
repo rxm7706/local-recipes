@@ -135,7 +135,7 @@ states, the four, the questions of a receipt, and the record.
 - State changes are announced, gathered to at most one message every five seconds. Log lines are not.
 - No toasts, no single-key shortcuts, no hover-only controls, no greyed buttons.
 - [The floor](EXPERIENCE.md#accessibility-floor) gives the focus order and the keyboard path of each moment, and adds a walk
-  with a screen reader to each release's checks.
+  with a screen reader to each release's checks; release Run makes none (ruling 109).
 
 ## Key system flows
 

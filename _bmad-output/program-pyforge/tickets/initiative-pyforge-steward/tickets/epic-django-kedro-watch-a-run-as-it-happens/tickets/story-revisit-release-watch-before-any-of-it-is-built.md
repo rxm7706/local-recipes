@@ -34,3 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 - It changes tickets and no code. It waits on release Run through 178.12, which waits on 178.11.
 - The Stories of this release are drafts until this act is done: the lead session's choice under ruling 69 of the Dream.
+- The screen-reader walks of release Run's pages, waived by ruling 109 of the Dream, are due at release Watch, and no Story of this release is written to make them: this act names the Story that does.

@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Architectural concerns, testability gaps and NFR requirements for the team that will build the first release. It is a contract between test design and engineering on what must exist before test development begins.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.14.0, spine 1.6.0, the design's version 1.4.0 and rulings 27 to 107
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.14.0, spine 1.6.0, the design's version 1.4.0 and rulings 27 to 109
 **Author:** Murat, Master Test Architect
 **Status:** Architecture Review Pending
 **Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
@@ -136,7 +136,7 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 | **R-004** | DATA | A figure or version names a run that did not make it, so a reviewer follows a false path [OKR-14 counter-metric] | 2 | 3 | **6** | Ledger keys and "latest" rules | `E19`, `E04` | Run |
 | **R-005** | DATA | A replay reports a match that is not one, or a miss with no cause, so the record is believed wrongly [OKR-4] | 2 | 3 | **6** | Pins at the door, one digest | `E07` | Repeat |
 | **R-006** | TECH | A run still shows `running` after its processes are gone, and blocks later runs that write the same dataset [OKR-5; django-kedro:AD-17, django-kedro:AD-22] | 2 | 3 | **6** | Repair loop | `E01` | Run |
-| **R-011** | BUS | The console shuts out a keyboard or screen-reader user: no scanner and no screen reader has been run [open accessibility failures; design] | 2 | 3 | **6** | Scanner chosen, walks each stage | Design, epic owners | Run |
+| **R-011** | BUS | The console shuts out a keyboard or screen-reader user: no scanner and no screen reader has been run [open accessibility failures; design] | 2 | 3 | **6** | Scanner chosen, walks each stage (no screen-reader walk at Run, ruling 109) | Design, epic owners | Run |
 | **R-013** | BUS | A page, record or bundle says more than the service knows: reported read as observed, a stale `running`, a replay read as a promise [interface bar; INV-24] | 2 | 3 | **6** | Mark on every field and view | `E16`, `E08` | Run |
 | **R-015** | SEC | Project code escapes its job and reaches a service file, secret or database: isolation is untried, and each run has a container and no virtual machine [containment trial; ruling 40] | 3 | 3 | **9** | Containment trial | `E01` | Before Run |
 | **R-017** | DATA | A stored value, type or column comes back changed: a plain JSON round trip changed integer, date and missing values [store trial; JSONB risk] | 3 | 3 | **9** | Closed type list, refuse the rest | `E04` | Repeat |
@@ -390,6 +390,8 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 3. Ship each state with the names, roles and live regions that the walks check.
 
 **Owner:** design and epic owners. **Timeline:** each stage from Run. **Status:** Planned. **Verification:** `QG-006`.
+For Run the screen-reader walks are waived by the operator until release Watch (ruling 109), which is the waiver with
+expiry that `QG-005` asks for a risk that scores 6.
 
 #### R-013: the product claims more than it knows (Score: 6) - HIGH
 
@@ -632,8 +634,9 @@ grants (ruling 29).
    required before the containment trial. `E16` is built beside it (ruling 30).
 2. The virtual machine of the trials (ruling 48) - required before the trials. A second virtual machine, which the
    operator runs by hand (ruling 79) - required before Run is declared done.
-3. The accessibility scanner (ruling 102), Windows with NVDA in a virtual machine, and a borrowed Mac with VoiceOver or
-   a written waiver (ruling 80) - required before Run is declared done.
+3. The accessibility scanner (ruling 102) - required before Run is declared done. Windows with NVDA in a virtual
+   machine, and a borrowed Mac with VoiceOver or a written waiver (ruling 80) - required before Watch is declared done,
+   because Run's screen-reader walks are waived until then (ruling 109).
 4. The estate provider's offline access (spine open question) - required before Repeat.
 
 #### Risks to Plan

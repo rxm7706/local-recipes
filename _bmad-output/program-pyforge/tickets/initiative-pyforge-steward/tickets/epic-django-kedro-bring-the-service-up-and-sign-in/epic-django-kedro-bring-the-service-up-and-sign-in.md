@@ -79,7 +79,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 - A machine that holds only the prerequisites reaches a signed-in, empty list of projects, and shows the same page after a restart; the time taken is on record against the bands of OKR-1.
 - Every operation is refused, through every way in, to an anonymous caller and to anyone without a grant (INV-7, INV-8).
 - No role changes or deletes an audit event, through the product or in the database (INV-16).
-- The scan, the keyboard walk and the signed screen-reader walk pass for every page this epic ships (INV-19; gate `QG-006`).
+- The scan and the keyboard walk pass for every page this epic ships; the screen-reader walks are waived for release Run and are due at release Watch (ruling 109) (INV-19; gate `QG-006`).
 - Each of the PRD's 14 numbered lines under `E22` has a passing check (gate `QG-003`).
 
 ## Boundaries
@@ -109,3 +109,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Decision: 2026-12-25, later the same day — this epic is cut into Stories. Stories 175.1 to 175.8 are what `E16` needs, in the product owner's reading, and are built beside the thin path; 175.9 to 175.15 wait for Story 174.30. Line 1 of `E22` stands in Epic 174 as `E22-L01`. The pages of 175.3, 175.4, 175.6 and 175.7 come before the operator's second look, because the first real page of `E16` cannot be reached without them; those of 175.10 and 175.13 come after it (ruling 47). `E22-M1` ends its clock at the signed-in list of projects, and Epic 176 at a finished sample run. The risk stays high, as that of its Stories.
 - Not carried here: 2026-12-25 — parts of the sources that this epic's lines name come later and are not built here: the sign-in through the provider of line 6 of `E22`, the invitations of line 9, and the widening of line 12.
 - Decision: 2026-12-25, after the operator's list for release Run — rulings 82, 85 to 90, 100 and 102 answer the questions that held the Stories of this epic. Two are left. The walks of 175.15 wait for the Windows machine and the Mac (ruling 80). The pages of 175.10, 175.12 and 175.13 wait for the operator's second look at Story 177.5 (rulings 47 and 91), and keep it as their question: Epic 177 comes later in the build order and waits on this epic, so an `after` on 177.5 would be a conflict of order.
+- Decision: 2026-12-25, after ruling 109 — the screen-reader walks of 175.15 are waived for release Run, so that question has gone. One is left: the pages of 175.10, 175.12 and 175.13 wait for the operator's second look at Story 177.5.

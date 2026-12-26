@@ -556,6 +556,20 @@ words of these 31 are the list's and not the operator's.
 107. **The size of release Run.** Above which size is the first release cut? Nothing to decide now. The operator
      sets the number in Story 174.30, with the estimate beside it.
 
+Rulings 108 and 109 were given on 2026-12-25 in answer to two questions. Each is the operator's choice among the
+options offered, and each line quoted is that option's line.
+
+108. **The check before an agent's push.** "The private-proof scan runs before each push you make. Should it also run
+     before a push that an agent session makes from your machine?" "Yes, a git hook (Recommended)", line: "Installed
+     as a pre-push hook on this machine, so every push from it runs the scan, agents included. Anyone else's pull
+     request waits for your own run." The scan is the script of rulings 73 and 75.
+109. **The screen-reader walks of release Run.** "The screen-reader walks need Windows (NVDA) and a Mac (VoiceOver).
+     Which is true?" "Waive both walks", line: "No screen-reader walk in release Run; dated waiver, due at the next
+     release." The walks are those of Stories 175.15, 176.22, 177.11 and 178.10. The waiver is dated 2026-12-25, its
+     owner is the operator and it expires at the next release, Watch. Its reason, in the lead session's reading of the
+     answer: the operator has no Windows or Mac machine to walk on in release Run. Keyboard walks, scans and every
+     other check stay. For release Run this takes the place of ruling 80, which stands from release Watch on.
+
 Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
 operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
 the study's words from the casting floor and the workshop, the operator answered: "why so much focus on cert and
@@ -815,3 +829,11 @@ An agent may propose a description or a term; a person accepts it, and the recor
   Windows machine and the Mac for the four screen-reader walks. Counsel still reads the rule on personal data
   before kept files ship. Atlas owes an epic with two Stories. Nothing is built. The record of the review lists
   what each file still owes.
+- **2026-12-25, rulings 108 and 109.** The check for the earlier private proof is to be installed as a pre-push hook on
+  the operator's machine, so every push from it runs the scan, an agent session's too, and anyone else's pull
+  request waits for the operator's own run. Release Run makes no screen-reader walk: both walks are waived until
+  release Watch. PRD `INV-19` and `INV-23`, the spine, the design, the test design, steward's ticket, the Run epics
+  and their Stories carry the two rulings. Three Stories of release Run keep a question, the second look at the
+  first real page (175.10, 175.12 and 175.13). Nothing is built.
+- **2026-12-25, private vulnerability reporting is on.** The operator turned the setting of ruling 72 on. The lead
+  session read it from the GitHub API that day: enabled for this repository. Story 174.1 still checks it.

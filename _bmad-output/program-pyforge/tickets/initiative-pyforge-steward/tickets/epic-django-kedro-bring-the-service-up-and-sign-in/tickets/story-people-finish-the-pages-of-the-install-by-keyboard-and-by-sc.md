@@ -1,7 +1,7 @@
 ---
 id: 15
 type: story
-title: "People finish the pages of the install by keyboard and by screen reader"
+title: "People finish the pages of the install by keyboard"
 parent: epic-django-kedro-bring-the-service-up-and-sign-in
 covers: [DJKDRO-CAP-11]
 invariants: [INV-19]
@@ -13,15 +13,15 @@ risk: medium
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
-# People finish the pages of the install by keyboard and by screen reader
+# People finish the pages of the install by keyboard
 
 ## Description
 
-People walk every page of the install by keyboard and by screen reader and sign the record, and what they find is fixed. Every step on those pages can then be finished by either.
+People walk every page of the install by keyboard and sign the record, and what they find is fixed. Every step on those pages can be finished by keyboard and by screen reader (INV-19). The walk by screen reader is waived for release Run (ruling 109).
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault is fixed here and gets a test; the tests of `P0-003` for the epic's pages stay green; the pages are sign-in, 'Not here', set-up, Your page, the list of projects, the form that registers one, and the label at the foot of every page of a trial install; the scan of each, in both themes, finds nothing (INV-19); a keyboard walk through each ends, with focus in the design's order, from the skip link to the page in reading order, and no trap; a screen-reader walk is made with NVDA in Firefox and with VoiceOver in Safari (proposed), and every step can be finished; the walk with NVDA is made in Windows in a virtual machine and the one with VoiceOver on a borrowed Mac; without a Mac that one walk has a written waiver that ends before anyone outside the estate is offered the product (ruling 80); each walk leaves a signed record with commit, date, pages and result, and none names a failure (`QG-006`); every page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault is fixed here and gets a test; the tests of `P0-003` for the epic's pages stay green; the pages are sign-in, 'Not here', set-up, Your page, the list of projects, the form that registers one, and the label at the foot of every page of a trial install; the scan of each, in both themes, finds nothing (INV-19); a keyboard walk through each ends, with focus in the design's order, from the skip link to the page in reading order, and no trap; the screen-reader walks with NVDA and with VoiceOver are waived for release Run under ruling 109 and are due at release Watch; the keyboard walk leaves a signed record with commit, date, pages and result, and it names no failure (`QG-006`); every page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator says that the Windows virtual machine for the walk with NVDA stands, and which Mac is borrowed for the walk with VoiceOver or that its waiver is written (ruling 80)
+- Decision: 2026-12-25 — ruling 109 of `docs/dreams/django-kedro.md`: "No screen-reader walk in release Run; dated waiver, due at the next release." The operator owns the waiver; its reason, in the lead session's reading of the answer, is that the operator has no Windows or Mac machine to walk on in release Run; it expires at release Watch. The question about the two machines has left the Unknown line.

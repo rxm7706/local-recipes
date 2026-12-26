@@ -1256,6 +1256,8 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
   so the script runs before that one too. The script and its list stay outside this repository, which would publish
   them, and the list is a private file. A session writes the script, and only the operator writes and holds the list
   (ruling 75). A person also reads the first commit and large additions (ruling 100).
+  The script is installed as a pre-push hook on that machine, so every push from it runs the check, an agent
+  session's too, and a pull request that anyone else made waits for the operator's own run (ruling 108).
 
 ### django-kedro:AD-57 — Kedro sits behind one adapter, from release 1.9.0 [ADOPTED]
 
@@ -1944,7 +1946,8 @@ Outside teams (OKR-2) waits for the estate's own use (ruling 14).
 - **Operations:** an upgrade from the last release and back; a restore on a clean machine, timed; the load test, with
   four saves at once. Releases Run, Watch and Repeat run it at the estate's own load, and Prove at the PRD's reference
   load (ruling 35).
-- **People and supply:** the accessibility scan with a keyboard and a screen-reader walk; `osv-scanner`, `bandit` and
+- **People and supply:** the accessibility scan with a keyboard and a screen-reader walk (release Run
+  has no screen-reader walk, ruling 109); `osv-scanner`, `bandit` and
   a secret scan; the package list and the signature.
 
 ### The reference project

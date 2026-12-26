@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 9319087af525173b
+source_fingerprint: f7a0d47c81b2fe56
 story_count: 1044
 test_file_count: 218
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `9319087af525173b`
+- **Source fingerprint:** `f7a0d47c81b2fe56`
 
 ## Risk Assessment
 
@@ -1209,7 +1209,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 175.12 | An administrator who lost the second factor gets back in from the machine | none observed |
 | 175.13 | A person makes, lists and ends API tokens that reach no further than their ow... | none observed |
 | 175.14 | A build fails on a licence key, a paid tier or another party's mark | none observed |
-| 175.15 | People finish the pages of the install by keyboard and by screen reader | none observed |
+| 175.15 | People finish the pages of the install by keyboard | none observed |
 | 176.1 | A registration counts only when the service has fetched the project | none observed |
 | 176.2 | An owner says on which branches a commit may run | none observed |
 | 176.3 | A person starts a pipeline at a commit from its page | none observed |
@@ -1231,7 +1231,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 176.19 | A hostile project is contained while the service goes on answering | none observed |
 | 176.20 | The sample project finishes on a clean machine, and the minutes are on record | none observed |
 | 176.21 | The reference project's pipelines run here, and the equal ones are counted | none observed |
-| 176.22 | People finish the pages of a run by keyboard and by screen reader | none observed |
+| 176.22 | People finish the pages of a run by keyboard | none observed |
 | 176.23 | People say what the service did not check of a reported run | none observed |
 | 177.1 | A project's reporting token can report on that project and do nothing else | none observed |
 | 177.2 | The service takes a run's reports and marks each fact as reported | none observed |
@@ -1243,7 +1243,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 177.8 | Reports from the release before are accepted | none observed |
 | 177.9 | An owner handles a project's reporting tokens on its access page | none observed |
 | 177.10 | A week of the reference project's runs stands beside the project's own count | none observed |
-| 177.11 | People read the pages of reported runs by keyboard and by screen reader | none observed |
+| 177.11 | People read the pages of reported runs by keyboard | none observed |
 | 178.1 | A run leaves one version of each dataset it finished, and none of the rest | none observed |
 | 178.2 | A run finds the fixed version of each input at its usual path | none observed |
 | 178.3 | A dataset's page lists its versions and the run that made each | none observed |

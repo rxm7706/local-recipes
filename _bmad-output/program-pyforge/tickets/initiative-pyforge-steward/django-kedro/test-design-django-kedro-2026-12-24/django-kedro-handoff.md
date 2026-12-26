@@ -54,7 +54,7 @@ Gate texts are in the QA document's Exit Criteria.
 
 | Epic | Gates | Before its first Story |
 | --- | --- | --- |
-| E22 | QG-001 to QG-007 | Access matrix (django-kedro:AD-59). The trademark search of the PRD's decision *Name* falls before the first release (ruling 70). The check of INV-23 falls earlier: the operator runs it before each push, from the first code on (ruling 73, django-kedro:AD-56) |
+| E22 | QG-001 to QG-007 | Access matrix (django-kedro:AD-59). The trademark search of the PRD's decision *Name* falls before the first release (ruling 70). The check of INV-23 falls earlier: the operator runs it before each push, from the first code on (ruling 73, django-kedro:AD-56), as a pre-push hook on the operator's machine (ruling 108) |
 | E01 | QG-001 to QG-009 | Thin path, containment trial, reference run |
 | E16 | QG-001 to QG-003, QG-009 | No trial. It is built beside the thin path, with the sign-in and registration it needs from `E22` (ruling 30) |
 | E19 | QG-001 to QG-003, QG-009 | Reference run |
