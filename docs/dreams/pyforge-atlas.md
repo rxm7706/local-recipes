@@ -29,6 +29,13 @@ checkpointing, TTL, validation, lineage, and scheduling for free.
   it describes **the migration**, which is what this bullet is about. Read
   as a station total it is fourteen epics and ~56 stories behind; see the next
   bullet.)*
+- **The station has grown well past the migration** *(added 2026-09-09, fleet
+  readiness pass)*: **94 story keys across 24 epics**
+  (`sprint-status-ledger.yaml`; 142 ledger rows once the epic and
+  retrospective rows are counted), adding the query-plane faces (Epic 20),
+  catalog expansion and self-containment (21), Vizro identity parity (22),
+  the complete zero-deferred export (23), the MCP face (24) and the
+  realization-gate effect stories (25).
 - Boring Semantic Layer models, a Vizro dashboard — ~~8 pages + factory-status
   live; the full 28-CLI page inventory is deliberately deferred, `DW-D2-1`~~
   *(written 2026-08-02; **superseded 2026-09-09**, fleet readiness pass: the
@@ -72,7 +79,12 @@ dashboard.
 Atlas's project directory (`_bmad-output/projects/pyforge-atlas/`) is also the planning home for three
 separate, substantial initiatives. None is a capability of Atlas's own `conda_forge_atlas` pipeline —
 `spec-pyforge-atlas`'s own CAP-1..CAP-17 (the shipped migration) are untouched by any of the three.
-Upstream-discovery, the third initiative below, remains genuinely untouched.
+**Update (2026-08-02):** two of the three — Unity Data Stack and Wasm Analytics Stack — had their own
+separate Spec/PRD/Architecture chains until an explicit user decision this same day overrode this
+repo's default dream-level-only consolidation convention: their full chains were folded into Atlas's
+own single brief/PRD/Architecture/Spec as `## Satellite:` sections (capabilities renumbered
+`CAP-18`..`CAP-31`, architecture invariants renumbered `AD-24`..`AD-56`). Upstream-discovery, the
+third initiative below, remains genuinely untouched.
 
 - **unity-data-stack** — an enterprise Python-first, air-gap-first
   innersource monorepo platform: one workspace lock across native and PyPI
@@ -139,7 +151,12 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   satellites' narrative into § The estate Atlas hosts above. Each satellite
   dream now carries a superseding blockquote and `status: archived` /
   `archived-reason: absorbed`.
-- This supersedes the same-day dream-level-only note above for these two —
+- **2026-08-02 (same day, explicit user override)** — full chain consolidation
+  for two of the three: Unity Data Stack's and Wasm Analytics Stack's own
+  Spec/PRD/Architecture were folded into Atlas's single
+  brief/PRD/architecture/Spec (capabilities renumbered `CAP-18`..`CAP-31`,
+  architecture invariants renumbered `AD-24`..`AD-56`). This supersedes the
+  same-day dream-level-only note above for these two —
   upstream-discovery's own chain remains untouched and continues
   independently.
 - **2026-08-02 (Dream-coverage audit, this pass)** — audited the just-merged
@@ -147,7 +164,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   execution weight (epics/sprint-status/code) or genuine unscheduled intent
   that this Dream didn't yet name, per the repo's Dream-first convention.
   Checked all 17 primary CAPs/23 ADs plus all 14 satellite CAPs
-  (`CAP-18`..`CAP-31`) against `tickets.toml`, `tickets.toml`, and
+  (`CAP-18`..`CAP-31`) against `tickets.toml` and
   `src/shared/packages/pyforge-atlas/` (grep for `unity`, `wasi`,
   `componentize-py`, `wasmtime`, `basilisk`): confirmed zero epics/stories/
   code for both satellites (matches this Dream's own "no epics/stories, no
@@ -165,17 +182,30 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
 
 - **2026-09-09** — Fleet readiness pass, verified against live code at `fe4025ea90`. `realized`
   **re-confirmed under the exercised gate** — the Kedro pipelines, the MCP face, the BSL models
-  and the Vizro board all run. One unreached surface was found on a sibling Dream and retired the
-  same day — see atlas-query-dashboards. Cross-station residue for steward:
-  `docs/dreams/README.md` still describes this Dream as "waves 0–H shipped, PRs #58–#105",
-  accurate for the migration and roughly 99 stories and 14 epics behind the station.
+  and the Vizro board all run. Two body claims are behind the station and are corrected here
+  rather than silently: (1) "38/38 stories, 100%" (§ What is real) is a correct historical
+  statement about the **Kedro/Dagster/DuckDB migration only** — the station now carries **94
+  story keys across 24 epics** (`sprint-status-ledger.yaml`; 142 ledger rows once the epic and
+  retrospective rows are counted — a distinction worth keeping, since the readiness pass and
+  the decision batch both quote the row count as a story count), adding the query-plane faces
+  (20), catalog expansion and self-containment (21), Vizro identity parity (22), the complete
+  zero-deferred export (23) and the MCP face (24); (2) "a Vizro dashboard (8 pages +
+  factory-status live; the full 28-CLI page inventory is deliberately deferred, `DW-D2-1`)" is
+  **stale** — `DW-D2-1` reads `status: closed`, the inventory shipped via Stories 20.5 and
+  21.9, and `dashboard/app.py`'s `PAGE_INVENTORY` now carries 34 page definitions, gated by
+  `dashboard-dryrun` and served by `pixi run -e local-recipes dashboard-serve`. One unreached
+  surface was found on a sibling Dream and retired the same day — see atlas-query-dashboards.
+  Cross-station residue for steward: `docs/dreams/README.md` still describes this Dream as
+  "waves 0–H shipped, PRs #58–#105", accurate for the migration and roughly 99 stories and 14
+  epics behind the station.
 - **2026-09-28 (night) — Proposed: Atlas keeps each scanned repo's dependency history, so a fix
   knows when a dependency arrived and which other repos carry it.** Source: the Warden Dream's
-  entry of the same day. **What exists:** Atlas's datasets cover all of conda-forge:
-  `core_dependencies`, the `sbom_*` entry pipeline and the OSV offline store. Nothing holds one
-  repo's manifests across its commits, and nothing holds a fleet of enterprise repos. **The
-  tool:** `git-pkgs` (MIT; v0.20.0, 2026-09-04) walks a repo's history into SQLite (`git pkgs
-  init`). Two caveats:
+  entry of the same day. That is the security-scanning intake, whose Phase 2 persists a
+  `dependency_graphs` table per repo and commit. **What exists:** Atlas's datasets cover all of
+  conda-forge: `core_dependencies`, the `sbom_*` entry pipeline and the OSV offline store.
+  Nothing holds one repo's manifests across its commits, and nothing holds a fleet of
+  enterprise repos. **The tool:** `git-pkgs` (MIT; v0.20.0, 2026-09-04) walks a repo's history
+  into SQLite (`git pkgs init`). Two caveats:
   - It installs git hooks by default.
   - Its `manifests` parser has no `pixi.toml` / `pixi.lock` support (upstream issue #79), and
     pixi is the estate's main format.
@@ -201,7 +231,8 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   its JSON output) and deleted, and `git` / `git pkgs` run through `pyforge.core.process`.
 - **2026-09-29 — Recorded, not specced: Atlas computes the definition-of-done verdict for the
   PyPI-to-conda-forge campaign.** Source: a read of `OT-FT-CDO/pypi-to-conda-forge` (`0456572`, pushed
-  2026-09-24; the operator owns the org). That repo files one tracking issue per package (1,000 filed
+  2026-09-24; the operator owns the org). This is the last unfolded item of the external-repos
+  analysis of 2026-08-22. That repo files one tracking issue per package (1,000 filed
   against `ot-ai/mgmt-wf-python-modernization`, about 3,650 to go), and `file_issues.py` ticks four
   definition-of-done boxes from live data:
   1. the package is on conda-forge, and its PyPI-to-conda mapping is correct;
@@ -341,7 +372,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   `lint-types` job and `pr-preflight` both run the existing `mypy` task in `pyforge-foundry-full`, so the same drift
   reds the next PR that adds it instead of waiting for the laptop gate.
   **Constraints:**
-  - A `fix` story: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), and no the initiative ticket change.
+  - A `fix` story: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), and no initiative ticket change.
   - Typed call sites first. An override only where mypy cannot type the call, per module and per error code (the
     2026-09-20 baseline rule), never `ignore_errors`. No inline `# type: ignore`: with `warn_unused_ignores` on, one that
     `pyforge-foundry-full` needs is an `unused-ignore` error in `pyforge-guild`.
@@ -686,7 +717,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   Spec constraint. They keep their arrows until the operator picks a source.
   **Constraints:**
   - a chore under `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-3 (the station fold procedure),
-    with no CAP, no flag, no the initiative ticket change and no detector change;
+    with no CAP, no flag, no initiative ticket change and no detector change;
   - only arrow text moves: no FR number, title or body;
   - the Unity and Wasm satellite FRs, whose ids collide with the kernel's, are a separate decision (a renumbering, as
     Story 39.2, only on an operator ruling).
@@ -880,11 +911,18 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   statement of code changes in 53.3 and no coverage floor is lowered; `DW-atlas-46-1-3` and `DW-atlas-46-1-8` keep
   their blocker and Story 24.2's key stays `blocked`.
 - **2026-11-26 (the exit codes are held to their declared domain, and the status page reads the tracked ledger) —
-  Found and ruled:** atlas's exit codes are Kedro's, with one constant in `__main__.py`, and declared nowhere outside
-  atlas. **Ruled** (operator ruling of 2026-11-26, on the convention gaps the removed cross-fleet section of the
+  Found and ruled:** atlas's exit codes are Kedro's, with one constant in `__main__.py`, and declared nowhere
+  outside atlas. The same read found the dashboard's factory-status page reading the gitignored Tier-3 feed, which
+  a fresh clone and CI do not have, so the page's status rows are empty everywhere but an operator's checkout; and
+  `admission.py` counting seven MCP `run_*` tools where the server registers more. **Ruled** (operator ruling of
+  2026-11-26, on the convention gaps the removed cross-fleet section of the
   dossier listed: "rederive the open convention gaps and fix them all", then, on the list of those that need no
   further ruling, "Yes, start them"). Steward's Dream entry of the same date declares the `atlas` exit-code domain
-  (spec-pyforge-steward:CAP-184, amended). **Constraints:** no exit number changes; no flag. Owner
+  (spec-pyforge-steward:CAP-184, amended). **For atlas:** this entry binds `spec-pyforge-atlas` (the Vizro boards,
+  CAP-69, realized with no text change) and decomposes as Epic 54, one story: a meta-test holds
+  `__main__.EXIT_USAGE` to the `atlas` domain; the factory-status page reads the tracked
+  `sprint-status-ledger.yaml`, the same shape, and labels its rows with the file it read; and `admission.py` names
+  the tools without a count. **Constraints:** no exit number changes; no flag. Owner
   `spec-pyforge-atlas`.
 - **2026-11-28 (the sample's skill-description finding reaches atlas) — Found:** the 2026-11-28 sample accepted S60:
   atlas's skill description reads as telling the persona not to use it, though the persona must consult it. **Ruled**
@@ -917,7 +955,7 @@ Folded topic Dreams: artifactory-download-intelligence, atlas-kedro-catalog-expa
 
 ## 2026-10-26 — An enterprise Artifactory mirror's own download telemetry joins the universe picture (folded from artifactory-download-intelligence)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 ## An enterprise Artifactory mirror's own download telemetry joins the universe picture
 
@@ -1026,7 +1064,10 @@ eligibility provenance)
   Substantially re-scoped from the source's own framing after checking atlas's actual
   `pypi_intelligence` pipeline directly (`nodes.py`'s Phase C/C.5/D/H/O/P/R) rather than assuming
   the source dream's premise that this capability doesn't exist yet — it mostly does, at greater
-  scale than the source dream's own v1.
+  scale than the source dream's own v1. Only the Artifactory-telemetry join and the
+  internal/private-package flag it enables are genuinely new; everything else the source dream
+  described is already atlas's, checked line by line against real code rather than trusted from
+  the source's own "What it owns" list.
 - **2026-08-14** — Spec authored (spec-artifactory-download-intelligence, pyforge-atlas) per
   operator decision: mock-first injectable — no named instance; AQL adapter + internal/private
   flag join Phase C's identity space through _http.py's auth chain, mock-verified; live wiring
@@ -1048,7 +1089,7 @@ eligibility provenance)
 
 ## 2026-10-26 — Expand the Atlas Kedro catalog so live indexes match the packaging inventory (folded from atlas-kedro-catalog-expansion)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 ## Expand the Atlas Kedro catalog — self-contained, inventory-aligned
 
@@ -1397,7 +1438,6 @@ Story 22.5 parity gate, then optional deprecation (22.6).
 | UX port | Search/filter/four-pane fidelity after numeric parity (22.2–22.3) |
 | Canvas removal | 22.6 only after 22.5 green |
 
-
 ### Epic 23 — Complete export, zero deferred (CAP-8)
 
 Closes the dream with **no data slices left in `scripts/`**.
@@ -1432,6 +1472,7 @@ Required columns: `core_python_package_name`, `platform_env_count`,
 
 Epic 22 steady state: Vizro reads **23.5** complete export (22.1 quartet bridge until then).
 
+Spec companion: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/complete-export-contract.md`.
 
 ### Open questions (remaining for `bmad-agent-po` only if implementation surprises)
 
@@ -1485,7 +1526,7 @@ no verification/ranking merge logic. Excel workbook never required.
 
 ## 2026-10-26 — A query against the atlas DB becomes an interactive dashboard, no SPA framework (folded from atlas-query-dashboards)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 ## A query against the atlas DB becomes an interactive dashboard, no SPA framework
 
@@ -1620,7 +1661,7 @@ realized, not a dependency)
 
 ## 2026-10-26 — Build a conda-forge packaging inventory from scratch as a continuous intake engine (folded from conda-forge-packaging-inventory-operations)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 ## Build a conda-forge packaging inventory from scratch as a continuous intake engine
 
@@ -2094,7 +2135,7 @@ packaging-factory · upstream-discovery · [[pyforge-atlas]] · [[pyforge-mason]
 
 ## 2026-10-26 — A normalized data model and REST API pattern, waiting for a PyForge-native subject (folded from enterprise-data-models-and-apis)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 ## A normalized data model and REST API pattern, waiting for a PyForge-native subject
 
@@ -2215,7 +2256,7 @@ subject exists)
 
 ## 2026-10-26 — Atlas's own Kedro tooling gap — skills, viz publishing, IDE integration (folded from kedro-org-tooling-adoption)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 ## Atlas's own Kedro tooling gap — skills, viz publishing, IDE integration
 
@@ -2329,7 +2370,7 @@ instance of that Dream's own problem statement).
 
 ## 2026-10-26 — Microsoft org sweep — audit one upstream org, package what is missing (folded from microsoft-org-sweep)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 ## Microsoft org sweep — the org-scale packaging audit
 
@@ -2358,10 +2399,11 @@ would have executed it) · [[pyforge-atlas]] (the discovery engine).
 ### Realization log
 
 - **2026-06** — org audit scoped, ~10–14 recipes identified across 3 waves.
+- **2026-07-25** — **ARCHIVED (absorbed)** into trendshift Track B during the Dream-lifecycle reconciliation.
 
 ## 2026-10-26 — Dream — PyForge Atlas Intelligence Platform (folded from pyforge-atlas-intelligence-platform)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 > **Superseded.** This Dream restates scope already fully realized by
 > [`docs/dreams/pyforge-atlas.md`](pyforge-atlas.md) (status: realized) and its shipped
@@ -2430,7 +2472,7 @@ Atlas is done when:
 
 ## 2026-10-26 — Unity Data Stack — the enterprise innersource platform (folded from unity-data-stack)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 > **Superseded and fully consolidated.** This Dream's narrative now lives in
 > [`docs/dreams/pyforge-atlas.md`](pyforge-atlas.md) § *The estate Atlas hosts*, which names Unity Data Stack as a
@@ -2487,7 +2529,7 @@ enterprise-airgap (the deployment posture) · packaging-factory
 
 ## 2026-10-26 — Upstream discovery — package it before it's asked for (folded from upstream-discovery)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 > **Superseded (narrative only).** This Dream's narrative now lives in
 > [`docs/dreams/pyforge-atlas.md`](pyforge-atlas.md) § *The estate Atlas
@@ -2542,7 +2584,7 @@ out, recipes drafted while the hype is still warm.
 
 ## 2026-10-26 — The "Corporate Brain" CMS atlas's own WikiSyncer has been waiting to push to (folded from wagtail-corporate-brain)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 ## The "Corporate Brain" CMS atlas's own WikiSyncer has been waiting to push to
 
@@ -2673,7 +2715,7 @@ code before drafting" discipline)
 
 ## 2026-10-26 — WASM Data Stack (folded from wasm-analytics-stack)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 44.1).*
 
 > **Superseded and fully consolidated.** This Dream's narrative now lives in
 > [`docs/dreams/pyforge-atlas.md`](pyforge-atlas.md) § *The estate Atlas hosts*, which names the Wasm Analytics Stack
@@ -2762,7 +2804,10 @@ full-scope `pr-preflight` exit 0.
 
 ## 2026-12-07 — Atlas's converted history passes v7's rules
 
-- Atlas had no lane in that plan: steward's Stories 165.6 and 165.11 carry atlas's readers, and no capability of
+- **2026-12-07 (atlas's converted history passes v7's rules) — Ruled for the estate; planned for atlas; held:**
+  steward's entry of this date, "The operator answers what the plan of the move to BMAD v7 left open"
+  (`docs/dreams/pyforge-steward.md`), records the operator's rulings (s) to (bf) on that plan. Atlas had no lane
+  in that plan: steward's Stories 165.6 and 165.11 carry atlas's readers, and no capability of
   `spec-pyforge-atlas` moves. This entry is atlas's own chain entry for the one part of those rulings that is new
   work in atlas's store, the rewrite of its converted history. It plans. It changes no code, no capability text,
   no story spec and no ledger status. **Ruled**, by the labels the operator picked, as steward's entry records
@@ -2834,17 +2879,19 @@ full-scope `pr-preflight` exit 0.
   no code, no capability text, no story spec and no ledger status. **Story 54.2, "Atlas's factory-status page reads
   the ticket tree"** (type chore, no flag, risk low; covers `ATLAS-CAP-8`, whose text has the factory-status page
   honest about its state, and `ATLAS-CAP-69`, whose text lists `factory-status` among the twelve wired boards;
-  `after` none). It closes `DW-steward-165-6` (open, medium). The two paths run on through
-  `dashboard/app.py:921-932`, `:1014-1015` and `:1331-1332`, `dashboard/static_export.py:248-249` and `:281-282`, and
-  fourteen files of atlas's source and tests in all, in code or in a comment. **What the Story builds:** the frame
-  reads `pyforge.core.ticket_tree.read_statuses(root, "atlas")` and the initiative ticket's `status`, through one
-  `planning_root` parameter in place of the two paths; the tests build their fixtures with
-  `pyforge.testing_kit.ticket_store`; the six baseline rows leave; `contract.md`'s row "The planning tree" and the
+  `after` none). It closes `DW-steward-165-6` (open, medium). **The gap** (read in this tree at `a19a4a270c` on
+  2026-12-17): `dashboard/factory_status.py:63-69` (`_default_paths`) names two files that do not exist, so
+  `build_factory_status_frame` (:109-139) finds neither and the page lists its build-stamp row only. The two paths
+  run on through `dashboard/app.py:921-932`, `:1014-1015` and `:1331-1332`, `dashboard/static_export.py:248-249` and
+  `:281-282`, and fourteen files of atlas's source and tests in all, in code or in a comment. **What the Story
+  builds:** the frame reads `pyforge.core.ticket_tree.read_statuses(root, "atlas")` and the initiative ticket's
+  `status`, through one `planning_root` parameter in place of the two paths; the tests build their fixtures with
+  `pyforge.testing_kit.ticket_store`; `contract.md`'s row "The planning tree" and the
   `dashboard-dryrun` task description say so. Its Thens are a new test red first, the atlas unit and dashboard
   integration suites, `dashboard-dryrun`, and `canonical-names-check` at exit 0. **Why it waits on nothing:**
   `read_statuses` (marshal Story 139.1), the kit's ticket-store builder (139.3 and 139.23) and the guard with its
-  baseline (steward 165.4 and 165.6) are all `done`. The six baseline rows wait on it, not it on a sibling, so
-  `after` is empty. It waits on the operator alone. **Decisions of the lead session** (made under the operator's
+  baseline (steward 165.4 and 165.6) are all `done`. It waits on no sibling, so `after` is empty. It waits on the
+  operator alone. **Decisions of the lead session** (made under the operator's
   standing word, ruling (cd), 'Pre-approve, keep final gate (Recommended)'; they are not the operator's words):
   1. The port is a Story of its own, not a part of steward's 165.6, because it changes atlas's source (steward's
      Dream entry of 2026-12-12, decision 2).
@@ -2868,7 +2915,10 @@ full-scope `pr-preflight` exit 0.
 ## 2026-12-17 — Atlas's Story 54.2 is `done`: the factory-status page reads the ticket tree
 
 Atlas's Story 54.2 (Epic 54) is built, reviewed and `done` on the wave-3 integration branch of the move to BMAD v7,
-`bmad-v7-wave-3-2026-12-17`, released by operator ruling (cs).
+`bmad-v7-wave-3-2026-12-17`, released by operator ruling (cs). The factory-status page takes one `planning_root`
+and builds its frame from the build stamp (row 0, AD-17), one row for each ticket
+`pyforge.core.ticket_tree.read_statuses` gives for atlas, and the initiative ticket's own `status`; on the real
+tree the frame holds 185 rows.
 
 Its one full review, by a separate session (operator ruling (bx)), passed it with no send-back and four low deferrals.
 These are decisions of the lead session, made on 2026-12-17 under the operator's standing word of 2026-12-11,
