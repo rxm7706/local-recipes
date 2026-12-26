@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-1, TRIAL-R05]
 invariants: [INV-1]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-architecture.md]
 after: [4]
-refined: false
+refined: true
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ One function of the database moves a run from state to state, and writes who mov
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the table of run states and of the marks that the service sets pass (this Story's part of `P0-004`); each move in the spine's table of run states is made from its old state by the component that the table names, and leaves a row with mover, reason and time; any other move is refused and leaves no row, a move out of an end state included; of two callers that move one run out of the same state at once, one succeeds and the other is refused; each group of facts in the record carries `observed` or `reported`, which the service sets, and a caller who tries to set it is refused; the tests of the module `record` pass on reported runs with the module `engine` left out, an import rule refuses `engine` and `gateway` there, and the list of modules of a process that has loaded `record` names neither Kedro nor a project's code (INV-1); the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the table of run states and of the marks that the service sets pass (this Story's part of `P0-004`); each move in the spine's table of run states is made from its old state by the component that the table names, and leaves a row with mover, reason and time; any other move is refused and leaves no row, a move out of an end state included; of two callers that move one run out of the same state at once, one succeeds and the other is refused; each group of facts in the record carries `observed` or `reported`, which the service sets, and a caller who tries to set it is refused; the tests of the module `record` pass on reported runs with the module `engine` left out, an import rule refuses `engine` and `gateway` there, and the list of modules of a process that has loaded `record` names neither Kedro nor a project's code (INV-1); `pixi run test 174.7`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -33,6 +34,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says whether the spine takes the six testability seams
 - This is the first form of the module `record`, which never imports the engine (`django-kedro:AD-3`). Epic 177 builds on the same record.
 - Check beyond the criteria: the record has room for a dispatch id, which the first release keeps for a later orchestrator (source: the spine, section Consistency conventions).
+- Of the six seams of `django-kedro:AD-72` (ruling 81) this Story needs the one clock, the named failure point at the claim, and the stored time of the claim. Which Story builds which is the product owner's reading.

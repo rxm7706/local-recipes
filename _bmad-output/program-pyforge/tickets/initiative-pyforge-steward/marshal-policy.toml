@@ -2363,6 +2363,59 @@ verify_commands = [
   "src/platform/config/startup/stage_one.py",
   "src/platform/tests/test_broker_tls_verified.py",
 ]
+# Epics 174 to 178, release Run of the product `pyforge-pipeline-workbench` (docs/dreams/django-kedro.md), added 2026-12-26.
+# Their Stories change the product's own folder, which the station's default surface does not hold, so without these
+# entries the scope check reports each of them (MRS-GATE-012 under the default `warn` mode; a refusal only under `hard`). 174 also holds the planning folder, because Story 174.30
+# brings the spine, the PRD and the Stories in line with the trials. Each Story file declares its own `surface` in the
+# same letters, since a Story is held to the globs that stand in both.
+# Two paths of the product join these five entries on the branch of Story 174.1, which creates them: `src/domains/pyforge-pipeline-workbench/**`
+# and `.github/workflows/pyforge-pipeline-workbench*.yml`. A glob that matches no tracked file yet reds marshal's policy-glob test.
+"174" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md",
+  "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/**",
+  "docs/dreams/django-kedro.md",
+  "scripts/pixi_version_registry.py",
+]
+"175" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md",
+  "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "docs/reference/library-llms-full.md",
+]
+"176" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md",
+  "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"177" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md",
+  "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"178" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md",
+  "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+]
 
 # dispatch (Story 85.1 / CAP-286 knobs), added 2026-10-13: steward's verify-fix turn gets 45 minutes, not the
 # 15-minute default. pyforge-steward-test alone runs ~4 minutes (2482 tests), so a fix turn that must re-run it two or

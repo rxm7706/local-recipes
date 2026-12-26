@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-8, DJKDRO-CAP-11, E16-L10]
 invariants: [INV-19, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: [1, 5]
-refined: false
+refined: true
 hitl: false
 risk: low
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ A project owner makes, lists and ends the project's reporting tokens on its Acce
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the Access page and of its acts on a token pass (this Story's part of `P1-029`); the cases through the API, which 177.1 built, stay green; the Access page lists the project's reporting tokens, each with its name, what it may do, the day it expires, which is one year ahead at most, and a control that ends it; a new token is shown once, as an id to copy, with the words that it cannot be shown again, that it stays out of the repository and that it can report runs of this project and nothing else; after a token is ended on the page the next report with it is refused; making a token and ending one on the page each leave an audit event; a person who is no owner of the project is shown no token and can make or end none; until `E05` the page says that nobody else has an account; the scan of the page, in both themes, finds nothing and the keyboard walk ends (INV-19); the page works with scripts off, live updates excepted, and no request leaves for another origin; the build check on the tokens passes (INV-31); the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the Access page and of its acts on a token pass (this Story's part of `P1-029`); the cases through the API, which 177.1 built, stay green; the Access page lists the project's reporting tokens, each with its name, what it may do, the day it expires, which is one year ahead at most, and a control that ends it; a new token is shown once, as an id to copy, with the words that it cannot be shown again, that it stays out of the repository and that it can report runs of this project and nothing else; after a token is ended on the page the next report with it is refused; making a token and ending one on the page each leave an audit event; a person who is no owner of the project is shown no token and can make or end none; until `E05` the page says that nobody else has an account; the scan of the page, in both themes, finds nothing and the keyboard walk ends (INV-19); the page works with scripts off, live updates excepted, and no request leaves for another origin; the build check on the tokens passes (INV-31); `pixi run test 177.9`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -34,7 +35,3 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, its state access
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, the table Sketches that are behind, the row that names Access
 - dream — docs/dreams/django-kedro.md, section Operator rulings, rulings 46 and 47
-
-## Notes
-
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)

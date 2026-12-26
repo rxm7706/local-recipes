@@ -1,27 +1,28 @@
 ---
 id: 15
 type: story
-title: "People finish the pages of the install by keyboard and by screen reader"
+title: "People finish the pages of the install by keyboard"
 parent: epic-django-kedro-bring-the-service-up-and-sign-in
 covers: [DJKDRO-CAP-11]
 invariants: [INV-19]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
 after: [10, 11, 12, 13, 14]
-refined: false
+refined: true
 hitl: true
 risk: medium
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
-# People finish the pages of the install by keyboard and by screen reader
+# People finish the pages of the install by keyboard
 
 ## Description
 
-People walk every page of the install by keyboard and by screen reader and sign the record, and what they find is fixed. Every step on those pages can then be finished by either.
+People walk every page of the install by keyboard and sign the record, and what they find is fixed. Every step on those pages can be finished by keyboard (INV-19). Whether each can be finished by screen reader is not checked in release Run, because that walk is waived (ruling 109).
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault is fixed here and gets a test; the tests of `P0-003` for the epic's pages stay green; the pages are sign-in, 'Not here', set-up, Your page, the list of projects, the form that registers one, and the label at the foot of every page of a trial install; the scan of each, in both themes, finds nothing (INV-19); a keyboard walk through each ends, with focus in the design's order, from the skip link to the page in reading order, and no trap; a screen-reader walk is made with NVDA in Firefox and with VoiceOver in Safari (proposed), and every step can be finished; each walk leaves a signed record with commit, date, pages and result, and none names a failure (`QG-006`); every page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault is fixed here and gets a test; the tests of `P0-003` for the epic's pages stay green; the pages are sign-in, 'Not here', set-up, Your page, the list of projects, the form that registers one, and the label at the foot of every page of a trial install; the scan of each, in both themes, finds nothing (INV-19); a keyboard walk through each ends, with focus in the design's order, from the skip link to the page in reading order, and no trap; the screen-reader walks with NVDA and with VoiceOver are waived for release Run under ruling 109 and are due at release Watch; the keyboard walk leaves a signed record in `evidence/<commit>/reviews/` of the product's folder, which the operator commits (ruling 113), with commit, date, pages and result, and it names no failure (`QG-006`); every page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; `pixi run check-record`, the command of 174.33, exits 0 on the record of the walk; `pixi run test`, the task of 174.1 in the product's folder, exits 0 at the commit that the record names; once a fault has given this Story a test, `pixi run test 175.15` exits 0 too, and a run that then collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -34,4 +35,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator says who lends a Windows machine and a Mac for the screen-reader walks; steward says which accessibility scanner joins the library catalog
+- Unknown: The operator says who walks the pages of the install by keyboard, and signs the record.
+- Decision: 2026-12-25 — ruling 109 of `docs/dreams/django-kedro.md`: "No screen-reader walk in release Run; dated waiver, due at the next release." The operator owns the waiver; its reason, in the lead session's reading of the answer, is that the operator has no Windows or Mac machine to walk on in release Run; it expires at release Watch. The question about the two machines has left the Unknown line.

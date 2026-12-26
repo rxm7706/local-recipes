@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-1, TRIAL-R27]
 invariants: [INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md]
 after: [9, 12, 20, 21]
-refined: false
+refined: true
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ A run that sends more through its door, or prints more, than its quotas allow is
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of each quota of the door and of the log, and of its name in the record pass (this Story's part of `P1-010`); for each quota of a run that is executed here, in the table of `django-kedro:AD-60`, but those on rows, which come with `E04`, and the one on the files of the workspace, which the kernel holds, a sample passes the default (proposed) and gets what the table says; the record names the quota each time; an honest run beside each sample ends with all its versions and its whole log (INV-5); nothing that a job sends resets or raises its own count; every sample of this Story that fills a disk, floods or starts processes without end runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of each quota of the door and of the log, and of its name in the record pass (this Story's part of `P1-010`); for each quota of a run that is executed here, in the table of `django-kedro:AD-60`, but those on rows, which come with `E04`, and the one on the files of the workspace, which the kernel holds, a sample passes the default (proposed) and gets what the table says; the record names the quota each time; an honest run beside each sample ends with all its versions and its whole log (INV-5); nothing that a job sends resets or raises its own count; every sample of this Story that fills a disk, floods or starts processes without end runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included (ruling 77); on the disposable machine, `pixi run test-machine 174.22`, the task of 174.2 in the product's folder, runs every test of this Story and exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

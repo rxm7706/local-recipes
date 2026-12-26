@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-2, E22-L04, E22-L08]
 invariants: [INV-11]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md]
 after: ['174.2', '174.5']
-refined: false
+refined: true
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ Each install creates its own secrets on the machine and refuses to start while o
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a start with an example value or a missing secret and of an answer over TLS with a certificate pass (this Story's part of `P1-013` and `P0-013`); every secret of the service is created on the machine at install, and two installs share no secret value (E22-L04); no file of a release holds a secret that an install uses; a start with any example value that the documents list is refused, and so is a start with a secret that is missing, with the reason and one next act (INV-11); with no certificate and no trusted proxy configured, the service answers on the loopback address, and a request from the other of the two hosts of ruling 48 gets no answer (E22-L08); with a certificate that the test makes when it runs, that request is answered over TLS, and no private key stands in the tree; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a start with an example value or a missing secret and of an answer over TLS with a certificate pass (this Story's part of `P1-013` and `P0-013`); every secret of the service is created on the machine at install, and two installs share no secret value (E22-L04); no file of a release holds a secret that an install uses; a start with any example value that the documents list is refused, and so is a start with a secret that is missing, with the reason and one next act (INV-11); with no certificate and no trusted proxy configured, the service answers on the loopback address, and a request from the other of the two hosts of ruling 48 gets no answer (E22-L08); with a certificate that the test makes when it runs, that request is answered over TLS, and no private key stands in the tree; `pixi run test 175.2`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

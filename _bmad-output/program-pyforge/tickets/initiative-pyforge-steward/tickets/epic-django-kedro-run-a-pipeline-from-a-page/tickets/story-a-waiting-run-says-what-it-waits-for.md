@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-5, DJKDRO-CAP-10, E01-L13]
 invariants: [INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/watch.html]
 after: [8]
-refined: false
+refined: true
 hitl: false
 risk: medium
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ A run that waits for memory says so on its page and in the API, with its place i
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the place and the reason on the page and in the API, of the projects' turns in the short lane and of the refusal after a check that timed out pass; the memory cases of `P1-010` and the time limit of `P1-033`, which 174.17 and 174.15 built, stay green; on the reference machine a fourth run at the default memory limit waits, and its page and the API give its place in the queue and say that the limits of the live runs fill the memory that runs have here; it starts once one of the live runs has ended; a smaller run behind one that waits for memory waits too and does not pass it (`django-kedro:AD-22`); the reason is given in memory and not in places, whatever the sketch shows; a check that never ends is ended at its time limit, the next job of the short lane then runs, and the request that needed the check is refused with that reason and one next act (INV-30); in the short lane the projects take turns, and a request whose results are kept does not wait for it; the test lane built the product's packages, installed them into a clean environment and ran from there; the scan of the page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the place and the reason on the page and in the API, of the projects' turns in the short lane and of the refusal after a check that timed out pass; the memory cases of `P1-010` and the time limit of `P1-033`, which 174.17 and 174.15 built, stay green; on the reference machine a fourth run at the default memory limit waits, and its page and the API give its place in the queue and say that the limits of the live runs fill the memory that runs have here; it starts once one of the live runs has ended; a smaller run behind one that waits for memory waits too and does not pass it (`django-kedro:AD-22`); the reason is given in memory and not in places, whatever the sketch shows; a check that never ends is ended at its time limit, the next job of the short lane then runs, and the request that needed the check is refused with that reason and one next act (INV-30); in the short lane the projects take turns, and a request whose results are kept does not wait for it; `pixi run test 176.13`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there; the scan of the page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
 
 ## References
 
@@ -35,5 +36,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)
 - Stories of other epics that this one names: 174.17, *A requested run is fixed first, and then claimed by memory*; 174.15, *A check job says what a project holds, and the service loads none of it*.

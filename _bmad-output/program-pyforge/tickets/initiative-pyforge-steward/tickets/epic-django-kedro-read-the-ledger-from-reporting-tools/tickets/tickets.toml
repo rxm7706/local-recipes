@@ -1,0 +1,95 @@
+[[entry]]
+id = 1
+type = "story"
+title = "An owner publishes a dataset as a typed view of its latest version"
+description = "A published dataset stands in PostgreSQL as one view of its latest version, with that version's columns and types, so that a reporting tool reads it without knowing how the store keeps it."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a first publication, of a version with a new column and of a replay after a publication pass; publishing a dataset is an operation of the service that leaves an audit event, and it makes one view for that dataset in the schema `published`, which the store owns; one view holds one dataset; the view holds the rows of the dataset's latest version, as many as the ledger row counts, with its column names, order and types; after a version that adds a column, the view shows the new column, taken from that version and from nowhere else (E13-L04); a version of a replay, a version of a failed run and a pending version never stand in a view (`E07` line 5, `django-kedro:AD-32`); a person with no grant on the project is refused to publish (INV-7); where the registry names a flag for publishing a dataset, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-34", "E13-L04"]
+invariants = ["INV-7"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = ["204.1"]
+hitl = false
+risk = "high"
+unknown = "the product manager says who may publish a dataset and withdraw a publication, which datasets can be published, and whether a view names the run and version that it shows; the architect says how a view is built of a dataset that DuckLake holds"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E13: Read the ledger from reporting tools, *Delivers* and line 4", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E07: Replay a run and see what changed, line 5", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-32`, `django-kedro:AD-33`, `django-kedro:AD-36`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What the storage specification becomes, the row of typed views"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A refreshed view is swapped in whole, and a reader never waits or sees half"
+description = "For each new latest version the store builds the new view beside the old one, with its indexes and read rights, and puts it in the old one's place in one step."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a reader that queries without a pause while a view is swapped pass; a new latest version of a published dataset builds a second view beside the first, with its indexes and read rights, and gives it the first one's name in one transaction, with no act by a person; a reader that queries without a pause during the swap gets no error, and each answer holds wholly the old version or wholly the new one, never none and never a part; after the swap the same role reads the new version, with the same rights as before and no more; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-34", "E13-L03"]
+invariants = ["INV-7"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "the architect says which indexes a view has"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E13: Read the ledger from reporting tools, line 3", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-36`"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "A view that cannot be built leaves the data and the old view, and the run page says why"
+description = "IF a version's view fails to build, the version is kept, the earlier view goes on answering, and the run's page shows the failure and its cause."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a version whose columns break the view pass; a run writes a version whose columns break the view: the version is held, loads as any other and keeps its ledger row, and the earlier view stands and still answers with the earlier version (E13-L01); the run page shows that the view failed, its cause and one next act, and the API gives the same (E13-L02, INV-30); a later version whose view builds takes the place of the old view; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-34", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "E13-L01", "E13-L02"]
+invariants = ["INV-19", "INV-30", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md"]
+after = [2]
+hitl = false
+risk = "medium"
+unknown = "the product manager says whether a view that fails changes anything about the state of its run; the designer says how the run page shows a failed view, which no sketch holds"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E13: Read the ledger from reporting tools, lines 1 and 2", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-30", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-36`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, sections State Patterns and Accessibility Floor"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "A reader's database role sees the published views and nothing else"
+description = "A command on the machine makes a PostgreSQL role for one grant holder, and that role reads the published views its holder may see and nothing else in the database."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a reader role that reaches for the store's own tables, for the service's tables and for another project's view pass; a command on the machine makes a PostgreSQL role for one grant holder and leaves an audit event; that role reads the published views of the datasets on which its holder holds a grant; it is refused the ledger, the row tables, the service's tables and each view of a dataset on which its holder holds none (INV-7, INV-14); the role can write, change and create nothing; granting a right changes the right of the holder's role in the same operation; no role, password or connection string stands in a log, a page or a run record; where the registry names a flag for a reader role, that call answers `capability_off` while the flag is off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-34", "E13-L05"]
+invariants = ["INV-7", "INV-14"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "the architect says how a reporting tool on another machine reaches the database, which the spine has listen on a local socket, and how that connection is protected"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E13: Read the ledger from reporting tools, line 5", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-7 and INV-14", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-36`, `django-kedro:AD-44`, `django-kedro:AD-59`"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "An ended grant stops the reader's next query"
+description = "WHEN a grant ends, the database refuses that reader's next query, on a connection that is already open too."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a grant that ends while a tool is connected pass; a reader role holds an open connection and has read its view; the grant of its holder is ended, and the next query on the same connection is refused; a new connection with that role is refused the view too; a grant that ends for a person, for a group and for a project each stops the reader in this way; the right of the role changes in the operation that ends the grant, and the audit record holds both; the other readers of the same view go on reading; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-34", "E13-L06"]
+invariants = ["INV-7"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [4]
+hitl = false
+risk = "high"
+unknown = "the architect says when a reader's role learns that its holder left a group at the identity provider: the service reads groups again on a request to it, and a query on the database is none"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E13: Read the ledger from reporting tools, line 6", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E05: Give each person the access they need, *Done when* and line 5", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-36`, `django-kedro:AD-43`, `django-kedro:AD-44`"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "A team's dashboard keeps answering while its dataset is written, and its figures lead back to their runs"
+description = "A person holds a dashboard of a reporting tool on a published dataset that is kept as rows while a run writes it again, and people find the run behind five of its figures. What they find is fixed in this Story."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a session finds a fault, and each fix made here comes with a test; a reporting tool that holds a reader role shows a dashboard on a published dataset that is kept as rows while a run writes that dataset again, and the record names its project: the reference project only if its keeper has had a dataset of it kept as rows, which no Story does (PRD, section Scope and non-goals: none needs rows today); the dashboard keeps answering all the way and then shows the new version; the record names the tool, its version and the commit of the release under test; a signed record of watched sessions with five figures, with commit, date and result, gives the minutes from a figure on the tool's dashboard to the run that made it, beside the bands of OKR-14 (proposed) (E13-M1); while the estate is the only user, what the sessions show is a finding and fails no build; the record names no person and no machine; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-34", "E13-M1"]
+okrs = ["OKR-14"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md"]
+after = [2, 3, 5]
+hitl = true
+risk = "medium"
+unknown = "the product manager says how a person gets from a figure on another tool's dashboard to the run that made it"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E13: Read the ledger from reporting tools, *Done when*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the row OKR-14 and *What counts while the estate is the only user*", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Testing with Outside People"]
+refine = true

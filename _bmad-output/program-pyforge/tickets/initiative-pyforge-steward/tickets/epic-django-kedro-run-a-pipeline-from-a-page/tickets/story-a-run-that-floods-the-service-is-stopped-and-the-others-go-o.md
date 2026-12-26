@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-6, DJKDRO-CAP-10, E01-L18]
 invariants: [INV-5, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/watch.html]
 after: [5]
-refined: false
+refined: true
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ A run that sends the service more log, files or events than its limits allow is 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the state `stopped` with the name of the quota on the page and in the API pass; the flood cases of `P1-010` that 174.22 built stay green; one sample for each quota of the door and of the log at which `django-kedro:AD-60` stops a run (values proposed), the written log, the kept files and the events among them, ends as `stopped`, and the page and the API name that quota (INV-5); the limit on rows is no part of this check, because a run can send none before `E04`; while each sample floods, another run saves its files and ends as `succeeded`, and the pages and the API go on answering; the page says that the service stopped the run and not that its code failed, and gives the limit and one next act (INV-30); every sample of this Story that fills a disk, floods or starts processes without end runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there; the scan of the page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the state `stopped` with the name of the quota on the page and in the API pass; the flood cases of `P1-010` that 174.22 built stay green; one sample for each quota of the door and of the log at which `django-kedro:AD-60` stops a run (values proposed), the written log, the kept files and the events among them, ends as `stopped`, and the page and the API name that quota (INV-5); the limit on rows is no part of this check, because a run can send none before `E04`; while each sample floods, another run saves its files and ends as `succeeded`, and the pages and the API go on answering; the page says that the service stopped the run and not that its code failed, and gives the limit and one next act (INV-30); every sample of this Story that fills a disk, floods or starts processes without end runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included (ruling 77); on the disposable machine, `pixi run test-machine 176.11`, the task of 174.2 in the product's folder, runs every test of this Story and exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there; the scan of the page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
 
 ## References
 
@@ -35,7 +36,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)
 - New against 174.22, which built the quotas: the state `stopped` with the name of the limit on the page and in the API, and the act that comes next.
 - A run can send no rows before `E04`, so `E01-L18` is met for rows only then.
 - Stories of other epics that this one names: 174.22, *A door and a log hold a run to its quotas and name the one it met*.

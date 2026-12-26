@@ -1,0 +1,96 @@
+[[entry]]
+id = 1
+type = "spike"
+title = "How does a job run on a cluster, and what does a cluster change in the guarantees?"
+description = "The spine gains the decision on how a job runs on a cluster, how it reaches the service without a shared host and which guarantees a run keeps there, before any of the cluster is built."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. It adds no test: the decision and its trial record are the result. The spine holds a decision, written before the next Story of this epic starts, that says: how the executor meets the four calls of `django-kedro:AD-26`; how a job reaches its door without a shared host, with the token, the registry and the second supervisor that the spine puts off; where the database, the kept files, the logs and the environments stand; and what the chart asks of a cluster; for each of INV-2, INV-4, INV-5, INV-6, INV-9 and INV-17 it says whether a run on the cluster keeps it, or names what is weakened, in the words of `django-kedro:AD-7`, so that each run can carry it (INV-25); a trial record says for one hostile sample and for one machine taken away what was seen, and names no person and no machine; every sample of the trial runs on a cluster of virtual machines marked disposable, never on the workstation"
+covers = ["DJKDRO-CAP-36"]
+invariants = ["INV-2", "INV-4", "INV-5", "INV-6", "INV-9", "INV-17", "INV-25"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = ["204.1"]
+hitl = true
+risk = "high"
+unknown = "the operator says whether a run on a cluster must keep every guarantee of a run in the product's own container, or may name a weakening"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Shared nouns and seams, Extension points, the row *Where a run executes*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, *How far they reach*", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-7`, `django-kedro:AD-8`, `django-kedro:AD-9`, `django-kedro:AD-10`, `django-kedro:AD-26`, `django-kedro:AD-59`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Capability map, the row E11, and section Explicitly deferred decisions, the row on a door without a shared host"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "One chart installs the service on a cluster, with a database and a sign-in that are there already"
+description = "A platform engineer installs the service on Kubernetes from one chart, and gives it a PostgreSQL server and an identity provider that the team already runs."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of an install with an existing PostgreSQL server and an existing identity provider pass; one chart installs the service on a cluster; given an existing PostgreSQL server and an existing identity provider, it uses both and brings neither a second time, and a person signs in through the provider (E11-L01); the recovery administrator signs in too, as `E05` line 1 says; the install makes its own secrets, the chart and its values hold no secret that an install uses, and a start with an example value is refused with the reason and one next act (INV-11); the service serves no plain HTTP on an address that is not loopback (`django-kedro:AD-54`); the test installs on a cluster of virtual machines marked disposable, never on the workstation; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-36", "DJKDRO-CAP-10", "E11-L01"]
+invariants = ["INV-11", "INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "the product manager says whether the chart brings a database and a sign-in when none is given, which PostgreSQL versions a team's own server may have, and how an install on a cluster is upgraded, backed up and restored; the architect says how the database roles of `django-kedro:AD-59` are made on a server that the team owns"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E11: Install on a cluster, *Delivers* and line 1", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, Supported versions, the row on the database", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-43`, `django-kedro:AD-54`, `django-kedro:AD-58`, `django-kedro:AD-59`"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "A run goes to a machine of the cluster in a container of its own, and its record says where"
+description = "Runs spread over the cluster's machines. Each runs in a container of its own under its limits, and its record names what a cluster changes in what the service can promise."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of runs that go to two machines of the cluster, of a hostile project that reaches for the service's secrets and database, and of five projects that each pass one limit pass; runs that are started together spread over the machines of the cluster, and each runs in a container of its own that holds no credential of the service or of another project, with its time, processor, memory, disk and process limits, as the decision of this epic's first Story sets them; the run record says that the run ran on the cluster and names each guarantee that the cluster weakens (INV-25); a run on a cluster fixes its request and writes to the same ledger as a run on one machine; a run that a limit ends says which limit it was and one next act (INV-30); where the registry names a flag for a run on the cluster, that call answers `capability_off` while the flag is off, and no run goes elsewhere in its place (INV-26); every hostile sample and every sample that passes a limit runs on a cluster of virtual machines marked disposable, never on the workstation; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-36", "DJKDRO-CAP-10"]
+invariants = ["INV-4", "INV-5", "INV-25", "INV-26", "INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [1, 2]
+hitl = false
+risk = "high"
+unknown = "the designer says how a cluster stands among the places where a run executes, which no sketch holds"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E11: Install on a cluster, *Delivers*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-4, INV-5 and INV-25", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-3`, `django-kedro:AD-7`, `django-kedro:AD-26`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the state parts"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "A cluster with no internet installs from a registry inside its network"
+description = "WHERE a cluster has no route to the internet, the chart installs the service from a registry that stands inside its network."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of an install with the outside network blocked pass; with the outside network blocked and logged, the chart installs from a registry inside the network, the service answers and a person signs in (E11-L02); the log shows no call to a host that no administrator listed (INV-17); nothing that the install needs is fetched from outside the network; the test runs on a cluster of virtual machines marked disposable, never on the workstation; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-36", "E11-L02"]
+invariants = ["INV-17"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [2]
+hitl = false
+risk = "medium"
+unknown = "the architect says how a release's images reach a registry inside a network and how their signature is checked there"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E11: Install on a cluster, line 2", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-17", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-54`", "dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 11"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "A machine taken away during a run leaves a true end state, and the other runs go on"
+description = "A machine of the cluster is taken away while a run is on it. The service moves that run to a true end state, and the runs on the other machines go on."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test that takes a machine away during a run passes; the run that was on the machine reaches a true end state, moved by the service and not by the run, within the Passable band of OKR-5 (proposed), counted from when the service is up (INV-6); the runs on the other machines go on and end as they would have, and a queued run still starts; no run stays `running` once its processes are gone; the nightly test that kills processes takes a machine away too, and the measured time stands on record beside the bands of OKR-5 (E11-M1); the test runs on a cluster of virtual machines marked disposable, never on the workstation; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-36", "E11-M1"]
+okrs = ["OKR-5"]
+invariants = ["INV-6"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [3]
+hitl = false
+risk = "high"
+unknown = "the product manager says whether the machine that is taken away may be one that runs the service or its database"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E11: Install on a cluster, *Done when*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-6", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the row OKR-5", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-17`"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "The minutes from the chart's install to a finished sample run are on record"
+description = "At each release a timed script says how long a cluster takes from the install command to a finished sample run."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test of the timed script passes: an install whose sample run does not finish gives no number of minutes; at each release the script installs from the chart on a clean cluster and records the minutes from the install command to a finished sample run, downloads included, beside the bands of OKR-1 (proposed) (E11-M2); the record names the commit of the release and what the cluster was made of, and no person and no machine; the install runs on a cluster of virtual machines marked disposable, never on the workstation; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-36", "E11-M2"]
+okrs = ["OKR-1"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [2, 3]
+hitl = false
+risk = "low"
+unknown = "the product manager says on which clean cluster OKR-1 is measured: the PRD names one reference machine and no reference cluster"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the row OKR-1 and the reference machine", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E11: Install on a cluster, *Moves*"]
+refine = true

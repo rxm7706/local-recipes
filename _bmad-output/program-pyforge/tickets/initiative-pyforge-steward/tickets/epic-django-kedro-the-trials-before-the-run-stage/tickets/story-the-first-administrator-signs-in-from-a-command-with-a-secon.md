@@ -6,9 +6,10 @@ parent: epic-django-kedro-the-trials-before-the-run-stage
 covers: [DJKDRO-CAP-1, TRIAL-R03]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, docs/dreams/django-kedro.md]
 after: [4]
-refined: false
+refined: true
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -20,7 +21,7 @@ The machine's administrator makes the first administrator's account by command, 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the account that a command makes and of a sign-in by command with a second factor pass (this Story's part of `P0-017`); a sign-in with the password alone is refused, and so is one with a wrong second factor; with both, the command calls an operation over the API and shows its answer; the same call without a sign-in is refused, and changes nothing; on an install with no account, a command that only the machine's administrator can run makes the one local account of the install, the first administrator's, with its password and its second factor, and a second run of it makes no second account (the spine, *Before the first run*, step 1); the operation that the command called stands in the audit chain under that person; `openapi.json` exists in its first form, is generated from the operations and describes the call that the command made; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the account that a command makes and of a sign-in by command with a second factor pass (this Story's part of `P0-017`); a sign-in with the password alone is refused, and so is one with a wrong second factor; with both, the command calls an operation over the API and shows its answer; the same call without a sign-in is refused, and changes nothing; on an install with no account, a command that only the machine's administrator can run makes the one local account of the install, the first administrator's, with its password and its second factor, and a second run of it makes no second account (the spine, *Before the first run*, step 1); the operation that the command called stands in the audit chain under that person; `openapi.json` exists in its first form, is generated from the operations and describes the call that the command made; `pixi run test 174.5`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-5, DJKDRO-CAP-6, E01-L11]
 invariants: [INV-4]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: [8]
-refined: false
+refined: true
 hitl: false
 risk: medium
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ The code and the environment of a run are kept as long as its record, until an a
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of removing an environment and of the record that says so pass (this Story's part of `P1-025`, for line 11 of `E01`); the cases of `P0-023` for kept code and environments, which 174.13 and 174.14 built, stay green; a later run of the same commit and package lock uses the code and the environment that were kept; an administrator removes an environment on the administration page, and an account that is no administrator cannot; the record of each run that used it says that the environment was removed, and still opens, and the code that was kept for that run is still there; the next run that needs that environment has it built again (`django-kedro:AD-13`); a second project that names the same commit or brings the same lock gets nothing that was kept for the first (INV-4); the test lane built the product's packages, installed them into a clean environment and ran from there; where the registry names a flag for removing an environment, a call of it answers `capability_off` while that flag is off; the scan of the page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of removing an environment and of the record that says so pass (this Story's part of `P1-025`, for line 11 of `E01`); the cases of `P0-023` for kept code and environments, which 174.13 and 174.14 built, stay green; a later run of the same commit and package lock uses the code and the environment that were kept; an administrator removes an environment on the administration page, and an account that is no administrator cannot; the record of each run that used it says that the environment was removed, and still opens, and the code that was kept for that run is still there; the next run that needs that environment has it built again (`django-kedro:AD-13`); a second project that names the same commit or brings the same lock gets nothing that was kept for the first (INV-4); `pixi run test 176.16`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there; an administrator can remove an environment with every flag off, because it carries none (ruling 82); the scan of the page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
 
 ## References
 
@@ -35,5 +36,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)
 - Stories of other epics that this one names: 174.13, *A commit of a listed branch is fetched in a job and kept for one project*; 174.14, *A package lock becomes an environment that belongs to one project*.

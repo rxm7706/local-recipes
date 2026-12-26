@@ -1,0 +1,98 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Revisit release Start before any of it is built"
+description = "Before anything of release Start is built, a person reads its epics and Stories against what the releases before it showed. Each Story is kept, written again or dropped."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test, because it is a person's reading of tickets; it changes tickets and planning documents, and no code. A dated record in the Notes of the release's two epics and in the initiative's memlog says whether what the PRD's Releases table says brings each epic in holds (a team without a Kedro project, for `E12`; ten projects made by `E12`, for `E14`, which cannot hold before `E12` has shipped); which figures and findings of the releases before it bear on the release; for each Story of the release whether it stands, was written again or was dropped, with the reason; and, for each open question that the Notes set for this revisit, the answer with who gave it and its date, or that it is open and which Story it holds. No other Story of the release is built before that record stands"
+covers = ["DJKDRO-CAP-38"]
+invariants = []
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "docs/dreams/django-kedro.md"]
+after = ["192.11"]
+hitl = true
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, the Releases table of the later releases", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E12: Start a project from a template", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E14: Keep projects current with their template", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Capability map, the rows E12 and E14", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Deferred decisions and risks, Git hosts for pull requests"]
+notes = ["The store holds no wait on release Grow: this Story waits on Story 192.11, the close of release Prove, and the order of the later releases is the operator's."]
+refine = true
+done_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A person picks a template beside registering a project and answers its questions"
+description = "Beside 'Register a project' a person can start from a template. They pick one, answer its few questions and ask for the project."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the choice of a template and of its questions pass. A button 'Start from a template' stands beside 'Register a project' for a person who may use it, and is absent for anyone else; the person picks one of the templates that are offered and answers its questions, and a missing or wrong answer is refused with the reason and one next act (E12-R01, INV-30); the request is an operation that the API and the command line offer too (INV-22), with an audit event; anyone who may not make it is refused by every way in (INV-7, INV-8); where the registry names a flag for making a project from a template, that call answers `capability_off` while the flag is off; the scan of each page, in both themes, finds nothing and the keyboard walk ends; each page works with scripts off, and no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-38", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "E12-R01"]
+invariants = ["INV-7", "INV-8", "INV-19", "INV-20", "INV-22", "INV-30", "INV-31"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html"]
+after = [1]
+hitl = false
+risk = "medium"
+unknown = "the owner of `E12` says what a template is, where it is kept, who adds one and which templates a release ships, which the PRD leaves to this epic; the product manager says who may start a project from one; the designer draws the button and the form, which have no sketch"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E12: Start a project from a template, Delivers", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Information Architecture, Room kept for later", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Shared nouns and seams", "dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 2"]
+notes = ["Needs the roles of `E05`, which the wait on Story 192.11 holds."]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "A template is rendered in a sealed job, and each project records it"
+description = "The product renders a project from a template in a job sealed as a run is, so that code in a template can harm nothing. It writes into the project which template it came from, and at which version."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the job that renders a template pass on a real Podman. Such a job has the sealed shape of a run: no root, no Linux capability, no network device but loopback, a read-only root and its limits (`django-kedro:AD-9`), and it holds no credential of the service or of a project (E12-L03, INV-4); no process of the service loads the template's code (INV-1); a hostile template that reads the service's secrets, reaches for a host, reads outside its workspace, forks, fills its disk or ignores a stop fails at each, and these samples runs on the virtual machine, marked disposable, and never on the workstation; the template is fetched from a listed host only (INV-17); the rendered project holds the template and its version, and a test reads them from the project (E12-L04); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-38", "E12-L03", "E12-L04"]
+invariants = ["INV-1", "INV-4", "INV-5", "INV-17"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "docs/reference/library-llms-full.md"]
+after = [2]
+hitl = false
+risk = "high"
+unknown = "the architect says which tool renders a template (the PRD names `copier` and `cruft` as candidates) and how code of a template is held inside the job"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E12: Start a project from a template, lines 3 and 4", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-6`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-9`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-10`", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-4 and INV-5"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "The new project arrives as a pull request opened with the person's own rights"
+description = "The product delivers the new project as a pull request that the requesting person's own rights open. It never pushes to a shared branch."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the delivery pass, against a git host that the test lane provides. The product puts the generated project on a new branch of its own and opens a pull request; it pushes to no shared branch, and in a repository whose default branch anyone may push to, that branch is unchanged (E12-L01); the pull request is opened with the requesting person's own rights, and a person without them is refused by the host, with the reason and one next act shown (E12-L02, INV-30); a host that is not listed is refused (INV-17); the service has no identity of its own on a git host, and no credential of the person stands in the record or in a log (INV-12); a sample that reaches a real git host runs on the virtual machine, marked disposable, and never on the workstation, against repositories made for the test; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-38", "DJKDRO-CAP-10", "E12-L01", "E12-L02"]
+invariants = ["INV-12", "INV-17", "INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [3]
+hitl = false
+risk = "high"
+unknown = "the architect says how a person's own rights on a git host reach the service and are kept: `django-kedro:AD-46` gives each project a key or a token and the service no identity of its own, and neither is a person's; the product manager says into which repository and directory a new project goes, since a pull request needs a base branch; the owner of `E12` says which git hosts open pull requests (PRD recommends GitHub first, GitLab next); steward says which git host the tests use"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E12: Start a project from a template, lines 1 and 2", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-46`", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Deferred decisions and risks, Git hosts for pull requests"]
+notes = ["Needs the private repositories and secrets of `E20`, which the wait on Story 192.11 holds."]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "A merged project from a template runs its first pipeline with no edit by hand"
+description = "A person merges the pull request, registers the project and starts its first pipeline. It runs, and nobody has changed a file by hand."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a generated project from merge to run pass. For each template that the release ships, its pull request is merged with no edit, the project is registered, and its first pipeline is asked for on a page and ends as `succeeded` (E12-R01); the commit holds a package lock, so that the request can be fixed (INV-2); no file of the project is changed by hand between the merge and the run; the run reads as any other run does; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-38", "E12-R01"]
+invariants = ["INV-2"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md"]
+after = [4]
+hitl = false
+risk = "medium"
+unknown = "the architect says how the package lock of a generated project is made, since the job that renders it has no network"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E12: Start a project from a template, Done when", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-2", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Supported versions, Package lock"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "People start a project from a template by keyboard and by screen reader"
+description = "People walk the pages that start a project from a template by keyboard and by screen reader and sign the record, and what they find is fixed."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, because what it checks is what people find on the pages; each fault is fixed here and gets a test; the pages are the list of projects with its button, the choice of a template, its questions and the page that says where the pull request stands or why it was refused; the scan of each, in both themes, finds nothing (INV-19); a keyboard walk through each ends, with no trap; a screen-reader walk is made with NVDA in Firefox and with VoiceOver in Safari (proposed), and every step can be finished; each walk leaves a signed record with commit, date, pages and result, and none names a fault that is still open; the pages work with scripts off; no request of the console leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-11"]
+invariants = ["INV-19"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md"]
+after = [2, 4]
+hitl = true
+risk = "medium"
+unknown = "the operator says that the Windows virtual machine for the walk with NVDA stands, and which Mac is borrowed for the walk with VoiceOver or that its waiver is written (ruling 80)"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-19", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section The bar for the interface", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor"]
+refine = true

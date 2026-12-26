@@ -3176,3 +3176,16 @@ So Story 10.11 has the store keep the names:
 - **What is asked, and when, does not change.** With the flag off a failed project waits for its turn in the rotation, so the marker can stand for many runs. It is true that long. One case names a project the store already holds, or knows to be gone: it fails with the flag off and is current when the flag goes on, so nothing asks it until its serial moves or its 30 days are over.
 
 Owner `spec-pyforge-atlas` (Epic 10, Story 10.11; no requirement changes).
+
+## 2026-12-26 — Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself
+
+The operator ruled this on 2026-12-25 while planning the product `pyforge-pipeline-workbench`, whose reference project atlas is (rulings 105 and 106 of `docs/dreams/django-kedro.md`).
+
+- **The reporting hook.** Atlas's lock names the product's client package and atlas's settings add its hook. It sends nothing until somebody has set an address and a token. A service that is off or silent does not fail a run, and holds up its end by 5 seconds at most.
+- **The counter.** A hook of atlas's own adds one line to a file at the start of each run: the time, the pipeline and how the run was started. It uses nothing of the product, because the product's record is measured against it.
+
+So Epic 60 has two Stories. They are built after the product's Story 177.3, which builds the client package, and land before the measured week of its Story 177.10 begins.
+
+Not done here: a run that Dagster starts gets no line from the counter, since Kedro's pipeline hooks do not fire for the jobs atlas defines (`DW-atlas-6-3`), and the workbench reads such a run as lost (ruling 39).
+
+Owner `spec-pyforge-atlas` (Epic 60; ATLAS-REQ-81 and ATLAS-REQ-82, under ATLAS-CAP-12).

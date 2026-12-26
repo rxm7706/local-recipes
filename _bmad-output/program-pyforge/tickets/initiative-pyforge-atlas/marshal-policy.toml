@@ -698,6 +698,19 @@ harness_preference = ["cursor"]
   "src/shared/packages/pyforge-atlas/tests/**",
 ]
 
+# Epic 60: atlas reports its runs to pyforge-pipeline-workbench (ruling 106), added 2026-12-26.
+"60" = [
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/**/*-result.md",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+]
+
 [dispatch]
 landing_reverify = "on-code-change"
 

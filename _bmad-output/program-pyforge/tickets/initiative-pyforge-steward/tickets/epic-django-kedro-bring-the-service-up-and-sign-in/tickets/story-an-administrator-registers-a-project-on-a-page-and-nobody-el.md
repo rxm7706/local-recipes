@@ -7,9 +7,10 @@ covers: [DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, E22-L09, E22-
 invariants: [INV-7, INV-19, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: [5, '174.6']
-refined: false
+refined: true
 hitl: false
 risk: medium
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ The first administrator registers a project on a page by its repository address 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the list of projects and of registration through its page pass (this Story's part of `P0-017`); the cases through the API and the command, which 174.6 built, stay green; before the first project the list of projects says why it is empty and what fills it, and offers at most one button; an administrator names a repository address and a directory on the page, and the project stands in the list before the service has fetched anything of it; each registration leaves one audit event with who and when (E22-L09); an account that is no administrator, which the test suite makes, is refused through the page, the API and the command, and no project comes of it (E22-L12, INV-7); each refusal says at its place why and what to do next (INV-30); the scan of both pages (INV-19), in both themes, finds nothing; the keyboard walk ends; both pages work with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the list of projects and of registration through its page pass (this Story's part of `P0-017`); the cases through the API and the command, which 174.6 built, stay green; before the first project the list of projects says why it is empty and what fills it, and offers at most one button; an administrator names a repository address and a directory on the page, and the project stands in the list before the service has fetched anything of it; the list shows each project's name, repository address, directory and the day it was registered, and the top bar has the place Projects (ruling 89); each registration leaves one audit event with who and when (E22-L09); an account that is no administrator, which the test suite makes, is refused through the page, the API and the command, and no project comes of it (E22-L12, INV-7); each refusal says at its place why and what to do next (INV-30); the scan of both pages (INV-19), in both themes, finds nothing; the keyboard walk ends; both pages work with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; `pixi run test 175.7`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -39,6 +40,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the designer says what the top bar and the list of projects show in release Run
 - It is a page over the registration that 174.6 made an operation, so the walk of 175.1 covers its flag.
 - Stories of other epics that this one names: 174.6, *An administrator registers a project and its marks by command*.
