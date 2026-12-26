@@ -40,6 +40,13 @@ command starts from `origin/main`.
 The building session takes one yes for each release and then dispatches that release's Stories itself (ruling 44:
 "One yes per release; it dispatches that release's Stories itself").
 
+## What a Story needs before it can be dispatched
+
+Marshal refuses a Story whose file declares no `surface` (`MRS-DISP-070`; operator ruling 2026-12-07 (ag)). It then
+narrows the epic's entry in scribe's `marshal-policy.toml` to the strings that both lists hold, letter for letter. All
+53 Stories of the four releases declare one, and epics 56 to 70 have their entries. A new Story needs a `surface`
+line, and a new path goes in both places. This was checked with marshal's own parsers on 2026-12-26, not by a dispatch.
+
 ## Acts owed during release Keep
 
 Each act is owed before its Story closes.
