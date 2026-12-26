@@ -4,12 +4,12 @@
 component per package (``?channel=conda-forge`` purl, ``cfe:pypi_name`` on mapped rows
 for the matcher's universe membership), with ``cfe:atlas_built_at`` stamped in
 metadata so consumers can enforce the AD-15 14-day freshness contract (refuse-stale,
-exactly as the legacy ``universe_sbom`` gate).
+exactly as conda-forge-expert's ``universe_sbom.py`` gate).
 
 ``build_inventory_universe`` (Story 23.8, spec-23-8-workbook-free-metrics-universe.md)
-— the ~38k-row full-inventory package universe that replaces
-``docs/Analysis_Dataset-2026-08-12.xlsx`` as the source of the legacy
-``conda-forge-packaging-inventory-operations_metrics.py`` script's package universe.
+— the ~38k-row full-inventory package universe, built with no workbook:
+the package universe the Story 23.4 exports verify for the
+``conda-forge-packaging-inventory-operations_metrics.py`` script.
 Unions 9 already-cataloged Parquet sources (the ones the story's Intent table maps
 1:1 to the retired workbook's package-bearing sheets) into one row per PEP-503
 ``core_python_package_name``.

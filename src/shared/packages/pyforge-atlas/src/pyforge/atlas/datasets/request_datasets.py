@@ -464,7 +464,7 @@ class AnacondaDownloadsDataset(_RequestParameterizedAPIDataset):
 
     def request_path(self, owner: str, name: str) -> str:
         """Build the per-package request path — the parameterization a node may NOT
-        perform (AC-2). ``owner`` defaults to ``conda-forge`` in the legacy path."""
+        perform (AC-2). An empty ``owner`` reads as ``conda-forge``."""
         owner = (owner or "conda-forge").strip("/")
         name = name.strip("/")
         return f"{self._base_url.rstrip('/')}/{owner}/{name}"
@@ -1073,7 +1073,7 @@ class GitHubRequestDataset(_ParquetRefreshStore, _RequestParameterizedAPIDataset
                             archived=_archived(node, error),
                             open_issues=(node.get("issues") or {}).get("totalCount"),
                             open_prs=(node.get("pullRequests") or {}).get("totalCount"),
-                            # legacy stores the rollup state lowercased (_row_from_payload), and the
+                            # conda_forge_atlas.py stores the rollup state lowercased (_row_from_payload), and the
                             # semantic layer's red states are "failure" and "error"
                             ci_status=str(ci).lower() if ci else None,
                             last_error=error if _refused(error) else None,
@@ -1342,9 +1342,9 @@ class PyPIJsonRequestDataset(_RequestParameterizedAPIDataset):
 
 class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
     """Catalog entry for ``pypi_json_raw``: live per-project fan-out over the
-    candidate names already resolved by ``pypi_conda_map_store`` (Story 21.2 —
-    replaces the ``conda_forge_atlas.db`` seed; ``PYPI_JSON_LIVE_FANOUT`` is no longer a hard
-    gate, so live fan-out is the default fetch path).
+    candidate names already resolved by ``pypi_conda_map_store`` (Story 21.2:
+    no ``conda_forge_atlas.db`` seed and no attended-only gate, so
+    live fan-out is the default fetch path).
 
     ``load()`` is a read-only projection of the persisted store (review fix #6 —
     mirrors ``GitHubRequestDataset``/``VcsHostSeedDataset``: the AD-13 last-good +

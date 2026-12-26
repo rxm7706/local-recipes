@@ -40,7 +40,7 @@ into an MCP tool + pixi CLI is then a wiring change, not a schema change.
 Exit codes are SOLE-OWNED by ``pyforge.warden.verdict`` (the frozen CI contract:
 0 clean / 1 policy-fail / 2 error / 130 SIGINT). This module NEVER hand-rolls an
 ``int`` / ``sys.exit(<literal>)`` — every exit code is produced by
-``verdict.exit_code_for`` (and the legacy ``inventory-match`` window in
+``verdict.exit_code_for`` (and the ``inventory-match`` deprecation window in
 :func:`inventory_match_exit_code` REMAPS warden's frozen output, never a
 status→literal table).
 
@@ -64,7 +64,7 @@ from pyforge.atlas.validation import ContractViolation, DataContractViolation
 # producer of, and the dataset the halt (DataContractViolation) is attributed to.
 REPORT_DATASET = "sbom_compliance_report_entry"
 
-# The env flag that RESTORES the legacy inverted inventory-match exit enum for one
+# The env flag that selects conda-forge-expert's inverted inventory-match exit enum for one
 # release (FR-18 deprecation window) — see :func:`inventory_match_exit_code`.
 INVENTORY_MATCH_LEGACY_EXIT_ENV = "INVENTORY_MATCH_LEGACY_EXIT"
 
@@ -477,10 +477,10 @@ def inventory_match_exit_code(status: Any, *, env: dict[str, str] | None = None)
     convention (0 clean / 1 policy-fail / 2 error) — SOLE-owned by
     ``verdict.exit_code_for``.
 
-    The shipped legacy ``inventory-match --policy`` enum is INVERTED (0 pass /
-    2 policy-violation / 1 error). FR-18 flips it to the frozen convention; setting
-    ``INVENTORY_MATCH_LEGACY_EXIT=1`` RESTORES the legacy codes for ONE release so CI
-    consumers migrate deliberately. The legacy value is derived by REMAPPING warden's
+    conda-forge-expert's ``inventory-match --policy`` enum is INVERTED (0 pass /
+    2 policy-violation / 1 error). FR-18 holds this one to the frozen convention; setting
+    ``INVENTORY_MATCH_LEGACY_EXIT=1`` selects the inverted codes for ONE release so CI
+    consumers migrate deliberately. The inverted value is derived by REMAPPING warden's
     frozen output (swap 1↔2), never a hand-rolled status→literal table — the frozen
     contract stays sole-owned by warden."""
     models, verdict, report, _version = _load_warden()

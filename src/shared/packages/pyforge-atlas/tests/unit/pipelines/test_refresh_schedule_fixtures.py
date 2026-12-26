@@ -1,7 +1,7 @@
 """Schedule-as-fixtures for the § 3.4 refresh assets (Story B5 — AC-1).
 
 Dagster scheduling is C1's job (DW-B5-2): B5 encodes the cadence DECLARATIVELY in
-`params:refresh_cadences` and proves it == the legacy tasks' TTLs here, as a fixture.
+`params:refresh_cadences` and proves it == the conda-forge-expert tasks' TTLs here, as a fixture.
 `dagster` is NEVER imported in package code (AD-1); the live `dagster-dryrun` gate runs
 once C1 exists. C1 consumes `params:refresh_cadences` to emit the Dagster Schedules.
 """
@@ -29,15 +29,15 @@ def _refresh_cadences() -> dict:
 
 
 def test_refresh_cadences_equal_legacy_ttls():
-    # AC-1: the declarative cadence == the legacy tasks' TTLs (schedule-as-fixture).
+    # AC-1: the declarative cadence == the conda-forge-expert tasks' TTLs (schedule-as-fixture).
     assert _refresh_cadences() == LEGACY_REFRESH_TTLS
 
 
 def test_cadences_cross_check_against_the_independent_ttls_block():
     # BH-9 guard: don't let the cadence be a same-file tautology — cross-check the two
-    # stores that ALSO carry a row-level `ttls` entry (authored in A2 from the legacy
-    # TTLs) against an INDEPENDENT source. If a legacy TTL drifts, updating `ttls` without
-    # `refresh_cadences` (or vice-versa) now fails this gate.
+    # stores that ALSO carry a row-level `ttls` entry (authored in A2 from the conda-forge-expert
+    # TTLs) against an INDEPENDENT source. If one of those TTLs drifts, updating `ttls` without
+    # `refresh_cadences` (or vice-versa) fails this gate.
     params = _params()
     cadences = dict(params.get("refresh_cadences", {}))
     ttls = dict(params.get("ttls", {}))

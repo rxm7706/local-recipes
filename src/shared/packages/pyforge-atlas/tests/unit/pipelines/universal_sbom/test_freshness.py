@@ -1,5 +1,5 @@
 """Story B7 — the 14-day freshness contract / stale-refusal (AC-3, AD-15).
-Consumers refuse a stale atlas exactly as the legacy universe_sbom.check_freshness."""
+Consumers refuse a stale atlas exactly as conda-forge-expert's universe_sbom.check_freshness."""
 
 from __future__ import annotations
 

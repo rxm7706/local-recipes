@@ -134,7 +134,7 @@ def test_stub_names_every_catalog_credential_key() -> None:
         f"conf/base/{CATALOG_GLOB} names credential key(s) {missing} that tools/bootstrap.py's CREDENTIAL_KEYS lacks: "
         "kedro viz build and kedro run fail with 'Unable to find credentials' on a fresh clone and in CI"
     )
-    assert not extra, f"tools/bootstrap.py's CREDENTIAL_KEYS names key(s) {extra} the catalog no longer names"
+    assert not extra, f"tools/bootstrap.py's CREDENTIAL_KEYS names key(s) {extra} the catalog does not name"
 
 
 def test_stub_writes_every_key_as_an_empty_mapping() -> None:
@@ -283,7 +283,7 @@ def test_required_outputs_match_the_kedro_viz_deployer() -> None:
     deploy = inspect.getsource(base_deployer.BaseDeployer.deploy)
     calls = ("_upload_api_responses(", "_upload_static_files(", "_upload_deploy_viz_metadata_file(")
     positions = [deploy.index(call) for call in calls]
-    assert positions == sorted(positions), "the deployer no longer writes the metadata file last"
+    assert positions == sorted(positions), "the deployer does not write the metadata file last"
 
 
 def test_check_passes_on_a_complete_build(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

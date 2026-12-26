@@ -1,6 +1,6 @@
 """Story F1 (FR-5, AD-4) — the DuckDB Singularity gate: DuckDB/Parquet is the SOLE store.
 
-The migration retires the legacy hand-rolled ``conda_forge_atlas.db`` (a SQLite store). This gate
+Atlas does not read conda-forge-expert's hand-rolled ``conda_forge_atlas.db`` (a SQLite store). This gate
 makes "DuckDB is the only engine" a first-class, named invariant rather than a claim: NO
 ``sqlite3`` read/write path may exist anywhere in the migrated SURFACE (the ``pyforge/atlas``
 src package). It is deliberately stronger-in-intent than — and complementary to — the AC-2
@@ -12,7 +12,7 @@ THE ONE LEGITIMATE EXCEPTION (documented, asserted): the B4 credentialed parity 
 ``tests/unit/parity/parity_runner.py`` reads the EXTERNAL legacy ``conda_forge_atlas.db`` to prove dataset
 parity BEFORE retirement (AD-19, attended). That reads the OLD store to retire it — it is not
 the migrated engine, and it lives in ``tests/`` (never shipped in the package). This gate
-asserts that boundary holds: the legacy-SQLite reader is in tests/, never in src/.
+asserts that boundary holds: the one SQLite reader is in tests/, never in src/.
 
 The **cold-start / warm-incremental benchmark** (the FR-5 performance claim) is the ATTENDED
 half of F1 — threshold fixed in the story spec first (SM-3), adjudicated at the attended event

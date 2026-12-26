@@ -2,7 +2,7 @@
 
 Story B1 (THE CRUX — the whole migration's thesis): Phase K's 3-RPS token bucket,
 Phase F's provenance fetches, ``Retry-After`` + jittered backoff, and per-registry
-concurrency caps are, in the legacy monolith (``conda_forge_atlas.py`` @ b18cbb5),
+concurrency caps are, in conda-forge-expert's ``conda_forge_atlas.py`` (@ b18cbb5),
 imperative code *inside* the phase functions. They CANNOT live in a pure node body
 (``tests/unit/catalog/test_no_inline_io.py`` structurally bans HTTP/DB clients across the
 whole package). Per AD-2 / AD-5 / AD-13 the fetching + rate-limiting move into the
@@ -40,7 +40,7 @@ from pyforge.core.errors import PyforgeError
 
 logger = logging.getLogger(__name__)
 
-# Phase K default request rate. 3.0 RPS is the legacy "~3x safety margin" against
+# Phase K default request rate. 3.0 RPS is ``conda_forge_atlas.py``'s "~3x safety margin" against
 # GitHub's *secondary* (burst) rate limit, which is invisible to /rate_limit
 # (CFA:1333). Host-agnostic — GitHub / GitLab / Codeberg all share one scheduler.
 DEFAULT_RPS = 3.0
@@ -65,7 +65,7 @@ def resolve_worker_count(aggressive_env: str | None) -> int:
 
     Returns :data:`AGGRESSIVE_WORKERS` (8) only when ``aggressive_env`` is EXACTLY
     the string ``"1"``; every other value (including ``"true"``, ``"0"``, ``None``,
-    whitespace) yields :data:`SINGLE_WORKER` (1). This mirrors the legacy fail-safe
+    whitespace) yields :data:`SINGLE_WORKER` (1). This mirrors ``conda_forge_atlas.py``'s fail-safe
     (CFA:5114-5115) — a non-``"1"`` opt-out must not accidentally re-arm burst mode.
     """
     if aggressive_env == "1":

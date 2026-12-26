@@ -222,9 +222,9 @@ def test_context_files_unchanged():
         # A second managed marker, `bmad:context`, is the sanctioned surface for
         # content moved by `bmad-project-context adopt`/`audit` (Story 30.2,
         # 2026-09-06, D1). A well-formed bmad:context block is legitimate,
-        # tool-mediated content the same way an SKF managed section is; the
-        # unconditional "must stay unchanged" assertion this test used to carry
-        # is retired in favor of checking both markers stay well-formed,
+        # tool-mediated content the same way an SKF managed section is, so
+        # this test checks that both markers stay well-formed, not that the
+        # file never changes,
         # matching the docstring's own stated invariant ("not hand-edited", not
         # "never touched").
         if name == "AGENTS.md":

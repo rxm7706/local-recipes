@@ -34,7 +34,7 @@ additions (three external-refresh triggers + two pure join/shape nodes):
   ``discovery_local_recipes_raw`` + ``core_feedstock_attribution`` + the
   CDO-ENT-JFROG/CDO-ENT-CONDA universe (``enterprise_jfrog_names`` /
   ``enterprise_conda_maintainers``, Story 21.5) + ``pypi_universe`` /
-  ``core_packages_enumerated`` (verification signals), reproducing the legacy
+  ``core_packages_enumerated`` (verification signals) into the
   identity join, and writes ``identity_packages_primary`` (Story 21.6, CAP-3).
 - ``build_identity_export_parquet``: reshapes ``identity_packages_primary`` to the
   full ``GIST_SCHEMA`` column order (ranking/JFROG columns null) and writes

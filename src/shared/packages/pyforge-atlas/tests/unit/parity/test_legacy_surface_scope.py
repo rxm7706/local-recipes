@@ -42,7 +42,7 @@ def test_excluded_set_is_non_empty():
 
 
 def test_parity_views_never_intersect_new_signal_datasets():
-    """AC-4: no legacy-surface view is a B8/B9/B10 new-signal dataset."""
+    """AC-4: no parity view is a B8/B9/B10 new-signal dataset."""
     assert set(legacy_surface_view_names()) & EXCLUDED_NEW_SIGNAL_DATASETS == set()
 
 

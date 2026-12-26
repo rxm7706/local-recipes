@@ -640,7 +640,7 @@ def _write_tree(
             out_dir.rename(previous)
         staging.rename(out_dir)
     except BaseException:
-        # Either rename failed: the previous tree goes back where it was (if it was moved aside), and
+        # Either rename failed: the previous tree goes back to its place (if the first rename moved it), and
         # the finished staging directory never outlives the call (30.2's re-review).
         if previous is not None and previous.exists() and not out_dir.exists():
             previous.rename(out_dir)

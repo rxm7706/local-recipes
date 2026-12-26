@@ -56,7 +56,7 @@ def compose_semantic_packages(
 
     - ``conda_name`` -- the Phase B population (`core_packages_enumerated`). This node
       does NOT pre-filter; the `is_actionable` BSL predicate narrows downstream, mirroring
-      the legacy `v_actionable_packages` scope discipline (core/nodes.py).
+      the `v_actionable_packages` scope discipline of `conda_forge_atlas.db` (core/nodes.py).
     - ``latest_status`` -- LEFT-joined from `core_latest_status`
       (`migrated-column`, `metrics.METRIC_PROVENANCE["is_actionable"]`).
     - ``feedstock_archived`` -- derived by joining `core_feedstock_attribution`
@@ -64,7 +64,7 @@ def compose_semantic_packages(
       `vcs_archived_feedstocks` and (Story 38.1) the cf-graph's own flag,
       `derived_graph_archived_feedstocks`, which a public run fills where the GitHub query
       does not. A package with no attribution, or whose feedstock is in neither set, is NOT
-      archived (0) -- matching the legacy ``COALESCE(feedstock_archived, 0) = 0`` default.
+      archived (0) -- matching that view's ``COALESCE(feedstock_archived, 0) = 0`` default.
     - ``downloads_total`` / ``downloads_30d`` -- LEFT-joined from `core_downloads`
       (`migrated-column`).
     - ``latest_conda_upload`` / ``releases_30d`` / ``total_versions`` -- LEFT-joined from

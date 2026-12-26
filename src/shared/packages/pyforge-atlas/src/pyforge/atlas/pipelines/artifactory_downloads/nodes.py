@@ -189,8 +189,8 @@ def format_artifactory_purl_export(artifactory_downloads_joined: pd.DataFrame) -
     ``conda_name`` -- ``is_internal=True``/unmatched rows are excluded, mirroring
     ``export_purls.py::mapped_tsv_lines``'s own "skip rows missing the join partner" rule
     for the reversed pypi->conda direction. ``match_confidence`` is always blank -- this
-    data source never carried a confidence column (Design Notes), matching the legacy
-    code's own ``p['match_confidence'] or ''`` fallback rather than inventing a value.
+    data source never carried a confidence column (Design Notes), matching
+    ``export_purls.py``'s own ``p['match_confidence'] or ''`` fallback rather than inventing a value.
     An empty/``None`` ``artifactory_downloads_joined`` yields the header-only content."""
     lines = [_MAPPED_TSV_HEADER]
     if artifactory_downloads_joined is not None and not getattr(artifactory_downloads_joined, "empty", True):

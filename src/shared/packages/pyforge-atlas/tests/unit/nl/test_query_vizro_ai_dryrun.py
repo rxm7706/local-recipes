@@ -102,7 +102,7 @@ def test_tool_is_exported_and_callable_from_the_package():
 
 def test_tool_is_recorded_in_the_audit_as_a_new_nl_capability():
     assert audit.NL_INTERFACE_TOOLS == ("query_vizro_ai",)
-    # a NEW capability (no legacy equivalent) — it must not collide with the 23-tool audit
+    # a NEW capability (none of the 23 does this) — it must not collide with the 23-tool audit
     # nor the pipeline-trigger set.
     assert "query_vizro_ai" not in audit.ATLAS_TOOL_AUDIT
     assert "query_vizro_ai" not in audit.PIPELINE_TRIGGER_TOOLS

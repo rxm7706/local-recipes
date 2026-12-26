@@ -470,7 +470,7 @@ def test_resolve_for_catalog_dataset_non_local_parquet_degrades_honestly():
 def test_resolve_for_catalog_dataset_versioned_parquet_has_no_local_file_provenance(tmp_path):
     """DW-10-5-3: ``_describe()["filepath"]`` of a Kedro-versioned dataset is the UN-versioned base path, not the
     version actually loaded, so its mtime would describe the wrong file. A file sitting at the base path is the case
-    that used to be reported as ``file-mtime``."""
+    that must not be reported as ``file-mtime``."""
     from kedro.io import DataCatalog
     from kedro.io.core import Version
     from kedro_datasets.pandas import ParquetDataset

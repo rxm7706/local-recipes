@@ -184,13 +184,13 @@ def main(argv: list[str] | None = None) -> int:
 
             envelope = query.query_trending_candidates(**filters)
             # Serialized INSIDE the guard too (review finding, Story 13.3): a cell
-            # `json.dumps` cannot encode (e.g. a Timestamp column) used to escape as a
+            # `json.dumps` cannot encode (e.g. a Timestamp column) would escape as a
             # raw traceback from outside it.
             #
-            # EMITTED inside it as well (follow-up review finding, Story 13.3): the two
-            # print paths used to sit outside this `except`, in an outer `try` carrying
-            # only a `finally`, so a write failure escaped as a raw traceback — and the
-            # ordinary `trending-candidates -- --json | head` produced exactly that
+            # EMITTED inside it as well (follow-up review finding, Story 13.3): with the two
+            # print paths outside this `except`, in an outer `try` carrying
+            # only a `finally`, a write failure escapes as a raw traceback — and the
+            # ordinary `trending-candidates -- --json | head` produces exactly that
             # (`BrokenPipeError`, verified live), for the one class of failure a CLI is
             # most likely to meet.
             if args.json:

@@ -18,8 +18,8 @@
 #   - endpoints: every external entry routes through a `${globals:...}`
 #     endpoint-base (AD-13) — NO host is ever hardcoded here.
 #   - credentials: per-host keys ONLY where the destination host requires
-#     them (FR-1/AD-2 — the legacy `_http.py` JFrog leak is FIXED, not
-#     ported: no global credential injection exists; a JFrog key may only
+#     them (FR-1/AD-2: a credential is scoped to its host, and
+#     no global credential injection exists; a JFrog key may only
 #     ever be attached to a dataset whose endpoint-base resolves to an
 #     Artifactory host, and the shipped defaults are all public hosts, so
 #     NO entry below carries the `jfrog` key).
@@ -34,7 +34,7 @@
 # authoring-time live fetches, read-CLI internals. § 13.1 Candidate /
 # Conditional rows: Story 13.1 (2026-08-09) landed CAP-1 GitHub-trending
 # discovery ingest (`trending_candidates`, the `upstream_discovery` pipeline
-# below) — the former "unshipped Phase T" is no longer wholly uncataloged.
+# below) — the GitHub-trending ingest is cataloged.
 # Story 13.2 (2026-08-09) landed CAP-2 tier classification
 # (`trending_candidates_classified`). Story 13.3 (2026-08-09) landed CAP-3, the
 # read-only `trending-candidates` CLI/MCP query surface over that dataset (no new
@@ -143,8 +143,8 @@ core_repodata_uploads_raw:
     layer: raw
 
 # The conda-forge bot's graph (Phases E/J/M; consumed cross-pipeline by E per AD-3 —
-# declared ONCE here by the core producer). Story 34.3: regro/cf-graph-countyfair now serves
-# conda-forge/conda-forge-bot-data, whose tarball no longer holds node_attrs/, pr_info/ or
+# declared ONCE here by the core producer). Story 34.3: regro/cf-graph-countyfair serves
+# conda-forge/conda-forge-bot-data, whose tarball does not hold node_attrs/, pr_info/ or
 # version_pr_info/; cf-scripts publishes them as separate repos (sha1-sharded paths), with live
 # bot PRs as pr_info references into a fourth, -pr_json. Last-good
 # parquet + AD-13 marker under filepath.
@@ -392,7 +392,7 @@ pypi_endoflife_raw:
 # `export_pypi_conda_map` node (pypi_intelligence) is the SINGLE writer, exporting the
 # migrated Phase C mapping (`pypi_conda_mapping`) to this flat file — offline-safe (no
 # regro/cf-graph re-fetch) and preserving g10_spelling + no-clobber (AD-10). The
-# `{pypi_name: conda_name}` format stays byte-compatible with the legacy authoring-time
+# `{pypi_name: conda_name}` format stays byte-compatible with conda-forge-expert's authoring-time
 # readers (name_resolver.py / recipe-generator.py); their re-point at Phase C directly is
 # DW-B5-1 (read-only .claude/**), so this file is retained as the compatibility shim.
 # B5 LANDED the flip to MappingCacheDataset: the export node passes the {pypi_name:
@@ -1168,18 +1168,18 @@ derived_universe_sbom_summary:
     layer: derived
 
 # Story 23.8 (spec-23-8-workbook-free-metrics-universe.md) -- the ~38k-row
-# full-inventory package universe that replaces
-# docs/Analysis_Dataset-2026-08-12.xlsx as the source of the legacy inventory
-# metrics runner's package universe. build_inventory_universe unions 9 already-
+# full-inventory package universe, built with no workbook: the package
+# universe the Story 23.4 exports verify for the inventory metrics runner
+# (scripts/conda-forge-packaging-inventory-operations_metrics.py). build_inventory_universe unions 9 already-
 # cataloged Parquet sources (core_packages_enumerated, core_anaconda_main_packages,
 # discovery_anaconda_dist_2026x_raw, discovery_basilisk_packages_raw,
 # discovery_aoss_free_python_raw, discovery_aoss_premium_python_raw,
 # enterprise_jfrog_names, enterprise_conda_maintainers,
 # ot_project_1_board_raw) into one row per PEP-503
-# core_python_package_name, carrying package_input_names, sources (the SAME
-# tab:<Sheet> provenance vocabulary the legacy PackageRecord.sources uses --
-# byte-identical to today's Repository_Source values on the same package, no
-# longer literal sheet names), per-source in_<source> BOOLs, role, and
+# core_python_package_name, carrying package_input_names, sources (the
+# tab:<Sheet> provenance vocabulary, one value per input, as the metrics
+# report's Repository_Source column carries it for the same package),
+# per-source in_<source> BOOLs, role, and
 # ot_universe_member (= CDO-ENT-JFROG union CDO-ENT-CONDA). 10kOpen (a
 # stale CDO-ENT-JFROG clone) and 10kClosed (no catalog source) are NOT
 # reproduced -- neither is one of the 9 inputs (see the story spec's Design
@@ -1414,10 +1414,10 @@ enterprise_conda_maintainers:
 
 # -----------------------------------------------------------------------------
 # Story 21.6 — identity join (spec-atlas-kedro-catalog-expansion CAP-3; Phase D;
-# identity-contract.md). Extends upstream_discovery (no 9th pipeline) — replaces
-# the legacy scripts/conda-forge-packaging-inventory-operations_ot_identity.py's
-# PURL Associator / OT board / staged-recipes PR / local recipes fetch-and-join
-# surfaces. purl_associator_mappings_raw carries no credential (a public GitHub Pages
+# identity-contract.md). Extends upstream_discovery (no 9th pipeline) — owns the
+# PURL Associator / OT board / staged-recipes PR / local recipes fetch-and-join;
+# scripts/conda-forge-packaging-inventory-operations_ot_identity.py reads its
+# export and fetches none of them. purl_associator_mappings_raw carries no credential (a public GitHub Pages
 # endpoint); ot_project_1_board_raw / discovery_staged_recipes_prs_raw both
 # reuse the EXISTING github_token credential (vcs_github_api_raw's own) + the EXISTING
 # GITHUB_API_BASE_URL override point — no second GitHub credential key or global.
@@ -1437,8 +1437,8 @@ purl_associator_mappings_raw:
     layer: raw
 
 # OT project 1 board — "[Conda-Forge Packaging] {name}" issue titles on org
-# project 1 (OT-FT-CDO), cursor-paginated GraphQL (mirrors the legacy
-# fetch_project_issues). Reuses the EXISTING GITHUB_API_BASE_URL override point + the
+# project 1 (OT-FT-CDO), cursor-paginated GraphQL, 100 items a page.
+# Reuses the EXISTING GITHUB_API_BASE_URL override point + the
 # EXISTING github_token credential stub.
 # fetch mode: external-refresh
 ot_project_1_board_raw:
@@ -1450,8 +1450,8 @@ ot_project_1_board_raw:
     layer: raw
 
 # conda-forge/staged-recipes PR REST listing (all states, paginated) + a bounded
-# per-open-PR files() fan-out for the file-path match ranking tier (mirrors the legacy
-# load_staged_prs). Reuses GITHUB_API_BASE_URL + github_token.
+# per-open-PR files() fan-out for the file-path match ranking tier.
+# Reuses GITHUB_API_BASE_URL + github_token.
 # fetch mode: external-refresh
 discovery_staged_recipes_prs_raw:
   type: pyforge.atlas.datasets.StagedRecipesPRDataset
@@ -1476,8 +1476,8 @@ discovery_local_recipes_raw:
 # The 18-column "identity tab minimum" (identity-contract.md Export columns) — one row
 # per join-universe package (CDO-ENT-JFROG enterprise_jfrog_names union CDO-ENT-CONDA
 # enterprise_conda_maintainers, both Story 21.5) + board-only extras.
-# build_identity_packages_primary reproduces the legacy
-# lookup_assoc/from_assoc/from_inventory/from_board_only/attach_packaging_urls join.
+# build_identity_packages_primary joins them: an associator match, else an
+# inventory-derived identity, then the board-only extras and the packaging URLs.
 identity_packages_primary:
   type: pyforge.atlas.datasets.DegradingParquetDataset
   filepath: ${globals:paths.data_root}/primary/identity_packages_primary/identity_packages_primary.parquet

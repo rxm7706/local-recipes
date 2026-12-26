@@ -1,15 +1,15 @@
-"""Parity-evidence record + the legacy-retirement gate (Story B4, AC-3).
+"""Parity-evidence record + the retirement gate (Story B4, AC-3).
 
-AD-19 (binding): the legacy orchestrator runs in parallel until B4 proves parity
+AD-19 (binding): conda-forge-expert's orchestrator runs in parallel until B4 proves parity
 — Q1 default, exact row-count + value parity on the ``v_actionable_packages``
 family — **with recorded evidence and attended sign-off**; ``phase_state`` and
 ``bootstrap-data`` retire with it (FR-4). This module is the machine encoding of
 that gate.
 
 - ``ParityEvidenceRecord`` is the artifact the attended credentialed run records
-  per legacy-surface view: view · legacy row count · kedro row count ·
+  per parity view: view · legacy row count · kedro row count ·
   material-drift verdict · benign-diff notes · run mode · human sign-off.
-- ``may_retire_legacy`` returns ``allowed=True`` ONLY when EVERY legacy-surface
+- ``may_retire_legacy`` returns ``allowed=True`` ONLY when EVERY parity
   view has a **credentialed**, **zero-material-drift**, **human-signed** record.
   In-loop (no credentialed records, no sign-off) it correctly returns
   ``allowed=False`` — the honest state until the attended event.
@@ -30,7 +30,7 @@ RUN_MODE_CREDENTIALED = "credentialed"
 
 @dataclass(frozen=True)
 class ParityEvidenceRecord:
-    """One recorded parity result for one legacy-surface view.
+    """One recorded parity result for one parity view.
 
     ``material_drift`` is the verdict AFTER benign-diff classification: a
     timestamp/ordering-only difference is documented in ``benign_diffs`` and does
@@ -96,10 +96,10 @@ def may_retire_legacy(
     *,
     required_views: Sequence[str],
 ) -> RetirementDecision:
-    """Decide whether the legacy orchestrator may be marked for retirement.
+    """Decide whether conda-forge-expert's orchestrator may be marked for retirement.
 
     Retirement is allowed ONLY when EVERY view in ``required_views`` (the Q1
-    legacy-surface family) has a matching evidence record that is ALL of:
+    parity family) has a matching evidence record that is ALL of:
     credentialed, zero-material-drift, and human-signed. Any gap → not allowed,
     with a precise reason. This never mutates anything — the actual FR-4
     ``phase_state`` removal is a separate, attended action gated on ``allowed``.

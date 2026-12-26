@@ -55,7 +55,7 @@ def refresh_trending_candidates(ttls: dict) -> RefreshRequest:
     ``RefreshRequest`` trigger ``TrendingSnapshotDataset`` consumes (which HONORS its
     cadence/force and invokes the dataset-owned injected fetch of the 3
     daily/weekly/monthly HTML pages + the Search API fallback — NO HTTP/parse import
-    here). Cadence daily (``ttls.trending_candidates``; no legacy equivalent). Single
+    here). Cadence daily (``ttls.trending_candidates``; no conda-forge-expert TTL to cite). Single
     writer of ``trending_candidates``."""
     return RefreshRequest(
         store="trending_candidates",
@@ -636,11 +636,11 @@ def load_org_audit_candidates(
 
 # ---------------------------------------------------------------------------
 # Story 21.6 (CAP-3, Phase D identity join) — PURL Associator + OT board +
-# staged-recipes PRs + local recipes overlay, replacing the legacy
-# scripts/conda-forge-packaging-inventory-operations_ot_identity.py's
-# lookup_assoc/from_assoc/from_inventory/from_board_only/attach_packaging_urls/
-# overlay_live_local join. Every helper below reproduces its legacy namesake's
-# SEMANTICS byte-for-byte (verified against the legacy script) — pure
+# staged-recipes PRs + local recipes overlay: the join whose export the identity
+# script (scripts/conda-forge-packaging-inventory-operations_ot_identity.py) reads.
+# That script keeps pep503_name, packaging_name_from_title, name_keys, first_map
+# and overlay_live_local for its live recipes/ overlay; the helpers of those
+# names below give the same keys. Everything here is pure
 # pandas/stdlib, no fetch (AD-2; the three live sources' fetch/parse lives in
 # datasets/identity_sources.py).
 # ---------------------------------------------------------------------------
@@ -686,7 +686,7 @@ def refresh_staged_recipes_prs(ttls: dict) -> RefreshRequest:
     )
 
 
-# -- pure join helpers (each mirrors a legacy function of the same intent) ----
+# -- pure join helpers ---------------------------------------------------------
 
 _ID_PACKAGING_TITLE_RE = re.compile(r"^\[Conda-Forge Packaging\]\s+(.+?)\s*$", re.IGNORECASE)
 _ID_GIT_HOST_RE = re.compile(
@@ -771,8 +771,8 @@ _IDENTITY_PACKAGES_PRIMARY_COLUMNS = [
     "Verification_Timestamp_UTC",
 ]
 
-# The FULL GIST_SCHEMA column order (legacy script lines 84-121:
-# GIST_SCHEMA/GIST_COLUMNS), declared ONCE here so nothing re-derives it ad hoc
+# The FULL GIST_SCHEMA column order of this stage's export,
+# declared ONCE here so nothing re-derives it ad hoc
 # (Design Notes) — Epic 21's gist publish (future) and Epic 23.5's
 # identity_complete_export.parquet both key off this order by name.
 GIST_EXPORT_COLUMNS = [
@@ -820,16 +820,16 @@ _GIST_RANKING_AND_JFROG_COLUMNS = [
 
 
 def _id_pep503(value) -> str:
-    """Mirrors the legacy script's ``pep503_name`` exactly (incl. the trailing
+    """The identity script's ``pep503_name`` exactly (incl. the trailing
     ``.strip("-")``) — deliberately distinct from :func:`_normalize_pypi_name`
     above, which the CAP-2 classifier uses and does NOT strip leading/trailing
-    ``-``; the identity join's parity bar is the legacy script, not the
+    ``-``; the identity join keys as the identity script does, not as the
     classifier."""
     return re.sub(r"[-_.]+", "-", (value or "").strip().lower()).strip("-")
 
 
 def _id_na(value) -> bool:
-    """Mirrors the legacy script's ``na()``: blank string, the literal N/A
+    """Whether a value is missing: blank string, the literal N/A
     spellings, or a real NaN/``pd.NA``."""
     if value is None:
         return True
@@ -847,7 +847,7 @@ def _id_join_list(values) -> str:
 
 
 def _id_git_purl(url) -> str | None:
-    """Mirrors the legacy script's ``git_purl``."""
+    """The ``pkg:github``/``pkg:gitlab``/``pkg:bitbucket`` PURL of a repository URL, or ``None``."""
     if _id_na(url):
         return None
     m = _ID_GIT_HOST_RE.search(str(url))
@@ -865,8 +865,8 @@ def _id_git_purl(url) -> str | None:
 
 
 def _id_lookup_assoc(name: str, packages: dict) -> tuple[dict | None, str | None]:
-    """Mirrors the legacy script's ``lookup_assoc`` (PEP 503 key + ``-``/``.``/``_``
-    alias fallback)."""
+    """The associator record for ``name`` and the key it matched (PEP 503 key + ``-``/``.``/``_``
+    alias fallback), or ``(None, None)``."""
     if name in packages:
         return packages[name], name
     for cand in (name.replace("-", "."), name.replace("-", "_")):
@@ -876,7 +876,7 @@ def _id_lookup_assoc(name: str, packages: dict) -> tuple[dict | None, str | None
 
 
 def _id_packaging_name_from_title(title) -> str | None:
-    """Mirrors the legacy script's ``packaging_name_from_title``."""
+    """As the identity script's ``packaging_name_from_title``."""
     m = _ID_PACKAGING_TITLE_RE.match((title or "").strip())
     if not m:
         return None
@@ -885,7 +885,7 @@ def _id_packaging_name_from_title(title) -> str | None:
 
 
 def _id_name_keys(core_python_package_name, associator_key) -> list[str]:
-    """Mirrors the legacy script's ``name_keys``."""
+    """As the identity script's ``name_keys``."""
     keys: list[str] = []
     for raw in (core_python_package_name, associator_key):
         if not raw:
@@ -897,7 +897,7 @@ def _id_name_keys(core_python_package_name, associator_key) -> list[str]:
 
 
 def _id_first_map(mapping: dict, keys: list[str]) -> str:
-    """Mirrors the legacy script's ``first_map``."""
+    """As the identity script's ``first_map``."""
     for key in keys:
         if key in mapping and mapping[key]:
             return mapping[key]
@@ -905,7 +905,7 @@ def _id_first_map(mapping: dict, keys: list[str]) -> str:
 
 
 def _id_feedstock_repo_name(repo: str) -> str:
-    """Mirrors the legacy script's ``feedstock_repo_name``."""
+    """The repository of a feedstock: ``<repo>-feedstock``, except ``cdt-builds``."""
     return repo if repo == _ID_FEEDSTOCK_REPO_CDT_BUILDS else f"{repo}-feedstock"
 
 
@@ -918,9 +918,9 @@ def _id_metadata_url(pkg: str) -> str:
 
 
 def _id_issue_url(core_python_package_name, associator_key, board: dict) -> str:
-    """Mirrors the legacy script's ``issue_url`` — the board join is the ONLY
-    source (Story 21.6's universe rows carry no pre-existing
-    ``OT_Issue_URL`` hint the way the legacy workbook rows did)."""
+    """The board issue URL of a package — the board join is the ONLY
+    source (Story 21.6's universe rows carry no
+    ``OT_Issue_URL`` hint of their own)."""
     name = _id_pep503(associator_key or core_python_package_name)
     return board.get(name, "")
 
@@ -935,7 +935,7 @@ def _id_from_assoc(
     timestamp: str,
     board: dict,
 ) -> dict:
-    """Mirrors the legacy script's ``from_assoc``."""
+    """One identity row from an associator match (``identity_source`` ``purl-associator``)."""
     conda = "" if _id_na(conda_purl_in) else conda_purl_in
     src = "" if _id_na(source_repository_url_in) else source_repository_url_in
     return {
@@ -964,7 +964,7 @@ def _id_from_inventory(
     timestamp: str,
     board: dict,
 ) -> dict:
-    """Mirrors the legacy script's ``from_inventory``."""
+    """One identity row with no associator match: from the inventory's PURLs, else ``unmapped``."""
     pypi = "" if _id_na(pypi_purl_in) else pypi_purl_in
     src = "" if _id_na(source_repository_url_in) else source_repository_url_in
     gp = _id_git_purl(src)
@@ -998,7 +998,7 @@ def _id_from_inventory(
 
 
 def _id_from_board_only(name: str, url: str, packages: dict, timestamp: str) -> dict:
-    """Mirrors the legacy script's ``from_board_only``."""
+    """One identity row for a board package outside the universe (``identity_source`` ``ot-board``)."""
     rec, key = _id_lookup_assoc(name, packages)
     if rec and key:
         row = _id_from_assoc(name, f"[Conda-Forge Packaging] {name}", "", "", rec, key, timestamp, {name: url})
@@ -1024,12 +1024,12 @@ def _id_from_board_only(name: str, url: str, packages: dict, timestamp: str) -> 
 def _id_attach_packaging_urls(
     row: dict, fs_map: dict, meta_map: dict, staged_map: dict, local_map: dict, local_status_map: dict
 ) -> dict:
-    """Mirrors the legacy script's ``attach_packaging_urls`` + folds in
-    ``overlay_live_local``'s ``Local_Build_Status`` resolution into the SAME
+    """Attach the feedstock, metadata, staged-PR and local-recipe URLs, and
+    resolve ``Local_Build_Status`` as ``overlay_live_local`` does, in the SAME
     pass (Design Notes: ``identity_packages_primary`` carries no ``Package``
-    alias column for the legacy two-pass structure's expanded key-set to add,
-    so a single pass over the SAME ``_id_name_keys`` reproduces the identical
-    result without the redundant second pass)."""
+    alias column from which a second pass could add keys,
+    so a single pass over the SAME ``_id_name_keys`` gives the identical
+    result)."""
     keys = _id_name_keys(row.get("Core_Python_Package_Name"), row.get("associator_key"))
     fs_url = _id_first_map(fs_map, keys)
     meta_url = _id_first_map(meta_map, keys)
@@ -1048,10 +1048,10 @@ def _id_attach_packaging_urls(
 
 def _id_load_feedstock_maps(core_feedstock_attribution: pd.DataFrame) -> tuple[dict[str, str], dict[str, str]]:
     """feedstock + metadata URL maps from ``core_feedstock_attribution``
-    (``conda_name``/``feedstock_name``) — the Kedro-native replacement for the
-    legacy script's ``load_feedstock_outputs`` (which fetched
-    ``feedstock-outputs.json`` directly; ``core_feedstock_attribution`` is the
-    already-resolved 1:1 conda-name -> feedstock-name Atlas equivalent, Phase
+    (``conda_name``/``feedstock_name``) — with no fetch of
+    ``feedstock-outputs.json`` here:
+    ``core_feedstock_attribution`` is the
+    already-resolved 1:1 conda-name -> feedstock-name Atlas dataset (Phase
     B.5's ``_pick_feedstock``)."""
     fs_map: dict[str, str] = {}
     meta_map: dict[str, str] = {}
@@ -1084,7 +1084,7 @@ def _id_load_feedstock_maps(core_feedstock_attribution: pd.DataFrame) -> tuple[d
 
 
 def _id_board_map(ot_project_1_board_raw: pd.DataFrame) -> dict[str, str]:
-    """Mirrors the legacy script's ``board_packaging_urls``: PEP-503 name -> issue
+    """The board's packaging issues: PEP-503 name -> issue
     URL, first-seen wins on a duplicate name."""
     out: dict[str, str] = {}
     if (
@@ -1102,7 +1102,7 @@ def _id_board_map(ot_project_1_board_raw: pd.DataFrame) -> dict[str, str]:
 
 
 def _id_names_from_pr_title(title) -> list[str]:
-    """Mirrors the legacy script's ``names_from_pr_title`` verbatim."""
+    """The package names a staged-recipes PR title names, PEP-503 normalized."""
     t = (title or "").strip().strip("`\"'")
     t = _ID_TITLE_PREFIX_RE.sub("", t).strip(" :.-")
     t = _ID_TITLE_JUNK_RE.sub("", t).strip()
@@ -1125,7 +1125,7 @@ def _id_names_from_pr_title(title) -> list[str]:
 
 
 def _id_staged_map(discovery_staged_recipes_prs_raw: pd.DataFrame) -> dict[str, str]:
-    """Mirrors the legacy script's ``load_staged_prs`` ranking (file-path match
+    """PEP-503 name -> staged-recipes PR URL, by rank (file-path match
     on an open PR ranks above an open-title match, above a merged-title match,
     above a closed-title match; the higher PR number wins a tie within the same
     rank)."""
@@ -1173,7 +1173,7 @@ def _id_staged_map(discovery_staged_recipes_prs_raw: pd.DataFrame) -> dict[str, 
 
 
 def _id_local_maps(discovery_local_recipes_raw: pd.DataFrame) -> tuple[dict[str, str], dict[str, str]]:
-    """Mirrors the legacy script's ``load_local_recipes`` + ``load_local_build_status``
+    """The identity script's ``load_local_recipes`` + ``load_local_build_status``
     combined, consuming ``LocalRecipesOverlayDataset``'s one-row-per-recipe-dir
     frame (``dir_name``/``names``/``url``/``build_status``, ``names`` already
     ``; ``-joined)."""
@@ -1312,9 +1312,9 @@ def build_identity_packages_primary(
     # CAP-3 — identity join (Story 21.6, Phase D; spec-atlas-kedro-catalog-expansion)
     """The 18-column "identity tab minimum" (identity-contract.md Export
     columns), one row per join-universe package + board-only extras —
-    reproduces the legacy ``lookup_assoc``/``from_assoc``/``from_inventory``/
-    ``from_board_only``/``attach_packaging_urls``/``overlay_live_local`` join
-    exactly (I/O & Edge-Case Matrix). PURE — all fetch/parse lives in
+    an associator match (``_id_from_assoc``), else an inventory-derived row
+    (``_id_from_inventory``), then the board-only rows; each gets its packaging
+    URLs (I/O & Edge-Case Matrix). PURE — all fetch/parse lives in
     ``datasets/identity_sources.py`` (AD-2). Never a silent row drop; never
     raises."""
     packages: dict[str, dict] = {}

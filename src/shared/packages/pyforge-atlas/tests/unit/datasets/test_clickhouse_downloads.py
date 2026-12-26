@@ -474,7 +474,7 @@ def test_provenance_with_the_flag_off_reports_the_copy_as_it_stood(tmp_path, mon
     assert none.kind == "unavailable" and none.reason.startswith("not fetched this load, and no copy:")
 
 
-# -- PHASE_P_ENABLED, as a legacy shell exports it ------------------------------------------
+# -- PHASE_P_ENABLED, as a shell set up for conda-forge-expert exports it -------------------
 
 
 def test_phase_p_enabled_alone_leaves_the_clickhouse_rows_standing(monkeypatch):

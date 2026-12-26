@@ -383,8 +383,8 @@ def match_against_universe(
         }
         if conda_rec and conda_rec.get("conda_name"):
             row["conda_purl"] = conda_purl(str(conda_rec["conda_name"]), conda_rec.get("cf_latest"))
-            # Surface the legacy version_comparison reliability flag (Edge-MEDIUM) —
-            # the bucketing itself stays verbatim (legacy acts on the verdict either way).
+            # Surface ``inventory_match.py``'s version_comparison reliability flag (Edge-MEDIUM) —
+            # the bucketing itself stays verbatim (that script acts on the verdict either way).
             cf_latest = conda_rec.get("cf_latest")
             if cf_latest is not None:
                 _, ok1 = cmp_versions(cf_latest, upstream)

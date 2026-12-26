@@ -270,7 +270,7 @@ def list_datasets(
     project_path: Path | str | None = None,
     env: str | None = None,
 ) -> list[str]:
-    """The declared catalog dataset names (kedro 1.5.0: ``catalog.keys()``
-    — the 1.x ``catalog.list()`` API was removed)."""
+    """The declared catalog dataset names (``catalog.keys()``: kedro's
+    ``DataCatalog`` has no ``list()``)."""
     with _session.bootstrapped_session(project_path, env=env) as s:
         return sorted(_session.loaded_catalog(s).keys())

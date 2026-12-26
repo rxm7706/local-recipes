@@ -80,7 +80,7 @@ def build_packages_model(table: Any, *, now_unix: int | None = None) -> Semantic
         measures={
             "package_count": Measure(expr=lambda t: t.conda_name.count()),
             # count of matching rows → 0 (not NULL) over an empty table: sum(CASE…) is
-            # NULL on 0 rows, so fill_null(0) restores the legacy count-of-matches semantics.
+            # NULL on 0 rows, so fill_null(0) makes it a count of matches: 0, never NULL.
             "actionable_count": Measure(expr=lambda t: metrics.is_actionable(t).ifelse(1, 0).sum().fill_null(0)),
             "downloads_total": Measure(expr=lambda t: t.downloads_total.sum()),
             "downloads_30d": Measure(expr=lambda t: t.downloads_30d.sum()),
@@ -99,7 +99,7 @@ def build_feedstock_health_model(table: Any) -> SemanticModel:
     Declares the feedstock-health filters expressible over the migrated
     ``core_feedstock_health`` shape (``feedstock_name``, ``ci_status``, ``open_prs``,
     ``open_issues``): ``ci_red`` / ``has_open_prs`` / ``has_open_issues`` dimensions and
-    their counts. The legacy ``stuck`` / ``bad`` filters read Phase M columns
+    their counts. ``feedstock_health.py``'s ``stuck`` / ``bad`` filters read Phase M columns
     (``bot_version_errors_count``, ``feedstock_bad``) that reach ``core_feedstock_health``
     since Story 34.3; they stay undeclared until D2's legacy recapture, documented in
     ``metrics.DEFERRED_FEEDSTOCK_HEALTH_FILTERS``.

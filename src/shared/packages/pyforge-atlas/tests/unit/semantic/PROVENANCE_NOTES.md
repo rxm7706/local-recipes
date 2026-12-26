@@ -2,16 +2,16 @@
 
 The `bsl-metric-check` gate is the AD-7 metric-semantics handover anchor. It proves the
 Boring Semantic Layer (`pyforge.atlas.semantic`) answers the CORE atlas metrics with the
-SAME value as the legacy read CLIs, via Ibis → DuckDB ONLY (AD-4), through the single
+SAME value as the conda-forge-expert read CLIs, via Ibis → DuckDB ONLY (AD-4), through the single
 translation interface (AD-8).
 
 ## The DW-B1-1 discipline (why these fixtures are real anchors)
 
 The trap D1 must avoid is a parity fixture that "proves" parity by having both sides
 compute the same thing. Every assertion in `test_bsl_metric_parity.py` computes its
-expected value from an **independent re-implementation of the legacy formula** — a
-verbatim copy of the legacy Python function (`_legacy_classify`, copied from
-`adoption_stage.py::_classify`) or the legacy SQL predicate translated to pandas
+expected value from an **independent re-implementation of the CLI's formula** — a
+verbatim copy of the conda-forge-expert Python function (`_legacy_classify`, copied from
+`adoption_stage.py::_classify`) or its SQL predicate translated to pandas
 (`_legacy_is_actionable` ← `v_actionable_packages` DDL; `_legacy_staleness_age_days` ←
 `staleness_report.py`). The BSL side is the Ibis port under test. A divergence between
 the two fails the gate.
@@ -35,12 +35,12 @@ the two fails the gate.
 - **legacy-formula** — a faithful port of an explicit legacy CLI formula, anchored by an
   independent re-implementation in the parity test.
 - **migrated-node-derived-flag-recapture** — the migrated `core_feedstock_health` shape
-  (a B-wave shape port) renamed/collapsed the legacy Phase M/N columns, so the expression
+  (a B-wave shape port) renamed/collapsed conda-forge-expert's Phase M/N columns, so the expression
   is declared over the migrated column and FLAGGED (exactly the B2 shape-only-seed
   discipline). All three feedstock-health filters are flagged: `ci_red` assumes
-  `ci_status`'s value domain equals the legacy `gh_default_branch_status`
+  `ci_status`'s value domain equals `conda_forge_atlas.db`'s `gh_default_branch_status`
   ({failure, error, …}) and coalesces a NULL `ci_status` to FALSE (AUD-ATLAS-012
-  `.fill_null` — an unobserved CI state is not ci-red, matching the legacy filter's
+  `.fill_null` — an unobserved CI state is not ci-red, matching the `feedstock_health.py` filter's
   NULL-excludes behavior); `has_open_prs` is the bot-only Phase M count since Story 34.3
   (legacy `open-pr`; `open-prs-human` waits for Phase N, Story 35.3); `has_open_issues` rides
   the unverified `gh_open_issues_count → open_issues` rename, and `open_issues` stays null

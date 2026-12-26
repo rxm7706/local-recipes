@@ -68,9 +68,9 @@ def _is_missing(v) -> bool:
 # ---------------------------------------------------------------------------
 
 
-# Story 34.11: legacy's PyPI source-URL name (``_PYPI_NAME_RE``, CFA:2050), lower-cased as
-# legacy stores it (CFA:2089). files.pythonhosted.org serves the same /packages/source/ path;
-# legacy counts that host as PyPI (``_SRC_REGEX_PATTERNS``) but its name pattern omits it, so
+# Story 34.11: ``conda_forge_atlas.py``'s PyPI source-URL name (``_PYPI_NAME_RE``, CFA:2050), lower-cased as
+# that script stores it (CFA:2089). files.pythonhosted.org serves the same /packages/source/ path;
+# the script counts that host as PyPI (``_SRC_REGEX_PATTERNS``) but its name pattern omits it, so
 # it is read here too (161 more rows on 2026-10-18).
 _RECIPE_SOURCE_PYPI = re.compile(r"(?:pypi\.io|pypi\.org|files\.pythonhosted\.org)/packages/source/[^/]/([^/]+)/")
 
@@ -132,11 +132,11 @@ def map_pypi_conda(
     the mapping to REAL conda packages (``conda_name``). Output (intermediate, fed to
     Phase C.5): ``pypi_name``, ``conda_name``, ``match_source``.
 
-    Story 34.11: legacy fills two more tiers, in its own phase order:
+    Story 34.11: ``conda_forge_atlas.py`` fills two more tiers, in its own phase order:
 
     1. ``name_coincidence`` -- Phase D (``_phase_d_update_working_set``, CFA:1837-1895): a PyPI
        project whose lower-cased name equals the name of a conda package with no PyPI name yet
-       (``pypi_universe``). Legacy checks the PyPI side first: a project already mapped to
+       (``pypi_universe``). That phase checks the PyPI side first: a project already mapped to
        another conda package never matches by name (GNU ``flex`` is not PyPI ``flex``).
     2. ``recipe_source_url`` -- Phase C.5, folded into Phase E (CFA:2434-2446): every output
        attributed to a feedstock whose recipe downloads from PyPI
@@ -853,7 +853,7 @@ def export_pypi_conda_map(pypi_conda_mapping: pd.DataFrame) -> dict:
 
     The re-point of ``name_resolver.py`` / ``recipe-generator.py`` at Phase C directly is a
     read-only ``.claude/**`` follow-up (DW-B5-1); until then this flat file is the retained
-    compatibility shim, in the legacy ``{pypi_name: conda_name}`` format. The MERGE onto the
+    compatibility shim, in the ``{pypi_name: conda_name}`` format those two parse. The MERGE onto the
     last-good cache (Phase C wins; old-only keys retained) + the keep-last-good-on-empty
     discipline (AD-13) live in ``MappingCacheDataset.save`` — this node returns the export.
     """

@@ -42,8 +42,8 @@ from pyforge.atlas.hooks import ProjectHooks
 # each node through KedroSession.run" — it does not; kedro-dagster calls
 # `Node.run()` directly and fires the hooks itself from dedicated ops. What every
 # entry point actually shares is the kedro HOOK MANAGER, which is what these
-# registrations ride (corrected by Story 10.6; the same false claim was removed
-# from orchestration/definitions.py). Constructed with no args → both backends
+# registrations ride (Story 10.6).
+# Constructed with no args → both backends
 # default to no-op/offline (no network at import or run); the gate injects
 # in-memory captors. See pyforge.atlas.observability.
 from pyforge.atlas.observability import AtlasObservabilityHooks
@@ -95,7 +95,7 @@ def _env_or(var: str, default: str = "") -> str:
     (spine "Config & profiles" row — ``os.environ.setdefault`` semantics).
     Used by ``conf/base/globals.yml`` to make every ``<HOST>_BASE_URL``
     override point env-var-overridable without hardcoding hosts in the
-    catalog (the legacy ``resolve_*_urls`` convention carried forward).
+    catalog (the ``resolve_*_urls`` convention of conda-forge-expert's ``_http.py``).
 
     An EMPTY-string env var is treated as unset (review-pass P6):
     ``export CONDA_FORGE_BASE_URL=""`` must fall back to the public

@@ -75,7 +75,7 @@ def _dep(
     return row
 
 
-# ── § 4.10 pure format parsers (ported from scan_project.py) ──────────────────
+# ── § 4.10 pure format parsers (as conda-forge-expert's scan_project.py parses) ─
 
 # Verbatim-faithful to legacy scan_project.parse_requirements (inventory_match:202):
 # the operator is REQUIRED to capture a version and the version MUST start with a

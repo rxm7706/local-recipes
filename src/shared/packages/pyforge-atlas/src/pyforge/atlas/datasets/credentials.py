@@ -7,7 +7,7 @@ fetch, never at import: Dagster builds every dataset when it imports the definit
 before a run decides whether it is credentialed. ``pyforge.atlas.live_vcs_universe`` gates the
 new behaviour; OFF, a dataset keeps the path it had before this story, with one exception: a
 request that hands its catalog credential to requests as the catalog gives it reads the switch
-too, through :func:`catalog_request` (Story 35.5) -- the legacy VCS host and registry branch
+too, through :func:`catalog_request` (Story 35.5) -- the flag-off VCS host and registry branch
 (``vcs_sources._request_kwargs``), the flag-off GitHub batch and the request datasets' shared
 ``fetch_one`` (``request_datasets``) -- so the credential rides only when the switch is set and,
 without it, the request sends no credential and a no-op auth that keeps ``~/.netrc`` out.

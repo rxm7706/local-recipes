@@ -926,7 +926,7 @@ def test_a_changed_origin_is_followed_fork_to_canonical(tmp_path: Path, fixture_
     assert entry["degradation"] == "" and entry["head"] == _commits(fixture_repo)[-1][0]
     assert "numpy" not in set(ds.load()["name"]), "the fork's rows survived the switch to the canonical remote"
 
-    shutil.rmtree(fork)  # the old remote vanishing no longer matters
+    shutil.rmtree(fork)  # the old remote vanishing does not matter
     ds.save(to_canonical)
     assert _state(tmp_path)["org/fixture"]["degradation"] == ""
 

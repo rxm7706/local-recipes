@@ -485,7 +485,7 @@ def test_every_exported_chart_draws_no_third_party_trace_and_links_no_chart_stud
             assert '"showLink": true' not in text and "plotlyServerURL" not in text, page
 
 
-# plotly 7 no longer builds the *mapbox traces (a board drawing one shows its "could not be drawn" line
+# plotly 7 does not build the *mapbox traces (a board drawing one shows its "could not be drawn" line
 # and fetches nothing); the guard keeps them for an older plotly.
 @pytest.mark.parametrize("trace_type", ["choropleth", "choroplethmap", "densitymap", "scattergeo", "scattermap"])
 def test_a_chart_drawing_a_third_party_trace_refuses_the_export(trace_type: str) -> None:

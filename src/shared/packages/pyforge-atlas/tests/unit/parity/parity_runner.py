@@ -1,7 +1,7 @@
 """The credentialed-parity-run comparator (Story B4, AC-1/AC-2).
 
-Compares the Kedro Parquet outputs of the legacy-surface (Q1) views against the
-legacy ``conda_forge_atlas.db`` tables and reports row-count + value drift per view,
+Compares the Kedro Parquet outputs of the parity (Q1) views against the
+``conda_forge_atlas.db`` tables and reports row-count + value drift per view,
 emitting a ``ParityEvidenceRecord`` for each.
 
 Two modes:
@@ -19,10 +19,10 @@ Two modes:
   finalized against the real schema at the event (DW-B4) — hence the provider is
   caller-supplied, never defaulted.
 
-This module lives in ``tests/unit/parity/`` (NOT the package) because it reads a legacy
+This module lives in ``tests/unit/parity/`` (NOT the package) because it reads conda-forge-expert's
 SQLite DB — ``sqlite3`` is on the package ``IO_DENYLIST``; ``tests/`` is not
 scanned. It reuses the PURE parity core (``pyforge.atlas.parity``) for the diff,
-the legacy-surface registry, and the evidence record. **No credentials / live DB
+the parity-view registry, and the evidence record. **No credentials / live DB
 are ever touched in tests** — the credentialed path is exercised only via a
 synthetic in-memory SQLite fixture DB + a synthetic Kedro provider.
 """
@@ -43,7 +43,7 @@ from pyforge.atlas.parity import (
 )
 from pyforge.atlas.parity.evidence import RUN_MODE_CREDENTIALED, RUN_MODE_FIXTURE
 
-# A provider maps a legacy-surface view name -> the composed Kedro-side frame.
+# A provider maps a parity view name -> the composed Kedro-side frame.
 KedroFrameProvider = Callable[[str], pd.DataFrame]
 
 
@@ -90,7 +90,7 @@ def _read_legacy_view(conn: sqlite3.Connection, view: str) -> pd.DataFrame:
     # `view` is drawn from our frozen LEGACY_SURFACE_VIEWS registry, never user
     # input — no injection surface.
     if view not in legacy_surface_view_names():
-        raise KeyError(f"{view!r} is not a legacy-surface parity view")
+        raise KeyError(f"{view!r} is not a parity view")
     return pd.read_sql_query(f"SELECT * FROM {view}", conn)
 
 
@@ -121,7 +121,7 @@ def run_parity(
     view_names: Sequence[str] | None = None,
     benign_columns: Sequence[str] = ("captured_at", "fetched_at", "built_at"),
 ) -> list[ParityEvidenceRecord]:
-    """Run the parity comparison across the legacy-surface views.
+    """Run the parity comparison across the parity views.
 
     FIXTURE mode (``legacy_db is None``): synthetic, offline — the shipped gate.
     CREDENTIALED mode (``legacy_db`` given): requires ``kedro_frame_provider``
@@ -129,11 +129,11 @@ def run_parity(
     real DB read-only.
     """
     views = list(view_names) if view_names is not None else list(legacy_surface_view_names())
-    # Never fabricate evidence for a view outside the frozen legacy-surface
+    # Never fabricate evidence for a view outside the frozen parity-view
     # registry — a bogus view name must fail, not produce a green synthetic pair.
     unknown = [v for v in views if v not in legacy_surface_view_names()]
     if unknown:
-        raise KeyError(f"not legacy-surface parity views: {unknown}")
+        raise KeyError(f"not parity views: {unknown}")
 
     if legacy_db is None:
         # FIXTURE MODE — synthetic, no DB, no credentials.
