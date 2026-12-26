@@ -1,14 +1,14 @@
 ---
-title: "pyforge-guild: the former text of each capability line"
+title: "pyforge-guild: the full text of each capability line"
 type: companion
 parent: initiative-pyforge-guild
 created: '2026-12-19'
 ---
 
-# pyforge-guild: the former text of each capability line
+# pyforge-guild: the full text of each capability line
 
 Companion to `initiative-pyforge-guild.md`. Each capability line of the ticket states its intent as one EARS clause;
-the line's former text, its intent and its `Success:` clause, is kept here byte for byte under the capability's id
+the line's full text, its intent and its `Success:` clause, is held here under the capability's id
 (operator ruling 2026-12-18 (dm), 'Companion file (Recommended)'; guild Story 166.3, spec-pyforge-steward:STEWRD-CAP-200).
 A change to a capability's text goes through `bmad-agent-po`, its decision first on the initiative's `.memlog.md`.
 
@@ -38,7 +38,7 @@ every noun does one job, every job has one noun. Success: a new organizational c
 
 ## GLDCHR-CAP-7
 
-*(Absorbed 2026-08-08.)* the Charter's own enforcement claims are real. Success: `dream-unowned` fires on a Dream with no station, a station outside the eight, or a `guild` the roster's `guild_dreams` does not name (until 2026-11-25 this clause read "a `guild` that is not this Charter"; §5 as amended 2026-09-14 also admits a gate that judges all eight Smiths); the Guildhall refuses to publish an unattributable row (§7); and `guild_dreams` as declared in `guild-roster.json` matches the Dreams §5 admits (re-based 2026-09-09; the superseded clause, quoted per GLDCHR-CAP-1: "`GUILD_DREAMS` in **both** detectors matches the one Dream §5 names"). **The Guildhall half is UNBACKED as of 2026-09-09** — the console it gated is retired and no successor surface enforces attribution, so §7's central claim is currently an assertion rather than an enforcement, which is what GLDCHR-CAP-2 forbids in GLDCHR-CAP-2's own document. It stays recorded, not quietly dropped, pending the Guildhall-referent amendment (see `open_questions:`).
+*(Absorbed 2026-08-08.)* the Charter's own enforcement claims are real. Success: `dream-unowned` fires on a Dream with no station, a station outside the eight, or a `guild` the roster's `guild_dreams` does not name (until 2026-11-25 this clause read "a `guild` that is not this Charter"; §5 also admits a gate that judges all eight Smiths); the Guildhall refuses to publish an unattributable row (§7); and `guild_dreams` as declared in `guild-roster.json` matches the Dreams §5 admits (re-based 2026-09-09; the superseded clause, quoted per GLDCHR-CAP-1: "`GUILD_DREAMS` in **both** detectors matches the one Dream §5 names"). **The Guildhall half is UNBACKED as of 2026-09-09** — the console it gated is retired and no successor surface enforces attribution, so §7's central claim is currently an assertion rather than an enforcement, which is what GLDCHR-CAP-2 forbids in GLDCHR-CAP-2's own document. It stays recorded, not quietly dropped, pending the Guildhall-referent amendment (see `open_questions:`).
 
 ## GLDCHR-CAP-8
 

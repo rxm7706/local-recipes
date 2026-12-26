@@ -546,21 +546,20 @@ proves itself, per the Spec's own Assumptions.
 
 ## FR-14 — Verdict on the Marshal's durability (Charter §6) ← DOCTOR-CAP-9
 
-Doctor reports whether every tracked sprint ledger still holds the completions it
+Doctor reports whether every initiative's tracked build plans still hold the completions they
 held at HEAD.
 
-In the ticket tree (DOCTOR-CAP-9, Story 83.5) the durable artifact is each tracked build plan's `status`, read at two
-revisions through the store adapter (FR-37), since no sprint ledger exists; a story whose plan read `done` at the
-committed state and reads an earlier status now is the lost completion, and a `built` plan is counted on its own,
-never among the completions (`sources/marshal.py:78-82`). The consequences below state the form before the cutover,
-which the Spec's Success sentence for DOCTOR-CAP-9 still carries; the independence half holds in both forms.
+The durable artifact is each tracked build plan's `status`, read at `HEAD` and in the working tree through the store
+adapter (FR-37; DOCTOR-CAP-9, Story 83.5): a story whose plan reads `done` at `HEAD` and an earlier status in the
+working tree is the lost completion, and a `built` plan is counted on its own, never among the completions
+(`sources/marshal.py`).
 
 **Consequences (testable):**
-- A ledger whose working state un-finishes a story yields a `FAIL` Finding naming the
-  project, the count and the keys, plus a `git checkout HEAD -- <path>` remedy.
-- No regression yields one `OK` Finding stating how many ledgers were checked.
-- Missing ledgers, absent git, or an unreadable file yield `WARN` — never `OK`, never
-  an exception.
+- An initiative whose working tree un-finishes a story yields a `FAIL` Finding naming the
+  project, the count and the keys, plus a `git checkout HEAD -- <plan>` remedy.
+- No regression yields one `OK` Finding stating how many initiatives were checked.
+- No plan in the store, plans on disk with none committed, absent git, or an unreadable plan yield `WARN` — never
+  `OK`, never an exception.
 - **`sources/marshal.py` imports no `pyforge.<station>` package.** Enforced by
   `tests/meta/test_source_independence.py` (Story 6.10 folded the per-source test into it), so the judged
   station cannot alter the judgement. This is the FR's load-bearing half: the finding is worth nothing if
@@ -686,20 +685,14 @@ parameter default.
 Added 2026-09-28 (operator ruling). `spec-pyforge-marshal:MARSHL-CAP-275` makes a landing carry a recommended follow-up review into the
 deferred-work ledger (Story 66.1) and backfills every spec that already recommends one, held by a marshal meta test
 (Story 66.2) — which runs only in marshal's suite, on a marshal diff. Doctor's `deferred-work` source, in `detectors-ci`
-on every PR, reports every tracked story spec that reads `status: done` with `followup_review_recommended` an explicit
-truthy and has no row in its own project's tracked `deferred-work-ledger.md` naming it in `source_spec:` under
-`origin: dispatch-followup-review` or `review-budget-followup` — marshal 66.2's predicate, reimplemented here because
-Doctor imports no station's internals.
+on every PR, reports every tracked build plan (`story-<slug>-plan.md` under its epic's `tickets/`) that reads `status: done` with
+`followup_review_recommended` an explicit truthy and has no row in its initiative's tracked `deferred-work-ledger.md` naming the
+plan's file in `source_spec:` under `origin: dispatch-followup-review` or `review-budget-followup` — marshal 66.2's predicate,
+reimplemented here because Doctor imports no station's internals (DOCTOR-CAP-86, Story 83.6).
 
-In the ticket tree (DOCTOR-CAP-86, Story 83.6) the story
-spec is the build plan (`story-<slug>-plan.md` under its epic's `tickets/`), whose frontmatter carries `status` and
-`followup_review_recommended`; the ledger is the initiative's `deferred-work-ledger.md`; and `source_spec:` names the
-plan's file. The text above and the consequences below say "story spec" and "its own project's" ledger in the form
-before the cutover.
-
-**Consequences (testable):** an uncarried spec is one FAIL finding (`followup-review-uncarried`, the source's own
-convention) naming the project and the spec; a carrying row of either origin clears it, a row under any other origin or in
-another project's ledger does not; a flag `false` or absent, or a status other than `done`, is out of scope; on `main`
+**Consequences (testable):** an uncarried plan is one FAIL finding (`followup-review-uncarried`, the source's own
+convention) naming the project and the plan; a carrying row of either origin clears it, a row under any other origin or in
+another initiative's ledger does not; a flag `false` or absent, or a status other than `done`, is out of scope; on `main`
 after 66.2's backfill the source reports none and `deferred-work-check` exits 0; the source reads tracked files only.
 
 *Decomposed as Epic 33 — Story 33.1, minted `blocked` until marshal Story 66.2 has landed (cross-station gate; marshal's
@@ -708,22 +701,13 @@ after 66.2's backfill the source reports none and `deferred-work-check` exits 0;
 
 ## FR-20 — Capability-ledger's post-PIN check reads only live Specs (spec-pyforge-doctor DOCTOR-CAP-87)
 
-Added 2026-09-28 (night, operator ruling). The capability-ledger source (`fcl:CAPBLT-CAP-2`, Story 55.2) inventories only live
-Specs: its CAP extract reads `ready` and `in-progress` the initiative ticket files, as steward's `spec-foundry-capability-ledger`
-extract contract says. Its post-PIN check, though, warned `post-PIN Spec without a ledger row --append` for every initiative ticket
-added after the ledger's `source_sha`, whatever its status. A Spec that is absorbed or still a draft has no extract, so it
-can never be classified. On `main` that was eight permanent WARNs (seven `absorbed`, one `draft`). Doctor warns only for a
-post-PIN Spec that is live and that no row names.
+The capability-ledger source (`fcl:CAPBLT-CAP-2`, Story 55.2) inventories live Specs only: a live Spec is a Spec that one of the nine
+initiative tickets holds. Its post-PIN check warns for a live capability that no ledger row names and that came after the
+ledger's pin, which is a capability the capability id map does not carry (operator ruling 2026-09-28; DOCTOR-CAP-87, Story 83.3).
 
-In the ticket tree (DOCTOR-CAP-87, Story 83.3) a live Spec is a Spec that one of the nine initiative tickets holds, and the post-PIN check reads a capability
-line an initiative ticket holds that the capability id map does not carry, and a Spec of the map's prefix table with
-no capability line and no ledger row, each one `--append` WARN; the id map, not the ledger's `source_sha`, marks the
-line the fold drew, since that SHA predates the fold. The text above and the consequences below state the form before
-the cutover (the initiative ticket files added after `source_sha`).
-
-**Consequences (testable):** a post-PIN Spec whose frontmatter `status` is `ready` or `in-progress` and that no row names
-is one `--append` WARN, as today; an `absorbed`, `draft` or `shipped` post-PIN Spec, or one with no status, reports
-nothing until it goes live; the HARD findings and the per-CAP `--append` WARN do not change; on `main` the source reports
+**Consequences (testable):** a capability line an initiative ticket holds that no row names and the id map does not carry is
+one `--append` WARN; one the map carries is the HARD `unclassified CAP-N` FAIL; a Spec of the map's prefix table with no
+capability line and no ledger row is one `--append` WARN; the other HARD findings do not change; on `main` the source reports
 OK and `capability-ledger-check` exits 0; the source writes no ledger row.
 
 *Decomposed as Epic 35 — Story 35.1, a new epic because Epic 33's only story is `blocked` and Epic 34 is the Guild's relay.*
@@ -826,21 +810,16 @@ rebuilding rows is one OK naming `0 frozen of <N> rows`; a missing or unparseabl
 
 ## FR-26 — A capability-ledger row whose heading, Spec, mode or expiry is untrue is a named finding ← DOCTOR-CAP-95, DOCTOR-CAP-87
 
-Added 2026-11-10 (operator rulings 3 and 4 of 2026-11-10: rows on archived Specs leave the ledger, and the `A-only`
-expiry gains a detector that warns 30 days ahead and fails after). The source matched a row by id alone, read station
-Spec folders only, judged no expiry and answered OK when the ledger was absent.
+A row's id resolves to a requirement line `- <PREFIX>-CAP-<n>: <text>` of the initiative ticket that holds its
+Spec, the guild's among the nine, through the prefix table of the capability id map; its `heading` is compared with the
+capability's; and a `<station>:<epic>.<story>` expiry resolves to that entry's status (operator rulings 3 and 4 of
+2026-11-10; DOCTOR-CAP-95, Story 83.3).
 
-In the ticket tree (DOCTOR-CAP-95, Story 83.3) a row's id resolves to a requirement line `- <PREFIX>-CAP-<n>: <text>` of the initiative ticket that holds its
-Spec, the guild's among the nine, through the prefix table of `steward:164.4`; its `heading` is compared with the
-heading `steward:164.4` keeps for that capability; and a `<station>:<epic>.<story>` expiry resolves to that entry's
-plan status. The consequences below say "live Spec" and "ledger key" in the form before the cutover.
-
-**Consequences (testable):** a row whose id no live Spec defines, whose heading differs from the extract's, whose path
-sits under `archive/` or whose mode is outside rebuild, retire, `A-only` and `B-only` is a named FAIL (`pending` is one
-WARN); an `A-only` expiry date warns 30 days or less ahead and fails once past; a qualified Story expiry
-(`<station>:<E>.<S>`) fails once that station's ledger key is `done` or absent; `flip` fails once the root of record
-reads foundry; an unquoted number fails; a missing ledger is one cannot-evaluate WARN; FR-20's post-PIN rule is
-unchanged.
+**Consequences (testable):** a row whose id no capability line holds (`orphan-row`), whose heading differs from the
+capability's (`heading-drift`) or whose mode is outside rebuild, retire, `A-only` and `B-only` (`bad-mode`) is a named FAIL
+(`pending` is one WARN); an `A-only` expiry date warns 30 days or less ahead and fails once past; a qualified Story expiry
+(`<station>:<E>.<S>`) fails once that entry's status is `done` or there is no such entry; `flip` fails once the root of record
+reads foundry; an unquoted number fails; a missing ledger is one cannot-evaluate WARN; FR-20's post-PIN rule runs beside it.
 
 *Decomposed as Epic 56 — Story 56.2. `flag-exempt: detector-or-gate`.*
 
@@ -978,21 +957,18 @@ audit, warden Story 38.1, finding D4). The burn-down of PR #2460 was reviewed in
 of ruling D14 asks for a review in a fresh session or another harness, but only a rule held it: no source read whether
 the audit was written before the story closed.
 
-In the ticket tree (DOCTOR-CAP-103, Story 83.6) the tracked
-story specs are the build plans (`git ls-files` matching
-`_bmad-output/program-pyforge/tickets/initiative-*/tickets/epic-*/tickets/*-plan.md`), read through the store adapter
-(FR-37); the `context:` rule, the Audit table rule and the verdicts do not change. The text above and the consequences
-below say "story spec" in the form before the cutover.
+The source reads every plan and story file of the planning store through the store adapter (FR-37; DOCTOR-CAP-103,
+Story 83.6).
 
-**Consequences (testable):** a `burn-down-audit` source reads every tracked story spec; one whose frontmatter `context:`
+**Consequences (testable):** a `burn-down-audit` source reads every tracked plan and story file; one whose frontmatter `context:`
 lists `docs/how-to/run-a-deferral-burn-down.md` is a burn-down story; when it reads `done`, its `## Audit` section must
-hold a table with at least one complete row, or it is a FAIL naming the spec; a burn-down spec whose frontmatter cannot
-be read FAILs; no tracked story spec is one unevaluable WARN; a spec that names the page only in `surface:` is not judged;
+hold a table with at least one complete row, or it is a FAIL naming the file; a burn-down file whose frontmatter cannot
+be read FAILs; no plan or story file at all is one unevaluable WARN; a file that names the page only in `surface:` is not judged;
 on `main` at the mint the one burn-down story passes. Doctor's report stays advisory; the step that blocks a PR on it is
 steward's, in the shape of ruling D1.
 
 **Non-goals:** no judgment of whether the audit ran in a fresh session (no file records it); no extension of
-`story-status`, which reads Tier-3 feeds.
+`story-status`.
 
 *Decomposed as Epic 78 — Story 78.3. `flag-exempt: detector-or-gate`.*
 
