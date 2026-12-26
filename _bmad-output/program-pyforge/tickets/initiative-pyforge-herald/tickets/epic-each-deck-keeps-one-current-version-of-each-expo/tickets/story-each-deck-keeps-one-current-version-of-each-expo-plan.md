@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - docsite/build.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py
   - src/shared/packages/pyforge-herald/tests/unit/test_story_19_4_warden_deck.py
   - .github/workflows/pyforge-station-tests.yml

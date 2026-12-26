@@ -9,9 +9,7 @@ followup_review_recommended: false
 declared_low_risk: true
 baseline_revision: 'e866da4ed6f94facde6ceb37975113d6eed142fa'
 context:
-  - ../../../../../../src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py
-  - spec-bmad-method-core-upgrade/SPEC.md
-  - spec-bmad-suite-lifecycle/release-cadence.md
+  - src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py
 warnings: []
 deferred: []
 ---

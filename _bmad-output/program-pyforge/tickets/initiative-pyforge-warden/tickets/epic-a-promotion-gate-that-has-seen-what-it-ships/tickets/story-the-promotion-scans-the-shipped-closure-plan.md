@@ -7,9 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '52b4d0cfd350dadc582031342fb5fbb188d220ea'
-context:
-  - spec-golden-path-conda-blind-spot/SPEC.md
-  - spec-12-2-environment-scoped-lockfile-extraction.md
+context: []
 warnings: []
 ---
 

@@ -15,7 +15,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-nkp-cluster-with-the-data-science-pack-runs-f/tickets/story-the-gitops-branch-of-the-monorepo-is-the-gitops.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/guild-roster.json
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py
   - recipes/nebari-infrastructure-core/recipe.yaml

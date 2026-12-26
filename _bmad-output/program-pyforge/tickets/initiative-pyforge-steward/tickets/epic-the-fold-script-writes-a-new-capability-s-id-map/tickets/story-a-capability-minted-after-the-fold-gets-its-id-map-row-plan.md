@@ -7,7 +7,7 @@ status: done
 story: 167-1-a-capability-minted-after-the-fold-gets-its-id-map-row
 spec: spec-pyforge-steward
 difficulty: 'medium'
-flag-exempt: planning-ledger-only   # a mode of the fold script that writes the capability id map, a planning ledger, and nothing else; no runtime path a flag could switch (roster list)
+flag-exempt: planning-ledger-only   # a mode of the id-map script that writes the capability id map, a planning ledger, and nothing else; no runtime path a flag could switch (roster list)
 surface: ["docs/foundry/capability-id-map.yaml", "docs/foundry/capability-ledger.yaml", "docs/how-to/one-chain-station-ops.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/epic-the-fold-script-writes-a-new-capability-s-id-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/tickets/tickets.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/tickets/story-a-capability-minted-after-the-fold-gets-its-id-map-row-plan.md", "docs/reference/roadmap.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md"]
 context:
   - docs/dreams/pyforge-steward.md
@@ -15,7 +15,7 @@ context:
   - docs/foundry/capability-id-map.yaml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
 warnings: []
 ---
 
@@ -26,13 +26,13 @@ warnings: []
 Every station's Specs are folded, so a run says "nothing to fold"; `--repair` rewrites citations and markers, never
 rows; `pyforge steward cutover plan` writes the capability ledger, never the map. A capability minted after the fold
 therefore has no row, steward's `cutover plan --check` reports it `unmapped-capability`, and the session hook refuses
-a hand edit of the map, naming the fold script as its writer. Doctor's two capabilities minted after the fold needed
+a hand edit of the map, naming the id-map script as its writer. Doctor's two capabilities minted after the fold needed
 this writer for their rows: chain-completeness reading an initiative's `Parked:` and `Dropped:` lines
 (DOCTOR-CAP-108), and the exemption of verbatim folded Dream text from status-body-consistency (DOCTOR-CAP-109). Their
 Stories merged into this branch and the writer has run for both (Result).
 
 **Approach:** operator ruling 2026-12-19 (ej), 'Build a row writer (Recommended)', on the steward Dream's entry of that
-day. A new mode of the fold script, `--append-row <PREFIX>-CAP-<n>` (repeatable), reads each id's capability line,
+day. A new mode of the id-map script, `--append-row <PREFIX>-CAP-<n>` (repeatable), reads each id's capability line,
 `- <PREFIX>-CAP-<n>: <text>`, under `## Requirements` of the initiative ticket the prefix table names for its prefix
 (`load_table`, `by_prefix`, `split_fm`, `requirement_lines_any`), builds the row as `map_rows` builds the fold's rows
 (`cited_as` from the table's `cited_by`, `ledger` from its `ledger_prefix`, the handle the line's text with its status
@@ -56,7 +56,7 @@ STEWRD-CAP-195 (every capability keeps an id that resolves through the fold).
 **Always:**
 - Write each new test first and run it red against the unchanged script; record the command and its exit code here.
 - Read every verdict from its exit code, never through a pipe.
-- Write the map only through the fold script; STEWRD-CAP-201's own row comes from the mode this Story adds.
+- Write the map only through the id-map script; STEWRD-CAP-201's own row comes from the mode this Story adds.
 
 **Never:**
 - Never hand-edit `docs/foundry/capability-id-map.yaml`, an archive copy, a dated Dream entry or another plan's status.

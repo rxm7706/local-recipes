@@ -23,7 +23,7 @@ Every harness reads, in the one file that carries the contract, where a Story's 
 
 ## Requirements
 
-- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status ← SCRIBE-CAP-27
+- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status, and name `spin` as parked ← SCRIBE-CAP-27
 - SCRIBE-CAP-27: `AGENTS.md` shall be the only place the estate's cross-tool contract is written, each harness loading it natively or through a one-line pointer.
 
 ## Done when

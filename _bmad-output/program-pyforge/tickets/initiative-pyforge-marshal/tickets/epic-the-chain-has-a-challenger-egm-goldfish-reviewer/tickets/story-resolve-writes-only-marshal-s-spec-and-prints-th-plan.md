@@ -12,7 +12,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
-  - _bmad/scripts/memlog.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py
 ---

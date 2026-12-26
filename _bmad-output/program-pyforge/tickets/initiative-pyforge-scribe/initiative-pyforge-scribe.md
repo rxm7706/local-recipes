@@ -58,7 +58,7 @@ fold-exemption:
 - SCRIBE-REQ-26 (FR-59): Scribe shall derive the estate catalog from what the v7 install records ← SCRIBE-CAP-32
 - SCRIBE-REQ-27 (FR-60): Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces ← SCRIBE-CAP-44
 - SCRIBE-REQ-28 (FR-61): Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check ← SCRIBE-CAP-45
-- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status ← SCRIBE-CAP-27
+- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status, and name `spin` as parked ← SCRIBE-CAP-27
 - SCRIBE-REQ-30 (FR-63): Scribe shall keep each upstream knowledge base as a knowledge pack every harness loads: a card, dated snapshots and its own questions ← SCRIBE-CAP-46
 - SCRIBE-REQ-31 (FR-64): Scribe shall hold every knowledge pack to the tree with one registry, one offline check and one runbook ← SCRIBE-CAP-47
 - SCRIBE-REQ-32 (FR-65): Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots ← SCRIBE-CAP-48

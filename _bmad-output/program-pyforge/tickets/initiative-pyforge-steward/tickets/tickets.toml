@@ -1182,7 +1182,7 @@ after = [{ epic = 165, needs = "166.1 waits on 165.9; 166.3 waits on 165.9" }]
 [[epic]]
 id = 167
 slug = "epic-the-fold-script-writes-a-new-capability-s-id-map"
-title = "The fold script writes a new capability's id-map row (STEWRD-CAP-201)"
+title = "The id-map script writes a new capability's id-map row (STEWRD-CAP-201)"
 description = "Minted 2026-12-19 from the station Dream's entry of that day (\"A capability minted after the fold gets its id-map row from a sanctioned writer\"), on operator ruling (ej) of that day: 'Build a row writer (Recommended)'."
 covers = ["STEWRD-CAP-201"]
 

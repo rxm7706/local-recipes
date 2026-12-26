@@ -3,7 +3,7 @@ title: Sprint Change Proposal — red-team HIGH set (Epics 41–43)
 date: 2026-09-02
 project: pyforge-steward
 chain: spec-pyforge-unifying-strategy
-status: approved — operator 2026-09-02: "approve steward Epics 40 through 43 and Mason Epic 13"
+status: "approved — operator 2026-09-02: \"approve steward Epics 40 through 43 and Mason Epic 13\""
 trigger: Red-team architecture review (../research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md) — directives R-3 … R-16 (HIGH + the DR CRITICAL); R-17 … R-25 to the deferred-work ledger
 mode: batch
 scope: moderate

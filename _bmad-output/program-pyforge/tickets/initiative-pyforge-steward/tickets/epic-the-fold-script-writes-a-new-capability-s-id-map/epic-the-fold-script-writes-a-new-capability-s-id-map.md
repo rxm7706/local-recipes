@@ -1,6 +1,6 @@
 ---
 type: epic
-title: "The fold script writes a new capability's id-map row (STEWRD-CAP-201)"
+title: "The id-map script writes a new capability's id-map row (STEWRD-CAP-201)"
 parent: initiative-pyforge-steward
 covers: [STEWRD-CAP-201]
 sources: []
@@ -10,21 +10,21 @@ status: done
 risk: low
 ---
 
-# The fold script writes a new capability's id-map row (STEWRD-CAP-201)
+# The id-map script writes a new capability's id-map row (STEWRD-CAP-201)
 
 ## Description
 
-Minted 2026-12-19 from the station Dream's entry of that day ("A capability minted after the fold gets its id-map row from a sanctioned writer"), on operator ruling (ej) of that day: 'Build a row writer (Recommended)'. This Epic gives the fold script a mode that appends such a capability's row, read from its line on its initiative ticket. Epics 159 to 166 are done, and this is a new capability, not a fix to a capability of one of them, so it has an Epic of its own (a fix-forward Story joins its done Epic, as `.claude/memory/feedback/a-fix-forward-story-joins-its-done-epic.md` has it).
+Minted 2026-12-19 from the station Dream's entry of that day ("A capability minted after the fold gets its id-map row from a sanctioned writer"), on operator ruling (ej) of that day: 'Build a row writer (Recommended)'. This Epic gives the id-map script a mode that appends such a capability's row, read from its line on its initiative ticket. Epics 159 to 166 are done, and this is a new capability, not a fix to a capability of one of them, so it has an Epic of its own (a fix-forward Story joins its done Epic, as `.claude/memory/feedback/a-fix-forward-story-joins-its-done-epic.md` has it).
 
 **HARD boundaries:**
 - The writer appends rows and changes no other byte of the map: no row it did not write moves, and the prefix table, `dated_forms` and the head stay as they are.
-- The map is written by the fold script only; the session hook's `id_map` reason stays as it reads while its text is true.
+- The map is written by the id-map script only; the session hook's `id_map` reason stays as it reads while its text is true.
 - No capability number is minted, changed or renumbered by the writer: it writes the id the ticket's line holds.
 - No `blocked` key of the capability ledger flips.
 
 ## Outcome
 
-A capability minted after the fold gets its id-map row from the fold script, so its id resolves and steward's cutover check passes on it.
+A capability minted after the fold gets its id-map row from the id-map script, so its id resolves and steward's cutover check passes on it.
 
 ## Requirements
 

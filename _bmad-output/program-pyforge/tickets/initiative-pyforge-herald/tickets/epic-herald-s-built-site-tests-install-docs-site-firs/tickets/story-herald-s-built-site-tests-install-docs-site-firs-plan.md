@@ -14,7 +14,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-never-runs-two-docs-site-lanes-at/tickets/story-the-preflight-never-runs-two-docs-site-lanes-at-plan.md
   - pixi.toml
   - .github/workflows/pyforge-station-tests.yml
-  - .github/workflows/coverage-gates.yml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - src/shared/packages/pyforge-steward/tests/meta/test_preflight_docs_site_lanes.py

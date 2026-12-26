@@ -24,7 +24,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/worktree_checkpoint.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
-  - .github/workflows/scripts/linter.py
 declared_low_risk: false
 ---
 

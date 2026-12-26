@@ -25,8 +25,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml
   - src/shared/packages/pyforge-marshal/tests/integration/test_local_recipes_empty_plan.py
   - src/shared/packages/pyforge-marshal/tests/meta/test_finding_remedy_reference_sync.py
-  - src/shared/packages/pyforge-marshal/docs/finding-remedy-reference.md
-  - src/shared/packages/pyforge-marshal/docs/adoption-guide.md
 ---
 
 <intent-contract>

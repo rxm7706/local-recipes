@@ -8,8 +8,7 @@ baseline_revision: 'e29078e0541495a28da36f5e7b35a281affdd212'
 review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
-context:
-  - docs/dreams/marshal-dependency-aware-dispatch.md
+context: []
 warnings: []
 ---
 

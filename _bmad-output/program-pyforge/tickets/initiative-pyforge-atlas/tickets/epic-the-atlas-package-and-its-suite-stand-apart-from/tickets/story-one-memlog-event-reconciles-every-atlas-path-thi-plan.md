@@ -23,7 +23,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - scripts/.spec-surface-baseline.json
-  - .claude/memory/feedback/a-scoped-spec-surface-stamp-scripts-spec-surface-check-py-wr.md
+  - .agents/memory/feedback/a-scoped-spec-surface-stamp-scripts-spec-surface-check-py-wr.md
   - docs/dreams/pyforge-atlas.md
   - scripts/fleet_scan.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-public-contract-is-written-and-held-to/tickets/story-atlas-s-public-contract-is-written-beside-the-sp-plan.md

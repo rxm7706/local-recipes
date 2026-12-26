@@ -9,12 +9,11 @@ review_loop_iteration: 4
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - docs/dreams/bmad-drift-new-artifact-shape.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py
   - src/shared/packages/pyforge-doctor/tests/meta/test_source_independence.py
   - scripts/bmad_drift_check.py
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/recall_feedback.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
 deferred: []

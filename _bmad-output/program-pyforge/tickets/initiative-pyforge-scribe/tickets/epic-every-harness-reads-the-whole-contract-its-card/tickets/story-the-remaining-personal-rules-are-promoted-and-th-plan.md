@@ -20,7 +20,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
   - docs/dreams/pyforge-scribe.md
   - AGENTS.md
-  - .claude/memory/README.md
+  - .agents/memory/README.md
 warnings: []
 deferred: []
 ---

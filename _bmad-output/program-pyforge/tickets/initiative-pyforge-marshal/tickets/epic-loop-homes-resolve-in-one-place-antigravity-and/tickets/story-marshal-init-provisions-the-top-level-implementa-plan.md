@@ -24,7 +24,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - docs/dreams/pyforge-marshal.md
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/scope.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
 warnings: []
 deferred: []

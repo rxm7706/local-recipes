@@ -9,7 +9,6 @@ followup_review_recommended: false
 baseline_revision: 'f6b3e8f2b32efdedb498c47fa2352f5e17bb4594'
 final_revision: 'c9e59028ff'
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/SPEC.md'
   - '{project-root}/_bmad-output/implementation-artifacts/epic-6-context.md'
   - '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py'
   - '{project-root}/src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py'

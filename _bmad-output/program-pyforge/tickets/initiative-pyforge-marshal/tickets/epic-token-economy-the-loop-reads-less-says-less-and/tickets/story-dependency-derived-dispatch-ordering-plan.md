@@ -7,8 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
-context:
-  - docs/dreams/marshal-dependency-aware-dispatch.md
+context: []
 warnings: []
 ---
 

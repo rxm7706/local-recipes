@@ -16,7 +16,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-story-feed-and-the-story-key-come-from-the-t-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-a-dispatch-worktree-is-its-own-project-root-plan.md
   - .agents/skills/bmad-agent-dev/workflow.md
-  - .agents/skills/bmad-agent-dev/step-01-clarify-and-route.md
   - _bmad/method/scripts/tickets.py
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-steward.md

@@ -108,7 +108,7 @@ covers-dreams:
 - WARDEN-CAP-25: Opengrep shall take the SAST slot on the PR-gate hook book as an optional scanner whose results inform as advisory notes, never publishing a verdict.
 - WARDEN-CAP-26: The warden kernel shall give a fleet run each repo's own `warden scan` verdict, one verdict per repo and no fleet-level pass/fail.
 - WARDEN-CAP-27: Warden shall publish three named PR-gate hook specs on `pyforge.core.hooks`, its own engines the default plugin bundle.
-- WARDEN-CAP-28: Warden shall let a second root rebuild everything a caller of warden can reach from the Spec folder alone.
+- WARDEN-CAP-28: Warden shall let a second root rebuild everything a caller of warden can reach from its initiative folder alone.
 - WARDEN-CAP-29: The `django-warden` portal shall inventory an operator-designated github.com organisation's repos and scan each with `warden scan`, one verdict per repo.
 
 ## Constraints

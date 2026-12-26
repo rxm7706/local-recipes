@@ -14,7 +14,7 @@ context:
   - .claude/skills/conda-forge-expert/SKILL.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
   - .claude/skills/conda-forge-expert/scripts/bmad_suite_metapackage.py
-  - .claude/scripts/conda-forge-expert/bmad_suite_metapackage.py
+  - .agents/scripts/conda-forge-expert/bmad_suite_metapackage.py
   - .claude/skills/conda-forge-expert/tests/unit/test_bmad_suite_metapackage_rewrite.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/estate_reconcile.py
   - src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py

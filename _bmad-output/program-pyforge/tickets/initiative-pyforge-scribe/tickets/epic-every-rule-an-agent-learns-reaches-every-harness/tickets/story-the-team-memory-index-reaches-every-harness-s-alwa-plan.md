@@ -18,7 +18,7 @@ context:
   - .gemini/settings.json
   - .github/copilot-instructions.md
   - .cursor/rules/invariants-card.mdc
-  - .claude/memory/MEMORY.md
+  - .agents/memory/MEMORY.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
 warnings: []
 ---
@@ -61,7 +61,7 @@ Ledger key: `46-4-the-team-memory-index-reaches-every-harness-s-always`. Type / 
 4. `GEMINI.md` holds a bare `@` import of the index, and the Copilot surface holds the rendered index; both files stay within their parity line caps.
 5. `wc -c < AGENTS.md` prints at most 16384 and `wc -c < .agents/rules/invariants-card.md` at most 2048; `test_instruction_surface_parity.py` passes.
 6. Scribe's two suites exit 0.
-7. SCRIBE-CAP-42's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-42.
+7. SCRIBE-CAP-42's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-42.
 
 </intent-contract>
 

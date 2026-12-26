@@ -18,7 +18,6 @@ context:
   - scripts/_ci_surface_gates_render.py
   - docs/how-to/pause-ci.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py
-  - docsite/tools/ci_surfaces_tile.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/landing_ci_pauses.py
 declared_low_risk: false
 ---

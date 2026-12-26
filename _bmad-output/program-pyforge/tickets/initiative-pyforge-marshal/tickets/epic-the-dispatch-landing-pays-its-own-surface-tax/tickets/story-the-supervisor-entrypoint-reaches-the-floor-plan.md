@@ -9,7 +9,6 @@ followup_review_recommended: true
 baseline_revision: 'd50aedbd22c5b8a531f25d90fca1532a3cae6ace'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/coverage_thresholds.toml
 warnings: []
 deferred:
   - summary: >-

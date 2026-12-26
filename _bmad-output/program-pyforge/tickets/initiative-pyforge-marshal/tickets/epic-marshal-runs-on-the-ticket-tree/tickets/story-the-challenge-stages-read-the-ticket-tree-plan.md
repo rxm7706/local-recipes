@@ -19,7 +19,6 @@ context:
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
   - .agents/skills/bmad-agent-po/assets/initiative-template.md
-  - .agents/skills/bmad-agent-dev/plan-template.md
 warnings: []
 deferred:
   - summary: >-

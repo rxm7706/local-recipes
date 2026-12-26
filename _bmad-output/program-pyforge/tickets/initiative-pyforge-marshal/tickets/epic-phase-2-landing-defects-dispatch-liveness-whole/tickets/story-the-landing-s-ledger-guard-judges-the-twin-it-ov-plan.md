@@ -13,7 +13,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py
-  - scripts/promote_sprint_status.py
   - scripts/fleet_scan.py
 deferred: []
 declared_low_risk: false

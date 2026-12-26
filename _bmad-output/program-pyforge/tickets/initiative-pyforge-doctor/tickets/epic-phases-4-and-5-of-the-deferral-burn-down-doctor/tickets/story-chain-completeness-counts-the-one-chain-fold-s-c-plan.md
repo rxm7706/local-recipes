@@ -12,7 +12,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/retros/retro-pyforge-doctor-2026-10-04.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py
-  - src/shared/packages/pyforge-doctor/tests/unit/test_sources_board.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md
 deferred: []
 declared_low_risk: false

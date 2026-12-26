@@ -29,7 +29,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-verb-says-whether-this-machine-is-ready-for/tickets/story-steward-init-reads-its-checks-from-a-tracked-fil-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-verb-says-whether-this-machine-is-ready-for/tickets/story-the-container-pod-ocp-and-nkp-profiles-say-what-plan.md
-  - .claude/memory/feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md
+  - .agents/memory/feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []

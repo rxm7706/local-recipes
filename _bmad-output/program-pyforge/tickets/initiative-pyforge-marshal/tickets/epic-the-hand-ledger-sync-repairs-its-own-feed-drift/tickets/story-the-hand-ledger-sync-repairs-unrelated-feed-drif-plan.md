@@ -10,7 +10,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - scripts/promote_sprint_status.py
 warnings: []
 deferred: []
 ---

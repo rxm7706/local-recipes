@@ -17,7 +17,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-one-command-moves-the-library-pins-on-the-policy-plan.md
-  - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py

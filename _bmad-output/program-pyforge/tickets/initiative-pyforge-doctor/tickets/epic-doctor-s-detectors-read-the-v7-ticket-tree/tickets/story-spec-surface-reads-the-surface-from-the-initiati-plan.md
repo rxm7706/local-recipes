@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
-  - scripts/planning_freeze_check.py
 warnings:
   - >-
     Built on lane `v7-w2-doctor-f` from `48424758c1` (the folded wave tip `8d1da2b825` plus doctor Stories 83.7 and

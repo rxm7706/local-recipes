@@ -30,7 +30,6 @@ context:
   - docs/dreams/pyforge-steward.md
   - docs/how-to/upgrade-bmad-core.md
   - docs/governance/realization-register.yaml
-  - tests/scripts/test_skf_provenance_gap_dispatch.py
   - tests/scripts/test_skf_structural_diff.py
 warnings: []
 deferred:

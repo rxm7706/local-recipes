@@ -9,7 +9,6 @@ followup_review_recommended: false
 context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py
-  - .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md
 warnings: []
 deferred: []
 declared_low_risk: false

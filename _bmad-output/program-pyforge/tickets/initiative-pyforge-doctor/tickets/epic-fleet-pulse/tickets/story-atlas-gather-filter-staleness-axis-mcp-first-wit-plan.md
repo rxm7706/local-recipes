@@ -10,9 +10,8 @@ context: [
   '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md',
   '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/warden.py',
   '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py',
-  '{project-root}/src/shared/packages/pyforge-herald/src/pyforge/herald/transport/mcp_transport.py',
-  '{project-root}/.claude/tools/conda_forge_server.py',
-  '{project-root}/.claude/scripts/conda-forge-expert/staleness_report.py',
+  '{project-root}/.agents/mcp/conda_forge_server.py',
+  '{project-root}/.agents/scripts/conda-forge-expert/staleness_report.py',
   '{project-root}/pixi.toml',
 ]
 warnings: []

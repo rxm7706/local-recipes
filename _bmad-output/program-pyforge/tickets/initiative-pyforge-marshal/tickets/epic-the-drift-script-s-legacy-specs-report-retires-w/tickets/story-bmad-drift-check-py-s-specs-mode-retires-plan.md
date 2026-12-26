@@ -12,7 +12,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
   - scripts/bmad_drift_check.py
   - scripts/fleet_scan.py
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
 deferred: []
 declared_low_risk: false
 ---

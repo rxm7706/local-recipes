@@ -22,7 +22,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
   - docs/dreams/pyforge-unifying-strategy.md
   - docs/governance/guild-roster.json
-  - .claude/memory/README.md
+  - .agents/memory/README.md
 warnings: []
 deferred: []
 declared_low_risk: false

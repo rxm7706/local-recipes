@@ -13,8 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/identity.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/spec_deps.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/drain_plan.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py", "src/shared/packages/pyforge-marshal/tests/unit/", "src/shared/packages/pyforge-marshal/tests/meta/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/fleet-drain-queue.yaml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_prelaunch.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-one-resolver-and-one-reader-for-the-planning-sto.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-testing-kit-builds-a-ticket-tree-a-test-can.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad/method/scripts/tickets.py
   - docs/dreams/pyforge-marshal.md

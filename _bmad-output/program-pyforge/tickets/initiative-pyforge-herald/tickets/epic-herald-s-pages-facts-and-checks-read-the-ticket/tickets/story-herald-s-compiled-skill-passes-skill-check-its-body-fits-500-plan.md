@@ -15,7 +15,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/tickets/story-herald-s-contract-test-docs-sources-skill-and-pe-plan.md
   - .agents/skills/skf-update-skill/references/body-split.md
-  - .agents/skills/skf-create-skill/assets/compile-assembly-rules.md
 warnings: []
 deferred:
   - summary: "The compiled skill still cites capabilities as spec-pyforge-herald:CAP-n, where contract.md and the id map use HERALD-CAP-n"

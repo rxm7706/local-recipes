@@ -1,5 +1,5 @@
 ---
-title: "a capability's marker moves to `shipped` through the fold tool, and the cutover check fails on a stale one"
+title: "a capability's marker moves to `shipped` through the id-map tool, and the cutover check fails on a stale one"
 ticket: 1
 status: done
 ---
@@ -44,7 +44,7 @@ Story 118.3's entry (`backlog`) gained STEWRD-CAP-177 in its `covers`; `--ship S
 
 ### Red run
 
-`S/red.sh`: the first tests, with the finding not called from `check()` and the fold tool as it stood at `d1746d98`.
+`S/red.sh`: the first tests, with the finding not called from `check()` and the id-map tool as it stood at `d1746d98`.
 
 - `T/test_cutover_ledger_check.py`: 5 failed, 138 passed, exit 1. `test_the_codes_are_the_written_set`,
   `test_a_ready_marker_whose_covering_stories_all_read_done_is_a_finding`,

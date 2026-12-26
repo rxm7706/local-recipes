@@ -21,7 +21,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-is-readable-in-the-browser-from-its-html/tickets/story-a-deck-s-html-twins-are-self-contained-and-publi-plan.md
   - src/shared/packages/django-herald/src/django_herald_portal/views.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/station_api.py
-  - src/platform/tests/test_herald_portal_deck_status.py
 deferred: []
 declared_low_risk: false
 ---

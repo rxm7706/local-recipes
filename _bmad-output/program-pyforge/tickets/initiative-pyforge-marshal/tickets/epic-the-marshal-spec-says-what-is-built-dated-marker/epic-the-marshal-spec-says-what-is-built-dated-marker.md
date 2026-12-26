@@ -44,7 +44,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date, *The Spec say
 - MARSHL-REQ-148 (FR-126): Marshal shall give seed failures distinct, documented non-zero exit codes per failure mode: conformance, precondition and internal error ← MARSHL-CAP-13
 - MARSHL-REQ-158 (FR-136): Marshal shall mark a landed ticket's plan `done` mechanically at landing ← MARSHL-CAP-229
 - MARSHL-REQ-177 (FR-155): A check shall fail when a capability is present in one of the CLI and the tool surface and absent from the other ← MARSHL-CAP-23
-- MARSHL-REQ-246 (FR-246): Marshal's Spec folder shall carry a `contract.md` that lists every CLI verb path and every `marshal-mcp` tool, kept complete by the suite ← MARSHL-CAP-304
+- MARSHL-REQ-246 (FR-246): Marshal's initiative folder shall carry a `contract.md` that lists every CLI verb path and every `marshal-mcp` tool, kept complete by the suite ← MARSHL-CAP-304
 - MARSHL-REQ-247 (FR-247): Marshal's suite shall have a package half that reads nothing in the repository outside the package, and a live-tree half ← MARSHL-CAP-305
 - MARSHL-REQ-248 (FR-248): The dispatch landing shall read Doctor's spec-surface verdict from Doctor's own command output, never by import ← MARSHL-CAP-261
 - MARSHL-REQ-249 (FR-249): A read of the loop home or of a run-state file outside the publisher shall fail marshal's suite unless the line is tagged ← MARSHL-CAP-227

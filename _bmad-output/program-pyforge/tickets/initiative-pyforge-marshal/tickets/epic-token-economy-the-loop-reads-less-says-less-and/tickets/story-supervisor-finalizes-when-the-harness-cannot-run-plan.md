@@ -9,8 +9,7 @@ review_loop_iteration: 1
 followup_review_recommended: false
 difficulty: small
 baseline_revision: eb1dbd6632ae67a4127ea17e2af43fe997d8ae69
-context:
-  - docs/dreams/marshal-dependency-aware-dispatch.md
+context: []
 warnings: []
 deferred:
   - summary: >-

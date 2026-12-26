@@ -7,9 +7,7 @@ status: done
 baseline_revision: 'da2c53e1055c232b1ec99fc9f6f9f7f8ef661fc7'
 review_loop_iteration: 0
 followup_review_recommended: true
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-pptx-deck-generation/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-pptx-custom-shapes/SPEC.md'
+context: []
 warnings: ['oversized']
 deferred:
   - summary: >-

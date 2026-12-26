@@ -192,7 +192,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 164: The estate installs BMAD v7 from a lock, and its planning store is one program tree (spec-pyforge-steward STEWRD-CAP-191, STEWRD-CAP-192, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196 and STEWRD-CAP-199)
 - Epic 165: What moves BMAD and what reads the store read v7, and the way back is proved (spec-pyforge-steward STEWRD-CAP-191, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198 and STEWRD-CAP-199)
 - Epic 166: Steward's converted history, and the guild initiative's, pass v7's rules (spec-pyforge-steward STEWRD-CAP-200)
-- Epic 167: The fold script writes a new capability's id-map row (STEWRD-CAP-201)
+- Epic 167: The id-map script writes a new capability's id-map row (STEWRD-CAP-201)
 - Epic 168: Every harness gets one contract from one neutral source (STEWRD-CAP-202 to STEWRD-CAP-207)
 - Epic 169: The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)
 - Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-196, STEWRD-CAP-209, STEWRD-CAP-210, STEWRD-CAP-211)
@@ -1256,7 +1256,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 178.14 | The gates of release Run pass at one commit | none observed |
 | 178.15 | A person installs release Run by hand from its files and uses it | none observed |
 | 178.16 | Release Run is published on GitHub, and the estate installs it | none observed |
-| 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
+| 179.1 | a capability's marker moves to `shipped` through the id-map tool, and the cutov... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
 | 181.1 | the estate's list names the knowledge packs | none observed |

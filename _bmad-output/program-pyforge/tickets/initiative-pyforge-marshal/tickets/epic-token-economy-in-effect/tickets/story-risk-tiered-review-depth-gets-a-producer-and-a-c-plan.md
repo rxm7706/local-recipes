@@ -8,7 +8,7 @@ baseline_revision: '78fc2be72b980c64725efdb6764e1f74e57d7e32'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - ../../../../../../.claude/skills/pyforge-marshal/SKILL.md
+  - .claude/skills/pyforge-marshal/SKILL.md
 warnings: []
 deferred: []
 ---

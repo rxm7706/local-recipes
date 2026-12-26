@@ -31,7 +31,7 @@ A capability built by Stories that all read `done` reads `shipped` in the id map
 
 - Story 179.1 is done.
 - `steward cutover plan --check` fails on a `ready` marker whose covering Stories all read `done`; the test that says so fails on the check as it stood.
-- The fold tool writes a capability's `shipped` marker and refuses one with a covering Story that does not read `done`.
+- The id-map tool writes a capability's `shipped` marker and refuses one with a covering Story that does not read `done`.
 - On the tree the check exits 0, every marker it would report having been moved through the tool.
 
 ## Boundaries

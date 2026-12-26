@@ -13,12 +13,10 @@ declared_low_risk: false
 surface: ["docs/map.yaml", "docs/MAP.md", "docs/how-to/upgrade-bmad-core.md", "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md", "scripts/bmad_v7_cutover.py", "tests/scripts/test_bmad_v7_cutover.py", "tests/scripts/test_bmad_v7_cutover_runbook.py", "AGENTS.md", "tests/scripts/test_agents_md_holds_no_planning_freeze_line.py", "docs/reference/agents-md-on-trigger.md", "docs/reference/agent-instruction-notes.md", "docs/governance/guild-roster.json", "docs/governance/rulesets/protected-refs.json", "scripts/_protected_refs_ruleset_lib.py", "tests/scripts/test_pre_shell_hook.py", "tests/scripts/test_protected_refs_ruleset_check.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-a-guard-names-every-reference-to-a-v6-planning-p-plan.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - scripts/canonical_names_check.py
-  - scripts/planning_freeze_check.py
   - .claude/docs/bmad-v7-knowledge-base.md
 warnings:
   - >-

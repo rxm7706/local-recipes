@@ -14,7 +14,6 @@ context:
   - src/platform/deploy/charts/platform/templates/redis-networkpolicy.yaml
   - src/platform/deploy/charts/platform/templates/mcp-host-networkpolicy.yaml
   - src/platform/tests/test_chart_invariants.py
-  - src/platform/deploy/README.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md
 warnings: []
 deferred: []

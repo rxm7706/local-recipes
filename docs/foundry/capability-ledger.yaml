@@ -1242,14 +1242,14 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    note: built 2026-12-19 by doctor Story 84.7 (done); its id-map row was appended by the fold script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
+    note: built 2026-12-19 by doctor Story 84.7 (done); its id-map row was appended by the id-map script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
   - id: DOCTOR-CAP-109
     spec: pyforge-doctor
     station: pyforge-doctor
     heading: Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: retire
-    note: built 2026-12-19 by doctor Story 21.18 (done); its id-map row was appended by the fold script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
+    note: built 2026-12-19 by doctor Story 21.18 (done); its id-map row was appended by the id-map script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
   - id: DOCTOR-CAP-110
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -3098,7 +3098,7 @@ capabilities:
   - id: MARSHL-CAP-144
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: a station refuses a second dispatch while a run is in flight
+    heading: '`factory spin` refuses a second launch on a live slug'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -4259,10 +4259,10 @@ capabilities:
   - id: MARSHL-CAP-309
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: marshal launches no bmad-loop run
+    heading: '`factory spin` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
-    note: built, so modes.md rule 10 replaces rule 7
+    note: built 2026-12-12 by Story 139.7 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change; `marshal adapters smoke` stays unparked, a deferral in the plan of Story 139.7
   - id: MARSHL-CAP-310
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -7052,7 +7052,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: built 2026-12-19 by steward Story 167.1 (done), the fold script's --append-row on operator ruling (ej), which wrote this capability's own id-map row; modes.md rule 10
+    note: built 2026-12-19 by steward Story 167.1 (done), the id-map script's --append-row on operator ruling (ej), which wrote this capability's own id-map row; modes.md rule 10
   - id: STEWRD-CAP-202
     spec: pyforge-steward
     station: pyforge-steward

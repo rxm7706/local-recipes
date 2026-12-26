@@ -4,7 +4,7 @@ project_name: local-recipes
 date: 2026-06-07
 author: rxm7706
 trigger_type: release-driven (post-ship documentation sync)
-trigger_release: conda-forge-expert v8.10.0 → v8.11.1 (three releases bundled: v8.10.1 PATCH + v8.11.0 MINOR + v8.11.1 PATCH)
+trigger_release: "conda-forge-expert v8.10.0 → v8.11.1 (three releases bundled: v8.10.1 PATCH + v8.11.0 MINOR + v8.11.1 PATCH)"
 scope: documentation-sync (post-implementation) — PRD edit_history bump + planning-artifact source_pin re-sync + project-context.md last_synced_skill_version bump; no FR/NFR scope shift; npm-generator subsurface only
 classification: Minor (MINOR additive bump on the bundle — npm generator default flipped from noarch:generic + standalone build.sh to per-platform inline build; legacy path remained as `--no-inline-build` in v8.11.0 and was deleted in v8.11.1; no breaking CLI changes; the canonical npm pattern shift is a recipe-authoring convention update, not a tool-surface change)
 mode: Batch

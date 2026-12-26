@@ -6,7 +6,7 @@ created: '2026-09-14'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['spec-deck-family-lockstep/SPEC.md']
+context: []
 warnings: []
 deferred: []
 declared_low_risk: false

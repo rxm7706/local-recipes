@@ -9,7 +9,7 @@ final_revision: '9e8564fbf9fc685dee41412dc2b29b835352470c'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - '{project-root}_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
 warnings: ['oversized']
 ---
 

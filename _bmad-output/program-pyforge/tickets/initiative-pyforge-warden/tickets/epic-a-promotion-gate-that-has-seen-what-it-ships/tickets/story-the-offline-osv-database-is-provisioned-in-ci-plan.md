@@ -8,9 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '16276eb21498d47eb88e9061e0686bd0b5af3d9c'
 context:
-  - osv-db-offline-provisioning-decision.md
-  - spec-golden-path-conda-blind-spot/SPEC.md
-  - spec-12-3-the-promotion-scans-the-shipped-closure.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md
 warnings: []
 ---
 

@@ -182,7 +182,7 @@ covers-dreams:
 - ATLAS-CAP-70: Atlas shall audit every piece of `kedro-skills` guidance, run pinned against the real project, against its AD-invariants before it lands in `.agents/skills/`
 - ATLAS-CAP-71: Atlas shall commit an explicit adopt-or-defer decision on `vscode-kedro`, with its reason, where the next reader finds it
 - ATLAS-CAP-72: An operator or agent shall provision every atlas component from conda-forge through `pixi.toml`, scaffolded by `nebi`, on the Python 3.14 floor, including air-gapped
-- ATLAS-CAP-73: Atlas's Spec folder shall let a reader who has only that folder name everything that atlas exposes
+- ATLAS-CAP-73: Atlas's initiative folder shall let a reader who has only that folder name everything that atlas exposes
 
 ## Constraints
 

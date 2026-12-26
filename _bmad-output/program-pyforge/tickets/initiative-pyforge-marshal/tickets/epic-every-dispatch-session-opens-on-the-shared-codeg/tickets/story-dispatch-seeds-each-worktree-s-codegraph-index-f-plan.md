@@ -13,7 +13,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/context_bootstrap.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/benchmarks/structure-graph-dispatch-28-31.json
-  - .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md
   - _bmad-output/policy-defaults.toml
   - pixi.toml
 warnings:

@@ -9,8 +9,7 @@ followup_review_recommended: true
 difficulty: medium
 baseline_revision: '7a13ea55d5ca052cab79edc498afa56fc8716453'
 surface: ["scripts/fleet_picture.py", "tests/scripts/test_fleet_picture_baseline_drift_attention.py", "src/shared/packages/pyforge-marshal/**", "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**", ".gitignore", "pixi.toml", "pixi.lock", "environment.yaml", "scripts/.spec-surface-baseline.json"]
-context:
-  - docs/dreams/marshal-dependency-aware-dispatch.md
+context: []
 warnings:
   - The 2026-08-31 stopgap widened epic 28's surface to a station-wide glob. No policy
     toml set `scope_violation_mode` to `off`. This story ships the real `hard`/`warn`/`off`

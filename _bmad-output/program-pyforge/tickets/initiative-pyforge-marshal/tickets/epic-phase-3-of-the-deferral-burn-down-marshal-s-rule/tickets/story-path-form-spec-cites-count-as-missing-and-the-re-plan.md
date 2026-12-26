@@ -10,7 +10,6 @@ review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-3-of-the-deferral-burn-down-marshal-s-rule/tickets/story-the-chain-tooling-sheds-its-retired-and-noisy-pa-plan.md
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/chain_regen.py
   - src/shared/packages/pyforge-marshal/pyproject.toml
 deferred: []
 declared_low_risk: false

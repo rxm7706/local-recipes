@@ -12,16 +12,12 @@ context:
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
-  - scripts/promote_sprint_status.py
   - scripts/fleet_scan.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/refresh.py
-  - src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_refresh.py
-  - src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
-  - .claude/skills/bmad-agent-po/scripts/sprint_plan.py
 declared_low_risk: false
 ---
 

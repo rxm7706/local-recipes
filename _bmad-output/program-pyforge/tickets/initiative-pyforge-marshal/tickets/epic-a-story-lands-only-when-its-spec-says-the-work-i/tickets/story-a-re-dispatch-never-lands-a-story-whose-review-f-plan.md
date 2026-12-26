@@ -23,7 +23,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py
-  - .claude/skills/bmad-agent-dev/step-04-review.md
 declared_low_risk: false
 ---
 

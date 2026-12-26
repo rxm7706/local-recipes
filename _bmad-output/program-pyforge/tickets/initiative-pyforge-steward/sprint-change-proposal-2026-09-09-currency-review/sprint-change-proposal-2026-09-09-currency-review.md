@@ -3,7 +3,7 @@ title: Sprint Change Proposal — currency review and the realization gate (Epic
 date: 2026-09-09
 project: pyforge-steward
 chain: spec-pyforge-unifying-strategy
-status: approved — operator 2026-09-09: "Approve; Unifying now, re-home later; merge now before any 44.x flip"
+status: "approved — operator 2026-09-09: \"Approve; Unifying now, re-home later; merge now before any 44.x flip\""
 trigger: Currency review (../research/currency-review-pyforge-unifying-strategy-2026-09-09.md) + Dream § "Where next — the unification strategy at 2026-09-09"; operator ruling 2026-09-09 retiring the ≤400-line constraint
 mode: batch
 scope: moderate

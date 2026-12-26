@@ -12,7 +12,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-session-hook-refuses-deleting-protected-bran-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-hook-denies-every-protected-ref-deletion-and-plan.md
   - docs/governance/guild-roster.json
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - tests/scripts/test_pre_shell_hook.py
   - scripts/worktree_sweep.py
   - pixi.toml

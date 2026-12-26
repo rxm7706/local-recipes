@@ -16,7 +16,6 @@ context:
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - docs/governance/ci-surfaces.yaml
-  - .github/workflows/dashboard.yml
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/cli_bridge.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py

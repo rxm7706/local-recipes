@@ -9,7 +9,6 @@ baseline_revision: '0b33f165633d7862267998de5e35f5de4ee46d83'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - docs/how-to/pause-ci.md
   - docs/map.yaml
   - AGENTS.md

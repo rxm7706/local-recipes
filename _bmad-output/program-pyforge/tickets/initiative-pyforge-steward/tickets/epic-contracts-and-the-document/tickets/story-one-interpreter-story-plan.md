@@ -19,7 +19,6 @@ context:
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-two-feedstock-pins-admit-python-3-14/tickets/story-dbgpt-client-sqlalchemy-cap-admits-python-3-14-plan.md"
   - "pixi.toml"
   - "docs/dreams/pyforge-unifying-strategy.md"
-  - "recipes/langflow-base/recipe.yaml"
   - "recipes/db-gpt/recipe.yaml"
 warnings:
   - "The review's S-5 row and R-16 text said the mcp-host sidecar exists because of the interpreter split. That was imprecise: langflow-base pins `mcp >=1.28,<2.0` and the host faces need `mcp` 2.x, so the sidecar isolates the MCP SDK major, not the interpreter. Corrected in the report the same day."

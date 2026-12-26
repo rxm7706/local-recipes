@@ -11,8 +11,6 @@ followup_review_recommended: false
 context:
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-one-interpreter-story-plan.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md"
-  - "docs/specs/langflow-conda-forge.md"
-  - "recipes/langflow-base/recipe.yaml"
   - ".claude/skills/conda-forge-expert/SKILL.md"
 warnings:
   - "Rule 1: invoke `conda-forge-expert` before touching the recipe or running recipe tooling. G26 applies — loosening a run-dep does not change the wheel METADATA; with `pip_check` the source pyproject must be patched too."

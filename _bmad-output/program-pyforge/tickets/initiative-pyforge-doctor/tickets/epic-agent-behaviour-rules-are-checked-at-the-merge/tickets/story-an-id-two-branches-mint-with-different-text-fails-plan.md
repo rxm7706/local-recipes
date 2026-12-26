@@ -59,7 +59,7 @@ Ledger key: `86-1-an-id-two-branches-mint-with-different-text-fails-at`. Type / 
 5. `python scripts/detectors.py --list` shows the source at repo scope; `detectors-ci` runs it; `.github/workflows/detectors.yml` fetches the remote's branch heads before the blocking step.
 6. On the operator's clone the source's wall time and the number of branches it read are recorded in the Result, and its findings are listed for the lead.
 7. Doctor's two suites and `pyforge-doctor-aggregate-scripts-test` exit 0.
-8. DOCTOR-CAP-110's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for DOCTOR-CAP-110.
+8. DOCTOR-CAP-110's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for DOCTOR-CAP-110.
 
 </intent-contract>
 

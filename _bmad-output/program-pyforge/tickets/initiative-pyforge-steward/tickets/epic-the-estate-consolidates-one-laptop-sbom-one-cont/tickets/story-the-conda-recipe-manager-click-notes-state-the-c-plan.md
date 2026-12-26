@@ -12,7 +12,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-consolidates-one-laptop-sbom-one-cont/tickets/story-the-estate-points-at-the-sbom-plan.md
   - pixi.toml
   - docs/reference/library-llms-full.md
-  - docs/dreams/pixi-candidate-currency.md
   - recipes/conda-recipe-manager/recipe.yaml
   - docs/foundry/sbom-gaps.md
   - scripts/llms_full_check.py

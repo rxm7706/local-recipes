@@ -12,7 +12,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-hook-denies-every-protected-ref-deletion-and-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-every-command-a-session-denial-names-as-the-sanc-plan.md
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - .claude/settings.json
   - .cursor/hooks.json
   - docs/governance/guild-roster.json

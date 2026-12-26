@@ -19,15 +19,12 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04-review.md
   - _bmad/custom/bmad-agent-dev.toml
-  - .claude/skills/bmad-agent-dev/step-04-review.md
-  - .claude/skills/bmad-agent-dev/step-04-review.md
-  - .claude/skills/bmad-agent-dev/step-05-present.md
   - .claude/skills/bmad-loop-resolve/SKILL.md
   - src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py
   - scripts/bmad_loop_baseline_drift_check.py
   - docs/how-to/pixi-tasks.md
   - docs/how-to/troubleshoot-bmad-agent-loops.md
-  - .claude/memory/reference/bmad-loop-escalation-and-landing-traps.md
+  - .agents/memory/reference/bmad-loop-escalation-and-landing-traps.md
 deferred: []
 declared_low_risk: false
 ---

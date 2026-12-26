@@ -12,10 +12,8 @@ surface: ["src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_curren
 context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md
-  - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py
-  - src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py
-  - .claude/memory/README.md
+  - .agents/memory/README.md
   - scripts/detectors.py
   - docs/governance/guild-roster.json
 warnings: []
@@ -57,7 +55,7 @@ Ledger key: `46-3-a-check-holds-every-team-memory-record-to-the-tree`. Type / Ef
 3. Each row of `data/team_memory_currency_kept.toml` names a record and a reason; a fixture row whose record no longer needs it fails the test.
 4. The station-tests workflow runs scribe's live meta-tests on a change under the team-memory folder (the path filter quoted in the Result).
 5. Scribe's live suite exits 0.
-6. SCRIBE-CAP-41's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-41.
+6. SCRIBE-CAP-41's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-41.
 
 </intent-contract>
 

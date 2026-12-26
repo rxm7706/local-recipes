@@ -14,7 +14,6 @@ context:
   - presentations/pyforge-atlas/src/main.jsx
   - presentations/pyforge-atlas/src/index.css
   - presentations/agentic-sdlc/package.json
-  - docsite/assets/fonts/fonts.css
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/twins.py
   - src/shared/packages/pyforge-herald/tests/meta/test_twins_zero_origin.py

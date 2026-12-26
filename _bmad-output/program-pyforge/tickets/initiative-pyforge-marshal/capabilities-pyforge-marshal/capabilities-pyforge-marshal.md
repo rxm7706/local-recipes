@@ -152,7 +152,7 @@ no retired skill ID (the published 20-shim list) survives in live docs, seed tem
 
 ## MARSHL-CAP-35
 
-Success: the 8 frontmatter-less memlogs gain frontmatter, the 14 memlog-less folders gain a genesis-baseline `.memlog.md` (the marshal S-13.7 bootstrap pattern), and `memlog.py append` succeeds against all 22.
+Retired 2026-12-26: Spec folders are gone. Each initiative holds one memlog, and `memlog.py append` succeeds against each of the nine.
 
 ## MARSHL-CAP-36
 
@@ -172,6 +172,7 @@ a hand-driven build-auto run's spec-frontmatter `deferred:` list reaches the tra
 
 ## MARSHL-CAP-40
 
+Retired 2026-12-26: the guard test is gone. `canonical-names-check` (STEWRD-CAP-197) holds the skill names.
 
 ## MARSHL-CAP-41
 
@@ -284,11 +285,11 @@ For a run Marshal did not spawn (a raw `bmad-loop run`/`resume` with no supervis
 
 ## MARSHL-CAP-67
 
-The real, wired suites live at `src/shared/packages/pyforge-<station>/tests/` and are untouched. Success: None of the 7 station roots contain these paths; each exists under its mirrored `archive/` path; no test runner or CI config anywhere in the repo referenced the original paths (verified before moving).
+Retired 2026-12-26: the planning roots it cleaned are gone. The wired suites are at `src/shared/packages/pyforge-<station>/tests/`.
 
 ## MARSHL-CAP-68
 
-Success: File absent from its original path in all 9 projects, present under its mirrored `archive/` path; the `retired-console-check` and `bmad-drift-check` tasks (Doctor's `dashboard-drift` and `bmad-drift` sources) still exit 0 afterward *(amended 2026-11-11, Story 114.2)*.
+Retired 2026-12-26: a Story's status is in its plan or result file, and no status file stands beside a ticket tree.
 
 ## MARSHL-CAP-69
 
@@ -300,7 +301,7 @@ Replace the placeholder sentence with a real per-station role description in all
 
 ## MARSHL-CAP-71
 
-`git mv` Atlas's `RESUME-EPIC-10.md` and Herald's `intake-video-scripts-manticore-2026-07-31.md` into the mirrored `archive/` path, matching the convention already used by the same-day satellite-Dream consolidations. Never a hard delete. Success: Both files exist under their mirrored `archive/` path, are absent from their original path, and have zero remaining repo references to the original path.
+Retired 2026-12-26: the planning roots it cleaned are gone.
 
 ## MARSHL-CAP-72
 
@@ -316,15 +317,15 @@ In `_bmad-output/PROJECTS.md`'s Projects table, repoint mason's `Dream:` from `d
 
 ## MARSHL-CAP-75
 
-Three file reads, string compares, no subprocess. A home internally consistent on the wrong project is a drift, not a pass; an unrecognized symlink-target shape (absolute path, foreign tooling) is reported as "unrecognized," never silently treated as agreement. Success: With marker and both symlinks all pointing at slug B, `verify_scope(root, "A")` returns a `ScopeDrift` naming found-vs-expected; with a symlink target that matches no recognized shape, it returns a drift reporting "unrecognized" — closing DW-1-4-2's blind spots (2) and (1) respectively. The all-agree happy path returns `None`.
+Retired 2026-12-26: a checkout has no project marker and no planning link, so there is nothing for one primitive to judge. A call names its project.
 
 ## MARSHL-CAP-76
 
-Never two parallel copies: the divergent-pair failure mode this work exists to kill is not reintroduced as an implementation detail. Success: Exactly one implementation of the triangle check exists in the repo; both callers resolve to it; the retired per-caller check bodies are gone, not shadowed.
+Retired 2026-12-26: the project switch script and the shared primitive are gone. `marshal init` holds its one check itself (MARSHL-CAP-77).
 
 ## MARSHL-CAP-77
 
-A scripted caller or parallel agent gets a real exit-code signal instead of parsing warning text.
+Success: `marshal init` on a home whose `implementation-artifacts` link names another project, or has a target it never shaped, exits non-zero with `MRS-INIT-003` and leaves the link as it was; on a home whose link names the requested project it writes nothing.
 
 ## MARSHL-CAP-78
 
@@ -340,7 +341,7 @@ Success: those three override surfaces are gone as independent dicts; a future d
 
 ## MARSHL-CAP-81
 
-the project→ tickets.toml mapping is discovered from `_bmad-output/projects/*/` structure through the MARSHL-CAP-1 resolver instead of the hardcoded dict, so a new station appears without an edit and a slug/directory divergence can't silently go unread. Success: `PROJECT_SOURCES` in `scripts/fleet_scan.py` derives through `resolve_project()` (the Guildhall generator that carried the hardcoded dict was deleted on 2026-08-25 by steward Story 30.2); a freshly-added project with the standard layout is picked up by `apply_sprint_status()` with zero `scripts/fleet_scan.py` edits; the hand-landed attribution vocabulary derives from the same source *(amended 2026-11-11, Story 114.2)*.
+Success: the fleet view and marshal's readers name every initiative `pyforge.core.planning_store` resolves, and a project added with the standard layout appears with no edit.
 
 ## MARSHL-CAP-82
 
@@ -564,7 +565,7 @@ Live fleet supervisor re-evaluates a refused backlog head when the refuse depend
 
 ## MARSHL-CAP-137
 
-MARSHL-CAP-4, on conflicts only in `sprint-status-ledger.yaml` (and optionally spec `status:` ready/done), unions keys (`done` beats `backlog`), commits, pushes, retries. If git is clean and GitHub `mergeable` is false, advance `main`, retire the PR, resync ledger (PR #985 path). Unknown conflicts escalate with paths named. Success: Replay #985 → land without chat.
+Mechanical files are a Spec memlog, the station's own deferred-work ledger, the team-memory index and its hubs, the spec-surface baseline and the four flag-registry files (`is_mechanical_conflict_path` in `core/dispatch_landing.py`). A ticket's plan is never mechanical: it escalates, as every unknown path does, with the paths named. Success: a landing whose only conflicts are mechanical lands without a person.
 
 ## MARSHL-CAP-138
 
@@ -592,7 +593,7 @@ A session that claims done (or leaves a commitable dirty worktree) but cannot in
 
 ## MARSHL-CAP-144
 
-Success: A fixture reproduces the exact 2026-09-10 race (two spin calls six seconds apart) and asserts the second refuses. (Story 34.1.)
+Reuse `cli/dispatch.py`'s `station_in_flight_conflict` check (a narrowed call, never a re-derived guard) so a second `factory spin <slug>` refuses before launching anything while a prior spin run for that slug is still live, naming the live run's id/pid. Success: A fixture reproduces the exact 2026-09-10 race (two spin calls six seconds apart) and asserts the second refuses. (Story 34.1.)
 
 ## MARSHL-CAP-145
 
@@ -826,11 +827,11 @@ run inside a linked worktree, where the gitignored Tier-3 target (`projects/<slu
 
 ## MARSHL-CAP-202
 
-Success: provisioning is idempotent; the printed line is directly runnable; `--remove` leaves `git worktree list` clean.
+Success: provisioning is idempotent; the printed launch line names the project with `BMAD_ACTIVE_PROJECT`; `--remove` leaves `git worktree list` clean.
 
 ## MARSHL-CAP-203
 
-`bmad-loop-worktree --verify <slug-a> <slug-b>` asserts the two provisioned worktrees hold independent markers/symlinks, share canonical Tier-3 with the main checkout (realpath identity), and the main checkout's active project is untouched. Success: exit 0 on isolation; non-zero with a named finding on any cross-talk.
+Success: exit 0 when both worktrees are on their own `loop/<slug>` branches, share canonical Tier-3 with the main checkout (realpath identity) and leave the main checkout's branch as it was; non-zero, with a named finding, on any cross-talk.
 
 ## MARSHL-CAP-204
 
@@ -870,7 +871,7 @@ Something observes git (repository fact) plus existing spec/story-identity artif
 
 ## MARSHL-CAP-213
 
-A detected non-loop completion is folded into the tracked ledger -- the story's key advances out of `backlog` in `sprint-status-ledger.yaml` (or the mechanism feeding it) -- and the record distinguishes `bmad-loop` vs `bmad-agent-dev` as the completion path. Success: `marshal status` / the fleet dashboard shows a quick-dev'd story as `done` with its completion path labelled, with no operator hand-edit to a generated file and no commit-subject archaeology required.
+Success: `marshal status` and the fleet view show a Story landed outside the loop as `done` with its completion path, with no hand edit and no reading of commit subjects.
 
 ## MARSHL-CAP-214
 
@@ -882,11 +883,11 @@ An operator can hand-pick any backlog story for `bmad-agent-dev` while that stat
 
 ## MARSHL-CAP-216
 
-every the initiative ticket declares `surface:` — the repo paths/globs it governs; existing kernels (multi-loop-isolation, design-code-bridge) are retrofitted. Success: the checker (MARSHL-CAP-3) can enumerate every spec's surface; no spec without one.
+Success: the coverage check enumerates the surface of every initiative ticket, and none lacks one.
 
 ## MARSHL-CAP-217
 
-brownfield-`bmad-agent-po` each realized Dream per the wave order in `waves.md` (pilot first; `bmad-project-context` grounding for the two deep surfaces; chain-verify only where chains exist). Success: every realized Dream traces to a validated kernel with a surface manifest; each wave's spec self-validates with zero unresolved contradictions.
+Success: every realized Dream traces to a Spec with a surface, and each Spec validates with no unresolved contradiction.
 
 ## MARSHL-CAP-218
 
@@ -934,7 +935,7 @@ The operator's bearer reaches the publisher by reference, and marshal is a stati
 
 ## MARSHL-CAP-229
 
-a story landing (merge commit on a loop-home branch / a run's `state.json` marking it `done`) mechanically triggers `scripts/promote_sprint_status.py` (the `sprint-ledger-sync` task), whose tracked ledger the fleet view reads (`scripts/fleet_scan.py`'s `parse_sprint_status` and Doctor's ledger sources), instead of it being a remembered step. At minimum the recurring status check-in runs it as a standing step every cycle; the full form is a post-landing hook so no check-in is needed at all. *(amended 2026-12-06, the move to BMAD v7, operator rulings (a) and (b); built 2026-12-12; Story 139.6)* From the cutover the promotion is one write: after a landing's verification passes and its merge is on `origin/main`, marshal runs `tickets.py mark <ref> done` on the ticket's initiative through `pyforge.core.ticket_tree` (spec-pyforge-core:CORE-CAP-17), and the changed plan reaches `origin/main` with the landing or the landing reports the failure. `scripts/promote_sprint_status.py`, the `sprint-ledger-sync` task, the Tier-3 feed and the tracked ledger twin retire, and no landing step reads, promotes or heals them. Success: a landed story is reflected in the tracked ledger (`sprint-status-ledger.yaml`) within one check-in cycle (hook form: without any human action), never sitting stale until someone asks; the ledger's generated header names the Guild task that regenerates it, `pixi run -e pyforge-guild sprint-ledger-sync` *(amended 2026-11-11, Story 114.2)*. The promote and fleet-scan loaders resolve the checkout through `cli/config.py`'s guarded root; outside a source checkout the loader is absent and the landing reports `MRS-LAND-011` (land) or `MRS-DEPLOY-027` (deploy), never an `IndexError` *(amended 2026-11-10, Story 115.1)*.
+After a landing's verification passes and its merge is on `origin/main`, marshal runs `tickets.py mark <ref> done` on the ticket's initiative through `pyforge.core.ticket_tree` (CORE-CAP-17), and the changed plan reaches `origin/main` with the landing's bookkeeping. A failed mark is `MRS-DISP-071`, never silent. The fleet view reads the plans.
 
 ## MARSHL-CAP-230
 
@@ -1078,7 +1079,7 @@ the claude harness profile's launch argv passes `--settings` with the `agents-md
 
 ## MARSHL-CAP-265
 
-`sprint-ledger-sync -- --project <station>` (`scripts/promote_sprint_status.py::main`) no longer refuses a project because its Tier-3 feed is behind the tracked twin on keys the feed does not advance. It pulls the twin's protected values (`done`, story `blocked`) and twin-only keys forward into the feed — exactly `repair_feed`'s one-directional move, never moving a key away from `done` — then promotes, and prints each repaired key with its feed and twin values. A key the feed advances past the twin (the promotion) is promoted as written and never rewritten by the repair. `--allow-regression` stays the one way to move a key out of `done`: it skips the repair and writes the regression, naming each key. `--repair-feed` stays accepted and means the same as a bare sync. The repair keeps the feed's top-level metadata after `development_status:` byte-for-byte (`DW-marshal-repair-feed-drops-trailing-metadata-2026-09-27`). AGENTS.md and the two how-to guides that say a bare sync refuses describe the repair instead. The automated landing's promotion (`dispatch_land_finalize`, `cli/land._promote_sprint_ledger`) is unchanged: it advances the landed key in the twin directly and never depended on the feed. (Re-scoped 2026-09-28, operator ruling: the 2026-09-24 premise was a misread — doctor 24.2's and 24.3's automatic promotions died on the pre-push push timeout, MARSHL-CAP-277 / Story 68.1; feed drift only ever blocked the human fallback, whose regression guard refuses a whole sync over keys the operator is not promoting.). Success: replaying doctor 24.2's hand-sync shape — the feed 13 unrelated keys behind the twin, the promoted key advanced to `done` in the feed — exits 0, the twin gains the promoted key `done`, the feed gains the 13 twin values, and stdout names each of the 13 keys; a feed whose metadata follows its `development_status:` map keeps it byte-for-byte; `--allow-regression` with a feed moving a `done` key to `backlog` writes the regression and names it; a key the feed advances is never rewritten; a twin-`blocked` key the feed reads `backlog` is restored to `blocked` in the feed; the `--rekey` path and the empty-feed refusal are unchanged; removing the automatic repair makes the 24.2 replay refuse (mutation); `pyforge-marshal-test` green.
+Retired 2026-12-26: the hand sync, the Tier-3 feed it repaired and the ledger twin it wrote are gone. A plan holds its Story's status.
 
 ## MARSHL-CAP-266
 
@@ -1130,7 +1131,7 @@ after the dispatch supervisor lands a story from its terminal branch (`_land_or_
 
 ## MARSHL-CAP-278
 
-Before any verb prints, `main()` checks that `_load_verify_scope` succeeds. When both the installed import and the source-tree fallback fail (`ImportError` or `SyntaxError`) and a one-shot guard variable is not set, the script re-executes itself once as `pixi run --manifest-path <repo>/pixi.toml --frozen -e pyforge-guild python <this script> <original argv>` with the guard set, and exits with that run's code. The switch (`<slug>`) and `--clear` never need the primitive and are unchanged. Success: with the primitive's import forced to fail, `--current` and `--list` re-execute once through a fake `pixi` on `PATH` that records its argv (naming `--frozen`, `-e pyforge-guild`, `python`, the script path and the original arguments), print nothing before it, and return its exit code; with no `pixi` on `PATH` they exit 8 and the stderr line names the `pixi` command; with the guard already set they exit 8 without re-executing; `<slug>` and `--clear` never re-execute; `pyforge-marshal-test` green.
+Retired 2026-12-26: the project switch script is gone. A call names its project with `BMAD_ACTIVE_PROJECT` or `--project`.
 
 ## MARSHL-CAP-279
 

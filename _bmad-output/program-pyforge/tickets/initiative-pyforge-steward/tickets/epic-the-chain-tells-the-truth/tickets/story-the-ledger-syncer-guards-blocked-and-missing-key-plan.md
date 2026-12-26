@@ -7,9 +7,7 @@ baseline_revision: 52b4d0cfd350dadc582031342fb5fbb188d220ea
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - scripts/promote_sprint_status.py
-  - .claude/skills/bmad-agent-po/scripts/sprint_plan.py
+context: []
 warnings: []
 deferred: []
 declared_low_risk: false

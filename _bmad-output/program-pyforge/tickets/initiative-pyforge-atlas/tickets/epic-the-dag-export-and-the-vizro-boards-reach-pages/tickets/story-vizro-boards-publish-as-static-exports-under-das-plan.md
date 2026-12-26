@@ -28,7 +28,6 @@ context:
   - src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_dryrun.py
   - src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_provenance.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy.py
-  - docsite/tools/assemble_pages.py
   - .github/workflows/kedro-viz-publish.yml
   - src/platform/config/flags.json
   - pixi.toml

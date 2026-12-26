@@ -16,7 +16,6 @@ context:
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
-  - src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py
   - .claude/docs/bmad-v7-knowledge-base.md
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/pyforge-steward.md

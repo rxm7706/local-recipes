@@ -9,12 +9,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/governance/ci-surfaces.yaml
-  - .github/workflows/staged-recipes-linter.yml
-  - .github/workflows/linter_issue_comment.yml
-  - .github/workflows/reusable-staged-recipes-linter.yml
-  - .github/workflows/reusable-staged-recipes-linter-selftest.yml
   - docs/map.yaml
   - AGENTS.md
 declared_low_risk: false

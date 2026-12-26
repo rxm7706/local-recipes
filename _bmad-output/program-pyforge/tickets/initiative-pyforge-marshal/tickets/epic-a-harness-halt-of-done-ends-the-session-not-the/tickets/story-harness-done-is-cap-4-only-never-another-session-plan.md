@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
 context:
-  - "docs/dreams/marshal-single-story-dispatch.md"
   - "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py"
 warnings: []
 deferred: []
