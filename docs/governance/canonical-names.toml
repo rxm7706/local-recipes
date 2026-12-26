@@ -83,6 +83,8 @@ records = [
     "*design-thinking-*",
     "*/specs/*-draft.txt",
     "*campaign-state.yaml",
+    "*/technical-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/*",
+    "*/remode-20*",
 ]
 
 # A dated record inside a state document: from a heading that starts with `heading` to the next heading of its
@@ -283,6 +285,8 @@ use = "a state document names the release the estate runs; a release number in a
 [[term]]
 id = "transition-wording"
 state_only = true
+# A product's interface copy speaks of time on purpose: the page of a finished run "no longer changes".
+exempt = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/"]
 pattern = '(?i)\bno longer\b|\bused to (be|live|hold|sit|point)\b|\b(since|after|before|during|until) the move to BMAD\b|\bthe move to BMAD v7\b|\bv7 move\b|\ban earlier (revision|version|name|form)\b|\bearlier name\b|\bwas (renamed|moved|retired|deleted|removed|replaced)\b|\bported from\b|RE-STAMPED|(?<!; )\bamended [0-9]{4}\b'
 use = "say what is true now; a dated record, a file the records list names, may tell what happened"
 
