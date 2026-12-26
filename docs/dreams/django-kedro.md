@@ -15,7 +15,8 @@ fold-exemption: different-lifecycle   # the lead session's reading, not a ruling
 
 > **Seed Dream.** Captured on 2026-12-23 from the operator's words in one working session, with ten research
 > tracks run the same day. It grows from an earlier private proof of the idea. `django-kedro` is the working
-> name of this Dream only. The product gets a name of its own (open question 2).
+> name of this Dream and of its Spec unit. The product is PyForge Pipeline Workbench, and its package is
+> `pyforge-pipeline-workbench` (rulings 65 and 68).
 
 **Words used here.** The *operator* is the person who commissions this product. The *estate* is the operator's
 own repositories. This one holds the plans, and this product's code is built here (ruling 57). A *station* is one
@@ -357,10 +358,36 @@ for this product.
     copy it across: the estate's rule reads "No package fold and no tree copy". A product's folder is the named
     exception. So ruling 57 still holds: the folder later moves to the foundry as it is.
 
-The name is not ruled. Offered the study's five, the operator answered: "something that goes with the Pyforge /
-Foundary theme is what id prefer". Offered four of the study's words from the casting floor and the workshop,
-the operator answered: "why so much focus on cert and mark ? doesnt gel with me at all - maybe look at purpose
-of kedro - kedro docs for better product names".
+Ruling 65 was given later on 2026-12-25. Its first quotation is the operator's own sentence, and its second is the
+operator's choice between two names.
+
+65. **The name.** On 2026-12-25 the operator first gave a rule for every product: "i want to label products with
+    the prefix of the brand pyforge - so I am leaning towards - pyforge-knowledge-packs for the other product -
+    so here it would be pyforge-pipeline-workbench or pyforge-data-pipeline-workbench". Asked which package name
+    this product takes, of those two, the operator answered: "pyforge-pipeline-workbench". The lead session
+    reads this as changing ruling 5, which asked for a new brand: the product carries the estate's brand as a
+    prefix, and the words after it are its own. The PRD's decision *Name* also asks for a trademark search, and
+    none has been made. The lead session looked the name up on PyPI, conda-forge and npm that day and found it
+    free on each. On PyPI the bare name `pyforge` is another author's package.
+
+Rulings 66 to 68 were given the same day, on one card of three questions. Each answer is the operator's choice
+among the options offered. Three things about the name are still not ruled: the name of the client's package, the
+names under which the packages are imported, and a shorter form of the name for a sentence on a page.
+
+66. **Folder and release tag.** Asked for every product whether its folder and its release tag carry the prefix
+    like the package: "With prefix (Recommended)". This product's folder is
+    `src/domains/pyforge-pipeline-workbench/`, and a release's tag is `pyforge-pipeline-workbench-YYYY.M.D`. The
+    rule is for every product, so it stands on steward's Dream, in the entry *Every product's package, folder and
+    release tag carry the brand's prefix*.
+67. **The command.** "Package name (Recommended)". A person types `pyforge-pipeline-workbench`. The line of that
+    option added that a short alias can be added later without renaming anything. None is chosen.
+68. **The name in a title and on a page.** "PyForge Pipeline Workbench (Recommended)". The package stays
+    lowercase with hyphens.
+
+Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
+operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
+the study's words from the casting floor and the workshop, the operator answered: "why so much focus on cert and
+mark ? doesnt gel with me at all - maybe look at purpose of kedro - kedro docs for better product names".
 
 ## What it looks like when real
 
@@ -451,7 +478,10 @@ An agent may propose a description or a term; a person accepts it, and the recor
 
 1. Answered by rulings 9 and 61: steward carries the chain, in a Spec folder under steward's initiative, and
    there is no tier for products.
-2. What is the product called?
+2. Answered by rulings 65 to 68: the package, the folder and the command are `pyforge-pipeline-workbench`, a
+   release's tag starts with that name, and in a title and on a page the product is PyForge Pipeline Workbench.
+   The name of the client's package, the names under which the packages are imported and a shorter form for a
+   sentence on a page are not ruled. No trademark register has been searched.
 3. Answered in part by rulings 57, 60 and 63: this repository is public and holds the code until the root of
    record moves to the foundry, and the product gets no repository of its own. Where the public source stands
    after that is open. The operator decides it before the root of record moves, because the foundry is private.
@@ -574,3 +604,15 @@ An agent may propose a description or a term; a person accepts it, and the recor
   the architect, the place of the check for the earlier private proof. Steward owes what starts the product's
   test lanes here, and its word on whether the product's lock may carry the test environments. The record of the
   review says how all this was checked, and lists what each file still owes.
+- **2026-12-25, the name, rulings 65 to 68.** The product is PyForge Pipeline Workbench. Its package, its
+  folder, the command that a person types and the start of a release's tag are `pyforge-pipeline-workbench`. The
+  prefix `pyforge-` is a rule for every product, so steward's Dream holds it. PRD 1.11.0, spine 1.4.0, the
+  design 1.3.0 and the test design carry the name. The stress test 1.3.4 says at its head that the name is
+  chosen; its text and the design's sketches keep `[NAME]`. The naming study records that the operator took none
+  of its names. Not ruled are the name of the client's package and the names under which the packages are
+  imported, which the architect answers before the first code Story, and a shorter form of the name for a
+  sentence on a page. No trademark register and no domain has been searched. Before the first code the operator
+  still owes that search, an address and a response time for security reports and, with the architect, the place
+  of the check for the earlier private proof. Steward owes what starts the product's test lanes here, and its
+  word on whether the product's lock may carry the test environments. The record of the review lists what each
+  file still owes.

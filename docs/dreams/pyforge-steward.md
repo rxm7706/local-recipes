@@ -13449,3 +13449,28 @@ So:
 Out of scope: where a product's packages are published; the line of `AGENTS.md` on tags, which waits for a product's first release; any change to a product's own plan, which its own session makes.
 
 Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
+
+## 2026-12-25 — Every product's package, folder and release tag carry the brand's prefix
+
+The entry above says where a product's code sits and how its releases are tagged, and says nothing of a product's name. Later on 2026-12-25 the operator named the first product, and gave a rule for the names of all of them. The rulings are 65 to 68 of `docs/dreams/django-kedro.md`. This entry records what binds every product.
+
+**Ruled.** The first is in the operator's own words. The second is the operator's choice among the options offered.
+
+1. **The name of a product's package.** "i want to label products with the prefix of the brand pyforge - so I am leaning towards - pyforge-knowledge-packs for the other product - so here it would be pyforge-pipeline-workbench or pyforge-data-pipeline-workbench". Every product's package carries the prefix `pyforge-`, and the words after it are the product's own (ruling 65).
+2. **Its folder and its release tag.** Asked for every product whether its folder and its release tag carry the prefix like the package: "With prefix (Recommended)". So a product's folder is `src/domains/<package>/`, and the tag of a release is `<package>-YYYY.M.D`, where `<package>` is the package that carries the product's name (ruling 66).
+
+**Agreed by the sessions that plan the two products, and ruled by nobody:**
+
+- A product's import names stand outside the estate's `pyforge` namespace: for example `pyforge_pipeline_workbench`, and never `pyforge.<something>`. The estate's packages live in that namespace, and a product stands alone.
+- A product's command is no sub-command of the estate's `pyforge` command.
+
+So:
+
+- **How the entry above is read.** The entry above writes `<slug>` for the folder and for the tag. The lead session reads the slug in both places as that package's name now, prefix included. That entry is dated and stands as written.
+- **One example.** `pyforge-pipeline-workbench` is built in `src/domains/pyforge-pipeline-workbench/` and released as `pyforge-pipeline-workbench-YYYY.M.D`. The second product's name is for its own Dream to record, and this entry does not rule it.
+- **The word `pyforge` alone is taken on PyPI.** The lead session of the first product found on 2026-12-25 that `pyforge` on PyPI is another author's package.
+- **Each product's Dream cites this entry** for the rule, and records its own name.
+
+Out of scope: each product's own name, its command and the form of its name on a page, which its own session brings to the operator; the trademark search on a name; the slug of a product's Spec unit, `django-kedro` and `knowledge-packs`, which was not asked and stays; where a product's packages are published, which stays open until its first release.
+
+Owner `spec-pyforge-steward` (the Constraints of this station's ticket).

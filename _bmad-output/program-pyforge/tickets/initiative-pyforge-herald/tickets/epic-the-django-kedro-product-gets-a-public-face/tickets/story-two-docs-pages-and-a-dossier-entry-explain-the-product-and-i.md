@@ -19,7 +19,7 @@ The docs site gains one explanation of what the product is and why, and one how-
 
 ## Requirements
 
-Verify: `pixi run -e site pages-check` exits 0 on a build that holds both pages, each in the sidebar once, and the entry; each page names its `sources:` and its `verified:` date; no page and no entry types a count, and each calls `django-kedro` a working name; `pixi run -e pyforge-herald pyforge-herald-live-test` exits 0, the tests that close the dossier's section list and resolve its claims among them; a reader who follows the how-to finds the product's rulings, its requirements and its open questions
+Verify: `pixi run -e site pages-check` exits 0 on a build that holds both pages, each in the sidebar once, and the entry; each page names its `sources:` and its `verified:` date; no page and no entry types a count, and each names the product as the answer to the open question of Epic 76 on its name says; `pixi run -e pyforge-herald pyforge-herald-live-test` exits 0, the tests that close the dossier's section list and resolve its claims among them; a reader who follows the how-to finds the product's rulings, its requirements and its open questions
 
 ## References
 
@@ -31,5 +31,6 @@ Verify: `pixi run -e site pages-check` exits 0 on a build that holds both pages,
 
 ## Notes
 
-- the pages use the working name, so this Story does not wait on the product's name; the refresh after the name is chosen changes it
+- Unknown: the operator says whether herald's surfaces for this product may show the name before a trademark search has cleared it, and if not, what they call the product
+- what the pages call the product is as the answer to the open question of Epic 76 on its name says, so this Story waits for that answer
 - a page is public on GitHub Pages as soon as `main` deploys

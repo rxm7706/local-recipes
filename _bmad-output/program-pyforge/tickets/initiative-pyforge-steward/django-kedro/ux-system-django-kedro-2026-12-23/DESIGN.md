@@ -1,5 +1,5 @@
 ---
-name: '[NAME] console'
+name: 'PyForge Pipeline Workbench console'
 description: A calm, dense console for Kedro runs, in which colour is kept for the state of things.
 status: draft
 updated: "2026-12-25"
@@ -195,7 +195,7 @@ components:
     height: '{spacing.5}'
 ---
 
-# [NAME] console: visual system
+# PyForge Pipeline Workbench console: visual system
 
 These tokens and rules win over any picture of the console. Behaviour is in [EXPERIENCE.md](EXPERIENCE.md). The
 components, drawn with these tokens in every state, are in [mockups/components.html](mockups/components.html).
@@ -218,9 +218,11 @@ License, and their files are in that folder. Its red accent stays behind, becaus
 Its square corners and 2px rules stay behind too: they suit a slide, not a table of forty rows.
 
 **The place for a brand.** `{components.brand-slot}` is a mark up to 24px square with a name beside it, in the top bar,
-on the sign-in page and at the head of a printed receipt. It holds a name of 5 to 11 letters, the range of the five
-names in the [naming study](../naming-django-kedro-2026-12-23/naming-django-kedro.md). Nothing else in the design refers
-to a lamp, a stamp, a mill or a broadcast. A brand may bring one hue. It may colour the mark and nothing else, and it
+on the sign-in page and at the head of a printed receipt. It was drawn for a name of 5 to 11 letters, the range of the
+five names in the first round of the [naming study](../naming-django-kedro-2026-12-23/naming-django-kedro.md). The name
+is PyForge Pipeline Workbench (ruling 68), 24 letters in three words, so the slot does not fit it as drawn. How the
+slot changes is an [open question](ux-system-django-kedro.md#open-questions). Nothing else in the design refers to
+a lamp, a stamp, a mill or a broadcast. A brand may bring one hue. It may colour the mark and nothing else, and it
 must reach 3.0 against the top bar in both modes.
 
 ## Colors

@@ -1,8 +1,8 @@
 ---
-title: "[NAME]: the spine under E01 to E33"
+title: "PyForge Pipeline Workbench: the spine under E01 to E33"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.3.0
+version: 1.4.0
 category: delivery
 status: draft
 created: "2026-12-23"
@@ -31,9 +31,12 @@ sources:
   - .claude/docs/kedro-viz-knowledge-base.md
 ---
 
-# [NAME]: the spine under E01 to E33
+# PyForge Pipeline Workbench: the spine under E01 to E33
 
-`[NAME]` stands for a product name that nobody has chosen. In a path it is `<name>`.
+The product's name in a title and on a page is PyForge Pipeline Workbench (ruling 68). Its package, its folder and the
+command that a person types are `pyforge-pipeline-workbench` (rulings 65 to 67). No ruling names the client's package,
+or the names under which the two packages are imported: they are an [open question](#open-questions). In a path below,
+`<service>` and `<client>` stand for the two import names.
 
 **What it is.** One open-source service that a team installs on one Linux machine. It starts the team's Kedro pipelines
 from a page, an API or a timer, and runs each one sealed off from the service. It keeps what a run read and wrote, and a
@@ -183,8 +186,8 @@ django-kedro:AD-41).
 
 ### Where this document differs from its neighbours
 
-This table holds the differences that are known. Its one row is on the design, version 1.2.0: this document and the
-design count the same parts in different ways, so nobody has to settle it. No row on the PRD, version 1.10.0, is left
+This table holds the differences that are known. Its one row is on the design, version 1.3.0: this document and the
+design count the same parts in different ways, so nobody has to settle it. No row on the PRD, version 1.11.0, is left
 since the operator ruled on the uses of root (ruling 52). A rule that this document has and the PRD does not name is no
 row here; the record of the staged review [lists those that the review
 found](../reviews/review-egm-staged-2026-12-24.md#the-prd-catch-up-2026-12-25).
@@ -493,12 +496,18 @@ long as what the rule promises still holds.
 This section holds the decisions of the first release, and the [next one](#decisions-for-later-releases) those of later
 releases. What each choice beat, and what it costs, is in [Alternatives considered](#alternatives-considered).
 
-### django-kedro:AD-1 — [NAME] stands alone and borrows the estate's design, not its code [ADOPTED]
+### django-kedro:AD-1 — PyForge Pipeline Workbench stands alone and borrows the estate's design, not its code [ADOPTED]
 
 - **Binds:** all, from Run
 - **Prevents:** An install that needs the estate's platform, and two code bases that break each other.
 - **Rule:** The product imports no `pyforge.*` or `django_pyforge` package and needs no service but PostgreSQL and
   Podman. It copies ideas from the platform host's supervised runs, and no code.
+- **The product's own names:** The product's import names stand outside the estate's `pyforge` namespace: for example
+  `pyforge_pipeline_workbench`, and never `pyforge.<something>`. The estate's packages live in that namespace, and the
+  product stands alone. Its command, `pyforge-pipeline-workbench` (ruling 67), is a command of its own and no
+  sub-command of the estate's `pyforge` command. This is the lead session's instruction of 2026-12-25, which
+  it agreed with the session that plans the estate's second product, and no ruling; the architect
+  [confirms it](#open-questions).
 - **Why:** Ruling 31. The price is known: bounded starts, a ceiling for each caller, a sweep for lost runs, reading
   flags and limiting requests are built a second time.
 
@@ -892,11 +901,11 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
 
 - **Binds:** E01, E04, E16, E19, from Run
 - **Prevents:** Three packages that disagree, and a lock that no longer "names every package".
-- **Rule:** `<name>-client` holds the runner, the hook, the store dataset, the laptop loader and the command line. It is
-  pure Python for Python 3.11 and later, the oldest that Kedro 1.9.0 runs on (*source*), needs only the standard
-  library, and imports Kedro and pandas from the project when it must. Every job mounts the current release's copy
-  read-only, ahead of any copy in the project's environment, and the record names its version and digest; a replay uses
-  today's client and says so. The service accepts protocol versions N and N-1.
+- **Rule:** The client package, whose name is [open](#open-questions), holds the runner, the hook, the store dataset,
+  the laptop loader and the command line. It is pure Python for Python 3.11 and later, the oldest that Kedro 1.9.0 runs
+  on (*source*), needs only the standard library, and imports Kedro and pandas from the project when it must. Every job
+  mounts the current release's copy read-only, ahead of any copy in the project's environment, and the record names its
+  version and digest; a replay uses today's client and says so. The service accepts protocol versions N and N-1.
 - **Where a lock gets it:** The project's lock names the package like any other (`E16`). It may take it from a package
   index, or from the package file that each release archive holds (django-kedro:AD-54); that is the project's choice.
   The install itself serves no packages: a lock that names one install fails wherever that install is unreachable, and a
@@ -1196,11 +1205,11 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
 
 - **Binds:** all, from Run
 - **Prevents:** A product that cannot leave the tree it grows in, and a test that passes only inside that tree.
-- **Rule:** All code lives in one folder of this repository, `src/domains/<name>/`, with its own manifest, lock (ruling
-  49), tests, the definitions of its test lanes and Apache-2.0 licence (ruling 13). Nothing in it reads a path outside
-  it, and it imports nothing of the estate (django-kedro:AD-1). The product gets no repository of its own (ruling 60).
-  The folder later moves as it is to the foundry, the estate's private repository (rulings 57 and 64). What this
-  decision shares with the estate's other products is in [steward's record of the
+- **Rule:** All code lives in one folder of this repository, `src/domains/pyforge-pipeline-workbench/` (ruling 66), with
+  its own manifest, lock (ruling 49), tests, the definitions of its test lanes and Apache-2.0 licence (ruling 13).
+  Nothing in it reads a path outside it, and it imports nothing of the estate (django-kedro:AD-1). The product gets no
+  repository of its own (ruling 60). The folder later moves as it is to the foundry, the estate's private repository
+  (rulings 57 and 64). What this decision shares with the estate's other products is in [steward's record of the
   pattern](../../../../../../docs/dreams/pyforge-steward.md#2026-12-25--a-product-is-built-here-stands-alone-and-moves-as-it-is).
 - **Tests run from the installed packages:** Every test lane builds the product's packages, installs them into a clean
   environment and runs from there (ruling 57). What starts the lanes in this repository is open.
@@ -1692,7 +1701,7 @@ reports on disk, commits are read before anyone asks, and environments become a 
 | Concern | Convention |
 |---|---|
 | Words | The PRD's shared nouns, verbatim: *held*, *package lock*, *Kedro configuration*; and the [words of this document](#words-this-document-uses). Also: *kept file*, *carried* and *cache* (django-kedro:AD-21), *import* (django-kedro:AD-64), *late report* (django-kedro:AD-27), *owner-set variable* (an environment variable that is no secret and is part of the record), *observed* and *reported* (django-kedro:AD-18), *stamp* (django-kedro:AD-49). A *session* is always a run that keeps nothing; a person has a *sign-in* |
-| Product name | `[NAME]` in documents and `<name>` in paths until INV-21 is met. No package, table, header or variable carries another party's mark |
+| Product name | PyForge Pipeline Workbench in a title and on a page; `pyforge-pipeline-workbench` for the package, the folder, the command and the start of a release's tag (rulings 65 to 68). The name review of INV-21 is still to come, and no trademark register has been searched. No package, table, header or variable carries another party's mark |
 | Ids and addresses | Time-ordered UUIDs made in Python, kept through export and restore. Every project, pipeline, parameter, dataset, column, version and run has one stable path, the same in console and API |
 | Times | UTC with microseconds in storage and JSON. The console shows the reader's zone and names it |
 | Digests | Always `name:hex`, with the name of the method (django-kedro:AD-33) |
@@ -1807,10 +1816,10 @@ page shows when each disk will be full (django-kedro:AD-65).
 ### Folders
 
 ```text
-src/domains/<name>/
+src/domains/pyforge-pipeline-workbench/
   pixi.toml  pixi.lock  LICENSE  SECURITY.md
-  service/src/<name>/     host access record store evidence engine gateway faces
-  client/src/<name>_client/  runner hook dataset loader cli kedro_adapter
+  service/src/<service>/  host access record store evidence engine gateway faces
+  client/src/<client>/    runner hook dataset loader cli kedro_adapter
   contracts/              one schema for each row of the contract index
   images/                 job base, tool image
   install/                installer, units, sample project
@@ -2004,7 +2013,8 @@ exists.
 
 ## Contract index
 
-Each file is to be written by its owning epic under `src/domains/<name>/contracts/`. None exists yet.
+Each file is to be written by its owning epic under `src/domains/pyforge-pipeline-workbench/contracts/`.
+None exists yet.
 
 | Contract | Owning epic | Planned file |
 |---|---|---|
@@ -2102,6 +2112,7 @@ django-kedro:AD-47, django-kedro:AD-51 and django-kedro:AD-56 to django-kedro:AD
 | Who runs the second machine that release Run needs at its end? Ruling 48 settles the two hosts of the trials and leaves this open | That there will be one: the load of the [load test](#gates-before-a-release) comes from a second machine. The [test design](../test-design-django-kedro-2026-12-24/test-design-qa.md#qa-infrastructure-setup-pre-implementation) says what else it is for | Steward and the operator | Release Run is done |
 | What does the estate's own runner wait for? Ruling 59 names a private repository of the product's folder, and ruling 60 gives the product no repository of its own | Nothing yet: the trials run by hand | Operator | Before the rows of a trial are to repeat on each change (ruling 48) |
 | Where does the check of INV-23 run, and where is its list kept? The code is public from its first commit here (ruling 57), and the check was to run before an export (django-kedro:AD-56) | Nothing yet | Operator and architect | The first code is committed, for the thin path or `E16` |
+| What is the client's package called, and under which names are the two packages imported? Rulings 65 to 68 name neither. And which package brings the command `pyforge-pipeline-workbench` (ruling 67), when the client package holds the command line (django-kedro:AD-28)? | The import names stand outside the estate's `pyforge` namespace, for example `pyforge_pipeline_workbench`, and the command is no sub-command of the estate's `pyforge`; the architect confirms both (django-kedro:AD-1). No name is assumed for the client's package. Before the product was named this design wrote it as the product's name with `-client`, which would give `pyforge-pipeline-workbench-client`, and nobody has ruled that | Architect | The first code Story (174.1) |
 | Does the estate's identity provider give this service offline access? (django-kedro:AD-43) | Yes | Steward | E05 |
 | Which DuckDB does the reference project keep? Its lock pairs Ibis 12.0.0 with DuckDB 2.0.1. Ibis 12 calls methods that DuckDB 2 removed, as read from the code of both and not run ([knowledge base](../../../../../../.claude/docs/kedro-ecosystem-knowledge-base.md)). The project's catalog has no Ibis dataset, and its semantic layer uses Ibis | Its own choice; the store does not depend on it | Keeper of the project | The reference run |
 | Who refreshes the vulnerability store of the reference project? | A run on the host, reported | Keeper of the project | All 12 pipelines of OKR-10, its top band |

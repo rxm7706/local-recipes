@@ -32,6 +32,7 @@ Verify: from a clean install in the deck's folder `npm run extract` and `npm run
 
 ## Notes
 
-- gated: the product's name (operator ruling 5 of docs/dreams/django-kedro.md: "A new brand, not `django-kedro`. None is chosen."); the slides and the prototype's file name carry it
+- Unknown: the operator says whether herald's surfaces for this product may show the name before a trademark search has cleared it, and if not, what they call the product
+- gated: the operator's word; the slides and the prototype's file name carry the product's name, PyForge Pipeline Workbench (operator rulings 65 to 68 of docs/dreams/django-kedro.md), and no trademark search has cleared it yet
 - the deck states the present, so its first form is a plan deck; the refresh after the product's Run stage is a refresh run of its own
-- `PITCH_TITLES` in `scripts/fleet_scan.py` gives a deck outside the station family its title; without a row the deck reads "PyForge Django-kedro"
+- `PITCH_TITLES` in `scripts/fleet_scan.py` gives a deck outside the station family its title; without a row the deck reads "PyForge Django-kedro"; its row reads as the answer to the open question of Epic 76 on its name says

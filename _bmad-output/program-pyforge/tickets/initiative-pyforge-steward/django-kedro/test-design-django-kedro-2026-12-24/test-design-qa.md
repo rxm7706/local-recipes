@@ -20,14 +20,14 @@ inputDocuments:
   - docs/reference/library-llms-full.md
 ---
 
-# Test Design for QA: django-kedro (working name)
+# Test Design for QA: PyForge Pipeline Workbench
 
 **Purpose:** Test execution recipe for whoever writes and runs the tests of the first release, and for the owner who slices it into stories. What to test, how, and what is needed from others.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.10.0, spine 1.3.0, the design's version 1.2.0 and rulings 27 to 64
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.11.0, spine 1.4.0, the design's version 1.3.0 and rulings 27 to 68
 **Author:** Murat, Master Test Architect
 **Status:** Draft
-**Project:** django-kedro (working name; the product has no name yet)
+**Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
 
 **Related:** [test-design-architecture.md](test-design-architecture.md) holds the testability concerns, the blockers and the mitigation plans. Requirements are in the [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md) (`E..`, `INV-n`, `OKR-n`), decisions in the [architecture spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md) (`AD-n`), behaviour of the interface in [EXPERIENCE.md](../ux-system-django-kedro-2026-12-23/EXPERIENCE.md).
 
@@ -382,7 +382,7 @@ second machine, so the driver takes no processor from the one measured. Caps of 
 
 ### Interface and access
 
-**States.** The sketches draw 50 states of the five moments; 46 belong to the first release (the other four show Dagster). Each has one test that puts the page into that state with the scripted executor or seeded rows and checks words, shape, actions offered and next act. The state patterns of EXPERIENCE.md (run, node, refusal, dataset version, page) are the oracle, and they win where a sketch shows an earlier text; a sketch is redrawn when its epic is taken up (ruling 46). Some of their states have no sketch, and the scenario of the rule holds them: among others a run that a block cancelled (P0-031), a late report beside `lost` (P1-030) and each refusal (P1-021). The design's version 1.2.0 and the PRD agree on roles and on a silent reported run.
+**States.** The sketches draw 50 states of the five moments; 46 belong to the first release (the other four show Dagster). Each has one test that puts the page into that state with the scripted executor or seeded rows and checks words, shape, actions offered and next act. The state patterns of EXPERIENCE.md (run, node, refusal, dataset version, page) are the oracle, and they win where a sketch shows an earlier text; a sketch is redrawn when its epic is taken up (ruling 46). Some of their states have no sketch, and the scenario of the rule holds them: among others a run that a block cancelled (P0-031), a late report beside `lost` (P1-030) and each refusal (P1-021). The design's version 1.3.0 and the PRD agree on roles and on a silent reported run.
 
 **Behaviour.** Cut and restore the connection ("as of", no lost line, marker row, retry waits); scripts turned off
 (every page and form works); 40 KB of compressed script for each page; no request to another origin; pause updates;

@@ -2,7 +2,7 @@
 title: "Kedro runs a team can watch, repeat and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.10.0
+version: 1.11.0
 status: draft
 created: "2026-12-23"
 updated: "2026-12-25"
@@ -29,7 +29,9 @@ sources:
 
 # Kedro runs a team can watch, repeat and prove
 
-`django-kedro` is a working name. This document says "the product" until the product has a name of its own.
+The product is PyForge Pipeline Workbench, and its package is `pyforge-pipeline-workbench` (rulings 65 and 68). This
+document says "the product". `django-kedro` stays the working name of the Dream and of the Spec unit, and so of the
+folder that holds this plan.
 
 **What to read, and what to skip.**
 
@@ -60,9 +62,9 @@ sources:
 **For** the people who will design this, slice it into tickets and build it. It builds on five documents:
 
 - the Dream, [Every Kedro run can be watched, repeated and proved](../../../../../../docs/dreams/django-kedro.md). Its
-  64 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) are settled, and
+  68 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) are settled, and
   "ruling 11" here means number 11 there. Rulings 27 to 38 were given on 2026-12-24, after the review of this document,
-  rulings 39 to 42 on the same day, after the review of the spine, and rulings 43 to 64 on 2026-12-25;
+  rulings 39 to 42 on the same day, after the review of the spine, and rulings 43 to 68 on 2026-12-25;
 - the [architecture spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md), whose
   architecture decisions (AD) are cited as `django-kedro:AD-n`, because a bare `AD-n` in this initiative is steward's
   own;
@@ -431,7 +433,9 @@ django-kedro:AD-26, django-kedro:AD-27).
   acts, that has one flag ([Extension points](#extension-points)). *Check: turn each flag off in turn; its acts are
   refused through every way in, and no act that was refused before is now allowed.*
 - **INV-21 — A clean name:** The product's name, package names and domain shall contain no mark of another party.
-  *Check: a written name review before the first public package.*
+  *Check: a written name review before the first public package. It looks at the whole name, and at the word `pyforge`
+  in it: on 2026-12-25 another author's package held that bare name on PyPI. A web search that day found no trademark
+  record for "PyForge", which is no clearance. No trademark register has been searched yet.*
 
 **Across parts, exports and pages**
 
@@ -1952,7 +1956,7 @@ The last column says when each one is needed. "Dream 3" means question 3 of the 
 | **OKR bands, and the disk of the reference machine** (ruling 35) | Agree or change each of the 42 values above, and the 8 weeks at Good, once its figure has been measured. Set the disk size from what the reference run used | Until then every release is graded against a proposal | Operator | A band: the first release that is graded by it (*proposed*). The disk: the end of the reference run |
 | **The size above which Run is cut** (ruling 36) | The operator sets it together with the estimate for Run. Until then `E19` moves to Watch if Run runs late | No size is written, so until then nobody can say that Run has grown too large | Operator | The rest of Run, once both trials have been read |
 | **Can the run engine read how much disk a run uses?** (`E01`, line 6; django-kedro:AD-9) | None: the containment trial answers it | If it cannot, only the default and the ceiling limit the disk, and a project's limit below the default, or between the two, does not hold. A run that fills its disk then gets a write error, and ends as `failed`, not as `stopped` as the [run states](#shared-nouns-and-seams) say, unless its code catches the error | The containment trial. The product manager then writes its answer into `E01`, line 6 and the run states | The rest of Run, once both trials have been read |
-| **Name** (Dream 2) | Choose from the [naming study](../naming-django-kedro-2026-12-23/naming-django-kedro.md), which picks one of five and drafts how to present the product, and clear the name with a trademark search | A late change renames packages, commands and tables | Operator | The first code, which is the thin path or `E16` (ruling 30) |
+| **Name** (rest of Dream 2) | The name is chosen, `pyforge-pipeline-workbench` (rulings 65 to 68; a row [below](#settled-since-the-first-draft)). Two things are left. Clear it with a trademark search; no register has been searched. And give names to the client's package and to the packages as they are imported; no ruling gives them; the spine has the [question](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md#open-questions) | A late change renames packages, commands and tables | The search: operator. The other names: architect | The first code, which is the thin path or `E16` (ruling 30) |
 | **The look, a second time** (ruling 47) | Build the first pages in the design's one direction, as ruled, and look again at the first real page of `E16` | More pages wait for that look | Operator, a second time | The pages that follow the first real page of `E16` |
 | **What if a container costs too much?** | Accept ruling 10 up to 60 seconds before the first node. Over that, it goes back to the operator | Short runs feel slow | Operator, after the reference run | `E01` |
 | **Address for pages that a project controls** | A host name of its own for Kedro-Viz and dashboards. The spine now requires one (django-kedro:AD-52), as the design asked, because cookies are scoped by host and not by port | One more name in the install | Architect | `E02` |
@@ -2009,15 +2013,16 @@ The last column says when each one is needed. "Dream 3" means question 3 of the 
 | What the hook sends (the stress test left "by hook or by OpenLineage" to this document) | Ruling 50: small events of the product's own, which the service turns into OpenLineage for others (django-kedro:AD-27, django-kedro:AD-37). [Alternatives considered](#alternatives-considered) has the other option |
 | Which project is "the estate's Kedro work" (ruling 14) | Ruling 51: `pyforge-atlas`. Every trial and three OKRs rest on it |
 | How far to slice before the trials are read | Ruling 55: the thin path and all four epics of Run, which are steward's five Run epics. What may be built before then does not change (ruling 30), and a trial's result may rewrite a Story |
-| Whether Stories are cut before the product has a name | Ruling 56: yes, with `[NAME]` in its place. The name is still due before the first code |
+| Whether Stories are cut before the product has a name | Ruling 56: yes, with `[NAME]` in its place. The name came later the same day (ruling 65) |
+| Name (Dream 2) | Rulings 65 to 68: the package is `pyforge-pipeline-workbench`, with the estate's brand as a prefix, as every product's package has it. The folder, the command that a person types and the start of a release's tag are the same. In a title and on a page the name is PyForge Pipeline Workbench. The lead session reads ruling 65 as changing ruling 5, which asked for a new brand. None of the names of the [naming study](../naming-django-kedro-2026-12-23/naming-django-kedro.md) was taken. What is still to do is a row of the [table above](#decisions-someone-must-take) |
 | Where the product is built | Ruling 57, which changes ruling 4, and ruling 60: in this repository, in one folder with its own manifest, lock and tests, and in no repository of its own. The folder imports nothing of the estate and reads nothing outside itself, and every test lane runs from the installed packages (django-kedro:AD-56). It later moves to the foundry as it is (ruling 64). Its releases carry tags of their own (ruling 62). What every product of the estate shares is in [steward's record](../../../../../../docs/dreams/pyforge-steward.md#2026-12-25--a-product-is-built-here-stands-alone-and-moves-as-it-is) |
 | A tier for products (rest of Dream 1) | Ruling 61: none. This plan stays a Spec unit under steward |
 | Which lock formats there are (ruling 33 says when each comes); how datasets reach the store; the meaning of "latest" | The draft spine: django-kedro:AD-13; django-kedro:AD-19 and django-kedro:AD-21; django-kedro:AD-32 |
 
 ### Where this document and the two beside it differ
 
-This table holds the differences that are known. Both are with the design, version 1.2.0. In both, the design says the
-same thing in a way of its own, so nobody has to settle them. No row on the spine, version 1.3.0, is left since the
+This table holds the differences that are known. Both are with the design, version 1.3.0. In both, the design says the
+same thing in a way of its own, so nobody has to settle them. No row on the spine, version 1.4.0, is left since the
 operator ruled on the uses of root (ruling 52). A rule that the spine has and this document does not name is no row
 here; the record of the staged review [lists those that the review
 found](../reviews/review-egm-staged-2026-12-24.md#the-prd-catch-up-2026-12-25). The spine's [own
