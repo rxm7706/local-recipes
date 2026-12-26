@@ -21,7 +21,7 @@ or ``prose_only`` with the written reason no enforcer exists. ``gap`` is an opti
 the bullet says that they do not cover. A row holds enforcers or ``prose_only``, never both and never neither.
 
 Findings. One FAIL ``policy-bullet-without-row`` for a bullet with no row; one FAIL ``policy-row-without-bullet`` for a
-row whose bullet AGENTS.md no longer holds (a reworded bullet fails both ways, so its row moves with it); one FAIL
+row whose bullet AGENTS.md does not hold (a reworded bullet fails both ways, so its row moves with it); one FAIL
 ``policy-enforcer-missing`` for each enforcer that does not hold (an id the roster lacks, a detector nothing registers
 or one that does not run at the merge bar, a test file or function not found); one FAIL ``policy-row-malformed`` for a
 row that breaks the schema above or repeats a bullet; one FAIL ``policy-map-unreadable`` for a map that does not parse;
@@ -299,8 +299,8 @@ def _gather_all(target: Path) -> tuple[Finding, ...]:
             _finding(
                 _CHECK_NO_SECTION,
                 DoctorStatus.FAIL,
-                f"{_AGENTS_REL} holds no '- ' bullet under {_POLICY_HEADING!r}: the heading was renamed or the "
-                f"bullets restyled, and {MAP_REL} would be judged against nothing",
+                f"{_AGENTS_REL} holds no '- ' bullet under {_POLICY_HEADING!r}: the heading is renamed or the "
+                f"bullets are restyled, and {MAP_REL} would be judged against nothing",
                 {"path": _AGENTS_REL, "heading": _POLICY_HEADING},
             ),
         )

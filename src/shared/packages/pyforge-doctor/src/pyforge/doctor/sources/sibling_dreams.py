@@ -247,7 +247,7 @@ def _diff_shared_slugs(
             continue
         message = f"sibling dream {slug!r} diverges on " + ", ".join(axes)
         if ack:
-            message += f" (acknowledged hash {ack} no longer matches current {sibling_hash})"
+            message += f" (acknowledged hash {ack} does not match current {sibling_hash})"
         elif left["status"] == "archived":
             message += " (archived)"
         findings.append(

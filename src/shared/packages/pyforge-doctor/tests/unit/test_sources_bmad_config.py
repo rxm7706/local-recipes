@@ -195,7 +195,7 @@ def test_planted_collision_matches_the_2026_09_06_incident_shape(tmp_path: Path)
 
 def test_a_key_only_the_retired_user_layer_repeats_is_no_finding(tmp_path: Path):
     """Doctor Story 83.8: BMAD v7 merges ``_bmad/config.toml``, ``_bmad/custom/config.toml`` and
-    ``_bmad/custom/config.user.toml``; it no longer reads ``_bmad/config.user.toml``, so a key that only that
+    ``_bmad/custom/config.user.toml``; it does not read ``_bmad/config.user.toml``, so a key that only that
     file repeats makes no render ambiguous. The same key in the personal custom layer still does."""
     _write(tmp_path / "_bmad" / "config.toml", '[core]\nuser_skill_level = "intermediate"\n')
     _write(tmp_path / "_bmad" / "config.user.toml", '[modules.bmm]\nuser_skill_level = "advanced"\n')

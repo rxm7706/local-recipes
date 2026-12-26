@@ -82,7 +82,7 @@ __all__ = ("gather",)
 #: (``.agents/skills/bmad/scripts/config_utils.py``,
 #: ``central_config_layers_for_roots``) reads the team layers
 #: ``_bmad/config.toml`` and ``_bmad/custom/config.toml``, then the personal
-#: ``_bmad/custom/config.user.toml``; it no longer reads
+#: ``_bmad/custom/config.user.toml``; it does not read
 #: ``_bmad/config.user.toml``, so a key there cannot make a render ambiguous.
 _LAYER_RELATIVE_PATHS: tuple[Path, ...] = (
     Path("_bmad/config.toml"),

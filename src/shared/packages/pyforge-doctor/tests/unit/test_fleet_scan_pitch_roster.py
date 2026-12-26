@@ -14,8 +14,8 @@ The first two cases load the real ``scripts/fleet_scan.py`` the same way
 ``test_fleet_scan_currency_feeds.py`` does and run ``scan_pitch()`` against
 this repo's real, tracked ``presentations/`` tree. The rest repoint
 ``REPO_ROOT`` at a synthetic tree (as the conda-forge-expert
-``test_dashboard_resolve_project.py`` does), so they hold on a tree that still
-carries the heads and on one that no longer does.
+``test_dashboard_resolve_project.py`` does), so they hold on a tree that
+carries the heads and on one that does not.
 """
 
 from __future__ import annotations

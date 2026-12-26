@@ -230,8 +230,8 @@ _SEVERITY_TO_STATUS: dict[str, DoctorStatus] = {
 }
 
 #: The station whose factory documents this detector judges, deliberately one: never a per-project walk like
-#: ``sources/chain.py``'s ``dream_chain``/``deferred_work``. The document set moved to marshal on 2026-07-28 and,
-#: with the move to BMAD v7, into marshal's initiative folder (marshal Story 139.15).
+#: ``sources/chain.py``'s ``dream_chain``/``deferred_work``. The document set sits in marshal's initiative
+#: folder (marshal Story 139.15).
 _STATION = "marshal"
 
 #: The four path constants (doctor Story 83.8): each comes from the store adapter, which wraps the core resolver, and
@@ -261,8 +261,8 @@ def _skill(target: Path) -> Path:
 
 # Tracked pinned docs and their sync category, relative to the station's initiative folder (doctor Story 83.8: the
 # conversion gave each document a name in the v7 layout; an architecture or readiness document sits in a folder of
-# its name). Categories: ``living`` docs are re-grounded on each sync, ``plan`` docs record what was planned, and
-# ``snapshot`` docs are dated gate output, regenerated, never pinned. "context" retired with Story 30.2 (2026-09-06).
+# its name). Categories: ``living`` docs are brought current on each sync, ``plan`` docs record what was planned,
+# and ``snapshot`` docs are dated gate output, regenerated, never pinned.
 TRACKED: list[tuple[str, str]] = [
     ("index.md", "living"),
     ("architecture-pyforge-marshal/architecture-pyforge-marshal.md", "living"),
@@ -983,7 +983,7 @@ def check_pins(target: Path) -> list[Finding]:
     """Every tracked doc must carry a ``source_pin``.
 
     For ``living`` and ``plan`` docs, ``source_pin`` records the skill version
-    the doc was last re-grounded against (Story 33.10) — a historical fact,
+    the doc was last synced against (Story 33.10) — a historical fact,
     not a currency claim — so ``pin-behind`` is suppressed for those
     categories. Snapshot docs still compare against the live ``SKILL.md``
     ``version:`` at INFO severity. Genuine living-doc staleness is reported

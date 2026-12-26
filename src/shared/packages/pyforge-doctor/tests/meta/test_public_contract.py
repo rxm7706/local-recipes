@@ -703,7 +703,7 @@ def _code_facts(modules: Mapping[str, str]) -> CodeFacts:
                 seen_helpers.add(key)
                 helpers.append((module, function, value.id))
             return
-        # A parameter the helper rebinds before ``check=`` no longer carries its callers' value.
+        # A parameter the helper rebinds before ``check=`` does not carry its callers' value.
         computed(module, function, value)
         if isinstance(value, ast.Subscript) and _evaluate(value.slice, {}) == "kind":
             kind_modules.add(module)

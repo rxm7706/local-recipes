@@ -1,4 +1,4 @@
-"""Doctor Story 78.1 (DOCTOR-CAP-29 and DOCTOR-CAP-102, amended 2026-11-30; row
+"""Doctor Story 78.1 (DOCTOR-CAP-29 and DOCTOR-CAP-102; row
 DW-doctor-cursor-pilot-2026-11-30-1): a resolution line a branch writes cites only what exists.
 
 ``hunk-survival`` resolves each citation of each ``resolution:`` line its range wrote that still stands on a row

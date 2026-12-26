@@ -48,7 +48,7 @@ def test_epics_to_sprint_is_not_a_feeds_edge(fleet_scan) -> None:
 
 
 def test_idle_ledger_behind_a_currency_only_epics_restamp_is_not_stale(fleet_scan) -> None:
-    # scribe on 2026-09-04: epics re-stamped today, twin last touched 2026-09-01 (> grace)
+    # scribe on 2026-09-04: epics stamped again today, twin last touched 2026-09-01 (> grace)
     updated_at = {"arch": "2026-09-04", "epics": "2026-09-04", "sprint": "2026-09-01"}
     out = fleet_scan._currency("pyforge-scribe", {}, updated_at, set(), _TODAY, realized=True)
     assert [f for f in out if f["kind"] == "feeds"] == []

@@ -2081,8 +2081,8 @@ def test_failed_attempt_patch_is_kept_and_its_look_alikes_are_not(tmp_path: Path
 
 
 def test_kept_exemption_follows_the_table_class(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The keep-exemption is derived from ``TIER3_RUN_ARTIFACTS``: a row that no longer
-    claims the attempted-change patch leaves it a ``stray-file`` (review iteration 2)."""
+    """The keep-exemption is derived from ``TIER3_RUN_ARTIFACTS``: a row that does not
+    claim the attempted-change patch leaves it a ``stray-file`` (review iteration 2)."""
     repo = tmp_path / "repo"
     _bootstrap(repo)
     patch = factory._impl(repo) / "97-2-x-attempted-change.patch"

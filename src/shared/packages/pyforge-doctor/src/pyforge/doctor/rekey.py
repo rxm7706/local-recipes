@@ -32,7 +32,7 @@ __all__ = (
     "reverse_map",
 )
 
-#: Where a fold PR's map sits: beside its initiative's ticket since the move to BMAD v7 (doctor Story 83.5), which
+#: Where a fold PR's map sits: beside its initiative's ticket (doctor Story 83.5), which
 #: the store adapter (``sources/store.py``) hands. One or more per initiative; every one is durable provenance and
 #: stays tracked forever.
 

@@ -879,7 +879,7 @@ def test_unlistable_specs_dir_is_unevaluable_not_silently_ungoverned(
     tmp_path: Path,
 ) -> None:
     """``Path.is_file`` answers ``False`` under an unreadable folder, so an
-    unreadable initiative folder used to read as "this initiative governs
+    unreadable initiative folder would read as "this initiative governs
     nothing" -- un-governing every file it really owns. It must name the
     initiative in a WARN instead (doctor Story 83.4)."""
     repo = tmp_path / "repo"
@@ -1655,7 +1655,7 @@ def test_parse_surface_reads_every_shape_a_human_writes(tmp_path: Path, frontmat
 def test_a_declared_but_valueless_surface_is_unevaluable_not_empty(tmp_path: Path) -> None:
     """DW-FU-6-6-9: a Spec slug under ``surface`` with no readable value at all
     is a surface nobody can know, and an unknown surface is not an EMPTY one.
-    It used to read as empty, which made every tracked file in the repo
+    Read as empty, it makes every tracked file in the repo
     `ungoverned` on that Spec's behalf -- a confident FAIL derived from a
     parse failure. One WARN naming the Spec is the honest answer; a value of
     another shape (a mapping, a number) is the same unknown."""

@@ -837,7 +837,7 @@ def _scan_file(file_path: Path) -> list[Finding]:
     findings: list[Finding] = []
     # Sorted by line only (env_var_name can be None -- unorderable against
     # str): visit_If's polarity swap visits a negated test's else-branch
-    # before its body, so raw match order is no longer guaranteed to be
+    # before its body, so raw match order is not guaranteed to be
     # source order; the stable sort keeps visit order within a line.
     for lineno, target, env_var_name in sorted(visitor.matches, key=lambda match: match[0]):
         env_label = env_var_name or "an env-var"

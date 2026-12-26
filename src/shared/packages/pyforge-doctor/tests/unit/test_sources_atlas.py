@@ -280,8 +280,7 @@ def test_unrecognized_axis_raises_value_error():
 
 
 def test_cve_and_abandonment_axes_are_now_supported():
-    # Story 2.2 wired these -- both must no longer raise (Story 2.1 had
-    # this test asserting the opposite; Story 2.2 supersedes it).
+    # Story 2.2 wired these -- neither raises.
     gather("cve", mcp_caller=lambda tool, args: json.dumps({"meta": {}, "rows": []}))
     gather("abandonment", mcp_caller=lambda tool, args: json.dumps([]))
 

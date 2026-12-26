@@ -150,7 +150,7 @@ _ALIAS_ID_RE = re.compile(r"^([a-z]+\d+)-")
 
 
 def _alias_story_id(key: str) -> str | None:
-    """The ``a1`` of a legacy alias-form key (``a1-scaffold-the-kedro``), else ``None``.
+    """The ``a1`` of an alias-form key (``a1-scaffold-the-kedro``), else ``None``.
 
     Same prefix rule as ``sources/ledger.py``'s ``_ID_PREFIX_RE`` (Story 41.2 /
     DW-FU-6-4-9): a key the numeric ``StoryKeyRef`` grammar cannot spell is still a
@@ -168,7 +168,7 @@ def _loose_alias_match(
     """Does any subject name this station AND the alias id as their own tokens?
 
     The alias twin of ``_loose_subject_key_match``: the same last-resort,
-    advisory-only co-occurrence test, with the legacy id (``a1``) standing where
+    advisory-only co-occurrence test, with the alias id (``a1``) standing where
     the numeric ``<epic>.<seq>`` pair would."""
     station_re = re.compile(rf"\b{re.escape(station)}\b", re.IGNORECASE)
     alias_re = re.compile(rf"(?<![0-9A-Za-z]){re.escape(alias_id)}(?![0-9A-Za-z])", re.IGNORECASE)
@@ -254,7 +254,7 @@ def _keys_from_merge_subjects(
     rendered from the textually identical default template still refuses.
 
     Story 27.5 (CAP-80 amended): once every scoped shape above misses, the
-    pyforge-marshal:AD-24 bare legacy form (``Merge {key} into main``) is tried once more --
+    pyforge-marshal:AD-24 bare form (``Merge {key} into main``) is tried once more --
     attributed to ``project_slug`` only when ``sha``'s first-parent diff
     touches this station's own paths AND this station's own tickets
     already carry the extracted key (``bare_merge.attribute_bare_merge``,
@@ -330,9 +330,9 @@ def _keys_from_main_commits(
         )
         # Every shape `classify_commit` recognizes is trusted unconditionally:
         # the templated shape is self-scoped by `{slug}` (Story 50.4), so a
-        # project with no override of its own can no longer match a sibling's
-        # subject through the repo default it was handed (the pre-50.4 guard
-        # that lived here -- see `_keys_from_merge_subjects`'s own docstring).
+        # project with no override of its own cannot match a sibling's
+        # subject through the repo default it was handed (see
+        # `_keys_from_merge_subjects`'s own docstring).
         if match is not None:
             keys.add(match.key)
             continue
@@ -996,9 +996,9 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
     # story that owns the contract.
     # Every clause names a population the audit did NOT verify, and each is
     # counted exactly once against `audited` (or, for the two input-level
-    # clauses, reported as inputs rather than as stories) -- an earlier form
-    # could print "1 audited, 3 run record(s) unreadable" by charging records
-    # for keys no feed ever listed.
+    # clauses, reported as inputs rather than as stories) -- charging records
+    # for keys no feed ever listed would print "1 audited, 3 run record(s)
+    # unreadable".
     detail = f"{audited} audited"
     if no_record:
         detail += f", {no_record} with no run record (unchecked)"

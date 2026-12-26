@@ -1,7 +1,7 @@
 """Story 56.2 -- the case-list reader's live proof (``REGEN-CAP-1``'s 54.1 list).
 
 ``parse_case_list_ids`` reads the first column of steward's ``case-list.md`` (a companion of the Spec, beside
-steward's initiative ticket since the move to BMAD v7); this module proves it on the
+steward's initiative ticket); this module proves it on the
 repository's own file, read through an explicit path (no repository root is handed to a gather). Every other
 capability-ledger test builds its own tree and runs in the package half (``test_capability_ledger.py``).
 """

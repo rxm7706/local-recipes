@@ -7,9 +7,9 @@ run in the station's live-tree half. Every ``gather_spec_surface`` test builds
 its own git repository and stays in ``test_sources_chain_spec_surface.py``
 (the package half).
 
-Doctor Story 83.4 (DOCTOR-CAP-59, DOCTOR-CAP-88): the stamp no longer restates
-the source's reader, it imports it, so the twin-parity tests of Story 41.1
-became one test that the stamp's live state IS the source's. A scoped stamp
+Doctor Story 83.4 (DOCTOR-CAP-59, DOCTOR-CAP-88): the stamp imports the
+source's reader, so one test holds that the stamp's live state IS the
+source's. A scoped stamp
 appends a ``Surface reconcile`` line naming the Spec slug and each differing
 path to the initiative's memlog before it writes the baseline, and writes
 neither when the memlog cannot be written. Each fixture is a kit-built store
@@ -384,10 +384,10 @@ def test_stamp_script_full_stamp_over_a_corrupt_baseline_refuses_and_writes_noth
 ) -> None:
     """Story 41.1: a ``--spec``-less full stamp reads the committed baseline
     BEFORE it writes, so a corrupt baseline refuses (exit 1, naming the file
-    and its ``git checkout`` recovery) even when discovery found Specs. The
-    full stamp used to read the baseline only on its zero-Spec guard, so with
-    any Spec discovered it replaced the corrupt file at exit 0 and the damage
-    was never reported."""
+    and its ``git checkout`` recovery) even when discovery found Specs. A
+    full stamp that read the baseline only on its zero-Spec guard would, with
+    any Spec discovered, replace the corrupt file at exit 0 and never report
+    the damage."""
     script = _stamp_script_module()
     (tmp_path / "scripts").mkdir()
     baseline = tmp_path / "scripts" / ".spec-surface-baseline.json"

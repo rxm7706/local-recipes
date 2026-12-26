@@ -1,4 +1,4 @@
-"""Attribute a legacy bare-form merge subject by the paths its diff touches
+"""Attribute a bare-form merge subject (``Merge {key} into main``) by the paths its diff touches
 (Story 27.5, DOCTOR-CAP-80's amended Approach).
 
 **The regression, twice.** Story 27.1 scoped ``sources/marshal.py``'s and

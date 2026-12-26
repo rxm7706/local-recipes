@@ -71,10 +71,8 @@ def test_list_checks_env_category_returns_the_one_registered_spec():
 
 
 def test_list_checks_unfiltered_returns_every_category_concatenated():
-    # Was "filtered_by_engines_matches_unfiltered" back when "engines" was
-    # the only registered category (that equality no longer holds now that
-    # Story 1.4 adds "env" alongside it) -- unfiltered list_checks() is the
-    # concatenation of every registered category's catalog.
+    # Unfiltered list_checks() is the concatenation of every registered
+    # category's catalog.
     assert list_checks() == _EXPECTED_ALL_SPECS
 
 

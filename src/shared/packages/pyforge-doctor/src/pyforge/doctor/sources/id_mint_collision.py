@@ -88,7 +88,7 @@ _UNIT_SEPARATOR = "\x1f"
 #: The capability and requirement ids a requirement line may mint: ``<PREFIX>-CAP-<n>`` and ``<PREFIX>-REQ-<n>``.
 _MINTED_REQUIREMENT = re.compile(r"^[A-Z][A-Z0-9]{0,5}-(?:CAP|REQ)-[0-9]+$")
 _SPACES = re.compile(r"\s+")
-#: ``git diff --name-status``'s letter for a path the revision no longer holds, and for one the base never had.
+#: ``git diff --name-status``'s letter for a path the base holds and the revision lacks, and for one the base never had.
 _DELETED = "D"
 _ADDED = "A"
 

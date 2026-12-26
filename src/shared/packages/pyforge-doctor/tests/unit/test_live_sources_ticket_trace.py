@@ -1,8 +1,7 @@
 """Doctor Stories 83.11 and 84.3 (DOCTOR-CAP-105, DOCTOR-CAP-107): the source reads this repository's store.
 
-Story 83.11 kept here the baseline's own test (a row whose gap had closed failed until it was removed). Story 84.3
-retired the baseline: nothing is baselined once the count is zero, and the gate is the source's own FAIL on the real
-tree, run as a blocking step of the Detectors job and as a row of ``detectors-ci``. What stays here is the one claim a
+No baseline stands behind the source (Story 84.3): the gate is the source's own FAIL on the real
+tree, run as a blocking step of the Detectors job and as a row of ``detectors-ci``. This module holds the one claim a
 fixture cannot make: Doctor's checkout copy of the ticket tree's script runs over this repository's nine initiatives
 and gives each a report. The test asserts nothing about the count, which the blocking step judges, so it does not turn
 red while another station's rewrite is unmerged.

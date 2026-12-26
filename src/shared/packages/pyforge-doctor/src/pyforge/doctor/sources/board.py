@@ -1127,8 +1127,8 @@ _LAYOUT_CHECK = "console-bar-layout"
 def gather_check_layout(target: Path) -> tuple[Finding, ...]:
     """Judge that no part of the Guildhall console is back in the tree.
 
-    The layout gate this source stands for retired with the generator, so an OK row says that nothing was
-    measured, never that a layout is right. A console blob or generator that returns is one FAIL.
+    No layout gate stands behind this source, since the tree holds no Guildhall generator: an OK row says that
+    nothing was measured, never that a layout is right. A console blob or generator that returns is one FAIL.
     """
     retired = target / "docs" / "dashboard" / "data.js"
     generator = target / "docs" / "dashboard" / "generate.py"
@@ -1150,7 +1150,7 @@ def gather_check_layout(target: Path) -> tuple[Finding, ...]:
             source=Source.CHECK_LAYOUT,
             check=_LAYOUT_CHECK,
             status=DoctorStatus.OK,
-            message="Guildhall layout gate retired with the generator; Kedro-Viz is not measured",
+            message="no Guildhall console in the tree; no layout gate runs and Kedro-Viz is not measured",
             evidence={"retired": True},
         ),
     )

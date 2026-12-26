@@ -598,8 +598,8 @@ def test_an_unreadable_base_blob_is_not_mistaken_for_a_new_ledger(
 
     assert [f.status for f in findings] == [DoctorStatus.WARN]
     assert findings[0].check == "ledger-unreadable"
-    # The green that used to be reported here claimed a comparison that never
-    # happened; a ledger whose blob was never read is not a ledger compared.
+    # A green here would claim a comparison that never happened; a ledger
+    # whose blob was never read is not a ledger compared.
     assert findings[0].evidence["ledgers_compared"] == 0
 
 
@@ -840,8 +840,8 @@ def test_rekey_dangling_line_is_its_own_fail(tmp_path: Path) -> None:
 
 
 def test_rekey_map_already_on_base_is_inert(tmp_path: Path) -> None:
-    """Once merged, the map is in both revisions; its old keys no longer
-    exist anywhere, and that must NOT read as dangling forever."""
+    """Once merged, the map is in both revisions; its old keys exist
+    nowhere, and that must NOT read as dangling forever."""
     repo = _rebased_repo(tmp_path)
     _write_ledger(
         repo,
@@ -999,7 +999,7 @@ def _without(rows: dict[str, str], *keys: str) -> dict[str, str]:
 def test_a_retired_done_key_passes_with_a_warning_that_names_it_and_its_map(tmp_path: Path) -> None:
     repo = _seeded(tmp_path)
     _write_ledger(repo, "doctor", _without(_STORIES, "9-2-second"))
-    retired = _write_retired(repo, "doctor", "# the guard this Story built is gone\n9-2-second\n")
+    retired_map = _write_retired(repo, "doctor", "# the guard this Story built is gone\n9-2-second\n")
     _commit_all(repo, "remove a done Story and retire its key")
 
     findings = ledger.gather(repo, base="origin/main", head="HEAD")
@@ -1009,8 +1009,8 @@ def test_a_retired_done_key_passes_with_a_warning_that_names_it_and_its_map(tmp_
     assert findings[0].evidence["project"] == "pyforge-doctor"
     assert findings[0].evidence["count"] == 1
     assert findings[0].evidence["keys"] == ["9-2-second"]
-    assert findings[0].evidence["maps"] == [retired]
-    assert "9-2-second" in findings[0].message and retired in findings[0].message
+    assert findings[0].evidence["maps"] == [retired_map]
+    assert "9-2-second" in findings[0].message and retired_map in findings[0].message
     assert "remedy" not in findings[0].evidence
 
 

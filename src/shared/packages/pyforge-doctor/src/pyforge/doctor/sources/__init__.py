@@ -247,14 +247,14 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.6 -- ported from scripts/spec_surface_check.py
+    ),  # Story 6.6 -- the read-only verdict; scripts/spec_surface_check.py stamps the baseline
     SourceRegistration(
         source=Source.DEFERRED_WORK,
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.6 -- ported from scripts/deferred_work_check.py; scope stays
-    # "repo" per that script's own DETECTOR declaration even though it reads
+    ),  # Story 6.6 -- the verdict scripts/deferred_work_check.py calls; scope is
+    # "repo" even though it reads
     # each project's gitignored Tier-3 implementation-artifacts/deferred-work.md
     # -- preserve, don't redesign (mirrors Story 6.4's STORY_STATUS row above).
     SourceRegistration(
@@ -271,9 +271,8 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.8 -- ported from scripts/bmad_drift_check.py, the tenth and
-    # last of Epic 6's Charter §6 sweep; scope stays "repo" per that script's
-    # own DETECTOR declaration.
+    ),  # Story 6.8 -- the read-only verdict; scripts/bmad_drift_check.py keeps
+    # ``--fix`` and ``--write-baseline``. Scope is "repo".
     SourceRegistration(
         source=Source.BMAD_OUTPUT_HYGIENE,
         scope="repo",
@@ -538,8 +537,8 @@ REGISTRY: tuple[SourceRegistration, ...] = (
     # map-render / generated-stale / authored-stale / authored-unstamped /
     # skill-dir-hygiene, beside DOCS_MAP_HYGIENE above; fleet subject (the
     # general docs layer, same rationale as GENERAL_DOCS_CONSISTENCY/
-    # DOCS_SHELF_OCCUPANCY). A measured defect is FAIL since Story 59.7
-    # (CAP-84 amended 2026-11-17); could-not-measure stays WARN.
+    # DOCS_SHELF_OCCUPANCY). A measured defect is FAIL (Story 59.7,
+    # CAP-84); could-not-measure is WARN.
     SourceRegistration(
         source=Source.FRONTMATTER_DUPLICATE_KEYS,
         scope="repo",

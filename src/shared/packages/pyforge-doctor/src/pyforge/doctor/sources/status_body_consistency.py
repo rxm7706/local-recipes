@@ -394,10 +394,9 @@ def measure_promissory_language_precision(target: Path) -> PromissoryLanguageMea
     )
 
 
-# Measured at Story 21.14 ship time against the full live tier: herald Dream+Spec
-# both fire, zero false positives elsewhere (document-level precision 1.0).
-# Re-measured 2026-09-14: the Spec side was cleaned up and no longer fires,
-# leaving only the Dream -- still zero false positives, still precision 1.0.
+# Measured against the full live tier (Story 21.14); the live pin,
+# ``test_live_sources_status_body_promissory.py``, holds the measurement: no live
+# hit, zero false positives, accepted.
 PROMISSORY_LANGUAGE_ACCEPTED = True
 
 

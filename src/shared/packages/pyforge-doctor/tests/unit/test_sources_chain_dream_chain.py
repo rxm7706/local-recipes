@@ -663,7 +663,7 @@ def test_one_malformed_spec_does_not_hide_another_specs_real_fail(
 # --- Unreadable input directories ------------------------------------------------
 #
 # `Path.glob` swallows `OSError` mid-traversal and yields nothing, so an
-# unreadable input directory used to be indistinguishable from an empty one --
+# unreadable input directory looks to it like an empty one --
 # and "empty" reads as a clean chain. These pin the honest degradation.
 
 
