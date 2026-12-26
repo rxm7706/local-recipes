@@ -163,6 +163,7 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
         "a story-spec glob; a story's plan is `story-<slug>-plan.md` in its epic folder",
     ),
     ("MARSHL-CAP-298", "spec-template.md", "a spec template no installed skill ships"),
+    ("MARSHL-CAP-309", ".bmad-loop/policy.toml", "a loop home's rendered bmad-loop policy, gitignored"),
     ("MARSHL-CAP-310", "spec-template.md", "a spec template no installed skill ships"),
     (
         "MARSHL-CAP-310",

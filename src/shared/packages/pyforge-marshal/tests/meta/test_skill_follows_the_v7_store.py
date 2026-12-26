@@ -418,15 +418,15 @@ _PARK_LIST = "`factory loop`, `attach`\nand `resume` refuse.\n"
         (f"{_PARK_LIST}```bash\nmarshal factory drain --mode M\nmarshal factory loop S   # parked\n```\n", None),
         (
             "**Factory loop, attach, resume and drain are parked.**",
-            "calls ['attach', 'drain', 'resume', 'loop'] parked",
+            "calls ['attach', 'drain', 'loop', 'resume'] parked",
         ),
         (
             "`factory loop`, `attach` and `resume` and `drain` stay",
-            "calls ['attach', 'drain', 'resume', 'loop'] parked",
+            "calls ['attach', 'drain', 'loop', 'resume'] parked",
         ),
         (
             "| `factory loop`, `attach`, `resume`, `drain` | Parked: each refuses |",
-            "calls ['attach', 'drain', 'resume', 'loop'] parked",
+            "calls ['attach', 'drain', 'loop', 'resume'] parked",
         ),
         (
             "| `factory loop`, `attach` | Parked: each refuses |\n| `factory resume` | Resumes a run |",

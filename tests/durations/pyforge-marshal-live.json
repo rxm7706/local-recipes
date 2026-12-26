@@ -349,7 +349,7 @@
     "tests/unit/test_index_freshness.py::test_stale_cocoindex_is_mrs_idxf_004": 0.03,
     "tests/unit/test_index_freshness.py::test_stale_codegraph_is_mrs_idxf_002": 0.02,
     "tests/unit/test_landing_ci_pauses_live_tree.py::test_101_1_ac5_steward_master_on_fixture": 0.0,
-    "tests/unit/test_loop_run_live_tree.py::test_a_resume_states_the_wire_layer_disposition": 0.08,
+    "tests/unit/test_loop_run_live_tree.py::test_loop_states_the_wire_layer_disposition_on_every_run": 0.08,
     "tests/unit/test_loop_run_live_tree.py::test_the_real_pyforge_marshal_policy_declares_a_working_model_tier_map": 0.01,
     "tests/unit/test_mcp_registration.py::test_project_policy_declares_marshal_mcp_server": 0.0,
     "tests/unit/test_mcp_registration.py::test_render_mcp_json_marshal_server_path_relative": 0.0,
@@ -387,7 +387,7 @@
     "tests/unit/test_tier_routing.py::test_review_stage_never_drops_below_first_candidate_model": 0.0,
     "tests/unit/test_tier_routing.py::test_sort_candidates_prefers_subscription_pool_first": 0.0,
     "tests/unit/test_tier_routing.py::test_transient_session_log_skips_first_preference_harness": 0.0,
-    "tests/unit/test_tier_routing.py::test_unmapped_difficulty_applies_no_override_for_spin_path": 0.0,
+    "tests/unit/test_tier_routing.py::test_unmapped_difficulty_applies_no_override_for_loop_path": 0.0,
     "tests/unit/test_upstream_cli_live_tree.py::test_the_real_register_content_includes_the_parallel_fan_out_entry": 0.0,
     "tests/unit/test_upstream_cli_live_tree.py::test_the_real_register_content_round_trips": 0.0
 }

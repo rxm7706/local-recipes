@@ -875,9 +875,9 @@ claude_hash.txt
 # tracked (same precedent as .bmad-loop/policy.toml above).
 .bmad-loop/skill-projection.json
 # Derived artifact (Story 33.3, SPEC-marshal-token-economy CAP-2): the
-# wire-compression bmad-loop profile overlay marshal writes per
+# wire-compression bmad-loop profile overlay `factory loop` writes per
 # adapter when the `wire` layer is on
-# (adapters/harness_bmadloop.py::write_wire_profile_overlay). Live gap
+# (adapters/harness_bmadloop.py::write_loop_wire_profile_overlay). Live gap
 # found 2026-09-10: untracked and not ignored, it made `bmad-loop run`
 # refuse pyforge-marshal's own loop home with "git worktree is not clean" --
 # the same failure shape `.bmad-loop/policy.toml` above already exists to
