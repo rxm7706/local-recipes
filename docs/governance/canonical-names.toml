@@ -16,6 +16,7 @@ atlas_store = "conda_forge_atlas (Recommended)"
 capability_prefix = "PPLWKB (Recommended)"
 marshal_verbs = "keep both verbs, restore marshal factory spin as parked"
 marshal_loop_verb = "factory loop (Recommended)"
+done_stories = "Retire by rule, re-key what lives. No bypass"
 
 [products.pyforge-knowledge-packs]
 display = "PyForge Knowledge Packs"
