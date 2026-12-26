@@ -10,7 +10,7 @@
     "presentations/pyforge-steward/src/marp/pyforge-steward-deck-2026-09-15.md": "0ea5823bb13281db68e37354649d4ae822cbf9bcbdcf4c84418dae40a300300f"
   },
   "tools": {
-    "deck_export.py": "296ae8743f186f5b",
+    "deck_export.py": "46265b1ec835e742",
     "marp-cli": "4.2.3",
     "playwright-chromium-headless-shell": "156.0.8078.4",
     "pyforge.herald.refresh": "debc30fad0a0cba9"
