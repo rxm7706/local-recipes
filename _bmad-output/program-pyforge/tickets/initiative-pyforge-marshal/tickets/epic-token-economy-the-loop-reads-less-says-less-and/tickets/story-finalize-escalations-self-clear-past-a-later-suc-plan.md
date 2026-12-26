@@ -70,7 +70,7 @@ Status: done
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` — `gather_fleet_finalize_escalations` rewritten to the newest-run-only + worktree-existence-checked contract
 - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_supervisor_finalize.py` — added `test_gather_fleet_finalize_escalations_superseded_by_success` and `test_gather_fleet_finalize_escalations_worktree_already_gone`
 - `spec-28-25-…md` — story contract
-- `sprint-status-ledger.yaml` — 28-25 → done
+- Story status — 28-25 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix; no separate review-loop pass run for this single-file fix.
 

@@ -28,7 +28,7 @@ Type / Effort / Deps: chore / M / —.
 
 ## Acceptance Criteria
 
-- Given `dad47c408a` (2026-08-02) stamped generic template content across all 9 projects When this story lands Then `tests/`/`pytest.ini`/`playwright.config.ts` are absent from the 7 station roots carrying zero real tests and present under `archive/` And the dead 0%/empty-array `tickets.toml` stub is archived from all 9 projects while the live `sprint-status-ledger.yaml` stays And two orphaned single files (atlas `RESUME-EPIC-10.md`, herald intake note) are archived And every move was grep-verified beforehand as read by nothing
+- Given `dad47c408a` (2026-08-02) stamped generic template content across all 9 projects When this story lands Then `tests/`/`pytest.ini`/`playwright.config.ts` are absent from the 7 station roots carrying zero real tests and present under `archive/` And the dead 0%/empty-array `tickets.toml` stub is archived from all 9 projects while the live tracked ledger stays And two orphaned single files (atlas `RESUME-EPIC-10.md`, herald intake note) are archived And every move was grep-verified beforehand as read by nothing
 
 ## Boundaries & Constraints
 
@@ -75,7 +75,7 @@ So that a bulk template commit's debris leaves the live tree without losing the 
 **When** this story lands **Then** `tests/`/`pytest.ini`/`playwright.config.ts` are absent
 from the 7 station roots carrying zero real tests and present under `archive/`
 **And** the dead 0%/empty-array `tickets.toml` stub is archived from all 9 projects
-while the live `sprint-status-ledger.yaml` stays
+while the live tracked ledger stays
 **And** two orphaned single files (atlas `RESUME-EPIC-10.md`, herald intake note) are
 archived
 **And** every move was grep-verified beforehand as read by nothing

@@ -35,7 +35,7 @@ baseline_revision: 2f9346b291
 
 ## Code Map
 
-- Parent: `spec-landing-evidence-grammar/SPEC.md` (MARSHL-CAP-128)
+- Parent: `spec-landing-evidence-grammar` (MARSHL-CAP-128)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py` (`:93-107`)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py` MRS-STATUS-010 (`:836-861`)
 - `marshal retire` patch-id matching

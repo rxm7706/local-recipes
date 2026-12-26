@@ -66,7 +66,7 @@ deferred:
 
 ## Code Map
 
-- Parent: `spec-dashboard-velocity-captures-hand-driven-work/SPEC.md` (MARSHL-CAP-85); 23.1 deferred medium finding on blended `total`/`epicMin`.
+- Parent: `spec-dashboard-velocity-captures-hand-driven-work` (MARSHL-CAP-85); 23.1 deferred medium finding on blended `total`/`epicMin`.
 - `pyforge.doctor.sources.fleet_scan` `scan_timing` — emit `perStoryClass`, split `epicMin` / `epicMinWallClock`, dual `totalLabel`, keep wall-clock off `velocity.bars`.
 - `docs/dashboard/index.html` — `.stime`/`.etime` class styles, `timingClassLegend`, chip titles, velocity `data-metric="active-compute"`.
 - Tests: `.claude/skills/conda-forge-expert/tests/meta/test_dashboard_scan_timing_wall_clock.py` (23.1 matrix + MARSHL-CAP-85 rows).

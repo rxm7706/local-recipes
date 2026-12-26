@@ -121,7 +121,7 @@ Ledger key: `135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook
   - **Overlays.** An overlay that omits the record clears it. One whose record differs from the packaged profile's, or that names one where the packaged profile has none, is a recorded load error (`MRS-DISP-028`) and the packaged profile stands. An overlay that repeats the packaged record exactly loads.
   - `MRS-DISP-068` is registered in `core/findings.py`, classified `WARN` in `core/verdict.py`, and listed in `contract.md`. `tests/unit/test_harness_bmadbuild.py` gains an autouse fixture that gives its overlay fakes a test record, since those tests exercise the binary, authcheck and wrapper half of the walk.
   - AC4 `pyforge-marshal-live-test` exit 1 on one cause this PR closes later: the marshal domain skill's cited lines moved (`test_skf_domain_skill`).
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and the hand ledger sync, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
 ## Criteria (Story 135.1)
 

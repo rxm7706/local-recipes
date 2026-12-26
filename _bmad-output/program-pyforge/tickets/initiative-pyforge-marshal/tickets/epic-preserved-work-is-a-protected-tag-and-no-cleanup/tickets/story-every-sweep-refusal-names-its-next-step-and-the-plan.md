@@ -63,7 +63,7 @@ Ledger key: `87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-sa
 
 **Never:**
 - Never move or delete a preserve or archive tag, locally or on `origin`.
-- Never change `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or `sprint-status-ledger.yaml` by hand.
+- Never change `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or the tracked ledger by hand.
 
 ## Acceptance Criteria
 

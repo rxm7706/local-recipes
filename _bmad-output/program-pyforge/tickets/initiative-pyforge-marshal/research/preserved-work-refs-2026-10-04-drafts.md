@@ -17,7 +17,7 @@ applied. Each draft names the surface it would land on. Applying them follows th
 2. `bmad-agent-po` mints the CAP. Its memlog lines are appended with `uv run _bmad/scripts/memlog.py`;
    the initiative ticket is never hand-edited.
 3. Run the PRD and spine currency cascade.
-4. Add the stories to `tickets.toml` with their ledger rows (Tier-3 feed, then `sprint-ledger-sync`).
+4. Add the stories to `tickets.toml` with their ledger rows (Tier-3 feed, then the hand ledger sync).
 5. Write a tracked story spec per story.
 
 Numbers assume the state measured on 2026-10-04. Marshal's highest CAP is 286, its PRD's highest FR
@@ -672,7 +672,7 @@ Everything else in 87.1 stands.
   **Then** the tarball still captures them, and is reported as host-local.
 - Station code does not import `pyforge.marshal`; `test_no_station_assumes_local_recipes.py` stays green.
 
-### Ledger keys (for the Tier-3 feed, then `sprint-ledger-sync`)
+### Ledger keys (for the Tier-3 feed, then the hand ledger sync)
 
 ```
 pyforge-marshal:

@@ -86,7 +86,7 @@ Close parent SPEC `open_questions` with a dated memlog + frontmatter update. `ma
 **Execution:**
 - `_bmad-output/projects/{pyforge-atlas,pyforge-doctor,pyforge-herald,pyforge-marshal,pyforge-mason,pyforge-scribe,pyforge-steward,pyforge-warden}/project-context.md` -- Re-ground status/counts/6.11 notes against live ledgers; add or bump `source_pin` (marshal: also `last_synced_skill_version` → v8.84.0) -- all 8 rulebooks current
 - `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` -- Name recurring owner **marshal** + living-doc re-ground cadence (with detector triggers); document marshal-duty decision -- MARSHL-CAP-39 recurrence
-- `…/spec-bmad-611-era-alignment/SPEC.md` + `.memlog.md` -- Clear `open_questions`; append dated decision/event for MARSHL-CAP-39 owner = marshal -- close parent open question
+- `…/spec-bmad-611-era-alignment` + `.memlog.md` -- Clear `open_questions`; append dated decision/event for MARSHL-CAP-39 owner = marshal -- close parent open question
 - This story spec -- Auto Run Result documents admin merge + billing blocker after merge -- operator merge policy
 
 **Acceptance Criteria:**

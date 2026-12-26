@@ -32,7 +32,7 @@ evidence:
   paths and the marshal planning artifacts.
 - **Stories built and reviewed on the branch:** the 21 named in the evidence block; 116.5 is the story writing this
   document. Each build commit says the story passed an independent review and the wave gate.
-- The tracked ledger reads the same (`sprint-status-ledger.yaml` lines 114-135: `blocked` or `backlog`;
+- The tracked ledger reads the same (the tracked ledger lines 114-135: `blocked` or `backlog`;
   `epic-114`..`epic-118` `backlog`). The change's CLOSE-LEDGERS job promotes the built keys after this retro.
 - Missing: the build agents' session logs (not kept in the tree), so process lessons come from the review and gate
   records only.
@@ -81,12 +81,12 @@ next one.
 ### Story boundaries (diff-scope review, inline)
 
 7. **A header change in one story broke a sibling's pinned bytes.** Source: `spec-114-2-...` § Gate findings (BUILD-3):
-   the `-e pyforge-guild` header in `scripts/promote_sprint_status.py` (spec-pyforge-marshal:MARSHL-CAP-229) reddened two
+   the `-e pyforge-guild` header in the ledger promotion script (spec-pyforge-marshal:MARSHL-CAP-229) reddened two
    tests of Story 116.1's `tests/unit/test_land_epic_rollups.py`; fixed by a three-hunk patch in `2a2f4d6557`
    (`_HEADER_THEN` / `_HEADER_NOW`). *Instance:* fixed. *Prevention:* a story that changes a generator's output names,
    at mint, every test that pins that output's bytes.
 8. **Moving a test module broke another station's static citations.** Source: `spec-116-2-...` § Review findings
-   round 1, finding 1: moving `test_promote_sprint_status_regressions.py` made steward's
+   round 1, finding 1: moving the ledger promotion script's regression tests made steward's
    `tests/meta/test_cutover_case_list.py` fail twice (`case-list.md` row `k-launch-ledger-sync`). Fixed by keeping the
    module at its path, marked whole `live_tree`. *Instance:* fixed. *Prevention:* before moving a test module, `git grep`
    its node ids across tracked files (round 1 did it after the fact).

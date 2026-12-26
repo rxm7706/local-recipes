@@ -247,7 +247,7 @@ imports the kit.
 ## Run-dependencies
 
 Declared in `pyproject.toml` (`[project] dependencies`) and `pixi.toml` (`[package.run-dependencies]`). The
-stdlib-leaf premise of Q-26 was retired on 2026-09-30 (marshal Story 74.1).
+kit is not a stdlib leaf (Q-26).
 
 - `pyforge-core` — `branch_diff_guard` runs every `git` call through `pyforge.core.process.PosixProcess`;
   `ticket_store` finds every path of the store it writes through `pyforge.core.planning_store`.

@@ -40,7 +40,7 @@ indented continuation line that `fleet_scan.parse_sprint_status`'s line-based re
 fixed by hand-reformatting the corrupted file, not by fixing the root cause).
 
 **Approach:** Add the three `bmad-agent-po` files to `spec-marshal-single-story-dispatch`'s
-`surface:` list (chosen as the ledger-owning spec: its CAP-4 triggers `sprint-ledger-sync` on
+`surface:` list (chosen as the ledger-owning spec: its CAP-4 triggers the hand ledger sync on
 landing, its own memlog already narrates the 2026-08-31 incident and explicitly flags this gap),
 append memlog entries recording the decision, re-stamp the baseline scoped to that spec, and fix
 `_make_yaml()` to set a wide `yaml.width` so the wrap can never recur — with a regression test.
@@ -53,7 +53,7 @@ no new entries. Any surface-list change is paired with a `.memlog.md` append (ne
 frontmatter edit). The width fix is a single-attribute change in `_make_yaml()`, applied
 everywhere that factory is used (load, dump, verify) — no second yaml-construction path.
 
-**Never:** Do not touch `spec-sprint-status-auto-promote/SPEC.md` or any other spec's surface
+**Never:** Do not touch `spec-sprint-status-auto-promote` or any other spec's surface
 (out of this story's declared Surface). Do not open an upstream PR — record the candidacy only.
 Do not change any status *values* while reformatting — this is a coverage + emitter-width fix,
 not a ledger content edit. Do not edit `generate-tracking.md`'s content — it only needs surface
@@ -142,20 +142,20 @@ coverage, not a behavior change.
   - `[low]` `[patch]` (edge-case-hunter, claim) the AC's literal "100-char key" wording vs. the ~85-char key actually used (chosen to dodge the then-unfixed 128-char cliff) — evidence: confirmed the generated key is 84–85 chars, short of 100; resolved as a side effect of the `MAX_SIMPLE_KEY_LENGTH` patch above, which lets the test safely use a literal 100-char key.
   - `[high]` `[defer]` (verification-gap) `bmad-retrospective`'s independent `sprint_status.py::_load_yaml()` factory shares the same file format and the same `fleet_scan.parse_sprint_status` downstream reader but was never given the width fix — evidence: the reviewer reproduced live corruption via `sprint_status.py update` on an unrelated field, silently dropping a long story key from `fleet_scan.parse_sprint_status`'s output. Confirmed real and demonstrated, but the file is not part of this story's declared Surface (only `bmad-agent-po` + the two named the initiative tickets) — a pre-existing, cross-skill defect, not caused by this diff. `severity: high`.
   - `[low]` `[patch]` (intent-alignment, D1) the intent names both `spec-marshal-single-story-dispatch` and `spec-marshal-token-economy`'s `surface:` lists "via memlog... update," but only the first spec's memlog got an entry — `spec-marshal-token-economy`'s own memlog has no corroborating note explaining why it needs no new surface entries; grouped with the blind-hunter memlog-clarity finding above.
-  - `[false]` `[reject]` (intent-alignment, D2) the diff's bug-fix mechanism (`yaml.width` instance attribute, test against `fleet_scan.parse_sprint_status` directly) diverges from the AC's literal wording (`yaml.dump(doc, buf, width=...)` call-site kwarg, test "through the promoter") — evidence: confirmed `ruamel.yaml.YAML.dump()` has no `width` keyword (the Design Notes already document this), and confirmed `scripts/promote_sprint_status.py:189,208,226` has no parsing logic of its own — it loads `scripts/fleet_scan.py` via the identical `importlib.util.spec_from_file_location` mechanism and calls `gen.parse_sprint_status(...)` directly, so testing `fleet_scan.parse_sprint_status` IS testing "through the promoter"; the substitutions are functionally identical, not a divergence.
+  - `[false]` `[reject]` (intent-alignment, D2) the diff's bug-fix mechanism (`yaml.width` instance attribute, test against `fleet_scan.parse_sprint_status` directly) diverges from the AC's literal wording (`yaml.dump(doc, buf, width=...)` call-site kwarg, test "through the promoter") — evidence: confirmed `ruamel.yaml.YAML.dump()` has no `width` keyword (the Design Notes already document this), and confirmed the ledger promotion script has no parsing logic of its own — it loads `scripts/fleet_scan.py` via the identical `importlib.util.spec_from_file_location` mechanism and calls `gen.parse_sprint_status(...)` directly, so testing `fleet_scan.parse_sprint_status` IS testing "through the promoter"; the substitutions are functionally identical, not a divergence.
 
 ### 2026-09-09 — Follow-up review pass
 - verdicts: 24 findings — high 5, medium 3, low 5, false 8, maybe-false 0, carried 3
 - findings:
   - `[high]` `[patch]` (blind-hunter) three D9-amended files edited in the diff (`sprint-status-template.yaml`, `bmad-retrospective/scripts/sprint_status.py`, `test_sprint_status.py`) absent from `spec-marshal-single-story-dispatch` `surface:` — evidence: confirmed the initiative ticket listed only the sprint-planning trio from the first pass; patched by adding all three paths + memlog + scoped baseline restamp.
   - `[false]` `[reject]` (blind-hunter) story spec intent-contract still names seven files while epics D9 amended to eleven — evidence: the first pass shipped the original seven-file contract; this follow-up closed the D9 gap without re-deriving `<intent-contract>`; epics AC is the amended oracle.
-  - `[medium]` `[defer]` (blind-hunter) story spec `status: done` but ledger key still `backlog` — evidence: confirmed `sprint-status-ledger.yaml:171`; ledger promotion is CAP-4 `sprint-ledger-sync` machinery and was intentionally not run pending steward 48.1; not a code defect in this story's surface.
+  - `[medium]` `[defer]` (blind-hunter) story spec `status: done` but ledger key still `backlog` — evidence: confirmed the tracked ledger; ledger promotion is CAP-4 the hand ledger sync machinery and was intentionally not run pending steward 48.1; not a code defect in this story's surface.
   - `[medium]` `[patch]` (blind-hunter) frontmatter `deferred:` high item claimed retrospective width fix was never applied — evidence: diff already patches `sprint_status.py` with `yaml.width` + `MAX_SIMPLE_KEY_LENGTH`; removed the stale deferred entry.
   - `[false]` `[reject]` (blind-hunter) Scribe 7.1 stale `docs/reference/` paths untouched — evidence: out of story 31.4 declared Surface; unrelated fleet hygiene.
   - `[false]` `[reject]` (blind-hunter) `test-charter.md` only got governance-currency ignore markers — evidence: out of scope; CAP-6 work belongs elsewhere.
   - `[low]` `[defer]` (blind-hunter, carried) `yaml.Emitter.MAX_SIMPLE_KEY_LENGTH` mutates a shared class attribute — carried: first-pass residual risk still applies; no new cross-module failure observed.
   - `[false]` `[reject]` (blind-hunter) branch bundles Story 33.5 production code — evidence: branch-wide diff envelope; not caused by 31.4 patches in this pass.
-  - `[medium]` `[defer]` (blind-hunter) STICKY `blocked` fix ships without `sprint-ledger-sync` — evidence: memlog explicitly records sync deferred until steward 48.1; generator fix is still correct.
+  - `[medium]` `[defer]` (blind-hunter) STICKY `blocked` fix ships without the hand ledger sync — evidence: memlog explicitly records sync deferred until steward 48.1; generator fix is still correct.
   - `[false]` `[reject]` (edge-case-hunter) key length ≥4096 still wraps — evidence: no realistic story key approaches 4096 chars; theoretical only.
   - `[low]` `[defer]` (edge-case-hunter, carried) global `RoundTripEmitter` class mutation — carried from first pass; unchanged risk profile.
   - `[false]` `[reject]` (edge-case-hunter) indented line exceeding `yaml.width` 4096 — evidence: same theoretical ceiling as ≥4096-char keys.
@@ -175,8 +175,8 @@ coverage, not a behavior change.
 
 **Why `spec-marshal-single-story-dispatch` and not `spec-marshal-token-economy` for the trio:**
 neither spec is thematically "the ledger" by name, but single-story-dispatch's CAP-4 already
-triggers `sprint-ledger-sync` on every landing, its Decomposition Record section discusses
-`sprint-status-ledger.yaml` state at length, and — decisively — its own `.memlog.md` already
+triggers the hand ledger sync on every landing, its Decomposition Record section discusses
+the tracked ledger state at length, and — decisively — its own `.memlog.md` already
 carries the narrative for the 2026-08-31 promote-parser incident (the same bug family this story
 permanently fixes) and the still-open 2026-09-06 direction asking for exactly this widening.
 `spec-marshal-token-economy` picked up `compile-epic-context.md` for an unrelated reason
@@ -240,11 +240,11 @@ pass per CAP-11; this pass patched remaining `high` surface/baseline gaps and th
 
 **Residual risks:** `yaml.Emitter.MAX_SIMPLE_KEY_LENGTH` class-attribute mutation (carried from
 first pass); fleet-wide latent wrap-corruption audit still deferred; ledger key remains `backlog`
-until operator runs `sprint-ledger-sync` after steward 48.1.
+until operator runs the hand ledger sync after steward 48.1.
 
 ## Criteria (Story 31.4)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-bmad-suite-lifecycle CAP-9 (P13) • customization-inventory C5 / §2 item 5
-**Surface:** `spec-marshal-single-story-dispatch/SPEC.md` and `spec-marshal-token-economy/SPEC.md` `surface:` lists (via memlog + `bmad-agent-po` update), `scripts/.spec-surface-baseline.json` (scoped stamps), the **eleven** files: `.claude/skills/bmad-agent-dev/{step-01-clarify-and-route,step-04-review,spec-template,compile-epic-context}.md`, `.claude/skills/bmad-agent-po/{references/generate-tracking.md,scripts/sprint_plan.py,scripts/tests/test_sprint_plan.py,sprint-status-template.yaml}`, `.claude/skills/bmad-retrospective/scripts/{sprint_status.py,tests/test_sprint_status.py}` *(scope amended 2026-09-09, fleet-readiness decision batch § 2.4 **D9** — the pool grew from seven to eleven and four are ungoverned; three of those four had never been named in any artifact: `bmad-retrospective/scripts/sprint_status.py`, its test, and `bmad-agent-po/sprint-status-template.yaml`. Story not re-minted.)*
+**Surface:** `spec-marshal-single-story-dispatch` and `spec-marshal-token-economy` `surface:` lists (via memlog + `bmad-agent-po` update), `scripts/.spec-surface-baseline.json` (scoped stamps), the **eleven** files: `.claude/skills/bmad-agent-dev/{step-01-clarify-and-route,step-04-review,spec-template,compile-epic-context}.md`, `.claude/skills/bmad-agent-po/{references/generate-tracking.md,scripts/sprint_plan.py,scripts/tests/test_sprint_plan.py,sprint-status-template.yaml}`, `.claude/skills/bmad-retrospective/scripts/{sprint_status.py,tests/test_sprint_status.py}` *(scope amended 2026-09-09, fleet-readiness decision batch § 2.4 **D9** — the pool grew from seven to eleven and four are ungoverned; three of those four had never been named in any artifact: `bmad-retrospective/scripts/sprint_status.py`, its test, and `bmad-agent-po/sprint-status-template.yaml`. Story not re-minted.)*
 **Given** only two of the original seven were governed at the 6.12 apply, and the pool is now **eleven** with **four ungoverned** — three of which (`bmad-retrospective/scripts/sprint_status.py`, `bmad-retrospective/scripts/tests/test_sprint_status.py`, `bmad-agent-po/sprint-status-template.yaml`) have never been named in any artifact, and the last of those carries the Epic-44 `blocked` restore, so an ungoverned in-place edit to it silently changes a gating artifact **When** the owning marshal specs claim all **eleven** in `surface:` (the sprint-plan N.M fix and the sprint-status pair under the spec that owns the ledger contract) **Then** `spec-surface-check` reports zero `uncovered` for them, a planted edit to any of the eleven without a memlog line reds `drift`, and steward's pre-flight (47.1) lists them as governed local customizations
-**And** the same governed `sprint_plan.py` gains the one-argument fix for the wrap found 2026-09-06 — `yaml.dump(doc, buf, width=<wide>)` so a `key: value` pair past 80 columns is never split onto an indented second line that `promote_sprint_status.py`'s line-based parser reads as absent — with a regression test writing a 100-char key and re-reading it through the promoter; the upstream-PR candidate is recorded, not opened
+**And** the same governed `sprint_plan.py` gains the one-argument fix for the wrap found 2026-09-06 — `yaml.dump(doc, buf, width=<wide>)` so a `key: value` pair past 80 columns is never split onto an indented second line that ledger promotion script's line-based parser reads as absent — with a regression test writing a 100-char key and re-reading it through the promoter; the upstream-PR candidate is recorded, not opened

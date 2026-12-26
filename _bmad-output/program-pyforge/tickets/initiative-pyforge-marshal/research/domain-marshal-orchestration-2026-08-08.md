@@ -8,7 +8,7 @@
 > (whose governance findings this doc re-confirms against shipped mechanics —
 > see § 5) and the undated `domain-research-scaffolder-landscape.md` (which
 > becomes newly relevant to Epics 7–9, § 4). Ground truth: the ledger
-> (`sprint-status-ledger.yaml`, 110 story keys), the shipped package
+> (the tracked ledger, 110 story keys), the shipped package
 > (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/`), and this
 > session's fleet-refresh survey.
 

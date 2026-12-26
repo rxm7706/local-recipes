@@ -162,7 +162,7 @@ moves.
   spec 114.2, the steward fixture text.
 - 2026-12-06: done. marshal's retro `retro-pyforge-marshal-2026-12-06.md` (headless, a separate agent) reviewed
   this story as branch work; its one blocker, the missing ledger key, lands here through the Tier-3 feed and
-  `sprint-ledger-sync`.
+  the hand ledger sync.
 
 ## Criteria (Story 1.13)
 

@@ -34,7 +34,7 @@ baseline_revision: 66b551be10
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-160)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-160)
 - `src/shared/packages/pyforge-marshal/` — detached supervisor, `core/status.py` dispatch completion overlay
 - Tests: git-fact completion, process-fact liveness, no-busy-wait, zombie-redispatch refusal fixtures
 

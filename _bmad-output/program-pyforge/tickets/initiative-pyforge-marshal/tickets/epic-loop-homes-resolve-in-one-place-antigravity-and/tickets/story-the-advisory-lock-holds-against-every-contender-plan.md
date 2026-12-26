@@ -16,9 +16,7 @@ surface:
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py'
-  - 'src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py'
   - 'scripts/spec_surface_check.py'
-  - 'scripts/promote_sprint_status.py'
   - '.gitignore'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-the-advisory-lock-holds-against-every-contender-plan.md'
@@ -59,8 +57,8 @@ deferred: []
   - `cli/deploy.py:3847`: `run_reconcile_completions`' ledger rewrite (`deploy reconcile-completions`), which locks
     the ledger's directory, not the ledger (see "Two locks for one ledger" below);
   - `cli/land.py:1313`: land's deferred-work intake;
-  - `cli/land.py:1659`: land's sprint-ledger write (FR-139). `scripts/promote_sprint_status.py:711`, the write of
-    `sprint-ledger-sync`, takes the same lock on purpose, to serialize with it;
+  - `cli/land.py:1659`: land's sprint-ledger write (FR-139). The ledger promotion script, the write of
+    the hand ledger sync, takes the same lock on purpose, to serialize with it;
   - `cli/adapters.py:1425` and `:1787`: the machine-scoped probe and smoke records (AD-37);
   - `cli/dispatch.py:6703`: the fleet-wide `factory drain` cycle lock, which exists to stop a duplicate dispatch;
   - `dispatch_land_finalize/__main__.py:336`: finalize's deferred-work write;
@@ -71,7 +69,7 @@ deferred: []
 - **The row.** `DW-marshal-phase3-review-2026-11-30-1` records the race. Until this Story it named no carrier, and
   the fix it proposed raced too. An inode check after `flock` still admits a second holder while release unlocks
   before it unlinks: B locks I1 before A's unlink and finds I1 still at the path.
-- All three rewrite the same `sprint-status-ledger.yaml`, but the reconcile never excludes the other two, so either
+- All three rewrite the same tracked ledger, but the reconcile never excludes the other two, so either
   side can overwrite the other's rewrite. The reconcile's contention test (`tests/unit/test_deploy.py:4226`) holds the
   directory's lock, so it never saw this. Recorded as `DW-marshal-phase3-review-2026-11-30-2`.
 - **A process on old code keeps the race.** This Story fixes new code only. A process started before it lands, such
@@ -91,14 +89,14 @@ deferred: []
     the one store. `adapters/fs_local.py:39-44` says the lock file is "opened once".
   - The comment on the reconcile's timeout constant (`cli/deploy.py:373-380`) says the lock is on "the tracked
     ledger's own parent directory" and is "Acquired on the ledger's parent" (the fifth look at `5719903647`, a Low).
-- **`sprint-ledger-sync` on win-64** (the fifth look at `5719903647`, a Medium). `_write_ledger_locked`
-  (`scripts/promote_sprint_status.py:693-719`) imports `fs_local` and falls back to a direct write on `ImportError`.
+- **the hand ledger sync on win-64** (the fifth look at `5719903647`, a Medium). `_write_ledger_locked`
+  (the ledger promotion script) imports `fs_local` and falls back to a direct write on `ImportError`.
   On win-64 that import fails today, so the script writes the ledger directly. Once `fs_local` imports there and its
-  acquire refuses, the script turns the refusal into `SystemExit` and stops on every write. `sprint-ledger-sync` runs
+  acquire refuses, the script turns the refusal into `SystemExit` and stops on every write. The hand ledger sync runs
   from `guild-tasks` (`pixi.toml:1849-1851`), which `pyforge-foundry-full` composes for win-64 (`pixi.toml:1257`).
 - **Land holds the ledger lock across a network push** (the fifth look, a Low). Land takes the ledger file's lock at
   `cli/land.py:1659` and releases it at `:1878`. Between the two it publishes the ledger commit
-  (`vcs.commit_paths_onto_remote_tip`, `:1817`), a push bounded only by git's own timeout. `sprint-ledger-sync` already
+  (`vcs.commit_paths_onto_remote_tip`, `:1817`), a push bounded only by git's own timeout. The hand ledger sync already
   waits on that lock today. Once the reconcile takes the same lock, it waits too.
 - These four are not ignored, so a `git add -A` would stage any of them:
   - the seed kit's `.marshal-kit.lock` at the repository root (`seed/verbs/kit.py:405`).
@@ -106,7 +104,7 @@ deferred: []
   primitive in the Phase 3 PR. Release unlinks while it still holds the lock, then unlocks and closes. Acquire
   re-checks the inode after `flock` and retries on a mismatch. Story 136.2 depends on it, and this Story carries the
   row. The fourth look at `af667ccc03` (its Medium "136.7: residual races" and its 136.x Lows) adds the faults above
-  to this Story, and the fifth look at `5719903647` (its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
+  to this Story, and the fifth look at `5719903647` (its Medium "136.7's win32 guard breaks the hand ledger sync on
   win-64" and its 136/43 Lows) adds the rest. Fix-now is the default, and each sits in this Story's files or one line
   beside them.
 - **The three closures meet the blocking per-hunk lane** (the sixth look at `8c4eb8103d`, its High H1; no ruling,
@@ -114,7 +112,7 @@ deferred: []
   `prove-rows --per-hunk` lane (steward Story 157.2, ruling D35). That lane judges each row at its fix commit, hunk by
   hunk, and a row is proved only by the test nodes its own `fixed:` line names (steward Story 157.1's rule 5, re-review
   M13). The three rows share one fix commit, so each row must name a node for every judged hunk of `fs_local.py`,
-  `cli/deploy.py` and `scripts/promote_sprint_status.py`. Until the sixth look this Story named no verdict word, no
+  `cli/deploy.py` and the ledger promotion script. Until the sixth look this Story named no verdict word, no
   node per hunk and no per-hunk proof. The lane also judges the commits before the fix commit (rule 6, ruling D58):
   a commit in `merge-base(origin/main, <fix commit>)..<fix commit>^` that touches a `.py` file a judged hunk of the fix
   commit touches is the rows' preparatory commit, and each of its `.py` hunks must be a pure add the fix commit uses.
@@ -164,18 +162,18 @@ deferred: []
   fails when it alone is reverted, and the per-hunk lane would read it `unpinned` (the sixth look, H1; steward Story
   157.1's rule 5). mypy, run on the default platform, reads the guarded import as bound. No second lock
   implementation is added, so marshal's locks refuse on win-64 instead of the whole module failing to import.
-- **`sprint-ledger-sync` keeps its direct write on win32** (the fifth look's Medium; fix-now, no ruling).
-  `_write_ledger_locked` (`scripts/promote_sprint_status.py:693-719`) checks `sys.platform == "win32"` first, before
+- **the hand ledger sync keeps its direct write on win32** (the fifth look's Medium; fix-now, no ruling).
+  `_write_ledger_locked` (the ledger promotion script) checks `sys.platform == "win32"` first, before
   the import, and there writes `dest` directly, as it does today when the import fails. On win32 every marshal lock
   refuses, so land's ledger write (`MRS-LAND-011`) and the reconcile (`MRS-DEPLOY-024`) refuse with their WARNs and
-  never write the ledger. `sprint-ledger-sync` is the ledger's one writer there, and two of its runs at once can still
+  never write the ledger. The hand ledger sync is the ledger's one writer there, and two of its runs at once can still
   overwrite each other, as today. The function's docstring says so. Off win32 the function is unchanged, and no
   other line of the script changes. A refusal on win-64 instead would need an operator ruling, since
   `pyforge-foundry-full` is the default laptop install (fnd:CUTOVR-CAP-12).
 - **One lock for one ledger** (`DW-marshal-phase3-review-2026-11-30-2`). `run_reconcile_completions`
-  (`cli/deploy.py:3847`) locks `ledger_path`, the ledger file, as land and `sprint-ledger-sync` do, so all three
+  (`cli/deploy.py:3847`) locks `ledger_path`, the ledger file, as land and the hand ledger sync do, so all three
   writers of a ledger serialize on one sidecar. `MRS-DEPLOY-024`'s lock message names the ledger file
-  (`:3855`). The comment above it (`:3835-3845`) says the lock is the one land and `sprint-ledger-sync` take. The
+  (`:3855`). The comment above it (`:3835-3845`) says the lock is the one land and the hand ledger sync take. The
   constant's comment (`:373-380`) names the ledger file in place of "the tracked ledger's own parent directory" and
   "the ledger's parent", and keeps its "never `specs_dir`" clause (AC11). Its timeout (`_LEDGER_LOCK_TIMEOUT_S`, 5 s,
   `:381`) and every other caller stay as they are.
@@ -183,11 +181,11 @@ deferred: []
     (`cli/land.py:1659` to `:1878`, the push at `:1817`). A reconcile that runs during that push waits its 5 s, then
     refuses with `MRS-DEPLOY-024`. That WARN leaves the ledger untouched, the spec promotion still proceeds, and the
     next run converges (AD-6). This is the exclusion this Story adds, not a regression, and the timeout stays 5 s.
-    `sprint-ledger-sync` meets the same wait against land today.
+    The hand ledger sync meets the same wait against land today.
 - **The four sidecars are ignored.** Beside `.gitignore:829`'s `specs.lock` line, one comment line names Story 136.7
   and AD-42 and says only a crashed holder leaves these files. Four patterns follow:
   - `/.marshal-kit.lock`.
-- **No other caller changes**, but `sprint-ledger-sync`'s win32 branch above. The port's signatures, the
+- **No other caller changes**, but the hand ledger sync's win32 branch above. The port's signatures, the
   `AdvisoryLock` handle, the `FsError` refusals and each caller's timeout stay as they are.
 - **Docstrings.**
   - The method docstrings (`ports/fs.py:304-335`, `adapters/fs_local.py:472-541`) state the new order, the release
@@ -265,7 +263,7 @@ deferred: []
       imports where `fcntl` is missing (the fifth look, a Low).
   - `test_acquire_refuses_on_win32_before_any_open`: with `sys.platform` monkeypatched to `"win32"`, acquire raises
     `FsError` naming the platform, and no sidecar exists afterwards. Red today: acquire locks and returns.
-  - In `tests/unit/test_promote_sprint_status_regressions.py`, `test_sprint_ledger_sync_writes_directly_on_win32`:
+  - In the ledger promotion script's regression tests, `test_sprint_ledger_sync_writes_directly_on_win32`:
     with `sys.platform` monkeypatched to `"win32"` and `LocalFs.acquire_advisory_lock` replaced by a spy that records
     the call and raises `FsError`, `_write_ledger_locked(dest, text)` writes `text` to `dest`, raises no
     `SystemExit`, never calls the spy, and leaves no `dest.lock`.
@@ -274,7 +272,7 @@ deferred: []
     - The module is marked `live_tree`, so `pyforge-marshal-live-test` runs it.
   - In `tests/unit/test_deploy.py`, `test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the_write`
     (`:4226`) is renamed `test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write`, and
-    its holder takes the lock on `ledger_path`, the lock land and `sprint-ledger-sync` take, instead of
+    its holder takes the lock on `ledger_path`, the lock land and the hand ledger sync take, instead of
     `ledger_path.parent` (`:4252`). Its docstring says so.
     - It also asserts that the `MRS-DEPLOY-024` finding's message holds `repr(str(ledger_path))`, so reverting the
       message hunk alone (`cli/deploy.py:3855`) fails it.
@@ -288,11 +286,11 @@ deferred: []
       reconcile rewrites the ledger.
   - The existing lock tests (`test_fs_local.py:737-844`) pass unchanged. So does every other caller test, apart from
     the one renamed `test_deploy.py` test above, the two docstrings named under Docstrings, and the count in
-    `test_promote_sprint_status_regressions.py`'s module docstring.
+    the ledger promotion script's regression tests' module docstring.
 - **The rows' proof is per hunk** (the sixth look at `8c4eb8103d`, H1; rulings D35, D41, D45 as amended by D55 and
   D63, D49, D54, D58 and D64).
   - **One fix commit.** Every source hunk of this Story (`adapters/fs_local.py`, `ports/fs.py`, `cli/deploy.py`,
-    `scripts/promote_sprint_status.py`, `scripts/spec_surface_check.py` and `.gitignore`) lands in one commit, the
+    the ledger promotion script, `scripts/spec_surface_check.py` and `.gitignore`) lands in one commit, the
     fix commit. That commit also closes the three rows. The tests may land in it, or first in a commit of their own
     for the red run; a test file is never a judged hunk.
   - **The verdict word is `fixed:`.** Each row's `resolution:` line reads `<date> — fixed: …`, the form
@@ -309,7 +307,7 @@ deferred: []
     - `tests/unit/test_fs_local.py::test_a_negative_timeout_opens_nothing`
     - `tests/unit/test_fs_local.py::test_fs_local_imports_and_refuses_without_fcntl`
     - `tests/unit/test_fs_local.py::test_acquire_refuses_on_win32_before_any_open`
-    - `tests/unit/test_promote_sprint_status_regressions.py::test_sprint_ledger_sync_writes_directly_on_win32`
+    - The ledger promotion script's regression test `test_sprint_ledger_sync_writes_directly_on_win32`
     - `tests/unit/test_deploy.py::test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write`
   - **Each judged hunk of the fix commit, reverted alone,** fails a node by assertion, or by a crash on a name it does
     not remove (D54). Git sets the hunk boundaries; this is the expected split:
@@ -333,7 +331,7 @@ deferred: []
       rewritten and no `MRS-DEPLOY-024` is reported.
     - `cli/deploy.py`, the `MRS-DEPLOY-024` message that names the ledger file (a hunk of its own if git splits it
       from the call, seven lines up): the renamed contention test fails on its message assertion.
-    - `scripts/promote_sprint_status.py`, `_write_ledger_locked`'s win32 branch: the win32 direct-write test fails,
+    - The ledger promotion script, `_write_ledger_locked`'s win32 branch: the win32 direct-write test fails,
       since the spy is called and the write raises `SystemExit`.
     - A module-level helper the two lock methods share, if the implementer adds one, is a pure add. Every node that
       reaches it is unjudged on its name, so it reads `name-error`, covered by the pinned acquire or release hunk that
@@ -356,7 +354,7 @@ deferred: []
     and 136.4's commit would sit in their window. The order holds.
   - **Nothing before it touches these files.** The window of the three rows, `merge-base(origin/main, F)..F^` for
     the last fix commit `F`, holds no commit that touches `fs_local.py`, `cli/deploy.py` or
-    `scripts/promote_sprint_status.py`. So Story 136.4, which edits `fs_local.py` and `ports/fs.py`, lands after this
+    the ledger promotion script. So Story 136.4, which edits `fs_local.py` and `ports/fs.py`, lands after this
     Story's independent review and its follow-ups (D66; AC12 asserts an empty window).
 
 Ledger key: `136-7-the-advisory-lock-holds-against-every-contender`. Type / Effort / Deps: fix / M / none (S until
@@ -407,7 +405,7 @@ double hold reachable).
 - Place `fs_local.py`'s `if sys.platform != "win32":` guard directly after `from pathlib import Path`, so the import
   change is one hunk (the seventh look, M-d).
 - Land this Story's independent review and its follow-ups before Story 136.4's first commit (D66), and no other
-  commit that touches `fs_local.py`, `cli/deploy.py` or `scripts/promote_sprint_status.py` before the last of them.
+  commit that touches `fs_local.py`, `cli/deploy.py` or the ledger promotion script before the last of them.
 - The `resolution:` line of `DW-marshal-phase3-review-2026-11-30-1` names the mixed-version window as residual risk,
   in those words. Never claim the race is closed for a process started before the merge.
 - Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
@@ -422,26 +420,26 @@ double hold reachable).
 - Never land a source hunk of this Story in a commit that does not write the three rows' `fixed:` lines, and never
   name another row's node in place of one of the ten.
 - Never change a caller or a caller's timeout, except `run_reconcile_completions`' lock path, which moves to the
-  ledger file, and `sprint-ledger-sync`'s win32 branch, which keeps its direct write.
+  ledger file, and the hand ledger sync's win32 branch, which keeps its direct write.
 - Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
 **Given** `release_advisory_lock` unlocks and closes before it unlinks the sidecar, so a waiter on the old inode and
 a caller that opens a fresh file can both hold the lock when three contend; every marshal lock rides this one
-primitive; `deploy reconcile-completions` locks the ledger's directory while land and `sprint-ledger-sync` lock the
+primitive; `deploy reconcile-completions` locks the ledger's directory while land and the hand ledger sync lock the
 ledger file; a negative timeout leaks a descriptor; `fs_local` cannot be imported on win-64, and once it can,
-`sprint-ledger-sync` would exit on every write there; and four sidecars are not ignored
+the hand ledger sync would exit on every write there; and four sidecars are not ignored
 **When** release unlinks the sidecar while it still holds the lock and only when the path still names the held file,
 then unlocks and closes; acquire refuses a negative timeout before it opens anything, and compares the held
 descriptor's device and inode with the path's after each successful `flock`, closing, checking the deadline and
-retrying on a mismatch or a missing path; `fcntl` is imported only off win32, where acquire refuses; `sprint-ledger-sync`
+retrying on a mismatch or a missing path; `fcntl` is imported only off win32, where acquire refuses; the hand ledger sync
 writes directly on win32, before it imports the lock; the reconcile locks the ledger file, and its comments say so; and
 the four sidecars are ignored
 **Then** three contenders never hold the lock at once, in one process with three descriptors and across three
 processes; release unlinks before it unlocks and leaves a file it does not hold; acquire retries past an unlinked
 sidecar and times out across retries; `fs_local` imports where `fcntl` is missing and its acquire refuses there;
-`sprint-ledger-sync` writes the ledger on win32 without the lock; a holder of land's ledger lock blocks the
+the hand ledger sync writes the ledger on win32 without the lock; a holder of land's ledger lock blocks the
 reconcile, with a message that names the ledger file; and the existing lock tests and every other caller test pass
 unchanged
 **And** `scripts/spec_surface_check.py`'s lock comment states marshal's release order and names no herald module; no
@@ -496,14 +494,13 @@ four).
   ```
 
 - **AC1e — win32: the module imports where `fcntl` is missing, acquire refuses before any open, and
-  `sprint-ledger-sync` still writes.** Expected: exit 0, 3 passed. Red first: exit 1, 3 failed (the worker exits 2;
+  the hand ledger sync still writes.** Expected: exit 0, 3 passed. Red first: exit 1, 3 failed (the worker exits 2;
   acquire locks and returns; the spy records a call and the write raises `SystemExit`).
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_fs_local_imports_and_refuses_without_fcntl" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_acquire_refuses_on_win32_before_any_open" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py::test_sprint_ledger_sync_writes_directly_on_win32"
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_acquire_refuses_on_win32_before_any_open"
   ```
 
 - **AC2 — The module's existing tests pass unchanged.** Expected: exit 0.
@@ -513,13 +510,12 @@ four).
   ```
 
 - **AC3 — Every caller's tests pass**, unchanged apart from AC1b's test (renamed, its holder on the ledger file, its
-  message asserted), the two `test_deploy.py` docstrings, and AC1e's new test with its module docstring's count. `test_promote_sprint_status_regressions.py` is the
-  `sprint-ledger-sync` caller's. Expected: exit 0.
+  message asserted), the two `test_deploy.py` docstrings, and AC1e's new test with its module docstring's count. The ledger promotion script's regression tests are the
+  hand ledger sync caller's. Expected: exit 0.
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest -q \
     src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py \
-    src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py \
     src/shared/packages/pyforge-marshal/tests/unit/test_land.py \
     src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py \
     src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py \
@@ -585,7 +581,7 @@ four).
 
   ```bash
   git check-ignore -q _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.lock
-  git check-ignore -q _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/sprint-status-ledger.yaml.lock
+  # the fourth sidecar: the lock file beside the tracked ledger
   git check-ignore -q _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md.lock
   git check-ignore -q .marshal-kit.lock
   ```
@@ -606,7 +602,7 @@ four).
   - The command runs `prove-row --per-hunk --json` on each row and asserts its report, as doctor's 78.x AC9 does.
   - Each row: exit 0 with `exit_code` 0 (the whole-commit proof holds), and at least one hunk `pinned`.
   - The pinned hunks lie in one commit, the same for all three rows, and cover `adapters/fs_local.py`,
-    `cli/deploy.py` and `scripts/promote_sprint_status.py`.
+    `cli/deploy.py` and the ledger promotion script.
   - No hunk reads `unpinned` or `prepared`, and every `name-error` hunk is covered directly by a `pinned` hunk of its
     `used_by` (D55, never through another `name-error` hunk).
   - The window holds no preparatory commit (`window.commits` empty), so Story 136.4 landed after this Story's review
@@ -616,7 +612,7 @@ four).
   - Expected: exit 0.
 
   ```bash
-  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; ids=('DW-marshal-phase3-review-2026-11-30-1','DW-marshal-phase3-review-2026-11-30-2','DW-FU-4-9'); want=('adapters/fs_local.py','cli/deploy.py','scripts/promote_sprint_status.py'); k=lambda x:(x.get('commit'),x.get('file'),x.get('header')); ps={w:subprocess.run(['pyforge','steward','preflight','prove-row',w,'--station','marshal','--per-hunk','--json'],capture_output=True,text=True) for w in ids}; rs={w:json.loads(p.stdout or 'null') or {} for w,p in ps.items()}; hs={w:rs[w].get('hunks',[]) for w in ids}; pin={w:[x for x in hs[w] if x['verdict']=='pinned'] for w in ids}; fc={w:{x.get('commit') for x in pin[w]} for w in ids}; good=lambda w: ps[w].returncode==0 and rs[w].get('exit_code')==0 and len(fc[w])==1 and fc[w]==fc[ids[0]] and all(any(x.get('file','').endswith(s) for x in pin[w]) for s in want) and not [x for x in hs[w] if x['verdict'] in ('unpinned','prepared')] and not [x for x in hs[w] if x.get('why')=='name-error' and not any(k(u) in {k(y) for y in pin[w]} for u in x.get('used_by',[]))] and not (rs[w].get('window') or {}).get('commits'); bad=[w for w in ids if not good(w)]; print('not proved:',bad); sys.exit(1 if bad else 0)"
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; ids=('DW-marshal-phase3-review-2026-11-30-1','DW-marshal-phase3-review-2026-11-30-2','DW-FU-4-9'); want=('adapters/fs_local.py','cli/deploy.py'); k=lambda x:(x.get('commit'),x.get('file'),x.get('header')); ps={w:subprocess.run(['pyforge','steward','preflight','prove-row',w,'--station','marshal','--per-hunk','--json'],capture_output=True,text=True) for w in ids}; rs={w:json.loads(p.stdout or 'null') or {} for w,p in ps.items()}; hs={w:rs[w].get('hunks',[]) for w in ids}; pin={w:[x for x in hs[w] if x['verdict']=='pinned'] for w in ids}; fc={w:{x.get('commit') for x in pin[w]} for w in ids}; good=lambda w: ps[w].returncode==0 and rs[w].get('exit_code')==0 and len(fc[w])==1 and fc[w]==fc[ids[0]] and all(any(x.get('file','').endswith(s) for x in pin[w]) for s in want) and not [x for x in hs[w] if x['verdict'] in ('unpinned','prepared')] and not [x for x in hs[w] if x.get('why')=='name-error' and not any(k(u) in {k(y) for y in pin[w]} for u in x.get('used_by',[]))] and not (rs[w].get('window') or {}).get('commits'); bad=[w for w in ids if not good(w)]; print('not proved:',bad); sys.exit(1 if bad else 0)"
   ```
 
 </intent-contract>
@@ -634,7 +630,7 @@ four).
 - Rulings: D50, and D30 as amended by D37, recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`;
   the third look at `61b3b08a40`, finding T3; the fourth look at `af667ccc03`, its Medium "136.7: residual races" and
-  its 136.x Lows; the fifth look at `5719903647`, its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
+  its 136.x Lows; the fifth look at `5719903647`, its Medium "136.7's win32 guard breaks the hand ledger sync on
   win-64" and its 136/43 Lows (no ruling for either look: fix-now, the default for a pre-existing finding); the
   sixth look at `8c4eb8103d`, its High H1 and its 136.x Lows (fix-now), with rulings D63 (the mixed case for a
   pure-add hunk, amending D45) and D64 (a row's own fix-writing commits are judged together); the seventh look at
@@ -671,9 +667,9 @@ four).
     changes") and stamp it scoped with `--spec pyforge-herald/spec-pyforge-herald`. No herald CAP text moves.
   - `spec-pyforge-marshal` and `spec-pyforge-core` govern `cli/deploy.py`, as they govern the rest of
     `pyforge-marshal/src/**`.
-  - `spec-pyforge-marshal` alone governs `scripts/promote_sprint_status.py` and
-    `tests/unit/test_promote_sprint_status_regressions.py` in the baseline at `5719903647`.
-- Surface gate: `scripts/spec_surface_check.py`, `scripts/promote_sprint_status.py`, `.gitignore` and
+  - `spec-pyforge-marshal` alone governs the ledger promotion script and
+    the ledger promotion script's regression tests in the baseline at `5719903647`.
+- Surface gate: `scripts/spec_surface_check.py`, the ledger promotion script, `.gitignore` and
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` lie outside marshal's default dispatch surface, and Epic 136 declares no
   `[epic_surfaces]` entry, so a dispatched run would meet `MRS-GATE-007` on them. This Story hand-lands in the Phase 3
   PR.
@@ -700,8 +696,8 @@ four).
   - Release now unlinks only when the path still names the file it holds. The mixed-version window (an old-code
     releaser, against the shared `implementation-artifacts/` store and the machine state directory) is named as
     residual risk, here and in AD-42, with a test.
-  - `deploy reconcile-completions` locked the ledger's directory while land and `sprint-ledger-sync` lock the ledger
-    file (`cli/deploy.py:3847` against `cli/land.py:1659` and `scripts/promote_sprint_status.py:711`). The Story now
+  - `deploy reconcile-completions` locked the ledger's directory while land and the hand ledger sync lock the ledger
+    file (`cli/deploy.py:3847` against `cli/land.py:1659` and the ledger promotion script). The Story now
     moves the reconcile's lock onto the ledger file, carries the new row `DW-marshal-phase3-review-2026-11-30-2`, and
     changes one existing `test_deploy.py` test's holder (AC1b). The caller list no longer calls that rewrite the
     promotion's. AD-42 is reworded.
@@ -722,9 +718,9 @@ four).
     and it covers all three rows.
   - AC9 runs `test-ci-meta`, the local twin of the `cfe-regression-net.yml` pull-request job that the script's
     change triggers.
-- 2026-11-30, after the fifth look at `5719903647` (its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
+- 2026-11-30, after the fifth look at `5719903647` (its Medium "136.7's win32 guard breaks the hand ledger sync on
   win-64" and its 136/43 Lows; no ruling, fix-now as the default). Nothing is implemented.
-  - `scripts/promote_sprint_status.py` falls back to a direct write when `fs_local` cannot be imported, which is
+  - The ledger promotion script falls back to a direct write when `fs_local` cannot be imported, which is
     win-64 today. Once this Story makes the module import there, its acquire refuses and the script would exit on
     every write. The script and its regression test file join the surface. `_write_ledger_locked` keeps the direct
     write on win32, before the import, and AC1e's third test proves it. The Never line and the "No other caller
@@ -739,7 +735,7 @@ four).
   - Land holds the ledger lock across its publish push, so a reconcile during that push now refuses with
     `MRS-DEPLOY-024` after its 5 s wait. This is stated as intended, and the timeout does not change.
   - No CAP text and no AD moves. AD-42 says acquire refuses where `fcntl` does not exist, which stays true. On win32
-    land and the reconcile refuse, and `sprint-ledger-sync` keeps the unlocked write it makes there today, so no
+    land and the reconcile refuse, and the hand ledger sync keeps the unlocked write it makes there today, so no
     ledger writer takes a lock there. No memlog entry is written.
 - 2026-11-30, after the sixth look at `8c4eb8103d` (its High H1 and its 136.x Lows; fix-now, no ruling of its own;
   rulings D63 and D64 of that day shape the proof). Nothing is implemented.
@@ -760,7 +756,7 @@ four).
   - Story 136.4 lands after this Story's last fix commit. Landed first, its `fs_local.py` and `ports/fs.py`
     commit would be the rows' preparatory commit and read `unpinned`. The hand order is now doctor 78.3's last fix commit,
     136.1, 136.7, 136.4, 136.2, then steward 158.2. Stories 136.1, 136.2 and 136.4 and the epics say the same.
-  - The Low on `scripts/promote_sprint_status.py:693-716`: the function ends at `:719`.
+  - The Low on the ledger promotion script: the function ends at `:719`.
   - No CAP text and no AD moves, so no memlog entry is written for this Story.
 - 2026-11-30, after the seventh look at `a68f8a10f1` (its High J1 with ruling D66 of that day, its Medium M-d and its
   136.x Lows; fix-now for the rest). Nothing is implemented.
@@ -792,7 +788,7 @@ four).
       existence.
     - AC1e: the no-`fcntl` worker `AssertionError: worker exited 2: import failed: import of fcntl halted; None in
       sys.modules`; the win32 acquire `Failed: DID NOT RAISE FsError`; the win32 ledger write `Failed: the ledger
-      write exited: sprint-ledger-sync: cannot acquire lock on ...: spy: advisory locks need fcntl, which win32 lacks`.
+      write exited: the hand ledger sync: cannot acquire lock on ...: spy: advisory locks need fcntl, which win32 lacks`.
     - AC8, AC10 and AC11 on the files at `35d9068c25`: `herald/marshal precedent` found; each `git check-ignore -q`
       exited 1; the grep matched `cli/deploy.py:376`, `:377`, `:3847` and `:3855`.
   - The fix commit's judged hunks, as git splits them: the import change (`adapters/fs_local.py:63-79`, one hunk, the
@@ -800,7 +796,7 @@ four).
     share, a pure add; and the acquire and release rewrites, which git reads as ONE hunk since the methods are
     adjacent (`:498-593`), not the two hunks the expected split listed. In `cli/deploy.py` the call and the
     `MRS-DEPLOY-024` message are one hunk too; the comment above `_LEDGER_LOCK_TIMEOUT_S` is a hunk of its own, inert.
-    `scripts/promote_sprint_status.py` is one hunk (the docstring and the win32 branch).
+    The ledger promotion script is one hunk (the docstring and the win32 branch).
   - `tests/unit/test_fs_local.py` imports `fcntl`, `subprocess` and `sys` at module level for the new tests; the two
     worker processes get the parent's `sys.path` as their `PYTHONPATH`, so they import the `fs_local` the run imported.
   - The three rows are closed `fixed:` in the fix commit, each naming the ten row nodes; AC12 runs on the commit.
@@ -834,11 +830,11 @@ So that no ledger row, promotion or probe record is lost and no story is dispatc
 
 **Type:** fix • **Effort:** M • **Deps:** — (Story 136.2 depends on this Story; Story 136.4 edits `adapters/fs_local.py`, `ports/fs.py` and `tests/unit/test_fs_local.py` too and lands after this Story's independent review and its follow-ups (ruling D66), since landed first it would be the three rows' preparatory commit and read `unpinned`; steward Stories 157.1 and 157.2 put `prove-row --per-hunk` on the branch; the Phase 3 PR, ruling D50, hand order doctor 78.3 with its independent review and its follow-ups (D66), 136.1, 136.7 with its independent review and its follow-ups (D66), 136.4, 136.2, then steward 158.2) • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-4 (realized, no text change; Story 4.9 built the primitive under it); FR-33 (realized); the Spec's Constraint "Shared Tier-2 writes serialize at the integration boundary" (realized as written); AD-42 (amended 2026-11-30, ruling D50: the release and acquire order; amended again the same day after the fourth look at `af667ccc03`: release removes only the file it holds, one ledger's writers take one lock, and the mixed-version window is residual risk); AD-11's target (e) (amended 2026-11-30 to name this Story as the condition of its no-loss sentence); no CAP or FR minted
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: it restores the mutual exclusion the primitive promises; a flag would keep the double hold reachable)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/fs.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py` (the reconcile's lock path, its `MRS-DEPLOY-024` message and its comments only), `src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py`, `scripts/spec_surface_check.py` (its lock comment only; `spec-pyforge-doctor` co-governs, MARSHL-CAP-59), `scripts/promote_sprint_status.py` (its win32 branch only), `.gitignore` (four sidecar lines; `spec-pyforge-herald` co-governs), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`
-**Given** `release_advisory_lock` (`adapters/fs_local.py:532-541`) unlocks and closes before it unlinks the sidecar, so a waiter on the old inode and a caller that opens a fresh file can both hold the lock when three contend. Every marshal lock rides this one primitive: deploy promote's lock on `specs/`, the ledger rewrite of `deploy reconcile-completions`, land's deferred-work and sprint-ledger writes (and `sprint-ledger-sync`'s), the adapters probe and smoke records, the fleet drain's cycle lock, finalize's deferred-work write, the seed kit, and Story 136.2's planned trust write (`DW-marshal-phase3-review-2026-11-30-1`; the third look at `61b3b08a40`, finding T3). The fourth look at `af667ccc03` found more (its Medium "136.7: residual races" and its 136.x Lows). The reconcile locks the ledger's directory (`cli/deploy.py:3847`), while land and `sprint-ledger-sync` lock the ledger file, so they never exclude each other (`DW-marshal-phase3-review-2026-11-30-2`). A process on old code still unlinks by path. A negative timeout leaks a descriptor. `fcntl` at module level keeps `fs_local` off win-64, where `pyforge-foundry-full` installs marshal (`DW-FU-4-9`), and `sprint-ledger-sync` writes the ledger directly there only because that import fails; once it imports, the script would exit on every write (the fifth look at `5719903647`, a Medium). Four sidecars are not ignored.
-**When** release unlinks the sidecar while it still holds the lock, and only when the path still names the file it holds, then unlocks and closes. Acquire refuses a negative timeout before it opens anything. After each successful `flock` it compares the held descriptor's device and inode with the path's; on a mismatch or a missing path it closes, checks the deadline, then retries (ruling D50). `fcntl` is imported only off win32, under a guard directly after `from pathlib import Path`, so the import change is one hunk, and acquire refuses there. The reconcile locks the ledger file. `sprint-ledger-sync` writes directly on win32, before it imports the lock. The reconcile's comments name the ledger file. The four sidecars are ignored. The mixed-version window is named as residual risk in AD-42, and the reconcile's 5 s refusal during a land push (land holds the ledger lock across its publish push) is stated as intended.
-**Then** three contenders never hold the lock at once, in one process with three descriptors and across three subprocess workers (a 30 s acquire timeout, a sleep outside the lock, one 120 s wall bound the three share). Release unlinks before it unlocks, and leaves a file it does not hold. Acquire retries past an unlinked sidecar and times out across retries. A worker process that first imports `shutil` and `tempfile`, then blocks `fcntl` and sets `sys.platform` to `win32`, imports `fs_local`, and its acquire refuses. `sprint-ledger-sync` writes the ledger on win32 without calling the lock. A holder of land's ledger lock blocks the reconcile, and its refusal names the ledger file. The ten new tests and the renamed `test_deploy.py` test go from red to green, read as one proof per AC (AC1, AC1b, AC1c, AC1d, AC1e). The existing lock tests and every other caller test pass unchanged. `prove-row --per-hunk --json` proves each of the three rows: every judged hunk of the one fix commit is `pinned`, or a pure add that reads `name-error` and is covered, and the window holds no preparatory commit (AC12; the sixth look at `8c4eb8103d`, H1).
-**And** no signature changes, and no caller or timeout changes but the reconcile's lock path and `sprint-ledger-sync`'s win32 branch. No comment, call or message in `cli/deploy.py` names the ledger's directory as the reconcile's lock, checked by grep. `scripts/spec_surface_check.py`'s lock comment (`:397-417`) states this Story's release order and names no herald module (herald deleted `pyforge.herald.locking` in `500ec4c562`), checked by grep, and CFE's pull-request lane (`test-ci-meta`) passes. The three rows are closed in the fix commit, the one commit that holds every source hunk, each with a `resolution: <date> — fixed:` line naming this Story and, in backticks, the same ten row nodes, and a `verified:` line naming this Story. Release adds no platform check, since no node could fail it. Marshal's suites and `lint-types` exit 0.
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/fs.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py` (the reconcile's lock path, its `MRS-DEPLOY-024` message and its comments only), `src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, the ledger promotion script's regression tests, `scripts/spec_surface_check.py` (its lock comment only; `spec-pyforge-doctor` co-governs, MARSHL-CAP-59), the ledger promotion script (its win32 branch only), `.gitignore` (four sidecar lines; `spec-pyforge-herald` co-governs), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`
+**Given** `release_advisory_lock` (`adapters/fs_local.py:532-541`) unlocks and closes before it unlinks the sidecar, so a waiter on the old inode and a caller that opens a fresh file can both hold the lock when three contend. Every marshal lock rides this one primitive: deploy promote's lock on `specs/`, the ledger rewrite of `deploy reconcile-completions`, land's deferred-work and sprint-ledger writes (and the hand ledger sync's), the adapters probe and smoke records, the fleet drain's cycle lock, finalize's deferred-work write, the seed kit, and Story 136.2's planned trust write (`DW-marshal-phase3-review-2026-11-30-1`; the third look at `61b3b08a40`, finding T3). The fourth look at `af667ccc03` found more (its Medium "136.7: residual races" and its 136.x Lows). The reconcile locks the ledger's directory (`cli/deploy.py:3847`), while land and the hand ledger sync lock the ledger file, so they never exclude each other (`DW-marshal-phase3-review-2026-11-30-2`). A process on old code still unlinks by path. A negative timeout leaks a descriptor. `fcntl` at module level keeps `fs_local` off win-64, where `pyforge-foundry-full` installs marshal (`DW-FU-4-9`), and the hand ledger sync writes the ledger directly there only because that import fails; once it imports, the script would exit on every write (the fifth look at `5719903647`, a Medium). Four sidecars are not ignored.
+**When** release unlinks the sidecar while it still holds the lock, and only when the path still names the file it holds, then unlocks and closes. Acquire refuses a negative timeout before it opens anything. After each successful `flock` it compares the held descriptor's device and inode with the path's; on a mismatch or a missing path it closes, checks the deadline, then retries (ruling D50). `fcntl` is imported only off win32, under a guard directly after `from pathlib import Path`, so the import change is one hunk, and acquire refuses there. The reconcile locks the ledger file. The hand ledger sync writes directly on win32, before it imports the lock. The reconcile's comments name the ledger file. The four sidecars are ignored. The mixed-version window is named as residual risk in AD-42, and the reconcile's 5 s refusal during a land push (land holds the ledger lock across its publish push) is stated as intended.
+**Then** three contenders never hold the lock at once, in one process with three descriptors and across three subprocess workers (a 30 s acquire timeout, a sleep outside the lock, one 120 s wall bound the three share). Release unlinks before it unlocks, and leaves a file it does not hold. Acquire retries past an unlinked sidecar and times out across retries. A worker process that first imports `shutil` and `tempfile`, then blocks `fcntl` and sets `sys.platform` to `win32`, imports `fs_local`, and its acquire refuses. The hand ledger sync writes the ledger on win32 without calling the lock. A holder of land's ledger lock blocks the reconcile, and its refusal names the ledger file. The ten new tests and the renamed `test_deploy.py` test go from red to green, read as one proof per AC (AC1, AC1b, AC1c, AC1d, AC1e). The existing lock tests and every other caller test pass unchanged. `prove-row --per-hunk --json` proves each of the three rows: every judged hunk of the one fix commit is `pinned`, or a pure add that reads `name-error` and is covered, and the window holds no preparatory commit (AC12; the sixth look at `8c4eb8103d`, H1).
+**And** no signature changes, and no caller or timeout changes but the reconcile's lock path and the hand ledger sync's win32 branch. No comment, call or message in `cli/deploy.py` names the ledger's directory as the reconcile's lock, checked by grep. `scripts/spec_surface_check.py`'s lock comment (`:397-417`) states this Story's release order and names no herald module (herald deleted `pyforge.herald.locking` in `500ec4c562`), checked by grep, and CFE's pull-request lane (`test-ci-meta`) passes. The three rows are closed in the fix commit, the one commit that holds every source hunk, each with a `resolution: <date> — fixed:` line naming this Story and, in backticks, the same ten row nodes, and a `verified:` line naming this Story. Release adds no platform check, since no node could fail it. Marshal's suites and `lint-types` exit 0.
 **Status:** done
 
 ## Covers

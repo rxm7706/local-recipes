@@ -33,7 +33,7 @@ baseline_revision: 954216325a
 
 ## Code Map
 
-- Parent: `spec-bmad-611-era-alignment/SPEC.md` (MARSHL-CAP-38)
+- Parent: `spec-bmad-611-era-alignment` (MARSHL-CAP-38)
 - Surfaces: `scripts/deferred_work_*.py`, `scripts/deferred_work_check.py`
 - Canary: doctor DW-14-1-1 frontmatter shape (2026-08-22)
 

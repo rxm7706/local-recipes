@@ -69,7 +69,7 @@ Status: done
 - `scripts/fleet_picture.py` — new function + ATTENTION-block wiring
 - `tests/scripts/test_fleet_picture_baseline_drift_attention.py` — 4 new tests (behind-count, current-silent, detached-HEAD-silent, missing-repo-silent) using real throwaway git repos
 - `spec-20-12-…md` — story contract
-- `sprint-status-ledger.yaml` — 20-12 → done
+- Story status — 20-12 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix; no separate review-loop pass for this single-file addition.
 

@@ -207,7 +207,7 @@ Type / Effort / Deps: fix / M / — (Story 97.2 depends on this story).
   for station `src/` (AGENTS.md pre-PR item 5).
 
 **Never:**
-- Never hand-edit `.marshal/seed-state.yml`, and never edit the initiative ticket or `sprint-status-ledger.yaml` by hand.
+- Never hand-edit `.marshal/seed-state.yml`, and never edit the initiative ticket or the tracked ledger by hand.
 - Never widen the oracle's exclusion set or its skip table (K-02), and never exempt this repo by name.
 - Never edit `scripts/detectors.py`, `docs/dreams/README.md` or `.github/workflows/detectors.yml` to satisfy the guard.
 - Never let `accept` write any file but `.marshal/seed-state.yml`, nor write in a dry run.

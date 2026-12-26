@@ -162,7 +162,7 @@ checks are sufficient to name.
 
 ## Design Notes
 
-**Why a new companion doc instead of extending `spec-loop-home-fleet-refresh/SPEC.md` itself:**
+**Why a new companion doc instead of extending `spec-loop-home-fleet-refresh` itself:**
 that SPEC's own MARSHL-CAP-132 is about STALENESS detection (staying current with `main`), a live,
 recurring concern; cutover readiness is a ONE-TIME target-state definition for a future flip —
 different lifecycle, different cadence, same directory. Keeping them as sibling files under one
@@ -179,7 +179,7 @@ the direct governing spec, so the closing relay note belongs there.
 **Manual checks (no CLI — this is a docs story):**
 - The new companion doc exists, is non-empty, and names: (a) every readiness item with its
   proving check and runner: attended/steward-44.12; (b) the DW-CC-2026-09-04-1 reconciliation.
-- `spec-loop-home-fleet-refresh/SPEC.md`'s `companions:` list includes the new file; its
+- `spec-loop-home-fleet-refresh`'s `companions:` list includes the new file; its
   frontmatter still parses as valid YAML after the edit.
 - `architecture-bmad-infra.md` § Loop homes gained a short pointer paragraph, no duplication of
   the full readiness content.

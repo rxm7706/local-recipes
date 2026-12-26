@@ -136,7 +136,7 @@ All paths under `src/shared/packages/pyforge-marshal/` (`PKG`); `M` = `PKG/src/p
 - `M/dispatch_supervisor/__main__.py:1090` and `M/core/journal.py:150` -- the landing outcome payload gains the
   `landing_checks` record; the new field joins `offload_fields` beside `land_findings`.
 - Read-only: `M/cli/land.py::_evaluate_required_checks` (`marshal land`'s single poll), `landing_rules`,
-  `M/dispatch_land_heal.py` (see the deferred entry), `sprint-status-ledger.yaml`, every initiative ticket.
+  `M/dispatch_land_heal.py` (see the deferred entry), the tracked ledger, every initiative ticket.
 - Tests: `T/unit/test_landing_checks.py` NEW; `T/unit/test_dispatch_landing.py` (`FakeForge` at `:150` gains a green
   `check_runs`; every other `execute_dispatch_land` fake follows); `T/unit/test_forge_gh.py` (adapter on a recorded
   response); `T/unit/test_policy.py` (`:654` pins `{"max_parallel": 2}`); `T/unit/test_findings.py`, `test_verdict.py`,

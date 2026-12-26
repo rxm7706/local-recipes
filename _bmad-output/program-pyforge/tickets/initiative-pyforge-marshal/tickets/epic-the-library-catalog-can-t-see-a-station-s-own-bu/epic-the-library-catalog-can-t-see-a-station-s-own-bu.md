@@ -24,7 +24,7 @@ Realization log ("Manifest-sync gap found").
 
 **Process note (2026-09-12):** both stories below were implemented directly from
 `spec-library-catalog-manifest-sync` before this Epic/these Stories existed — no Story was
-minted in this file and no `sprint-status-ledger.yaml` row existed until the operator caught
+minted in this file and no tracked ledger row existed until the operator caught
 the gap mid-turn. Recorded here, and in `AGENTS.md` § Dream-first workflow item 5 /
 `CLAUDE.md`'s Dream-first paragraph, so a `ready` Spec is never again treated as license to skip
 decomposition. The work itself was independently verified (live `llms-full-check` runs, a new

@@ -35,7 +35,7 @@ baseline_revision: 6503b15991
 
 ## Code Map
 
-- Parent: `spec-landing-evidence-grammar/SPEC.md` (MARSHL-CAP-127)
+- Parent: `spec-landing-evidence-grammar` (MARSHL-CAP-127)
 - Consumer: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py` (`:479-517`)
 - Grammar: `pyforge.core.landing_evidence` (pyforge-core, 20-8)
 - Tests: doctor conformance + story-status integration on live false-positive cases

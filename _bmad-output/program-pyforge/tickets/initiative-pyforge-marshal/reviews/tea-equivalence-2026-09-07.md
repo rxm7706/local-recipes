@@ -117,7 +117,7 @@ retirement) is refused for all 8 stations per this report (see that story's own 
   every station's TEA output, cross-checked against each subagent's self-reported count (marshal,
   herald, mason verified directly by this story's own author; others cross-checked by spot count).
 - `git status` after each run confirmed only the 4 new files per station were created — no
-  existing file (`test-architecture.md`, `tickets.toml`, `sprint-status-ledger.yaml`,
+  existing file (`test-architecture.md`, `tickets.toml`, the tracked ledger,
   `implementation-artifacts/`) was modified, and the active project (`pyforge-marshal`) was never
   switched mid-run.
 - `pixi run -e local-recipes pytest .claude/skills/conda-forge-expert/tests/meta/test_bmad_artifacts_in_sync.py::test_bmad_artifacts_integrity` — failed before this pass's classifier fix (5 new pyforge-marshal file shapes were `uncovered`), passes after (see `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py::classify`).

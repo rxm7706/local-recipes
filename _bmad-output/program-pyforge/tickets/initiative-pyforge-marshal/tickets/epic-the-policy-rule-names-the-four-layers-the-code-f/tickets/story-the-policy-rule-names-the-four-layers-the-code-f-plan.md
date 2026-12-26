@@ -95,7 +95,7 @@ So that `marshal config`'s `repo_defaults` layer is the documented rule, not a c
 
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** FR-49 (amended), AD-16 and AD-44 (amended); the Spec's policy-composition Constraint (amended 2026-11-28); MARSHL-CAP-7 (no text moves)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `docs/dreams/pyforge-marshal.md`, the Spec's `.memlog.md` and the initiative ticket (rendered), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`, `tickets.toml`, `sprint-status-ledger.yaml` (through the feed), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` (a docstring), `_bmad-output/policy-defaults.toml` (a comment), `scripts/.spec-surface-baseline.json` (the scoped stamps), the story spec
+**Surface:** `docs/dreams/pyforge-marshal.md`, the Spec's `.memlog.md` and the initiative ticket (rendered), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`, `tickets.toml`, the tracked ledger (through the feed), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` (a docstring), `_bmad-output/policy-defaults.toml` (a comment), `scripts/.spec-surface-baseline.json` (the scoped stamps), the story spec
 
 **Acceptance Criteria:**
 

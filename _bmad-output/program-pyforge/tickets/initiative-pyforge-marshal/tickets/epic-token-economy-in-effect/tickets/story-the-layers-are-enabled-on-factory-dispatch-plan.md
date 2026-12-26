@@ -85,7 +85,7 @@ off-leg contract.
 **Commands:**
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test -k "context_layers or marshal_policy_declares"` — expected: pass (new regression tests)
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: full suite green
-- `pixi run -e local-recipes sprint-ledger-sync -- --project pyforge-marshal --repair-feed` — expected: 33-2 status synced
+- The hand ledger sync (`--repair-feed`) — expected: 33-2 status synced
 
 **Manual checks:**
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/reviews/token-economy-benchmark-2026-09-09.md` contains both off-leg (33.1) and on-leg (33.2) sections
@@ -120,7 +120,7 @@ Story 28.1 dispatch context test to pin layers-off explicitly.
 
 **Verification:**
 - `pixi run -e pyforge-marshal pyforge-marshal-test` — PASS (7563 tests)
-- `pixi run -e local-recipes sprint-ledger-sync -- --project marshal` — skipped (no Tier-3 feed in dispatch worktree); ledger updated directly
+- The hand ledger sync — skipped (no Tier-3 feed in dispatch worktree); ledger updated directly
 
 **Residual risks:** Measured token delta still requires `marshal seed kit` deployment plus a completed `1-1-marshal-conformance-smoke` harness run; per-layer rows remain named unavailable reasons until kit artifacts exist in a loop home.
 

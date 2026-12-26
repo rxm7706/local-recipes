@@ -25,7 +25,7 @@ ruling: "2026-10-04 operator ruling: accept this review's recommended default fo
   - AGENTS.md;
   - marshal `ARCHITECTURE-SPINE.md`: AD-2, 9, 11, 12, 13, 17, 23, 24, 27, 29, 40, 46, 47, 48, 59, 73, 74;
   - `initiative-pyforge-marshal.md` (highest CAP is 286);
-  - `spec-pyforge-steward/SPEC.md`: MARSHL-CAP-5, MARSHL-CAP-155, MARSHL-CAP-157 (highest CAP is 164);
+  - `spec-pyforge-steward`: MARSHL-CAP-5, MARSHL-CAP-155, MARSHL-CAP-157 (highest CAP is 164);
   - `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` MARSHL-CAP-11 and CHAIN-STANDARD §11;
   - the marshal PRD (`FR-234 = next free id`, `prd.md:3124`).
 - **Method:** I ran read-only git and gh commands only. I edited nothing in the worktree or the primary checkout.

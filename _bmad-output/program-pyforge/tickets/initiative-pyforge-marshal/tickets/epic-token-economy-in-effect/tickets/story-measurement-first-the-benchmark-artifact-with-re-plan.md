@@ -125,7 +125,7 @@ the 25-minute idle default (`no-idle-samples` in dispatch journals).
 **Verification:**
 - `pixi run -e pyforge-marshal pyforge-marshal-test -k layer_savings` — PASS (28 tests)
 - `pixi run -e pyforge-marshal pyforge-marshal-test` — PASS (full fast suite)
-- `pixi run -e local-recipes sprint-ledger-sync -- --project marshal --repair-feed` — PASS (33-1 done)
+- The hand ledger sync (`--repair-feed`) — PASS (33-1 done)
 
 **Residual risks:** Live harness off-leg with real token counts still requires a completed
 `1-1-marshal-conformance-smoke` run in a loop home; this story records named-reason rows under

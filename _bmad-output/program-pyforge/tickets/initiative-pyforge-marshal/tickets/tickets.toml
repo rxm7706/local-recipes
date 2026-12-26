@@ -368,7 +368,7 @@ covers = ["MARSHL-CAP-261", "MARSHL-CAP-264"]
 id = 54
 slug = "epic-the-hand-ledger-sync-repairs-its-own-feed-drift"
 title = "The hand ledger sync repairs its own feed drift (spec-pyforge-marshal CAP-265)"
-description = "Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 and 24.3 (PRs #1577/#1578, #1579/#1580) each needed the identical manual `--repair-feed` + hand-promote + separate PR dance because `sprint-ledger-sync`'s regression guard refused a promotion over unrelated stale feed keys (13 and 14, respectively)."
+description = "Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 and 24.3 (PRs #1577/#1578, #1579/#1580) each needed the identical manual `--repair-feed` + hand-promote + separate PR dance because the hand ledger sync's regression guard refused a promotion over unrelated stale feed keys (13 and 14, respectively)."
 covers = ["MARSHL-CAP-265", "MARSHL-REQ-211"]
 
 [[epic]]

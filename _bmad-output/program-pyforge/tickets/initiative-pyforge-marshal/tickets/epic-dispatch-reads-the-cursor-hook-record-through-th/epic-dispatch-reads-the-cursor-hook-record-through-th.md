@@ -20,7 +20,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "the repo ove
 - No capability text moves: MARSHL-CAP-306 is realized with no text change.
 - The overlay's record is the packaged 2026-11-30 record, copied verbatim. No new record is written, and the overlay's argv does not change.
 - An overlay record that differs from the packaged one, or names one where the packaged profile has none, stays a recorded load error (AD-27).
-- No flag (`type: fix`, `spec-feature-flag-governance` Q1); no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
+- No flag (`type: fix`, `spec-feature-flag-governance` Q1); no hand edit of the initiative ticket or the tracked ledger.
 
 ## Outcome
 

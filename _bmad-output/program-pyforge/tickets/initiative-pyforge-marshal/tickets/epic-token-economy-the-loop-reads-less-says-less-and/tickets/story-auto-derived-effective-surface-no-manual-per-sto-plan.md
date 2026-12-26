@@ -15,8 +15,8 @@ deferred:
       field with literal file paths.
     evidence: |-
       Every populated `surface:` field found in this repo's own tracked specs (e.g.
-      spec-marshal-token-economy/SPEC.md, spec-risk-tiered-review-depth/SPEC.md,
-      spec-fleet-status-supervisor-fallback/SPEC.md) uses exact literal file paths, never
+      spec-marshal-token-economy, spec-risk-tiered-review-depth,
+      spec-fleet-status-supervisor-fallback) uses exact literal file paths, never
       glob syntax. `compute_effective_surface` does `set(policy_surface) & set(spec_surface)`
       -- exact string-set intersection, not glob-vs-literal matching -- so a glob-only
       policy_surface (declared OR auto-derived) never intersects with a literal-path
@@ -160,7 +160,7 @@ baseline_revision: '3bc9a072c6943cbf6594f5d961a9f87c2e6e93de'
 
 ### 2026-08-31 — bad_spec amendment (review pass 1)
 
-The full-tree default lets an unconfigured epic silently edit its own project's governance files (`marshal-policy.toml` itself, `tickets.toml`, `PRD.md`, `sprint-status-ledger.yaml`) with zero operator opt-in. (2) `dispatch_verify.py`'s copy of the declared-vs-default fallback had no dedicated test proving a file outside the default still fails there, or that a declared entry still wins there — both already pinned for `cli/gate.py`'s copy. (3) No end-to-end test exercised the `implementation-artifacts/**` default component through either call site. (4) The "declared wins outright, else fall back to the default" branching was duplicated verbatim across both call sites, not just the literal path tuple. (5) `default_epic_surface`'s docstring inaccurately claimed `_valid_epic_surfaces` never yields an empty tuple.
+The full-tree default lets an unconfigured epic silently edit its own project's governance files (`marshal-policy.toml` itself, `tickets.toml`, `PRD.md`, the tracked ledger) with zero operator opt-in. (2) `dispatch_verify.py`'s copy of the declared-vs-default fallback had no dedicated test proving a file outside the default still fails there, or that a declared entry still wins there — both already pinned for `cli/gate.py`'s copy. (3) No end-to-end test exercised the `implementation-artifacts/**` default component through either call site. (4) The "declared wins outright, else fall back to the default" branching was duplicated verbatim across both call sites, not just the literal path tuple. (5) `default_epic_surface`'s docstring inaccurately claimed `_valid_epic_surfaces` never yields an empty tuple.
 
 Code Map and Tasks amended to: extract the "declared wins, else fallback" branching into one shared `core/gate.py::resolve_policy_surface` function (not just the literal `default_epic_surface` tuple) so both call sites share the single copy; add dedicated `evaluate_dispatch_verification`-level tests for outside-default-still-denied and declared-entry-still-wins; add one scope-check-level test with a changed file under `implementation-artifacts/**`; correct the docstring's factual claim about `_valid_epic_surfaces` during re-derivation.
 

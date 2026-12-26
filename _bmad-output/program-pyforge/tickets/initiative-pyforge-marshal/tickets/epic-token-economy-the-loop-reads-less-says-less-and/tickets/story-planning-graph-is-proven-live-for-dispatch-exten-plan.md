@@ -82,7 +82,7 @@ Status: done
 - `src/shared/packages/pyforge-marshal/tests/unit/test_planning_graph.py` — 3 new tests
 - 7 station `marshal-policy.toml` files — layer enabled
 - `spec-28-27-…md` — story contract
-- `sprint-status-ledger.yaml` — 28-27 → done
+- Story status — 28-27 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix and live per-station retrieval checks; no separate review-loop pass for this fix-plus-rollout.
 

@@ -51,7 +51,7 @@ Ledger key: `87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-c
 - Keep every ref and every config file the tests touch under `tmp_path`.
 
 **Never:**
-- Never change `scripts/worktree_sweep.py`, `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or `sprint-status-ledger.yaml` by hand.
+- Never change `scripts/worktree_sweep.py`, `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or the tracked ledger by hand.
 
 ## Acceptance Criteria
 

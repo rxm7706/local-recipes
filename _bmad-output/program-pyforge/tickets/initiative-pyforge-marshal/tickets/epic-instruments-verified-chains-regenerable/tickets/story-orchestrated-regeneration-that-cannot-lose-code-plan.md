@@ -18,7 +18,7 @@ baseline_revision: a38a2dbdfb
 
 **Problem:** Regenerating a project's Dream→Spec→…→epics chain is still manual and fragile (FR-148); a regen can rewrite story keys and lose `done` code-status (FR-149); orphaned specs/epics have no review-gated report path (FR-151). Story 17.3 shipped layer presence only — not orchestration.
 
-**Approach:** Add `marshal chain regenerate` — one CLI/orchestration invocation that runs a named project's planning phases in dependency order, reuses `scripts/promote_sprint_status.regressions` so every pre-regen `done` key stays byte-identical (only backlog may restructure), and reports orphaned specs/epics for review (nothing deleted). Per-project only (AD-72). Full BMAD-skill backends remain Epic 21.2 (Q1); this story ships the marshal orchestrator + guard + orphan report with an injectable phase runner.
+**Approach:** Add `marshal chain regenerate` — one CLI/orchestration invocation that runs a named project's planning phases in dependency order, reuses the ledger promotion script's `regressions` so every pre-regen `done` key stays byte-identical (only backlog may restructure), and reports orphaned specs/epics for review (nothing deleted). Per-project only (AD-72). Full BMAD-skill backends remain Epic 21.2 (Q1); this story ships the marshal orchestrator + guard + orphan report with an injectable phase runner.
 
 ## Boundaries & Constraints
 
@@ -48,7 +48,7 @@ baseline_revision: a38a2dbdfb
 - `src/.../marshal/core/chain_regen.py` — phase order, report types, orphan scan, guard application
 - `src/.../marshal/cli/main.py` — register `add_chain_subparser`
 - `src/.../marshal/core/findings.py` — register `MRS-CHAIN-001..004`
-- `scripts/promote_sprint_status.py` — **read-only reuse** of `regressions` / `render` / `ledger_path_for` via importlib (same pattern as `cli/deploy.py::_load_promote_sprint_status`)
+- The ledger promotion script — **read-only reuse** of `regressions` / `render` / `ledger_path_for` via importlib (same pattern as the loader in `cli/deploy.py`)
 - Story 17.3 `gather_chain_layers_audit` / `--layers` — leave intact; optional pre/post evidence only
 - `tests/unit/test_chain_regen.py` — I/O matrix fixtures
 - Continuity: Story 17.3 layers audit; Story 15.2 promote regressions pin; Epic 21.2 owns live skill backends (Q1)
@@ -84,7 +84,7 @@ baseline_revision: a38a2dbdfb
 ## Design Notes
 
 - **Invocation shape (Story 17.4 slice):** `marshal chain regenerate` with injectable `PhaseRunner`. Default runner records planned skill names (`bmad-agent-po`→`bmad-agent-pm`→`bmad-agent-architect`→`bmad-agent-po`) and, on `--apply`, merges proposed statuses through `regressions` before any ledger write. Live LLM skill execution is explicitly Epic 21.2 (Q1 still open there).
-- **Guard:** import `regressions` from `scripts/promote_sprint_status.py` — one guard, no fork.
+- **Guard:** import `regressions` from the ledger promotion script — one guard, no fork.
 - **Orphans:** report-only; cleanup stays review-gated (operator deletes).
 
 ## Verification
@@ -104,7 +104,7 @@ Layers audit: Story 17.3 `chain-completeness --layers` unchanged / still runnabl
 ## Criteria (Story 17.4)
 
 **Type:** feature • **Effort:** L • **Deps:** S-17.3 • **FR/AD:** FR-148, FR-149, FR-151; AD-72
-**Surface:** new `cli/` verb + `core/` orchestration, `scripts/promote_sprint_status.py` guard reuse
+**Surface:** new `cli/` verb + `core/` orchestration, the ledger promotion script guard reuse
 **Given** a project's chain **Then** regeneration is one invocation in dependency order;
 every `done` story key is byte-identical after it (only backlog epics restructure — the
 guard the ledger already enforces, applied to the generator); orphaned specs/epics are

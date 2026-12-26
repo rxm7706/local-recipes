@@ -32,7 +32,7 @@ directly (parallel-agent / physical-path convention).
 | Dream (follow-on, retired) | `docs/dreams/pyforge-marshal-loop-orchestrator.md` | **archived (duplicate), this session** |
 | Dream (follow-on, real) | `docs/dreams/pyforge-testing-charter.md` | specified, real content — **spec authored this session** |
 | Spec (kernel) | `../initiative-pyforge-marshal.md` + `glossary.md` | 9 CAPs, unchanged |
-| Spec (retirement record, new) | `specs/spec-pyforge-marshal-loop-orchestrator/SPEC.md` | **new this session** |
+| Spec (retirement record, new) | `spec-pyforge-marshal-loop-orchestrator` | **new this session** |
 | Spec (new capability, standalone) | `../initiative-pyforge-marshal.md` + `station-tea-status.md` | **new this session, status: ready** |
 | PRD | `../prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` | final, FR-1..65, **unchanged** — see Non-Decomposition below |
 | Architecture | `../architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md` | final, AD-1..50, unchanged |

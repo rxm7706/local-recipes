@@ -16,7 +16,6 @@ surface:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/integration-layers.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/glossary.md
   - .claude/skills/marshal-run-watch/SKILL.md
-  - scripts/promote_sprint_status.py
   - src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
@@ -42,7 +41,7 @@ deferred: []
 
 **Problem:** At `82a2b18828` a path scan (every backticked repo path, file name or `<x>_check` name in a capability block not marked retired must resolve in `git ls-files`) names 41 capabilities. Fourteen hold a dead name: the Guildhall console's `data.js` and `generate.py` (deleted 2026-08-25, `e07834580d`, steward Story 30.2) and `scripts/forward_dependency_check.py` and `scripts/dashboard_drift_check.py` (deleted 2026-08-10, `c698d4b1ad`, ported to `pyforge.doctor.sources`). Twenty-seven hold a runtime, upstream or historical name that is right by design. The packaging Constraint says Python `>=3.12`, a `genesis` console entry point and a `pyforge.genesis` namespace. MARSHL-CAP-57, MARSHL-CAP-84 and MARSHL-CAP-159 name `bmad-agent-dev` as the invoked skill; MARSHL-CAP-17, MARSHL-CAP-18, MARSHL-CAP-51, MARSHL-CAP-166, MARSHL-CAP-199, MARSHL-CAP-264 and MARSHL-CAP-299 carry stale names; MARSHL-CAP-8 states no harness range; `integration-layers.md` names caveman 2.4.0; `marshal-run-watch` and the ledger header name `-e local-recipes`.
 
-**Approach:** A fix under MARSHL-CAP-229 (the ledger header line of `scripts/promote_sprint_status.py`, on this Spec's surface) and spec-one-chain-per-station:CHNSTN-CAP-6 (Spec truth). One memlog `change` entry per capability group names its replacement (the memlog's Stale names direction of 2026-11-10 and its addendum list them), then one anchored render after Story 114.1's, both self-validate passes logged. The guard is a `live_tree` meta-test (the Spec sits outside the package; marker from Story 116.1): it takes every capability block whose heading is not `(retired <date>...)`, collects backticked tokens that look like a repo path (first segment a tracked top-level directory), a file name with a known extension (optionally `:line` or `::test`) or a symbol `<path>.<name>`, and every bare `<x>_check`; a token resolves when it is a tracked file or directory, the basename of one, a suffix of one, or a glob matching one; templated tokens (`<`, `{`, `$`, `~`, a space) pass. `ALLOW` is a tuple of (capability, token, reason) in the test, and this spec copies it at build.
+**Approach:** A fix under MARSHL-CAP-229 (the ledger header line of the ledger promotion script, on this Spec's surface) and spec-one-chain-per-station:CHNSTN-CAP-6 (Spec truth). One memlog `change` entry per capability group names its replacement (the memlog's Stale names direction of 2026-11-10 and its addendum list them), then one anchored render after Story 114.1's, both self-validate passes logged. The guard is a `live_tree` meta-test (the Spec sits outside the package; marker from Story 116.1): it takes every capability block whose heading is not `(retired <date>...)`, collects backticked tokens that look like a repo path (first segment a tracked top-level directory), a file name with a known extension (optionally `:line` or `::test`) or a symbol `<path>.<name>`, and every bare `<x>_check`; a token resolves when it is a tracked file or directory, the basename of one, a suffix of one, or a glob matching one; templated tokens (`<`, `{`, `$`, `~`, a space) pass. `ALLOW` is a tuple of (capability, token, reason) in the test, and this spec copies it at build.
 
 Ledger key: `114-2-no-marshal-capability-or-constraint-names-a-file-flag-verb-or-skill-that-is-gone`. Type / Effort / Deps: fix / L / S-114.1, S-116.1.
 
@@ -104,7 +103,7 @@ Ledger key: `114-2-no-marshal-capability-or-constraint-names-a-file-flag-verb-or
 - **AC6 — The watch skill and the ledger header name the Guild environment.**
 
   ```bash
-  test "$(grep -c 'pixi run -e local-recipes' .claude/skills/marshal-run-watch/SKILL.md scripts/promote_sprint_status.py | awk -F: '{s+=$2} END {print s}')" = 0 && pixi run --frozen -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py -q
+  test "$(grep -c 'pixi run -e local-recipes' .claude/skills/marshal-run-watch/SKILL.md)" = 0
   ```
 
   Expected: exit 0.
@@ -130,7 +129,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-229 (the script line); spec-one-chain-
 
 - Runs after Story 114.1 because both render the initiative ticket, and after Story 116.1 because the guard carries the `live_tree` marker.
 - Cross-station: the compiled `.claude/skills/pyforge-marshal/` skill is steward:S-29.5's; the package `pixi.toml` python floor is steward:S-124.3's.
-- The script's header change reaches each station's ledger at that station's next `sprint-ledger-sync`; marshal's at its own sync.
+- The script's header change reaches each station's ledger at that station's next hand ledger sync; marshal's at its own sync.
 - Deferred rows this story's findings feed (written by Story 116.5): DW-marshal-114-2-1 (`devin.toml` `verified = false` and the undated cost rows, not re-checked offline), DW-marshal-114-2-2 (17 to 45 large modules named by no capability).
 
 ## Guard ALLOW table (copied at build)
@@ -204,7 +203,7 @@ below are still on `ALLOW` when the closer runs, otherwise resolved with a point
   `src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups.py`, a file of marshal:S-116.1 (BUILD-1,
   done): `test_the_replayed_inputs_reproduce_b9869e5c6d_without_the_roll_up` (line 395; the replay's blob is no longer
   the pinned `430d290a…`) and `test_the_doctor_41_5_replay_publishes_epic_41_in_progress` (line 410; the published
-  header line differs from the fixture). Cause: this story's `_HEADER` change in `scripts/promote_sprint_status.py`
+  header line differs from the fixture). Cause: this story's `_HEADER` change in the ledger promotion script
   (`-e local-recipes` to `-e pyforge-guild`, spec-pyforge-marshal:MARSHL-CAP-229, AC6). Both tests render the historical
   `b9869e5c6d` ledger through the live script, and its header no longer matches the historical bytes. Not fixable in
   this story's files: reverting the header line fails AC6, and no script change can reproduce the historical bytes

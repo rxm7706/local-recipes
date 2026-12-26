@@ -523,7 +523,7 @@ Unifying Strategy pack. Concrete deltas:
    The Executive Summary's verb list stands as history; the product outgrew it.
 
 2. **Shipped state.** The Executive Summary's "Epic 1 has now shipped … what remains
-   ahead" era is closed: the tracked `sprint-status-ledger.yaml` reads **165/165 story
+   ahead" era is closed: the tracked ledger reads **165/165 story
    keys done across Epics 1–27** (plus 31 done epic retros). Beyond Epics 1–6 that
    includes: the seed installer shipped as `marshal seed` (Epics 7–12, § "The seed
    installer (marshal seed)" below — no longer prospective); surface-drift

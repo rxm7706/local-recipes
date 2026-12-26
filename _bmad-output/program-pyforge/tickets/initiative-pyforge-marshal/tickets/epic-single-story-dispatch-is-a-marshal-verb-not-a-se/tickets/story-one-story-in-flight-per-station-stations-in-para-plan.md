@@ -33,7 +33,7 @@ baseline_revision: 3aa7e3925046c71f755c2b63716495ffbf6e7850
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-163)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-163)
 - `cli/dispatch.py` — in-flight refusal + overlap advisory
 - `core/dispatch.py` / `core/status.py` — frozen-surface overlap detection
 - Tests: refuse same-station redispatch; allow cross-station; overlap advisory fixture

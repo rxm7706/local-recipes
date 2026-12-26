@@ -15,7 +15,7 @@ created: '2026-08-31'
 **Trigger.** This session, sequencing `pyforge-atlas`'s 18-story backlog required
 hand-deriving a topological order from `tickets.toml`'s `Deps:` lines by hand, because
 `marshal factory drain --mode drain_to_zero` (no `--stories`) walks the tracked
-`sprint-status-ledger.yaml` in raw ledger order, which has no relationship to the
+the tracked ledger in raw ledger order, which has no relationship to the
 dependency graph. It got the first story right by luck of ledger order, not by
 design — and the derived order surfaced a real cross-epic dependency
 (`23.9` → `22.1`) raw ledger order has no way to know about.
@@ -45,7 +45,7 @@ Full narrative and incident detail: `docs/dreams/marshal-dependency-aware-dispat
 - **Story impact:** No existing story's ACs, Deps, or status changes. Two new
   stories (28.12, 28.13) are added, both with `Deps: —` (they depend on marshal's
   existing `factory drain`/`dispatch` machinery, not on any other Epic 28 story).
-- **Spec impact:** `spec-marshal-token-economy/SPEC.md` gains CAP-14 and CAP-15.
+- **Spec impact:** `spec-marshal-token-economy` gains CAP-14 and CAP-15.
 - **Artifact conflicts:** None with the PRD or architecture docs — this is
   marshal-internal tooling reliability, not user-facing product scope.
 - **Naming tension (flagged, not silently resolved):** `spec-marshal-token-economy`
@@ -63,7 +63,7 @@ Full narrative and incident detail: `docs/dreams/marshal-dependency-aware-dispat
 
 **Direct Adjustment** — append two new stories to Epic 28's existing story list,
 extend `spec-marshal-token-economy` with two new CAPs, add both story keys to
-`sprint-status-ledger.yaml` as `backlog`. No rollback, no MVP re-scope. This is a
+the tracked ledger as `backlog`. No rollback, no MVP re-scope. This is a
 Minor-scope change: no other epic, story, PRD section, or architecture doc is
 touched.
 
@@ -74,7 +74,7 @@ contract change.
 
 ## 4. Detailed Change Proposals
 
-### 4.1 `spec-marshal-token-economy/SPEC.md` — new capabilities
+### 4.1 `spec-marshal-token-economy` — new capabilities
 
 ```
 OLD (end of Capabilities section, after CAP-13):
@@ -84,7 +84,7 @@ NEW (append):
 - **CAP-14**
   - **intent:** `factory drain` (no caller-supplied `--stories`) derives dispatch
     order from each backlog story's `Deps:` line instead of walking
-    `sprint-status-ledger.yaml` raw order — a topological sort over the tracked
+    the tracked ledger raw order — a topological sort over the tracked
     dependency graph, honoring cross-epic edges, falling back to ledger order
     only among stories with no unmet dependency either way. `--stories` remains
     as an explicit caller override.
@@ -166,7 +166,7 @@ the diff (file count, line count) before proceeding
 alive is unchanged
 ```
 
-### 4.3 `sprint-status-ledger.yaml` — two new backlog entries
+### 4.3 the tracked ledger — two new backlog entries
 
 ```
 NEW (append under development_status, alongside the other 28-* keys):

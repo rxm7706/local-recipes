@@ -30,7 +30,7 @@ context:
 **Problem:** the operator's third condition is a one-time audit over the existing stations, the repo rules and the current state — where the fleet stands before any new chain is minted. Single-target stages cannot say that; a sweep can.
 
 **Approach:**
-- `marshal factory challenge --audit` runs the `rules` stage over `AGENTS.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` and every `.claude/skills/pyforge-<station>/SKILL.md`, and the `mint` and `decompose` stages over every station's `docs/dreams/pyforge-<station>.md`, `specs/spec-pyforge-<station>/SPEC.md` and `tickets.toml`, each target with its own goldfish context (MARSHL-CAP-299).
+- `marshal factory challenge --audit` runs the `rules` stage over `AGENTS.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` and every `.claude/skills/pyforge-<station>/SKILL.md`, and the `mint` and `decompose` stages over every station's `docs/dreams/pyforge-<station>.md`, `spec-pyforge-<station>` and `tickets.toml`, each target with its own goldfish context (MARSHL-CAP-299).
 - One fleet report and one report per station land under Tier 3 `implementation-artifacts/egm/audit-<date>/`; the verb exits 0.
 - Nothing tracked changes from the sweep.
 - The sweep runs the stations sequentially and the reviewers within a stage in parallel, so the cost is bounded and the journal is readable.

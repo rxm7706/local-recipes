@@ -40,7 +40,7 @@ operator unparks.
 
 ## Boundaries & Constraints
 
-Re-dispatch because `sprint-status-ledger.yaml` on `main` is still `backlog`.
+Re-dispatch because the tracked ledger on `main` is still `backlog`.
 Replace 28.20 mechanical-conflict heal — compose with it; unknown conflicts
 still escalate.
 
@@ -56,7 +56,7 @@ Ledger key: `29-2-harness-done-is-cap-4-only-never-another-session`.
 - [x] Fleet/supervisor: harness exit `done` → MARSHL-CAP-4 only, never relaunch.
 - [x] Land fail → `awaiting-operator` / CHAIN with PR or worktree named.
 - [x] Regression: 41.2 DIRTY + 13.2 no-PR fixtures → 0 harness relaunches.
-- [x] Ledger `29-2-harness-done-is-cap-4-only-never-another-session` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `29-2-harness-done-is-cap-4-only-never-another-session` → `review` then `done` via the hand ledger sync.
 
 ## Verification
 

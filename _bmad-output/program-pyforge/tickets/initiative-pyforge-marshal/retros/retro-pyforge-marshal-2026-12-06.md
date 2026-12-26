@@ -12,10 +12,10 @@ scope: 'Every marshal story landed on origin/main since the 2026-12-04 retro: St
 evidence:
   - 'range 78197a4361..HEAD (78197a4361 is the first-parent merge on origin/main, Merge pyforge-steward/162-1 into main, that landed the 2026-12-04 retro in aa2876f33e; HEAD 1f218694be): 315 commits, 41 merges, 31 measured on the first-parent spine. Command: uv run --no-cache .claude/skills/bmad-retrospective/scripts/git_evidence.py --repo <worktree> --range 78197a4361..HEAD --stories 25.8,25.9,136.8,136.9,1.13; output kept in the session scratch folder'
   - 'landing merges (the first first-parent merge on origin/main that contains each story commit, by git merge-base --is-ancestor): e0be51b02b (136.8 and 136.9, PR #2518, bmad-v7-addendum-2026-12-06, with steward Stories 100.8 to 100.14), 2082d575c4 (25.8, PR #2520, Merge pyforge-marshal/25-8 into main), 26829a6c5b (25.9, PR #2522, Merge pyforge-doctor/21-17 into main); 1.13 unmerged'
-  - 'uv run --no-cache .claude/skills/bmad-retrospective/scripts/sprint_status.py detect-epic --file <tracked sprint-status-ledger.yaml> --epic N: N=25 story_count 9, pending []; N=136 story_count 9, pending 136-3, 136-5, 136-6; N=1 story_count 12, pending [] (the ledger carries no 1-13 key, finding 1)'
+  - 'uv run --no-cache .claude/skills/bmad-retrospective/scripts/sprint_status.py detect-epic --file <tracked ledger> --epic N: N=25 story_count 9, pending []; N=136 story_count 9, pending 136-3, 136-5, 136-6; N=1 story_count 12, pending [] (the ledger carries no 1-13 key, finding 1)'
   - 'TMPDIR=$HOME/.cache/pyforge-preflight-tmp PYTHONDONTWRITEBYTECODE=1 pixi run --frozen -e pyforge-marshal python -m pytest -p no:cacheprovider, with the package-half and live-half selections of the pyforge-marshal-test and pyforge-marshal-live-test tasks and no --cov (so nothing is written to .steward/coverage): package half exit 0, 14092 passed, 17 skipped, then exit 0, 27 passed, 4 skipped; live half exit 0, 530 passed. The environment carries bmad-loop 0.12.0'
   - 'in-memory mutation probes (pytest plugins under the session scratch folder, -p <plugin>, no file in the tree edited): FR-52 constants put back to <0.13 turn 5 of the 6 moved or new boundary tests and test_manifest_sync red; widened to <0.15 they turn the sixth red; adapter_probe sending the pre-1.13 --cli argv turns test_adapter_probe_argv_parses_under_the_installed_bmad_loop red with SystemExit: 2'
-  - 'pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources chain-completeness --json: exit 2 (the doctor findings exit); story-without-ledger-key FAIL, project pyforge-marshal, status 1-13, remedy "add them to pyforge-marshal''s Tier-3 feed, then sprint-ledger-sync"'
+  - 'pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources chain-completeness --json: exit 2 (the doctor findings exit); story-without-ledger-key FAIL, project pyforge-marshal, status 1-13, remedy "add them to pyforge-marshal''s Tier-3 feed, then the hand ledger sync"'
   - 'pixi run --frozen -e pyforge-guild python scripts/chain_currency_sweep_check.py --project pyforge-marshal --json before this file: exit 0, no findings (scripts/fleet_scan.py:2265 _FEEDS_GRACE_DAYS = 2, and 2026-12-06 is two days after 2026-12-04)'
   - 'pixi run --frozen -e pyforge-guild bmad-drift-check: exit 0, no surface-changed line; spec-surface-check: exit 0 (every tracked file governed or allowlisted; no drift); deferred-work-check: exit 0; dream-chain-check: exit 0'
   - 'Story 136.8 AC3 probe (the spec''s own command, read-only, .pixi/envs/pyforge-guild/bin/python): exit 0, 8 homes, none failing; each home''s _bmad-output/implementation-artifacts reads projects/<slug>/implementation-artifacts'
@@ -76,7 +76,7 @@ prevents the next one.
 ### Spec-to-implementation reconciliation
 
 1. **Story 1.13 has no ledger key, though `tickets.toml` says it went through the feed.** Sources:
-   - `tickets.toml:16` reads "key 1-13 through the Tier-3 feed and sprint-ledger-sync".
+   - `tickets.toml:16` reads "key 1-13 through the Tier-3 feed and the hand ledger sync".
    - The tracked ledger has no `1-13-` line. `epic-1` still reads `done` (line 606). `tickets.toml` holds 590
      `### Story N.M` headings against the ledger's 589 story keys, where `1f218694be^` held 589 and 589.
    - `chain-completeness` reports `story-without-ledger-key: fail` for `pyforge-marshal`, status `1-13` (evidence
@@ -86,7 +86,7 @@ prevents the next one.
    - `detect-epic --epic 1` returns `story_count: 12` and no pending story: the completeness gate cannot see 1.13 at
      all.
 
-   *Instance:* fix before merge. Write the key to marshal's Tier-3 feed and run `sprint-ledger-sync`; never hand-edit
+   *Instance:* fix before merge. Write the key to marshal's Tier-3 feed and run the hand ledger sync; never hand-edit
    the ledger (AGENTS.md § Policy). *Prevention:* a mint commit runs `chain-completeness-check` before it is made.
 2. **The pin moved, and the comment beside it did not.** Sources: `pyproject.toml:25-27` and `pixi.toml:40-41` end
    their history at "2026-09-26: cap widened <0.12 -> <0.13", directly above a pin that reads `<0.14`
@@ -110,7 +110,7 @@ prevents the next one.
    `git diff --name-only 1f218694be^ 1f218694be`:
    - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` changed (+11, the
      `DW-marshal-1-13` row) and is listed only under `context:` (line 36).
-   - `sprint-status-ledger.yaml` (line 29) is listed and unchanged; that is finding 1.
+   - The tracked ledger (line 29) is listed and unchanged; that is finding 1.
    - `test-architecture.md` (line 30) is listed and unchanged. It states no bmad-loop range (`grep` of the file
      finds none).
 
@@ -240,7 +240,7 @@ line. `TMPDIR` was on disk.
 ## Previous-retro follow-through
 
 The 2026-12-04 retro's verdict was **accepted-with-open-items**. It wrote no `action_items` to a ledger: the tracked
-`sprint-status-ledger.yaml` has no such key. So the selectors below are its table rows. A headless run proposes and
+the tracked ledger has no such key. So the selectors below are its table rows. A headless run proposes and
 writes no status.
 
 | # (2026-12-04) | State on 2026-12-06 | Evidence | Proposed status |
@@ -284,7 +284,7 @@ Part (a), the ledger key, remains.
 | # | Action | Owner | Kind |
 |---|---|---|---|
 | 1 | Before Story 1.13 reads done: run an independent code review of `1f218694be` and write its verdict into the spec's change log (finding 8). | marshal (1.13's closer, a separate reviewer) | remediation |
-| 2 | Before Story 1.13 merges, fix four things. (a) Add the `1-13` key to marshal's Tier-3 feed and run `sprint-ledger-sync`, so `chain-completeness` and `detectors-ci` pass (finding 1). (b) Add a dated 2026-12-06 history line to `pyproject.toml:25-27` and `pixi.toml:40-41`, and reword `pixi.toml:38` (finding 2). (c) Pass `--project str(project)` in `adapter_probe` (`harness_bmadloop.py:1642`) and assert the parsed project in `test_probe_json_contract.py:143`, or record a deferred row (finding 7). (d) Add marshal's deferred-work ledger to the spec's `surface:` and reword AC2 (findings 4 and 5). | marshal (1.13's author) | remediation and spec reconciliation |
+| 2 | Before Story 1.13 merges, fix four things. (a) Add the `1-13` key to marshal's Tier-3 feed and run the hand ledger sync, so `chain-completeness` and `detectors-ci` pass (finding 1). (b) Add a dated 2026-12-06 history line to `pyproject.toml:25-27` and `pixi.toml:40-41`, and reword `pixi.toml:38` (finding 2). (c) Pass `--project str(project)` in `adapter_probe` (`harness_bmadloop.py:1642`) and assert the parsed project in `test_probe_json_contract.py:143`, or record a deferred row (finding 7). (d) Add marshal's deferred-work ledger to the spec's `surface:` and reword AC2 (findings 4 and 5). | marshal (1.13's author) | remediation and spec reconciliation |
 | 3 | Add a meta-test that parses every bmad-loop argv marshal builds through the installed `bmad_loop.cli.main` with dispatch stubbed, asserting flags and project, on each bmad-loop minor in range (findings 6 and 7). | marshal | tooling |
 | 4 | Retro Epic 136 once 136.3, 136.5 and 136.6 land or are descoped. Carried. | marshal | follow-up |
 | 5 | A story reads `done` only after its last review passes, and a fix after a FAIL is re-read before `done`. Carry the review-verdict line of 2026-12-04 item 5 (findings 8 and 9). | marshal (story closers) | process lesson |
@@ -328,7 +328,7 @@ run records no human decision.
 - Phase 5's `sprint_status.py update` was not run, and nothing was written to a ledger, feed, deferred row or memory.
   The tracked ledger is generated and this run's brief limits it to one file. So `epic-25-retrospective` stays
   `optional` (ledger line 719), and the action items above are recorded only here. Whoever lands this file decides
-  whether to mark the retro key `done` through the Tier-3 feed and `sprint-ledger-sync`.
+  whether to mark the retro key `done` through the Tier-3 feed and the hand ledger sync.
 - Was 135.1's Step 4 code review run? Carried from 2026-12-04.
 
 ## Assumptions
@@ -337,7 +337,7 @@ run records no human decision.
   `origin/main` that contains `aa2876f33e`, the commit that wrote the 2026-12-04 retro. It ends at HEAD `1f218694be`.
   The invocation named 25.8, 25.9 and 1.13. The window's commits to marshal's package and planning artifacts add
   136.8 and 136.9, and the tracked ledger's diff over the window adds exactly those four `done` keys.
-- `sprint_status.py detect-epic --epic N` ran on the tracked `sprint-status-ledger.yaml`, not on the Tier-3 feed,
+- `sprint_status.py detect-epic --epic N` ran on the tracked ledger, not on the Tier-3 feed,
   which this worktree does not hold. Results:
   - N = 25: `story_count: 9`, `pending_stories: []`.
   - N = 136: `pending_stories: [136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified,

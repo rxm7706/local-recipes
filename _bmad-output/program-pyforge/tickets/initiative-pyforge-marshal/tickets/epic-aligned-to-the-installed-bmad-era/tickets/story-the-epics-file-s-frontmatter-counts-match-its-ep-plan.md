@@ -60,8 +60,8 @@ none.
 |---|---|---|
 | `## Epic N` headings | 136 | `grep -c '^## Epic [0-9]' tickets.toml` (the `## Epic List` heading is not counted) |
 | `### Story` headings | 591, this story included | `grep -c '^### Story ' tickets.toml` |
-| Ledger `epic-N` keys | 136 | `grep -cE '^  epic-[0-9]+:' sprint-status-ledger.yaml` |
-| Ledger story keys | 591 after this change's sync | `grep -cE '^  [0-9]+-[0-9]+-' sprint-status-ledger.yaml` |
+| Ledger `epic-N` keys | 136 | `grep -cE '^  epic-[0-9]+:'` over the tracked ledger |
+| Ledger story keys | 591 after this change's sync | `grep -cE '^  [0-9]+-[0-9]+-'` over the tracked ledger |
 
 ## Acceptance Criteria
 

@@ -28,7 +28,7 @@ Type / Effort / Deps: feature / S / —.
 
 ## Acceptance Criteria
 
-- Given the tracked `sprint-status-ledger.yaml` of each project When the board is generated Then `data.js` carries per-station `done`/`stories`/`blocked`/`epicsDone`/`epics` plus a PyForge roll-up, counted through the same `parse_sprint_status` the deploy already uses And `blocked` is counted separately — the board's own states (`done`/`active`/`pending`) cannot distinguish blocked from unstarted, and 6 blocked looked identical to 119 pending And an epic counts done only when every story in it is done, matching `scripts/fleet_picture.py` so the two can never disagree And no live field is published: run state, projection and ATTENTION derive from tmux and `~/.bmad-loops`, which CI cannot read — they stay in the local `fleet-picture` report And `dashboard-check` (which executes the board's own JS) passes ---
+- Given the tracked ledger of each project When the board is generated Then `data.js` carries per-station `done`/`stories`/`blocked`/`epicsDone`/`epics` plus a PyForge roll-up, counted through the same `parse_sprint_status` the deploy already uses And `blocked` is counted separately — the board's own states (`done`/`active`/`pending`) cannot distinguish blocked from unstarted, and 6 blocked looked identical to 119 pending And an epic counts done only when every story in it is done, matching `scripts/fleet_picture.py` so the two can never disagree And no live field is published: run state, projection and ATTENTION derive from tmux and `~/.bmad-loops`, which CI cannot read — they stay in the local `fleet-picture` report And `dashboard-check` (which executes the board's own JS) passes ---
 
 ## Boundaries & Constraints
 
@@ -42,7 +42,7 @@ Type / Effort / Deps: feature / S / —.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| the tracked `sprint-status-ledger.yaml` of each project | the board is generated | `data.js` carries per-station `done`/`stories`/`blocked`/`epicsDone`/`epics` plu | named finding / refuse |
+| The tracked ledger of each project | the board is generated | `data.js` carries per-station `done`/`stories`/`blocked`/`epicsDone`/`epics` plu | named finding / refuse |
 
 </intent-contract>
 
@@ -75,7 +75,7 @@ done, how much is left". It had every per-epic story list and no total.
 
 **Acceptance Criteria:**
 
-**Given** the tracked `sprint-status-ledger.yaml` of each project
+**Given** the tracked ledger of each project
 **When** the board is generated
 **Then** `data.js` carries per-station `done`/`stories`/`blocked`/`epicsDone`/`epics` plus a
 PyForge roll-up, counted through the **same** `parse_sprint_status` the deploy already uses

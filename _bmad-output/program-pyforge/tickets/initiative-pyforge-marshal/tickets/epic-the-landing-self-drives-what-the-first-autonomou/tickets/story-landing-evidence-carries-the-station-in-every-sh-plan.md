@@ -214,7 +214,7 @@ are single-finding groups.
   no-override project would silently stop classifying under `ledger.py`'s guard. — Group
   A.
 - `[medium]` `[patch]` Blind Hunter #8: the Tier-2 spec's `status: 'ready'` and the
-  `sprint-status-ledger.yaml` entry (`backlog`) were not advanced to reflect this story's
+  the tracked ledger entry (`backlog`) were not advanced to reflect this story's
   completion, unlike sibling stories 50.1–50.3 (already `done`). Verified true. Patched:
   Tier-2 spec `status: 'done'` (+ `updated:`), ledger entry `done`.
 - `[low]` `[patch]` Blind Hunter #1: `pyforge-marshal` and `pyforge-doctor`'s

@@ -144,7 +144,7 @@ steward:S-164.8 (done on this tree). Flag: none (a chore).
    Since Story 139.8 (`50ce8bda91`) the live test
    `test_harness_policy_render_live_tree.py::test_cli_writes_the_harness_policy_via_the_convention_layer` passes:
    it writes a policy through `--write-harness-policy`. This Story turns it red and restates it to the refusal.
-6. **The story-feed repair of `marshal refresh`** (`_sync_status_step`, `scripts/promote_sprint_status.py --feed-only`)
+6. **The story-feed repair of `marshal refresh`** (`_sync_status_step`, the ledger promotion script's `--feed-only` mode)
    stays: retiring it is Story 139.6's.
 7. **Fixture slugs.** `execution_dir` raises `PlanningStoreError` for a name that is no station; loop's tests use
    `acme`. `_tier3_path` keeps its signature and answers `execution_dir` for a station; the tests that build a Tier-3

@@ -59,7 +59,7 @@ Ledger key: `87-23-the-sweep-s-delete-is-tested-against-a-real-origin`. Type / E
 - Show each new test red on a mutant that the earlier tests pass, and read every verdict from its exit code.
 
 **Never:**
-- Never change `scripts/worktree_sweep.py`, `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or `sprint-status-ledger.yaml` by hand.
+- Never change `scripts/worktree_sweep.py`, `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or the tracked ledger by hand.
 - Never move or delete a real ref; every ref these tests touch lives under `tmp_path`.
 
 ## Acceptance Criteria

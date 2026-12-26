@@ -579,7 +579,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 423 | MARSHL-CAP-119 | 59 | Marshal shall resolve the `init` and `check` verb collisions between Marshal's shipped verbs and the installer's verbs |
 | 424 | MARSHL-CAP-120 | 55 | Marshal shall remove every 'Satellite: Genesis Installer' section header and every prose mention of `genesis-installer` as a separate thing |
 | 425 | MARSHL-CAP-121 | 59 | The dashboard shall show exactly one `pyforge-marshal` row for the build campaign, with no second `genesis-installer` row |
-| 426 | MARSHL-CAP-122 | 54 | Marshal shall preserve already-landed story identity through the rewrite, keeping the exact `sprint-status-ledger.yaml` keys of Epic 1's 10 done stories |
+| 426 | MARSHL-CAP-122 | 54 | Marshal shall preserve already-landed story identity through the rewrite, keeping the exact tracked-ledger keys of Epic 1's 10 done stories |
 | 427 | MARSHL-CAP-123 | 51 | Marshal shall tell an operator who requests `scm.max_parallel > 1` that the request is inert, instead of flooring it to 1 silently |
 | 428 | MARSHL-CAP-124 | 40 | Marshal shall track the `bmad_loop` parallel-fan-out gap in the upstream-contribution register that Story 6.8 maintains |
 | 429 | MARSHL-CAP-125 | 74 | Marshal shall assess its own readiness for N stories in flight against what true concurrent dispatch needs |
@@ -594,7 +594,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 438 | MARSHL-CAP-134 | 82 | Marshal shall re-render `.bmad-loop/policy.toml` through the existing composition path after a home's fast-forward, or when its policy file is missing or stale |
 | 439 | MARSHL-CAP-135 | 39 | The live fleet supervisor shall re-evaluate a refused backlog head when the refusal depends on disk or API state |
 | 440 | MARSHL-CAP-136 | 36 | `MRS-DISP-005` shall set the station `awaiting-operator` with a one-line remedy naming the expected `spec-<e>-<n>-*.md` path |
-| 441 | MARSHL-CAP-137 | 50 | WHEN only `sprint-status-ledger.yaml` conflicts, the landing shall union its keys, with `done` beating `backlog`, then commit, push and retry |
+| 441 | MARSHL-CAP-137 | 50 | WHEN only the tracked ledger conflicts, the landing shall union its keys, with `done` beating `backlog`, then commit, push and retry |
 | 442 | MARSHL-CAP-138 | 37 | `origin/dispatch/<slug>/<story>` shall exist once the session has a commitable result, so verify refuse is not the only thing between work and a reachable ref |
 | 443 | MARSHL-CAP-139 | 43 | A `verify_commands` failure outside the story diff and effective surface shall be a WARN, not an `MRS-GATE-001` story refuse |
 | 444 | MARSHL-CAP-140 | 40 | `derive_dispatch_phase` shall be `None` when completion is `failed` or `stopped_externally` and the tail is dead |
@@ -679,7 +679,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 514 | MARSHL-CAP-210 | 79 | Landing shall refuse as story 1.8's teardown does: no merge on a red required check, past an unacknowledged advisory finding or by silent force |
 | 515 | MARSHL-CAP-211 | 67 | Every landing shall leave a journal verdict that records which checks were required, which passed, what merged and under whose authority |
 | 516 | MARSHL-CAP-212 | 63 | Marshal shall observe git and the existing spec and story-identity artifacts to recognize a backlog story landed by a path other than bmad-loop |
-| 517 | MARSHL-CAP-213 | 64 | Marshal shall fold a detected non-loop completion into the tracked ledger, advancing the story's key out of `backlog` in `sprint-status-ledger.yaml` |
+| 517 | MARSHL-CAP-213 | 64 | Marshal shall fold a detected non-loop completion into the tracked ledger, advancing the story's key out of `backlog` in the tracked ledger |
 | 518 | MARSHL-CAP-214 | 52 | A quick-dev'd story's spec shall receive the same durability guarantee that Story 4.1 gives a loop-landed story's spec |
 | 519 | MARSHL-CAP-215 | 64 | Marshal shall let an operator hand-pick a backlog story for `bmad-agent-dev` while that station's `bmad-loop` run is between stories or on a different story |
 | 520 | MARSHL-CAP-216 | 28 | Every initiative ticket shall declare `surface:`, the repo paths and globs it governs, with existing kernels retrofitted |
@@ -695,7 +695,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 530 | MARSHL-CAP-226 | 129 | Marshal shall exercise and record the deployed proof, running MARSHL-CAP-17's success criterion in a deployed, egress-blocked namespace |
 | 531 | MARSHL-CAP-227 | 194 | No read of run state from a home directory shall remain in the fleet outside the publisher |
 | 532 | MARSHL-CAP-228 | 103 | The operator's bearer shall reach the publisher by reference, so an operator obtains an IdP bearer for the CLI without pasting a secret |
-| 533 | MARSHL-CAP-229 | 230 | A story landing shall mechanically trigger `scripts/promote_sprint_status.py`, the `sprint-ledger-sync` task |
+| 533 | MARSHL-CAP-229 | 230 | A story landing shall mechanically trigger the ledger promotion script, the hand ledger sync task |
 | 534 | MARSHL-CAP-230 | 124 | A detector shall compare each project's landed reality against its tracked ledger and fail loudly on a landed-but-unpromoted story |
 | 535 | MARSHL-CAP-231 | 51 | No freshness heuristic shall substitute for actually running the promotion or comparison |
 | 536 | MARSHL-CAP-232 | 58 | Promotion for a story shall never run during an active bmad-loop session for that story |
@@ -736,7 +736,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 566 | MARSHL-CAP-262 | 92 | The claude harness profile's launch argv shall pass `--settings` with the `agents-md` mod's option inline |
 | 567 | MARSHL-CAP-263 | 68 | `cli/watch.py`'s bmad-loop probes, `core/gate.py`'s `platform-ci-local` verify line and `adapters/scribe_cli.py`'s fallback bin dirs shall reach their commands through `-e pyforge-guild` |
 | 568 | MARSHL-CAP-264 | 66 | Ports-driven tests shall cover `dispatch_supervisor/__main__.py` to the station floor of 80% |
-| 569 | MARSHL-CAP-265 | 331 | `sprint-ledger-sync -- --project <station>` shall no longer refuse a project because its Tier-3 feed is behind the tracked twin |
+| 569 | MARSHL-CAP-265 | 331 | the hand ledger sync shall no longer refuse a project because its Tier-3 feed is behind the tracked twin |
 | 570 | MARSHL-CAP-266 | 270 | `marshal status`'s dispatch overlay shall keep the newest run's `dispatch_landing_findings` verbatim |
 | 571 | MARSHL-CAP-267 | 250 | WHEN `marshal refresh` has itself fast-forwarded `loop/<slug>` to `origin/main`, it shall send that proven fast-forward past the pre-push preflight |
 | 572 | MARSHL-CAP-268 | 204 | `GitVcs.merge_tree_conflict_paths` shall read git's own conflicted-file list from `git merge-tree --write-tree --name-only -z --no-messages <base> <branch>` |
@@ -820,7 +820,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | --- | --- | --- | --- |
 | 474 | MARSHL-CAP-170 | The bound verify command of MARSHL-CAP-3 shall stay the fixed per-station floor, not a ceiling | The driver shall also require the broader platform check to pass when a story's diff surface touches `src/platform/`, beyond the fixed per-station verify command |
 | 562 | MARSHL-CAP-258 | The supervisor shall read a blocked outcome from the working tree's tracked story spec, not only `HEAD`, when a session exits | The supervisor shall write `dispatch-blocked` and complete with verdict `blocked` when a session exits with its working-tree story spec at `status: blocked` |
-| 569 | MARSHL-CAP-265 | `sprint-ledger-sync -- --project <station>` shall no longer refuse a project because its Tier-3 feed is behind the tracked twin | `sprint-ledger-sync -- --project <station>` shall pull the twin's protected values and twin-only keys forward into the Tier-3 feed, then promote, instead of refusing |
+| 569 | MARSHL-CAP-265 | the hand ledger sync shall no longer refuse a project because its Tier-3 feed is behind the tracked twin | the hand ledger sync shall pull the twin's protected values and twin-only keys forward into the Tier-3 feed, then promote, instead of refusing |
 
 ### r02: 7 clauses corrected after the separate review of 2026-12-19 (L1: MARSHL-REQ-124, MARSHL-REQ-133, MARSHL-CAP-73, MARSHL-CAP-190, MARSHL-CAP-258, CORE-CAP-11; L3: MARSHL-REQ-215), their copies on four Epics re-rendered
 

@@ -115,7 +115,7 @@ Paths below sit under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/`
 - `<pkg>/dispatch_land.py::execute_dispatch_land` -- ALREADY_LANDED from `promotion.corroborated_merged_story_keys(main_subjects, ...)` against `origin/main`; `subject` and `head_sha` exist by the time it starts the finalize subprocess (`pyforge.marshal.dispatch_land_finalize <slug> <key> <worktree>`).
 - `<pkg>/dispatch_land_finalize/__main__.py` -- `_run_deferred_work_intake` (lock via `fs.acquire_advisory_lock`, publish via `vcs.commit_paths_onto_remote_tip`, non-gating `MRS-DISP-047`), `_carry_followup_row`, the resync observation payload (`followup_review_promoted_id`), `main` argv.
 - `<pkg>/ports/vcs.py` / `adapters/vcs_git.py` -- `commit_subjects` hands `ref` straight to `git log`, so `<baseline>..<ORIGIN_MAIN>` needs no port change; `merge_base` + `resolve_ref` give exact ancestry (`is_branch_merged` is patch-content equivalence, broader than the contract's "ancestor").
-- Read-only: `.claude/skills/bmad-agent-dev/`, `scripts/deferred_work_intake.py`, `sprint-status-ledger.yaml`, every initiative ticket.
+- Read-only: `.claude/skills/bmad-agent-dev/`, `scripts/deferred_work_intake.py`, the tracked ledger, every initiative ticket.
 
 ## Tasks & Acceptance
 
