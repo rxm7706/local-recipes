@@ -374,6 +374,7 @@ This research gives the product brief and PRD real prior art to cite instead of 
 
 ### Next Steps Recommendations
 
+Feed this report into the product brief (grounding), then the PRD, the architecture, and the epics and stories per the planning chain this research was commissioned for.
 
 ---
 
@@ -383,12 +384,14 @@ This research gives the product brief and PRD real prior art to cite instead of 
 **Source Verification:** All factual claims cited with URLs; repo-internal claims cited to tracked files
 **Confidence Level:** High for the duty-area comparable-tool findings and the regulatory shift; medium for market-size figures; explicitly flagged low/unverified for the one carried-forward (not freshly searched) claim (Nix/devenv)
 
+_This research document is the domain-research input to the pyforge-steward planning chain (product brief → PRD → architecture → epics/stories) and is durable/tracked in the station's initiative._
 
 ---
 
 ## assumptions[]
 
 - **A1**: "Competitive landscape" for Steward means comparable/reference tooling whose patterns can be borrowed, not literal market competitors — Steward is an internal ecosystem persona, not a product sold in a market. Domain-research's default template framing (market share, business models, entry barriers) was reinterpreted accordingly throughout this report.
+- **A2**: Ran headless/express — scope-confirmation and per-step "[C] Continue" gates in the underlying domain-research skill were self-confirmed rather than presented interactively, per the calling task's explicit headless directive.
 - **A3**: This repo's regulatory posture is self-imposed, not externally audited (no SOC 2 engagement, no NIST attestation exists for this project) — NIST/SOC 2 findings are treated as directional 2026 best-practice input for `steward keys` design, not as a compliance gate Steward must pass for an auditor.
 - **A4**: Nix/devenv comparison (§ 2) is carried from general knowledge rather than freshly verified via web search this session — lowest-confidence citation in the report, flagged for re-verification if Steward's architecture leans on it directly.
 

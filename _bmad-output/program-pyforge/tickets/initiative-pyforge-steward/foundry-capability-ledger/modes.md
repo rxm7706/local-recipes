@@ -184,7 +184,9 @@ judged by `steward cutover plan --check`, which also refuses any other form.
 
 ### Marker tokens
 
-A capability's marker is in its row of `docs/foundry/capability-id-map.yaml`.
+A capability's marker is in its row of `docs/foundry/capability-id-map.yaml`;
+`scripts/capability_id_map.py --ship` moves it from ready to shipped
+(`CHAIN-STANDARD.md` § 4).
 The generator and the check read these forms and no others:
 
 | Token | Reads as |

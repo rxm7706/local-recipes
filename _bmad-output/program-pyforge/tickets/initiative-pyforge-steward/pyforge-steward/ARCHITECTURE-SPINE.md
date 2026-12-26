@@ -14,7 +14,8 @@ sources: []
 > citation already spells them — this document's own line below demanded exactly that ("Unifying Strategy
 > must not treat these as canopy AD-1.."). It leaves the bare `AD-n` namespace inside pyforge-steward to the
 > station spine alone, so a bare citation there is unambiguous. No citation changes meaning: `pap:AD-2`
-> meant this document before and still does.
+> meant this document before and still does. `binds:` names CAP-1 to CAP-6 of the absorbed Spec
+> `spec-python-agent-platform`, which this spine was written for, not the station Spec's capabilities of the same numbers.
 
 
 # Architecture Spine — python-agent-platform (companion to the initiative ticket)

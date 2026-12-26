@@ -4810,7 +4810,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  resolution: 2026-10-01 — by design: _bmad/custom/config.toml:61 still sets `test_artifacts` to one global unresolved template string, the planning folder under `{output_folder}`. The entry's own text: proving per-station resolution is blocked by a separate, disclosed render_skill.py/workflow.yaml incompatibility, and the unresolved-template form matches how other {output_folder}-style templates already resolve elsewhere in the repo.
+  resolution: 2026-10-01 — by design: the TEA table of _bmad/custom/config.toml still sets the `modules.tea.test_artifacts` key to one global unresolved template string, the planning folder under `{output_folder}`. The entry's own text: proving per-station resolution is blocked by a separate, disclosed render_skill.py/workflow.yaml incompatibility, and the unresolved-template form matches how other {output_folder}-style templates already resolve elsewhere in the repo.
   verified: 2026-10-01 — BY-DESIGN — evidence in resolution. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `modules.tea.test_artifacts` remains one global unresolved template string, so the per-station reading the epic text permits is still not what ships.
@@ -10331,7 +10331,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — already fixed by commit 04d9ccc40c (steward Story 165.9, lane G): `REMOVED_BMAD` (the planning-path guard script, line 83) holds 29 paths, among them the review's fourteen `_bmad/skf/` files and three more a Skill Forge apply removed, held by the planning-path guard's test `test_a_reference_to_a_deleted_skf_file_is_named`; `_bmad/render/.gitignore` stays off the list, since v7's setup writes it and `bmad_override_check` reads it (scripts/bmad_override_check.py:50), held by the planning-path guard's test `test_the_render_folders_ignore_file_is_not_a_removed_file`.
+  resolution: 2026-12-26 — obsolete: the guard this row judged is removed (a2a95ba8bd2b). The line of 2026-12-18 read: already fixed by steward Story 165.9, lane G: `REMOVED_BMAD` (the guard script, line 83) holds 29 paths, among them the review's fourteen `_bmad/skf/` files and three more a Skill Forge apply removed, held by a case of the guard's test; `_bmad/render/.gitignore` stays off the list, since v7's setup writes it and `bmad_override_check` reads it (scripts/bmad_override_check.py:50), held by another case of that test.
 
 ### DW-steward-165-4-3: The guard reads no reference that a non-Python file builds from parts, and no Python reference built from a constant held in a name, a `.format` pattern or a `%` pattern; none is on the real tree
 
@@ -10355,7 +10355,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — already fixed by commit 83515e7acb (steward Story 165.9, lane G): every tracked Python file is a candidate, and `python_findings` (the planning-path guard script, line 318) parses one whose text could spell a store path, the epics file or a sprint-status file by `+` of constants (`_may_spell`, the planning-path guard script, line 277), held by the `+` cases of the planning-path guard's test `test_a_planted_reference_exits_1_naming_file_and_line` (`"epics" + ".md"`, `"planning" + "-artifacts"`, `"sprint" + "-status.yaml"`). A spelling held in a name or built by `.format` or `%` stays the documented limit of DW-steward-165-4-3.
+  resolution: 2026-12-26 — obsolete: the guard this row judged is removed (a2a95ba8bd2b). The line of 2026-12-18 read: already fixed by steward Story 165.9, lane G: every tracked Python file is a candidate, and `python_findings` (the planning-path guard script, line 318) parses one whose text could spell a store path, the epics file or a sprint-status file by `+` of constants (`_may_spell`, the planning-path guard script, line 277), held by the `+` cases of the guard's test (`"epics" + ".md"`, `"planning" + "-artifacts"`, `"sprint" + "-status.yaml"`). A spelling held in a name or built by `.format` or `%` stays the documented limit of DW-steward-165-4-3.
 
 ### DW-steward-165-4-5: No entry of the baseline carries a written reason that names herald Story 74.6, though herald's `webhook.py` entry is held only for the dated comment of the first deferral and that Story is its owner
 

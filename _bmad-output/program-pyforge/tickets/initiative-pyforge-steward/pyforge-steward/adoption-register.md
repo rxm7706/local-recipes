@@ -37,7 +37,7 @@ Deprecated (recipes kept as catalog rows, never metapackage run deps): `bmad-met
 | `bmad-os-gh-triage` | utility-skills | marshal | `bmad-agent-marshal` (persona skill = the durable home; one AGENTS pointer line, AD-2) | marshal 31.6 |
 | `bmad-os-skill-to-bundle` | utility-skills | steward | `bmad-agent-steward` (persona skill = the durable home; one AGENTS pointer line, AD-2) | 46.2 |
 | `bmad-tea`, `bmad-tea-*` (8 workflows), `bmod-tea` | TEA | marshal (workflows, review lens); warden (advisory) | marshal harness policy; `bmad-agent-warden`. The ten come from the committed lock at TEA v4.10.3 (Story 164.1), named `bmad-tea-*`; no environment holds TEA's command-line tools (Story 173.2), and the lens `tea-test-review` runs the skill `bmad-tea-test-review` | marshal 31.1–31.3, warden 11.2, 164.1, 173.2 |
-| `bmad-toolsmith`, `bmad-eval` | bmad-method (the module-set row `toolsmith`) | steward | `bmad-agent-steward` (persona skill = the durable home; one AGENTS pointer line, AD-2). | 46.4, 164.1, 173.3 |
+| `bmad-toolsmith`, `bmad-eval` | bmad-method (the module-set row `toolsmith`) | steward | `bmad-agent-steward` (persona skill = the durable home; one AGENTS pointer line, AD-2). They hold the places of bmad-builder's five skills (Story 164.1) | 46.4, 164.1, 173.3 |
 | `mc-*` (15) | manticore | herald (studio only) | `bmad-agent-herald` | herald 18.1 |
 | `mcp-builder` | labs | atlas | `bmad-agent-atlas` | atlas 24.1 |
 | `slides-generator` | labs | herald | `bmad-agent-herald` | herald 18.3 |
@@ -51,6 +51,9 @@ Deprecated (recipes kept as catalog rows, never metapackage run deps): `bmad-met
 
 - `spec-bmad-suite-channel-product` — "wiring is deliberate per-module triage, never
   wire-everything" → "wiring follows the adoption register".
+- `spec-bmad-611-era-alignment` — "TEA adoption is optional, not alignment" retired (STEWRD-CAP-13 relay
+  to marshal Epic 31); that the shims stay through v7, the unattended build skill's among them, retired
+  (STEWRD-CAP-12, Story 30.5).
 - `one-front-door` row 6 ("triage — keep or drop?") — closed: utility-skills, manticore adopted;
   labs by consent; module-template authoring-tool-only (52.1).
 
