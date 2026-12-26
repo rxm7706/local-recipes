@@ -664,7 +664,6 @@ fold-exemption:
 
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/
-- companion — ../../architecture/architecture-pyforge-steward-2026-07-25/ARCHITECTURE-SPINE.md
 - companion — pyforge-steward/install-matrix.md
 - companion — pyforge-steward/adoption-register.md
 - companion — pyforge-steward/release-cadence.md
@@ -680,7 +679,7 @@ fold-exemption:
 - companion — pyforge-unifying-strategy/stack.md
 - companion — pyforge-unifying-strategy/architecture-diagrams.md
 - companion — pyforge-unifying-strategy/console-parity-inventory.md
-- companion — ../../research/technical-pyforge-unifying-strategy-research-2026-08-24.md
+- companion — technical-pyforge-unifying-strategy-research-2026-08-24/technical-pyforge-unifying-strategy-research-2026-08-24.md
 - technical — research/technical-pyforge-unifying-strategy-airgap-delivery-2026-08-24.md
 - technical — research/technical-pyforge-unifying-strategy-dependency-currency-2026-08-24.md
 - technical — research/technical-pyforge-unifying-strategy-mcp-runtime-2026-08-24.md

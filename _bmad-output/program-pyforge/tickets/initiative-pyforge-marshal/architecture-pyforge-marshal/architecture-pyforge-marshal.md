@@ -845,10 +845,9 @@ Part 5 source of truth:
 
 Existing repo docs:
 - [CLAUDE.md](../../../../../CLAUDE.md)
-- [project-context.md](../project-context.md)
 - [SYNC-RUNBOOK.md](../SYNC-RUNBOOK.md) — the detector→remedy procedure for keeping these artifacts honest
 - [.claude/skills/conda-forge-expert/SKILL.md](../../../../../.claude/skills/conda-forge-expert/SKILL.md)
 - [.claude/skills/conda-forge-expert/CHANGELOG.md](../../../../../.claude/skills/conda-forge-expert/CHANGELOG.md)
-- [docs/reference/mcp-server-architecture.md](../../../../../docs/reference/mcp-server-architecture.md)
+- [docs/explanation/mcp-server-architecture.md](../../../../../docs/explanation/mcp-server-architecture.md)
 - [docs/explanation/enterprise-deployment.md](../../../../../docs/explanation/enterprise-deployment.md)
 - [docs/reference/library-llms-full.md](../../../../../docs/reference/library-llms-full.md)

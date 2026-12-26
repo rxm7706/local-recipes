@@ -270,7 +270,6 @@ This regenerated gate found **0 blocking gaps** and **3 non-blocking should-fix 
 - [architecture-conda-forge-atlas.md](../architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) — Part 2: schema v28, 22 phases, 21 tables + 4 views
 - [architecture-mcp-server.md](../architecture-mcp-server/architecture-mcp-server.md) — Part 3: 42 tools across 3 surfaces
 - [validation-report-PRD.md](../validation-report-PRD.md) — PRD-internal validation
-- [project-context.md](../project-context.md) — last_synced_skill_version v8.41.0, 63 rules
 - [project-parts.json](../project-parts.json) — machine-readable part inventory
 - [index.md](../index.md) — navigator
 

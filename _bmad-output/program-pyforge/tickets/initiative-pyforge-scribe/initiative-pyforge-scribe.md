@@ -170,8 +170,8 @@ fold-exemption:
 
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/
-- companion — ../../architecture/architecture-pyforge-scribe-2026-07-25/ARCHITECTURE-SPINE.md
-- companion — ../../prds/prd-pyforge-scribe-2026-07-25/prd.md
+- companion — architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md
+- companion — prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md
 - companion — glossary.md
 - companion — contract.md
 - companion — capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, each capability's former line text, intent and Success

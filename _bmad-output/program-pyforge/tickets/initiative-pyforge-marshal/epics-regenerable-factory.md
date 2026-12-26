@@ -671,4 +671,4 @@ Parts 1–4 at the shape level; Part 5's *products* consume Parts 1–3 at runti
 - [PRD.md](./PRD.md) — product requirements (drives epic priorities)
 - [architecture.md](./architecture-pyforge-marshal/architecture-pyforge-marshal.md) — unified architecture (drives build order)
 - [index.md](./index.md) — navigator (orientation for new contributors)
-- [project-context.md](../project-context.md) — foundational rules (must be re-authored by E11.S2)
+- [AGENTS.md](../../../../AGENTS.md) — foundational rules (the `bmad:context` block)

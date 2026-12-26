@@ -105,10 +105,10 @@ __all__ = (
 
 # === gather_dream_chain =======================================================
 #
-# Ported from scripts/dream_chain_check.py -- see that script's own module
-# docstring for the full four-invariant rationale (INV-0 every Spec declares
-# owner-dream, INV-1 every Dream has a Spec, INV-2 the chain follows the owner,
-# INV-3 the sharded planning tree).
+# The four invariants (INV-0 every Spec declares owner-dream, INV-1 every Dream
+# has a Spec, INV-2 the chain follows the owner, INV-3 the sharded planning
+# tree) are stated, each with its rationale, in
+# _bmad-output/EXEMPLAR-STANDARD.md, section "The invariants".
 
 #: Fallback when ``guild-roster.json`` is unreadable -- the roster's
 #: ``guild_dreams``, not a parallel source of truth (Story 21.4); held to it by

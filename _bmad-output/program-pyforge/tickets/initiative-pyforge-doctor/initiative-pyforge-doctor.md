@@ -229,7 +229,7 @@ covers-dreams:
 
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/
-- companion — ../../architecture/architecture-pyforge-doctor-2026-07-25/ARCHITECTURE-SPINE.md
+- companion — architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
 - companion — live-proof-surfaces.md
 - companion — glossary.md
 - companion — contract.md

@@ -820,7 +820,7 @@ tagged inline):
 
 ## 13. References
 
-- Contract: `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` (v5.6).
+- Contract: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`.
 - Groundtruth: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/intake-groundtruth-2026-07-17.md`.
 - Companion: `addendum.md` (this workspace) — rejected alternatives,
   null-alternative record, exit-ramp detail, verify-task inventory.
