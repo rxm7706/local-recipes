@@ -285,56 +285,56 @@
             "other"
           ],
           "last_exported": "2026-08-26",
-          "status": "archived"
+          "status": "deprecated"
         },
         "0.1.1": {
           "ides": [
             "other"
           ],
           "last_exported": "2026-11-18",
-          "status": "archived"
+          "status": "deprecated"
         },
         "0.1.2": {
           "ides": [
             "other"
           ],
           "last_exported": "2026-11-25",
-          "status": "archived"
+          "status": "deprecated"
         },
         "0.1.3": {
           "ides": [
             "other"
           ],
           "last_exported": "2026-11-28",
-          "status": "archived"
+          "status": "deprecated"
         },
         "0.1.4": {
           "ides": [
             "other"
           ],
           "last_exported": "2026-11-28",
-          "status": "archived"
+          "status": "deprecated"
         },
         "0.1.5": {
           "ides": [
             "other"
           ],
           "last_exported": "2026-11-30",
-          "status": "archived"
+          "status": "deprecated"
         },
         "0.1.6": {
           "ides": [
             "other"
           ],
           "last_exported": "2026-12-03",
-          "status": "archived"
+          "status": "deprecated"
         },
         "0.1.7": {
           "ides": [
             "other"
           ],
           "last_exported": "2026-12-03",
-          "status": "archived"
+          "status": "deprecated"
         },
         "0.1.8": {
           "ides": [
@@ -413,5 +413,5 @@
       }
     }
   },
-  "updated_at": "2026-12-18T05:58:16.695245+00:00"
+  "updated_at": "2026-12-26T15:50:27.341602+00:00"
 }
