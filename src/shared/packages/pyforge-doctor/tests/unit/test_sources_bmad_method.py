@@ -84,7 +84,7 @@ _CORE_SOURCE = "bmad-code-org/BMAD-METHOD"
 #: holds its ``[bmod]`` table (``modules.yaml``'s ``record``: a module of one skill is its own record).
 _V7_MODULES: dict[str, tuple[str, ...]] = {
     "core-tools": ("bmad", "bmod-core-tools"),
-    "method": ("bmad-build", "bmod-method"),
+    "method": ("bmad-agent-dev", "bmod-method"),
     "toolsmith": ("bmad-toolsmith", "bmod-toolsmith"),
     "creative": ("bmad-creative-agent-director",),
     "founder": ("bmad-founder-agent-advisor",),
@@ -147,23 +147,23 @@ def _write_installed(
 
 _PIXI_SINGLE = """
 [feature.python.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 """
 
 _PIXI_TWO_TABLES_SAME_FLOOR = """
 [feature.python.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 
 [feature.local-recipes.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 """
 
 _PIXI_TWO_TABLES_DIFFERENT_FLOORS = """
 [feature.python.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 
 [feature.local-recipes.dependencies]
-bmad-method = ">=6.12.0"
+bmad-method = ">=7.12.0"
 """
 
 _PIXI_NO_BMAD_METHOD = """
@@ -173,7 +173,7 @@ pixi = ">=1.0"
 
 _PIXI_UNPARSEABLE_EQUALS = """
 [feature.python.dependencies]
-bmad-method = "==6.11.0"
+bmad-method = "==7.11.0"
 """
 
 _PIXI_UNPARSEABLE_STAR = """
@@ -187,9 +187,9 @@ bmad-method = ">=7.2.0,<8"
 """
 
 #: Installed versions, written as a v7 lock and records by ``_write_installed``.
-_INSTALLED_610 = "6.10.0"
-_INSTALLED_611 = "6.11.0"
-_INSTALLED_612 = "6.12.0"
+_INSTALLED_710 = "7.10.0"
+_INSTALLED_711 = "7.11.0"
+_INSTALLED_712 = "7.12.0"
 
 
 # --- Real drift (today's live shape) -----------------------------------------
@@ -199,7 +199,7 @@ def test_installed_behind_declared_floor_reports_one_warn_naming_both_versions(
     tmp_path: Path,
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     findings = bmad_method.gather(tmp_path)
 
@@ -207,13 +207,13 @@ def test_installed_behind_declared_floor_reports_one_warn_naming_both_versions(
     finding = findings[0]
     assert finding.source is Source.BMAD_METHOD_VERSION_DRIFT
     assert finding.status is DoctorStatus.WARN
-    assert "6.10.0" in finding.message
-    assert "6.11.0" in finding.message
+    assert "7.10.0" in finding.message
+    assert "7.11.0" in finding.message
     assert finding.evidence == {
-        "installed": "6.10.0",
-        "declared_floor": ">=6.11.0",
+        "installed": "7.10.0",
+        "declared_floor": ">=7.11.0",
         "declared_floor_table": "feature.python.dependencies",
-        "locked_refs": {"core-tools": "v6.10.0"},
+        "locked_refs": {"core-tools": "v7.10.0"},
     }
 
 
@@ -222,7 +222,7 @@ def test_installed_behind_declared_floor_reports_one_warn_naming_both_versions(
 
 def test_installed_equal_to_declared_floor_reports_one_ok(tmp_path: Path) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
 
     findings = bmad_method.gather(tmp_path)
 
@@ -230,12 +230,12 @@ def test_installed_equal_to_declared_floor_reports_one_ok(tmp_path: Path) -> Non
     finding = findings[0]
     assert finding.source is Source.BMAD_METHOD_VERSION_DRIFT
     assert finding.status is DoctorStatus.OK
-    assert "6.11.0" in finding.message
+    assert "7.11.0" in finding.message
 
 
 def test_installed_ahead_of_declared_floor_reports_one_ok(tmp_path: Path) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_612)
+    _write_installed(tmp_path, _INSTALLED_712)
 
     findings = bmad_method.gather(tmp_path)
 
@@ -248,27 +248,27 @@ def test_installed_ahead_of_declared_floor_reports_one_ok(tmp_path: Path) -> Non
 
 def test_two_tables_same_floor_treated_as_one_floor(tmp_path: Path) -> None:
     _write_pixi(tmp_path, _PIXI_TWO_TABLES_SAME_FLOOR)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
 
     findings = bmad_method.gather(tmp_path)
 
     assert len(findings) == 1
     assert findings[0].status is DoctorStatus.OK
-    assert findings[0].evidence["declared_floor"] == ">=6.11.0"
+    assert findings[0].evidence["declared_floor"] == ">=7.11.0"
 
 
 def test_two_tables_different_floors_uses_the_maximum(tmp_path: Path) -> None:
     _write_pixi(tmp_path, _PIXI_TWO_TABLES_DIFFERENT_FLOORS)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
 
     findings = bmad_method.gather(tmp_path)
 
     assert len(findings) == 1
     finding = findings[0]
-    # installed 6.11.0 is behind the MAX floor (6.12.0), even though it
+    # installed 7.11.0 is behind the MAX floor (7.12.0), even though it
     # satisfies the lower of the two declared floors.
     assert finding.status is DoctorStatus.WARN
-    assert finding.evidence["declared_floor"] == ">=6.12.0"
+    assert finding.evidence["declared_floor"] == ">=7.12.0"
 
 
 # --- pixi.toml missing bmad-method entirely --------------------------------------
@@ -278,7 +278,7 @@ def test_pixi_toml_missing_bmad_method_entirely_reports_one_warn(
     tmp_path: Path,
 ) -> None:
     _write_pixi(tmp_path, _PIXI_NO_BMAD_METHOD)
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     findings = bmad_method.gather(tmp_path)
 
@@ -293,7 +293,7 @@ def test_pixi_toml_missing_bmad_method_entirely_reports_one_warn(
 
 
 def test_missing_pixi_toml_reports_one_warn(tmp_path: Path) -> None:
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     findings = bmad_method.gather(tmp_path)
 
@@ -319,14 +319,14 @@ def test_a_missing_lock_is_one_unevaluable_warn_and_no_ok_row(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, offline: bool
 ) -> None:
     # Story 83.9 Then: a missing lock is one bmad-method-version-drift-unevaluable WARN and no OK row -- even with
-    # upstream reachable and a suite member installed, nothing else is reported; a v6 manifest beside it is not read.
+    # upstream reachable and a suite member installed, nothing else is reported; an installer manifest beside it is not read.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
     (tmp_path / "_bmad" / "_config").mkdir(parents=True)
     (tmp_path / "_bmad" / "_config" / "manifest.yaml").write_text(
-        "installation:\n  version: 6.11.0\n", encoding="utf-8"
+        "installation:\n  version: 7.11.0\n", encoding="utf-8"
     )
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0), "bmad-loop": (0, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0), "bmad-loop": (0, 11, 0)})
 
     _assert_one_unevaluable(bmad_method.gather(tmp_path, offline=offline), "skills-lock.json cannot be read")
 
@@ -373,7 +373,7 @@ def test_an_unreadable_lock_is_one_unevaluable_warn_and_no_ok_row(tmp_path: Path
 
 def test_equals_constraint_form_reports_one_warn(tmp_path: Path) -> None:
     _write_pixi(tmp_path, _PIXI_UNPARSEABLE_EQUALS)
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     findings = bmad_method.gather(tmp_path)
 
@@ -383,7 +383,7 @@ def test_equals_constraint_form_reports_one_warn(tmp_path: Path) -> None:
 
 def test_star_constraint_form_reports_one_warn(tmp_path: Path) -> None:
     _write_pixi(tmp_path, _PIXI_UNPARSEABLE_STAR)
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     findings = bmad_method.gather(tmp_path)
 
@@ -399,12 +399,12 @@ _ALL_MODULES = tuple(_V7_MODULES)
 
 def test_a_v7_2_0_floor_and_a_lock_at_v7_2_0_reports_nothing(tmp_path: Path) -> None:
     # Story 83.9 Then: a floor of >=7.2.0,<8 with a lock at v7.2.0 reports nothing -- one OK row and no WARN, and a
-    # stale v6 manifest left beside the tree is not read.
+    # stale installer manifest left beside the tree is not read.
     _write_pixi(tmp_path, _PIXI_V7)
     _write_installed(tmp_path, "7.2.0", modules=_ALL_MODULES)
     (tmp_path / "_bmad" / "_config").mkdir(parents=True)
     (tmp_path / "_bmad" / "_config" / "manifest.yaml").write_text(
-        "installation:\n  version: 6.10.0\n", encoding="utf-8"
+        "installation:\n  version: 7.10.0\n", encoding="utf-8"
     )
 
     findings = bmad_method.gather(tmp_path)
@@ -595,8 +595,8 @@ def test_installed_behind_latest_upstream_reports_second_warn_naming_both_versio
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_610)
-    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (6, 12, 0))
+    _write_installed(tmp_path, _INSTALLED_710)
+    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (7, 12, 0))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -605,9 +605,9 @@ def test_installed_behind_latest_upstream_reports_second_warn_naming_both_versio
     assert upstream.source is Source.BMAD_METHOD_VERSION_DRIFT
     assert upstream.check == "bmad-method-upstream-drift"
     assert upstream.status is DoctorStatus.WARN
-    assert "6.10.0" in upstream.message
-    assert "6.12.0" in upstream.message
-    assert upstream.evidence == {"installed": "6.10.0", "latest_upstream": "6.12.0"}
+    assert "7.10.0" in upstream.message
+    assert "7.12.0" in upstream.message
+    assert upstream.evidence == {"installed": "7.10.0", "latest_upstream": "7.12.0"}
 
 
 def test_installed_meets_declared_floor_but_behind_latest_upstream_reports_ok_plus_warn(
@@ -617,8 +617,8 @@ def test_installed_meets_declared_floor_but_behind_latest_upstream_reports_ok_pl
     # meets pixi.toml's declared floor) while CAP-2 still reports drift
     # against the further-ahead actual latest upstream release.
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (6, 12, 0))
+    _write_installed(tmp_path, _INSTALLED_711)
+    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (7, 12, 0))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -631,8 +631,8 @@ def test_installed_meets_declared_floor_but_behind_latest_upstream_reports_ok_pl
 
 def test_installed_equal_to_latest_upstream_reports_second_ok(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (6, 11, 0))
+    _write_installed(tmp_path, _INSTALLED_711)
+    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (7, 11, 0))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -644,8 +644,8 @@ def test_installed_equal_to_latest_upstream_reports_second_ok(tmp_path: Path, mo
 def test_installed_ahead_of_latest_upstream_reports_second_ok(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # A pre-release/dev install ahead of the latest published release.
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_612)
-    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (6, 11, 0))
+    _write_installed(tmp_path, _INSTALLED_712)
+    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (7, 11, 0))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -658,7 +658,7 @@ def test_upstream_fetch_failure_leaves_exactly_the_one_cap1_finding(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
     monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: None)
 
     findings = bmad_method.gather(tmp_path)
@@ -677,23 +677,23 @@ def test_gather_exercises_the_real_fetch_helper_end_to_end(tmp_path: Path, monke
     monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", _real_fetch_latest_upstream_version)
     _stub_urlopen(
         monkeypatch,
-        json.dumps({"name": "bmad-method", "version": "6.12.0"}).encode(),
+        json.dumps({"name": "bmad-method", "version": "7.12.0"}).encode(),
     )
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     findings = bmad_method.gather(tmp_path)
 
     assert len(findings) == 2
     assert findings[1].check == "bmad-method-upstream-drift"
-    assert findings[1].evidence == {"installed": "6.10.0", "latest_upstream": "6.12.0"}
+    assert findings[1].evidence == {"installed": "7.10.0", "latest_upstream": "7.12.0"}
 
 
 def test_broken_cap1_inputs_never_reach_the_fetch_helper(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # I/O matrix: when CAP-1's own inputs are broken (missing pixi.toml),
     # degrade_on_exception fires before _gather ever reaches the fetch call
     # -- the network helper must not be invoked at all.
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     def _unreachable(**_):
         raise AssertionError("_fetch_latest_upstream_version must not be called")
@@ -740,9 +740,9 @@ def test_fetch_latest_upstream_version_returns_parsed_tuple_on_success(
 ) -> None:
     _stub_urlopen(
         monkeypatch,
-        json.dumps({"name": "bmad-method", "version": "6.12.0"}).encode(),
+        json.dumps({"name": "bmad-method", "version": "7.12.0"}).encode(),
     )
-    assert _real_fetch_latest_upstream_version() == (6, 12, 0)
+    assert _real_fetch_latest_upstream_version() == (7, 12, 0)
 
 
 def test_fetch_latest_upstream_version_folds_http_error_to_none(
@@ -834,7 +834,7 @@ def test_fetch_latest_upstream_version_passes_through_a_custom_timeout(
 
     def _urlopen(url: str, timeout: float | None = None):
         seen["timeout"] = timeout
-        return _FakeUrlopenResponse(json.dumps({"name": "bmad-method", "version": "6.12.0"}).encode())
+        return _FakeUrlopenResponse(json.dumps({"name": "bmad-method", "version": "7.12.0"}).encode())
 
     monkeypatch.setattr(bmad_method.urllib.request, "urlopen", _urlopen)
     _real_fetch_latest_upstream_version(timeout=1.5)
@@ -846,12 +846,12 @@ def test_fetch_latest_upstream_version_passes_through_a_custom_timeout(
 
 def test_parse_version_rejects_non_three_part_string() -> None:
     with pytest.raises(ValueError):
-        bmad_method._parse_version("6.11")
+        bmad_method._parse_version("7.11")
 
 
 def test_parse_version_rejects_non_digit_segment() -> None:
     with pytest.raises(ValueError):
-        bmad_method._parse_version("6.x.0")
+        bmad_method._parse_version("7.x.0")
 
 
 def test_parse_version_rejects_a_leading_minus_sign() -> None:
@@ -870,27 +870,27 @@ def test_declared_floors_reads_the_top_level_dependencies_table() -> None:
     # No fixture elsewhere in this file declares bmad-method OUTSIDE a
     # [feature.*.dependencies] table -- this exercises that first branch
     # directly (review finding: it was previously unexercised).
-    data = {"dependencies": {"bmad-method": ">=6.11.0"}}
-    assert bmad_method._declared_floors(data) == [(6, 11, 0)]
+    data = {"dependencies": {"bmad-method": ">=7.11.0"}}
+    assert bmad_method._declared_floors(data) == [(7, 11, 0)]
 
 
 def test_declared_floors_picks_max_across_tables() -> None:
     data = {
         "feature": {
-            "python": {"dependencies": {"bmad-method": ">=6.11.0"}},
-            "local-recipes": {"dependencies": {"bmad-method": ">=6.12.0"}},
+            "python": {"dependencies": {"bmad-method": ">=7.11.0"}},
+            "local-recipes": {"dependencies": {"bmad-method": ">=7.12.0"}},
         }
     }
-    assert bmad_method._declared_floors(data) == [(6, 11, 0), (6, 12, 0)]
+    assert bmad_method._declared_floors(data) == [(7, 11, 0), (7, 12, 0)]
 
 
 def test_declared_floors_reads_top_level_target_scoped_tables() -> None:
     data = {
         "target": {
-            "linux-64": {"dependencies": {"bmad-method": ">=6.11.0"}},
+            "linux-64": {"dependencies": {"bmad-method": ">=7.11.0"}},
         }
     }
-    assert bmad_method._declared_floors(data) == [(6, 11, 0)]
+    assert bmad_method._declared_floors(data) == [(7, 11, 0)]
 
 
 def test_declared_floors_reads_feature_target_scoped_tables() -> None:
@@ -902,12 +902,12 @@ def test_declared_floors_reads_feature_target_scoped_tables() -> None:
         "feature": {
             "local-recipes": {
                 "target": {
-                    "win-64": {"dependencies": {"bmad-method": ">=6.13.0"}},
+                    "win-64": {"dependencies": {"bmad-method": ">=7.13.0"}},
                 },
             },
         },
     }
-    assert bmad_method._declared_floors(data) == [(6, 13, 0)]
+    assert bmad_method._declared_floors(data) == [(7, 13, 0)]
 
 
 # --- suite upstream comparison (Story 14.1, CAP-4) ------------------------------
@@ -924,17 +924,17 @@ _TEA = "bmad-method-test-architecture-enterprise"
 # never compared by the suite pass), so only the key names matter here.
 _PIXI_SUITE_PRE_UPDATE = """
 [feature.python.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 
 [feature.local-recipes.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 bmad-loop = ">=0.11.0"
 bmad-method-test-architecture-enterprise = ">=1.23.2"
 """
 
 _PIXI_SUITE_THREE = """
 [feature.python.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 
 [feature.local-recipes.dependencies]
 bmad-builder = ">=2.2.1"
@@ -1000,13 +1000,13 @@ def test_2026_08_21_pre_update_fixture_names_bmad_loop_and_tea(tmp_path: Path, m
     # CAP-4 -- bmad-loop 0.9.0 vs upstream 0.11.0, TEA 1.19.1 vs 1.23.2 --
     # must produce exactly the two suite WARNs a human had to find by hand.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.19.1")
     _stub_fetch_by_package(
         monkeypatch,
         {
-            "bmad-method": (6, 11, 0),
+            "bmad-method": (7, 11, 0),
             "bmad-loop": (0, 11, 0),
             _TEA: (1, 23, 2),
         },
@@ -1050,13 +1050,13 @@ def test_all_suite_packages_current_reports_exactly_one_suite_ok_naming_count(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.23.2")
     _stub_fetch_by_package(
         monkeypatch,
         {
-            "bmad-method": (6, 11, 0),
+            "bmad-method": (7, 11, 0),
             "bmad-loop": (0, 11, 0),
             _TEA: (1, 23, 2),
         },
@@ -1080,7 +1080,7 @@ def test_mixed_suite_one_behind_one_current_reports_only_the_warn(
     # accompany it (a guard bug confined to the mixed branch would swallow
     # the WARN behind an OK while every single-outcome test stays green).
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.23.2")
     _stub_fetch_by_package(
@@ -1109,7 +1109,7 @@ def test_equal_release_triple_with_dev_suffix_counts_as_current(
     # Comparison is release-triple only: installed 1.2.2.dev0 vs upstream
     # 1.2.2 is CURRENT (warn-only signal, biased against false warns).
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "1.2.2.dev0")
     _stub_fetch_by_package(monkeypatch, {"bmad-loop": (1, 2, 2)})
 
@@ -1126,7 +1126,7 @@ def test_every_fetch_failing_is_byte_identical_to_cap1_only(tmp_path: Path, monk
     # present, every fetch (core AND suite) folds to None -- output is
     # exactly today's CAP-1-only shape, no suite Finding, no error.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.19.1")
     _stub_fetch_by_package(monkeypatch, {})
@@ -1141,12 +1141,12 @@ def test_every_fetch_failing_is_byte_identical_to_cap1_only(tmp_path: Path, monk
     assert finding.source is Source.BMAD_METHOD_VERSION_DRIFT
     assert finding.check == "bmad-method-version-drift"
     assert finding.status is DoctorStatus.OK
-    assert finding.message == ("installed bmad-method 6.11.0 meets pixi.toml's declared floor >=6.11.0")
+    assert finding.message == ("installed bmad-method 7.11.0 meets pixi.toml's declared floor >=7.11.0")
     assert finding.evidence == {
-        "installed": "6.11.0",
-        "declared_floor": ">=6.11.0",
+        "installed": "7.11.0",
+        "declared_floor": ">=7.11.0",
         "declared_floor_table": "feature.python.dependencies",
-        "locked_refs": {"core-tools": "v6.11.0"},
+        "locked_refs": {"core-tools": "v7.11.0"},
     }
     assert [f.evidence["package"] for f in floor_findings] == ["bmad-loop", _TEA]
     assert {f.check for f in floor_findings} == {"bmad-suite-floor-drift"}
@@ -1158,7 +1158,7 @@ def test_one_package_missing_from_npm_is_skipped_others_compared(
     # I/O matrix "404": TEA's fetch folds to None, bmad-loop's resolves --
     # per-package fail-open, so only bmad-loop is compared.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.19.1")
     _stub_fetch_by_package(monkeypatch, {"bmad-loop": (0, 11, 0)})
@@ -1176,7 +1176,7 @@ def test_suite_pass_still_runs_when_cap2_core_fetch_fails(tmp_path: Path, monkey
     # return (drift_finding,) alone -- the suite pass is independent and
     # its findings must ride that return too.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _stub_fetch_by_package(monkeypatch, {"bmad-loop": (0, 11, 0)})
 
@@ -1194,7 +1194,7 @@ def test_no_pixi_envs_directory_issues_zero_suite_fetches(tmp_path: Path, monkey
     # I/O matrix "fresh clone/CI": pins present, no .pixi at all -- the
     # only fetch issued is CAP-2's own core query, never a suite one.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     calls: list[str] = []
     _stub_fetch_by_package(monkeypatch, {}, calls=calls)
 
@@ -1214,7 +1214,7 @@ def test_no_suite_pins_besides_the_core_yields_no_suite_finding(
     # is empty and no suite fetch is issued (derive-don't-declare: the pins
     # are the contract, not whatever happens to be installed).
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     calls: list[str] = []
     _stub_fetch_by_package(monkeypatch, {"bmad-loop": (0, 11, 0)}, calls=calls)
@@ -1233,7 +1233,7 @@ def test_unparseable_installed_version_skips_that_package_silently(
     # I/O matrix "weird filename": bmad-loop-garbage-<build>.json parses to
     # no release triple -- that package is skipped (no fetch, no finding).
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "garbage")
     calls: list[str] = []
     _stub_fetch_by_package(monkeypatch, {"bmad-loop": (0, 11, 0)}, calls=calls)
@@ -1251,7 +1251,7 @@ def test_suite_deadline_exhausted_mid_loop_skips_the_remaining_packages(
     # (Story 19.1-bumped) 15s budget -- findings appear only for the
     # packages actually checked.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.19.1")
 
@@ -1287,7 +1287,7 @@ def test_suite_per_fetch_timeout_is_min_of_remaining_budget_and_ceiling(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_THREE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-builder", "2.2.1")
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.23.2")
@@ -1329,7 +1329,7 @@ def test_suite_pass_internal_failure_never_degrades_cap1(tmp_path: Path, monkeyp
     # it folds to "adds nothing" -- it must never reach the outer
     # degrade_on_exception and collapse CAP-1's already-computed Finding.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
 
     def _boom(pixi_data: dict) -> tuple[str, ...]:
         raise RuntimeError("kaboom")
@@ -1350,7 +1350,7 @@ def test_parse_release_triple_parses_plain_and_suffixed_versions() -> None:
     assert bmad_method._parse_release_triple("0.11.0") == (0, 11, 0)
     assert bmad_method._parse_release_triple("1.2.2.dev0") == (1, 2, 2)
     assert bmad_method._parse_release_triple("3.1.0rc1") == (3, 1, 0)
-    assert bmad_method._parse_release_triple(" 6.11.0 ") == (6, 11, 0)
+    assert bmad_method._parse_release_triple(" 7.11.0 ") == (7, 11, 0)
     # A conda epoch prefix is tolerated and ignored for the triple (review
     # finding: rejecting it would permanently exempt the package).
     assert bmad_method._parse_release_triple("1!0.9.0") == (0, 9, 0)
@@ -1369,7 +1369,7 @@ def test_suite_packages_derives_from_every_table_excluding_the_core() -> None:
         "feature": {
             "python": {
                 "dependencies": {
-                    "bmad-method": ">=6.11.0",  # the core: excluded
+                    "bmad-method": ">=7.11.0",  # the core: excluded
                     "bmad-loop": ">=0.11.0",
                     "pixi": ">=1.0",  # not bmad-*: excluded
                 }
@@ -1475,10 +1475,10 @@ def test_fetch_latest_upstream_version_defaults_to_the_core_package_url(
 
     def _urlopen(url: str, timeout: float | None = None) -> _FakeUrlopenResponse:
         seen["url"] = url
-        return _FakeUrlopenResponse(json.dumps({"name": "bmad-method", "version": "6.12.0"}).encode())
+        return _FakeUrlopenResponse(json.dumps({"name": "bmad-method", "version": "7.12.0"}).encode())
 
     monkeypatch.setattr(bmad_method.urllib.request, "urlopen", _urlopen)
-    assert _real_fetch_latest_upstream_version() == (6, 12, 0)
+    assert _real_fetch_latest_upstream_version() == (7, 12, 0)
     assert seen["url"] == "https://registry.npmjs.org/bmad-method/latest"
 
 
@@ -1969,10 +1969,10 @@ def test_dw_14_1_1_bmad_loop_npm_invisible_resolves_via_github(tmp_path: Path, m
     # mapping -- the fallback must resolve it and produce the SAME WARN
     # shape CAP-4's own npm-sourced WARN already produces.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_recipe_yaml(tmp_path, "bmad-loop", _RECIPE_GITHUB_BMAD_LOOP)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0), "bmad-loop": (0, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0), "bmad-loop": (0, 11, 0)})
 
     findings = bmad_method.gather(tmp_path)
 
@@ -1998,13 +1998,13 @@ def test_github_primary_skips_npm_when_registry_is_github(tmp_path: Path, monkey
     # Story 19.1: github-canonical packages query GitHub only -- never npm,
     # even when a stale npm stub would have looked "current".
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
     _write_recipe_yaml(tmp_path, "bmad-loop", _RECIPE_GITHUB_BMAD_LOOP)
     calls: list[str] = []
     _stub_fetch_by_package(
         monkeypatch,
-        {"bmad-method": (6, 11, 0), "bmad-loop": (0, 11, 0)},
+        {"bmad-method": (7, 11, 0), "bmad-loop": (0, 11, 0)},
         calls=calls,
     )
 
@@ -2022,9 +2022,9 @@ def test_github_not_queried_when_no_recipe_yaml_mapping_exists(tmp_path: Path, m
     # anywhere under this fixture root -- the fallback must not fire, and
     # bmad-loop stays unchecked exactly as it did before this story.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
 
     def _unreachable(**_):
         raise AssertionError("_fetch_latest_github_release must not be called")
@@ -2046,7 +2046,7 @@ def test_github_resolve_skipped_when_shared_budget_already_exhausted(
     # Story 19.1: a slow github-primary resolve consumes the whole shared
     # 15s budget -- remaining packages are skipped unbudgeted.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.19.1")
     _write_recipe_yaml(tmp_path, "bmad-loop", _RECIPE_GITHUB_BMAD_LOOP)
@@ -2063,14 +2063,14 @@ def test_github_resolve_skipped_when_shared_budget_already_exhausted(
     ) -> tuple[int, int, int] | None:
         resolve_calls.append(package)
         if package == "bmad-method":
-            return (6, 11, 0)
+            return (7, 11, 0)
         clock.now += 15.0
         return (0, 11, 0) if package == "bmad-loop" else None
 
     monkeypatch.setattr(
         bmad_method,
         "_fetch_latest_upstream_version",
-        lambda **_: (6, 11, 0),
+        lambda **_: (7, 11, 0),
     )
     monkeypatch.setattr(bmad_method, "_resolve_upstream_latest", _slow_resolve)
 
@@ -2090,13 +2090,13 @@ def test_packages_checked_rises_when_npm_invisible_package_resolves_via_github(
     # via npm directly -- both current -- packages_checked must count BOTH,
     # rising from the pre-story "1 checked of 2 watched" shape.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.23.2")
     _write_recipe_yaml(tmp_path, "bmad-loop", _RECIPE_GITHUB_BMAD_LOOP)
     _stub_fetch_by_package(
         monkeypatch,
-        {"bmad-method": (6, 11, 0), "bmad-loop": (0, 11, 0), _TEA: (1, 23, 2)},
+        {"bmad-method": (7, 11, 0), "bmad-loop": (0, 11, 0), _TEA: (1, 23, 2)},
     )
 
     findings = bmad_method.gather(tmp_path)
@@ -2111,16 +2111,16 @@ def test_packages_checked_rises_when_npm_invisible_package_resolves_via_github(
 # --- channel and recipe staleness (Story 15.2, spec-15-2) -----------------------
 
 
-_RECIPE_CONTEXT_611 = """
+_RECIPE_CONTEXT_711 = """
 context:
   name: bmad-method
-  version: "6.11.0"
+  version: "7.11.0"
 """
 
-_RECIPE_CONTEXT_610 = """
+_RECIPE_CONTEXT_710 = """
 context:
   name: bmad-method
-  version: "6.10.0"
+  version: "7.10.0"
 """
 
 _RECIPE_CONTEXT_MISSING_VERSION = """
@@ -2146,8 +2146,8 @@ context:
 
 
 def test_recipe_version_returns_parsed_triple_on_a_hit(tmp_path: Path) -> None:
-    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_611)
-    assert bmad_method._recipe_version(tmp_path, "bmad-method") == (6, 11, 0)
+    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_711)
+    assert bmad_method._recipe_version(tmp_path, "bmad-method") == (7, 11, 0)
 
 
 def test_recipe_version_returns_none_when_recipe_yaml_is_missing(
@@ -2188,8 +2188,8 @@ def test_recipe_version_returns_none_on_a_non_string_unparseable_version(
 def test_fetch_channel_version_returns_parsed_tuple_on_success(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    _stub_urlopen(monkeypatch, json.dumps({"latest_version": "6.3.0"}).encode())
-    assert _real_fetch_channel_version(package="bmad-method") == (6, 3, 0)
+    _stub_urlopen(monkeypatch, json.dumps({"latest_version": "7.3.0"}).encode())
+    assert _real_fetch_channel_version(package="bmad-method") == (7, 3, 0)
 
 
 def test_fetch_channel_version_builds_the_channel_and_package_url(
@@ -2199,7 +2199,7 @@ def test_fetch_channel_version_builds_the_channel_and_package_url(
 
     def _urlopen(url: str, timeout: float | None = None) -> _FakeUrlopenResponse:
         seen["url"] = url
-        return _FakeUrlopenResponse(json.dumps({"latest_version": "6.3.0"}).encode())
+        return _FakeUrlopenResponse(json.dumps({"latest_version": "7.3.0"}).encode())
 
     monkeypatch.setattr(bmad_method.urllib.request, "urlopen", _urlopen)
     _real_fetch_channel_version(package="bmad-method")
@@ -2263,25 +2263,25 @@ def test_fetch_channel_version_passes_through_a_custom_timeout(
 
     def _urlopen(url: str, timeout: float | None = None):
         seen["timeout"] = timeout
-        return _FakeUrlopenResponse(json.dumps({"latest_version": "6.3.0"}).encode())
+        return _FakeUrlopenResponse(json.dumps({"latest_version": "7.3.0"}).encode())
 
     monkeypatch.setattr(bmad_method.urllib.request, "urlopen", _urlopen)
     _real_fetch_channel_version(package="bmad-method", timeout=1.5)
     assert seen["timeout"] == 1.5
 
 
-# --- THE 6.3.0-relic fixture: CORE channel-drift -----------------------------------
+# --- THE 7.3.0-relic fixture: CORE channel-drift -----------------------------------
 
 
-def test_the_6_3_0_relic_fixture_fires_channel_drift_warn(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_7_3_0_relic_fixture_fires_channel_drift_warn(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # THE fixture named by the story: the channel served a stale
-    # bmad-method 6.3.0 for four months while the tracked recipe had
-    # already moved to 6.11.0, with no ambient signal until this check.
+    # bmad-method 7.3.0 for four months while the tracked recipe had
+    # already moved to 7.11.0, with no ambient signal until this check.
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_611)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
-    monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (6, 3, 0))
+    _write_installed(tmp_path, _INSTALLED_711)
+    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_711)
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
+    monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (7, 3, 0))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -2291,12 +2291,12 @@ def test_the_6_3_0_relic_fixture_fires_channel_drift_warn(tmp_path: Path, monkey
     assert finding.source is Source.BMAD_METHOD_VERSION_DRIFT
     assert finding.status is DoctorStatus.WARN
     assert "bmad-method" in finding.message
-    assert "6.3.0" in finding.message
-    assert "6.11.0" in finding.message
+    assert "7.3.0" in finding.message
+    assert "7.11.0" in finding.message
     assert finding.evidence == {
         "package": "bmad-method",
-        "channel_version": "6.3.0",
-        "recipe_version": "6.11.0",
+        "channel_version": "7.3.0",
+        "recipe_version": "7.11.0",
     }
     # No recipe-upstream-drift alongside it: the recipe matches upstream.
     assert not [f for f in findings if f.check == "bmad-recipe-upstream-drift"]
@@ -2309,10 +2309,10 @@ def test_recipe_behind_upstream_fires_recipe_upstream_drift_warn(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_610)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
-    monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (6, 10, 0))
+    _write_installed(tmp_path, _INSTALLED_711)
+    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_710)
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
+    monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (7, 10, 0))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -2321,12 +2321,12 @@ def test_recipe_behind_upstream_fires_recipe_upstream_drift_warn(
     finding = recipe_drift[0]
     assert finding.status is DoctorStatus.WARN
     assert "bmad-method" in finding.message
-    assert "6.10.0" in finding.message
-    assert "6.11.0" in finding.message
+    assert "7.10.0" in finding.message
+    assert "7.11.0" in finding.message
     assert finding.evidence == {
         "package": "bmad-method",
-        "recipe_version": "6.10.0",
-        "latest_upstream": "6.11.0",
+        "recipe_version": "7.10.0",
+        "latest_upstream": "7.11.0",
     }
     # Channel matches the recipe exactly -- no channel-drift alongside it.
     assert not [f for f in findings if f.check == "bmad-channel-drift"]
@@ -2337,10 +2337,10 @@ def test_core_both_new_findings_fire_simultaneously(tmp_path: Path, monkeypatch:
     # behind recipe AND recipe behind upstream in the same gather() call --
     # only tested for a suite package before this (review pass 2, low).
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    _write_recipe_yaml(tmp_path, "bmad-method", 'context:\n  name: bmad-method\n  version: "6.10.0"\n')
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
-    monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (6, 9, 0))
+    _write_installed(tmp_path, _INSTALLED_711)
+    _write_recipe_yaml(tmp_path, "bmad-method", 'context:\n  name: bmad-method\n  version: "7.10.0"\n')
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
+    monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (7, 9, 0))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -2349,14 +2349,14 @@ def test_core_both_new_findings_fire_simultaneously(tmp_path: Path, monkeypatch:
     assert len(channel) == 1
     assert channel[0].evidence == {
         "package": "bmad-method",
-        "channel_version": "6.9.0",
-        "recipe_version": "6.10.0",
+        "channel_version": "7.9.0",
+        "recipe_version": "7.10.0",
     }
     assert len(recipe_drift) == 1
     assert recipe_drift[0].evidence == {
         "package": "bmad-method",
-        "recipe_version": "6.10.0",
-        "latest_upstream": "6.11.0",
+        "recipe_version": "7.10.0",
+        "latest_upstream": "7.11.0",
     }
 
 
@@ -2364,10 +2364,10 @@ def test_channel_recipe_upstream_all_agree_fires_neither_new_finding(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_611)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
-    monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (6, 11, 0))
+    _write_installed(tmp_path, _INSTALLED_711)
+    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_711)
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
+    monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (7, 11, 0))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -2381,8 +2381,8 @@ def test_missing_recipe_yaml_skips_both_new_findings_without_a_channel_fetch(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 12, 0)})
+    _write_installed(tmp_path, _INSTALLED_711)
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 12, 0)})
 
     def _unreachable(**_):
         raise AssertionError("_fetch_channel_version must not be called")
@@ -2396,9 +2396,9 @@ def test_missing_recipe_yaml_skips_both_new_findings_without_a_channel_fetch(
 
 def test_channel_404_skips_only_channel_drift(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_610)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
+    _write_installed(tmp_path, _INSTALLED_711)
+    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_710)
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
     # Restore the REAL _fetch_channel_version (undoing the autouse stub) so
     # this test exercises the actual urlopen-404 fold-to-None path, not just
     # the autouse default -- mirrors test_gather_exercises_the_real_fetch_
@@ -2422,8 +2422,8 @@ def test_upstream_unresolved_skips_both_new_findings(tmp_path: Path, monkeypatch
     # return None for every package -- CAP-2's own early return means the
     # CORE-level new checks are never attempted.
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_611)
+    _write_installed(tmp_path, _INSTALLED_711)
+    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_711)
 
     def _unreachable(**_):
         raise AssertionError("_fetch_channel_version must not be called")
@@ -2443,14 +2443,14 @@ def test_suite_package_with_unresolved_upstream_skips_both_new_findings(
     # at the CORE call site before this
     # (test_upstream_unresolved_skips_both_new_findings, review pass 2, low).
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_recipe_yaml(tmp_path, "bmad-loop", 'context:\n  name: bmad-loop\n  version: "0.9.0"\n')
     # bmad-loop is absent from this dict -- npm misses; no `extra` block in
     # the recipe.yaml above means the GitHub fallback misses too, so
     # `latest` stays None for bmad-loop and the package is skipped before
     # `checked += 1` is ever reached.
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
 
     def _unreachable(**_):
         raise AssertionError("_fetch_channel_version must not be called")
@@ -2474,10 +2474,10 @@ def test_channel_fetch_offline_degrades_silently_rest_of_gather_unaffected(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
-    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_611)
+    _write_installed(tmp_path, _INSTALLED_711)
+    _write_recipe_yaml(tmp_path, "bmad-method", _RECIPE_CONTEXT_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0), "bmad-loop": (0, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0), "bmad-loop": (0, 11, 0)})
     # Restore the REAL _fetch_channel_version (undoing the autouse stub) so
     # this test exercises the actual urlopen-URLError fold-to-None path.
     monkeypatch.setattr(bmad_method, "_fetch_channel_version", _real_fetch_channel_version)
@@ -2507,10 +2507,10 @@ def test_suite_package_channel_and_recipe_drift_both_fire(tmp_path: Path, monkey
     # iteration's own already-resolved `latest`, exactly like the CORE call
     # site -- a suite package can fire both new checks too, not just CORE.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
     _write_recipe_yaml(tmp_path, "bmad-loop", 'context:\n  name: bmad-loop\n  version: "0.10.0"\n')
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0), "bmad-loop": (0, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0), "bmad-loop": (0, 11, 0)})
     monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (0, 9, 0))
 
     findings = bmad_method.gather(tmp_path)
@@ -2547,10 +2547,10 @@ def test_clean_suite_upstream_axis_still_fires_ok_alongside_a_new_warn(
     # entirely (neither WARN nor OK) -- confirmed by direct repro during
     # review pass 2.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
     _write_recipe_yaml(tmp_path, "bmad-loop", 'context:\n  name: bmad-loop\n  version: "0.10.0"\n')
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0), "bmad-loop": (0, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0), "bmad-loop": (0, 11, 0)})
     # Channel matches the recipe exactly -- only ONE new finding
     # (bmad-recipe-upstream-drift) fires, isolating the regression from
     # the "both new findings fire" scenario the test above already covers.
@@ -2575,7 +2575,7 @@ def test_suite_channel_fetch_draws_from_the_same_shared_budget(tmp_path: Path, m
     # slow channel fetch for an early package can still exhaust the (now
     # doubled) pool before a later package gets its own upstream check.
     _write_pixi(tmp_path, _PIXI_SUITE_THREE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-builder", "2.2.1")
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
     _write_conda_meta(tmp_path, "default", _TEA, "1.23.2")
@@ -2607,7 +2607,7 @@ def test_suite_channel_fetch_draws_from_the_same_shared_budget(tmp_path: Path, m
         clock.now += 15.0  # exhausts the (Story 19.1-bumped) 15.0s shared budget alone
         return (2, 2, 1)
 
-    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (6, 11, 0))
+    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (7, 11, 0))
     monkeypatch.setattr(bmad_method, "_resolve_upstream_latest", _resolve)
     monkeypatch.setattr(bmad_method, "_fetch_channel_version", _slow_channel_fetch)
 
@@ -2683,7 +2683,7 @@ def test_manifest_absent_falls_back_to_pixi_bmad_pins_only() -> None:
         "feature": {
             "local-recipes": {
                 "dependencies": {
-                    "bmad-method": ">=6.11.0",
+                    "bmad-method": ">=7.11.0",
                     "bmad-loop": ">=0.11.0",
                     "bmad-method-test-architecture-enterprise": ">=1.23.2",
                 }
@@ -2703,13 +2703,13 @@ def test_builder_github_primary_ignores_stale_npm_for_recipe_upstream_drift(
         tmp_path,
         """
 [feature.python.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 
 [feature.local-recipes.dependencies]
 bmad-builder = ">=2.2.1"
 """,
     )
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-builder", "2.2.1")
     _write_recipe_yaml(tmp_path, "bmad-builder", _RECIPE_GITHUB_BUILDER)
 
@@ -2720,11 +2720,11 @@ bmad-builder = ">=2.2.1"
         timeout: float | None = None,
     ) -> tuple[int, int, int] | None:
         return {
-            "bmad-method": (6, 11, 0),
+            "bmad-method": (7, 11, 0),
             "bmad-builder": (2, 2, 2),
         }.get(package)
 
-    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (6, 11, 0))
+    monkeypatch.setattr(bmad_method, "_fetch_latest_upstream_version", lambda **_: (7, 11, 0))
     monkeypatch.setattr(bmad_method, "_resolve_upstream_latest", _resolve)
 
     findings = bmad_method.gather(tmp_path)
@@ -2743,7 +2743,7 @@ def test_unknown_registry_takes_max_of_npm_and_github(tmp_path: Path, monkeypatc
 bmad-loop = ">=0.11.0"
 """,
     )
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.10.0")
 
     npm_calls = 0
@@ -2776,7 +2776,7 @@ bmad-loop = ">=0.11.0"
 
 _PIXI_SUITE_NPM_ONLY = """
 [feature.python.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 
 [feature.local-recipes.dependencies]
 bmad-module-skill-forge = ">=2.1.0"
@@ -2784,7 +2784,7 @@ bmad-module-skill-forge = ">=2.1.0"
 
 _PIXI_SUITE_COMMIT_PINNED_ONLY = """
 [feature.python.dependencies]
-bmad-method = ">=6.11.0"
+bmad-method = ">=7.11.0"
 
 [feature.local-recipes.dependencies]
 bmad-eval-quality = ">=0.2.0"
@@ -2812,12 +2812,12 @@ extra:
 
 def test_npm_class_suite_package_warn_names_probe_class_npm(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_NPM_ONLY)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-module-skill-forge", "2.1.0")
     _write_recipe_yaml(tmp_path, "bmad-module-skill-forge", _RECIPE_NPM_REGISTRY)
     _stub_fetch_by_package(
         monkeypatch,
-        {"bmad-method": (6, 11, 0), "bmad-module-skill-forge": (2, 2, 0)},
+        {"bmad-method": (7, 11, 0), "bmad-module-skill-forge": (2, 2, 0)},
     )
 
     findings = bmad_method.gather(tmp_path)
@@ -2840,10 +2840,10 @@ def test_commit_pinned_warn_encodes_the_full_version_at_sha_message_and_evidence
     # THE Matrix fixture: context.version "0.2.0.dev0", context.commit
     # aaaa...(40 hex), stubbed HEAD sha bbbb...(40 hex) differs.
     _write_pixi(tmp_path, _PIXI_SUITE_COMMIT_PINNED_ONLY)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-eval-quality", "0.2.0.dev0")
     _write_recipe_yaml(tmp_path, "bmad-eval-quality", _RECIPE_COMMIT_PINNED)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
     monkeypatch.setattr(bmad_method, "_fetch_default_branch_head_sha", lambda **_: "b" * 40)
 
     findings = bmad_method.gather(tmp_path)
@@ -2876,13 +2876,13 @@ def test_commit_pinned_branch_never_falls_through_to_the_tag_npm_path(
     # package, it would produce a second/different Finding instead of being
     # skipped entirely.
     _write_pixi(tmp_path, _PIXI_SUITE_COMMIT_PINNED_ONLY)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-eval-quality", "0.2.0.dev0")
     _write_recipe_yaml(tmp_path, "bmad-eval-quality", _RECIPE_COMMIT_PINNED)
     calls: list[str] = []
     _stub_fetch_by_package(
         monkeypatch,
-        {"bmad-method": (6, 11, 0), "bmad-eval-quality": (99, 0, 0)},
+        {"bmad-method": (7, 11, 0), "bmad-eval-quality": (99, 0, 0)},
         calls=calls,
     )
     monkeypatch.setattr(bmad_method, "_fetch_default_branch_head_sha", lambda **_: "b" * 40)
@@ -2897,10 +2897,10 @@ def test_commit_pinned_branch_never_falls_through_to_the_tag_npm_path(
 
 def test_commit_pinned_current_no_warn_but_still_counted(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_COMMIT_PINNED_ONLY)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-eval-quality", "0.2.0.dev0")
     _write_recipe_yaml(tmp_path, "bmad-eval-quality", _RECIPE_COMMIT_PINNED)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
     monkeypatch.setattr(
         bmad_method,
         "_fetch_default_branch_head_sha",
@@ -2917,10 +2917,10 @@ def test_commit_pinned_current_no_warn_but_still_counted(tmp_path: Path, monkeyp
 
 def test_commit_pinned_missing_recipe_commit_is_unchecked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_COMMIT_PINNED_ONLY)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-eval-quality", "0.2.0.dev0")
     _write_recipe_yaml(tmp_path, "bmad-eval-quality", _RECIPE_COMMIT_PINNED_MISSING_COMMIT)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
 
     def _unreachable(**_):
         raise AssertionError("_fetch_default_branch_head_sha must not be called")
@@ -2937,10 +2937,10 @@ def test_commit_pinned_missing_recipe_commit_is_unchecked(tmp_path: Path, monkey
 
 def test_commit_pinned_missing_github_mapping_is_unchecked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_COMMIT_PINNED_ONLY)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-eval-quality", "0.2.0.dev0")
     _write_recipe_yaml(tmp_path, "bmad-eval-quality", _RECIPE_COMMIT_PINNED_MISSING_GITHUB_MAPPING)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
 
     def _unreachable(**_):
         raise AssertionError("_fetch_default_branch_head_sha must not be called")
@@ -2957,10 +2957,10 @@ def test_commit_pinned_missing_github_mapping_is_unchecked(tmp_path: Path, monke
 
 def test_commit_pinned_head_fetch_failure_is_unchecked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_COMMIT_PINNED_ONLY)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-eval-quality", "0.2.0.dev0")
     _write_recipe_yaml(tmp_path, "bmad-eval-quality", _RECIPE_COMMIT_PINNED)
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 11, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 11, 0)})
     monkeypatch.setattr(bmad_method, "_fetch_default_branch_head_sha", lambda **_: None)
 
     findings = bmad_method.gather(tmp_path)
@@ -3002,14 +3002,14 @@ def test_full_roster_probe_class_mix_all_current_reports_12_checked_of_12(
 
     pixi_lines = [
         "[feature.python.dependencies]",
-        'bmad-method = ">=6.11.0"',
+        'bmad-method = ">=7.11.0"',
         "",
         "[feature.local-recipes.dependencies]",
     ]
     for name in all_names:
         pixi_lines.append(f'{name} = ">=1.0.0"')
     _write_pixi(tmp_path, "\n".join(pixi_lines))
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     # mybmad-dashboard doesn't start with the "bmad-" prefix the pixi-only
     # derivation requires (real repo precedent, Story 19.1) -- it only joins
     # the watched set via the tracked suite-members.yaml manifest, unioned
@@ -3020,7 +3020,7 @@ def test_full_roster_probe_class_mix_all_current_reports_12_checked_of_12(
         "members:\n" + "".join(f"  - name: {name}\n" for name in all_names),
     )
 
-    fetch_versions: dict[str, tuple[int, int, int]] = {"bmad-method": (6, 11, 0)}
+    fetch_versions: dict[str, tuple[int, int, int]] = {"bmad-method": (7, 11, 0)}
     for name in tag_names:
         _write_conda_meta(tmp_path, "default", name, "1.0.0")
         _write_recipe_yaml(
@@ -3083,26 +3083,26 @@ extra:
 @pytest.mark.parametrize(
     "constraint",
     [
-        '{ version = ">=6.11.0", channel = "SelfExplainML" }',  # DW-FU-10-1-2 inline table
-        '">=6.11.0,<7"',  # DW-FU-10-1-6 compound range
-        '">= 6.11.0"',  # DW-FU-10-1-6 internal whitespace
-        '"6.*,>=6.11.0,<7.0"',
+        '{ version = ">=7.11.0", channel = "SelfExplainML" }',  # DW-FU-10-1-2 inline table
+        '">=7.11.0,<8"',  # DW-FU-10-1-6 compound range
+        '">= 7.11.0"',  # DW-FU-10-1-6 internal whitespace
+        '"7.*,>=7.11.0,<8.0"',
     ],
 )
 def test_declared_floor_is_read_from_every_pixi_constraint_form(tmp_path: Path, constraint: str) -> None:
     _write_pixi(tmp_path, f"[feature.python.dependencies]\nbmad-method = {constraint}\n")
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     (finding,) = bmad_method.gather(tmp_path)
 
     assert finding.check == "bmad-method-version-drift"
     assert finding.status is DoctorStatus.WARN
-    assert finding.evidence["declared_floor"] == ">=6.11.0"
+    assert finding.evidence["declared_floor"] == ">=7.11.0"
 
 
 def test_declared_floor_is_read_from_a_pypi_dependencies_table(tmp_path: Path) -> None:
-    _write_pixi(tmp_path, '[feature.python.pypi-dependencies]\nbmad-method = ">=6.11.0"\n')
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_pixi(tmp_path, '[feature.python.pypi-dependencies]\nbmad-method = ">=7.11.0"\n')
+    _write_installed(tmp_path, _INSTALLED_710)
 
     (finding,) = bmad_method.gather(tmp_path)
 
@@ -3112,15 +3112,15 @@ def test_declared_floor_is_read_from_a_pypi_dependencies_table(tmp_path: Path) -
 def test_the_winning_floor_names_its_table(tmp_path: Path) -> None:
     # DW-FU-10-1-3: the operator must learn WHERE to bump the pin.
     _write_pixi(tmp_path, _PIXI_TWO_TABLES_DIFFERENT_FLOORS)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
 
     (finding,) = bmad_method.gather(tmp_path)
 
     assert finding.evidence == {
-        "installed": "6.11.0",
-        "declared_floor": ">=6.12.0",
+        "installed": "7.11.0",
+        "declared_floor": ">=7.12.0",
         "declared_floor_table": "feature.local-recipes.dependencies",
-        "locked_refs": {"core-tools": "v6.11.0"},
+        "locked_refs": {"core-tools": "v7.11.0"},
     }
 
 
@@ -3129,22 +3129,22 @@ def test_one_unreadable_table_does_not_discard_a_good_floor(tmp_path: Path) -> N
     # good floor already found.
     _write_pixi(
         tmp_path,
-        '[feature.python.dependencies]\nbmad-method = ">=6.11.0"\n\n'
+        '[feature.python.dependencies]\nbmad-method = ">=7.11.0"\n\n'
         '[feature.local-recipes.dependencies]\nbmad-method = "==broken"\n',
     )
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
 
     findings = bmad_method.gather(tmp_path)
 
     assert [f.check for f in findings] == ["bmad-method-version-drift", "bmad-method-floor-unparseable"]
     assert findings[0].status is DoctorStatus.WARN
-    assert findings[0].evidence["declared_floor"] == ">=6.11.0"
+    assert findings[0].evidence["declared_floor"] == ">=7.11.0"
     assert findings[1].evidence == {"table": "feature.local-recipes.dependencies", "constraint": "'==broken'"}
 
 
 def test_only_unreadable_constraints_still_degrade_to_one_warn(tmp_path: Path) -> None:
     _write_pixi(tmp_path, _PIXI_UNPARSEABLE_EQUALS)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
 
     (finding,) = bmad_method.gather(tmp_path)
 
@@ -3156,11 +3156,10 @@ def test_only_unreadable_constraints_still_degrade_to_one_warn(tmp_path: Path) -
 
 
 def test_a_built_in_module_disagreeing_with_installation_version_warns(tmp_path: Path) -> None:
-    # Restated for v7 (doctor Story 83.9): the v6 manifest's modules list is gone; a module's record now disagrees
-    # with the ref the lock holds its skills at.
+    # Doctor Story 83.9: a module's record that disagrees with the ref the lock holds its skills at.
     _write_pixi(tmp_path, _PIXI_SINGLE)
-    _write_installed(tmp_path, _INSTALLED_612, modules=("core-tools", "method"))
-    _write_record(tmp_path, "bmod-method", _record_text("method", "6.11.0"))
+    _write_installed(tmp_path, _INSTALLED_712, modules=("core-tools", "method"))
+    _write_record(tmp_path, "bmod-method", _record_text("method", "7.11.0"))
 
     findings = bmad_method.gather(tmp_path)
 
@@ -3170,7 +3169,7 @@ def test_a_built_in_module_disagreeing_with_installation_version_warns(tmp_path:
     assert divergence.evidence == {
         "missing_records": [],
         "unlocked_records": [],
-        "versions": {"bmod-method": {"record": "6.11.0", "locked": "v6.12.0"}},
+        "versions": {"bmod-method": {"record": "7.11.0", "locked": "v7.12.0"}},
         "unreadable_records": {},
     }
 
@@ -3181,7 +3180,7 @@ def test_agreeing_modules_and_custom_modules_add_nothing(tmp_path: Path) -> None
     _write_pixi(tmp_path, _PIXI_SINGLE)
     _write_installed(
         tmp_path,
-        _INSTALLED_612,
+        _INSTALLED_712,
         extra={"bmod-custom": _lock_entry("example/custom", "0123456789abcdef", "skills/bmod-custom/SKILL.md")},
     )
     _write_record(tmp_path, "bmod-custom", _record_text("custom", "main"))
@@ -3196,7 +3195,7 @@ def test_installed_suite_package_behind_its_own_floor_warns_with_no_fetch(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     calls: list[str] = []
     _stub_fetch_by_package(monkeypatch, {}, calls=calls)
@@ -3218,7 +3217,7 @@ def test_installed_suite_package_meeting_its_floor_adds_no_floor_finding(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.11.0")
     _stub_fetch_by_package(monkeypatch, {})
 
@@ -3233,7 +3232,7 @@ def test_an_uninstalled_suite_package_still_gets_its_recipe_upstream_check(
 ) -> None:
     # Fresh clone/CI: no .pixi at all, but the tracked recipe lags upstream.
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_recipe_yaml(tmp_path, "bmad-loop", 'context:\n  name: bmad-loop\n  version: "0.9.0"\n')
     _stub_fetch_by_package(monkeypatch, {"bmad-loop": (0, 11, 0)})
     monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (0, 8, 0))
@@ -3248,8 +3247,8 @@ def test_an_uninstalled_suite_package_still_gets_its_recipe_upstream_check(
 
 
 def test_an_uninstalled_commit_pinned_package_is_not_probed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    _write_pixi(tmp_path, '[feature.python.dependencies]\nbmad-method = ">=6.11.0"\nbmad-manticore = "*"\n')
-    _write_installed(tmp_path, _INSTALLED_611)
+    _write_pixi(tmp_path, '[feature.python.dependencies]\nbmad-method = ">=7.11.0"\nbmad-manticore = "*"\n')
+    _write_installed(tmp_path, _INSTALLED_711)
     _write_recipe_yaml(
         tmp_path,
         "bmad-manticore",
@@ -3273,7 +3272,7 @@ def test_offline_gather_issues_no_fetch_and_keeps_the_offline_checks(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE)
-    _write_installed(tmp_path, _INSTALLED_610)
+    _write_installed(tmp_path, _INSTALLED_710)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_recipe_yaml(tmp_path, "bmad-loop", 'context:\n  name: bmad-loop\n  version: "0.9.0"\n')
 
@@ -3304,11 +3303,11 @@ def test_offline_gather_keeps_manifest_and_unparseable_checks(tmp_path: Path, mo
     # runs offline, beside the unreadable-floor check.
     _write_pixi(
         tmp_path,
-        '[feature.python.dependencies]\nbmad-method = ">=6.11.0"\n\n'
+        '[feature.python.dependencies]\nbmad-method = ">=7.11.0"\n\n'
         '[feature.local-recipes.dependencies]\nbmad-method = "==broken"\n',
     )
-    _write_installed(tmp_path, _INSTALLED_612, modules=("core-tools", "method"))
-    _write_record(tmp_path, "bmod-method", _record_text("method", "6.11.0"))
+    _write_installed(tmp_path, _INSTALLED_712, modules=("core-tools", "method"))
+    _write_record(tmp_path, "bmod-method", _record_text("method", "7.11.0"))
 
     def _no_network(*args: object, **kwargs: object):
         raise AssertionError("offline gather reached the network")
@@ -3391,12 +3390,12 @@ def test_next_page_url_refuses_a_non_github_link() -> None:
 @pytest.mark.parametrize(
     ("pixi", "manifest"),
     [
-        (_PIXI_SINGLE, _INSTALLED_610),
-        (_PIXI_SINGLE, _INSTALLED_612),
-        (_PIXI_NO_BMAD_METHOD, _INSTALLED_611),
-        (_PIXI_UNPARSEABLE_STAR, _INSTALLED_611),
+        (_PIXI_SINGLE, _INSTALLED_710),
+        (_PIXI_SINGLE, _INSTALLED_712),
+        (_PIXI_NO_BMAD_METHOD, _INSTALLED_711),
+        (_PIXI_UNPARSEABLE_STAR, _INSTALLED_711),
         (_PIXI_SUITE_PRE_UPDATE, None),
-        (_PIXI_SUITE_PRE_UPDATE, _INSTALLED_610),
+        (_PIXI_SUITE_PRE_UPDATE, _INSTALLED_710),
     ],
 )
 def test_gather_never_emits_a_fail(
@@ -3411,7 +3410,7 @@ def test_gather_never_emits_a_fail(
         _write_installed(tmp_path, manifest)
     _write_conda_meta(tmp_path, "default", "bmad-loop", "0.9.0")
     _write_recipe_yaml(tmp_path, "bmad-loop", 'context:\n  name: bmad-loop\n  version: "0.9.0"\n')
-    _stub_fetch_by_package(monkeypatch, {"bmad-method": (6, 13, 0), "bmad-loop": (0, 12, 0)})
+    _stub_fetch_by_package(monkeypatch, {"bmad-method": (7, 13, 0), "bmad-loop": (0, 12, 0)})
     monkeypatch.setattr(bmad_method, "_fetch_channel_version", lambda **_: (0, 1, 0))
 
     for offline in (False, True):
@@ -3464,7 +3463,7 @@ def test_a_member_the_suite_manifest_no_longer_lists_as_active_is_not_watched(
 ) -> None:
     # Story 83.9 Then: a member the suite manifest no longer lists as active is not watched -- not even one a
     # pixi.toml pin names and an environment installs behind upstream (rulings 2026-12-07 (aq) and (ar)).
-    _write_pixi(tmp_path, _PIXI_SUITE_THREE.replace(">=6.11.0", ">=7.2.0,<8"))
+    _write_pixi(tmp_path, _PIXI_SUITE_THREE.replace(">=7.11.0", ">=7.2.0,<8"))
     _write_installed(tmp_path, "7.2.0")
     _write_suite_manifest(
         tmp_path,
@@ -3642,7 +3641,7 @@ def test_the_offline_case_degrades_silently_on_a_v7_tree(
 ) -> None:
     # Story 83.9 Then: the offline case degrades silently as before -- every fetch failing (or none issued) leaves
     # CAP-1's own row and nothing else: no upstream row, no WARN, no unevaluable row.
-    _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE.replace(">=6.11.0", ">=7.2.0,<8"))
+    _write_pixi(tmp_path, _PIXI_SUITE_PRE_UPDATE.replace(">=7.11.0", ">=7.2.0,<8"))
     _write_installed(tmp_path, "7.2.0", modules=_ALL_MODULES, extra=_BMAD_LOOP_LOCKED)
     _write_recipe_yaml(tmp_path, "bmad-loop", _RECIPE_GITHUB_BMAD_LOOP)
     if offline:

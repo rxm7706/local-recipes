@@ -23,13 +23,13 @@ iff BOTH:
 
 1. ``sha``'s first-parent diff (``git diff --name-only <sha>^1 <sha>``)
    touches at least one path under that station's own
-   ``_bmad-output/projects/<slug>/`` (its Tier-3 folder), its initiative's
+   ``_bmad-output/projects/<slug>/`` (its project folder), its initiative's
    folder in the planning store (doctor Story 83.5) or ``src/shared/packages/<slug>/``
    prefix — git, the sole authority for what a merge actually shipped,
    decides who a bare subject belongs to, never a numeric coincidence.
 2. that station's own tickets already carry the extracted key, as an
-   entry's ``v6_key`` or its ``<epic>.<id>`` ref, ANY status (see below;
-   the tracked ledger before doctor Story 83.5) — confirming this is really one of the
+   entry's ``v6_key`` or its ``<epic>.<id>`` ref, ANY status (see
+   below) — confirming this is really one of the
    station's own numbered stories, not a path that happens to be touched by
    an unrelated fleet-wide commit that also grazes this station's tree.
 
@@ -186,8 +186,7 @@ def known_story_keys(
     """Every story key ``project_slug``'s OWN tickets carry, at ANY status (see
     module docstring for why this diverges from Story 27.3's done-only
     reading): each entry's ``v6_key`` and its ``<epic>.<id>`` ref, read from the
-    WORKING TREE through the store adapter (doctor Story 83.5; the tracked
-    sprint ledger before it).
+    WORKING TREE through the store adapter (doctor Story 83.5).
 
     Degrades to ``frozenset()`` (fails CLOSED — corroborates nothing) on a
     store or initiative that cannot be read, never raises: that can only ever

@@ -5,29 +5,27 @@ to the code its citing story's ``Surface`` names, and scans for whole-word
 references outside the defining module and outside tests.
 
 Story 21.10 (CAP-2): read an optional ``verified: <date> — <what/where>`` line
-on each declared CAP in ``SPEC.md``, render it beside the capability, and
+on each declared CAP, render it beside the capability, and
 report a ``shipped``/``realized`` Spec whose CAP carries none. Read-only —
 never authors a ``verified:`` line (doctor NFR-1).
 
 ``REGISTRY`` registration landed in Story 21.10; ``__main__`` dispatch,
 ``detectors``, and fleet-picture wiring landed in Story 21.11.
 
-Doctor Story 83.3 moved both reads to the BMAD v7 store, through the store
-adapter (``sources/store.py``): a capability is a requirement line
+Both read the planning store through the store
+adapter (``sources/store.py``, doctor Story 83.3): a capability is a requirement line
 ``<PREFIX>-CAP-<n>`` of an initiative ticket, its ``verified:`` line an
 indented line under it (a line of the capability's section in the initiative's capabilities companion once the
 rewrite of converted history has moved it there, doctor Story 84.6), and its Spec's status the initiative ticket's
 ``status`` (``done`` is terminal beside ``shipped`` and ``realized``). Caller
 reach joins a capability to the entries whose ``covers`` names its id; the
 last such entry's ``Surface`` is its plan's ``surface``, else its story
-file's, else the ``**Surface:**`` field its ``description`` carries from v6.
+file's, else the ``**Surface:**`` field of its ``description``.
 
 Doctor Story 83.15 made that join the one both readers share
 (``_initiative_capabilities``): caller reach reads the last covering entry's
 ``Surface``, and the flag inventory (``scripts/flag_inventory.py``) reads every
-covering entry with its status. The v6 text joins over ``epics.md`` and story
-specs left with it, and doctor Story 84.5 removed the v6 ``SPEC.md`` reader
-(``parse_spec_capability_verified_rows``), which no source reached.
+covering entry with its status.
 """
 
 from __future__ import annotations
@@ -66,7 +64,7 @@ __all__ = (
 
 # Spec frontmatter statuses for which a missing ``verified:`` line on a CAP
 # is reportable (Story 21.10 I/O matrix).
-# Doctor Story 83.3: an initiative ticket's ``done`` is the v7 status of a delivered Spec.
+# Doctor Story 83.3: an initiative ticket's ``done`` is the status of a delivered Spec.
 TERMINAL_SPEC_STATUSES_FOR_VERIFIED = frozenset({"shipped", "realized", "done"})
 #: A capability line's prefixed id (doctor Story 83.3).
 _PREFIXED_CAP_RE = re.compile(r"^(?P<prefix>[A-Z][A-Z0-9]{0,5})-CAP-(?P<n>[0-9]+)$")
@@ -78,8 +76,8 @@ _CHECK_UNREADABLE_EPICS = "capability-effect-unreadable-epics"
 _CHECK_ABSENT_SURFACE = "capability-effect-absent-surface-path"
 _CHECK_NO_SURFACE = "capability-effect-no-surface-line"
 
-# A ``Surface:`` field opens on a line of its own: ``**Surface:**`` in epics.md, bare ``Surface:`` in a story
-# spec. The remainder of that line is the field's first text; ``_surface_field`` reads any continuation.
+# A ``Surface:`` field opens on a line of its own: ``**Surface:**`` or bare ``Surface:``. The remainder of that line
+# is the field's first text; ``_surface_field`` reads any continuation.
 _SURFACE_START_RE = re.compile(r"^(?:\*\*Surface:\*\*|Surface:)[ \t]*(.*)$")
 # The next ``**Field:**`` line or a heading ends a multi-line ``Surface:`` field.
 _FIELD_BOUNDARY_RE = re.compile(r"^(?:\*\*[^*\n]+:\*\*|#{1,6}\s)")
@@ -115,7 +113,7 @@ class CapabilityVerifiedRow:
     cap_n: int
     spec_status: str | None
     verified_text: str | None
-    #: The capability line's prefixed id (doctor Story 83.3); empty for a row parsed from v6 text.
+    #: The capability line's prefixed id (doctor Story 83.3).
     cap: str = ""
 
     @property
@@ -579,8 +577,8 @@ _PREFIXED_CITATION_RE = re.compile(
 
 def _prefixed_caps_cited(text: str) -> set[str]:
     """Every prefixed capability id ``text`` cites (doctor Story 83.15): a bare id, a range (``P-CAP-3..5``,
-    ``P-CAP-3..P-CAP-5``) or a slash group (``P-CAP-3/4``), as board's v6 ``_expand_cap_token`` read the unprefixed
-    forms (removed in doctor Story 84.5): a reversed range, or one wider than ``_CAP_MAX_RANGE_SPAN``, cites nothing."""
+    ``P-CAP-3..P-CAP-5``) or a slash group (``P-CAP-3/4``). A reversed range, or one wider than
+    ``_CAP_MAX_RANGE_SPAN``, cites nothing."""
     cited: set[str] = set()
     for match in _PREFIXED_CITATION_RE.finditer(text):
         start = int(match["n"])
@@ -611,11 +609,11 @@ def _parent_text(text: str) -> str:
 
 def _entry_surface(entry: store.EntryTicket) -> str | None:
     """An entry's ``Surface``, as one comma-separated line of backticked paths: its plan's ``surface``, else its story
-    file's, else the ``**Surface:**`` field of its ``description`` (the v6 story text the conversion carried)."""
+    file's, else the ``**Surface:**`` field of its ``description``."""
     for frontmatter in (entry.plan_frontmatter, entry.story_frontmatter):
         value = frontmatter.get("surface") if frontmatter is not None else None
         if isinstance(value, list) and value:
-            # `path (annotation)` keeps its annotation outside the backticks, as an epics.md Surface line writes it.
+            # `path (annotation)` keeps its annotation outside the backticks, as a `**Surface:**` field writes it.
             return ", ".join(
                 f"`{head}`{' ' + rest if rest else ''}"
                 for head, _, rest in (str(item).partition(" ") for item in value)

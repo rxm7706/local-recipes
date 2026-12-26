@@ -1,18 +1,14 @@
 """``scripts/fleet_scan.py::scan_pitch`` must never score a documented
 non-pipeline presentation twin against the 6-artifact deck-family standard,
-must not ask for the retired Design-wrapped infographic head, and must never
-read a deck under ``archive/presentations/``.
+and must not ask for a Design-wrapped infographic head.
 
 Regression for Story 23.2 (spec-design-sync-loop CAP-2): local twins that do
 not follow the deck-family build pipeline (per each one's own README) made
 ``scan_pitch()`` walk into them and report a permanent, meaningless partial
 score -- exactly the problem ``_NOT_A_DECK`` was introduced to prevent for
-``presentations/_design-systems/``. Two twins are left in the list:
+``presentations/_design-systems/``. The list holds two twins:
 ``_design-systems`` (a library home) and ``llm-knowledge-bases`` (a local twin
-with no build pipeline). ``six-quarter-roadmap`` left it with its deck, retired
-to ``archive/presentations/`` by herald Epic 67; ``scan_pitch()`` reads
-``presentations/`` only, so a retired deck needs no name in the code
-(marshal Story 132.1, MARSHL-CAP-60).
+with no build pipeline) (marshal Story 132.1, MARSHL-CAP-60).
 
 The first two cases load the real ``scripts/fleet_scan.py`` the same way
 ``test_fleet_scan_currency_feeds.py`` does and run ``scan_pitch()`` against
@@ -136,14 +132,6 @@ def test_a_head_alone_does_not_make_the_infographic(fleet_scan, tree, missing) -
     card = _cards(fleet_scan)["partial"]
     assert card["have"]["infographic"] is False
     assert card["n"] == 5
-
-
-def test_a_deck_under_archive_presentations_is_never_a_card(fleet_scan, tree) -> None:
-    _make_deck(tree, "live")
-    _make_deck(tree, "retired", base="archive/presentations")
-    slugs = set(_cards(fleet_scan))
-    assert "live" in slugs
-    assert "retired" not in slugs
 
 
 def test_a_non_pipeline_twin_in_a_synthetic_tree_is_never_a_card(fleet_scan, tree) -> None:

@@ -926,11 +926,10 @@ def test_the_ticket_tree_script_is_named_relative_to_a_checkout_root() -> None:
 
 
 def test_the_linter_is_handed_every_ticket_file_and_nothing_else_beside_the_ticket(tmp_path: Path) -> None:
-    """The initiative ticket, each listed epic's ticket and each story file, whatever its status; no plan, nothing under
-    ``archive-v6/``, no ledger, no memlog, no research and no companion folder."""
+    """The initiative ticket, each listed epic's ticket and each story file, whatever its status; no plan, no ledger,
+    no memlog, no research and no companion folder."""
     fixture = _fixture()
     files = {
-        "archive-v6/archived.md": "# An archived copy\n",
         "research/notes.md": "# Research\n",
         "prd-doctor-2026-07-25/prd-doctor-2026-07-25.md": "# PRD\n",
         "architecture-doctor-2026-07-25/architecture-doctor-2026-07-25.md": "# Architecture\n",

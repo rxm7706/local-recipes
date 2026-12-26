@@ -22,7 +22,7 @@ _ROWS = Path(__file__).resolve().parents[1] / "fixtures" / "plan_ledger" / "rows
 
 
 def _rows():
-    """The fixture that writes a v6 ledger's rows as plans (doctor Story 83.5)."""
+    """The fixture that writes Story keys and their statuses as plans (doctor Story 83.5)."""
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("doctor_plan_ledger_rows", _ROWS)
@@ -315,7 +315,7 @@ def _audited(tmp_path: Path, feed_text: str) -> int:
 
 
 def test_a_key_two_done_entries_carry_is_audited_once(tmp_path: Path) -> None:
-    """Doctor Story 83.5: two entries carrying one ``v6_key`` (a feed's duplicate line before it)."""
+    """Doctor Story 83.5: two entries carrying one ``v6_key``."""
     from pyforge.testing_kit import ticket_store as kit
 
     target = tmp_path / "target"

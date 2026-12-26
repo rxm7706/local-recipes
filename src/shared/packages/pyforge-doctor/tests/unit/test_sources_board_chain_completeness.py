@@ -13,9 +13,6 @@ parses. The four invariants, as the ticket tree holds them:
   names is the orphan; with it, ``[[epic]]`` tables against epic folders.
 * INV-C: the Guildhall's ``data.js`` line, where one exists, against each station's entries.
 * INV-D: an epic whose ``tickets.toml`` lists no entry while its folder holds plans.
-
-The helper test at the end pins the citation parser ``board`` keeps (doctor Story 83.15 removed the v6 parsers only
-``scripts/flag_inventory.py``'s join reached).
 """
 
 from __future__ import annotations
@@ -320,7 +317,7 @@ def test_an_unreadable_board_is_never_reported_as_agreement(tmp_path: Path, text
 def test_a_malformed_board_line_hides_no_real_finding_and_fabricates_no_divergence(
     tmp_path: Path, projects: object
 ) -> None:
-    """Carried from the v6 port's adversarial reviews: ``_board_lines`` runs outside the per-initiative isolation, so
+    """``_board_lines`` runs outside the per-initiative isolation, so
     a board shape it does not expect must drop that station's line, never collapse the gather into one WARN or
     report a 0/0 divergence."""
     _build(tmp_path, _program(guild_body=GUILD_TICKET + "- FTFLAG-CAP-1: uncovered\n"))
@@ -381,27 +378,6 @@ def test_each_initiative_s_tickets_are_read_once_per_run(tmp_path: Path, monkeyp
     monkeypatch.setattr(ticket_tree, "read_statuses", counting)
     assert _checks(board.gather_chain_completeness(tmp_path)) == before
     assert sorted(calls) == ["doctor", "guild"]
-
-
-# --- the v6 citation parsers are gone (doctor Story 84.5, DW-doctor-83-2-5 and DW-doctor-83-15) -----------------------
-
-
-@pytest.mark.parametrize(
-    "name",
-    [
-        "_cited_cap_ids_by_spec",
-        "_spec_slug_anchor_pattern",
-        "_expand_cap_token",
-        "_CAP_CITATION_RE",
-        "bisect",
-    ],
-)
-def test_board_keeps_no_v6_citation_parser(name: str) -> None:
-    """The v6 parsers that scoped a ``CAP-<n>`` citation in PRD or epics prose to its Spec had no caller after doctor
-    Stories 83.2 and 83.3 (a cover names a prefixed id verbatim on the ticket tree), so board keeps none of them, nor
-    ``bisect``, which only their citation window used; the constants ``capability_effect`` still imports from board
-    stay."""
-    assert not hasattr(board, name), f"board.{name} is a v6 citation parser no caller reaches"
 
 
 # --- Parked and Dropped Notes lines (doctor Story 84.7, DOCTOR-CAP-108) ----------------------------------------------

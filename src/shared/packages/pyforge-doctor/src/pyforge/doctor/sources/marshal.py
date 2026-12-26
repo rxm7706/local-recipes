@@ -190,7 +190,7 @@ def _loose_alias_match(
 
 def _entry_key(entry: store.EntryTicket) -> str:
     """The key a ``done`` entry is audited under (doctor Story 83.5): its ``v6_key``, the key its harness record, its
-    merge subject and a fold's re-key map name, else ``<epic>-<id>-<title slug>``, the v6 key's shape."""
+    merge subject and a fold's re-key map name, else ``<epic>-<id>-<title slug>``, the same shape."""
     if entry.v6_key:
         return entry.v6_key
     slug = _TITLE_SLUG_RE.sub("-", str(entry.table.get("title", "")).lower()).strip("-") or "story"
@@ -694,12 +694,9 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
     would read as "no evidence found" and convict a genuinely-landed story.
     That case returns a single WARN instead — cannot-evaluate is never a FAIL.
 
-    Premise note (2026-08-22, text-only — marshal Story 25.5): BMAD 6.11's
-    build-auto finalize writes ``done`` only at TRUE finalize (post-review),
-    no longer at dev completion, so the dev-marks-done window this detector
-    was built to contain has shrunk on 6.11-era runs. It has not closed —
-    pre-6.11 feeds, interrupted runs, and any non-finalize writer keep the
-    premise live — so detector behavior and containment are unchanged.
+    Premise note (marshal Story 25.5): a build writes ``done`` at finalize
+    (post-review), never at dev completion; an interrupted run and any
+    non-finalize writer keep the window this detector contains open.
     """
     if loop_root is None:
         try:
@@ -742,7 +739,7 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
             ),
         )
     # Story 25.3 (CHNSTN-CAP-3(g)): a station fold
-    # renumbers every story key and ships planning-artifacts/rekey-<date>.md.
+    # renumbers every story key and ships rekey-<date>.md beside its ticket.
     # Landing evidence (harness record, merge subject, main commit) was
     # written under the OLD spelling, so a renumbered `done` story is
     # confirmed by evidence under any earlier spelling the maps record.
