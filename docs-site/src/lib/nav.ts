@@ -1,9 +1,9 @@
 /**
- * One registry orders every prefix of the site (Story 43.7, HERALD-CAP-61 on DOCTOR-CAP-90; AD-21
- * amended 2026-10-14): `docs/map.yaml`'s `pages` give the docs sidebar its four quadrant groups, and its `sections`
+ * One registry orders every prefix of the site (Story 43.7, HERALD-CAP-61 on DOCTOR-CAP-90; AD-21):
+ * `docs/map.yaml`'s `pages` give the docs sidebar its four quadrant groups, and its `sections`
  * give the docs sidebar, the top menu every page carries and the home's doors their entries, in `order`. The docs
  * shelf is the site root and no row: the renderer supplies its menu entry and its door first (CAP-58). Nothing else
- * lists a menu -- `site.yml`'s `nav` retired with `docs-site/scripts/sidebar_from_map.py`, which this replaces.
+ * lists a menu: `site.yml` holds no `nav`.
  *
  * Two kinds of section show only when what they link exists in this build:
  * - a section whose `href` is a mounted export (`dashboard/kedro-viz/`, `dashboard/vizro/`) only when that export is

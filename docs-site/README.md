@@ -97,8 +97,9 @@ These files are maintained in this repository and are **not** byte-identical to 
 - `src/loaders/dossier-loader.ts` also runs `scripts/verify_claims.py --emit` (`$HERALD_PYTHON`, else the `python`
   on `PATH` with PyYAML, as the `site` env provides): every `check:` stat shows the measured value, and each section's
   required `measured:` date renders as "measured on"
-- `redirects.json` — the frozen root redirects: the legacy paths and `/kedro-viz/`; never hand-grown
-- `src/lib/redirects.ts` — writes the legacy redirects into the build, refusing a path the build already holds, and
+- `redirects.json` — the frozen root redirects: the root paths that lead to a `/herald/` page, and `/kedro-viz/`;
+  never hand-grown
+- `src/lib/redirects.ts` — writes the frozen root redirects into the build, refusing a path the build already holds, and
   fails the build when a route's output is a file `public/` serves (Astro itself only warns)
 - `scripts/populate-public.mts` — the only writer of `public/` (gitignored), run at every build's start: the twins,
   the family downloads, every entry of `docs/dashboard/` but its README (an export only when present), the font
@@ -126,14 +127,14 @@ pixi run -e site docs-site-validate   # the vendored link and sidebar-order vali
 `pages-build` resolves the site URL the way `actions/configure-pages` hands it over (`PAGES_HOST_BASE_URL` and
 `PAGES_HOST_BASE_PATH`, else the public github.io URL; an empty base path is a root-hosted site), sets
 `PAGES_BUILT_AT` once in the build's own environment, and runs `npm run build`. The `herald-artifact` integration
-(`astro.config.mjs`) writes `public/` before the build and, after it, the legacy redirects, the artifact build of the
+(`astro.config.mjs`) writes `public/` before the build and, after it, the frozen root redirects, the artifact build of the
 dossier and every page's CSP.
 
 `pages-check` judges the artifact: every path it must hold (`/`, `/herald/` with its dossier, gallery, decks and
 artifact build, every family page the decks index links, `/llms.txt`, `/llms-full.txt`, `/facts.json`, `/changes/`
 and its feed, and `/status/`, `/status/ci/` and `/status/runs/` exactly with `pyforge.herald.status_pages` on);
 `dashboard/` exactly the build input's mount, a mounted Kedro-Viz export with its manifest and its `/kedro-viz/`
-redirect under the base path, a mounted Vizro export with its index and manifest; the legacy redirects landing on
+redirect under the base path, a mounted Vizro export with its index and manifest; the frozen root redirects landing on
 their targets; one `Content-Security-Policy` meta on every page that allows each of the page's inline scripts and
 `on*=` handlers, no `javascript:` URL, and one built-from line on every page, all naming one build; the feed and
 `facts.json` parsing; every local link of every page resolving inside the artifact under the base path (the 404

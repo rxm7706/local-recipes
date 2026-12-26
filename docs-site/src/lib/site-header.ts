@@ -1,5 +1,5 @@
 /**
- * The one header of the Pages site (Story 53.1, HERALD-CAP-63; pyforge-herald:AD-23, amended 2026-11-22):
+ * The one header of the Pages site (Story 53.1, HERALD-CAP-63; pyforge-herald:AD-23):
  * the site title, the registry's menu grouped by section, search and the theme toggle, as one HTML string. The docs
  * shell (`components/Header.astro`), both herald layouts and the reader pages render it through
  * `components/SiteHeader.astro` or directly, and the build's assembly step writes the same string into each page another

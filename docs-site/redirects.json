@@ -1,5 +1,5 @@
 {
-  "$comment": "Story 43.3 (HERALD-CAP-61, AD-21 rule 1 as amended 2026-10-14): the frozen set of root paths the herald pages were served at before the /herald/ mount (derived once, 2026-10-15, from the Jinja path's assemble_pages._write_dossier_redirects), each with its target; kept with no sunset (operator ruling 2026-10-13). Never hand-grown: a new herald page gets no root redirect. 'kedro-viz' is written only with the Kedro-Viz export mounted (Story 42.2).",
+  "$comment": "Story 43.3 (HERALD-CAP-61, AD-21 rule 1): the frozen set of root paths that redirect to a herald page under /herald/, each with its target; kept with no sunset (operator ruling 2026-10-13). Never hand-grown: a new herald page gets no root redirect. 'kedro-viz' is written only with the Kedro-Viz export mounted (Story 42.2).",
   "legacy": {
     "/artifact/dossier.html": "/herald/artifact/dossier.html",
     "/decks/index.html": "/herald/decks/index.html",
