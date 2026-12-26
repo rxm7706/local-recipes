@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 52f1518822121b53
-story_count: 182
+source_fingerprint: a9e20560d818750f
+story_count: 183
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 182
+- **Stories parsed:** 183
 - **Epics parsed:** 70
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `52f1518822121b53`
+- **Source fingerprint:** `a9e20560d818750f`
 
 ## Risk Assessment
 
@@ -88,7 +88,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 60: Fail when the repository has moved past a pack (knowledge-packs E05; KNWPCK-CAP-5)
 - Epic 61: Refresh a pack by one procedure (knowledge-packs E06; KNWPCK-CAP-6)
 - Epic 62: Teach a harness to use the product (knowledge-packs E07; KNWPCK-CAP-7)
-- Epic 70: Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1)
 - Epic 63: Publish the catalog, each card and each snapshot as pages (knowledge-packs E08; KNWPCK-CAP-8)
 - Epic 64: Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)
 - Epic 66: Name each upstream release no pack has read (knowledge-packs E11; KNWPCK-CAP-11)
@@ -103,6 +102,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 19: The session contract reaches every harness
 - Epic 33: Scribe's suite is an oracle a second root can run (spec-pyforge-scribe SCRIBE-CAP-28, SCRIBE-CAP-31; relay of spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 37: Every session loads the hubs, not every record (spec-pyforge-scribe SCRIBE-CAP-36, SCRIBE-CAP-1)
+- Epic 70: Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1)
 - Epic 65: Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)
 - Epic 50: A knowledge base is a pack every harness loads (SCRIBE-CAP-46)
 - Epic 52: The packs answer recall and are published (SCRIBE-CAP-48)
@@ -343,6 +343,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 70.1 | Release Keep's gates run on the folder | none observed |
 | 70.2 | The wheel is rehearsed by hand on a copy of this repository | none observed |
 | 70.3 | Release Keep is published | none observed |
+| 70.4 | A new person can start from the folder's README | none observed |
 
 ## Quality Gates
 

@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the spine under E01 to E13"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.7.0
+version: 1.8.0
 category: delivery
 status: draft
 created: "2026-12-25"
@@ -30,7 +30,7 @@ agents load as skills, holds each pack to one standard, and fails a pull request
 the versions a pack was verified against. Nothing of it is built. This document fixes what several epics share, so
 that each epic can be built by itself. It fixes little else.
 
-The **PRD** is [version 1.7.0](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md); its invariants
+The **PRD** is [version 1.7.1](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md); its invariants
 are cited as INV-1 to INV-18, its epics as `E01` to `E13` and its releases as Keep, Show, Prove and Share. "Ruling
 19" means number 19 of the [Dream's](../../../../../../docs/dreams/knowledge-packs.md) operator rulings. T2 to T5 are
 the research digests, as the PRD cites them. A decision of this document is headed and cited `knowledge-packs:AD-n`,
@@ -507,8 +507,10 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 - **The exit** is computed in `cli` alone: 2 when any item is `cannot-judge`, else 1 when any is a `finding`, else 0.
   Every item is printed whatever the exit. A `note` never changes it.
 - **An error is never a judgment.** `cli` catches every error that no function turned into an item, prints it, and
-  exits 2. Exit 1 is reached only through a `finding`. *Check: a fixture with a lock that does not parse, one with a
-  file that is not UTF-8, and one that makes a function raise, each exit 2.*
+  exits 2. Exit 1 is reached only through a `finding`. An interrupt, a closed output pipe and a write that fails end the same
+  way: one sentence on standard error where it can be written, no traceback, exit 2. No command ends with any other
+  value than 0, 1 or 2. *Check: a fixture with a lock that does not parse, one with a file that is not UTF-8, one that
+  makes a function raise, one that raises an interrupt and one whose output pipe is closed, each exit 2.*
 - **The limits in force** are printed by every run of `check`, with whether each is the product's default or the
   repository's own (ruling 21), and the JSON holds them.
 - **`links` judges nothing:** it exits 0, or 2 when it left an entry broken, which it could not repair.
@@ -606,12 +608,19 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   `YYYY.M.D`, written once in `pyproject.toml`; a second release on one day takes a fourth part, as the estate's date rule has it.
 - **The tag** is `pyforge-knowledge-packs-<version>` (the pattern; see [Context](#context-and-inherited-invariants)).
 - **The release workflow** is one ordinary workflow file of its own, not a reusable one, because PyPI's trusted
-  publishing does not accept a reusable workflow as the publisher (T3). It starts on tags that match one of two
-  patterns and on no other: `pyforge-knowledge-packs-[0-9]+.[0-9]+.[0-9]+` and the same with a fourth part. Its first
+  publishing does not accept a reusable workflow as the publisher (T3). It publishes on tags that match one of two patterns and on no other: `pyforge-knowledge-packs-[0-9]+.[0-9]+.[0-9]+`
+  and the same with a fourth part. It also runs on a pull request that changes it, and there it builds and checks and
+  never publishes: the publish job and the GitHub release run only for such a tag. Its first
   step fails unless the tag is exactly the prefix and the version written in `pyproject.toml`. It then builds the
-  sdist and the wheel from the folder, installs the wheel into a clean environment and runs the lanes, publishes to
-  PyPI through an environment of this product's own with the PyPA action, which makes attestations by default (T3),
-  and attaches the same two files to a release on GitHub that is not marked as the latest.
+  sdist and the wheel from the folder, installs the wheel into a clean environment and runs the lanes. A publish job
+  that does nothing else takes those two files to PyPI through the environment `pypi-pyforge-knowledge-packs` with the
+  PyPA action, which makes attestations by default (T3), and a last step attaches the same two files to a release on
+  GitHub that is not marked as the latest.
+- **Who can publish.** Only the publish job holds `id-token: write`. Every action in the product's workflows is pinned
+  to a full commit SHA. The environment names a required reviewer, and a ruleset refuses moving or deleting a tag of the
+  product; both are the operator's acts, made before the first tag, and Story 70.3 reads each back.
+- **A bad release** is yanked on PyPI by the operator, and the fix is published under the next version, with a fourth
+  part on the same day. A tag is never moved and a version is never used twice.
 - **conda-forge** comes later and on the operator's explicit ask. Its recipe takes the sdist from PyPI, so that its
   version is read from PyPI and not from this repository's tags (T3, the researcher's inference).
 - **The test lanes start from a workflow of the product's own,** with a path filter on the folder (Stories 69.1 and
@@ -826,6 +835,8 @@ Written as far as is known today, so that no release starts unplanned. Each rele
 | pytest, for the lanes | 9.2.0 | `pixi.lock` |
 | pixi, for the folder's own lock | 0.85.0 in the lock; 0.87.0 on the workstation | `pixi.lock`; the workstation |
 | The Agent Skills specification's reference validator, in one test lane only | `skills-ref` 0.1.1 on PyPI (read 2026-12-25); it calls itself a demonstration (T1) | T1 |
+
+The first Story sets a floor for each runtime dependency, and one lane installs exactly the floors.
 
 Nothing else is needed at run time. No row of this table was compared with the newest release; each is read again
 before the Story that needs it.
