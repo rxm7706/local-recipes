@@ -1,4 +1,4 @@
-"""marshal Story 136.2 (MARSHL-CAP-306 as amended 2026-11-30): a packaged ``antigravity`` profile launches
+"""marshal Story 136.2 (MARSHL-CAP-306): a packaged ``antigravity`` profile launches
 the Antigravity CLI, ``agy``, and is refused unattended without a live-verified hook record.
 
 The profile is read from the packaged set, so each test pins what ships: ``agy`` with every flag before

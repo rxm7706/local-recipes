@@ -894,19 +894,18 @@ def _big_intent_prepared(run_id: str, *, stories: int = 200):
 
 
 def test_attaches_when_the_only_run_launch_entry_is_sidecar_referenced():
-    """Follow-up review finding, reproduced live. ``run_supervisor`` used to
-    call ``fold(lines)`` with NO ``sidecars`` mapping, on the module
-    docstring's stated ground that both ``cli/loop_run.py`` payloads are
-    "always small enough to inline". False for the INTENT payload: its
+    """Reproduced live. ``run_supervisor`` must hand ``fold`` the
+    ``sidecars`` mapping: the ``cli/loop_run.py`` INTENT payload is not
+    always small enough to inline. Its
     ``preview`` list is unbounded (one key per resolved story), so a
     large-enough project writes it as a ``{"sidecar_ref": ...}``
-    placeholder, ``fold`` quarantines the line as unresolvable
+    placeholder; without the mapping ``fold`` quarantines the line as unresolvable
     (``MRS-JOURNAL-002``), ``by_kind("run-launch")`` comes back EMPTY, and
     the sidecar exits inert.
 
     That is exactly the ``MRS-LOOP-006`` state the phase-widening exists to
     serve -- the outcome append failed, so the sidecar-referenced intent is
-    the ONLY ownership proof on disk -- meaning the largest projects lost
+    the ONLY ownership proof on disk -- meaning the largest projects would lose
     supervision precisely when their outcome could not be journaled. No
     corruption is involved: it is deterministic on story count."""
     prepared = _big_intent_prepared("acme-run-1")
@@ -1357,11 +1356,11 @@ def test_journal_append_failure_prints_a_diagnostic_to_stderr(capsys):
 
 
 def test_pane_unavailable_the_tick_proceeds_without_it():
-    # alive_for=2, not 1 (review finding): the ladder block is now gated on
+    # alive_for=2, not 1: the ladder block is gated on
     # THIS tick's own fresh `watched_alive` -- with alive_for=1 the single
     # tick would ALSO be the one that discovers the process just exited, so
     # the ladder (and its pane sample) would be skipped entirely and this
-    # test would no longer exercise "pane unavailable" at all. Two ticks
+    # test would not exercise "pane unavailable" at all. Two ticks
     # keeps the first one (where the pane really is sampled and found
     # unavailable) alive, with the second discovering the exit.
     fs = FakeFs(journal_text=_launch_outcome_line("acme-run-1") + "\n")
@@ -2230,8 +2229,8 @@ def test_resume_failure_after_a_successful_stop_is_treated_as_unrecoverable_and_
 
 
 def test_heartbeat_after_a_successful_pid_swap_reports_the_new_pids_fresh_reading():
-    """Review finding: ``watched_alive`` used to be computed ONCE at the
-    top of each tick, for the OLD pid, before the ladder ran -- when the
+    """``watched_alive`` is never computed only ONCE at the
+    top of each tick, for the OLD pid, before the ladder runs -- when the
     ladder swaps ``watched_pid`` to a NEW pid mid-tick (a successful
     stop-and-retry), the heartbeat appended at the bottom of that SAME
     tick must reflect the NEW pid's own fresh liveness, never the stale
@@ -2358,9 +2357,9 @@ def test_defer_calls_harness_stop_and_records_success():
 
     # The ladder is walked rung by rung to reach `defer` (nudge tick3,
     # stop-and-retry tick4, nudge tick7, defer tick8 via the already-retried
-    # gate). It used to be short-circuited here with a 15s threshold, which
-    # made ONE tick jump straight from `NONE` to `DEFER` -- that shortcut is
-    # exactly the rung-skipping the escalation clamp now (correctly)
+    # gate). A 15s threshold here would make
+    # ONE tick jump straight from `NONE` to `DEFER` -- that shortcut is
+    # exactly the rung-skipping the escalation clamp (correctly)
     # forbids, and it has its own test below. `defer`'s own stop call is the
     # SECOND one the fake records, and its watched pid is the post-swap one.
     rc = run_supervisor(
@@ -2396,11 +2395,11 @@ def test_defer_calls_harness_stop_and_records_success():
 
 
 def test_ladder_skips_the_tick_where_the_process_exits_naturally():
-    """Review finding: ``watched_alive`` is freshly computed every tick,
-    but the ladder-evaluation block used to run UNCONDITIONALLY regardless
-    of that tick's own value -- so a watched process that exits naturally
+    """``watched_alive`` is freshly computed every tick,
+    and a ladder-evaluation block that ran UNCONDITIONALLY regardless
+    of that tick's own value would let a watched process that exits naturally
     (a genuinely successful completion) in the exact tick an idle
-    threshold also crosses could still have the ladder fire against an
+    threshold also crosses have the ladder fire against an
     already-exited process, producing a misleading ``idle-*`` outcome
     instead of the ordinary ``watched-process-exited`` detach. The ladder
     (including its own sample) must be skipped entirely for a tick whose
@@ -2499,9 +2498,9 @@ def test_third_threshold_crossing_fires_defer_and_detaches():
     # means that call also raises, so `stopped` is `False`, but the defer
     # outcome is still journaled and the loop still exits regardless.
     #
-    # A failed stop at the TERMINAL rung also registers a finding (second
-    # review finding): it used to be swallowed into a bare `stopped: false`
-    # with nothing at WARN tier anywhere, even though it is the worst case
+    # A failed stop at the TERMINAL rung also registers a finding, never
+    # a bare `stopped: false`
+    # with nothing at WARN tier anywhere: it is the worst case
     # this whole story exists to prevent -- the supervisor exits while the
     # wedged run keeps burning tokens with nobody watching it.
     assert defer_outcome["payload"]["watched_pid"] == 4242
@@ -2586,9 +2585,9 @@ def test_a_nudge_reporting_failed_delivery_still_neutralizes_its_own_echo():
     """Follow-up review finding: ``send_text`` sends the text and the
     submitting ``Enter`` as two separate tmux calls and reports only the
     SECOND one's fate, so a ``False`` return does not mean nothing was
-    typed. The rebase that neutralizes the supervisor's own echo used to be
-    conditioned on that return, so a paste that landed before a failing or
-    timing-out ``Enter`` left the nudge text sitting in the observed pane
+    typed. A rebase that neutralizes the supervisor's own echo only when
+    that return is true would let a paste that landed before a failing or
+    timing-out ``Enter`` leave the nudge text sitting in the observed pane
     with nothing collapsing it away -- reopening, through the
     partial-delivery door, the exact nudge -> re-arm -> nudge loop that
     makes this ladder unable to escalate at all."""
@@ -3094,9 +3093,9 @@ def test_run_wall_clock_ceiling_breach_with_a_failed_stop_still_detaches():
 
 def test_story_wall_clock_ceiling_breach_is_observed_and_the_run_continues():
     """Story 82.5 (DW-FU-3-6-8): the per-story sibling of the per-run
-    wall-clock breach above no longer stops anything. ``HarnessPort.stop``
+    wall-clock breach above stops nothing. ``HarnessPort.stop``
     ends the WHOLE bmad-loop run, so answering one outlier story with it
-    abandoned every remaining story of an overnight wave under a
+    would abandon every remaining story of an overnight wave under a
     story-scoped reason. The breach is journaled once, naming the story with
     its observed and limit values, and the tick loop carries on -- only a
     per-RUN ceiling still stops the run
@@ -3151,8 +3150,8 @@ def test_run_token_ceiling_breach_on_a_fresh_sample():
     """I/O matrix: "Per-run token ceiling, fresh sample" -- a resolved
     ``state.json`` mtime inside the staleness window -> weighted per-run
     tokens compared to ``max_tokens_per_run``; a breach stops the run exactly
-    like a wall-clock breach does. (The per-STORY token breach no longer
-    stops it -- see
+    like a wall-clock breach does. (The per-STORY token breach does not
+    stop it -- see
     ``test_story_token_ceiling_breach_is_observed_and_the_run_continues``.)"""
     fs = FakeFs(journal_text=_launch_outcome_line("acme-run-1") + "\n")
     clock = AdvancingClock()
@@ -3245,9 +3244,9 @@ def test_story_token_ceiling_breach_is_observed_and_the_run_continues():
 
 def test_compression_escalation_journals_before_the_story_breach_on_same_tick():
     """Story 28.6 (CAP-8): ``compression-escalation`` strictly precedes the
-    budget action on the same per-story token tick. Since Story 82.5 that
-    action is the per-story ``budget-story-breach`` observation -- a per-story
-    breach no longer stops the run -- and the ordering is unchanged."""
+    budget action on the same per-story token tick. That
+    action is the per-story ``budget-story-breach`` observation (Story 82.5) -- a per-story
+    breach does not stop the run."""
     run_dir = _run_dir()
     fs = FakeFs(
         journal_text=_launch_outcome_line("acme-run-1") + "\n",
@@ -3403,10 +3402,10 @@ def test_usage_read_failure_with_a_fresh_mtime_also_journals_stale_evidence():
 
 
 def test_a_breach_on_one_ceiling_suppresses_a_same_tick_warn_on_another():
-    """Review finding: `_act_on_budget_transition`'s ``deferred`` guard used
-    to sit only inside the ``BREACHED`` branch, so a DIFFERENT ceiling
+    """`_act_on_budget_transition`'s ``deferred`` guard covers every branch,
+    not only ``BREACHED``: otherwise a DIFFERENT ceiling
     crossing into ``APPROACHING`` in the SAME tick -- after an earlier
-    ceiling already breached and set ``deferred = True`` -- still journaled
+    ceiling already breached and set ``deferred = True`` -- would journal
     a ``budget-warn`` chronologically AFTER the terminal ``budget-stop``
     pair, for a run already ending. The run-level wall-clock ceiling
     breaches immediately (limit tiny); the run-level token ceiling
@@ -5390,15 +5389,15 @@ def test_main_rejects_a_non_numeric_idle_threshold(capsys):
 
 
 def test_main_rejects_a_non_positive_or_non_finite_idle_threshold(capsys):
-    """``nan``/``inf`` alongside zero and the negatives (review finding).
-    The guard used to be a bare ``<= 0``, the exact footgun
+    """``nan``/``inf`` alongside zero and the negatives.
+    A bare ``<= 0`` guard is the exact footgun
     ``core/supervise.py``'s own guard documents: IEEE 754 makes EVERY
-    comparison against ``nan`` false, so a NaN threshold sailed through and
-    only surfaced one tick later as ``evaluate_idle``'s ``ValueError`` --
+    comparison against ``nan`` false, so a NaN threshold would sail through and
+    only surface one tick later as ``evaluate_idle``'s ``ValueError`` --
     which this module's journal-write handler catches and reports as
     "cannot append to journal", blaming the journal for an argv defect and
     leaving a ``supervisor-attach`` with no matching ``supervisor-detach``.
-    ``inf`` passed too, and silently disabled the ladder for the run's whole
+    ``inf`` would pass too, and silently disable the ladder for the run's whole
     life (every elapsed/inf floor-divides to rung ``NONE``)."""
     for bad_threshold in ("0", "-1", "-25", "nan", "NaN", "inf", "-inf", "Infinity"):
         rc = main(
@@ -6397,10 +6396,10 @@ def _supervise_budget(
 
 def test_a_usage_sample_first_seen_forty_minutes_ago_is_usable_under_the_session_timeout():
     """AC 1 (DW-FU-3-6-6). bmad-loop writes ``state.json`` only at session
-    boundaries and the rendered policy lets a session run 180 minutes, but the
-    staleness window used to be the 25-minute idle threshold -- so from minute
-    25 of any healthy session every sample was ``stale-evidence``, both token
-    ceilings were skipped, and ``MRS-SUPV-006`` was journaled.
+    boundaries and the rendered policy lets a session run 180 minutes. Under a
+    staleness window of the 25-minute idle threshold, from minute
+    25 of any healthy session every sample would be ``stale-evidence``, both token
+    ceilings skipped, and ``MRS-SUPV-006`` journaled.
 
     The per-run token ceiling here is crossed on tick 41, when the sample's
     mtime was first seen 40 minutes earlier: it must be judged usable (and so
@@ -6689,7 +6688,7 @@ def _supervise_idle(
 def test_ticks_with_neither_channel_observable_hold_the_ladder_and_journal_one_warn():
     """AC 6 (DW-FU-3-5-6). A broken ``tmux`` AND a missing harness log leave
     two consecutive samples that are both ``None``/``None`` -- which compare
-    equal, so they used to read as maximal idleness. They must neither climb
+    equal, and must not read as maximal idleness. They must neither climb
     the ladder nor be journaled tick after tick: one unobservable WARN per
     dark episode, no ladder action however long it lasts."""
     fs = FakeFs(journal_text=_launch_outcome_line("acme-run-1") + "\n")
@@ -7267,7 +7266,7 @@ def test_a_fail_closed_stop_that_raises_or_declines_is_recorded_never_raised(cap
 
 
 def test_a_journal_that_cannot_be_inspected_is_treated_as_tampered(capsys):
-    """If the per-tick state read itself fails the supervisor can no longer
+    """If the per-tick state read itself fails the supervisor cannot
     vouch for its journal -- the same fail-closed answer, kind ``unverifiable``."""
     fs = FakeFs(journal_text=_launch_outcome_line("acme-run-1") + "\n")
     harness = FakeHarness()

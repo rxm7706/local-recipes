@@ -16,11 +16,11 @@ three things is true.
 two inputs sit in peer modules that must not import each other --
 ``regions/`` is deliberately dependency-light, and ``state/store.py``'s
 import surface is AST-guarded and admits no ``detect``/``regions`` name at
-all. (Only the second of those two has mechanical enforcement. An earlier
-revision claimed "an import-linter contract already forbids one direction
-of that edge"; the sole ``regions`` contract in ``pyproject.toml`` forbids
+all. (Only the second of those two has mechanical enforcement, the AST
+guard on ``state/store.py``'s imports: the sole
+``regions`` contract in ``pyproject.toml`` forbids
 ``seed.regions -> seed.model.manifest``, Story 8.4's package-cycle guard,
-and says nothing about ``regions``/``state`` -- review finding.)
+and says nothing about ``regions``/``state``.)
 ``detect/`` is the first layer above both in the architecture's chain
 (``cli -> verbs -> detect|plan -> model|state|regions``), and the vocabulary
 the answer is reported in -- ``opted-out`` versus ``managed-region-missing``
@@ -585,15 +585,15 @@ def region_findings(statuses: tuple[RegionStatus, ...]) -> tuple[Finding, ...]:
                     Severity.DRIFT,
                     FindingType.MANAGED_REGION_MISSING,
                     status.path,
-                    # "and was never installed" used to follow, and was a
-                    # claim this code cannot make: a region reaches this
-                    # branch having been installed and then deleted whenever
-                    # state no longer records it -- a state file in the old
-                    # one-span shape (Story 82.13) attests to one region of a
-                    # multi-region artifact, and a claim an earlier opt-out
-                    # dropped is gone too -- and the message would have
-                    # asserted otherwise. What is actually known is what is
-                    # now said.
+                    # The message does not say "and was never installed",
+                    # a claim this code cannot make.
+                    #
+                    # A region also reaches
+                    # this branch having been installed and then deleted
+                    # whenever state does not record it -- a state file in
+                    # the one-span shape (Story 82.13) attests to one region
+                    # of a multi-region artifact, and a claim an opt-out
+                    # dropped is gone too. What is known is what is said.
                     f"{status.path}#{status.region}: declared managed region is not present",
                 )
             )
@@ -616,12 +616,12 @@ def opt_outs_to_record(statuses: tuple[RegionStatus, ...], state: SeedState | No
     which FR-88 forbids from writing).
 
     **Returns only the pairs rung 3 DERIVED, never the ones rung 2 read
-    back out of ``state``** (review finding, confirmed by execution). An
-    earlier revision returned every ``OPTED_OUT`` pair, on the argument that
-    re-asking ``is_opted_out`` would be a second spelling of rung 2 and that
-    ``record_opt_out`` is idempotent anyway. The first half was wrong about
-    the function (asking rung 2's OWN function is not a second spelling of
-    it), and the second was wrong about the mutator: ``record_opt_out`` is
+    back out of ``state``** (confirmed by execution).
+
+    Asking rung 2's OWN
+    function, ``is_opted_out``, is not a second spelling of rung 2, and
+    returning every ``OPTED_OUT`` pair would be wrong about the mutator:
+    ``record_opt_out`` is
     idempotent in the ``opted_out`` KEY and unconditional in the
     ``managed[]`` claim it drops. So re-recording an already-recorded pair
     is not a no-op -- it discards whatever claim still stands, and the two

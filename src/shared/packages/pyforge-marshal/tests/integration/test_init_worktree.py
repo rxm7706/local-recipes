@@ -702,7 +702,7 @@ _IGNORE_WITH_A_PROJECTED_TREE = (
 
 def _commit_the_move(repo: Path) -> None:
     """Steward Story 164.9's move, as ``scripts/skill_tree_move.py`` makes it: every skill becomes a real folder under
-    ``.agents/skills/``, ``.claude/skills/`` holds one relative link for each, and the real tree is no longer
+    ``.agents/skills/``, ``.claude/skills/`` holds one relative link for each, and the real tree is not
     ignored."""
     _git(repo, "rm", "-q", "--cached", ".agents/skills/a", ".agents/skills/pyforge-x")
     for name in ("a", "pyforge-x"):
@@ -734,7 +734,7 @@ def _skill_tree_state(home: Path) -> dict[str, str]:
 
 @pytest.mark.slow
 def test_a_home_holding_a_derived_link_fast_forwards_and_sync_writes_nothing(tmp_path, monkeypatch, capsys):
-    """Story 139.21 (MARSHL-CAP-6 amended 2026-12-07), on real git: a parked home holds the derived
+    """Story 139.21 (MARSHL-CAP-6), on real git: a parked home holds the derived
     link ``.agents/skills/b`` that sync made and the record of it. It fast-forwards past the commit that tracks the folder (git
     replaces the ignored derived link with the tracked folder), its ``git status --porcelain`` is empty, and the next
     ``adapters sync`` reports both trees tracked, changes no entry of either, removes no tracked link and leaves the

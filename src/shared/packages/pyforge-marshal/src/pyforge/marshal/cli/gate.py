@@ -123,15 +123,15 @@ never a second lookup. An unresolvable ``--story`` value skips the binding
 check the same way it skips ``--scope-check``, surfacing via the existing
 ``MRS-IDENT-001`` (no second finding for the same fact). With no
 resolvable active project, the binding check does not run either -- there
-is no ``specs/`` directory to look in -- but it now reports the SAME loud
+is no ``specs/`` directory to look in -- but it reports the SAME loud
 ``MRS-GATE-009`` "no resolvable active project" finding ``--scope-check``'s
-own identical precondition already reports for the identical root cause
-(review finding, P1: an earlier version of this guard folded the
-precondition into a bare ``and``, so an invalid or empty project produced
-NO finding and NO ``spec_binding`` key at all -- a syntactically-malformed
-slug happened to stay non-``ok`` only because ``policy.compose()``
-independently reports ``MRS-POLICY-006`` for it, and nothing at all saved
-an EMPTY slug, exactly the silent-skip AD-49 exists to close). This check
+own identical precondition reports for the identical root cause. An
+invalid or empty project therefore never passes with NO finding and NO
+``spec_binding`` key at all -- the silent skip AD-49 exists to close. A
+syntactically-malformed slug is also reported by ``policy.compose()``
+(``MRS-POLICY-006``), but nothing else names an EMPTY slug, so this
+finding is the one that keeps an empty project from passing
+silently. This check
 runs regardless of whether ``--scope-check`` was also requested -- it is
 independent of that flag. When ``--run <id>`` was requested but its fold
 is unavailable, the binding check is ALSO skipped, for the identical
@@ -617,8 +617,8 @@ def _run_scope_check(
     caller's own findings; nothing further is reported here).
 
     ``story_key``/``spec_text`` (Story 2.7) are ALREADY resolved by the
-    caller (``run_evaluate``) -- this function no longer resolves ``--story``
-    or reads the spec file itself, so the shared spec-binding check (which
+    caller (``run_evaluate``) -- this function does not resolve ``--story``
+    or read the spec file itself, so the shared spec-binding check (which
     needs the SAME two values) never triggers a second lookup. ``story_key
     is None`` with ``story_arg`` set means the caller's own
     ``identity.resolve_feed`` found it unresolvable; the ``MRS-IDENT-001``

@@ -1,8 +1,7 @@
 """Story 33.12 CAP-4 -- forbid untagged loop-home run-state reads outside the publisher.
 
-Story 115.1 (CAP-227, amended 2026-11-10): the guard can fire. It used to add the lines of every
-string constant to its exempt set, so any code line holding a string literal was skipped -- and the
-forbidden patterns only ever occur inside string literals, so the guard named nothing. It now exempts
+Story 115.1 (CAP-227): the guard can fire. The forbidden patterns only ever occur inside string
+literals, so a guard that exempted the lines of every string constant would name nothing. It exempts
 docstrings, comments and help text only, and judges a string literal on a code line. The fixture
 tests below are its proof: an untagged loop-home read in a temp module is one offender; the same text
 tagged, in a docstring or in ``help=`` is none.

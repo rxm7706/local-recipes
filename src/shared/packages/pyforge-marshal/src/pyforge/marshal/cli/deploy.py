@@ -1,14 +1,14 @@
 """``marshal deploy`` -- the landing verbs that need no loop: ``land-story`` (Story 4.3, FR-27),
 ``batch-pr`` (Story 4.4, FR-29/NFR-2) and ``reconcile-completions`` (Story 5.9).
 
-**Retired by marshal Story 139.25 (2026-12-17).** ``deploy promote`` (Story 4.1, with its Story 4.9
-advisory lock and Story 83.20's orphan rules), ``deploy recover-spec`` (Story 4.2) and ``deploy
-refresh-feed`` (Story 4.5, and with it ``marshal land``'s feed resync and the ``landing_resync_commands``
-policy key) are gone. Each copied, rebuilt or reconciled a file the ticket tree already holds: a story's
-plan is tracked in the tree from its first write, so no Tier-3 spec waits to be promoted or recovered,
-and no feed waits to be refreshed. Their finding codes stay registered (a code is never reused), and
-each verb is refused now as any verb ``deploy`` never had. ``unreachable_promotions_for_slug`` stays as
-``cli/init.py``'s teardown seam and answers that nothing is unreachable.
+**``deploy`` has no ``promote``, ``recover-spec`` or ``refresh-feed``.** A story's plan
+is tracked in the ticket tree from its first write, so no Tier-3 spec waits to be
+promoted or recovered, and no feed waits to be refreshed; each of those three words is
+refused as any verb ``deploy`` does not have (``add_deploy_subparser``). The
+``landing_resync_commands`` policy key is likewise no key: it reads as any key the
+policy does not have. A registered finding code is never reused, raised or not.
+``unreachable_promotions_for_slug`` is ``cli/init.py``'s teardown seam and answers
+that nothing is unreachable.
 
 **Merge evidence is git-native (AD-33).** Whether a story landed is answered only from git
 (``VcsPort.commit_subjects`` + ``core.promotion.merged_story_keys``), never from a run's
@@ -87,25 +87,25 @@ json.loads(...)["k"]`` idiom ``adapters/harness_bmadloop.py``'s
 ``_redact_text`` already uses for ``paused_reason``/``defer_reason`` --
 free text from an operator can carry anything pane-derived text can.
 
-**Code review (2026-08-06) hardened ``run_land_story`` in seven ways,**
-most severe first: **P1** -- ``VcsPort.merge_branch`` no longer checks out
+**``run_land_story`` keeps seven rules of the 2026-08-06 code review,**
+most severe first: **P1** -- ``VcsPort.merge_branch`` never checks out
 ``into`` in ``repo_root`` (this project's ONE shared, active checkout);
-it now merges inside a throwaway detached worktree and advances ``into``
+it merges inside a throwaway detached worktree and advances ``into``
 via a compare-and-swap ref update (see ``adapters/vcs_git.py``). **P2** --
 the gate must evaluate EXACTLY ``Verdict.CLEAN``, not merely
 ``status_for(...)  is Status.OK`` (which also admits ``warn``). **P3** --
-a ``PolicyIOError`` resolving the merge-subject template is now a hard
+a ``PolicyIOError`` resolving the merge-subject template is a hard
 stop, never a silently-defaulted-template fall-through. **P4** --
-``branch``'s own tip is pinned via the new ``VcsPort.resolve_ref``
+``branch``'s own tip is pinned via ``VcsPort.resolve_ref``
 immediately after the gate runs and re-verified immediately before
 merging; the merge uses the CAPTURED sha, refusing if the branch moved in
-between. **P5** -- ``merge_branch``'s own redesign structurally closes the
+between. **P5** -- ``merge_branch``'s own design structurally closes the
 "merge succeeded but the sha readback failed" gap (its cleanup step is
 best-effort and never raises after a successful landing). **P6** -- an
 already-merged story key (reusing Story 4.1's own ``core.promotion.
 merged_story_keys`` durability detection) short-circuits to a clean no-op
 before the gate ever runs. **P7** -- a ``--justification`` redaction
-failure now registers a WARN finding naming the gap, rather than silently
+failure registers a WARN finding naming the gap, rather than silently
 writing ``null`` into the permanent journal record.
 
 Story 5.9 ("a story finished by hand is not invisible", AD-5/AD-6/AD-29/
@@ -878,20 +878,20 @@ def _reconcile_open_intents(
     amendment) -- never blocking, and the action proceeds normally exactly
     as it already would have without this story's own changes.
 
-    Code review (2026-08-06, P4, Blind Hunter): the slug-validity guard
-    (``policy.is_valid_project_slug``) is checked ONCE, HERE, rather than
-    duplicated at each of the three call sites -- ``run_land_story``/
-    ``run_batch_pr`` already refuse a malformed slug long before reaching
-    this call (their own ``MRS-POLICY-006`` precondition), but
-    the retired ``run_promote`` tolerated an empty/malformed slug (its
-    ``_scan_promotions``, retired with it, degraded gracefully rather
-    than refusing) and used to wrap this call in its own local
-    ``if policy.is_valid_project_slug(...)`` -- an inconsistent posture
-    across three call sites presented as parallel implementations of the
-    same pattern. Reconciliation genuinely needs a valid project context
-    to resolve Tier-3 paths, so the guard is real, not decorative; folding
-    it in here means every caller gets it uniformly with no duplicated,
-    cross-module reach into ``core.policy``'s private helper."""
+    The slug-validity guard (``policy.is_valid_project_slug``) is checked
+    ONCE, HERE, rather than duplicated at each of the three call sites
+    (``run_land_story``, ``run_batch_pr`` and
+    ``run_reconcile_completions``).
+
+    ``run_land_story``/``run_batch_pr`` already refuse a malformed slug
+    long before reaching this call (their own ``MRS-POLICY-006``
+    precondition).
+
+    Reconciliation genuinely needs a valid project context
+    to resolve Tier-3 paths, so the guard is real, not decorative;
+    holding it here means every caller gets it uniformly with
+    no duplicated, cross-module reach into ``core.policy``'s
+    private helper."""
     if not policy.is_valid_project_slug(slug):
         return
     fold_result = _fold_deploy_journal(fs, root, slug, findings)

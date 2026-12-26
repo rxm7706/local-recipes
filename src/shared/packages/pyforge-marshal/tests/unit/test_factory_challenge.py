@@ -55,7 +55,7 @@ CLAUDE_AT_FLOOR = "2.1.271 (Claude Code)\n"  # `claude --version`'s shape; the s
 # is the capability id map's, which the fixture writes as JSON (YAML reads it).
 MARSHAL_CAPS = (
     "- MARSHL-CAP-2: the second. Success: two\n"
-    "- MARSHL-CAP-3: the third. Success: three\n  (amended 2026-10-02 by an operator ruling)\n"
+    "- MARSHL-CAP-3: the third. Success: three\n  (by an operator ruling of 2026-10-02)\n"
 )
 MARSHAL_SPEC = (
     "## Requirements\n\n- MARSHL-REQ-1 (FR-1): a functional requirement\n- MARSHL-CAP-1: the first. Success: one\n"

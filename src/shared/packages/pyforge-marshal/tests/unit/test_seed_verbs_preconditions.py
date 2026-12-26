@@ -227,7 +227,7 @@ def test_a_process_error_from_the_dirty_probe_also_refuses_fail_closed(clean_rep
 def test_a_missing_repo_root_is_refused_naming_the_directory_not_a_missing_git(tmp_path):
     """``subprocess`` reports a non-existent ``cwd`` as
     ``FileNotFoundError``, which ``PosixProcess.run`` cannot tell apart from
-    a missing executable -- so a merely MISSPELLED repo root used to be
+    a missing executable -- so a merely MISSPELLED repo root would be
     refused with "install git and make it resolvable on PATH", a remedy for
     the wrong problem and for the less likely of the two causes.
     ``fs._guard`` raises its own explicit error for exactly this
@@ -407,11 +407,11 @@ def test_the_never_write_rung_is_not_bypassable_by_dry_run(clean_repo):
 
 
 def test_the_never_write_remedy_claims_only_the_guarantee_the_code_provides(clean_repo):
-    """The remedy used to read "not overridable, by --force or otherwise",
-    which overclaims: it states a guarantee beyond the one the code provides.
+    """The words "not overridable, by --force or otherwise" would overclaim:
+    a guarantee beyond the one the code provides.
     The real guarantee -- no FLAG overrides it -- is what the message must
-    say (a symlinked ancestor no longer routes a write past the pattern since
-    Story 82.11, but the claim stays exactly as narrow)."""
+    say (a symlinked ancestor does not route a write past the pattern,
+    Story 82.11, and the claim stays exactly as narrow)."""
     with pytest.raises(PreconditionFailure) as excinfo:
         _check(
             _plan(_action(artifact_id="dream", target_path="docs/dreams/x.md")),
@@ -1255,9 +1255,9 @@ def test_a_whole_file_managed_record_needs_no_region_format():
 
 def test_a_recorded_region_that_is_opted_out_is_not_reported_missing(clean_repo):
     """DW-FU-8-5-5. Deleting a managed region's markers is FR-112's permanent
-    opt-out, yet rung 6 reported the deleted region as "recorded managed region
-    is missing from the file" and offered `--force` or undoing the deletion.
-    A caller that passes the opt-out set beside `managed` is no longer
+    opt-out, so rung 6 must not report the deleted region as "recorded managed region
+    is missing from the file" and offer `--force` or undoing the deletion.
+    A caller that passes the opt-out set beside `managed` is not
     refused."""
     _managed_file(clean_repo, "HYBRID.md", _hybrid_text("tiers", "first body\n"))
     _commit_all(clean_repo)

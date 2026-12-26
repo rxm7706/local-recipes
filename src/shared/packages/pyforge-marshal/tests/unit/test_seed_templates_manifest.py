@@ -515,8 +515,8 @@ def test_every_shipped_directory_entry_carries_the_directory_contract(manifest):
 
 
 def test_bmad_loop_policy_is_the_one_entry_required_in_loop_homes_only(manifest):
-    """AC (amended 2026-09-28): the packaged manifest keeps its entries at
-    `model_version` 1.0.0 (33 since marshal Story 139.17), and `bmad-loop-policy` -- rendered into a loop
+    """AC: the packaged manifest keeps its entries at
+    `model_version` 1.0.0 (33, marshal Story 139.17), and `bmad-loop-policy` -- rendered into a loop
     home by every writer -- carries `required_in: loop-home`. No other entry
     is scoped: the operator's ruling moved exactly one."""
     assert str(manifest.model_version) == "1.0.0"

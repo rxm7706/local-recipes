@@ -2140,9 +2140,7 @@ def test_campaign_supervisor_reads_completion_from_the_cycle_envelope() -> None:
 # --------------------------------------------------------------------------
 # The acceptance oracle: the eight-station 2026-08-22/23 campaign, replayed
 #
-# `fleet-drain-playbook.md` is this story's acceptance oracle, and the
-# campaign it validated is on disk in the superseded interim runner
-# (`.cursor/pyforge-fleet-drain/queues.yaml`): eight stations, `mode:
+# That campaign's shape: eight stations, `mode:
 # drain_to_zero`, six already drained, marshal + steward carrying ordered
 # backlogs under `order_overrides`, and steward carrying hand-authored
 # `skip_policies` (12-7 needs a live OCP cluster). The fixture below replays

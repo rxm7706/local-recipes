@@ -1,8 +1,8 @@
-"""The text a branch ADDS to each path, with moved files followed (green-fix g7, BMAD v7 move).
+"""The text a branch ADDS to each path, with moved files followed.
 
 ``pyforge.testing_kit.changed_paths_since`` lists the paths a branch changed, and a file the branch only moved is a
-changed path under its new name: the v7 conversion moved thousands of planning files, and a guard that scans the
-whole text of every changed path read a moved planning document that discusses a marker phrase as text the branch
+changed path under its new name: a guard that scans the
+whole text of every changed path reads a moved planning document that discusses a marker phrase as text the branch
 added. A guard for "the diff adds X" reads the added lines instead. ``added_text_since`` runs ``git diff -M`` against
 the merge base with the base ref (the rename limit raised so a bulk move is still followed) and returns, per new
 path, the lines the diff adds: a brand-new file adds its whole text, a moved file only the lines the move changed.

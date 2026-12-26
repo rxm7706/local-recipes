@@ -269,7 +269,7 @@ def test_evaluate_smoke_timed_out_folds_into_detail_never_status():
 
 
 def test_evaluate_smoke_nonzero_returncode_with_commit_is_not_a_pass():
-    """Review finding: a commit landing alone used to be treated as PASS
+    """A commit landing alone is not a PASS
     regardless of `returncode` -- a non-zero exit alongside a landed commit
     must not be reported as a clean pass."""
     report = evaluate_smoke(_facts(file_changed=True, commit_made=True, returncode=1))
@@ -279,9 +279,9 @@ def test_evaluate_smoke_nonzero_returncode_with_commit_is_not_a_pass():
 
 
 def test_evaluate_smoke_commit_without_file_change_is_not_a_pass():
-    """Review finding: a commit that never touched the smoke's own target
-    file is not corroborating evidence of a completed run -- it used to be
-    reported as PASS purely on `commit_made`."""
+    """A commit that never touched the smoke's own target
+    file is not corroborating evidence of a completed run -- `commit_made`
+    alone never reports PASS."""
     report = evaluate_smoke(_facts(file_changed=False, commit_made=True, returncode=0))
     assert report.status == STATUS_SMOKE_FAIL
     assert report.failing_stage == STAGE_COMMIT
@@ -564,7 +564,7 @@ def test_entry_file_family_satellite_no_longer_mentions_hub_is_a_divergence():
     divergences = evaluate_entry_file_family(states)
     assert len(divergences) == 1
     assert divergences[0].path == "CLAUDE.md"
-    assert "no longer references" in divergences[0].detail
+    assert "does not reference" in divergences[0].detail
 
 
 def test_entry_file_family_multi_reader_tool_divergence_is_cross_contaminating():

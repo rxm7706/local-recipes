@@ -110,10 +110,10 @@ anthropic-version = "2023-06-01"
 # the installed 0.37.0's own `--help`; the seam itself is proven by the
 # station tests through an injectable stub wrapper.
 #
-# Operator caveat (updated Story 33.8): each dispatch now passes a per-
+# Operator caveat (Story 33.8): each dispatch passes a per-
 # worktree ``--port {wire_port}`` (8800--9799, hash-derived) so parallel
-# wrapped launches no longer share headroom's default 8787 proxy. Two
-# dispatches on the SAME worktree still share a port by design.
+# wrapped launches do not share headroom's default 8787 proxy. Two
+# dispatches on the SAME worktree share a port by design.
 [wrapper]
 binary = "headroom"
 argv = ["wrap", "claude", "--code-memory", "none", "--port", "{wire_port}", "--"]

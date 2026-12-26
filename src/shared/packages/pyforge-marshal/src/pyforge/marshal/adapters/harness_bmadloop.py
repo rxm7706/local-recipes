@@ -436,9 +436,9 @@ _ADAPTER_STAGES: tuple[str, ...] = ("dev", "review", "triage")
 #: stations do. Rendering appends, so a new station inherits this automatically and
 #: nobody has to remember to declare it in a ninth place (derive, don't declare).
 #:
-#: Plain `python`, not a pixi task, and (Story 6.9 REVIEW PASS 1, 2026-08-10) no
-#: longer `scripts/spec_surface_check.py` either -- that script's own read-only
-#: verdict retired into `pyforge.doctor.sources.chain::gather_spec_surface`, whose
+#: Plain `python`, not a pixi task, and not `scripts/spec_surface_check.py`
+#: either -- the read-only verdict is
+#: `pyforge.doctor.sources.chain::gather_spec_surface`, whose
 #: package needs `pyforge-doctor` importable. `scripts/spec_surface_reconcile.py`
 #: reaches it WITHOUT installing anything: it puts this checkout's own
 #: `src/shared/packages/pyforge-doctor/src` onto `sys.path` directly (always

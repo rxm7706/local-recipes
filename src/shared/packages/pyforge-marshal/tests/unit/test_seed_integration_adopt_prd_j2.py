@@ -21,8 +21,8 @@ is deliberately NOT exercised here: the packaged template tree ships no
 whole-file content yet, a known, named, pre-existing gap this story does not
 close). The narrative's numeric detail ("9 absent", "3 present-conformant")
 is illustrative, not a literal fixture requirement (the Code Map's own,
-narrower bullet: "an existing CLAUDE.md ... and a legacy convention ...
-adopts cleanly ... build-relevant files untouched") -- this file covers
+narrower bullet: an existing CLAUDE.md and an earlier convention adopt
+cleanly with build-relevant files untouched) -- this file covers
 exactly that: one present-divergent hybrid host (``CLAUDE.md``, existing
 content preserved, a region inserted), one absent hybrid entry (created
 fresh), one present-legacy artifact (recorded, byte-identical before and

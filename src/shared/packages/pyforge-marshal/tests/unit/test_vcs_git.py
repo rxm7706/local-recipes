@@ -2186,7 +2186,7 @@ def test_commits_behind_counts_against_the_full_remote_tracking_ref_not_a_shadow
     _git(home, "branch", "origin/main", "HEAD")  # the shadow: 0 behind if it were consulted
 
     assert vcs.commits_behind(home, "refs/remotes/origin/main") == 2
-    assert vcs.commits_behind(home, "origin/main") == 0  # why refresh no longer passes the short name
+    assert vcs.commits_behind(home, "origin/main") == 0  # why refresh never passes the short name
 
 
 def test_commits_behind_raises_on_an_unresolvable_ref(vcs, repo):
@@ -2266,7 +2266,7 @@ def _conflicting_branch(repo: Path) -> None:
 
 def test_merge_tree_conflict_paths_names_every_conflicted_file(vcs, repo):
     """Story 58.1 (CAP-268): content, add/add and modify/delete conflicts alike, a space in
-    a name intact. The legacy three-arg merge-tree this replaced returned () here."""
+    a name intact. The three-arg ``git merge-tree`` form returns () here."""
     _conflicting_branch(repo)
 
     assert vcs.merge_tree_conflict_paths(repo, "main", "feature/conflict") == (

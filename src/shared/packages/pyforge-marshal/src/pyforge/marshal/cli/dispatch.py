@@ -1649,7 +1649,7 @@ def gather_fleet_finalize_escalations(
     """Active supervisor-finalize shell failures (Story 28.24, CAP-7).
 
     Examines only the newest dispatch run per station (Story 28.25) -- an
-    older failed finalize that a later run has since superseded is not an
+    older failed finalize with a later run after it is not an
     active escalation, so the search does not walk past it. A failure whose
     worktree has since been removed (e.g. a manual push+PR recovery) is
     likewise treated as resolved rather than reported forever.
@@ -1738,8 +1738,8 @@ def _ensure_dispatch_worktree(vcs: VcsPort, repo_root: Path, slug: str, story_ke
     """Provision (or reuse) this station's dispatch worktree.
 
     Story 22.9: the branch carries the station, so two stations sharing a
-    story key can no longer resolve each other's tree. A pre-22.9
-    ``marshal/<key>`` branch is still reused when git shows it checked out
+    story key cannot resolve each other's tree. A station-less
+    ``marshal/<key>`` branch is reused when git shows it checked out
     at THIS station's dispatch worktree; otherwise it refuses loudly with
     the land-first remedy rather than attaching to a tree it cannot
     attribute.
@@ -3504,7 +3504,7 @@ def dispatch_once(
                     f"pre-22.9 branch name {provisioned.branch!r} and lands "
                     "from there; it migrates to "
                     f"{dispatch_core.dispatch_worktree_branch(slug, render_feed_key(story_key))!r} "
-                    "once that legacy branch is landed AND deleted — while "
+                    "once that branch is landed AND deleted — while "
                     "it survives, a later dispatch of this story is refused "
                     "(MRS-DISP-030) rather than migrated"
                 ),
@@ -3910,7 +3910,7 @@ def dispatch_once(
         )
         return _done()
 
-    # Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e), D38): a profile that declares `[workspace_trust]`
+    # Story 136.2 (CAP-306, AD-11 target (e), D38): a profile that declares `[workspace_trust]`
     # gets exactly this run's dispatch worktree trusted, journaled after the intent; any refusal fails closed with
     # MRS-DISP-003 and a launch outcome `{"ok": false}`, and nothing launches. Ruling D79 adds the profile's
     # `[hook_listing]`, run in the worktree after the trust step, refused the same way unless the guardrail hook is
@@ -5257,7 +5257,7 @@ class FollowupPlan:
 
     ``selected`` maps each station to the follow-ups it queues after its implementable backlog, newest landing
     first; ``waiting`` are the qualifying rows beyond the per-campaign cap (they wait for a later campaign);
-    ``stale`` are open rows whose spec no longer qualifies (named, never dispatched); ``cap`` is
+    ``stale`` are open rows whose spec does not qualify (named, never dispatched); ``cap`` is
     ``dispatch.max_followup_reviews_per_campaign`` as the repository's layers resolve it and ``launched`` how
     many follow-ups the campaign already launched. ``findings`` are the facts the cycle emits -- the unreadable
     ledger, the stale rows, a station layer that sets the cap and the waiting count -- empty when a drain has
@@ -5832,8 +5832,8 @@ def plan_station_cycle(
 ) -> StationCyclePlan:
     """One station's per-cycle queue computation -- READ-ONLY (Story 65.1).
 
-    The body ``execute_fleet_cycle`` used to hold inline, moved verbatim: the
-    station's ticket feed (the only feed since marshal Story 139.26), its backlog
+    What ``execute_fleet_cycle`` computes for one station: the
+    station's ticket feed (the only feed), its backlog
     with the queue file's override, ``station_finalize_pending_story``, ``_station_blocked_map``,
     ``plan_station_queue`` and, in parallel mode, ``ordered_ready_backlog`` and
     ``build_wave_batch``. ``factory drain --plan`` calls this same function, so

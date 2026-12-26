@@ -1,6 +1,6 @@
 """Story 18.1 — named typed Marshal MCP tools (FR-153).
 
-Story 115.3 (CAP-23 amended 2026-11-10) adds the three preserve tools' argv and their refusal while
+Story 115.3 (CAP-23) adds the three preserve tools' argv and their refusal while
 ``pyforge.marshal.preserve_refs`` is off: push and retire run the real CLI, which reads the flag.
 """
 

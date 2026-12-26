@@ -9,7 +9,7 @@ Story 51.8 (CAP-256, review pass 1): a leading HTML-comment provenance
 banner (``_skip_leading_banner``, mirroring ``core/promotion.py``,
 ``core/spec_surface.py``, and ``core/spec_low_risk.py``'s identical helper)
 is skipped before the fence check, so a promoted, banner-topped tracked
-spec's ``status:``/``followup_review_recommended:`` are no longer misread as
+spec's ``status:``/``followup_review_recommended:`` are not misread as
 absent by the ``lines[0] == "---"`` check -- reached via
 ``cli/dispatch.py``'s harness-done relaunch gate, a real caller reading the
 same tracked spec family this parser's siblings already guard against this
@@ -235,7 +235,7 @@ def landing_review_passed(text: str) -> bool:
 def landing_review_permits_merge(*, spec_text: str, pr_ready_for_review: bool | None) -> bool:
     """True when a held story may merge on re-dispatch (Story 83.18).
 
-    Either the spec reads ``passed`` or the forge reports the PR is no longer a draft
+    Either the spec reads ``passed`` or the forge reports the PR is not a draft
     (operator marked it ready on GitHub).
     """
     if landing_review_passed(spec_text):

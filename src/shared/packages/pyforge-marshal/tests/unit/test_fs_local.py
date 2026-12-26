@@ -1091,7 +1091,7 @@ def test_release_leaves_a_sidecar_that_names_another_file(fs, tmp_path):
 
 def test_acquire_retries_when_the_locked_sidecar_was_unlinked(fs, tmp_path, monkeypatch):
     """A release landing between this acquire's open and its lock leaves it
-    holding an inode no longer at the path; acquire must close it, reopen
+    holding an inode that is not at the path; acquire must close it, reopen
     the path and lock the file the path names."""
     target = tmp_path / "ledger"
     sidecar = tmp_path / "ledger.lock"
@@ -1334,7 +1334,7 @@ def test_open_append_returns_a_handle_on_the_path_and_appends_through_it(fs, tmp
 
 
 def test_open_append_never_creates_a_missing_file(fs, tmp_path):
-    """No ``O_CREAT``: a journal that was removed must never be silently
+    """No ``O_CREAT``: a journal that is gone must never be silently
     recreated by the one writer whose job is to notice that."""
     missing = tmp_path / "gone.jsonl"
 

@@ -4,9 +4,8 @@ through ``main()`` to its real implementation (no stubs remain after Story
 11.6). Mirrors ``tests/unit/test_cli.py``'s ``main([...])``/``capsys`` style.
 
 ``check`` (Story 10.5), ``adopt`` (Story 10.6), ``init`` (Story 10.7),
-``update`` (Story 11.4), ``explain``, and ``version`` (Story 11.6) are no
-longer stubs -- each is excluded from the parametrized stub-verb test below
-and gets its own smoke test proving the full ``main()`` dispatch path
+``update`` (Story 11.4), ``explain``, and ``version`` (Story 11.6) each
+get a smoke test proving the full ``main()`` dispatch path
 reaches the real verb; dedicated CLI unit tests cover exit-code/rendering
 behavior in full.
 """
@@ -80,7 +79,7 @@ def test_bare_seed_explain_is_a_usage_error(capsys):
 
 
 def test_seed_check_is_no_longer_a_stub(tmp_path, capsys):
-    """The first verb this test file's own stub loop no longer covers (Story
+    """``seed check`` reaches its real verb (Story
     10.5): dispatched through the real ``main()`` -- not a hand-built
     ``argparse.Namespace`` -- against an explicit ``--repo-root`` so the
     result does not depend on wherever pytest happens to be invoked from."""
@@ -106,7 +105,7 @@ def test_seed_check_is_no_longer_a_stub(tmp_path, capsys):
 
 
 def test_seed_adopt_is_no_longer_a_stub(tmp_path, capsys):
-    """The second verb this test file's own stub loop no longer covers
+    """``seed adopt`` reaches its real verb
     (Story 10.6): dispatched through the real ``main()`` against an
     explicit ``--repo-root`` (mirroring ``test_seed_check_is_no_longer_a_
     stub``'s own convention exactly, and for the identical reason -- a bare
@@ -125,7 +124,7 @@ def test_seed_adopt_is_no_longer_a_stub(tmp_path, capsys):
 
 
 def test_seed_init_is_no_longer_a_stub(tmp_path, capsys):
-    """The third verb this test file's own stub loop no longer covers
+    """``seed init`` reaches its real verb
     (Story 10.7): dispatched through the real ``main()`` against an
     explicit target directory (``init``'s own positional ``<path>``, unlike
     ``check``/``adopt``'s ``--repo-root`` flag). Exercises FR-78's own
@@ -148,7 +147,7 @@ def test_seed_init_is_no_longer_a_stub(tmp_path, capsys):
 
 
 def test_seed_update_is_no_longer_a_stub(tmp_path, capsys):
-    """The fourth verb this test file's own stub loop no longer covers
+    """``seed update`` reaches its real verb
     (Story 11.4): dispatched through the real ``main()`` against an
     explicit ``--repo-root`` (mirroring ``test_seed_adopt_is_no_longer_a_
     stub``'s own convention exactly, for the identical reason).

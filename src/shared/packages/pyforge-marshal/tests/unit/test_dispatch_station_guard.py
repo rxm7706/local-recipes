@@ -385,7 +385,7 @@ def test_the_one_in_flight_kill_switch_drops_only_the_busy_station_refusal(
 def test_unrelated_live_story_allowed_without_surface_data(
     tmp_path: Path,
 ) -> None:
-    """Story 28.16: unrelated LIVE stories no longer blanket-refuse."""
+    """Story 28.16: unrelated LIVE stories do not blanket-refuse."""
     from pyforge.marshal.cli.dispatch import _compose_policy
 
     slug = "pyforge-marshal"

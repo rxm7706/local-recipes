@@ -38,7 +38,7 @@ pytestmark = pytest.mark.live_tree
 # marshal-owned test loads its sibling scripts/coverage_gate.py the same way
 # other package tests reach a top-level scripts/ module (e.g.
 # tests/meta/test_fleet_picture_attention_dispatch_refused.py), rather than
-# importing a package that no longer ships it.
+# importing a package that does not ship it.
 def _load_coverage_gate():
     # tests/meta -> tests -> pyforge-marshal -> packages -> shared -> src -> repo root, loaded when the test runs
     path = Path(__file__).resolve().parents[6] / "scripts" / "coverage_gate.py"

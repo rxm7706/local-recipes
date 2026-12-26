@@ -51,12 +51,10 @@ def test_parse_success_signal_stops_at_manual_checks_sub_heading():
 
 
 def test_parse_success_signal_trailing_prose_after_closing_backtick_is_ignored():
-    # Review finding (P5): this test used to be named
-    # `..._em_dash_variant_also_parses` and claimed to cover em-dash
-    # handling, but `_BULLET_COMMAND` has no dash-specific logic at all --
+    # `_BULLET_COMMAND` has no dash-specific logic at all --
     # it only ever captures text strictly between the two backticks, so an
     # ordinary `-- expected: ...` bullet already exercises the identical
-    # code path. What this test actually verifies: trailing prose after the
+    # code path. What this test verifies: trailing prose after the
     # closing backtick, regardless of what punctuation it opens with (here
     # an em dash, `—`), never leaks into the captured command.
     text = "## Verification\n\n**Commands:**\n- `cmd-a` — expected: ok.\n"

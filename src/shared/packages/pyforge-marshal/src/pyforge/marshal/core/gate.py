@@ -366,10 +366,10 @@ def default_epic_surface(project_slug: str) -> tuple[str, ...]:
     declared ``[epic_surfaces]`` entry (Story 28.14, CAP-16) -- the toil
     ``MRS-GATE-007`` otherwise forces onto an operator, who must hand-widen
     the policy TOML per story just to let legitimate within-station work
-    land (``pyforge-marshal``'s own ``marshal-policy.toml`` hand-declared a
-    ``"28"`` station-wide surface on 2026-08-31 for exactly this reason; it
-    stays as the convention every later marshal epic restates, no longer a
-    stopgap; a declared entry replaces this default outright).
+    land (``pyforge-marshal``'s own ``marshal-policy.toml`` hand-declares a
+    ``"28"`` station-wide surface for exactly this reason, the convention
+    every later marshal epic restates; a declared entry replaces this
+    default outright).
 
     Pure, GENERATED from ``project_slug`` alone -- no filesystem I/O, no
     existence check -- mirroring ``core/policy.py::_base_worktree_seed_
@@ -818,7 +818,7 @@ def check_spec_binding(
             severity=Severity.ERROR,
             message=(
                 f"verify command {command!r} is named in the story's "
-                "tracked spec Success signal but is no longer among the "
+                "tracked spec Success signal but is not among the "
                 "policy's verify_commands -- narrowed or removed since the "
                 "spec was tracked"
             ),

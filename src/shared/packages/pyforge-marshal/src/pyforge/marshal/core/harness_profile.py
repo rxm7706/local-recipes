@@ -226,7 +226,7 @@ _PROFILE_KEYS: frozenset[str] = frozenset(
         # Story 135.1 (CAP-306): the live-verified deny-hook record, written only by steward Story 156.5.
         "hook_live_verified",
         "hook_live_verified_evidence",
-        # Story 136.2 (CAP-306 amended 2026-11-30, D38): where the harness keeps workspace trust (AD-11 target (e)).
+        # Story 136.2 (CAP-306, D38): where the harness keeps workspace trust (AD-11 target (e)).
         "workspace_trust",
         # Story 136.2 (ruling D79): how the harness lists its hooks, checked before the launch.
         "hook_listing",
@@ -273,7 +273,7 @@ WIRE_LAYER_NAME = "wire"
 
 #: marshal profile name -> the installed bmad-loop's own adapter/profile
 #: name for ``[adapter].name`` (bmad_loop's packaged set: claude, codex,
-#: gemini, copilot, antigravity, opencode; its ALIASES map legacy names).
+#: gemini, copilot, antigravity, opencode; its ALIASES map other spellings of a name).
 #: cursor and devin have NO bmad_loop counterpart -- absent here, so a
 #: preference led by them falls through (or keeps the template default with
 #: MRS-POLICY-008 reported at the render boundary).
@@ -422,7 +422,7 @@ class ModelListSource:
 
 @dataclass(frozen=True)
 class WorkspaceTrust:
-    """Where a harness keeps its workspace-trust list (Story 136.2, CAP-306 amended 2026-11-30; AD-11 target (e)):
+    """Where a harness keeps its workspace-trust list (Story 136.2, CAP-306; AD-11 target (e)):
     ``settings_file`` (a leading ``~`` expands against ``HOME``) holds a JSON object whose ``list_key`` is the list
     of trusted folder paths. Marshal adds exactly the run's dispatch worktree to it (ruling D38)."""
 

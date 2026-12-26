@@ -23,13 +23,13 @@ the worktree git itself already reports is the one git-truthful answer to
 already places in ``entry.path`` for its own home-state reads).
 
 **Per-project evidence gathering reads ``TaskPhaseSnapshot`` directly.** The
-read sequence (``_latest_run_dir``/``_resolve_harness_run_id_for_resume``,
-imported from ``cli/loop_run.py`` locally, to avoid the documented
-``cli.deploy``/``cli.init`` load-order cycle) is the one Story 4.5's feed
-refresh first used -- reused here, not reimplemented. That refresh's
-``ClaimedCommit`` projection dropped ``TaskPhaseSnapshot.branch``, so this
-command always read ``snapshot.tasks`` directly; both retired with ``deploy
-refresh-feed`` in marshal Story 139.25.
+read sequence
+(``_latest_run_dir``/``_resolve_harness_run_id_for_resume``)
+is imported from ``cli/loop_run.py``
+locally, to avoid the documented
+``cli.deploy``/``cli.init`` load-order cycle;
+this command reads ``snapshot.tasks``,
+each entry carrying ``TaskPhaseSnapshot.branch``.
 
 **Why "run concluded" is a worktree check, not a harness run-status
 field.** ``RunStatusSnapshot`` has run-level pause/deferred state (Story

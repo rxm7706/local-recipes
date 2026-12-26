@@ -224,7 +224,7 @@ untested ERROR-tier sibling for the write-path case. Story 2.7 (a gate
 binds to the spec's Success signal, AD-4/AD-31/AD-49) adds ``MRS-GATE-010``
 (``core.gate.check_spec_binding`` was given ``declared_commands is None``
 -- no tracked spec, or its Success signal could not be parsed) and
-``MRS-GATE-011`` (a spec-declared verify command is no longer among the
+``MRS-GATE-011`` (a spec-declared verify command is not among the
 policy's own ``verify_commands``) -- both classify ``Verdict.
 SCOPE_VIOLATION``, the SAME rung as ``MRS-GATE-007``/``008``: AD-49 states
 plainly that "an untraceable or mismatched binding cannot itself be waived
@@ -404,7 +404,7 @@ Story 46.6 (MARSHL-CAP-193, fold-remint of ``spec-marshal-
 token-economy`` CAP-20) adds ``MRS-CTX-009`` at ``Verdict.WARN`` for
 ``marshal context advisory``: a declared-active ``[context]`` layer's kit
 item (a kit-provisioned layer gone ``MISSING``/``STALE`` -- ``UNAVAILABLE``
-is deliberately excluded) or scribe binary no longer resolves -- the same
+is deliberately excluded) or scribe binary does not resolve -- the same
 never-blocking tier as the rest of this area, since the layer's savings
 silently stop but nothing about the session itself failed.
 
@@ -515,8 +515,8 @@ _RELAY_PASSTHROUGH: frozenset[int] = frozenset({EXIT_OK, _EXIT_BY_VERDICT[Verdic
 # unreliable.
 # Story 3.8's supervisor/__main__.py adds MRS-SUPV-008 (a durability push
 # failed), WARN, alongside this area's own 001-007.
-# Story 3.9 adds MRS-SUPV-009 (a per-story branch was retired while its work
-# was NOT reachable from the station branch), WARN. Deliberately a SEPARATE
+# Story 3.9 adds MRS-SUPV-009 (a per-story branch is gone while its work
+# is NOT reachable from the station branch), WARN. Deliberately a SEPARATE
 # code from 008 rather than a reuse: 3.9's whole finding is that the old code
 # fired on the SUCCESS path -- a branch deleted because its story merged --
 # so folding the genuinely-lost case back into 008 would rebuild the very
@@ -754,10 +754,10 @@ _RELAY_PASSTHROUGH: frozenset[int] = frozenset({EXIT_OK, _EXIT_BY_VERDICT[Verdic
 # WARN, the same tier as MRS-LAND-003/008/009: reported, never blocking --
 # a landing story's Tier-3 followup deferral simply stays unpromoted for
 # this run, re-attempted on the next.
-# Story 15.2 added an ELEVENTH MRS-LAND-* code, MRS-LAND-011 (the landing's
-# sprint-ledger promotion; from Story 68.1 also the supervisor's blocked-twin
-# publish). Marshal Story 139.6 retires both writers, so the code is no longer
-# classified; its number is not reused.
+# MRS-LAND-011 is not classified: nothing in the package raises it. A
+# landing marks the ticket's plan, and a failed mark is MRS-DISP-071; a
+# `blocked` write is the operator's act. Its number is not reused, like
+# every unregistered code's.
 # Story 4.14 (the failed-story safety net is reported, FR-176) adds two more
 # codes to cli/status.py's own MRS-STATUS-* area, both WARN.
 # MRS-STATUS-010: a failed-story patch found via a bare Path.glob over
@@ -793,8 +793,8 @@ _RELAY_PASSTHROUGH: frozenset[int] = frozenset({EXIT_OK, _EXIT_BY_VERDICT[Verdic
 # MRS-DEPLOY-026 (a key corroborated as durably merged via a route Marshal did
 # not drive has no plan among the station's tickets) classifies WARN, the
 # "reported, never blocks progression" tier of MRS-DEPLOY-001/004/009/012.
-# MRS-DEPLOY-025 and MRS-DEPLOY-027 (the ledger write and the Tier-3 feed
-# repair after it) retired with the ledger write; a failed mark is the
+# MRS-DEPLOY-025 and MRS-DEPLOY-027 are not classified and their numbers
+# are not reused; a failed mark is the
 # landing mark's own MRS-DISP-071.
 #
 # Story 83.20 adds MRS-DEPLOY-028 (a merged story's Tier-3 spec candidate
@@ -985,7 +985,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-MATRIX-002": Verdict.ERROR,
     # Story 6.7 (entry-file family drift check, detect-only, FR-46/C-3/
     # AD-11): MRS-ENTRY-001 (a declared family member absent, or present
-    # but no longer referencing the hub) at WARN -- detect-only, never
+    # but not referencing the hub) at WARN -- detect-only, never
     # blocks, mirroring MRS-ADP-007/MRS-DEPLOY-001's own "reported, never
     # blocks" tier.
     "MRS-ENTRY-001": Verdict.WARN,
@@ -1015,7 +1015,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-STATUS-014": Verdict.WARN,
     "MRS-STATUS-012": Verdict.WARN,
     "MRS-STATUS-013": Verdict.WARN,
-    # Story 87.9 (FR-62/AD-48 as amended 2026-10-04): unmatched unpushed ref (015), local-only
+    # Story 87.9 (FR-62/AD-48): unmatched unpushed ref (015), local-only
     # preserve tags (016), unpromoted scratch refs (017), patches with no tag (018). WARN, the
     # tier of MRS-STATUS-008: reported preserve debt never changes `marshal status`'s exit code
     # (AD-29: unpushed is debt, not a refusal) but is never silent.
@@ -1120,9 +1120,9 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-DISP-028": Verdict.WARN,
     "MRS-DISP-029": Verdict.WARN,
     # Story 22.9 station-scoped dispatch branches (CAP-2/CAP-5): an
-    # unattributable legacy `marshal/<key>` branch STOPS the dispatch or the
-    # landing (ERROR -- the alternative is reusing another station's tree,
-    # the defect this story exists to remove), while a legacy branch that IS
+    # unattributable station-less `marshal/<key>` branch STOPS the dispatch or
+    # the landing (ERROR -- the alternative is reusing another station's tree,
+    # the defect this story exists to remove), while such a branch that IS
     # this station's proceeds under an advisory (WARN, the MRS-DISP-022
     # tier).
     "MRS-DISP-030": Verdict.ERROR,
@@ -1395,8 +1395,8 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # Story 46.6 (a persistence advisory for a lapsed [context] layer,
     # MARSHL-CAP-193, fold-remint of spec-marshal-token-economy
     # CAP-20). WARN, the same never-blocking tier as the rest of this area:
-    # a declared-active layer's kit item or scribe binary no longer
-    # resolves, but the session/iteration itself is otherwise unaffected.
+    # a declared-active layer's kit item or scribe binary does not
+    # resolve, but the session/iteration itself is otherwise unaffected.
     "MRS-CTX-009": Verdict.WARN,
     "MRS-CTX-010": Verdict.WARN,
     "MRS-PLAN-001": Verdict.WARN,

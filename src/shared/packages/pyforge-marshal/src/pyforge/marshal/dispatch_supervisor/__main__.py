@@ -518,9 +518,9 @@ def gather_dispatch_git_facts(
     current_head_sha = vcs.worktree_head_sha(worktree)
     changed_paths = vcs.changed_files(repo_root, worktree, base=_BASE_REF)
     # Story 22.9: the ONE branch derivation, station-scoped, with the
-    # pre-22.9 `marshal/<key>` name still resolved for runs that were
-    # already in flight (this run's own `worktree` is the attribution
-    # fact, so a legacy branch checked out elsewhere is never adopted).
+    # station-less `marshal/<key>` name resolved for a run that is on it
+    # (this run's own `worktree` is the attribution
+    # fact, so such a branch checked out elsewhere is never adopted).
     #
     # NEVER ask git about a branch the resolver did not resolve.
     # `resolved is None` means no branch of this story's exists in the repo

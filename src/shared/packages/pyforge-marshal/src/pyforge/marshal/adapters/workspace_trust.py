@@ -1,5 +1,5 @@
-"""A dispatch profile's workspace trust: AD-11 write target (e) (marshal Story 136.2, MARSHL-CAP-306 as
-amended 2026-11-30; operator rulings D34, D38 and D47; Story 136.7's lock).
+"""A dispatch profile's workspace trust: AD-11 write target (e) (marshal Story 136.2, MARSHL-CAP-306;
+operator rulings D34, D38 and D47; Story 136.7's lock).
 
 A harness may keep a list of the folders it trusts: agy 1.1.19 loaded the session's deny hook only in a folder on it and
 blocked on an interactive dialog in any other; agy 1.5.22 in print mode does neither, and ruling D79 keeps the write
@@ -177,7 +177,7 @@ def trust_dispatch_worktree(
 
 
 def recheck_trust(fs: FsPort, trust: WorkspaceTrust, *, dispatch_path: Path) -> str | None:
-    """The launch's last check: why the run's worktree is no longer trusted, or ``None`` when it still is."""
+    """The launch's last check: why the run's worktree is not trusted, or ``None`` when it is."""
     settings = settings_path(trust)
     try:
         _document, entries = _read_list(fs, settings, trust.list_key)
@@ -186,4 +186,4 @@ def recheck_trust(fs: FsPort, trust: WorkspaceTrust, *, dispatch_path: Path) -> 
             return None
     except (_Malformed, FsError) as exc:
         return f"the re-check right before the launch could not read the trust list: {exc}"
-    return f"{str(target)!r} is no longer in {trust.list_key!r} of {str(settings)!r} at the re-check before the launch"
+    return f"{str(target)!r} is not in {trust.list_key!r} of {str(settings)!r} at the re-check before the launch"

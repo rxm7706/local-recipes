@@ -23,7 +23,7 @@ provisioned loop home instead of the repo root the launcher assumed:
   ``FsError`` on any I/O failure.
 
 Story 1.5's ``tier3_backlink`` step (``cli/init.py``) adds two more
-primitives, ported from the launcher's ``ensure_tier3_backlink``:
+primitives:
 
 - ``ensure_dir`` -- ``mkdir(parents=True, exist_ok=True)``: idempotent,
   raises ``FsError`` on failure.
@@ -169,7 +169,7 @@ class FsPort(Protocol):
 
     def remove_symlink(self, path: Path) -> bool:
         """Story 6.2 (AD-12/AD-36): remove the symlink at ``path``.
-        ``True`` if a symlink was removed; ``False`` if ``path`` did not
+        ``True`` if it removed a symlink; ``False`` if ``path`` did not
         exist at all (a safe no-op -- nothing to remove). Raises
         ``FsError`` if ``path`` exists and is NOT a symlink (refuses to
         destroy real content, mirroring ``repoint_symlink_atomic``'s

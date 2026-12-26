@@ -29,7 +29,7 @@ nothing not-present in the first place is deliberately not on it (see
 has ALREADY run that check once, for every entry, to produce the very
 `ArtifactState` this module switches on: an entry whose path escapes
 `repo_root` is classified `ESCAPING` (Story 82.11), which is no actionable
-state, so it yields no `Action` at all -- it is no longer mistaken for one
+state, so it yields no `Action` at all -- it is not mistaken for one
 genuinely missing (`ABSENT`, for which `_current_text_verbose` never touches
 the filesystem -- see below). An entry
 classified `PRESENT_DIVERGENT` can ONLY be `hybrid-managed-region`, and
@@ -211,8 +211,8 @@ def _is_opted_out(entry_id: str, region_name: str, opted_out: frozenset[str]) ->
     An entry id the grammar REFUSES answers `False`, and that answer is the
     state package's own, not a rule re-derived here: `opt_out_key_or_none`
     is the "asking, not minting" half of the key function, returning `None`
-    exactly where `opt_out_key` raises. (An earlier revision wrapped
-    `opt_out_key` in a local `try`/`except ValueError` -- the same rule, in
+    exactly where `opt_out_key` raises. (A local `try`/`except ValueError`
+    around `opt_out_key` would be the same rule in
     a second place, free to drift from the first.) `ManifestEntry` requires
     only a non-blank `id`, so an id carrying an interior space (or a literal
     `#`) is legally constructible while the state schema's `opted_out`
@@ -270,30 +270,30 @@ class _Pendency:
     exactly what this field measures.
 
     **`retained` counts a region that IS in the file even when a recorded
-    key opts it out** (review finding, confirmed by execution). An earlier
-    revision excluded those, which defeated the field on the very case it
-    was added for: with `tiers` present, conformant and opted out, and
-    `model-badge` absent and opted out, `retained` came back `()` and the
-    entry was suppressed anyway -- the live `tiers` body left the
-    `RepoFingerprint` and `fingerprint_drift` went blind to it, reachable
+    key opts it out** (confirmed by execution). Excluding those would
+    defeat the field on the very case it exists for: with `tiers` present,
+    conformant and opted out, and
+    `model-badge` absent and opted out, `retained` would come back `()` and
+    the entry would be suppressed anyway -- the live `tiers` body would leave
+    the `RepoFingerprint` and `fingerprint_drift` would go blind to it, reachable
     by nothing worse than opting out and then `git checkout`-ing the file
-    back. It also put the two layers in flat contradiction about one input:
+    back. It would also put the two layers in flat contradiction about one input:
     `detect/optout.py` rung 1 answers `PRESENT` for that same region ("what
     is actually in the file wins over anything state believes"), while the
-    planner was treating it as released. Physical presence is the fact;
+    planner would treat it as released. Physical presence is the fact;
     `retained` reports it, and consent is measured against what is really
     there rather than against what the key set says should be.
 
     **And "in the file" is asked the way `detect/optout.py` asks it, not
-    the way `parse_regions` does** (review finding, confirmed by
-    execution). An earlier revision derived `retained` from the parse
-    alone, which put the field back in the same contradiction with rung 1
+    the way `parse_regions` does** (confirmed by
+    execution). Deriving `retained` from the parse
+    alone would put the field back in the same contradiction with rung 1
     one layer down: `parse_regions` is fence-aware by design and recognizes
     only the exact canonical marker grammar, so a region sitting in the
-    file inside a closed ``` fence -- or one whose marker lines had picked
-    up a trailing space -- landed in `not_present`, `retained` came back
-    `()`, and a fully-keyed entry was suppressed with a live managed region
-    still in it. `marker_region_names` is the scan `optout.py` added for
+    file inside a closed ``` fence -- or one whose marker lines have picked
+    up a trailing space -- would land in `not_present`, `retained` would come
+    back `()`, and a fully-keyed entry would be suppressed with a live managed
+    region still in it. `marker_region_names` is the scan `optout.py` holds for
     exactly this premise ("the markers are GONE", not "no span was
     FOUND"), and it is imported rather than re-spelled -- `plan` already
     imports `detect.hashes`/`detect.inventory`, so the edge is
@@ -644,7 +644,7 @@ def build_plan(manifest: Manifest, inventory: Inventory, *, opted_out: frozenset
             "inventory references entry id(s) absent from manifest.entries -- "
             f"inventory was not built from this manifest: {unknown_ids!r}"
         )
-    # A plain loop rather than the comprehension this used to be: the
+    # A plain loop rather than a comprehension: the
     # suppression rule below has to see each entry's own pending-region
     # verdict, and that verdict must be computed exactly once and then
     # REUSED by `_chosen_anchor` -- a comprehension would either recompute
@@ -721,7 +721,7 @@ def fingerprint_drift(plan: Plan, repo_root: Path) -> tuple[str, ...]:
     `actions` and `artifact_hashes` is checked in BOTH directions, and a
     mismatch either way is itself reported as a divergence: `build_plan`
     emits exactly one hash per action, so an orphan pair -- or an action
-    with no pair -- means the `Plan` no longer holds its own construction
+    with no pair -- means the `Plan` does not hold its own construction
     invariant. `Plan.from_json_dict` validates that `actions` are unique and
     sorted but never cross-checks them against `artifact_hashes`, so a
     hand-edited `plan.json` that DROPS one pair would otherwise leave that
@@ -749,10 +749,10 @@ def fingerprint_drift(plan: Plan, repo_root: Path) -> tuple[str, ...]:
     unreadable, or non-UTF-8 target to `''` too -- so a pure content
     comparison silently equates "still absent" with "a binary, unreadable,
     or empty file appeared here since the plan was built", and apply would
-    destroy that file. (An earlier revision of this function compared
-    content alone and did exactly that; a review pass reproduced it by
-    executing the real code, writing latin-1 bytes at an absent artifact's
-    path and watching apply overwrite them.) Content is therefore compared
+    destroy that file: under that comparison, latin-1 bytes written at
+    an absent artifact's path read as `''`, hash like "still absent",
+    and are overwritten by apply.
+    Content is therefore compared
     only where content can decide, and STATE is compared everywhere else:
     an `ABSENT` artifact must still not exist (existence, not hash); a
     present one must still be readable as text (readability, not hash)
@@ -872,7 +872,7 @@ def fingerprint_drift(plan: Plan, repo_root: Path) -> tuple[str, ...]:
             continue
         if not readable:
             # Present when the plan was built, and now absent, not a regular
-            # file, unreadable, or no longer valid UTF-8. A hash comparison
+            # file, unreadable, or not valid UTF-8. A hash comparison
             # alone would MISS this whenever the recorded hash happens to be
             # `hash_content("")` -- a genuinely empty artifact -- so
             # readability is compared rather than inferred. Fail-closed: a

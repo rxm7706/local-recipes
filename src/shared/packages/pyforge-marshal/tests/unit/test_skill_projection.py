@@ -190,7 +190,7 @@ def test_skill_md_name_reads_the_frontmatter_name():
     assert name("") is None
 
 
-# --- Story 139.21 (MARSHL-CAP-6 amended 2026-12-07): a tree the repository tracks whole --------------------------------
+# --- Story 139.21 (MARSHL-CAP-6): a tree the repository tracks whole ---------------------------------------------------
 
 
 def test_the_planner_reads_a_tree_git_tracks_whole():

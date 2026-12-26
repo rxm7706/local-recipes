@@ -213,8 +213,8 @@ class ForgePort(Protocol):
         UNVETTED. Passed through to ``gh pr merge --match-head-commit``,
         which GitHub itself refuses atomically (a real, native primitive
         for exactly this TOCTOU, not a caller-side re-check racing the same
-        window it is trying to close) if the PR's current head no longer
-        matches. Raises ``ForgeCommandError`` on any ``gh`` failure,
+        window it is trying to close) if the PR's current head does not
+        match. Raises ``ForgeCommandError`` on any ``gh`` failure,
         INCLUDING a head-commit mismatch -- a caller treats that as a hard
         stop, never a retried or silently-corrected merge.
 

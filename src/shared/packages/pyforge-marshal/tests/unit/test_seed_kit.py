@@ -419,7 +419,7 @@ def test_a_deployed_skill_with_an_emptied_carve_out_is_not_conformant(home, skil
     caveman = next(check for check in checks if check.item_id == "caveman-skill")
 
     assert caveman.status is KitStatus.MISSING
-    assert "no longer matches" in caveman.detail
+    assert "does not match" in caveman.detail
 
 
 def test_non_ascii_upstream_content_before_the_region_is_still_conformant(home, tmp_path_factory):
@@ -430,8 +430,8 @@ def test_non_ascii_upstream_content_before_the_region_is_still_conformant(home, 
     (``detect/hashes.py::region_body_text``). Any non-ASCII content in the
     upstream skill BEFORE the region -- exactly what the real packaged
     caveman SKILL.md carries -- desynced byte and character offsets enough
-    that a freshly, correctly-deployed carve-out read as `no longer
-    matches`, and `run_kit` silently re-applied it on every single
+    that a freshly, correctly-deployed carve-out read as `does not
+    match`, and `run_kit` silently re-applied it on every single
     preflight forever. A pure-ASCII upstream (this file's own
     `_UPSTREAM_SKILL` fixture) can never reproduce this -- byte and
     character offsets coincide for ASCII text -- so this test uses its own

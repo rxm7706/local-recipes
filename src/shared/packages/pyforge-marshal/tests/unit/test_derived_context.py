@@ -1,7 +1,7 @@
 """Story 28.8 (SPEC-marshal-token-economy CAP-5) -- the pure half of the
 ``derived-context`` layer.
 
-Marshal Story 139.13 (MARSHL-CAP-178 as amended 2026-12-06): the build compiles no epic-context
+Marshal Story 139.13 (MARSHL-CAP-178): the build compiles no epic-context
 distill and keeps no continuity extract, so the layer declares nothing. Pinned here: the layer's name and reads, the mode ``refresh`` reports, the
 manifest shape the bundle hashes, the scribe grammar's argv and report parser, and the two Tier-3 paths doctor's
 Tier-3 table cites.

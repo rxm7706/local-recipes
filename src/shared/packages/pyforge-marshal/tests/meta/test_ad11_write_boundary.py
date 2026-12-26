@@ -198,8 +198,8 @@ class _RecordingFs:
     def is_dir(self, path: Path) -> bool:
         # A seeded symlink resolves as a directory: `run_loop`'s backlink
         # gate probes presence with `read_symlink_target` and then
-        # DANGLING-ness with `is_dir` (a review finding -- a link whose
-        # target was removed passed the presence check and then made
+        # DANGLING-ness with `is_dir` (a link whose
+        # target is gone passes the presence check and would then make
         # `ensure_dir` raise `FileExistsError` under a launch-failure code).
         # A scenario that seeds a backlink is describing a healthy one.
         return path in self._dirs or path in self._symlinks
@@ -592,7 +592,7 @@ def test_loop_writes_resolve_under_the_home_and_reach_it_through_the_tier3_backl
     # target this command hands out, and it must be guarded exactly like the
     # harness log above -- without this the guard is blind to it entirely.
     assert process.spawn_log_paths, (
-        "no supervisor log path was observed -- run_loop no longer spawns a "
+        "no supervisor log path was observed -- run_loop does not spawn a "
         "supervisor, or stopped routing it through the injected ProcessPort, "
         "and this half of the guard has gone vacuous"
     )
@@ -615,7 +615,7 @@ def test_loop_writes_resolve_under_the_home_and_reach_it_through_the_tier3_backl
 
 
 def test_workspace_trust_writes_only_target_e_and_its_sidecar_lock(tmp_path, monkeypatch):
-    """Story 136.2 (AD-11 target (e), amended 2026-11-30): the workspace-trust step writes the declared settings file,
+    """Story 136.2 (AD-11 target (e)): the workspace-trust step writes the declared settings file,
     the previous file it keeps beside it, and that file's advisory-lock sidecar -- nothing wider. Driven through a
     recording ``FsPort`` over the real ``LocalFs``, like the rest of this guard."""
     import json

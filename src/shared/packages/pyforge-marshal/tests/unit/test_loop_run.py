@@ -73,7 +73,7 @@ class FakeFs:
         # can raise can model that, which is why the unguarded call survived
         # the review pass that ADDED the backlink gate.
         self.fail_read_symlink_target: Exception | None = None
-        # A backlink that EXISTS but whose target was removed (a repo
+        # A backlink that EXISTS but whose target is gone (a repo
         # re-clone, a moved checkout). `read_symlink_target` still returns
         # the target -- the link is there -- but `is_dir` FOLLOWS the link,
         # so it is False. Only a fake that can express that gap between the
@@ -1202,10 +1202,9 @@ def test_loop_unreadable_tier3_backlink_never_escapes_through_main(home, monkeyp
 
 
 def test_loop_reports_the_harness_log_path(home, capsys):
-    """Review finding (Blind Hunter): the log path was computed, handed to
-    ``loop``, and then dropped -- absent from ``data``, from both journal
-    entries, and from the text render. For a DETACHED child whose stdout the
-    operator no longer has, that file is their only diagnostic."""
+    """The log path is computed, handed to ``loop``, and reported: for a
+    DETACHED child whose stdout the
+    operator does not have, that file is their only diagnostic."""
     fs = FakeFs(dirs={home})
     harness = FakeHarness()
     harness.feed_keys = ("1-1-first-story",)
@@ -1641,13 +1640,13 @@ def test_loop_floors_the_staleness_window_at_the_session_timeout_for_a_short_idl
 
 
 def test_loop_surfaces_a_malformed_idle_threshold_minutes_project_policy_finding(home, tmp_path, monkeypatch, capsys):
-    """Review finding: ``policy.compose()``'s own ``Finding`` list for the
-    ``idle_threshold_minutes`` lookup used to be captured into a variable
-    that was never looked at again -- a malformed override in the
-    project's own ``marshal-policy.toml`` produced a real
-    ``MRS-POLICY-003`` finding that never reached the operator, and the
-    effective value silently fell back to the code default with zero
-    diagnostic. It must now be surfaced into this command's own findings.
+    """``policy.compose()``'s own ``Finding`` list for the
+    ``idle_threshold_minutes`` lookup must reach the operator: a malformed
+    override in the
+    project's own ``marshal-policy.toml`` produces a real
+    ``MRS-POLICY-003`` finding, and the
+    effective value falls back to the code default. The finding
+    is surfaced into this command's own findings.
 
     But NOT by splicing them in verbatim (second review finding): every
     ``MRS-POLICY-00{1,2,3,4,6}`` classifies ``Verdict.UNEVALUABLE`` -> exit
@@ -1833,12 +1832,11 @@ def test_the_supervisor_accepts_the_argv_loop_actually_builds(home, monkeypatch,
 def test_loop_spawns_the_supervisor_after_the_outcome_append_not_right_after_loop(home):
     """The spec's own ordering requirement: the spawn is the LAST step.
 
-    Follow-up review finding: this docstring used to justify the ordering by
-    a race the code no longer has -- the supervisor's inert-check was
-    widened (by the first review pass) to accept the INTENT run-launch entry
+    The ordering is not about proving ownership: the supervisor's inert-check
+    accepts the INTENT run-launch entry
     too, and that entry is written ``fsync=True`` BEFORE ``harness.launch_loop()``,
     so ownership is already provable at any point after it. The ordering is
-    still required, for the reason ``cli/loop_run.py``'s own comment now gives:
+    required for the reason ``cli/loop_run.py``'s own comment gives:
     it keeps this command's intent/outcome pair closed before a SECOND
     writer (the sidecar) ever opens the same journal."""
     events: list[str] = []
@@ -2178,9 +2176,9 @@ def test_loop_story_selector_past_the_int_conversion_limit_previews_empty(home):
 
 
 def test_loop_dangling_tier3_backlink_refuses_as_mrs_loop_002(home, capsys):
-    """Review finding (Blind Hunter, reproduced): a backlink that EXISTS but
-    whose target was removed (a repo re-clone, a moved checkout) passed the
-    presence check the previous pass added, then made
+    """A backlink that EXISTS but
+    whose target is gone (a repo re-clone, a moved checkout) passes a bare
+    presence check, and would then make
     ``ensure_dir(run_dir.parent)`` raise ``FileExistsError`` -- surfacing as
     ``MRS-LOOP-003`` ("cannot create run directory ...: File exists:
     <implementation-artifacts>"), a LAUNCH-failure code naming a path that is

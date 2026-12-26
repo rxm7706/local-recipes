@@ -34,7 +34,7 @@ Positively asserts ``verdict.py`` itself defines ``LATTICE_ORDER`` +
 ``exit_code_for`` and that the lattice-order detector fires on it -- the
 guard is alive, not vacuous.
 
-Story 115.3 (CAP-13 amended 2026-11-10): the ``seed`` verb group keeps its
+Story 115.3 (CAP-13): the ``seed`` verb group keeps its
 own closed exit taxonomy (5 state invalid, 10 internal among its six codes),
 owned by ``seed/errors.py`` the way the lattice domain is owned by
 ``verdict.py``: ``SEED_EXIT_CODES`` is derived there from the leaves, never
@@ -395,7 +395,7 @@ def test_guard_is_alive_synthetic_violation_fires_and_verdict_defines_projection
     )
 
 
-# Story 115.3 (CAP-13 amended 2026-11-10): an independent copy of the codes
+# Story 115.3 (CAP-13): an independent copy of the codes
 # only seed's taxonomy names -- the ones the frozen domain above does not hold.
 SEED_ONLY_EXIT_LITERALS = frozenset({5, 10})
 _MAIN_MODULE = PACKAGE_DIR / "cli" / "main.py"

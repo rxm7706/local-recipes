@@ -14,8 +14,8 @@ three dispatched to the SAME ``cli/init.py`` module (see that
 module's own docstring for why). ``gate`` (Story 2.1, FR-20) dispatches to
 ``cli/gate.py``, and ``factory`` (Story 3.3, FR-9/FR-17, AD-3/AD-22/AD-25)
 -- Marshal's first launch verb, with nested ``loop``/``attach`` actions --
-dispatches to ``cli/loop_run.py``. ``deploy`` (Story 4.1, AD-13/AD-29; its
-``promote`` action retired in marshal Story 139.25) dispatches to
+dispatches to ``cli/loop_run.py``. ``deploy`` (Story 4.1, AD-13/AD-29)
+dispatches to
 ``cli/deploy.py``. ``land`` (Story 4.8, FR-60/AD-40) is a NEW top-level
 sibling -- not nested under ``deploy`` -- that takes a wave from "gates
 passed" to "merged, branch retired, loop home current" in one command,
@@ -151,7 +151,7 @@ from . import watch as watch_cli
 # by hand.
 __version__ = "0.1.0"
 
-# Story 115.3 (CAP-13 amended 2026-11-10): the one top-level command whose
+# Story 115.3 (CAP-13): the one top-level command whose
 # handlers may also return seed's own closed exit taxonomy.
 _SEED_COMMAND = "seed"
 
@@ -377,7 +377,7 @@ def main(argv: list[str] | None = None) -> int:
     ``PYFORGE_ENVIRONMENT``, an uncomposable flag tree) is a usage error, and
     any other exception returns the ERROR rung (Story 121.1).
 
-    Story 115.3 (CAP-13 amended 2026-11-10): the ``seed`` verb group keeps
+    Story 115.3 (CAP-13): the ``seed`` verb group keeps
     its own closed exit taxonomy, so a ``seed`` handler's return is admitted
     from ``seed/errors.py``'s ``SEED_EXIT_CODES`` as well (a schema-breaking
     state file exits 5, a broken packaged manifest 10; see

@@ -261,8 +261,8 @@ def test_dry_run_with_no_managed_content_and_no_drift_produces_empty_plan(clean_
 
 def test_an_escaping_entry_is_reported_and_left_out_while_every_other_action_applies(clean_repo):
     """An entry whose path resolves outside the repo (an in-repo symlink
-    pointing out) used to be planned as an ordinary action carrying the
-    escaping path, so the whole run was refused. It is now named in
+    pointing out) is never planned as an ordinary action carrying the
+    escaping path, which would refuse the whole run. It is named in
     ``escape_findings`` and no action is planned for it."""
     outside = clean_repo.parent / f"{clean_repo.name}-outside"
     outside.mkdir()
@@ -526,7 +526,7 @@ def test_wholesale_regenerate_skips_copied_seeded_and_referenced_records(clean_r
 
 
 def test_wholesale_regenerate_skips_a_record_whose_entry_was_retired(clean_repo):
-    manifest = _manifest()  # the manifest no longer declares "gone" at all
+    manifest = _manifest()  # the manifest does not declare "gone" at all
     write_state(
         _seed_state(
             managed=(
@@ -969,9 +969,9 @@ def _managed_record(artifact_id: str, path: str) -> ManagedArtifact:
 
 def test_rung_6_is_not_asked_about_an_artifact_the_plan_skipped(clean_repo, monkeypatch):
     """DW-10-4-4. A migration-offered `copied-seeded` entry sits in
-    `plan.skipped` with no action, so it is not going to be written -- yet its
-    `state.managed[]` record used to be handed to rung 6, which refused a
-    hand-edit of a file this run would never touch."""
+    `plan.skipped` with no action, so it is not going to be written -- its
+    `state.managed[]` record must not be handed to rung 6, which would refuse a
+    hand-edit of a file this run never touches."""
     (clean_repo / "OFFER.md").write_text("hand-edited, not what state recorded\n", encoding="utf-8")
     write_state(
         _seed_state(managed=(_managed_record("offer", "OFFER.md"),)),
@@ -1111,7 +1111,7 @@ def test_skip_does_not_excuse_a_hand_edit_it_does_not_name(clean_repo):
 
 
 def test_skip_reaches_a_managed_record_that_has_no_wholesale_action(clean_repo):
-    """A record whose entry was retired from the manifest has no wholesale
+    """A record whose entry is gone from the manifest has no wholesale
     action (so `apply_skips` has nothing to move), yet rung 6 still checks its
     file: only the pattern matching the record's path can reach it."""
     manifest = _manifest()

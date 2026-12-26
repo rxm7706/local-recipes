@@ -40,8 +40,8 @@ _VERIFY_REFUSAL_GATES: frozenset[str] = frozenset(
     }
 )
 
-# Legacy alias: pre-83.10 transient set equaled verify gates; session failures
-# that never reached verify still use terminal classification below.
+# The transient set is the verify-refusal gates; a session failure that never
+# reached verify takes the terminal classification below.
 _TRANSIENT_FAILED_GATES: frozenset[str] = _VERIFY_REFUSAL_GATES
 
 _TERMINAL_FAILED_GATES: frozenset[str] = frozenset(

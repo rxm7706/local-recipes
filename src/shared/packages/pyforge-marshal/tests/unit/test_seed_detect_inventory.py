@@ -5,7 +5,7 @@ found/missing, multi-region partial, malformed markers, path-is-a-directory,
 non-UTF-8), the excluded-dir explicit-target carve-out, tree exclusion of
 ``.git``/``node_modules``/``.pixi``, gitignore negation and
 nested-gitignore non-consultation, the ``0o555`` purity proof, (S-9.4) the
-legacy short-circuit, ``Inventory.legacy``, ``effective_never_write``, and
+``legacy_of`` short-circuit, ``Inventory.legacy``, ``effective_never_write``, and
 ``legacy_findings`` -- plus the "walked once" contract and the hand-rolled
 matcher's leading-``/`` anchoring and ``**`` grammar -- and (S-9.5)
 ``coverage_findings``/``coverage_counts``'s two failure rules (an
@@ -707,7 +707,7 @@ def test_canonical_specs_dir_legacy_worked_example(tmp_path):
     assert finding.severity == Severity.INFO
     assert finding.type == FindingType.LEGACY_PRESENT
     assert finding.path == "docs/specs/"
-    assert finding.message == ("docs/specs/: superseded by 'tiers'; preserved, never modified")
+    assert finding.message == ("docs/specs/: succeeded by 'tiers'; preserved, never modified")
 
 
 def test_manifest_with_no_legacy_entries_yields_empty_legacy_and_empty_findings(tmp_path):
@@ -729,7 +729,7 @@ def test_effective_never_write_unions_manifest_patterns_with_legacy_paths(tmp_pa
 
 
 def test_effective_never_write_dedupes_when_legacy_path_already_in_never_write(tmp_path):
-    """The union is a real set union, not a naive concatenation -- a legacy
+    """The union is a real set union, not a naive concatenation -- a ``present-legacy``
     path already named in the manifest's own ``never_write`` must not appear
     twice or otherwise change the result's membership."""
     (tmp_path / "docs" / "specs").mkdir(parents=True)

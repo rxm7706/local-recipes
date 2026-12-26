@@ -82,7 +82,7 @@ _NO_PATTERNS = fs.NeverWrite(("docs/dreams/*.md",))
 
 def _sample_state(**overrides: Any) -> SeedState:
     """A fully populated, schema-valid ``SeedState``: both managed
-    flavours (a whole-file claim and a region claim), a legacy record, and
+    flavours (a whole-file claim and a region claim), a ``legacy[]`` record, and
     a non-empty value in every one of the eleven fields, so a test that
     drops or corrupts one field is exercising a real difference."""
     fields: dict[str, Any] = {
@@ -273,7 +273,7 @@ def test_the_three_spellings_of_the_artifact_id_grammar_agree(probe, admitted):
 
 
 def test_the_managed_id_refs_the_one_artifact_id_grammar():
-    """``managed[].id`` is the artifact grammar itself, no longer a looser
+    """``managed[].id`` is the artifact grammar itself, never a looser
     ``nonBlankString``; ``legacy[].id`` keeps its own."""
     schema = store._load_schema()
     assert schema["$defs"]["managedArtifact"]["properties"]["id"]["$ref"] == "#/$defs/artifactId"
@@ -1052,10 +1052,10 @@ def test_mid_apply_failure_leaves_state_untouched_and_no_tmp_residue(tmp_path, m
     The fault is injected INSIDE the real ``pyforge.core.atomic_write`` --
     a ``write_fn`` that populates the temp file and only then raises -- so
     a temp file genuinely exists in ``.marshal/`` at the moment it fires.
-    An earlier version replaced ``fs.atomic_write_bytes`` wholesale and
-    raised before the real implementation ran, which meant no temp file was
-    ever created and "no ``.tmp`` residue" was true by construction,
-    proving nothing about cleanup (review finding)."""
+    Replacing ``fs.atomic_write_bytes`` wholesale and
+    raising before the real implementation runs would create no temp file,
+    so "no ``.tmp`` residue" would be true by construction,
+    proving nothing about cleanup."""
     write_state(_sample_state(), repo_root=tmp_path, never_write=_NO_PATTERNS)
     original = state_path(tmp_path).read_bytes()
 
@@ -1910,7 +1910,7 @@ def test_clear_opt_out_does_not_reconstruct_the_dropped_managed_claim():
 def test_clear_opt_out_drops_the_region_claim_too():
     """The load-bearing half of ``--reinstate``, against a DERIVED opt-out:
     ``detect/optout.py``'s rung 3 answers ``OPTED_OUT`` from a surviving
-    ``managed[]`` claim whose region is no longer in the file, with NOTHING
+    ``managed[]`` claim whose region is not in the file, with NOTHING
     recorded in ``opted_out``. There is therefore no key to remove -- so a
     ``clear_opt_out`` that touched only ``opted_out`` would be a no-op, rung
     3 would fire again on the very next run, and the region could never be

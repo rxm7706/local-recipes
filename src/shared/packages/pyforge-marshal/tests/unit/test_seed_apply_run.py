@@ -817,8 +817,8 @@ def test_a_traversal_that_normalizes_back_inside_is_refused_and_destroys_nothing
 
 
 def test_rollback_refuses_a_target_a_commit_redirected_outside_the_repo(tmp_path):
-    """Review finding, verified by execution before the fix: a real host file
-    outside ``repo_root`` was deleted by rollback.
+    """Rollback must never delete a real host file outside ``repo_root``
+    (verified by execution).
 
     ``run_apply``'s containment check runs once, before any ``commit``, so it
     can only see the tree as it was THEN. Action 0 targets ``sub/x.txt`` while
@@ -853,7 +853,7 @@ def test_rollback_refuses_a_target_a_commit_redirected_outside_the_repo(tmp_path
 
     assert excinfo.value.exit_code == 10
     assert excinfo.value.remedy
-    assert "no longer resolves inside" in str(excinfo.value)
+    assert "does not resolve inside" in str(excinfo.value)
     assert (outside / "x.txt").exists(), "rollback deleted a file outside repo_root"
 
 

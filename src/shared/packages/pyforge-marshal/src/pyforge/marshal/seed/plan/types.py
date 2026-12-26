@@ -10,8 +10,8 @@ it was computed against. This module is that artifact's shape --
 current state, target state, and rationale"), `RepoFingerprint` (AD-57's
 tamper-evidence: a git HEAD + dirty flag + per-artifact content hash + the
 repository's own identity -- its resolved root and git common directory,
-Story 82.12 -- so a later `apply` story can refuse a `Plan` whose
-fingerprint no longer matches, or that was built for another repository),
+Story 82.12 -- so `apply` can refuse a `Plan` whose
+fingerprint does not match, or that was built for another repository),
 and `Plan` itself (P-04: "`Plan` is a serializable dataclass. Apply consumes
 only a `Plan` -- never re-derives state").
 
@@ -283,8 +283,8 @@ class RepoFingerprint:
     def from_json_dict(cls, data: dict[str, Any]) -> RepoFingerprint:
         """Rebuild a fingerprint from its JSON object.
 
-        A `plan.json` written before the repository was recorded carries the
-        three legacy keys and no `repo_root`: that is a STALE plan, not a
+        A `plan.json` whose fingerprint carries `git_head`, `dirty` and
+        `artifact_hashes` and no `repo_root` is a STALE plan, not a
         malformed one, so it raises `PreconditionFailure` (`stale-plan`, exit
         3) with a remedy to re-run the plan -- it cannot be applied safely,
         because nothing in it says which repository it was built for. Every
@@ -440,8 +440,8 @@ class Plan:
         # is this module's boundary against UNTRUSTED data (see the module
         # docstring), so a hand-corrupted `plan.json` with a duplicate or
         # out-of-order id must fail loudly here rather than silently loading
-        # a `Plan` that no longer holds its own stated invariant (review
-        # finding).
+        # a `Plan` that does not hold its own stated
+        # invariant.
         ids = [action.artifact_id for action in actions]
         if len(set(ids)) != len(ids):
             raise ValueError(f"Plan.actions: artifact_id values must be unique, got {ids!r}")

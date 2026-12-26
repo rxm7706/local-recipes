@@ -401,9 +401,9 @@ def test_an_escaping_entry_is_reported_on_a_dry_run_and_a_declined_apply_too(cle
 def test_a_previously_adopted_entry_that_became_an_escaping_symlink_is_left_out_not_refused(clean_repo):
     """Rung 6 refuses a ``state.managed`` record whose path does not resolve
     inside the repo, so an entry adopted earlier whose path LATER became an
-    in-repo symlink pointing outside refused the WHOLE run
-    (``managed-content-modified``) and its ``escape_findings`` entry was never
-    reached. Its record is no longer handed to rung 6: only the ordinary entry
+    in-repo symlink pointing outside would refuse the WHOLE run
+    (``managed-content-modified``) before its ``escape_findings`` entry is
+    reached. Its record is not handed to rung 6: only the ordinary entry
     is applied, the escaping one is named, and the outside file is untouched."""
     outside_file = _escaping_symlink(clean_repo, "ESCAPER.md")
     write_state(
@@ -567,9 +567,9 @@ def test_first_claim_reclaims_when_a_stale_record_names_a_different_path(clean_r
     (``OLD.md``), but the manifest's current entry for that same id points
     at ``NEW.md``, where an unrelated file already exists (PRESENT_CONFORMANT).
     Trusting the id-only match would permanently orphan ``NEW.md`` -- no
-    ``build_plan`` Action exists for a PRESENT_CONFORMANT entry, and the
-    (buggy, pre-fix) augmentation would have skipped it as "already
-    claimed" at a path that no longer describes anything real. The fixed
+    ``build_plan`` Action exists for a PRESENT_CONFORMANT entry, and an
+    id-only augmentation would skip it as "already
+    claimed" at a path that describes nothing real. The
     augmentation re-claims it at the CURRENT path, and the stale
     old-path record is dropped (never two records survive for one id)."""
     (clean_repo / "NEW.md").write_text("unrelated content at the new path\n", encoding="utf-8")
@@ -710,13 +710,12 @@ def test_dirty_worktree_with_dry_run_still_succeeds_and_writes_plan_json(clean_r
 
 
 def test_operator_dirtying_the_repo_during_the_confirm_pause_is_still_caught(clean_repo):
-    """Review finding: an earlier revision of ``_repo_is_dirty_now`` was a
-    TAUTOLOGY -- it re-derived the SAME unrestricted ``git status`` signal
+    """``_repo_is_dirty_now`` alone is a
+    TAUTOLOGY -- it re-derives the SAME unrestricted ``git status`` signal
     ``apply.run.fingerprint_drift`` re-checks a few lines later, so the
-    comparison could never disagree and the dirty-drift protection was
-    silently defeated for the entire confirm-prompt window, not merely for
-    the expected ``plan.json`` write it was written to correct for. The
-    fixed design adds a SEPARATE, explicit check
+    comparison can never disagree and gives no dirty-drift protection
+    for the confirm-prompt window. The
+    design has a SEPARATE, explicit check
     (``_unexpected_dirt_since_plan_write``) that excludes ONLY
     ``.marshal/`` (this run's own self-inflicted write) via a git pathspec
     and runs BEFORE ``run_apply`` -- so an operator's UNRELATED edit made
@@ -882,7 +881,7 @@ def test_agents_union_is_idempotent_and_never_drops_previous_agents(clean_repo):
     # B.md is new to the manifest on the second call, so it is pending --
     # this SECOND call's plan is genuinely non-empty, which is what lets the
     # state write (and therefore the agents union) actually happen. (A skip
-    # can no longer leave it pending: a recorded skip is honoured on every
+    # cannot leave it pending: a recorded skip is honoured on every
     # later run, Story 86.1.)
     manifest = _manifest(_copied_managed("a", "A.md"), _copied_managed("b", "B.md"))
     result = run_adopt(
@@ -958,8 +957,8 @@ def _adopt_two_managed_files_once(repo: Path, manifest: Manifest) -> None:
 def test_skip_names_a_hand_edited_copied_managed_file_that_has_no_action(clean_repo):
     """DW-10-4-4. A hand-edited `copied-managed` file classifies
     `PRESENT_CONFORMANT` whatever its bytes say, so the plan gives it no
-    action and `plan.skipped` never holds it -- `--skip A.md` used to be a
-    silent no-op, leaving `--force` (which discards every hand-edit) as
+    action and `plan.skipped` never holds it -- `--skip A.md` must still
+    reach it, or `--force` (which discards every hand-edit) would be
     rung 6's only override."""
     manifest = _manifest(_copied_managed("a", "A.md"), _copied_managed("b", "B.md"))
     _adopt_two_managed_files_once(clean_repo, manifest)
@@ -1200,7 +1199,7 @@ def test_state_invalid_propagates_rather_than_being_treated_as_never_adopted(cle
     caught ``StateInvalid`` to a ``state=None`` view and keeps going),
     ``adopt`` is a MUTATING verb -- silently treating corrupted state as
     absent would let this run overwrite hand-edited managed content state
-    itself can no longer attest to (SC-04). The exception must propagate
+    itself cannot attest to (SC-04). The exception must propagate
     unchanged."""
     state_dir = clean_repo / ".marshal"
     state_dir.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,5 @@
 """Story 56.1 (MARSHL-CAP-266): a refused dispatch landing whose
-story has since landed on ``main`` reads as superseded.
+story has since landed on ``main`` carries ``dispatch_landing_superseded``.
 
 The refusal stays the journal's process fact and is never deleted; ``marshal
 status`` reports git's repository fact beside it (AD-5, AD-33). The marker is
@@ -276,7 +276,8 @@ def _followup_facts(followup_review: FollowupReview | None) -> FleetHomeFacts:
 
 def test_a_follow_up_refusal_is_not_superseded_by_the_stories_first_landing(tmp_path: Path) -> None:
     """Story 30.3 is on `main` from its first landing, so the whole-`main` read would mark the refused
-    REVIEW landing superseded; only the launch-tip range can say the review itself landed."""
+    REVIEW landing with ``dispatch_landing_superseded``; only the launch-tip range can say the review itself
+    landed."""
     vcs = _RangeVcs()
     main = status_cli._MainSubjects()
 

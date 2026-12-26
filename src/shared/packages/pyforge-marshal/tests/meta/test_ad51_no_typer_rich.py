@@ -1,7 +1,7 @@
 """Meta test -- amended AD-51 (Story 12.5): zero ``typer``/``rich`` imports
 under the installed ``pyforge.marshal`` package.
 
-The superseded typer+rich CLI rule must never be reintroduced. AST-scans
+A typer+rich CLI must never be introduced. AST-scans
 every module the same way ``test_ad65_no_network_stack_imports.py`` does.
 """
 

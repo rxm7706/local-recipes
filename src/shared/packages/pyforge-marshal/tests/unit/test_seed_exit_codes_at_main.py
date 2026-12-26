@@ -1,7 +1,7 @@
-"""Story 115.3 (CAP-13 amended 2026-11-10): a seed failure exits with the code its taxonomy documents.
+"""Story 115.3 (CAP-13): a seed failure exits with the code its taxonomy documents.
 
-At ``82a2b18828`` the seed handlers returned 5 (state invalid) and 10 (internal), and ``cli/main.py`` admitted
-only AD-7's frozen ``{0, 1, 2, 3, 4, 130}``, turning both into 2. ``main`` now admits ``seed/errors.py``'s
+The seed handlers return 5 (state invalid) and 10 (internal), which AD-7's frozen ``{0, 1, 2, 3, 4, 130}`` does
+not hold and would turn into 2. ``main`` admits ``seed/errors.py``'s
 ``SEED_EXIT_CODES`` -- derived from the six leaves -- only when the dispatched command is ``seed``; every other
 verb keeps the frozen domain, and ``GUARDED_EXIT_CODES`` does not move.
 

@@ -509,8 +509,8 @@ def test_compose_merges_a_migrations_own_declared_skips_into_the_result(tmp_path
 
 def _v2_manifest() -> Manifest:
     """The "bundled" v2 manifest: a renamed managed artifact
-    (``new-name.txt``, replacing a v1-only ``old-name.txt`` this manifest no
-    longer declares at all) plus a hybrid-managed-region artifact gaining a
+    (``new-name.txt``, replacing a v1-only ``old-name.txt`` this manifest does
+    not declare at all) plus a hybrid-managed-region artifact gaining a
     ``tiers`` region -- the tier-rule-equivalent change."""
     return Manifest(
         model_version=_V2,
@@ -564,7 +564,7 @@ def test_sc07_a_simulated_v1_to_v2_breaking_change_is_absorbed_via_the_real_pipe
     # never had the "tiers" region, and the renamed artifact's new path
     # does not exist yet -- both left over from a v1-shaped repo.
     (tmp_path / "TIERS.md").write_text("intro\n<!-- anchor -->\noutro\n", encoding="utf-8")
-    (tmp_path / "old-name.txt").write_text("v1 content, no longer tracked\n", encoding="utf-8")
+    (tmp_path / "old-name.txt").write_text("v1 content, not in the v2 manifest\n", encoding="utf-8")
 
     manifest = _v2_manifest()
     view = classify(manifest, tmp_path)

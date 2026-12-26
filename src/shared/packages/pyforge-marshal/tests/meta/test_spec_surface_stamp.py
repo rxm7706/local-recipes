@@ -2,7 +2,7 @@
 (Story 82.3, DW-9-1-1; MARSHL-CAP-235), restated on the ticket tree after doctor Story 83.4.
 
 ``scripts/spec_surface_check.py --write-baseline --spec KEY`` merges every file KEY's surface matches, so a drifted
-file under a broad glob used to be absorbed as reconciled with no trace. Now a path that differs from KEY's baseline
+file under a broad glob would be absorbed as reconciled with no trace. A path that differs from KEY's baseline
 entry stamps only when it is ``--accept``ed or KEY's contract moved since the baseline AND one of the Spec's
 ``Surface reconcile`` lines names it (Doctor's clean-pass bar); otherwise the whole stamp refuses, exit 1, baseline
 untouched. A spec with no baseline entry and the unscoped stamp are unchanged.

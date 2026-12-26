@@ -134,9 +134,9 @@ def _tmp_sibling(path: Path) -> Path:
     """A pid+thread-id-suffixed temp path beside ``path``: no two LIVE
     writers can ever share this name (same pid + same native thread id is
     the same thread). A stale leftover CAN reuse the name after pid
-    recycling, so ``repoint_symlink_atomic`` -- the SOLE remaining caller
-    since Story 14.2, CAP-2 -- unlinks any pre-existing file at this path
-    before creating its symlink there. ``write_text_atomic`` no longer uses
+    recycling, so ``repoint_symlink_atomic`` -- the SOLE caller (Story 14.2,
+    CAP-2) -- unlinks any pre-existing file at this path
+    before creating its symlink there. ``write_text_atomic`` does not use
     this naming scheme at all: it delegates to the shared, ``mkstemp``-based
     ``pyforge.core.atomic_write_text``, whose collision-free temp names make
     this pid+thread-id/pre-unlink dance unnecessary for content writes."""
@@ -419,7 +419,7 @@ class LocalFs:
         """Story 82.4: ``append_line``'s protocol -- same embedded-newline and
         short-write guards, same single ``os.write()`` -- on the descriptor
         ``handle`` holds. Writes to the file the handle was opened on, which
-        keeps accepting appends after its path was replaced, truncated or made
+        keeps accepting appends after its path is replaced, truncated or made
         read-only (that is the point of holding it)."""
         path = handle.path
         if "\n" in line:

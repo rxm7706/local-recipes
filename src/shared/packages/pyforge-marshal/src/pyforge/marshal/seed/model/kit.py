@@ -103,7 +103,7 @@ class KitItemId(StrEnum):
 #: the installer.
 CAVEMAN_SKILL_RELPATH = ".agents/skills/caveman/SKILL.md"
 
-# Story 139.21 (MARSHL-CAP-6 amended 2026-12-07): the harness folder Claude Code reads holds only a link to the real
+# Story 139.21 (MARSHL-CAP-6): the harness folder Claude Code reads holds only a link to the real
 # folder. The constant names the link itself, never a path below it, so it is joined from its segments.
 #: The caveman skill's link in the harness folder Claude Code reads, to its folder under the real tree.
 CAVEMAN_SKILL_LINK_RELPATH = "/".join((".claude", "skills", "caveman"))

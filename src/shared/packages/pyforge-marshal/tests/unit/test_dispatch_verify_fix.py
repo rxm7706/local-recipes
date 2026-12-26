@@ -729,7 +729,7 @@ def test_wait_for_process_child_process_error(monkeypatch):
 
 
 def test_wait_for_process_polls_a_live_non_child_until_it_exits(monkeypatch):
-    """Story 85.2 review H1: ``ChildProcessError`` no longer reads as exited -- the pid's liveness decides."""
+    """Story 85.2 review H1: ``ChildProcessError`` does not read as exited -- the pid's liveness decides."""
     _not_a_child(monkeypatch)
     process = _NonChild([True, True, False])
     polled: list[str] = []

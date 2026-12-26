@@ -14,7 +14,7 @@ from pyforge.marshal.core import findings
 
 
 def test_registered_codes_contains_the_real_codes():
-    """The registry no longer starts empty -- Story 1.2's core/identity.py
+    """The registry is not empty -- Story 1.2's core/identity.py
     is its first real caller, registering MRS-IDENT-001/002. Story 1.3's
     core/policy.py/cli/config.py add MRS-POLICY-001/002/003/004/005/006.
     Story 1.4's cli/init.py adds MRS-INIT-001/002/003/004. Story 1.5's
@@ -48,9 +48,9 @@ def test_registered_codes_contains_the_real_codes():
     009. Story 4.8's cli/land.py adds a NEW area, MRS-LAND-001..007. Story
     4.9's cli/deploy.py::run_promote adds MRS-DEPLOY-023 (the new specs_dir
     advisory lock, AD-42). Story 5.9's cli/deploy.py::run_reconcile_
-    completions adds MRS-DEPLOY-024/026 (on the ticket tree since marshal
+    completions adds MRS-DEPLOY-024/026 (on the ticket tree, marshal
     Story 139.6: the tree unreadable, a corroborated not-loop-native key no
-    plan joins; 025 and 027 retired with the ledger write). Story 3.12's
+    plan joins; 025 and 027 are unregistered). Story 3.12's
     cli/loop_run.py::run_resume adds MRS-LOOP-016 (the retry-escalation
     floor-raise's own policy.toml write failure, AD-26). Story 3.13's
     core/policy.py::compose adds MRS-POLICY-007 (a composed max_parallel
@@ -517,7 +517,7 @@ def test_registered_codes_contains_the_real_codes():
             # layer, MARSHL-CAP-193, fold-remint of
             # spec-marshal-token-economy CAP-20): `marshal context
             # advisory`'s own code -- 009 WARN, a declared-active layer's
-            # kit item or scribe binary no longer resolves; never blocks.
+            # kit item or scribe binary does not resolve; never blocks.
             "MRS-CTX-009",
             "MRS-CTX-010",
             # Story 28.9 (planning-graph retrieval, CAP-6/CAP-13):
@@ -623,9 +623,8 @@ def test_unregistered_finding_code_error_is_a_value_error():
 
 @pytest.mark.parametrize("code", ["MRS-LAND-011", "MRS-DEPLOY-025", "MRS-DEPLOY-027", "MRS-DISP-051"])
 def test_the_landing_codes_of_the_ledger_writes_are_retired(code: str) -> None:
-    """Marshal Story 139.6: land's ledger promotion (MRS-LAND-011), reconcile-completions' ledger write and feed
-    repair (MRS-DEPLOY-025, -027) and finalize's ledger read-back (MRS-DISP-051) are gone, so their codes can no
-    longer fire: none is registered, and classifying one is refused as unregistered."""
+    """Marshal Story 139.6: no code raises MRS-LAND-011, MRS-DEPLOY-025, MRS-DEPLOY-027 or MRS-DISP-051: none is
+    registered, and classifying one is refused as unregistered."""
     from pyforge.marshal.core import verdict
 
     assert code not in findings.REGISTERED_CODES

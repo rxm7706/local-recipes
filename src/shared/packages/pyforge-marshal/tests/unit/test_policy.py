@@ -1603,10 +1603,9 @@ def test_content_hash_handles_a_nonempty_landing_rules():
     assert isinstance(effective.content_hash, str) and len(effective.content_hash) == 64
 
 
-# --- landing_resync_commands is retired (marshal Story 139.25) ---------------
-# Its one reader, `deploy refresh-feed`'s core behind `marshal land`'s resync step, retired with the feed it
-# refreshed; the key reads as any key the policy never had. `landing_resync` stays: it gates the loop home's
-# fast-forward.
+# --- landing_resync_commands is not a policy key (marshal Story 139.25) ------
+# Nothing reads it, so it reads as any key the policy does not have. `landing_resync` is a key: it gates the
+# loop home's fast-forward.
 
 
 def test_landing_resync_commands_is_retired_and_reads_as_an_unknown_key():
@@ -2358,7 +2357,7 @@ def test_content_hash_differs_when_only_the_winning_layer_differs():
     a DIFFERENT winning layer (project override vs. an identical-valued
     flag override) must not collide on content_hash -- otherwise
     materialize()'s write-once check would silently keep stale provenance
-    under a hash that no longer reflects which layer actually won."""
+    under a hash that does not reflect which layer actually won."""
     from_project, _ = compose(project_slug="acme", project={"gate_mode": "none"}, flags={})
     from_flag, _ = compose(project_slug="acme", project={}, flags={"gate_mode": "none"})
     assert from_project.seed_view()["gate_mode"].value == "none"

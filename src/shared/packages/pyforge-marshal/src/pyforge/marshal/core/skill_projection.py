@@ -42,7 +42,7 @@ satisfies all of them), whether that tree needs to be projected, and which
 previously-projected trees are now stale (a tree the manifest recorded but
 no configured adapter declares any more).
 
-Story 136.4 (CAP-6 and AD-36 amended 2026-11-30) adds a second layout beside
+Story 136.4 (CAP-6, AD-36) adds a second layout beside
 the directory symlink, decided from a tree's live state alone, never from the
 platform (``decide_tree_layout``). Scribe Story 43.3 tracks per-skill links
 under ``.agents/skills``; a loop home's fast-forward then replaces the
@@ -55,7 +55,7 @@ An entry is skill ``N``'s link when it resolves to the canonical tree's own
 versioned directory, finding B8), so a link's identity is read from its
 target, not its path.
 
-Story 139.21 (CAP-6 amended 2026-12-07; AD-12 and AD-36 amended): a tree the
+Story 139.21 (CAP-6; AD-12 and AD-36): a tree the
 repository tracks whole -- the canonical tree, or a tree of tracked links --
 needs nothing from the projection. ``plan_projection`` takes the trees git
 tracks (``is_tracked_tree``, read from ``git ls-files``) and plans neither a
@@ -162,7 +162,7 @@ def plan_projection(
     - ``canonical`` -- the declared canonical tree (AD-12); a tree equal to
       it needs no projection at all (it already IS the canonical tree).
     - ``previously_projected`` -- the tree values a prior run's manifest
-      recorded as projected; anything here no longer in the DESIRED set is
+      recorded as projected; anything here that is not in the DESIRED set is
       stale and belongs in ``to_remove``, unless it is settled (below).
     - ``tracked`` -- Story 139.21: the trees the repository tracks whole
       (``is_tracked_tree``). They and the canonical tree are settled: never

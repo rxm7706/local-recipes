@@ -1,14 +1,14 @@
 """Meta test -- marshal's public contract and its code agree, both ways (Story 114.3, MARSHL-CAP-304).
 
-``contract.md`` (in the ``pyforge-marshal`` program folder of marshal's initiative; the v7 move folded the Spec folder
-that held it into the initiative) names every way marshal is addressed and every signal it
+``contract.md`` (in the ``pyforge-marshal`` program folder of marshal's initiative) names every way marshal is
+addressed and every signal it
 emits: each CLI verb path and flag, each MCP tool (``marshal-mcp`` and the station face), each feature-flag key and
 environment variable it reads, each diagnostic code and each exit code. ``tests/_support/contract_inventory.py``
 derives each family from the code that defines it -- this module never types an inventory -- and the comparison below
 reports, item by item:
 
 * ``missing_from_the_contract``: the code has the item, ``contract.md`` has no row for it;
-* ``stale_in_the_contract``: ``contract.md`` keeps a row the code no longer has;
+* ``stale_in_the_contract``: ``contract.md`` keeps a row the code does not have;
 * ``differs``: a checked cell (a ``marshal-mcp`` tool's *Runs*, a finding code's *Verdict*, a seed finding type's
   *Member*, an exit code's *Meaning* or *Leaf*) disagrees with the code.
 
@@ -41,7 +41,7 @@ import pytest
 pytestmark = pytest.mark.live_tree
 
 _MARSHAL_PACKAGE_RELPATH = Path("src/shared/packages/pyforge-marshal")
-# The v7 move folded the Spec folder into marshal's initiative; the contract sits in the program folder beside it.
+# The contract sits in the ``pyforge-marshal`` program folder of marshal's initiative.
 _CONTRACT_RELPATH = Path("_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md")
 _INVENTORY_PATH = Path(__file__).resolve().parents[1] / "_support" / "contract_inventory.py"
 _INVENTORY_MODULE = "pyforge_marshal_tests_support_contract_inventory"

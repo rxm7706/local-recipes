@@ -396,9 +396,9 @@ def test_apply_skips_validates_its_patterns_even_when_there_is_nothing_to_match(
 
 
 def test_apply_skips_reads_a_one_shot_iterable_of_patterns_exactly_once():
-    """``patterns`` used to be consumed by the validator and then
-    re-consumed per action, so with a generator only the first action saw a
-    non-empty pattern list -- every later one was silently matched against
+    """``patterns`` consumed by the validator and then
+    re-consumed per action would, with a generator, give only the first action a
+    non-empty pattern list -- every later one silently matched against
     nothing."""
     result = apply_skips(_three_action_plan(), (pattern for pattern in ("docs/*",)))
 

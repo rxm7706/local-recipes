@@ -75,7 +75,7 @@ def test_bmad_loop_state_json_path_agrees_with_the_adapters_own_derivation(tmp_p
     (the supervisor needs the path even on a tick where ``usage_snapshot``
     returned ``None``, so it cannot simply read ``UsageSnapshot.
     sample_path``). If bmad-loop's own run layout changes and only one side
-    follows, the supervisor stats a path that no longer exists, ``mtime``
+    follows, the supervisor stats a path that does not exist, ``mtime``
     returns ``None``, EVERY sample is classified stale, and both token
     ceilings are disabled for the run's whole life -- behind nothing louder
     than a ``MRS-SUPV-006`` WARN. Same duplication-is-allowed,

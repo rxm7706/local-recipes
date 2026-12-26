@@ -2334,7 +2334,7 @@ def test_gate_evaluate_story_declared_commands_subset_of_policy_no_binding_findi
 
 def test_gate_evaluate_story_narrowed_command_reports_mrs_gate_011(tmp_path, capsys, monkeypatch):
     """The spec's own Success signal promised `missing-check`, but the
-    policy's `verify_commands` no longer runs it -- narrowed since
+    policy's `verify_commands` does not run it -- narrowed since
     tracking."""
     from pyforge.marshal.cli import gate as gate_module
     from pyforge.marshal.core.identity import StoryKey
@@ -3110,15 +3110,15 @@ def test_gate_evaluate_quoted_shell_metacharacters_still_run(tmp_path, capsys, m
 
 
 def test_gate_evaluate_unstattable_policy_path_never_escapes_main(tmp_path, capsys, monkeypatch):
-    """`Path.is_file()` PROPAGATES PermissionError on this package's 3.12
-    floor (3.13+ suppresses all OSError), so an unsearchable
-    policy folder crashed straight out through `main()`'s
+    """`Path.is_file()` PROPAGATES PermissionError on Python 3.12
+    (3.13+ suppresses all OSError), where an unsearchable
+    policy folder would crash straight out through `main()`'s
     SystemExit/KeyboardInterrupt relay: a traceback, no envelope, and an
-    exit code unrelated to any verdict. `cli/init.py::run_preflight` already
-    carried this guard; `cli/gate.py` did not.
+    exit code unrelated to any verdict. `cli/init.py::run_preflight` and
+    `cli/gate.py` both carry this guard.
 
-    The 3.12 semantics are simulated (the suite may run on 3.13+, where the
-    real filesystem condition can no longer produce the exception)."""
+    The 3.12 semantics are simulated (the suite runs on 3.13+, where the
+    real filesystem condition cannot produce the exception)."""
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
     _conventional_policy(tmp_path, monkeypatch, "acme", 'verify_commands = ["false"]\n')
     real_is_file = Path.is_file

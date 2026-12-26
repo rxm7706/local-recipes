@@ -594,7 +594,7 @@ class FollowupCandidate:
 
 @dataclass(frozen=True)
 class StaleFollowupRow:
-    """An open row that is NOT dispatched, and why (Story 73.2): its spec no longer qualifies."""
+    """An open row that is NOT dispatched, and why (Story 73.2): its spec does not qualify."""
 
     slug: str
     row_id: str
@@ -617,7 +617,7 @@ def _stale_followup_reason(spec_text: str | None) -> str:
     status = parse_spec_status(spec_text)
     if status != SPEC_STATUS_DONE:
         return f"its story's spec reads status {status!r} on origin/main, not 'done'"
-    return "its story's spec no longer carries followup_review_recommended: true on origin/main"
+    return "its story's spec does not carry followup_review_recommended: true on origin/main"
 
 
 def station_followup_queue(

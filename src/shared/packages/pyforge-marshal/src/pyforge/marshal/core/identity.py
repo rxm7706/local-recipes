@@ -11,9 +11,9 @@ form (feed key, filename slug, branch segment, merge subject); a meta-test
 module string-formats a story key inline.
 
 ``StoryKey``'s canonical key is ``<epic>.<seq>`` with an optional ordered
-suffix, preserved and lowercased on read (AD-38) -- **not** "purely numeric
-on both parts" as AD-23's own rule text still literally says: that sentence
-predates AD-38 (added the same day) and is superseded here, per Story 1.2's own
+suffix, preserved and lowercased on read (AD-23, AD-38) -- a key is
+never required to be purely numeric on both parts -- per Story 1.2's
+own
 AC ("preserved and normalized") and the
 harness's live ``--story`` flag, which documents accepting a split suffix
 (``2-6a``). Rejecting a suffix would make ``normalize()`` reject input the

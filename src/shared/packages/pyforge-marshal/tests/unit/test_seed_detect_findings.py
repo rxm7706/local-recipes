@@ -194,14 +194,11 @@ def test_the_opted_out_remedy_hedges_exactly_as_its_finding_message_does():
     directly underneath it."""
     remedy = REMEDIES[FindingType.OPTED_OUT]
     assert "while this opt-out stands" in remedy
-    # Review finding: this pinned the one exact prefix an earlier revision
-    # happened to use ("Informational -- the tool will not re-insert"),
-    # which no plausible regression reproduces character-for-character.
     # What must stay true is that the promise is never made UNHEDGED --
-    # every "will not re-insert" in the remedy is qualified. The
-    # bare `"the tool will not re-insert" in remedy` that stood above
-    # the hedged assertion was strictly implied by it and pinned
-    # nothing of its own (review finding).
+    # every "will not re-insert" in the remedy is qualified. Pinning one
+    # exact prefix would catch no plausible regression, and a bare
+    # `"the tool will not re-insert" in remedy` is strictly implied by
+    # the hedged assertion.
     assert "while this opt-out stands the tool will not re-insert" in remedy
     assert remedy.count("will not re-insert") == 1
 

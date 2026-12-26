@@ -1,8 +1,8 @@
 """``marshal seed accept`` verb logic (Story 97.1, CAP-12/CAP-13/CAP-17).
 
 Rung 6 of the precondition ladder refuses ``adopt`` and ``update`` when a
-claimed file no longer hashes to the value state recorded, and nothing used to
-record an edit the operator MEANT: ``--force`` skips rung 6 and records
+claimed file does not hash to the value state recorded, and no other verb
+records an edit the operator MEANT: ``--force`` skips rung 6 and records
 nothing, and ``update --force`` recopies from a template that ships no payload
 for any ``copied-managed`` file. This verb is the sanctioned writer of that
 re-record -- and so the one thing that keeps the rule "state is never
@@ -41,7 +41,7 @@ committer identity (``git var GIT_COMMITTER_IDENT`` without its timestamp) and
   (nothing to accept: it is not hash-guarded); a path a recorded skip matches;
   a path that escapes the repo, is absent, is a symlink or cannot be read; a
   hybrid file whose regions do not parse, a named region state does not record
-  or the file no longer holds; a git identity or HEAD git cannot resolve.
+  or the file does not hold; a git identity or HEAD git cannot resolve.
 * An unchanged hash is not a refusal: nothing is written and the result says
   so.
 

@@ -204,8 +204,8 @@ def _as_old_shape(document: dict[str, Any]) -> dict[str, Any]:
 
 
 def _write_old_shape_state(repo: Path) -> None:
-    """Rewrite the state file ON DISK in the pre-82.13 one-span shape and commit
-    it, so the legacy ``inserted_region_span`` -- not the new array -- is what
+    """Rewrite the state file ON DISK in the one-span shape and commit
+    it, so the single ``inserted_region_span`` -- not the array -- is what
     the next verb reads."""
     path = state_path(repo)
     document = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -352,7 +352,7 @@ def test_a_state_in_the_old_one_span_shape_is_rewritten_in_full_by_the_next_upda
     """Reading never rejects an old file, and the next apply re-records every
     region (update's wholesale pass names them all) in the new shape, each with
     its own offsets and hash. The old shape is seeded through `_as_old_shape`, so
-    the legacy `inserted_region_span` is what is on disk -- `write_state` would
+    the single `inserted_region_span` is what is on disk -- `write_state` would
     emit the new array whatever the in-memory record held."""
     manifest = _manifest(_hybrid("hybrid", "HYBRID.md", "tiers", "model-badge"))
     _adopt_with_human_text(clean_repo, manifest)
@@ -787,7 +787,7 @@ def test_force_on_adopt_records_a_hand_edited_sibling_as_the_new_baseline_and_ke
     parsed = {span.name: span for span in parse_regions(text, RegionFormat.HTML)}
     for span in claim.inserted_region_spans:
         assert span.body_sha == hash_content(region_body_text(text, parsed[span.name]))
-    # The edit is the baseline now: a plain run no longer refuses it.
+    # The edit is the baseline: a plain run does not refuse it.
     _dry_run("update", clean_repo, second)
 
 
@@ -905,8 +905,8 @@ def test_a_named_region_absent_after_the_write_is_an_internal_error_although_the
 
 @pytest.mark.parametrize("verb", ["adopt", "update"])
 def test_a_claimed_artifact_with_no_region_present_and_none_named_has_no_record(clean_repo, verb):
-    """Review pass 2: every region of a claimed artifact was deleted (FR-112) and
-    the action names none -- the artifact is no longer claimed, so there is no
+    """Review pass 2: every region of a claimed artifact is deleted (FR-112) and
+    the action names none -- the artifact is not claimed, so there is no
     record, not an `InternalError` and not a hybrid record with no span."""
     function = (adopt_module if verb == "adopt" else update_module)._managed_artifact_after_apply
     manifest = _manifest(_hybrid("hybrid", "HYBRID.md", "tiers", "model-badge"))

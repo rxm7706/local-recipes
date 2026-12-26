@@ -1,7 +1,7 @@
 """Story 28.9 (SPEC-marshal-token-economy CAP-6/CAP-13) -- ``marshal context
 retrieve`` and the scribe recall seam.
 
-Marshal Story 139.13 (MARSHL-CAP-179 as amended 2026-12-06): a retrieval answers for one ticket,
+Marshal Story 139.13 (MARSHL-CAP-179): a retrieval answers for one ticket,
 ``<station>:<epic>.<entry>``, from the station's initiative folder, and its fallback names the ticket's story file and
 its epic file, never an epic-context file. The store is built with ``pyforge.testing_kit``; the scribe
 seam is a ``ScribeCli`` over a fake process."""

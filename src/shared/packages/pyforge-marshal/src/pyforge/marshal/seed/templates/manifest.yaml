@@ -253,8 +253,8 @@ artifacts:
     path: "docs/specs/"
     applies_to: adopt
     rationale: >-
-      legacy Tier-1 skeleton, created only when adopting a repo that
-      already carries the legacy convention -- a fresh init never creates
+      Tier-1 ``docs/specs/`` skeleton, created only when adopting a repo
+      that already carries that convention -- a fresh init never creates
       it.
   - id: project-subtree
     class: generated-derived

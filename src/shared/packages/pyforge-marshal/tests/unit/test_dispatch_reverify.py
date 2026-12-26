@@ -1037,7 +1037,7 @@ def test_a_full_verification_journals_the_digest_of_the_gates_it_ran(scratch: Sc
 
 def test_a_merge_of_a_main_commit_main_later_reverted_re_verifies(scratch: Scratch) -> None:
     """Review fix 2 (probe 6): the merged commit is on main's first-parent line, but main reverted it, so the path it
-    brought no longer reads current main's content."""
+    brought does not read current main's content."""
     verified = scratch.story_verified()
     bad = scratch.main_commit(lambda: scratch.write(_OTHER_FILE, "bad, later reverted\n"), "bad")
     scratch.main_commit(lambda: scratch.write(_OTHER_FILE, "other\n"), "Revert bad")
@@ -1052,7 +1052,7 @@ def test_a_merge_of_a_main_commit_main_later_reverted_re_verifies(scratch: Scrat
 
 def test_a_path_main_moved_again_after_the_merge_re_verifies(scratch: Scratch) -> None:
     """Review fix 2, the conservative side: main changed a path the merge brought once more after the merge, so the
-    branch no longer holds the tree main would land."""
+    branch does not hold the tree main would land."""
     verified = scratch.story_verified()
     scratch.main_commit(lambda: scratch.write(_OTHER_FILE, "other, moved on main\n"))
     scratch.merge_main()

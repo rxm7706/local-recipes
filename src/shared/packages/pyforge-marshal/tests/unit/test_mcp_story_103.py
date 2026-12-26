@@ -52,7 +52,7 @@ from pyforge.marshal.ports.mcp_probe import McpProbeResult
 
 PACKAGE_SRC = Path(marshal_package.__file__).resolve().parent
 
-# Story 115.3 (CAP-23 amended 2026-11-10): the registered set is the inventory, read from TOOL_SPECS.
+# Story 115.3 (CAP-23): the registered set is the inventory, read from TOOL_SPECS.
 REGISTERED_TOOLS = frozenset(TOOL_SPECS)
 
 # A GitHub-token-shaped string: ``core.egress.redact_raw_text`` must replace it before it reaches a finding.

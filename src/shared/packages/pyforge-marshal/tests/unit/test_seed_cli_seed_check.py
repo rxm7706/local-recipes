@@ -458,7 +458,7 @@ def test_a_project_that_renders_two_owners_of_one_path_is_a_usage_error(demo_rep
 
 
 def test_off_a_loop_home_no_finding_names_the_loop_policy(demo_repo, capsys):
-    """AC (amended 2026-09-28): a repository without `.bmad-loop/policy.toml`
+    """AC: a repository without `.bmad-loop/policy.toml`
     checked out on `main` -- no finding names it. Removing the scope gate from
     `run_check` reports it missing here (mutation)."""
     assert GitVcs().list_worktrees(demo_repo)[0].branch == "main"

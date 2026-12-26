@@ -210,7 +210,7 @@ def test_never_adopted_repo_reports_every_materializable_entry_absent(clean_repo
 
 def test_an_escaping_entry_is_one_hard_finding_and_is_never_read(clean_repo, monkeypatch):
     """Story 82.11 (DW-10-3-9): an entry whose path resolves outside the repo
-    (an in-repo symlink pointing out) is no longer ``absent`` -- ``check``
+    (an in-repo symlink pointing out) is not ``absent`` -- ``check``
     reports it as HARD ``target-escapes-repo`` naming the entry and where it
     resolves, and never reads the escaped location."""
     outside = clean_repo.parent / f"{clean_repo.name}-outside"
@@ -1031,7 +1031,7 @@ def _loop_policy_entry() -> ManifestEntry:
 
 
 def test_a_loop_home_only_entry_is_not_owed_by_a_target_known_not_to_be_a_loop_home(clean_repo):
-    """AC (amended 2026-09-28): `in_loop_home=False` -- an absent
+    """AC: `in_loop_home=False` -- an absent
     `required_in: loop-home` entry yields no finding. Removing the scope gate
     reports `.bmad-loop/policy.toml` missing here (mutation)."""
     report = run_check(clean_repo, _manifest(_loop_policy_entry()), in_loop_home=False)

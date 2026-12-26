@@ -172,7 +172,7 @@ def test_a_link_that_names_another_project_than_the_branch_reports_mrs_homes_001
 
 
 def test_unrecognized_symlink_shape_is_a_violation():
-    """Ported from cli/init.py's own MRS-INIT-003: a symlink target that
+    """The twin of cli/init.py's own MRS-INIT-003: a symlink target that
     EXISTS but doesn't parse as projects/<slug>/implementation-artifacts is
     evidence of hand configuration, reported on its own."""
     home = _home(symlink=Path("/somewhere/else"), tier3_local=None)
@@ -5976,10 +5976,10 @@ class TestAwaitingOperatorTextProjections:
 class TestRetiredRunState:
     """DW-STATUS-2026-09-08-1: a retired/cleaned run must not read `unknown`.
 
-    pyforge-steward read `unknown` from 2026-08-22 to 2026-09-08 because its
-    runs were retired (`.bmad-loop/runs/.retired-*`) while `latest_run_dir`
-    kept selecting one, whose harness snapshot no longer resolved. That is not
-    an unreadable journal -- the journal read fine -- so the row now reports
+    A home whose runs are retired (`.bmad-loop/runs/.retired-*`) while
+    `latest_run_dir` selects one has a harness snapshot that does not resolve.
+    That is not
+    an unreadable journal -- the journal reads fine -- so the row reports
     the home as free, with a WARN naming the unresolvable run.
     """
 
@@ -6415,7 +6415,8 @@ class TestLandingRefusalSupersededInTheSweep:
 
     def test_a_follow_up_runs_refusal_is_scoped_to_its_launch_tip_in_the_sweep(self, tmp_path, capsys, monkeypatch):
         """Story 73.1 (CAP-281): the sweep reads the row's marker off the run's launch INTENT, so the story's
-        first landing on `main` does not mark the refused REVIEW landing superseded; the run's own merge does."""
+        first landing on `main` does not set `dispatch_landing_superseded` on the refused REVIEW landing; the
+        run's own merge does."""
         from pyforge.marshal.core.dispatch_harness_done import FollowupReview
 
         tip = "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"

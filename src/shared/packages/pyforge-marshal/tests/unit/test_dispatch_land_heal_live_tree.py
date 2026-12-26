@@ -61,7 +61,7 @@ def test_union_deferred_work_texts_live_marshal_ledger_mixed_formats() -> None:
 
 
 def test_union_deferred_work_texts_refuses_legacy_entry_edit_on_live_ledger() -> None:
-    """AC 2026-10-03: editing a legacy ``## DW-`` entry while appending refuses union."""
+    """AC 2026-10-03: editing an existing ``## DW-`` entry while appending refuses union."""
     ledger_path = _live_ledger_path()
     base = ledger_path.read_text(encoding="utf-8")
     probe = "\n\n### DW-PROBE-83-3-LEGACY: union legacy-edit probe\norigin: test\nstatus: open\n"

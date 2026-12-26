@@ -37,8 +37,8 @@ def _fake_run_dispatch(*, list_windows_rows=None, list_windows_ok=True, capture_
     """Builds a ``subprocess.run`` stand-in that dispatches on the tmux
     SUBCOMMAND (``list-windows`` vs. ``capture-pane``/``send-keys``) -- the
     shared window resolver and the method-specific call are two separate
-    ``subprocess.run`` invocations now that the window target is resolved
-    live (Story 3.5), so a single flat fake can no longer answer every call
+    ``subprocess.run`` invocations, since the window target is resolved
+    live (Story 3.5), so a single flat fake cannot answer every call
     the same way."""
     calls: list[list[str]] = []
 
@@ -463,7 +463,7 @@ def test_pane_content_returns_none_when_the_redaction_round_trip_breaks(monkeypa
 
 def test_pane_content_returns_none_when_the_redacted_payload_loses_its_key(monkeypatch):
     """The ``LookupError`` half of the same guard: a serialization that
-    parses but no longer carries the ``pane`` key this adapter wraps and
+    parses but does not carry the ``pane`` key this adapter wraps and
     unwraps symmetrically."""
 
     class _Rekeyed:

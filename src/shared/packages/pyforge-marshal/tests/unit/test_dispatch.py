@@ -1317,7 +1317,7 @@ def test_legacy_branch_at_this_stations_worktree_is_still_resolved(
 def test_legacy_branch_of_another_station_is_refused_land_first(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
-    """The refusal names the legacy branch and the land-first remedy --
+    """The refusal names the station-less branch and the land-first remedy --
     never a silent reuse of another station's tree."""
     import json
 
@@ -1463,7 +1463,7 @@ def test_git_facts_never_ask_about_a_branch_the_resolver_did_not_resolve(
     does not exist is not merged."""
     from pyforge.marshal.dispatch_supervisor.__main__ import gather_dispatch_git_facts
 
-    # The refusal state: no station-scoped branch, and the legacy branch is
+    # The refusal state: no station-scoped branch, and the station-less branch is
     # checked out at ANOTHER station's worktree.
     vcs = RecordingVcs(tmp_path)
     vcs.worktrees[dispatch_core.legacy_dispatch_worktree_branch(_SHARED_FEED_KEY)] = (
@@ -1713,7 +1713,7 @@ def test_branch_and_worktree_path_sanitize_the_key_identically(
     assert branch == f"dispatch/{_ATLAS}/20.1-rc-1"
     assert worktree.name == f"dispatch-{_ATLAS}-20.1-rc-1"
 
-    # And the two still agree at the attribution site: a legacy branch
+    # And the two still agree at the attribution site: a station-less branch
     # checked out at THIS station's (sanitized) worktree path resolves.
     vcs = RecordingVcs(tmp_path)
     legacy = dispatch_core.legacy_dispatch_worktree_branch(dirty)
@@ -1741,8 +1741,8 @@ def test_traversal_segments_can_never_escape_the_branch_name() -> None:
 
 def test_only_one_dispatch_branch_derivation_site() -> None:
     """AC-3's guard: fail on a SECOND site that builds a dispatch branch
-    string. ``core/dispatch.py`` owns both the station-scoped and the legacy
-    spellings; anywhere else must import them."""
+    string. ``core/dispatch.py`` owns both the station-scoped and the
+    station-less spellings; anywhere else must import them."""
     import re
 
     import pyforge.marshal
@@ -4169,7 +4169,7 @@ def test_resolve_max_parallel_cli_override_wins() -> None:
 
 
 # --------------------------------------------------------------------------
-# Story 33.9: the scope guard at factory dispatch (the worktree side retired by marshal Story 139.17)
+# Story 33.9: the scope guard at factory dispatch (a dispatch worktree holds no artifact link, marshal Story 139.17)
 # --------------------------------------------------------------------------
 
 
@@ -4561,7 +4561,7 @@ def test_the_spec_binding_refusal_is_re_preflightable_through_classify_attempt(
     assert dispatch_re_preflight.is_re_preflightable_gate("MRS-DISP-050")
 
 
-# --- Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e)): the workspace-trust step ---------------------------
+# --- Story 136.2 (CAP-306, AD-11 target (e)): the workspace-trust step ----------------------------------------------
 
 _TRUST_SLUG = "pyforge-marshal"
 _TRUST_STORY = "136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified"

@@ -2022,10 +2022,10 @@ def run_loop(
         _write_tier_policy(tier_plan, home, findings)
 
     # --- the detached spawn itself --------------------------------------------
-    # The log path is reported (review finding, Blind Hunter): it was
-    # computed, handed to `loop`, and then dropped -- absent from `data`,
-    # from both journal entries, and from MRS-LOOP-004's own message. For a
-    # DETACHED child the operator no longer has its stdout, so this file is
+    # The log path is reported: `data["log"]`
+    # holds it, set below before the launch
+    # itself. For a
+    # DETACHED child the operator does not have its stdout, so this file is
     # the only diagnostic they have; a warning that the run id "could not be
     # confirmed" without saying where the output went is unactionable.
     log_path = run_dir / _LOG_FILENAME
@@ -2125,10 +2125,10 @@ def run_loop(
     # succeeded or not. The supervisor's own inert-check reads this run's
     # journal back off disk to prove Marshal ownership, and it accepts
     # EITHER the intent or the outcome run-launch entry, so ordering this
-    # spawn after the outcome append is no longer a correctness requirement
+    # spawn after the outcome append is not a correctness requirement
     # (the intent entry is written fsync=True BEFORE harness.launch_loop(), so
-    # ownership is already provable at any point after that). It stays last
-    # for a different, still-live reason: everything above can add findings
+    # ownership is already provable at any point after that). It is last
+    # for a different reason: everything above can add findings
     # to this same report, and a supervisor that attached BEFORE the outcome
     # entry landed would interleave its own observation entries with
     # cli/loop_run.py's own outcome append -- two writers appending to one
@@ -2693,7 +2693,7 @@ def run_resume(
     # reference fields for any of those would produce a "run-resume" journal
     # entry that LOOKS like an escalation was resolved when nothing of the
     # sort happened. `EscalationStatus.RESOLVED` is exactly (and only) "this
-    # pause WAS an escalation, and it no longer is" -- the one case AD-45's
+    # pause WAS an escalation, and that escalation is resolved" -- the one case AD-45's
     # fields describe.
     was_resolved_escalation = escalation_status is EscalationStatus.RESOLVED
     story_key = paused_story_key if was_resolved_escalation else None
@@ -2937,7 +2937,7 @@ def _render_text(data: Mapping[str, object], findings: tuple[Finding, ...], comm
     # UTF-8 stdout and raised `UnicodeEncodeError` -- AFTER the detached
     # child was live and both journal entries fsynced, i.e. a traceback
     # instead of the run id the operator needs to attach. `repr` output is
-    # pure ASCII, so the surrogate can no longer reach the encoder.
+    # pure ASCII, so the surrogate cannot reach the encoder.
     #
     # Finding MESSAGES are deliberately NOT quoted -- they are Marshal's own
     # prose and must stay readable, the same split `cli/gate.py` documents;

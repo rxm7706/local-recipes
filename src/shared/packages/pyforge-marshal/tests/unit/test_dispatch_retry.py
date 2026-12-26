@@ -139,7 +139,7 @@ def _declared_dev_model(project: dict, difficulty: str) -> str:
 def test_newly_fed_station_policies_compose_non_null_dispatch_model(station: str, difficulty: str) -> None:
     """Story 33.6 CAP-1: composed station policy resolves a non-null dev
     model on dispatch -- the one its own tier map declares (see
-    `_declared_dev_model` for why this is no longer a pinned table)."""
+    `_declared_dev_model` for why this is not a pinned table)."""
     repo_root = Path(__file__).resolve().parents[6]
     # Marshal Story 139.2: a station policy lives in its initiative folder.
     policy_path = planning_store.initiative_dir(repo_root, station) / "marshal-policy.toml"

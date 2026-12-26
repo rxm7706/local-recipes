@@ -4,7 +4,7 @@ Locks FR-129 / FR-132 / CAP-2:
 * fleet smoke — all eight stations render without TBD
 * fixture station — TBD hard-fail, idempotence, tests-moved delta
 
-Marshal Story 139.16 (TEST-CAP-2, amended 2026-12-06 and 2026-12-07): the generator is
+Marshal Story 139.16 (TEST-CAP-2): the generator is
 ``scripts/bmad_tea_playwright.py``; it reads a station's tickets from its initiative through
 ``pyforge.core.ticket_tree``, each ticket's declared surface from its story file and else from its plan, and writes
 ``test-architecture.md`` into the initiative folder. Every fixture store is built with the testing kit's

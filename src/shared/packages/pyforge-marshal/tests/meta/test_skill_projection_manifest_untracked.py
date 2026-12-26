@@ -70,7 +70,7 @@ def test_git_check_ignore_covers_skill_projection_manifest():
 
 
 def test_gitignore_keeps_the_real_skill_tree_visible_and_the_rest_of_agents_ignored():
-    """Story 139.21 (MARSHL-CAP-6 amended 2026-12-07): `.agents/skills/` is the one real skill tree, tracked; marshal
+    """Story 139.21 (MARSHL-CAP-6): `.agents/skills/` is the one real skill tree, tracked; marshal
     projects nothing into it or into a harness folder of tracked links. What stays ignored is every other entry under
     `.agents/`."""
     repo_root = _repo_root()

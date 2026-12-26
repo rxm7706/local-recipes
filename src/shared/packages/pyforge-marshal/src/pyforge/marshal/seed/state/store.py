@@ -116,8 +116,8 @@ the same duplicate-key-rejecting loader but exposes it only as a private
 symbol, and importing a neighbour's private name is worse than a
 twenty-line duplication. The alternative -- plain ``SafeLoader`` -- would
 let a hand-edited duplicate key load silently last-wins in the one file
-whose entire premise is that it is not hand-edited. The two loaders are no
-longer identical: this one refuses a YAML merge key outright, which the
+whose entire premise is that it is not hand-edited. The two loaders are not
+identical: this one refuses a YAML merge key outright, which the
 manifest's (whose file a human legitimately authors) tolerates once -- see
 ``_StrictLoader``'s own docstring for why the state file cannot afford
 that tolerance.
@@ -443,8 +443,8 @@ class ManagedArtifact:
     ``__post_init__`` and mirrored by ``schema.json``'s own
     ``if``/``then``/``else`` on ``class``. It holds one span per installed
     region (Story 82.13), so a hybrid artifact declaring several regions can
-    attest to each of them: the opt-out of one deleted region no longer
-    leaves its siblings unrecorded. A hybrid's ``body_sha`` is its FIRST
+    attest to each of them: the opt-out of one deleted region does not
+    leave its siblings unrecorded. A hybrid's ``body_sha`` is its FIRST
     span's, so the two cannot disagree about the one region both name."""
 
     id: str
@@ -967,7 +967,7 @@ def opt_out_key(artifact_id: str, region: str) -> str:
     raise. Raising HERE rather than at ``write_state`` is the point: a
     caller that mints an unrepresentable key learns it at the call that
     minted it, not three layers later as an anonymous schema violation
-    against a document it can no longer explain.
+    against a document it cannot explain.
 
     The two halves fail for different reasons, both named by the message:
     each must be a ``str`` (see ``opt_out_key_or_none`` on why a non-``str``
@@ -1146,7 +1146,7 @@ def clear_opt_out(state: SeedState, artifact_id: str, region: str) -> SeedState:
     alone is NOT enough, because an opt-out has two sources and this
     function must withdraw both: ``detect/optout.py``'s ladder answers
     ``OPTED_OUT`` for a RECORDED key (rung 2) *and* for a surviving
-    ``managed[]`` claim whose region is no longer in the file (rung 3).
+    ``managed[]`` claim whose region is not in the file (rung 3).
     A DERIVED opt-out -- markers deleted, claim still present, ``opted_out``
     still empty because no mutating verb has run yet -- has no key to
     remove: clearing one that was never there is a no-op, rung 3 fires

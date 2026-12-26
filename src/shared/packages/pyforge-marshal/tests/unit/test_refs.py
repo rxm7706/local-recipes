@@ -46,7 +46,7 @@ def test_every_call_site_reads_the_full_ref() -> None:
     assert inspect.signature(core_dispatch.spec_text_at_ref).parameters["ref"].default == ORIGIN_MAIN
 
 
-# --- real git: a local `origin/main` shadow no longer steers what marshal reads ---------------------
+# --- real git: a local `origin/main` shadow does not steer what marshal reads -----------------------
 
 
 def _git(repo: Path, *args: str) -> str:
