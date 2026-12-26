@@ -8,7 +8,7 @@ invariants: [INV-1, INV-4, INV-9, INV-17]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md]
 after: [6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18]
 refined: false
-hitl: false
+hitl: true
 risk: high
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
@@ -17,7 +17,7 @@ flag-exempt: standalone-product   # its capability is switched by a flag of the 
 
 ## Description
 
-A project that is written to break out reads, reaches and forges nothing outside its own run, by any way in that this epic has added. The service goes on answering meanwhile, and an honest run beside it ends well.
+A project that is written to break out reads, reaches and forges nothing outside its own run, by any way in that this epic has added. The service goes on answering meanwhile, and an honest run beside it ends well. The operator starts the second machine by hand for the cases that need it.
 
 ## Requirements
 
@@ -32,7 +32,7 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: steward and the operator say who runs the second machine that the test design asks for
 - Gate `QG-004`. A hostile case whose protection already stands passes at once in the product, which has no switch that weakens it; its failing run, for the first sentence of `verify`, is the control run without the protection.
 - Stories of other epics that this one names: 177.2, *The service takes a run's reports and marks each fact as reported*.
 - Check beyond the criteria: a project whose check job lies about its datasets fails its own run and opens nothing (source: test design, the hostile case `false-plan`, which no scenario names; `django-kedro:AD-14`).
+- The second machine is a second virtual machine on the workstation, which the operator runs by hand, with processors of its own and an isolated network between the two (ruling 79). The harness takes its address as a setting.

@@ -108,5 +108,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `django-kedro`, the product manager, before release Prove is revisited: what does retention take of a run record, and does a shortened period reach records that are already kept? `E08` line 4 speaks of events.
 - Open question: `django-kedro`, the architect, before release Prove is revisited: `django-kedro:AD-45` removes events from the oldest end only, so an event under a shorter period stays until every older one has passed its date. Is that what `E08` line 4 means?
 - Open question: `django-kedro`, the product manager, before release Prove is revisited: in which format do the audit events of a period leave, is the file signed, and what does it show of a project on which the administrator holds no grant (INV-7)?
-- Open question: `django-kedro`, the architect, before release Prove is revisited: which clock does a test move for the simulated year of `E08` line 3 (test design, blocker 2)?
 - Open question: `django-kedro`, the operator, before release Prove is revisited: who are the three reviewers of OKR-6?

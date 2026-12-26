@@ -116,6 +116,6 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: the product manager, with the architect, before release Leave nothing is revisited: where an owner allows a run of such a pipeline to write a dataset outside its session, what do the receipt and the ledger say of that dataset, and may it be loaded by tag or by a day?
 - Open question: the architect, before release Leave nothing is revisited: does the daily backup of `E21` hold a file of the tray, which would outlive the 72 hours?
 - Open question: the architect, before release Leave nothing is revisited: does a dataset of a session have a ledger row while the session is open?
-- Open question: steward and the operator, before release Leave nothing is revisited: which accessibility scanner joins the library catalog, and who lends the machines for the screen-reader walks?
+- Open question: the operator, before release Leave nothing is revisited: who lends the machines for the screen-reader walks?
 - Parked: OKR-12 — the figure is taken each month from release Watch on; no Story of this epic adds a count.
 - Not carried here: 2026-12-25 — the move of a large dataset to DuckLake (`E15`), which the same spike also serves.

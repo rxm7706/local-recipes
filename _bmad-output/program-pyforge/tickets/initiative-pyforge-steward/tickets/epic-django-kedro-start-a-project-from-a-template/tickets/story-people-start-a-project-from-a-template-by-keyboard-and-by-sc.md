@@ -32,4 +32,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: steward says which accessibility scanner joins the library catalog; the operator says who lends a Windows machine and a Mac for the screen-reader walks
+- Unknown: the operator says that the Windows virtual machine for the walk with NVDA stands, and which Mac is borrowed for the walk with VoiceOver or that its waiver is written (ruling 80)

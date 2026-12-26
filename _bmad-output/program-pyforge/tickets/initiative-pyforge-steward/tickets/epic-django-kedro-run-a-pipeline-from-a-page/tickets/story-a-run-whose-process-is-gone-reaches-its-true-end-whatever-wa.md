@@ -36,8 +36,8 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47); the architect says whether the spine takes the six testability seams
 - New against 174.20, which built the repair table: the nightly measure, the kill of the engine and of the host, and the words "as of" on the page when the heartbeat is old.
 - No sketch shows an old heartbeat: the words are those of `django-kedro:AD-17` and of EXPERIENCE.md, State Patterns. The state `lost` of `watch.html` shows a browser that lost its connection, not a run that is Lost.
 - Stories of other epics that this one names: 174.20, *A run's end comes from its container, and a killed run gets an end state*.
 - Check beyond the criteria: a run that was claimed and whose hello nobody acknowledged is started once more, and no project code has run before that (source: test design, `P1-003`; the spine, Repair; `django-kedro:AD-11`).
+- Of the six seams of `django-kedro:AD-72` (ruling 81) this Story needs the named failure points in the supervisor and the gateway. Which Story builds which is the product owner's reading.

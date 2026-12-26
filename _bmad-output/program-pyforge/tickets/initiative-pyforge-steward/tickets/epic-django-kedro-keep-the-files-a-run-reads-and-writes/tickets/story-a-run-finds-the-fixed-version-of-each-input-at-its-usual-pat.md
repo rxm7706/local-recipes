@@ -36,7 +36,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the product manager says whether a file that the commit itself holds is marked unpinned (INV-3), or recorded under the commit alone (PRD `E19` line 9)
 - INV-30 asks for one next act, and `django-kedro:AD-21` offers two. The entry follows the PRD (the epic's Notes, Source conflict).
 - New against 174.19, *A run finds each input where its class puts it*, and 176.6, *A run that lacks something fixed is refused, with the way to fix it*: the three kinds of input proved together on `seed_gaps`, and the mark of an attached folder beside them.
 - Stories of other epics that this one names: 176.15, *A project gets a folder of the host that its runs can only read*.

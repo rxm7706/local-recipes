@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Architectural concerns, testability gaps and NFR requirements for the team that will build the first release. It is a contract between test design and engineering on what must exist before test development begins.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.13.0, spine 1.5.0, the design's version 1.3.0 and rulings 27 to 74
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.14.0, spine 1.6.0, the design's version 1.4.0 and rulings 27 to 107
 **Author:** Murat, Master Test Architect
 **Status:** Architecture Review Pending
 **Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
@@ -76,20 +76,21 @@ load stands in for it (ruling 35).
    registration it needs from `E22`, is built beside the thin path (ruling 30). Run is sliced into Stories before
    the trials are read, and a trial's result may rewrite a Story (ruling 55). The pass and fail lines are in the QA
    document (recommended owner: Winston with the `E01` owner).
-2. **Testability seams** - Add the six seams in [Blockers to Fast Feedback](#1-blockers-to-fast-feedback-what-we-need-from-architecture) to the spine. Without them the time-based, crash-based and network-based rules cannot be tested on purpose (recommended owner: Winston).
+2. **Testability seams** - Add the six seams in [Blockers to Fast Feedback](#1-blockers-to-fast-feedback-what-we-need-from-architecture) to the spine. Answered: django-kedro:AD-72 takes all six (ruling 81). Without them the time-based, crash-based and network-based rules cannot be tested on purpose (recommended owner: Winston).
 3. **R-044: second machine** - Ruling 48 settles the hosts of the trials: the estate workstation, and a local virtual
    machine set up by the root step. The trials run there by hand, and a runner of the estate's own waits until the
    product's folder has a private repository (ruling 59). Ruling 60 gives the product no repository of its own, so what
-   the runner waits for is open, and the operator decides it. Still open: name who runs the second
-   machine that Run needs at its end, and where its lanes run. No stage waits for a host with SELinux: such a host is
-   called untested until the containment trial has passed on one (recommended owner: Steward and the operator).
-4. **Missing pass lines** - Set what "size" means in INV-31, and, before release Prove, the run caps that let the
-   reference load start (django-kedro:AD-22). The disk has its line now: the kernel holds the default limit and a
-   ceiling (django-kedro:AD-9). Each OKR band is a proposal until its figure has been measured (ruling 35) (recommended
-   owner: Winston, design).
-5. **OKR-11 counter** - Decide who builds the reference project's run counter. It must not use the product's hook, or the measure reads 100% by construction (recommended owner: John with the project's keeper).
+   the runner waits for is open, and the operator decides it. Answered for the second machine that Run needs at its end:
+   the operator runs it by hand, as a second virtual machine on the workstation (ruling 79). No stage waits for a host
+   with SELinux: such a host is called untested until the containment trial has passed on one (recommended owner:
+   Steward and the operator).
+4. **Missing pass lines** - Ruling 100 says which properties INV-31 covers. Still to set, before release Prove: the run
+   caps that let the reference load start (django-kedro:AD-22). The disk has its line now: the kernel holds the default
+   limit and a ceiling (django-kedro:AD-9). Each OKR band is a proposal until its figure has been measured (ruling 35)
+   (recommended owner: Winston, design).
+5. **OKR-11 counter** - Answered: atlas builds the reference project's run counter, as a hook of its own (ruling 105). It must not use the product's hook, or the measure reads 100% by construction (recommended owner: John with the project's keeper).
 
-**What we need from team:** settle these 5 items, or test development for Run is blocked.
+**What we need from team:** items 2, 3 and 5 are answered, and so is what item 4 asks for release Run. Item 1 is left: until it is done, test development for the rest of Run is blocked.
 
 ### HIGH PRIORITY - Team Should Validate (We Provide Recommendation, You Approve)
 
@@ -99,12 +100,13 @@ load stands in for it (ruling 35).
    end of the chain. P0-009 tests it with three roles at once.
 3. **R-008, R-009: where time is measured** - Answered by the spine's table of OKRs: page time in the browser, and log
    delay up to the moment at which a watching browser shows the line.
-4. **R-015: where destructive trials run** - Run the disk-fill, inode, flood and fork rows only on the disposable
-   virtual machine, and not on the estate workstation, which is the spine's other host (operator; before the trial).
-5. **R-013: files in the commit** - State whether a file read from the commit is marked unpinned (INV-3) or recorded under the commit (django-kedro:AD-21, `E19` line 9). This design tests the second (John; `E19`).
-6. **R-019: re-run of the installer** - State that the installer never initialises over an existing database (Winston; `E22`).
+4. **R-015: where destructive trials run** - Answered by rulings 77 and 78, for the rows that read the host or reach for
+   other hosts too: run the disk-fill, inode, flood and fork rows only on the disposable virtual machine, and not on the
+   estate workstation, which is the spine's other host (operator; before the trial).
+5. **R-013: files in the commit** - Answered by ruling 97: a file read from the commit is recorded under the commit and not marked unpinned (INV-3, django-kedro:AD-21, `E19` line 9). This design tests that (John; `E19`).
+6. **R-019: re-run of the installer** - Answered by ruling 86: the installer never initialises over an existing database (Winston; `E22`).
 
-**What we need from team:** approve items 4 to 6, or change them.
+**What we need from team:** nothing more; items 4 to 6 are answered.
 
 ### INFO ONLY - Solutions Provided (Review, No Decisions Needed)
 
@@ -222,14 +224,14 @@ The rulings moved no score. The spine moved one: R-045.
 
 | NFR Category | Threshold / Requirement | Current Design Support | Gap / Decision Needed | Planned Evidence |
 | --- | --- | --- | --- | --- |
-| Testability and automation | Every act is an operation with an API route (INV-22, django-kedro:AD-4, django-kedro:AD-47) | Supported | No seam for clock, faults, resolver or executor | Registry walk report |
-| Test data | Synthetic only; no real secret | Partial | No bulk seeder; runs are never deleted, so hosts must be reset | Seeder log, secret scan |
+| Testability and automation | Every act is an operation with an API route (INV-22, django-kedro:AD-4, django-kedro:AD-47) | Supported | The six seams are decided (django-kedro:AD-72) and not built | Registry walk report |
+| Test data | Synthetic only; no real secret | Partial | The bulk seeder is decided (django-kedro:AD-72) and not built; runs are never deleted, so hosts must be reset | Seeder log, secret scan |
 | Scalability and availability | The estate's own load until Repeat, the reference load from Prove: 20 runs and 4 saves at once | Partial | Run caps of django-kedro:AD-22 have no values, needed before Prove; no availability target | Load report |
 | Disaster recovery | Restore opens an old run, within 4 hours, with one day lost at most (`E21`, lines 9 and 10, *proposed*) | Partial | Neither value has been measured | Restore record |
 | Security | INV-1, INV-4, INV-7 to INV-12, INV-14, INV-16, INV-17 | Partial: designed, untried | Trials not run; the access matrix for django-kedro:AD-59 is planned and not written | Hostile suite report, firewall log |
 | Monitorability | Health is `ok`, `degraded` or `down` with a reason (django-kedro:AD-65) | Supported | Phase times of a run and stream send times must be stored | Health page, service log |
 | QoS and QoE | OKR-7 1 s, OKR-8 3 s, OKR-5 5 min (Passable) | Partial | Each band is a proposal until measured (ruling 35) | Browser timings |
-| Deployability | Upgrade keeps live runs; going back starts the old release (django-kedro:AD-55) | Supported on paper | Installer behaviour on an existing install not stated | Upgrade and rollback record |
+| Deployability | Upgrade keeps live runs; going back starts the old release (django-kedro:AD-55) | Supported on paper | None: the installer never initialises over an existing database (ruling 86) | Upgrade and rollback record |
 
 **Unknown thresholds:**
 
@@ -258,7 +260,7 @@ The rulings moved no score. The spine moved one: R-045.
 | **Named failpoints** | Crash-between-steps cases depend on lucky timing | Stop points in supervisor, gateway and installer (claim, create, hello, backend write, ledger write, audit append, migration), absent from a release archive | Winston | Before Run |
 | **Resolver and trust seam** | A name that changes its answer, a replay server and a stub provider cannot be set up | An injectable resolver in the gateway and a way to add a test certificate authority to jobs and `web` on a test host | Winston | Before Run |
 | **Scripted executor and door client** | Every browser and gateway test would need real containers | A test-only executor behind the `executor` protocol; `door.openapi.json` early, so a scripted client can speak the door | `E01` owner | Run |
-| **Load seeder** | The reference load cannot be built through the console | A test-only command that writes projects and runs through `record`, at the estate's own load and at 100 projects and 10,000 runs; never in a release | `E03` owner | Run; the reference load before Prove |
+| **Load seeder** | The reference load cannot be built through the console | A test-only command that writes projects and runs through `record`, at the estate's own load and at 100 projects and 10,000 runs; never in a release | The Story of ruling 76, at the end of Run | Run; the reference load before Prove |
 | **Stored phase times** | OKR-5, OKR-8 and the reference run are measured by hand | Claimed, created, acknowledged, project loaded, first node, and the send time of each log chunk | `E01` owner | Run |
 
 #### 2. Architectural Improvements Needed (WHAT SHOULD BE CHANGED)
@@ -284,7 +286,8 @@ The rulings moved no score. The spine moved one: R-045.
    - **Current problem**: INV-31 says every size comes from tokens, though Graphviz computes the graph's coordinates.
      The disk has its line: the kernel holds the default limit and the ceiling (django-kedro:AD-9), and the containment
      trial decides about any other limit (`E01`, line 6).
-   - **Required change**: list the style properties INV-31 covers.
+   - **Required change**: list the style properties INV-31 covers. Ruled (100): colour, type, corner, spacing, shadow
+     and motion.
    - **Impact if not fixed**: INV-31 has no pass line.
    - **Owner**: Winston, design. **Timeline**: Run.
 6. **Guild flag rule against the island**
@@ -381,7 +384,8 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 **Mitigation Strategy:**
 
-1. Choose the scanner the catalog lacks (axe-core is the candidate).
+1. Take axe-core as the scanner, one fixed file in the product's test folder, and give it an entry in the catalog
+   (ruling 102).
 2. Give the graph its list with every fact (django-kedro:AD-51), and follow the design's focus order.
 3. Ship each state with the names, roles and live regions that the walks check.
 
@@ -424,7 +428,7 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 
 1. Back up database, kept files and keys before any change; migrations only add (django-kedro:AD-55).
 2. Encrypt the backup to a recovery key, sign it, and refuse one with another signature (django-kedro:AD-55).
-3. State that the installer refuses to initialise over an existing database.
+3. The installer never initialises over an existing database (ruling 86, django-kedro:AD-54).
 
 **Owner:** `E21` owner. **Timeline:** Watch. **Status:** Planned. **Verification:** broken upgrade at each failpoint; restore on a clean machine opens an old run.
 
@@ -617,8 +621,8 @@ grants (ruling 29).
 
 #### Assumptions
 
-1. `[ASSUMPTION: the spine, version 1.5.0, is the architecture to be built; its table of differences holds no row on PRD
-   1.13.0 since ruling 52]`
+1. `[ASSUMPTION: the spine, version 1.6.0, is the architecture to be built; its table of differences holds no row on PRD
+   1.14.0 since ruling 52]`
 2. `[ASSUMPTION: every control is planned, not satisfied, because no code exists; a risk is therefore scored from the gap statements and trial rows of the sources]`
 3. `[ASSUMPTION: the product's test lanes are defined in its folder, which stands in this public repository until it moves to the foundry (ruling 57, django-kedro:AD-56)]`
 
@@ -626,9 +630,10 @@ grants (ruling 29).
 
 1. Thin path (root step, supervisor, door with relay, runner, the import of a file, a command that calls operations) -
    required before the containment trial. `E16` is built beside it (ruling 30).
-2. The virtual machine of the trials (ruling 48) - required before the trials. A second machine, and a name for who runs
-   it - required before Run is declared done.
-3. An accessibility scanner, a Windows machine with NVDA and a Mac with VoiceOver - required before Run is declared done.
+2. The virtual machine of the trials (ruling 48) - required before the trials. A second virtual machine, which the
+   operator runs by hand (ruling 79) - required before Run is declared done.
+3. The accessibility scanner (ruling 102), Windows with NVDA in a virtual machine, and a borrowed Mac with VoiceOver or
+   a written waiver (ruling 80) - required before Run is declared done.
 4. The estate provider's offline access (spine open question) - required before Repeat.
 
 #### Risks to Plan
@@ -646,8 +651,8 @@ grants (ruling 29).
 
 **Next Steps for Architecture Team:**
 
-1. Settle the five blockers.
-2. Settle what is open of the seven improvements: items 5 and 7, and the matrix of item 4.
+1. Settle blocker 1, and before release Prove the run caps of blocker 4.
+2. Write the matrix of improvement 4. Items 5 and 7 are ruled (100 and 74).
 3. Run the trials and record each row.
 
 **Next Steps for QA Team:**

@@ -83,12 +83,12 @@ flowchart TD
 |---|---|---|---|---|
 | Set-up | `/setup/` | The link the installer prints | Make the first account with its second factor, run the sample; from `E05` on, connect an identity provider if there is one | E01, E05, E22 |
 | Sign in | `/sign-in/` | Any address, signed out | Sign in, then return to that address | E05, E22 |
-| Projects | `/` | The top bar | Every project this person may see, with its last run and what is going now | E03 |
+| Projects | `/` | The top bar | Every project this person may see, with its last run and what is going now. In release Run: each project's name, repository address, directory and the day it was registered (ruling 89) | E22; the full list E03 |
 | Register a project | `/projects/new/` | Projects | Name a repository and a directory | E22 |
 | One project | `/p/churn/` | Projects | Its pipelines, and the tabs below | E03 |
 | Run form | `/p/churn/pipelines/scoring/` | Project, or a past run | Fill in and start | E01, E03 |
 | Timer, and all timers of a project | `/p/churn/pipelines/scoring/timer/`, `/p/churn/timers/` | Run form, project | See and set when a pipeline runs by itself | E18 |
-| Runs | `/runs/`, `/p/churn/runs/` | Top bar, project tab | Find a run by project, pipeline, person, state and where it ran | E03 |
+| Runs | `/runs/`, `/p/churn/runs/` | Top bar, project tab | Find a run by project, pipeline, person, state and where it ran | E16 as a plain list; E03 |
 | A run | `/p/churn/runs/418/` | Runs, form, dataset version | Watch it; afterwards, read its receipt | E01, E02 |
 | Before a replay | `/p/churn/runs/418/replay/` | A receipt | See what can be repeated, then start | E07 |
 | Two runs compared | `/p/churn/compare/412...418/` | A receipt, Runs | See what changed | E07 |
@@ -97,7 +97,7 @@ flowchart TD
 | A dataset | `/p/churn/datasets/scores/` | Datasets, a receipt | Its versions, and which one was in use on a day | E19 |
 | A dataset version | `/p/churn/datasets/scores/v31/` | Dataset, receipt, dashboard | Which run wrote it, what it holds, who reads it | E04, E19 |
 | Access | `/p/churn/access/` | Project tab | The project's reporting tokens; from `E05` on, who may see, run and manage, and which projects may read | E05, E16 |
-| Project settings | `/p/churn/settings/` | Project tab | The repository address; branches whose commits may run and, from `E05` on, blocked commits; packages that may be built from source; secrets, limits, places, own links, first page | E01, E05, E20, ruling 15 |
+| Project settings | `/p/churn/settings/` | Project tab | The repository address; branches whose commits may run and, from `E05` on, blocked commits; packages that may be built from source; secrets, limits, places, own links, first page; Kedro's usage reporting, off by default (ruling 95) | E01, E05, E20, ruling 15 |
 | Dashboards | `/p/churn/dashboards/` | Project tab | Dashboards of the project, with the versions each shows | Part, ruling 15 |
 | Kedro-Viz hand-off | `/p/churn/pipelines/scoring/explore/` | "Open in" | Leave for a page the project controls | E02, part |
 | Administration | `/administration/` | The person's menu | Health, people and sign-in, limits, record and audit, appearance | E01, E21, E22 |
@@ -119,10 +119,11 @@ flowchart TD
 | Meaning, and the glossary | "What it means" on a dataset; the glossary at `/glossary/`, one for each install | Ruling 16 |
 | A pipeline that keeps no data | A property of a pipeline, a session page in place of the receipt until it ends | Ruling 17 |
 
-**Chrome.** One top bar: the brand slot, Projects, Runs, the find box, Help, the person. A breadcrumb under it. Inside
-a project, one row of tabs: Pipelines, Runs, Datasets, Dashboards (part), About (later), Access, Settings. A tab that a
-person may not use is absent. The foot of every page names the version and the licence, and the parts that are on once
-the Parts page has come (ruling 28).
+**Chrome.** One top bar: the brand slot, Projects, Runs, the find box, Help, the person. In release Run it holds only
+what works: the name, Projects and the person's page, and Runs from the first page of runs on. The find box and Help are
+absent until they lead somewhere (ruling 89). A breadcrumb under it. Inside a project, one row of tabs: Pipelines, Runs,
+Datasets, Dashboards (part), About (later), Access, Settings. A tab that a person may not use is absent. The foot of
+every page names the version and the licence, and the parts that are on once the Parts page has come (ruling 28).
 
 **Rules of address.**
 
@@ -298,8 +299,9 @@ which an owner prunes on the page of each dataset. The row then reads "8e35b31, 
 sentence of the page counts them.
 
 **A new repository address** (ruling 44). An owner changes the address in *Project settings* (`E01`, line 23). Until
-`E05` that is the one account. For anyone else the button "Change the address" is absent. A dialog first says what
-follows. An earlier commit runs again, in a replay too, only if a listed branch at the new address holds it (`E05`, line
+`E05` that is the one account. For anyone else the button "Change the address" is absent. The change needs a sign-in
+confirmed in the last 10 minutes (ruling 93). A dialog first says what follows. A run that is queued ends as Cancelled,
+and one that is going on is not stopped (ruling 94). An earlier commit runs again, in a replay too, only if a listed branch at the new address holds it (`E05`, line
 11). From release Watch on, each secret that was entered for the old address counts as not set until an owner enters it
 again (`E20`, line 8). The address then carries "Changed by Mirela on 4 Nov 2027 at 10:02", and the change is an audit
 event.
@@ -606,8 +608,9 @@ end cannot be moved: 2 hours after a run that keeps no data (`E31`, line 1).
 
 **Checks, each release.** An automated scan of every page in both themes. A keyboard walk through the five moments. A
 screen-reader walk through the same five, with NVDA in Firefox and VoiceOver in Safari, that ends with the listener
-saying which node failed and why. [ASSUMPTION: these two pairs] The catalog lists no accessibility checker, so the
-Architect must choose one.
+saying which node failed and why. [ASSUMPTION: these two pairs] The scan is `axe-core` (ruling 102). The first walk is
+made in Windows in a virtual machine and the second on a borrowed Mac, or has a written waiver that ends before anyone
+outside the estate is offered the product (ruling 80).
 
 ## Key Screens
 

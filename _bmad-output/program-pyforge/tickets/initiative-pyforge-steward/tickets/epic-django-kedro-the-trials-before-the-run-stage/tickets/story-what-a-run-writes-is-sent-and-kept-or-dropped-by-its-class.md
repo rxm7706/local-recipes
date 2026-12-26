@@ -32,3 +32,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Check beyond the criteria: a dataset that a node saved empty still makes its one version (source: PRD INV-13).
+- The path of a dataset is read from the fields `filepath`, `path` and `filename` of its catalog entry, in that order, at any depth, and entries that lead to the same path are one dataset. That holds until the reference run answers it (ruling 98).

@@ -190,6 +190,6 @@ context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/djan
 after = [4, 9, 10, 11]
 hitl = true
 risk = "medium"
-unknown = "steward says which accessibility scanner joins the library catalog; the operator says who lends a Windows machine and a Mac for the screen-reader walks"
+unknown = "the operator says that the Windows virtual machine for the walk with NVDA stands, and which Mac is borrowed for the walk with VoiceOver or that its waiver is written (ruling 80)"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-19", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section The bar for the interface", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor"]
 refine = true

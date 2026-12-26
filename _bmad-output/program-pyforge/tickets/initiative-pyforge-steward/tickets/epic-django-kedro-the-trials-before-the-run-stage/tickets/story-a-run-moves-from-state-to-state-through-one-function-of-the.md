@@ -33,6 +33,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says whether the spine takes the six testability seams
 - This is the first form of the module `record`, which never imports the engine (`django-kedro:AD-3`). Epic 177 builds on the same record.
 - Check beyond the criteria: the record has room for a dispatch id, which the first release keeps for a later orchestrator (source: the spine, section Consistency conventions).
+- Of the six seams of `django-kedro:AD-72` (ruling 81) this Story needs the one clock, the named failure point at the claim, and the stored time of the claim. Which Story builds which is the product owner's reading.

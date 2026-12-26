@@ -35,5 +35,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says whether the spine takes the six testability seams
 - Two more states of the same page. The gap in the reports is shown here too.
+- Of the six seams of `django-kedro:AD-72` (ruling 81) this Story needs the one clock. Which Story builds which is the product owner's reading.

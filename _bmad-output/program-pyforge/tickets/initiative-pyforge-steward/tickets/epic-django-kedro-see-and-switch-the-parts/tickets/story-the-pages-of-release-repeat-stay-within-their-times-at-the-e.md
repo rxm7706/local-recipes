@@ -28,7 +28,7 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the reference load and the rows OKR-7 and OKR-8
 - test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P1-004` and `P1-005`
 - test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Exit Criteria, `QG-011`
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Open questions, the row on the second machine
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What must be proved first, *Two hosts*
 - dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), ruling 35
 
 ## Notes

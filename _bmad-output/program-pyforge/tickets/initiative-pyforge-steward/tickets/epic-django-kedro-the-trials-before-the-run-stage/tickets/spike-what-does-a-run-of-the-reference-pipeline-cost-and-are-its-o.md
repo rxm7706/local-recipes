@@ -32,8 +32,8 @@ Verify: It adds no test: the file is the measurement, and a row that misses its 
 
 ## Notes
 
-- Unknown: the keeper of the reference project says which DuckDB the project keeps beside its Ibis
 - Operator, ruling 59, on how the trials run: "By hand until private home"
 - It begins with another run of the root step of 174.23, *The root step starts each part of the service under an account of its own*, with the release under test.
 - The spine has the reference run on the machine of 16 GB, which is the virtual machine.
-- Check beyond the criteria: the file says how the runner found the source folder of a local package, and which fields of a catalog entry counted as its path. The spine puts both off until the reference run ends (source: the spine, section Explicitly deferred decisions).
+- Check beyond the criteria: the file says how the runner found the source folder of a local package, and which fields of a catalog entry counted as its path, with what it found for the two entries of the reference project that name a second path, `pypi_json_raw` with `mapping_filepath` and `catalog_index_raw` with both `filepath` and `path`. The spine puts both off until the reference run ends (source: the spine, section Explicitly deferred decisions).
+- The reference project keeps DuckDB 2.0.1 with Ibis 12.0.0, as its floors and the lock have them, and nothing changes for the trials (ruling 104).

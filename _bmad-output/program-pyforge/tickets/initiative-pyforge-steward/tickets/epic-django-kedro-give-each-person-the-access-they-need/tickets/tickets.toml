@@ -219,7 +219,7 @@ context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/djan
 after = [2, 3, 4, 7, 8, 9, 10, 11, 12]
 hitl = true
 risk = "medium"
-unknown = "the operator says who lends a Windows machine and a Mac for the screen-reader walks; steward says which accessibility scanner joins the library catalog"
+unknown = "the operator says that the Windows virtual machine for the walk with NVDA stands, and which Mac is borrowed for the walk with VoiceOver or that its waiver is written (ruling 80)"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-19", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P0-003`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Exit Criteria, `QG-006`", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the states `signin`, `setup`, `access` and `psettings`"]
 refine = true
 

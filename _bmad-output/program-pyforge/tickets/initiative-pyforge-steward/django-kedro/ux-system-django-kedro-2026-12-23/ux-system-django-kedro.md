@@ -2,7 +2,7 @@
 title: "The console: user-experience system"
 template: ux-system
 label: "System UX Design"
-version: 1.3.0
+version: 1.4.0
 category: ux-product
 status: draft
 created: "2026-12-23"
@@ -48,18 +48,19 @@ sketches still say `[NAME]`, because each one is redrawn when its epic is taken 
 
 ## Design brief and foundation
 
-**For** the person who builds the first release of the console, and for the owners of each epic's own design. It
-answers the [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md) as read on 2026-12-23. Version 1.1.0
-takes over the points on which PRD 1.8.0 and the
+**For** the person who builds the first release of the console, and for the owners of each epic's own design. It answers
+the [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md) as read on 2026-12-23. Version 1.1.0 takes over
+the points on which PRD 1.8.0 and the
 [spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md) 1.1.0 differed from it, and the
 Dream's [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) up to number 42.
 Version 1.2.0 adds who may change a project's repository address (ruling 44) and says when a sketch is redrawn (ruling
 46). It says that the operator has taken the design's one direction as the look for the first pages, and looks again
 (ruling 47). It follows the PRD on two points more: a queued run waits for memory (`E01`, line 13), and an import counts
 as latest (`E04`, line 19). Version 1.3.0 writes the product's name, which ruling 68 gives, and says that the [brand
-slot](DESIGN.md#brand--style) does not fit it as drawn. The design keeps two things of its own: the word "Checked" for
-what the PRD calls observed, and five [slots](EXPERIENCE.md#optional-parts) for its six points. No version since 1.0.0
-redraws a [sketch](#artifacts-and-handoffs).
+slot](DESIGN.md#brand--style) does not fit it as drawn. Version 1.4.0 says how the slot holds the name (ruling 90) and
+what the top bar and the list of projects show in release Run (ruling 89). The design keeps two things of its own: the
+word "Checked" for what the PRD calls observed, and five [slots](EXPERIENCE.md#optional-parts) for its six points. No
+version since 1.0.0 redraws a [sketch](#artifacts-and-handoffs).
 
 **The job.** The operator wants "a modern UI / intuitive User Experience" to be a selling point. The design takes that to
 mean five moments: fill in a typed form, watch the graph and the log together, read a finished run as a receipt, lay two
@@ -89,15 +90,16 @@ A well-kept logbook: ink on pale paper, ruled lines, figures in columns.
 | Motion | Two short movements, no loop | A live page must stay calm |
 | Light and dark | Same names, both checked against AA | The lowest text contrast is 5.6 in light and 6.7 in dark |
 
-The brand slot takes a mark and a name of 5 to 11 letters. The product's name has 24, so the slot does not fit it as
-drawn ([open questions](#open-questions)). The tokens are in [DESIGN.md](DESIGN.md#colors), and [the component
-sheet](mockups/components.html) draws them.
+The brand slot takes a mark and a name of 5 to 11 letters. The product's name has 24, so it stands in one line from
+760px up, and in a row of its own below that (ruling 90). The tokens are in [DESIGN.md](DESIGN.md#colors), and [the
+component sheet](mockups/components.html) draws them.
 
 ## Information architecture
 
-One top bar with two places, Projects and Runs, and a find box; inside a project, a row of tabs. No side bar, because the
-graph and the log need the width. The [map](EXPERIENCE.md#information-architecture) lists 23 places with an address, a
-purpose and the epic or ruling behind each, and says where nine later things will stand.
+One top bar with two places, Projects and Runs, and a find box, which comes when it leads somewhere (ruling 89); inside
+a project, a row of tabs. No side bar, because the graph and the log need the width. The
+[map](EXPERIENCE.md#information-architecture) lists 23 places with an address, a purpose and the epic or ruling behind
+each, and says where nine later things will stand.
 
 Two rules shape it. A run has one address for life: the live page becomes the receipt. And a closed door looks like no
 door: a page that a person may not see is answered like one that does not exist.
@@ -153,7 +155,7 @@ each. The eighth waits with the Parts page.
 
 | File | What it shows |
 |---|---|
-| [ux-system-django-kedro.html](ux-system-django-kedro.html) | This document and both companions as one page to explore, rendered from version 1.3.0 |
+| [ux-system-django-kedro.html](ux-system-django-kedro.html) | This document and both companions as one page to explore, rendered from version 1.4.0 |
 | [mockups/run-form.html](mockups/run-form.html) | Fill in a typed form, 10 states |
 | [mockups/watch.html](mockups/watch.html) | Watch the graph and the log, 15 states; one of them plays |
 | [mockups/receipt.html](mockups/receipt.html) | Read a finished run as a receipt, 10 states |
@@ -218,7 +220,6 @@ eleven, and the last column says what the design does now.
 | Question | The design assumes | Who decides | When |
 |---|---|---|---|
 | The look, a second time: is the one direction right for more pages? The first pages are built in it (ruling 47) | It stands | Operator | When the first real page of `E16` exists, before more pages follow |
-| How does the brand slot hold PyForge Pipeline Workbench? And may a sentence on a page use a shorter form of the name? Ruling 68 gives one form, for a title and for a page. Four sentences of `EXPERIENCE.md` that name the product now run from 60 to 81 characters | The slot is not redrawn, and every sentence has the ruled form | Designer; the operator for a shorter form | Before the first page is built (Story 175.3) |
 | Does a handed-over run also send its log? | No, the page links to it | Architect | When Dagster is plugged in |
 | What does a timed run do in a project that asks for approval? | Each one waits | `E09` owner | `E09` |
 | Is anyone told by mail when a timed run fails? | No. The timers page and the project page say so | Product Manager | After the first release |
@@ -227,12 +228,12 @@ eleven, and the last column says what the design does now.
 | In which languages does the console speak? | English, with every string ready to translate | Operator | Before version 1.0 |
 
 **Answered since version 1.0.0.** The timer belongs to the first release (`E18`, release Watch). The Parts page does
-not: it is held until the first part that a team chooses (`E17`; ruling 28). A runner starts runs and cancels their
-own; an owner also cancels any run and sets timers; whoever may see a dataset may export it (`E05`, line 4). A fetch
-that works with a project's own credential shows the right to read its repository (django-kedro:AD-46). An
-administrator who lost the second factor gets a new set-up code from the machine (`E22`, line 13). An owner of a project
-changes its repository address (`E01`, line 23; ruling 44). The design's one direction is the look for the first pages
-(ruling 47).
+not: it is held until the first part that a team chooses (`E17`; ruling 28). A runner starts runs and cancels their own;
+an owner also cancels any run and sets timers; whoever may see a dataset may export it (`E05`, line 4). A fetch that
+works with a project's own credential shows the right to read its repository (django-kedro:AD-46). An administrator who
+lost the second factor gets a new set-up code from the machine (`E22`, line 13). An owner of a project changes its
+repository address (`E01`, line 23; ruling 44). The design's one direction is the look for the first pages (ruling 47).
+The product's name has no shorter form for now, and the brand slot gives it a row of its own on a narrow page (ruling 90).
 
 ## Assumptions
 

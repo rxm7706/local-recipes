@@ -34,7 +34,7 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says whether the spine takes the six testability seams
 - The reference run reads the five times that this Story stores.
 - 177.2, *The service takes a run's reports and marks each fact as reported*, writes the part of the same contract for a reported run.
 - Check beyond the criteria: a word that the pipeline ended, sent while the container still runs, ends no run (source: the test design, `P0-020`; `django-kedro:AD-17`).
+- Of the six seams of `django-kedro:AD-72` (ruling 81) this Story needs the one clock and the named failure points in the supervisor and the gateway. Which Story builds which is the product owner's reading.

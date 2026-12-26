@@ -95,5 +95,5 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: the architect, before release Start is revisited: which tool renders a template, and how is the package lock of a generated project made when the job has no network?
 - Open question: the designer, before release Start is revisited: what do the button and the form look like? Neither has a sketch.
 - Open question: steward, before release Start is revisited: which git host do the tests use?
-- Open question: steward and the operator, before release Start is revisited: which accessibility scanner joins the library catalog, and who lends the machines for the screen-reader walks?
+- Open question: the operator, before release Start is revisited: who lends the machines for the screen-reader walks?
 - Parked: OKR-2 — it is counted six months after the product is first offered outside; no Story of this epic can take it.

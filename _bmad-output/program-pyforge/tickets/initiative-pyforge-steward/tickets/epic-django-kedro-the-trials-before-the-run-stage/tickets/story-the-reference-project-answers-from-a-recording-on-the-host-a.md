@@ -34,6 +34,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the keeper of the reference project says which DuckDB the project keeps beside its Ibis
 - Operator, ruling 51: "Reference project: pyforge-atlas"
 - It changes no line of the reference project, whose addresses are variables.
+- The reference project keeps DuckDB 2.0.1 with Ibis 12.0.0, as its floors and the lock have them, and nothing changes for the trials (ruling 104).

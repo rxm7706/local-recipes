@@ -32,5 +32,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says whether the spine takes the six testability seams
 - Check beyond the criteria: with the database down, where the service answers 503, the run ends the same way (source: the spine, *When a component is down*).
+- Of the six seams of `django-kedro:AD-72` (ruling 81) this Story needs the one clock. Which Story builds which is the product owner's reading.

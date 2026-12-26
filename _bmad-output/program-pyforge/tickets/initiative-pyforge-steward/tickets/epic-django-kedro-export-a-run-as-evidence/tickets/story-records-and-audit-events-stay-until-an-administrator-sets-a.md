@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says which clock a test moves for a simulated year (test design, blocker 2); the product manager says what retention takes of a run record, and what it leaves for the ledger rows and versions that name the run
+- Unknown: the product manager says what retention takes of a run record, and what it leaves for the ledger rows and versions that name the run

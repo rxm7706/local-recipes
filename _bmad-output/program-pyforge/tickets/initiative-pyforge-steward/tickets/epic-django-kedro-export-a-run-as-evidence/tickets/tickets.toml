@@ -135,7 +135,7 @@ context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/djan
 after = [1]
 hitl = false
 risk = "high"
-unknown = "the architect says which clock a test moves for a simulated year (test design, blocker 2); the product manager says what retention takes of a run record, and what it leaves for the ledger rows and versions that name the run"
+unknown = "the product manager says what retention takes of a run record, and what it leaves for the ledger rows and versions that name the run"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E08: Export a run as evidence, line 3", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-16", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-45`, `django-kedro:AD-65`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0-009 and P1-028", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Information Architecture, the row Administration"]
 refine = true
 

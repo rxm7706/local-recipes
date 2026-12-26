@@ -109,7 +109,6 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 - Open question (architect; before release Watch is revisited): how a run gets the value of a sensitive parameter that stands among the project's secrets. A secret reaches a run as an environment variable or a credential (`django-kedro:AD-12`), and no source joins one to a parameter.
 - Open question (product manager; before release Watch is revisited): whether a reported run can be started again.
 - Open question (product manager; before release Watch is revisited): which epic counts the design's task of fixing a refused run (OKR-13).
-- Open question (product manager, with the architect; before release Watch is revisited): what proves the clause of INV-2 on parameters that are not fixed, which release Run left open and which values in a request now bear on. Story 183.4 carries it.
 - Not carried here: the parts of `E03` line 1 from `E28` on, of line 7 from `E04` on and of line 9 from `E05` on, each named by its line.
 - Decision: 2026-12-25 — the sketches that the References name are redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins.
 - Decision: 2026-12-25 — where a source is silent or two disagree, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.

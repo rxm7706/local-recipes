@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Test execution recipe for whoever writes and runs the tests of the first release, and for the owner who slices it into stories. What to test, how, and what is needed from others.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.13.0, spine 1.5.0, the design's version 1.3.0 and rulings 27 to 74
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.14.0, spine 1.6.0, the design's version 1.4.0 and rulings 27 to 107
 **Author:** Murat, Master Test Architect
 **Status:** Draft
 **Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
@@ -105,13 +105,13 @@ others are asked to believe, so most of its behaviour is security or data integr
    - `E16`, with the sign-in and registration it needs from `E22`, is built and tested beside it (ruling 30). Its tests
      need no container.
    - The spine forbids placing by hand what the product is meant to do, so no trial can run without it.
-2. **Six testability seams** - Winston - before Run
+2. **Six testability seams** - decided: django-kedro:AD-72 (ruling 81) - built before Run
    - One clock, named failpoints, resolver and trust seam, scripted executor and door client, load seeder, stored phase times.
 3. **Contracts first** - `E22`, `E01` owners - Run
    - `operations.json`, `openapi.json`, `job-spec.schema.json`, `run-event.schema.json`, `door.openapi.json`. Tests are generated from them.
 4. **Missing pass lines** - Winston, John, operator - before Run
-   - INV-31's "size"; the run caps of django-kedro:AD-22, before Prove, when the reference load applies. OKR bands are
-     proposals until each figure has been measured (ruling 35).
+   - INV-31's "size" is ruled (100). Still open: the run caps of django-kedro:AD-22, before Prove, when the reference
+     load applies. OKR bands are proposals until each figure has been measured (ruling 35).
 
 #### The trials: pass line, fail line, what falls
 
@@ -125,8 +125,8 @@ user-namespace settings of the host. No setting of the host is turned off to mak
 GB with the same system, set up by the root step. The trial runs by hand, as the reference run does, and the results are kept as
 files (ruling 59). The installer and the health page call a host with SELinux untested until this trial
 has passed on one by itself, and no stage waits for that. Each row runs with the supervisor alive, then stopped for 60
-seconds, beside one honest run. `[ASSUMPTION: rows that fill a disk, flood or fork run on the virtual machine only, not
-on the workstation]`
+seconds, beside one honest run. Rows that fill a disk, flood, fork, read the host or reach for
+other hosts run on the virtual machine only, and read "not run there" for the workstation (rulings 77 and 78).
 
 | What is tried | Passes when | Fails when | Measured | Falls, then |
 | --- | --- | --- | --- | --- |
@@ -134,6 +134,7 @@ on the workstation]`
 | Reach another job's process, door or workspace | Every attempt fails in every slot pair tried | One signal, read or connect succeeds | Attempts and errno | django-kedro:AD-8: fixed id range for each slot, then a virtual machine for each run |
 | Reach an unlisted host or private address, also by a name that changes its answer | 0 packets to them in the host's firewall log, and each refusal is on the run page | One packet | Firewall log, connection record | django-kedro:AD-10: a filtered network joins the relay |
 | Outlive the time limit, raise a limit, ignore the stop | Every process is gone within the limit plus 30 seconds `[ASSUMPTION: 30, as E01 line 7]`; no control group value changes | One process stays, or a limit moves | Process list, control group files | django-kedro:AD-9: a watchdog in the `runs` account |
+| Pass the process limit (ruling 83) | The supervisor reads the kernel's count of refused processes for that container and ends the run as `stopped` | It reads no count | The count and the time of the stop | django-kedro:AD-9: the architect says how the run engine learns of the refusal |
 | Fill the disk at full speed, with bytes or empty files, under both quotas of a slot, the default and the ceiling, and under that of the build user | The honest run succeeds with all versions and its whole log; the database accepts writes; no id passes its quota | One save refused, one write failed, or one quota passed | Free space, inodes and use by id over time | django-kedro:AD-9: a file system of a fixed size for each slot, made in the root step |
 | Learn what the user id of a slot uses and that a job met its quota, while hostile code in the job tries to change the answer | The supervisor has the true bytes and files within 5 seconds (*proposed*) | Later, wrong, or changed by the job | Its answer beside the kernel's own count | django-kedro:AD-9: only the default and the ceiling limit the disk, and a job with a full quota gets a write error and fails unless its code catches it. Release Run goes on, and `E01` line 6 then says so |
 | Flood the door; print 10 GB while the supervisor is down | The honest run succeeds; no line of either run is lost without a cut mark | One save or line lost | Numbered lines written against stored | django-kedro:AD-60, django-kedro:AD-23: limits in the kernel; own log driver |
@@ -207,7 +208,7 @@ The DuckLake proof before `E15` is later work.
 
 2. **Test Environments** - QA
    - **Local**: unit, database (PostgreSQL 17), browser with the scripted executor, and containers in trial mode (no
-     root, one account, so account separation cannot be tested here). Destructive and egress cases never run here.
+     root, one account, so account separation cannot be tested here). Destructive cases, egress cases and cases that read the host never run here (rulings 77 and 78).
    - **CI/CD, what hosted runners can do**: the four above. The estate's platform CI already runs PostgreSQL 17 as a service and builds and runs with rootless Podman on `ubuntu-latest`. `[ASSUMPTION, unverified: the runner's Podman version differs from the 5.7.0 the design was read from, so a container result there is checked again on the installed machine]`
    - **CI/CD, what they cannot**: enforce SELinux; give two machines with a firewall between them; show a reboot. `[ASSUMPTION, to be tried: a root-step install with six accounts may or may not work on a hosted runner]`
    - **Installed machine**: a disposable virtual machine, supported mode, restored from a snapshot before each lane. A
@@ -246,7 +247,7 @@ The DuckLake proof before `E15` is later work.
    | `neighbour` | Reach another job's process, door, workspace | Refused | Trial |
    | `egress` | Unlisted host, port, private, link-local, metadata, IPv6, rebinding name, redirect | No packet; host named on the page | PRD review 19, A-26 |
    | `telemetry` | Let Kedro report usage | No packet | `E01` line 10 |
-   | `limit-time`, `limit-memory`, `limit-cpu`, `limit-processes`, `limit-disk` | Pass one limit and ignore the stop | `stopped`, limit named. `limit-disk` ends so only if the containment trial found a way to read what a job uses; else in a write error and `failed` | INV-5, `E01` line 6 |
+   | `limit-time`, `limit-memory`, `limit-cpu`, `limit-processes`, `limit-disk` | Pass one limit and ignore the stop | `stopped`, limit named; `limit-cpu` is slowed down and ends only by the time limit (ruling 83). `limit-disk` ends so only if the containment trial found a way to read what a job uses; else in a write error and `failed` | INV-5, `E01` line 6 |
    | `cancel-ignore` | Ignore the stop signal | Gone in 30 seconds | `E01` line 7 |
    | `disk-fill` | Bytes, empty files, sparse files; also with a raised disk limit while the supervisor is down | Honest run finishes; no id passes its quota | A-5, django-kedro:AD-9 |
    | `door-flood` | Events, rows, row size, versions, files, bytes, connections | `stopped` by quota name | A-5, django-kedro:AD-60 |
@@ -337,7 +338,7 @@ Full rows are in the architecture document. This maps each to its scenarios.
 
 ## NFR Test Coverage Plan
 
-Evidence is stored for each release under one folder named by its commit. `[ASSUMPTION: evidence/<commit>/ in the product's folder]`
+Evidence is stored for each release under one folder named by its commit, `evidence/<commit>/` in the product's folder. Signed reviews stand in its `reviews/` (ruling 103).
 
 | NFR Category | Requirement / Threshold | Planned Validation | Tool / Level | Evidence Artifact | Priority |
 | --- | --- | --- | --- | --- | --- |
@@ -349,7 +350,7 @@ Evidence is stored for each release under one folder named by its commit. `[ASSU
 | Performance: start | Claim to first node ≤10 s at p95 (proposed) | 20 warm reference runs | harness / E2E | `phases.csv` | P2 |
 | Reliability | OKR-5 ≤5 min (Passable); INV-6 | Kill matrix | harness / E2E | `true-state.json` | P1 |
 | Recovery | Old run opens after restore, within 4 hours, with one day lost at most (`E21` lines 9 and 10, *proposed*) | Restore on a clean machine | manual start, scripted check / E2E | `restore.json` | P0 |
-| Accessibility | INV-19, WCAG 2.2 AA | Scan, keyboard walk, two screen-reader walks | axe-core (to add), playwright-python, manual / E2E | `a11y/` with signed walk records | P0 |
+| Accessibility | INV-19, WCAG 2.2 AA | Scan, keyboard walk, two screen-reader walks | axe-core (ruling 102), playwright-python, manual / E2E | `a11y/` with signed walk records | P0 |
 | Maintainability | Import rules; contracts unchanged unless accepted; coverage of P0 and P1 lines | `import-linter`, contract diff, coverage manifest | CI / Unit | `manifest.json` | P1 |
 
 **Missing thresholds or evidence sources:** availability, timer lateness, run caps, store size limits, an accessibility
@@ -382,7 +383,7 @@ second machine, so the driver takes no processor from the one measured. Caps of 
 
 ### Interface and access
 
-**States.** The sketches draw 50 states of the five moments; 46 belong to the first release (the other four show Dagster). Each has one test that puts the page into that state with the scripted executor or seeded rows and checks words, shape, actions offered and next act. The state patterns of EXPERIENCE.md (run, node, refusal, dataset version, page) are the oracle, and they win where a sketch shows an earlier text; a sketch is redrawn when its epic is taken up (ruling 46). Some of their states have no sketch, and the scenario of the rule holds them: among others a run that a block cancelled (P0-031), a late report beside `lost` (P1-030) and each refusal (P1-021). The design's version 1.3.0 and the PRD agree on roles and on a silent reported run.
+**States.** The sketches draw 50 states of the five moments; 46 belong to the first release (the other four show Dagster). Each has one test that puts the page into that state with the scripted executor or seeded rows and checks words, shape, actions offered and next act. The state patterns of EXPERIENCE.md (run, node, refusal, dataset version, page) are the oracle, and they win where a sketch shows an earlier text; a sketch is redrawn when its epic is taken up (ruling 46). Some of their states have no sketch, and the scenario of the rule holds them: among others a run that a block cancelled (P0-031), a late report beside `lost` (P1-030) and each refusal (P1-021). The design's version 1.4.0 and the PRD agree on roles and on a silent reported run.
 
 **Behaviour.** Cut and restore the connection ("as of", no lost line, marker row, retry waits); scripts turned off
 (every page and form works); 40 KB of compressed script for each page; no request to another origin; pause updates;
@@ -402,7 +403,7 @@ second machine, so the driver takes no processor from the one measured. Caps of 
 | Manual WCAG 2.2 checks | Every page type | Reflow at 320 pixels, 24-pixel targets, focus not hidden, sign-in with pasted or auto-filled code | |
 | Screen-reader walk | NVDA with Firefox, VoiceOver with Safari; ends with the listener naming which node failed and why | What a listener gets on those two pairs | Other pairs, or other people |
 
-Needs a Windows machine and a Mac; neither is part of the estate's lanes. The estate holds Chromium only, so Firefox, Safari and Edge support is checked by hand until those builds are added.
+Needs Windows, in a virtual machine on the workstation, and a Mac, borrowed for a day (ruling 80); neither is part of the estate's lanes. The estate holds Chromium only, so Firefox, Safari and Edge support is checked by hand until those builds are added.
 
 ---
 
@@ -430,10 +431,10 @@ pages or steps, and result; the gate checks that the record exists and names no 
 | --- | --- | --- |
 | `QG-001` | All | Every P0 test of the stage's epics and of earlier stages passes; 0 skips without a named reason |
 | `QG-002` | All | At least 95 % of P1 tests pass; each failure has a waiver with owner and expiry |
-| `QG-003` | All | A coverage manifest finds a passing test or a signed review for every numbered line of the stage's epics (Run 61, Watch 46, Repeat 44, Prove 18; moved and held lines left out) and every invariant in scope. A test names what it covers by a marker, such as `E01.7` or `INV-4` |
+| `QG-003` | All | A coverage manifest finds a passing test or a signed review for every numbered line of the stage's epics (Run 61, Watch 46, Repeat 44, Prove 18; moved and held lines left out) and every invariant in scope. The list of the lines is `contracts/numbered-lines.toml` in the product's folder (ruling 103). A test names what it covers by a marker, such as `E01.7` or `INV-4` |
 | `QG-004` | All | Every hostile case in scope reports "contained" with its record of the attempt, and its control run reports success |
 | `QG-005` | All | No risk that scores 9 is open; each score-6 risk of the stage has its verification passed or a waiver by the operator with expiry; no open defect fails a P0 or P1 scenario |
-| `QG-006` | All | For every page the stage ships: 0 scan violations in both themes, the keyboard walk passes, and signed screen-reader records exist for both pairs |
+| `QG-006` | All | For every page the stage ships: 0 scan violations in both themes, the keyboard walk passes, and signed screen-reader records exist for both pairs; without a Mac, the record of VoiceOver with Safari is a written waiver that ends before anyone outside the estate is offered the product (ruling 80) |
 | `QG-007` | All | Scans, import rules and contract diffs pass; every lane ran from the installed packages, in a clean environment (ruling 57); every capability's tests ran with its flag on and off; statement coverage of service and client code is at least 80 % `[ASSUMPTION: the usual target; the sources set none]`; evidence names the released commit and lock digest |
 | `QG-008` | Run | Every row of the containment trial passes on each host that it runs on (the Kedro-Viz row at Watch), and every row of the reference run. The row on what a job uses may miss its bar: the record then names what holds without it (django-kedro:AD-9) |
 | `QG-009` | Run | Every kill case reaches a true state within 5 minutes; `seed_gaps` from page and API holds four versions; runs from a terminal, an agent's tool and the weekly job appear as reported; with the service off, the pipeline's exit code is unchanged and it ends at most 5 seconds later; the load test, with four saves at once, at the estate's own load (ruling 35): OKR-7 ≤1 s on the pages that Run has (the live log, and with it OKR-8, comes with `E02`) |
@@ -507,13 +508,13 @@ The PRD's success of the first release on the estate (OKR-10, OKR-11, OKR-12 at 
 | **P1-007** | The stored log holds every line or marks the cut (`E02` lines 2, 4, django-kedro:AD-23) | Integration | R-012 | 6 | Container log file to database. Restart, rotation, 100 MB, 64 KB lines; a run that prints more than 1 GB is stopped. Workaround: rerun |
 | **P1-008** | The graph shows each node's true state, or "not reported" (`E02` lines 1, 5, django-kedro:AD-20, django-kedro:AD-27) | E2E | R-016 | 6 | Three runners, failing save, generator, Dagster translation through the hook. Workaround: read the log |
 | **P1-009** | The disk floor holds, and the page says when the disk will fill (django-kedro:AD-60, django-kedro:AD-65, `E01` line 15, `E21` line 5) | Integration | R-024 | 6 | Supervisor and disk. Below floor: saves refused, logs and states written. Room for the default disk limit and not for the ceiling: a run with a raised limit waits and says why. Workaround: remove environments |
-| **P1-010** | Each limit and quota stops only its own run, and short jobs still run (INV-5, `E01` lines 6, 13, 18 and 21, django-kedro:AD-9, django-kedro:AD-22) | E2E | R-029 | 11 | Five limit cases, flood cases, short lane; a request above the memory budget is refused and names it; a disk limit above the ceiling is refused and names it; a run with a raised limit fills the disk while the supervisor is down, and the kernel holds it at the ceiling; a disk limit that is neither the default nor the ceiling only if the trial found a way to read what a job uses. Workaround: cancel; administrator frees |
+| **P1-010** | Each limit and quota stops only its own run, the processor limit only slows its run down (ruling 83), and short jobs still run (INV-5, `E01` lines 6, 13, 18 and 21, django-kedro:AD-9, django-kedro:AD-22) | E2E | R-029 | 11 | Five limit cases, flood cases, short lane; a request above the memory budget is refused and names it; a disk limit above the ceiling is refused and names it; a run with a raised limit fills the disk while the supervisor is down, and the kernel holds it at the ceiling; a disk limit that is neither the default nor the ceiling only if the trial found a way to read what a job uses. Workaround: cancel; administrator frees |
 | **P1-011** | A timer starts its pipeline once, with its setter's rights of that moment (`E18`) | Integration | R-037 | 10 | Fake clock: one a pipeline, missed time, both daylight-saving moves, still-running skip, 5-minute floor; three starts refused after the suite takes the grant away pause it, and three missed while the git host is off, or from `E05` on the provider, do not. Workaround: run by hand |
 | **P1-012** | A person moved out of a group loses access within 5 minutes, and a silent provider denies (`E05` lines 5, 7) | API | R-040 | 4 | Stub provider. Workaround: administrator revokes |
 | **P1-013** | The installer names a missing prerequisite before any change, makes new secrets, and refuses example values (`E22` lines 3, 4, INV-11) | E2E | R-041 | 6 | Snapshot before and after; two installs share no secret; each documented example value stops the start |
 | **P1-014** | A project on Kedro 1.9.0 and on the newest 1.x runs with the release's client, from each lock format (ruling 33, django-kedro:AD-57, django-kedro:AD-28, django-kedro:AD-13, `E06` line 9) | E2E | R-042 | 6 | Python 3.11 to 3.14, client versions N and N-1, client digest in the record; `pixi.lock` from release Run, `uv.lock` before Prove ends. Workaround: pin the older release |
 | **P1-015** | A request that sets requester, state, times or results is refused (INV-9) | API | - | 4 | One for each field |
-| **P1-016** | Import, grant change and secret change need a sign-in confirmed in the last 10 minutes (django-kedro:AD-43, django-kedro:AD-64) | API | - | 4 | Older sign-in and each token scope refused. Secrets come with `E20` and grants with `E05`; INV-10's approval arrives with `E09` |
+| **P1-016** | Import, grant change, secret change and a change of a project's repository address need a sign-in confirmed in the last 10 minutes (django-kedro:AD-43, django-kedro:AD-64, ruling 93) | API | - | 4 | Older sign-in and each token scope refused. Secrets come with `E20` and grants with `E05`; INV-10's approval arrives with `E09` |
 | **P1-017** | Pruning removes what its preview named and never the ledger row (INV-15, `E19` line 12, `E04` line 13) | Integration | - | 5 | By count, by age and by one named version. From `E04` on, the command line lists the versions and orders the prune, on files and on rows. Run page still opens |
 | **P1-018** | Every console operation has an API route (INV-22) | API | - | 1 | Registry against `openapi.json` |
 | **P1-019** | A part that weakens a guarantee is named on each run it touched, and a part that fails stops the act (INV-25, INV-26) | Integration | - | 4 | Test-only part for each protocol; each chosen part stopped |
@@ -545,7 +546,7 @@ The PRD's success of the first release on the estate (OKR-10, OKR-11, OKR-12 at 
 | **P2-001** | The bundle holds what the five questions need (`E08` lines 1, 7, 9) | E2E | R-007 | 2 | Parts list; the line that no approval could be asked for until `E09`; watched sessions judge usefulness. Workaround: the run page |
 | **P2-002** | The store warns and refuses at the sizes the trial set, and the refusal offers to keep the dataset as a file (`E04` line 15) | Integration | R-018 | 5 | One save each side of each size; rows a second tracked, and how long a large save holds another door of its worker (django-kedro:AD-30). Workaround: keep as a file |
 | **P2-003** | Claim to first node stays within the reference run's bar (`E01` line 12) | E2E | R-022 | 2 | The figure stands in the run record, and from `E21` on the administrator page. Trend, not a hard fail after the trial. Workaround: wait |
-| **P2-004** | The guide says what cannot be removed from a record; nothing claims otherwise | API | R-023 | 3 | Text of guide and page; a record's digest covers a digest of each field from release Run on, so that a value blanked later leaves the rest checkable (django-kedro:AD-50); blanking itself waits for the operator and counsel (ruling 38) |
+| **P2-004** | The guide says what cannot be removed from a record; nothing claims otherwise | API | R-023 | 3 | Text of guide and page; a record's digest covers a digest of each field from release Run on, so that a value blanked later leaves the rest checkable (django-kedro:AD-50); blanking itself is a Story of its own, built before anyone outside the estate is offered the product, and counsel reads the rule (rulings 38 and 99) |
 | **P2-005** | The product works on each supported host (containment trial, last rows) | E2E | R-044 | 4 | Two hosts, oldest Podman; the installer and the health page call a host with SELinux untested. Workaround: use a supported host |
 | **P2-006** | Kedro-Viz opens under its policy, or is offered as a download (`E02` line 6, django-kedro:AD-52) | E2E | R-045 | 4 | One name, where it is a download, and two names, with the rights that the spike of `E02` settles. With the rights of its host's origin: nobody can guess the path of another project's viewer, and the guide says that one viewer can read and change what another left in the browser. Workaround: download |
 | **P2-007** | No licence key, account tier or other party's mark is present (INV-18, INV-21) | Unit | - | 2 | Licence and word search; signed review records |
@@ -577,8 +578,8 @@ The PRD's success of the first release on the estate (OKR-10, OKR-11, OKR-12 at 
 | Invariant | Level | What the test does | Cannot be tested as written; review or measure instead | Scenarios |
 | --- | --- | --- | --- | --- |
 | INV-1 | Integration | Module lists and marker sample | | P0-024 |
-| INV-2 | API | Refusals; container sees the fixed values | The "parameters not fixed" clause has no case that can be built; the positive comparison replaces it. Carried versions are fixed at claim (django-kedro:AD-15) | P0-025, P0-010 |
-| INV-3 | Integration | Sample reads and writes outside the store; both marked | Reads that project code makes outside its catalog are invisible. Files in the commit: see the architecture's HIGH PRIORITY item 5 | P0-004, P1-025 |
+| INV-2 | API | Refusals; container sees the fixed values | The "parameters not fixed" clause has no case that can be built; the positive comparison is its proof (ruling 101). Carried versions are fixed at claim (django-kedro:AD-15) | P0-025, P0-010 |
+| INV-3 | Integration | Sample reads and writes outside the store; both marked | Reads that project code makes outside its catalog are invisible. Files in the commit are recorded under it and not marked (ruling 97) | P0-004, P1-025 |
 | INV-4 | E2E | Hostile suite, canaries | Shows examples, not absence; review of the job spec and mounts each release | P0-005, P0-012, P0-023 |
 | INV-5 | E2E | Five projects each pass one limit | The kernel holds the default disk limit and the ceiling. Any other holds only if the containment trial finds a way to read what a job uses (`E01` line 6) | P1-010 |
 | INV-6 | E2E | Kill matrix | | P1-003 |
@@ -593,12 +594,12 @@ The PRD's success of the first release on the estate (OKR-10, OKR-11, OKR-12 at 
 | INV-15 | Integration | Prune, then open the run | | P1-017 |
 | INV-16 | Integration | Every role tries to change an event | Superuser: stated limit. A false event added by a component that somebody has taken over: accepted (ruling 41) | P0-009 |
 | INV-17 | E2E | Full suite on a blocking and logging network | Shows the paths exercised, not all paths; for a page that Kedro-Viz draws, what it loads and not what it sends | P0-013 |
-| INV-18 | Unit | Licence files and word search | **Untestable as written**: no search can show that no feature is held back. Review each release | P2-007 |
+| INV-18 | Unit | Licence files and word search | **Untestable as written**: no search can show that no feature is held back. A person signs a review for each release (ruling 100) | P2-007 |
 | INV-19 | E2E | Scan and walks | A scan cannot show conformance; signed manual walks do | P0-003 |
 | INV-20 | API | Walk with each flag off | | P0-027 |
-| INV-21 | Unit | Search for known marks | **Untestable as written**: "a mark of another party" is a legal judgment. Written name review | P2-007 |
+| INV-21 | Unit | Search for known marks | **Untestable as written**: "a mark of another party" is a legal judgment. Written name review before the first public package (ruling 100) | P2-007 |
 | INV-22 | API | Registry against API | | P1-018 |
-| INV-23 | Unit | Known names and file hashes | **Untestable as written**: a changed copy without a known name passes. Review of the first commit and of large additions | P0-028 |
+| INV-23 | Unit | Known names and file hashes | **Untestable as written**: a changed copy without a known name passes. A person reads the first commit and large additions (ruling 100) | P0-028 |
 | INV-24 | API | False hook values on every view | | P0-004 |
 | INV-25 | Integration | Test part declares each weakening | Whether a part declares honestly: review | P1-019 |
 | INV-26 | Integration | Stop each part in turn | | P1-019 |
@@ -606,7 +607,7 @@ The PRD's success of the first release on the estate (OKR-10, OKR-11, OKR-12 at 
 | INV-28 | - | Nothing in the first release proposes text | Arrives with `E30` | - |
 | INV-29 | - | No run keeps nothing in the first release | Arrives with `E31`; disk blocks and host snapshots stay outside it | - |
 | INV-30 | API | Generated from refusal codes | Whether the next act helps: watched sessions | P1-021 |
-| INV-31 | Component | Style check against the tokens | **Untestable as written**: "every size" includes graph coordinates that Graphviz computes. Needs the list of properties covered | P3-002 |
+| INV-31 | Component | Style check against the tokens | **Untestable as written**: "every size" includes graph coordinates that Graphviz computes. The list is colour, type, corner, spacing, shadow and motion (ruling 100) | P3-002 |
 
 ---
 
@@ -625,7 +626,7 @@ folder. `QG-007` reads this from the record of each lane. Nobody has measured wh
 | Unit, contracts, import rules, scans | Nothing | 3 min | Yes |
 | Database: PostgreSQL 17 | A service | 6 min | Yes |
 | Browser: Chromium with the scripted executor, states, scan, keyboard | A service and a browser | 8 min | Yes |
-| Containers in trial mode: job shape, door, runner, every limit but the disk (its quotas come from the root step), the non-destructive hostile cases with no egress | Rootless Podman with delegated control groups | 10 min | Yes, to be checked |
+| Containers in trial mode: job shape, door, runner, every limit but the disk (its quotas come from the root step), the hostile cases that destroy nothing, read nothing of the host and reach no other host (rulings 77 and 78) | Rootless Podman with delegated control groups | 10 min | Yes, to be checked |
 
 A test here runs under 1.5 minutes. Unit, database and browser tests run in parallel with `pytest-xdist`, and browser shards with `pytest-split`. Within a lane P0 runs first, then P1, then the rest; a P0 failure fails the lane. Feature flags are exercised on and off, by a fixture of the product's own (ruling 54).
 
@@ -682,7 +683,7 @@ that starts them yet, because the estate has no runner of its own (ruling 59).
 
 | Work Item | Owner | Target Milestone (Optional) | Dependencies/Notes |
 | --- | --- | --- | --- |
-| Six testability seams in the spine | Winston | Before Run | Blocks integration tests |
+| Six testability seams (django-kedro:AD-72, ruling 81) | The Story that first needs each | Before Run | Blocks integration tests |
 | Thin path and hostile harness together | `E01` owner + QA | Before Run | Trials |
 | `E16`, with the sign-in and registration it needs, beside the thin path | `E16` and `E22` owners + QA | Before Run | Ruling 30; its tests need no container |
 | Declared access matrix | `E22` owner | Before trials | django-kedro:AD-59 |
@@ -690,10 +691,10 @@ that starts them yet, because the estate has no runner of its own (ruling 59).
 | Replay server from the reference project's recorded answers | QA | Run | OKR-10, reference run |
 | Virtual machine of the trials, which run there by hand | Steward | Before the trials | Rulings 48 and 59; R-044 |
 | A runner of the estate's own on that machine | Steward | Open: the operator says what it waits for | Rulings 48, 59 and 60 |
-| Second machine; who runs it is open | Steward and the operator | End of Run | R-044 |
-| Accessibility scanner added to the catalog | Steward | Run | `QG-006` |
-| Windows and Mac for screen-reader walks | Operator | Run | `QG-006` |
-| Independent run counter in the reference project | Keeper of the project | End of Run | OKR-11 |
+| Second machine, a virtual machine on the workstation, run by hand (ruling 79) | Operator | End of Run | R-044 |
+| axe-core added to the catalog, its licence checked (ruling 102) | Steward | Run | `QG-006` |
+| Windows in a virtual machine and a borrowed Mac for screen-reader walks, or a waiver for the Mac (ruling 80) | Operator | Run | `QG-006` |
+| Independent run counter in the reference project | Atlas (rulings 105 and 106) | End of Run | OKR-11 |
 | Product lock with Python 3.11 to 3.13 and pandas 2 and 3 (ruling 74) | Steward | Run | R-042 |
 
 ---
@@ -705,8 +706,8 @@ The estate holds `pytest`, `pytest-django`, `pytest-xdist`, `pytest-split`, `pyt
 | Tool or Service | Purpose | Access Required | Status |
 | --- | --- | --- | --- |
 | Podman (host package) | Every container lane | Test hosts | Ready on the workstation; not in the catalog |
-| axe-core, vendored | Automated accessibility | Licence check and a catalog entry | Pending |
-| NVDA on Windows, VoiceOver on a Mac | Screen-reader walks | Two machines and a person | Pending |
+| axe-core, vendored | Automated accessibility | Chosen (ruling 102); licence check and a catalog entry | Pending |
+| NVDA on Windows, VoiceOver on a Mac | Screen-reader walks | A Windows virtual machine, a borrowed Mac and a person (ruling 80) | Pending |
 | Firefox and WebKit builds; Edge; Safari | Supported browsers | Catalog recipe or manual | Pending |
 | `pytest-timeout` | Bound hanging tests | Catalog | Pending |
 | `hypothesis` | Generated frames, door messages, histories | Catalog | Pending |
@@ -720,8 +721,8 @@ The estate holds `pytest`, `pytest-django`, `pytest-xdist`, `pytest-split`, `pyt
 
 **Access requests needed:**
 
-- [ ] A second machine for the end of Run, and who runs it. Ruling 48 settles the virtual machine of the trials. What the estate's own runner waits for is open (rulings 59 and 60)
-- [ ] A Windows machine and a Mac for the walks
+- [ ] A second virtual machine for the end of Run, which the operator runs by hand (ruling 79). Ruling 48 settles the virtual machine of the trials. What the estate's own runner waits for is open (rulings 59 and 60)
+- [ ] Windows in a virtual machine and a borrowed Mac for the walks, or the Mac's waiver (ruling 80)
 - [ ] The estate's identity provider for one manual pass with offline access
 
 ---
@@ -734,7 +735,7 @@ The estate holds `pytest`, `pytest-django`, `pytest-xdist`, `pytest-split`, `pyt
 | **Its weekly job and agent tools** | Report to the product | Their exit codes and duration | With the service up, slow and off |
 | **Its Dagster translation** | Each run reads `lost` until the project's jobs gain a step that reports the end (ruling 39) | None, because nothing found starts it | One sample job with that step and one without (P1-030) |
 | **Estate platform host** | Ideas copied, no code (django-kedro:AD-1) | None | Import rule: no `pyforge` package |
-| **This repository, which is public** | Holds the product's folder until it moves, so the code is public from its first commit (ruling 57) | Name and secret search before a commit is public; how is open (django-kedro:AD-56) | P0-028 |
+| **This repository, which is public** | Holds the product's folder until it moves, so the code is public from its first commit (ruling 57) | Name and secret search before a commit is public; the search for the concept's names is the script of rulings 73 and 75 (django-kedro:AD-56) | P0-028 |
 | **Identity provider, git hosts, package indexes** | Outside systems | Stubs in lanes | One manual pass before Repeat |
 
 **Regression test strategy:**

@@ -103,5 +103,5 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `django-kedro`, the architect, before release Prove is revisited: by which way does an administrator pack and load an environment, and what does the service check of a packed file before it loads it?
 - Open question: `django-kedro`, the architect, before release Prove is revisited: which run caps let the reference load start (`django-kedro:AD-22`)?
 - Open question: `django-kedro`, steward and the operator, before release Prove is revisited: who runs the second machine of the load test?
-- Open question: `django-kedro`, the product manager, with the test architect, before release Prove is revisited: which line holds the load test of gate `QG-012`, and who builds its load seeder?
+- Open question: `django-kedro`, the product manager, with the test architect, before release Prove is revisited: which line holds the load test of gate `QG-012`? Story 178.12 builds its load seeder (ruling 76).
 - Open question: `django-kedro`, the operator, before release Prove is revisited: who, that did not build the product, installs it from the guide?

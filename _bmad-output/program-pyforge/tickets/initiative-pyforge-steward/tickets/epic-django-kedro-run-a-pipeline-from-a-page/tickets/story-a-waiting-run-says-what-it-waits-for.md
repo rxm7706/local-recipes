@@ -35,5 +35,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)
 - Stories of other epics that this one names: 174.17, *A requested run is fixed first, and then claimed by memory*; 174.15, *A check job says what a project holds, and the service loads none of it*.

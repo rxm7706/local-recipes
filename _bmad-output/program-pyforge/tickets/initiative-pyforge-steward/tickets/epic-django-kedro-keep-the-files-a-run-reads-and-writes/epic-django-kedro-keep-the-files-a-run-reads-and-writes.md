@@ -70,6 +70,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 - E19-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the task on a figure as the PRD and the design state it. ← DJKDRO-CAP-9
 - E19-M3 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← DJKDRO-CAP-9
 - RUN-R01 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← DJKDRO-CAP-9
+- RUN-R02 (test design, gate `QG-009` and the seam *Load seeder*; ruling 76): This epic shall meet the load test of the release as the test design states it. ← DJKDRO-CAP-9
 
 ## Done when
 
@@ -77,6 +78,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 - A person who has a dataset's name and a day reaches the run or the upload that made its version (OKR-14, INV-13).
 - Two requested runs that add to one dataset leave both additions, and another project can neither overwrite nor prune it (INV-14).
 - Each of the PRD's 12 numbered lines under `E19` has a passing check (gate `QG-003`).
+- The load test of release Run stands on record with its figures (gate `QG-009`).
 
 ## Boundaries
 
@@ -104,6 +106,6 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Source conflict: PRD `E19` line 12 has an owner order each prune, while `django-kedro:AD-34`, the design's sketch of a pruned version and the test design's handoff (`P1-017`) speak of a standing rule that removes versions by itself.
 - Source conflict: INV-14 and `P0-026` ask the refusals against each backend, with a project that writes another's name into its own catalog; release Run has the `file` backend alone and no class that names a dataset (`django-kedro:AD-35`, `E04`). Files are tried here, and `E04` runs them again on rows.
 - Decision: 2026-12-25 — in each conflict that these Notes name, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
-- Open question: `django-kedro`, this epic's owner, when the reference run ends and before Story 178.1: which fields of a catalog entry count as its path, and what happens with two entries that share one path (spine, *Explicitly deferred decisions*; `django-kedro:AD-21`)?
-- Waits on the decision on personal data, before it ships, because: ruling 38 sets that date before release Run ships kept files, and the date stays if this epic moves to Watch.
+- Waits on the decision on personal data, before it ships, because: ruling 38 sets that date before release Run ships kept files, and the date stays if this epic moves to Watch. The operator takes the PRD's recommendation for the estate's own use, and counsel still reads the rule (ruling 99). The Stories of this epic can be built meanwhile; what waits is shipping kept files.
 - Decision: 2026-12-25, later the same day — this epic is cut into Stories. The import by command stands in Epic 174 as `TRIAL-R14`, and `E19-L01` here is its page. The first form of the classes of a dataset comes with the thin path; the Stories here finish each class and give it its page. Story 178.11 counts the numbered lines of all four epics (gate `QG-003`), so it comes after every Story that builds one, `tickets.toml` lets this epic wait on Epics 175 and 177 too, and if `E19` moves to Watch the Story and `RUN-R01` move to Epic 176. The risk stays high, as that of its Stories.
+- Decision: 2026-12-25, after the operator's list for release Run — rulings 91, 97 to 99, 102 to 104 and 107 answer the questions that held the Stories of this epic. One is left: the walks of 178.10 wait for the Windows machine and the Mac (ruling 80). Story 178.12, new, builds the load seeder and runs the load test (ruling 76). It closes the release: it waits for 178.11, and Story 182.1, which opens release Watch, waits for it. If `E19` moves to Watch, it moves to Epic 176 with RUN-R02, as 178.11 does with RUN-R01.

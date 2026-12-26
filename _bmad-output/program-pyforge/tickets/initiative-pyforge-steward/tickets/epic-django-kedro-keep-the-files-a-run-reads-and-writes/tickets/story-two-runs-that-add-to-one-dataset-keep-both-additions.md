@@ -39,5 +39,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)
 - Check beyond the criteria: a later run that needs no such dataset starts while the second one waits, because a run that waits for a dataset is passed over (source: spine, `django-kedro:AD-22`).

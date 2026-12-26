@@ -38,5 +38,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)
 - From `E19` on each dataset that a reported run names gets such a row too (`django-kedro:AD-27`), and this Story writes it.

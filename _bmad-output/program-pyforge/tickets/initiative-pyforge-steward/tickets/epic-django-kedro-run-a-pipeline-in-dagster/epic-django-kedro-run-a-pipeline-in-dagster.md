@@ -102,6 +102,6 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: the architect, before release Hand over is revisited: how is a timer's schedule made in Dagster, how does a run that the schedule starts get its fixed request and its permission check, and what stops that schedule when the part is turned off?
 - Open question: the architect, before release Hand over is revisited: when does a handed-over run that nobody hears from become `lost`, and how does the service sign in to a Dagster behind a gate of its own?
 - Open question: steward, before release Hand over is revisited: which Dagster versions are supported and tested?
-- Open question: steward and the operator, before release Hand over is revisited: which accessibility scanner joins the library catalog, and who lends the machines for the screen-reader walks?
+- Open question: the operator, before release Hand over is revisited: who lends the machines for the screen-reader walks?
 - Open question: atlas, before release Hand over is revisited: how does the estate's Dagster come to call the client's `run` command?
 - Waits on atlas because: Story 202.9 needs the estate's Dagster to call the client's `run` command, which is a change of atlas's own, with a Dream entry, a requirement line and a Story in atlas's initiative. None is minted yet.

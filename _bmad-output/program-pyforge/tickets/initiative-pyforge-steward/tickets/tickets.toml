@@ -1321,7 +1321,7 @@ slug = "epic-django-kedro-watch-a-run-as-it-happens"
 title = "Watch a run as it happens (django-kedro E02; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13)"
 description = "Everyone allowed to see a run watches its nodes change state on the pipeline's graph beside its log, during the run and after it."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-13"]
-after = [{ epic = 174, needs = "182.7 waits on 174.9; 182.9 waits on 174.14" }, { epic = 175, needs = "182.12 waits on 175.9" }, { epic = 176, needs = "182.4 waits on 176.4; 182.4 waits on 176.9; 182.4 waits on 176.10; 182.7 waits on 176.11; 182.9 waits on 176.16" }, { epic = 178, needs = "182.1 waits on 178.11" }]
+after = [{ epic = 174, needs = "182.7 waits on 174.9; 182.9 waits on 174.14" }, { epic = 175, needs = "182.12 waits on 175.9" }, { epic = 176, needs = "182.4 waits on 176.4; 182.4 waits on 176.9; 182.4 waits on 176.10; 182.7 waits on 176.11; 182.9 waits on 176.16" }, { epic = 178, needs = "182.1 waits on 178.12" }]
 
 [[epic]]
 id = 183

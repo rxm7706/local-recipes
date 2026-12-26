@@ -35,5 +35,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)
 - Of `P3-002` it compares the images of the receipt, the one of the design's five moments that `E01` builds: the typed form is `E03`, and the graph with its log is `E02`.

@@ -34,7 +34,3 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, its state access
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, the table Sketches that are behind, the row that names Access
 - dream — docs/dreams/django-kedro.md, section Operator rulings, rulings 46 and 47
-
-## Notes
-
-- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47)

@@ -151,7 +151,7 @@ context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/djan
 after = [1]
 hitl = false
 risk = "high"
-unknown = "the architect says which run caps for a person, a project and the install let the reference load start (`django-kedro:AD-22`; test design, blocker 4); steward and the operator say who runs the second machine; the product manager, with the test architect, says who builds the load seeder"
+unknown = "the architect says which run caps for a person, a project and the install let the reference load start (`django-kedro:AD-22`; test design, blocker 4); steward and the operator say who runs the second machine"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the reference machine and the reference load, and the rows OKR-7 and OKR-8", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-22`, `django-kedro:AD-24`", "dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 35", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Measures, and Exit Criteria, gate QG-012"]
 refine = true
 

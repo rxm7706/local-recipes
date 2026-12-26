@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: e029a974975355f7
-story_count: 1043
+source_fingerprint: 9319087af525173b
+story_count: 1044
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1043
+- **Stories parsed:** 1044
 - **Epics parsed:** 210
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e029a974975355f7`
+- **Source fingerprint:** `9319087af525173b`
 
 ## Risk Assessment
 
@@ -1255,6 +1255,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 178.9 | A project cannot read, overwrite or prune what belongs to another | none observed |
 | 178.10 | The estate's pipeline keeps its four reports, and people get from a figure to... | none observed |
 | 178.11 | Every numbered line of the release has a test or a signed review | none observed |
+| 178.12 | At the estate's own load the pages of release Run open within their band | none observed |
 | 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |

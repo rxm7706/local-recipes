@@ -32,4 +32,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says which run caps for a person, a project and the install let the reference load start (`django-kedro:AD-22`; test design, blocker 4); steward and the operator say who runs the second machine; the product manager, with the test architect, says who builds the load seeder
+- Unknown: the architect says which run caps for a person, a project and the install let the reference load start (`django-kedro:AD-22`; test design, blocker 4); steward and the operator say who runs the second machine

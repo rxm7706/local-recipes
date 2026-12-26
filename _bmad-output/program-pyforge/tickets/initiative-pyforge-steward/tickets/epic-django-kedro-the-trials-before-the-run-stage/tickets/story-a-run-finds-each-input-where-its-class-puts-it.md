@@ -32,6 +32,7 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Files come with their modification times and the markers beside them, because projects judge by these whether a file is fresh (`django-kedro:AD-21`).
-- A file of the commit is recorded under the commit (PRD `E19` line 9). Whether it also reads unpinned is the ticket's question, and 178.2 rests on it.
+- A file of the commit is recorded under the commit (PRD `E19` line 9). It is not marked unpinned (ruling 97), and 178.2 rests on it.
 - Stories of other epics that this one names: 178.2, *A run finds the fixed version of each input at its usual path*.
 - Check beyond the criteria: a file beside a dataset that another entry of the catalog names is not taken along as its marker (source: `django-kedro:AD-21`).
+- The path of a dataset is read from the fields `filepath`, `path` and `filename` of its catalog entry, in that order, at any depth, and entries that lead to the same path are one dataset. That holds until the reference run answers it (ruling 98).

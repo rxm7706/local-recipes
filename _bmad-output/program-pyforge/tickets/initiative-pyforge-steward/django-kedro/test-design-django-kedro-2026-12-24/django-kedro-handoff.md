@@ -126,12 +126,14 @@ suite makes.
 - P0-020 (R-036): If a run exits zero and the pipeline did not end, then the supervisor shall set `failed` with reason `ended_early`.
 - P0-023 (R-043): When a project asks for a result that another project made, the service shall not serve it.
 - P0-024: The service processes shall load neither Kedro nor project code.
-- P0-025: If the commit, package lock, parameters or a pinned input version is not fixed, then the run engine shall refuse the run.
+- P0-025: If the commit, package lock, parameters or a pinned input version is not fixed, then the run engine shall refuse the run. For the parameters no refusal is tested: the next
+  line is the proof (ruling 101).
 - P0-025: When a run starts, the job shall receive the values of its fixed request.
 - P0-025: If the code, a file or the rows that a job gets are not those that its orders name, then the runner shall fail
   the run.
 - P1-003 (R-006): If the processes of a run are gone, then the supervisor shall set an end state within 5 minutes while the service is up.
-- P1-010 (R-029): If a run passes a limit or quota, then the supervisor shall stop that run and name the limit. For the
+- P1-010 (R-029): If a run passes a limit or quota other than the processor limit, then the supervisor shall stop that run
+  and name the limit. At the processor limit the run is slowed down, and only its time limit ends it (ruling 83). For the
   disk this holds only if the containment trial has found a way to read what a job uses.
 - P1-010 (R-029): While the supervisor is down, the kernel shall hold the default disk limit and the ceiling.
 - P1-010 (R-029): If a request asks for more memory than the machine's budget, or a disk limit for more than the

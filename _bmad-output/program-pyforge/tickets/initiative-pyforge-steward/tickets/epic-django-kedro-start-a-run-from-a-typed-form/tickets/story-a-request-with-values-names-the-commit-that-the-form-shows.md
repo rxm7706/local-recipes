@@ -31,7 +31,3 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-15`
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Key Screens, Fill in a typed form
 - test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, rows P0-025, P1-031
-
-## Notes
-
-- Unknown: the product manager, with the architect, says what proves the clause of INV-2 on parameters that are not fixed
