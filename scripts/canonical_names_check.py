@@ -4,7 +4,9 @@
 That file is the one source of the estate's names. Each of its ``[[term]]`` tables gives a term's ``id``, the
 ``pattern`` that finds it, what a writer ``use``s in its place, and the path prefixes the term may stand under
 (``exempt``). A term marked ``state_only`` tells of the past, which a dated record may do: it is not judged in a
-file that a glob of ``[check] records`` names (``*`` matches across folders). Its ``[[check.skip]]`` tables name what this check never reads: a ``path`` (a file, or a folder and all
+file that a glob of ``[check] records`` names (``*`` matches across folders). The same holds for a section that a
+``[[check.record_section]]`` row names by its heading, and for a line that holds the text of a ``[[check.quote]]`` row.
+A ``[[check.skip]]`` row may name a ``glob`` in place of a path. Its ``[[check.skip]]`` tables name what this check never reads: a ``path`` (a file, or a folder and all
 under it), or a ``lock``, which stands for every skill folder that lock pins by content hash, since that text is its
 publisher's and an edit breaks the hash. This check holds no name, pattern, path or exception of its own, and there is
 no list of files that may keep a term: a match is removed, or the names file says why it stays.
@@ -65,6 +67,14 @@ class Term:
 class Rules:
     terms: tuple[Term, ...]
     skip: tuple[str, ...]
+    #: Globs of files set aside whole (a ``glob`` skip row).
+    skip_globs: tuple[str, ...] = ()
+    #: ``(path glob, heading prefix)``: a dated record inside a state document, from that heading to the next
+    #: heading of its level or above. A ``state_only`` term is not judged in it.
+    sections: tuple[tuple[str, str], ...] = ()
+    #: ``(path, text)``: a line of that file holding that text is a tool's own words. A ``state_only`` term is not
+    #: judged on it.
+    quotes: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -102,11 +112,22 @@ def read_rules(root: Path) -> Rules:
     except (tomllib.TOMLDecodeError, UnicodeDecodeError) as exc:
         raise CannotJudge(f"{NAMES_REL} does not parse: {exc}") from exc
     skip: list[str] = []
+    skip_globs: list[str] = []
     for entry in data.get("check", {}).get("skip", []):
         if "lock" in entry:
             skip += pinned_skill_folders(root / entry["lock"])
+        elif "glob" in entry:
+            skip_globs.append(str(entry["glob"]))
         else:
             skip.append(str(entry["path"]).rstrip("/"))
+    sections = tuple(
+        (str(entry.get("glob") or entry["path"]), str(entry["heading"]))
+        for entry in data.get("check", {}).get("record_section", [])
+    )
+    quotes = tuple(
+        (str(entry["path"]), str(entry["text"]))
+        for entry in data.get("check", {}).get("quote", [])
+    )
     records = tuple(str(glob) for glob in data.get("check", {}).get("records", ()))
     terms: list[Term] = []
     for entry in data.get("term", []):
@@ -123,7 +144,7 @@ def read_rules(root: Path) -> Rules:
         terms.append(Term(name, pattern, tuple(entry.get("exempt", ())), in_records))
     if not terms:
         raise CannotJudge(f"{NAMES_REL} names no [[term]]")
-    return Rules(tuple(terms), tuple(skip))
+    return Rules(tuple(terms), tuple(skip), tuple(skip_globs), sections, quotes)
 
 
 def tracked(root: Path) -> list[str]:
@@ -153,9 +174,28 @@ def text_of(path: Path) -> str | None:
     return None if b"\0" in data else data.decode("utf-8", errors="replace")
 
 
-def matches(root: Path, terms: tuple[Term, ...], rel: str) -> list[Match]:
-    """Every match of ``terms`` in the path ``rel`` (line 0) and then in the file's text, in the order of its lines.
-    A path is read whatever the file holds: a binary file and a link have a name too."""
+def record_lines(text: str, headings: list[str], quotes: list[str]) -> set[int]:
+    """The line numbers of ``text`` a ``state_only`` term is not judged on: each line of a record section (from a
+    heading that starts with one of ``headings`` to the next heading of its level or above) and each line that holds
+    one of ``quotes``."""
+    found: set[int] = set()
+    level = 0
+    for number, line in enumerate(text.split("\n"), start=1):
+        marks = len(line) - len(line.lstrip("#"))
+        if marks and line[marks : marks + 1] == " ":
+            if any(line.startswith(heading) for heading in headings):
+                level = marks
+            elif level and marks <= level:
+                level = 0
+        if level or any(quote in line for quote in quotes):
+            found.add(number)
+    return found
+
+
+def matches(root: Path, rules: Rules, rel: str) -> list[Match]:
+    """Every match of the rules' terms in the path ``rel`` (line 0) and then in the file's text, in the order of its
+    lines. A path is read whatever the file holds: a binary file and a link have a name too."""
+    terms = rules.terms
     judged = [
         term
         for term in terms
@@ -170,10 +210,15 @@ def matches(root: Path, terms: tuple[Term, ...], rel: str) -> list[Match]:
     text = text_of(root / rel)
     if not text:
         return in_path
+    headings = [heading for glob, heading in rules.sections if fnmatchcase(rel, glob)]
+    quotes = [quote for path, quote in rules.quotes if path == rel]
+    set_aside = record_lines(text, headings, quotes) if headings or quotes else set()
     found: list[tuple[int, Match]] = []
     for term in judged:
         for hit in term.pattern.finditer(text):
             line = text.count("\n", 0, hit.start()) + 1
+            if line in set_aside and term.records:
+                continue
             found.append((hit.start(), Match(rel, line, term.id, hit.group(0))))
     return in_path + [match for _, match in sorted(found, key=lambda pair: pair[0])]
 
@@ -181,10 +226,15 @@ def matches(root: Path, terms: tuple[Term, ...], rel: str) -> list[Match]:
 def scan(root: Path, rules: Rules, workers: int | None = None) -> list[Match]:
     """Every match in the tracked files the rules do not set aside, by path and line."""
     skip = frozenset(rules.skip)
-    files = [rel for rel in tracked(root) if not is_skipped(rel, skip)]
+    files = [
+        rel
+        for rel in tracked(root)
+        if not is_skipped(rel, skip)
+        and not any(fnmatchcase(rel, glob) for glob in rules.skip_globs)
+    ]
     if workers is None:
         workers = min(os.process_cpu_count() or 1, len(files) // FILES_A_WORKER)
-    read = partial(matches, root, rules.terms)
+    read = partial(matches, root, rules)
     if workers < 2:
         return [match for rel in files for match in read(rel)]
     with ProcessPoolExecutor(workers) as pool:

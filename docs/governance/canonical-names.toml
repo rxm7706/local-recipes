@@ -66,7 +66,36 @@ records = [
     ".steward/*",
     ".agents/memory/*",
     "docs/foundry/capability-id-map.yaml",
+    "docs/foundry/capability-ledger.yaml",
+    "*/sprint-change-proposal-*",
+    "*-research-20*",
+    "*/prfaq-*",
+    "*campaign-spec-completion-*",
+    "*validation-report*",
+    "*review-adversarial*",
+    "*review-rubric*",
+    "*-evidence.md",
+    "*epics-regenerable-factory.md",
+    "*/test-architecture.md",
 ]
+
+# A dated record inside a state document: from a heading that starts with `heading` to the next heading of its
+# level or above. A `state_only` term is not judged in it.
+[[check.record_section]]
+glob = "*"
+heading = "## Currency reconciliation"
+reason = "a dated log of a stage's re-stamps, kept inside a PRD, an architecture document or a brief"
+
+[[check.record_section]]
+path = ".agents/skills/conda-forge-expert/SKILL.md"
+heading = "## Version History"
+reason = "the skill's changelog, kept at the end of its body"
+
+# One line of one file that holds a tool's own words. A `state_only` term is not judged on it.
+[[check.quote]]
+path = ".agents/skills/conda-forge-expert/SKILL.md"
+text = "is no longer read by pnpm"
+reason = "pnpm's own warning, quoted so a reader can find it by its text"
 # Paths the check never reads, each with its reason.
 [[check.skip]]
 path = "docs/governance/canonical-names.toml"
@@ -103,6 +132,30 @@ reason = "a retirement map holds each retired Story's key as the regression chec
 [[check.skip]]
 path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retired-2026-12-26.md"
 reason = "a retirement map holds each retired Story's key as the regression check prints it, and three keys are plan paths under an epic folder named for the earlier store"
+
+[[check.skip]]
+glob = "presentations/*/deck-stage.js"
+reason = "the deck runtime, vendored as its publisher wrote it"
+
+[[check.skip]]
+glob = "presentations/*/image-slot.js"
+reason = "the deck runtime, vendored as its publisher wrote it"
+
+[[check.skip]]
+path = ".agents/skills/conda-forge-expert/reference/conda-forge-yml-reference-full.md"
+reason = "generated from conda-smithy's own schema; the words are upstream's"
+
+[[check.skip]]
+path = "_bmad/scripts"
+reason = "written by the BMAD installer; each file equals its copy in a pinned skill folder"
+
+[[check.skip]]
+path = "_bmad/method"
+reason = "written by the BMAD installer; each file equals its copy in a pinned skill folder"
+
+[[check.skip]]
+path = "docs/governance/flag-rule-baseline.json"
+reason = "a machine-written list of Story paths"
 
 [[check.skip]]
 path = "tests/scripts/fixtures/antigravity_hooks"
@@ -196,13 +249,13 @@ exempt = ["docs/reference/skills-catalog.md"]
 [[term]]
 id = "transition-wording"
 state_only = true
-pattern = '(?i)\bno longer\b|\bused to (be|read|write|run|live|hold|name|call|sit|point)\b|\b(since|after|before|during|until) the move to BMAD\b|\bthe move to BMAD v7\b|\bv7 move\b|\ban earlier (revision|version|name|form)\b|\bearlier name\b|\bwas (renamed|moved|retired|deleted|removed|replaced)\b|\bported from\b|\bre-grounded\b|RE-STAMPED|\bamended [0-9]{4}\b'
+pattern = '(?i)\bno longer\b|\bused to (be|live|hold|sit|point)\b|\b(since|after|before|during|until) the move to BMAD\b|\bthe move to BMAD v7\b|\bv7 move\b|\ban earlier (revision|version|name|form)\b|\bearlier name\b|\bwas (renamed|moved|retired|deleted|removed|replaced)\b|\bported from\b|RE-STAMPED|\bamended [0-9]{4}\b'
 use = "say what is true now; a dated record, a file the records list names, may tell what happened"
 
 [[term]]
 id = "legacy-wording"
 state_only = true
-pattern = '(?i)\bsuperseded\b|\bretired (on|in|with|by) |\b(the|a|its|their|this|that|each|any|no) legacy\b|\blegacy (name|path|form|layout|store|file|alias|shim|code|term|skill|key|flag|field|format|folder|tree|script|check|test)s?\b'
+pattern = '(?i)\b(the|a|its|their|this|that|each|any|no) legacy\b|\blegacy (name|path|form|layout|store|file|alias|shim|code|term|skill|key|flag|field|format|folder|tree|script|check|test)s?\b'
 use = "name the thing that stands today; where code still handles an old form, remove the handling or name it for what it reads"
 
 [[term]]

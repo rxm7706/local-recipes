@@ -180,6 +180,56 @@ def test_a_state_only_term_is_not_judged_in_a_dated_record(
     assert out[-1] == "canonical-names-check: 2 match(es) in 2 file(s)"
 
 
+SECTION_NAMES = (
+    RECORD_NAMES
+    + """
+[[check.skip]]
+glob = "vendor/*/runtime.js"
+reason = "a vendored file, kept as its publisher wrote it"
+
+[[check.record_section]]
+path = "docs/skill.md"
+heading = "## Version History"
+reason = "a changelog inside a state document"
+
+[[check.quote]]
+path = "docs/skill.md"
+text = "is no longer read by the tool"
+reason = "the tool's own warning, word for word"
+"""
+)
+
+
+def test_a_skip_glob_a_record_section_and_a_quote_are_set_aside(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A ``glob`` skip row sets a file aside whole. A record section is a dated record inside a state document, from its
+    heading to the next heading of its level or above: a ``state_only`` term is not judged in it, any other term is. A
+    quote is one line of one file that holds a tool's own words: a ``state_only`` term is not judged on it."""
+    files: dict[str, str | bytes] = {
+        "docs/skill.md": (
+            "# Skill\n"
+            "It no longer runs.\n"
+            "[WARN] The field is no longer read by the tool.\n"
+            "## Version History\n"
+            "- v2: it no longer runs, and the old-store went.\n"
+            "### v1\n"
+            "- it no longer runs\n"
+            "## Use\n"
+            "It no longer runs here either.\n"
+        ),
+        "vendor/a/runtime.js": "// no longer used, old-store\n",
+    }
+    code, out, _ = _run(_repo(tmp_path, files, names=SECTION_NAMES), capsys)
+    assert code == 1
+    assert out[:3] == [
+        "docs/skill.md:2: telling-the-past: no longer",
+        "docs/skill.md:5: old-store: old-store",
+        "docs/skill.md:9: telling-the-past: no longer",
+    ]
+    assert out[-1] == "canonical-names-check: 3 match(es) in 1 file(s)"
+
+
 def test_more_than_one_process_finds_what_one_finds(tmp_path: Path) -> None:
     files = {f"docs/page-{n:03}.md": "x\nold-store\n" * (n % 3) for n in range(150)}
     root = _repo(tmp_path, files)

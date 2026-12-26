@@ -270,7 +270,7 @@ src/platform/.dev-keys/
 # three-pass collectstatic runs over (never `--clear`s) them -- making image
 # content depend on which machine built it. The image generates both
 # directories itself; neither is ever an input.
-# NOTE, because an earlier revision of this comment got it wrong: only
+# NOTE: only
 # `staticfiles/` is also gitignored. `src/platform/.gitignore` carries a
 # stale cookiecutter `platform/media/` pattern, and this app's package is
 # `platformapp`, so `platformapp/media/` is NOT gitignored -- verified with
