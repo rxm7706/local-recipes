@@ -123,41 +123,6 @@ entry = "multi-repo-git-ops skill"
 evidence = ".agents/skills/multi-repo-git-ops/SKILL.md:41 -- agent prose: BMAD detected only if a top-level _bmad-output/implementation-artifacts/ exists; absent means non-BMAD (5 hits, all that path)"
 
 [[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.0/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.0/pyforge-marshal/SKILL.md:155 -- frozen copy of 0.1.4 row: agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.1/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.1/pyforge-marshal/SKILL.md:157 -- frozen copy of 0.1.4 row: agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.2/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.2/pyforge-marshal/SKILL.md:163 -- frozen copy of 0.1.4 row: agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.3/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.3/pyforge-marshal/SKILL.md:168 -- frozen copy of 0.1.4 row: agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md:173 -- agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
 path = ".agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md"
 touch = "inert"
 handling = "inert"

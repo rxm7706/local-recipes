@@ -22,6 +22,7 @@ from pathlib import Path
 
 import jsonschema
 import pytest
+from pyforge.core import ticket_tree
 from pyforge.core.report import BASE_ENVELOPE_SCHEMA, compose
 
 from pyforge import marshal as marshal_package
@@ -397,10 +398,12 @@ class FakeHarness:
             "claude": "run `claude` once in the project to accept workspace trust"
         }
         self.fail_adapter: Exception | None = None
+        self.feed_error: str | None = None
         # 2026-09-10: Tier-3-vs-ledger drift check. Empty by default on
         # both sides -- `ledger_raw or tier3_raw` is falsy, so the drift
         # block is skipped and existing tests see no new findings/calls.
-        self.ledger_statuses_map: dict[str, tuple[tuple[str, str], ...]] = {}
+        self.feed_statuses: tuple[tuple[str, str], ...] = ()
+        self.fail_feed_story_statuses: Exception | None = None
         # Story 6.3: `run_preflight`'s own new `gather_conformance_findings`
         # step. Empty by default -- no configured adapter's declared tree
         # differs from canonical -- so existing preflight tests (none of
@@ -441,6 +444,19 @@ class FakeHarness:
             raise self.fail_adapter
         return self.adapter_first_run_notes.get(adapter_name, "")
 
+    def story_feed_error(self, project: Path) -> str | None:
+        self.calls.append("story_feed_error")
+        return self.feed_error
+
+    def story_feed_path(self, project: Path, implementation_artifacts: Path) -> Path:
+        return implementation_artifacts / "feed.yaml"
+
+    def feed_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
+        self.calls.append(f"feed_story_statuses:{path.name}")
+        if self.fail_feed_story_statuses:
+            raise self.fail_feed_story_statuses
+        return self.feed_statuses
+
     def adapter_skill_trees(self, project: Path) -> dict[str, str]:
         """Story 6.3: `run_preflight`'s own new `gather_conformance_findings`
         step."""
@@ -474,13 +490,13 @@ def _sandbox_state_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
 
 
 @pytest.fixture(autouse=True)
-def _ticket_mode_verified(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Story 139.7 (MARSHL-CAP-309): the loop homes are parked until marshal has verified a release, so a preflight
-    carries the parked finding. Every test here runs without it; ``test_loop_homes_parked.py`` holds the parked
-    behaviour."""
+def _loop_homes_unparked(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 139.7 (MARSHL-CAP-309): the loop homes are parked, and every test here holds the
+    machinery that stays, unreached, for the Story that un-parks (the preflight story-feed and drift checks); each runs it with the switch off.
+    ``test_loop_homes_parked.py`` holds the parked behaviour."""
     from pyforge.marshal.core import status as status_core
 
-    monkeypatch.setattr(status_core, "TICKET_MODE_VERIFIED", True)
+    monkeypatch.setattr(status_core, "LOOP_HOMES_PARKED", False)
 
 
 @pytest.fixture
@@ -1810,7 +1826,7 @@ def test_preflight_fully_converged_reports_zero_findings(repo_root, tmp_path, ca
     assert "harness_version: 0.11.0" in out
     assert "multiplexer: backend='tmux' available=True" in out
     assert "adapter: name='claude' binary_present=True" in out
-    assert "story_feed" not in out
+    assert "story_feed: resolvable=True error=None" in out
     assert "main_checked_out_once: True" in out
     assert "first_run_acknowledged: True" in out
 
@@ -1906,7 +1922,7 @@ def test_preflight_refuses_a_loop_home_that_is_behind_main(repo_root, tmp_path, 
     assert "MRS-PREFLIGHT-014" in out, out
     assert "BEHIND main" in out
     assert "merge --ff-only refs/remotes/origin/main" in out, "the remedy must be runnable as printed"
-    assert code != EXIT_OK, "spinning a stale home is what this exists to prevent"
+    assert code != EXIT_OK, "a run in a stale home is what this exists to prevent"
 
 
 def test_preflight_passes_a_home_that_matches_main(repo_root, tmp_path, capsys):
@@ -2728,6 +2744,80 @@ def test_preflight_main_checked_out_once_resolve_path_failure_reports_finding(re
     assert "main_checked_out_once: False" in out
 
 
+def test_preflight_story_feed_error_reports_the_harnesss_own_error_text(repo_root, tmp_path, capsys):
+    slug = "acme"
+    home = tmp_path / "loop-homes" / slug
+    fs = FakeFs(project_dirs={home})
+    vcs = FakeVcs(repo_root=repo_root)
+    harness = _converged_harness()
+    harness.feed_error = "sprint status file not found: /nowhere/feed"
+    _seed_acknowledged(fs, tmp_path, ["claude"])
+
+    exit_code = run_preflight(_preflight_namespace(slug), vcs=vcs, fs=fs, harness=harness)
+    assert exit_code != EXIT_OK
+    out = capsys.readouterr().out
+    assert "MRS-PREFLIGHT-005" in out
+    assert "sprint status file not found" in out
+    assert "story_feed: resolvable=False" in out
+
+
+def _tree_rows(*rows: tuple[str, str]) -> list[ticket_tree.TicketRow]:
+    return [
+        ticket_tree.TicketRow(ref=ref, title="t", type="story", ledger_key=None, status=status) for ref, status in rows
+    ]
+
+
+def test_preflight_names_the_actionable_stories_the_loops_feed_does_not_hold(repo_root, tmp_path, capsys, monkeypatch):
+    """MRS-PREFLIGHT-016: a stale feed omits stories with no error, so bmad-loop reports nothing to do; the ticket tree
+    says which ones it omits. Stories are matched by identity, never by the text after the number."""
+    slug = "pyforge-marshal"
+    home = tmp_path / "loop-homes" / slug
+    harness = _converged_harness()
+    harness.feed_statuses = (("1-1-first", "done"), ("1-2-second", "backlog"), ("1-3-third", "done"))
+    rows = _tree_rows(
+        ("1.1", "done"), ("1.2", "backlog"), ("1.3", "ready-for-dev"), ("1.4", "backlog"), ("x", "backlog")
+    )
+    monkeypatch.setattr(ticket_tree, "read_statuses", lambda root, station: rows)
+    fs = FakeFs(project_dirs={home})
+    _seed_acknowledged(fs, tmp_path, ["claude"])
+
+    exit_code = run_preflight(
+        _preflight_namespace(slug, fmt="json"), vcs=FakeVcs(repo_root=repo_root), fs=fs, harness=harness
+    )
+
+    payload = json.loads(capsys.readouterr().out)
+    assert exit_code == EXIT_OK, "a stale feed warns and never blocks"
+    assert payload["data"]["story_feed"]["tier3_drift"] == ["1.3", "1.4"]
+    [finding] = [f for f in payload["findings"] if f["code"] == "MRS-PREFLIGHT-016"]
+    assert finding["severity"] == "warn"
+    assert "2 actionable stories are missing (e.g. '1.3')" in finding["message"]
+    assert "marshal factory loop" in finding["message"]
+
+
+@pytest.mark.parametrize("unreadable", ["feed", "tree"])
+def test_preflight_compares_no_feed_it_cannot_read(repo_root, tmp_path, capsys, monkeypatch, unreadable):
+    slug = "pyforge-marshal"
+    home = tmp_path / "loop-homes" / slug
+    harness = _converged_harness()
+    if unreadable == "feed":
+        harness.fail_feed_story_statuses = HarnessError("cannot read story feed")
+
+    def _read(root: Path, station: str) -> list[ticket_tree.TicketRow]:
+        if unreadable == "tree":
+            raise ticket_tree.TicketTreeError("no such folder")
+        return _tree_rows(("1.4", "backlog"))
+
+    monkeypatch.setattr(ticket_tree, "read_statuses", _read)
+    fs = FakeFs(project_dirs={home})
+    _seed_acknowledged(fs, tmp_path, ["claude"])
+
+    run_preflight(_preflight_namespace(slug, fmt="json"), vcs=FakeVcs(repo_root=repo_root), fs=fs, harness=harness)
+
+    payload = json.loads(capsys.readouterr().out)
+    assert "tier3_drift" not in payload["data"]["story_feed"]
+    assert "MRS-PREFLIGHT-016" not in [f["code"] for f in payload["findings"]]
+
+
 # --- verify command unresolvable: MRS-PREFLIGHT-006 -------------------------
 
 
@@ -3121,6 +3211,7 @@ def test_preflight_finding_codes_classify_as_documented():
         "MRS-PREFLIGHT-002",
         "MRS-PREFLIGHT-003",
         "MRS-PREFLIGHT-004",
+        "MRS-PREFLIGHT-005",
         "MRS-PREFLIGHT-006",
         "MRS-PREFLIGHT-007",
         "MRS-PREFLIGHT-008",

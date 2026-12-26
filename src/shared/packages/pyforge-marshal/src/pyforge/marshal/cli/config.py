@@ -733,7 +733,7 @@ def _read_project_policy(path: Path) -> Mapping[str, object]:
 
 
 def run_config(args: argparse.Namespace) -> int:
-    if args.write_harness_policy is not None and not status_core.TICKET_MODE_VERIFIED:
+    if args.write_harness_policy is not None and status_core.LOOP_HOMES_PARKED:
         # Story 139.7 (MARSHL-CAP-309): no verb writes a
         # bmad-loop policy while the loop homes are parked; refused before
         # anything is composed or written, as a parked factory verb is.
@@ -810,9 +810,14 @@ def run_config(args: argparse.Namespace) -> int:
         else:
             materialize_skipped = "composition carried error-severity findings; nothing was written"
 
-    # The OPERATOR path to the harness projection: `.bmad-loop/policy.toml` is
-    # untracked and bmad-loop hard-codes its path, so a fresh clone or a newly
-    # provisioned loop home gets its policy here.
+    # The OPERATOR path to the harness projection. Story 1.10 untracked and
+    # gitignored `.bmad-loop/policy.toml` and shipped `write_policy_toml`, but
+    # nothing reachable CALLED it: `marshal config` only printed, the writer's
+    # sole callers were its own tests, and no pixi task rendered it. Since
+    # bmad-loop hard-codes POLICY_FILE with no path flag, that left a fresh
+    # clone or a newly provisioned loop home with no policy and no way to make
+    # one -- exactly the hazard 1.10's own SEQUENCING (hard) note forbade
+    # ("untracking must not precede rendering"). This closes it.
     harness_policy_path: Path | None = None
     harness_policy_skipped: str | None = None
     if args.write_harness_policy is not None:

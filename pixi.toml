@@ -779,11 +779,12 @@ psutil = ">=7.2.2"                # process introspection
 ruff = ">=0.17.8"                 # Story 95.1: real-ruff dispatch pre-verify oracles in pyforge-marshal-test
 
 [feature.pyforge-marshal.target.linux-64.dependencies]
-# tmux: bmad-loop's session multiplexer backend (TmuxMultiplexer). Without it
-# on PATH, `bmad-loop mux` reports no available backend on this platform
-# (psmux needs pwsh + Windows/WSL) and every bmad-loop run finishes instantly
-# with 0 stories done, no error surfaced to the caller. Found live 2026-09-10
-# after a host reset removed the system tmux package. linux-64/osx-arm64 only, same
+# tmux: bmad-loop's session multiplexer backend for `marshal factory loop`
+# (TmuxMultiplexer). Without it on PATH, `bmad-loop mux` reports no available
+# backend on this platform (psmux needs pwsh + Windows/WSL) and every loop
+# run finishes instantly with 0 stories done, no error surfaced to the
+# caller. Found live 2026-09-10 after a host reset removed the system tmux
+# package that verb relies on. linux-64/osx-arm64 only, same
 # shape as pyforge-atlas's duckdb-server scoping above: conda-forge doesn't
 # ship tmux for win-64.
 tmux = ">=3.8a_"                  # tmux is a terminal multiplexer. It lets you switch easily between several programs in one terminal, detach them (they keep running in the background) and reattach them to a different terminal.
@@ -935,7 +936,7 @@ cmd = "python -m pytest tests/scripts -q -n auto --dist loadgroup"
 
 # --- pyforge-guild: the Guild's session environment (steward Story 63.1, STEWRD-CAP-5) ---
 # The DEFAULT environment for every agent and harness doing planning-chain work -- Claude,
-# Cursor (IDE + Cloud Agents), Copilot, Gemini, Marshal dispatch. Carries the current
+# Cursor (IDE + Cloud Agents), Copilot, Gemini, Marshal dispatch/loop. Carries the current
 # state of PyForge (core, doctor, marshal, steward, herald, scribe, mason, testing-kit) and NOTHING
 # of the recipe factory, which runs in `cfe` (steward Story 159.2; `local-recipes` is the operator's
 # personal lab and runs no task). Tasks MOVE, never duplicate (Spec Constraint CAP-5): a task name
@@ -965,7 +966,7 @@ pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }      # run-deps
 # pyforge-foundry-full but its closure (kedro, dagster, duckdb, pandas, pyarrow, ibis, vizro, bokeh, …) adds ~257
 # packages / ~841 MB on linux-64 and moves the Guild's pins (libabseil, nodejs, protobuf, filelock via ibis); the atlas
 # seam stays `-e pyforge-atlas`.
-pyforge-marshal = { path = "src/shared/packages/pyforge-marshal" }    # dispatch / seed check; run-dep bmad-loop
+pyforge-marshal = { path = "src/shared/packages/pyforge-marshal" }    # dispatch / loop / seed check; run-dep bmad-loop
 bmad-loop = ">=0.13.2"  # the harness every loop home runs from this env; floor follows the published build (conda-forge, __unix + __win variants since 0.12.0 build 1). Keep in step with the pyforge-marshal + local-recipes sites; the pyforge-marshal site says why the floor stays at 0.12.0 for now (marshal Story 1.13).
 pyforge-steward = { path = "src/shared/packages/pyforge-steward" }    # workspace start/clean, frame-preflight; run-dep age
 pyforge-herald = { path = "src/shared/packages/pyforge-herald" }  # Story 63.6 (STEWRD-CAP-152): deck-export / deck-trio import pyforge.herald.stamps; herald's deck pipeline shells those tasks under -e pyforge-guild (herald 25.1)

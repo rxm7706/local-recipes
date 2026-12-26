@@ -1,6 +1,6 @@
 ---
 name: pyforge-marshal
-description: "Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch (one story), factory challenge (an EGM chain review), the context layer (advisory, retrieve), fleet status, loop homes, detector check and Genesis seed. Use when running marshal factory / context / status / homes / check / seed, or working in src/shared/packages/pyforge-marshal/; for the gate, land and watch verbs read the station contract, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md. Do not import pyforge.marshal internals; the CLI is the public contract. Do not use for conda-forge recipe authoring (conda-forge-expert) or to author station personas; the persona (bmad-agent-marshal) consults this skill."
+description: "Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch (one story), factory loop (parked: it refuses while the loop homes are parked), factory challenge (an EGM chain review), the context layer (advisory, retrieve), fleet status, loop homes, detector check and Genesis seed. Use when running marshal factory / context / status / homes / check / seed, or working in src/shared/packages/pyforge-marshal/; for the gate, land and watch verbs read the station contract, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md. Do not import pyforge.marshal internals; the CLI is the public contract. Do not use for conda-forge recipe authoring (conda-forge-expert) or to author station personas; the persona (bmad-agent-marshal) consults this skill."
 ---
 
 # pyforge-marshal
@@ -9,15 +9,15 @@ description: "Deterministic BMAD-loop supervisor via the marshal CLI: factory di
 
 Compiles `src/shared/packages/pyforge-marshal/` (PyPI `pyforge-marshal` 0.1.0) as an
 agentskills.io content skill for the **marshal** station. Source: local path
-`src/shared/packages/pyforge-marshal` @ commit `03ea6542` (`source_ref: local`).
-Forge tier: **Forge** (SKF `skf-extract-public-api` over ast-grep 0.45.3; 164 exports, all T1).
-The extract documents 164 exports (142 functions, 22 classes) in 13 modules; `main` is the console script
-(`marshal = pyforge.marshal.cli.main:main`) [AST:src/pyforge/marshal/cli/main.py:L361]
-[SRC:pyproject.toml:L54]. The package `__init__.py` is empty — other
+`src/shared/packages/pyforge-marshal` @ commit `0e410607` (`source_ref: local`).
+Forge tier: **Forge** (SKF `skf-extract-public-api` over ast-grep 0.45.3; 167 exports, all T1).
+The extract documents 167 exports (145 functions, 22 classes) in 13 modules; `main` is the console script
+(`marshal = pyforge.marshal.cli.main:main`) [AST:src/pyforge/marshal/cli/main.py:L363]
+[SRC:pyproject.toml:L55]. The package `__init__.py` is empty — other
 components integrate via the CLI, never by importing internal modules
 [SRC:src/pyforge/marshal/__init__.py].
 Built as 0.1.5 on 2026-12-17 (marshal Story 139.20) with `skf-update-skill` at Forge tier; corrected in place
-since, the last time on 2026-12-26, when every citation followed the source at `03ea6542`.
+since, the last time on 2026-12-26, when every citation followed the source at `0e410607`.
 
 ## Description
 
@@ -40,7 +40,7 @@ the station's initiative in the ticket tree (`pyforge.core.ticket_tree`, through
 addressed `<station>:<epic>.<entry>`, where one string carries both its station (the short
 form, `marshal`) and its reference in that station's initiative: every initiative holds its own
 `1.1`, so a bare reference is ambiguous and is never resolved
-[SRC:src/pyforge/marshal/core/identity.py:L418-L437]. Where a verb takes the station as
+[SRC:src/pyforge/marshal/core/identity.py:L420-L439]. Where a verb takes the station as
 `--project` or a `<slug>` argument, its story argument is the reference `<epic>.<entry>` (`context retrieve`
 takes its two parts as `--epic N --story M`).
 One table maps each ticket status to what marshal does with it (`core/ticket_status.py`): a
@@ -72,15 +72,15 @@ paragraph there before you run a verb you have not run. `marshal <verb> --help` 
 
 | Verb | What it does | Gotcha |
 |---|---|---|
-| `status [--project SLUG] [--run RUN_ID] [--escalations] [--reconcile-ledger]` | One row per loop home (runtime state, current story, elapsed, budget) from journals, and a `data.tickets` board per station read through the ticket tree [AST:src/pyforge/marshal/cli/status.py:L484] [AST:src/pyforge/marshal/cli/status.py:L1827] | `--run` and `--reconcile-ledger` need `--project` and exclude each other; a `built` ticket shows as awaiting landing, never as `done`; `--reconcile-ledger` compares the tickets that read `done` with git's merged story keys and writes nothing [SRC:src/pyforge/marshal/cli/status.py:L2843-L2932]; each home shows `home_state: parked` |
-| `homes` | Lists every discovered `loop/<slug>` worktree and verifies isolation, read-only [AST:src/pyforge/marshal/cli/init.py:L300] | Each home is `home_state: parked` while the loop homes are parked |
+| `status [--project SLUG] [--run RUN_ID] [--escalations] [--reconcile-ledger]` | One row per loop home (runtime state, current story, elapsed, budget) from journals, and a `data.tickets` board per station read through the ticket tree [AST:src/pyforge/marshal/cli/status.py:L485] [AST:src/pyforge/marshal/cli/status.py:L1829] | `--run` and `--reconcile-ledger` need `--project` and exclude each other; a `built` ticket shows as awaiting landing, never as `done`; `--reconcile-ledger` compares the tickets that read `done` with git's merged story keys and writes nothing [SRC:src/pyforge/marshal/cli/status.py:L2845-L2934]; each home shows `home_state: parked` |
+| `homes` | Lists every discovered `loop/<slug>` worktree and verifies isolation, read-only [AST:src/pyforge/marshal/cli/init.py:L306] | Each home is `home_state: parked` while the loop homes are parked |
 | `check [--scope repo\|runtime\|all]` | Routes to `scripts/detectors.py`, the detector registry [AST:src/pyforge/marshal/cli/check.py:L90] | An advisory detector is one INFO note naming its count (`MRS-CHECK-006`), exit `0` |
 | `seed check\|init\|adopt\|update\|accept\|kit\|explain\|version` | Genesis scaffold, adopt, conformance check and update of a project from marshal's seed templates; `check` is the read-only report [SRC:src/pyforge/marshal/cli/seed.py:L1348] | `accept` and `kit` are dry runs without `--apply`, and `accept --apply` needs `--reason` and a clean worktree [SRC:src/pyforge/marshal/cli/seed.py:L1374]; the project comes from `--project`, then `BMAD_ACTIVE_PROJECT` [SRC:src/pyforge/marshal/cli/seed.py:L210-L222] |
-| `factory dispatch <slug> <story>` or `--stories K1,K2` | Launches one detached `bmad-agent-dev` session in auto mode on one ticket of the station's initiative, in a fresh worktree from `origin/main` [AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2868] | The run lands what it built: it pushes the branch, opens a pull request and merges it, unless `--hold-landing` keeps a draft; the reference says what else it writes. Refuses before any worktree: `MRS-DISP-005` for a reference `tickets.py find` cannot resolve, `MRS-DISP-070` for a ticket the feed does not list as startable, `MRS-DISP-032` for both or neither of `story` and `--stories`; the session's result is in the ticket's plan where it has one, else in its `story-<slug>-result.md`, and a landing marks that file `done` through the ticket tree, writes no feed, and can push the station's `deferred-work-ledger.md` to `origin/main` in a commit of its own [SRC:src/pyforge/marshal/cli/dispatch.py:L3530-L3564] |
-| `factory drain --mode drain_to_zero\|leave_one\|skip_on_blocked` | One story per station from each initiative's ordered backlog, detached, chained once the predecessor's landing marks it `done` [AST:src/pyforge/marshal/cli/dispatch.py:L4498] [AST:src/pyforge/marshal/cli/dispatch.py:L6664] | `--mode` is required and never defaulted; `--plan` launches nothing (exit `4` when a station's next story would not dispatch cleanly, `1` when a plan cannot be computed); a station with no ticket breakdown is reported [AST:src/pyforge/marshal/cli/dispatch.py:L5472] |
+| `factory dispatch <slug> <story>` or `--stories K1,K2` | Launches one detached `bmad-agent-dev` session in auto mode on one ticket of the station's initiative, in a fresh worktree from `origin/main` [AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2950] | The run lands what it built: it pushes the branch, opens a pull request and merges it, unless `--hold-landing` keeps a draft; the reference says what else it writes. Refuses before any worktree: `MRS-DISP-005` for a reference `tickets.py find` cannot resolve, `MRS-DISP-070` for a ticket the feed does not list as startable, `MRS-DISP-032` for both or neither of `story` and `--stories`; the session's result is in the ticket's plan where it has one, else in its `story-<slug>-result.md`, and a landing marks that file `done` through the ticket tree, writes no feed, and can push the station's `deferred-work-ledger.md` to `origin/main` in a commit of its own [SRC:src/pyforge/marshal/cli/dispatch.py:L3613-L3647] |
+| `factory drain --mode drain_to_zero\|leave_one\|skip_on_blocked` | One story per station from each initiative's ordered backlog, detached, chained once the predecessor's landing marks it `done` [AST:src/pyforge/marshal/cli/dispatch.py:L4581] [AST:src/pyforge/marshal/cli/dispatch.py:L6747] | `--mode` is required and never defaulted; `--plan` launches nothing (exit `4` when a station's next story would not dispatch cleanly, `1` when a plan cannot be computed); a station with no ticket breakdown is reported [AST:src/pyforge/marshal/cli/dispatch.py:L5555] |
 | `factory dispatch-attach`, `dispatch-resume`, `checkpoint` | Follow a live dispatch session log, re-spawn its supervision without blocking, and commit a local-only WIP checkpoint of the latest run's worktree | A supervisor that `dispatch-attach` or `dispatch-resume` starts again lands the story and merges its pull request; `checkpoint` takes the loop home where it finds no dispatch run with a recorded session |
-| `factory attach`, `resume` | Parked: listed with help that starts `[parked]`, each refuses before any launch with one line on standard error, `MRS-LOOP-019 <reason>`, and exit `2` | Why: the loop homes are parked: the released bmad-loop reads a story feed the ticket tree does not write, and its ticket mode is unreleased; it also drives a build skill the estate does not carry. They un-park after a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev`. Run a story with `marshal factory dispatch`. [SRC:src/pyforge/marshal/core/status.py:L363-L390] [AST:src/pyforge/marshal/cli/loop_run.py:L297] |
-| `factory challenge [--stage mint\|decompose\|readiness\|drift\|rules]` | A fresh-context EGM review of one file of the `--project` station's initiative, or of a slice of it (`--section`, `--dream-section`), or a sweep (`--audit`) [AST:src/pyforge/marshal/cli/challenge.py:L140] [AST:src/pyforge/marshal/cli/challenge.py:L911] | A paid session behind the `pyforge.marshal.egm_*` switches, off by default, and run only when asked; `challenge resolve` writes the report and nothing else, handing each accepted finding to `bmad-agent-po` [AST:src/pyforge/marshal/cli/challenge.py:L1054]; prerequisites, exit codes and report path are in the notes below |
+| `factory loop`, `attach`, `resume` | Parked: listed with help that starts `[parked]`, each refuses before any launch with one line on standard error, `MRS-LOOP-019 <reason>`, and exit `2` | Why: the loop homes are parked: the released bmad-loop reads a sprint-status story feed the ticket tree no longer writes, and its ticket mode is unreleased; it also drives a build skill the estate no longer carries. They un-park after (1) a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev`, and then (2) one Story that proves `marshal factory loop` in one home. [SRC:src/pyforge/marshal/core/status.py:L359-L388] [AST:src/pyforge/marshal/cli/loop_run.py:L1148]; never describe loop as a launch that works today |
+| `factory challenge [--stage mint\|decompose\|readiness\|drift\|rules]` | A fresh-context EGM review of one file of the `--project` station's initiative, or of a slice of it (`--section`, `--dream-section`), or a sweep (`--audit`) [AST:src/pyforge/marshal/cli/challenge.py:L140] [AST:src/pyforge/marshal/cli/challenge.py:L953] | A paid session behind the `pyforge.marshal.egm_*` switches, off by default, and run only when asked; `challenge resolve` writes the report and nothing else, handing each accepted finding to `bmad-agent-po` [AST:src/pyforge/marshal/cli/challenge.py:L1096]; prerequisites, exit codes and report path are in the notes below |
 | `context advisory\|retrieve\|refresh\|bundle\|bootstrap\|pack` | The derived-context layer on the ticket tree: `advisory` reports lapsed `[context]` layers, `retrieve --epic N [--story M]` answers for one ticket [AST:src/pyforge/marshal/cli/context.py:L111] [SRC:src/pyforge/marshal/cli/context.py:L169] | `refresh` declares nothing (`none-declared`, exit `0`), `bundle` carries the empty declaration, and a station with no initiative folder is `MRS-CTX-001`; `--project` defaults to `BMAD_ACTIVE_PROJECT` |
 | `deploy land-story\|batch-pr\|reconcile-completions` | Merge one story under the full gate, open or update a wave's pull request, mark `done` a ticket landed by a route marshal did not drive [SRC:src/pyforge/marshal/cli/deploy.py:L259] | `land-story` merges the loop branch `loop/<slug>`, with every commit it holds, into the local `main` of the checkout, with no pull request and no push; `reconcile-completions` pushes each mark to `origin/main` |
 | `init`, `preflight`, `refresh`, `teardown`, `retire` | The loop homes: provision one, check it before a launch, fast-forward each from `main` and push its `loop/<slug>` branch, remove one, delete the per-story branches of finished runs | `teardown` deletes the `loop/<slug>` branch, also one whose home is gone, and refuses uncommitted or unmerged work without `--force`; `preflight` starts the declared MCP servers, and `--check` starts none and writes nothing; `retire` is a dry run without `--execute` |
@@ -103,7 +103,8 @@ switches `pyforge.marshal.egm_challenge` and `pyforge.marshal.egm_policy_block` 
 policy has an enabled `[challenge]` block whose `model` is an `anthropic` entry of marshal's own
 `model_cost_catalog`, the plugin `egm@egm` is installed and enabled at the pinned `[challenge].plugin_version`
 (default `0.1.0`), and `claude --version` is 2.1.271 or later. The `model` must not be one a station session authors
-with (an alias counts as the model it names). `resolve` starts no session: it needs only
+with (an alias counts as the model it names), and `--stage drift` also refuses a model a `marshal factory loop`
+session runs on. `resolve` starts no session: it needs only
 `pyforge.marshal.egm_challenge` and `pyforge.marshal.egm_resolve_bridge`.
 Exit 0 means a report was written (a finding never changes the code); 1 is unevaluable (a session failed or timed
 out past `[challenge].timeout_s`, or left no valid report; for `--audit`, any review that did not report); 2 is a
@@ -125,7 +126,7 @@ assertion it accepts and send a request: `docs/how-to/reach-a-station-mcp-endpoi
 Marshal has two MCP surfaces, as the code stands (`contract.md` § *MCP tools*).
 
 **`marshal-mcp` (stdio)** — the console script `marshal-mcp`
-[SRC:pyproject.toml:L58], `build_server()` [AST:src/pyforge/marshal/mcp/server.py:L30],
+[SRC:pyproject.toml:L59], `build_server()` [AST:src/pyforge/marshal/mcp/server.py:L30],
 registers exactly the tools `TOOL_SPECS` lists [SRC:src/pyforge/marshal/mcp/tools.py:L22-L82].
 Each tool but `list_marshal_tools` runs the `marshal` CLI in-process and returns its
 JSON report: `list_marshal_tools` (runs no CLI), `marshal_check`, `marshal_homes`,
@@ -148,11 +149,11 @@ most once per run, only for a `pyforge:admin` caller and only while
 
 ## Common Workflows
 
-**Fleet snapshot:** `run_status` [AST:src/pyforge/marshal/cli/status.py:L1970]
-via `_build_parser` → `status` handler [SRC:src/pyforge/marshal/cli/main.py:L258-L295].
+**Fleet snapshot:** `run_status` [AST:src/pyforge/marshal/cli/status.py:L1972]
+via `_build_parser` → `status` handler [SRC:src/pyforge/marshal/cli/main.py:L260-L297].
 
-**Isolation audit:** `run_homes` [AST:src/pyforge/marshal/cli/init.py:L907]
-after `add_homes_subparser` [AST:src/pyforge/marshal/cli/init.py:L300].
+**Isolation audit:** `run_homes` [AST:src/pyforge/marshal/cli/init.py:L913]
+after `add_homes_subparser` [AST:src/pyforge/marshal/cli/init.py:L306].
 
 **Detector front door:** `run_check` [AST:src/pyforge/marshal/cli/check.py:L201]
 with `--scope` mirrored from `scripts/detectors.py`.
@@ -165,20 +166,21 @@ intended edit to a tool-owned file is recorded with `marshal seed accept`.
 `marshal preflight` do it) -- Story 28.3's per-home token-economy kit.
 
 **One story, measured:** `marshal factory dispatch <station> <story>` →
-`run_dispatch` [AST:src/pyforge/marshal/cli/dispatch.py:L2868]; follow it with
+`run_dispatch` [AST:src/pyforge/marshal/cli/dispatch.py:L2950]; follow it with
 `marshal factory dispatch-attach`. Many stories on one station:
 `marshal factory dispatch <station> --stories K1,K2,…` or `marshal factory drain --mode …`
-[AST:src/pyforge/marshal/cli/dispatch.py:L6664].
+[AST:src/pyforge/marshal/cli/dispatch.py:L6747]. A loop-home run (`marshal factory loop <station>` →
+`run_loop` [AST:src/pyforge/marshal/cli/loop_run.py:L1606]) is parked and refuses with `MRS-LOOP-019`.
 
 **Session close:** `marshal context advisory` → `run_context_advisory`
 [AST:src/pyforge/marshal/cli/context.py:L709].
 
 **Chain review:** `marshal factory challenge --project <station> --stage <stage>
 --target <path> [--section SELECTOR] [--dream-section SELECTOR]` → `run_challenge`
-[AST:src/pyforge/marshal/cli/challenge.py:L1088], then `marshal factory challenge resolve`.
+[AST:src/pyforge/marshal/cli/challenge.py:L1130], then `marshal factory challenge resolve`.
 
 **Ledger check:** `marshal status --project <station> --reconcile-ledger` → `_reconcile_ledger`
-[SRC:src/pyforge/marshal/cli/status.py:L2843].
+[SRC:src/pyforge/marshal/cli/status.py:L2845].
 
 ## Key API Summary
 
@@ -192,6 +194,7 @@ intended edit to a tool-owned file is recorded with `marshal seed accept`.
 | `run_kit` (seed) | Provision a loop home's token-economy kit | `--repo-root`, `--project`, `--apply` |
 | `run_dispatch` | `factory dispatch`: one detached ticket session | `slug`, `story`, `--stories`, `--harness`, `--hold-landing` |
 | `run_fleet_drain` | `factory drain`: one story per station, chained | `--mode`, `--station`, `--stories`, `--plan` |
+| `run_loop` | `factory loop`: parked, refuses with `MRS-LOOP-019` | `slug`, `--epic`, `--story`, `--max-count`, `--foreground` |
 | `run_challenge` | `factory challenge`: fresh-context EGM review | `--project`, `--stage`, `--target`, `--section`, `--dream-section`, `--epic`, `--audit` |
 | `run_resolve` | `factory challenge resolve`: records findings in the report only | `--project`, `--report`, `--accept`, `--reject` |
 | `run_context_advisory` | `context advisory`: lapsed `[context]` layers | `--project`, `--format` |
@@ -200,13 +203,13 @@ intended edit to a tool-owned file is recorded with `marshal seed accept`.
 
 ## Key Exports
 
-Public SKF extract (Forge tier, ast-grep): 164 exports in 13 modules, listed under
+Public SKF extract (Forge tier, ast-grep): 167 exports in 13 modules, listed under
 Full API Reference and Full Type Definitions below; `main`
-[AST:src/pyforge/marshal/cli/main.py:L361]. Console scripts:
-`marshal = pyforge.marshal.cli.main:main` [SRC:pyproject.toml:L54] and
-`marshal-mcp = pyforge.marshal.mcp.server:main` [SRC:pyproject.toml:L58].
+[AST:src/pyforge/marshal/cli/main.py:L363]. Console scripts:
+`marshal = pyforge.marshal.cli.main:main` [SRC:pyproject.toml:L55] and
+`marshal-mcp = pyforge.marshal.mcp.server:main` [SRC:pyproject.toml:L59].
 Handlers used by the CLI tasks come from the same extract
-(`run_status`, `run_homes`, `run_check`, `run_dispatch`, `run_fleet_drain`,
+(`run_status`, `run_homes`, `run_check`, `run_dispatch`, `run_fleet_drain`, `run_loop`,
 `run_challenge`, `run_resolve`, `run_context_advisory`, `run_context_retrieve`,
 `run_context_refresh`).
 
@@ -224,10 +227,10 @@ consults this skill and is not compiled into it; nor is the `marshal-run-watch` 
 **`MarshalContext`** [SRC:src/pyforge/marshal/core/context.py:L48-L65] —
 resolved once at the front door when `--project` is present (`slug`,
 `loop_home`, composed `policy`, optional `story`)
-[SRC:src/pyforge/marshal/cli/main.py:L307-L357].
+[SRC:src/pyforge/marshal/cli/main.py:L309-L359].
 
-**Exit domain** [AST:src/pyforge/marshal/cli/main.py:L361]
-[SRC:src/pyforge/marshal/core/verdict.py:L429-L433] — `main` returns an int in the frozen
+**Exit domain** [AST:src/pyforge/marshal/cli/main.py:L363]
+[SRC:src/pyforge/marshal/core/verdict.py:L464-L468] — `main` returns an int in the frozen
 `{0, 1, 2, 3, 4, 130}` set (marshal's AD-7), the rows of `contract.md` § *Exit codes*:
 `0` ok (`clean`, `warn`; a warning never changes the code) · `1` unevaluable ·
 `2` usage (an argparse error, a verb whose switch is off or that is parked; also `scope-violation`) ·
@@ -235,7 +238,7 @@ resolved once at the front door when `--project` is present (`slug`,
 `130` interrupted. Any other value a handler returns is clamped to `2`. A flag tree
 that cannot be composed (a bad `PYFORGE_ENVIRONMENT`, say) is usage, `2`, with one
 stderr line; any other exception leaves as `4` with one `marshal: internal error: …`
-line, never a traceback [SRC:src/pyforge/marshal/cli/main.py:L444-L499].
+line, never a traceback [SRC:src/pyforge/marshal/cli/main.py:L446-L501].
 
 **Seed exit domain** [SRC:src/pyforge/marshal/seed/errors.py:L201-L207] — a `seed`
 verb may also return one code per `SeedError` leaf: `1` `ConformanceFailure` (HARD
@@ -247,15 +250,15 @@ repository, hand-edited managed content) · `4` `NeverWriteViolation` · `5`
 ## Architecture at a Glance
 
 - **CLI front door** — `main` builds the subparser tree and relays handler
-  exit codes [SRC:src/pyforge/marshal/cli/main.py:L258-L295].
-- **Status** — runtime state from journals; each station's tickets from the
+  exit codes [SRC:src/pyforge/marshal/cli/main.py:L260-L297].
+- **Status** — runtime state from journals, not a story feed; each station's tickets from the
   ticket tree [SRC:src/pyforge/marshal/cli/status.py:L1-L9].
 - **Homes** — structural isolation of loop worktrees, shown as parked
-  [AST:src/pyforge/marshal/cli/init.py:L300].
+  [AST:src/pyforge/marshal/cli/init.py:L306].
 - **Check** — existing detector registry, not a second engine
   [SRC:src/pyforge/marshal/cli/check.py:L1-L10].
 - **Factory** — detached launches: `dispatch` (one `bmad-agent-dev` ticket session) and
-  `drain` (a chained campaign)
+  `drain` (a chained campaign); `loop` (bmad-loop) is parked
   [SRC:src/pyforge/marshal/cli/dispatch.py:L1-L28].
 - **MCP** — `marshal-mcp` wraps the CLI one tool per verb, no craft logic
   [SRC:src/pyforge/marshal/mcp/tools.py:L1-L6].
@@ -281,8 +284,9 @@ marshal factory drain --mode drain_to_zero|leave_one|skip_on_blocked [--station 
 marshal factory dispatch-attach <SLUG>
 marshal factory dispatch-resume <SLUG> [--format text|json]
 marshal factory checkpoint <SLUG>
-marshal factory attach <SLUG>                       # parked: MRS-LOOP-019, exit 2
-marshal factory resume <SLUG> [--format text|json]  # parked: MRS-LOOP-019, exit 2
+marshal factory loop <SLUG> [--epic N] [--story KEY] [--max-count N] [--foreground] [--format text|json]   # parked: MRS-LOOP-019, exit 2
+marshal factory attach <SLUG>                                                                                 # parked
+marshal factory resume <SLUG> [--format text|json]                                                            # parked
 marshal factory challenge [--project P] [--stage mint|decompose|readiness|drift|rules] [--target PATH] [--section SELECTOR] [--dream-section SELECTOR] [--epic N] [--audit [--force]] [--format text|json]
 marshal factory challenge resolve [--project P] --report REPORT [--accept ID[:NOTE]] [--reject ID[:REASON]]
 marshal deploy land-story <SLUG> <KEY> [--justification TEXT] [--since REF] [--format text|json]
@@ -298,11 +302,11 @@ marshal context pack [--out DIR] [--source-commit SHA] [--root PATH] [--format t
 marshal config|init|preflight|teardown|gate|retire|watch|adapters|upstream|refresh|login|benchmark|preserve …
 ```
 
-Bare `marshal` prints usage and exits 0 [SRC:src/pyforge/marshal/cli/main.py:L398-L405].
+Bare `marshal` prints usage and exits 0 [SRC:src/pyforge/marshal/cli/main.py:L400-L407].
 A verb that takes `--json` also takes `--format {text,json}`, and a verb that takes
 `--format text|json` also takes `--json`: the parser gains the twin spelling once it is
 built (pyforge-core's `align_json_options`, Story 144.1)
-[SRC:src/pyforge/marshal/cli/main.py:L294].
+[SRC:src/pyforge/marshal/cli/main.py:L296].
 `marshal <verb> --help` names each verb's own flags; a verb whose feature
 flag is off stays listed, marked `[disabled: flag … is off]`, and a parked verb is marked `[parked]`.
 
@@ -321,8 +325,8 @@ Every public class the extract found, by module, in source order.
 - `class ChallengeRunner(Protocol)` — Runs one session on ``root``'s files; ``target`` is the artifact under review, which the session's Read denies leave readable (Story 113.10). [AST:src/pyforge/marshal/cli/challenge.py:L114]
 - `class ChallengeRefused(PyforgeError, Exception)` — A refusal the verb reports with the usage code; never a finding. [AST:src/pyforge/marshal/cli/challenge.py:L124]
 - `class RunOutcome` [AST:src/pyforge/marshal/cli/challenge.py:L129]
-- `class AuditRun` — One review the sweep makes. [AST:src/pyforge/marshal/cli/challenge.py:L862]
-- `class ReadinessResult` — What the dispatch hook journals and reports. [AST:src/pyforge/marshal/cli/challenge.py:L1262]
+- `class AuditRun` — One review the sweep makes. [AST:src/pyforge/marshal/cli/challenge.py:L904]
+- `class ReadinessResult` — What the dispatch hook journals and reports. [AST:src/pyforge/marshal/cli/challenge.py:L1304]
 
 ### `cli/dispatch.py` types
 
@@ -332,10 +336,10 @@ Every public class the extract found, by module, in source order.
 - `class Cap4VerificationResult` — Independent verify outcome for the harness-done land-only path (Story 22.17). [AST:src/pyforge/marshal/cli/dispatch.py:L361]
 - `class StructureGraphSeed` — ``_seed_dispatch_structure_graph``'s outcome for ONE dispatch (Story 77.1, CAP-282), the ``structure-graph`` twin of ``harness_profile.WireWrap``. [AST:src/pyforge/marshal/cli/dispatch.py:L880]
 - `class DispatchWorktreeResolution` — A provisioned dispatch worktree, or the refusal that stopped it (22.9). [AST:src/pyforge/marshal/cli/dispatch.py:L1728]
-- `class CycleSlugs` — The stations one drain cycle walks (Story 65.1: extracted from ``execute_fleet_cycle`` so ``factory drain --plan`` resolves them the same way). [AST:src/pyforge/marshal/cli/dispatch.py:L5119]
-- `class FollowupPlan` — What a drain campaign does about the follow-up reviews landed stories recommended (Story 73.2, CAP-281). [AST:src/pyforge/marshal/cli/dispatch.py:L5172]
-- `class StationCyclePlan` — One station's queue computation for one drain cycle (Story 65.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5390]
-- `class DispatchTicket` — The one ticket a dispatch runs on the ticket tree (marshal Story 139.2, MARSHL-CAP-159). [AST:src/pyforge/marshal/cli/dispatch.py:L5587]
+- `class CycleSlugs` — The stations one drain cycle walks (Story 65.1: extracted from ``execute_fleet_cycle`` so ``factory drain --plan`` resolves them the same way). [AST:src/pyforge/marshal/cli/dispatch.py:L5202]
+- `class FollowupPlan` — What a drain campaign does about the follow-up reviews landed stories recommended (Story 73.2, CAP-281). [AST:src/pyforge/marshal/cli/dispatch.py:L5255]
+- `class StationCyclePlan` — One station's queue computation for one drain cycle (Story 65.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5473]
+- `class DispatchTicket` — The one ticket a dispatch runs on the ticket tree (marshal Story 139.2, MARSHL-CAP-159). [AST:src/pyforge/marshal/cli/dispatch.py:L5670]
 
 ### `seed/errors.py` types
 

@@ -2295,7 +2295,7 @@ class TestRunStatus:
 
     def test_poisoned_harness_run_id_recovers_via_filesystem_discovery(self, tmp_path, capsys, monkeypatch):
         """2026-08-15, ``spec-marshal-status-harness-run-id-poisoning``
-        CAP-1: a launch-time poll timeout journals
+        CAP-1: a launch-time poll timeout (``MRS-LOOP-004``) journals
         ``harness_run_id: null`` PERMANENTLY -- reproduced live against a
         real, healthy ``pyforge-doctor`` run that reported `unknown` for
         its entire life despite a real, readable bmad-loop run directory

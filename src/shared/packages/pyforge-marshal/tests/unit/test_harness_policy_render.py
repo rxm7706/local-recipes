@@ -712,7 +712,7 @@ def test_cli_write_harness_policy_warns_when_no_counterpart_exists(tmp_path, mon
 
     from pyforge.marshal.core import status as status_core
 
-    monkeypatch.setattr(status_core, "TICKET_MODE_VERIFIED", True)
+    monkeypatch.setattr(status_core, "LOOP_HOMES_PARKED", False)
 
     from pyforge.marshal.cli.main import main
 

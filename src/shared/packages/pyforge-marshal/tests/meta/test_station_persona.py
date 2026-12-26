@@ -294,12 +294,10 @@ def test_an_activation_text_without_the_two_calls_is_named():
     ]
 
 
-# Story 139.20: the run-watch skill describes `factory attach` and `resume` as parked with the condition that ends it
-# (MARSHL-CAP-309).
 _PARK_FACTS = (
-    "`marshal factory attach` and `resume` refuse with `MRS-LOOP-019`",
+    "`marshal factory loop`, `attach` and `resume` refuse with `MRS-LOOP-019`",
     "a released bmad-loop whose ticket mode marshal has verified against its harness range",
-    "and which drives `bmad-agent-dev`",
+    "one Story that proves `factory loop` in one home",
 )
 
 

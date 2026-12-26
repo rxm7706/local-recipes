@@ -2166,7 +2166,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
                 "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
                 "_bmad-output/policy-defaults.toml",
             ),
-            "marshal Stories 3.11 and 116.4: a loop run reads marshal's tracked policy, in its initiative folder, and the "
+            "marshal Stories 3.11 and 116.4: factory loop renders marshal's tracked policy, in its initiative folder, and the "
             "wire layer reads the repo default at the root",
         ),
         "src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py": (

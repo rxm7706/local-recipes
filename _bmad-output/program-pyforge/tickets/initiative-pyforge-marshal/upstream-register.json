@@ -11,7 +11,7 @@
   {
    "id": "per-story-model-tiering",
    "gap": "bmad-loop supports only run-level model selection -- one configured adapter model applies uniformly across every story in a sprint; a per-story model key is an upstream request (PRD 7.7).",
-   "workaround": "core/spec_difficulty.py's declared-difficulty parsing plus cli/tier_routing.py's model_tier_map policy composition (Story 6.1, FR-48/FR-51/AD-19): Marshal resolves each story's declared difficulty and writes the tiered model choice into the rendered policy.toml bmad-loop itself reads, batching per-launch rather than per-story where the harness cannot honor a finer grain.",
+   "workaround": "core/spec_difficulty.py's declared-difficulty parsing plus cli/loop_run.py's model_tier_map policy composition (Story 6.1, FR-48/FR-51/AD-19): Marshal resolves each story's declared difficulty and writes the tiered model choice into the rendered policy.toml bmad-loop itself reads, batching per-launch rather than per-story where the harness cannot honor a finer grain.",
    "compensating_fr": "FR-51",
    "upstream_status": "open"
   },

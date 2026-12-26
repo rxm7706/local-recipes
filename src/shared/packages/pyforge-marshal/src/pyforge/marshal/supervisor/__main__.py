@@ -6,8 +6,8 @@ pyforge.marshal.supervisor <home> <slug> <run_id> <watched_pid> <log_path>
 [<usage_staleness_window_minutes>]`` (Story 82.5 adds the optional eleventh
 value; when it is omitted the supervisor derives the same floor itself).
 ``cli/loop_run.py`` detach-spawns exactly this invocation (via ``ProcessPort.
-spawn_detached``) as the LAST step of a successful resume
--- see that module's own docstring for why "last", after its
+spawn_detached``) as the LAST step of a successful ``marshal factory loop``
+-- see that module's own docstring for why "last", after the ``run-launch``
 outcome entry append is attempted whether or not it itself succeeded.
 
 **Order of operations (``run_supervisor``).** Read the run's own
@@ -69,7 +69,8 @@ this sidecar's OWN redirected log but the run's real ``harness.log``
 (``_HARNESS_LOG_FILENAME``, the SAME literal ``cli/loop_run.py``'s own
 ``_LOG_FILENAME`` names). If ``harness_run_id`` cannot be resolved (the
 outcome entry is missing entirely -- ``MRS-LOOP-006``'s own scenario -- or
-its ``harness_run_id`` field is ``None``/blank), a ``MRS-SUPV-003`` finding is journaled ONCE at attach (a new
+its ``harness_run_id`` field is ``None``/blank -- ``MRS-LOOP-004``'s own
+scenario), a ``MRS-SUPV-003`` finding is journaled ONCE at attach (a new
 ``kind="idle-harness-run-id-unavailable"`` observation) and the ladder is
 never evaluated for this run -- the tick loop continues heartbeat-only, per
 this story's own Always bullet: "if it is unavailable, the ladder cannot
@@ -163,7 +164,7 @@ anywhere outside the session itself. Tracked once ``harness_run_id``
 resolves: ``run_started_monotonic`` (the supervisor's own attach-time
 ``clock.monotonic()`` reading, never the run-launch journal entry's own
 timestamp -- no existing utility parses a journal ``ts`` string back into a
-comparable clock reading, and the gap between a run's mint and this
+comparable clock reading, and the gap between ``loop``'s mint and this
 attach is seconds against an hours-scale ceiling) and, per tick,
 ``current_story_key``/``story_started_monotonic`` (via
 ``HarnessPort.usage_snapshot``, updated on every OBSERVED story-key
@@ -372,9 +373,14 @@ would contradict the journal being this process's only durable write target.
 optional ``sidecars`` mapping for large, sidecar-referenced payloads, and
 quarantines any line whose ``sidecar_ref`` it cannot resolve
 (``MRS-JOURNAL-002``) -- a quarantined line never reaches ``by_kind``, so
-it is invisible to the inert-check above. An intent entry whose payload
-crosses ``core.journal.SIDECAR_THRESHOLD_BYTES`` is written as a
-``{"sidecar_ref": ...}`` placeholder (review finding, reproduced live). On the ``MRS-LOOP-006`` branch (the outcome append itself
+it is invisible to the inert-check above. This module used to supply no
+mapping at all, on the stated ground that both ``cli/loop_run.py`` payloads are
+"always small enough to inline". That was FALSE for the intent entry
+(review finding, reproduced live): ``cli/loop_run.py`` puts its whole echoed
+``preview`` -- one rendered feed key per RESOLVED story, unbounded -- into
+that payload, which crosses ``core.journal.SIDECAR_THRESHOLD_BYTES`` at
+roughly 150 stories and is then written as a ``{"sidecar_ref": ...}``
+placeholder. On the ``MRS-LOOP-006`` branch (the outcome append itself
 failed) that sidecar-referenced intent is the ONLY ownership proof on disk
 -- exactly the case the phase-widening above exists to serve. Each referenced blob is therefore read alongside the journal
 (``_sidecar_refs`` + ``FsPort.read_text``) and handed to ``fold``.
@@ -799,7 +805,9 @@ def _resolve_harness_run_id(fold_result, run_id: str) -> str | None:
     entry exists (``MRS-LOOP-006``'s own scenario: the outcome append
     itself failed, so only the intent entry -- which carries no
     ``harness_run_id`` field at all -- proves ownership) or its
-    ``harness_run_id`` field is ``None``/blank. Either way the idle ladder has no
+    ``harness_run_id`` field is ``None``/blank (``MRS-LOOP-004``'s own
+    scenario: the harness's self-minted id could not be confirmed within
+    ``loop``'s own poll window). Either way the idle ladder has no
     session/harness target to act against for this run.
 
     Checks both ``_LAUNCH_KIND`` and ``_RESUME_KIND`` (Story 3.7 review
@@ -1673,7 +1681,7 @@ def run_supervisor(
                     story_key=target.story_key,
                     run_id=harness_run_id,
                     journal_path=bmad_journal,
-                    reason=f"loop run stage boundary {boundary}",
+                    reason=f"loop stage boundary {boundary}",
                     push=True,
                 )
                 if outcome is None:

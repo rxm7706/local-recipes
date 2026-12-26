@@ -68,9 +68,9 @@ Design Notes for why this command lives here rather than in a new
 
 Story 1.7 adds a THIRD command in this same module, ``marshal preflight``
 (``add_preflight_subparser``/``run_preflight``, FR-7/FR-47/FR-52): given a
-provisioned loop home, it reports five presence/resolvability facts (harness
+provisioned loop home, it reports six presence/resolvability facts (harness
 binary + version, multiplexer backend, configured adapter + its binary,
-each verify command's resolvability, and whether
+story-feed resolvability, each verify command's resolvability, and whether
 ``main`` is checked out exactly once), copies the configured adapter's
 declared gitignored seed files into the home (real bytes, copy-when-absent,
 AD-21), and gates on the adapter's first-run acknowledgement -- recorded,
@@ -208,7 +208,9 @@ from collections.abc import Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pyforge.core import ticket_tree
 from pyforge.core.loop_home import loop_home_root
+from pyforge.core.planning_store import PlanningStoreError, execution_dir
 
 from ..adapters.fs_local import DirectoryAlreadyExistsError, FsError, LocalFs
 from ..adapters.harness_bmadloop import (
@@ -257,6 +259,10 @@ ENV_MARSHAL_STATE_HOME = "MARSHAL_STATE_HOME"
 
 _STEP_NAMES: tuple[str, ...] = ("worktree", "tier3_backlink", "symlink")
 
+#: bmad_loop's own `ACTIONABLE_STATUSES` (sprintstatus.py) -- mirrored here
+#: rather than imported, matching this module's existing AD-3 discipline of
+#: never reaching into `bmad_loop` internals directly (only via `HarnessPort`).
+_PREFLIGHT_ACTIONABLE_STATUSES = frozenset({"backlog", "ready-for-dev"})
 
 #: Story 28.3: the seed subsystem's HARD/DRIFT/INFO ladder projected onto
 #: this envelope's own presentational ERROR/WARN/INFO one. Total over
@@ -1197,7 +1203,7 @@ def _shared_git_state_findings(vcs: VcsPort, home: Path) -> tuple[list[Finding],
 def _home_currency_findings(vcs: VcsPort, home: Path, slug: str) -> tuple[list[Finding], dict]:
     """S-1.12 (FR-180): is this loop home CURRENT with main before a run starts in it?
 
-    Preflight is the chokepoint every run passes through, which is why the check
+    Preflight is the chokepoint every loop run passes through, which is why the check
     lives here and not only in the landing path. S-4.12 makes a LANDING leave the
     home current -- but a landing done by hand (`gh pr merge`, as every landing on
     2026-08-09 was) never runs that code, so relying on it alone leaves the hole
@@ -1254,6 +1260,34 @@ def _home_currency_findings(vcs: VcsPort, home: Path, slug: str) -> tuple[list[F
             )
         )
     return findings, data
+
+
+def _stories_missing_from_feed(
+    repo_root: Path, slug: str, harness: HarnessPort
+) -> tuple[Path | None, list[str] | None]:
+    """The feed bmad-loop reads for ``slug`` and every actionable story of the ticket tree it does not hold as
+    actionable, by story identity (``core.identity.normalize``), in tree order. ``None`` in place of the list when
+    either side cannot be read: this check then has nothing to compare and says nothing."""
+    try:
+        feed_path = harness.story_feed_path(repo_root, execution_dir(repo_root, slug))
+        feed_rows = harness.feed_story_statuses(feed_path)
+        tree_rows = ticket_tree.read_statuses(repo_root, slug)
+    except HarnessError, PlanningStoreError, ticket_tree.TicketTreeError:
+        return None, None
+
+    def key(raw: str) -> identity.StoryKey | None:
+        try:
+            return identity.normalize(raw)
+        except MalformedStoryKeyError:
+            return None
+
+    held = {key(raw) for raw, state in feed_rows if state in _PREFLIGHT_ACTIONABLE_STATUSES}
+    missing = [
+        row.ref
+        for row in tree_rows
+        if row.status in _PREFLIGHT_ACTIONABLE_STATUSES and (story := key(row.ref)) is not None and story not in held
+    ]
+    return feed_path, missing
 
 
 def run_preflight(
@@ -1530,11 +1564,43 @@ def run_preflight(
 
     # --- story feed -------------------------------------------------------------
     # Story 139.7 (MARSHL-CAP-309): the released bmad-loop reads a story feed
-    # the ticket tree does not write, so a parked home has none to check. The
-    # one parked finding says so (WARN: a parked, otherwise sound home exits 0).
-    if not status.TICKET_MODE_VERIFIED:
+    # the ticket tree does not write, so while the loop homes are parked its
+    # check and the drift check it gates give way to the one parked finding
+    # (WARN: a parked, otherwise sound home exits 0).
+    feed_error: str | None = None
+    if status.LOOP_HOMES_PARKED:
         data["story_feed"] = {"parked": True, "reason": status.PARKED_REASON}
         findings.append(status.parked_finding())
+    else:
+        feed_error = harness.story_feed_error(home)
+        data["story_feed"] = {"resolvable": feed_error is None, "error": feed_error}
+        if feed_error is not None:
+            findings.append(Finding(code="MRS-PREFLIGHT-005", severity=Severity.ERROR, message=feed_error))
+
+    # --- the loop home's story feed against the ticket tree ----------------------
+    # `story_feed_error` above only proves the feed bmad-loop reads PARSES -- it
+    # says nothing about whether the feed still agrees with the ticket tree
+    # `marshal factory dispatch` reads. A stale feed is no error in bmad-loop:
+    # it silently omits stories, so `bmad-loop run` reports "no actionable
+    # stories" with no error at all. WARN, never blocking.
+    if not status.LOOP_HOMES_PARKED and feed_error is None and repo_root is not None:
+        feed_path, missing = _stories_missing_from_feed(repo_root, slug, harness)
+        if missing is not None:
+            data["story_feed"]["tier3_drift"] = missing
+        if missing:
+            findings.append(
+                Finding(
+                    code="MRS-PREFLIGHT-016",
+                    severity=Severity.WARN,
+                    message=(
+                        "the story feed bmad-loop reads (Tier-3) is stale against the ticket tree: "
+                        f"{len(missing)} actionable stor{'y is' if len(missing) == 1 else 'ies are'} "
+                        f"missing (e.g. {missing[0]!r}) -- `marshal factory loop` will silently see fewer "
+                        "stories than `marshal factory dispatch` does"
+                    ),
+                    path=str(feed_path),
+                )
+            )
 
     # --- verify commands ---------------------------------------------------------
     verify_entries: list[dict[str, object]] = []
@@ -1869,7 +1935,11 @@ def _render_text_preflight(data: Mapping[str, object], findings: tuple[Finding, 
         adapter = data["adapter"]
         lines.append(f"adapter: name={adapter['name']!r} binary_present={adapter['binary_present']}")
     if "story_feed" in data:
-        lines.append(f"story_feed: parked ({status.PARKED_CODE})")
+        story_feed = data["story_feed"]
+        if story_feed.get("parked"):
+            lines.append(f"story_feed: parked ({status.PARKED_CODE})")
+        else:
+            lines.append(f"story_feed: resolvable={story_feed['resolvable']} error={story_feed['error']!r}")
     if "verify_commands" in data:
         lines.append("verify_commands:")
         for entry in data["verify_commands"]:

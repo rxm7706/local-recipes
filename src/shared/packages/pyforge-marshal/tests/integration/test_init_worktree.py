@@ -19,6 +19,7 @@ from pathlib import Path
 
 import pytest
 
+from pyforge.marshal.adapters.harness_bmadloop import BmadLoopHarness
 from pyforge.marshal.adapters.vcs_git import GitVcs
 from pyforge.marshal.cli import config as marshal_config
 from pyforge.marshal.cli.main import main
@@ -204,6 +205,23 @@ def test_homes_end_to_end_two_clean_worktrees_then_a_real_desync(tmp_path, monke
     assert beta_row["desynced"] is False  # unaffected by acme's own tampering
 
 
+def _seed_bmad_config_and_story_feed(project: Path) -> None:
+    """A real BMAD config and a real, valid, empty story feed at the path the installed ``bmad_loop`` resolves from
+    it: the TOP-LEVEL ``_bmad-output/implementation-artifacts``, which ``marshal init`` makes a link to the project's
+    Tier-3 store, so the feed lands in that store."""
+    bmad_dir = project / "_bmad" / "bmm"
+    bmad_dir.mkdir(parents=True, exist_ok=True)
+    (bmad_dir / "config.yaml").write_text(
+        "implementation_artifacts: '{project-root}/_bmad-output/implementation-artifacts'\n"
+        "planning_artifacts: '{project-root}/_bmad-output/planning'\n",
+        encoding="utf-8",
+    )
+    feed_dir = project / "_bmad-output" / "implementation-artifacts"
+    feed_dir.mkdir(parents=True, exist_ok=True)
+    feed = BmadLoopHarness().story_feed_path(project, feed_dir)
+    feed.write_text("development_status: {}\n", encoding="utf-8")
+
+
 def _findings_besides_the_parked_homes(out: str) -> list[str]:
     """The finding lines of a preflight's text other than ``MRS-LOOP-019``, which every preflight reports while the
     loop homes are parked (Story 139.7; DW-marshal-139-21-2)."""
@@ -212,14 +230,15 @@ def _findings_besides_the_parked_homes(out: str) -> list[str]:
         return []
     found = [line.strip() for line in lines[lines.index("findings:") + 1 :] if line.startswith("  ")]
     parked = "MRS-LOOP-019 [warn] the loop homes are parked"
-    return [line for line in found if status_core.TICKET_MODE_VERIFIED or not line.startswith(parked)]
+    return [line for line in found if not (status_core.LOOP_HOMES_PARKED and line.startswith(parked))]
 
 
 @pytest.mark.slow
 def test_preflight_end_to_end_converges_seeds_and_acknowledges(tmp_path, monkeypatch, capsys):
     """Story 1.7: a real end-to-end ``marshal preflight`` pass -- the real
     ``bmad-loop --version`` subprocess call, the real installed
-    ``bmad_loop.adapters.profile``/``multiplexer`` reads, a real ``shutil.copy2`` seed-file copy, and a
+    ``bmad_loop.adapters.profile``/``multiplexer``/``bmadconfig``/
+    ``sprintstatus`` reads, a real ``shutil.copy2`` seed-file copy, and a
     real machine-scoped acknowledgement file -- proving what
     ``tests/unit/test_init.py``'s ``FakeHarness`` cannot: the REAL adapters
     wired together converge to exit 0 and stay well under NFR-14's 10s
@@ -242,6 +261,7 @@ def test_preflight_end_to_end_converges_seeds_and_acknowledges(tmp_path, monkeyp
     capsys.readouterr()
 
     home = loop_home_root / slug
+    _seed_bmad_config_and_story_feed(home)
     # Story 6.3's own MRS-ADP-003 (projection conformance, now an
     # unconditional `run_preflight` step) expects the canonical skill tree
     # to exist in the home -- a real git-worktree-provisioned loop home
@@ -262,9 +282,9 @@ def test_preflight_end_to_end_converges_seeds_and_acknowledges(tmp_path, monkeyp
     # line carried (0.11.0) went stale when the environment moved to 0.12.0.
     assert f"harness_version: {importlib.metadata.version('bmad-loop')}" in first_out
     assert "adapter: name='claude' binary_present=True" in first_out
-    # The feed line is there exactly while the loop homes are parked (Story 139.7).
-    feed_line = f"story_feed: parked ({status_core.PARKED_CODE})"
-    assert (feed_line in first_out.splitlines()) is not status_core.TICKET_MODE_VERIFIED
+    # While the loop homes are parked the feed is reported parked, never resolved (Story 139.7).
+    feed_line = f"story_feed: parked ({status_core.PARKED_CODE})" if status_core.LOOP_HOMES_PARKED else None
+    assert (feed_line in first_out.splitlines()) if feed_line else ("story_feed: resolvable=True" in first_out)
     assert "main_checked_out_once: True" in first_out
     assert "first_run_acknowledged: True" in first_out
 

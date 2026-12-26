@@ -50,7 +50,7 @@ class ResolvedStage:
 
 @dataclass(frozen=True)
 class TierLaunchResolution:
-    """Launch-time tier routing outcome journaled by dispatch."""
+    """Launch-time tier routing outcome journaled by loop and dispatch."""
 
     stages: dict[str, ResolvedStage]
     harness_profile: str | None
@@ -182,7 +182,7 @@ def resolve_tier_difficulty(
 ) -> str | None:
     """Map a story difficulty to a ``model_tier_map`` key (FR-51).
 
-    A loop home's policy render keeps the Story 6.1 rule: an unmapped declared difficulty applies
+    Loop keeps the Story 6.1 rule: an unmapped declared difficulty applies
     no override. Factory dispatch may fall back to ``default``/``medium``/
     ``standard``/first-key when ``allow_unmapped_fallback`` is true.
     """

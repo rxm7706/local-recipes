@@ -27,11 +27,12 @@ def test_registered_codes_contains_the_real_codes():
     add MRS-GATE-001/002/003/004/005. Story 2.4's
     core/gate.py::classify_doc_only_declaration adds MRS-GATE-006. Story
     3.2's core/journal.py::fold adds MRS-JOURNAL-001/002. Story 3.3's
-    cli/loop_run.py adds MRS-LOOP-001/002/003/006. Story 3.4's
+    cli/loop_run.py adds MRS-LOOP-001/002/003/004/005/006. Story 3.4's
     cli/loop_run.py adds MRS-LOOP-007. Story
     3.5's supervisor/__main__.py adds a NEW area, MRS-SUPV-001/002/003, and
     cli/loop_run.py adds MRS-LOOP-008. Story 3.6's
-    supervisor/__main__.py adds MRS-SUPV-004/005/006 to the same area. Story 3.7's
+    supervisor/__main__.py adds MRS-SUPV-004/005/006 to the same area, and
+    cli/loop_run.py adds MRS-LOOP-009. Story 3.7's
     supervisor/__main__.py adds MRS-SUPV-007 to the same area, and
     cli/loop_run.py adds MRS-LOOP-010/011/012. Story 3.8's
     supervisor/__main__.py adds MRS-SUPV-008 to the same area. Story 3.9
@@ -89,6 +90,7 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-PREFLIGHT-002",
             "MRS-PREFLIGHT-003",
             "MRS-PREFLIGHT-004",
+            "MRS-PREFLIGHT-005",
             "MRS-PREFLIGHT-006",
             "MRS-PREFLIGHT-007",
             "MRS-PREFLIGHT-008",
@@ -109,9 +111,12 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-LOOP-001",
             "MRS-LOOP-002",
             "MRS-LOOP-003",
+            "MRS-LOOP-004",
+            "MRS-LOOP-005",
             "MRS-LOOP-006",
             "MRS-LOOP-007",
             "MRS-LOOP-008",
+            "MRS-LOOP-009",
             "MRS-SUPV-001",
             "MRS-SUPV-002",
             "MRS-SUPV-003",
@@ -186,6 +191,9 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-CHECK-004",
             "MRS-CHECK-005",
             "MRS-CHECK-006",
+            "MRS-LOOP-013",
+            "MRS-LOOP-014",
+            "MRS-LOOP-015",
             "MRS-ADP-001",
             "MRS-ADP-002",
             "MRS-ADP-003",
@@ -443,6 +451,7 @@ def test_registered_codes_contains_the_real_codes():
             # unloadable packaged seed manifest. WARN, the same tier and the
             # same reason as the two Story 28.2 codes above.
             "MRS-PREFLIGHT-015",
+            "MRS-PREFLIGHT-016",
             "MRS-PREFLIGHT-017",
             # Story 28.15 (scope-violation enforcement mode, policy-declared,
             # default warn, CAP-17): MRS-GATE-012/013 are the warn-mode

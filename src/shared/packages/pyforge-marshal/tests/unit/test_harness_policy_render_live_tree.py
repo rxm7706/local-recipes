@@ -62,7 +62,7 @@ def test_cli_writes_the_harness_policy_via_the_convention_layer_once_unparked(tm
     from pyforge.marshal.cli.main import main
     from pyforge.marshal.core import status as status_core
 
-    monkeypatch.setattr(status_core, "TICKET_MODE_VERIFIED", True)
+    monkeypatch.setattr(status_core, "LOOP_HOMES_PARKED", False)
     rc = main(
         [
             "config",

@@ -124,7 +124,7 @@ def _compose_effective(slug: str) -> policy_core.EffectivePolicy:
 
 
 def _render_policy_step(slug: str, home: Path, findings: list[Finding]) -> RefreshStep:
-    if not status_core.TICKET_MODE_VERIFIED:
+    if status_core.LOOP_HOMES_PARKED:
         # Story 139.7 (MARSHL-CAP-309): no verb writes a bmad-loop
         # policy while the homes are parked; the step is skipped with the reason,
         # and the fast-forward is not reported incomplete for it.

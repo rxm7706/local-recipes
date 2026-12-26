@@ -70,7 +70,8 @@ pre-provisioning gates, plus a pre-I/O slug-shape gate: ``MRS-PREFLIGHT-001``
 (the harness's ``--version`` is outside the declared ``>=0.9.0,<0.10`` range,
 or could not be determined at all), ``MRS-PREFLIGHT-003`` (no multiplexer
 backend is available), ``MRS-PREFLIGHT-004`` (the configured adapter cannot
-be resolved, or its binary is not on ``PATH``), ``MRS-PREFLIGHT-006`` (a configured
+be resolved, or its binary is not on ``PATH``), ``MRS-PREFLIGHT-005`` (the
+story feed is missing or unparseable), ``MRS-PREFLIGHT-006`` (a configured
 verify command's executable is not on ``PATH``), ``MRS-PREFLIGHT-007``
 (``main`` is checked out in more than one worktree, or that could not be
 verified), ``MRS-PREFLIGHT-008`` (the configured adapter's first-run
@@ -159,36 +160,59 @@ not valid JSON, or whose decoded value is not itself a JSON object). Both
 classify ``Verdict.UNEVALUABLE`` (AD-8): a quarantined line's own story key
 and decision domain could not be evaluated, never a gate that failed --
 see ``core/verdict.py``. Story 3.3's ``cli/loop_run.py`` (``marshal factory
-attach``/``resume``, FR-9/FR-17) adds the ``MRS-LOOP-*`` area:
-``MRS-LOOP-001`` (a malformed project slug, checked before any I/O -- the same
-pre-I/O shape gate every sibling command's own
+loop``/``attach``, FR-9/FR-17) adds the registry's ninth real caller and its
+own six codes: ``MRS-LOOP-001`` (a malformed project slug, checked before
+any I/O -- the same pre-I/O shape gate every sibling command's own
 ``MRS-INIT-001``/``MRS-PREFLIGHT-010``/``MRS-TEARDOWN-001`` applies),
 ``MRS-LOOP-002`` (the loop home is not provisioned -- ``fs.is_dir(home)`` is
 ``False``, its Tier-3 backlink is absent, or that backlink dangles),
-``MRS-LOOP-003`` (nothing is running, so a retry is safe -- the exec failed to
-launch at all, or creating the run directory or journaling the ``intent``
-failed before it; each site's own message names which one it was), and
-``MRS-LOOP-006`` (the detached launch itself SUCCEEDED, but its ``outcome``
-entry could not be journaled -- a live process now exists, unaccounted for in
-the journal, so a caller must never treat it as safe to retry).
-``MRS-LOOP-001`` classifies ``Verdict.UNEVALUABLE``, the same tier as every
-sibling pre-I/O shape gate: Marshal cannot determine what to launch.
-``MRS-LOOP-002``/``003`` classify ``Verdict.ERROR``, the same tier as every
-other real-precondition-checked-and-failed code
+``MRS-LOOP-003`` (nothing is running, so a retry is safe -- either NO harness
+process was started, or (Story 82.7) one was started and exited before its
+starting line appeared, the message quoting the tail of ``harness.log`` --
+covers ``loop``'s detached launch, ``run_foreground``'s synchronous one, and
+``attach``'s exec failing to launch at all (a missing binary, a launch-time
+``OSError``), AND ``run_loop``'s two pre-spawn filesystem setup failures,
+creating the run directory and journaling the ``intent``, which abort before
+``HarnessPort.launch_loop`` is ever called. Review finding, Blind Hunter: the
+earlier wording said "could not be LAUNCHED at all", which was false for
+those latter two of its six emit sites. One code serves them all because
+they share the property a caller acts on -- nothing is running, so a retry
+is safe -- and each site's own message names which one it was), ``MRS-LOOP-004`` (the
+harness's own self-minted ``harness_run_id`` could not be recovered within
+``loop``'s bounded poll window -- the detached spawn itself still
+succeeded), ``MRS-LOOP-005`` (the story feed is missing or unparseable --
+``HarnessPort.story_feed_error`` returned non-``None``), and ``MRS-LOOP-006``
+(the detached spawn itself SUCCEEDED, but its ``outcome`` entry could not be
+journaled -- review finding, Blind Hunter, verified live: this case
+originally reused ``MRS-LOOP-003``, conflating "never launched, safe to
+retry" with "a live process now exists, unaccounted for in the journal" --
+a caller treating either alike as safe-to-retry could double-spawn a second
+concurrent run). ``MRS-LOOP-001`` classifies ``Verdict.UNEVALUABLE``, the
+same tier as every sibling pre-I/O shape gate: Marshal cannot determine what
+to launch. ``MRS-LOOP-002``/``003``/``005`` classify ``Verdict.ERROR``, the
+same tier as every other real-precondition-checked-and-failed code
 (``MRS-INIT-003/004/005``, ``MRS-PREFLIGHT-001``-``009``,
 ``MRS-TEARDOWN-002/003``): a real operation was attempted (or a real
 precondition was checked) and did not converge, never "could not evaluate".
-``MRS-LOOP-006`` classifies ``Verdict.WARN``, the SAME tier AD-21's amendment
-(F-17) already assigns a lone unclosed journal ``intent`` generally ("an
-unclosed intent... stays open and is reported... classifies WARN, not
-error... escalating it is an operator decision, never automatic"): a launch
-that already succeeded is never re-classified as a failure over a paper-trail
-gap. Story 3.4 (the supervisor's own process lifecycle, AD-9/AD-20/AD-25) adds
-``MRS-LOOP-007`` (``ProcessPort.spawn_detached`` raised ``ProcessError``
-spawning the supervisor sidecar, after the harness itself already launched
-successfully). It classifies ``Verdict.WARN``, the same tier as
-``MRS-LOOP-006`` and for the identical reason -- here "no supervisor is
-watching this run" rather than "the outcome entry could not be journaled." Story 3.5's
+``MRS-LOOP-004``/``006`` classify ``Verdict.WARN``, the same tier as
+``MRS-POLICY-005``/``MRS-PREFLIGHT-011``/``MRS-GATE-004`` -- and, for
+``006`` specifically, the SAME tier AD-21's amendment (F-17) already assigns
+a lone unclosed journal ``intent`` generally ("an unclosed intent... stays
+open and is reported... classifies WARN, not error... escalating it is an
+operator decision, never automatic"): a launch that already succeeded is
+never re-classified as a failure over a paper-trail gap this codebase's own
+architecture already treats as WARN system-wide. A malformed raw feed key
+surfaces via the EXISTING ``MRS-IDENT-001`` (``core/identity.py``, already
+``Verdict.UNEVALUABLE``) -- no new code was needed for that scenario, per
+this story's own spec. Story 3.4's ``cli/loop_run.py`` (the supervisor's own
+process lifecycle, AD-9/AD-20/AD-25) adds a SEVENTH code to the SAME
+caller: ``MRS-LOOP-007`` (``ProcessPort.spawn_detached`` raised
+``ProcessError`` spawning the supervisor sidecar, after the harness itself
+already launched successfully). It classifies ``Verdict.WARN``, the same
+tier as ``MRS-LOOP-006`` and for the identical reason: a live,
+already-launched process is never re-classified as a failure over a
+paper-trail gap -- here "no supervisor is watching this run" rather than
+"the outcome entry could not be journaled." Story 3.5's
 ``supervisor/__main__.py`` (idle-strand detection, AD-9/AD-20) adds the
 registry's tenth real caller and a NEW area, ``MRS-SUPV-*``, its own three
 codes: ``MRS-SUPV-001`` (the idle ladder's ``nudge`` rung resolved no
@@ -200,18 +224,18 @@ possibly-still-wedged original pid rather than crashing), and
 ``MRS-SUPV-003`` (the run-launch outcome entry's ``harness_run_id`` field
 is unavailable, so the ladder cannot act at all for this run -- journaled
 once at attach; the tick loop continues heartbeat-only). All three
-classify ``Verdict.WARN``, the same tier as ``MRS-LOOP-006``/
+classify ``Verdict.WARN``, the same tier as ``MRS-LOOP-004``/``006``/
 ``007``: each names a DEGRADED-but-still-supervised condition (a nudge that
 could not be delivered, a stop-and-retry that could not complete, a ladder
 that cannot act at all) over a run that is never itself invalidated by it.
-The same story adds ``MRS-LOOP-008`` to ``cli/loop_run.py``
+The same story adds an EIGHTH code to ``cli/loop_run.py``: ``MRS-LOOP-008``
 (composing the project-policy layer to resolve the supervisor's own
 ``idle_threshold_minutes`` produced one or more ``MRS-POLICY-*`` findings).
 It exists specifically so those findings reach the operator WITHOUT
 inheriting their ``Verdict.UNEVALUABLE`` classification (review finding):
 they are raised by ``core/policy.py`` for a command -- ``marshal config``
 -- whose entire job IS the policy, where "the policy could not be
-evaluated" is the correct verdict. In ``run_resume`` the policy is a supplementary
+evaluated" is the correct verdict. In ``loop`` the policy is a supplementary
 input consulted AFTER the harness has already launched, so re-using their
 own tier would exit ``1`` over a live, running, supervised process and
 invite a retrying caller to double-dispatch the story. ``MRS-LOOP-008``
@@ -239,7 +263,14 @@ ceilings remain the binding constraint). All three classify
 ``Verdict.WARN``, the same tier as the story's own ``MRS-SUPV-001/002/003``
 and every DEGRADED-but-still-supervised condition this area already
 registers -- a budget warning, a failed stop, or stale evidence never
-itself invalidates the run's supervision.
+itself invalidates the run's supervision. The same story adds a NINTH code
+to ``cli/loop_run.py``: ``MRS-LOOP-009`` (FR-14's own non-blocking preflight
+advisory -- a resolved story's spec size or prior-attempt history in this
+loop home's own past runs suggests it is likely to exceed budget). It
+classifies ``Verdict.WARN`` for the same reason ``MRS-LOOP-004``/``006``/
+``007``/``008`` do: a heads-up about a story about to run is never a
+launch precondition, and never re-classifies an otherwise-clean launch as a
+failure.
 
 Story 3.7 (escalation, deferral, and resume, AD-9/AD-34/AD-45,
 FR-15/16/17) adds a TWELFTH code to ``supervisor/__main__.py``'s own
@@ -250,14 +281,14 @@ notify is fully best-effort and registers no finding at all). It classifies
 still-supervised condition (the escalation was detected and journaled
 regardless; only the durable marker's own write failed) never itself
 invalidates the detach. The same story adds two more codes to
-``cli/loop_run.py``'s own caller: ``MRS-LOOP-010`` (``run_resume``
+``cli/loop_run.py``'s own caller: ``MRS-LOOP-010`` (``marshal factory resume``
 refused -- a live ``run_status_snapshot`` read classified
 ``EscalationStatus.UNRESOLVED`` before any spawn) and ``MRS-LOOP-011``
 (``run_resume`` refused -- no resumable Marshal run exists for
 the slug, or the one found could not have its ``harness_run_id`` recovered
 from its own journal). Both classify
 ``Verdict.ERROR``, the same tier as every other real-precondition-checked-
-and-failed code on this caller (``MRS-LOOP-002/003``): a real refusal
+and-failed code on this caller (``MRS-LOOP-002/003/005``): a real refusal
 gate ran and blocked the resume, never "could not evaluate" and never a
 degraded-but-proceeding launch.
 
@@ -728,6 +759,41 @@ an exit-code-changing finding, which is withheld and re-reported at this
 tier, once per affected home. Both name the patches they degraded; every
 degraded entry reports ``done: null``, never a fabricated ``false``.
 
+Story 6.1 (profile-driven adapter selection, project-scoped, FR-48/FR-51/
+AD-19) adds two more codes to ``cli/loop_run.py``'s own ``MRS-LOOP-*`` area:
+``MRS-LOOP-013`` (a resolved in-scope story's own tracked spec declares a
+``difficulty:`` frontmatter key in a form ``core.spec_difficulty.
+parse_declared_difficulty`` does not support -- the multi-line YAML block
+form, ``DifficultyParseError`` -- that story is treated as undeclared for
+governance purposes, but the gap is reported rather than silently
+absorbed) and ``MRS-LOOP-014`` (the loop home's own configured adapter name
+could not be resolved to a real profile -- ``HarnessPort.adapter_binary``
+raised ``HarnessError`` for an unknown/unrecognized adapter). Both classify
+``Verdict.WARN``/``Verdict.UNEVALUABLE`` respectively (``MRS-LOOP-013``
+alongside this area's own 004/006/007/008/009/012 "reported, never blocks
+an already-in-flight launch" paper-trail-gap tier: the launch's own model
+resolution degrades to "no override" for that one story, exactly as an
+undeclared difficulty already does, and every other story in the batch is
+unaffected; ``MRS-LOOP-014`` at the SAME tier ``MRS-GATE-009``'s own
+"Marshal could not evaluate this at all" reasoning uses, per the spec's own
+explicit "Verdict.UNEVALUABLE, never a crash" wording for this exact
+scenario -- distinct from ``MRS-LOOP-002``/``003``/``005``'s ERROR tier
+because an unresolvable adapter name is a configuration fact Marshal cannot
+determine, not a real precondition that was checked and failed) -- see
+``core/verdict.py``.
+
+A review pass on Story 6.1 found the resolved model tiering was journaled
+and reported but never actually reached the loop home's own
+``.bmad-loop/policy.toml`` -- the file ``bmad-loop run`` (the process this
+same launch spawns) actually reads -- so the launched process could apply a
+DIFFERENT model tier than the one this run's own outcome entry claimed.
+The fix persists the resolved policy via ``write_policy_toml`` once the
+adapter itself resolves; ``MRS-LOOP-015`` (``Verdict.WARN``, alongside
+013/007's identical "reported, never blocks an already-viable launch"
+tier) covers the one failure mode that write can still hit -- an
+unwritable loop home -- degrading to whatever policy was already on disk
+rather than aborting the launch.
+
 Story 5.9 ("a story finished by hand is not invisible to the ledger",
 AD-5/AD-6/AD-29/AD-33) adds the fourteenth real caller's own new codes to
 ``cli/deploy.py``'s existing ``MRS-DEPLOY-*`` area for `marshal deploy
@@ -858,21 +924,22 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # Story 2.1's cli/gate.py/core/gate.py add the seventh real caller's five codes.
 # Story 2.4's core/gate.py::classify_doc_only_declaration adds a sixth code.
 # Story 3.2's core/journal.py::fold adds the eighth real caller's two codes.
-# Story 3.3's cli/loop_run.py adds the MRS-LOOP-* area: 001/002/003, and 006
-# ("launched but its outcome could not be journaled", split off 003's "never
-# launched, safe to retry").
-# Story 3.4's cli/loop_run.py adds MRS-LOOP-007 (the supervisor sidecar could
-# not be spawned).
+# Story 3.3's cli/loop_run.py adds the ninth real caller's SIX codes (MRS-LOOP-006
+# joined 001-005 in review, splitting "launched but its outcome could not be
+# journaled" off MRS-LOOP-003's "never launched, safe to retry").
+# Story 3.4's cli/loop_run.py adds a SEVENTH code to the same caller,
+# MRS-LOOP-007 (the supervisor sidecar could not be spawned).
 # Story 3.5's supervisor/__main__.py adds the tenth real caller's own NEW
 # area, MRS-SUPV-* (three codes: nudge-send failure, stop/resume failure,
-# harness-run-id-unavailable), and cli/loop_run.py's MRS-LOOP-008
+# harness-run-id-unavailable), and an EIGHTH cli/loop_run.py code, MRS-LOOP-008
 # (the project-policy layer produced findings while resolving the
 # supervisor's idle threshold, over an already-live launch).
 # Story 3.6's supervisor/__main__.py adds three more MRS-SUPV-* codes
-# (budget-warn, budget-stop failure, stale usage evidence).
+# (budget-warn, budget-stop failure, stale usage evidence), and cli/loop_run.py
+# adds a NINTH code, MRS-LOOP-009 (the FR-14 preflight advisory).
 # Story 3.7's supervisor/__main__.py adds a SEVENTH MRS-SUPV-* code,
 # MRS-SUPV-007 (the mandatory escalation file-marker write failed), and
-# cli/loop_run.py adds MRS-LOOP-010 (resume
+# cli/loop_run.py adds a TENTH, ELEVENTH and TWELFTH code: MRS-LOOP-010 (resume
 # refused: unresolved escalation), MRS-LOOP-011 (resume refused: no
 # resumable run) and MRS-LOOP-012 (resume proceeding without having been
 # able to read the run's live status at all -- added in review).
@@ -1013,6 +1080,12 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # MRS-CHECK-003 (one registry-self-reported gap -- an undeclared or
 # untasked detector) both at ERROR; MRS-CHECK-004 (one detector reported
 # status == "unknown", could not run) at UNEVALUABLE.
+# Story 6.1 (profile-driven adapter selection, project-scoped, FR-48/FR-51/
+# AD-19) adds two more MRS-LOOP-* codes: MRS-LOOP-013 (a resolved story's own
+# declared difficulty was malformed -- DifficultyParseError -- treated as
+# undeclared, reported) at WARN, and MRS-LOOP-014 (the configured adapter
+# name could not be resolved -- HarnessError from adapter_binary) at
+# UNEVALUABLE.
 # Story 6.2 (skill-tree projection, FR-41, AD-12/AD-36) adds the fifteenth
 # real caller's own NEW area, MRS-ADP-* (ten codes): MRS-ADP-001/002
 # (malformed --slug / loop home not provisioned, mirroring MRS-LOOP-001/
@@ -1020,15 +1093,15 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # `.agents/skills`, does not exist in the loop home) at ERROR; MRS-ADP-004 (HarnessPort.
 # adapter_skill_trees failed -- unimportable bmad_loop or an unreadable
 # profile overlay) and MRS-ADP-005 (the resolved platform has no declared
-# projection-mechanism table row) both at UNEVALUABLE, the
-# "Marshal cannot determine" tier; MRS-ADP-006/008 (a
+# projection-mechanism table row) both at UNEVALUABLE, mirroring
+# MRS-LOOP-014's "Marshal cannot determine" tier; MRS-ADP-006/008 (a
 # specific tree's create/repoint or stale-removal I/O failed) both at
 # ERROR, isolated per tree; MRS-ADP-007 (a structural conflict -- real
 # content occupies a projection path, or an existing symlink points
 # somewhere other than canonical -- refused, never destroyed) at WARN;
 # MRS-ADP-009/010 (a malformed skill-projection.json manifest / the
-# manifest write itself failed) both at WARN, the
-# "degrades, never blocks an otherwise-viable operation" tier.
+# manifest write itself failed) both at WARN, mirroring MRS-LOOP-015's
+# "degrades, never blocks an otherwise-viable operation" precedent.
 #
 # A review pass on Story 6.2 added MRS-ADP-011 (WARN, same "skip this one
 # tree, never abort the run" tier as 005/007): an adapter-declared
@@ -1068,8 +1141,9 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # UNEVALUABLE, the same pre-I/O shape-gate tier as MRS-STATUS-003's own
 # "a required companion argument is missing" precedent. MRS-ADP-014
 # (`HarnessPort.adapter_probe` raised `HarnessError` -- an unknown adapter
-# name or an unimportable `bmad_loop`) classifies UNEVALUABLE -- a
-# configuration fact Marshal cannot determine,
+# name or an unimportable `bmad_loop`) classifies UNEVALUABLE, the same
+# tier as MRS-LOOP-014's own "an adapter name could not be resolved to a
+# real profile" reasoning -- a configuration fact Marshal cannot determine,
 # never a real precondition that was checked and failed. MRS-ADP-015
 # (writing the machine-scoped probe record failed -- `RecordPort.
 # write_redacted_atomic` raised `FsError`) classifies ERROR, the same tier
@@ -1299,9 +1373,11 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # repair after it) retired with the ledger write, their numbers not reused.
 #
 # Story 3.12 (retry escalation, AD-26, the `spec-adaptive-model-tiering`
-# Spec's own CAP-2) adds `MRS-LOOP-016`: the
+# Spec's own CAP-2) adds a THIRTEENTH `MRS-LOOP-*` code, `MRS-LOOP-016`: the
 # atomic write of the resumed run's floor-raised `[adapter].model` (Story
-# 3.12's own `write_policy_document`) failed -- `Verdict.WARN`: the resume is already viable by the time
+# 3.12's own `write_policy_document`) failed -- mirroring `MRS-LOOP-015`'s
+# identical "a best-effort policy-toml persistence step failed" precedent at
+# the SAME `Verdict.WARN` tier: the resume is already viable by the time
 # this step runs (the live escalation-refusal gate already passed), so a
 # lost floor-raise degrades the run to "resumed on the un-escalated model,"
 # never a reason to abort an otherwise-viable resume.
@@ -1378,6 +1454,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-PREFLIGHT-002",
         "MRS-PREFLIGHT-003",
         "MRS-PREFLIGHT-004",
+        "MRS-PREFLIGHT-005",
         "MRS-PREFLIGHT-006",
         "MRS-PREFLIGHT-007",
         "MRS-PREFLIGHT-008",
@@ -1398,9 +1475,12 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-LOOP-001",
         "MRS-LOOP-002",
         "MRS-LOOP-003",
+        "MRS-LOOP-004",
+        "MRS-LOOP-005",
         "MRS-LOOP-006",
         "MRS-LOOP-007",
         "MRS-LOOP-008",
+        "MRS-LOOP-009",
         "MRS-SUPV-001",
         "MRS-SUPV-002",
         "MRS-SUPV-003",
@@ -1475,6 +1555,9 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-CHECK-004",
         "MRS-CHECK-005",
         "MRS-CHECK-006",
+        "MRS-LOOP-013",
+        "MRS-LOOP-014",
+        "MRS-LOOP-015",
         "MRS-ADP-001",
         "MRS-ADP-002",
         "MRS-ADP-003",
@@ -1782,7 +1865,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # landed on — the model override is dropped, the harness's own
         # default applies. The dispatch engine's own counterpart to
         # adapters/harness_bmadloop.py::render_policy_toml's same guard on
-        # the bmad-loop policy render. Widened by Story 51.5 (CAP-253): also fires when
+        # the loop engine. Widened by Story 51.5 (CAP-253): also fires when
         # the model is catalogued under NO provider at all and is not one
         # of the harness's own default/alias ids (`sonnet`/`opus`/`haiku`)
         # — a genuinely foreign or mistyped model id must not reach a live
@@ -1921,11 +2004,13 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # text is nested too deep to read -- ERROR, exit before verify/land, as MRS-DISP-063 does, and the landing that
         # ends a run is refused too (bug 142.7).
         "MRS-DISP-074",
-        # Story 28.2, the same layer in a loop home: bmad-loop -- not marshal
-        # -- launches the coding CLI there, so the layer reaches it only through
-        # a profile overlay. When that overlay does not apply, this reports what
-        # did NOT happen (WARN, the MRS-LOOP-006/007/008 advisory tier) instead
-        # of leaving the operator to believe the run was compressed.
+        # Story 28.2, the same layer on the OTHER engine: `marshal factory
+        # loop` launches `bmad-loop run`, and bmad-loop -- not marshal --
+        # launches the coding CLI, so marshal's harness-seam wrapper has no
+        # command to wrap there. Enabling the wire layer for a loop run
+        # therefore reports what did NOT happen (WARN, the
+        # MRS-LOOP-004/006/007/008/009 advisory tier) instead of leaving
+        # the operator to believe a bmad-loop run was compressed.
         "MRS-LOOP-017",
         # Story 28.3 (Genesis seeds the token-economy kit,
         # SPEC-marshal-token-economy CAP-3/CAP-4): `run_preflight` provisions
@@ -1944,6 +2029,12 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # MRS-LOOP-017. A home with every layer off raises nothing at all:
         # there is no degradation to report about a layer nobody enabled.
         "MRS-PREFLIGHT-015",
+        # MRS-PREFLIGHT-016 -- the Tier-3 story feed `marshal factory
+        # loop`/bmad-loop reads is stale against the ticket tree `marshal
+        # factory dispatch` reads (an actionable story of the tree missing
+        # from the feed). WARN, never blocking: the smoke detector for the
+        # silent "0 actionable stories" failure mode.
+        "MRS-PREFLIGHT-016",
         # Marshal Story 139.10 (CAP-311): the checkout sets `core.standalone` or `bmad.workspace`, which move where
         # v7 resolves `_bmad/` -- WARN, reported, never blocking.
         "MRS-PREFLIGHT-017",
@@ -2002,7 +2093,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # (found by Story 82.9's touched-module coverage gate on `cli/checkpoint.py`).
         # 001 -- the dispatch journal names no worktree or story to checkpoint; 002 -- the
         # invocation directory is not inside a git repository; 003 -- the station's loop
-        # home does not exist, so no in-flight dispatch or loop-home worktree. All ERROR.
+        # home does not exist, so no in-flight dispatch worktree or loop home. All ERROR.
         "MRS-CHK-001",
         "MRS-CHK-002",
         "MRS-CHK-003",
@@ -2025,7 +2116,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # MRS-SUPV-013 -- the same tamper with NO harness run id to stop
         # against: the supervisor cannot act, reports it once and keeps
         # watching (the MRS-SUPV-003/005 precedent). MRS-LOOP-018 -- the
-        # `supervisor-spawn` observation (`cli/loop_run.py::run_resume`)
+        # `supervisor-spawn` observation (`marshal factory loop`/`resume`)
         # could not be journaled; the launch outcome is unchanged. All WARN:
         # each reports a degraded supervision condition over a run that is
         # otherwise live, never a refusal.
@@ -2034,9 +2125,9 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-SUPV-013",
         "MRS-LOOP-018",
         # Story 139.7 (MARSHL-CAP-309): the loop homes are
-        # parked. `marshal factory attach`/`resume` and `marshal config
+        # parked. `marshal factory loop`/`attach`/`resume` and `marshal config
         # --write-harness-policy` refuse with it (marshal's usage exit), and
-        # `marshal preflight` reports it as its story feed.
+        # `marshal preflight` reports it in place of the story-feed check.
         # WARN: a parked home is not a broken one, so preflight exits 0.
         "MRS-LOOP-019",
         # Story 28.8 (derived context recomputes only on source change,

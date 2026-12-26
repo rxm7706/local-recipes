@@ -1699,7 +1699,7 @@ def _last_failed_dispatch_session_log(fs: FsPort, repo_root: Path, slug: str, st
 def _count_prior_failed_dispatch_attempts(fs: FsPort, repo_root: Path, slug: str, story_key: str) -> int:
     """Count failed dispatch runs for this story since the last completion.
 
-    Story 33.6 (CAP-2): a
+    Story 33.6 (CAP-2): mirrors a loop run's struggle counter — a
     successful completion resets the streak so an old failure history does
     not floor-raise an unrelated later retry.
     """
@@ -2259,7 +2259,8 @@ def station_finalize_pending_story(
     This is deliberately NOT a second completion judgment:
     ``resolve_dispatch_session_verdict`` / ``judge_dispatch_completion``
     are untouched, and nothing here reads the session's own self-report.
-    A live ``supervisor_pid`` counts as in flight.
+    ``loop``'s in-flight probe has treated a live ``supervisor_pid`` as in
+    flight since Story 34.1; the dispatch path simply never learned it.
     """
     # The verdict stays on journal + process facts (Epic 50 HARD boundary);
     # the policy is accepted for call-site symmetry with every other
@@ -2553,6 +2554,87 @@ def station_in_flight_conflict(
                         in_flight_story_key=in_flight,
                         overlap_paths=paths,
                     )
+    return None
+
+
+def _iter_loop_run_dirs(home: Path, slug: str) -> tuple[Path, ...]:
+    """Marshal loop run directories under a loop home (Story 34.1).
+
+    Mirrors ``cli/loop_run.py::_latest_run_dir``'s own glob location and sort
+    order, but returns every matching directory so a guard can walk newest-
+    first rather than inspecting only the lexicographically latest id.
+    """
+    runs_dir = home / "_bmad-output" / "projects" / slug / "implementation-artifacts" / "runs"
+    try:
+        return tuple(
+            sorted(
+                (path for path in runs_dir.glob(f"{slug}-*") if path.is_dir()),
+                key=lambda path: path.name,
+            )
+        )
+    except OSError:
+        return ()
+
+
+def loop_home_in_flight_conflict(
+    *,
+    fs: FsPort,
+    vcs: VcsPort,
+    process: ProcessPort,
+    harness: HarnessPort,
+    home: Path,
+    slug: str,
+    story_key: str,
+    effective_policy: policy.EffectivePolicy,
+    preflight_advisories: list[Finding] | None = None,
+) -> DispatchPreflightConflict | None:
+    """Refuse ``factory loop`` when this loop home already has a live run (34.1).
+
+    A narrowed call into ``station_in_flight_conflict`` for live factory-
+    dispatch sessions on the SAME home, then the loop-specific ``runs/``
+    journals dispatch's guard does not walk. Reuses ``DispatchPreflightConflict``
+    and ``MRS-DISP-021`` -- never a second, independently-drifting guard.
+    """
+    dispatch_conflict = station_in_flight_conflict(
+        fs=fs,
+        vcs=vcs,
+        process=process,
+        repo_root=home,
+        slug=slug,
+        story_key=story_key,
+        effective_policy=effective_policy,
+        parallel_dispatch=False,
+        preflight_advisories=preflight_advisories,
+    )
+    if dispatch_conflict is not None:
+        return dispatch_conflict
+
+    from .status import _gather_run_journal_facts
+
+    for run_dir in reversed(_iter_loop_run_dirs(home, slug)):
+        run_id = run_dir.name
+        journal_facts = _gather_run_journal_facts(fs, run_dir, run_id)
+        launch_pid = journal_facts.launch_pid
+        supervisor_pid = journal_facts.supervisor_pid
+        launch_alive = launch_pid is not None and process.is_alive(launch_pid)
+        supervisor_alive = supervisor_pid is not None and process.is_alive(supervisor_pid)
+        if not launch_alive and not supervisor_alive:
+            continue
+        harness_run_id = journal_facts.harness_run_id
+        snapshot = harness.run_status_snapshot(home, harness_run_id) if harness_run_id else None
+        if snapshot is not None and snapshot.finished:
+            continue
+        evidence_parts = [f"run {run_id!r}"]
+        if launch_pid is not None:
+            evidence_parts.append(f"pid {launch_pid}")
+        if supervisor_pid is not None:
+            evidence_parts.append(f"supervisor pid {supervisor_pid}")
+        evidence = ", ".join(evidence_parts)
+        return DispatchPreflightConflict(
+            code="MRS-DISP-021",
+            message=(f"refusing loop: station {slug!r} already has an in-flight loop run ({evidence})"),
+            in_flight_story_key=run_id,
+        )
     return None
 
 
@@ -3174,8 +3256,8 @@ def dispatch_once(
     if tier_resolution.serving_pools:
         data["serving_pool"] = dict(tier_resolution.serving_pools)
     # Story 28.1 (SPEC-marshal-token-economy CAP-1): the SAME composition
-    # site `adapters/harness_bmadloop.py::render_policy_toml` (the
-    # bmad-loop policy render) resolves its `[context]` block from -- one function, both
+    # site `adapters/harness_bmadloop.py::render_policy_toml` (bmad-loop
+    # loop) resolves its `[context]` block from -- one function, both
     # engines. Story 28.2 (CAP-2) makes the `wire` entry of this SAME
     # payload load-bearing on this engine: it is handed to
     # `BuildHarnessPort.dispatch` below, which resolves the profile's
@@ -3189,7 +3271,8 @@ def dispatch_once(
     # `BuildHarnessError` path below, which returns without ever reaching
     # the launch result and so used to omit the key from precisely the
     # envelope an operator most wants to inspect. `ports/build_harness.py`
-    # promises the disposition is "a recorded fact of every dispatch"; a key that is sometimes
+    # promises the disposition is "a recorded fact of every dispatch", and
+    # `cli/loop_run.py` echoes its own unconditionally; a key that is sometimes
     # absent makes every consumer guard a read that was specified not to
     # need one. Overwritten with the real decision once a launch returns.
     data["wire"] = harness_profile.WireWrap(applied=False).journal_payload()
@@ -3266,7 +3349,7 @@ def dispatch_once(
     # model that belongs to a DIFFERENT provider than whichever profile the
     # walk above actually landed on (harness_preference has no bmad-loop
     # counterpart, a candidate's auth/binary failed, a transient exclusion
-    # kicked in, etc.). render_policy_toml (the bmad-loop policy render)
+    # kicked in, etc.). render_policy_toml (the bmad-loop `loop` engine)
     # already guards this same mismatch at render time; this is the SAME
     # guard for the `dispatch` engine, applied once the REAL harness is
     # known. A mismatch drops the model override entirely (never launches a
@@ -6523,7 +6606,7 @@ def _fold_campaign_journal(fs: FsPort, run_dir: Path) -> FoldResult | None:
     # forever and the campaign could never report itself complete.
     # Deferred import, matching `cli/deploy.py`'s own `.gate` convention: a
     # module-level `from .gate import ...` here would be load-order fragile
-    # (gate -> loop_run -> dispatch). The helper is reused rather than re-copied.
+    # (gate -> loop -> dispatch). The helper is reused rather than re-copied.
     from .gate import _sidecar_refs_for_fold
 
     sidecars: dict[str, str | None] = {}

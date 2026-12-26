@@ -249,6 +249,15 @@ def test_legacy_string_tier_map_still_renders():
     assert parsed["adapter"]["review"]["model"] == "opus"
 
 
+def test_unmapped_difficulty_applies_no_override_for_loop_path():
+    effective = _compose(
+        model_tier_map={"medium": {"dev": "sonnet-5"}},
+        harness_preference=["claude"],
+    )
+    resolution = resolve_tier_launch(effective, "unknown")
+    assert resolution.resolved_models == {}
+
+
 def test_unmapped_difficulty_applies_no_override_for_a_loop_run():
     effective = _compose(
         model_tier_map={"medium": {"dev": "sonnet-5"}},
@@ -316,8 +325,8 @@ def test_dispatch_still_resolves_the_cursor_model():
     assert resolve_tier_harness(effective, difficulty="heavy").resolved_models == {"dev": "composer-2.5-fast"}
 
 
-def _loop_policy_render(effective, difficulty):
-    """The adapter name and every stage model of the policy a loop run reads."""
+def _loop_render(effective, difficulty):
+    """The adapter name and every stage model of the policy loop writes."""
     launch = resolve_bmadloop_tier_launch(effective, difficulty)
     adapter = tomllib.loads(
         render_policy_toml(effective, difficulty=difficulty, adapter=launch.adapter_name, tier_resolution=launch)
@@ -342,10 +351,10 @@ def test_no_live_tier_renders_a_model_its_adapter_cannot_run():
         effective = compose_effective(slug)
         tier_map = effective.model_tier_map.value
         assert tier_map, f"{slug} composed no tier map, so this test would prove nothing for it"
-        _, baselines = _loop_policy_render(effective, None)
+        _, baselines = _loop_render(effective, None)
         for difficulty, stages in tier_map.items():
-            adapter, models = _loop_policy_render(effective, difficulty)
+            adapter, models = _loop_render(effective, difficulty)
             assert adapter in BMADLOOP_ADAPTER_BY_PROFILE.values(), (slug, difficulty)
             assert models <= baselines | _launchable_models(stages), (slug, difficulty)
     marshal = compose_effective("pyforge-marshal")
-    assert _loop_policy_render(marshal, "frontier")[1] == _launchable_models(marshal.model_tier_map.value["frontier"])
+    assert _loop_render(marshal, "frontier")[1] == _launchable_models(marshal.model_tier_map.value["frontier"])

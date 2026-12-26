@@ -16,9 +16,10 @@ authors = [{ name = "rxm7706" }]
 # bmad-loop's own flattened noarch recipe. jsonschema is entirely new
 # surface (envelope + journal schema validation). Story 1.7 makes bmad-loop
 # itself a declared runtime dependency: adapters/harness_bmadloop.py
-# lazily imports bmad_loop.adapters.multiplexer/profile (inside the relevant
+# lazily imports bmad_loop.adapters.multiplexer/profile,
+# bmad_loop.bmadconfig and bmad_loop.sprintstatus (inside the relevant
 # HarnessPort methods, never at module top level) to back `marshal
-# preflight`'s harness/adapter checks (AD-19). The range matches
+# preflight`'s harness/adapter/story-feed checks (AD-19). The range matches
 # AD-3/Story 1.9's planned conda pin -- pre-1.0, so the upper bound excludes
 # a minor bump that could rename/remove any of the modules this module reads.
 # 2026-09-26: cap widened <0.12 -> <0.13 after bmad-loop 0.12.0 was verified --

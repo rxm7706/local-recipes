@@ -13,6 +13,7 @@ is the fourth, and ``teardown`` (Story 1.8, NFR-6/AD-29) is the fifth, all
 three dispatched to the SAME ``cli/init.py`` module (see that
 module's own docstring for why). ``gate`` (Story 2.1, FR-20) dispatches to
 ``cli/gate.py``, and ``factory`` (Story 3.3, FR-9/FR-17, AD-3/AD-22/AD-25)
+-- Marshal's first launch verb, with nested ``loop``/``attach`` actions --
 dispatches to ``cli/loop_run.py``. ``deploy`` (Story 4.1, AD-13/AD-29; its
 ``promote`` action retired in marshal Story 139.25) dispatches to
 ``cli/deploy.py``. ``land`` (Story 4.8, FR-60/AD-40) is a NEW top-level
@@ -57,8 +58,9 @@ present) is threaded to the dispatched handler via an additive
 ``context=`` keyword, but ONLY when that handler's own signature already
 accepts one (``inspect.signature``-checked here, per-handler) -- of the
 handlers wired below, only ``cli/check.py::run_check`` (this story's own
-brand-new command) actually consumes it; ``cli/status.py::run_status`` and
-``cli/land.py::run_land`` accept it as an
+brand-new command) actually consumes it; ``cli/loop_run.py::run_loop``,
+``cli/status.py::run_status``, and ``cli/land.py::run_land`` (the three
+already-shipped commands this story's AC also names) accept it as an
 additive, currently-UNUSED parameter, proving the "resolved once at the
 front door" plumbing works end to end without retrofitting those two
 large, already-hardened commands' own internal policy/home-path
@@ -311,7 +313,7 @@ def _resolve_context(args: argparse.Namespace) -> MarshalContext | None:
     individually (``cli/config.py``'s conventional project-policy lookup +
     ``core.policy.compose``, ``cli/init.py::_home_path``), never a second
     resolution mechanism. Returns ``None`` when the invocation carries no
-    ``--project`` value at all -- several subcommands (``factory resume``,
+    ``--project`` value at all -- several subcommands (``factory loop``,
     ``land``) identify their project via a positional ``slug`` instead;
     resolving THAT is a future story's own scope, not this one's (see the
     module docstring and the spec's own Design Notes)."""
