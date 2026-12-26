@@ -421,14 +421,14 @@ fold-exemption:
 - MARSHL-CAP-112: A check shall fail the governance documents that reference a renamed skill, a retired script or a moved path
 - MARSHL-CAP-113: WHEN `supervisor_alive is False`, `derive_home_state`'s caller shall consult a second, independent liveness signal for the run's engine before settling on `"unsupervised"`
 - MARSHL-CAP-114: The fleet report shall distinguish the two failure shapes, sidecar-dead-engine-alive and sidecar-dead-engine-dead
-- MARSHL-CAP-115: Marshal shall merge `epics-genesis-installer.md`'s content into one combined `tickets.toml`, Epic 1 through Epic 12
+- MARSHL-CAP-115: Marshal shall keep one breakdown, `tickets.toml`, that lists every epic
 - MARSHL-CAP-116: Marshal shall produce one contiguous functional-requirement numbering space through the chain rewrite, not a hand-renumber
 - MARSHL-CAP-117: Marshal shall decide what happens to each installer-only namespace: `NFR-O1`, `SC-01..SC-10` and `K-01..K-03`
 - MARSHL-CAP-118: Marshal shall decide the CLI-framework contradiction, with one framework for the one binary that holds the shipped CLI and the installer verbs
 - MARSHL-CAP-119: Marshal shall resolve the `init` and `check` verb collisions between Marshal's shipped verbs and the installer's verbs
 - MARSHL-CAP-120: Marshal shall remove every 'Satellite: Genesis Installer' section header and every prose mention of `genesis-installer` as a separate thing
 - MARSHL-CAP-121: The dashboard shall show exactly one `pyforge-marshal` row for the build campaign, with no second `genesis-installer` row
-- MARSHL-CAP-122: Marshal shall preserve already-landed story identity through the rewrite, keeping the exact `sprint-status-ledger.yaml` keys of Epic 1's 10 done stories
+- MARSHL-CAP-122: Marshal shall preserve the identity of a landed Story through a rewrite of the breakdown, its `ledger_key` kept as it is
 - MARSHL-CAP-123: Marshal shall tell an operator who requests `scm.max_parallel > 1` that the request is inert, instead of flooring it to 1 silently
 - MARSHL-CAP-124: Marshal shall track the `bmad_loop` parallel-fan-out gap in the upstream-contribution register that Story 6.8 maintains
 - MARSHL-CAP-125: Marshal shall assess its own readiness for N stories in flight against what true concurrent dispatch needs
@@ -485,7 +485,7 @@ fold-exemption:
 - MARSHL-CAP-176: Genesis shall deploy the caveman skill per loop home, so dev-session speech compresses while review verdicts, journals and escalation context stay fully articulated
 - MARSHL-CAP-177: Loop-home provisioning shall build and sync the codegraph index and wire the agent integration, so structure questions resolve from the graph
 - MARSHL-CAP-178: Epic-context and continuity distills shall become incrementally maintained derived artifacts, recomputed only when their planning sources change
-- MARSHL-CAP-179: Story routing shall retrieve the scoped planning context a story binds to, by graph query, instead of loading `tickets.toml` and `prd.md`
+- MARSHL-CAP-179: Story routing shall retrieve the scoped planning context a story binds to, by graph query, instead of loading the epic files and the PRD whole
 - MARSHL-CAP-180: The supervisor shall journal per-story spend and per-layer savings, which `marshal status` renders mid-run
 - MARSHL-CAP-181: The supervisor shall raise compression aggressiveness as a story approaches its token ceiling, before the stop-retry-defer ladder fires
 - MARSHL-CAP-182: A pinned, re-runnable benchmark shall report before and after weighted tokens per layer, for the same story with layers on and off
@@ -523,7 +523,7 @@ fold-exemption:
 - MARSHL-CAP-214: A quick-dev'd story's spec shall receive the same durability guarantee that Story 4.1 gives a loop-landed story's spec
 - MARSHL-CAP-215: Marshal shall let an operator hand-pick a backlog story for `bmad-agent-dev` while that station's `bmad-loop` run is between stories or on a different story
 - MARSHL-CAP-216: Every initiative ticket shall declare `surface:`, the repo paths and globs it governs
-- MARSHL-CAP-217: Marshal shall write a Spec for each realized Dream in the wave order of `waves.md`, pilot first
+- MARSHL-CAP-217: Marshal shall write a Spec for each realized Dream, in waves, pilot first
 - MARSHL-CAP-218: A deterministic script shall report coverage, every tracked source file mapped to a spec surface or allowlist entry, and drift of governed files
 - MARSHL-CAP-219: Marshal shall prove regenerability by rebuilding a deleted governed module from its spec alone and passing the same verification the original passed
 - MARSHL-CAP-220: Marshal shall classify a story into a review weight mechanically before review runs, from something already true about it

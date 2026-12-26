@@ -231,7 +231,7 @@ find every story whose documented dependency lives in a later epic than the stor
 
 ## MARSHL-CAP-54
 
-make the engine structurally unable to dispatch the story early. Success: status `blocked` in both the loop-home's live Tier-3 feed and the tracked `sprint-status-ledger.yaml` twin; `ACTIONABLE_STATUSES = {"backlog", "ready-for-dev"}` naturally excludes it since `bmad_loop.sprintstatus.load()` does not validate `status` against its own declared `STORY_STATUSES` enum (the same mechanism the pre-existing `optional` retrospective status already relies on) — confirmed directly: `next_actionable(epic=2)` now correctly returns 2.4, skipping both Epic-2 findings.
+A Story that waits on a later one reads `blocked`, so no engine picks it. Success: the Story's plan reads `status: blocked`; `tickets.py next` and `marshal factory drain --plan` leave it out; and the build order goes on with the next Story that waits on nothing.
 
 ## MARSHL-CAP-55
 
@@ -305,15 +305,15 @@ Retired 2026-12-26: the planning roots it cleaned are gone.
 
 ## MARSHL-CAP-72
 
-Regenerate Mason's and Herald's `project-context.md` in place (each is the sole copy at its path). Live re-check at execution time found the Dream's cited "real" counts (Mason 4/38, Herald 4/17) had themselves gone stale — the ledgers now show Mason 4/48 and Herald 4/27 (story inventories grew after the Dream's 2026-08-02 audit). Both files were also fabricated beyond the count: a generic "Choreography & Story Executor" /"Presentation Deck & Infographic Layer" role label, and reference paths pointing at a the initiative ticket/`architecture.md` that don't exist at those locations. Regenerated both with accurate role descriptions, live counts from `sprint-status-ledger.yaml`, and correct file paths. Success: Both files' claimed counts match `sprint-status-ledger.yaml`; all referenced paths exist.
+Each of the two files states its station's real role, its live Story counts and paths that exist. Success: the counts of Mason's and Herald's `project-context.md` match their ticket trees, and every path either names resolves.
 
 ## MARSHL-CAP-73
 
-In `_bmad-output/PROJECTS.md`'s Projects table, repoint mason's `Dream:` from `docs/dreams/packaging-factory.md` (a `type: practice` satellite that scope-noted itself out of the station chain 2026-07-25) to `docs/dreams/pyforge-mason.md`; repoint herald's `Dream:` from `docs/dreams/design-code-bridge.md` (no longer exists) to `docs/dreams/pyforge-herald.md`. Success: Both pointers resolve to an existing `type: dream` file that is each station's actual charter.
+Success: each row of the Projects table leads to the station's own Dream, `docs/dreams/pyforge-mason.md` and `docs/dreams/pyforge-herald.md` among them, and each is a `type: dream` file.
 
 ## MARSHL-CAP-74
 
-`product-brief-pyforge-marshal.md` is marshal's genuine, sole brief (cited as a fully-absorbed input by both the canonical `prd.md` and `architecture.md`) — just unsharded. `git mv` it to `briefs/brief-pyforge-marshal-2026-07-25/brief.md`, matching its own `created: 2026-07-25` and every other station's `briefs/brief-<slug>-<date>/brief.md` shape. Success: File lives at the sharded path; no remaining reference to the old loose path.
+`product-brief-pyforge-marshal.md` was marshal's sole brief. Success: the brief sits in the initiative folder as `brief-pyforge-marshal-2026-07-25/brief-pyforge-marshal-2026-07-25.md`, and nothing names the loose path.
 
 ## MARSHL-CAP-75
 
@@ -445,7 +445,7 @@ Identify artifacts the regenerated chain no longer references — old spec folde
 
 ## MARSHL-CAP-107
 
-A reader of the standard can trust every skill name, script path and file reference in it, and the parts that restate machine-readable facts are gone rather than maintained by hand. Success: `EXEMPLAR-STANDARD.md` names no skill, script or path that does not resolve on disk; its 16-stage skill-mapping table and its dated conformance-status snapshots are removed (the first restates BMAD's own skill set, the second is a hand-derived measurement a detector produces); INV-0..INV-5, the eleven-row conformance table, the kernel/companion rule and the provenance rules survive intact; the file keeps its path, because `pixi.toml`'s `dream-chain` detector names it as its `Contract:`.
+The standard is `CHAIN-STANDARD.md`, in the guild initiative's `one-chain-per-station/` folder. Success: it names no skill, script or path that does not resolve on disk, and its drawing of the planning tree is the tree; doctor's `test_live_sources_one_chain_standard.py` holds both.
 
 ## MARSHL-CAP-108
 
@@ -453,7 +453,7 @@ A test file's directory tells any reader and any tool which suite it belongs to,
 
 ## MARSHL-CAP-109
 
-The planning tree contains only artifacts something still generates or a human still maintains, so a reader never has to guess whether a stale file is authoritative. Success: All eight `epics-with-stories.md` are retired, their normative content rehomed first (steward's suite-shape mandate at `epics-with-stories.md:61` is known; the other seven are audited before deletion); the four code references are removed (`hygiene_definitions.py` allowlist entry, `deps.py` and `dispatch_fleet.py` exclusions, `bmad_tea_playwright.py` fallback); no station README still points at one.
+A reader never has to guess whether a stale file is authoritative. Success: the breakdown of an initiative is its `tickets/tickets.toml` and the epic folders beside it, no second epic document stands in the tree, and no code and no station README names one.
 
 ## MARSHL-CAP-110
 
@@ -465,7 +465,7 @@ A package's `requires-python` states what is actually exercised, not an aspirati
 
 ## MARSHL-CAP-112
 
-When a skill is renamed, a script retired or a path moved, the governance documents that reference it fail a check instead of quietly misleading readers for months. Success: A detector resolves every `bmad-*` skill name, script path and file reference in `EXEMPLAR-STANDARD.md`, `AGENTS.md`, `CLAUDE.md` and `docs/reference/test-charter.md`, and exits non-zero naming each reference that no longer resolves; it is discovered by `scripts/detectors.py` and has its own pixi task; run against the pre-CAP-1 standard it reports all seven of this session's staleness findings.
+When a skill is renamed, a script retired or a path moved, the governance documents that reference it fail a check instead of quietly misleading readers for months. Success: A detector resolves every `bmad-*` skill name, script path and file reference in `AGENTS.md`, `CLAUDE.md` and `docs/reference/test-charter.md`, and exits non-zero naming each reference that no longer resolves; it is discovered by `scripts/detectors.py` and has its own pixi task.
 
 ## MARSHL-CAP-113
 
@@ -477,15 +477,15 @@ The two failure shapes (sidecar-dead-engine-alive vs. sidecar-dead-engine-dead) 
 
 ## MARSHL-CAP-115
 
-Merge `epics-genesis-installer.md`'s content into one combined `tickets.toml` (Epic 1 through Epic 12) so no reader or tool has to know two documents used to exist.
+Success: the initiative's `tickets/tickets.toml` lists every epic, in build order, and no reader or tool reads a second epic document.
 
 ## MARSHL-CAP-116
 
-Produce one contiguous functional-requirement numbering space via the chain rewrite, not a hand-renumber of the existing satellite section. `citation-map.md` confirms `FR1..FR62 → FR-66..FR-127` is a valid, gap-free, duplicate-free starting map if the rewrite preserves append order; the rewrite may reorder by topic instead. Success: Every FR in the regenerated PRD uses the dashed `FR-N` form, sequential, no gaps or duplicates, no surviving bare-digit `FR62`-style form.
+Produce one contiguous functional-requirement numbering space via the chain rewrite, not a hand-renumber of the existing satellite section. Success: Every FR in the regenerated PRD uses the dashed `FR-N` form, sequential, no gaps or duplicates, no surviving bare-digit `FR62`-style form.
 
 ## MARSHL-CAP-117
 
-Decide what happens to each installer-only namespace — `NFR-O1` (likely redundant with Marshal's own `NFR-12`, near-identical substance), `SC-01..SC-10` and `K-01..K-03` (Marshal has **no** existing `SC-` or kill-criteria namespace to fold into — `citation-map.md` confirms this; adopt wholesale or map differently, but the rewrite must choose), and `OQ-1..OQ-9` (Marshal's own Open Questions run `Q-1..Q-16` only — **`Q-17` does not exist**, and no `OQ-*` item is actually cross-referenced into it anywhere live; this corrects the governing Dream's original premise).
+Decide what happens to each installer-only namespace — `NFR-O1` (likely redundant with Marshal's own `NFR-12`, near-identical substance), `SC-01..SC-10` and `K-01..K-03` (Marshal has **no** existing `SC-` or kill-criteria namespace to fold into; adopt wholesale or map differently, but the rewrite must choose), and `OQ-1..OQ-9` (Marshal's own Open Questions run `Q-1..Q-16` only — **`Q-17` does not exist**, and no `OQ-*` item is actually cross-referenced into it anywhere live; this corrects the governing Dream's original premise).
 
 ## MARSHL-CAP-118
 
@@ -505,7 +505,7 @@ Update the dashboard so the build-campaign section shows exactly one `pyforge-ma
 
 ## MARSHL-CAP-122
 
-Preserve already-landed story identity through the rewrite — Epic 1's 10 done stories, plus whatever Story 2.1 lands as by the time this runs, must keep their exact `sprint-status-ledger.yaml` keys. Success: Every story key with `status=done` before the rewrite has the identical key after it; only backlog-only epics (currently 2-12) are free to be restructured.
+A Story's key is its entry's `ledger_key`. Success: a Story that reads `done` keeps its `ledger_key` through every rewrite of the breakdown, and `ledger-regression-check` finds no `done` Story moved out of `done`.
 
 ## MARSHL-CAP-123
 
@@ -683,7 +683,7 @@ The session-harness layer is adapter-plural and profile-driven: an ordered `harn
 
 ## MARSHL-CAP-166
 
-Fleet-wide drain across all eight pyforge stations is a marshal-orchestrated mode: read per-station ordered backlogs (from tracked ledgers + optional overrides), apply campaign mode (`drain_to_zero`, `leave_one`, `skip_on_blocked` policies), preflight each dispatch (MARSHL-CAP-2 zombie refusal), launch one story per station in parallel (MARSHL-CAP-5), and chain the next story when merge-through-finalize completes (MARSHL-CAP-4 with merge-in-agent: merge when CI green, scoped `sprint-ledger-sync`, spec promotion, queue regen). Success: An operator runs one documented command, `marshal factory drain`, and the eight-station 2026-08-22/23 hand ritual replays without session discipline; until the verb shipped, the interim acceptance oracle was `fleet-drain-playbook.md` + `.cursor/pyforge-fleet-drain/` *(amended 2026-11-11, Story 114.2)*.
+Fleet-wide drain across all eight pyforge stations is a marshal-orchestrated mode: read per-station ordered backlogs (from the ticket trees + optional overrides), apply campaign mode (`drain_to_zero`, `leave_one`, `skip_on_blocked` policies), preflight each dispatch (MARSHL-CAP-2 zombie refusal), launch one story per station in parallel (MARSHL-CAP-5), and chain the next story when merge-through-finalize completes (MARSHL-CAP-4 with merge-in-agent: merge when CI green, the plan marked `done`, queue regen). Success: An operator runs one documented command, `marshal factory drain`, and the eight-station 2026-08-22/23 hand ritual replays without session discipline.
 
 ## MARSHL-CAP-167
 
@@ -735,7 +735,7 @@ Incremental derived context: epic-context / continuity distills become increment
 
 ## MARSHL-CAP-179
 
-Planning-graph retrieval: story routing retrieves the scoped planning context a story binds to (graph query via the Scribe-owned GraphStore seam over graphifyy) instead of loading `tickets.toml`/`prd.md` wholesale; degrades to epic-context files when the seam is absent. *(amended 2026-12-06, the move to BMAD v7; built 2026-12-12; Story 139.13)* From the cutover a retrieval answers for one ticket, `<station>:<epic>.<entry>`, its sources are the documents of the station's initiative folder, and with the seam absent or the layer off the session reads what v7's build reads without it, the ticket's story file and its epic file, never an epic-context file. Success: An epic-path iteration completes within the epic-context token target with zero full-document loads; the fallback is proven by disabling the seam.
+Planning-graph retrieval: story routing retrieves the scoped planning context a story binds to (graph query via the Scribe-owned GraphStore seam over graphifyy) instead of loading the epic files and the PRD whole; degrades to epic-context files when the seam is absent. *(amended 2026-12-06, the move to BMAD v7; built 2026-12-12; Story 139.13)* From the cutover a retrieval answers for one ticket, `<station>:<epic>.<entry>`, its sources are the documents of the station's initiative folder, and with the seam absent or the layer off the session reads what v7's build reads without it, the ticket's story file and its epic file, never an epic-context file. Success: An epic-path iteration completes within the epic-context token target with zero full-document loads; the fallback is proven by disabling the seam.
 
 ## MARSHL-CAP-180
 
@@ -755,11 +755,11 @@ Index freshness is an admission signal: `marshal check` gains advisory codegraph
 
 ## MARSHL-CAP-184
 
-A declared model-cost catalog: policy carries a price table (per provider/model: input / output / cache-read / cache-write per 1M, subscription-pool membership; seed snapshot in `model-economics.md`); telemetry (MARSHL-CAP-7) and the benchmark (MARSHL-CAP-9) render estimated dollar figures alongside weighted tokens, and per-provider token weights (e.g. `cache_read_weight`) derive from the declared ratios — the global constant stays the fallback for undeclared providers. Success: Journals, `marshal status`, and the benchmark artifact show dollar estimates when the catalog is declared and omit them (never fabricate) when absent; a Cursor-pool run provably weighs cache reads at its declared ratio (0.25–0.40) instead of the Anthropic 0.10 constant; no code path fetches prices from a network.
+A declared model-cost catalog: policy carries a price table (per provider/model: input / output / cache-read / cache-write per 1M, subscription-pool membership); telemetry (MARSHL-CAP-7) and the benchmark (MARSHL-CAP-9) render estimated dollar figures alongside weighted tokens, and per-provider token weights (e.g. `cache_read_weight`) derive from the declared ratios — the global constant stays the fallback for undeclared providers. Success: Journals, `marshal status`, and the benchmark artifact show dollar estimates when the catalog is declared and omit them (never fabricate) when absent; a Cursor-pool run provably weighs cache reads at its declared ratio (0.25–0.40) instead of the Anthropic 0.10 constant; no code path fetches prices from a network.
 
 ## MARSHL-CAP-185
 
-Difficulty tiers route across providers and pools: the `model_tier_map` vocabulary extends so a tier's stage entry can name a (harness profile, model) pair — easy stories launch on economy-class models, medium on standard-class, heavy on frontier-class (ladder in `model-economics.md`) — preferring subscription-covered pools before metered API where the catalog marks them. Success: A declared difficulty demonstrably launches different provider/model pairs per the map on both engines (rendered-launch diff); the serving pool is journaled; an exhausted or unavailable pool falls through to the next preference, never blocks; the FR-51 seam remains the only selection mechanism and run-level batching is unchanged.
+Difficulty tiers route across providers and pools: the `model_tier_map` vocabulary extends so a tier's stage entry can name a (harness profile, model) pair — easy stories launch on economy-class models, medium on standard-class, heavy on frontier-class — preferring subscription-covered pools before metered API where the catalog marks them. Success: A declared difficulty demonstrably launches different provider/model pairs per the map on both engines (rendered-launch diff); the serving pool is journaled; an exhausted or unavailable pool falls through to the next preference, never blocks; the FR-51 seam remains the only selection mechanism and run-level batching is unchanged.
 
 ## MARSHL-CAP-186
 
@@ -767,7 +767,7 @@ Graph-node staleness flag: `compile_graph` (Scribe's own compile-step, MARSHL-CA
 
 ## MARSHL-CAP-187
 
-`factory drain` (no caller-supplied `--stories`) derives dispatch order from each backlog story's `Deps:` line instead of walking `sprint-status-ledger.yaml` raw order — a topological sort over the tracked dependency graph, honoring cross-epic edges, falling back to ledger order only among stories with no unmet dependency either way. `--stories` remains as an explicit caller override. Success: A station whose backlog has a cross-epic dependency (verified: `pyforge-atlas` Story 23.9 → Story 22.1) dispatches in an order that never violates a declared `Deps:` edge, without an operator hand-deriving it first; a station with no `--stories` override still produces a valid order; `--stories` continues to work unchanged as an override.
+`factory drain` (no caller-supplied `--stories`) derives dispatch order from each backlog story's `Deps:` line instead of walking the breakdown's raw order — a topological sort over the tracked dependency graph, honoring cross-epic edges, falling back to the breakdown's order only among stories with no unmet dependency either way. `--stories` remains as an explicit caller override. Success: A station whose backlog has a cross-epic dependency (verified: `pyforge-atlas` Story 23.9 → Story 22.1) dispatches in an order that never violates a declared `Deps:` edge, without an operator hand-deriving it first; a station with no `--stories` override still produces a valid order; `--stories` continues to work unchanged as an override.
 
 ## MARSHL-CAP-188
 
@@ -943,7 +943,7 @@ a detector, today Doctor's `ledger-direction` source (the `ledger-direction-chec
 
 ## MARSHL-CAP-231
 
-no freshness heuristic ("looked recent enough", mtime, last-run timestamp) ever substitutes for actually running the promotion/comparison — staleness is undetectable without the check, which is the whole point. Success: the automation's skip conditions are only "no upstream change" (the existing idempotence of `promote_sprint_status.py`) or the MARSHL-CAP-4 race guard, never a time-based guess.
+no freshness heuristic ("looked recent enough", mtime, last-run timestamp) ever substitutes for actually running the promotion/comparison — staleness is undetectable without the check, which is the whole point. Success: the automation's skip conditions are only "no upstream change" (the mark is idempotent) or the MARSHL-CAP-4 race guard, never a time-based guess.
 
 ## MARSHL-CAP-232
 
@@ -1187,7 +1187,7 @@ Scribe recall's honesty holds end to end: a query with no grounded hit, or one t
 
 ## MARSHL-CAP-292
 
-once per landing, after the MARSHL-CAP-284 check wait and before the first `forge.merge_pr`, the dispatch landing reads `pyforge steward ci status --json` — a CLI subprocess through one adapter, steward's frozen `urn:local-recipes:pyforge-steward:ci-status-schema` envelope, never an import of `pyforge.steward` — and records `ci_pauses_at_merge` in the landing journal: `{"state": "read", "surfaces": [...], "fetched_at": ...}` with the surface ids sorted and an empty list written explicitly, or `{"state": "unknown", "reason": ...}` when steward cannot be read (no binary, a timeout, any non-zero exit — its refusals exit 3 and a partial read exits 1 — or output that is not the envelope). A row is listed when its `declared_state` is `paused-manually`, or when its `live_switch_value` is `true` and its `declared_state` is neither `opt-in-off` nor `retired`; steward's verdict alone under-reports, because `drift`, `stuck` and `overdue` outrank `paused`. The PR body gains one line — `CI paused at merge: <ids>`, `… none` or `… unknown (<reason>)` — through the existing `forge.update_pr` seam before the merge, and the finalize subprocess writes the same object into its own journal record, so the promotion record carries the list. Behind `pyforge.marshal.landing_ci_pauses`; off, the landing reads nothing and writes exactly what it writes today. The record changes no landing verdict and waits on no CI. (Operator direction 2026-10-13: mint after steward Story 99.3; plan `docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md` § 4.4 and § 6.). Success: against Story 59.1's forge fake and a fake process returning recorded steward output: an envelope with two `paused` rows, a pause past its `review_by` (verdict `overdue`), a `paused-manually` row, an `opt-in-off` row whose value is `true`, a `value` row and `live` rows journals exactly the four paused ids, sorted; the PR-body line names the same ids; the finalize record carries the identical object; an all-live envelope writes `surfaces: []` and the line `none`; exit 3, exit 1, a missing binary, a timeout and stdout that is not the envelope each journal `unknown` with a reason and the landing still merges; a failed `update_pr` is a WARN-class finding and the landing reads `LANDED`; with the flag off no steward call is made, no key is written and the body is unchanged; one test file runs both flag states through `pyforge.testing_kit.flags.flag_states`; `pyforge-marshal-test` green.
+once per landing, after the MARSHL-CAP-284 check wait and before the first `forge.merge_pr`, the dispatch landing reads `pyforge steward ci status --json` — a CLI subprocess through one adapter, steward's frozen `urn:local-recipes:pyforge-steward:ci-status-schema` envelope, never an import of `pyforge.steward` — and records `ci_pauses_at_merge` in the landing journal: `{"state": "read", "surfaces": [...], "fetched_at": ...}` with the surface ids sorted and an empty list written explicitly, or `{"state": "unknown", "reason": ...}` when steward cannot be read (no binary, a timeout, any non-zero exit — its refusals exit 3 and a partial read exits 1 — or output that is not the envelope). A row is listed when its `declared_state` is `paused-manually`, or when its `live_switch_value` is `true` and its `declared_state` is neither `opt-in-off` nor `retired`; steward's verdict alone under-reports, because `drift`, `stuck` and `overdue` outrank `paused`. The PR body gains one line — `CI paused at merge: <ids>`, `… none` or `… unknown (<reason>)` — through the existing `forge.update_pr` seam before the merge, and the finalize subprocess writes the same object into its own journal record, so the promotion record carries the list. Behind `pyforge.marshal.landing_ci_pauses`; off, the landing reads nothing and writes exactly what it writes today. The record changes no landing verdict and waits on no CI. (Operator direction 2026-10-13: mint after steward Story 99.3). Success: against Story 59.1's forge fake and a fake process returning recorded steward output: an envelope with two `paused` rows, a pause past its `review_by` (verdict `overdue`), a `paused-manually` row, an `opt-in-off` row whose value is `true`, a `value` row and `live` rows journals exactly the four paused ids, sorted; the PR-body line names the same ids; the finalize record carries the identical object; an all-live envelope writes `surfaces: []` and the line `none`; exit 3, exit 1, a missing binary, a timeout and stdout that is not the envelope each journal `unknown` with a reason and the landing still merges; a failed `update_pr` is a WARN-class finding and the landing reads `LANDED`; with the flag off no steward call is made, no key is written and the body is unchanged; one test file runs both flag states through `pyforge.testing_kit.flags.flag_states`; `pyforge-marshal-test` green.
 
 ## MARSHL-CAP-293
 
@@ -1215,7 +1215,7 @@ an operator or a harness points one verb at one artifact — a Spec, an `tickets
 
 ## MARSHL-CAP-299
 
-a station turns the challenger on, chooses its stages, reviewers, model, standards and artifact folder in its own policy file, and turns it off again by deleting the block, so that nothing about the challenger lives in code or in a session. Kill switch `pyforge.marshal.egm_policy_block`, default off; off, the block is ignored and MARSHL-CAP-298 refuses with the usage code. The switches and the block combine as one matrix: an ad hoc stage needs `egm_challenge`, `egm_policy_block` and an enabled block; `drift` adds `egm_retro_drift`; `--audit` adds `egm_audit`; `resolve` needs `egm_challenge` and `egm_resolve_bridge` and reads no block; the dispatch readiness hook needs `egm_challenge`, `egm_dispatch_readiness`, `egm_policy_block`, an enabled block and `readiness` in `stages`. `stages` gates only that hook; an ad hoc run of any stage needs only the enabled block. The stage table — each stage's reviewer group and standard, held in code only as fallbacks (`DEFAULT_REVIEWERS` in `core/challenge.py`, `default_standards` in `cli/challenge.py`) that a block's `reviewers` or `standards` entry for that stage overrides, so the block stays the one configuration: `mint` — `zoom-out`, `design`, `comprehension`; `CHAIN-STANDARD.md` and `.claude/skills/bmad-agent-po/assets/spec-template.md` (the five-field shape); `decompose` — `implementation-readiness`, `codebase-details`; `CHAIN-STANDARD.md` and the station the initiative ticket whose capability range its stories claim (in the `--audit` sweep, the CAP slice the run reviews instead of the whole the initiative ticket, unless a block's `standards.decompose` names one), never the five-field template; `readiness` — `implementation-readiness`; `.claude/skills/bmad-agent-dev/spec-template.md` *(amended 2026-12-23; Story 141.1: the readiness standard is `bmad-agent-dev`'s factory contract, `.agents/skills/bmad-agent-dev/references/factory-contract.md`)*; `drift` — `codebase-details`, `zoom-out`; the station the initiative ticket; `rules` — `zoom-out`, `design`, `comprehension`; `CHAIN-STANDARD.md` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` throughout). `--target` is required for an ad hoc stage and optional, and unread, with `--epic` (the `drift` run writes its own target from the epic's story specs and the `src/` paths they name) and with `--audit` (the sweep names every target).
+a station turns the challenger on, chooses its stages, reviewers, model, standards and artifact folder in its own policy file, and turns it off again by deleting the block, so that nothing about the challenger lives in code or in a session. Kill switch `pyforge.marshal.egm_policy_block`, default off; off, the block is ignored and MARSHL-CAP-298 refuses with the usage code. The switches and the block combine as one matrix: an ad hoc stage needs `egm_challenge`, `egm_policy_block` and an enabled block; `drift` adds `egm_retro_drift`; `--audit` adds `egm_audit`; `resolve` needs `egm_challenge` and `egm_resolve_bridge` and reads no block; the dispatch readiness hook needs `egm_challenge`, `egm_dispatch_readiness`, `egm_policy_block`, an enabled block and `readiness` in `stages`. `stages` gates only that hook; an ad hoc run of any stage needs only the enabled block. The stage table — each stage's reviewer group and standard, held in code only as fallbacks (`DEFAULT_REVIEWERS` in `core/challenge.py`, `default_standards` in `cli/challenge.py`) that a block's `reviewers` or `standards` entry for that stage overrides, so the block stays the one configuration: `mint` — `zoom-out`, `design`, `comprehension`; `CHAIN-STANDARD.md` and `.agents/skills/bmad-agent-po/assets/initiative-template.md`; `decompose` — `implementation-readiness`, `codebase-details`; `CHAIN-STANDARD.md` and the station the initiative ticket whose capability range its stories claim (in the `--audit` sweep, the CAP slice the run reviews instead of the whole the initiative ticket, unless a block's `standards.decompose` names one), never the five-field template; `readiness` — `implementation-readiness`; `bmad-agent-dev`'s factory contract, `.agents/skills/bmad-agent-dev/references/factory-contract.md`; `drift` — `codebase-details`, `zoom-out`; the station the initiative ticket; `rules` — `zoom-out`, `design`, `comprehension`; `CHAIN-STANDARD.md` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` throughout). `--target` is required for an ad hoc stage and optional, and unread, with `--epic` (the `drift` run writes its own target from the epic's story specs and the `src/` paths they name) and with `--audit` (the sweep names every target).
 
 ## MARSHL-CAP-300
 

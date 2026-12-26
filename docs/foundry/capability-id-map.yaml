@@ -6259,7 +6259,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-107"
     cited_as: ["spec-pyforge-marshal CAP-107", "spec-pyforge-marshal:CAP-107", "pyforge-marshal:CAP-107", "spec-fleet-consistency-standard CAP-1"]
-    handle: "The operating-model standard is 6.12-accurate, and derives what it can"
+    handle: "The chain standard names only what resolves, and derives what it can"
     marker: "(shipped 2026-09-09)"
     provenance: "spec-fleet-consistency-standard CAP-1"
   - id: "MARSHL-CAP-108"
@@ -6331,7 +6331,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-115"
     cited_as: ["spec-pyforge-marshal CAP-115", "spec-pyforge-marshal:CAP-115", "pyforge-marshal:CAP-115", "spec-genesis-installer-name-retirement CAP-1"]
-    handle: "One combined tickets.toml (Epic 1-12), no separate epics-genesis-installer.md"
+    handle: "One breakdown, tickets.toml, lists every epic"
     marker: "(shipped 2026-09-16)"
     provenance: "spec-genesis-installer-name-retirement CAP-1"
   - id: "MARSHL-CAP-116"

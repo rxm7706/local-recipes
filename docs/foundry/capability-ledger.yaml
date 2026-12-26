@@ -2836,7 +2836,7 @@ capabilities:
   - id: MARSHL-CAP-107
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: The operating-model standard is 6.12-accurate, and derives what it can
+    heading: The chain standard names only what resolves, and derives what it can
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -2892,7 +2892,7 @@ capabilities:
   - id: MARSHL-CAP-115
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: One combined tickets.toml (Epic 1-12), no separate epics-genesis-installer.md
+    heading: One breakdown, tickets.toml, lists every epic
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
