@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: test design"
 template: test-design
 label: "System Test Design"
-version: 1.4.0
+version: 1.5.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -51,26 +51,30 @@ slowest supported runner. Story 70.1 tests it.
 
 ## Risk register
 
-Probability and impact 1 to 3; score is the product; 6 and above is high.
+Probability and impact 1 to 3; score is the product; 6 and above is high. *Closed by* names the Story whose tests or
+record close the risk.
 
-| Id | Risk | Category | P | I | Score | Mitigation and test | Owner |
-|---|---|---|---|---|---|---|---|
-| R-01 | A pin is never judged and the run exits 0 | Data | 3 | 3 | **9** | For each way a pin can be skipped, a fixture that must not exit 0 (see [the false-green set](#the-false-green-set)) | E04, E05 |
-| R-02 | A reader gives wrong versions or places on a real lock | Data | 2 | 3 | **6** | Golden answers on fixtures of each format version; the rehearsal on this repository's own lock, checked at publication (Story 70.3) | E04 |
-| R-03 | An error exits 1 or 0, so a crash reads as a judgment | Technical | 2 | 3 | **6** | Fault injection for every module boundary; all must exit 2 (INV-7) | E02, E05 |
-| R-04 | A writing command destroys a person's file or folder | Data | 2 | 3 | **6** | File-system watch on every writing command; foreign folder in a link folder; refusal before first write | E01, E03 |
-| R-05 | Links break on a system or checkout | Technical | 3 | 2 | **6** | Plain-file links fixture; Windows lane; `copy` mode round trip | E01 |
-| R-06 | The built package imports the estate or reads outside its folder | Technical | 2 | 3 | **6** | Copy the folder alone, build, install, run (INV-1); scan of the wheel | E01 |
-| R-07 | A release carries the wrong version or starts on the wrong tag | Operations | 1 | 3 | 3 | Tag and version equality step; tag patterns tested against other tags | E01 |
-| R-08 | A dependency reaches the network or starts a process | Security | 1 | 3 | 3 | Sandbox gate on the installed commands | E05 |
-| R-09 | A pack or config makes the tool read or write outside the repository | Security | 2 | 3 | **6** | Path-escape fixtures, links included; safe loaders; size bound | E02, E05 |
-| R-10 | Config append corrupts a hand-written file | Data | 2 | 2 | 4 | Append to files with comments, inline tables and other orders; parse before write | E01, E03 |
-| R-11 | The standard accepts what the specification's validator refuses | Technical | 2 | 2 | 4 | The validator runs on every fixture the standard accepts and must accept it; the standard is stricter by design | E02 |
-| R-12 | A noisy check makes people loosen pins | Business | 2 | 2 | 4 | Not a test: the PRD's OKR-3 measures it | Product |
-| R-13 | A harness changes how it loads skills | Business | 3 | 2 | **6** | Dated harness table; a watched session, on a person's ask | E07, E12 |
-| R-14 | A proof session reads the answers or the repository | Data | 3 | 2 | **6** | Listings of both copies; transcript with an outside read is set aside | E10 |
-| R-15 | The watch reads nothing and reports nothing newer | Data | 2 | 3 | **6** | Refused, limited, unparseable and cut answers each exit 2 | E11 |
-| R-16 | A proof result is read as proof of real help | Business | 3 | 2 | **6** | The report and the catalog say what was measured | E10, E08 |
+| Id | Risk | Category | P | I | Score | Mitigation and test | Owner | Closed by |
+|---|---|---|---|---|---|---|---|---|
+| R-01 | A pin is never judged and the run exits 0 | Data | 3 | 3 | **9** | For each way a pin can be skipped, a fixture that must not exit 0 (see [the false-green set](#the-false-green-set)) | E04, E05 | 60.5 |
+| R-02 | A reader gives wrong versions or places on a real lock | Data | 2 | 3 | **6** | Golden answers on fixtures of each format version; the rehearsal on this repository's own lock, checked at publication (Story 70.3) | E04 | 69.3, 69.4, 59.2; 70.2 |
+| R-03 | An error exits 1 or 0, so a crash reads as a judgment | Technical | 2 | 3 | **6** | Fault injection for every module boundary; all must exit 2 (INV-7) | E02, E05 | 69.2, 60.5 |
+| R-04 | A writing command destroys a person's file or folder | Data | 2 | 3 | **6** | File-system watch on every writing command; foreign folder in a link folder; refusal before first write | E01, E03 | 56.3, 58.2 |
+| R-05 | Links break on a system or checkout | Technical | 3 | 2 | **6** | Plain-file links fixture; Windows lane; `copy` mode round trip | E01 | 56.3, 69.1 |
+| R-06 | The built package imports the estate or reads outside its folder | Technical | 2 | 3 | **6** | Copy the folder alone, build, install, run (INV-1); scan of the wheel | E01 | 69.1 |
+| R-07 | A release carries the wrong version or starts on the wrong tag | Operations | 1 | 3 | 3 | Tag and version equality step; tag patterns tested against other tags | E01 | 56.4 |
+| R-08 | A dependency reaches the network or starts a process | Security | 1 | 3 | 3 | Sandbox gate on the installed commands | E05 | 70.1 |
+| R-09 | A pack or config makes the tool read or write outside the repository | Security | 2 | 3 | **6** | Path-escape fixtures, links included; safe loaders; size bound | E02, E05 | 56.1, 57.2 |
+| R-10 | Config append corrupts a hand-written file | Data | 2 | 2 | 4 | Append to files with comments, inline tables and other orders; parse before write | E01, E03 | 56.1 |
+| R-11 | The standard accepts what the specification's validator refuses | Technical | 2 | 2 | 4 | The validator runs on every fixture the standard accepts and must accept it; the standard is stricter by design | E02 | 57.2 |
+| R-12 | A noisy check makes people loosen pins | Business | 2 | 2 | 4 | Not a test: the PRD's OKR-3 measures it | Product | — |
+| R-13 | A harness changes how it loads skills | Business | 3 | 2 | **6** | Dated harness table; a watched session, on a person's ask | E07, E12 | 62.3 |
+| R-14 | A proof session reads the answers or the repository | Data | 3 | 2 | **6** | Listings of both copies; transcript with an outside read is set aside | E10 | 65.1, 65.2 |
+| R-15 | The watch reads nothing and reports nothing newer | Data | 2 | 3 | **6** | Refused, limited, unparseable and cut answers each exit 2 | E11 | 66.1 |
+| R-16 | A proof result is read as proof of real help | Business | 3 | 2 | **6** | The report and the catalog say what was measured | E10, E08 | 65.4 |
+| R-17 | A release gate passes having judged nothing | Operations | 2 | 3 | **6** | Each way in [the gates' own set](#ways-a-release-gate-can-pass-having-judged-nothing) is shown failing | E05 | 70.1 |
+| R-18 | A release is published that nobody meant to publish | Security | 2 | 3 | **6** | Only the publish job can publish and every action is pinned; the required reviewer and the tag rule are checked at publication (Story 70.3) | E01 | 56.4; 70.3 |
+| R-19 | Text from a repository file reaches a terminal as control sequences, or stops the output | Security | 2 | 2 | 4 | Control characters escaped, output UTF-8, one fixture | E05 | 69.2 |
 
 ## Test levels
 
@@ -144,6 +148,20 @@ difference was accepted. Each needs a test that compares the last line whole.
 | The config lists no pack and there is no skills root | the note `no-packs`, and `check: no pin was judged (no packs). <notes> Exit 0.` |
 | `--only currency` and every pin is `held = false` | `check: no pin was judged (<n> pins not held). <notes> Exit 0.` |
 | A known gap accepts a difference | `check: <n> pins judged, <m> difference accepted as a known gap. <notes> Exit 0.` |
+
+### Ways a release gate can pass having judged nothing
+
+All P0. Story 70.1 shows each one failing.
+
+| Way | What fails it |
+|---|---|
+| A line or an invariant left out of `gates/lines.toml` | The list names the PRD's version; the Story that lays it compares the list with the PRD by command and records both; a test marked with a line the list does not hold fails the gate |
+| A risk left out of `gates/risks.toml` | The same comparison with this register |
+| A sandbox that confines nothing | A planted command that opens a socket, and one that starts a process, each fail the gate |
+| A product workflow that never ran, so `gh pr checks` reads green | The Story names the jobs, and each is listed as pass |
+| A record anyone wrote with `result: pass` | The author of the record's last commit |
+| A record made for other code | The record's `commit` against the tagged commit |
+| `pixi run gate` passing on one system, read as three | The publish job needs the matrix jobs and the sandbox job |
 
 ### By epic
 
@@ -230,8 +248,10 @@ that comes from the clock, `captured` in a new pack, masked.
 *Proposed.* Each gate is a command that exits 0, or a signed record that a command checks: a person's walk or session is
 a record with its commit, date, steps and result. These rules are the workbench product's, adopted here.
 
-- Every test names the epic line it covers (`E05-L01`) or the invariant (`INV-7`). A gate finds a passing test or a signed
-  record for every numbered line of the release's epics and every invariant in scope.
+- A test says what it covers with `@pytest.mark.covers("E05-L01")` or `@pytest.mark.covers("INV-7")`, and its priority
+  with `@pytest.mark.priority("P0")`. The folder registers both markers and a run fails on any other. Each Story marks
+  its tests as it writes them. A gate finds a passing test or a signed record for every numbered line of the release's
+  epics and every invariant in scope, and fails on a marker that names a line its list does not hold.
 - P0: all pass. P1 and P2: all pass, or a waiver with a reason, an owner and an expiry.
 - Of the risks of the release being published: none with score 9 is open, and each with score 6 has its test or its
   signed record, or the operator's waiver with an expiry.
@@ -240,13 +260,27 @@ a record with its commit, date, steps and result. These rules are the workbench 
 - A signed record is a Markdown file under `gates/records/` whose frontmatter holds `commit`, `date`, `by` and
   `result` (`pass` or `fail`), with each step in its body. A harness record also holds `harness`, `version` and `level`
   (knowledge-packs:AD-18).
+- A signed record counts only where the commit that last changed the file is authored by the maintainer that the
+  folder's `pyproject.toml` names. One limit: an agent session on the maintainer's machine commits under the same name,
+  so this check cannot tell the maintainer's record from one an agent wrote.
+- At publication, the `commit` of each signed record is an ancestor of the tagged commit, and between the two no file
+  under the folder's `src/` and no dependency the package names has changed. Otherwise `gates/waivers.toml` holds an
+  unexpired waiver that names the record.
+- Each trial of the thin path leaves a record under `gates/records/` (`trial-readers.md`, `trial-keys.md`,
+  `trial-join.md`) with `commit`, `date`, `by`, `result` and each command with its exit value. A trial record is the
+  builder's and no signed record: the gate fails where one is missing or its `result` is not `pass`, and checks neither
+  its author nor its age.
 - Release Keep's invariants in scope are 1, the first half of 2, 4 to 10 and 12 to 18. INV-3 and INV-11 belong to
   later releases, and the second half of INV-2 cannot hold before a release exists.
 - Every code of the spine has a fixture that raises it; a code with no fixture fails the build.
 - Branch coverage of `check`, `readers` and `versions` at 95 percent or more.
 - No test is skipped on a supported system without a written reason in the test. No test sleeps for a fixed time.
 - Before release Keep: the sandbox gate, the matrix, the rehearsal by hand and the three watched sessions.
-- Supply: the sdist's contents listed and read; no file from outside the folder; attestations made; tag equals version.
+- Supply: the sdist's contents listed and read; no file from outside the folder; attestations made and read back from
+  PyPI; tag equals version.
+- Scans: `bandit` over `src/` reports no finding of medium severity or higher, and `pip-audit` reports no known
+  vulnerability in the package's locked dependencies, or a waiver names it. `pip-audit` reads an advisory service, so it
+  is a lane of its own and no test step.
 
 **Entry to build an epic:** its fixtures are named in its Stories. **Exit:** its rows above pass and each new test was
 seen to fail with its change reverted (the repository's rule).
@@ -254,13 +288,14 @@ seen to fail with its change reverted (the repository's rule).
 ## Execution
 
 On a pull request that touches the folder: unit, fixture and isolation lanes on Linux, oldest and newest Python, each
-from the installed wheel, P0 first. Before a release: the sandbox gate, the matrix, the supply checks. No test step
-starts a model or uses the network.
+from the installed wheel, P0 first. Before a release: the sandbox gate, the matrix, the supply checks and the scans.
+`pixi run gate` runs on one system what one machine can run. The matrix and the sandbox are jobs of a workflow, and the
+release workflow's publish job needs each of them. No test step starts a model or uses the network.
 
 ## For the tickets
 
 - Each Story names the fixtures it adds and the codes it raises.
-- The thin path's four trials come first and each leaves a short result file.
+- The thin path's four trials come first. The Alone trial is the lanes themselves; the other three each leave a record under `gates/records/`.
 - Release Keep's gates (Story 70.1) own the code list's completeness test; `E04` owns the golden answers; `E05` owns
   the false-green set.
 - Two P0 sets depend on a tool nobody has chosen: the sandbox. The first Story of `E01` names it.

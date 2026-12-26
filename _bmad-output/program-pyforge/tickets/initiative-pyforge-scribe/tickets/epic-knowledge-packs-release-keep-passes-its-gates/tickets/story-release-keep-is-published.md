@@ -6,8 +6,8 @@ parent: epic-knowledge-packs-release-keep-passes-its-gates
 covers: [KNWPCK-CAP-1]
 invariants: [INV-2, INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
-after: [2, "62.3", "61.3"]
-refined: true
+after: [2, "62.3", "61.3", 4]
+refined: false
 hitl: true
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The first publication from the folder on the product's tag, by the operator.
+The first publication from the folder on the product's tag, by the operator. The publishing environment with its reviewer, the tag ruleset and the publisher on PyPI are the operator's acts before it.
 
 ## Requirements
 
-Verify: On the tagged commit `pixi run gate-release` exits 0 and the lanes are green; the tag's workflow run is green; the package installs from PyPI into a clean environment and `--version` prints the tag's version; the GitHub release is not marked latest; the result file records both addresses. The folder's `README.md` claims a harness only where a record of Story 62.3 shows it.
+Verify: On the tagged commit `pixi run gate-release` exits 0 and the lanes are green; the tag's workflow run is green; the package installs from PyPI into a clean environment and `--version` prints the tag's version; the GitHub release is not marked latest; the result file records both addresses. The folder's `README.md` claims a harness only where a record of Story 62.3 shows it. Before the tag, `gh api repos/rxm7706/local-recipes/environments/pypi-pyforge-knowledge-packs` shows a required reviewer, and `gh api repos/rxm7706/local-recipes/rulesets/<id>` of an active tag ruleset names `refs/tags/pyforge-knowledge-packs-*` and holds the deletion and update rules; after publication PyPI's provenance address of each of the two files, `https://pypi.org/integrity/pyforge-knowledge-packs/<version>/<file>/provenance`, answers 200 and names this repository and the release workflow; the result file records each command and its answer.
 
 ## References
 
@@ -33,4 +33,4 @@ Verify: On the tagged commit `pixi run gate-release` exits 0 and the lanes are g
 
 ## Notes
 
-- Unknown: The operator: is the PyPI project registered with its publisher, and has the name been searched?
+- Unknown: The operator: are the publisher on PyPI, the publishing environment with its reviewer and the tag ruleset in place, and has the name been searched?

@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-3, E03-L03]
 invariants: [INV-10, INV-15]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md]
 after: ["57.5", "56.3"]
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ The card, `pack.toml`, one snapshot with `captured`, `refresh` and an empty `ver
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The laid pack passes the standard as a draft with a note for each missing part; the template is read from the installed package; a fixture with its own template works; a watch of the file system shows only the named writes; with a link folder that resolves to the skills root, `new` writes no entry there and the pack's files are those of a run without that folder; `captured` is masked in the test.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `new` exits 0; on the laid pack the standard returns no finding and no cannot-judge item, its notes `draft` and `draft-lacks` name each missing part, and the exit function of `cli` gives 0, `check` being Story 60.1's; the template is read from the installed package; a fixture with its own template works; a watch of the file system shows only the named writes; with a link folder that resolves to the skills root, `new` writes no entry there and the pack's files are those of a run without that folder; `captured` is masked in the test.
 
 ## References
 

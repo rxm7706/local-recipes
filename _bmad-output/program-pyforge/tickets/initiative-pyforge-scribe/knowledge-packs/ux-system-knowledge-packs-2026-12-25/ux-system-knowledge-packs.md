@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the command line and the pages"
 template: ux-system
 label: "System UX Design"
-version: 1.4.0
+version: 1.5.0
 category: ux-product
 status: draft
 created: "2026-12-25"
@@ -127,6 +127,10 @@ The word carries the meaning; colour adds nothing it lacks. `NO_COLOR` and `--no
 
 **Text** is ASCII: no symbols, no emoji, no spinner, no progress bar. Paths are relative to the repository's root,
 with forward slashes. Standard error holds only what stopped the command, in one sentence, with the next step.
+
+**A value read from a repository file** is printed with each control character, line breaks and the escape character
+among them, written as `\xNN`, so a file cannot move a terminal's cursor or forge a line. Standard output and standard
+error are written as UTF-8 on every system, so a letter outside ASCII in such a value never stops a run.
 
 **Example, a red pull request:**
 
@@ -253,6 +257,19 @@ A refusal writes nothing, prints one sentence on standard error and exits 2.
 
 A link that cannot be made is no refusal, because `new` has by then written the pack: it prints
 `cannot link <path>; set links = "copy" in the config, then run links.` and exits 2.
+
+### Endings that are no judgment
+
+Every command ends with 0, 1 or 2. Each of these prints its sentence on standard error, where it can, shows no
+traceback and exits 2.
+
+| When | Sentence |
+|---|---|
+| A command line that cannot be read: an unknown command or flag, a missing value | `<what>`; run `pyforge-knowledge-packs <command> --help`. |
+| An error that no part of the product turned into an item | unexpected error: `<type>`: `<message>`. Nothing was judged; report it to the maintainer. |
+| An interrupt (Ctrl-C) | interrupted; nothing was judged. |
+| The output pipe is closed by its reader | nothing |
+| A write fails | cannot write `<path>`: `<why>`. |
 
 ### Lines of commands that judge nothing
 
@@ -423,6 +440,9 @@ ruled, and one round finds problems rather than proves a share.*
 - The last line takes one of the six forms, and matches the exit code.
 - No output of any command holds a byte outside ASCII that did not come from the repository's own files.
 - With `NO_COLOR` set, or with output to a file, no escape sequence appears.
+- A value from a repository file that holds the escape character, a line break or a letter outside ASCII prints as
+  [Output](#output) says, with the output stream set to `cp1252` too.
+- Each ending of [Endings that are no judgment](#endings-that-are-no-judgment) exits 2 with no traceback.
 - The JSON of a run holds the same items, in the same order, as its text.
 - `--help` of each command names every flag it takes and its exit codes.
 - `page refresh` prints the file that ships in the installed release.

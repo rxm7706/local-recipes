@@ -293,6 +293,17 @@ typed.
     the full gate and merges. Releases 2 to 4 stay unapproved until their revisits." The commit is
     `fa404ab406d4cd9081e657185e3bbc0e0a88dd6c`.
 
+Rulings 44 and 45 were given on 2026-12-25 in the lead session, which passed them to the session that kept this page. No
+note was typed.
+
+44. **Starting the builds.** Asked "How may the fresh session start Story builds?", the operator chose "Per release
+    go-ahead", whose line read: "One yes per release; it dispatches that release's Stories itself".
+45. **Before building release 1.** Asked "How much knowledge-packs work do you want done before building its release
+    1?", the operator chose "Everything listed", whose line read: "Fix all seven and all nine additions before any
+    building". The list is a second reading of the plan for gaps, made after ruling 43.
+
+
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which
@@ -429,3 +440,7 @@ installed product. It keeps no private copy of the tooling.
   product", and then: "we should try to learn, share, extend design, test systems from pyforge-pipeline-workbench ;
   after all pyforge-knowledge-packs and pyforge-pipeline-workbench though independent reusable product all launch and
   start in this one mono repo - within pyforge ecosystem ; and local-recipes". Rulings 26 to 28 followed.
+- **2026-12-25, the gaps before building.** After release Keep's approval the plan was read once more for gaps, and
+  the operator had all of them fixed first (ruling 45). Release Keep's gates now fail where they would have judged
+  nothing, a release publishes from a job that does nothing else, and Keep gains one Story, the folder's README. The
+  changed Stories wait for a new approval.

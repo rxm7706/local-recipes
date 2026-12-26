@@ -11,19 +11,19 @@ first Story, the acts owed, the open questions, and what waits for a later relea
 
 ## Release Keep
 
-Release Keep is nine epics and 34 Stories, listed in scribe's `tickets.toml` in the order 69, 56, 57, 58, 59, 60, 61,
+Release Keep is nine epics and 35 Stories, listed in scribe's `tickets.toml` in the order 69, 56, 57, 58, 59, 60, 61,
 62, 70. Epic 69 holds the trials that could sink the product. Story 70.1 builds the gates, 70.2 is the rehearsal by
-hand and 70.3 is the publication. Something new goes to a later release unless the operator says otherwise.
+hand, 70.4 writes the folder's README and 70.3 is the publication. Something new goes to a later release unless the operator says otherwise.
 
-The operator approved the 34 Stories at commit `fa404ab4` (ruling 43 in the product's Dream), and release Keep is
-locked. Releases Show, Prove and Share are not approved: each is revisited first. Before a session dispatches, it reads
+The operator approved 34 Stories at commit `fa404ab4` (ruling 43 in the product's Dream). After that the operator had
+a list of gaps fixed before building (ruling 45): 14 of those Stories changed and Story 70.4 is new. All 15 read
+`refined: false` and wait for approval; nothing of release Keep is dispatched before it. Releases Show, Prove and Share are not approved: each is revisited first. Before a session dispatches, it reads
 the seven lines of the page's level 1 again. A Story whose wording has moved since that commit needs a new approval.
 
 ## The first Story
 
 Story 69.1 lays the product's folder. Its one act is done: the operator turned on GitHub private vulnerability
-reporting on 2026-12-25 (ruling 36). The Story's `unknown` is cleared and it is no longer `hitl`; its description and
-verify are those approved. The command, from
+reporting on 2026-12-25 (ruling 36). The Story's `unknown` is cleared and it is no longer `hitl`. The command, from
 `marshal factory dispatch --help`, not yet run:
 
 ```bash
@@ -33,17 +33,20 @@ pixi run -e pyforge-guild marshal factory dispatch pyforge-scribe 69.1 --hold-la
 The dispatched session commits and does not push. `--hold-landing` opens a draft pull request, on which the product's
 own workflow runs. Story 70.1 is built the same way. The command starts from `origin/main`.
 
-The lead session reports the operator's ruling that the building session takes one yes for each release and then
-dispatches that release's Stories itself. The operator's words for it are not in this repository.
+The building session takes one yes for each release and then dispatches that release's Stories itself (ruling 44:
+"One yes per release; it dispatches that release's Stories itself").
 
 ## Acts owed during release Keep
 
 | Story | Act | Who |
 |---|---|---|
-| 61.3 | A person who has not seen the product takes the task | The operator asks |
-| 62.3 | One watched session each on Claude Code, Cursor and Antigravity | The operator asks for each |
-| 70.2 | An agent session runs the rehearsal; the six comparisons are read and the record signed (ruling 39) | The operator signs |
-| 70.3 | The PyPI project and its publisher are registered, the name is searched, the tag is made | The operator |
+| 61.3 | A person who has not seen the product takes the task; the record is committed | The operator asks and commits |
+| 62.3 | One watched session each on Claude Code, Cursor and Antigravity; each record is committed | The operator asks for each and commits |
+| 70.2 | An agent session runs the rehearsal; the six comparisons are read and the record signed and committed (ruling 39) | The operator |
+| 70.3 | In GitHub, the environment `pypi-pyforge-knowledge-packs` is made with the operator as required reviewer | The operator |
+| 70.3 | In GitHub, a tag ruleset over `refs/tags/pyforge-knowledge-packs-*` refuses moving and deleting | The operator |
+| 70.3 | On PyPI, the project's publisher is registered with this repository, the release workflow and that environment; the name is searched; the tag is made | The operator |
+| Any release | A bad release is yanked on PyPI | The operator |
 
 ## Open questions
 
@@ -88,6 +91,8 @@ The page's level 1, line 7, asks each to be named.
   words "as the PRD states it". The plan's approval covered them.
 - Stories 61.3, 62.3 and 70.3 are a person's acts, and 70.2 is a rehearsal an agent runs and the operator signs.
   None shows a failing test first.
+- A signed record is checked by the author of its commit. An agent session on the maintainer's machine commits under the
+  same name, so the check cannot tell the two apart (test design, *Quality gates*).
 - The gate holds release Keep's invariants alone: INV-3, INV-11 and the second half of INV-2 cannot hold before a
   later release or before a release exists.
 
