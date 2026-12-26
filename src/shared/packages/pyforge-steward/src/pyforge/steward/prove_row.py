@@ -60,7 +60,7 @@ the fix uses (``prepared``), or one another row's fix uses whose last fix commit
 
 **Exits.** ``0`` the row is proved (and, with ``--per-hunk``, no hunk is unpinned); ``1`` it is not, naming the half
 that failed (``without-fix``, ``with-fix``, ``origin-main`` or ``hunk``); ``2`` the row cannot be judged (no such row,
-no ``fixed`` line, no test node, no fix commit, hunks that do not revert, a node ``HEAD`` no longer has, a node pytest
+no ``fixed`` line, no test node, no fix commit, hunks that do not revert, a node ``HEAD`` does not have, a node pytest
 cannot collect, an unjudged without-fix run, or an environment that cannot run). It writes no ledger row and no file
 outside its scratch (``prove-rows`` also writes its report under ``.steward/preflight/prove-rows/`` in a preflight
 run), creates no branch, and removes every scratch worktree and its admin entry on every exit. ``docs/map.yaml`` and
@@ -1500,8 +1500,8 @@ def _commit_hunks(git: _Git, commit: str) -> list[_Hunk]:
 
 
 def _renames(git: _Git, base: str, last: str) -> dict[str, str]:
-    """``{earlier name: later name}`` for every rename in ``base..last`` (rule 6: a commit that touched a file under its
-    earlier name counts; the 157.2 review's M2, bug C)."""
+    """``{old path: new path}`` for every rename in ``base..last`` (rule 6: a commit that touched a file under the
+    path it had before the rename counts; the 157.2 review's M2, bug C)."""
     renamed: dict[str, str] = {}
     out = git.run("log", "--format=", "--name-status", "-M", "--diff-filter=R", f"{base}..{last}")
     for line in out.split("\n"):
@@ -1815,7 +1815,7 @@ def prove_row(
         for each in nodes:
             each_file, environments[each] = _node_file(git, station, each, last)
             if not _defines_node(git.show("HEAD", each_file) or "", each):
-                raise _Unjudged(f"{ident}: HEAD no longer has the node {each}, so its proof stands for nothing")
+                raise _Unjudged(f"{ident}: HEAD does not have the node {each}, so its proof stands for nothing")
         for needed in dict.fromkeys(environments.values()):
             if not env_ready(needed):
                 raise _Unjudged(

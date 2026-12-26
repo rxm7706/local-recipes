@@ -64,13 +64,12 @@ if not settings.configured:
 # database (same defensive pattern as test_dashboard_cache.py's
 # `_fresh_backend()`).
 #
-# These asserts run BEFORE `django.setup()`/`migrate` (review pass 2). They
-# used to run after, which made them useless as a safety check for the case
-# that matters most: if some other module had configured a FILE-BACKED
-# sqlite `NAME`, `migrate` had already created tables in that real database
-# -- and the autouse `_clean_audit_trail` fixture below would then run
-# `DELETE FROM ...auditentry` against it, twice per test -- before any assert
-# got a chance to complain. `NAME` is checked too, for the same reason: the
+# These asserts run BEFORE `django.setup()`/`migrate` (review pass 2). Run
+# after, they are useless as a safety check for the case that matters most:
+# if some other module has configured a FILE-BACKED sqlite `NAME`, `migrate`
+# has already created tables in that real database -- and the autouse
+# `_clean_audit_trail` fixture below then runs `DELETE FROM ...auditentry`
+# against it, twice per test -- before any assert gets a chance to complain. `NAME` is checked too, for the same reason: the
 # engine matching says nothing about WHICH sqlite database is about to be
 # migrated and truncated.
 #

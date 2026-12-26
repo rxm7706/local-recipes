@@ -74,7 +74,7 @@ def test_workflow_pull_request_and_push_path_filters_match():
     # workflows since before this test existed.
     assert checked, (
         "no workflow declared both a pull_request and a push paths filter -- "
-        "this test's premise (DW-10-3-10) no longer holds, or the scan above "
+        "this test's premise (DW-10-3-10) does not hold, or the scan above "
         "is broken"
     )
     assert not mismatches, (

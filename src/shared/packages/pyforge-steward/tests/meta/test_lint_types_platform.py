@@ -1,4 +1,4 @@
-"""Story 153.1 (STEWRD-CAP-153, amended 2026-11-29): the ruff legs of ``lint-types`` cover ``src/platform``.
+"""Story 153.1 (STEWRD-CAP-153): the ruff legs of ``lint-types`` cover ``src/platform``.
 
 Herald's pull request #2458 passed a full ``pr-preflight``, then Platform CI's ``checks`` job went red at ``ruff check .``
 on a 107-character comment in ``src/platform/tests/``: the platform's ``[tool.ruff]`` keeps ruff's 88-column default,

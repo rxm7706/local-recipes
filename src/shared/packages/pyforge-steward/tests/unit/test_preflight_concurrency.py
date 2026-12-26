@@ -794,7 +794,7 @@ def test_a_dependent_of_a_lane_turned_away_on_an_interrupt_names_interrupt(
 ) -> None:
     """Story 71.12 (review finding 2): after SIGINT the scheduler still submits ready lanes and the pool turns
     them away naming `interrupt`, so a dependent `_mark_dependency_blocked` reaches names `interrupt` too, with no
-    environment, where it used to name the dependency itself.
+    environment, and not the dependency itself.
 
     `x` holds its worker until `z` is journaled; `w` runs the installed SIGINT handler itself, so the interrupt is
     recorded before `w` returns (a real signal waits for the main thread's next bytecode check, which a loaded host

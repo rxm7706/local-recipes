@@ -122,7 +122,7 @@ def _run_drift_check(argv: Sequence[str], cwd: Path) -> subprocess.CompletedProc
     a lock that disagrees with ``pixi.toml`` under a session-start check; the seed check's argv
     above is frozen for the same reason. A launch error reads as exit 2, the task's own
     could-not-run code, and a timeout as 124, so the detail names the drift check and not a
-    doctor import this finding no longer makes (Story 123.3, review round 1).
+    doctor import, which this finding does not make (Story 123.3, review round 1).
     """
     try:
         return subprocess.run(
@@ -207,7 +207,7 @@ def _seed_check_kit(payload: object) -> tuple[list[Any] | None, str]:
 #: silent outcomes"; a layer read as off is "declared-off, not missing"), and findings (3)
 #: and (5) reuse that verdict rather than re-derive it. Any other status -- ``missing``,
 #: ``stale``, ``instrument-unavailable``, one this module does not know, or a value that
-#: is not a string -- is non-ok (Story 81.1, STEWRD-CAP-162 amended 2026-10-01).
+#: is not a string -- is non-ok (Story 81.1, STEWRD-CAP-162).
 _SILENT_KIT_STATUSES = frozenset({"ok", "layer-off"})
 
 

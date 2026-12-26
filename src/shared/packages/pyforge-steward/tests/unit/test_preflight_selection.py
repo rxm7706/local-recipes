@@ -16,9 +16,8 @@ says it does:
   reason;
 * ``pyforge-deps-test`` -- the same job's fourth step (steward Story 71.14), always-on for the same
   reason;
-* ``pages-check`` -- herald Story 27.5 replaced ``pr-preflight``'s always-on ``site-check`` leg with
-  ``pages-check``, selected when ``pages.yml``'s ``pull_request`` ``paths`` fire (Story 102.2).
-  ``site-check`` retired with ``docsite/`` (herald Story 43.7); ``pages-check`` is the one build check.
+* ``pages-check`` -- selected when ``pages.yml``'s ``pull_request`` ``paths`` fire (herald Story 27.5,
+  Story 102.2); it is the one build check.
 
 Likewise ``docs/how-to/**`` is one of ``pages.yml``'s trigger paths, so a ``docs/how-to/``
 diff also fires the three ``docs-site-validate-*`` lanes. The tests assert the spec's lanes
@@ -206,8 +205,8 @@ def make_repo(
     _git(repo, "init", "-q", "-b", "main")
     shutil.copytree(REPO_ROOT / ".github" / "workflows", repo / ".github" / "workflows")
     for name, text in (extra_workflows or {}).items():
-        # A workflow the live tree no longer carries but whose shape a test still exercises (Story 117.2
-        # retired coverage-gates.yml; its fromJSON matrix is the one matrix-expansion case these tests have).
+        # A workflow the live tree does not carry but whose shape a test exercises (coverage-gates.yml:
+        # its fromJSON matrix is the one matrix-expansion case these tests have).
         (repo / ".github" / "workflows" / name).write_text(text, encoding="utf-8")
     for name, old, new in edits:
         path = repo / ".github" / "workflows" / name
@@ -409,7 +408,7 @@ def test_marshal_selection_journals_the_workflow_and_rule_that_skipped_each_lane
 
 
 def test_pixi_toml_triggers_lint_and_station_lanes_not_pages(tmp_path: Path) -> None:
-    """``pixi.toml`` is not a ``pages.yml`` path (Story 102.2); it no longer selects pages-check. It fires herald's job,
+    """``pixi.toml`` is not a ``pages.yml`` path (Story 102.2); it does not select pages-check. It fires herald's job,
     whose step runs docs-site-install before herald's suite (herald Story 45.1), so the install is selected and the
     build is not."""
     repo = make_repo(tmp_path, {"pixi.toml": (REPO_ROOT / "pixi.toml").read_text(encoding="utf-8") + "\n# touched\n"})
@@ -1150,7 +1149,7 @@ def test_a_ref_atom_on_a_push_only_site_is_unevaluable() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Steward Story 153.2 (CAP-159 amended 2026-11-29): a CI job's registered local twin is a lane
+# Steward Story 153.2 (CAP-159): a CI job's registered local twin is a lane
 # ---------------------------------------------------------------------------
 
 PLATFORM_TEST_FILE = "src/platform/tests/test_openfeature_file_flags.py"
@@ -1271,7 +1270,7 @@ def test_a_twin_runs_only_when_its_job_s_own_if_holds(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Steward Story 117.48 (CAP-159 amended 2026-12-04): a twin of a job that runs only on main is judged as the push
+# Steward Story 117.48 (CAP-159): a twin of a job that runs only on main is judged as the push
 # ---------------------------------------------------------------------------
 
 CFE_NET_TWIN = "test-ci"
@@ -1491,7 +1490,7 @@ def test_a_run_without_the_twin_installs_none_of_its_environments(tmp_path: Path
 
 
 # ---------------------------------------------------------------------------
-# Story 155.5 (STEWRD-CAP-165, amended 2026-11-29; ruling D20): lint-types reports on every pull request
+# Story 155.5 (STEWRD-CAP-165; ruling D20): lint-types reports on every pull request
 # ---------------------------------------------------------------------------
 
 

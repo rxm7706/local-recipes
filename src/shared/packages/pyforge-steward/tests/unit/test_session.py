@@ -913,7 +913,7 @@ def test_gather_session_findings_returns_all_eight_in_order_with_git_hooks_last(
 
 
 # --------------------------------------------------------------------------
-# Story 155.3 (STEWRD-CAP-154, amended 2026-11-29): the session check reports the git hooks. A cloud
+# Story 155.3 (STEWRD-CAP-154): the session check reports the git hooks. A cloud
 # session's fresh clone had none, so it never ran the commit-msg attribution refusal or the pre-push preflight, and
 # nothing said so. The finding is machine._probe_git_hooks, the same probe as `steward init`'s row `git-hooks`.
 # --------------------------------------------------------------------------

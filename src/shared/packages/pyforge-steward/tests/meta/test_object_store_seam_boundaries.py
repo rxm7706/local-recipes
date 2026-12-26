@@ -87,7 +87,7 @@ def platform_findings(importers: dict[str, list[int]], allowlist: frozenset[str]
         if path not in allowlist
     ]
     findings.extend(
-        f"{path}: allowlisted as a pyforge.* importer but no longer imports it -- remove it from "
+        f"{path}: allowlisted as a pyforge.* importer but does not import it -- remove it from "
         "PLATFORM_PYFORGE_IMPORTERS"
         for path in sorted(allowlist - importers.keys())
     )
@@ -218,7 +218,7 @@ def test_the_allowlist_reds_a_new_importer_and_a_stale_entry(tmp_path: Path) -> 
 
     assert len(findings) == 2, findings
     assert findings[0].startswith("src/platform/new.py:1: src/platform imports pyforge.*")
-    assert findings[1].startswith("src/platform/ingest/stale.py: allowlisted as a pyforge.* importer but no longer")
+    assert findings[1].startswith("src/platform/ingest/stale.py: allowlisted as a pyforge.* importer but does not")
     assert platform_findings({"src/platform/ingest/listed.py": [1]}, frozenset({"src/platform/ingest/listed.py"})) == []
 
 

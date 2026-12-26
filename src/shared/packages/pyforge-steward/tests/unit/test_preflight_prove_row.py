@@ -266,7 +266,7 @@ def test_prove_row_takes_the_station_when_a_row_id_repeats_across_ledgers(tmp_pa
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Story 157.1, commit A (STEWRD-CAP-186, amended 2026-11-30; row DW-steward-cursor-pilot-2026-11-30-1):
+# Story 157.1, commit A (STEWRD-CAP-186; row DW-steward-cursor-pilot-2026-11-30-1):
 # a new test in a test file origin/main already has is proved, its origin-main half `absent` (rule 1), and a node under
 # the repository's own `tests/` runs from the worktree root in pyforge-guild (rule 2). Each case reaches the change
 # through `main([...])`, with the production runner and readiness, and asserts first that main did not crash (D49).
@@ -765,7 +765,7 @@ def test_a_node_head_no_longer_has_cannot_be_judged(tmp_path: Path) -> None:
 
     report = fix.prove("DW-h-11", per_hunk=False)
 
-    assert report.exit_code == prove_row.EXIT_UNJUDGED and "HEAD no longer has" in report.message
+    assert report.exit_code == prove_row.EXIT_UNJUDGED and "HEAD does not have" in report.message
 
 
 @pytest.mark.parametrize(
@@ -2059,14 +2059,14 @@ def test_a_location_directory_names_a_file_under_it(tmp_path: Path) -> None:
 
 
 def test_a_commit_that_touched_a_renamed_file_under_its_earlier_name_is_judged(tmp_path: Path) -> None:
-    """Rule 6 (the fifth look's Medium on `location:`: "renames followed (`--find-renames`, so a commit that touched
-    a file under its earlier name counts)"): the row's `location:` names `new.py`; a window commit that touched it as
-    `old.py`, before a later commit renamed it, is judged."""
+    """Rule 6 (the fifth look's Medium on `location:`): renames are followed (`--find-renames`), so a commit that
+    touched a file under the path it had before the rename counts: the row's `location:` names `new.py`; a window
+    commit that touched it as `old.py`, before a later commit renamed it, is judged."""
     old, new = f"{_ALPHA}/old.py", f"{_ALPHA}/new.py"
     files = {_CORE_PY: _CORE_BASE, old: "REGISTRY = {}\n", _TESTS_PY: _TEST_ANSWER}
     fix = _Fix(tmp_path, files, ("DW-l-2",), location="new.py")
     fix.put({old: "REGISTRY = {}\nREGISTRY['answer'] = 2\n"})
-    touched = fix.commit("a registry row, under the file's earlier name")
+    touched = fix.commit("a registry row, under the file's old path")
     fix.put({old: None, new: "REGISTRY = {}\nREGISTRY['answer'] = 2\n"})
     fix.commit("rename old.py to new.py")
     fix.put({_CORE_PY: _blocks("def answer():\n    return 2", _OTHER, "UNUSED = 1")})

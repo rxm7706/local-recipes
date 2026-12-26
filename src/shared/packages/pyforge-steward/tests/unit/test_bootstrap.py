@@ -65,7 +65,7 @@ def test_gather_prereqs_returns_no_container_engine(repo_root: Path) -> None:
 def test_validate_fast_passes_its_prereqs_with_no_container_engine_on_path(
     repo_root: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Story 135.1 AC3: ``validate-fast`` (and ``initrepo``, which runs it) no longer fails on podman alone."""
+    """Story 135.1 AC3: ``validate-fast`` (and ``initrepo``, which runs it) needs no container engine."""
     monkeypatch.setattr(
         "pyforge.steward.bootstrap.shutil.which",
         lambda name: None if name in ("docker", "podman") else f"/usr/bin/{name}",

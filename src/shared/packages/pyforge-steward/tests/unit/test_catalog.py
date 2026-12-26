@@ -278,7 +278,7 @@ def test_load_config_requires_git_as_the_edit_store(tmp_path: Path) -> None:
 def test_load_config_rejects_dedicated_repo(tmp_path: Path) -> None:
     header = _HEADER.replace("mirrors: []", "dedicated_repo: tester/catalog")
     catalog_dir = _write_catalog(tmp_path, "", header=header)
-    with pytest.raises(CatalogConfigError, match="dedicated_repo' was replaced by 'mirrors'"):
+    with pytest.raises(CatalogConfigError, match="dedicated_repo' is not a key of the edit store"):
         load_config(catalog_dir / "catalog.yaml")
 
 
@@ -330,7 +330,7 @@ def test_load_config_mirrors_must_be_host_and_owner_repo(tmp_path: Path, value: 
         ("catalog:\n  name: x\n  owner: o\n", "'catalog.edit_store' section missing"),
         (
             "catalog:\n  name: x\n  owner: o\n  edit_store: {kind: git, repo: r, path: p, dedicated_repo: 7}\n",
-            "dedicated_repo' was replaced by 'mirrors'",
+            "dedicated_repo' is not a key of the edit store",
         ),
         (_HEADER + "sources: [a]\n", "'sources' section must be a mapping"),
         (_HEADER + "sources:\n  s: plugin\n", "'sources.s' must be a mapping"),

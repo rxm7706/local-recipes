@@ -1958,7 +1958,7 @@ def test_zero_loop_survives_a_baseline_refresh_failure():
 # A third test covers AD-9 rule 2 directly (stale-value convergence, distinct
 # from entry-point symmetry -- see the re-issued intent contract): a genuine
 # intervening state change between two real convergences, followed by a late/
-# out-of-order redelivery nominally "about" the now-superseded first value,
+# out-of-order redelivery nominally "about" the stale first value,
 # must converge on the CURRENT value, never regress toward the stale one.
 # `dry_run` stays False throughout (Boundaries & Constraints); `reconcile()`'s
 # internals are never mocked -- observed only through `DutyResult` and the
@@ -2045,16 +2045,16 @@ def test_idempotent_redelivery_via_the_opposite_identifier_does_not_regress():
 
 
 def test_late_delivery_about_a_superseded_value_does_not_regress_state_ad9_rule2():
-    """AD-9 rule 2: "a late delivery about a superseded value converges to
-    the current one rather than overwriting it." `reconcile()` takes no
+    """AD-9 rule 2: a late delivery about a stale value converges to
+    the current one rather than overwriting it. `reconcile()` takes no
     delivered-value parameter -- it always re-reads current state against
     each side's own baseline (AD-5: never a timestamp, never the payload) --
-    so a late delivery "about" a superseded value can only be represented by
+    so a late delivery "about" a stale value can only be represented by
     a GENUINE INTERVENING STATE CHANGE between two real convergences: GH
     moves once (propagates, baselines refresh to the first new value), then
     GH moves AGAIN to a second value (propagates again, baselines refresh to
-    the second), then a redelivery call -- nominally "about" the now-
-    superseded first value -- must land on the CURRENT (second) value, never
+    the second), then a redelivery call -- nominally "about" the stale
+    first value -- must land on the CURRENT (second) value, never
     regress toward the first."""
     transport = FakeTransport(
         github_fields={
@@ -2090,7 +2090,7 @@ def test_late_delivery_about_a_superseded_value_does_not_regress_state_ad9_rule2
     jira_snapshot = dict(transport.jira_fields)
     writes_after_second = len(transport.write_calls())
 
-    # The late/out-of-order delivery: nominally "about" the now-superseded
+    # The late/out-of-order delivery: nominally "about" the stale
     # "In Progress" value, but reconcile() never consumes a delivered
     # value -- it must converge on the CURRENT value ("Blocked"), never
     # regress to it.

@@ -89,7 +89,7 @@ def xdist_share_at_admission(
 
     With ``weight`` and ``pending_weight`` (Story 117.15: this lane's expected work and the summed expected work of
     the xdist lanes still to start, this one included) the split follows the work: the lane takes the free cores in
-    the proportion its work has among them, so a thirteen-thousand-test suite no longer starts on the two workers a
+    the proportion its work has among them, so a thirteen-thousand-test suite does not start on the two workers a
     ten-second suite starts on. Without them, or when the pending work sums to nothing, the split is even.
 
     With ``target_seconds`` as well (the time a lane should take: a fraction of the run's ideal length), and more

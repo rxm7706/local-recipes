@@ -1,8 +1,7 @@
 """``steward pages build|deploy|status`` -- the Pages duty (Story 102.3 / CAP-168, FR-41).
 
 The duct's duty: it speaks to the one Pages workflow (``.github/workflows/pages.yml``), never to a
-branch. It replaces ``deploy dashboard`` and ``deploy status`` (retired by this story; AD-5's
-2026-08-09 rule, deleted rather than deprecated).
+branch.
 
 * ``build`` writes the fleet board's build input (``docs-site/src/content/fleet-status.json``, from
   ``sprint-ledger-query --format json`` reshaped by :func:`pages.fleet_status_document`, in-process),
@@ -12,7 +11,7 @@ branch. It replaces ``deploy dashboard`` and ``deploy status`` (retired by this 
 * ``deploy`` runs ``gh workflow run pages.yml --ref main``, then names the run it started through
   ``gh run list``; ``--wait`` watches it to the end and reads the ``deploy`` job's conclusion
   (``gh run view <id> --json jobs``). ``--dry-run`` prints the argv lines and runs nothing. The
-  workflow's own hash compare is the no-diff gate (AD-4 as amended 2026-10-14): the dispatch bypasses
+  workflow's own hash compare is the no-diff gate (AD-4): the dispatch bypasses
   only the pause switches (the ``pages.deploy`` row renders ``dispatch: pause-only``), so a dispatched
   run of an identical tree builds and skips its deploy, and ``--wait`` then says "tree unchanged;
   deploy skipped" rather than naming a deploy that did not happen.

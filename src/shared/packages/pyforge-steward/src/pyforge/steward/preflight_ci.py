@@ -770,7 +770,7 @@ CI_VARS_REL = Path(".steward/ci-vars.json")
 #: Story 99.8: the envelope ``steward ci status`` saves (``ci.CI_STATUS_REL``); read for red ``main`` runs.
 CI_STATUS_REL = Path(".steward/ci-status.json")
 #: A ``main`` run that ended in any other conclusion is red for the banner. ``cancelled`` is not: a push-triggered
-#: workflow with ``cancel-in-progress`` cancels the run a newer push superseded, which says nothing about ``main``.
+#: workflow with ``cancel-in-progress`` cancels the run a newer push replaces, which says nothing about ``main``.
 NOT_RED_CONCLUSIONS = frozenset({"success", "skipped", "neutral", "cancelled"})
 #: A ``fetched_at`` this far past the clock is not trusted as fresh.
 _SNAPSHOT_CLOCK_SKEW = timedelta(minutes=5)

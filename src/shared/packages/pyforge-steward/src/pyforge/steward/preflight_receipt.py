@@ -1,4 +1,4 @@
-"""The full preflight's receipt (STEWRD-CAP-159, amended 2026-11-29; Story 156.2, ruling D3).
+"""The full preflight's receipt (STEWRD-CAP-159; Story 156.2, ruling D3).
 
 Nothing on a pull request said whether a full ``pr-preflight`` passed: the skip journal is gitignored and per checkout,
 and PR #2460 merged after 60 skipped pushes. A full run that exits 0 on a clean tree now posts the commit status

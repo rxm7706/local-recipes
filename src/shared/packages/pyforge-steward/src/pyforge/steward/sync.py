@@ -1314,7 +1314,7 @@ def _read_both_sides(
     other (a mismatched pair silently treated as linked would otherwise
     cross-propagate status to the wrong item) -- "not a reciprocal pair".
 
-    Story 8.7: the ONE case this no longer hard-fails is "one side is
+    Story 8.7: the ONE case this does not hard-fail is "one side is
     already resolved (has a link value, or was given directly), the OTHER
     side's OWN link field reads empty" -- the literal AF-5 gap. That case
     (and the "both sides empty, both identifiers given directly" case) now
@@ -1346,9 +1346,9 @@ def _read_both_sides(
     else:
         raise ValueError("_read_both_sides requires github_item_id and/or jira_issue_key")
 
-    # Story 8.7: the "one/both side(s) empty" case is no longer a hard
+    # Story 8.7: the "one/both side(s) empty" case is not a hard
     # failure here (see docstring) -- only a genuine, non-empty MISMATCH
-    # still is. Each side is judged INDEPENDENTLY (fix, review-confirmed):
+    # is. Each side is judged INDEPENDENTLY (fix, review-confirmed):
     # an empty link is never a mismatch (that is the now-relaxed AF-5
     # repair case, since an empty string trivially "differs" from a real
     # issue key/item id), but a NON-empty link that names something other
@@ -1851,8 +1851,8 @@ def reconcile(
         post-upgrade reconcile backfills its missing "assignee" baseline
         key for free the moment any OTHER field's divergence already
         triggered a write (Design Notes), AND (fix, review-confirmed) how a
-        LATER field's write failure no longer strands an EARLIER field's
-        already-successful write's baseline forever: a field whose OWN
+        LATER field's write failure never strands an EARLIER field's
+        already-successful write's baseline: a field whose OWN
         write just failed is excluded from the override (its prior baseline
         value, if any, is carried forward untouched by `**gh.baseline`/
         `**jira.baseline` instead) so it is never falsely marked

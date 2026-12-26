@@ -25,9 +25,7 @@ the real key; every other concurrent caller polls until either the value
 appears or the lock is released without one (the fetcher raised), in which
 case it races again to become the new fetcher rather than waiting forever.
 
-That is a bound, not an absolute (stated plainly in review pass 3 — the
-opening claim here used to read "exactly one" unconditionally, which the
-`lock_timeout` paragraph further down then contradicted). A `fetch()` that
+That is a bound, not an absolute (review pass 3). A `fetch()` that
 runs longer than `lock_timeout` loses its exclusive claim partway through, so
 concurrent callers issue roughly `fetch_duration / lock_timeout` fetches
 rather than one: measured at 3 fetches for a 3s fetch under `lock_timeout=1`.
@@ -149,7 +147,7 @@ def get_master_dataset(
     only thing ever written to `cache` under `key`. ``lock_timeout`` must
     exceed how long ``fetch`` can realistically take: a fetch slower than
     ``lock_timeout`` still runs to completion and still caches correctly,
-    but no longer holds an exclusive claim to do so for its full duration.
+    but loses its exclusive claim to do so partway through.
     It must be a positive integer: Django reads ``0`` as "expire immediately"
     (so `add()` stores nothing and every caller wins the lock, silently
     voiding single-flight) and ``None`` as "cache forever" (so a hard-killed

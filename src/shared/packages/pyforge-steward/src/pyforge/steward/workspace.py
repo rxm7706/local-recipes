@@ -1152,7 +1152,7 @@ def _source_commit(source: str, *, root: Path) -> str | None:
     with a warning that config can switch off and a locale can reword; so the proof asks git
     which ref won (``--symbolic-full-name``) -- only one under ``refs/remotes/`` is a landing
     (Story 69.1 reviews 1 and 2). ``origin/<b>`` is asked for by its full refname, so a shadow
-    no longer turns a provable landing into a tarball (Story 70.1).
+    does not turn a provable landing into a tarball (Story 70.1).
 
     Story 13.6 review 2: the full refname is looked up exactly (``show-ref --verify``), never through git's name
     lookup. ``rev-parse`` falls through to ``refs/heads/refs/remotes/<b>`` when the remote-tracking ref is missing,
@@ -1806,7 +1806,7 @@ def _execute_delete(record: WorkspaceRecord, *, root: Path) -> tuple[Path, int] 
         # Read again, not trusted from the eligibility check: a file written since then moves too, or refuses.
         proof = _landed_proof(record, wt=wt, root=root)
         if isinstance(proof, str):
-            raise WorkspaceError(f"no longer deletable: {proof}")
+            raise WorkspaceError(f"not deletable on the second read: {proof}")
         if proof.tier3:
             planned = _tier3_moves(root, wt, proof.tier3)
             if isinstance(planned, str):

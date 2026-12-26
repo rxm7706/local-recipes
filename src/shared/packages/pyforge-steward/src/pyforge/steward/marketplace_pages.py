@@ -1520,7 +1520,7 @@ def _generated_site_inventory(site_dir: Path) -> set[str] | None:
 
 def _check_generated_site(site_dir: Path) -> None:
     """Refuse to replace ``site_dir`` unless every entry in it is one a render of its own ``listings.json`` produces:
-    the marker alone is not ownership (loop 3, row 45: ``precious.txt`` beside a marker was deleted)."""
+    the marker alone is not ownership (loop 3, row 45: a ``precious.txt`` beside a marker stays)."""
     inventory = _generated_site_inventory(site_dir)
     if inventory is None:
         raise MarketplaceIndexError(
