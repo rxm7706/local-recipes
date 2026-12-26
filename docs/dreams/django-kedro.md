@@ -570,6 +570,24 @@ options offered, and each line quoted is that option's line.
      answer: the operator has no Windows or Mac machine to walk on in release Run. Keyboard walks, scans and every
      other check stay. For release Run this takes the place of ruling 80, which stands from release Watch on.
 
+Rulings 110 to 113 were given on 2026-12-25, after five reviews of release Run, in answer to four questions. Each is
+the operator's choice among the options offered, and each line quoted is that option's line.
+
+110. **What release Run publishes.** "The bar also wants a publication Story, and none exists. What does release Run
+     publish?" "GitHub release only (Recommended)", line: "A tag pyforge-pipeline-workbench-YYYY.M.D with notes and
+     built files on GitHub. Package indexes come with a later release, after the name search."
+111. **The first release of ruling 70.** "Ruling 70 puts the trademark search \"before the first release\". Which
+     release is that?" "Release Run (Recommended)", line: "The search is due before Run publishes anything."
+112. **Kept files before counsel answers.** "Release Run keeps files that may hold personal data, and how data is
+     removed still needs counsel. What does Run do?" "Ship, with a warning (Recommended)", line: "Kept files ship in
+     Run; the product says no personal data may be put in until removal is decided." The question for counsel stays
+     open and stops no Story of release Run.
+113. **What counts as a signed record.** "Several gates are passed by a \"signed record\" a command checks. What counts
+     as signed?" "Your own commit (Recommended)", line: "A dated file committed by you; the gate command checks the
+     author of that commit." The lead session states one limit, and told the operator on 2026-12-25: an agent session
+     on the operator's machine commits under the operator's name, so this check cannot tell the operator's record from
+     one an agent wrote. It is one of the ways to green without judging that the test design lists.
+
 Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
 operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
 the study's words from the casting floor and the workshop, the operator answered: "why so much focus on cert and
@@ -837,3 +855,8 @@ An agent may propose a description or a term; a person accepts it, and the recor
   first real page (175.10, 175.12 and 175.13). Nothing is built.
 - **2026-12-25, private vulnerability reporting is on.** The operator turned the setting of ruling 72 on. The lead
   session read it from the GitHub API that day: enabled for this repository. Story 174.1 still checks it.
+- **2026-12-25, rulings 110 to 113, after five reviews of release Run.** The press release, the naming study, the
+  design system, the test design and release Run's Stories were each reviewed by a session that wrote none of them.
+  The operator then ruled that release Run publishes a GitHub release only, that release Run is the first release of
+  ruling 70, that kept files ship with a warning against personal data, and that a signed record is a dated file the
+  operator commits. The fixes and the review files follow this entry.
