@@ -156,7 +156,7 @@ RUN bash -c "source /shell-hook.sh \
     && python3 /pyforge/scripts/container-gates secrets-scan /pyforge /shell-hook.sh /entrypoint.sh"
 
 # Story 7.5 ("The image proves itself at build time") build-time gate, FR-26 /
-# SPEC.md's CAP-5: `scripts/container-gates cli-smoke` runs each of the eight
+# CAP-5: `scripts/container-gates cli-smoke` runs each of the eight
 # real station CLIs' `--help` and fails this `RUN` -- and therefore `docker
 # build`/`podman build` itself -- if any one is missing, unimportable, or over
 # its documented start-up budget (never a later `docker run`'s problem). Same
@@ -182,7 +182,7 @@ RUN bash -c "source /shell-hook.sh \
 
 # Story 7.4 ("State outlives the container") mount contract: the three
 # durable-state roots PRD FR-25 ("loop homes, the Tier-3 store and mutable
-# runtime caches resolve to mounted volumes") and SPEC.md's CAP-4 name (the
+# runtime caches resolve to mounted volumes") and CAP-4 name (the
 # story's own Design Notes resolve FR-25's prose 1:1 onto CAP-4's concrete
 # list), so a volume/bind mount attached at these exact paths is what makes
 # a container replacement (not just a process restart inside one
@@ -191,7 +191,7 @@ RUN bash -c "source /shell-hook.sh \
 # cannot prove this -- see that script's own header for why).
 #   /pyforge/.steward                       -- steward's own durable store:
 #     keys inventory + budget ceilings (architecture-spine-documented as
-#     "repo-root, tracked... survives bmad-switch" -- that description is of
+#     "repo-root, tracked" -- that description is of
 #     the HOST checkout; `.dockerignore` excludes `.steward/` from the build
 #     context like every other secret-shaped path, so no tracked content
 #     from the host ever ships in a layer -- every fresh volume here starts

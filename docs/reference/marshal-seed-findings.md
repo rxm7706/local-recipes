@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-marshal/tests/meta/test_finding_remedy_reference_sync.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_findings.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/referenced_deps.py
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # Marshal seed findings and their remedies

@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/backlog_intake.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-verified: 2026-12-23
+verified: 2026-12-26
 ---
 
 # How to diagnose with doctor
@@ -28,7 +28,7 @@ Use the `pyforge doctor` CLI to check that a checkout can run its scanners, watc
 :::
 
 :::caution[Important]
-Doctor reports whether things can run, not whether a change may merge. The findings of the `pyforge doctor` commands are advisory. A Doctor exit code is never a second PR verdict. A few Doctor sources run one at a time also gate a merge, as harness gates in `detectors-ci` and the Detectors job: `ticket-trace` and `spec-lint` do since doctor Stories 84.3 and 84.4, and neither is part of `doctor check`. See [How to run and understand Detectors](run-and-understand-detectors.md).
+Doctor reports whether things can run, not whether a change may merge. The findings of the `pyforge doctor` commands are advisory. A Doctor exit code is never a second PR verdict. A few Doctor sources run one at a time also gate a merge, as harness gates in `detectors-ci` and the Detectors job: `ticket-trace` and `spec-lint` do, and neither is part of `doctor check`. See [How to run and understand Detectors](run-and-understand-detectors.md).
 :::
 
 ## Steps

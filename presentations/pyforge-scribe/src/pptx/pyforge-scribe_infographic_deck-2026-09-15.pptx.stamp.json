@@ -7,10 +7,10 @@
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-400-normal.woff2": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-500-normal.woff2": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-600-normal.woff2": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
-    "presentations/pyforge-scribe/src/marp/pyforge-scribe-infographic-2026-09-15.md": "9cd139bab1f5d8461e6d808f2e55d4c87d01edb1080abe46923c319094c037d9"
+    "presentations/pyforge-scribe/src/marp/pyforge-scribe-infographic-2026-09-15.md": "827754fb6636fcf54302bdf67677e029bcc9466ab3d9d865c828135f9821e0b2"
   },
   "tools": {
-    "deck_export.py": "296ae8743f186f5b",
+    "deck_export.py": "46265b1ec835e742",
     "marp-cli": "4.2.3",
     "playwright-chromium-headless-shell": "156.0.8078.4",
     "pyforge.herald.refresh": "debc30fad0a0cba9"

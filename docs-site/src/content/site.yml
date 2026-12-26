@@ -52,9 +52,8 @@ infographics:
   # Globs, relative to the repo root, resolved in order. Every matching .html
   # file is published as its own page and listed in the gallery.
   #
-  # The ten PyForge posters. Decks under archive/presentations/ are never
-  # published. To publish every live deck's poster, replace this whole list
-  # with the single line:
+  # The ten PyForge posters. To publish every deck's poster, replace this whole
+  # list with the single line:
   #
   #     - "presentations/*/project/*Infographic standalone.html"
   #

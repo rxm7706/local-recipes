@@ -26,8 +26,8 @@ Each row describes a workflow, job, step, or local twin with:
   or `null` when the workflow is dispatch-only or manually parked).
 - `state` — `live`, `paused`, `opt-in-off`, `paused-manually`, or `retired`.
 - `reason`, `review_by`, `paused_since`, `paused_by` — metadata for paused rows.
-- `grandfathered_names` in the registry header — six legacy variable names that predate the
-  `PAUSE_*` convention but remain valid.
+- `grandfathered_names` in the registry header — six variable names outside the `PAUSE_*`
+  convention that are valid.
 
 Workflow jobs that run on `push`, `pull_request`, or `schedule` include a rendered `if:` fragment
 from `scripts/ci_surface_gates.py --render`. `detectors-ci` runs `--check` so drift is caught before
@@ -147,5 +147,3 @@ on it.
 pixi run -e pyforge-guild ci-surface-gates-check
 python scripts/ci_surface_gates.py --check --live   # operator, after landing
 ```
-
-Intake background (archived): `archive/docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md`.

@@ -2,7 +2,7 @@
 sources:
   - src/platform/compose/compose.yml
   - src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py
-verified: 2026-12-17
+verified: 2026-12-26
 ---
 
 # PyForge Ecosystem Architecture
@@ -21,7 +21,7 @@ The Canopy acts as the central interface, persistence layer, and API provider fo
 Orbiting the Canopy are eight isolated Python packages known as **Stations**. These are independent factory modules designed to be operated either by humans or by autonomous BMAD agents.
 
 The 8 stations are:
-1. **Atlas**: Kedro/DuckDB data pipelines over the conda-forge and PyPI universes (the conda_forge_atlas intelligence layer and its dashboard).
+1. **Atlas**: Kedro/DuckDB data pipelines over the conda-forge and PyPI universes (the conda-forge atlas intelligence layer and its dashboard).
 2. **Doctor**: System diagnostics and the detector sources behind `detectors-ci`; findings stay advisory, never a second PR gate.
 3. **Herald**: Derives, checks and exports the decks tracked under `presentations/` (`herald deck`), plus progress, success-claim and operational-notice moments.
 4. **Marshal**: The BMAD-loop dispatch/loop supervisor — launches, watches, lands and retires story sessions (`marshal factory dispatch`, `marshal factory drain`, `marshal watch`, `marshal land`, `marshal retire`, `marshal refresh`).

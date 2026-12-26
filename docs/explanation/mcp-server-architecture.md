@@ -11,7 +11,7 @@ sources:
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/mcp/server.py
   - src/shared/packages/django-atlas/src/django_atlas_portal/mcp_asgi.py
   - src/shared/packages/django-pyforge/src/django_pyforge/mcp_http.py
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # MCP Server Architecture for Conda-Forge Recipes
@@ -133,8 +133,8 @@ Resolved cache-first, then a repodata fallback, all offline-safe.
 ### Automation
 
 The GitHub Actions workflow `.github/workflows/sync-pypi-mappings.yml` refreshes the tracked
-files. It runs on manual dispatch only: its weekly schedule and its `custom.yaml` push trigger
-were removed after a run of failures and stay off until one manual run comes back green. Refresh
+files. It runs on manual dispatch only: it has no schedule and no push trigger until one manual
+run comes back green. Refresh
 the local cache by hand:
 
 ```bash

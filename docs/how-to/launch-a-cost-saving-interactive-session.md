@@ -2,7 +2,7 @@
 sources:
   - CLAUDE.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to Launch a Cost-Saving Interactive Session
@@ -62,4 +62,4 @@ A wrapped session prints its own confirmation on launch, including the proxy URL
 - A one-time skill install that survives across every future session on the machine.
 - A single launch command to remember instead of two separate setup steps each time.
 
-This is the documented convenience path (`CLAUDE.md` § Interactive session path), not a separately measured one — `marshal factory dispatch` remains the measured, benchmarked path for anything where the savings need to be tracked (`marshal factory spin` is parked).
+This is the documented convenience path (`CLAUDE.md` § Interactive session path), not a separately measured one — `marshal factory dispatch` remains the measured, benchmarked path for anything where the savings need to be tracked.

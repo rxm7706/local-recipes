@@ -3,7 +3,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - scripts/deck_facts.py
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # Driving a PyForge station backlog forward
@@ -25,19 +25,18 @@ A repository that does not have this operating model yet gets it first: see [How
 
 ## How do I check status without spending anything?
 
-Run `pixi run -e pyforge-guild fleet-picture`. It's read-only and never gates anything, so there's no cost to checking before you decide whether a task is even worth dispatching. Cross-reference against the station's own initiative in the ticket tree for exact story keys and current status. A story's status is the `status` of its plan, or of its result file (`story-<slug>-result.md`) where it has no plan (`draft`, `ready-for-dev`, `in-progress`, `in-review`, `built`, `done`, `blocked` or `dropped`); with neither, it is its story file's `status`, else `backlog`, or `planned` when it has no story file. `built` is not `done`: a build ends at `built` and marshal marks `done` (`AGENTS.md` § *Behavioural guidelines* item 6). There is no tracked sprint ledger any more; the v6 ones sit under each initiative's `archive-v6/`.
+Run `pixi run -e pyforge-guild fleet-picture`. It's read-only and never gates anything, so there's no cost to checking before you decide whether a task is even worth dispatching. Cross-reference against the station's own initiative in the ticket tree for exact story keys and current status. A story's status is the `status` of its plan, or of its result file (`story-<slug>-result.md`) where it has no plan (`draft`, `ready-for-dev`, `in-progress`, `in-review`, `built`, `done`, `blocked` or `dropped`); with neither, it is its story file's `status`, else `backlog`, or `planned` when it has no story file. `built` is not `done`: a build ends at `built` and marshal marks `done` (`AGENTS.md` § *Behavioural guidelines* item 6).
 
-Don't assume a story marked `backlog` still needs full work, and don't assume one marked `done` is trustworthy without checking what actually landed. Both directions bite: content can be further along than the ledger admits (local work merged but never pushed to an external system), or a "done" can be a false self-report from an abandoned session that never produced a merged PR.
+Don't assume a story marked `backlog` still needs full work, and don't assume one marked `done` is trustworthy without checking what actually landed. Both directions bite: content can be further along than its status admits (local work merged but never pushed to an external system), or a "done" can be a false self-report from an abandoned session that never produced a merged PR.
 
 ## How do I choose a dispatch mechanism?
 
-Three options, picked by story size and blast radius. The measured way to launch one story is `marshal factory dispatch`, and several are launched with `marshal factory drain`; `marshal factory spin`, which runs `bmad-loop`, is parked (`MRS-SPIN-019`). Invoking a skill bare is allowed but leaves no journal entry or benchmark (`AGENTS.md` § *Dream-first workflow* item 3).
+Two options, picked by story size and blast radius. The measured way to launch one story is `marshal factory dispatch`, and several are launched with `marshal factory drain`. Invoking a skill bare is allowed but leaves no journal entry or benchmark (`AGENTS.md` § *Dream-first workflow* item 3).
 
 | Mechanism | Use when |
 |---|---|
-| `bmad-agent-dev` | One hand-picked story. Interactive mode for a low-risk change; auto mode (`--set workflow.interactive=false`) when the story writes outside the repo or needs the review pass. |
+| `bmad-agent-dev`, through `marshal factory dispatch` | One hand-picked story. Interactive mode for a low-risk change; auto mode (`--set workflow.interactive=false`) when the story writes outside the repo or needs the review pass. |
 | `marshal factory drain` | Several stories from the ticket tree, unattended. Each cycle launches one story per station by default, detached, and a campaign supervisor chains the next once a landing marks the last one `done`. `--mode` is required (`drain_to_zero`, `leave_one` or `skip_on_blocked`), `--station <slug>` keeps it to one station, and `--plan` reports what it would launch and launches nothing. |
-| `bmad-loop` | A genuine unattended multi-story run, when you want a whole epic drained without checking in after each story. Parked with `factory spin`. |
 
 Defaulting to `bmad-agent-dev` in auto mode for anything that writes outside the repo isn't overcaution. A single-line code fix that also proves itself against a live Design project, for instance, still deserves the review pass, because the risk lives in the external write, not the line count.
 
@@ -61,7 +60,7 @@ This discipline mirrors what you'd apply to your own work before calling it done
 
 ## How do I read a `ledger-regression-check` failure?
 
-The detector compares two points: each initiative's plans at the merge-base of `origin/main` and your branch, and the same plans at your branch's head. It reads each plan's `status` with one `git grep` per point. A result file, `story-<slug>-result.md`, which a BMAD v7.3.0 build writes in a plan's place, is read and judged as a plan is. It fails when a plan that read `done` at the merge-base does not read `done` at the head, `built` included, since `built` is not `done`; it fails too when an initiative's plans are all deleted while one read `done`. It does not walk the commits in between, so a regression that a later commit on the same branch repairs does not trip it, and a story a sibling PR finished on `main` after you branched is not counted against you.
+The detector compares two points: each initiative's plans at the merge-base of `origin/main` and your branch, and the same plans at your branch's head. It reads each plan's `status` with one `git grep` per point. A result file, `story-<slug>-result.md`, which a build writes in a plan's place, is read and judged as a plan is. It fails when a plan that read `done` at the merge-base does not read `done` at the head, `built` included, since `built` is not `done`; it fails too when an initiative's plans are all deleted while one read `done`. It does not walk the commits in between, so a regression that a later commit on the same branch repairs does not trip it, and a story a sibling PR finished on `main` after you branched is not counted against you.
 
 A failure therefore means the head itself un-finishes a plan. Each failing finding names the plans that left `done`, and its `remedy` restores them as the merge-base held them:
 

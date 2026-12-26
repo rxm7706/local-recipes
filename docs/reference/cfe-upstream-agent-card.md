@@ -3,7 +3,7 @@ sources:
   - .claude/docs/cfe-upstream-knowledge-base.md
   - conda_build_config.yaml
   - .agents/skills/conda-forge-expert/tests/meta/test_upstream_snapshot_currency.py
-verified: 2026-12-23
+verified: 2026-12-26
 ---
 
 # conda-forge upstream operating card

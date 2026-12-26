@@ -1,15 +1,14 @@
 ---
 sources:
   - AGENTS.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # AGENTS.md, read on trigger
 
-The root `AGENTS.md` keeps one line a rule; the text below left it verbatim (scribe Story 43.1, rulings D6, D48
-and D52). Open the section the index names when its trigger fires. Since the move to BMAD v7 (scribe Story 44.6)
-each section states the v7 form of the root's rule, and what the move made moot is kept on the notes page,
-`docs/reference/agent-instruction-notes.md` § *Moved from AGENTS.md*.
+The root `AGENTS.md` keeps one line a rule; each section below states the root's rule in full (rulings D6, D48 and
+D52). Open the section the index names when its trigger fires. The reason behind a rule is on the notes page,
+`docs/reference/agent-instruction-notes.md` § *The reasons behind the rules*.
 
 ## Index
 
@@ -26,9 +25,9 @@ each section states the v7 form of the root's rule, and what the move made moot 
 | Editing a recipe's `build.bat` | § Known pitfalls, `.cmd` shims in `build.bat` need `call` |
 | Removing or reinstalling the SKF module | § Known pitfalls, Never run `bmad-module-skill-forge uninstall` |
 | Pinning a value in `_bmad/custom/config.toml` | § Known pitfalls, A config pin sits at the installer's own key path |
-| Meeting a BMAD v7 name or command, or installing, updating or upgrading BMAD | § Known pitfalls, BMAD v7 is installed; an upgrade goes through steward |
+| Meeting a BMAD name or command, or installing, updating or upgrading BMAD | § Known pitfalls, BMAD v7 is installed; an upgrade goes through steward |
 | Checking a claim about rattler-build, pixi, conda-smithy or conda-forge policy, or moving one of their pins | § Known pitfalls, conda-forge upstream facts have a dated snapshot and a card |
-| Meeting the retired 6.x dev-skill name in a loop policy | § Known pitfalls, `DevPolicy.skill` is an adapter discriminator |
+| Meeting the `[dev] skill` value of a loop policy | § Known pitfalls, `DevPolicy.skill` is an adapter discriminator |
 | Writing a status or a ticket from a worktree | § Known pitfalls, The planning store is per worktree |
 | A scribe lane reds while another preflight runs | § Known pitfalls, One full `pr-preflight` at a time per machine |
 | Applying a behavioural principle: its full text and rulings | § Behavioural guidelines |
@@ -74,19 +73,14 @@ each section states the v7 form of the root's rule, and what the move made moot 
 3. **Autonomy, and the measured front door.** Marshal can drive a ready Story's build unattended
    through `bmad-agent-dev`. The default way to run a story is `marshal factory dispatch`: it
    journals the run and benchmarks it against the shared substrate/compression layers.
-   `marshal factory spin`, the multi-story path through `bmad-loop`, is parked and refuses with
-   `MRS-SPIN-019` (MARSHL-CAP-309).
    Invoking `bmad-agent-dev` bare is a sanctioned but unmeasured path — it forgoes those layers,
    the journal entry, and the per-harness savings benchmark that reads it.
 4. **Gap-closure is not exempt, nor is realization work.** Closing a realization gap, realizing a
    capability, or fixing an effort whose stories already exist still starts with a **Dream seed**
    (a dated entry on the owning station's Dream that names every chain it binds), then the
    station's initiative ticket and that ticket's memlog (ruling (as)), its requirement line written
-   through `bmad-agent-po` — never with "draft the plans and dispatch". Operator ruling
-   2026-09-12, minted on the UNIFY-CAP-17 run-state gap; that seed,
-   `archive/docs/dreams/run-state-one-publisher.md`,
-   is the archived pre-fold form (a standalone `status: dreamt` file, which now needs a
-   `fold-exemption:`).
+   through `bmad-agent-po` — never with "draft the plans and dispatch" (operator ruling
+   2026-09-12).
 5. **Spec → Story before code.** A `ready` requirement line is a contract, not a work order.
    Decompose it into a numbered Story (or Stories): an `[[entry]]` of the station's ticket tree,
    `tickets/epic-<slug>/tickets/tickets.toml` under its initiative, written through
@@ -105,12 +99,11 @@ each section states the v7 form of the root's rule, and what the move made moot 
    initiative is no project to address: no station's automation runs as it. Tier 3 keeps its path,
    `_bmad-output/projects/pyforge-<station>/implementation-artifacts/` (ruling (ae)). After a BMAD
    write, check the file landed in the intended initiative; a wrong target is silent, never an error.
-   Config layers: `_bmad-output/PROJECTS.md`; the v6 marker-and-symlink mechanism, ruled out by
-   operator ruling 2026-12-07 (ao): `docs/reference/agent-instruction-notes.md` § *Multi-Project Pattern*.
+   Config layers: `docs/reference/agent-instruction-notes.md` § *Multi-Project Pattern*.
 
 ## Orientation
 
-This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-SDLC host: Dreams in `docs/dreams/`; the planning store, `_bmad-output/program-pyforge/` (one initiative a station and the guild's, each initiative's ticket its Spec, its epics and Stories a ticket tree, its spines and research beside it); a Django + Wagtail host at `src/platform/` and eight `pyforge-<station>` packages with their `django-<station>` portals under `src/shared/packages/`, on Python 3.14 via pixi (`pixi.toml` is the task and dependency registry). The conda-forge recipe factory (`recipes/`, driven by the `conda-forge-expert` skill) is one cell of A, not the product. B (`rxm7706/python-foundry`, private) is the lasting root, its engines rebuilt from the seed: Dream plus memlog, archived memlogs (`archive/**/.memlog.md`) included with no backfill; a Frame is a pointer to that seed, not part of it. A stays the control plane and the oracle, and the root of record until `pyforge.cutover_root` flips to `foundry`; A is never archived. That cutover is under contract (`spec-python-foundry-cutover`, Epic 44; its live state is herald's dossier § A→B and the steward ledger, never restated here) — the estate has not moved.
+This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-SDLC host: Dreams in `docs/dreams/`; the planning store, `_bmad-output/program-pyforge/` (one initiative a station and the guild's, each initiative's ticket its Spec, its epics and Stories a ticket tree, its spines and research beside it); a Django + Wagtail host at `src/platform/` and eight `pyforge-<station>` packages with their `django-<station>` portals under `src/shared/packages/`, on Python 3.14 via pixi (`pixi.toml` is the task and dependency registry). The conda-forge recipe factory (`recipes/`, driven by the `conda-forge-expert` skill) is one cell of A, not the product. B (`rxm7706/python-foundry`, private) is the lasting root, its engines rebuilt from the seed: the Dream, and the initiative ticket with its memlog; a Frame is a pointer to that seed, not part of it. A stays the control plane and the oracle, and the root of record until `pyforge.cutover_root` flips to `foundry`; A is never archived. That cutover is under contract (`spec-python-foundry-cutover`, Epic 44; its live state is herald's dossier § A→B and the steward ledger, never restated here) — the estate has not moved.
 
 ## Policy detail
 
@@ -118,8 +111,8 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 - A capability crosses to B only by its mode — `rebuild` (B re-derives it; A is its oracle until it is `verified-in-foundry`), `retire` (never appears on B), `A-only` (with an expiry story or date) or `B-only` (named on a Spec before `done`); never `move`, never a package fold or copy of A into B. Each capability's mode is its row in the mode table, `docs/foundry/capability-ledger.yaml`, which A writes like the rest of the chain; the mode rules are `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md`.
 - Never mix `meta.yaml` and `recipe.yaml` recipes in one build run; the tooling rejects it.
 - Never code from a bare prompt: a Dream in `docs/dreams/` and the station's initiative ticket under `_bmad-output/program-pyforge/tickets/` come first.
-- Never hand-edit a container ticket's requirement or invariant lines: they change only through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first (operator ruling 2026-12-06 (n), "Through bmad-agent-po"). Each v6 `SPEC.md` is archived byte for byte under its initiative's `archive-v6/specs/` and is never edited.
-- Never write `done` on a plan by hand: a build ends at `built` and marshal marks `done` (operator ruling 2026-12-06 (b)); a ticket's mark goes through the ticket tree's own script, `_bmad/method/scripts/tickets.py` (`pyforge.core.ticket_tree.mark`). The v6 sprint ledger and its sync are retired with the move.
+- Never hand-edit a container ticket's requirement or invariant lines: they change only through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first (operator ruling 2026-12-06 (n), "Through bmad-agent-po").
+- Never write `done` on a plan by hand: a build ends at `built` and marshal marks `done` (operator ruling 2026-12-06 (b)); a ticket's mark goes through the ticket tree's own script, `_bmad/method/scripts/tickets.py` (`pyforge.core.ticket_tree.mark`).
 - Never track anything under `implementation-artifacts/`; it is Tier 3 and gitignored.
 - Never switch the active BMAD project of a checkout; set `BMAD_ACTIVE_PROJECT=pyforge-<station>` (the long form) and write the station's initiative, `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`, by its physical path (§ Dream-first workflow item 6).
 - Never run a bare `spec_surface_check.py --write-baseline`; stamp scoped with `--spec <project>/<spec>` after `git add`, from a clean tree.
@@ -141,11 +134,11 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 - Station code: read `.agents/skills/pyforge-<station>/active/pyforge-<station>/SKILL.md` before touching `src/shared/packages/pyforge-<station>/`; use the CLI grammar, never `pyforge.<station>` internals.
 - **Workspace-package conventions** (`src/shared/packages/pyforge-*/`): tests live in the package's own `tests/{unit,meta,conformance,integration}/` — never under `_bmad-output/projects/<slug>/tests/`, which holds only planning-scaffold mocks/fixtures. Where a package projects an exit-code verdict, that projection has a single-owner module (`verdict.py`) and, where the report contract is externally consumed, a shipped, frozen JSON Schema under `src/pyforge/<name>/data/report-schema.json` (`$id: urn:local-recipes:pyforge-<name>:report-schema`, additive changes only) — re-verified 2026-09-20: `pyforge-doctor`/`pyforge-warden` ship both; `pyforge-core`/`pyforge-marshal` ship `verdict.py` with no schema yet; the rest have neither. Not yet a universal requirement — the shape to follow where a package needs it.
 - Cutover state — A/B roles, modes and the four campaign verbs (Launch the Foundry, Adopt Frames, Build the Intelligence Hub, Wire every BMAD-suite component), each marked done or not done: herald's dossier, `docs-site/src/content/dossier/dossier.yml` § A→B. The contract is the cutover Spec, folded into steward's initiative (its capabilities read `CUTOVR-CAP-<n>`); the capability ledger is `docs/foundry/capability-ledger.yaml`.
-- Architecture invariants and naming (station token, `python-<role>-<class>`, id prefixes, ledger keys): `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/ARCHITECTURE-SPINE.md` in steward's initiative; cite `canopy AD-n`, `pap:AD-n` for the host, and `fnd:AD-n` for the cutover ADs (folded into the steward spine 2026-09-08; the prefix remains the citation form).
+- Architecture invariants and naming (station token, `python-<role>-<class>`, id prefixes, ledger keys): `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/ARCHITECTURE-SPINE.md` in steward's initiative; cite `canopy AD-n`, `pap:AD-n` for the host, and `fnd:AD-n` for the cutover ADs, which sit in the same spine.
 - Library availability and pins: `docs/reference/library-llms-full.md` before importing or proposing a dependency.
 - General documentation map: `docs/MAP.md` — Diátaxis-adapted index (`docs/tutorials/`, `docs/how-to/`, `docs/reference/`, `docs/explanation/`).
 - Governance: `docs/governance/`; the chain standard every station conforms to (ids, arrows, statuses, the fold checklist; § 12: a requirement cites defined CAPs only): `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`, in the guild's initiative; each Spec's capability prefix (`<PREFIX>-CAP-<n>`): `docs/foundry/capability-id-map.yaml`; fleet terms (CAP, FR, AD, CFE, Frame, the `canopy:`/`pap:`/`fnd:` prefixes) are defined once in its § 0; Dream status vocabulary: `docs/dreams/README.md`; dates versus versions: § Dates below.
-- The incident behind a rule in this file, and the reference material `CLAUDE.md` used to carry: `docs/reference/agent-instruction-notes.md` (§ *Read on trigger* below names when).
+- The reason behind a rule, and the reference notes: `docs/reference/agent-instruction-notes.md` (`AGENTS.md` § *Read on trigger* names when).
 - pyforge-atlas subtree-exclusive rules (Kedro/Dagster/DuckDB internals — testing contract, AD-1 import boundaries, exit-code convention, code-grounded patterns): `src/shared/packages/pyforge-atlas/AGENTS.md`.
 - bmad-suite member wiring (which member is adopted, its wielding station, its provisioning path): `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` § 2 is the one durable home (AD-2) — routing detail lives in each wielding station's own `bmad-agent-<station>` persona skill, never restated here.
 - The BMAD estate — installed core and modules, every skill by family, the suite roster with wielder and provisioning path, `bmad-*` pins, the marshal↔bmad-loop harness range, the release cadence: `docs/reference/bmad-estate-llms-full.md`, generated by `scribe catalog bmad-estate --write` and kept current by `bmad-estate-check`; never restate a version or a verdict from it here.
@@ -160,7 +153,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 - BMAD skill renders need `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH"` in this shell.
 - Pushes run `pr-preflight` through the `pre-push` hook (`.pre-commit-config.yaml`); `pyforge-station-tests` + `detectors-ci` alone miss the touched-module coverage floors (PR #1551 went red that way on 2026-09-20). `PYFORGE_PREFLIGHT_SKIP=1` is the one opt-out, journaled to `.steward/preflight-skips.log`, and it comes first; `dispatch/*` branches are supervisor-gated and skip it, journaled. The hook exports `PYFORGE_PREFLIGHT_SCOPE=full` when the pusher sets no scope, so a push runs every lane CI selects for the diff. `PYFORGE_PREFLIGHT_SCOPE=touched` (`full` is every lane CI selects for the diff; unset follows the flag `pyforge.steward.preflight_ci_arbitrates`, on in dev) runs only the lanes the diff touches and five planning detectors, and journals the rest as deferred: CI arbitrates them. `pyforge steward preflight verify-deferred [--since YYYY-MM-DD]` lists what was deferred or skipped and runs the full preflight on HEAD. A full run that exits 0 on a clean tree posts the commit status `pyforge/preflight-full` on HEAD, and the Detectors job's last step requires it on every pull request that touches a path outside `recipes/` (ruling D3; `pyforge steward preflight receipt post --sha <sha>` posts a recorded receipt a push outran).
 - `pyforge-guild` is the session default: station code, the tasks it shells to, and docs name `-e pyforge-guild`, never `-e local-recipes` (the operator's personal lab, which runs no task) — steward's `test_no_station_assumes_local_recipes.py` reds a station `src/` that does. It carries core, doctor, marshal, steward, herald, scribe and mason; atlas and warden run only in `-e pyforge-atlas` and `-e pyforge-warden`, and each station's suite runs in its own `-e pyforge-<station>`. On a laptop install `pyforge-foundry-full`, the SBOM and default laptop install (CUTOVR-CAP-12): every station feature plus `build`/`grayskull`, on linux-64, osx-arm64 and win-64; add `pyforge-foundry-full-stack` for the platform's local stack (PostgreSQL 17, redis-server, object storage; linux-64). Its conda-recipe-manager resolves only to 0.5.0 and it has no feedrattler: run current crm/feedrattler with `-e grayskull`.
-- Recipe-factory work is the one exception to the line above and runs in `-e cfe` (steward Epic 159; `-e local-recipes` until 2026-12-03); `-e pyforge-scribe` is only for `scribe graph compile` with its graphify / cocoindex / postgres extras. `pixi run -e pyforge-guild llms-full-check` exits non-zero when the library catalog drifts from `pixi.toml`.
+- Recipe-factory work is the one exception to the line above and runs in `-e cfe` (steward Epic 159); `-e pyforge-scribe` is only for `scribe graph compile` with its graphify / cocoindex / postgres extras. `pixi run -e pyforge-guild llms-full-check` exits non-zero when the library catalog drifts from `pixi.toml`.
 - `bmad-estate-check` (repo scope, in `detectors-ci`) reds when `docs/reference/bmad-estate-llms-full.md` no longer matches its sources — reconcile with `pixi run -e pyforge-guild scribe catalog bmad-estate --write`, never by hand; `bmad-method-version-drift-check` (installed core vs the `pixi.toml` floor and upstream, warn-only) runs alone by name; TEA's test review (advisory, never a gate) is the lens `tea-test-review` of `bmad-review`, in `_bmad/custom/bmad-review.toml`.
 - Estate pin refresh (policy, six verbs, landing a batch): `docs/how-to/refresh-the-estate.md`; cadence gate: `pixi run -e pyforge-steward pyforge steward estate plan --due`.
 - CI pause registry and switches: `docs/how-to/pause-ci.md`; live inventory: `pixi run -e pyforge-steward pyforge steward ci status`.
@@ -185,15 +178,15 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 
 ### Never run `bmad-module-skill-forge uninstall`
 
-- Never run `bmad-module-skill-forge uninstall`: its manifest lists every file under the skills folder, so it removes every skill dir, not only the skf ones (found 2026-09-06 on the 6.x layout; since the move to BMAD v7 every skill is a real folder under `.agents/skills/` (operator ruling 2026-12-07 (bd)), so don't restate a count here — `find .agents/skills -maxdepth 1 -mindepth 1 -type d | wc -l` gets the live one).
+- Never run `bmad-module-skill-forge uninstall`: its manifest lists every file under the skills folder, so it removes every skill dir, not only the skf ones. Every skill is a real folder under `.agents/skills/` (operator ruling 2026-12-07 (bd)).
 
 ### A config pin sits at the installer's own key path
 
-- A config pin in `_bmad/custom/config.toml` must sit at the installer's own key path (`[core] communication_language`, `[modules.bmm] user_skill_level`); the same key at a second path makes `render_skill.py` HALT with "ambiguous config value" and every rendering skill stops (caught 2026-09-06 after the 6.12 apply).
+- A config pin in `_bmad/custom/config.toml` must sit at the installer's own key path (`[core] communication_language`, `[modules.bmm] user_skill_level`); the same key at a second path makes `render_skill.py` HALT with "ambiguous config value" and every rendering skill stops.
 
 ### BMAD v7 is installed; an upgrade goes through steward
 
-- BMAD v7 is installed here: what and by which route is the snapshot's addendum of 2026-12-16, `.claude/docs/bmad-v7-knowledge-base.md` section 15 (its refs are that day's, v7.2.1), and the versions and refs today are the estate catalog's, `docs/reference/bmad-estate-llms-full.md`. An install, an update or a module change goes only through steward: the setup step from the tracked answers (`pixi run -e pyforge-guild bmad-setup`) and the Skills CLI the locked `bmad-method` package carries, never an unpinned `npx bmad-method`, a bare `bmad setup` or `bmad migrate` in a worktree or a loop home. The v6 store is archived, not live: each initiative's `archive-v6/` holds its v6 `epics.md` and Specs. What v7 is and how it is used: the harness-neutral card `docs/reference/bmad-v7-agent-card.md`, the snapshot's section 17 (the addendum of 2026-12-23 for v7.3.0, which replaces five rows of section 12.2), then section 12 and section 16's addendum of 2026-12-22, with section 12.4's map from the v6 names.
+- BMAD v7 is installed here: the versions, refs and skills are the estate catalog's, `docs/reference/bmad-estate-llms-full.md`. An install, an update or a module change goes only through steward: the setup step from the tracked answers (`pixi run -e pyforge-guild bmad-setup`) and the Skills CLI the locked `bmad-method` package carries, never an unpinned `npx bmad-method`, a bare `bmad setup` or `bmad migrate` in a worktree or a loop home. What BMAD v7 is and how it is used: the harness-neutral card `docs/reference/bmad-v7-agent-card.md`, then the knowledge base, `.claude/docs/bmad-v7-knowledge-base.md`.
 
 ### conda-forge upstream facts have a dated snapshot and a card
 
@@ -201,11 +194,11 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 
 ### `DevPolicy.skill` is an adapter discriminator
 
-- `bmad_loop`'s `DevPolicy.skill` (`[dev] skill = "bmad-dev-auto"`, the retired 6.x name, in the harness template and every loop-home `policy.toml`) is a permanent adapter discriminator, not the invoked skill name — never rename it or build a guard against its presence; `bmad_loop.policy` already refuses a bad value at render time (caught 2026-09-06: CAP-9's now-removed refuse-check assumed the opposite).
+- `bmad_loop`'s `DevPolicy.skill` (the `[dev] skill` value in the harness template and in every loop-home `policy.toml`) is a permanent adapter discriminator, not the invoked skill name — never rename it or build a guard against its presence; `bmad_loop.policy` refuses a bad value at render time.
 
 ### The planning store is per worktree
 
-- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel build dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
+- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a status write or a ticket edit at another worktree's copy or the primary checkout. An agent that tells its subagent the store is backlinked sends the status write into the shared primary checkout, not into its own worktree.
 
 ### One full `pr-preflight` at a time per machine
 
@@ -235,8 +228,8 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
    carries it as a requirement line written through `bmad-agent-po`, and a numbered Story, an entry
    of the ticket tree, precedes code (§ *Dream-first workflow* below). Gap-closure and small fixes are
    not exempt; a standalone `recipes/` change is the one carve-out (§ *Dream-first workflow* item 5).
-6. **State over action** — when a harness drives (`marshal factory dispatch`, `bmad-loop`,
-   `bmad-agent-dev`, or `marshal factory spin`, which is parked), report progress by moving the Story's
+6. **State over action** — when a harness drives (`marshal factory dispatch`, `bmad-loop` or
+   `bmad-agent-dev`), report progress by moving the Story's
    frontmatter `status`, in its plan where it has one, else in its result file, through
    `draft → ready-for-dev → in-progress → in-review → built`, where a build stops, and marshal marks
    `done` (operator ruling 2026-12-06 (b)); or `blocked`, with its blocking condition; not by narrating
@@ -316,8 +309,7 @@ Nineteen of this file's own rules — an ad hoc `pip`/`conda`/`npx`
 install, a live `pixi add`/`pixi update`, a `git commit` on `main`/the primary checkout or carrying
 `Co-Authored-By`/AI attribution, `gh pr merge --squash`, `--admin` or a REST merge, a `gh pr create` missing `--repo
 rxm7706/local-recipes`, `uv run` off the repo root, a bare `spec_surface_check.py
---write-baseline`, a direct write to the capability id map, to a file under an `archive-v6/` folder of the planning
-store, to a container ticket's requirement or invariant lines with no decision appended first to the ticket's
+--write-baseline`, a direct write to the capability id map, to a container ticket's requirement or invariant lines with no decision appended first to the ticket's
 `.memlog.md`, or to a tracked `implementation-artifacts/` path, an Edit or Write to a Dream, a Frame, the capability
 ledger or the planning store in a checkout that is not the root of record `pyforge.cutover_root` names
 (`chain-write-off-the-writer`), deleting every protected ref form and any loop home (under `~/.bmad-loops/`, or under `BMAD_LOOP_HOME_ROOT` when it is set), deleting a branch or tag whose tip would orphan commits, outward `git push` / foreign `git remote` in this checkout, outward `gh` writes on other repositories, a hand-posted `pyforge/preflight-full` commit status, a `git push` that skips the pre-push hook, a `git push` or API write that moves `main` without a pull request, outward package and feedstock submission (including mason `--yes`, CFE submit without `--dry-run`, feedrattler, conda-smithy register/token subcommands), and the conda_forge_server MCP submission tools when `dry_run` is not true — are additionally enforced by a repo-level `PreToolUse` hook,
@@ -537,12 +529,11 @@ Before creating or pushing any PR touching `src/shared/packages/pyforge-<station
      `scribe`'s parity meta-test reds a duplicated section, a missing `@AGENTS.md` import in
      `CLAUDE.md`, a missing Gemini / VS Code setting, or a memory path this file cites that does
      not exist.
-   - `governance-currency` reds a skill, script or path named here that no longer resolves. It is a
+   - `governance-currency` reds a skill, script or path named here that does not resolve. It is a
      repo-scope detector, so `detectors-ci` and a full-scope `pr-preflight` run it; `pixi run -e pyforge-guild
-     governance-currency` runs it alone. Mark a deliberately historical name with
-     `governance-currency:ignore-start/end`, never leave it bare.
-   - An incident note leaves this file only after its text lands in
-     `docs/reference/agent-instruction-notes.md`.
+     governance-currency` runs it alone. Fence a name that belongs to another repository or to a
+     tree not built here with `governance-currency:ignore-start/end`, never leave it bare.
+   - The reason behind a rule goes to `docs/reference/agent-instruction-notes.md`, not into this file.
 
 ## Dates, tags and versions
 

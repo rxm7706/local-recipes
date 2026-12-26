@@ -3,7 +3,7 @@ sources:
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/duckdb_writer.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/query_plane_boot.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/notices.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
@@ -16,7 +16,7 @@ sources:
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plugins.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/feeds.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # Where each station keeps state
@@ -40,7 +40,7 @@ Two words used below. A **record** holds something entered or observed once; los
 | Herald | Notice bodies under `notices/` | Record | Back up with the repository. |
 | Herald | `.herald/deck-qa/<slug>/` | Derived | `herald deck qa`. |
 | Herald | Published decks in the object store | Record | The store's own backup. |
-| Marshal | Loop homes under `~/.bmad-loops/<slug>`: a worktree and the rendered policy | Working copy | Recreated by `marshal init`; anything not yet landed is a record. While the homes are parked (`MRS-SPIN-019`), `marshal factory spin`, `attach` and `resume` refuse, so no new run starts in one. |
+| Marshal | Loop homes under `~/.bmad-loops/<slug>`: a worktree and the rendered policy | Working copy | Recreated by `marshal init`; anything not yet landed is a record. The homes are parked (`marshal homes` reports `home_state: parked`): `marshal factory attach` and `resume` refuse, so no new run starts in one. |
 | Marshal | Run journals and story files in the project's Tier-3 store, `_bmad-output/projects/<slug>/implementation-artifacts/` in the primary checkout (a loop home reaches it through a link) | Record, ignored by git | Back up that directory in the primary checkout; a copy of a loop home that does not follow links misses it. |
 | Marshal | The rendered `policy.toml` in each loop home | Derived | Rendered again by `marshal refresh`, which also brings the loop branch up to date with `main` and pushes it; never edit the file. While the homes are parked, `refresh` still fast-forwards and pushes but skips the render. |
 | Marshal | `.marshal/seed-state.yml` and the plan file in a seeded repository | Record | Back up with that repository. |

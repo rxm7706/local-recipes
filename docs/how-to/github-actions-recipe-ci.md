@@ -32,8 +32,7 @@ Manual recipe CI to preserve quota — dispatch with `gh workflow run`:
 
 `test-{linux,macos,windows}.yml` are also reusable `workflow_call` targets: `test-all.yml` calls them, and each can be dispatched alone.
 
-The staged-recipes linter workflow family was **retired 2026-10-14** (Story 99.7); recipe hygiene
-is enforced by `detectors-ci`, station tests, and `pixi run -e pyforge-steward pyforge steward provision --verify`
+Recipe hygiene is enforced by `detectors-ci`, station tests, and `pixi run -e pyforge-steward pyforge steward provision --verify`
 for `environment.yaml` sync.
 
 ## Recipe CI workflows (developer guide detail)
@@ -80,8 +79,8 @@ gh workflow run test-linux.yml -f recipes="all" -f architecture="linux-64"
 - **Skip keywords.** `test-all.yml` builds nothing when the head commit message contains `[skip ci]` or `[ci skip]`. `test-linux.yml` also honours `[skip linux]`, and `test-windows.yml` honours `[skip windows]`.
 - **Artifacts.** A build job uploads its packages as a workflow artifact named for the platform and the recipe, for example `linux-64-pandas`.
 - **Publishing is opt-in.** The three platform workflows take an `upload_channel` input. Left empty, a run publishes only the workflow artifact. Set, it uploads to that anaconda.org channel and needs the `ANACONDA_API_TOKEN` repository secret. `test-all.yml` has no such input.
-- **`sync-pypi-mappings.yml` is manual only.** Its weekly schedule and push trigger were removed after 32 consecutive failures, caused by a stale pixi pin in `.github/actions/sync-pypi-mappings/action.yml`. The workflow's header says the schedule stays off until one manual dispatch comes back green.
-- **Where the Linux build layout comes from.** The repository started from the layout of conda-forge's staged-recipes repository. The Linux jobs still use it: they run `.scripts/run_docker_build.sh`, or mount the checkout at the container's staged-recipes directory. No workflow inherited from upstream remains. The retired ones are recorded with `state: retired` in `docs/governance/ci-surfaces.yaml`.
+- **`sync-pypi-mappings.yml` is manual only.** It has no schedule and no push trigger; the workflow's header says the schedule stays off until one manual dispatch comes back green.
+- **Where the Linux build layout comes from.** The repository started from the layout of conda-forge's staged-recipes repository. The Linux jobs still use it: they run `.scripts/run_docker_build.sh`, or mount the checkout at the container's staged-recipes directory. Every workflow is this repository's own.
 
 ## CI/CD usage tips
 
