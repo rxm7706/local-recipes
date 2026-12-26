@@ -358,7 +358,7 @@ tested range, not a pin (NFR-C1): an engine outside it is `engine-unavailable` (
 |---|---|---|---|
 | `deptry` | `>=0.25.1,<0.26` | conda-forge, a run-dependency of the package's own `pixi.toml` at the same range (`tests/meta/test_engine_version_range_sync.py`). | WARDEN-CAP-4 |
 | `osv-scanner` | `>=2.4.0,<2.5` | conda-forge, a run-dependency of the package's own `pixi.toml` at the same range; reads the offline database (section 5). | WARDEN-CAP-4, WARDEN-CAP-11 |
-| `pixi` | `>=0.85.0,<0.86` | The workspace's pixi; the floor is the root `pixi.toml`'s `requires-pixi`. The fix-target solver runs `pixi lock` on a throwaway copy. | WARDEN-CAP-24 |
+| `pixi` | `>=0.87.0,<0.88` | The workspace's pixi; the floor is the root `pixi.toml`'s `requires-pixi`. The fix-target solver runs `pixi lock` on a throwaway copy. | WARDEN-CAP-24 |
 | `opengrep` | `>=1.30.2,<1.31` | The estate `SelfExplainML` channel, linux-64 only, a run-dependency of the package's `pixi.toml` at the same range. | WARDEN-CAP-25 |
 | `tea-test-review` | none | The command `WARDEN_TEA_REVIEW_RUNNER` names (section 5), which runs the skill `bmad-tea-test-review`: the operator's own words, then `--skill bmad-tea-test-review --project-root <dir> --base refs/remotes/origin/main --json <file>`, in an empty folder and without the two settings that enabled it, under a 1800 s budget. Warden ships no runner and does not look for one. It reads the JSON object in `<file>` on exit 0 or 1, and on no other code, and bounds and cleans what it reads; the whole contract is the docstring of `pyforge/warden/tea_advisory.py`. Needs the flag `pyforge.warden.tea_test_review` on (section 4) and the `tea` roster entry (`spec-pyforge-steward:STEWRD-CAP-33`). | WARDEN-CAP-23 |
 

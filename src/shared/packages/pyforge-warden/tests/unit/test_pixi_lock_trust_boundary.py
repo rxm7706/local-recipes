@@ -68,7 +68,7 @@ def _recording_pixi(calls: list[tuple[list[str], dict[str, str]]]):
     def fake_run(argv, **kwargs):
         calls.append((list(argv), dict(kwargs["env"])))
         if list(argv[:2]) == ["pixi", "--version"]:
-            return types.SimpleNamespace(returncode=0, stdout=b"pixi 0.85.0\n", stderr=b"")
+            return types.SimpleNamespace(returncode=0, stdout=b"pixi 0.87.0\n", stderr=b"")
         return types.SimpleNamespace(returncode=0, stdout=b"", stderr=b"")
 
     return fake_run

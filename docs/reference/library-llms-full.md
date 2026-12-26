@@ -107,7 +107,7 @@ Available in every environment that composes the `python` feature (+ workspace `
 is in its own `spec-kit` feature, which every one of those environments composes except `pyforge-ci`.
 
 - **python** (3.14.10.*) — CPython interpreter, from the `interpreter` feature every environment composes. All Python libs below target 3.14.
-- **pixi** (>=0.85.0) — the package/environment manager itself, available *inside*
+- **pixi** (>=0.87.0) — the package/environment manager itself, available *inside*
   envs for nested workspace operations. `pixi-build` preview is enabled (unlocks
   `[package]`/build tables for the **eight** `pyforge` workspace members under
   `src/shared/packages/` — `pyforge-warden`, `pyforge-atlas`, `pyforge-herald`,
