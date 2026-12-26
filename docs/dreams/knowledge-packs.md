@@ -302,6 +302,16 @@ note was typed.
     1?", the operator chose "Everything listed", whose line read: "Fix all seven and all nine additions before any
     building". The list is a second reading of the plan for gaps, made after ruling 43.
 
+Ruling 46 was given on 2026-12-26 in the lead session, which passed it to the session that kept this page. No note was
+typed.
+
+46. **Release Keep approved again.** Asked "Knowledge-packs release 1 ("Keep"): approve the wording of its 35 Stories
+    at commit 66d30d4f? You approved 34 of them at fa404ab4. Since then 18 changed and 1 is new, from the sixteen gaps
+    you chose to fix, the shared page's rules and three fresh reviews. Detectors and quick suites pass; the last small
+    edits had no further review.", the operator chose "Approve at 66d30d4f (Recommended)", whose line read: "Release 1
+    locks. The session records it, runs the full gate and merges. Nothing is dispatched." The commit is
+    `66d30d4ff5ee31f4bdc5ebf8319c96016ecfda64`.
+
 
 
 ## What it looks like when real
@@ -444,3 +454,6 @@ installed product. It keeps no private copy of the tooling.
   the operator had all of them fixed first (ruling 45). Release Keep's gates now fail where they would have judged
   nothing, a release publishes from a job that does nothing else, and Keep gains one Story, the folder's README. The
   changed Stories wait for a new approval.
+- **2026-12-26, release Keep approved again.** The changed Stories and the new one were read three times by
+  fresh sessions, every Story was given the surface marshal needs to dispatch it, and the operator approved all 35
+  (ruling 46). Nothing is dispatched.

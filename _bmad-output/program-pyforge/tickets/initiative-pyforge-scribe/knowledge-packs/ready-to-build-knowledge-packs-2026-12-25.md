@@ -16,11 +16,10 @@ Release Keep is nine epics and 35 Stories, listed in scribe's `tickets.toml` in 
 hand, 70.4 writes the folder's README and 70.3 is the publication. Something new goes to a later release unless the
 operator says otherwise.
 
-The operator approved 34 Stories at commit `fa404ab4` (ruling 43 in the product's Dream). After that the operator had
-a list of gaps fixed before building (ruling 45): 18 of those Stories changed and Story 70.4 is new. All 19 read
-`refined: false` and wait for approval; nothing of release Keep is dispatched before it. Releases Show, Prove and Share
-are not approved: each is revisited first. Before a session dispatches, it reads every line of the page's level 1
-again. A Story whose wording has moved since its approval needs a new one.
+The operator approved all 35 Stories at commit `66d30d4f` (ruling 46 in the product's Dream). They read
+`refined: true`. Nothing of release Keep is dispatched yet: the building session first takes the one yes of ruling 44.
+Releases Show, Prove and Share are not approved: each is revisited first. Before a session dispatches, it reads every
+line of the page's level 1 again. A Story whose wording has moved since its approval needs a new one.
 
 ## The first Story
 
@@ -69,10 +68,10 @@ Each act is owed before its Story closes.
 
 ## Open questions
 
-One thing of the operator's stops the building of release Keep: the approval of the 19 Stories above. Story 70.3, the
-publication, waits also on the name search and the PyPI project, listed above among the acts. Rulings 36 to 45 answered
-the rest on 2026-12-25; ruling 42 approved the Dream, the research, the press release and the naming study as
-they stood.
+No question of the operator's stops the building of release Keep. Story 70.3, the publication, waits on the name
+search and the PyPI project, listed above among the acts. Rulings 36 to 46 answered
+the rest on 2026-12-25 and 2026-12-26; ruling 42 approved the Dream, the research, the press release and the naming study
+as they stood.
 
 The product's Dream holds two questions about the estate's own first plan (its questions 7 and 8). Neither blocks a
 Story of release Keep. The second is due before marshal Story 143.1.
