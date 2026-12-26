@@ -432,6 +432,24 @@ def test_the_retirement_maps_of_a_tree_listing_are_handed_by_initiative(tmp_path
     assert store.tracked_rekey_maps(tmp_path, listing) == {"doctor": (listing[5],)}
 
 
+def test_the_plans_git_records_under_a_new_path_are_read_from_one_diff(tmp_path: Path) -> None:
+    """The one ``git diff`` lists plans and result files only, with rename detection on and unlimited whatever the
+    repository's settings say, and its NUL-separated output reads as ``{path at base: path at head}``."""
+    kit.build_store(tmp_path, (kit.Initiative(name="doctor"),))
+    argv = store.plan_rename_argv(tmp_path, "base-rev", "head-rev")
+
+    assert argv[:8] == ["diff", "-M", "-l0", "-z", "--name-status", "--diff-filter=R", "base-rev", "head-rev"]
+    assert argv[8] == "--"
+    assert argv[9:] == store.plan_grep_argv(tmp_path, "head-rev")[-2:]
+    assert [spec.rsplit("*", 1)[1] for spec in argv[9:]] == list(store.PLAN_SUFFIXES)
+    output = "R092\0a/story-x-result.md\0b/story-y-result.md\0R100\0c/story-z-plan.md\0d/story-z-plan.md\0"
+    assert store.renamed_plans(output) == {
+        "a/story-x-result.md": "b/story-y-result.md",
+        "c/story-z-plan.md": "d/story-z-plan.md",
+    }
+    assert store.renamed_plans("") == {}
+
+
 def test_an_epic_status_is_its_ticket_s_else_read_from_its_entries(tmp_path: Path) -> None:
     def epic(number: int, *statuses: str | None, declared: str | None = None) -> kit.Epic:
         return kit.Epic(

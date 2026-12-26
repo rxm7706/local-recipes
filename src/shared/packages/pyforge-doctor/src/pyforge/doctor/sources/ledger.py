@@ -33,7 +33,10 @@ comparing the two guards is not surprised by them.
 
 * *Moved*: the Story lives on under another key. A fold's re-key map (``rekey-<date>.md`` beside the initiative's
   ticket, ``rekey.py``) names the old key and the new one. Without a map, a key whose id prefix alone changed and a
-  key that reads ``done`` in another initiative's plans at ``head`` are read as the same Story.
+  key that reads ``done`` in another initiative's plans at ``head`` are read as the same Story. A plan that is
+  judged under its path, and that git records under another path at ``head`` (its rename detection, over plans and
+  result files only), is the same plan: it passes where that path reads ``done``, as ``ledger-key-moved``, and is a
+  regression where it does not.
 * *Retired*: the Story is removed because what it delivered is gone from the tree, and the range lists its key in a
   retirement map (``retired-<YYYY-MM-DD>.md`` beside the initiative's ticket, ``retirement.py``). Only a map that is
   new in the range counts: tracked at ``head`` and not at ``base``. Each key retired is named, with its map, in a
@@ -390,6 +393,12 @@ def _retire(
     return set(retired), findings
 
 
+def _renamed_plans(target: Path, base: str, head: str) -> Mapping[str, str]:
+    """``{path at base: path at head}`` for each plan ``head`` holds under another path than ``base`` does, as git
+    pairs them (``store.plan_rename_argv``); none when git cannot say, so the plan is then judged as absent."""
+    return store.renamed_plans(_git(target, *store.plan_rename_argv(target, base, head)) or "")
+
+
 def _repo_top(target: Path) -> Path | None:
     top = _git(target, "rev-parse", "--show-toplevel")
     if top is None:
@@ -425,6 +434,10 @@ def _check(
     side, nor to a plan whose file is still tracked at ``head``; a line that retires nothing is
     ``retire-map-dangling``.
 
+    A ``done`` plan keyed by its path (``plan_key``'s last form) that git records under another path at ``head`` is
+    the same plan (``_renamed_plans``): ``ledger-key-moved`` where that path reads ``done``, a regression to the
+    status it reads where it does not, and never a retirement.
+
     Returns the findings AND how many initiatives were actually COMPARED (both revisions hold plans of it): "clean"
     and "found nothing to look at" are the same empty finding list, and the count keeps the second visible.
     ``read`` hands in the two revisions' plans when the caller has already read them (``gather`` does)."""
@@ -451,6 +464,8 @@ def _check(
     folders = _initiative_paths(target)
     tracked = {rev: _tracked(target, rev) for rev in (base, head)}
     head_tracked = set(tracked[head])
+    head_statuses = {plan: status for rows in head_by.values() for status, plan in rows.values()}
+    renamed: Mapping[str, str] | None = None  # read once, and only when a plan keyed by its path is absent
     rekey_maps, rekey_problems = _new_rekey_maps(target, base, head, tracked)
     findings.extend(rekey_problems)
     retirements, retirement_problems = _new_retirement_maps(target, base, head, tracked)
@@ -472,6 +487,7 @@ def _check(
         # A Story cannot be both moved and gone: no key a re-key line of this range names is retired.
         rekeyed = set(mapping) | set(mapping.values())
         retirement_maps = retirements.get(initiative, {})
+        moved: dict[str, str] = {}  # a plan keyed by its path, to the path git records it under at head
 
         def why_not_retired(key: str) -> str:
             """Why a retirement line retires nothing. It reads ``before`` and ``plans`` as they stand when
@@ -486,6 +502,8 @@ def _check(
                 return f"{key} still in {head}"
             if plans[key] in head_tracked:
                 return f"plan {plans[key]} still in {head}"
+            if key in moved:
+                return f"plan {key} is {moved[key]} in {head}"
             return f"{key} is still `done` in {head} under another key or path"
 
         if initiative not in base_by:
@@ -586,6 +604,28 @@ def _check(
                     # rename case (exactly one done key on each side, same tail).
                     if any(s in before for s in survivors) or (len(survivors) == 1 and base_same_tail == {key}):
                         continue  # renamed, still done — continuity, not regression
+                if plans[key] == key:
+                    # A plan judged under its path: where git records the file under another path at
+                    # head, it is the same plan, and its status is the one that path holds.
+                    if renamed is None:
+                        renamed = _renamed_plans(target, base, head)
+                    at = renamed.get(key)
+                    if at is not None:
+                        moved[key] = at
+                    if at is not None and head_statuses.get(at) in TERMINAL:
+                        findings.append(
+                            {
+                                "kind": "ledger-key-moved",
+                                "project": project,
+                                "path": path,
+                                "detail": f"plan {key!r} is {at!r} in {head}, still `done` — not a regression",
+                                "keys": [key],
+                            }
+                        )
+                        continue
+                    if at is not None:
+                        lost.append((key, old, head_statuses.get(at, "<absent>")))
+                        continue
                 absent.append(key)
                 lost.append((key, old, "<absent>"))
             elif new not in TERMINAL:

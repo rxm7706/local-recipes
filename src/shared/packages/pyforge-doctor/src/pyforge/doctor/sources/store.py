@@ -50,7 +50,8 @@ or ``--``; a line inside an HTML comment or fenced code is none.
 
 A source that reads git trees rather than the working tree matches paths: ``tracked_rekey_maps`` and
 ``tracked_retirement_maps`` pick an initiative's re-key maps and retirement maps out of a tree listing;
-``initiative_names`` lists the nine
+``plan_rename_argv`` and ``renamed_plans`` read the plans a revision holds under another path than an earlier one
+does; ``initiative_names`` lists the nine
 initiatives whether or not a checkout holds them, and ``store_rel``, ``initiative_rel`` and ``deferred_work_ledger_rel``
 name the store, an initiative's folder and its ledger relative to a checkout root (doctor Story 83.7,
 ``hunk-survival``); ``initiative_prefixes`` maps each ``initiative_rel`` back to its initiative (doctor Story 83.17:
@@ -867,12 +868,45 @@ def plan_grep_argv(repo_root: Path, rev: str | None) -> list[str]:
     several it tries every line against each. The lines matched are the same; on the folded tree (2,263 plans, 39 MB)
     each read fell from about 1.2 s of CPU to about 0.4 s on an idle host. The fence and the keys hold no ERE
     metacharacter."""
+    pattern = "^(" + "|".join([_FRONTMATTER_FENCE, *(f"{key}:" for key in _PLAN_GREP_KEYS)]) + ")"
+    where = [rev] if rev is not None else ["--untracked"]
+    return ["grep", "-n", "-z", "-I", "--no-color", "-E", "-e", pattern, *where, "--", *_plan_pathspecs(repo_root)]
+
+
+def _plan_pathspecs(repo_root: Path) -> list[str]:
+    """One pathspec for each of ``PLAN_SUFFIXES``: every plan and every result file of the store, and no other file."""
     root = Path(repo_root)
     store = planning_store.initiative_dir(root, "guild").parent.relative_to(root).as_posix()
-    pattern = "^(" + "|".join([_FRONTMATTER_FENCE, *(f"{key}:" for key in _PLAN_GREP_KEYS)]) + ")"
-    pathspecs = [f":(glob){store}/*/{_TICKETS}/*/{_TICKETS}/*{suffix}" for suffix in PLAN_SUFFIXES]
-    where = [rev] if rev is not None else ["--untracked"]
-    return ["grep", "-n", "-z", "-I", "--no-color", "-E", "-e", pattern, *where, "--", *pathspecs]
+    return [f":(glob){store}/*/{_TICKETS}/*/{_TICKETS}/*{suffix}" for suffix in PLAN_SUFFIXES]
+
+
+def plan_rename_argv(repo_root: Path, base: str, head: str) -> list[str]:
+    """The arguments, after ``git``, of the one ``git diff`` that lists each plan and result file ``head`` holds under
+    another path than ``base`` does, as git's rename detection pairs them. The detection is on (``-M``) and its
+    exhaustive part unlimited (``-l0``) whatever ``diff.renames`` and ``diff.renameLimit`` say, so every machine gets
+    the same pairs; the plans' pathspecs keep a plan from being paired with a file that is no plan. The source runs it
+    through ``cli_bridge.run_git`` and hands the output to ``renamed_plans``."""
+    return [
+        "diff",
+        "-M",
+        "-l0",
+        "-z",
+        "--name-status",
+        "--diff-filter=R",
+        base,
+        head,
+        "--",
+        *_plan_pathspecs(repo_root),
+    ]
+
+
+def renamed_plans(output: str) -> Mapping[str, str]:
+    """``{path at base: path at head}`` from the output of ``plan_rename_argv``: NUL-ended fields, three to a pair
+    (``R<score>``, the path at ``base``, the path at ``head``)."""
+    fields = output.split("\0")
+    return MappingProxyType(
+        {fields[at + 1]: fields[at + 2] for at in range(0, len(fields) - 2, 3) if fields[at].startswith("R")}
+    )
 
 
 def plans_at_revision(repo_root: Path, rev: str | None, output: str) -> Mapping[str, tuple[PlanAtRevision, ...]]:

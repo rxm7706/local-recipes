@@ -13,10 +13,13 @@ the remote, and which the source's full-ref default now reads past.
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
+from pyforge.core import planning_store
+from pyforge.testing_kit import ticket_store as kit
 
 from pyforge.doctor.models import DoctorStatus, Source
 from pyforge.doctor.sources import ledger
@@ -1342,6 +1345,133 @@ def test_an_initiative_with_every_plan_deleted_and_one_key_not_retired_is_still_
     assert by_check["ledger-deleted"].status is DoctorStatus.FAIL
     assert by_check["ledger-deleted"].evidence["keys"] == ["9-2-second"]
     assert by_check["done-key-retired"].evidence["keys"] == ["9-1-first"]
+
+
+# --- A plan keyed by its path that git records under a new path ----------------
+#
+# A plan with no `story` key, in an epic folder the working tree's breakdown does not list, is
+# judged under its path. When its epic's folder takes a new name the path changes and the
+# plan is the same one: git records the file under its new path, and that record is the
+# continuity. Its status is then read at the new path, so a plan that left `done` on the way
+# is still a regression.
+
+_RECORD = "A line of the build record, kept as the Story left it.\n" * 12
+
+
+def _one_epic(repo: Path, slug: str, titles: tuple[str, ...], status: str = "done", record: str = _RECORD) -> list[str]:
+    """Doctor's initiative rebuilt with one epic, in the folder ``slug``, holding one Story for each title; no plan
+    carries a ``story`` key. Returns each plan's path as git names it, in the titles' order."""
+    shutil.rmtree(planning_store.store_root(repo), ignore_errors=True)
+    entries = tuple(
+        kit.Entry(id=number, title=title, plan=kit.Plan(status=status, body=record))
+        for number, title in enumerate(titles, start=1)
+    )
+    epic = kit.Epic(id=7, title="An epic", slug=slug, entries=entries)
+    built = kit.build_store(repo, (kit.Initiative(name="doctor", epics=(epic,)),))
+    return [built.plans[f"doctor:7.{number}"].relative_to(repo).as_posix() for number in range(1, len(titles) + 1)]
+
+
+def test_a_done_plan_keyed_by_its_path_that_git_records_under_a_new_path_is_the_same_plan(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    (new,) = _one_epic(repo, "epic-says-the-second-name", ("Says the second name",))
+    _commit_all(repo, "the epic and its Story take new names")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("ledger-key-moved", DoctorStatus.OK)]
+    assert findings[0].evidence["project"] == "pyforge-doctor"
+    assert findings[0].evidence["keys"] == [old]
+    assert new in findings[0].message
+
+
+def test_the_record_of_a_new_path_is_read_whatever_the_repository_s_diff_settings_say(tmp_path: Path) -> None:
+    """Two plans move at once in a repository that turns rename detection off and caps it at one file: the verdict
+    is the one every machine gives."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _git(repo, "config", "diff.renames", "false")
+    _git(repo, "config", "diff.renameLimit", "1")
+    old = _one_epic(repo, "epic-says-the-first-name", ("Says the first name", "Keeps the first name"))
+    _origin_main_at(repo, _commit_all(repo, "seed two done Stories"))
+    _one_epic(repo, "epic-says-the-second-name", ("Says the second name", "Keeps the second name"))
+    _commit_all(repo, "the epic and its Stories take new names")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("ledger-key-moved", DoctorStatus.OK)] * 2
+    assert sorted(key for f in findings for key in f.evidence["keys"]) == sorted(old)
+
+
+def test_a_plan_keyed_by_its_path_that_is_not_done_under_its_new_path_is_a_regression(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    _one_epic(repo, "epic-says-the-second-name", ("Says the second name",), status="in-review")
+    _commit_all(repo, "the Story takes a new name and leaves done")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-regressed", DoctorStatus.FAIL)]
+    assert findings[0].evidence["transitions"] == [{"key": old, "from": "done", "to": "in-review"}]
+    assert findings[0].evidence["plans"] == [old]
+
+
+def test_a_plan_keyed_by_its_path_that_git_pairs_with_no_file_is_still_a_regression(tmp_path: Path) -> None:
+    """The plan is deleted and another, of other text, is added: git records no new path for it."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    other = "".join(f"Step {number} of another Story's build, unlike any line before it.\n" for number in range(40))
+    _one_epic(repo, "epic-holds-another-story", ("Another Story altogether",), record=other)
+    _commit_all(repo, "one Story is deleted and another is written")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-regressed", DoctorStatus.FAIL)]
+    assert findings[0].evidence["transitions"] == [{"key": old, "from": "done", "to": "<absent>"}]
+
+
+def test_a_retirement_line_for_a_plan_git_records_under_a_new_path_is_dangling(tmp_path: Path) -> None:
+    """The plan lives on under its new path, so the line retires nothing and the plan is reported as moved."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    (new,) = _one_epic(repo, "epic-says-the-second-name", ("Says the second name",))
+    retired = ROWS.folder(repo, "doctor") / "retired-2026-12-26.md"
+    retired.write_text(f"{old}\n", encoding="utf-8")
+    _commit_all(repo, "the Story takes a new name and its first path is listed as retired")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["ledger-key-moved", "retire-map-dangling"]
+    assert by_check["retire-map-dangling"].evidence["transitions"] == [
+        {"line": old, "why": f"plan {old} is {new} in HEAD", "map": retired.relative_to(repo).as_posix()}
+    ]
+
+
+def test_a_retirement_line_never_excuses_a_plan_that_left_done_under_its_new_path(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    (new,) = _one_epic(repo, "epic-says-the-second-name", ("Says the second name",), status="in-review")
+    retired = ROWS.folder(repo, "doctor") / "retired-2026-12-26.md"
+    retired.write_text(f"{old}\n", encoding="utf-8")
+    _commit_all(repo, "the Story takes a new name, leaves done, and its first path is listed as retired")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-regressed", "retire-map-dangling"]
+    assert by_check["done-key-regressed"].evidence["transitions"] == [{"key": old, "from": "done", "to": "in-review"}]
+    assert by_check["retire-map-dangling"].evidence["transitions"] == [
+        {"line": old, "why": f"plan {old} is {new} in HEAD", "map": retired.relative_to(repo).as_posix()}
+    ]
 
 
 def _durability_after(tmp_path: Path, working: dict[str, str]) -> tuple:
