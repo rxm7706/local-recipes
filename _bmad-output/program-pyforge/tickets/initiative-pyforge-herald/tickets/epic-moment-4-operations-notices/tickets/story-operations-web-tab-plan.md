@@ -125,8 +125,8 @@ exactly this kind of cross-panel regression.
 ## Auto Run Result
 
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
-run record survived in this tracked spec. **Summary:** landed on `main` as `db2b1cc895` (2026-08-21, "steward: mark
-Story 10.5 done in sprint-status-ledger"); also `a54ae35fdd` (2026-08-21, "steward: Story 10.5 -- DB-GPT sidecar image
+run record survived in this tracked spec. **Summary:** landed on `main` as `db2b1cc895` (2026-08-21, a steward commit that
+marked Story 10.5 done); also `a54ae35fdd` (2026-08-21, "steward: Story 10.5 -- DB-GPT sidecar image
 + docker-compose wiring"); also `f2f257545d` (2026-08-21, "steward: fix circular dependency on Story 10.5"). Ledger
 row `10-5-operations-web-tab: done`. **Verification:** the station's `verify_commands` ran in the landing session; the
 durable record here is git only — see the landing commit(s) above. **Follow-up review recommendation:** false

@@ -171,7 +171,7 @@ portal.
 - Never track `node_modules/`, `dist/`, a shim or a font binary.
 - Never hand-edit a `package-lock.json`; npm writes it.
 - Never change a deck's slides, fragments, weights, `index.html` or `vite.config.js`, or agentic-sdlc's sources.
-- Never touch `pixi.toml`, `pixi.lock`, the prover, the scan, `deck_publish`, an initiative ticket or `sprint-status-ledger.yaml`.
+- Never touch `pixi.toml`, `pixi.lock`, the prover, the scan, `deck_publish` or an initiative ticket, or a plan's `status` by hand.
 
 **Residual risk:**
 - The lock test proves the lock resolves the manifest, not that the registry still serves every entry; `npm ci` in

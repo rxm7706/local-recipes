@@ -91,8 +91,8 @@ the second and last build-time writer of the Spec.
   paths read `drift-presumed`. Doctor:S-58.4 runs the scoped stamp once, after the last edit.
 - **(g) Cascade.** `updated:` and one dated line on the PRD, the spine (no AD: the how did not change), the brief and
   `tickets.toml`. The PRD's FR text is the mint's and is only verified here.
-- **(h) Ledger.** This story does not write it. The CLOSE-LEDGERS job promotes every story of this change to `done`
-  (Tier-3 feed, then `sprint-ledger-sync -- --project herald`, then `story-status-check`).
+- **(h) Ledger.** This story does not write it. The CLOSE-LEDGERS job promotes every story of this change to `done`,
+  then runs `story-status-check`.
 - **(i) Deferred-work ledger.** It writes, with their ids verbatim, the rows the other stories' Planned deferral
   sections name, each with that story spec's `deferred:` entry in the same change:
   `DW-herald-50-3-2`, `DW-herald-52-1-1` and `DW-herald-52-2-1`. If Story 50.4 listed a citation the remint map could
@@ -121,7 +121,7 @@ Type / Effort / Deps: chore / M / S-50.1, S-50.3, S-50.4, S-51.1, S-51.2, S-52.1
 **Never:**
 - Never hand-edit the initiative ticket, never run `spec_surface_check.py --write-baseline` (doctor:S-58.4 stamps once), and never
   append a reconcile line to another Spec's memlog.
-- Never write `sprint-status-ledger.yaml` or the Tier-3 feed.
+- Never write a plan's `status` by hand, or the Tier-3 feed.
 - Never rewrite a companion's body, and never move a CAP id.
 
 ## Acceptance Criteria

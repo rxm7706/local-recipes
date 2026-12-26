@@ -39,7 +39,7 @@ Ledger key: `71-1-the-retired-transport-test-judges-importable-source-not-leftov
 
 **Always:** show the original test red with a bytecode-only `transport/` directory present before the change; keep the check on importable source; read a verdict from the command's exit code.
 
-**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; change production code; make the test pass by deleting a directory from a checkout.
+**Never:** hand-edit the initiative ticket or a plan's `status`; change production code; make the test pass by deleting a directory from a checkout.
 
 </intent-contract>
 

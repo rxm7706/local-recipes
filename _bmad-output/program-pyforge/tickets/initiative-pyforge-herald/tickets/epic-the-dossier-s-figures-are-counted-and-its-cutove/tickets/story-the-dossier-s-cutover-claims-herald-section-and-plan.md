@@ -76,7 +76,7 @@ no product behaviour changes.
 - **Asserts.** Every row of A→B.3, each body line of the Operator watch callout and each § 10 row carries `asserts:`.
   It is a list from a closed grammar that the test resolves as data:
   - `story:<station>/<E>-<S>=<status>` and `epic:<station>/<E>=<status>`, against that station's tracked
-    `sprint-status-ledger.yaml`;
+    Story and epic statuses;
   - `flag:pyforge.cutover_root=<variant>`, against `src/platform/config/flags.json`;
   - `ledger:mode:<mode>=<n>` (used as `ledger:mode:move=0`) and `ledger:claim:verified-in-foundry=<n>`, against
     `docs/foundry/capability-ledger.yaml`;

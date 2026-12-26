@@ -23,7 +23,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** No infographic poster cites a source for any number it shows and nothing detects poster staleness — the Marshal poster still prints `bmad-method 6.10.0`, `bmad-loop 0.9.0`, `128/333`, `4/27` against a live 6.12.0 / 0.11.1 / 846/865 / 67/68 (herald Story 20.2; `spec-deck-family-currency` CAP-2, CAP-5).
+**Problem:** No infographic poster cites a source for any number it shows and nothing detects poster staleness — the Marshal poster still prints an earlier `bmad-method` build, `bmad-loop 0.9.0`, `128/333`, `4/27` against the live build, 0.11.1, 846/865 and 67/68 (herald Story 20.2; `spec-deck-family-currency` CAP-2, CAP-5).
 
 **Approach:** One repo script, `scripts/deck_facts.py`, behind pixi task `deck-facts <slug> [--check] [--with-tests]` (the `scripts/deck_export.py` precedent). It derives `presentations/<slug>/facts.yaml` from tracked live sources only, deterministically; `--check` reads the deck's `project/<Persona> Infographic standalone.html` and reports fact tokens with no row, rows whose fresh derivation differs, and rows no longer shown — advisory, exit 0.
 
@@ -33,7 +33,7 @@ declared_low_risk: false
 - Ledgers via `scripts/fleet_scan.py::parse_sprint_status` (`sys.path` insert); stories = `development_status` keys not starting `epic-`; epics = `epic-N` keys without `-retrospective`; `done` is the literal.
 - Deterministic: facts sorted by `id`; `tree` = HEAD sha; `derived_at` = HEAD commit date (`git log -1 --format=%cI`); a re-run on an unchanged tree writes identical bytes.
 - Row = `id`, `value` (string as shown), `source` (tracked path or pixi task), `method`, `shown_as` (literals the poster may print; default `[value]`). Unsourceable facts are omitted and named on stderr, never guessed.
-- Sources per `facts-ledger.md`: `pyforge-<station>` → own ledger, `spec-pyforge-<station>/SPEC.md` (status, distinct `CAP-N`), `docs/dreams/pyforge-<station>.md` status, `pyproject.toml` version + console entry, argparse `add_parser("…")` verbs from the station package (omit row when none); `pyforge-genesis` → guild roster station count, Dream counts by status; `pyforge-unifying-strategy` → steward ledger + `spec-pyforge-unifying-strategy/SPEC.md`.
+- Sources per `facts-ledger.md`: `pyforge-<station>` → own ledger, the station's Spec (status, distinct `CAP-N`), `docs/dreams/pyforge-<station>.md` status, `pyproject.toml` version + console entry, argparse `add_parser("…")` verbs from the station package (omit row when none); `pyforge-genesis` → guild roster station count, Dream counts by status; `pyforge-unifying-strategy` → steward ledger + the unifying-strategy Spec.
 - `--check`: visible text via `html.parser` skipping `<style>`/`<script>`; `data-fact="<id>"` elements must equal `value` or a `shown_as` literal, else `mismatch`; visible `n/n`, `x.y.z`, `YYYY-MM-DD` tokens matching no row → `unmarked`; rows whose fresh derivation differs → `drifted`; rows neither marked nor shown → `unshown`. One line per finding plus a summary; exit 0.
 - Test counts only under `--with-tests` (`pixi run -e pyforge-<station> pytest --collect-only -q`); the default run is offline, seconds.
 - `pixi.toml` gains only `[feature.local-recipes.tasks.deck-facts]` (`cmd = "python scripts/deck_facts.py"`); `environment.yaml` re-exported, byte-identical.

@@ -20,7 +20,7 @@ verdict_mode: advisory
 
 **Problem:** `presentations/pyforge-marshal/project/PyForge Marshal Infographic standalone.html`
 was the family's first six-act poster (91,340 B / 19 sections / 6 acts / 3 SVG, rebuilt
-2026-07-31) but every stat it printed was a July claim — `bmad-method 6.10.0`, `bmad-loop 0.9.0`,
+2026-07-31) but every stat it printed was a July claim — an earlier `bmad-method` build, `bmad-loop 0.9.0`,
 "128/333 fleet-wide", "Marshal Epic 1 · 10/10", per-station chips `4/27 · 4/48 · 5/18 · 2/13 ·
 3/26 · 57/57 · 43/43`, "785 fast tests", and a stack table of eight module versions with no
 source. `deck-facts pyforge-marshal --check` reported 18 unmarked tokens and `facts 3/21`.

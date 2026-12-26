@@ -146,7 +146,7 @@ Type / Effort / Deps: feature / M / 43.2, 43.3, 43.4, 43.5, 43.6, doctor 48.1 (`
 - Do not rename `docs-site/` (the brainstorm's rule: never rename `docs-site/`; the clash ends by dissolving `docsite/`).
 - Do not edit `docs/map.yaml` `sections:` (doctor's) or `docs/MAP.md`; name a needed row in the report.
 - Do not keep a Jinja template, a `dist/` path or a `site-*` task "for safety"; the flag's off state ends here.
-- Do not hand-edit the initiative ticket, `sprint-status-ledger.yaml` or `scripts/.spec-surface-baseline.json` outside a scoped
+- Do not hand-edit the initiative ticket, a plan's `status` or `scripts/.spec-surface-baseline.json` outside a scoped
   stamp.
 
 ## I/O & Edge-Case Matrix

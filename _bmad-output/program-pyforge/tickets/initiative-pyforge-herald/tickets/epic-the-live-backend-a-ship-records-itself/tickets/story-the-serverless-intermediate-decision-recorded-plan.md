@@ -289,7 +289,7 @@ companion.
 - addressed_findings:
   - `[low]` `[bad_spec]` `steward:S-9.1`'s DONE status was correct but cited only a gitignored,
     cross-project file, while the one tracked artifact a reader here can check
-    (`sprint-status-ledger.yaml`) still says `backlog` -- closing note now names both and
+    (steward's tracked ledger) still says `backlog` -- closing note now names both and
     explains the tracked one is stale, rather than leaving the discrepancy unexplained.
   - `[low]` `[patch]` `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/README.md`'s story-count status line, made stale
     by this story's own Task 3 promotion -- updated (new Task 4).
@@ -437,7 +437,7 @@ companion.
   `--shipped`/`--compute-hours`/`--token-spend`/`--wall-clock-hours` as pure operator-typed
   input; its own docstring names this the deliberately scoped-down interpretation of the
   original AC ("extracted from bmad-loop journal / CI webhook payload" was never built). No code
-  under `src/pyforge/herald/` reads `sprint-status-ledger.yaml` or any bmad-loop run state.
+  under `src/pyforge/herald/` reads a Story's status or any bmad-loop run state.
 - Hook-triggered CLI: does not exist. No `post-merge` git hook or CI workflow step invokes any
   `herald` command; `docs/automation-troubleshooting.md` documents this as by-design ("scaled
   down to a CLI an operator runs by hand"). Story 13.1's lock closes the core lost-update race for
@@ -748,7 +748,7 @@ independently repeated by 6 separate reviewer invocations across 3 passes.
 **Residual risks:** `deferred-work.md`'s own unlocked read-modify-write race (now formally
 deferred, not fixed -- a bmad-loop tooling-level gap affecting every project in this fleet, out
 of this story's surface); Herald's own `tickets.toml` `13-4: blocked` line and
-`pyforge-steward`'s tracked `sprint-status-ledger.yaml` `9-1: backlog` line are both stale as of
+`pyforge-steward`'s tracked ledger line `9-1: backlog` are both stale as of
 this writing (both explicitly out of scope per this story's Never-list) and should be corrected
 whenever Story 13.3/13.4 is next picked up.
 

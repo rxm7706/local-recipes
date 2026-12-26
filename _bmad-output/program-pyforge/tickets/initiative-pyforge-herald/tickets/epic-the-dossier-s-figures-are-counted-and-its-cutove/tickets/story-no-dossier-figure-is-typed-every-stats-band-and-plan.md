@@ -144,8 +144,8 @@ EOF
 - **AC5 — The build shows what was counted and refuses a typed stat.**
   `HERALD_DOCS_SITE_REQUIRED=1 pixi run -e pyforge-herald pytest src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py -q -k '43_5 or typed_stat or scale_table'`.
   Expected: exit 0:
-  - the existing `test_43_5_*` cases pass over `fixture_tree`, which now plants one `sprint-status-ledger.yaml` per
-    station and a `pyforge-core` package;
+  - the existing `test_43_5_*` cases pass over `fixture_tree`, which now plants each station's Story statuses
+    and a `pyforge-core` package;
   - a new case shows that the stories / epics tile and the scale-table cells equal the planted counts;
   - a fixture dossier with one stat lacking `check:` fails the build, naming the section and the label.
 - **AC6 — The stale typed tiles are gone.**
