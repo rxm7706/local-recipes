@@ -83,13 +83,9 @@ _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the
 .bmad-loop/
 !.bmad-loop/bmad_loop_hook.py
 
-# Build-host BMAD identity -- which project the marker/symlink point at is a
-# property of the machine that built the image, not of the image. Baking it
-# in makes two hosts produce two different images from one commit. The move
-# to BMAD v7 retired both (marshal Story 139.17); a parked checkout may still
-# hold them, so they stay out.
-_bmad-output/planning-artifacts
-_bmad/custom/.active-project
+# Build-host BMAD identity -- the operator's own settings and memory are a
+# property of the machine that built the image, not of the image. Baking them
+# in makes two hosts produce two different images from one commit.
 _bmad/config.user.toml
 _bmad/_memory/
 
