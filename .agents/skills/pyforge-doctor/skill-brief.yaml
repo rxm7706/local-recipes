@@ -64,7 +64,7 @@ scope:
     <target> and relays its verdict, never a FAIL, subject station herald, in
     neither doctor check nor detectors-ci; fleet-picture probes it.
     Updated 2026-11-29 as 0.1.6 (after doctor Story 75.1, spec-pyforge-doctor
-    CAP-101 amended 2026-11-29). Carry: a drifted verdict is one
+    CAP-101). Carry: a drifted verdict is one
     deck-currency-drift WARN per drifted deck, never one WARN for the run: the
     report's findings grouped by deck, decks in report order; each message reads
     `<deck>: <n> currency finding(s), first <surface>:<line> (<rule>)`; each
@@ -72,7 +72,7 @@ scope:
     readable deck is grouped under `?`; a drifted report whose findings list is
     empty or holds a non-object is the deck-currency-unavailable WARN.
     Updated 2026-11-30 as 0.1.7 (after doctor Stories 77.1 and 77.2,
-    spec-pyforge-doctor CAP-29 amended 2026-11-29 and CAP-102). Carry: the
+    spec-pyforge-doctor CAP-29 and CAP-102). Carry: the
     hunk-survival Source judges each deferred-work row resolved in
     merge-base(--base, --head)..--head, a FAIL per row whose fix is undone at
     HEAD and per test-only row whose commit also changes production code; it
@@ -80,7 +80,7 @@ scope:
     2026-11-30 or later that lacks its verdict's evidence
     (resolution-line-uncited).
     Updated 2026-12-02 as 0.1.8 (after doctor Story 78.2, spec-pyforge-doctor
-    CAP-102 amended 2026-11-30): one export, main in sources/__main__.py, moved
+    CAP-102): one export, main in sources/__main__.py, moved
     from L297 to L306, none added or removed. Carry: the sources dispatcher
     takes --fail-unevaluable, valid only for hunk-survival: its cannot-evaluate
     WARN, and a raised gather's WARN, become one FAIL hunk-survival-unevaluable

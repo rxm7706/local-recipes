@@ -29,7 +29,7 @@ real `mason --help`, the way Story 29.1 and atlas Stories 33.1 and 33.2 did.
 Updated to 0.1.1 on 2026-11-25 by `skf-update-skill` (mason Story 42.1, operator
 ruling 2026-11-25 "Exit 1 on failure"): a failed wrapped tool makes Mason exit 1.
 Updated to 0.1.2 on 2026-11-26 by `skf-update-skill`: the self-diagnosis command is
-`self-check`, and its old spelling, the doctor station's name, is no longer accepted;
+`self-check`, and the doctor station's name is not accepted as a spelling of it;
 the citations follow the moved lines.
 Updated to 0.1.3 on 2026-12-16 by `skf-update-skill` (steward Story 165.6, which moved the station
 contract to the v7 program store), from the source at `565bde76a6` and the tree as it stands: no export was

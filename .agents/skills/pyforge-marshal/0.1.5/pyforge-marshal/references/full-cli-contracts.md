@@ -139,8 +139,8 @@ dispatch cleanly, 1 when a plan cannot be computed, 0 otherwise); `--all-stories
 **Factory loop, attach and resume are parked.** `factory loop`, `attach` and `resume` stay listed (their
 help starts `[parked]`) and each refuses before any launch with one line on standard error,
 `marshal factory <verb>: MRS-LOOP-019 <reason>`, and exit 2. Why: the loop homes are parked: the released
-bmad-loop reads a sprint-status story feed the ticket tree no longer writes, and its ticket mode is unreleased; it also
-drives a build skill the estate no longer carries. They un-park after (1) a released bmad-loop whose ticket
+bmad-loop reads a sprint-status story feed that the ticket tree does not write, and its ticket mode is unreleased; it also
+drives a build skill the estate does not carry. They un-park after (1) a released bmad-loop whose ticket
 mode marshal has verified against its harness range and which drives `bmad-agent-dev`, and then (2) one Story
 that proves `marshal factory loop` in one home. The park is one switch in code
 (`LOOP_HOMES_PARKED`), never a flag [SRC:src/pyforge/marshal/core/status.py:L359-L388]

@@ -50,7 +50,7 @@ Document conventions in CLAUDE.md, maintain current specs, preserve ADRs to prev
 
 - No explanation for non-obvious decisions
 - Comments that describe what, not why
-- ADRs deleted instead of superseded
+- ADRs deleted instead of kept beside the decision that replaces them
 - PR descriptions with no rationale
 
 ## Conda-Forge Application

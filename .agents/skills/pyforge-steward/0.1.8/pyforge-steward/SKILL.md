@@ -82,7 +82,7 @@ Updated to 0.1.8 on 2026-12-16 by skf-update-skill at the same tier, after stewa
 the brief and the contract to the v7 program store, from the source at `83b378d5d8` and the tree as it stands:
 four helpers of the `tmpdir-on-disk` row join the extract in `machine.py` (`read_mounts`, `temporary_directory`,
 `mount_of` and `on_memory_filesystem`, which tell a temporary directory held in memory, tmpfs or ramfs, from one
-on disk), no export moved or was removed, and the contract now cites the v7 ticket tree.
+on disk), no export moved, none removed, and the contract cites the v7 ticket tree.
 Re-anchored in place at 0.1.8 on 2026-12-24 after the BMAD v7.3.0 Stories of that date, from the source at
 `2eb1b04391` and the tree as it stands: 6 exports moved in `cli.py` (3 of them 11 lines down, 3 one line up),
 none added or removed, and the citations into `cli.py`, `machine.py` and `preflight_verify.py` follow the source.

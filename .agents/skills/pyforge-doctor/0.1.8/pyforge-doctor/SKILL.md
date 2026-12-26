@@ -41,19 +41,19 @@ tier, from the source at `7f7282a814`: 6 exports moved in `models.py` and
 `sources/__main__.py`, none added or removed, and every citation into those files follows
 them; the `deck-currency` Source (spec-pyforge-doctor:CAP-101) joins `Source` and the
 sources dispatcher.
-Updated to 0.1.6 on 2026-11-29 (after doctor Story 75.1, spec-pyforge-doctor:CAP-101 as
-amended that day) by `skf-update-skill` at the same tier, from the source at `6591bea0c0`
+Updated to 0.1.6 on 2026-11-29 (after doctor Story 75.1, spec-pyforge-doctor:CAP-101)
+by `skf-update-skill` at the same tier, from the source at `6591bea0c0`
 and the tree as it stands: no export moved, none added or removed; the `deck-currency`
 Source raises one WARN per drifted deck, and the citations into `pyproject.toml` follow
 its two removed comment lines.
 Updated to 0.1.7 on 2026-11-30 (after doctor Stories 77.1 and 77.2, spec-pyforge-doctor:CAP-29
-as amended 2026-11-29 and CAP-102) at the same tier, from the source at `0f5b30e041` and the
+and CAP-102) at the same tier, from the source at `0f5b30e041` and the
 tree as it stands: 6 exports moved in `models.py` and `sources/__main__.py`, none added or
 removed, and every citation into those files follows them (re-anchored line by line against
 the moved source, `skf-update-skill`'s moved-export path); the `hunk-survival` Source joins
 `Source` and the sources dispatcher, and takes `--base` and `--head`.
-Updated to 0.1.8 on 2026-12-02 (after doctor Story 78.2, spec-pyforge-doctor:CAP-102 as
-amended 2026-11-30) at the same tier, from the source at `0215d609c7` and the tree as it
+Updated to 0.1.8 on 2026-12-02 (after doctor Story 78.2, spec-pyforge-doctor:CAP-102)
+at the same tier, from the source at `0215d609c7` and the tree as it
 stands: 1 export moved in `sources/__main__.py`, none added or removed, and every citation
 into that file follows it (re-anchored line by line against the moved source,
 `skf-update-skill`'s moved-export path); the sources dispatcher gains `--fail-unevaluable`,
