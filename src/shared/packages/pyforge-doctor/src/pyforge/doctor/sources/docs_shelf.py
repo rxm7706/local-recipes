@@ -45,6 +45,7 @@ _BMAD_OUTPUT_ROOT_ALLOWED_NAMES = frozenset(
         "brainstorming",
         "harness-profiles",
         "policy-defaults.toml",
+        "EXEMPLAR-STANDARD.md",
         # Doctor Story 83.8: the planning store, named by the store adapter
         # (never spelled here), and v7's backlog folder, which
         # `_bmad/method/scripts/tickets.py` reads beside the store as

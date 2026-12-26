@@ -11,6 +11,8 @@ its BMAD config and its execution output.
 
 The form of the program tree is the chain standard's:
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 1.
+The operating model the initiatives follow, the one that is the reference and where each stands are in
+`_bmad-output/EXEMPLAR-STANDARD.md`.
 
 ## Naming the project
 

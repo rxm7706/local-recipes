@@ -68,6 +68,7 @@ def test_allow_listed_root_entries_do_not_false_positive(tmp_path: Path):
     root = tmp_path / "_bmad-output"
     root.mkdir()
     (root / "PROJECTS.md").write_text("# index\n", encoding="utf-8")
+    (root / "EXEMPLAR-STANDARD.md").write_text("# standard\n", encoding="utf-8")
     (root / "policy-defaults.toml").write_text("", encoding="utf-8")
     (root / "brainstorming").mkdir()
     (root / "harness-profiles").mkdir()
