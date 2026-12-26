@@ -48,7 +48,9 @@ A requirement line is read as v7's ``tickets.py`` declares one (doctor Story 83.
 item or a table row of a requirement section whose first token is an upper-case id, followed by ``:``, ``(``, a dash
 or ``--``; a line inside an HTML comment or fenced code is none.
 
-A source that reads git trees rather than the working tree matches paths: ``initiative_names`` lists the nine
+A source that reads git trees rather than the working tree matches paths: ``tracked_rekey_maps`` and
+``tracked_retirement_maps`` pick an initiative's re-key maps and retirement maps out of a tree listing;
+``initiative_names`` lists the nine
 initiatives whether or not a checkout holds them, and ``store_rel``, ``initiative_rel`` and ``deferred_work_ledger_rel``
 name the store, an initiative's folder and its ledger relative to a checkout root (doctor Story 83.7,
 ``hunk-survival``); ``initiative_prefixes`` maps each ``initiative_rel`` back to its initiative (doctor Story 83.17:
@@ -90,11 +92,13 @@ _TICKETS = "tickets"
 _BREAKDOWN = "tickets.toml"
 #: The initiative's tracked deferred-work ledger, beside its ticket.
 _LEDGER = "deferred-work-ledger.md"
-#: Beside an initiative's ticket (doctor Story 83.5): its memlog, a station's marshal policy, and the re-key maps a
-#: fold shipped (``rekey-<date>.md``).
+#: Beside an initiative's ticket (doctor Story 83.5): its memlog, a station's marshal policy, the re-key maps a
+#: fold shipped (``rekey-<date>.md``) and the retirement maps (``retired-<YYYY-MM-DD>.md``), each of which lists the
+#: ``done`` Stories a pull request removed.
 _MEMLOG = ".memlog.md"
 _MARSHAL_POLICY = "marshal-policy.toml"
 _REKEY = re.compile(r"^rekey-[^/]+\.md$")
+_RETIRED = re.compile(r"^retired-\d{4}-\d{2}-\d{2}\.md$")
 #: A result file's name (``tickets.py`` names it ``<leaf stem>-result.md``): the file a build of BMAD v7.3.0 writes in a
 #: plan's place, with the same ``status`` and ``ticket`` keys (doctor Story 88.1).
 RESULT_SUFFIX = "-result.md"
@@ -737,16 +741,31 @@ def _plan_epic(rest: str) -> str | None:
     return None
 
 
-def tracked_rekey_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
-    """From repository-relative paths (a ``git ls-tree`` listing), the re-key maps beside each initiative's ticket
-    (``<initiative>/rekey-<date>.md``), sorted, by initiative (doctor Story 83.5)."""
+def _tracked_beside_tickets(
+    repo_root: Path, paths: Iterable[str], name: re.Pattern[str]
+) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths, those of the files beside an initiative's ticket that ``name`` matches,
+    sorted, by initiative."""
     prefixes = initiative_prefixes(repo_root)
     out: dict[str, list[str]] = {}
     for rel in paths:
         hit = _initiative_of(prefixes, rel)
-        if hit is not None and _REKEY.match(hit[1]):
+        if hit is not None and name.match(hit[1]):
             out.setdefault(hit[0], []).append(rel)
-    return MappingProxyType({name: tuple(sorted(found)) for name, found in out.items()})
+    return MappingProxyType({initiative: tuple(sorted(found)) for initiative, found in out.items()})
+
+
+def tracked_rekey_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths (a ``git ls-tree`` listing), the re-key maps beside each initiative's ticket
+    (``<initiative>/rekey-<date>.md``), sorted, by initiative (doctor Story 83.5)."""
+    return _tracked_beside_tickets(repo_root, paths, _REKEY)
+
+
+def tracked_retirement_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths (a ``git ls-tree`` listing), the retirement maps beside each initiative's ticket
+    (``<initiative>/retired-<YYYY-MM-DD>.md``), sorted, by initiative. A file of that folder named otherwise is no
+    retirement map, and ``ledger-regression`` retires nothing by it."""
+    return _tracked_beside_tickets(repo_root, paths, _RETIRED)
 
 
 def rekey_maps(repo_root: Path) -> Mapping[str, tuple[Path, ...]]:

@@ -412,6 +412,26 @@ def test_the_files_beside_an_initiative_ticket_are_handed(tmp_path: Path) -> Non
     assert store.tracked_rekey_maps(tmp_path, [*listing, "docs/rekey-2026-09-17.md"]) == {"doctor": (listing[0],)}
 
 
+def test_the_retirement_maps_of_a_tree_listing_are_handed_by_initiative(tmp_path: Path) -> None:
+    """A ``retired-<date>.md`` beside an initiative's ticket is a retirement map. A file of another name, one with no
+    date, one below the initiative's folder and one outside the store are not, and a re-key map is no retirement map."""
+    doctor = kit.build_store(tmp_path, (kit.Initiative(name="doctor"),)).initiatives["doctor"].relative_to(tmp_path)
+    names = (
+        "retired-2026-12-27.md",
+        "retired-2026-12-26.md",
+        "retired-notes.md",
+        "retired-2026-12-26.txt",
+        "tickets/retired-2026-12-26.md",
+        "rekey-2026-12-26.md",
+    )
+    listing = [(doctor / name).as_posix() for name in names]
+
+    found = store.tracked_retirement_maps(tmp_path, [*listing, "docs/retired-2026-12-26.md"])
+
+    assert found == {"doctor": (listing[1], listing[0])}
+    assert store.tracked_rekey_maps(tmp_path, listing) == {"doctor": (listing[5],)}
+
+
 def test_an_epic_status_is_its_ticket_s_else_read_from_its_entries(tmp_path: Path) -> None:
     def epic(number: int, *statuses: str | None, declared: str | None = None) -> kit.Epic:
         return kit.Epic(
