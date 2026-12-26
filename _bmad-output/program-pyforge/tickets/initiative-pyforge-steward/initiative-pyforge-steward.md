@@ -556,6 +556,7 @@ fold-exemption:
 - CUTOVR-CAP-3 and CUTOVR-CAP-6 are Mason work under Rule 1 and Rule 2: `conda-forge-expert` is invoked and a CFE retro lands. Marshal's `Deps:` parser is station-local, so Mason gates are ledger state, as 43.6 was behind Mason 13.
 - `DW-RT-2026-09-02-2..6` (R-18..R-22) never block CUTOVR-CAP-2; they stay steward-owned ledger entries.
 - Cite this Spec's ids as `fnd:CAP-N` outside this file; the evergreen Spec is not re-derived.
+- No Story reads `done` in its plan without having landed; `story-status-check` judges that.
 - A writes every Dream, Frame, Spec and the capability ledger until the `pyforge.cutover_root` flip; B reads A at the SHA in its `docs/foundry/PIN.md` and writes none of them; the flip hands the writer lock to B.
 - Factory / CFE / recipes stay invented on A until a foundry CFE exists. Kernel package commits only on B.
 - The eight folded station Specs on A are B's starting contracts (`spec-pyforge-atlas`, `spec-pyforge-doctor`, `spec-pyforge-herald`, `spec-pyforge-mason`, `spec-pyforge-scribe`, `spec-pyforge-warden`, plus marshal and steward). B also inherits Dream-append-first, the fold-exemption list, the seam rule, FR ← CAP, and companions-as-record. Regenerate on B; do not fold again.
