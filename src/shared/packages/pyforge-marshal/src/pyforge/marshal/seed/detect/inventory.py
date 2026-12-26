@@ -20,7 +20,7 @@ shipped the type with no ``PRESENT_LEGACY`` call site (mirroring S-9.1's own
 ``FindingType``), and S-9.4 -- this module's other author -- is the story
 that adds it: a present entry whose manifest ``legacy_of`` names a successor
 id classifies ``present-legacy`` UNCONDITIONALLY, ahead of every
-class-specific structural rule below (see the legacy paragraph after them,
+class-specific structural rule below (see the ``legacy_of`` paragraph after them,
 and AD-59: a recognized legacy artifact is "never written to," so Genesis
 stops caring about its internal structure the moment ``legacy_of`` is set).
 Per-class rules, all purely STRUCTURAL (presence/absence and, for
@@ -31,7 +31,7 @@ layer, P-07):
 - ``referenced``: always ``present-conformant`` -- ``model/artifact.py``'s
   own ``CLASS_BEHAVIOR`` names this class "not materialized," so there is
   nothing in the repo tree to inspect. A ``referenced`` entry's own
-  ``legacy_of`` (if any) is never consulted -- the legacy short-circuit runs
+  ``legacy_of`` (if any) is never consulted -- the ``legacy_of`` short-circuit runs
   only after a real filesystem presence check, and this class returns before
   reaching one.
 - Any other class, path absent: ``absent`` -- including a ``legacy_of``-
@@ -52,7 +52,7 @@ layer, P-07):
   ``generated-derived``, and V1's ``unclassified-deferred`` escape hatch,
   which gets no special-casing here either): ``present-conformant``.
 
-**The legacy short-circuit (S-9.4).** A present entry (any class except
+**The ``legacy_of`` short-circuit (S-9.4).** A present entry (any class except
 ``referenced``, which never reaches this point) with ``legacy_of is not
 None`` classifies ``present-legacy`` regardless of what its class-specific
 structural rule above would otherwise say -- including a
@@ -62,7 +62,7 @@ oversight the hybrid rule should also apply: AD-59 frames ``present-legacy``
 as "never written to," so once an entry is recognized as legacy, Genesis
 never inspects its internal structure again -- the check runs BEFORE the
 ``hybrid-managed-region`` branch precisely so that branch is never reached
-for a legacy entry. ``classify()`` collects every ``present-legacy``
+for a ``present-legacy`` entry. ``classify()`` collects every ``present-legacy``
 classification into ``Inventory.legacy`` in the same single walk (no second
 pass); ``effective_never_write()`` and ``legacy_findings()`` are two of this
 module's small legacy consumers, turning that collection into,
@@ -579,9 +579,9 @@ def _resolve_within_repo(repo_root: Path, resolved_root: Path, entry_path: str) 
     classifying artifacts WITHIN the target repo, so an entry whose declared
     path resolves outside it is never "present" from this module's own
     vantage point, regardless of what exists elsewhere on the host --
-    `_classify_entry` reports a ``None`` result as ``ESCAPING`` (Story 82.11;
-    it used to read ``ABSENT``, which let one bad entry block the whole plan).
-    ``ManifestEntry`` now rejects an absolute or ``..`` path at load, so the
+    `_classify_entry` reports a ``None`` result as ``ESCAPING`` (Story 82.11),
+    never ``ABSENT``, which would let one bad entry block the whole plan.
+    ``ManifestEntry`` rejects an absolute or ``..`` path at load, so the
     live shape is an in-repo symlink pointing out."""
     candidate = (repo_root / entry_path).resolve()
     if candidate != resolved_root and resolved_root not in candidate.parents:
@@ -596,7 +596,7 @@ def _classify_entry(entry: ManifestEntry, repo_root: Path, resolved_root: Path) 
     if entry.artifact_class is ArtifactClass.REFERENCED:
         # Not materialized (`model/artifact.py`'s own `CLASS_BEHAVIOR`) --
         # nothing in the repo tree to inspect. `entry.legacy_of` (if any) is
-        # never consulted for this class -- the legacy short-circuit below
+        # never consulted for this class -- the `legacy_of` short-circuit below
         # only runs once a real filesystem presence check has passed, and a
         # referenced entry never reaches one.
         return ArtifactState.PRESENT_CONFORMANT
@@ -607,7 +607,7 @@ def _classify_entry(entry: ManifestEntry, repo_root: Path, resolved_root: Path) 
         return ArtifactState.ABSENT
     # S-9.4: a present entry naming a successor is `present-legacy`
     # UNCONDITIONALLY -- ahead of the `hybrid-managed-region` structural
-    # check below, which a legacy entry must never reach (AD-59: "never
+    # check below, which a `present-legacy` entry must never reach (AD-59: "never
     # written to" means Genesis stops inspecting a recognized legacy
     # artifact's internal structure, so a hybrid-managed-region entry with a
     # missing declared region does not fall through to present-divergent
@@ -661,7 +661,7 @@ def classify(manifest: Manifest, repo_root: Path) -> Inventory:
 def effective_never_write(manifest: Manifest, inventory: Inventory) -> frozenset[str]:
     """The write-guard set a later plan builder (S-9.6) must honor: every
     manifest-declared ``never_write`` pattern, UNION the ``path`` of every
-    `LegacyRecord` in ``inventory.legacy``. A legacy artifact is never
+    `LegacyRecord` in ``inventory.legacy``. A ``present-legacy`` artifact is never
     written to (AD-59) whether or not the manifest's own ``never_write`` list
     happens to already name its path -- folding it in here means S-9.6 needs
     only ONE set to consult, not two independent ones it could forget to
@@ -681,7 +681,7 @@ def writable_exemptions(manifest: Manifest, inventory: Inventory) -> frozenset[s
     ``artifact_class`` is in `_WRITABLE_EXEMPTION_CLASSES`, MINUS every path
     already in ``inventory.legacy`` -- AD-59's "never written to" still wins
     even when a manifest-declared writable entry happens to name the same
-    location a legacy record also claims (module docstring's own S-10.8
+    location a `LegacyRecord` also claims (module docstring's own S-10.8
     paragraph). Like `effective_never_write`, trusts ``manifest.entries`` as
     given (already ``applies_to``-filtered by the caller -- it does not
     itself inspect ``entry.applies_to`` against "the running verb") and
@@ -710,7 +710,7 @@ def legacy_findings(inventory: Inventory) -> tuple[Finding, ...]:
     artifact is a preserved, intentional convention, not a conformance
     problem). Each message names both the artifact's own path and its
     successor id (``record.legacy_of``), so a human reading the finding
-    knows what superseded it without cross-referencing the manifest.
+    knows its successor without cross-referencing the manifest.
     Constructed via `Finding.new` (never bare `Finding(...)`), matching
     `hashes.py`'s own construction convention -- so `remedy` always resolves
     from `REMEDIES[FindingType.LEGACY_PRESENT]` rather than being hand-typed
@@ -720,7 +720,7 @@ def legacy_findings(inventory: Inventory) -> tuple[Finding, ...]:
             Severity.INFO,
             FindingType.LEGACY_PRESENT,
             record.path,
-            f"{record.path}: superseded by '{record.legacy_of}'; preserved, never modified",
+            f"{record.path}: succeeded by '{record.legacy_of}'; preserved, never modified",
         )
         for record in inventory.legacy
     )

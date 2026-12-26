@@ -13,7 +13,7 @@ an explicit inventory contract:
 
 Drift fails the gated meta-test; review is not the gate.
 
-Story 115.3 (CAP-23 amended 2026-11-10) adds the registration half:
+Story 115.3 (CAP-23) adds the registration half:
 :func:`registration_findings` compares the names ``server.build_server()``
 registers against ``TOOL_SPECS`` -- a spec with no registration is a tool
 ``list_marshal_tools`` reports and no client can call, a registration with no

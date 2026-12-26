@@ -129,9 +129,9 @@ from .policy import REDACTED_SENTINEL, is_secret_key
 #     a value not already classified as a token.
 #
 # ORDER: the separator-tolerant `sk-` pattern is kept before the contiguous
-# one for readability (most-specific first). Since fix (4), order is no
-# longer load-bearing -- either `sk-` pattern now consumes the entire run --
-# but the tolerant one is still required on its own: a real Anthropic key
+# one for readability (most-specific first). Order is not load-bearing --
+# either `sk-` pattern consumes the entire run (fix (4)) --
+# but the tolerant one is required on its own: a real Anthropic key
 # (`sk-ant-api03-...`) has only 3 contiguous alnum characters after `sk-`,
 # so the contiguous pattern never matches it at all.
 # (5) The GitHub prefix is `gh[pousr]_`, not `ghp_` alone, and the AWS one is

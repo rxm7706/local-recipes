@@ -918,7 +918,7 @@ def _remove_recorded_links(
     findings: list[Finding],
 ) -> tuple[list[str], list[str]]:
     """Story 139.21: a per-skill tree no adapter declares any more loses only the links its record lists -- never a
-    link git tracks, never an entry that is no longer a link, never anything else. The record is data on disk, so a
+    link git tracks, never an entry that is not a link, never anything else. The record is data on disk, so a
     name is acted on only when it is a bare name of an entry present in the tree: a name that is a path
     (``../../outside-link``, an absolute path, ``sub/x``) is refused in ``MRS-ADP-007`` and dropped. Returns the names
     removed and the names that could not be."""
@@ -1223,13 +1223,13 @@ def run_adapters_sync(
             # `read_symlink_target` probes `is_symlink()` (lstat -- never
             # follows), so `None` here means genuinely nothing at this
             # path at all -- not merely a dangling link. See the branch
-            # below for why a dangling link is handled differently (review
-            # finding: this used to be tested with `fs.exists()`, which
-            # FOLLOWS symlinks and returns False for a dangling one too,
-            # so a dangling projected symlink was silently untracked here
-            # without ever being removed -- an unrecoverable leak, since
-            # popping it from the manifest meant no future run would ever
-            # revisit it).
+            # below for why a dangling link is handled differently
+            # (`fs.exists()` is the wrong test here: it FOLLOWS symlinks
+            # and returns False for a dangling one too, so a dangling
+            # projected symlink would be untracked here without ever
+            # being removed -- an unrecoverable leak, since popping it
+            # from the manifest means no future run would ever revisit
+            # it).
             new_projected.pop(tree, None)
             projections.append({"tree": tree, "adapters": [], "mechanism": None, "action": "already-absent"})
             continue
@@ -1243,7 +1243,7 @@ def run_adapters_sync(
                     code="MRS-ADP-007",
                     severity=Severity.WARN,
                     message=(
-                        f"stale projected tree {str(tree_path)!r} no longer resolves to "
+                        f"stale projected tree {str(tree_path)!r} does not resolve to "
                         "the canonical skill tree -- refusing to remove it (kept "
                         "in the manifest so it is re-flagged next run)"
                     ),
@@ -1332,7 +1332,7 @@ def gather_conformance_findings(
     freshly-configured, not-yet-synced project failed preflight at ERROR on
     every run until the operator separately ran ``adapters sync`` -- a
     basic onboarding-flow regression this parameter closes. ``removed``/
-    ``modified`` (a tree that WAS projected and is no longer, or now
+    ``modified`` (a tree the manifest records as projected that is absent, or
     resolves elsewhere) are real drift either way and are never filtered by
     this parameter -- only the "never synced" shape changes tier.
 
@@ -1442,7 +1442,7 @@ def gather_conformance_findings(
         # Review finding (Edge Case Hunter): `plan.unsupported_trees` alone
         # under-reports here -- Story 6.2's own `plan_projection` scopes it
         # to the CURRENTLY DESIRED set only. A tree that is
-        # previously-projected but no longer desired by any configured
+        # previously-projected but not desired by any configured
         # adapter would silently vanish from both this finding AND
         # `unevaluated_trees` if only `plan.unsupported_trees` were used --
         # a real, previously-projected tree's live symlink state never read
@@ -2051,11 +2051,11 @@ def run_adapters_smoke(
     # From HERE on, a worktree/branch genuinely exists -- every exit path
     # below MUST attempt teardown (the `finally` below), including a
     # scaffold-materialization failure that happens after the worktree was
-    # already created (review finding, self-caught: an earlier version of
-    # this function called scaffold materialization INSIDE the same
-    # try/except that produced `_SmokeProvisionError` above, so a failure
-    # there returned before ever reaching this `finally` -- leaking the
-    # worktree/branch as residue, directly contradicting the AC's "leaves
+    # already created (scaffold materialization INSIDE the same
+    # try/except that produces `_SmokeProvisionError` above would
+    # return on a failure before ever reaching this `finally`,
+    # so the teardown would never run -- leaking the
+    # worktree/branch as residue, against the AC's "leaves
     # no residue afterwards").
     try:
         try:

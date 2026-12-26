@@ -39,7 +39,7 @@ class) per entry that is ``PRESENT_CONFORMANT``, whose ``artifact_class`` is
 classes -- ``copied-seeded``/``hybrid-managed-region`` are deliberately
 excluded), and whose id has NO record in ``state.managed`` (or ``state is
 None``). Once an artifact is claimed, ``state.managed`` carries its record,
-this gate no longer fires for it, and ordinary ``build_plan`` behavior (no
+this gate does not fire for it, and ordinary ``build_plan`` behavior (no
 ``Action`` for ``PRESENT_CONFORMANT``) delivers FR-84's idempotence for
 free -- with no further code needed to make that true. The augmentation adds
 a matching ``RepoFingerprint.artifact_hashes`` entry for every claimed
@@ -452,14 +452,14 @@ def _repo_is_dirty_now(repo_root: Path) -> bool:
     `fingerprint_drift` does NOT consult anything this module computes for
     its OWN `dirty` comparison -- it always re-derives a FRESH, UNRESTRICTED
     reading via its own private `_repo_is_dirty` and compares THAT against
-    whatever `RepoFingerprint.dirty` the `Plan` carries. An earlier revision
-    of this function tried to exclude `.marshal/` (the self-inflicted
-    `plan.json` write) so the STAMPED value would read `False`, reasoning
-    that `False` was the "true", narrow answer. That produced the opposite
-    of the intended effect: `fingerprint_drift`'s own unrestricted re-check
-    still (correctly) sees `plan.json` and reads `True`, so a stamped
-    `False` and a re-derived `True` now DISAGREE, and EVERY `--apply` on a
-    never-before-adopted repo failed as `stale-plan` unconditionally --
+    whatever `RepoFingerprint.dirty` the `Plan` carries.
+    Excluding
+    `.marshal/` (the self-inflicted
+    `plan.json` write) so the STAMPED value reads `False` would produce the
+    opposite of the intended effect: `fingerprint_drift`'s own unrestricted
+    re-check (correctly) sees `plan.json` and reads `True`, so a stamped
+    `False` and a re-derived `True` would DISAGREE, and EVERY `--apply` on a
+    never-before-adopted repo would fail as `stale-plan` unconditionally --
     confirmed by running the full suite. `fingerprint_drift`'s comparison
     can only ever be satisfied by supplying it the SAME unrestricted signal
     it will independently recompute a few lines later; there is no
@@ -648,7 +648,7 @@ def _managed_records(state: SeedState | None, manifest: Manifest) -> tuple[Manag
                     # One pair per recorded span, each against its OWN hash
                     # (Story 82.13): rung 6 compares every region body to the
                     # value state recorded for that region, so a multi-region
-                    # artifact no longer reports its siblings as "never
+                    # artifact does not report its siblings as "never
                     # recorded".
                     region_shas=tuple((span.name, span.body_sha) for span in artifact.inserted_region_spans),
                     region_format=entry.format,
@@ -1043,8 +1043,8 @@ def _carried_back_records(
     entries_by_id: Mapping[str, ManifestEntry],
     repo_root: Path,
 ) -> tuple[ManagedArtifact, ...]:
-    """Every record of ``state_as_read`` that the in-memory ``state`` no longer
-    holds (recording a derived opt-out dropped it), the plan did not touch and
+    """Every record of ``state_as_read`` that the in-memory ``state`` does not
+    hold (recording a derived opt-out dropped it), the plan did not touch and
     that is not an escaping entry -- rebuilt by ``_carried_hybrid_record``, so a
     hybrid artifact's present siblings keep their claim. An escaping entry is
     never read (Story 82.11); in practice the opt-out recording skips it too, so
@@ -1094,8 +1094,8 @@ def _managed_artifact_after_apply(
     is recorded at its CURRENT hash: rung 6 has already refused a hand-edit to
     it (no ``--force``), so the hash is the value the repo already held, and
     under ``--force`` the operator chose to discard hand-edits -- a sibling this
-    run did not rewrite is adopted as it stands. A declared region the file no
-    longer contains (an opt-out, a deleted block) is left out rather than
+    run did not rewrite is adopted as it stands. A declared region the file does
+    not contain (an opt-out, a deleted block) is left out rather than
     invented.
 
     ``InternalError`` when a region ``action.chosen_anchor`` NAMED is absent
@@ -1103,7 +1103,7 @@ def _managed_artifact_after_apply(
     it and did not. This runs AFTER ``run_apply`` has written, so a bare
     ``ValueError`` out of the constructor would leave a real file change with
     no state. ``None`` when nothing is named and no declared region is present:
-    the artifact is no longer claimed (every region was deleted, which FR-112
+    the artifact is not claimed (every region is deleted, which FR-112
     makes lawful, not an error), and the caller omits it from state."""
     target = repo_root / action.target_path
     if entry.is_directory:
@@ -1167,7 +1167,7 @@ def _build_state_after_apply(
     state written before 82.13 -- so reading the replaced record from ``state``
     would leave the siblings of a deleted region with nothing to be claimed by
     (``_managed_artifact_after_apply``). A record it returns ``None`` for (every
-    region deleted, nothing named) is omitted: the artifact is no longer
+    region deleted, nothing named) is omitted: the artifact is not
     claimed.
 
     A hybrid record the in-memory recording dropped that the plan did not touch
@@ -1253,7 +1253,7 @@ def run_adopt(
     a caught ``StateInvalid`` is NOT downgraded to "never adopted" the way
     ``verbs/check.py`` downgrades it for a read-only report: a MUTATING verb
     silently treating corrupted state as absent would let this run overwrite
-    hand-edited managed content state itself could no longer attest to --
+    hand-edited managed content state itself could not attest to --
     exactly the class of risk SC-04 exists to prevent."""
     filtered_manifest = manifest_for_adopt_scope(manifest, slug, in_loop_home=in_loop_home)
     state = read_state(repo_root)

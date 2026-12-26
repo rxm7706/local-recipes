@@ -474,10 +474,10 @@ def _reconcile_spec_surface_drift(
     any drift that consists ONLY of this branch's own changed files --
     appending one memlog event per drifted spec (naming the story key, the
     run id, and every path) and scoped-stamping exactly those specs -- so a
-    session that lands with drift on its own governed files no longer goes
+    session that lands with drift on its own governed files does not go
     green while leaving ``main`` red until a human runs the "Story X landed:
-    <paths>" ritual by hand (the four fallout PRs of 2026-09-20 this story
-    closes). A spec whose drift ALSO names a path this branch did not touch
+    <paths>" ritual by hand.
+    A spec whose drift ALSO names a path this branch did not touch
     is foreign drift: refused (``MRS-DISP-048``) rather than silently
     absorbed into a scoped stamp -- scoping the stamp would accept that
     unrelated drift as reconciled too.
@@ -1679,9 +1679,9 @@ def execute_dispatch_land(
         hold_landing_cli=hold_landing_cli,
         pr_ready_for_review=None,
     )
-    # Story 22.9: the branch carries the station. A run that started under
-    # the pre-22.9 `marshal/<key>` name still lands from it -- but only when
-    # git has THAT branch checked out at THIS run's worktree; a legacy
+    # Story 22.9: the branch carries the station. A run on the station-less
+    # `marshal/<key>` name lands from it -- but only when
+    # git has THAT branch checked out at THIS run's worktree; such a
     # branch belonging to some other station is refused with the land-first
     # remedy, never pushed and merged under this station's story key.
     try:

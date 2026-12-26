@@ -57,15 +57,15 @@ succeeded; since Story 82.4 also ``"signal-<NAME>"`` for SIGTERM/SIGHUP/
 SIGINT, and ``"journal-tampered"`` on the fail-closed path) and exit 0 --
 every detach reason exits 0 except ``"journal-tampered"``, which exits 1.
 
-**Idle-strand detection (Story 3.5, AD-9/AD-20, FR-12).** The two
-placeholder gaps Story 3.4 explicitly left for this story are closed here:
-the tmux SESSION passed to the observer is no longer Marshal's own
-``run_id`` (a name no live tmux session was ever actually keyed by) but
+**Idle-strand detection (Story 3.5, AD-9/AD-20, FR-12).** The tmux
+SESSION passed to the observer is
 ``f"bmad-loop-{harness_run_id}"`` -- the harness's OWN self-minted run id,
+never Marshal's own ``run_id`` (a name no live tmux session is keyed by),
 recovered ONCE at attach from the run-launch outcome entry's own
 ``harness_run_id`` field (the SAME fold already read for the inert-check,
-never a second read) -- and the log path sampled for mtime is no longer
-this sidecar's OWN redirected log but the run's real ``harness.log``
+never a second read) --
+and the log path sampled for mtime is
+the run's real ``harness.log``, never this sidecar's OWN redirected log
 (``_HARNESS_LOG_FILENAME``, the SAME literal ``cli/loop_run.py``'s own
 ``_LOG_FILENAME`` names). If ``harness_run_id`` cannot be resolved (the
 outcome entry is missing entirely -- ``MRS-LOOP-006``'s own scenario -- or
@@ -152,7 +152,7 @@ evidence it actually has.
 
 The pane the ladder compares is normalised first (Story 82.5, DW-FU-3-5-9):
 ``core.supervise.shows_fresh_output`` strips digit runs and spinner glyphs, so
-a redrawing counter, spinner or token tally no longer re-arms the idle window
+a redrawing counter, spinner or token tally does not re-arm the idle window
 every tick of a hung session. The history trim below uses the same predicate,
 so the trim and the scan cannot disagree.
 
@@ -918,7 +918,7 @@ def _classify_journal_state(state: HeldFileState, expected_size: int) -> str | N
     different file than the held one), ``"truncated"`` (smaller than the bytes
     this process read at attach plus every line it appended since -- other
     writers only ever GROW the journal, so a legitimate one always satisfies
-    ``size >= expected_size``), ``"read-only"`` (the path is no longer
+    ``size >= expected_size``), ``"read-only"`` (the path is not
     writable; the held descriptor would not notice), else ``None``. Checked in
     that order, so a removed journal is never also reported as truncated."""
     if not state.present:
@@ -986,11 +986,11 @@ def run_supervisor(
     slug: str,
     run_id: str,
     watched_pid: int,
-    # Story 3.4's own placeholder mtime-observation target -- kept ONLY for
-    # the argv contract's own shape/stability (never renumbered or removed;
-    # doing so is out of this fix's own scope). Story 3.5 replaced its one
-    # real use with the internally-derived `harness_log_path` below, so
-    # `log_path` itself is no longer read anywhere in this function's body.
+    # Kept ONLY for the argv contract's own shape/stability (never renumbered
+    # or removed).
+    # The mtime observation reads the internally-derived
+    # `harness_log_path` below, so `log_path` itself is not read anywhere in
+    # this function's body.
     log_path: Path,
     idle_threshold_minutes: float,
     # Story 3.6's 4 budget ceilings (FR-13, AD-32) -- see this function's
@@ -1190,8 +1190,8 @@ def run_supervisor(
     )
     # Story 82.4 (DW-FU-3-4-3): a run-launch line `fold` QUARANTINED (a
     # torn/truncated append, a stray non-JSON byte, an unresolvable sidecar
-    # ref) never reaches `by_kind`, so this check used to read a run Marshal
-    # genuinely started as "not ours" and return inert behind one stderr line
+    # ref) never reaches `by_kind`, so `started_by_marshal` alone would read a run
+    # Marshal genuinely started as "not ours" and return inert behind one stderr line
     # -- a live run, unsupervised, with nothing in the journal saying so. A
     # journal with NO launch/resume entry for ANY run id but at least one
     # quarantined line proves nothing either way, so the supervisor attaches
@@ -1207,10 +1207,10 @@ def run_supervisor(
         # launch.
         #
         # A diagnostic on this process's OWN stderr, though, is not a
-        # journal write and costs nothing (review finding): this exit used
-        # to be completely silent, so an operator holding a
-        # `supervisor.log` could not tell it from a supervisor that never
-        # ran at all.
+        # journal write and costs nothing.
+        # Without it an operator holding a
+        # `supervisor.log` could not tell this exit from a supervisor that
+        # never ran at all.
         print(
             f"supervisor: no run-launch entry for run {run_id} in "
             f"{journal_path} -- not a run Marshal started, staying inert",
@@ -1355,7 +1355,7 @@ def run_supervisor(
         _write_entry(kind, Phase.OUTCOME, payload, intent_id=intent_id, fsync=False)
 
     def _fail_closed(fault_kind: str, detail: str) -> int:
-        """The journal can no longer be trusted (an append failed, or the
+        """The journal cannot be trusted (an append failed, or the
         per-tick check found it removed/replaced/truncated/read-only) and a
         harness run id IS known: stop the watched run rather than leave it
         alive and unwatched behind a journal that reads like a healthy one
@@ -1421,10 +1421,10 @@ def run_supervisor(
             expected_size = max(expected_size, state.size)
             return None
         details = {
-            "removed": f"{journal_path} no longer exists",
-            "replaced": f"{journal_path} is no longer the file this supervisor attached to",
+            "removed": f"{journal_path} does not exist",
+            "replaced": f"{journal_path} is not the file this supervisor attached to",
             "truncated": f"{journal_path} shrank to {state.size} bytes (at least {expected_size} expected)",
-            "read-only": f"{journal_path} is no longer writable",
+            "read-only": f"{journal_path} is not writable",
         }
         return fault, details[fault]
 
@@ -1846,7 +1846,7 @@ def run_supervisor(
                     code="MRS-SUPV-009",
                     severity=Severity.WARN,
                     message=(
-                        f"per-story branch {branch!r} no longer exists and its work "
+                        f"per-story branch {branch!r} does not exist and its work "
                         f"is NOT reachable from {into!r} "
                         f"(commit_sha={commit_sha or 'unknown'}): a retired branch is "
                         f"only benign when the commit landed — this one may be lost"
@@ -3056,11 +3056,11 @@ def run_supervisor(
                         defer_payload["stopped"] = stopped
                         if not stopped:
                             # A failed stop at the TERMINAL rung is the worst
-                            # case this whole story exists to prevent, and it
-                            # used to be journaled as a bare `stopped: false`
-                            # with no registered finding at all (review
-                            # finding) -- unlike the identical call one
-                            # branch up, which registers MRS-SUPV-002. The
+                            # case this whole story exists to prevent, so it
+                            # registers MRS-SUPV-002 like the identical call
+                            # one branch up, never a bare
+                            # `stopped: false`
+                            # with no registered finding at all. The
                             # supervisor is about to exit; if the stop did
                             # not take, the wedged run keeps burning tokens
                             # with nobody watching it and nothing above WARN

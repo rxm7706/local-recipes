@@ -357,7 +357,7 @@ def _carve_out_state(text: str) -> str | None:
     body = region_body_text(text, span)
     if region_sha(body.strip("\n")) != region_sha(articulate_region_body()):
         return (
-            f"carries a {ARTICULATE_REGION!r} region whose body no longer matches the"
+            f"carries a {ARTICULATE_REGION!r} region whose body does not match the"
             " carve-out Genesis deploys (hand-edited, or written by an older model"
             " version)"
         )

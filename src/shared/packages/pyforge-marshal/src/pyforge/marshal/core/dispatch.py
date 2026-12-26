@@ -78,7 +78,7 @@ KIND_DISPATCH_FINALIZE = "dispatch-finalize"
 KIND_DISPATCH_BLOCKED = "dispatch-blocked"
 #: Story 85.1 (CAP-286): one bounded harness turn after verification refuses.
 KIND_DISPATCH_VERIFY_FIX = "dispatch-verify-fix"
-#: Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e)): the run's dispatch worktree added to, or found in, the
+#: Story 136.2 (CAP-306, AD-11 target (e)): the run's dispatch worktree added to, or found in, the
 #: workspace-trust list its profile declares -- or why the step refused -- after the intent and before the launch.
 KIND_DISPATCH_WORKSPACE_TRUST = "dispatch-workspace-trust"
 #: Story 136.2 (operator ruling D79): the profile's hook listing, run in the run's dispatch worktree after the trust
@@ -92,11 +92,11 @@ _DISPATCH_WORKTREE_PREFIX = "dispatch-"
 #: Story 22.9. A dispatch branch is ``dispatch/<slug>/<story_key>``. The
 #: station segment is load-bearing, not cosmetic:
 #: ``_ensure_dispatch_worktree`` resolves an existing worktree BY BRANCH
-#: NAME -- it still does -- so under the old station-less
-#: ``marshal/<story_key>`` name two stations sharing a story key
-#: (``pyforge-atlas 20.1`` and ``pyforge-doctor 20.1``) resolved to ONE
-#: branch and silently shared a tree. With the slug in the name that
-#: lookup can no longer cross stations.
+#: NAME, so under a station-less ``marshal/<story_key>`` name two
+#: stations sharing a story key (``pyforge-atlas 20.1`` and
+#: ``pyforge-doctor 20.1``) resolve to ONE branch and silently share a
+#: tree. With the slug in the name that
+#: lookup cannot cross stations.
 #:
 #: The literal lives in ``pyforge.core`` because both packages need it:
 #: marshal mints these branches, and ``pyforge.core.landing_evidence``
@@ -561,10 +561,10 @@ class DispatchBranchResolution:
 
     ``branch`` is always the station-scoped name. ``resolved`` is the branch
     that EXISTS and demonstrably belongs to this station (either
-    ``branch`` itself, or -- for work started before 22.9 -- the legacy
-    ``marshal/<key>`` name, in which case ``legacy`` is ``True``); it is
+    ``branch`` itself, or the station-less ``marshal/<key>`` name, in
+    which case ``legacy`` is ``True``); it is
     ``None`` when no branch exists yet and the caller may mint ``branch``.
-    ``refusal`` is set (and ``resolved`` is ``None``) when a legacy branch
+    ``refusal`` is set (and ``resolved`` is ``None``) when a station-less branch
     exists that cannot be attributed to this station: the loud land-first
     message, never a silent reuse of another station's tree.
     """
@@ -644,18 +644,18 @@ def resolve_dispatch_branch(
 ) -> DispatchBranchResolution:
     """Resolve the branch holding ``slug``'s ``story_key`` dispatch (22.9).
 
-    The single place the legacy ``marshal/<key>`` name is reconciled, shared
+    The single place the station-less ``marshal/<key>`` name is reconciled, shared
     by worktree provisioning, the completion supervisor's git facts, and
     landing so all three agree.
 
-    Attribution of a legacy branch is a git fact, never a guess: a legacy
+    Attribution of a station-less branch is a git fact, never a guess: such a
     branch belongs to this station only when the worktree git reports it
     checked out at is this station's dispatch worktree -- ``worktree``,
     which defaults to ``dispatch_worktree_path(repo_root, slug,
     story_key)`` and which existing runs pass explicitly from their
-    journal. A legacy branch git has checked out somewhere else belongs to
-    another station; a legacy branch with no worktree at all cannot be
-    attributed to any station. Both refuse.
+    journal. A station-less branch git has checked out somewhere else belongs
+    to another station; one with no worktree at all cannot be attributed to
+    any station. Both refuse.
 
     Read-only. Raises whatever ``vcs`` raises (``VcsCommandError``); every
     caller already handles it. Callers must act on ``resolved``, not on
@@ -696,7 +696,7 @@ def dispatch_worktree_path(repo_root: Path, slug: str, story_key: str) -> Path:
     # Story 22.9: both segments go through `_safe_ref_segment`, the same
     # rule `dispatch_worktree_branch` applies, so the branch name and this
     # path never disagree about a key -- `resolve_dispatch_branch` compares
-    # one against the other to attribute a legacy branch.
+    # one against the other to attribute a station-less branch.
     safe_slug = _safe_ref_segment(slug, "project")
     safe_key = _safe_ref_segment(story_key, "story")
     return canonical_repo_root(repo_root) / _WORKTREES_DIRNAME / f"{_DISPATCH_WORKTREE_PREFIX}{safe_slug}-{safe_key}"

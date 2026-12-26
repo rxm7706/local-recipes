@@ -699,7 +699,7 @@ def run_verify_commands_only(
     to a stored baseline), not a ``base...HEAD`` git diff, so the rationale
     that excludes those layers from a merge-tree preview does not extend to
     it: a merge-tree preview worktree is exactly the tree the guard needs to
-    check before landing. As a result this can no longer return two empty
+    check before landing. As a result this never returns two empty
     tuples -- the derived guard (and, Story 79.2, ``lint-types``) is always
     present.
 
@@ -917,11 +917,11 @@ def evaluate_dispatch_verification(
     # re-landing can tell when the gates themselves moved (a policy edit, a derivation change) and re-verify.
     data[GATE_DIGEST_FIELD] = gate_set_digest(verify_gate_set(effective, changed_files=scope_changed_files))
     command_reports: list[dict[str, object]] = []
-    # Story 53.1 / 79.2: `commands` can no longer be empty -- the S-13.7 guard
+    # Story 53.1 / 79.2: `commands` is never empty -- the S-13.7 guard
     # and `lint-types` are unconditionally appended above, so a station with a
-    # bare `verify_commands = []` now runs those two alone rather than nothing.
-    # This mirrors `harness_bmadloop.render_policy_toml`, which has never
-    # checked for emptiness before appending it either. The `not commands`
+    # bare `verify_commands = []` runs those two alone rather than nothing.
+    # This mirrors `harness_bmadloop.render_policy_toml`, which does not
+    # check for emptiness before appending it either. The `not commands`
     # branch stays as defensive dead code (never reachable today) rather
     # than being deleted, so a future change to
     # `_verify_commands_with_surface_guard` that CAN yield an empty tuple

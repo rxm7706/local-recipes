@@ -264,7 +264,7 @@ class VcsPort(Protocol):
 
     def prune_worktrees(self, repo_root: Path) -> None:
         """``git worktree prune`` -- clears stale worktree registrations
-        left behind when a worktree's directory was removed by some means
+        left behind when a worktree's directory is removed by some means
         other than ``remove_worktree`` (e.g. a raw filesystem delete).
         Story 51.1's own best-effort cleanup fallback (mirroring
         ``merge_branch``'s) calls this after a raw ``shutil.rmtree`` when

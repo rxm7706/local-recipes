@@ -90,23 +90,23 @@ adapter is configured. Its ten codes: ``MRS-PREFLIGHT-001`` through
 ``Verdict.UNEVALUABLE`` -- see ``core/findings.py``'s own docstring for the
 exact per-code mapping.
 
-Story 1.9 (packaging, FR-52/FR-57) relocates the harness-version-range
-constants and the parsing/range functions that used to live here
+Story 1.9 (packaging, FR-52/FR-57): the harness-version-range
+constants and the parsing/range functions
 (``_HARNESS_MIN_VERSION``/``_HARNESS_MAX_MINOR_EXCLUSIVE``/
 ``HARNESS_VERSION_RANGE_TEXT``, ``harness_version_tuple``,
-``harness_version_in_range``) into ``adapters/harness_bmadloop.py`` itself
-(FR-52: "the seam declares the harness version range it supports") --
-this module now imports them instead of defining its own copies -- and
-graduates ``run_preflight``'s harness-version check into two tiers using
-the new ``harness_version_is_major_mismatch`` seam function:
-``harness_version is None`` or a genuine major-version mismatch still
-blocks via ``MRS-PREFLIGHT-002`` (unchanged tier), while a determinable,
-same-major version outside the declared minor range now warns via the
-eleventh code, ``MRS-PREFLIGHT-011`` (``Verdict.WARN``, non-blocking),
-instead of sharing ``MRS-PREFLIGHT-002``'s blocking tier as it did before
-this story. ``cli/main.py``'s ``--version`` gains the same harness-version
+``harness_version_in_range``) live in
+``adapters/harness_bmadloop.py`` itself
+(FR-52: "the seam declares the harness version range it supports") and
+this module imports them. ``run_preflight``'s harness-version check has
+two tiers, told apart by the
+``harness_version_is_major_mismatch`` seam function:
+``harness_version is None`` or a genuine major-version mismatch
+blocks via ``MRS-PREFLIGHT-002``, while a determinable,
+same-major version outside the declared minor range warns via the
+eleventh code, ``MRS-PREFLIGHT-011`` (``Verdict.WARN``, non-blocking).
+``cli/main.py``'s ``--version`` gives the same harness-version
 reporting (and the same prominent warning for either tier) alongside
-Marshal's own hand-synced version literal, still bypassing the envelope
+Marshal's own hand-synced version literal, bypassing the envelope
 entirely -- see that module's own docstring.
 
 Story 1.8 adds a FIFTH command in this same module, ``marshal teardown``
@@ -2322,8 +2322,8 @@ def run_teardown(
         if leftover:
             findings.append(
                 _teardown_op_failed_finding(
-                    f"{home} still exists on disk but git no longer "
-                    "registers it as a worktree for any branch -- its "
+                    f"{home} still exists on disk but git does not "
+                    "register it as a worktree for any branch -- its "
                     "contents were never checked for uncommitted work; "
                     "inspect and remove it by hand"
                 )

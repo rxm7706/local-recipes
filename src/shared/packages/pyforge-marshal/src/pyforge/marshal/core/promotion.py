@@ -7,9 +7,9 @@ Pure data only (AD-4): no I/O, no subprocess, no ``pathlib`` I/O methods,
 no clock, no ``..adapters`` import. The impure edges -- reading files off
 disk and calling ``VcsPort.commit_subjects`` -- live in the callers.
 
-The module keeps its name from Story 4.1's spec promotion, which marshal Story
-139.25 retired with ``marshal deploy promote``: a plan is tracked in the ticket
-tree, so no Tier-3 spec waits to be promoted.
+Despite its name, nothing in this module promotes a spec: a plan is
+tracked in the ticket tree, so no Tier-3 spec waits to be
+promoted.
 
 ``merged_story_keys`` (AD-24, AD-33; Story 20.10 / FR-191 CAP-3): the
 reachability predicate -- classifies every subject via

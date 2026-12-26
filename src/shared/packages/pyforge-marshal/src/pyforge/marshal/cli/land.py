@@ -367,7 +367,7 @@ def _downgrade_loop_head_branch_delete(head_branch: str, delete_branch: bool, fi
                 severity=Severity.WARN,
                 message=(
                     f"landing never deletes protected station branch "
-                    f"{head_branch!r} (AD-47, amended 2026-10-04) -- the "
+                    f"{head_branch!r} (AD-47) -- the "
                     "merge proceeds without --delete-branch"
                 ),
             )
@@ -1491,8 +1491,8 @@ def _resync_home_branch(
     WARN naming the live run (the code's existing "resync did not happen"
     signal, no new code) and returns ``False``, so ``home_current`` stays
     honest. ``is_run_live``'s conservative arms count here exactly as they do
-    for retirement: a run whose journal is unreadable, or whose state was
-    retired (so a clean finish cannot be proven), also skips the resync --
+    for retirement: a run whose journal is unreadable, or whose state is
+    gone (so a clean finish cannot be proven), also skips the resync --
     which is why the WARN says "live, or ... could not be proven finished"
     rather than claiming a live run. Keyword-only and defaulting to ``False``
     so a caller with no loop home (``dispatch_land_finalize`` resyncs the
@@ -1546,7 +1546,7 @@ def _resync_home_branch(
         )
     if home_sha != expected_sha:
         return _warn(
-            f"{home}'s checked-out commit ({home_sha!r}) no longer matches "
+            f"{home}'s checked-out commit ({home_sha!r}) does not match "
             f"{head_branch!r}'s own tip ({expected_sha!r}) -- skipping resync "
             "rather than fast-forwarding whatever is actually checked out"
         )

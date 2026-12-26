@@ -6,10 +6,10 @@ prose until this module; coverage is now computed and published — never
 hard-asserted to 100%.
 
 Stations are the one Guild roster of eight (``pyforge.core.roster``,
-Story 59.6 / CAP-137) — ``DREAM_STATIONS`` used to be a hand-kept
-six-station subset that silently omitted doctor and scribe; that omission
-was the defect a single shared list closes, so this module now measures
-against the full roster rather than a locally-scoped copy of part of it.
+Story 59.6 / CAP-137). ``DREAM_STATIONS`` is that roster, so this
+module measures against all eight stations, doctor and scribe
+included, and never against a locally-scoped copy of part of the
+list.
 A station counts as covered when it has a governed MCP tool surface under
 factory ownership:
 

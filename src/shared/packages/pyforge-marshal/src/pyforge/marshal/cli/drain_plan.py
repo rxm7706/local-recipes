@@ -274,7 +274,7 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
 
     Composes the functions the launch path uses, in the launch path's own
     order: the scope check (``MRS-DISP-041``), spec presence (``MRS-DISP-005``),
-    the legacy-branch / leftover-worktree reads (``MRS-DISP-030/036/039/045``,
+    the station-less-branch / leftover-worktree reads (``MRS-DISP-030/036/039/045``,
     or the ``MRS-DISP-040`` land-only path), the post-session gate's binding
     (``MRS-GATE-010/011``) and command-shape (``MRS-GATE-003``) checks, the
     landing's merge-subject check (``MRS-DISP-019``), and the two facts no

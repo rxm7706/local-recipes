@@ -361,18 +361,18 @@ def test_remove_conflict_hand_repointed_symlink_is_kept(capsys):
 
 
 def test_dangling_stale_symlink_is_removed_not_silently_untracked(capsys):
-    """Review finding (Blind Hunter): a dangling (broken) projected
-    symlink -- e.g. left behind after the canonical tree it pointed at was
+    """A dangling (broken) projected
+    symlink -- e.g. left behind once the canonical tree it pointed at is
     deleted/renamed -- must be REMOVED, not silently dropped from the
-    manifest while the broken link itself stays on disk forever. The old
-    code used `fs.exists(tree_path)` (which FOLLOWS a symlink) to decide
-    "already absent"; for a dangling link that is always False, so it took
-    the wrong branch, popped the tree from the manifest, and never called
-    `remove_symlink` -- an unrecoverable leak, since a tree no longer in
+    manifest while the broken link itself stays on disk forever.
+    `fs.exists(tree_path)` (which FOLLOWS a symlink) cannot decide
+    "already absent": for a dangling link it is always False, so that test
+    would pop the tree from the manifest and never call
+    `remove_symlink` -- an unrecoverable leak, since a tree that is not in
     the manifest is never revisited by a future run either."""
     stale_tree = _HOME / ".other" / "skills"
     fs = FakeFs(
-        dirs={_HOME},  # note: no _CANONICAL -- it was deleted
+        dirs={_HOME},  # note: no _CANONICAL -- it is gone
         symlinks={stale_tree: Path("../.agents/skills")},
         dangling={stale_tree},
         texts={
@@ -621,7 +621,7 @@ def test_sync_accepts_a_tracked_link_into_a_versioned_skill_directory(capsys):
     assert fs.symlinks == links
 
 
-# --- Story 139.21 (MARSHL-CAP-6 amended 2026-12-07): a tree the repository tracks whole ------------------------------
+# --- Story 139.21 (MARSHL-CAP-6): a tree the repository tracks whole -------------------------------------------------
 
 _CANONICAL_TRACKED = (
     ".agents/skills/a/SKILL.md",
@@ -775,7 +775,7 @@ def test_a_recorded_link_name_that_escapes_the_tree_removes_nothing_outside_it(c
     adapters_cli.run_adapters_sync(_args(), fs=LocalFs(), harness=FakeHarness({}), vcs=vcs)
     envelope = _envelope_from(capsys)
     for link in (outside, elsewhere, nested):
-        assert link.is_symlink(), f"{link} was removed from outside the tree"
+        assert link.is_symlink(), f"sync removed {link}, which is outside the tree"
     assert not (tree / "x").is_symlink()  # the one recorded name that is an entry of the tree
     refused = [f["message"] for f in envelope["findings"] if f["code"] == "MRS-ADP-007"]
     assert len(refused) == len(escaping)
@@ -812,8 +812,8 @@ def test_a_recorded_tree_key_that_escapes_the_home_removes_nothing_outside_it(ca
     vcs = FakeVcs({".agents/skills": _CANONICAL_TRACKED})
     adapters_cli.run_adapters_sync(_args(), fs=LocalFs(), harness=FakeHarness({}), vcs=vcs)
     envelope = _envelope_from(capsys)
-    assert (outside_tree / "x").is_symlink(), "a link outside the home was removed"
-    assert (absolute_tree / "x").is_symlink(), "a link under an absolute tree key was removed"
+    assert (outside_tree / "x").is_symlink(), "sync removed a link outside the home"
+    assert (absolute_tree / "x").is_symlink(), "sync removed a link under an absolute tree key"
     refused = [f["message"] for f in envelope["findings"] if f["code"] == "MRS-ADP-007"]
     for key in escaping:
         assert any(repr(key) in message for message in refused), key
@@ -1090,7 +1090,7 @@ def test_conform_unsupported_platform_reports_unevaluable_never_confirmed(capsys
 def test_conform_unsupported_platform_still_reports_a_previously_projected_only_tree(capsys, monkeypatch):
     """Review finding (Edge Case Hunter): `plan.unsupported_trees` alone is
     scoped to the CURRENTLY DESIRED set (Story 6.2's own `plan_projection`
-    contract) -- a tree that is previously-projected but no longer desired
+    contract) -- a tree that is previously-projected but not desired
     by any configured adapter would silently vanish from both the
     MRS-ADP-005 finding and `unevaluated_trees` if that were the only
     source consulted, reporting structurally the same as "nothing to
@@ -1482,8 +1482,8 @@ def _pass_smoke(adapter: str = "claude") -> SmokeRunResult:
 def _pass_fs(tmp_path: Path, *, texts: dict[Path, str] | None = None) -> FakeFs:
     """A `FakeFs` whose `SMOKE.md` already carries the marker line -- the
     file-changed evidence `evaluate_smoke` now requires (alongside
-    `commit_made` and a clean `returncode`) before it reports PASS (review
-    finding: `commit_made` alone used to be sufficient corroboration)."""
+    `commit_made` and a clean `returncode`) before it reports PASS
+    (`commit_made` alone is not sufficient corroboration)."""
     seeded = {_smoke_home(tmp_path) / "SMOKE.md": "marshal-conformance-smoke: ok\n"}
     if texts:
         seeded.update(texts)
@@ -2099,7 +2099,7 @@ def test_entry_files_drifted_satellite_no_longer_mentioning_hub(capsys, _patch_e
     envelope = _envelope_from(capsys)
     divergences = {d["path"]: d for d in envelope["data"]["divergences"]}
     assert "CLAUDE.md" in divergences
-    assert "no longer references" in divergences["CLAUDE.md"]["detail"]
+    assert "does not reference" in divergences["CLAUDE.md"]["detail"]
 
 
 def test_entry_files_never_writes(capsys, _patch_entry_files):

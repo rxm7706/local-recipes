@@ -233,8 +233,8 @@ def _close_followup_row(
     close: _FollowupReviewClose,
 ) -> tuple[str | None, str | None]:
     """Story 73.1 (CAP-281): the ledger text to publish with ``close``'s ``DW-FRR-<story>`` row rendered closed,
-    and that row's id -- or ``(publish_text, None)`` when there is nothing to close (the row is absent or no
-    longer ``open``, so a re-run closes nothing twice) or the closure was skipped with a WARN on
+    and that row's id -- or ``(publish_text, None)`` when there is nothing to close (the row is absent or not
+    ``open``, so a re-run closes nothing twice) or the closure was skipped with a WARN on
     ``close.finding``. A skip never touches the text already built for the intake's own publish.
 
     It rides the same base as the carry (``_ledger_publish_base``): ``publish_text`` itself when the carry

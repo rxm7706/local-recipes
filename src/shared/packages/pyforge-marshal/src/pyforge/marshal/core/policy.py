@@ -34,9 +34,9 @@ at runtime by a journal entry, unlike ``frozen_surfaces`` below -- and
 (Story 4.7) the 4 landing keys ``landing_rules``, ``landing_merge_strategy``,
 ``landing_branch_retirement``, ``landing_resync`` (AD-40), plus (Story 4.4)
 a 5th, ``landing_base_branch`` -- ``marshal deploy batch-pr``'s own target
-base branch, checked against Story 4.7's four before adding a new one (Story
-4.5's 6th, ``landing_resync_commands``, the allowlist of commands ``marshal
-deploy refresh-feed`` ran, retired with that verb in marshal Story 139.25) --
+base branch, checked against Story 4.7's four before adding a new one
+(there is no 6th: ``landing_resync_commands`` reads as any key the policy
+does not have) --
 STATIC for the same reason: declared and validated here, consumed and acted
 on by later stories (4.5, 4.8, 4.10), never narrowed by a journal entry, plus
 (Story 6.9) ``mcp_servers`` -- AD-43's project-declared MCP tool surface,
@@ -309,7 +309,7 @@ _STATIC_KEYS: frozenset[str] = frozenset(
         # three ``landing_check_*`` knobs (see ``_valid_dispatch_block``).
         "dispatch",
         # Story 87.6's 18th STATIC key, the vocabulary's 35th (CAP-287,
-        # AD-47 as amended 2026-10-04): refname prefixes a policy layer ADDS
+        # AD-47): refname prefixes a policy layer ADDS
         # to the protected list `marshal retire` excludes structurally.
         # STATIC -- a declared list, never narrowed by a journal entry. The
         # one key whose layers union instead of last-wins, so no layer can
@@ -2136,7 +2136,7 @@ class EffectivePolicy:
         ``value`` would let two compositions with identical values but
         DIFFERENT winning layers collide on the same hash, so
         ``materialize()``'s write-once check would silently keep stale
-        provenance under a name that no longer matches what was written --
+        provenance under a name that does not match what was written --
         this hashes exactly the same ``{value, layer, raw_source}`` shape
         ``cli/config.py`` persists, over the RAW (unredacted) values, so the
         hash correctly discriminates every distinct composition regardless

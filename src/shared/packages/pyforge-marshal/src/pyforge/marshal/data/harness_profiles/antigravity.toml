@@ -1,4 +1,4 @@
-# The Antigravity CLI, `agy` (marshal Story 136.2, MARSHL-CAP-306 as amended 2026-11-30; operator
+# The Antigravity CLI, `agy` (marshal Story 136.2, MARSHL-CAP-306; operator
 # rulings D9, D21, D34 restated by D38, and D79). Read 2026-12-02: `agy --version` prints 1.5.22, from the operator's
 # PATH (~/.local/bin/agy; it replaced 1.1.19 that day, most likely by agy's own auto-update). Its `--help` lists
 # `-p`/`--print` (one prompt, non-interactive), `--print-timeout` (default 0s: wait until the turn completes),

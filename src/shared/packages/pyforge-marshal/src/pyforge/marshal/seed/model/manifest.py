@@ -62,7 +62,7 @@ No pydantic, no runtime ``jsonschema`` validation path (no precedent for
 that pattern in this package; ``schemas/*.json`` is for cross-process
 wire contracts, not internal loading) -- this story's own Never bullet.
 
-Story 70.1 (CAP-279, AD-55 amended 2026-09-28) adds two things. The ONE
+Story 70.1 (CAP-279, AD-55) adds two things. The ONE
 ``{{ slug }}`` path renderer, ``render_slug_paths``: AD-55 declares a manifest
 path templated on the project slug, ``seed init`` and ``seed check`` both
 judge the rendered path, and neither re-derives the substitution (P-03). It
@@ -113,7 +113,7 @@ class AppliesTo(StrEnum):
 
 
 class RequiredIn(StrEnum):
-    """Where an entry is owed (Story 70.1, AD-55 amended 2026-09-28) -- the
+    """Where an entry is owed (Story 70.1, AD-55) -- the
     optional ``required_in`` key. An entry without it is owed in every
     checked repository; ``loop-home`` is owed in a loop home only (a worktree
     checked out on ``loop/<slug>``), so ``seed check`` does not report it
@@ -401,7 +401,7 @@ class ManifestEntry:
         # A region's name is its identity in the `marshal-seed:*` marker
         # wire format (AD-64) -- two same-named regions give the writer two
         # conflicting spans for one marker pair, and the idempotency check
-        # can no longer tell which span it owns.
+        # cannot tell which span it owns.
         region_names = [region.name for region in self.regions]
         if len(set(region_names)) != len(region_names):
             raise ValueError(f"region names must be unique within an entry, got {region_names!r}")

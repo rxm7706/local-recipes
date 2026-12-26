@@ -1,11 +1,11 @@
 """The apply runner -- the transactional envelope (Story 10.3,
 architecture NFR-R1/AR-5/AD-57/P-01/P-04/P-07).
 
-Story 9.6 built a `Plan` carrying a `RepoFingerprint` explicitly so that "a
-later `apply` story can refuse a `Plan` whose fingerprint no longer
-matches" (`plan/types.py`'s own words), and nothing consumed it: no code
-path anywhere under `seed/` turned a `Plan` into writes at all. This module
-is that path, and ONLY that path -- `run_apply` refuses a stale plan before
+A `Plan` carries a `RepoFingerprint` so that apply can refuse a `Plan`
+whose fingerprint does not match the repo (`plan/types.py`). This module
+is the one path under `seed/` that turns a `Plan` into writes, and ONLY
+that path --
+`run_apply` refuses a stale plan before
 touching disk, then executes the plan's actions in the plan's own order,
 snapshotting each action's target immediately before that action runs and
 restoring every snapshot in reverse order on ANY failure, so a run either
@@ -239,7 +239,7 @@ def _restore(
                 # deletion outside the repo.
                 if resolved_root not in target.resolve().parents:
                     unrestorable.append(
-                        f"{target}: no longer resolves inside {resolved_root}"
+                        f"{target}: does not resolve inside {resolved_root}"
                         " (a commit redirected its parent); left untouched"
                     )
                     continue
@@ -277,10 +277,10 @@ def run_apply(
     did.
 
     **Why that refusal precedes the empty-plan case.** "Apply is a no-op on
-    an empty plan" and "apply refuses a plan whose fingerprint no longer
-    matches" collide when both hold, and refusing wins: an empty plan
+    an empty plan" and "apply refuses a plan whose fingerprint does not
+    match" collide when both hold, and refusing wins: an empty plan
     asserts "this repo needs nothing", and if the repo has moved since the
-    plan was built, that assertion is exactly what is no longer known to be
+    plan was built, that assertion is exactly what is not known to be
     true. Re-planning is the correct next step and AD-60 makes it cheap. On
     a FRESH plan -- the only state in which "nothing to do" is a
     trustworthy answer -- an empty `plan.actions` needs no special case at
@@ -376,7 +376,7 @@ def run_apply(
         ) from failure
     if drift:
         raise PreconditionFailure(
-            f"stale-plan: the repo no longer matches the fingerprint this plan was built against -- {'; '.join(drift)}",
+            f"stale-plan: the repo does not match the fingerprint this plan was built against -- {'; '.join(drift)}",
             remedy=("re-run the plan against the current repo state and review the fresh plan before applying it"),
         )
 

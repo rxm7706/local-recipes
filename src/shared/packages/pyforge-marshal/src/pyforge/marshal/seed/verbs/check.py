@@ -48,8 +48,8 @@ AD-59 frames a recognized legacy artifact as "never written to" -- Genesis
 stops inspecting its internal structure the moment `legacy_of` is
 classified. Running `check_managed_file`/`classify_regions` against it
 anyway would report drift for content nobody expects to still match a
-model the manifest itself says this artifact has been superseded by; the
-one finding a legacy artifact ever produces is `legacy_findings`'s own INFO
+model the manifest itself names a successor for; the
+one finding a ``present-legacy`` artifact ever produces is `legacy_findings`'s own INFO
 ``legacy-present``, unconditionally, via `detect.inventory.legacy_findings`
 composed with everything else below.
 
@@ -122,9 +122,9 @@ type, no other branch, no refactor.
 identical trap: AD-55 makes `id`, not `path`, the stable address, so a
 manifest entry's `path` can move while its `id` does not, and a stale
 `state.managed[]` record still names the OLD path. Comparing hashes against
-a record whose `path` no longer matches the entry's current `path` would
-compare today's file content against a claim describing a location that no
-longer carries it -- a near-guaranteed spurious finding, or a missed real
+a record whose `path` does not match the entry's current `path` would
+compare today's file content against a claim describing a location that does
+not carry it -- a near-guaranteed spurious finding, or a missed real
 one, depending on what happens to live at the old path. `managed_by_id`
 below is intentionally id-only for the LOOKUP (finding the right record
 among several by its stable id); the path is checked as a second, separate
@@ -579,8 +579,8 @@ def run_check(
                 # not only to the first.
                 for recorded in record.inserted_region_spans:
                     span = spans_by_name.get(recorded.name)
-                    # `span is None` means the recorded region is not (or no
-                    # longer) parseable from the file -- `region_findings`
+                    # `span is None` means the recorded region is not
+                    # parseable from the file -- `region_findings`
                     # above has already reported that as `managed-region-missing`
                     # or `opted-out` (or, if unparseable, produced no
                     # per-region finding at all, matching `classify_regions`'s

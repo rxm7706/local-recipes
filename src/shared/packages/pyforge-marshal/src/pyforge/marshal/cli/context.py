@@ -36,7 +36,7 @@ token-economy CAP-20) adds ``advisory`` -- a persistence advisory naming
 which declared-active ``[context]`` layers have lapsed (a kit item gone
 ``MISSING``/``STALE`` -- ``UNAVAILABLE`` is deliberately excluded, see
 ``_lapsed_layer_findings`` -- or an enabled derived-context/planning-graph
-layer whose ``scribe`` binary no longer resolves on PATH), so an
+layer whose ``scribe`` binary does not resolve on PATH), so an
 interactive session's silent savings do not silently stop. Never
 blocks: an unresolvable session, or a session where every declared-active
 layer still resolves, both emit no findings and write no journal entry.
@@ -84,7 +84,7 @@ _MRS_CTX_UNEVALUABLE = "MRS-CTX-001"
 _MRS_CTX_DEGRADED = "MRS-CTX-002"
 #: Planning-graph retrieval degraded (Story 28.9). WARN, never blocking.
 _MRS_PLAN_DEGRADED = "MRS-PLAN-001"
-#: A declared-active [context] layer's instrument/binary no longer resolves
+#: A declared-active [context] layer's instrument/binary does not resolve
 #: (Story 46.6, MARSHL-CAP-193). WARN, never blocking.
 _MRS_CTX_LAPSED = "MRS-CTX-009"
 
@@ -266,7 +266,7 @@ def add_context_subparser(subparsers: argparse._SubParsersAction) -> None:
             "still resolvable -- a kit item (output/wire/structure-graph) "
             "gone MISSING/STALE (UNAVAILABLE is deliberately excluded), or "
             "an enabled derived-context/planning-graph layer whose scribe "
-            "binary no longer resolves on "
+            "binary does not resolve on "
             "PATH. Emits one MRS-CTX-009 WARN finding per lapsed layer and "
             "appends exactly one Phase.OBSERVATION journal entry naming "
             "every lapsed layer, so a session's silent savings do not "
@@ -743,14 +743,14 @@ def _lapsed_layer_findings(
     process: PosixProcess | None,
 ) -> list[Finding]:
     """One ``MRS-CTX-009`` WARN per declared-active ``[context]`` layer that
-    no longer resolves. The 3 kit-provisioned layers (``output``, ``wire``,
+    does not resolve. The 3 kit-provisioned layers (``output``, ``wire``,
     ``structure-graph``) are answered by ``seed/detect/kit.py``'s own
     ``KitCheck.status`` -- read as plain data here, never through
     ``kit_findings()`` (a structurally separate, unregistered Finding
     vocabulary -- see Design Notes). The remaining two (``derived-context``,
     ``planning-graph``) are answered the way ``run_context_refresh``'s own
-    degrade path already does: an enabled layer whose scribe binary no
-    longer resolves on PATH is lapsed.
+    degrade path already does: an enabled layer whose scribe binary does
+    not resolve on PATH is lapsed.
 
     ``KitStatus.UNAVAILABLE`` is deliberately excluded (Story 46.6 review
     triage): it means the instrument itself cannot exist on this platform
@@ -769,7 +769,7 @@ def _lapsed_layer_findings(
                     severity=Severity.WARN,
                     message=(
                         f"{check.layer!r} context layer's {check.instrument} "
-                        f"no longer resolves ({check.status.value}): {check.detail}"
+                        f"does not resolve ({check.status.value}): {check.detail}"
                     ),
                     path=check.path,
                 )
@@ -789,7 +789,7 @@ def _lapsed_layer_findings(
                     severity=Severity.WARN,
                     message=(
                         f"{layer_name!r} context layer is declared active "
-                        "but its scribe binary no longer resolves on PATH"
+                        "but its scribe binary does not resolve on PATH"
                     ),
                     path=str(root),
                 )

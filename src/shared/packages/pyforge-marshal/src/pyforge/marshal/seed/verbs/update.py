@@ -127,7 +127,7 @@ does not happen for that one, out-of-scope case.
 compose`` routes a ``copied-seeded`` action to ``Plan.skipped`` with
 ``pattern=migrate.registry._SEEDED_OFFER_PATTERN`` when ``include_seeded``
 is not given. That module's own docstring already fixed the pattern's own
-WORDING (it no longer falsely claims a ``--skip`` glob matched), but
+WORDING (it does not claim a ``--skip`` glob matched), but
 ``cli/seed.py::_render_plan_text`` -- ``adopt``-only, unmodified by this
 story -- still renders EVERY ``SkippedArtifact`` as ``matched --skip
 {pattern!r}``, which is simply the wrong sentence shape for a migration
@@ -548,7 +548,7 @@ def _wholesale_regenerate_actions(
     artifact_class`` recorded at the time of the last adopt/update: a
     reclassified entry should be regenerated according to what it is NOW,
     matching this package's general "the manifest is the current contract"
-    stance. A record whose id no longer has ANY entry in ``manifest``
+    stance. A record whose id has NO entry in ``manifest``
     (retired) is skipped -- there is nothing left to regenerate it as,
     mirroring ``_managed_records``'s own identical "stale record" tolerance.
 
@@ -1117,8 +1117,8 @@ def _carried_back_records(
     entries_by_id: Mapping[str, ManifestEntry],
     repo_root: Path,
 ) -> tuple[ManagedArtifact, ...]:
-    """Every record of ``state_as_read`` that the in-memory ``state`` no longer
-    holds (recording a derived opt-out dropped it), the plan did not touch and
+    """Every record of ``state_as_read`` that the in-memory ``state`` does not
+    hold (recording a derived opt-out dropped it), the plan did not touch and
     that is not an escaping entry -- rebuilt by ``_carried_hybrid_record``, so a
     hybrid artifact's present siblings keep their claim. An escaping entry is
     never read (Story 82.11); in practice the opt-out recording skips it too, so
@@ -1156,7 +1156,7 @@ def _managed_artifact_after_apply(
 
     ``InternalError`` when a region the action NAMED is absent after the write;
     ``None`` when nothing is named and no declared region is present -- the
-    artifact is no longer claimed and the caller omits it from state."""
+    artifact is not claimed and the caller omits it from state."""
     target = repo_root / action.target_path
     if entry.is_directory:
         return ManagedArtifact(
@@ -1248,7 +1248,7 @@ def _build_state_after_apply(
     record's span -- the whole record, for a state in the pre-82.13 one-span
     shape -- and the siblings of a deleted region would have nothing left to be
     claimed by. A record ``_managed_artifact_after_apply`` returns ``None`` for
-    (every region deleted, nothing named) is omitted: the artifact is no longer
+    (every region deleted, nothing named) is omitted: the artifact is not
     claimed.
 
     A hybrid record the in-memory recording dropped that the plan did not touch
@@ -1464,7 +1464,7 @@ def run_update(
     # `copied-seeded` entry sits in `plan.skipped` with no action, and
     # `apply_skips` above moved the wholesale-regenerate action of an artifact
     # the operator's `--skip` named. `skip` is passed as patterns too, for a
-    # record no action exists for -- one whose entry was retired or
+    # record no action exists for -- one whose entry is retired or
     # reclassified has no wholesale action, so only its path matching the
     # pattern reaches it. A record neither names is still checked: where it has
     # a wholesale action, rung 6 refusing its hand-edit guards a real overwrite.

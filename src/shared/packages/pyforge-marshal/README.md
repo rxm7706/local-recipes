@@ -32,7 +32,7 @@ Marshal's whole public surface is written down once, in the Spec's companion
 stdio server and the station face at `POST /stations/marshal/mcp`), the feature-flag keys and
 environment variables marshal reads, its `MRS-*` finding codes and seed finding types, and its two
 exit-code domains. `tests/meta/test_public_contract.py` derives each of those from the code and fails
-when `contract.md` lacks an item or keeps one the code no longer has, so a change to the surface
+when `contract.md` lacks an item or keeps one the code does not have, so a change to the surface
 changes `contract.md` in the same change. The persona grammar is `pyforge marshal …`; the `marshal`
 console script takes the same verb paths.
 
@@ -110,7 +110,7 @@ Every manifest entry is classified (see [adoption guide](../../../../docs/how-to
 ## State file
 
 Genesis records install truth in **`.marshal/seed-state.yml`** — managed hashes,
-opt-outs, skips, legacy paths, and applied migrations. Never hand-edit; restore
+opt-outs, skips, `present-legacy` paths, and applied migrations. Never hand-edit; restore
 from git or rebuild with `marshal seed adopt` if corrupt (`state-invalid` finding).
 
 ## Develop

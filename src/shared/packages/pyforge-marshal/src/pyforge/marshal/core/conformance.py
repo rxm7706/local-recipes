@@ -59,7 +59,7 @@ STATUS_LINK_TARGET_CONFIRMED = "link-target-confirmed"
 STATUS_ADDED = "added"
 STATUS_REMOVED = "removed"
 STATUS_MODIFIED = "modified"
-# Story 139.21 (CAP-6 amended 2026-12-07): a tree the repository tracks whole -- the canonical tree or a tree of
+# Story 139.21 (CAP-6): a tree the repository tracks whole -- the canonical tree or a tree of
 # tracked links. git, not the projection, holds it, so it is never drift; the fact behind it is git's own
 # (``skill_projection.is_tracked_tree``), read by the caller.
 STATUS_TRACKED = "tracked"
@@ -323,7 +323,7 @@ def check_per_skill_tree(
                     name,
                     adapters,
                     STATUS_REMOVED,
-                    f"sync linked skill {state.skill!r} before, but the tree no longer holds it -- run "
+                    f"sync linked skill {state.skill!r} before, but the tree does not hold it -- run "
                     "'marshal adapters sync'",
                 )
             )
@@ -827,7 +827,7 @@ def evaluate_entry_file_family(
             divergences.append(
                 EntryFileDivergence(
                     path=path,
-                    detail=f"{path!r} exists but no longer references the hub {_ENTRY_FILE_HUB!r}",
+                    detail=f"{path!r} exists but does not reference the hub {_ENTRY_FILE_HUB!r}",
                     affected_tools=affected_tools,
                     cross_contaminating=cross_contaminating,
                 )

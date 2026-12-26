@@ -7,7 +7,7 @@ registered tools keep their names, arguments, docstrings and 1:1 delegation
 to ``tools.py``; only the SDK class changed (mcp 2.x renamed ``FastMCP`` to
 ``MCPServer``, and the third-party ``fastmcp`` package is gone).
 
-Story 115.3 (CAP-23 amended 2026-11-10): the server registers exactly the
+Story 115.3 (CAP-23): the server registers exactly the
 tools ``tools.TOOL_SPECS`` lists -- ``list_marshal_tools`` reports them all,
 so a listed tool with no registration was unreachable. The three preserve
 tools are registered by the operator's ruling of 2026-11-10; their bodies

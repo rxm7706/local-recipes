@@ -100,7 +100,7 @@ guard today, a pre-existing gap this story surfaced but did not cause),
 ``MRS-TEARDOWN-002`` (a git operation
 failed -- resolving the current working directory or the loop-home root,
 resolving worktree/branch state, or the removal itself -- or an on-disk
-state git can no longer account for: a deregistered home path that still
+state git cannot account for: a deregistered home path that still
 exists and was never checked for uncommitted work), and
 ``MRS-TEARDOWN-003`` (refused: the home -- or a worktree registered inside
 it, Story 82.8 -- has uncommitted changes, the
@@ -393,16 +393,16 @@ story froze -- a distinct rung from ``GATE_FAILED`` (a configured check
 that ran and failed) and from ``UNEVALUABLE`` (Marshal could not determine
 an answer at all). ``MRS-GATE-009`` classifies ``Verdict.UNEVALUABLE``,
 the same tier as ``MRS-GATE-002``/``003``/``005``: Marshal could not run
-the scope check at all. The SAME story also generalizes ``MRS-GATE-005``'s
-own meaning: since ``core/journal.fold`` now has a real caller here (Story
-3.2's own fold gains its second real caller), ``--run <id>`` no longer
-means "no run-journal fold exists yet" -- it now means "the requested
-run-scoped fold could not be PRODUCED" (no loop home resolvable for the
-active project, the run directory does not exist, or its journal could
-not be read/folded), a strictly broader reading of the SAME code rather
-than a new one, since both describe the identical caller-facing shape
-("a run-scoped answer was requested and Marshal could not honor it") and
-the identical ``Verdict.UNEVALUABLE`` classification.
+the scope check at all.
+
+``MRS-GATE-005`` on ``--run <id>`` means "the requested run-scoped fold
+could not be PRODUCED": no loop home is resolvable for the active project,
+the run directory does not exist, or its journal could not be read or
+folded.
+
+The caller-facing shape is one: a run-scoped answer was requested and
+Marshal could not honor it. It classifies ``Verdict.UNEVALUABLE``, the
+tier of ``MRS-GATE-009``.
 
 Story 2.7 (a gate binds to the spec's Success signal, AD-4/AD-31/AD-49)
 adds two more codes to ``cli/gate.py``/``core/gate.py``'s own area:
@@ -410,8 +410,8 @@ adds two more codes to ``cli/gate.py``/``core/gate.py``'s own area:
 ``declared_commands is None`` -- no tracked spec exists for the story
 ``--story`` names, or its tracked spec's ``## Verification`` ->
 ``**Commands:**`` section could not be parsed at all) and ``MRS-GATE-011``
-(one per command the spec's own Success signal declared that is no longer
-present in the policy's ``verify_commands`` -- narrowed or removed since
+(one per command the spec's own Success signal declared that is absent
+from the policy's ``verify_commands`` -- narrowed or removed since
 the spec was tracked). Both classify ``Verdict.SCOPE_VIOLATION``, the SAME
 rung ``MRS-GATE-007``/``008`` already use: per AD-49's own text, "an
 untraceable or mismatched binding cannot itself be waived to green" --
@@ -805,10 +805,10 @@ did not drive -- not-loop-native -- has no plan joining it among the station's
 tickets) classifies ``Verdict.WARN``, the "reported, never blocks progression"
 tier of ``MRS-DEPLOY-001``/``004``/``009``/``012``: nothing is invented, the
 gap is named per key and every other eligible ticket is still marked. A failed
-mark is the landing mark's own ``MRS-DISP-071``. ``MRS-DEPLOY-025`` (the
-ledger's durable write failed) and ``MRS-DEPLOY-027`` (the Tier-3 feed repair
-after it failed) retired with the ledger write in marshal Story 139.6; their
-numbers are not reused.
+mark is the landing mark's own ``MRS-DISP-071``.
+
+``MRS-DEPLOY-025`` and ``MRS-DEPLOY-027`` are unregistered; their numbers
+are not reused.
 
 Story 83.20 (landing finalize never promotes a Tier-3 spec no story owns)
 adds ``MRS-DEPLOY-028``: a Tier-3 spec candidate of a merged, not-yet-promoted
@@ -944,8 +944,8 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # Story 3.8's supervisor/__main__.py adds an EIGHTH MRS-SUPV-* code,
 # MRS-SUPV-008 (a durability push -- stage-boundary or interval-watcher --
 # failed).
-# Story 3.9 adds a NINTH, MRS-SUPV-009 (a per-story branch was retired while
-# its work was NOT reachable from the station branch). A separate code, not a
+# Story 3.9 adds a NINTH, MRS-SUPV-009 (a per-story branch is gone while
+# its work is NOT reachable from the station branch). A separate code, not a
 # reuse of 008, and the distinction IS the story: 008 was firing on the
 # SUCCESS path -- bmad-loop deletes a story's branch when the story merges,
 # and this supervisor polls, so the branch is routinely gone by the time the
@@ -1207,8 +1207,8 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # adds `cli/adapters.py`'s own `run_adapters_entry_files` (`marshal
 # adapters entry-files`) -- a NEW area, `MRS-ENTRY-*`, one code.
 # `MRS-ENTRY-001` (a declared family member -- the hub `AGENTS.md` or one
-# of its per-tool satellite pointers -- is absent, or present but no
-# longer references the hub) classifies WARN: a detect-only advisory that
+# of its per-tool satellite pointers -- is absent, or present but does
+# not reference the hub) classifies WARN: a detect-only advisory that
 # never blocks, the same tier as `MRS-ADP-007`/`MRS-DEPLOY-001`'s own
 # "reported, never blocks" precedent. This command never writes (C-3/AD-11:
 # ownership between stations for a shared repo-level file is unsettled),
@@ -1303,11 +1303,11 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # there was nothing new to land this run) by the time this best-effort step
 # runs.
 #
-# Story 15.2 added an ELEVENTH `MRS-LAND-*` code, `MRS-LAND-011` (the landing's
-# sprint-ledger promotion and, from Story 68.1, the supervisor's blocked-twin
-# publish). Marshal Story 139.6 retires both writers (a landing marks the
-# ticket's plan, `MRS-DISP-071`; a `blocked` write is the operator's act), so
-# the code can no longer fire and is unregistered; its number is not reused.
+# `MRS-LAND-011` is unregistered and its number is not reused.
+#
+# Nothing raises it: a landing marks the ticket's plan, and a failed mark
+# is `MRS-DISP-071`; a `blocked` write is the operator's
+# act.
 #
 # Story 4.14 (the failed-story safety net is reported, FR-176) adds two more
 # codes to `cli/status.py`'s own `MRS-STATUS-*` area, both sourced from a
@@ -1367,8 +1367,8 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 # reconcile-completions`; marshal Story 139.6 reads it on the ticket tree:
 # MRS-DEPLOY-024 (the station's ticket tree cannot be read) at WARN and
 # MRS-DEPLOY-026 (a corroborated not-loop-native key no plan joins) at WARN
-# stay; MRS-DEPLOY-025 and MRS-DEPLOY-027 (the ledger write and the feed
-# repair after it) retired with the ledger write, their numbers not reused.
+# stay; MRS-DEPLOY-025 and MRS-DEPLOY-027 are unregistered, their numbers
+# not reused.
 #
 # Story 3.12 (retry escalation, AD-26, the `spec-adaptive-model-tiering`
 # Spec's own CAP-2) adds a THIRTEENTH `MRS-LOOP-*` code, `MRS-LOOP-016`: the
@@ -1610,7 +1610,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Story 5.11 (FR-196): a harness-native terminal run Marshal never
         # launched -- WARN naming the gap, never a silent healthy state.
         "MRS-STATUS-013",
-        # Story 87.9 (FR-62/AD-48 as amended 2026-10-04): 015 an unpushed branch no home row
+        # Story 87.9 (FR-62/AD-48): 015 an unpushed branch no home row
         # accounts for (fleet-wide); 016 local-only preserve tags `ls-remote` does not list on
         # origin; 017 engine scratch refs no preserve tag holds; 018 failed-story patches with
         # no preserve tag. All WARN: a home with preserve debt is reported, never clean.
@@ -1764,14 +1764,14 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-DISP-028",
         "MRS-DISP-029",
         # Story 22.9 (station-scoped dispatch branches, FR-193 CAP-2/CAP-5):
-        # 030 a pre-22.9 `marshal/<key>` branch exists that cannot be
+        # 030 a station-less `marshal/<key>` branch exists that cannot be
         # attributed to this station -- either git has it checked out at
         # another station's worktree, or it has no worktree at all -- so
         # dispatch/landing refuses with the land-first remedy rather than
         # silently reusing another station's tree (ERROR); 031 this run IS
-        # on such a legacy branch and git attributes it to this station, so
+        # on such a branch and git attributes it to this station, so
         # it proceeds from there while the next dispatch of the same story
-        # uses the station-scoped name (WARN -- the migration is visible,
+        # uses the station-scoped name (WARN -- visible,
         # never silent).
         "MRS-DISP-030",
         "MRS-DISP-031",
@@ -1807,7 +1807,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Story 73.2 (MARSHL-CAP-281): a drain schedules the
         # follow-up review a landed story recommended. 018 WARN: a fact about
         # the follow-up queue the operator should see -- an open `DW-FRR` row
-        # whose story spec no longer qualifies (named, never dispatched), a
+        # whose story spec does not qualify (named, never dispatched), a
         # station's deferred-work ledger or `origin/main`'s history that could
         # not be read (no follow-ups for it this cycle), or a station project
         # layer that sets `dispatch.max_followup_reviews_per_campaign` (not
@@ -1905,8 +1905,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # gap is worth flagging before a dispatch launches, not worth
         # refusing the launch over.
         "MRS-DISP-049",
-        # MRS-DISP-051 (Story 68.1: finalize's read-back of the landed key in the tracked ledger on
-        # `origin/main`) retired with that read in marshal Story 139.6; its number is not reused.
+        # MRS-DISP-051 is unregistered;
+        # its number is not reused.
         # Story 65.2 (MARSHL-CAP-274): ``dispatch_once`` refused
         # before launch because the tracked spec's Success signal cannot bind
         # against the station's guard-appended verify commands (``MRS-GATE-010``
@@ -1970,7 +1970,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-DISP-063",
         # Story 93.1: scribe recall failed on factory dispatch -- WARN, launch proceeds.
         "MRS-DISP-064",
-        # Story 92.1: dispatch run whose worktree was removed — WARN, never blocks launch.
+        # Story 92.1: dispatch run whose worktree is missing — WARN, never blocks launch.
         "MRS-DISP-065",
         # Story 100.1 (CAP-292): landing could not update the PR body with the CI pause line — WARN, merge proceeds.
         "MRS-DISP-066",
@@ -2106,8 +2106,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # the journal proves nothing about who owns the run (no run-launch or
         # run-resume line for ANY run id, but at least one quarantined line),
         # so the supervisor attaches anyway and says so on its
-        # `supervisor-attach`. MRS-SUPV-012 -- the journal was replaced,
-        # truncated, removed or made read-only (or an append to it failed), so
+        # `supervisor-attach`. MRS-SUPV-012 -- the journal is replaced,
+        # truncated, removed or read-only (or an append to it failed), so
         # the supervisor stopped the watched run through `HarnessPort.stop`
         # rather than leave it alive and unwatched; carried on the final
         # `supervisor-detach` when the held descriptor still takes it.
@@ -2156,7 +2156,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Story 46.6 (2026-09-25, MARSHL-CAP-193, fold-remint
         # of spec-marshal-token-economy CAP-20): `marshal context advisory`'s
         # own code. 009 WARN -- a declared-active `[context]` layer's
-        # instrument/binary no longer resolves at session-close (a kit item
+        # instrument/binary does not resolve at session-close (a kit item
         # gone MISSING/STALE -- UNAVAILABLE is deliberately excluded -- or
         # an enabled derived-context/planning-graph layer whose `scribe`
         # binary does not resolve on PATH); never blocks.

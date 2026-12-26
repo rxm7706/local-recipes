@@ -283,9 +283,9 @@ def evaluate_homes(homes: Sequence[HomeFacts], main_checkout: MainCheckoutFacts)
     return HomesEvaluation(homes=tuple(home_rows), main_checkout=main_row, findings=tuple(findings))
 
 
-# Story 4.5's feed refresh (``DomainField``, ``ClaimedCommit``, ``reconcile_feed_domains``,
-# ``classify_resync_outcome``) retired with ``marshal deploy refresh-feed`` in marshal Story 139.25;
-# its codes (MRS-STATUS-001, MRS-DEPLOY-019, MRS-DEPLOY-020) stay registered, never reused.
+# The feed refresh's codes (MRS-STATUS-001, MRS-DEPLOY-019, MRS-DEPLOY-020) stay registered and are
+# never reused: ``core/findings.py`` and ``core/verdict.py`` hold them, and no code in this package
+# raises one.
 
 
 # =============================================================================
@@ -658,22 +658,22 @@ class FleetHomeFacts:
     # source exactly this way.
     #
     # `CONFIDENCE_CONFIRMED` here is NOT unqualified proof, and this field
-    # must not be read as such (review finding, 2026-08-10, pass 4 -- the
-    # same overclaim-correction this docstring's paragraph above already
-    # applied to `()`). The POSITIVE direction previously carried a verified
-    # cross-project contamination of its own (`extract_story_key_from_
-    # github_merge_subject` took no `project_slug`, so one station's
-    # `<epic>.<seq>` could match on another station's PR-merge subject --
-    # measured 2026-08-10, `pyforge-mason`/`-doctor`/`-scribe` each resolved
-    # ~30 keys, most belonging to other stations) -- CLOSED 2026-08-15
-    # (`extract_story_key_from_github_merge_subject` now requires and scopes
-    # on `project_slug`, the same live-collision reproduction that closed
-    # it, see that function's own docstring). `CONFIDENCE_CONFIRMED` is
-    # still not unqualified proof for OTHER reasons (the squash-merge blind
-    # spot this docstring's paragraph above documents remains real; recovery
-    # and ``land/`` shapes are now recognized via
-    # ``pyforge.core.landing_evidence`` as of Story 20.10), but cross-project
-    # misattribution is no longer one of them. Both directions of this signal
+    # must not be read as such.
+    #
+    # What limits it: the squash-merge blind spot this docstring's
+    # paragraph above documents is real. A story landed by a GitHub
+    # squash-merge leaves a free-form subject no grammar parses, so its
+    # patch reads `done: false`/`CONFIDENCE_UNCONFIRMED` though it landed.
+    # Recovery and ``land/`` shapes are recognized, via
+    # ``pyforge.core.landing_evidence``.
+    #
+    # What does not limit it: cross-project misattribution. The PR-merge
+    # grammar (`parse_github_pr_merge_subject`) scopes on the station, so
+    # one station's `<epic>.<seq>` does not match on another station's
+    # PR-merge subject, and a `done: true` entry names a merge of THIS
+    # station's story.
+    #
+    # Both directions of this signal
     # are best-effort; only their failure modes differ (noise vs. silence).
     failed_patches: tuple[dict[str, object], ...] = ()
     # Story 22.1 (factory dispatch, FR-193 CAP-1): an in-flight single-story
@@ -752,7 +752,7 @@ class FleetHomeFacts:
     # commit/push/verify in the named worktree.
     finalize_escalation_story: str | None = None
     finalize_escalation_worktree: str | None = None
-    # Story 87.9 (FR-62/AD-48 as amended 2026-10-04): this home's own preserve debt, as
+    # Story 87.9 (FR-62/AD-48): this home's own preserve debt, as
     # ``derive_preserve_debt`` builds it -- ``None`` when observed and there is none,
     # ``{"could_not_observe": True, ...}`` when the read could not be made (never an empty
     # "clean" answer), else the three debt lists. Additive; a row never reports debt as clean.
@@ -862,7 +862,7 @@ def unpushed_refs_matched_to_row(
     """Every ``unpushed-branch`` ref this row accounts for (Story 87.9).
 
     The row's own ``loop/<slug>`` branch, any ``dispatch/<station>/...`` branch of this
-    station, the legacy ``marshal/<story>`` branch of the row's dispatch story, and the
+    station, the station-less ``marshal/<story>`` branch of the row's dispatch story, and the
     stranded-work ref. A ref no row accounts for is reported fleet-wide, never dropped.
     """
     if not unpushed_by_ref:

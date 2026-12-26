@@ -51,7 +51,7 @@ type and its validation only -- no formatting beyond `__str__`, no I/O, no
 CLI exit-code dispatch (`cli/seed.py` maps a caught `SeedError` to its
 handler's return value).
 
-Story 115.3 (CAP-13 amended 2026-11-10): `SEED_EXIT_CODES` is the closed
+Story 115.3 (CAP-13): `SEED_EXIT_CODES` is the closed
 set of the six leaves' codes, derived from `SeedError.__subclasses__()`
 (this module's own leaves only) rather than spelled. `cli/main.py` admits it
 from a handler only when the dispatched command is `seed`, so a schema-
@@ -198,8 +198,8 @@ class InternalError(SeedError):
     exit_code: ClassVar[int] = _declared_exit_code("marshal-seed", "internal-error")
 
 
-#: The seed verb group's closed exit taxonomy (Story 115.3, CAP-13 amended
-#: 2026-11-10): one code per leaf above, computed at import from this
+#: The seed verb group's closed exit taxonomy (Story 115.3, CAP-13):
+#: one code per leaf above, computed at import from this
 #: module's own direct subclasses -- a subclass defined elsewhere in the
 #: process (a test stub) never widens it.
 SEED_EXIT_CODES: frozenset[int] = frozenset(

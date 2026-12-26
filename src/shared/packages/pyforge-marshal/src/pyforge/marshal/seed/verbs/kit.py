@@ -127,7 +127,7 @@ def timeout_note() -> str:
     or a preflight line.
 
     Derived from the two constants rather than restated, so an operator can
-    never read a number this module no longer enforces -- the whole reason
+    never read a number this module does not enforce -- the whole reason
     the ceilings are exported at all."""
     return (
         "a first codegraph index build runs unattended and can take minutes"

@@ -60,7 +60,7 @@ evaluate it at all: it calls `fs.never_write_match`, the one helper `fs._guard`
 itself calls, so this gate and the write primitive behind it can never
 disagree about the same path (Story 82.11). That helper matches the target as
 the operator WROTE it and in its resolved form, and a refusal on either wins,
-so a symlinked ancestor (`docs -> real/`) no longer hides `docs/dreams/x.md`
+so a symlinked ancestor (`docs -> real/`) does not hide `docs/dreams/x.md`
 from `docs/dreams/*.md`; a directory target is also matched as `dir/`. Rung
 5's `lstat()` still inspects the LEAF only, and refuses two kinds of node
 there: a symlink (the write would go through it) and an existing directory
@@ -308,7 +308,7 @@ def _relative_within(repo_root: Path, target_path: str) -> str | None:
 
     Resolves both sides with `Path.resolve()` -- non-strict, symlink-
     following -- exactly as `fs._guard` does: it answers containment (rung 3)
-    and names the resolved location in refusal messages. It no longer feeds
+    and names the resolved location in refusal messages. It does not feed
     rung 4's pattern match, which `fs.never_write_match` owns (it matches the
     path as written as well as this resolved string).
 
@@ -419,8 +419,8 @@ def _region_divergences(
     record: ManagedRecord, text: str, opted_out: frozenset[tuple[str, str]] = frozenset()
 ) -> list[_Divergence]:
     """Rung 6 for one region-bearing record: every recorded region whose
-    body no longer hashes to its recorded sha, every recorded region the
-    file no longer contains at all (unless `opted_out` names it), and every
+    body does not hash to its recorded sha, every recorded region the
+    file does not contain at all (unless `opted_out` names it), and every
     managed region the file contains that state never recorded.
 
     A parse failure (`RegionParseError`/`MarkerError`/`NotImplementedError`
@@ -658,7 +658,7 @@ def check_preconditions(
         # One helper, one decision (Story 82.11): `fs.never_write_match` is
         # what `fs._guard` calls on the eventual write, so rung 4 holds no
         # match logic of its own and cannot disagree with it. It judges the
-        # target as written AND resolved (a symlinked ancestor no longer
+        # target as written AND resolved (a symlinked ancestor never
         # hides a pattern), a directory also as `dir/`, and
         # `NeverWrite.exempt` per form (Story 10.8).
         hit = never_write_match(repo_root / action.target_path, repo_root=repo_root, never_write=never_write)

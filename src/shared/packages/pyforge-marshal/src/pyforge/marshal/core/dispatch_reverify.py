@@ -386,7 +386,7 @@ def judge_verdict_reuse(facts: ReuseFacts) -> ReuseDecision:
     if stale:
         return declined(
             REASON_MERGE_STALE_AGAINST_MAIN,
-            f"path(s) a merge brought from main no longer read origin/main's content: {', '.join(_cap(stale))}",
+            f"path(s) a merge brought from main do not read origin/main's content: {', '.join(_cap(stale))}",
             evidence,
         )
     evidence["basis"] = BASIS_MERGE_OF_MAIN

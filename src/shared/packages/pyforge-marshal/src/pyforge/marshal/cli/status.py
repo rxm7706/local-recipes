@@ -461,7 +461,7 @@ _MRS_STATUS_011 = "MRS-STATUS-011"
 # `done: false` reading.
 _MRS_STATUS_014 = "MRS-STATUS-014"
 
-# Story 87.9 (FR-62/AD-48 as amended 2026-10-04, MARSHL-CAP-287): an unpushed
+# Story 87.9 (FR-62/AD-48, MARSHL-CAP-287): an unpushed
 # ref no row accounts for is reported fleet-wide, never dropped (`_MRS_STATUS_015`); and each
 # row carries its preserve debt under a registered code -- local-only `preserve/` tags
 # (`_MRS_STATUS_016`), engine scratch refs no preserve tag holds (`_MRS_STATUS_017`) and
@@ -1608,20 +1608,20 @@ def _merged_keys_for_slug(
     ``pyforge.core.landing_evidence``) still cannot parse a story key out of
     a GitHub squash-merge's free-form prose subject.
 
-    "Stronger", not "proof" (review finding, 2026-08-10, pass 4). The
-    positive direction previously carried a known, VERIFIED contamination
-    of its own: ``extract_story_key_from_github_merge_subject`` took no
-    ``project_slug`` at all -- unlike the bmad-loop pattern, scoped after a
-    live collision -- so in this repo's single shared ``git log`` one
-    station's ``<epic>.<seq>`` could be "merged" on the sole evidence of a
-    DIFFERENT station's PR-merge subject. Measured 2026-08-10 against
-    ``main``'s 2,353 subjects, ``pyforge-mason``, ``pyforge-doctor`` and
-    ``pyforge-scribe`` each returned ~30 keys, most of them another
-    station's. CLOSED 2026-08-15: grammar scoping now threads through
-    automatically here via the ``slug`` already passed to
-    ``merged_story_keys`` below. So the honest reading now: ABSENT still
-    proves nothing (the squash-merge blind spot below remains real), but
-    PRESENT is no longer cross-project blind.
+    "Stronger", not "proof".
+
+    PRESENT is scoped to the station: grammar scoping threads through
+    here via the ``slug`` passed to ``merged_story_keys`` below
+    (``parse_github_pr_merge_subject`` scopes on the ``<station>/``
+    prefix), so in this repo's single shared ``git log`` one station's
+    ``<epic>.<seq>`` is never "merged" on the sole evidence of a
+    DIFFERENT station's PR-merge subject.
+
+    ABSENT proves nothing: the squash-merge blind spot below is real,
+    since a GitHub squash-merge subject is free-form prose no grammar
+    can parse a story key out of. So a key this function returns is
+    evidence the story landed, and a key it does not return is no
+    evidence either way.
 
     ``spec_status_for`` (Story 56.1, CAP-266): when given, the keys come from
     ``promotion.corroborated_merged_story_keys`` -- the form ``dispatch
@@ -1667,7 +1667,7 @@ class _MainSubjects:
     """The landing history (``origin/main`` plus ``main``,
     ``_read_landing_subjects``), read at most once per status sweep and
     shared by every consumer in it: Story 4.14's failed-patch check and
-    Story 56.1's landing-superseded check. ``subjects`` is ``None`` until a
+    Story 56.1's ``_landing_superseded`` check. ``subjects`` is ``None`` until a
     read succeeds; ``error`` keeps a failed read's cause for the caller that
     reports it (the failed-patch check's ``MRS-STATUS-011``)."""
 
@@ -2169,14 +2169,14 @@ def run_status(
     # the whole sweep" precedent). Only the git read is shared: each
     # patch-carrying home still composes its OWN project policy inside the
     # loop, since `merge_subject_template` is per-project by definition
-    # (review finding, 2026-08-10, pass 3 -- this comment used to claim the
-    # policy compose was cached too). It is resolved LAZILY, on first need,
+    # (the policy compose is not shared across homes).
+    # It is resolved LAZILY, on first need,
     # purely so a fleet with genuinely zero failed patches never pays for
     # it at all -- that is a degenerate-case optimization, NOT the common
     # path: measured 2026-08-10, 7 of 8 live loop homes carry at least one
     # patch, so a real sweep performs this read essentially always. Story
-    # 56.1 (CAP-266) shares the same single read for its landing-superseded
-    # check, through `_MainSubjects`.
+    # 56.1 (CAP-266) shares the same single read for its
+    # `_landing_superseded` check, through `_MainSubjects`.
     main = _MainSubjects()
     # `_MRS_STATUS_011`'s cause 1 is recorded here and reported ONCE after
     # the whole per-home loop, so the single sweep-wide WARN can NAME every

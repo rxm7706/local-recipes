@@ -301,8 +301,8 @@ def _iter_worktree_blocks(stdout: str) -> Iterator[dict[str, str]]:
     block carries available to callers -- today's callers key off the
     ``branch``/``worktree`` lines only (``list_worktrees`` derives
     detached-HEAD purely from the ABSENT ``branch`` line and never reads the
-    ``detached`` key -- review finding: an earlier version of this docstring
-    overclaimed that it did). Shared by ``worktree_path_for_branch`` (Story
+    ``detached`` key).
+    Shared by ``worktree_path_for_branch`` (Story
     1.4, the first caller, single-branch lookup) and ``list_worktrees``
     (Story 1.6, the full-enumeration generalization) so this parse lives in
     exactly one place."""
@@ -813,7 +813,7 @@ class GitVcs:
 
     def prune_worktrees(self, repo_root: Path) -> None:
         """``git worktree prune`` -- clears stale worktree registrations
-        left behind when a worktree's directory was removed by some means
+        left behind when a worktree's directory is removed by some means
         other than ``remove_worktree`` (Story 51.1's best-effort cleanup
         fallback, mirroring ``merge_branch``'s own two-stage cleanup)."""
         result = _run(["git", "-C", str(repo_root), "worktree", "prune"])
@@ -1029,8 +1029,8 @@ class GitVcs:
         must resolve from ``worktree_path``, never ``repo_root``.
         ``repo_root`` is accepted for interface parity with every other
         ``VcsPort`` method (and for a future caller that wants it echoed
-        for provenance) but is not itself used to run either git
-        invocation below.
+        for provenance); neither git invocation
+        below runs against it.
 
         Every path comes back literally (Story 83.16): BOTH invocations run
         with ``-z``, which NUL-terminates each field and never quotes a path.
@@ -1331,7 +1331,7 @@ class GitVcs:
         worktree, which is then removed; ``repo_root``'s own working tree is
         never touched, so there are no conflict markers left behind for the
         operator to find there (they would have existed in ``<tmp>``, which
-        no longer exists by the time this raises).
+        is gone by the time this raises).
 
         Returns the new merge commit's sha. Raises ``VcsCommandError`` on
         any conflict, CAS failure, or other git failure -- a caller treats
@@ -1516,9 +1516,9 @@ class GitVcs:
         other outcome (an unknown ref also exits 1, with no tree) is an error, never an empty
         list. A conflict that names no file (git's manual: "do NOT interpret an empty
         Conflicted file info list as a clean merge" -- some directory-rename splits) is an
-        error too, so it can never read as clean (Story 58.1 review). The legacy three-arg
-        form this replaced never prints a ``Merge conflict in`` line, so it read every real
-        conflict as clean (found 2026-09-27)."""
+        error too, so it can never read as clean (Story 58.1 review). The three-arg
+        form of ``git merge-tree`` never prints a ``Merge conflict in`` line, so it reads every real
+        conflict as clean; this uses ``--write-tree``."""
         cmd = ["git", "-C", str(repo_root), "merge-tree", "--write-tree", "--name-only", "-z", "--no-messages"]
         result = _run([*cmd, base, branch], timeout_s=_GIT_CHECKOUT_TIMEOUT_S)
         fields = result.stdout.split("\0")

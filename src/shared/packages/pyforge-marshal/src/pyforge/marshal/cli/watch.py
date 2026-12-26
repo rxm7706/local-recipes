@@ -926,7 +926,7 @@ def _gather_station(
         if resolved is None:
             resolved = loop_id
         # Story 51.6 (MARSHL-CAP-254): an auto-detected live
-        # loop row no longer wins unconditionally -- when this station also
+        # loop row does not win unconditionally -- when this station also
         # has a dispatch run, the engine whose last journal fact is more
         # recent wins. A pinned ``run_id`` (``run_id is not None``) is the
         # operator watching THIS run on purpose; the comparison never

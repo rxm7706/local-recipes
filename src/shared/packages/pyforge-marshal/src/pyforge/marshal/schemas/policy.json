@@ -57,7 +57,7 @@
     },
     "model_tier_map": {
       "$ref": "#/$defs/policyField",
-      "description": "STATIC. A mapping of difficulty-class name to per-stage entries (Story 28.11, CAP-12 extends FR-51): each stage is either a legacy model-name string (harness from harness_preference), an inline {harness, model, pool?} table naming a (harness profile, model) pair, or an ordered list of inline tables for subscription-pool fallthrough. Stage names are drawn from the closed set {dev, review, triage}."
+      "description": "STATIC. A mapping of difficulty-class name to per-stage entries (Story 28.11, CAP-12 extends FR-51): each stage is either a bare model-name string (harness from harness_preference), an inline {harness, model, pool?} table naming a (harness profile, model) pair, or an ordered list of inline tables for subscription-pool fallthrough. Stage names are drawn from the closed set {dev, review, triage}."
     },
     "epic_surfaces": {
       "$ref": "#/$defs/policyField",
@@ -77,7 +77,7 @@
     },
     "landing_resync": {
       "$ref": "#/$defs/policyField",
-      "description": "STATIC (Story 4.7, AD-40). A bool; default true. Gates only the loop home's fast-forward to origin/<base> after `marshal land` (Story 4.12), under the merge strategy; the feed resync it also gated retired with `marshal deploy refresh-feed` in marshal Story 139.25."
+      "description": "STATIC (Story 4.7, AD-40). A bool; default true. Gates the loop home's fast-forward to origin/<base> after `marshal land` (Story 4.12), under the merge strategy."
     },
     "landing_base_branch": {
       "$ref": "#/$defs/policyField",
@@ -177,7 +177,7 @@
     },
     "protected_ref_prefixes": {
       "$ref": "#/$defs/policyField",
-      "description": "STATIC (Story 87.6, MARSHL-CAP-287, AD-47 as amended 2026-10-04). A tuple of refname prefixes (each a non-empty str starting refs/, default empty) a policy layer ADDS to the protected list marshal retire excludes before evidence-gathering, on top of the code floor (refs/heads/main, refs/heads/loop/, refs/tags/) that no layer can remove. The layers union rather than last-wins, so a later layer can only extend an earlier one's additions; a re-declared floor entry is a no-op. A layer that tries to remove a floor entry (a leading ! or ^) is refused with MRS-POLICY-010 naming the entry; any other malformed value is refused with MRS-POLICY-009; either refusal makes marshal retire refuse the project."
+      "description": "STATIC (Story 87.6, MARSHL-CAP-287, AD-47). A tuple of refname prefixes (each a non-empty str starting refs/, default empty) a policy layer ADDS to the protected list marshal retire excludes before evidence-gathering, on top of the code floor (refs/heads/main, refs/heads/loop/, refs/tags/) that no layer can remove. The layers union rather than last-wins, so a later layer can only extend an earlier one's additions; a re-declared floor entry is a no-op. A layer that tries to remove a floor entry (a leading ! or ^) is refused with MRS-POLICY-010 naming the entry; any other malformed value is refused with MRS-POLICY-009; either refusal makes marshal retire refuse the project."
     },
     "challenge": {
       "$ref": "#/$defs/policyField",

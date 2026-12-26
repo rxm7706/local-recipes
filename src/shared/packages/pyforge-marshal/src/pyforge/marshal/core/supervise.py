@@ -40,7 +40,7 @@ that jump. ``Sample`` now says whether each channel was OBSERVED
 (``pane_observed``/``log_observed``/``observable``): a sample on which
 neither channel was observed is unobservable, never idleness --
 ``evaluate_idle`` holds the rung it is told to hold (``held=``) and the scan
-skips it, so ``None`` read against ``None`` can no longer read as "no fresh
+skips it, so ``None`` read against ``None`` cannot read as "no fresh
 output". The pane comparison goes through ``shows_fresh_output``, which
 normalises away volatile redraws (``normalise_pane``: digit runs and spinner
 glyphs) so an elapsed-seconds counter, a spinner or a token tally cannot
@@ -238,7 +238,7 @@ def normalise_pane(pane: str) -> str:
     """Pure: ``pane`` with its volatile redraws removed -- every run of digits
     and every spinner glyph (``_SPINNER_GLYPHS``). What is left is the text a
     session had to WRITE to change, so an elapsed-seconds counter, a spinner
-    frame or a live token tally no longer reads as output.
+    frame or a live token tally does not read as output.
 
     Deliberately not a similarity threshold or a trailing-line diff (the
     alternatives DW-FU-3-5-9 weighed): those need a tuned cut-off, while

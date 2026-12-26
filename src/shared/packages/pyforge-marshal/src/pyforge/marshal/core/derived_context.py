@@ -1,6 +1,6 @@
 """The ``derived-context`` layer's pure half (Story 28.8,
 SPEC-marshal-token-economy CAP-5; marshal Story 139.13,
-MARSHL-CAP-178 as amended 2026-12-06).
+MARSHL-CAP-178).
 
 **The layer declares nothing.** The build reads the
 ticket's story file, its epic file and the plans of its prerequisites; it
