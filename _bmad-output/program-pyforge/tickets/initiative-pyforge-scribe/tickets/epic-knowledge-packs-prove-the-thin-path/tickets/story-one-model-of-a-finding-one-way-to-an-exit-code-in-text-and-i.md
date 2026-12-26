@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-2]
 invariants: [INV-7]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [1]
-refined: true
+refined: false
 hitl: false
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The finding model, the closed code list of release Keep with each code's one level, the line format, the last line, the limits note and the JSON document that every checking command uses, with its schema in `contracts/`.
+The finding model, the closed code list of release Keep with each code's one level, the line format, the last line, the limits note and the JSON document that every checking command uses, with its schema in `contracts/`. The one function in `cli` that computes the exit (knowledge-packs:AD-8) is made here.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. For each of the three levels a fixture gives its exit code; an uncaught error exits 2; a run with both cannot-judge items and findings exits 2; the model refuses a code that is not in the list; text and JSON hold the same items and the JSON validates against its schema; `--help`, `NO_COLOR` and ASCII output hold as the design system says.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. For each of the three levels a fixture gives its exit code; an uncaught error exits 2; a run with both cannot-judge items and findings prints both item lines and the design system's last line and exits 2; the model raises its own error for a code that is not in the list; text and JSON hold the same items and the JSON validates against its schema; `NO_COLOR` and ASCII output hold as the design system says. Until Story 60.1 builds `check`, these tests call the library and assert the returned items and the exit that the one exit function in `cli` gives for them.
 
 ## References
 

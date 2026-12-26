@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-3, E03-L01, E03-L02]
 invariants: [INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [1]
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ A pack of the name, a name that cannot be formed or is over 64 characters, or a 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A second run of the same name writes nothing; names of punctuation alone and of 80 characters are refused; `C++` gives `c-knowledge`; a forced failure after the folder leaves no folder; a given name, `--owner`, `--refresh` and `--snapshot` each appear in the laid files.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A second run of the same name exits 2 with the design system's sentence for a pack that exists and writes nothing; names of punctuation alone and of 80 characters exit 2 with its sentence for a name that cannot be used, and write nothing; a config that would not parse after the new block is exit 2 with `config-invalid`, and nothing is written; `C++` gives `c-knowledge`; a fault put in after the pack's folder is made, which the test first sees made, exits 2 and leaves no folder; a given name, `--owner`, `--refresh` and `--snapshot` each appear in the laid files.
 
 ## References
 

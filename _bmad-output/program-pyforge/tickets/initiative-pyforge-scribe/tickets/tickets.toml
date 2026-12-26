@@ -481,7 +481,7 @@ slug = "epic-knowledge-packs-take-a-pack-from-another-repository"
 title = "Take a pack from another repository (knowledge-packs E13; KNWPCK-CAP-13)"
 description = "A pack made in one repository is held to the versions of another."
 covers = ["KNWPCK-CAP-13"]
-after = [{ epic = 66, needs = "the watch" }]
+after = [{ epic = 66, needs = "the watch" }, { epic = 67, needs = "release Prove's publication" }]
 
 [[epic]]
 id = 50

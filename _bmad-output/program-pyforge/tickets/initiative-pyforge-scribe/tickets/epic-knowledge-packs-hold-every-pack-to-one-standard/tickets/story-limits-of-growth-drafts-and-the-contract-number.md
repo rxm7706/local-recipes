@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-2, E02-L05, E02-L09, E02-L10]
 invariants: [INV-15, INV-18]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [4, "56.1"]
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ The limit on packs and its family-pack message, the repository's own numbers pri
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Fixtures at the limit and one over, with the default and with a set number; the numbers in force are printed; a draft passes with a list of what it lacks and still fails for another broken rule; an unlisted contract exits 2 and names `page move`; a skill without the contract key is no pack to the standard.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A fixture at the limit exits 0 and one over is exit 1 with `too-many-packs`, with the default and with a set number; the note `limits-in-force` prints the numbers; a draft exits 0 with its `draft-lacks` notes and is exit 1 with that rule's code for another broken rule; an unlisted contract is exit 2 with `contract-unknown` and names `page move`; a skill without the contract key is no pack to the standard. Until Story 60.1 builds `check`, these tests call the library and assert the returned items and the exit that the one exit function in `cli` gives for them.
 
 ## References
 

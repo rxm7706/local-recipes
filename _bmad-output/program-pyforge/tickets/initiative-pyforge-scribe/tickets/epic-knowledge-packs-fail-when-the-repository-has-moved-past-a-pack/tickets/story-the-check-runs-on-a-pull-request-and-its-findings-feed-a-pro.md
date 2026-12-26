@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-5, E05-L04, E05-L05]
 invariants: [INV-7]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [2]
-refined: true
+refined: false
 hitl: false
 risk: low
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The documented step for a workflow and the local pre-commit hook, and the JSON a tool reads without importing the product.
+The step for a workflow and the local pre-commit hook, both written in the folder's `README.md`, and the JSON a tool reads without importing the product.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On a fixture repository the documented workflow step is green, then red after a version moves; a local hook runs `check`; a test that imports nothing of the product parses the JSON and finds what the text holds.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On a fixture repository the workflow step written in the folder's `README.md` exits 0, then 1 with `pin-moved` after a version moves; a local hook runs `check`; a test that imports nothing of the product parses the JSON and finds what the text holds.
 
 ## References
 

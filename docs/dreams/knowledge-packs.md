@@ -227,6 +227,21 @@ Rulings 30 to 33 answered four questions put to the operator when the planning w
     agents use the product correctly, of two offered: "Yes, add it (Recommended)". Its line read: One step added to the
     estate's first plan.
 
+Rulings 34 and 35 were given on 2026-12-25 in the lead session, which passed them to the session that kept this page.
+The words in quotation marks are as it passed them.
+
+34. **No trademark block.** Asked about the trademark search that held the first product's building, the operator chose
+    "Lift the block", whose line read: "Building may start; the search moves to before first release.", and added:
+    "dont worry about trademark blocks, we can rename later if needed". The lead session reads those words as covering
+    both products. So no Story that builds this product waits on a trademark search, and the search for its name stays an
+    act before the first release.
+35. **Two levels of readiness.** The operator said: "while the whole product needs to be planned, its more important to
+    get to buildable first, and lock down the first release - how do we include this in the bar..". Asked how deep the
+    later releases must be planned before the first release starts building, of three offered: "Outline only". Its line
+    read: "Later epics and shaping decisions now; their Stories at each revisit". This page reads that as: release Keep
+    is what must be ready before building starts, and a later release is finished at its revisit. The Stories already
+    written for later releases stay.
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which
@@ -272,6 +287,8 @@ installed product. It keeps no private copy of the tooling.
 - It follows the estate's pattern for products (ruling 11): where its code sits, how it is released, where its
   plan lives and how it reaches the target repository are in steward's Dream, not here.
 - It is open source under Apache-2.0 (ruling 14).
+- Its package, its folder and its release tag carry the `pyforge-` prefix: the operator's ruling for every product, which
+  steward's Dream holds in its entry *Every product's package, folder and release tag carry the brand's prefix*.
 - A pack is an Agent Skill, so that every harness loads it the way it loads any skill (rulings 1 and 4).
 - Its plan follows the pattern of the first product (ruling 9). The lead session reads that pattern as: a Dream
   of its own, a Spec unit that a station carries (scribe, by ruling 16), and planning documents written by the planning roles of the
@@ -304,9 +321,11 @@ installed product. It keeps no private copy of the tooling.
 7. What becomes of the capabilities minted on 2026-12-25 for the estate's own tooling (the check, the scaffold,
    the proof, the upstream watch, the seed's four files)? The lead session's reading: they become the estate's
    use of the product, and the Spec says which lines stay, which change and which retire. The product's PRD
-   proposes an answer in its section *What the first plan becomes*; the operator has not ruled on it.
+   proposes an answer in its section *What the first plan becomes*; the operator has not ruled on it. The operator
+   answers it; it blocks no product Story of release Keep.
 8. What does `marshal seed` do for an adopting repository once a product can be installed (ruling 5)? The
-   product's PRD proposes that the seed verifies the product as a dependency and lays no copy of it; not ruled.
+   product's PRD proposes that the seed verifies the product as a dependency and lays no copy of it; not ruled. The
+   operator answers it, before marshal Story 143.1 is built.
 9. What does a repository need that holds its versions in another kind of file than this estate does? The
    product's PRD proposes readers, in its epic `E04`; which ones is its architecture spine's to fix.
 10. Answered by rulings 18 and 24: Claude Code, Cursor and Antigravity in the first release; Copilot and Devin

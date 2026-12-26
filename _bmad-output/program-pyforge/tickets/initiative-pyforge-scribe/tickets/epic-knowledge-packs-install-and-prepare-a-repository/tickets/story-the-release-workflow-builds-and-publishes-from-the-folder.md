@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-1]
 invariants: [INV-2, INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [1]
-refined: true
+refined: false
 hitl: false
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ One workflow builds from the folder on the product's two tag patterns, checks th
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The step that compares tag and version is a script in the folder with a test that fails when they differ; a build from the folder gives the sdist and the wheel, and the result file lists the sdist's contents; the result file shows the workflow's tag filter, which is the two patterns and no other form; the release's install instructions name a built package only.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The step that compares tag and version is a script in the folder with a test in which it exits 0 for equal values and 1, printing both, when they differ; a build from the folder gives the sdist and the wheel, and the result file lists the sdist's contents; the result file shows the workflow's tag filter, which is the two patterns and no other form; the release's install instructions name a built package only.
 
 ## References
 

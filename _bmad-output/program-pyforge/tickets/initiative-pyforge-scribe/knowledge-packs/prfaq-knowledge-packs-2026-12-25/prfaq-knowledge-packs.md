@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: working backwards from its first release"
 template: prfaq
 label: "PRFAQ (Working Backwards)"
-version: 1.3.0
+version: 1.3.2
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -38,7 +38,7 @@ sources:
 > are later releases, and each answer below that touches one says so.
 >
 > The first product's test came before its PRD. This one comes after: the
-> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.5.0, and the operator has
+> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.7.0, and the operator has
 > ruled the channel (17), the harnesses (18 and 24), the first release (19), search (20), the two numbers (21), the
 > name (22), the first offer (23) and three stop rules (25). So this
 > document does not ask what to build. It asks whether the PRD's promise survives being said aloud to a stranger, and
@@ -110,7 +110,7 @@ arrived.
 **What must a pack hold before the check accepts it?**
 
 More than a page of notes. A pack that is no longer a draft needs a card of at most 150 lines, at least one version
-named in the record of each snapshot, and at least ten questions, each with its answer, the heading that answers it
+named in the record of each snapshot with at least one of them held by the repository, and at least ten questions, each with its answer, the heading that answers it
 and the text a right answer holds. A lone snapshot under 300 lines does not get a pack of its own; it joins a pack
 for its family of tools. Until all that is there the pack is a draft: the check lists it and judges nothing of it.
 So the first pack costs real work, and the four pages of the team quoted above became one family pack, not four.
@@ -309,13 +309,12 @@ stand on a pull request. A pack stays a plain skill, so leaving is free and a ve
 non-goals keep the product off ground that installers, registries and documentation services already hold. The
 operator has ruled the channel, the first release and the limits, so the first release has a fixed outline.
 
-### What needs more work before the spine
+### What needed more work before the spine
 
-- **The proof's design** (blocks release Prove). The two reviews of the PRD found that a session could read the
-  answer key, or the repository itself. The PRD now closes both in words. Fix: the spine shows how, for one agent,
-  before the epic is cut.
-- **Which readers ship, and how a general reader chooses a row** (blocks the first release). Fix: the thin path on
-  fixtures, before the rest of Keep.
+- **The proof's design.** The two reviews of the PRD found that a session could read the answer key, or the
+  repository itself. Since answered: the spine shows how, in knowledge-packs:AD-19.
+- **Which readers ship, and how a general reader chooses a row.** Since answered in the spine (knowledge-packs:AD-6).
+  The thin path on fixtures still comes first in release Keep.
 - **How loud the check is** (accepted until measured). Fix: three months of the estate's own use, counted.
 - **Who the outside user is** (the first offer now comes with the first release). Fix: five conversations before it,
   or count the first release as the first of them.
@@ -353,9 +352,9 @@ was rewritten here, and the operator accepted both rewritten sentences (ruling 2
 |---|---|---|
 | Is the name `pyforge-knowledge-packs` clear to use? No trademark register, domain or web page was searched, and a project named `pyforge` stands on PyPI | Operator | Before the first release |
 | Will five teams that keep such notes say they want a red pull request? | Analyst | Before the first release |
-| Who runs the Copilot and Devin sessions, on whose accounts, and when? | Operator (ruling 18 says the operator, or someone the operator names; ruling 24 sets no day) | Not set |
-| Does the proof hold against a session that reads outside its copy? | Architect | The spine |
-| Which readers ship in the first release, and how does a general reader choose one row of a list? | Architect | The spine |
+| Who runs the Copilot and Devin sessions, on whose accounts, and when? | Operator (ruling 18 says the operator, or someone the operator names; ruling 24 sets no day) | Not set; blocks no release |
+| Does the proof hold against a session that reads outside its copy? | Architect | Answered: knowledge-packs:AD-19 |
+| Which readers ship in the first release, and how does a general reader choose one row of a list? | Architect | Answered: knowledge-packs:AD-6 |
 | Who is the second maintainer? | Operator | Before the first release |
 | Where does the public source stand after the cutover? | Operator | Before the root of record moves |
 

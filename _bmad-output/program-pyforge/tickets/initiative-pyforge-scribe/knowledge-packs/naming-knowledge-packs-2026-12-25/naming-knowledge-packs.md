@@ -311,7 +311,8 @@ proposal; nobody has ruled it.
 ## 6. Still to decide, and still to check
 
 - **Which half leads.** "Kept current" gives Driftpin, Trueup or Gaugeblock. "Knowledge of your tools" gives Toolcrib.
-- **Whether the two products share a family rule,** and whether the first product's name is chosen first.
+- **Whether the two products share a family rule,** and whether the first product's name is chosen first. Settled
+  since: both names carry the prefix `pyforge-`, by the operator's ruling.
 - **Clearance.** Before any name is used, someone must search trademark registers in the intended markets, check
   domains, search the web, and say the word to speakers of other languages. None of that was done.
 - **PyPI's own rule.** A free name can still be refused for sitting too close to another. Only an attempt to register
@@ -352,7 +353,7 @@ question.
 - **Reading as a part of the estate.** The estate's own packages are `pyforge-<station>`, its command is `pyforge`
   with a station after it, and its code is imported as `pyforge`. The product stands alone by the pattern for
   products. The option the operator chose from said this in its own line; the PRD carries the import name to the
-  architect.
+  architect. Since fixed by the spine as `pyforge_knowledge_packs` (knowledge-packs:AD-2).
 - **Length.** The command has 23 characters. Whether it gets a short second name is the design system's call.
 - **The positioning of section 4** still holds with the ruled name in place of Driftpin, except its first paragraph on
   what the name itself says.

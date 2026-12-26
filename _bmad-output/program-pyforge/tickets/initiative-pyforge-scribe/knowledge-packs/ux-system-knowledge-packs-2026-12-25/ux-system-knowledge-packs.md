@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the command line and the pages"
 template: ux-system
 label: "System UX Design"
-version: 1.3.0
+version: 1.4.0
 category: ux-product
 status: draft
 created: "2026-12-25"
@@ -78,7 +78,7 @@ A command that judges nothing never exits 1; `links` exits 2 when it leaves an e
 
 | Command | Flag | Meaning |
 |---|---|---|
-| `init` | `--harness NAME`, repeatable; with a tool, also the flags of `new` | Propose a link folder for this harness, from the product's dated table |
+| `init` | `--harness NAME`, repeatable; with a tool, also the flags of `new` | Propose a link folder for this harness, from the product's dated table, which holds `claude-code`, `copilot`, `cursor`, `devin`, `codex`, `gemini-cli` and `antigravity` |
 | `new` | `--name`, `--owner`, `--refresh addendum` or `rewrite`, `--snapshot FILE` | What the pack and its first snapshot are called |
 | `check` | `--only standard` or `currency` | Run one half |
 | `watch`, `prove` with a pack | `--ask TEXT` | The person's ask, required, non-empty, never read from a file or the environment. `prove --grade` needs none |
@@ -149,7 +149,6 @@ table says `page refresh` and the config sets `refresh-page`, the line names tha
 | `snapshot-missing` | the registry names this snapshot and the pack holds no such file. | Restore the file, or remove the block |
 | `snapshot-not-in-registry` | the pack holds this snapshot and the registry does not name it. | Add a `[[pack.snapshot]]` block |
 | `gap-closed` | the known gap of `<since>` no longer matches any sighting. | Remove the `[[known-gap]]` row |
-| `no-held-pin` | the repository holds no pin of this pack, so nothing of it is judged. | Set at least one pin `held = true` |
 | `page-stale` | `<page>` differs from what the packs say (release Show, `pages --check`). | `pages` |
 | `pin-unmapped` | no reader says where this repository holds it. | Fill `reader`, `file` and `lookup`, or set `held = false` |
 
@@ -180,6 +179,7 @@ table says `page refresh` and the config sets `refresh-page`, the line names tha
 | `scripts-folder` | a pack holds no `scripts` folder. | Remove it |
 | `link-leaves-pack` | the link `<target>` leaves the pack's folder. | Link inside the pack, or write the path as prose |
 | `no-pin` | the record names no version. | Name one in `verified-against` |
+| `no-held-pin` | the repository holds no pin of this pack, so nothing of it is judged. | Set at least one pin `held = true` |
 | `question-invalid` | question `<n>` lacks an `Answer:`, `Source:` or `Expect:` line, or its `Source:` names no heading. | Correct `questions.md` |
 | `expect-missing` | question `<n>` expects `<text>`, which the text under its heading no longer holds. | Correct the question or the snapshot |
 | `too-few-questions` | `<n>` questions; a pack needs ten. | Add questions, or keep the pack a draft |
@@ -224,23 +224,23 @@ A refusal writes nothing, prints one sentence on standard error and exits 2.
 
 | When | Sentence |
 |---|---|
-| `init` and a config exists | a config exists at `<path>`; nothing was written. |
-| `new` and the pack exists | a pack named `<name>` exists; nothing was written. |
+| `init` and a config exists | a config exists at `<path>`; nothing was written. Edit it, or remove it and run `init` again. |
+| `new` and the pack exists | a pack named `<name>` exists; nothing was written. Pass `--name`, or edit that pack. |
 | The name cannot be formed or is too long | `<tool>` gives no usable name; pass `--name`. |
 | `prove` or `watch` without `--ask` | this step needs a person's ask; pass `--ask "..."`. |
 | `pages` and no `pages-folder` | set `pages-folder` in the config. |
-| `pages` and a `pages-folder` outside the root | `<path>` leaves the repository; nothing was written. |
+| `pages` and a `pages-folder` outside the root | `<path>` leaves the repository; nothing was written. Set `pages-folder` to a folder inside it. |
 | `prove` and no `proofs-file` | set `proofs-file` in the config. |
-| `prove` and a harness the table does not list | `<name>` is not a harness of this release. |
+| `init --harness` or `prove`, and a harness the table does not list | `<name>` is not a harness of this release; pass one of `<names>`. |
 | `prove` and a scratch folder inside the repository | `<dir>` is inside the repository; pass a folder outside it. |
-| `prove --grade` and a run file that is missing or lacks a field | `<dir>/run.toml` lacks `<field>`; nothing was written. |
-| `prove --grade` and a transcript that is missing | `<dir>/transcripts` lacks `<question>-<arm>.json`; nothing was written. |
+| `prove --grade` and a run file that is missing or lacks a field | `<dir>/run.toml` lacks `<field>`; nothing was written. Add it, or run `prove` again. |
+| `prove --grade` and a transcript that is missing | `<dir>/transcripts` lacks `<question>-<arm>.json`; nothing was written. Write it, or run `prove` again. |
 | `adopt` and no config | no config; run `init` first. |
 | `adopt` without `--origin` | `adopt` needs `--origin TEXT`, where the pack came from; nothing was written. |
-| `adopt` and no folder, or a folder with no pack mark | `<name>` is no pack under the skills root; nothing was written. |
-| `adopt` and a card or a record that does not parse | `<path>` does not parse: `<why>`; nothing was written. |
+| `adopt` and no folder, or a folder with no pack mark | `<name>` is no pack under the skills root; nothing was written. Copy the pack under the skills root first. |
+| `adopt` and a card or a record that does not parse | `<path>` does not parse: `<why>`; nothing was written. Correct the file and run `adopt` again. |
 | `adopt` and a contract number this release does not read | `<name>` names contract `<n>`; see `page move`. Nothing was written. |
-| `adopt` and a block of that name | a block for `<name>` exists; nothing was written. |
+| `adopt` and a block of that name | a block for `<name>` exists; nothing was written. Edit it, or remove it and run `adopt` again. |
 
 A link that cannot be made is no refusal, because `new` has by then written the pack: it prints
 `cannot link <path>; set links = "copy" in the config, then run links.` and exits 2.
@@ -379,6 +379,8 @@ pin, registry, known gap, draft.
 - No animation and no output that rewrites a line.
 - Commands run without a prompt; no command waits for a key.
 - Generated pages have one heading of each level in order and a header row in every table.
+- A site that renders these pages is meant to meet WCAG 2.2 AA. The product controls the Markdown alone, so it holds the
+  two page rules above and no meaning by colour; the site's theme is the adopter's.
 
 ## Key flows
 

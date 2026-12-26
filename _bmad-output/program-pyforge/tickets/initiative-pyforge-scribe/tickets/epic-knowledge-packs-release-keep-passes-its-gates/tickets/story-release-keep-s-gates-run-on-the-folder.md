@@ -6,9 +6,9 @@ parent: epic-knowledge-packs-release-keep-passes-its-gates
 covers: [KNWPCK-CAP-1]
 invariants: [INV-1, INV-4, INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
-after: ["62.2", "60.5", "60.6", "56.4"]
-refined: true
-hitl: true
+after: ["62.2", "60.5", "60.6", "56.4", "61.3", "62.3"]
+refined: false
+hitl: false
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
 ---
@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The gates of the test design run as lanes of the folder: the gate over lines and invariants, a fixture for every code, branch coverage, the three systems, the sandbox over every command of Keep, the check of signed records and the supply checks.
+The gates of the test design run as lanes of the folder: the gate over lines and invariants, a fixture for every code, branch coverage, the three systems, the sandbox over every command of Keep, the check of signed records and the supply checks. The gates read only files of the folder: `gates/lines.toml`, `gates/risks.toml`, `gates/waivers.toml` and the records under `gates/records/`. This Story lays them, copying the numbered lines of `E01` to `E07`, the invariants and the test design's risk register with the release of each, and names in each test the line or invariant that it covers.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The line gate fails when a numbered line of `E01` to `E07` or an invariant in scope has no passing test and no signed record, shown with one test removed; a code of the closed list with no fixture fails, shown with one fixture removed; branch coverage of `check`, `readers` and `versions` is 95 percent or more and the lane fails below it; the lanes run on Linux, macOS and Windows on the oldest and newest Python and are green on the Story's pull request; the sandbox gate runs every command of Keep and fails on any attempt to reach the network or to start a process; a skipped test with no written reason fails. Each command of Keep, given `--version`, prints the one line.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The line gate fails when a numbered line of `E01` to `E07` or an invariant in scope has no passing test and no signed record, shown with one test removed; a code of the closed list with no fixture fails, shown with one fixture removed; branch coverage of `check`, `readers` and `versions` is 95 percent or more and the lane fails below it; the lanes run on Linux, macOS and Windows on the oldest and newest Python, and `gh pr checks` on the Story's pull request exits 0; the sandbox gate runs every command of Keep, each of which ends as it does outside the sandbox, and fails on any attempt to reach the network or to start a process; a skipped test with no written reason fails; one command of the folder, `pixi run gate`, runs these gates and exits 0 only when all pass; it reads the risks of release Keep alone, and a risk is open while a test or a record that its entry names is missing or fails; it fails on an open risk of score 9, on an open risk of score 6 with no unexpired waiver of the operator's, and on a waiver with no reason, owner or expiry or past its expiry, each shown with a fixture; a risk of a later release with no test does not fail it; the entry of R-13 names the three records of Story 62.3. Each command of Keep, given `--version`, prints the one line. `check` on a generated lock of 5 MB ends in under 5 seconds on the slowest runner of the matrix.
 
 ## References
 
@@ -33,4 +33,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: The three-system runs are read on the Story's pull request: who confirms that they are green?
+- Unknown: The operator: is `check` held to the test design's proposed budget, under 5 seconds on a lock of 5 MB? A no drops the last clause of the verify.
+- The three-system runs are the pull request's own checks; no person confirms them beyond the command in the Verify line.
+- Build it with `marshal factory dispatch pyforge-scribe 70.1 --hold-landing`. The session commits and does not push; the landing opens a draft pull request, on which the product's workflow runs. The lead reads the runs with `gh pr checks`, writes their address into the result file and merges.

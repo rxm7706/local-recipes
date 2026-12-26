@@ -6,8 +6,8 @@ parent: epic-knowledge-packs-say-which-tools-have-no-pack
 covers: [KNWPCK-CAP-9]
 invariants: [INV-2, INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
-after: [2, "63.2"]
-refined: true
+after: [2, "63.2", 4]
+refined: false
 hitl: true
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ The gates of the test design run over release Show's lines, and the operator pub
 
 ## Requirements
 
-Verify: The gate over lines and invariants passes with the lines of `E08` and `E09` in scope; the lanes of Epic 70 are green on the release's commit; the tag's workflow run is green; the package installs from PyPI into a clean environment and answers `--version` with the new release; the result file records the address.
+Verify: The gate over lines and invariants passes with the lines of `E08` and `E09` in scope; the lanes of Epic 70 are green on the release's commit; the tag's workflow run is green; the package installs from PyPI into a clean environment and answers `--version` with the new release; the GitHub release is not marked latest; the result file records the address.
 
 ## References
 

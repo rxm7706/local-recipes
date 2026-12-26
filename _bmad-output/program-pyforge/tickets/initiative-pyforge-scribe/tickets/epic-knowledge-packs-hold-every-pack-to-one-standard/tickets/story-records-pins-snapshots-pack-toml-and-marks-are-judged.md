@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-2, E02-L04, E02-L06, E02-L07]
 invariants: []
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md]
 after: [2, "56.1"]
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Fixtures with an empty record, an unquoted version and every pin marked `held = false` fail; a lone snapshot of 299 lines fails and one of 300 passes; a bracket that is no mark by AD-10's rule is not counted as one; a retired mark fails in a rewrite and passes in an addendum. A file in `references/` other than `questions.md` with no record is `record-invalid`; a `pack.toml` with each `[[upstream]]` kind and its fields passes, and an unknown kind, an unknown `compare`, a missing field and a pattern without exactly one group are each `pack-toml-invalid`.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. An empty record is exit 1 with `no-pin`; an unquoted version is exit 2 with `record-invalid`; a pack with every pin marked `held = false` is exit 1 with `no-held-pin`; a lone snapshot of 299 lines is exit 1 with `lone-short-snapshot` and one of 300 exits 0; a fixture with a bracket that is no mark by AD-10's rule exits 0 with no `retired-mark`; a retired mark is exit 1 with `retired-mark` in a rewrite and exits 0 in an addendum. A file in `references/` other than `questions.md` with no record is exit 2 with `record-invalid`; a `pack.toml` with each `[[upstream]]` kind and its fields exits 0, and an unknown kind, an unknown `compare`, a missing field and a pattern without exactly one group are each exit 1 with `pack-toml-invalid`. Until Story 60.1 builds `check`, these tests call the library and assert the returned items and the exit that the one exit function in `cli` gives for them.
 
 ## References
 

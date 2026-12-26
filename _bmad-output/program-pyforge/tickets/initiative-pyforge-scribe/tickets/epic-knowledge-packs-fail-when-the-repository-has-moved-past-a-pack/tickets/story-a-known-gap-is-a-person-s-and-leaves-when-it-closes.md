@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-5, E05-L03]
 invariants: [INV-14]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [3]
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ Gaps with reason and date, excusing only sightings that hold their `tree`, every
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. No code path writes a gap row; a matched gap turns that sighting's finding into a note and another version is still judged; a closed gap is `gap-closed`; a gap of a pin that cannot be judged says so; green and red runs both print every gap.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The config's bytes are equal before and after `check` and `links` on a fixture with a gap; a matched gap turns that sighting's finding into a note and another version is still judged; a closed gap is exit 1 with `gap-closed`; a gap of a pin that cannot be judged says so; green and red runs both print every gap.
 
 ## References
 

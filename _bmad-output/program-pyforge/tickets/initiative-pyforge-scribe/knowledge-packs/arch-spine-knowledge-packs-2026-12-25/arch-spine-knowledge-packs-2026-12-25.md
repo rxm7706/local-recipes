@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the spine under E01 to E13"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.6.0
+version: 1.7.0
 category: delivery
 status: draft
 created: "2026-12-25"
@@ -30,13 +30,14 @@ agents load as skills, holds each pack to one standard, and fails a pull request
 the versions a pack was verified against. Nothing of it is built. This document fixes what several epics share, so
 that each epic can be built by itself. It fixes little else.
 
-The **PRD** is [version 1.5.0](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md); its invariants
+The **PRD** is [version 1.7.0](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md); its invariants
 are cited as INV-1 to INV-18, its epics as `E01` to `E13` and its releases as Keep, Show, Prove and Share. "Ruling
 19" means number 19 of the [Dream's](../../../../../../docs/dreams/knowledge-packs.md) operator rulings. T2 to T5 are
 the research digests, as the PRD cites them. A decision of this document is headed and cited `knowledge-packs:AD-n`,
 because a bare `AD-n` in this initiative is scribe's own. One independent session read version 1.0.0 and a second one
 checked version 1.1.0; [their findings and the answers](../reviews/review-spine-2026-12-25.md) are beside this
-document, and nobody has read this version.
+document, and nobody has read this version as it
+stands. [The review of the planning set](../reviews/review-planning-2026-12-25.md) read it before its last fixes.
 
 **What binds a builder of the first release, Keep:**
 
@@ -52,8 +53,7 @@ The decisions for [later releases](#decisions-for-later-releases) are written as
 the Dream). Each release's plan is revisited before it is built.
 
 `[ADOPTED]` marks a decision whose title names a choice that a ruling or the pattern for products settled; the rest of
-its rule is this document's. *Proposed* marks a value that is this document's and that nobody has ruled. *Reported*
-marks a ruling that another session says the operator gave and that no file on `main` held when this was written.
+its rule is this document's. *Proposed* marks a value that is this document's and that nobody has ruled.
 "From memory" marks a statement that was not checked against a file or a page for this document.
 
 ## Table of Contents
@@ -96,18 +96,18 @@ INV-4 and INV-9: knowledge-packs:AD-3. INV-5: knowledge-packs:AD-1. INV-7, INV-8
 INV-10: knowledge-packs:AD-9. INV-11: knowledge-packs:AD-16. INV-12: knowledge-packs:AD-4. INV-13 and INV-15 to
 INV-18: knowledge-packs:AD-5.
 
-**The folder and the tag carry the prefix (*reported*).** The first product's session reports that the operator ruled
-on 2026-12-25, for every product, that a product's folder under `src/domains/` and its release tag carry the
-`pyforge-` prefix as its package does, and that it is writing that into steward's record of the pattern. The pattern
-on `main` held no such rule when this document was written. This document follows the report: the folder is
-`src/domains/pyforge-knowledge-packs/` and the tag is `pyforge-knowledge-packs-<version>`. The Spec unit keeps its
-slug, `knowledge-packs`. If steward's record lands with other words, knowledge-packs:AD-1 and knowledge-packs:AD-14
-change with it.
+**The folder and the tag carry the prefix.** The operator ruled on 2026-12-25, for every product, that a product's
+folder under `src/domains/` and its release tag carry the `pyforge-` prefix as its package does; steward's record of
+the pattern holds the ruling (`docs/dreams/pyforge-steward.md`, *Every product's package, folder and release tag carry
+the brand's prefix*). So the folder is `src/domains/pyforge-knowledge-packs/` and the tag is
+`pyforge-knowledge-packs-<version>`. The Spec unit keeps its slug, `knowledge-packs`.
 
-**The Constraint this spine traces.** Scribe's ticket holds one Constraints line for the unit `knowledge-packs`: a
-product built in this repository, independent and reusable, installed and used by another repository, which follows
-the estate's pattern for products. knowledge-packs:AD-1, knowledge-packs:AD-2 and knowledge-packs:AD-14 implement it.
-The unit has no capability line yet, so no decision here names one.
+**The Constraints this spine traces.** Scribe's ticket holds two Constraints lines for the unit `knowledge-packs`: it is
+a product built in this repository, independent and reusable, installed and used by another repository, which follows
+the estate's pattern for products; and the PRD's invariants bind each of its epics. knowledge-packs:AD-1,
+knowledge-packs:AD-2 and knowledge-packs:AD-14 implement the first. The unit's thirteen capability lines,
+`KNWPCK-CAP-1` to `-13`, were registered after this document was first written; the decisions here cite the PRD's epics
+and invariants.
 
 **Read in the tree on 2026-12-25,** because several decisions rest on it:
 
@@ -209,7 +209,7 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   `tests/` and the definitions of its test lanes. Nothing in it reads a path outside it, and it imports nothing of the
   estate. The folder later moves to `python-foundry` as it is. What this shares with the estate's other products is in
   steward's record of the pattern; this decision copies none of it.
-- **The folder's name** is `src/domains/pyforge-knowledge-packs/` (*reported*; see
+- **The folder's name** is `src/domains/pyforge-knowledge-packs/` (the pattern; see
   [Context](#context-and-inherited-invariants)).
 - **The manifest and the lock** (the lock is ruled, ruling 31; the rest *proposed*). `pyproject.toml` is the one manifest: it holds the package's metadata
   and, in its `[tool.pixi]` tables, the folder's own workspace, whose lock is the `pixi.lock` beside it, as the first
@@ -481,9 +481,9 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
   | Half | Level | Codes |
   |---|---|---|
-  | standard | `finding` | `card-invalid`, `card-over-limit`, `field-not-allowed`, `scripts-folder`, `link-leaves-pack`, `no-pin`, `question-invalid`, `expect-missing`, `too-few-questions`, `too-many-packs`, `lone-short-snapshot`, `retired-mark`, `pack-toml-invalid`, `link-missing`, `link-broken`, `copy-stale` |
+  | standard | `finding` | `card-invalid`, `card-over-limit`, `field-not-allowed`, `scripts-folder`, `link-leaves-pack`, `no-pin`, `question-invalid`, `expect-missing`, `too-few-questions`, `too-many-packs`, `lone-short-snapshot`, `retired-mark`, `pack-toml-invalid`, `link-missing`, `link-broken`, `copy-stale`, `no-held-pin` |
   | standard | `note` | `draft-lacks`, `skill-older`, `limits-in-force` |
-  | currency | `finding` | `pin-moved`, `floor-passed`, `pin-not-in-registry`, `pin-not-in-record`, `snapshot-missing`, `snapshot-not-in-registry`, `gap-closed`, `pin-unmapped`, `no-held-pin` |
+  | currency | `finding` | `pin-moved`, `floor-passed`, `pin-not-in-registry`, `pin-not-in-record`, `snapshot-missing`, `snapshot-not-in-registry`, `gap-closed`, `pin-unmapped` |
   | currency | `cannot-judge` | `pin-not-found`, `pin-ambiguous`, `version-missing`, `value-not-text`, `value-not-read`, `rule-not-for-kind`, `no-lower-bound`, `version-not-compared`, `path-not-found`, `lines-skipped`, `format-unknown`, `file-too-large` |
   | currency | `note` | `known-gap`, `pin-not-held` |
   | both | `finding` | `pack-not-in-registry`, `pack-folder-missing`, `pack-not-marked` |
@@ -492,7 +492,8 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
   A missing skills root is the note `no-packs` only where the config has no `[[pack]]` block and does not set
   `skills-root`; otherwise it is `skills-root-missing`. A pack that is no draft, and of which the repository holds
-  no pin, is `no-held-pin` (PRD `E02`, line 4).
+  no pin, is `no-held-pin` (PRD `E02`, line 4). The standard reads the config's `held` keys to say so, so
+  `--only standard` reports it.
 - **A known gap** has the seven fields of knowledge-packs:AD-4, its reason and its date among them. A gap for a pin
   excuses every sighting the pin speaks for that holds the gap's `tree`, while the record holds its `recorded`. For a
   `declared` sighting, `tree` is the version the rule compares: the exact version under `equal`, the lower bound under
@@ -597,8 +598,8 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
 - **Binds:** E01, and every release. **Keeps:** INV-2, INV-6. **Implements:** rulings 17 and 22, and the pattern.
 - **Rule:** the build backend is `hatchling`, as the estate's own packages have. The version is calendar-based,
-  `YYYY.M.D`, written once in `pyproject.toml`; a second release on one day takes a fourth part.
-- **The tag** is `pyforge-knowledge-packs-<version>` (*reported*; see [Context](#context-and-inherited-invariants)).
+  `YYYY.M.D`, written once in `pyproject.toml`; a second release on one day takes a fourth part, as the estate's date rule has it.
+- **The tag** is `pyforge-knowledge-packs-<version>` (the pattern; see [Context](#context-and-inherited-invariants)).
 - **The release workflow** is one ordinary workflow file of its own, not a reusable one, because PyPI's trusted
   publishing does not accept a reusable workflow as the publisher (T3). It starts on tags that match one of two
   patterns and on no other: `pyforge-knowledge-packs-[0-9]+.[0-9]+.[0-9]+` and the same with a fourth part. Its first
@@ -608,9 +609,9 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   and attaches the same two files to a release on GitHub that is not marked as the latest.
 - **conda-forge** comes later and on the operator's explicit ask. Its recipe takes the sdist from PyPI, so that its
   version is read from PyPI and not from this repository's tags (T3, the researcher's inference).
-- **What starts the test lanes on a pull request in this repository** is open, as it is for the first product: a
-  workflow with a path filter on the folder is the plain answer, and how the estate's local gate learns of it is
-  steward's to say.
+- **The test lanes start from a workflow of the product's own,** with a path filter on the folder (Stories 69.1 and
+  70.1). How the estate's local gate learns of them is steward's to say; until it does, the local gate runs none of
+  them, and the pull request's own checks do.
 
 ### knowledge-packs:AD-15 — A pack is data, and a path from the config stays inside the repository
 
@@ -830,7 +831,7 @@ before the Story that needs it.
 
 ```text
 src/domains/pyforge-knowledge-packs/
-  pyproject.toml  pixi.lock  LICENSE  README.md
+  pyproject.toml  pixi.lock  LICENSE  README.md  .gitignore
   src/pyforge_knowledge_packs/
     model.py  contract.py  config.py  versions.py  check.py  scaffold.py  report.py  cli.py
     readers/            one module for each reader
@@ -840,8 +841,13 @@ src/domains/pyforge-knowledge-packs/
     fixtures/           one small repository for each reader, each rule and each finding code
     isolation/          the import contract, and the commands in the sandbox
     built/              what runs against the installed wheel in a clean environment
+  gates/                the line list, the risk register, the waivers and the signed records the gate reads
   contracts/            the schemas of the contract index
 ```
+
+The repository's own `.gitignore` drops `pixi.lock` and the folders `lib`, `build`, `dist`, `env` and `logs` at any
+depth, so a fixture's lock would be left out without a word. The folder's `.gitignore` takes each file of the product
+back in. The folder's glob stands on the `surface` of the unit's ticket from the commit that first tracks a file in it.
 
 ### Gates before a release
 
@@ -852,8 +858,10 @@ src/domains/pyforge-knowledge-packs/
 - **True to its fixtures:** every reader gives the written answer for every fixture of every format version it
   accepts; every finding code has a fixture; the specification's validator accepts what the standard accepts.
 - **On the estate's own tree:** the wheel, installed outside this repository's environment, runs `check` on a copy of
-  this repository, and its sightings for the estate's six kinds of source are compared by hand: with what the estate's
+  this repository, with a config and packs written by hand whose records are set wrong, so that the check prints each
+  version held and where it was read; its sightings for the estate's six kinds of source are compared by hand: with what the estate's
   one currency test reads, for the three kinds that test reads, and with the files themselves for the others. This is a rehearsal by hand, not a lane, until the estate has packs.
+  Each later release has a rehearsal by hand of its own (Stories 64.4, 67.3 and 68.4).
 - **Supply:** the package's licence scan, the sdist's contents listed and read, the attestations made, and the tag
   equal to the version.
 
@@ -934,7 +942,8 @@ knowledge-packs:AD-4 and knowledge-packs:AD-15 bind every epic and are left out 
 
 | Question | Who | By when |
 |---|---|---|
-| Is the name clear to use, and who owns the PyPI project? | Operator (the PRD's decision table) | Before the first release |
+| Is the name clear to use, and who owns the PyPI project? | Operator (the PRD's decision table) | Before release Keep is published (Story 70.3) |
+| How does the estate's local gate learn of the product's test lanes? | Steward | Blocks no Story of this product |
 
 ## Assumptions
 
@@ -948,4 +957,3 @@ Nobody has confirmed these.
 - That the thin path's four trials are enough to start the rest of Keep.
 - That pixi reads a workspace from `pyproject.toml`, and that upstream support for Python 3.10 has ended: both from
   memory.
-- That the prefix rule for the folder and the tag stands as the first product's session reports it.

@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-7]
 invariants: []
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [2]
-refined: true
+refined: false
 hitl: true
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-A watched session in each, on the operator's ask.
+A watched session in each, on the operator's ask. Each record is written as an evidence file of level `seen` (knowledge-packs:AD-18) in the folder's `gates/records/`, so that the harness table of Story 67.1 reads it.
 
 ## Requirements
 
-Verify: Three signed records, each with the harness's version, the date, the commit and what its skill list showed, and each shows the product's skill and the fixture pack listed.
+Verify: Three signed records, each with the harness's version, the date, the commit, each step, what its skill list showed and the result, and each shows the product's skill and the fixture pack listed.
 
 ## References
 

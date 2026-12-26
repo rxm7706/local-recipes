@@ -33,4 +33,4 @@ Verify: The tag's workflow run is green; the package installs from PyPI into a c
 
 ## Notes
 
-- Unknown: Has the operator registered the PyPI project and its publisher, and cleared the name (PRD decision table)?
+- Unknown: The operator: is the PyPI project registered with its publisher and the name cleared; do `E12` lines 1 and 3 move into release Keep; is there a second maintainer, or does the product's first page say that one person carries it; and do five teams that keep such notes, asked by the analyst, want a red pull request, or does release Keep count as the first of them?

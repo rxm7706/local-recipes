@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-1, E01-L04, E01-L05]
 invariants: [INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t4-harness-loading.md]
 after: [2]
-refined: true
+refined: false
 hitl: false
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-`init --harness` proposes link folders from the package's dated table, whose schema is in `contracts/`; `links` makes or repairs the entries; where a link cannot be made the product says so and names the `copy` setting.
+`init --harness` proposes link folders from the package's dated table, whose schema is in `contracts/`; `links` makes or repairs the entries; where a link cannot be made the product says so and names the `copy` setting. `links` in `copy` mode reads a card's pack mark with a reader of its own, which the card rules of Story 57.2 then use.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. For Claude Code `.claude/skills/` is proposed, with the day its vendor's page was read; a checkout where links arrive as plain files is repaired; `copy` mode round-trips; a link that points outside the skills root is reported and not followed; a folder of the repository's own in a link folder is left and reported; a fault that stands for Windows without the right to make links gives the message and exit 2.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. For Claude Code `.claude/skills/` is proposed, with the day its vendor's page was read; a checkout where links arrive as plain files is repaired; `copy` mode round-trips; in `copy` mode a folder whose card names the same pack and carries the mark is replaced, and one whose card has no mark is left as it is and reported as `link-broken`; an entry for a pack that is a link to a place outside the skills root is replaced by the link to the pack, and nothing is written where it pointed; any other link in a link folder that points outside the skills root is left, and `links` prints `link-broken` for it and exits 2; a folder of the repository's own where a pack's entry belongs is left, and `links` prints `link-broken` and exits 2, while a folder of another name is neither touched nor printed; `--harness` with a name that the table does not hold exits 2 with the design system's sentence for it and writes nothing; a fault that stands for Windows without the right to make links gives the message and exit 2.
 
 ## References
 

@@ -7,8 +7,8 @@ covers: [KNWPCK-CAP-1, E01-L06]
 invariants: [INV-1, INV-2, INV-5, INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: []
-refined: true
-hitl: true
+refined: false
+hitl: false
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
 ---
@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The folder `src/domains/pyforge-knowledge-packs/` holds its own manifest, lock, Apache-2.0 licence, `README.md` and lanes. The wheel installs into a clean environment and answers `--version`. The lanes test the installed package and never the source folder. The sandbox tool for the offline gate is named, and the spine's Alone trial is run.
+The folder `src/domains/pyforge-knowledge-packs/` holds its own manifest, lock, Apache-2.0 licence, `README.md` and lanes. The wheel installs into a clean environment and answers `--version`. The lanes test the installed package and never the source folder. The sandbox tool for the offline gate is named, and the spine's Alone trial is run. The repository's own `.gitignore` drops `pixi.lock`, `lib/` and `build/` among others, so the folder carries a `.gitignore` of its own that takes each file of the product back in. The folder's glob joins the unit's `surface` on scribe's ticket in the same pull request.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The folder copied alone to an empty place builds and the wheel installs clean; `--version` and `python -m pyforge_knowledge_packs --version` print the release, the contract versions and the config schema; the built metadata names exactly PyYAML and `packaging` and requires Python 3.11 or later; a lane fails when a module of the product was loaded from the source folder; a scan of the wheel finds no file from outside the folder, no import of the estate's `pyforge` namespace and no file under a licence other than Apache-2.0; the import-contract test fails when a module other than `proof` or `watch` imports a module that `knowledge-packs:AD-3` lists, and is shown failing with such an import; a workflow builds, installs and makes one symbolic link on Linux, macOS and Windows runners, and the result file records each system's answer with the run's address.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The folder copied alone to an empty place builds and the wheel installs clean; `--version` and `python -m pyforge_knowledge_packs --version` print the release, the contract versions and the config schema; the built metadata names exactly PyYAML and `packaging` and requires Python 3.11 or later; a lane fails when a module of the product was loaded from the source folder; a scan of the wheel finds no file from outside the folder, no import of the estate's `pyforge` namespace and no file under a licence other than Apache-2.0; the import-contract test fails when a module other than `proof` or `watch` imports a module that `knowledge-packs:AD-3` lists, and is shown failing with such an import; a workflow builds, installs and makes one symbolic link on Linux, macOS and Windows runners, `gh pr checks` on the Story's pull request exits 0, and the result file records each system's answer with the run's address; `git check-ignore --no-index -q` exits 1 for the folder's `pixi.lock` and for a `pixi.lock` under `tests/fixtures/`; the ticket's `surface` for `knowledge-packs` names the folder, with its scoped stamp, and `pixi run -e pyforge-guild detectors-ci` exits 0 on the Story's branch.
 
 ## References
 
@@ -33,6 +33,7 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
+- Build it with `marshal factory dispatch pyforge-scribe 69.1 --hold-landing`. The session commits and does not push; the landing opens a draft pull request, on which the product's workflow runs. The lead reads the runs with `gh pr checks`, writes their address into the result file and merges.
 - The manifest is `pyproject.toml` with the pixi tables; confirm pixi reads it, else a `pixi.toml` beside it (`knowledge-packs:AD-1`).
 - Name the sandbox tool for the gate and what stands in for it on macOS and Windows.
 - The folder's lock is a pixi lock (ruling 31), and the product depends on PyYAML and `packaging` only (ruling 32).
