@@ -99,11 +99,11 @@ def test_superseded_maps_to_the_row_of_dropped() -> None:
 
 
 @pytest.mark.parametrize(
-    ("v6", "row"),
+    ("alias", "row"),
     [("review", "in-review"), ("drafted", "draft"), ("contexted", "ready-for-dev"), ("ready", "ready-for-dev")],
 )
-def test_the_v6_words_the_records_still_hold_read_through_the_table(v6: str, row: str) -> None:
-    assert ticket_status.row(v6) is ticket_status.TABLE[row]
+def test_each_alias_a_record_may_hold_reads_through_the_table(alias: str, row: str) -> None:
+    assert ticket_status.row(alias) is ticket_status.TABLE[row]
 
 
 def test_the_table_cannot_be_changed_in_place() -> None:
@@ -161,7 +161,7 @@ def test_the_landing_s_status_sets_are_the_table_s(monkeypatch: pytest.MonkeyPat
     assert "superseded" in promotion.TERMINAL_SPEC_STATUSES
     assert "built" in promotion.PRE_DONE_SPEC_STATUSES
     assert promotion.PRE_DONE_SPEC_STATUSES.isdisjoint(promotion.TERMINAL_SPEC_STATUSES)
-    for status in (*ticket_status.TABLE, *ticket_status.V6_SPELLINGS):
+    for status in (*ticket_status.TABLE, *ticket_status.ALIASES):
         final = ticket_status.row(status).final  # type: ignore[union-attr]
         assert (status in promotion.TERMINAL_SPEC_STATUSES) is final
         assert (status in promotion.PRE_DONE_SPEC_STATUSES) is (not final)
@@ -169,7 +169,7 @@ def test_the_landing_s_status_sets_are_the_table_s(monkeypatch: pytest.MonkeyPat
 
 def test_the_launch_rewrite_moves_backlog_to_ready_for_dev_by_the_table_s_names() -> None:
     text = "---\nstatus: backlog\n---\nbody\n"
-    rewritten, journaled = dispatch_core.rewrite_worktree_spec_status_for_bmad_build_auto(text)
+    rewritten, journaled = dispatch_core.rewrite_worktree_spec_status_for_launch(text)
     assert rewritten == "---\nstatus: ready-for-dev\n---\nbody\n"
     assert journaled == {"from": ticket_status.BACKLOG, "to": ticket_status.READY_FOR_DEV}
 

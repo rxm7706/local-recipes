@@ -378,7 +378,7 @@ def test_review_budget_followup_capture_is_identical_regardless_of_review_tier()
 
 # --- the dispatch twin: a recommended follow-up review (Story 66.1, CAP-275) --------
 
-_FRR_SPEC_PATH = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-51-2-the-landing-record.md"
+_FRR_SPEC_PATH = "_bmad-output/projects/pyforge-marshal/specs/spec-51-2-the-landing-record.md"
 _FRR_SPEC = "---\ntitle: '51.2: x'\nstatus: 'done'\nfollowup_review_recommended: true\n---\n\nbody\n"
 
 
@@ -397,7 +397,7 @@ def test_followup_review_candidate_carries_both_path_forms():
     candidate = _frr_candidate()
     assert candidate.story_key == normalize("51.2")
     assert candidate.spec_path == _FRR_SPEC_PATH
-    assert candidate.source_spec == "planning-artifacts/specs/spec-51-2-the-landing-record.md"
+    assert candidate.source_spec == _FRR_SPEC_PATH
 
 
 def test_followup_review_candidate_keeps_a_path_outside_planning_artifacts_whole():
@@ -489,7 +489,7 @@ def test_followup_review_to_promote_ignores_an_id_that_only_appears_in_prose():
     ledger = (
         "### DW-FU-51-2-1: Follow-up review still recommended for story 51.2\n"
         "\n"
-        "- source_spec: `planning-artifacts/specs/spec-51-2-the-landing-record.md`\n"
+        "- source_spec: `specs/spec-51-2-the-landing-record.md`\n"
         "  summary: hand-filed\n"
         "  verified: 2026-09-28 -- the carry for this story is `DW-FRR-51-2` (Story 66.1 mints it); see DW-FRR-51-2.\n"
         "  status: open\n"
@@ -522,7 +522,7 @@ def test_render_followup_review_entry_matches_the_golden_shape():
     assert render_followup_review_entry(_frr_candidate(), promoted_date="2026-10-01") == (
         "### DW-FRR-51-2: Follow-up review still recommended for story 51.2\n"
         "\n"
-        "- source_spec: `planning-artifacts/specs/spec-51-2-the-landing-record.md`\n"
+        f"- source_spec: `{_FRR_SPEC_PATH}`\n"
         "  summary: Story 51.2 landed with `followup_review_recommended: true`; the recommended independent "
         "follow-up review has not run and nothing else carries the recommendation.\n"
         "  evidence: Story 51.2 landed on origin/main with its tracked spec reading `status: done` and "
@@ -606,7 +606,7 @@ def _row(story: str, *, status: str = "open", origin: str = "dispatch-followup-r
     key = normalize(story)
     return (
         f"### {followup_review_id(key)}: Follow-up review still recommended for story {key}\n\n"
-        f"- source_spec: `planning-artifacts/specs/spec-{story}.md`\n"
+        f"- source_spec: `specs/spec-{story}.md`\n"
         f"  origin: {origin}\n"
         f"  severity: low\n"
         f"  status: {status}\n\n"
@@ -742,7 +742,7 @@ def test_close_then_carry_adds_no_second_row():
 def test_parse_followup_review_carried_source_specs_reads_both_origins():
     ledger = (
         "### DW-FRR-51-2: x\n\n"
-        "- source_spec: `planning-artifacts/specs/spec-51-2-a.md`\n"
+        "- source_spec: `specs/spec-51-2-a.md`\n"
         "  origin: dispatch-followup-review\n"
         "### DW-FU-2-1: y\n\n"
         "- source_spec: `spec-2-1-b.md`\n"

@@ -59,7 +59,7 @@ _HARNESS_CONFIG_MARKERS: tuple[str, ...] = (
     "is not an available model",
 )
 
-# Story 51.4 (CAP-252, epics.md widening): the harness's own print-mode
+# Story 51.4 (CAP-252): the harness's own print-mode
 # background-wait ceiling (Claude Code's 600s cap) kills the session before
 # it can commit real work -- the exact 51.3 incident. Transient: the next
 # dispatch of the same story is expected to make progress, not repeat.

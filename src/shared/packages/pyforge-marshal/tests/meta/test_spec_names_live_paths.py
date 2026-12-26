@@ -2,17 +2,11 @@
 CHNSTN-CAP-6): no marshal capability names a file, script
 or check that is gone.
 
-Restated for the v7 store (green-fix g7, 2026-12-17). The Spec is folded into
-marshal's initiative ticket: a capability is now one ``- MARSHL-CAP-n: <intent>.
-Success: <success>`` line there, no longer a ``- **CAP-n — ...**`` block of a
-``SPEC.md`` (archived byte for byte under ``archive-v6/specs/``), and the
-``(retired <date>...)`` mark of its heading lives on the capability's row of
-``docs/foundry/capability-id-map.yaml`` as ``marker``. The guard reads the lines
-and the markers; its rule and its ``ALLOW`` table (now keyed by prefixed id) stay.
-
-Since marshal Story 140.1 a capability line is one intent clause and its former text, byte for byte, sits under
-``## MARSHL-CAP-n`` in the capabilities companion ``capabilities-pyforge-marshal.md``: the guard reads the lines and
-the companion's sections, so every name the former text carried is still judged.
+A capability is one ``- MARSHL-CAP-n: <intent>. Success: <success>`` line of marshal's
+initiative ticket, and its full text sits under ``## MARSHL-CAP-n`` in the capabilities
+companion ``capabilities-pyforge-marshal.md``: the guard reads both, so every name the
+full text carries is judged. The ``(retired <date>...)`` mark of a capability is on its
+row of ``docs/foundry/capability-id-map.yaml`` as ``marker``.
 
 At 82a2b18828 fourteen capabilities still named the Guildhall console's
 ``data.js`` and ``generate.py`` (deleted 2026-08-25, steward Story 30.2) or
@@ -51,6 +45,7 @@ import fnmatch
 import os
 import re
 import subprocess
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -68,6 +63,7 @@ _COMPANION_RELPATH = Path(
     "capabilities-pyforge-marshal/capabilities-pyforge-marshal.md"
 )
 _ID_MAP_RELPATH = Path("docs/foundry/capability-id-map.yaml")
+_NAMES_RELPATH = Path("docs/governance/canonical-names.toml")
 _PREFIX = "MARSHL"
 
 _CAP_LINE = re.compile(rf"^- ({_PREFIX}-CAP-\d+): ")
@@ -137,9 +133,7 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("MARSHL-CAP-172", ".bmad-loop/runs/", "bmad-loop's runtime run directory, gitignored"),
     ("MARSHL-CAP-227", ".bmad-loop/runs", "bmad-loop's runtime run directory, the literal the guard matches"),
     ("MARSHL-CAP-263", ".pixi/envs/local-recipes", "named as what the watch must never reach"),
-    ("MARSHL-CAP-273", "_bmad/custom/.active-project", "the shared active-project marker, untracked by design"),
     ("MARSHL-CAP-279", ".bmad-loop/policy.toml", "a loop home's rendered bmad-loop policy, gitignored"),
-    ("MARSHL-CAP-279", "_bmad/custom/.active-project", "the shared active-project marker, untracked by design"),
     ("MARSHL-CAP-279", "docs/dreams/demo.md", "a fixture name in the seed check's test project"),
     ("MARSHL-CAP-279", "run_check", "a function in seed/verbs/check.py, not a script"),
     ("MARSHL-CAP-298", "installed_plugins.json", "Claude Code's own plugin registry, outside the repository"),
@@ -156,115 +150,27 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
         "codex.toml",
         "the Codex dispatch profile marshal Story 136.3 creates, blocked until codex installs",
     ),
-    # The plan for the move to BMAD v7 (2026-12-06 render): names the v7 store's files, which the blocked Stories
-    # of the execution branch write, and two gitignored runtime files.
-    ("MARSHL-CAP-60", "tickets.toml", "the v7 ticket tree's table file, written at the cutover by steward Story 164.3"),
-    (
-        "MARSHL-CAP-298",
-        "tickets.toml",
-        "the v7 ticket tree's table file, written at the cutover by steward Story 164.3",
-    ),
-    (
-        "MARSHL-CAP-307",
-        "tickets.toml",
-        "the v7 ticket tree's table file, written at the cutover by steward Story 164.3",
-    ),
+    ("MARSHL-CAP-60", "tickets.toml", "the ticket tree's table file, one for each container"),
+    ("MARSHL-CAP-298", "tickets.toml", "the ticket tree's table file, one for each container"),
+    ("MARSHL-CAP-307", "tickets.toml", "the ticket tree's table file, one for each container"),
     ("MARSHL-CAP-309", ".bmad-loop/policy.toml", "a loop home's rendered bmad-loop policy, gitignored"),
     ("MARSHL-CAP-311", "*.user.toml", "BMAD's personal config files, gitignored by design"),
     (
-        "MARSHL-CAP-311",
-        "_bmad/method/scripts/tickets.py",
-        "upstream's ticket script, laid by v7 setup in steward Story 164.2",
-    ),
-    (
-        "MARSHL-CAP-312",
-        "_bmad/method/scripts/tickets.py",
-        "upstream's ticket script, laid by v7 setup in steward Story 164.2",
-    ),
-    # The fold (steward Story 164.4) carried each capability's v6 text into the initiative ticket unchanged. These
-    # names are v6 paths or files the move and marshal Story 139.17 retired; an ALLOW entry is the reason the guard
-    # tolerates each until the lead amends the capability through the memlog (that amendment makes the entry stale,
-    # and `test_every_allow_entry_is_still_carried` then fails until the entry is dropped).
-    # -- a v6 planning path whose file the fold moved to the initiative folder
-    (
-        "MARSHL-CAP-45",
-        "planning-artifacts/reviews/tea-equivalence-2026-09-07.md",
-        "v6 path in the folded text; the file is `reviews/tea-equivalence-2026-09-07.md` in marshal's initiative",
-    ),
-    (
         "MARSHL-CAP-74",
         "briefs/brief-pyforge-marshal-2026-07-25/brief.md",
-        "v6 destination of the brief this capability moved, kept as history; it sits in marshal's initiative folder",
-    ),
-    (
-        "MARSHL-CAP-299",
-        "_bmad-output/projects/pyforge-marshal/planning-artifacts/marshal-policy.toml",
-        "v6 path in the folded text; marshal's policy file is `marshal-policy.toml` in marshal's initiative folder",
+        "the destination of the brief this capability moved; it sits in marshal's initiative folder",
     ),
     (
         "MARSHL-CAP-135",
         "spec-39-4-*.md",
-        "v6 story-spec glob in the folded text; a v7 plan is `story-<slug>-plan.md` in its epic folder",
+        "a story-spec glob; a story's plan is `story-<slug>-plan.md` in its epic folder",
     ),
-    # -- a v6 skill file the v7 bmad-spec and bmad-build-auto skills no longer ship
-    (
-        "MARSHL-CAP-298",
-        "spec-template.md",
-        "the v6 spec template, named as the file the v7 skills no longer ship",
-    ),
-    (
-        "MARSHL-CAP-299",
-        ".claude/skills/bmad-spec/assets/spec-template.md",
-        "v6 skill file in the folded text; the v7 bmad-spec skill ships no template under `assets/`",
-    ),
-    (
-        "MARSHL-CAP-299",
-        ".claude/skills/bmad-build-auto/spec-template.md",
-        "v6 skill file in the folded text; no installed skill ships it, and the readiness standard is "
-        "`bmad-agent-dev`'s factory contract (`cli/challenge.py`, Story 141.1)",
-    ),
-    (
-        "MARSHL-CAP-310",
-        "_bmad/custom/bmad-build-auto.toml",
-        "the dated record of 2026-12-07 in the former text; the amendment of 2026-12-23 names the live home, "
-        "`_bmad/custom/bmad-agent-dev.toml` (Story 141.3)",
-    ),
-    (
-        "MARSHL-CAP-310",
-        ".agents/skills/bmad-build-auto/",
-        "the same dated record: the build skill's folder of that day; the amendment of 2026-12-23 names "
-        "`.agents/skills/bmad-agent-dev` (Story 141.3)",
-    ),
-    (
-        "MARSHL-CAP-310",
-        "spec-template.md",
-        "a file of the v6 bmad-build-auto skill, named as the behaviour marshal edited into it before the cutover",
-    ),
+    ("MARSHL-CAP-298", "spec-template.md", "a spec template no installed skill ships"),
+    ("MARSHL-CAP-310", "spec-template.md", "a spec template no installed skill ships"),
     (
         "MARSHL-CAP-310",
         "compile-epic-context.md",
-        "a file of the v6 bmad-build-auto skill, named as one of the two behaviours the cutover retires",
-    ),
-    # -- the active-project launcher under scripts/, removed with its two test modules by marshal Story 139.17
-    (
-        "MARSHL-CAP-76",
-        "scripts/bmad-switch",
-        "removed by marshal Story 139.17 (MARSHL-CAP-201); this line still names it: amend through the memlog",
-    ),
-    (
-        "MARSHL-CAP-201",
-        "scripts/bmad-switch",
-        "named as what marshal Story 139.17 removes, in the capability that records the removal",
-    ),
-    (
-        "MARSHL-CAP-278",
-        "scripts/bmad-switch",
-        "removed by marshal Story 139.17 (MARSHL-CAP-201); this line still names it: amend through the memlog",
-    ),
-    (
-        "MARSHL-CAP-278",
-        "tests/scripts/test_bmad_switch_hard_fail.py",
-        "a test module removed with the launcher by marshal Story 139.17: amend through the memlog",
+        "named as one of the two behaviours the cutover retires",
     ),
 )
 
@@ -376,6 +282,21 @@ def _retired_capabilities(id_map_text: str) -> frozenset[str]:
     )
 
 
+def _forbidden_terms() -> tuple[re.Pattern[str], ...]:
+    """The terms of ``canonical-names.toml``: no tracked file may hold one, and the name check that reads that file
+    reports each. A name that matches one is that check's to report, so this guard judges it neither way."""
+    data = tomllib.loads(_read_live(_NAMES_RELPATH))
+    patterns = tuple(re.compile(term["pattern"]) for term in data["term"])
+    assert patterns, f"{_NAMES_RELPATH} declares no term"
+    return patterns
+
+
+def _judged(found: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The unresolved names this guard reports: those that hold no term of ``canonical-names.toml``."""
+    terms = _forbidden_terms()
+    return [(capability, token) for capability, token in found if not any(term.search(token) for term in terms)]
+
+
 def _is_file_name(name: str) -> bool:
     stem, dot, extension = name.rpartition(".")
     return bool(dot) and extension in _KNOWN_EXTENSIONS and bool(stem.rsplit("/", 1)[-1])
@@ -463,7 +384,7 @@ def test_every_name_a_live_capability_carries_resolves_or_is_allowed(
     ticket_text: str, retired: frozenset[str], tree: _Tree
 ) -> None:
     allowed = {(capability, token) for capability, token, _reason in ALLOW}
-    offenders = [pair for pair in _unresolved(ticket_text, tree, retired) if pair not in allowed]
+    offenders = _judged([pair for pair in _unresolved(ticket_text, tree, retired) if pair not in allowed])
     assert offenders == [], (
         "capabilities name a file, script or check the tree does not hold (amend the text through the "
         "memlog, or add an ALLOW entry with its reason when the name is right by design): "
@@ -503,11 +424,16 @@ def test_a_retired_capability_and_a_templated_token_are_not_judged(tree: _Tree) 
     fixture = (
         "- MARSHL-CAP-3: `scripts/no_such_check.py` refreshed `data.js`.\n"
         "- MARSHL-CAP-4: `spec-<e>-<n>-*.md` and `python -m pyforge.doctor.sources <name>` are shapes; "
-        "`core/dispatch_retry.py:115` and `cli/spin.py::_latest_run_dir` resolve.\n"
+        "`core/dispatch_retry.py:115` and `cli/dispatch.py::dispatch_once` resolve.\n"
     )
 
     assert _unresolved(fixture, tree, frozenset({"MARSHL-CAP-3"})) == []
     assert _unresolved(fixture, tree) == [("MARSHL-CAP-3", "scripts/no_such_check.py"), ("MARSHL-CAP-3", "data.js")]
+
+
+def test_a_name_that_holds_a_forbidden_term_is_the_name_checks_to_report() -> None:
+    sample = "/".join(("archive", "docs", "gone.md"))
+    assert _judged([("MARSHL-CAP-1", sample), ("MARSHL-CAP-2", "docs/gone.md")]) == [("MARSHL-CAP-2", "docs/gone.md")]
 
 
 def test_the_id_map_retires_a_capability_by_its_marker_alone() -> None:

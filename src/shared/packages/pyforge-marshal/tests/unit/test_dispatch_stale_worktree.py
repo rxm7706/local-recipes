@@ -26,7 +26,6 @@ from pyforge.marshal.cli.dispatch import (
     _live_dispatch_story_keys,
     gather_dispatch_journal_facts,
     resolve_dispatch_session_verdict,
-    spin_loop_home_in_flight_conflict,
     station_finalize_pending_story,
     station_in_flight_conflict,
 )
@@ -307,26 +306,6 @@ def test_a_broken_worktree_that_still_exists_is_reported_in_the_evidence_never_r
     assert conflict is not None and conflict.code == "MRS-DISP-011"
     assert f"git facts unreadable for worktree {str(broken)!r}" in conflict.message
     assert "rev-parse HEAD failed" in conflict.message
-
-
-def test_the_spin_guard_forwards_the_stale_run_warning(stale) -> None:
-    repo, _run_dir, _worktree, _base = stale
-    advisories: list[Finding] = []
-
-    conflict = spin_loop_home_in_flight_conflict(
-        fs=LocalFs(),
-        vcs=GitVcs(),
-        process=_ReusedPids(),
-        harness=object(),  # no spin runs under this home: the harness is never asked
-        home=repo,
-        slug=_SLUG,
-        story_key="92.1",
-        effective_policy=_compose_policy(_SLUG),
-        preflight_advisories=advisories,
-    )
-
-    assert conflict is None
-    assert [finding.code for finding in advisories] == ["MRS-DISP-065"]
 
 
 def test_a_stale_run_is_listed_with_its_remedy(stale) -> None:

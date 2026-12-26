@@ -28,7 +28,7 @@ from pyforge.marshal.core import findings, verdict
 from pyforge.marshal.core.model import Verdict
 
 _PROJECT = "acme"
-_POLICY_RELPATH = Path("_bmad-output/projects") / _PROJECT / "planning-artifacts" / "marshal-policy.toml"
+_POLICY_RELPATH = Path("_bmad-output/projects") / _PROJECT / "marshal-policy.toml"
 _MARKER = "only-in-the-main-checkout.txt"
 
 # The spec's own example of a prefix with fewer than nine ancestors: eight parents, so the old

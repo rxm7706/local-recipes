@@ -192,7 +192,8 @@ def canonical_repo_root(repo_root: Path) -> Path:
 
 
 def planning_specs_dir(repo_root: Path, slug: str) -> Path:
-    return canonical_repo_root(repo_root) / "_bmad-output" / "projects" / slug / "planning-artifacts" / "specs"
+    """The folder a project with no ticket breakdown keeps its story files in (``ticket_initiative``)."""
+    return canonical_repo_root(repo_root) / "_bmad-output" / "projects" / slug / "specs"
 
 
 def execution_rel(slug: str) -> Path:
@@ -222,10 +223,10 @@ _TICKETS_TOML = "tickets.toml"
 
 def ticket_initiative(repo_root: Path, slug: str) -> Path | None:
     """The station's initiative folder in the canonical checkout when the ticket tree holds it, else ``None`` (a
-    checkout from before the move, whose dispatch still reads a tracked v6 story spec). Marshal Stories 139.4 and
+    project whose stories are files of ``planning_specs_dir``). Marshal Stories 139.4 and
     139.2: the tree decides, no flag. The initiative holds the station's tickets when it holds a breakdown -- its own
     ``tickets/tickets.toml`` or an epic's -- since ``tickets.py find`` resolves a reference only through one; a folder
-    with none (a plan written before any breakdown) leaves the v6 path in place."""
+    with none (a plan written before any breakdown) is such a project."""
     try:
         folder = planning_store.initiative_dir(canonical_repo_root(repo_root), slug)
     except planning_store.PlanningStoreError:
@@ -264,16 +265,16 @@ def ticket_file_in_worktree(worktree: Path, slug: str, ref: str, mapped: Path) -
 
 def ticket_row(repo_root: Path, slug: str, story: str) -> ticket_tree.TicketRow | None:
     """The row ``pyforge.core.ticket_tree.read_statuses`` gives for ``story`` in ``slug``'s initiative in the canonical
-    checkout: a key written before the move resolves through the initiative's ``v6_key``, any other form is read as
-    the reference it normalizes to, as the launch resolves it. ``None`` when the initiative holds no breakdown (a
-    checkout from before the move), no ticket answers ``story``, or the tree cannot be read. Starts no process.
+    checkout: a ledger key resolves through the initiative's ``v6_key``, any other form is read as
+    the reference it normalizes to, as the launch resolves it. ``None`` when the initiative holds no breakdown,
+    no ticket answers ``story``, or the tree cannot be read. Starts no process.
     Marshal Story 139.28."""
     if ticket_initiative(repo_root, slug) is None:
         return None
     root = canonical_repo_root(repo_root)
     try:
-        v6 = ticket_tree.v6_keys(root, slug)
-        ref = v6[story] if story in v6 else render_feed_key(normalize(story))
+        by_ledger_key = ticket_tree.v6_keys(root, slug)
+        ref = by_ledger_key[story] if story in by_ledger_key else render_feed_key(normalize(story))
         rows = ticket_tree.read_statuses(root, slug)
     except ticket_tree.TicketTreeError, planning_store.PlanningStoreError, ValueError:
         return None
@@ -379,13 +380,13 @@ def relocated_spec_path(spec_path: Path, repo_root: Path, worktree: Path) -> Pat
     return wt / relative
 
 
-#: Story 83.8: ``bmad-build-auto`` step-01 routes on story-spec frontmatter and
+#: Story 83.8: the build routes on story-spec frontmatter and
 #: HALTs on ``backlog``; ledger mints at ``backlog`` anyway. Dispatch rewrites
 #: only the worktree copy before launch. Both spellings are the status table's (Story 139.11).
-_BMAD_BUILD_AUTO_LAUNCH_SPEC_STATUS = ticket_status.READY_FOR_DEV
+_LAUNCH_SPEC_STATUS = ticket_status.READY_FOR_DEV
 
 
-def rewrite_worktree_spec_status_for_bmad_build_auto(text: str) -> tuple[str, dict[str, str] | None]:
+def rewrite_worktree_spec_status_for_launch(text: str) -> tuple[str, dict[str, str] | None]:
     """Return ``text`` with a lone ``status: backlog`` rewritten for harness launch.
 
     Pure (AD-4). When the frontmatter reads ``backlog``, returns the same body
@@ -395,17 +396,17 @@ def rewrite_worktree_spec_status_for_bmad_build_auto(text: str) -> tuple[str, di
     status = parse_spec_status(text)
     if ticket_status.row(status) is not ticket_status.TABLE[ticket_status.BACKLOG]:
         return text, None
-    rewritten = set_spec_status(text, _BMAD_BUILD_AUTO_LAUNCH_SPEC_STATUS)
+    rewritten = set_spec_status(text, _LAUNCH_SPEC_STATUS)
     if rewritten == text:
         return text, None
-    return rewritten, {"from": ticket_status.BACKLOG, "to": _BMAD_BUILD_AUTO_LAUNCH_SPEC_STATUS}
+    return rewritten, {"from": ticket_status.BACKLOG, "to": _LAUNCH_SPEC_STATUS}
 
 
 def expected_story_spec_glob(repo_root: Path, slug: str, story: str) -> str | None:
     """The tracked spec glob operators must author (Story 28.19, CAP-2).
 
     Returns a repo-root-relative ``spec-<e>-<n>-*.md`` path under the
-    station's ``planning-artifacts/specs/`` tree, or ``None`` when ``story``
+    project's ``planning_specs_dir``, or ``None`` when ``story``
     does not parse as a story key.
     """
     try:
@@ -445,7 +446,7 @@ def resolve_dispatch_model_with_retry_escalation(
     Story 33.6 (spec-adaptive-model-tiering CAP-2 on factory dispatch):
     when ``prior_failed_attempts`` reaches ``max_dev_attempts``, the dev-stage
     model is floor-raised to the review-tier model from the tier map — never
-    a downgrade, never a spin-style on-disk policy.toml write.
+    a downgrade, never an on-disk policy.toml write.
     """
     from .dispatch_retry import (
         apply_dispatch_retry_floor_raise,

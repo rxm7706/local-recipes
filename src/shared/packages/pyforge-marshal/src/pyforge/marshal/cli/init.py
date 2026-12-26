@@ -1,31 +1,16 @@
 """``marshal init`` (Stories 1.4/1.5, FR-1/FR-2/FR-3, AD-11/AD-21) --
 provisions an isolated loop home: a git worktree at
-``<loop-home-root>/<slug>`` on branch ``loop/<slug>``, carrying its own BMAD
-active-project marker (``_bmad/custom/.active-project``), the
-``_bmad-output/planning-artifacts`` and (Story 136.8) ``implementation-artifacts``
-symlinks, and a backlink from the home's gitignored Tier-3 execution-artifact store
+``<loop-home-root>/<slug>`` on branch ``loop/<slug>``, carrying the
+``_bmad-output/implementation-artifacts`` symlink (Story 136.8) and a backlink
+from the home's gitignored Tier-3 execution-artifact store
 (``_bmad-output/projects/<slug>/implementation-artifacts``) to the main
-checkout's canonical copy of the same path. Idempotent (AD-21,
-reconcile-then-act): each of the four steps (worktree, tier3_backlink,
-symlink, marker) is checked against real state via
+checkout's canonical copy of the same path. The branch names the home's
+project. Idempotent (AD-21, reconcile-then-act): each of the three steps
+(worktree, tier3_backlink, symlink) is checked against real state via
 ``ports.VcsPort``/``ports.FsPort`` before any write is attempted, so a
 re-run against an already-converged home performs zero writes and still
-exits 0.
-
-Ports this ``git worktree`` provisioning logic from ``scripts/bmad-loop-worktree``
-(the ``home_path``/``loop_home_root``/``provision`` functions) plus the
-marker/symlink primitives and ``ensure_tier3_backlink`` from
-the retired switch launcher into Marshal's own ``VcsPort``/``FsPort`` seam,
-rather than shelling out to either script -- see ``ports/vcs.py``/
-``ports/fs.py`` and the spec's Design Notes for why (the AD-11
-write-boundary meta-test needs every write observable through Marshal's own
-ports). Deliberately simplified relative to the reference scripts: no
-legacy sibling-repo layout (the spec's own Boundaries & Constraints -- "do
-not reinvent the sibling-repo layout"). The top-level
-``implementation-artifacts`` compatibility symlink (the launcher's
-separate ``repoint_links`` function, shared with ``planning-artifacts``)
-stayed out of Story 1.5's ``tier3_backlink`` scope; Story 136.8 ports it into
-the ``symlink`` step -- see the section that closes this module.
+exits 0. Every write goes through Marshal's own ports, so the AD-11
+write-boundary meta-test observes it.
 
 Slug shape validation reuses ``core.policy.is_valid_project_slug`` directly
 (a deliberate cross-module private import within this package, per the
@@ -41,17 +26,10 @@ against ``repo_root`` by ``git -C`` but against the CWD by ``LocalFs``,
 splitting the two writers across different homes).
 
 Ordering: the ``tier3_backlink`` step runs right after the in-home project
-gate and BEFORE the marker/symlink desync check (mirrors
-the retired switch launcher's own call order: ``ensure_tier3_backlink`` runs
-before ``repoint_links``) -- it is entirely independent of the
-``planning-artifacts`` marker/symlink pair and their desync guard, which
-stays scoped to that pair exactly as Story 1.4 left it. Within the
-marker/symlink pair, the DESYNC check runs before any write in this
-invocation (a prior partial failure left the two naming different slugs, or
-a symlink target this command never shaped -- ``MRS-INIT-003``, blocking);
-the symlink is written BEFORE the marker (mirrors the retired switch launcher's
-own ordering rationale -- the marker must never advance past a symlink that
-failed to move). Once provisioning begins, each of the four steps reports
+gate, and the ``symlink`` step after it, since the top-level link resolves
+through the nested backlink. A top-level link that names another project, or
+one this command never shaped, blocks before it is touched
+(``MRS-INIT-003``). Once provisioning begins, each of the three steps reports
 exactly one of ``done``/``skipped``/``failed`` in the envelope's
 ``data.steps``; an unattempted step (because an earlier step failed or
 blocked) reports ``failed`` too, since it did not converge either. The
@@ -62,7 +40,7 @@ carry no ``steps`` key at all.
 ``MRS-INIT-001`` (malformed slug, including slug shapes git rejects as a
 branch-name component) and ``MRS-INIT-002`` (unknown project) classify
 ``Verdict.UNEVALUABLE`` and are checked before any write is attempted --
--001 before any I/O at all. ``MRS-INIT-003`` (desync, or a top-level link that
+-001 before any I/O at all. ``MRS-INIT-003`` (a top-level link that
 names another project or was not shaped here), ``MRS-INIT-004`` (any
 git/filesystem operation failure, including resolving the repo root itself,
 plus the blocking in-home check that the provisioned tree really contains the
@@ -73,14 +51,14 @@ Story 1.6 adds a second, entirely READ-ONLY command in this same module,
 ``marshal homes`` (``add_homes_subparser``/``run_homes``, FR-4/FR-8): it
 takes no slug argument, auto-discovers every ``loop/<slug>`` worktree via
 ``VcsPort.list_worktrees``, gathers each home's (and the main checkout's
-own) marker/symlink/Tier-3-backlink state via ``FsPort``, and hands that
+own) top-level link and Tier-3-backlink state via ``FsPort``, and hands that
 plain data to the new pure ``core/status.py`` module, which computes the
 isolation checks and builds the response. ``run_homes`` performs the SAME
 kind of CLI-boundary I/O ``run_init`` does (``Path.cwd()``,
 ``repo_common_root``) but never writes -- proven by
 ``tests/meta/test_ad11_write_boundary.py``'s recording-fake extension.
 Its own three codes, ``MRS-HOMES-001`` (a home's or the main checkout's
-marker/symlink/branch-derived-slug agreement check failed), ``MRS-HOMES-002``
+top-level link and branch-derived slug disagree), ``MRS-HOMES-002``
 (a home's Tier-3 backlink realpath does not match its canonical store), and
 ``MRS-HOMES-003`` (a ``git``/filesystem operation failed while gathering
 state), all classify ``Verdict.ERROR`` -- see ``core/status.py``'s own
@@ -90,9 +68,9 @@ Design Notes for why this command lives here rather than in a new
 
 Story 1.7 adds a THIRD command in this same module, ``marshal preflight``
 (``add_preflight_subparser``/``run_preflight``, FR-7/FR-47/FR-52): given a
-provisioned loop home, it reports six presence/resolvability facts (harness
+provisioned loop home, it reports five presence/resolvability facts (harness
 binary + version, multiplexer backend, configured adapter + its binary,
-story-feed resolvability, each verify command's resolvability, and whether
+each verify command's resolvability, and whether
 ``main`` is checked out exactly once), copies the configured adapter's
 declared gitignored seed files into the home (real bytes, copy-when-absent,
 AD-21), and gates on the adapter's first-run acknowledgement -- recorded,
@@ -191,11 +169,11 @@ removed the orphaned registrations are pruned (``VcsPort.prune_worktrees``).
 
 Story 6.9 (tool-surface rendering and preflight probe, AD-43/the Q-11
 resolution) adds a new project-scoped write target to ``run_init`` -- NOT a
-sixth member of ``_STEP_NAMES``/``data.steps`` (that tuple stays the four
-original provisioning primitives), but a new sibling top-level ``data.
+member of ``_STEP_NAMES``/``data.steps`` (that tuple holds the three
+provisioning primitives), but a new sibling top-level ``data.
 mcp_json`` key, mirroring how Story 1.7's own seed-file copy step reports
 through ``data.seed_files`` rather than joining ``_STEP_NAMES``. After the
-marker step, ``run_init`` composes the project's policy (the SAME
+last step, ``run_init`` composes the project's policy (the SAME
 ``_read_project_policy``/``conventional_project_policy_path``/``policy.
 compose`` calls ``run_preflight`` already makes) and, via
 ``_render_mcp_json``, renders ``<home>/.mcp.json`` from the composed
@@ -262,7 +240,6 @@ from ..ports.fs import FsPort
 from ..ports.harness import HarnessPort
 from ..ports.mcp_probe import McpProbePort
 from ..ports.vcs import VcsPort, WorktreeEntry
-from ..scope import UNRECOGNIZED, verify_scope
 from ..seed.detect.findings import Severity as SeedSeverity
 from ..seed.model.manifest import ManifestError
 from ..seed.verbs.kit import run_kit as run_seed_kit
@@ -278,12 +255,8 @@ from .config import (
 
 ENV_MARSHAL_STATE_HOME = "MARSHAL_STATE_HOME"
 
-_STEP_NAMES: tuple[str, ...] = ("worktree", "tier3_backlink", "symlink", "marker")
+_STEP_NAMES: tuple[str, ...] = ("worktree", "tier3_backlink", "symlink")
 
-#: bmad_loop's own `ACTIONABLE_STATUSES` (sprintstatus.py) -- mirrored here
-#: rather than imported, matching this module's existing AD-3 discipline of
-#: never reaching into `bmad_loop` internals directly (only via `HarnessPort`).
-_PREFLIGHT_ACTIONABLE_STATUSES = frozenset({"backlog", "ready-for-dev"})
 
 #: Story 28.3: the seed subsystem's HARD/DRIFT/INFO ladder projected onto
 #: this envelope's own presentational ERROR/WARN/INFO one. Total over
@@ -308,9 +281,8 @@ def add_init_subparser(subparsers: argparse._SubParsersAction) -> None:
         description=(
             "Idempotently provisions a git worktree at "
             "<loop-home-root>/<slug> on branch loop/<slug>, with its own "
-            "active-project marker, planning-artifacts and implementation-artifacts "
-            "symlinks, and a backlink from its gitignored Tier-3 implementation-artifacts "
-            "store to the main checkout's canonical copy. "
+            "implementation-artifacts symlink, and a backlink from its gitignored "
+            "Tier-3 implementation-artifacts store to the main checkout's canonical copy. "
             "Re-running against an already-converged home performs zero "
             "writes and exits 0."
         ),
@@ -333,10 +305,10 @@ def add_homes_subparser(subparsers: argparse._SubParsersAction) -> None:
         help="List every discovered loop home and verify isolation (FR-4/FR-8).",
         description=(
             "Auto-discovers every loop/<slug> git worktree, verifies each "
-            "home's marker/symlink/branch-derived slug agree and its "
+            "home's top-level link and branch-derived slug agree and its "
             "Tier-3 backlink resolves to the canonical store, and reports "
-            "the main checkout's own marker/symlink self-consistency. "
-            "Read-only -- never writes a marker, symlink, or backlink."
+            "the main checkout's own top-level link. "
+            "Read-only -- never writes a symlink or backlink."
         ),
     )
     parser.add_argument(
@@ -372,89 +344,14 @@ def _home_path(slug: str) -> Path:
     return _loop_home_root() / slug
 
 
-def _mrs_init_003_from_scope_drift(
-    home: Path,
-    slug: str,
-    drift: object,
-    planning_link: Path,
-) -> Finding | None:
-    """Map ``verify_scope`` drift to a blocking MRS-INIT-003, or None to allow.
-
-    Story 20.7 / FR-190 CAP-2+CAP-3: the sole triangle check is ``verify_scope``.
-    Init still allows *partial* homes (empty or only one corner set) so first
-    provision can converge; it refuses (1) unrecognized planning-symlink shapes
-    that already exist, (2) internal disagreement among recognized corners, and
-    (3) marker+planning agreement on a slug other than the one requested
-    (DW-1-4-2 blind spot (2) — no silent reconcile of a repurposed home).
-    """
-    marker = drift.marker
-    planning = drift.planning_artifacts
-    implementation = drift.implementation_artifacts
-
-    if planning == UNRECOGNIZED and planning_link.is_symlink():
-        try:
-            raw = planning_link.readlink()
-        except OSError:
-            raw = None
-        return Finding(
-            code="MRS-INIT-003",
-            severity=Severity.ERROR,
-            message=(
-                f"unrecognized planning-artifacts symlink target "
-                f"{str(raw)!r} in {home} -- expected "
-                "projects/<slug>/planning-artifacts; refusing to "
-                "repoint a link this command did not shape; resolve "
-                "by hand before re-running"
-            ),
-            path=str(planning_link),
-        )
-
-    recognized = [value for value in (marker, planning, implementation) if value != UNRECOGNIZED]
-    if len(set(recognized)) > 1:
-        return Finding(
-            code="MRS-INIT-003",
-            severity=Severity.ERROR,
-            message=(
-                f"marker/symlink desync in {home}: marker={marker!r}, "
-                f"planning-artifacts={planning!r}, "
-                f"implementation-artifacts={implementation!r} "
-                f"(expected {slug!r}) -- a prior partial failure left them "
-                "disagreeing; resolve by hand before re-running"
-            ),
-            path=str(home),
-        )
-
-    if marker != UNRECOGNIZED and planning != UNRECOGNIZED and marker == planning and marker != slug:
-        return Finding(
-            code="MRS-INIT-003",
-            severity=Severity.ERROR,
-            message=(
-                f"home {home} is scoped to {marker!r} (marker and "
-                "planning-artifacts agree) but init requested "
-                f"{slug!r} -- refusing to silently reconcile a "
-                "repurposed home; resolve by hand before re-running"
-            ),
-            path=str(home),
-        )
-
-    return None
-
-
-def _slug_from_marker(text: str | None) -> str | None:
-    if text is None:
-        return None
-    value = text.strip()
-    return value or None
-
-
-def _slug_from_symlink_target(target: Path | None, name: str = "planning-artifacts") -> str | None:
-    """Parse ``projects/<slug>/<name>`` (mirrors the retired switch launcher's
-    ``read_link_slugs``; ``name`` is the top-level link read) -- any other
-    shape (missing, absolute, wrong depth) is unrecognized, not a slug."""
+def _slug_from_symlink_target(target: Path | None) -> str | None:
+    """Parse ``projects/<slug>/implementation-artifacts``, the target of a
+    home's top-level link -- any other shape (missing, absolute, wrong depth)
+    is unrecognized, not a slug."""
     if target is None:
         return None
     parts = target.parts
-    if len(parts) == 3 and parts[0] == "projects" and parts[2] == name:
+    if len(parts) == 3 and parts[0] == "projects" and parts[2] == "implementation-artifacts":
         return parts[1]
     return None
 
@@ -686,23 +583,18 @@ def run_init(
         return _emit(args, data, findings)
     data["repo_root"] = str(repo_root)
 
-    # Checks the planning-artifacts subdirectory itself, not just its parent
-    # project dir (review finding: checking only the parent let a project
-    # missing planning-artifacts pass this gate, and the symlink step below
-    # would then happily create a DANGLING link -- mirrors
-    # the retired switch launcher's own repoint_links, which validates each
-    # symlink's target directory before ever writing the link). This is the
-    # cheap fail-fast against the MAIN CHECKOUT's working tree; the
-    # authoritative gate against the tree the symlink actually resolves in
-    # (the home's own checkout) runs after the worktree step below.
-    planning_dir = repo_root / "_bmad-output" / "projects" / slug / "planning-artifacts"
-    if not fs.is_dir(planning_dir):
+    # The project's own folder, tracked in the repository. This is the cheap
+    # fail-fast against the MAIN CHECKOUT's working tree; the authoritative
+    # gate against the tree the links actually resolve in (the home's own
+    # checkout) runs after the worktree step below.
+    project_dir = repo_root / "_bmad-output" / "projects" / slug
+    if not fs.is_dir(project_dir):
         findings.append(
             Finding(
                 code="MRS-INIT-002",
                 severity=Severity.ERROR,
-                message=(f"no such BMAD project: {slug!r} -- {planning_dir} does not exist in the main checkout"),
-                path=str(planning_dir),
+                message=(f"no such BMAD project: {slug!r} -- {project_dir} does not exist in the main checkout"),
+                path=str(project_dir),
             )
         )
         return _emit(args, data, findings)
@@ -734,7 +626,7 @@ def run_init(
         # deleted by hand rather than via `git worktree remove` (this repo's
         # own history has hit exactly that -- a failed removal still
         # de-registers). Trusting git's record alone would silently write
-        # the marker/symlink into a phantom, non-functioning path.
+        # the links into a phantom, non-functioning path.
         if not fs.is_dir(home):
             findings.append(
                 _op_failed_finding(
@@ -763,21 +655,21 @@ def run_init(
             findings.append(_op_failed_finding(str(exc)))
             return _emit(args, data, findings)
 
-    # --- in-home project gate: BLOCKING, before the symlink can dangle ------
-    # The pre-flight above checked the MAIN CHECKOUT's tree, but the symlink
-    # written below resolves inside the HOME's tree -- content from a fresh
+    # --- in-home project gate: BLOCKING, before a link is written -----------
+    # The pre-flight above checked the MAIN CHECKOUT's tree, but the links
+    # written below resolve inside the HOME's tree -- content from a fresh
     # mint of `main` or a pre-existing loop/<slug> branch, either of which
     # can lack the project even when the main checkout has it (review
     # finding: an uncommitted brand-new project -- exactly when init first
-    # runs -- passed the pre-flight and exited 0 with a DANGLING symlink).
-    home_planning_dir = home / "_bmad-output" / "projects" / slug / "planning-artifacts"
-    if not fs.is_dir(home_planning_dir):
+    # runs -- passed the pre-flight).
+    home_project_dir = home / "_bmad-output" / "projects" / slug
+    if not fs.is_dir(home_project_dir):
         findings.append(
             _op_failed_finding(
                 f"the home's checked-out tree has no _bmad-output/projects/"
-                f"{slug}/planning-artifacts (looked at {home_planning_dir}) "
+                f"{slug} (looked at {home_project_dir}) "
                 "-- the project exists in the main checkout but not in the "
-                "tree the symlink would resolve in (uncommitted project, or "
+                "tree the links would resolve in (uncommitted project, or "
                 f"a stale {branch} branch); commit the project to main (or "
                 "update the loop branch) and re-run"
             )
@@ -786,10 +678,8 @@ def run_init(
 
     # --- step: tier3_backlink (Story 1.5) ------------------------------------
     # Symlinks the home's gitignored Tier-3 store to the main checkout's
-    # canonical copy at the same repo-relative path (ports
-    # the retired switch launcher's ensure_tier3_backlink). Runs before the
-    # marker/symlink pair below and is entirely independent of their desync
-    # guard -- this backlink has its own convergence check.
+    # canonical copy at the same repo-relative path. Runs before the
+    # top-level link below, which resolves through it.
     canonical = repo_root / "_bmad-output" / "projects" / slug / "implementation-artifacts"
     local = home / "_bmad-output" / "projects" / slug / "implementation-artifacts"
     try:
@@ -808,9 +698,8 @@ def run_init(
             # A real (non-symlink) directory already sits at `local` -- only
             # a STALE EMPTY one may be cleared to make way for the backlink;
             # a real, non-empty one is a safe refusal (MRS-INIT-005), not a
-            # failure (mirrors ensure_tier3_backlink's own any(iterdir())
-            # check, plus this repo's own live incident: a BMAD write-skill
-            # populated the local Tier-3 path before the backlink existed).
+            # failure: a consumer may have written Tier-3 state there before
+            # the backlink existed.
             try:
                 removed = fs.remove_empty_dir(local)
             except FsError as exc:
@@ -842,48 +731,22 @@ def run_init(
             findings.append(_op_failed_finding(str(exc)))
             return _emit(args, data, findings)
 
-    # --- scope check: BLOCKING via sole verify_scope primitive (Story 20.7) ---
-    marker_path = home / "_bmad" / "custom" / ".active-project"
-    link_path = home / "_bmad-output" / "planning-artifacts"
-
-    drift = verify_scope(home, slug)
-    if drift is not None:
-        blocked = _mrs_init_003_from_scope_drift(home, slug, drift, link_path)
-        if blocked is not None:
-            findings.append(blocked)
-            return _emit(args, data, findings)
-
-    # FsPort reads still drive skip/write for this invocation's FakeFs/real seam.
+    # --- step: symlink, the top-level link (Story 136.8) ------------------------
     try:
-        marker_slug = _slug_from_marker(fs.read_text(marker_path))
-        pending_links, blocked = _plan_top_level_links(fs, home, slug)
+        pending_link, blocked = _plan_top_level_link(fs, home, slug)
     except FsError as exc:
-        findings.append(_op_failed_finding(f"reading marker/symlink state: {exc}"))
+        findings.append(_op_failed_finding(f"reading top-level link state: {exc}"))
         return _emit(args, data, findings)
-    if blocked is not None:  # Story 136.8: refused before a link or the marker is written
+    if blocked is not None:  # refused before the link is written
         findings.append(blocked)
         return _emit(args, data, findings)
-
-    # --- step: symlink (both top-level links), written BEFORE the marker ------
-    # planning-artifacts, then (Story 136.8) implementation-artifacts.
     try:
-        for pending_path, pending_target in pending_links:
-            fs.repoint_symlink_atomic(pending_path, pending_target)
-        steps["symlink"] = "done" if pending_links else "skipped"
+        if pending_link is not None:
+            fs.repoint_symlink_atomic(*pending_link)
+        steps["symlink"] = "skipped" if pending_link is None else "done"
     except FsError as exc:
         findings.append(_op_failed_finding(str(exc)))
         return _emit(args, data, findings)
-
-    # --- step: marker -----------------------------------------------------------
-    if marker_slug == slug:
-        steps["marker"] = "skipped"
-    else:
-        try:
-            fs.write_text_atomic(marker_path, slug + "\n")
-            steps["marker"] = "done"
-        except FsError as exc:
-            findings.append(_op_failed_finding(str(exc)))
-            return _emit(args, data, findings)
 
     # --- mcp.json render (Story 6.9, AD-43): seed-not-overwrite, identical
     # to adapter seeds (Story 1.7) -- policy-declared MCP servers rendered
@@ -891,7 +754,7 @@ def run_init(
     # the SAME project policy run_preflight composes (never
     # ~/.claude.json -- AD-43's own hard constraint: the user-scoped
     # registry is never read as authority and never written). A failure
-    # here (MRS-INIT-004) reports but does not undo the four steps above,
+    # here (MRS-INIT-004) reports but does not undo the three steps above,
     # which have already converged.
     mcp_project_data: Mapping[str, object] = {}
     mcp_policy_path = conventional_project_policy_path(slug)
@@ -978,18 +841,15 @@ def _gather_home_facts(entry: WorktreeEntry, repo_root: Path, fs: FsPort) -> sta
     discovery filter before this is ever called."""
     assert entry.branch is not None  # narrows for the type checker; see docstring
     slug = entry.branch.removeprefix("loop/")
-    marker_path = entry.path / "_bmad" / "custom" / ".active-project"
-    link_path = entry.path / "_bmad-output" / "planning-artifacts"
+    link_path = entry.path / "_bmad-output" / "implementation-artifacts"
     tier3_local_path = entry.path / "_bmad-output" / "projects" / slug / "implementation-artifacts"
     tier3_canonical_path = repo_root / "_bmad-output" / "projects" / slug / "implementation-artifacts"
 
-    marker_text = fs.read_text(marker_path)
     symlink_target = fs.read_symlink_target(link_path)
-    # A real (non-symlink) directory or file at the planning-artifacts path
-    # is NOT "symlink absent" -- it means writes no longer reach the
-    # canonical project tree. Same occupancy distinction as the Tier-3 probe
-    # below, applied to the OTHER symlink this command checks (review
-    # finding: previously read as benign absence).
+    # A real (non-symlink) directory or file at the top-level link's path is
+    # NOT "symlink absent" -- it means writes there never reach the canonical
+    # Tier-3 store. Same occupancy distinction as the Tier-3 probe below,
+    # applied to the OTHER symlink this command checks (review finding).
     link_occupied = symlink_target is None and fs.exists(link_path)
     # Genuinely NOTHING at the local Tier-3 path (no symlink, no directory,
     # no file) has no realpath worth comparing -- None mirrors "absence is
@@ -1017,7 +877,6 @@ def _gather_home_facts(entry: WorktreeEntry, repo_root: Path, fs: FsPort) -> sta
     return status.HomeFacts(
         path=entry.path,
         branch=entry.branch,
-        marker_text=marker_text,
         symlink_target=symlink_target,
         tier3_local_realpath=tier3_local_realpath,
         tier3_canonical_realpath=tier3_canonical_realpath,
@@ -1031,19 +890,15 @@ def _gather_main_checkout_facts(main_entry: WorktreeEntry, repo_root: Path, fs: 
     built from ``repo_root`` (not ``main_entry.path``) -- both name the same
     directory, but ``repo_root`` is this module's one authoritative value for
     it everywhere else."""
-    marker_path = repo_root / "_bmad" / "custom" / ".active-project"
-    link_path = repo_root / "_bmad-output" / "planning-artifacts"
-    marker_text = fs.read_text(marker_path)
+    link_path = repo_root / "_bmad-output" / "implementation-artifacts"
     symlink_target = fs.read_symlink_target(link_path)
     # Same occupancy probe as _gather_home_facts (review finding): a real
-    # directory materialized where the main checkout's planning-artifacts
-    # symlink belongs is the hand-configuration state the two-way rule
-    # exists to name, not benign absence.
+    # directory materialized where the main checkout's top-level link belongs
+    # is hand configuration, not benign absence.
     link_occupied = symlink_target is None and fs.exists(link_path)
     return status.MainCheckoutFacts(
         path=repo_root,
         branch=main_entry.branch,
-        marker_text=marker_text,
         symlink_target=symlink_target,
         link_occupied=link_occupied,
     )
@@ -1340,9 +1195,9 @@ def _shared_git_state_findings(vcs: VcsPort, home: Path) -> tuple[list[Finding],
 
 
 def _home_currency_findings(vcs: VcsPort, home: Path, slug: str) -> tuple[list[Finding], dict]:
-    """S-1.12 (FR-180): is this loop home CURRENT with main before we spin it?
+    """S-1.12 (FR-180): is this loop home CURRENT with main before a run starts in it?
 
-    Preflight is the chokepoint every spin passes through, which is why the check
+    Preflight is the chokepoint every run passes through, which is why the check
     lives here and not only in the landing path. S-4.12 makes a LANDING leave the
     home current -- but a landing done by hand (`gh pr merge`, as every landing on
     2026-08-09 was) never runs that code, so relying on it alone leaves the hole
@@ -1389,7 +1244,7 @@ def _home_currency_findings(vcs: VcsPort, home: Path, slug: str) -> tuple[list[F
                 severity=Severity.ERROR,
                 message=(
                     f"loop home {slug!r} is BEHIND main ({head[:10]} vs {main_sha[:10]}) "
-                    f"-- spinning now would run stories against a stale baseline and "
+                    f"-- a run now would work stories against a stale baseline and "
                     f"the spec-surface guard would silently stop biting (measured "
                     f"2026-08-09: a current home self-reconciled 4/4, a stale one 0/3, "
                     f"with nothing reported). Fix: git -C {home} merge --ff-only "
@@ -1674,64 +1529,12 @@ def run_preflight(
     data["adapter"] = {"name": adapter_name, "binary_present": adapter_present}
 
     # --- story feed -------------------------------------------------------------
-    # Story 139.7 (MARSHL-CAP-309): while the loop homes are
-    # parked the story feed bmad-loop reads no longer exists, so its check and
-    # the Tier-3 drift check it gates give way to the one parked finding (WARN:
-    # a parked, otherwise sound home exits 0).
-    feed_error: str | None = None
-    if status.LOOP_HOMES_PARKED:
+    # Story 139.7 (MARSHL-CAP-309): the released bmad-loop reads a story feed
+    # the ticket tree does not write, so a parked home has none to check. The
+    # one parked finding says so (WARN: a parked, otherwise sound home exits 0).
+    if not status.TICKET_MODE_VERIFIED:
         data["story_feed"] = {"parked": True, "reason": status.PARKED_REASON}
         findings.append(status.parked_finding())
-    else:
-        feed_error = harness.story_feed_error(home)
-        data["story_feed"] = {"resolvable": feed_error is None, "error": feed_error}
-        if feed_error is not None:
-            findings.append(Finding(code="MRS-PREFLIGHT-005", severity=Severity.ERROR, message=feed_error))
-
-    # --- Tier-3 feed drift against the tracked ledger (2026-09-10) ---------------
-    # `story_feed_error`/`story_feed_keys` above only prove the Tier-3
-    # `sprint-status.yaml` bmad-loop reads PARSES -- they say nothing about
-    # whether it still agrees with the TRACKED `sprint-status-ledger.yaml`
-    # `marshal factory dispatch` reads instead. Nothing
-    # keeps the two in sync automatically (`marshal refresh` now
-    # regenerates the Tier-3 copy, but a spin between refreshes, or a
-    # ledger edited by hand, can still drift). A stale Tier-3 copy is not an
-    # error there -- it just silently omits stories, so `bmad-loop run`
-    # reports "no actionable stories" with no error at all. Live incident
-    # 2026-09-10: pyforge-mason's Tier-3 copy sat 4 days stale, missing two
-    # whole epics, before this check existed. WARN, never blocking --
-    # `marshal refresh` is the fix, this is only the smoke detector.
-    if not status.LOOP_HOMES_PARKED and feed_error is None and repo_root is not None:
-        project_dir = repo_root / "_bmad-output" / "projects" / slug
-        ledger_path = project_dir / "planning-artifacts" / "sprint-status-ledger.yaml"
-        try:
-            ledger_raw = harness.ledger_story_statuses(ledger_path)
-            tier3_raw = harness.ledger_story_statuses(project_dir / "implementation-artifacts" / "sprint-status.yaml")
-        except HarnessError:
-            ledger_raw = tier3_raw = ()
-        if ledger_raw or tier3_raw:
-            ledger_actionable = {k for k, v in ledger_raw if v in _PREFLIGHT_ACTIONABLE_STATUSES}
-            tier3_actionable = {k for k, v in tier3_raw if v in _PREFLIGHT_ACTIONABLE_STATUSES}
-            missing = sorted(ledger_actionable - tier3_actionable)
-            data["story_feed"]["tier3_drift"] = missing
-            if missing:
-                findings.append(
-                    Finding(
-                        code="MRS-PREFLIGHT-016",
-                        severity=Severity.WARN,
-                        message=(
-                            f"sprint-status.yaml (Tier-3) is stale against the "
-                            f"tracked ledger: {len(missing)} actionable "
-                            f"stor{'y is' if len(missing) == 1 else 'ies are'} "
-                            f"missing (e.g. {missing[0]!r}) -- "
-                            "`marshal factory spin` will silently see fewer "
-                            "stories than `marshal factory dispatch` does. "
-                            "Run `marshal refresh --project "
-                            f"{slug}` to regenerate it."
-                        ),
-                        path=str(ledger_path),
-                    )
-                )
 
     # --- verify commands ---------------------------------------------------------
     verify_entries: list[dict[str, object]] = []
@@ -2066,11 +1869,7 @@ def _render_text_preflight(data: Mapping[str, object], findings: tuple[Finding, 
         adapter = data["adapter"]
         lines.append(f"adapter: name={adapter['name']!r} binary_present={adapter['binary_present']}")
     if "story_feed" in data:
-        story_feed = data["story_feed"]
-        if story_feed.get("parked"):
-            lines.append(f"story_feed: parked ({status.PARKED_CODE})")
-        else:
-            lines.append(f"story_feed: resolvable={story_feed['resolvable']} error={story_feed['error']!r}")
+        lines.append(f"story_feed: parked ({status.PARKED_CODE})")
     if "verify_commands" in data:
         lines.append("verify_commands:")
         for entry in data["verify_commands"]:
@@ -2225,7 +2024,7 @@ def _teardown_op_failed_finding(message: str) -> Finding:
 # a hard finding at fold time"). One `observation` entry per abandoned key,
 # written to the CANONICAL Tier-3 store (never the home's own local
 # backlink, which is about to be removed by this same invocation) so it
-# survives teardown -- mirrors cli/spin.py's own mint-then-append protocol
+# survives teardown -- mirrors cli/loop_run.py's own mint-then-append protocol
 # (AD-25/AD-28/AD-30), scoped to a single fresh "run" representing this
 # teardown's own abandonment event (there is no pre-existing run this event
 # belongs to -- teardown is not itself a story run).
@@ -2245,7 +2044,7 @@ _UNDETERMINED_ABANDON_TOKEN = "UNDETERMINED"
 
 def _abandon_writer_id() -> str:
     """A fresh, process-scoped, filesystem-safe writer id -- mirrors
-    ``cli/spin.py::_writer_id``'s identical rationale, scoped to this
+    ``cli/loop_run.py::_writer_id``'s identical rationale, scoped to this
     module's own caller."""
     return f"teardown-{os.getpid()}"
 
@@ -2263,7 +2062,7 @@ def _abandon_format_entry_ts(moment: datetime) -> str:
 
 
 def _append_abandonment_journal_entry(fs: FsPort, run_dir: Path, entry, *, fsync: bool) -> None:
-    """Mirrors ``cli/spin.py::_append_entry``'s own write path exactly
+    """Mirrors ``cli/loop_run.py::_append_entry``'s own write path exactly
     (AD-30: sidecar-if-any BEFORE the line that references it, then the
     line itself)."""
     prepared = prepare_for_write(entry)
@@ -2729,7 +2528,7 @@ def run_teardown(
             )
         # Name the path the checks and the removal actually operate on --
         # git's registered location when one exists (follow-up review
-        # finding: the headline previously named the merely COMPUTED
+        # finding: the headline must not name the merely COMPUTED
         # `home` even in the moved-home case where the two disagree and
         # every operation targets git's truth).
         refusal_target = worktree_path if worktree_path is not None else home
@@ -2851,97 +2650,72 @@ def _emit_teardown(args: argparse.Namespace, data: dict[str, object], findings: 
 
 
 # =====================================================================
-# ``marshal init``'s two top-level links (Story 136.8, CAP-58; closes
-# ``DW-1-5-12``). The section sits below every other command on purpose:
-# the compiled ``pyforge-marshal`` skill cites this module's public
-# functions by line, and code added above them would move every citation.
+# ``marshal init``'s top-level link (Story 136.8, CAP-58). The section sits
+# below every other command on purpose: the compiled ``pyforge-marshal`` skill
+# cites this module's public functions by line, and code added above them would
+# move every citation.
 # =====================================================================
 
 
-def _plan_top_level_links(fs: FsPort, home: Path, slug: str) -> tuple[list[tuple[Path, Path]], Finding | None]:
+def _plan_top_level_link(fs: FsPort, home: Path, slug: str) -> tuple[tuple[Path, Path] | None, Finding | None]:
     """What ``run_init``'s ``symlink`` step still has to write in ``home``.
 
-    Returns ``(pending, refusal)``. ``pending`` lists the ``(link, target)``
-    pairs to write, ``planning-artifacts`` before ``implementation-artifacts``
-    (the retired switch launcher's own ``_ARTIFACT_LINKS`` order), and is empty on
-    a converged home; ``refusal`` is the finding that blocks the step, and
-    then nothing is pending. Reads only, through ``fs``; an ``FsError`` is the
-    caller's to report.
+    Returns ``(pending, refusal)``. ``pending`` is the ``(link, target)`` pair
+    to write, or ``None`` on a converged home; ``refusal`` is the finding that
+    blocks the step, and then nothing is pending. Reads only, through ``fs``;
+    an ``FsError`` is the caller's to report.
 
-    The ``implementation-artifacts`` link is new with Story 136.8. The
-    installed ``_bmad/bmm/config.yaml`` resolves ``implementation_artifacts``
-    to ``<home>/_bmad-output/implementation-artifacts``, so without it
-    bmad-loop finds no sprint status in a home ``init`` provisioned. It is
-    relative (``projects/<slug>/implementation-artifacts``, the form
-    ``verify_scope`` reads) and points at the nested Tier-3 backlink, which
-    exists by the time this runs.
-
-    Both links follow one rule (operator ruling, 2026-12-06): ``init`` only
-    ever CREATES one.
+    The link is ``<home>/_bmad-output/implementation-artifacts``, relative
+    (``projects/<slug>/implementation-artifacts``), and points at the nested
+    Tier-3 backlink, which exists by the time this runs. ``init`` only ever
+    CREATES it (operator ruling, 2026-12-06):
 
     * nothing there: pending;
     * a link that already names ``slug``: left alone, no write;
     * a link that names another project (scope drift), or one whose target
       this command never shaped (hand configuration): refused and never
-      repointed, ``MRS-INIT-003``, whatever the marker says. The desync guard
-      already refuses these when two recognized corners disagree; this covers
-      the partial homes that guard lets through, where writing the other
-      corners for ``slug`` would make the drift rather than report it. Before
-      the ruling a ``planning-artifacts`` link that named another project was
-      repointed in a home with no marker.
-
-    A real directory or file is where the two differ:
-
-    * at the ``implementation-artifacts`` path it is never deleted, moved or
-      replaced -- unlike the nested backlink step, not even an empty directory
-      is cleared, since a consumer that resolved the BMAD config before the
-      link existed may have written Tier-3 state there. The nested step's own
-      safe refusal, ``MRS-INIT-005``. ``exists`` follows a link, so it is
-      asked only after ``read_symlink_target`` found none: what it then sees
-      is real, never a dangling link;
-    * at the ``planning-artifacts`` path it is left as it always was: the
-      write is attempted and ``repoint_symlink_atomic`` itself refuses to
-      replace real content (``MRS-INIT-004``).
+      repointed, ``MRS-INIT-003``;
+    * a real directory or file: never deleted, moved or replaced -- unlike the
+      nested backlink step, not even an empty directory is cleared, since a
+      consumer may have written Tier-3 state there before the link existed.
+      The nested step's own safe refusal, ``MRS-INIT-005``. ``exists`` follows
+      a link, so it is asked only after ``read_symlink_target`` found none:
+      what it then sees is real, never a dangling link.
     """
     output = home / "_bmad-output"
-    pending: list[tuple[Path, Path]] = []
-    for name in ("planning-artifacts", "implementation-artifacts"):
-        link = output / name
-        expected = Path("projects") / slug / name
-        target = fs.read_symlink_target(link)
-        if target is None:
-            if name == "implementation-artifacts" and fs.exists(link):
-                if fs.is_dir(link):
-                    occupant = "directory"
-                    remedy = (
-                        f"it may hold Tier-3 state a consumer wrote there; move its contents into {output / expected} "
-                        "by hand, remove the then-empty directory, and re-run"
-                    )
-                else:
-                    occupant = "file"
-                    remedy = "move it aside by hand and re-run"
-                message = (
-                    f"{link} is a real {occupant}, not a symlink -- refusing to replace it with a link to "
-                    f"{expected}: {remedy}"
-                )
-                return [], Finding(code="MRS-INIT-005", severity=Severity.ERROR, message=message, path=str(link))
-            pending.append((link, expected))
-            continue
-        found = _slug_from_symlink_target(target, name)
-        if found == slug:
-            continue
-        if found is None:
-            message = (
-                f"unrecognized {name} symlink target {str(target)!r} at {link} -- expected {expected}; "
-                "refusing to repoint a link this command did not shape; resolve by hand before re-running"
+    link = output / "implementation-artifacts"
+    expected = Path("projects") / slug / "implementation-artifacts"
+    target = fs.read_symlink_target(link)
+    if target is None:
+        if not fs.exists(link):
+            return (link, expected), None
+        if fs.is_dir(link):
+            occupant = "directory"
+            remedy = (
+                f"it may hold Tier-3 state a consumer wrote there; move its contents into {output / expected} "
+                "by hand, remove the then-empty directory, and re-run"
             )
         else:
-            message = (
-                f"the {name} link at {link} names project {found!r} (target {str(target)!r}), but init requested "
-                f"{slug!r} -- scope drift; refusing to repoint it; resolve by hand before re-running"
-            )
-        return [], Finding(code="MRS-INIT-003", severity=Severity.ERROR, message=message, path=str(link))
-    return pending, None
+            occupant = "file"
+            remedy = "move it aside by hand and re-run"
+        message = (
+            f"{link} is a real {occupant}, not a symlink -- refusing to replace it with a link to {expected}: {remedy}"
+        )
+        return None, Finding(code="MRS-INIT-005", severity=Severity.ERROR, message=message, path=str(link))
+    found = _slug_from_symlink_target(target)
+    if found == slug:
+        return None, None
+    if found is None:
+        message = (
+            f"unrecognized implementation-artifacts symlink target {str(target)!r} at {link} -- expected {expected}; "
+            "refusing to repoint a link this command did not shape; resolve by hand before re-running"
+        )
+    else:
+        message = (
+            f"the implementation-artifacts link at {link} names project {found!r} (target {str(target)!r}), but init "
+            f"requested {slug!r} -- scope drift; refusing to repoint it; resolve by hand before re-running"
+        )
+    return None, Finding(code="MRS-INIT-003", severity=Severity.ERROR, message=message, path=str(link))
 
 
 # =====================================================================

@@ -45,16 +45,15 @@ def test_session_detects_shell_unavailable() -> None:
 
 
 def test_session_detects_harness_done() -> None:
-    log = "bmad-build-auto: implementation done for story 28.24"
+    log = "the build: implementation done for story 28.24"
     assert session_harness_reported_done_or_shell_unavailable(log)
     assert classify_finalize_trigger(log) is FinalizeTrigger.HARNESS_DONE
 
 
-@pytest.mark.parametrize("skill", ["bmad-agent-dev", "bmad-build-auto"])
-def test_a_log_that_names_the_build_skill_is_a_session_that_ran_it(skill: str) -> None:
+def test_a_log_that_names_the_build_skill_is_a_session_that_ran_it() -> None:
     """Marshal Story 141.1 (MARSHL-CAP-313): a dispatch launches `bmad-agent-dev`, so its name in a session's log is
-    the mark of a build session, as the deprecated alias's still is in the log of a run launched before the move."""
-    log = f"Ran {skill} for ticket 141.1."
+    the mark of a build session."""
+    log = "Ran bmad-agent-dev for ticket 141.1."
     assert session_harness_reported_done_or_shell_unavailable(log)
     assert classify_finalize_trigger(log) is FinalizeTrigger.HARNESS_DONE
 

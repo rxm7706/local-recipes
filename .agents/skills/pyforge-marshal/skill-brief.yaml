@@ -6,8 +6,7 @@ source_authority: internal
 language: python
 description: >
   Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch
-  (one story), factory spin (parked: it refuses while the loop homes are
-  parked), factory challenge (an EGM chain review), the context layer
+  (one story), factory challenge (an EGM chain review), the context layer
   (advisory, retrieve), fleet status, loop homes, detector check and Genesis
   seed. Use when running marshal factory / context / status / homes / check /
   seed, or working in src/shared/packages/pyforge-marshal/; for the gate, land
@@ -37,7 +36,7 @@ scope:
     - src/pyforge/marshal/cli/check.py
     - src/pyforge/marshal/cli/init.py
     - src/pyforge/marshal/cli/seed.py
-    - src/pyforge/marshal/cli/spin.py
+    - src/pyforge/marshal/cli/loop_run.py
     - src/pyforge/marshal/cli/dispatch.py
     - src/pyforge/marshal/cli/context.py
     - src/pyforge/marshal/cli/challenge.py
@@ -52,124 +51,74 @@ scope:
   notes: >
     spec-pyforge-unifying-strategy:CAP-15 compile for marshal. Public contract is the marshal CLI (AD-7).
     Portal django-marshal is out of scope. Do not wire bmad-loop ingest.
-    Scope widened 2026-11-01 (steward Story 29.4, EGM audit RUL-CL2): spin.py,
-    dispatch.py (where factory dispatch registers), context.py and challenge.py
-    carry the verbs AGENTS.md names; recompiled in place at 0.1.0.
-    Recompiled in place at 0.1.0 on 2026-11-12 (steward Story 29.5, EGM audit
-    2026-11-05): mcp/tools.py and mcp/server.py (the marshal-mcp tools),
-    seed/errors.py (the seed exit domain) and core/verdict.py (the frozen exit
-    domain) join the scope, and the station contract (contract.md) and
-    glossary.md are doc sources. Carry: pyforge marshal and marshal are one
-    CLI, the examples use the console script, personas the pyforge marshal
-    spelling (MAR-R-F1, MAR-R-F20, MAR-R-F47, in MANUAL:additional-notes);
-    factory challenge's prerequisites, paid session, exit codes and Tier-3
-    report path, pointing at glossary.md's Challenger vocabulary (MAR-R-F2,
-    MAR-R-F49, in MANUAL:additional-notes); what --audit reads after Stories
-    113.14..113.17; --section and --dream-section; run_challenge's line; the
-    context verbs; the marshal-mcp tools; both exit domains; what each MCP
-    face's runner runs and does not run.
-    Regenerated 2026-11-25 (steward Story 136.10, DW-steward-136-4-1). Carry:
-    generated text cites canopy:FR-13, canopy:FR-11,
+    Carry: cli/loop_run.py, cli/dispatch.py (where factory dispatch
+    registers), cli/context.py and cli/challenge.py carry the verbs AGENTS.md
+    names; mcp/tools.py and mcp/server.py are the marshal-mcp tools,
+    seed/errors.py the seed exit domain and core/verdict.py the frozen exit
+    domain; the station contract (contract.md) and glossary.md are doc sources,
+    cited at their place in the initiative's ticket tree (doc_urls).
+    pyforge marshal and marshal are one CLI: the examples use the console
+    script, personas the pyforge marshal spelling (in
+    MANUAL:additional-notes). Factory challenge's prerequisites, paid session,
+    exit codes and Tier-3 report path are there too, with the challenger-model
+    rule (no station session model) and the resolve rule: resolve writes the
+    report and nothing else, handing each accepted finding to bmad-agent-po.
+    Generated text cites canopy:FR-13, canopy:FR-11,
     spec-pyforge-unifying-strategy:CAP-15 and
     spec-pyforge-unifying-strategy:CAP-16 in qualified form, as the personas do.
-    Hand-edited 2026-11-28 (EGM sample S25, S29, S30). Carry: the description
-    above, verbatim, as the frontmatter description; MANUAL:additional-notes
-    keeps the challenger-model rule (no station session model; drift also
-    refuses a spin-session model) and the resolve rule (accepted gets a memlog
-    line, rejected stays in the report, then bmad-spec re-derives the Spec in
-    the same change).
-    Updated 2026-11-28 as 0.1.3 (marshal Story 131.1, EGM sample S59): every
-    provenance entry names its export at its source_line and every [AST:...]
-    anchor lands on a def or class; the hand-edited description and
-    MANUAL:additional-notes above are carried unchanged. Carry: a verb that
-    takes --json also takes --format {text,json}, and a verb that takes
-    --format text|json also takes --json (pyforge-core's align_json_options,
-    Story 144.1).
-    Updated 2026-11-30 as 0.1.4 (marshal Story 135.1, CAP-306): the harness
-    walk skips a dispatch profile with no hook_live_verified record
-    (MRS-DISP-068) before its binary check, and the citations into
-    cli/dispatch.py and core/verdict.py follow the moved source.
-    Re-anchored in place 2026-12-17 at 0.1.4 (after the change that made marshal
-    check read an advisory detector as a note, MRS-CHECK-006): six exports moved
-    in cli/check.py (add_check_subparser and run_check by 6 lines) and
-    core/verdict.py (classify, compute_verdict, exit_code_for and relay_exit_code
-    by 4), none added or removed. Carry: marshal check reports an advisory
-    detector as an INFO note naming its count, exit 0.
-    Updated 2026-12-17 as 0.1.5 (marshal Story 139.20, spec-pyforge-marshal
-    MARSHL-CAP-157, CAP-159, CAP-229, CAP-307, CAP-309 and CAP-312, after
-    Stories 139.1 to 139.19, 139.21 and 139.22). No station export is carried
-    over unread: the extract is read again over the whole scope. Carry: the
-    contract and the glossary are cited at their place in the initiative's
-    ticket tree (doc_urls), never at a v6 planning path; marshal reads which
-    stories exist, their order and their status from the station's initiative
-    in the ticket tree through pyforge.core.ticket_tree, never from epics.md,
-    a sprint feed or a tracked ledger twin, and a story is addressed as
-    <station>:<epic>.<entry> where one string carries both; factory dispatch
-    and drain launch one ticket on v7's build contract and read the result
-    from the plan's frontmatter; a landing marks the plan done through the
-    ticket tree, writes no feed, and can push the station's deferred-work
-    ledger to origin/main in a commit of its own; the loop homes are parked, so
-    factory spin, attach and resume stay listed and refuse with MRS-SPIN-019,
-    which names the reason and the condition that ends the park (a released
-    bmad-loop whose ticket mode marshal has verified against its harness
-    range, then one Story that proves factory spin in one home), marshal homes
-    and marshal status show each home as parked, marshal refresh still
-    fast-forwards a home and skips its policy render, and marshal preflight
-    reports the parked state in place of the story-feed check; marshal deploy
-    has three verbs, land-story, batch-pr and reconcile-completions (promote,
-    recover-spec and refresh-feed are retired, and so is planning
-    chain-regenerate); marshal status --reconcile-ledger compares the plans
+    Every provenance entry names its export at its source_line, every
+    [AST:...] anchor lands on a def or class, and each [SRC:...] citation of
+    pyproject.toml lands on the setting its text names.
+    A verb that takes --json also takes --format {text,json}, and a verb that
+    takes --format text|json also takes --json (pyforge-core's
+    align_json_options, Story 144.1).
+    The harness walk skips a dispatch profile with no hook_live_verified
+    record (MRS-DISP-068) before its binary check. marshal check reports an
+    advisory detector as an INFO note naming its count, exit 0.
+    Marshal reads which stories exist, their order and their status from the
+    station's initiative in the ticket tree through pyforge.core.ticket_tree,
+    and a story is addressed as <station>:<epic>.<entry> where one string
+    carries both. Factory dispatch launches bmad-agent-dev in auto mode (--set
+    workflow.interactive=false) on one ticket; the session's result is in the
+    ticket's plan where it has one, else in story-<slug>-result.md, and marshal
+    reads the status, blocked_reason, review verdict, proof table and
+    follow-ups there. A follow-up is read in a result file and in a plan whose
+    frontmatter has a review or blocked_reason key; a launch reads the file the
+    worktree's own ticket tree joins to the ticket, starts no session while it
+    reads blocked (MRS-DISP-045), and refuses a worktree whose ticket tree
+    cannot be read (MRS-DISP-005). A landing marks that file done through the
+    ticket tree and can push the station's deferred-work ledger to origin/main
+    in a commit of its own.
+    The loop homes are parked, so factory attach and resume stay listed and
+    refuse with MRS-LOOP-019, told in the words of core/status.py
+    PARKED_REASON; marshal homes and marshal status show each home as parked,
+    marshal refresh still fast-forwards a home and skips its policy render, and
+    marshal preflight reports the parked state.
+    marshal deploy has three verbs, land-story, batch-pr and
+    reconcile-completions; marshal status --reconcile-ledger compares the plans
     that read done with the story keys git has durably merged and writes
-    nothing; the seed verbs and every other verb that takes a project resolve
-    it from --project or BMAD_ACTIVE_PROJECT and read no active-project
-    marker; factory challenge reviews a file of the station's initiative,
-    slices a ticket's CAP range, an epic range of its tickets.toml or a
-    heading, and resolve writes the report and nothing else, handing each
-    accepted finding to bmad-agent-po; marshal context refresh declares
-    nothing (mode none-declared, exit 0), retrieve answers for one ticket
-    <station>:<epic>.<entry>, and bundle carries the empty declaration; one
-    table maps each ticket status, and a built ticket is work marshal still
-    owes a verification and a landing. MANUAL:additional-notes is carried with
-    its challenge paragraph corrected to the same rules (the glossary at its
-    v7 place, resolve writing the report only), and the persona
-    bmad-agent-marshal and the marshal-run-watch skill are not compiled here.
+    nothing; every verb that takes a project resolves it from --project or
+    BMAD_ACTIVE_PROJECT. Factory challenge reviews a file of the station's
+    initiative, slices a ticket's CAP range, an epic range of its tickets.toml
+    or a heading. marshal context refresh declares nothing (mode none-declared,
+    exit 0), retrieve answers for one ticket <station>:<epic>.<entry>, and
+    bundle carries the empty declaration; one table maps each ticket status,
+    and a built ticket is work marshal still owes a verification and a landing.
+    adapters matrix and adapters models --write write in the station's
+    initiative folder (`guild` in the guild's), and write no file for a slug
+    that is neither a station's nor `guild`. The persona bmad-agent-marshal and
+    the marshal-run-watch skill are not compiled here.
+    Every top-level verb of the parser (cli/main.py top_level_verbs) has a row
+    in the Quick Start table and a paragraph in Full CLI Contracts, and the
+    paragraph says what the verb deletes, pushes, merges, commits or starts.
     Layout of the body, so that skill-check passes the compiled skill (500
     lines, 5000 tokens, as whitespace-split words): Quick Start holds the entry
     points, the environments and one table line per verb with its gotcha, and
-    keeps the [MANUAL] blocks; the verb-by-verb prose (factory dispatch, spin,
-    challenge, context, seed and the exit domains) is a Tier-2 section, `##
+    keeps the [MANUAL] blocks; the verb-by-verb prose is a Tier-2 section, `##
     Full CLI Contracts`, beside `## Full API Reference` and `## Full Type
     Definitions`; skf-shard-body.py (--budget 400 --word-budget 4500
     --skip-manual) moves what the budget needs to references/, each linked
     from the body.
-    Corrected in place 2026-12-22 at 0.1.5 (marshal Story 141.1,
-    MARSHL-CAP-313): no export and no cited line moved. Carry: factory
-    dispatch launches bmad-agent-dev in auto mode (--set
-    workflow.interactive=false), the skill BMAD v7.3.0 builds with;
-    bmad-build-auto is its deprecated alias.
-    Corrected in place 2026-12-24 at 0.1.5 (marshal Story 142.3,
-    MARSHL-CAP-313): no export moved. Carry: the park is told in the words of
-    core/status.py PARKED_REASON, both causes and the whole condition, without
-    the retired feed's name; a session's result is in the ticket's plan where it
-    has one, else in story-<slug>-result.md, and marshal reads the status,
-    blocked_reason, review verdict, proof table and follow-ups there; every
-    top-level verb of the parser (cli/main.py top_level_verbs) has a row in the
-    Quick Start table and a paragraph in Full CLI Contracts, and the paragraph
-    says what the verb deletes, pushes, merges, commits or starts; each
-    [SRC:...] citation of pyproject.toml lands on the setting its text names.
-    Corrected in place 2026-12-24 at 0.1.5 (marshal Story 142.6,
-    MARSHL-CAP-314): no export added or removed, and the lines of
-    cli/dispatch.py and core/dispatch.py moved. Carry: a follow-up is read in
-    a result file and in a plan whose frontmatter has a review or
-    blocked_reason key; a launch reads the file the worktree's own ticket tree
-    joins to the ticket, starts no session while it reads blocked
-    (MRS-DISP-045), and refuses a worktree whose ticket tree cannot be read
-    (MRS-DISP-005).
-    Corrected in place 2026-12-24 at 0.1.5 (marshal bug 139.31,
-    marshal:AD-37): no cited line moved. Carry: adapters matrix and adapters
-    models --write write in the station's initiative folder (`guild` in the
-    guild's), and write no file for a slug that is neither a station's nor
-    `guild`.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

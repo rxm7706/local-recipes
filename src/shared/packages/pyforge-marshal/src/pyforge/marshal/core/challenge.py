@@ -41,7 +41,7 @@ REVIEWER_PERSONAS: frozenset[str] = frozenset(
     {"zoom-out", "design", "comprehension", "implementation-readiness", "codebase-details"}
 )
 # EGM's document-structure and style personas judge an EGM design doc's shape;
-# they would red every SPEC.md for not being one (CAP-299). Never dispatched.
+# they would red every Spec for not being one (CAP-299). Never dispatched.
 FORBIDDEN_PERSONAS: frozenset[str] = frozenset({"structural", "style"})
 
 DEFAULT_REVIEWERS: Mapping[str, tuple[str, ...]] = {
@@ -737,10 +737,10 @@ def fleet_summary(station_reports: Mapping[str, Sequence[ChallengeReport]]) -> s
 
 # --- the section selector (Story 113.14, CAP-302) -------------------------------------------------------
 #
-# A whole SPEC.md, epics.md or Dream outgrows one reviewer's context (marshal's epics.md is over 1 MB), so a
-# review takes a slice: a CAP range of a Spec, an epic range of an epics.md, or one heading's section. Each
+# A whole initiative ticket, ticket table or Dream outgrows one reviewer's context, so a
+# review takes a slice: a CAP range, an epic range, or one heading's section. Each
 # selection returns exactly that text; the CLI writes it into a Tier-3 file and hands the reviewer its path.
-# Marshal Story 139.12: after the move to v7 a capability is a requirement line of an initiative ticket,
+# Marshal Story 139.12: a capability is a requirement line of an initiative ticket,
 # ``- <PREFIX>-CAP-<n>: <text>``, and a selector names its Spec's prefix; an epic is an ``[[epic]]`` table of an
 # initiative's ``tickets.toml``.
 

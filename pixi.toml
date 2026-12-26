@@ -781,12 +781,11 @@ psutil = ">=7.2.2"                # process introspection
 ruff = ">=0.17.8"                 # Story 95.1: real-ruff dispatch pre-verify oracles in pyforge-marshal-test
 
 [feature.pyforge-marshal.target.linux-64.dependencies]
-# tmux: bmad-loop's session multiplexer backend for `marshal factory spin`
-# (TmuxMultiplexer). Without it on PATH, `bmad-loop mux` reports no available
-# backend on this platform (psmux needs pwsh + Windows/WSL) and every spin
-# run finishes instantly with 0 stories done, no error surfaced to the
-# caller. Found live 2026-09-10 after a host reset removed the system tmux
-# package that spin had been relying on. linux-64/osx-arm64 only, same
+# tmux: bmad-loop's session multiplexer backend (TmuxMultiplexer). Without it
+# on PATH, `bmad-loop mux` reports no available backend on this platform
+# (psmux needs pwsh + Windows/WSL) and every bmad-loop run finishes instantly
+# with 0 stories done, no error surfaced to the caller. Found live 2026-09-10
+# after a host reset removed the system tmux package. linux-64/osx-arm64 only, same
 # shape as pyforge-atlas's duckdb-server scoping above: conda-forge doesn't
 # ship tmux for win-64.
 tmux = ">=3.8a_"                  # tmux is a terminal multiplexer. It lets you switch easily between several programs in one terminal, detach them (they keep running in the background) and reattach them to a different terminal.
@@ -938,7 +937,7 @@ cmd = "python -m pytest tests/scripts -q -n auto --dist loadgroup"
 
 # --- pyforge-guild: the Guild's session environment (steward Story 63.1, STEWRD-CAP-5) ---
 # The DEFAULT environment for every agent and harness doing planning-chain work -- Claude,
-# Cursor (IDE + Cloud Agents), Copilot, Gemini, Marshal dispatch/spin. Carries the current
+# Cursor (IDE + Cloud Agents), Copilot, Gemini, Marshal dispatch. Carries the current
 # state of PyForge (core, doctor, marshal, steward, herald, scribe, mason, testing-kit) and NOTHING
 # of the recipe factory, which runs in `cfe` (steward Story 159.2; `local-recipes` is the operator's
 # personal lab and runs no task). Tasks MOVE, never duplicate (Spec Constraint CAP-5): a task name
@@ -968,7 +967,7 @@ pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }      # run-deps
 # pyforge-foundry-full but its closure (kedro, dagster, duckdb, pandas, pyarrow, ibis, vizro, bokeh, …) adds ~257
 # packages / ~841 MB on linux-64 and moves the Guild's pins (libabseil, nodejs, protobuf, filelock via ibis); the atlas
 # seam stays `-e pyforge-atlas`.
-pyforge-marshal = { path = "src/shared/packages/pyforge-marshal" }    # dispatch / spin / seed check; run-dep bmad-loop
+pyforge-marshal = { path = "src/shared/packages/pyforge-marshal" }    # dispatch / seed check; run-dep bmad-loop
 bmad-loop = ">=0.13.2"  # the harness every loop home runs from this env; floor follows the published build (conda-forge, __unix + __win variants since 0.12.0 build 1). Keep in step with the pyforge-marshal + local-recipes sites; the pyforge-marshal site says why the floor stays at 0.12.0 for now (marshal Story 1.13).
 pyforge-steward = { path = "src/shared/packages/pyforge-steward" }    # workspace start/clean, frame-preflight; run-dep age
 pyforge-herald = { path = "src/shared/packages/pyforge-herald" }  # Story 63.6 (STEWRD-CAP-152): deck-export / deck-trio import pyforge.herald.stamps; herald's deck pipeline shells those tasks under -e pyforge-guild (herald 25.1)
@@ -1020,7 +1019,7 @@ pptxgenjs-plus = ">=4.4.2"       # Story 32.1 (CAP-57): from conda-forge since 2
 marp-cli = ">=4.2.3"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either: the estate is on nodejs 24 until the finding:nodejs-26-lts items in docs/foundry/upstream-todos.yaml close. Bump both sites together then.
 
 [feature.pyforge-guild.target.linux-64.dependencies]
-tmux = ">=3.8a_"                    # bmad-loop's spin multiplexer (see feature.pyforge-marshal.target.linux-64 for the 2026-09-10 incident)
+tmux = ">=3.8a_"                    # bmad-loop's session multiplexer (see feature.pyforge-marshal.target.linux-64 for the 2026-09-10 incident)
 codegraph = ">=1.6.7"             # Story 77.1 (MARSHL-CAP-282): `marshal factory dispatch` runs in this env and seeds each worktree's `structure-graph` index from the primary checkout's `.codegraph/` (`codegraph sync -q`), or builds one (`codegraph init -y`) when there is no base -- without the binary here the layer the policy enables fleet-wide never engaged on the dispatch path. Mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin; conda-forge, no channel pin. linux-64 only here for now. Its conda build depends on `nodejs >=24.21.0,<25.0a0`, which is why this pin moved nodejs 26.10.0 to 24.21.0 in pyforge-guild, pyforge-foundry-full and pyforge-foundry-full-stack (consistent with the caveman-installer nodejs-24 variant note beside it).
 caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill installer (~65% output-token cut), formerly `caveman` (conda-forge graduated this package under its correct name, confirmed live at 2.7.0, 2026-09-24). `caveman-install` is what `marshal seed kit`'s caveman-skill item probes for (kit.py KIT_ITEMS) and what `MRS-DISP-042` names when absent -- resolved by binary name, not package name, so this rename is transparent to marshal (see detect/kit.py). Previously left off this env on purpose (CAP-5, 2026-09-16: "caveman is a per-harness skill") on the theory the `output` layer's graceful skip made it safe to omit -- but that leaves every `marshal factory dispatch` running unwrapped by default with no local way to get the token savings. linux-64 only here for now. From conda-forge: build 2 (2026-09-25) ships a nodejs-24 variant on every platform, which is what `pyforge-foundry-full` needs -- that env unions pyforge-atlas's dagster/protobuf chain (libabseil 20260107), and conda-forge's nodejs >=26.4 builds link libabseil 20260526.
 

@@ -594,8 +594,7 @@ def _initiative_line(worktree: Path, project_slug: str) -> str:
 def _ticket_prompt(worktree: Path, project_slug: str, ticket: str, plan: Path) -> str:
     """Marshal Story 139.2 (MARSHL-CAP-159): the prompt of one ticket on v7's build contract. It names
     the ticket by the worktree's initiative folder and its reference -- the arguments `tickets.py find` takes -- and
-    the plan by its physical path only once the plan exists (a `built` plan's further review); it names no path under
-    a v6 `planning-artifacts/` folder. The build ends at `built`; marshal's verification and landing take it from
+    the plan by its physical path only once the plan exists (a `built` plan's further review). The build ends at `built`; marshal's verification and landing take it from
     there."""
     folder = planning_store.initiative_dir(worktree, project_slug)
     plan_line = f"Plan (physical path): {plan}\n" if plan.is_file() else ""

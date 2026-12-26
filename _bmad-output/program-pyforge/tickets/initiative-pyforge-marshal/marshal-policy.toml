@@ -169,7 +169,7 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py",
-  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py",
+  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py",
@@ -203,7 +203,7 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_findings.py",
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_kit.py",
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_check.py",
-  "src/shared/packages/pyforge-marshal/tests/unit/test_spin.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py",
   # Story 28.15 (CAP-17): fleet-picture ATTENTION visibility for warn-mode scope
   # advisories — in-scope for this story's AC4, not a cross-station leak.
   "scripts/fleet_picture.py",
@@ -404,7 +404,6 @@ verify_commands = [
   # moves onto pyforge.core.process.PosixProcess.run and its exemption and leaf pin leave this one test.
   "src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py",
   # 74.3: the mandate, carried as overrides (never an installer-owned SKILL.md)
-  "_bmad/custom/bmad-agent-po.toml",
   "_bmad/custom/bmad-agent-dev.toml",
   "_bmad/custom/bmad-tea.toml",
   # co-governor reconciles (spec-pyforge-testing-charter governs the kit)
@@ -1301,7 +1300,7 @@ command = "marshal-mcp"
 args = []
 
 # dispatch (Story 33.8, CAP-6): factory-dispatch wave concurrency -- independent
-# of bmad-loop scm max_parallel (spin). Must sit BEFORE model_tier_map (TOML
+# of bmad-loop scm max_parallel. Must sit BEFORE model_tier_map (TOML
 # table-scoping: trailing root keys nest under the last opened table).
 # [challenge] (Story 113.2, spec-pyforge-marshal CAP-299): the EGM challenger's one
 # configuration. Deliberately NOT declared here or in the repo default, so it is absent and off
@@ -1314,8 +1313,7 @@ args = []
 #                                       # never a model the station's sessions can run on (Story 113.9): its tier map,
 #                                       # an [adapter] or [adapter.review] baseline a tier can still fall to (Story
 #                                       # 113.16), and a dispatch's launch model. So claude-fable-5-1 refuses on marshal
-#                                       # (its frontier tier) and renders on the seven others. drift also refuses a
-#                                       # example runs every stage but drift.
+#                                       # (its frontier tier) and renders on the seven others.
 #   reviewers.readiness = ["implementation-readiness"]   # optional; defaults per stage
 #   standards.mint = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md"]  # optional
 #   artifact_dir = "implementation-artifacts/egm"        # optional
@@ -1328,7 +1326,7 @@ max_parallel = 2
 
 # model_tier_map (FR-51, Story 3.11): DIFFICULTY CLASS -> {stage: model}. Must stay
 # the LAST thing in this file -- see the comment block above. "heavy"/"easy" reuse
-# Story 6.1's own test-fixture vocabulary (`test_spin.py::_model_tier_map_policy_path`)
+# Story 6.1's own test-fixture vocabulary (`test_loop_run.py::_model_tier_map_policy_path`)
 # rather than inventing a second one. "medium" added 2026-08-30: it pins the flat
 # baseline EXPLICITLY because `resolve_dispatch_model`'s unmapped-difficulty fallback
 # is `next(iter(tier_map))` -- without this entry a `difficulty: medium` story

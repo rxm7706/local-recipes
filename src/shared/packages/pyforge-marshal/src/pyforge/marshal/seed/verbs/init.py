@@ -166,9 +166,7 @@ filtered_manifest, inventory)``. ``starter-dream`` (``docs/dreams/
 identical way against the same ``docs/dreams/*.md`` glob, and is resolved by
 the same fix -- it is an ``init``-only entry ``adopt``'s own equivalent test
 never had reason to exercise, since ``_manifest_for_adopt`` filters it out
-before ``classify``/``build_plan`` ever see it. (The v6 ``specs-readme``,
-which collided with ``**/planning-artifacts/**``, retired with marshal Story
-139.17.)
+before ``classify``/``build_plan`` ever see it.
 
 **Import surface.** ``detect.inventory`` (``classify``, ``effective_never_
 write``, ``writable_exemptions``), ``plan.build`` (``build_plan``, ``write_plan``,

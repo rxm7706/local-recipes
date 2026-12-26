@@ -388,12 +388,11 @@ def default_epic_surface(project_slug: str) -> tuple[str, ...]:
     ``"28"`` ``[epic_surfaces]`` entries:
 
     - the station's own package tree, ``src/shared/packages/{slug}/**``;
-    - its TRACKED STORY SPECS, ``_bmad-output/projects/{slug}/planning-
-      artifacts/specs/**`` -- deliberately NOT the full ``planning-
-      artifacts/**`` tree (review pass 1, Spec Change Log): the precedent
-      scopes planning-artifact access to tracked specs specifically,
-      leaving governance files (``marshal-policy.toml`` itself,
-      ``epics.md``, ``PRD.md``, the sprint-status ledger, gate reports)
+    - its TRACKED STORY FILES, ``_bmad-output/projects/{slug}/specs/**`` --
+      deliberately NOT the whole project folder (review pass 1, Spec Change
+      Log): the precedent scopes planning access to story files
+      specifically, leaving governance files (``marshal-policy.toml`` itself,
+      a PRD, gate reports)
       OUTSIDE the default, so an unconfigured epic can never silently gain
       write access to its own project's planning documents;
     - its implementation-artifact tree, unscoped, ``_bmad-output/projects/
@@ -418,7 +417,7 @@ def default_epic_surface(project_slug: str) -> tuple[str, ...]:
     except PlanningStoreError:
         return (
             f"src/shared/packages/{project_slug}/**",
-            f"_bmad-output/projects/{project_slug}/planning-artifacts/specs/**",
+            f"_bmad-output/projects/{project_slug}/specs/**",
             f"_bmad-output/projects/{project_slug}/implementation-artifacts/**",
             *_COMMON_BOOKKEEPING_PATHS,
         )
@@ -510,7 +509,7 @@ def check_scope(
     frozen_paths: tuple[FrozenPath, ...],
     changed_files: tuple[str, ...],
 ) -> tuple[Finding, ...]:
-    """The pure scope-check core (Story 2.3, epics.md's own ACs): classify
+    """The pure scope-check core (Story 2.3): classify
     every path in ``changed_files`` against ``frozen_paths`` (checked
     FIRST -- a frozen path is a hard failure regardless of whether it also
     sits inside the effective surface) and ``effective_surface``. Pure, no

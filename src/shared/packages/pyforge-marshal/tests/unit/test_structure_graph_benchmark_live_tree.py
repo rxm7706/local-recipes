@@ -1,7 +1,6 @@
 """Marshal Story 139.13: the structure-graph benchmark's pinned navigation manifest names files of the converted tree.
 
-``REPRESENTATIVE_NAVIGATION_PATHS`` names three story plans and one Spec companion in marshal's initiative folder
-(the plans where the conversion left the v6 story specs, the companion where the fold put the Spec's folder), and the
+``REPRESENTATIVE_NAVIGATION_PATHS`` names three story plans and one Spec companion in marshal's initiative folder, and the
 benchmark's tracked artifact sits in the initiative's ``benchmarks/``. This module reads the real tree, so it runs in
 the live-tree half; it hands no root to the code under test.
 """

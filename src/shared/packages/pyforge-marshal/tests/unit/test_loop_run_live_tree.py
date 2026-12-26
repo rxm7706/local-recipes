@@ -1,11 +1,9 @@
-"""``marshal spin``'s policy render (Story 3.11), driven by the tracked pyforge-marshal marshal-policy.toml.
+"""A loop home's policy render (Story 3.11), driven by the tracked pyforge-marshal marshal-policy.toml.
 
-Story 116.1 (MARSHL-CAP-305): the one ``test_spin.py`` test that reads the tracked tree moved here,
-marked ``live_tree``; it fails, never skips, when the policy file it reads is absent. Every other spin test stays
-in ``test_spin.py``.
+Story 116.1 (MARSHL-CAP-305): the ``cli/loop_run.py`` tests that read the tracked tree, marked ``live_tree``; each
+fails, never skips, when the policy file it reads is absent. Every other one is in ``test_loop_run.py``.
 
-Story 116.4 (MARSHL-CAP-305): ``test_spin_states_the_wire_layer_disposition_on_every_run`` moved here
-too. Its undeclared wire layer reads the repository default from ``_bmad-output/policy-defaults.toml`` through
+Story 116.4 (MARSHL-CAP-305): the undeclared wire layer of ``test_a_resume_states_the_wire_layer_disposition`` reads the repository default from ``_bmad-output/policy-defaults.toml`` through
 ``repo_root()``, and it fails off the tree, where the tree-read guard runs every package-half test.
 """
 
@@ -17,26 +15,21 @@ from pathlib import Path
 
 import pytest
 from pyforge.core.planning_store import initiative_dir
-from test_spin import (
-    FakeFs,
-    FakeHarness,
-    _spin_namespace,
-    _StubProcess,
-)
+from test_loop_run import _resume_namespace, _resume_setup, _StubProcess
 
 from pyforge.marshal.adapters.harness_bmadloop import render_policy_toml
-from pyforge.marshal.cli import spin as spin_module
-from pyforge.marshal.cli.spin import run_spin
+from pyforge.marshal.cli import loop_run as loop_run_module
+from pyforge.marshal.cli.loop_run import run_resume
 from pyforge.marshal.core import policy as policy_module
 
 pytestmark = pytest.mark.live_tree
 
 
-# ``test_spin.py``'s fixtures the moved wire-layer test takes, declared here as well: a fixture does not follow an
+# ``test_loop_run.py``'s fixtures the moved wire-layer test takes, declared here as well: a fixture does not follow an
 # import by name, and an autouse one does not follow it at all.
 @pytest.fixture(autouse=True)
 def _default_supervisor_spawn_succeeds(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(spin_module, "PosixProcess", lambda: _StubProcess())
+    monkeypatch.setattr(loop_run_module, "PosixProcess", lambda: _StubProcess())
 
 
 @pytest.fixture(autouse=True)
@@ -55,9 +48,8 @@ def test_the_real_pyforge_marshal_policy_declares_a_working_model_tier_map():
     keep its `model_tier_map` table block valid and last -- a future edit
     that appends any root-level key after it would silently nest that key
     under `model_tier_map.easy` instead of the document root, per TOML's own
-    table-scoping rule (see ``test_spin.py``'s own Design Notes). Also drives the
-    `easy` tier end to end, which ``test_spin.py``'s populated-vs-empty test never
-    does: `easy` overrides only `dev`, so `review` must stay at its own
+    table-scoping rule. Also drives the
+    `easy` tier end to end: `easy` overrides only `dev`, so `review` must stay at its own
     unrelated `opus` baseline, not silently fall to something else."""
     # Story 139.8: marshal's policy sits in its initiative folder of the ticket tree.
     real_policy_path = initiative_dir(Path(__file__).resolve().parents[6], "marshal") / "marshal-policy.toml"
@@ -108,8 +100,8 @@ def test_the_real_pyforge_marshal_policy_declares_a_working_model_tier_map():
     assert parsed_easy["adapter"]["review"]["model"] == "opus"
 
 
-def test_spin_states_the_wire_layer_disposition_on_every_run(home, capsys, monkeypatch):
-    """Story 28.2 (SPEC-marshal-token-economy CAP-2) / Story 46.4: a spin
+def test_a_resume_states_the_wire_layer_disposition(home, capsys, monkeypatch):
+    """Story 28.2 (SPEC-marshal-token-economy CAP-2) / Story 46.4: a resume
     report always says what the wire-compression layer did, exactly as it
     always says where ``supervisor.log`` is. Undeclared now means the
     repo-default tri-state ``"auto"`` (Story 46.4), not off -- the packaged
@@ -118,21 +110,19 @@ def test_spin_states_the_wire_layer_disposition_on_every_run(home, capsys, monke
     matrix row 1: fresh loop home, zero station config, Claude profile.
 
     Resolver patched to a fixed path -- see
-    ``test_spin_applies_wire_layer_via_bmadloop_profile_overlay_when_available``
+    ``test_resume_applies_wire_layer_via_bmadloop_profile_overlay_when_available``
     for why real PATH/fallback-dir resolution isn't deterministic across
     environments."""
     from pyforge.marshal.adapters import harness_bmadloop as bmadloop_module
 
     monkeypatch.setattr(bmadloop_module, "_resolve_wrapper_binary", lambda *_a, **_k: "/usr/bin/headroom")
-    fs = FakeFs(dirs={home})
-    harness = FakeHarness()
-    harness.feed_keys = ("1-1-first-story",)
+    fs, harness, _process = _resume_setup(home)
 
-    run_spin(_spin_namespace("acme", fmt="json"), fs=fs, harness=harness)
+    run_resume(_resume_namespace("acme", fmt="json"), fs=fs, harness=harness)
 
     envelope = json.loads(capsys.readouterr().out)
     assert envelope["data"]["wire"]["applied"] is True
     assert envelope["data"]["wire"]["reason"] is None
     assert envelope["data"]["wire"]["aggressiveness"] == "medium"
     assert envelope["data"]["wire"]["store_dir"] is not None
-    assert [f for f in envelope["findings"] if f["code"] == "MRS-SPIN-017"] == []
+    assert [f for f in envelope["findings"] if f["code"] == "MRS-LOOP-017"] == []

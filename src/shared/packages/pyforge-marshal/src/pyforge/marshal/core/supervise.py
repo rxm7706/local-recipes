@@ -18,7 +18,7 @@ adds a THIRD pure decision, ``EscalationStatus``/``evaluate_escalation`` --
 a single-observation classification (like ``evaluate_ceiling``, not a
 sequence scan like ``evaluate_idle``) over bmad-loop's own run-level pause
 fields, used by ``supervisor/__main__.py`` at loop-end to detect an
-escalation exactly once, and by ``cli/spin.py``'s ``marshal factory resume``
+escalation exactly once, and by ``cli/loop_run.py``'s ``marshal factory resume``
 as its live refusal gate.
 
 Story 3.12 (retry escalation, architecture spine AD-20/AD-26) adds a FOURTH
@@ -28,7 +28,7 @@ own ceiling", with no third state analogous to ``CeilingStatus.APPROACHING``
 or ``EscalationStatus.RESOLVED`` for it to distinguish) over a run's own
 currently-``Phase.DEFERRED`` stories (``ports.harness.DeferredStory``,
 Story 3.7) against that run's own configured ``max_dev_attempts``/
-``max_review_cycles`` ceilings. Used by ``cli/spin.py``'s ``marshal factory
+``max_review_cycles`` ceilings. Used by ``cli/loop_run.py``'s ``marshal factory
 resume`` to decide whether to floor-raise the resumed run's dev-stage model
 to its own review-stage model before relaunching (see that function's own
 docstring for the full mechanism -- reading and rewriting ``policy.toml`` is
@@ -711,7 +711,7 @@ def evaluate_escalation(
 # Story 3.12: retry escalation (AD-20/AD-26) -- a FOURTH and unrelated pure
 # decision this module hosts, for the identical "no port, no clock call, no
 # I/O" reason evaluate_idle/evaluate_ceiling/evaluate_escalation above are
-# pure: the caller (cli/spin.py::run_resume) gathers `deferred` from a
+# pure: the caller (cli/loop_run.py::run_resume) gathers `deferred` from a
 # HarnessPort.run_status_snapshot result and the two ceilings from the ones
 # the resumed run's own launch journaled (Story 82.6) -- else, for a launch
 # that recorded none, from its own on-disk policy.toml read -- and this
@@ -738,11 +738,11 @@ def evaluate_retry_escalation(deferred: Sequence[DeferredStory], max_dev_attempt
     (restated from the parent Spec's own Constraints): ANY crossing story is
     sufficient to trigger the WHOLE resumed run's floor-raise, mirroring
     ``FR-51``'s own existing tier-batching precedent
-    (``cli/spin.py::_resolve_governing_difficulty``) of one governing
+    (``cli/loop_run.py::_resolve_governing_difficulty``) of one governing
     decision per launch, never a per-story split. The caller alone is
     responsible for then naming WHICH story/ies crossed (this function's own
     ``bool`` return carries no such detail by design -- see
-    ``cli/spin.py``'s own retry-escalation helpers for how the journal's
+    ``cli/loop_run.py``'s own retry-escalation helpers for how the journal's
     ``escalated_stories`` field is derived from the identical condition).
 
     An empty ``deferred`` (nothing currently deferred in this run) returns

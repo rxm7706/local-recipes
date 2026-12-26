@@ -455,8 +455,8 @@ def test_check_spec_binding_never_classifies_warn():
 
 
 def test_classify_review_tier_low_risk_and_small_diff_is_low():
-    """Marshal Story 139.9 (MARSHL-CAP-310): the classifier reads the plan's ``risk``, which a build before
-    BMAD v7.3.0 wrote, in place of the v6 declaration."""
+    """Marshal Story 139.9 (MARSHL-CAP-310): the classifier reads the plan's ``risk``, which a
+    plan may carry."""
     report = gate.classify_review_tier(risk="low", changed_files=("a.py", "b.py"))
     assert report == {
         "tier": "low",
@@ -587,15 +587,15 @@ _ATLAS_TICKETS = (planning_store.initiative_dir(Path(), "atlas") / "tickets" / "
 )
 def test_cross_surface_rules_for_changed_files_a_ticket_plan_or_story_file(path: str) -> None:
     """Steward Story 165.9: the flag gate judges the ticket tree's plans and story files (doctor Story 83.6), so a
-    changed one runs it; a v6 story spec, which it no longer reads, does not."""
+    changed one runs it."""
     rules = gate.cross_surface_rules_for_changed_files((path,))
     assert [rule.rule_id for rule in rules] == ["flag-gate"]
 
 
-def test_cross_surface_rules_for_changed_files_a_breakdown_or_a_v6_spec_runs_no_flag_gate() -> None:
+def test_cross_surface_rules_for_changed_files_a_breakdown_or_a_project_story_file_runs_no_flag_gate() -> None:
     changed = (
         f"{_ATLAS_TICKETS}/tickets.toml",
-        "/".join(("_bmad-output", "projects", "pyforge-atlas", "planning-artifacts", "specs", "spec-25-2-x.md")),
+        "/".join(("_bmad-output", "projects", "pyforge-atlas", "specs", "spec-25-2-x.md")),
     )
     assert gate.cross_surface_rules_for_changed_files(changed) == ()
 

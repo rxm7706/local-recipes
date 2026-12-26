@@ -31,7 +31,7 @@ class ClockPort(Protocol):
     def now(self) -> datetime:
         """The current instant, timezone-AWARE and UTC (``tzinfo`` is never
         ``None``, never a non-UTC offset) -- mirrors every other clock read
-        in this package (``cli/spin.py``'s own ``_now_utc``,
+        in this package (``cli/loop_run.py``'s own ``_now_utc``,
         ``core.egress.build_gate_record``'s own UTC-only ``timestamp``
         contract). Never raises: a system clock read has no failure mode
         this package needs to model."""

@@ -8,11 +8,8 @@ no clock, no ``..adapters`` import. The impure edges -- reading files off
 disk and calling ``VcsPort.commit_subjects`` -- live in the callers.
 
 The module keeps its name from Story 4.1's spec promotion, which marshal Story
-139.25 retired with ``marshal deploy promote``: the candidate classification
-(``SpecCandidate``, ``PromotionPlan``, ``classify_promotion_candidates``, Story
-83.20's orphan rules), ``is_valid_spec_text`` and the v6 epics status
-writer (Story 22.13) went with it, since a plan is tracked in the ticket tree
-and no Tier-3 spec waits to be promoted.
+139.25 retired with ``marshal deploy promote``: a plan is tracked in the ticket
+tree, so no Tier-3 spec waits to be promoted.
 
 ``merged_story_keys`` (AD-24, AD-33; Story 20.10 / FR-191 CAP-3): the
 reachability predicate -- classifies every subject via
@@ -29,7 +26,7 @@ reachability predicate narrowed to only the two Marshal-DRIVEN patterns
 above (1 and 3) -- reused verbatim, never a fourth pattern-matcher. A key
 ``merged_story_keys`` finds but this function does not is labeled
 ``"not-loop-native"`` by ``cli/deploy.py::run_reconcile_completions`` --
-NOT ``"bmad-quick-dev"`` (Spec Change Log, 2026-08-12): ``marshal land``
+never a build skill's name (Spec Change Log, 2026-08-12): ``marshal land``
 is ALSO Marshal-driven but its default merge strategy writes a
 plain-PR-shaped subject byte-identical to a human's, so this predicate
 cannot tell the two apart from git alone, and the reported label narrows
@@ -395,10 +392,10 @@ def marshal_native_merged_keys(
     A key present in ``core.promotion.merged_story_keys``'s own (all-three-
     pattern) result but ABSENT from this function's result landed via a
     route Marshal itself did not drive -- reported as ``"not-loop-native"``
-    (Spec Change Log, 2026-08-12), NOT ``"bmad-quick-dev"``: ``marshal
+    (Spec Change Log, 2026-08-12), never a build skill's name: ``marshal
     land``'s own default merge strategy ALSO writes a plain-PR-shaped
     subject, byte-identical to a human's, so this function cannot tell a
-    genuine ``bmad-quick-dev`` landing apart from a ``marshal land`` one
+    hand-run build's landing apart from a ``marshal land`` one
     from git alone, and the reported label narrows to what git alone
     actually proves rather than over-claiming which route it was -- which
     is exactly the set ``cli/deploy.py::run_reconcile_completions``
@@ -521,13 +518,13 @@ def read_spec_status(text: str | None) -> str | None:
 #: The tracked-spec ``status:`` values a landing may still advance to ``done`` (Story 79.1,
 #: MARSHL-CAP-229/MARSHL-CAP-261b): every spelling the status table reads (Story 139.11) whose row is not
 #: ``final`` -- the lifecycle's ``draft -> ready-for-dev -> in-progress -> in-review``, v7's ``built``, the board
-#: states, and the v6 words the table reads as one of those (``ready``, ``review``, ``drafted``, ``contexted``).
+#: states, and the other words the table reads as one of those (``ready``, ``review``, ``drafted``, ``contexted``).
 #: ``done`` is already there; ``blocked``, ``dropped`` and ``superseded`` are deliberate states a landing never
 #: overrides; an unreadable status is in no set at all.
 PRE_DONE_SPEC_STATUSES = ticket_status.spellings_where(lambda row: not row.final)
 
 #: The tracked-spec ``status:`` values that are final -- a landing leaves them alone, silently (Story 79.1): the
-#: status table's ``final`` rows and the v6 words read as one (Story 139.11). Disjoint from
+#: status table's ``final`` rows and the other words read as one (Story 139.11). Disjoint from
 #: ``PRE_DONE_SPEC_STATUSES`` (a test pins it); a status in neither is not silent, it is a WARN.
 TERMINAL_SPEC_STATUSES = ticket_status.spellings_where(lambda row: row.final)
 

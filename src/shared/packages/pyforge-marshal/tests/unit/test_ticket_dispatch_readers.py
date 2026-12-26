@@ -81,12 +81,6 @@ def test_the_ticket_s_own_plan_binds_its_verdict_and_is_not_planning() -> None:
     assert not dispatch_reverify.is_planning_path(plan, story_spec_rel=plan)
 
 
-def test_the_planning_rule_holds_no_pattern_of_the_v6_store_or_the_governance_folder() -> None:
-    source = Path(dispatch_reverify.__file__).read_text(encoding="utf-8")
-    for pattern in ("planning-artifacts", '"projects"', "_bmad-output/projects", "governance"):
-        assert pattern not in source, pattern
-
-
 # -- the Tier-3 folder -------------------------------------------------------------------------------------------
 
 
@@ -236,7 +230,7 @@ def _ticket_prompt(tmp_path: Path, bare_path: Path, *, plan_exists: bool) -> tup
 
 
 @pytest.mark.parametrize("plan_exists", [False, True])
-def test_the_prompt_names_the_initiative_folder_and_the_reference_and_no_v6_path(
+def test_the_prompt_names_the_initiative_folder_and_the_reference(
     tmp_path: Path,
     bare_path: Path,  # noqa: F811
     plan_exists: bool,
@@ -246,7 +240,6 @@ def test_the_prompt_names_the_initiative_folder_and_the_reference_and_no_v6_path
     assert "ticket 7.1" in prompt
     assert f"tickets.py find {folder} 7.1" in prompt
     assert f"Initiative (physical path): {folder}\n" in prompt
-    assert "planning-artifacts" not in prompt
     assert "_bmad-output/projects" not in prompt
     assert ("Plan (physical path): " in prompt) is plan_exists
 
@@ -263,7 +256,6 @@ def test_the_prompt_launches_bmad_agent_dev_in_auto_mode(
     assert prompt.startswith(
         "Run bmad-agent-dev in auto mode (--set workflow.interactive=false) for this single ticket only: ticket 7.1.\n"
     )
-    assert "bmad-build-auto" not in prompt
 
 
 # -- a status in a result file ------------------------------------------------------------------------------------
@@ -336,7 +328,7 @@ def test_the_dispatch_policy_is_the_one_in_the_station_s_initiative_folder(tmp_p
 
 def test_an_initiative_dispatches_tickets_once_it_holds_a_breakdown(tmp_path: Path) -> None:
     """The tree decides: a kit-built initiative holds a breakdown and dispatches tickets; an initiative folder holding
-    only a plan, with no breakdown for ``tickets.py find`` to resolve a reference through, keeps the v6 path."""
+    only a plan, with no breakdown for ``tickets.py find`` to resolve a reference through, takes the story-file path."""
     bare = planning_store.initiative_dir(tmp_path / "bare", _STEWARD)
     (bare / "tickets").mkdir(parents=True)
     (bare / "tickets" / "story-one-plan.md").write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
@@ -351,8 +343,7 @@ def test_an_initiative_dispatches_tickets_once_it_holds_a_breakdown(tmp_path: Pa
 
 def test_a_ticket_whose_worktree_plan_reads_blocked_blocks_its_station_naming_the_condition(tmp_path: Path) -> None:
     """Marshal Story 139.28: ``station_story_block_facts`` reads the in-flight ticket's plan where the build writes
-    it, the dispatch worktree, as the supervisor does; the v6 story-spec glob found nothing for a ticket, so a plan
-    left ``status: blocked`` never named its condition."""
+    it, the dispatch worktree, as the supervisor does."""
     built = kit.build_store(
         tmp_path,
         [
@@ -401,8 +392,8 @@ def _carried_key_store(tmp_path: Path) -> None:
     kit.build_store(tmp_path, [kit.Initiative(_STEWARD, [kit.Epic(7, "Steward builds", [entry])])])
 
 
-def test_ticket_row_resolves_a_carried_v6_key_to_its_reference(tmp_path: Path) -> None:
-    """Review round 1 (D4): a key written before the move resolves through the initiative's ``v6_key``, never by the
+def test_ticket_row_resolves_a_carried_ledger_key_to_its_reference(tmp_path: Path) -> None:
+    """Review round 1 (D4): a ledger key resolves through the initiative's ``v6_key``, never by the
     number it would normalize to (``22.11`` names no ticket here)."""
     _carried_key_store(tmp_path)
     row = dispatch_core.ticket_row(tmp_path, _STEWARD, "22-11-carried-key")

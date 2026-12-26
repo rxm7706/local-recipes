@@ -204,7 +204,6 @@ def test_the_prompt_names_the_initiative_folder_and_the_reference(checkout: Path
     assert launch["ticket"] == "7.1"
     folder = planning_store.initiative_dir(launch["worktree"], _STEWARD)
     assert "ticket 7.1" in launch["prompt"] and f"tickets.py find {folder} 7.1" in launch["prompt"]
-    assert "planning-artifacts" not in launch["prompt"]
     assert plan.is_relative_to(launch["worktree"]) and not plan.exists()
     _no_mark(process)
 
@@ -486,7 +485,6 @@ def test_the_drain_plan_reads_a_ticket_as_dispatch_does_and_binds_its_verificati
     assert station["next_story"] == "7.1", station
     # The ticket is resolved as dispatch resolves it: no refusal for a tracked story spec it has no use for.
     assert dispatch_cli.TICKET_NOT_FOUND_CODE not in json.dumps(envelope)
-    assert "planning-artifacts" not in json.dumps(envelope)
     assert "MRS-GATE-011" in json.dumps(envelope)
     assert "no-policy-runs-this-command" in json.dumps(envelope)
 

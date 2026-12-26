@@ -572,8 +572,8 @@ def test_guard_repo_relative_anchored_pattern_cannot_catch_a_repo_external_path(
 # --- integration: the REAL shipped manifest pattern set ---------------------
 
 # Literally `never_write:` from `seed/templates/manifest.yaml` (Story 7.5,
-# already shipped; marshal Story 139.17 names the v7 planning store where it
-# named `**/planning-artifacts/**`) -- follow-up review finding: every test
+# already shipped; marshal Story 139.17 names the planning store) --
+# follow-up review finding: every test
 # above hand-built small, cosmetic patterns; nothing exercised the module's
 # actual production input shape.
 _REAL_NEVER_WRITE = NeverWrite(
@@ -620,7 +620,7 @@ def test_write_with_the_real_shipped_manifest_still_allows_an_ordinary_target(tm
 #
 # DW-10-4-1: `_guard` used to match only the RESOLVED path, so a symlinked
 # ancestor (`docs -> real/`) hid `docs/dreams/x.md` from `docs/dreams/*.md`.
-# DW-FU-7-5-5: `**/planning-artifacts/**` needs a segment after the directory,
+# DW-FU-7-5-5: `**/implementation-artifacts/**` needs a segment after the directory,
 # so the directory node itself passed the guard.
 
 _DREAMS = NeverWrite(("docs/dreams/*.md",))

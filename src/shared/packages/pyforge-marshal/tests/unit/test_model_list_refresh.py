@@ -548,11 +548,11 @@ def test_models_cli_reads_each_stations_tier_map_in_its_initiative_folder(monkey
     assert f"declared in {policy.relative_to(tmp_path).as_posix()} key model_tier_map.easy.dev" in report
 
 
-def test_models_cli_reads_no_stations_v6_policy_path(monkeypatch, capsys, tmp_path):
-    """A station policy left at the v6 `projects/<slug>/planning-artifacts/` path declares nothing."""
-    v6 = tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts" / "marshal-policy.toml"
-    v6.parent.mkdir(parents=True)
-    v6.write_text(
+def test_models_cli_reads_no_station_policy_outside_its_initiative_folder(monkeypatch, capsys, tmp_path):
+    """A station policy at `projects/<slug>/` declares nothing."""
+    elsewhere = tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "marshal-policy.toml"
+    elsewhere.parent.mkdir(parents=True)
+    elsewhere.write_text(
         _TIER_MAP_POLICY + '[model_cost_catalog.providers.acme.models."acme-1"]\n',
         encoding="utf-8",
     )
@@ -698,8 +698,7 @@ def test_models_cli_writes_in_the_initiative_folder_and_a_later_day_compares_wit
     monkeypatch, tmp_path, capsys, slug, folder
 ):
     """Marshal bug 139.31: the snapshot goes to the station's initiative folder, or to the guild's for ``guild``, the
-    run of a later day finds it there, and neither leaves a ``projects/<slug>/planning-artifacts`` folder, the v6
-    store's place."""
+    run of a later day finds it there, and neither leaves a ``projects/<slug>`` folder."""
     initiative = planning_store.initiative_dir(tmp_path, slug)
     assert initiative.name == folder
     initiative.mkdir(parents=True)
@@ -722,16 +721,16 @@ def test_models_cli_writes_in_the_initiative_folder_and_a_later_day_compares_wit
     second = json.loads(capsys.readouterr().out)
     assert code == 0
     assert "since previous snapshot:\n  [cursor]\n    + b" in second["data"]["report"]
-    assert not (tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts").exists()
+    assert not (tmp_path / "_bmad-output" / "projects" / slug).exists()
 
 
 @pytest.mark.parametrize("write", [True, False])
 def test_models_cli_of_a_slug_that_names_no_station_writes_no_snapshot(monkeypatch, tmp_path, capsys, write):
-    """Marshal bug 139.31: such a slug has no initiative folder. The report is still made, a snapshot in the v6
-    store's place is not compared with, and ``--write`` ends in a finding instead of a file."""
-    v6 = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / "model-lists"
-    v6.mkdir(parents=True)
-    (v6 / "model-list-2026-01-01.json").write_text(
+    """Marshal bug 139.31: such a slug has no initiative folder. The report is still made, a snapshot under
+    ``projects/<slug>`` is not compared with, and ``--write`` ends in a finding instead of a file."""
+    elsewhere = tmp_path / "_bmad-output" / "projects" / "acme" / "model-lists"
+    elsewhere.mkdir(parents=True)
+    (elsewhere / "model-list-2026-01-01.json").write_text(
         json.dumps({"date": "2026-01-01", "harnesses": {"cursor": {"status": "ok", "ids": ["a"]}}}), encoding="utf-8"
     )
     before = sorted(tmp_path.rglob("*"))
@@ -894,7 +893,7 @@ def test_model_map_refs_name_the_overlay_when_it_loaded(monkeypatch, capsys, tmp
 def test_a_project_folder_that_names_no_station_keeps_its_policy_in_the_gather(tmp_path):
     """DW-marshal-139-17-12: a folder under ``_bmad-output/projects/`` that names no station is read where the one
     rule keeps its policy, beside each station's initiative policy."""
-    acme = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / "marshal-policy.toml"
+    acme = tmp_path / "_bmad-output" / "projects" / "acme" / "marshal-policy.toml"
     acme.parent.mkdir(parents=True)
     acme.write_text("[model_tier_map]\n", encoding="utf-8")
     station = planning_store.initiative_dir(tmp_path, "steward") / "marshal-policy.toml"

@@ -22,7 +22,7 @@ _SURFACE = {"surface": ["src/x/**"], "difficulty": "low"}
 
 
 def _two_stations(root: Path) -> kit.BuiltStore:
-    """Marshal's and steward's initiatives both hold ``1.1``, each with its own v6 key."""
+    """Marshal's and steward's initiatives both hold ``1.1``, each with its own ``v6_key``."""
     return kit.build_store(
         root,
         [
@@ -86,18 +86,18 @@ def test_a_sibling_after_names_an_entry_of_the_same_epic() -> None:
         identity.sibling_key(StoryKey(139, 4), "epic-x")
 
 
-# -- v6 keys and the queue file ------------------------------------------------------------------------------------
+# -- ledger keys and the queue file---------------------------------------------------------------------------------
 
 
-def test_a_v6_key_resolves_and_an_unknown_one_is_a_registered_finding(tmp_path: Path) -> None:
+def test_a_ledger_key_resolves_and_an_unknown_one_is_a_registered_finding(tmp_path: Path) -> None:
     _two_stations(tmp_path)
-    v6 = ticket_tree.v6_keys(tmp_path, "steward")
-    assert v6 == {"1-1-steward-one": "1.1", "1-2-steward-two": "1.2"}
+    by_ledger_key = ticket_tree.v6_keys(tmp_path, "steward")
+    assert by_ledger_key == {"1-1-steward-one": "1.1", "1-2-steward-two": "1.2"}
 
     refs, findings = dispatch_fleet.resolve_queue_keys(
         "pyforge-steward",
         ("1-2-steward-two", "steward:1.1", "9-9-no-such-story", "marshal:1.1", "1.1"),
-        v6,
+        by_ledger_key,
     )
     assert refs == ("1.2", "1.1")
     assert [f.code for f in findings] == ["MRS-IDENT-001"] * 3
@@ -106,20 +106,17 @@ def test_a_v6_key_resolves_and_an_unknown_one_is_a_registered_finding(tmp_path: 
     assert "9-9-no-such-story" in named and "marshal:1.1" in named and "'1.1'" in named
 
 
-def test_a_skip_policy_written_with_a_v6_key_resolves_to_its_ticket(tmp_path: Path) -> None:
+def test_a_skip_policy_written_with_a_ledger_key_resolves_to_its_ticket(tmp_path: Path) -> None:
     _two_stations(tmp_path)
-    v6 = ticket_tree.v6_keys(tmp_path, "steward")
+    by_ledger_key = ticket_tree.v6_keys(tmp_path, "steward")
     skips, findings = dispatch_fleet.resolve_station_skips(
-        "pyforge-steward", {"1-2-steward-two": "parked", "steward:1.1": "held by hand"}, v6
+        "pyforge-steward", {"1-2-steward-two": "parked", "steward:1.1": "held by hand"}, by_ledger_key
     )
     assert skips == {"1.2": "parked", "1.1": "held by hand"}
     assert findings == ()
 
 
-def test_the_queue_file_follows_the_store(tmp_path: Path) -> None:
-    before = dispatch_fleet.queue_config_path(tmp_path)
-    assert before.parts[-3:] == ("pyforge-marshal", "planning-artifacts", dispatch_fleet.QUEUE_CONFIG_FILENAME)
-    _two_stations(tmp_path)
+def test_the_queue_file_sits_in_marshals_initiative_folder(tmp_path: Path) -> None:
     assert dispatch_fleet.queue_config_path(tmp_path) == (
         planning_store.initiative_dir(tmp_path, "marshal") / dispatch_fleet.QUEUE_CONFIG_FILENAME
     )

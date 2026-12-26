@@ -6,7 +6,7 @@ Tier-2 planning artifacts:
 1. A deliberately malicious **migration** targeting ``docs/dreams/**`` raises
    ``NeverWriteViolation`` during ``migrate.compose`` (plan time) before any
    apply write runs.
-2. The same through a **symlinked** ``planning-artifacts`` alias -- the guard
+2. The same through a **symlinked** ``implementation-artifacts`` alias -- the guard
    resolves the real location, matching ``seed/fs.py``'s own symlink-indirect
    test precedent.
 3. A deliberately malicious **manifest** wholesale-regenerate action targeting
@@ -169,10 +169,10 @@ def test_malicious_migration_to_dreams_raises_never_write_violation_via_run_upda
     assert after == before
 
 
-def test_malicious_migration_to_symlinked_planning_artifacts_raises_never_write_violation(
+def test_malicious_migration_to_a_symlinked_protected_folder_raises_never_write_violation(
     seeded_repo: Path, monkeypatch: pytest.MonkeyPatch
 ):
-    """Symlink case: the *caller* path has no ``planning-artifacts`` segment;
+    """Symlink case: the *caller* path has no ``implementation-artifacts`` segment;
     only resolution into the protected tree must trip the guard (SC-08)."""
     real_dir = seeded_repo / "real" / "implementation-artifacts"
     real_dir.mkdir(parents=True)

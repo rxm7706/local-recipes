@@ -176,7 +176,6 @@ core contract, not this table.
 | `pyforge.marshal.landing_ci_pauses` | A landing records which CI surfaces were paused when it merged (Story 100.1). |
 | `pyforge.marshal.landing_memlog_union` | Kill switch: a landing unions append-only memlogs instead of refusing (Story 110.32). |
 | `pyforge.marshal.ledger_promotion_to_origin` | Kill switch: a landing's ledger promotion reaches `origin/main`, and a failed one is never silent (Story 110.27). |
-| `pyforge.marshal.loop_homes` | Kill switch: loop homes and isolation (Story 110.2). |
 | `pyforge.marshal.loop_runner` | Not a `flags.json` key: the name of the `pyforge.core.hooks` hook spec marshal's loop runner plugs into (Story 26.1; `bmad-loop` is the default plugin's `plugin_id`, registered as `marshal-runner-bmad-loop`). The derivation admits it because it is shaped like one. |
 | `pyforge.marshal.managed_regions` | Kill switch: managed-region upgrades (Story 110.8). |
 | `pyforge.marshal.model_list_refresh` | Kill switch: an operator-run refresh reads every harness's live model list and reports drift (Story 110.33). |
@@ -236,7 +235,7 @@ conformance vocabulary of `marshal seed check` and the other seed verbs.
 
 `pyforge.marshal.core.findings.REGISTERED_CODES` (format `MRS-<AREA>-<NNN>`, never reused or renumbered; marshal's AD-15), each
 with the lattice member `pyforge.marshal.core.verdict.classify` gives it (marshal's AD-31). `classify` is total: every
-registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, `MRS-PREFLIGHT-016` and `MRS-REFRESH-008`).
+registered code has a member (Story 126.1).
 
 | Code | Verdict |
 |---|---|
@@ -465,6 +464,19 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-LAND-010` | `warn` |
 | `MRS-LAND-012` | `warn` |
 | `MRS-LAND-013` | `warn` |
+| `MRS-LOOP-001` | `unevaluable` |
+| `MRS-LOOP-002` | `error` |
+| `MRS-LOOP-003` | `error` |
+| `MRS-LOOP-006` | `warn` |
+| `MRS-LOOP-007` | `warn` |
+| `MRS-LOOP-008` | `warn` |
+| `MRS-LOOP-010` | `error` |
+| `MRS-LOOP-011` | `error` |
+| `MRS-LOOP-012` | `warn` |
+| `MRS-LOOP-016` | `warn` |
+| `MRS-LOOP-017` | `warn` |
+| `MRS-LOOP-018` | `warn` |
+| `MRS-LOOP-019` | `warn` |
 | `MRS-MATRIX-001` | `warn` |
 | `MRS-MATRIX-002` | `error` |
 | `MRS-MDL-001` | `warn` |
@@ -486,7 +498,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-PREFLIGHT-002` | `error` |
 | `MRS-PREFLIGHT-003` | `error` |
 | `MRS-PREFLIGHT-004` | `error` |
-| `MRS-PREFLIGHT-005` | `error` |
 | `MRS-PREFLIGHT-006` | `error` |
 | `MRS-PREFLIGHT-007` | `error` |
 | `MRS-PREFLIGHT-008` | `error` |
@@ -497,7 +508,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-PREFLIGHT-013` | `warn` |
 | `MRS-PREFLIGHT-014` | `error` |
 | `MRS-PREFLIGHT-015` | `warn` |
-| `MRS-PREFLIGHT-016` | `warn` |
 | `MRS-PREFLIGHT-017` | `warn` |
 | `MRS-PRESERVE-001` | `error` |
 | `MRS-PRESERVE-002` | `gate-failed` |
@@ -509,7 +519,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-REFRESH-005` | `warn` |
 | `MRS-REFRESH-006` | `warn` |
 | `MRS-REFRESH-007` | `warn` |
-| `MRS-REFRESH-008` | `warn` |
 | `MRS-RETIRE-001` | `unevaluable` |
 | `MRS-RETIRE-002` | `warn` |
 | `MRS-RETIRE-003` | `warn` |

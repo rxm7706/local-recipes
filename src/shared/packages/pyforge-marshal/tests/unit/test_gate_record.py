@@ -112,7 +112,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(tmp_path / "loop-homes"))
     monkeypatch.setattr(config_module, "repo_root", lambda: tmp_path)
     monkeypatch.setattr(gate_module, "repo_root", lambda: tmp_path)
-    policy_dir = tmp_path / "_bmad-output" / "projects" / _SLUG / "planning-artifacts"
+    policy_dir = tmp_path / "_bmad-output" / "projects" / _SLUG
     policy_dir.mkdir(parents=True)
     (policy_dir / "marshal-policy.toml").write_text('verify_commands = ["true"]\n', encoding="utf-8")
     return tmp_path
@@ -242,7 +242,7 @@ def test_one_directory_per_story_so_two_stories_in_one_run_never_overwrite(world
 def _write_scope_policy(world: Path, epic_surfaces: str = '{ "2" = ["recipes/x/**"] }') -> None:
     """The project policy, now also declaring epic 2's surface and the hard enforcement mode (the default is
     `warn`, which would turn a violation into a WARN and hide the `scope-violation` rung)."""
-    policy_file = world / "_bmad-output" / "projects" / _SLUG / "planning-artifacts" / "marshal-policy.toml"
+    policy_file = world / "_bmad-output" / "projects" / _SLUG / "marshal-policy.toml"
     policy_file.write_text(
         f'verify_commands = ["true"]\nepic_surfaces = {epic_surfaces}\nscope_violation_mode = "hard"\n',
         encoding="utf-8",
@@ -363,7 +363,7 @@ def test_no_loop_home_is_one_warn_and_the_verdict_and_exit_code_do_not_move(worl
 def _write_binding_spec(world: Path, key: str = "2-3") -> None:
     """A tracked spec whose Success signal declares exactly the policy's one verify command, so
     `--story` finds nothing wrong with the gate itself."""
-    specs = world / "_bmad-output" / "projects" / _SLUG / "planning-artifacts" / "specs"
+    specs = world / "_bmad-output" / "projects" / _SLUG / "specs"
     specs.mkdir(parents=True, exist_ok=True)
     (specs / f"spec-{key}.md").write_text(
         "---\ntitle: 'x'\n---\n\n<intent-contract>\n\n## Verification\n\n**Commands:**\n- `true` -- expected: ok.\n",

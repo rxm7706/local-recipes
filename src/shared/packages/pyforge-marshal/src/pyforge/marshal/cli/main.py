@@ -13,8 +13,7 @@ is the fourth, and ``teardown`` (Story 1.8, NFR-6/AD-29) is the fifth, all
 three dispatched to the SAME ``cli/init.py`` module (see that
 module's own docstring for why). ``gate`` (Story 2.1, FR-20) dispatches to
 ``cli/gate.py``, and ``factory`` (Story 3.3, FR-9/FR-17, AD-3/AD-22/AD-25)
--- Marshal's first launch verb, with nested ``spin``/``attach`` actions --
-dispatches to ``cli/spin.py``. ``deploy`` (Story 4.1, AD-13/AD-29; its
+dispatches to ``cli/loop_run.py``. ``deploy`` (Story 4.1, AD-13/AD-29; its
 ``promote`` action retired in marshal Story 139.25) dispatches to
 ``cli/deploy.py``. ``land`` (Story 4.8, FR-60/AD-40) is a NEW top-level
 sibling -- not nested under ``deploy`` -- that takes a wave from "gates
@@ -58,11 +57,10 @@ present) is threaded to the dispatched handler via an additive
 ``context=`` keyword, but ONLY when that handler's own signature already
 accepts one (``inspect.signature``-checked here, per-handler) -- of the
 handlers wired below, only ``cli/check.py::run_check`` (this story's own
-brand-new command) actually consumes it; ``cli/spin.py::run_spin``,
-``cli/status.py::run_status``, and ``cli/land.py::run_land`` (the three
-already-shipped commands this story's AC also names) accept it as an
+brand-new command) actually consumes it; ``cli/status.py::run_status`` and
+``cli/land.py::run_land`` accept it as an
 additive, currently-UNUSED parameter, proving the "resolved once at the
-front door" plumbing works end to end without retrofitting those three
+front door" plumbing works end to end without retrofitting those two
 large, already-hardened commands' own internal policy/home-path
 re-derivation in this pass (see the spec's own Design Notes). Every other
 handler's signature is untouched, so ``inspect.signature`` simply never
@@ -136,11 +134,11 @@ from . import gate as gate_cli
 from . import init as init_cli
 from . import land as land_cli
 from . import login as login_cli
+from . import loop_run as loop_run_cli
 from . import refresh as refresh_cli
 from . import retire as retire_cli
 from . import retrofit_flags
 from . import seed as seed_cli
-from . import spin as spin_cli
 from . import status as status_cli
 from . import upstream as upstream_cli
 from . import watch as watch_cli
@@ -274,7 +272,7 @@ def _build_parser() -> argparse.ArgumentParser:
     init_cli.add_preflight_subparser(subparsers)
     init_cli.add_teardown_subparser(subparsers)
     gate_cli.add_gate_subparser(subparsers)
-    spin_cli.add_factory_subparser(subparsers)
+    loop_run_cli.add_factory_subparser(subparsers)
     deploy_cli.add_deploy_subparser(subparsers)
     land_cli.add_land_subparser(subparsers)
     retire_cli.add_retire_subparser(subparsers)
@@ -313,7 +311,7 @@ def _resolve_context(args: argparse.Namespace) -> MarshalContext | None:
     individually (``cli/config.py``'s conventional project-policy lookup +
     ``core.policy.compose``, ``cli/init.py::_home_path``), never a second
     resolution mechanism. Returns ``None`` when the invocation carries no
-    ``--project`` value at all -- several subcommands (``factory spin``,
+    ``--project`` value at all -- several subcommands (``factory resume``,
     ``land``) identify their project via a positional ``slug`` instead;
     resolving THAT is a future story's own scope, not this one's (see the
     module docstring and the spec's own Design Notes)."""

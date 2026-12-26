@@ -297,114 +297,6 @@ def test_adapter_binary_raises_harness_error_when_profile_overlay_field_is_wrong
         harness.adapter_binary("claude", tmp_path)
 
 
-# --- story_feed_error -----------------------------------------------------------
-
-
-def _seed_bmad_config(project, *, valid_config: bool = True) -> None:
-    bmad_dir = project / "_bmad" / "bmm"
-    bmad_dir.mkdir(parents=True)
-    if valid_config:
-        (bmad_dir / "config.yaml").write_text(
-            "implementation_artifacts: '{project-root}/_bmad-output/implementation-artifacts'\n"
-            "planning_artifacts: '{project-root}/_bmad-output/planning-artifacts'\n",
-            encoding="utf-8",
-        )
-
-
-def test_story_feed_error_none_for_a_valid_feed(harness, tmp_path):
-    _seed_bmad_config(tmp_path)
-    feed_dir = tmp_path / "_bmad-output" / "implementation-artifacts"
-    feed_dir.mkdir(parents=True)
-    (feed_dir / "sprint-status.yaml").write_text("development_status: {}\n", encoding="utf-8")
-    assert harness.story_feed_error(tmp_path) is None
-
-
-def test_story_feed_error_when_bmad_config_missing(harness, tmp_path):
-    error = harness.story_feed_error(tmp_path)
-    assert error is not None
-    assert "config" in error.lower() or "bmad" in error.lower()
-
-
-def test_story_feed_error_when_sprint_status_file_missing(harness, tmp_path):
-    _seed_bmad_config(tmp_path)
-    error = harness.story_feed_error(tmp_path)
-    assert error is not None
-    assert "sprint status" in error.lower() or "not found" in error.lower()
-
-
-def test_story_feed_error_when_sprint_status_is_invalid_yaml(harness, tmp_path):
-    _seed_bmad_config(tmp_path)
-    feed_dir = tmp_path / "_bmad-output" / "implementation-artifacts"
-    feed_dir.mkdir(parents=True)
-    (feed_dir / "sprint-status.yaml").write_text("not: valid: yaml: [", encoding="utf-8")
-    error = harness.story_feed_error(tmp_path)
-    assert error is not None
-
-
-def test_story_feed_error_never_raises_when_bmad_config_is_not_utf8(harness, tmp_path):
-    """Review finding: ``bmadconfig.load_paths`` reads ``_bmad/bmm/
-    config.yaml`` via plain ``Path.read_text(encoding="utf-8")`` BEFORE its
-    own ``BmadConfigError`` handling begins -- non-UTF-8 bytes previously
-    raised ``UnicodeDecodeError`` RAW past this method's documented "never
-    raises" contract."""
-    bmad_dir = tmp_path / "_bmad" / "bmm"
-    bmad_dir.mkdir(parents=True)
-    (bmad_dir / "config.yaml").write_bytes(b"implementation_artifacts: \xff\xfe\n")
-
-    error = harness.story_feed_error(tmp_path)
-    assert error is not None
-
-
-def test_story_feed_error_never_raises_when_bmad_config_top_level_is_a_list(harness, tmp_path):
-    """Second review pass, same contract one shape over: ``load_paths`` calls
-    ``doc.get(...)`` on whatever ``yaml.safe_load`` returned without an
-    isinstance check, so a config.yaml whose top level is a LIST (valid YAML,
-    wrong shape) raised ``AttributeError`` RAW past both
-    ``BmadConfigError`` and the OSError/UnicodeDecodeError catches."""
-    bmad_dir = tmp_path / "_bmad" / "bmm"
-    bmad_dir.mkdir(parents=True)
-    (bmad_dir / "config.yaml").write_text("- a\n- b\n", encoding="utf-8")
-
-    error = harness.story_feed_error(tmp_path)
-    assert error is not None
-    # bmad-loop <0.12 raised AttributeError here and marshal's guard reported
-    # "invalid bmad-config shape"; 0.12.0 validates the shape itself and raises
-    # BmadConfigError("... must contain a top-level mapping"), which the harness
-    # passes through verbatim. The contract under test is "never raises, reports".
-    assert "shape" in error or "bmad-config" in error or "top-level mapping" in error
-
-
-def test_story_feed_error_never_raises_when_sprint_status_is_not_utf8(harness, tmp_path):
-    """Same gap as the config.yaml case above, one layer down:
-    ``sprintstatus.load`` reads the feed file the same unguarded way."""
-    _seed_bmad_config(tmp_path)
-    feed_dir = tmp_path / "_bmad-output" / "implementation-artifacts"
-    feed_dir.mkdir(parents=True)
-    (feed_dir / "sprint-status.yaml").write_bytes(b"development_status: \xff\xfe\n")
-
-    error = harness.story_feed_error(tmp_path)
-    assert error is not None
-
-
-def test_story_feed_error_never_raises_when_bmad_loop_unimportable(harness, tmp_path, monkeypatch):
-    # `from bmad_loop import bmadconfig, sprintstatus` resolves `bmadconfig`
-    # as a FROMLIST name of the already-imported `bmad_loop` package -- once
-    # any earlier test (this file's own `test_story_feed_error_none_for_a_
-    # valid_feed`, first in file order) has imported it successfully, Python
-    # caches it as an ATTRIBUTE of the `bmad_loop` module object, and
-    # `_handle_fromlist` checks that attribute BEFORE consulting
-    # `sys.modules` -- so poisoning `sys.modules` alone (sufficient for the
-    # dotted-submodule imports above) does not reliably force ImportError
-    # here; the attribute must be removed too.
-    import bmad_loop
-
-    monkeypatch.setitem(sys.modules, "bmad_loop.bmadconfig", None)
-    monkeypatch.delattr(bmad_loop, "bmadconfig", raising=False)
-    error = harness.story_feed_error(tmp_path)
-    assert error is not None
-    assert "not importable" in error
-
-
 # --- Story 1.9: harness_version_tuple / harness_version_in_range / ---------
 # harness_version_is_major_mismatch (relocated from cli/init.py) -----------
 
@@ -479,16 +371,35 @@ def test_harness_version_is_major_mismatch_true_for_none():
     assert harness_version_is_major_mismatch(None) is True
 
 
-def test_a_loop_home_with_no_marker_takes_its_station_from_bmad_active_project(tmp_path, monkeypatch):
-    """DW-marshal-139-17-13: a home ``scripts/bmad-loop-worktree`` provisions holds no active-project marker, so the
-    recall's station comes from ``BMAD_ACTIVE_PROJECT``; with neither, there is none, and the marker still answers."""
+def test_a_loop_home_takes_its_station_from_bmad_active_project_then_from_its_link(tmp_path, monkeypatch):
+    """DW-marshal-139-17-13: the recall's station comes from ``BMAD_ACTIVE_PROJECT``, then from the project the home's
+    top-level link names; with neither, and for a link of another shape, there is none."""
     from pyforge.marshal.adapters.harness_bmadloop import resolve_loop_home_station_slug
 
     monkeypatch.setenv("BMAD_ACTIVE_PROJECT", "pyforge-steward")
     assert resolve_loop_home_station_slug(tmp_path) == "pyforge-steward"
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT")
     assert resolve_loop_home_station_slug(tmp_path) is None
-    marker = tmp_path / "_bmad" / "custom" / ".active-project"
-    marker.parent.mkdir(parents=True)
-    marker.write_text("pyforge-doctor\n", encoding="utf-8")
+    link = tmp_path / "_bmad-output" / "implementation-artifacts"
+    link.parent.mkdir()
+    link.symlink_to("projects/pyforge-doctor/implementation-artifacts")
     assert resolve_loop_home_station_slug(tmp_path) == "pyforge-doctor"
+    link.unlink()
+    link.symlink_to("/somewhere/else")
+    assert resolve_loop_home_station_slug(tmp_path) is None
+
+
+def test_the_story_feed_path_is_the_one_the_installed_bmad_loop_reads(harness, tmp_path):
+    """The smoke's scaffold writes its feed where ``bmad_loop`` itself looks for it, so no name of it is typed here."""
+    from bmad_loop.bmadconfig import ProjectPaths
+
+    impl = tmp_path / "_bmad-output" / "implementation-artifacts"
+    paths = ProjectPaths(project=tmp_path, implementation_artifacts=impl, planning_artifacts=impl)
+    assert harness.story_feed_path(tmp_path, impl) == paths.sprint_status
+    assert harness.story_feed_path(tmp_path, impl).parent == impl
+
+
+def test_the_story_feed_path_without_bmad_loop_is_a_harness_error(harness, tmp_path, monkeypatch):
+    monkeypatch.setitem(sys.modules, "bmad_loop.bmadconfig", None)
+    with pytest.raises(HarnessError, match="not importable"):
+        harness.story_feed_path(tmp_path, tmp_path)
