@@ -92,7 +92,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not install helm on the runner outside pixi.
 - Do not delete or loosen any chart test.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

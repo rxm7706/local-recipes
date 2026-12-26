@@ -65,7 +65,7 @@ Ledger key: `117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs`.
 
 **Never:**
 - Never change another row's value, `[defaults]`, or the code that reads the file.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

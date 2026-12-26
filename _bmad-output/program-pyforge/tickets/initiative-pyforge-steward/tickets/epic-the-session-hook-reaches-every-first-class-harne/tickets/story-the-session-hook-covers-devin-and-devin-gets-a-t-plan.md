@@ -93,7 +93,7 @@ Ledger key: `158-5-the-session-hook-covers-devin-and-devin-gets-a-tracked-mcp-co
 - Never make a live submission call with arguments the server could act on.
 - Never change `devin.toml`'s `argv` or `verified` in this Story; marshal Story 136.6 does.
 - Never deny a non-gated tool for an unknown payload, or add a `session_denials` id.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

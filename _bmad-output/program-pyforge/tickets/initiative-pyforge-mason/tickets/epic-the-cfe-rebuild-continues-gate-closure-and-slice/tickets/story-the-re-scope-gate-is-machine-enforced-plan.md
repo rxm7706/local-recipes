@@ -117,7 +117,7 @@ starts.
   story is additive only.
 - Never gate clause (d) on `re_scope_gate.note`'s free-text prose via substring matching —
   the same anti-pattern Story 6.4's own review flagged for the `decision` field.
-- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

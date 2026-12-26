@@ -29,7 +29,7 @@ declared_low_risk: true
 
 **Never:**
 - Do not edit the managed `bmad:context` block.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -169,7 +169,7 @@ Type / Effort / Deps: fix / M / —.
 **Never:**
 - Do not mock the function under test (`_access_token_for`, the ASGI dispatch).
 - Do not add a feature flag or setting that turns either control off.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

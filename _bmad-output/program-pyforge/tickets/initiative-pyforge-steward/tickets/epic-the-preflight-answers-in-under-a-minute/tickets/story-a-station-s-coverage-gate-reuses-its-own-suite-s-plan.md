@@ -53,7 +53,7 @@ Type / Effort / Deps: feature / M / S-71.3.
 **Never:**
 - Do not change what the gate measures, its floors, or how `coverage-gates.yml` calls the driver.
 - Do not reduce a suite lane when the gate lane is not selected, or when the plan cannot be read.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -53,7 +53,7 @@ Ledger key: `77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-it
 - Never fail a line dated before the cutoff.
 - Never rewrite a ledger row to make the check pass; a row that fails is fixed by its owning station's Story or reopened.
 - Never import a station package beyond doctor's own.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

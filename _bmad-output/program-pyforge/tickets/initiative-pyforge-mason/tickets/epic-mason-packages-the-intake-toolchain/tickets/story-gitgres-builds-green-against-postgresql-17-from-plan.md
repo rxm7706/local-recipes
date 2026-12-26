@@ -124,7 +124,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not wire `gitgres` into the platform, `pixi.toml`, `pixi.lock` or any station; it stays a design reference.
 - Do not touch `src/shared/packages/pyforge-mason/`.
 - Do not open a staged-recipes, feedstock or upstream PR.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

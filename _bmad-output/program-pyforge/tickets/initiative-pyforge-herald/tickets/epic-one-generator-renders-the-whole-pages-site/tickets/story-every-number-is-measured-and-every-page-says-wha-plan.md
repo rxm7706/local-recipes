@@ -108,7 +108,7 @@ Type / Effort / Deps: feature / M / 43.1.
 - Do not let the measurer rewrite `dossier.yml` (editorial changes stay human, as its docstring says).
 - Do not add a footer to the twins or the Kedro-Viz bundle (copied, never edited).
 - Do not move `verify_claims.py` here (Story 43.7 moves it to `docs-site/scripts/`).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

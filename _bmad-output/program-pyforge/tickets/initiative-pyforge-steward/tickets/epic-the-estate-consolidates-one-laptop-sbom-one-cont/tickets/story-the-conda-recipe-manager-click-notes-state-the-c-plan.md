@@ -178,7 +178,7 @@ Type / Effort / Deps: fix / S / —.
   Story 67.4 spec.
 - Never open, comment on or close anything outside this repository: no feedstock, upstream or staged-recipes PR, and
   no issue. The `sbom-crm-click-cap` seed is the operator's to file.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -99,7 +99,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not open a staged-recipes, feedstock or upstream PR.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
 - Do not ship a build whose `forge version` reads `forge dev`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

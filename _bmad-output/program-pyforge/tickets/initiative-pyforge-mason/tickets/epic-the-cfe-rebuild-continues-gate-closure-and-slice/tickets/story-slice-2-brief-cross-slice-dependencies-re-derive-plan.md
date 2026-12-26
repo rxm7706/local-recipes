@@ -91,7 +91,7 @@ up."
   live skill. `skf-brief-skill`'s output is a Tier-3 YAML brief, never a CFE-surface edit.
 - Never compile anything in this story — `skf-create-skill` (compilation) is Story 12.7's
   job; this story stops at `briefed`.
-- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

@@ -62,7 +62,7 @@ The seventh look at `a68f8a10f1` brought D66 and D67. Neither touches a scribe S
 - `/.agents/` stays ignored; tracked files under it are force-added, and marshal's loop-home projection keeps working: marshal Story 136.4's skills half lands first, in an earlier commit of the same PR. The `.gitignore` comment on `/.agents/` is 43.3's alone (re-review R1).
 - Nested `AGENTS.md` files hold package-scoped rules only; no new nested file in this Epic.
 - Capture hygiene: no secrets, decision-grade facts only, one reusable rule per record, every record with `--description`. A personal file is deleted only on the operator's yes in the session.
-- No hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or of a plan's `status`.
 
 ## Outcome
 

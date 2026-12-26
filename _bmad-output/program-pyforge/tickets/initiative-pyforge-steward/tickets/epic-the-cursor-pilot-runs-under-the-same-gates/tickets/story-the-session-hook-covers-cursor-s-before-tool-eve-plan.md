@@ -59,7 +59,7 @@ Ledger key: `156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails
 - Never land marshal's gate (Story 135.1) without Claude's and Cursor's records: if a live Cursor session cannot be run, stop and ask the operator.
 - Never write Cursor's record without the live MCP submission denial (D29), and never make a live submission call with arguments the server could act on.
 - Never add a `session_denials` id for a fail-closed refusal: the closed list keeps its 21 ids.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

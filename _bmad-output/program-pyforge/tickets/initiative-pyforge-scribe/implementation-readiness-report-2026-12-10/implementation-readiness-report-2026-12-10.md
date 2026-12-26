@@ -30,4 +30,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 44-8-a-meta-test-holds-team-memory-to-the-retired-name-rule | blocked | no |
 | 44-9-the-team-memory-rules-that-name-a-retired-artifact-are-re-pointed-or-archived | blocked | no |
 
-No initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No initiative ticket and no plan's `status` is edited by hand. No `blocked` key is flipped.

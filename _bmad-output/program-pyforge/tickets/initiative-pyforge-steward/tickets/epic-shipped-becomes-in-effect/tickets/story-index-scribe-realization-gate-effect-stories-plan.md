@@ -27,7 +27,7 @@ declared_low_risk: false
 
 **Never:**
 - Do not mint a new story or change `tickets.toml` numbering.
-- Do not hand-edit `sprint-status-ledger.yaml`.
+- Do not change a plan's `status` by hand.
 - Do not touch `recipes/`.
 - Do not flip ledger key `49-13-index-scribe-realization-gate-effect-stories` off `blocked` (operator confirmation required). The operator flipped it to `done` on 2026-10-10 (below).
 

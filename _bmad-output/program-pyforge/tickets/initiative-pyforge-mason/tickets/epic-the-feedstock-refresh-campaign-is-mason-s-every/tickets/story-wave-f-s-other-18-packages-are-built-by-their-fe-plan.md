@@ -223,7 +223,7 @@ Type / Effort / Deps: feature / M / S-25.7, S-25.13, S-25.15.
   after Story 25.7 is `done`.
 - Do not edit `refresh_wave.py`, or any CFE file outside the `retro(cfe):` commit. Do not touch
   `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

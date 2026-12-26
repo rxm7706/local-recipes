@@ -94,7 +94,7 @@ authored here.
 - Never gate which commits count as "real" retros on their subject line — the detector's
   clause (b) is mechanical (CFE-surface touch + CHANGELOG.md touch), and this story's
   judgment about what to actually mirror must come from each commit's real diff.
-- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

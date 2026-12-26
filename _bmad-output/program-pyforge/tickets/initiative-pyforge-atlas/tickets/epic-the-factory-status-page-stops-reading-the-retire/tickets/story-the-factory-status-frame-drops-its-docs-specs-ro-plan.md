@@ -78,7 +78,7 @@ Type / Effort / Deps: chore / S / —.
 **Never:**
 - Do not move or edit anything under `docs/specs/` in this story.
 - Do not add a catalog dataset.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

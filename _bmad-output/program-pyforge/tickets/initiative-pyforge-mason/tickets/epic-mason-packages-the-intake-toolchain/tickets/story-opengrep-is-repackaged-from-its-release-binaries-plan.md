@@ -130,7 +130,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not use a prerelease asset.
 - Do not attempt an opam-at-build-time source build inside this story. That would be a separate, operator-ruled effort.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`; Warden wires the adoption.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

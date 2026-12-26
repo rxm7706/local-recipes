@@ -151,7 +151,7 @@ Type / Effort / Deps: feature / M / S-102.2.
 - Do not add a `git commit` or `git push` to any `pages` verb; no verb writes to `main`.
 - Do not import `pyforge.herald`, `pyforge.atlas` or docsite code.
 - Do not call a live `gh`, `curl` or `pixi` from a test.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

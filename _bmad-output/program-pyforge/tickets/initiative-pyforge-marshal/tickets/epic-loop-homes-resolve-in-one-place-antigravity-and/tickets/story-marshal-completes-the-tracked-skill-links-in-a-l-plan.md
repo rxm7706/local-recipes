@@ -150,7 +150,7 @@ home; a flag would keep the breakage reachable).
 - Never add a finding code, an exit code or a platform-table row.
 - Never edit `.gitignore` or the tracked links; they are herald's and scribe's.
 - Never touch `.mcp.json` handling here; it is Story 136.5's.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

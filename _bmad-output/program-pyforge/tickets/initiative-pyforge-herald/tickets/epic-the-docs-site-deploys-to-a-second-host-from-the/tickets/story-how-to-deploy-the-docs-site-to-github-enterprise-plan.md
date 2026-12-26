@@ -76,7 +76,7 @@ Flag: exempt, `docs-only` (`feature-flag-governance:FTFLAG-CAP-1`, the closed li
 - Do not add a workflow, a second artifact or a second deploy caller; the page documents Story 31.1's mechanism only.
 - Do not put a credential, token or internal hostname of a real enterprise in the page; use `ghe.example`.
 - Do not edit another station's pages beyond the one `docs/map.yaml` row and the `docs/how-to/README.md` link line.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

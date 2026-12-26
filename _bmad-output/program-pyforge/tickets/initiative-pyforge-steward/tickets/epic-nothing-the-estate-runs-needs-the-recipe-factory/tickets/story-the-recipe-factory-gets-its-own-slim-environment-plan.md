@@ -60,7 +60,7 @@ Ledger key: `159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-
 **Never:**
 - Never carry `conda-smithy`, `google-cloud-bigquery`, `appthreat-vulnerability-db`, `dagster`, `transformers`, `llama.cpp` or `wagtail` in `cfe`.
 - Never lower a pin or add a hold to make the solve pass.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

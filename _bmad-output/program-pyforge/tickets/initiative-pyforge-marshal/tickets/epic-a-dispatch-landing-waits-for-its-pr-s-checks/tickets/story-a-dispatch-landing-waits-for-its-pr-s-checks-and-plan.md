@@ -91,7 +91,7 @@ Type / Effort / Deps: feature / M / —.
 **Never:**
 - Do not change `landing_rules` or `marshal land`'s single-poll contract.
 - Do not close or force-merge a PR on a refusal.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

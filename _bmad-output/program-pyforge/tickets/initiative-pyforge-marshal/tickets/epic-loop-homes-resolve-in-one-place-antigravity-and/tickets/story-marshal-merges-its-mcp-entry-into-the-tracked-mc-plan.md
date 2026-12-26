@@ -154,7 +154,7 @@ is tracked; a flag would keep the breakage reachable).
 - Never add a finding code, an exit code or a `.gitignore` line.
 - Never compare the merged file with the servers the policy declares now; the comparison is with HEAD's tracked
   content plus the entries `init` recorded, as MARSHL-CAP-133 reads.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

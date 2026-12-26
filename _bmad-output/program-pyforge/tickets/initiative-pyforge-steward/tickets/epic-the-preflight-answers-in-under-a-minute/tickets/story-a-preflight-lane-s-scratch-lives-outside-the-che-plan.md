@@ -156,7 +156,7 @@ Type / Effort / Deps: fix / S / S-71.7.
   `.steward/preflight/` trees stay until the operator removes them).
 - Never let a scratch-removal failure change the exit code.
 - Never change `scripts/pre_push_preflight.sh`, `pixi.toml` or `.github/workflows/`.
-- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and
 `.gitignore` in 14 Specs' surfaces at `09bdfcf17b`; append the reconcile to the memlog of every Spec

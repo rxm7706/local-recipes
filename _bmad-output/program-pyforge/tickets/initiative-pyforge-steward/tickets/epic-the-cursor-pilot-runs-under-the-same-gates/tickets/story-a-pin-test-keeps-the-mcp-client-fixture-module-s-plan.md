@@ -47,7 +47,7 @@ Ledger key: `156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped`. Type 
 **Never:**
 - Never close `DW-steward-87-5-2`: the hang itself is not fixed by a pin.
 - Never import `pyforge.*` under `src/platform/`.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

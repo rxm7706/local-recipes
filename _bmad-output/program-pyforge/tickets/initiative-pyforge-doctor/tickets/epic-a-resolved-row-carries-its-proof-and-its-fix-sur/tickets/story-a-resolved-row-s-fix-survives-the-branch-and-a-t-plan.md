@@ -61,7 +61,7 @@ Ledger key: `77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-t
 - Never judge a row whose resolution line was written before the range.
 - Never fail a planning-only closure for having no hunk.
 - Never gate on a subject regex.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

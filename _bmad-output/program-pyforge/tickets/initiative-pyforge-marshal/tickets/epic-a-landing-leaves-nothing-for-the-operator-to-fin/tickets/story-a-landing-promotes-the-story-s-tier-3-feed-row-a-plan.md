@@ -82,7 +82,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not write the operator checkout's tracked files (MARSHL-CAP-233).
 - Do not create a feed file or a feed row that was not there.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

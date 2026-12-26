@@ -124,7 +124,7 @@ chore / S / none.
 **Never:**
 - Never weaken another detector, threshold or test; never silence the warning by any means other than removing the
   check.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 </intent-contract>
 

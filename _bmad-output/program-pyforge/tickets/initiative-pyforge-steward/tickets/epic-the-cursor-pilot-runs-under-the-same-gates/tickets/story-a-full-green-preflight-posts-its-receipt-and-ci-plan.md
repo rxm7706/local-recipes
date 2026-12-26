@@ -58,7 +58,7 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
 **Never:**
 - Never post a receipt from a touched-scope run, a skip or a dirty tree.
 - Never post to a repository other than `rxm7706/local-recipes`.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

@@ -45,7 +45,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not change `dispatch_land_heal.py`'s orchestration or `core/dispatch_landing.py`'s classifiers.
 - Do not let a conflicted merge land.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

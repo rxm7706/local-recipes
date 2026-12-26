@@ -74,7 +74,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not raise any PostgreSQL pin to 18.
 - Do not guard or remove `pyforge-scribe:1`, and do not move `CREATE EXTENSION` out of the changelog.
 - Do not delete or loosen any chart test.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 

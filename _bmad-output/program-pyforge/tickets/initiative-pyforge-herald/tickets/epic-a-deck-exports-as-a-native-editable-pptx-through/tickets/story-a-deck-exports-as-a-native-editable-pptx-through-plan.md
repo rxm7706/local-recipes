@@ -104,7 +104,7 @@ Type / Effort / Deps: feature / M / S-28.2.
 - Do not render slides as images, and do not require Chrome.
 - Do not add a mason dependency or edit a mason file; `pptxgenjs-plus-jsx` is out of scope.
 - Do not remove `pptxgenjs-plus` from `[feature.local-recipes.dependencies]`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -168,7 +168,7 @@ switch would keep two live paths, AD-67).
 - Never edit `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, `scripts/bmad-loop-worktree` or the
   two shell scripts in this Story. They are pinned.
 - Never add an exception class, a kill switch or an environment variable.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

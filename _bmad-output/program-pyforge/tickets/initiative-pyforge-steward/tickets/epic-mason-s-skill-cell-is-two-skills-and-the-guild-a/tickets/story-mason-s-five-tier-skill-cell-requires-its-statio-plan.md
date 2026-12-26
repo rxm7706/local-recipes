@@ -75,7 +75,7 @@ Type / Effort / Deps: fix / S / — (cross-station gate above).
 - Do not start before mason Story 19.1 is on `main`; do not flip this story's ledger key, or any other `blocked` key.
 - Do not create `.claude/skills/pyforge-mason/` here — it is mason's (Story 19.1).
 - Do not change `TIERS`, `STATIONS`, `DENOMINATOR` or `DECLARED_COMPLETE`'s membership.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

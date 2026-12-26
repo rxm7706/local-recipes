@@ -191,7 +191,7 @@ Type / Effort / Deps: feature / M / S-25.3.
 - Do not touch a recipe outside this spec's list: another batch, Story 25.4 or Story 25.2 owns it.
 - Do not edit `refresh_wave.py`, or any CFE file outside the `retro(cfe):` commit. Do not touch
   `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

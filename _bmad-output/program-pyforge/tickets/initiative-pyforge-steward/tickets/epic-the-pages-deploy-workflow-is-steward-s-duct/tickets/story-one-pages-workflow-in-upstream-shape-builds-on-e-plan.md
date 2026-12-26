@@ -167,7 +167,7 @@ Type / Effort / Deps: feature / M / S-102.1.
 - Do not edit `docsite/**` or `docs-site/**`: the build steps are herald's tasks, called by name.
 - Do not set, move or delete a repository variable from any workflow step or test.
 - Do not weaken `stuck_rules` or drop a `review_by`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

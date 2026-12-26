@@ -54,7 +54,7 @@ Type / Effort / Deps: feature / M / S-71.1.
 - Do not copy a path list, a station list or a lane-to-workflow table into steward code or data.
 - Do not edit a workflow file to make it easier to read — the workflows belong to their own Specs (`spec-pyforge-core` for `pyforge-station-tests.yml`, `spec-coverage-gate-independence` for `coverage-gates.yml`, STEWRD-CAP-153 for `lint-types.yml`).
 - Do not run lanes concurrently (Story 71.3).
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

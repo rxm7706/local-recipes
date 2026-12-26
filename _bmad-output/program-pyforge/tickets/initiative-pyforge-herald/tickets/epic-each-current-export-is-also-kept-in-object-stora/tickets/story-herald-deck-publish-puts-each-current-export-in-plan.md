@@ -101,7 +101,7 @@ Type / Effort / Deps: feature / M / S-28.1.
 - Do not edit steward-owned files (the chart's values, the seam contract, `src/platform/config/object_storage.py`).
 - Do not untrack or delete a deck export; AD-4 and HERALD-CAP-53 are unchanged.
 - Do not flip this story's ledger key, or any other `blocked` key.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

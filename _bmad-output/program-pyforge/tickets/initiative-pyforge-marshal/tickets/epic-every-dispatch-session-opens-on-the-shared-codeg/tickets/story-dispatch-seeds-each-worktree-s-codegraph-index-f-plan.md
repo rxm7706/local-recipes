@@ -141,7 +141,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not commit an index. `.codegraph/` stays gitignored, which it already is (`**/.codegraph/`).
 - Do not change `bmad-agent-dev`'s skill files or the harness profiles.
 - Do not add a `pixi.toml` channel pin: the packages are on conda-forge.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

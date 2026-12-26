@@ -104,7 +104,7 @@ Type / Effort / Deps: feature / M / S-76.1, S-76.2.
 **Never:**
 - Do not keep an environment-variable or file layer "for compatibility"; that is the second tree this story removes.
 - Do not turn any of the six flags on in any environment here.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

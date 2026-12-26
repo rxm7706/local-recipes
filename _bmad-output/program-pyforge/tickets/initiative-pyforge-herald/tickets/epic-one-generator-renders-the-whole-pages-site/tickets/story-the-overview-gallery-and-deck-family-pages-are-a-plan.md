@@ -120,7 +120,7 @@ Type / Effort / Deps: feature / M / 43.1.
 - Do not move, rename or delete a twin, an export or a `facts.yaml`; do not change what `build.py` renders with the flag
   off.
 - Do not load a third-party origin (AD-21); previews are the artifact's own twins.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

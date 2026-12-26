@@ -88,7 +88,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not make `SESSION_COOKIE_SECURE` / `CSRF_COOKIE_SECURE` plain environment toggles a deployed process can switch off.
 - Do not retry a 4xx other than 429 and the rate-limited 403, and never retry without a bound.
 - Do not add a CLI flag to `sync reconcile` (the per-candidate lines are the fix).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 

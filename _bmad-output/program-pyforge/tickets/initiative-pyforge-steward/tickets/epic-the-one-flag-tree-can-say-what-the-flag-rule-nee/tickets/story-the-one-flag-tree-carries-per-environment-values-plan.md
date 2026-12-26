@@ -107,7 +107,7 @@ Type / Effort / Deps: feature / M / S-75.1 (the reader this story extends).
 - No flagd daemon, no sidecar, no hosted service, no environment variable as a provider, no targeting rule (Q5).
 - Do not add OpenFeature to a station CLI environment here (Story 76.3 does).
 - Do not edit the Guild Spec or its memlog.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -331,7 +331,7 @@ independent review and its follow-ups (ruling D66), 136.1, 136.7 with its indepe
 - Never guess a model map or an authcheck pattern.
 - Never run a governed action in the smoke.
 - Never gate an interactive session.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

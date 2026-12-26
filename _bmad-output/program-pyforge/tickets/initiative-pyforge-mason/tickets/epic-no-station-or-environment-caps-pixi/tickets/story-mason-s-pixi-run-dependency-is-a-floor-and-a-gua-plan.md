@@ -75,7 +75,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not change the root `pixi.toml` or regenerate `environment.yaml` (its pins are already floors).
 - Do not run `pixi add` or `pixi update`.
 - Do not touch conda-lock's upstream `virtualenv <21` cap, steward Story 72.1 or its planning files, or the CFE surface.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

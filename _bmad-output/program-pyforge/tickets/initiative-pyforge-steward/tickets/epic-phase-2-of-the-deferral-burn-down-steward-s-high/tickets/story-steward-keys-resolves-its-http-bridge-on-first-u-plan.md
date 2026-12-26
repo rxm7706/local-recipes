@@ -81,7 +81,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not vendor or copy `_http.py` into the package.
 - Do not catch `FileNotFoundError` around anything but the `age` / `age-keygen` subprocess calls (a missing input file
   stays the existing `CalledProcessError` / `ValueError` path).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 

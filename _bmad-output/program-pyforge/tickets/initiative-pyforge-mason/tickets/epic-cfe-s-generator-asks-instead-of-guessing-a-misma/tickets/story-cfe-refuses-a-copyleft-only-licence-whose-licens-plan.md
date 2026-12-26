@@ -101,7 +101,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not edit any `recipes/**` file.
 - Do not change the verdict for any non-GPL-family licence.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

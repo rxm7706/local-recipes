@@ -104,7 +104,7 @@ refuses until recorded).
 - Never guess an argv, a model map or an authcheck pattern.
 - Never write a user setting of Devin except a D38 trust entry, and never change the `[workspace_trust]` schema
   without the operator's ruling.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

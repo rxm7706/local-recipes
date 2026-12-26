@@ -141,7 +141,7 @@ tree is deleted); herald Story 42.2 (STEWRD-CAP-60, the Kedro-Viz mount tolerate
   `vizro-static-export` is atlas 30.2's consumer step, which 30.2's review moved into this workflow. Both are
   recorded in the Spec Change Log.)*
 - Do not fail the build on absence.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

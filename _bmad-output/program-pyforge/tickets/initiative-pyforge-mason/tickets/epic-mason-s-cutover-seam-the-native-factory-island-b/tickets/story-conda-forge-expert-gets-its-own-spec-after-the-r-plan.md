@@ -48,7 +48,7 @@ Type / Effort / Deps: chore / S / —.
 **Never:**
 - Never flip this key out of `blocked`; the operator does.
 - Never spec or edit conda-forge-expert in this PR.
-- Never hand-edit an initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

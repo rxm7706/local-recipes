@@ -49,7 +49,7 @@ Ledger key: `156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool`. Type /
 - Never track the file before Cursor's profile records a live-verified MCP submission denial (D10, D29).
 - Never change `.claude/tools/conda_forge_server.py` in this Story (D29).
 - Never copy the operator's `~/.claude.json`.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

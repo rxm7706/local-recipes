@@ -212,7 +212,7 @@ Type / Effort / Deps: feature / M / S-25.3, S-25.15.
   `recipes/dbt-redshift`, which Story 25.16 re-mirrors (rulings of 2026-10-09).
 - Do not edit `refresh_wave.py`, or any CFE file outside the `retro(cfe):` commit. Do not touch
   `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

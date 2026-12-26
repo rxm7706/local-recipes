@@ -112,7 +112,7 @@ Type / Effort / Deps: chore / S / S-76.2.
   actuator's behaviour does not change.
 - Do not edit the done story specs `spec-26-4-…` or `spec-48-5-…`, or the Guild Dream. They keep the name as
   history.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

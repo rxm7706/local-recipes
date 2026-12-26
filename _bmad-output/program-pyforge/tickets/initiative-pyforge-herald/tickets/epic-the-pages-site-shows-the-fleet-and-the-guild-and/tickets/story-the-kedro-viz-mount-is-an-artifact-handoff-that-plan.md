@@ -113,7 +113,7 @@ Type / Effort / Deps: feature / S / steward 102.4 (downloads `kedro-viz-export` 
 - Do not delete `docs/dashboard/kedro-viz/` here (atlas Story 30.1 owns that removal) and do not keep copying it once
   the input exists: the build input is the one source of the mount.
 - Do not hand-keep a list of redirects (AD-21 rule 1); the `/kedro-viz/` redirect is written from the mount's presence.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 **Landed with atlas 30.1 in one PR, operator 2026-10-15** (old PR 2236): marshal refused this
 story's own dispatch (`MRS-DISP-034`, surface overlap with herald 43.1), and atlas 30.1's removal of the tracked

@@ -119,7 +119,7 @@ feature (an issue or PR) is outward work and waits for operator confirmation.
 - Do not approximate the shared feature with `down_prioritize_variant`.
 - Do not open a feedstock, staged-recipes, upstream or rattler-build PR or issue without an explicit ask.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 </intent-contract>
 

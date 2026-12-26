@@ -87,7 +87,7 @@ Ledger key: `157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-mai
 - Never change `required-checks.json`'s bypass; ruling D20 keeps it for marshal finalize.
 - Never touch marshal finalize's code.
 - Never loosen another matcher; never deny a push of a branch other than `main`.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

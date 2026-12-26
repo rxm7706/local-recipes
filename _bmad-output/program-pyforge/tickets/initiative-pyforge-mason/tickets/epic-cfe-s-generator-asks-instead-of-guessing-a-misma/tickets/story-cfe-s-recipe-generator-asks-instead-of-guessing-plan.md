@@ -130,7 +130,7 @@ Type / Effort / Deps: fix / M / S-23.1.
 - Do not change the npm, CRAN, CPAN or LuaRocks paths.
 - Do not edit any `recipes/**` file.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

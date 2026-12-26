@@ -55,7 +55,7 @@ Ledger key: `136-8-marshal-init-provisions-the-top-level-implementation-artifact
 - Never delete, move or replace a real file or directory at `_bmad-output/implementation-artifacts`.
 - Never repoint a link that names another project: that is scope drift.
 - Never change the nested backlink step, the marker step, `verify_scope`, or any other verb.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

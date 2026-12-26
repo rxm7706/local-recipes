@@ -85,7 +85,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not change `_http.py` or `inventory_channel.py`.
 - Do not make the fixture suite-wide autouse.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `recipes/**`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

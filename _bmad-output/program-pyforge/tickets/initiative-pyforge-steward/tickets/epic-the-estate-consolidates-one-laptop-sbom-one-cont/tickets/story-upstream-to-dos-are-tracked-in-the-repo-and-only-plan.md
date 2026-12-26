@@ -212,7 +212,7 @@ Type / Effort / Deps: feature / M / S-67.3 (done).
 - Never set `filed`, `tracking`, `resolved` or `retired` on a seed. Those are the operator's.
 - Never add a `session_denials` entry or touch `.claude/hooks/pre-shell.py`.
 - Never make `sbom-gaps-check` a detector or change its task in this story. Its gap is named below.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 - Never flip any Epic 44 `blocked` key or `pyforge.cutover_root`, and never edit `rxm7706/python-foundry`.
 
 ## I/O & Edge-Case Matrix

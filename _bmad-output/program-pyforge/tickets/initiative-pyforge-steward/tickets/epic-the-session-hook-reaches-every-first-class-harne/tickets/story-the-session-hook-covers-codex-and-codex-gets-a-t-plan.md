@@ -91,7 +91,7 @@ Ledger key: `158-3-the-session-hook-covers-codex-and-codex-gets-a-tracked-mcp-co
 - Never track `.codex/config.toml` without the live MCP denial, and never an empty or filtered one in its place (D40).
 - Never make a live submission call with arguments the server could act on.
 - Never deny a non-gated tool for an unknown payload, or add a `session_denials` id.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

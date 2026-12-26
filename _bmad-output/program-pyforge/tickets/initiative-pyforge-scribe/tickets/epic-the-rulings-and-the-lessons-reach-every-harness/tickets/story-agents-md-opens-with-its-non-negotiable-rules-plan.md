@@ -47,7 +47,7 @@ Ledger key: `42-3-agents-md-opens-with-its-non-negotiable-rules`. Type / Effort 
 **Never:**
 - Never hand-edit inside the `bmad:context` markers.
 - Never duplicate a section to put it first.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

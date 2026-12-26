@@ -183,7 +183,7 @@ Type / Effort / Deps: fix / M / S-71.8.
 - Never skip, deselect or `xfail` a test to make a lane pass.
 - Never treat a lane run whole as reduced.
 - Never change how a terminated lane is journaled (the adjacent finding above), or 71.8's scratch location.
-- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` and `preflight_suite_reduction.py` are in the surfaces of `spec-pyforge-steward` and
 `spec-pyforge-core`, and `test_preflight_suite_reduction.py` in `spec-pyforge-steward`'s. Append the reconcile to

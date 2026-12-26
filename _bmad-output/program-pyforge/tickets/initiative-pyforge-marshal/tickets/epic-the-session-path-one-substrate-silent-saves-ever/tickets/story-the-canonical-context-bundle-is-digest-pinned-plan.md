@@ -43,7 +43,7 @@ Type / Effort / Deps: feature / M / —.
 **Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
-- Do not mint a new story key or flip `sprint-status-ledger.yaml`.
+- Do not mint a new story key or change a plan's `status` by hand.
 - Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).

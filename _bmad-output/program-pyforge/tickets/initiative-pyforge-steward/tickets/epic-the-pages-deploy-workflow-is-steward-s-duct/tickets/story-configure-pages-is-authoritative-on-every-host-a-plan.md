@@ -144,7 +144,7 @@ Type / Effort / Deps: feature / S / S-102.2; herald Story 42.3 (STEWRD-CAP-60, t
 - Do not create a release per deploy, a tag under a protected pattern, or a tag shaped like a version.
 - Do not grant `contents: write` to the `build` job or add a personal token.
 - Do not rebuild the site in the `deploy` job: the asset is the build job's artifact.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

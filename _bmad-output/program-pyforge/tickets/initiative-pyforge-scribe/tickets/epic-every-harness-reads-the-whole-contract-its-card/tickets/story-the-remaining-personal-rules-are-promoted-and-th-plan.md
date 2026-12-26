@@ -94,7 +94,7 @@ Ledger key: `43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-d
 - Never delete a promoted pointer stub (SCRIBE-CAP-1), and never delete a team record; prune a team record only to the archive.
 - Never promote an O entry (operator-personal or Claude-specific).
 - Never write a secret value, a token or a key into a record, the Part 2 purge item included.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

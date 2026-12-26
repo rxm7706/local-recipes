@@ -158,7 +158,7 @@ Every H2 above stays as a heading. Tracked files cite them as "`AGENTS.md` § X"
 - Never edit `_bmad/skf/config.yaml` `ides`, and never move the SKF block out of the root (ruling D32; SCRIBE-CAP-27's 2026-09-26 SKF end state holds).
 - Never add a nested `AGENTS.md` for a rule that must apply before a session enters that directory.
 - Never delete a line without one of the four grounds in `best-practices.md`; a relocation is not a deletion.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

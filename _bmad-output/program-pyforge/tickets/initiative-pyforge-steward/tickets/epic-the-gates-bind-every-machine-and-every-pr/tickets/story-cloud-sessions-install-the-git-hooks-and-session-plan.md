@@ -51,7 +51,7 @@ Ledger key: `155-3-cloud-sessions-install-the-git-hooks-and-session-check-report
 **Never:**
 - Never write `.git/hooks` by hand.
 - Never make a bootstrap fail a session start on the hook step alone.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

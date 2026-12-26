@@ -140,7 +140,7 @@ finding 4), so a pool thread that sees a stop flag always finds its cause.
   blocked dependent change: `cancelled_by` and `cancelled_by_environment` appear on lanes that lacked them, and a
   dependent of a lane turned away on an interrupt names `interrupt` with no environment (AC (6)).
 - Never restructure the scheduler loop or `_mark_dependency_blocked`.
-- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and the preflight
 tests in `spec-pyforge-steward`'s. Append the reconcile to each Spec `spec-surface-check` names, then one scoped stamp

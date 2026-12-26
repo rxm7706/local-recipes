@@ -51,7 +51,7 @@ Ledger key: `137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overla
 - Never write a new hook record or change the packaged profile: the live-verification step writes the record (spec-pyforge-steward:STEWRD-CAP-165), and steward Story 158.7 (Phase 3) later updates the overlay and the packaged profile together.
 - Never let an overlay set or change a record: a record that differs from the packaged one stays a recorded load error (AD-27).
 - Never touch MARSHL-CAP-306's text in the initiative ticket: the Phase 3 branch re-renders it.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

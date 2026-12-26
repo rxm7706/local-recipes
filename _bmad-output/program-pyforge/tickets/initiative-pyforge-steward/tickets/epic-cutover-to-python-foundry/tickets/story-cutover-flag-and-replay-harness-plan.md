@@ -44,7 +44,7 @@ log. Do not flip the default to `foundry` in this Story.
 **Never:**
 - Never flip `pyforge.cutover_root` to `foundry`.
 - Never dispatch 44.8 / 44.9 / 44.10 / 44.11 / 44.15.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 - Never commit on the shared primary checkout.
 
 ## I/O & Edge-Case Matrix

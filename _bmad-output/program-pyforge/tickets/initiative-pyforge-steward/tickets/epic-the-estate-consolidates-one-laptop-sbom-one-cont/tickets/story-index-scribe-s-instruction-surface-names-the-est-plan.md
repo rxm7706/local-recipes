@@ -29,7 +29,7 @@ declared_low_risk: false
 **Never:**
 - Do not merge PRs #1563 / #1564 / #1576; port their payload by hand where this story names it.
 - Do not flip any Epic 44 `blocked` key or `pyforge.cutover_root`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 - Do not edit `rxm7706/python-foundry`.
 - Do not flip this key off `blocked` before scribe 21.1 is `done` (operator confirmation required).
 

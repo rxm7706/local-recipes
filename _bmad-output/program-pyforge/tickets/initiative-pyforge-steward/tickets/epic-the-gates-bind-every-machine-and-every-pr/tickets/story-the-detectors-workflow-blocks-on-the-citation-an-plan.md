@@ -50,7 +50,7 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
 **Never:**
 - Never gate the steps on a path filter or a ledger diff.
 - Never push to see what CI says; replay the step commands locally.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

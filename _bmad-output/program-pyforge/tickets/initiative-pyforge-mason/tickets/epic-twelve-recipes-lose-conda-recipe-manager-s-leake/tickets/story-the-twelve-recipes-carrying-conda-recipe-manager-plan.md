@@ -171,7 +171,7 @@ Type / Effort / Deps: fix / L / —.
   pyobjc-framework-systemconfiguration (osx-only).
 - Do not change CFE's `validate_recipe.py`. That is Story 22.2.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -55,7 +55,7 @@ Ledger key: `135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook
 **Never:**
 - Never gate an interactive session.
 - Never write `hook_live_verified` into a packaged profile in this Story: the live-verification step (steward Story 156.5) writes it.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

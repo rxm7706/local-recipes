@@ -111,7 +111,7 @@ Type / Effort / Deps: feature / L / —.
   local build ends each recipe).
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
 - Do not touch a co-maintained recipe: that set is Story 25.2's.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

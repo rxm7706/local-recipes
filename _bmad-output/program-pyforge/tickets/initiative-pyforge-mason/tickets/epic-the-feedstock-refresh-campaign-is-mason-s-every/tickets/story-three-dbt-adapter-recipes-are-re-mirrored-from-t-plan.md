@@ -226,7 +226,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not move a recipe past its feedstock's published version, and do not run `refresh-wave` over these three.
 - Do not edit any CFE file outside the `retro(cfe):` commit. Do not touch `src/shared/packages/pyforge-mason/`,
   `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

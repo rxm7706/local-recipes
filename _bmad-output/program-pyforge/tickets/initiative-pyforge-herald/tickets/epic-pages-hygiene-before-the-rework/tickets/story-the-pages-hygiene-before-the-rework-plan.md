@@ -131,7 +131,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not move a page, change a URL, drop a redirect or add a deploy caller (AD-21; operator ruling 2026-10-13).
 - Do not change what `docsite/build.py` renders apart from the restore loop; the dossier's blocks, family pages and
   artifact build stay as they are (HERALD-CAP-35, HERALD-CAP-43, HERALD-CAP-47).
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -114,7 +114,7 @@ Type / Effort / Deps: feature / S / 43.1.
 - Do not delete `docsite/assets/fonts/` or its sha256 table here (Story 43.7); the Jinja path still serves them.
 - Do not add a font the dossier does not use, or change the families the dossier's headings and body use.
 - Do not edit Starlight's own stylesheets or the vendored validators.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

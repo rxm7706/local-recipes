@@ -85,7 +85,7 @@ Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-an
 - Never track `.agents/mcp_config.json` without the live MCP denial, and never an empty or filtered one in its place (D40).
 - Never trust a folder, update `agy`, or change `agy`'s user settings on the operator's behalf; the probe worktree's trust is the operator's own answer to `agy`'s dialog, for exactly its path (D38).
 - Never put a `$comment` or `hooks` key at the top of `.agents/hooks.json`.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

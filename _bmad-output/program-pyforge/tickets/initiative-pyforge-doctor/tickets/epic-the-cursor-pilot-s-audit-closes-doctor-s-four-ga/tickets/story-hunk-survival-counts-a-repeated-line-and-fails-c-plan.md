@@ -346,7 +346,7 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
 - Never use `git apply`, and never write a temporary tree.
 - Never re-cite or reopen another station's row from a historical replay.
 - Never list `docs/how-to/run-a-deferral-burn-down.md` in this spec's `context:` (Story 78.3's trigger).
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 </intent-contract>
 

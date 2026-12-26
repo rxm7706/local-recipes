@@ -193,7 +193,7 @@ Type / Effort / Deps: fix / S / none.
 - Never change the `vizro` job, the upload step, the artifact's name or retention, the flag gate (beyond its step's
   environment, AC6), `on.push.paths`, the `changes` job or a CI-pause `if:` fragment.
 - Never edit an operator's `conf/local/credentials.yml`; the measurement reads key names only.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 - Never import `pyforge.atlas` internals, Dagster or `kedro-mcp` from the tools; both stay stdlib-only (AD-1).
 
 **Deviation recorded from the orchestrator's design:**

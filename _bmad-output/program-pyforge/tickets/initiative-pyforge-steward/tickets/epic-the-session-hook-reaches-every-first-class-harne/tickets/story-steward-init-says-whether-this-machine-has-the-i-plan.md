@@ -71,7 +71,7 @@ Ledger key: `158-6-steward-init-says-whether-this-machine-has-the-instruction-mo
 - Never let the override replace the default root in the hook's guard: it guards both (B6).
 - Never print `GH_TOKEN`, `.env.github` or `~/.claude/settings.json` content, the instruction-mode script's output included.
 - Never download the CFE data set or materialize `local-recipes` from a probe.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

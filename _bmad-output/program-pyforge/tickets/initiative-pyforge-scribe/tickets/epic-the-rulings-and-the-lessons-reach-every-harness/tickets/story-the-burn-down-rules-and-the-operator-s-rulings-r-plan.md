@@ -49,7 +49,7 @@ Ledger key: `42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memo
 **Never:**
 - Never cite a home-directory file from a team record.
 - Never delete a record; prune by moving it to the archive.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

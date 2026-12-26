@@ -63,7 +63,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not qualify an argument git reads as a branch name: `branch -D`, attaching an existing branch to a worktree (`add_worktree`'s attach path is bare on purpose), `<branch>@{upstream}`.
 - Do not change what is fetched, pushed or merged when no tag shadows a branch.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

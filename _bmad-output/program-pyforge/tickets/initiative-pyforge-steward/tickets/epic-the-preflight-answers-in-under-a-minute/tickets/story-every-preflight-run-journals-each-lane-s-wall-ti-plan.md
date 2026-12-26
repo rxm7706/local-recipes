@@ -54,7 +54,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not add, drop, reorder or skip a lane — selection is Story 71.2, concurrency Story 71.3.
 - Do not change the `pre-push` hook's command line, its skips or its skip journal (`.steward/preflight-skips.log`, STEWRD-CAP-156); `PYFORGE_PREFLIGHT_SKIP=1` stays the hook's.
 - Do not register a `steward` duty for this.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

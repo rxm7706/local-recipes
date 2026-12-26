@@ -90,7 +90,7 @@ Type / Effort / Deps: feature / M / S-29.2, S-30.1.
 - Do not send a CORS header, and do not add `django-cors-headers`.
 - Do not serve a twin from git or from the local filesystem in production; the store is its home.
 - Do not let a view write the store or `DeckExport`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

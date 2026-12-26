@@ -109,7 +109,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not add any other file class to the mechanical set: not `scripts/.spec-surface-baseline.json`, not another
   project's ledger.
 - Do not add a `VcsPort` method or change `merge_ref_resolving`'s contract.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

@@ -130,7 +130,7 @@ Type / Effort / Deps: fix / S / —.
 - Never edit herald's code, specs, epics or ledger. Its re-scope of Story 19.2 is herald's chain. The DW-13-6-1 row is
   the only herald line this story writes.
 - Never flip steward's 49.11 key. It flips when herald Epic 19 closes.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

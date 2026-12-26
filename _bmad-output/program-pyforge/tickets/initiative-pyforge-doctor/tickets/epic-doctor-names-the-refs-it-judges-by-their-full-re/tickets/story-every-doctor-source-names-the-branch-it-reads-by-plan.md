@@ -53,7 +53,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not import marshal's (or any station's) internals.
 - Do not change a verdict when no stray ref exists.
-- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not hand-edit the initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

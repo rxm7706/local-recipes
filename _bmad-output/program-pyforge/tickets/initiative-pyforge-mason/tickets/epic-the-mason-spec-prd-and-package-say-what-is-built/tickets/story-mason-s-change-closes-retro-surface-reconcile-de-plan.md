@@ -70,7 +70,7 @@ Type / Effort / Deps: chore / M / S-37.1, S-37.2, S-37.3, S-38.1, S-38.2, S-38.3
 **Never:**
 - Never write `sprint-status-ledger.yaml`; never use `--allow-regression`.
 - Never close a deferral on a bare note.
-- Never hand-edit an initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

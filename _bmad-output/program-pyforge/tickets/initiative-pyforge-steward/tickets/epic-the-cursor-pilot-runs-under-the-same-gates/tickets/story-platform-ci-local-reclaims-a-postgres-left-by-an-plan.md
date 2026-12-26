@@ -47,7 +47,7 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
 **Never:**
 - Never kill by port alone.
 - Never touch a Postgres on port 5433 (scribe's shared cluster).
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

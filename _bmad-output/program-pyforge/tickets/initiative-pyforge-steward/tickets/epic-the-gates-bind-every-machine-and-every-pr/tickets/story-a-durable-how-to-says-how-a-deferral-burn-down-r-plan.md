@@ -49,7 +49,7 @@ Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / 
 **Never:**
 - Never move the dated Tier-3 specifics into the page.
 - Never document a skip as a normal step; state the no-skip push rule as a rule, not by omission.
-- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 
