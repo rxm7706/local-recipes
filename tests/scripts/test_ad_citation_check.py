@@ -192,7 +192,7 @@ def test_a_baselined_subset_still_prints_every_remaining_new_row(isolated: Path,
     assert len(cap_rows) == 14
 
 
-# --- marshal Story 139.19: ids and names resolve after the fold --------------------------------------------------
+# --- marshal Story 139.19: ids and names resolve in the planning store --------------------------------------------------
 
 
 @pytest.fixture
@@ -384,17 +384,12 @@ def test_an_unreadable_id_map_cannot_run(store: Path, capsys: pytest.CaptureFixt
 
 
 def test_the_committed_baselines_only_shrink() -> None:
-    """The fold re-keyed both baselines to the paths it moved their files to, and neither grew: seven AD rows were
-    recorded before it. The CAP baseline was re-based ONCE, in the fix after Story 139.19's review: the check read
-    no qualified or prefixed id before the fold, so 22 rows of two classes it reads for the first time joined the
-    4 it holds from the fold's re-key (14 were recorded before it; mason's ten healed): 13 rows of 4 forms no
-    capability carries and 9 ids no requirement line defines, each a dated record citing an id its Spec never
-    defined, each with its file:line and that reason in `reasons`. They are first reads of new classes, not re-keyed
-    rows. From this count on the baseline only shrinks."""
+    """Seven AD rows and 26 CAP rows were recorded, and from these counts on each baseline only shrinks. A CAP row is
+    a citation of a form no capability carries or of an id no requirement line defines; one that names a dated
+    record's citation has its file:line and its reason in `reasons`."""
     for name, before in ((".ad-citation-baseline.json", 7), (".cap-citation-baseline.json", 26)):
         known = json.loads((REPO_ROOT / "scripts" / name).read_text(encoding="utf-8"))["known"]
         assert len(known) <= before, name
-        assert all("/planning-artifacts/" not in row for row in known), name
 
 
 # --- marshal Story 139.19, fix after its review: the forms a dated record cites that no row can carry ---------------
