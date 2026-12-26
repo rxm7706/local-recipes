@@ -61,7 +61,7 @@ def test_the_parked_reason_names_the_missing_build_skill_and_the_skill_the_relea
     not carry (steward Story 170.5), so the one finding names that second cause and the release that ends it."""
     cause, separator, remedy = status_core.PARKED_REASON.partition("They un-park after")
     assert separator
-    assert "build skill the estate no longer carries" in cause
+    assert "build skill the estate does not carry" in cause
     assert "`bmad-agent-dev`" in remedy and "released bmad-loop" in remedy
 
 

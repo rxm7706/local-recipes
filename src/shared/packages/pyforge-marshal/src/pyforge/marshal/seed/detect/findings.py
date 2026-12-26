@@ -165,7 +165,7 @@ REMEDIES: Mapping[FindingType, str] = MappingProxyType(
             "or turn its `[context]` layer off if this home does not want it."
         ),
         FindingType.KIT_ITEM_STALE: (
-            "Run `marshal seed kit --apply` to refresh it; the item is there but no longer matches what produced it."
+            "Run `marshal seed kit --apply` to refresh it; the item is there but does not match what produced it."
         ),
         FindingType.KIT_INSTRUMENT_UNAVAILABLE: (
             "Advisory -- install the named instrument (or accept the platform "
