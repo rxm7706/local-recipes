@@ -13,7 +13,7 @@ fault, the record and the cause:
   git neither tracks nor ships it, so no checkout can show it).
 * **A skill cited below a harness folder.** A skill's files are real under ``.agents/skills/`` (operator ruling
   2026-12-07 (bd), 'One real tree for everything'), and git neither stages nor diffs a path below a harness folder's
-  link, so a record's description and its text outside the *Why* paragraph name none (SCRIBE-CAP-38).
+  link, so a record's description and its *How to apply* name none (SCRIBE-CAP-38).
 * **An enforcement line that is missing or wrong.** A ``feedback`` record carries exactly one line
   ``Enforcement: <tier> — <enforcer>``. The tier is ``detector`` (a detector ``scripts/detectors.py`` registers by its
   name, its doctor-source name or its pixi task, or the path of an existing ``test_*.py`` or ``*_check.py`` file inside
@@ -56,9 +56,9 @@ pytestmark = pytest.mark.live_tree
 
 HERE = Path(__file__).resolve().parent
 DATA_FILE = HERE / "data" / "team_memory_currency_kept.toml"
-#: A path below a harness folder's skill links, and the *Why* paragraph, which states what happened on its date.
+#: A path below a harness folder's skill links, and a record's *How to apply* text, to the next label or the end.
 _HARNESS_SKILL = re.compile(r"(?<![\w-])\.(?:claude|devin)/skills/[\w<*{$.][^\s`)]*")
-_WHY = re.compile(r"(?:\*\*)?Why:(?:\*\*)?.*?(?=(?:\*\*)?(?:How to apply|Source|Enforcement):|\Z)", re.DOTALL)
+_TO_APPLY = re.compile(r"How to apply:(.*?)(?=(?:\*\*)?(?:Why|Source|Enforcement):|\Z)", re.DOTALL)
 
 TIERS = ("detector", "hook", "prose")
 HOLDS = ("enforcement", "path")
@@ -341,7 +341,9 @@ def record_findings(
                 findings.append(Finding(rel, PATH, cited, f"cites `{cited}`, which does not exist in the tree"))
             findings += [
                 Finding(rel, BAD_LINE, cited, f"cites `{cited}`, a path below a harness folder's link")
-                for cited in dict.fromkeys(_HARNESS_SKILL.findall(f"{record.description}\n{_WHY.sub('', record.text)}"))
+                for cited in dict.fromkeys(
+                    _HARNESS_SKILL.findall("\n".join([record.description, *_TO_APPLY.findall(record.text)]))
+                )
             ]
             findings += _enforcement_findings(rel, kind, record.text, root, registry)
     return findings, read
