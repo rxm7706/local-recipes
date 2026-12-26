@@ -8844,7 +8844,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-12-11 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — obsolete: the exemplar standard is not in the tree, and the three docs pages name the installed skills in the retired one's place (docs/how-to/one-chain-station-ops.md:51)
+  resolution: 2026-12-26 — already fixed: `_bmad-output/EXEMPLAR-STANDARD.md` and the three docs pages name installed skills only (docs/how-to/one-chain-station-ops.md:51)
 
 ### DW-steward-164-1-4: The skill-lock check does not report a link under `.agents/skills/` whose target is missing when the entry is one of the estate's own.
 
