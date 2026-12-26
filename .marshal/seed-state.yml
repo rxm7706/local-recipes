@@ -16,7 +16,7 @@
 model_version: 1.0.0
 seed_model_version: 0.1.0
 adopted_at: '2026-10-11T08:57:57Z'
-last_update: '2026-12-12T19:11:23Z'
+last_update: '2026-12-26T14:53:16Z'
 mode: adopt
 agents: []
 managed:
@@ -43,12 +43,12 @@ managed:
 - id: gitignore
   path: .gitignore
   class: hybrid-managed-region
-  body_sha: 4d1c8fdb
+  body_sha: 19d94484
   inserted_region_spans:
   - name: model-ignores
     start: 75
-    end: 2674
-    body_sha: 4d1c8fdb
+    end: 2442
+    body_sha: 19d94484
 - id: readme-badge
   path: README.md
   class: hybrid-managed-region
@@ -71,7 +71,6 @@ skips:
 - GEMINI.md
 - _bmad-output/PROJECTS.md
 - _bmad-output/implementation-artifacts
-- _bmad-output/planning-artifacts
 - docs/specs/
 legacy: []
 migrations_applied: []
