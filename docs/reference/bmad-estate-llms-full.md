@@ -11,12 +11,12 @@
 > from steward's adoption register (AD-2), and a version the sources disagree on is shown
 > as a disagreement, never resolved here.
 >
-> Generated: 2026-12-24. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
+> Generated: 2026-12-26. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
 > Drift detector: `pixi run -e pyforge-guild bmad-estate-check` (structured: a section reds when
 > its derived facts move, prose is exempt).
 
 <!-- bmad-estate-digest: installed=2637bc5a0bb2 -->
-<!-- bmad-estate-digest: skills=aa44e3f4497f -->
+<!-- bmad-estate-digest: skills=9057c65b3df9 -->
 <!-- bmad-estate-digest: phases=1d21fa04d974 -->
 <!-- bmad-estate-digest: suite=4531ffbc8807 -->
 <!-- bmad-estate-digest: pins=93c97b4b8e3a -->
@@ -55,7 +55,7 @@ In the lock, not in the tree: none.
 Source: every git-listed, not-ignored `.agents/skills/*/SKILL.md` (frontmatter `description`), the one
 real tree; each skill's own `bmod.toml` names its module; `skills-lock.json` gives a
 locked skill its ref and content hash.
-113 skills, each listed once.
+112 skills, each listed once.
 
 A skill `skills-lock.json` does not hold has no ref: the estate's own are
 tracked in no lock.
@@ -177,7 +177,7 @@ tracked in no lock.
 | `release-please` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `d4a961d91459` | Set up and configure Google's release-please for automated versioning, changelog generation, and publishing via GitHub Actions. Covers pipeline creation, Conventional Commits formatting, pre-release workflows, monorepo c |
 | `slides-generator` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `6d01d2dc5cfa` | Generate interactive presentation slides using React + Tailwind, and export to standalone single-file HTML. Triggers on keywords like "slides", "presentation", "PPT", "demo", "benchmark", or when user requests export. Us |
 
-### The estate's own, tracked in no lock (46)
+### The estate's own, tracked in no lock (45)
 
 | Skill | Description |
 |---|---|
@@ -193,7 +193,6 @@ tracked in no lock.
 | `bmad-os-docs-audit` | Orchestrates a repository-wide documentation audit. Discovers unmapped Markdown files, identifies persona gaps, and delegates writing tasks to bmad-os-diataxis. Use when user asks to 'audit docs', 'find missing documenta |
 | `bmad-sprint-ledger-query` | Pluggable, extensible, hookable, feature-flagged Sprint Ledger Query & Telemetry Reporting engine across all eight PyForge stations. |
 | `browser-testing-with-devtools` | Use Chrome DevTools MCP to verify browser-based code through live inspection rather than static analysis. |
-| `cf-atlas-legacy` | Hallucination-free legacy provenance oracle for the cf_atlas-to-Kedro migration (BMAD project pyforge-atlas). Models the legacy conda_forge_atlas.py orchestrator (8,902 LOC, 23 cataloged phases, schema v29) plus bootstra |
 | `ci-cd-and-automation` | Automate CI/CD pipelines to enforce quality standards. Shift-left philosophy — catch problems early, not in production. |
 | `code-review-and-quality` | Multi-dimensional code review framework. Evaluate across correctness, readability, architecture, security, and performance before merging. |
 | `code-simplification` | Simplify code to enhance readability without altering functionality. Preserve behavior, follow conventions, prefer clarity. |
