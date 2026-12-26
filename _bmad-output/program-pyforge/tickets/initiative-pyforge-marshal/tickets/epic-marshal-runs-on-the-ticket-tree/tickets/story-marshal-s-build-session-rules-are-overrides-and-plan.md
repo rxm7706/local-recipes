@@ -41,7 +41,7 @@ deferred:
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/drain_plan.py:372
     severity: medium
   - summary: >-
-      CAP-256's intent and success in marshal's the initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
+      CAP-256's intent and success in marshal's initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
     evidence: |-
       2026-12-12, the separate review of Story 139.9, DEFER 3, given as low-medium (the higher is written): the success
       names `core/spec_low_risk.py::parse_declared_low_risk` and `declared_low_risk: true`, and the review says to

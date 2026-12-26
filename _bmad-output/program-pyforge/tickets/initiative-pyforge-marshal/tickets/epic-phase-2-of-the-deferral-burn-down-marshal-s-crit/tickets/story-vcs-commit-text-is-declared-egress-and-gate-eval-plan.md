@@ -29,7 +29,7 @@ deferred:
   - summary: >-
       The governed spec, architecture spine and PRD still name VcsPort for the three moved commit methods and do not list CommitPort among the AD-34 egress ports.
     evidence: |-
-      the initiative ticket, ARCHITECTURE-SPINE.md (AD-34 registry text) and the PRD name VcsPort.merge_ref_resolving and VcsPort.commit_paths_onto_remote_tip; a the initiative ticket is re-derived with bmad-agent-po, never hand-edited, so the prose fix is a spine amendment plus a re-derive, not part of this code story.
+      the initiative ticket, ARCHITECTURE-SPINE.md (AD-34 registry text) and the PRD name VcsPort.merge_ref_resolving and VcsPort.commit_paths_onto_remote_tip; an initiative ticket is re-derived with bmad-agent-po, never hand-edited, so the prose fix is a spine amendment plus a re-derive, not part of this code story.
     location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
     severity: low
 declared_low_risk: false

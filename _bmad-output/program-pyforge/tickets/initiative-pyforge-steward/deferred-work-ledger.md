@@ -2251,7 +2251,7 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
   status: open
   severity: low
-  verified: 2026-10-01 — STANDS — scripts/spec_surface_allowlist.txt:63 — `tests/** # inherited staged-recipes lint tests (upstream-owned shape)` is still the only coverage this file gets; grep of spec-pyforge-steward's the initiative ticket surface: list (which spec-unified-container was absorbed into 2026-09-17) for 'tests/scripts' or this filename returns nothing. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — scripts/spec_surface_allowlist.txt:63 — `tests/** # inherited staged-recipes lint tests (upstream-owned shape)` is still the only coverage this file gets; grep of spec-pyforge-steward's initiative ticket surface: list (which spec-unified-container was absorbed into 2026-09-17) for 'tests/scripts' or this filename returns nothing. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 4/7 present (absent: _bmad-output/implementation-artifacts/spec-7-4-state-outlives-the-container.md, tests/**, tests/scripts/**); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -4687,7 +4687,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: "The CAP-8 pre-flight scan compares conda-module skills against share/bmad-utility-skills/skills" (tickets.toml) names a specific existing subsystem (spec-bmad-method-core-upgrade's CAP-8, the local-customization pre-flight in upgrade.py); this story satisfies the underlying drift-detection intent via a standalone pytest assertion instead, and does not touch upgrade.py.
   evidence: Confirmed via grep: zero references to this story in upgrade.py. Extending the real CLI pre-flight report machinery would be a materially larger, cross-cutting change disproportionate to this story's S effort estimate. Disclosed as the one clause "most likely to need a documented deviation" in the spec's own Boundaries before implementation began; the Intent Alignment reviewer independently confirmed this exact divergence.
   location: src/shared/packages/pyforge-steward/tests/conformance/test_provision_module_installers.py::test_live_utility_skills_share_tree_matches_the_ten_expected_names
-  origin: spec-deferred 9e018ed9ba6d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred eb247748f10e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
@@ -4761,7 +4761,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: No promoted per-story spec file exists in the tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/ directory for Stories 46.1, 46.2, or 46.3 (unlike 46.7/46.8, which each have one).
   evidence: Matches this repo's own "story specs are durable, promoted after merge" convention, which happens at merge time per the repo's stated process, not mid-batch while several dependent stories are still landing on the same branch. Real gap to close when this branch merges, not blocking mid-batch.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/
-  origin: spec-deferred 5e228f5e609f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 479a2a8e7b95 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -5470,7 +5470,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: `direct-write-governed-path` only fires for Claude's `Edit`/`Write` tool_input; a write to a governed path via a `Bash` heredoc or redirect (`cat > the initiative ticket <<EOF ... EOF`) is invisible to the hook entirely, even though this repo's own documented workaround for a restricted path is exactly that Bash/heredoc technique.
   evidence: `session_denials`' `direct-write-governed-path` rule declares `"applies_to": "edit_write"`, so `main()` never evaluates it for a `kind == "bash"` tool call, regardless of tokenizer quality. Closing this fully needs Bash-side write/redirect detection (heredocs, `sed -i`, `python -c "...write(...)"`, `>`/`>>`), which is materially more engineering than this story's ten matchers and is consistent with the hook's own stated "a guardrail, not a sandbox" design philosophy rather than a defect in the current ten rules.
   location: .claude/hooks/pre-shell.py:487-498 (match_direct_write_governed_path); docs/governance/guild-roster.json (direct-write-governed-path applies_to: edit_write)
-  origin: spec-deferred 98df9df4abe1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 93d144341c87 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -8696,7 +8696,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: The freeze check names a changed fence line anywhere in a planning Markdown file that holds an Epic or Story heading, so a body edit that adds a code block to `tickets.toml` exits 1; the page's "an exit 1 always means a frozen change or a heading edit" does not cover it.
   evidence: 2026-12-11. Found by the ninth review of Story 164.8 (operator ruling (bw)). The fence rule (`scripts/planning_freeze_check.py:499`) is by ruling (bv), 'Name changed heading lines (Recommended)': a fence can turn a heading into text or text into a heading. The page at `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:77` says an exit 1 always means a frozen change or a heading edit for the operator to read. Closes when the page's sentence also names a changed fence line.
   location: docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:77
-  origin: spec-deferred 7689c3355285 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 6c675b35050c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-11 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -8714,13 +8714,13 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   status: resolved
   resolution: 2026-12-18 — obsolete: the planning-freeze check ended with the freeze when the move merged into `main` (`abee5b826d`), and commit 69fbf22191 deletes `scripts/planning_freeze_check.py`, so the code this row names no longer exists
 
-### DW-steward-164-8-7: The page and the story spec say the check names "a new empty" the initiative ticket by its path alone, while the check names an empty the initiative ticket added or deleted, and a mode change.
+### DW-steward-164-8-7: The page and the story spec say the check names "a new empty" initiative ticket by its path alone, while the check names an empty initiative ticket added or deleted, and a mode change.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-the-execution-branch-s-procedure-is-one-how-to-p-plan.md`
-  summary: The page and the story spec say the check names "a new empty" the initiative ticket by its path alone, while the check names an empty the initiative ticket added or deleted, and a mode change.
-  evidence: 2026-12-11. Found by the ninth review of Story 164.8 (operator ruling (bw)). The check's finding reads "no text line moved: an empty file added or deleted, or a mode change" (`scripts/planning_freeze_check.py:615`); the page at `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:77` says "a new empty one or a mode change is named by its path alone", and the story spec's "What the check judges" says the same. Closes when the page and the story spec say an empty the initiative ticket added or deleted.
+  summary: The page and the story spec say the check names "a new empty" initiative ticket by its path alone, while the check names an empty initiative ticket added or deleted, and a mode change.
+  evidence: 2026-12-11. Found by the ninth review of Story 164.8 (operator ruling (bw)). The check's finding reads "no text line moved: an empty file added or deleted, or a mode change" (`scripts/planning_freeze_check.py:615`); the page at `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:77` says "a new empty one or a mode change is named by its path alone", and the story spec's "What the check judges" says the same. Closes when the page and the story spec say an empty initiative ticket added or deleted.
   location: docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:77
-  origin: spec-deferred 9128fd5e431e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred a2ea6e85e3ab — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-11 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -9005,7 +9005,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 ### DW-steward-164-2-3: `_bmad/custom/config.toml` `[modules.tea]` still holds five keys the installed TEA module does not read: `ci_platform`, `risk_threshold`, `test_design_output`, `test_review_output` and `trace_output`.
 
-- source_spec: `planning-artifacts/specs/spec-164-2-v7-setup-runs-from-tracked-answers-the-v6-leftovers-go-and-every-override-renders-or-is-rehomed.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`
   summary: `_bmad/custom/config.toml` `[modules.tea]` still holds five keys the installed TEA module does not read: `ci_platform`, `risk_threshold`, `test_design_output`, `test_review_output` and `trace_output`.
   evidence: The five are at `_bmad/custom/config.toml` lines 33, 34, 42, 44 and 46; TEA's `migration-1.toml` (`.agents/skills/bmod-tea/`) removes them, and stores three of the table's booleans as strings. Steward's provisioning writes the table (`provision.py` `_module_yaml_answers`), so an edit of the table alone would come back. Nothing fails today: no estate code reads the keys. Fix: change what provisioning writes, then the table.
   location: _bmad/custom/config.toml:33
@@ -9196,7 +9196,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-related-stories-of-one-station-share-a-build-ses-plan.md`
   summary: The page's line for ruling (m) now carries the group clause, which is ruling (ce)'s, so the line says more than (m) ruled.
-  evidence: 2026-12-12. Found by the one full review of Story 164.15, on the lane at `5d3e3a1544`. `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:122` reads, under (m)'s label, "a Story built alone has its own worktree and one session, and a group of one station's related Stories has one worktree and one build session". The build session changed the line so that the page does not contradict itself, and it quotes no ruling text. CAP-199 in steward's the initiative ticket still gives (m) as each Story in its own worktree, built by one session, and gives the group to (ce). Closes when the (m) line says what (m) ruled, with a pointer to (ce) for the group, and the (ce) line alone carries the group clause.
+  evidence: 2026-12-12. Found by the one full review of Story 164.15, on the lane at `5d3e3a1544`. `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:122` reads, under (m)'s label, "a Story built alone has its own worktree and one session, and a group of one station's related Stories has one worktree and one build session". The build session changed the line so that the page does not contradict itself, and it quotes no ruling text. CAP-199 in steward's initiative ticket still gives (m) as each Story in its own worktree, built by one session, and gives the group to (ce). Closes when the (m) line says what (m) ruled, with a pointer to (ce) for the group, and the (ce) line alone carries the group clause.
   location: docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:122
   origin: spec-deferred 865b9925b98b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
@@ -9505,7 +9505,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: `initiative-pyforge-steward.md` CAP-44/45/46 already read "(shipped 2026-09-15)" ahead of Epic 62's actual landing, and their `success` bullets are truncated mid-sentence.
   evidence: Confirmed by direct read: CAP-44/45/46 all carry a premature "(shipped 2026-09-15)" annotation and each `success` bullet ends mid-sentence (e.g. CAP-44: "the eight first-cut ids are in `measure-catalog.md` and"). Pre-existing defect in a different file, not caused by this diff; not this story's surface to fix.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:253-261
-  origin: spec-deferred 8e3f7371b58c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 4f84604f04ce — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -9527,7 +9527,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: The foundry ledger's extract page shows a prefixed id as its example of the unprefixed heading form.
   evidence: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md` line 58 gives `- **CAPBLT-CAP-1 — Tracked ledger.**` as the example of `**CAP-n — title**`. Fix: write the example with a bare `CAP-1`, or drop the form if no reader takes it any longer.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md:58
-  origin: spec-deferred 4df6b73ef499 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 34bb49a543e3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -9538,7 +9538,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-each-station-s-specs-fold-into-its-initiative-th.md`
   summary: references to a folded Spec's folder whose files went to two places, and globs over one, are listed, not rewritten
-  evidence: `--repair` (judgment F18) rewrites the stale references the fold leaves: on a clone of the folded store, 1,132 lines (653 naming a memlog, 281 a the initiative ticket, 202 a folder or companion; 354 of them plan and story `context:` entries, 9 `marshal-policy.toml` lines). It lists 50 references to a folder whose files went to two places (`spec-pyforge-unifying-strategy/` among them) and 6 globs (`docs/governance/spec-feature-flag-governance/**` in three `marshal-policy.toml` files); the right new value for each is a reader's call.
+  evidence: `--repair` (judgment F18) rewrites the stale references the fold leaves: on a clone of the folded store, 1,132 lines (653 naming a memlog, 281 an initiative ticket, 202 a folder or companion; 354 of them plan and story `context:` entries, 9 `marshal-policy.toml` lines). It lists 50 references to a folder whose files went to two places (`spec-pyforge-unifying-strategy/` among them) and 6 globs (`docs/governance/spec-feature-flag-governance/**` in three `marshal-policy.toml` files); the right new value for each is a reader's call.
   origin: spec-deferred ffecfeb0bf0f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -9878,7 +9878,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — obsolete: core's public-contract test no longer globs a the initiative ticket: its citation check reads every initiative ticket of the program store, `_live_ticket_files()` (src/shared/packages/pyforge-core/tests/meta/test_public_contract.py:443 read 2026-12-18), called at :456
+  resolution: 2026-12-18 — obsolete: core's public-contract test no longer globs an initiative ticket: its citation check reads every initiative ticket of the program store, `_live_ticket_files()` (src/shared/packages/pyforge-core/tests/meta/test_public_contract.py:443 read 2026-12-18), called at :456
 
 ### DW-steward-164-10-3: the tests of the named readers build their own docs/governance/spec-* fixtures
 
@@ -10022,7 +10022,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: factory loop refuses a loop home whose Tier-3 backlink is missing (MRS-LOOP-002); dormant while the homes are parked, it is the one reader that fails on an absent Tier-3 path.
   evidence: 2026-12-16, steward Story 165.12 build: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` reads the home's Tier-3 backlink and returns MRS-LOOP-002 naming the path when it cannot; `core/status.py` parks the homes (marshal Story 139.7), so `factory loop` refuses before the read. The proof of `factory loop` in one home that ends the park must create or link the backlink; listed as `repaired` in `docs/foundry/tier3-readers.toml`.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
-  origin: spec-deferred 86d092966c6b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 9281c683d23e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10081,7 +10081,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: Atlas's own `AGENTS.md` names the atlas Spec at a path that does not exist, inside its `bmad:context` block.
   evidence: `src/shared/packages/pyforge-atlas/AGENTS.md` line 13 names a `spec-pyforge-atlas` file in a folder the tree does not hold; the contract is atlas's initiative ticket. The block is `bmad-project-context`'s to refresh, an interview with the operator, which an unattended session cannot answer.
   location: src/shared/packages/pyforge-atlas/AGENTS.md:13
-  origin: spec-deferred 649819e24f46 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 8b5473017d63 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10094,7 +10094,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: The root `AGENTS.md` skill rows give the harness link `.claude/skills/<name>/` as each compiled skill's root, where the real folder is `.agents/skills/<name>/`.
   evidence: `AGENTS.md` lines 153 to 181 hold the eight rows. The block is written by `skf-export-skill`, an attended run of the Skill Forge, so it was not edited by hand. Every link resolves, so nothing is broken for a reader that follows it.
   location: AGENTS.md:153
-  origin: spec-deferred 93773fc98b5f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred bea7ae52440d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10444,7 +10444,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: A Story's Work Passport id is minted from its ticket reference, so the six steward Stories that got new references have ids that differ from the ones first issued.
   evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py` line 1063 builds `uuid5(NAMESPACE_DNS, "pyforge:<station>:<row.ref>")`, and a reference is `<epic id>.<entry id>`. The six are the entries of epic `the-bmad-suite-channel-is-a-governed-product` whose `ledger_key` starts 12-4 to 12-9. Decision owed: accept the new ids, or mint from `ledger_key`, which did not change.
   location: src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py:1063
-  origin: spec-deferred 82238bb9f8a5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 3e0ca01bb100 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -11018,7 +11018,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: The fr-arrow lens in `_bmad/custom/bmad-agent-dev.toml` still words its arrows in the 6.x grammar (`← CAP-m`, `← spec-<x> CAP-m`), which doctor judges unprefixed; v7 PRDs write `← <PREFIX>-CAP-n`
   evidence: 2026-12-18, lane S and the separate review of steward Story 165.9. The lens's paths and definition-line shape now agree with doctor (`store.prd_files`, `one_chain.py`), but its `when` (line 27) and question 1 keep the old arrows; doctor's `fr-cap-unresolved` still catches the arrow later, so the lens is only more lenient.
   location: _bmad/custom/bmad-agent-dev.toml:27
-  origin: spec-deferred 9455dfde50b0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred b162015215d3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -11042,7 +11042,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: `is_tracked_story_spec_path` matches only `_bmad-output/projects/<project>/…/specs/spec-…`, so the frontmatter repair that runs before verify (`MRS-GATE-022`, Story 96.1) never runs on a plan of the ticket tree.
   evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_spec_frontmatter.py` lines 20 and 21 hold the prefix and the suffix, and lines 48 to 53 test them; a plan is `_bmad-output/program-pyforge/tickets/…/story-<slug>-plan.md` and matches neither, so a repeated top-level key in a plan reaches verify unrepaired. Found by the separate review of steward Story 165.9 and raised to medium there. Fix: ask `planning_store` whether the path is a plan or a story file.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_spec_frontmatter.py:48
-  origin: spec-deferred ff0afee0c283 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred dcd8fe648242 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -11067,17 +11067,17 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: Two of marshal's test doubles, `ledger_ticket_feed` and `ticket_feed_from`, build a ticket feed by hand where the testing kit can build a store.
   evidence: `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py` lines 578 and 629. A feed a double builds can hold a shape no store gives, so the drain's tests can pass on one. The parsers that fed them are gone. Fix: move their callers onto `pyforge.testing_kit.ticket_store` and drop the two.
   location: src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py:578
-  origin: spec-deferred 8b6d780c5556 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 1d2efbaa1c38 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — both doubles still stand (src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py:578)
 
 
-### DW-steward-165-9-14: `_FLAG_GATE_SUBJECT_RE` accepts any `story-`/`spike-`/`bug-` Markdown under the store, and no negative case holds a memlog, an epic file or a the initiative ticket out
+### DW-steward-165-9-14: `_FLAG_GATE_SUBJECT_RE` accepts any `story-`/`spike-`/`bug-` Markdown under the store, and no negative case holds a memlog, an epic file or an initiative ticket out
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-cutover-has-an-order-and-the-way-back-is-run-plan.md`
-  summary: `_FLAG_GATE_SUBJECT_RE` accepts any `story-`/`spike-`/`bug-` Markdown under the store, and no negative case holds a memlog, an epic file or a the initiative ticket out
+  summary: `_FLAG_GATE_SUBJECT_RE` accepts any `story-`/`spike-`/`bug-` Markdown under the store, and no negative case holds a memlog, an epic file or an initiative ticket out
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:669
   origin: spec-deferred 0081fdd9d310 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
@@ -11085,17 +11085,17 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   status: open
   verified: 2026-12-18 — still-open — `_FLAG_GATE_SUBJECT_RE` still accepts any `story-`, `spike-` or `bug-` Markdown under a `/tickets/` folder (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:669, read 2026-12-18); marshal's code, not this lane's
 
-### DW-steward-165-9-15: `test_challenge_harness.py`'s deny-glob table lost its case that a the initiative ticket is readable when lane M re-pointed it
+### DW-steward-165-9-15: `test_challenge_harness.py`'s deny-glob table lost its case that an initiative ticket is readable when lane M re-pointed it
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-cutover-has-an-order-and-the-way-back-is-run-plan.md`
-  summary: `test_challenge_harness.py`'s deny-glob table lost its case that a the initiative ticket is readable when lane M re-pointed it
+  summary: `test_challenge_harness.py`'s deny-glob table lost its case that an initiative ticket is readable when lane M re-pointed it
   evidence: 2026-12-18, the separate review of steward Story 165.9: the "not forbidden" the initiative ticket case became an initiative ticket path (line 155), while the commit said no assertion changed.
   location: src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py:155
-  origin: spec-deferred 065cfd7ccb5f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 4088445b404b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-  verified: 2026-12-18 — still-open — the deny-glob table still has no case that a the initiative ticket is readable (`grep -n the initiative ticket src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py` exits 1, 2026-12-18); marshal's code, not this lane's
+  verified: 2026-12-18 — still-open — the deny-glob table still has no case that an initiative ticket is readable (`grep -n the initiative ticket src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py` exits 1, 2026-12-18); marshal's code, not this lane's
 
 ### DW-steward-165-9-16: The guard's docstring says a short-ended spelling is not read, but in a file that is already a candidate it is reported (an over-report, harmless)
 
@@ -11103,7 +11103,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: The guard's docstring says a short-ended spelling is not read, but in a file that is already a candidate it is reported (an over-report, harmless)
   evidence: 2026-12-18, the separate review of steward Story 165.9: a planted `"epic" + "s.m" + "d"` in a candidate file is named.
   location: scripts/canonical_names_check.py:24
-  origin: spec-deferred c6866ecdfc46 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 4876e622fea0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -11361,7 +11361,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   summary: The guild-cover test does not compare a minted key with the `ledger_key` of another entry of the epic, so two entries could share one key; none does today.
   evidence: `_minted_key` builds `<epic>-<entry>-` for an entry with no `ledger_key` and nothing checks it against the keys its siblings hold (`src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py` line 85). From the review of 2026-12-24.
   location: src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py:85
-  origin: spec-deferred e7170cb85296 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  origin: spec-deferred 5cca7089c0d4 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: low
   promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open

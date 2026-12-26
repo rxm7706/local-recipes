@@ -38,6 +38,14 @@ deferred:
       `test_a_citation_of_a_file_never_tracked_is_missing`, is honest. No owner is named.
     location: src/shared/packages/pyforge-atlas/tests/meta/test_planning_record.py:285
     severity: low
+  - summary: "Atlas's own `AGENTS.md` names the atlas Spec at a path that does not exist, inside its `bmad:context` block."
+    evidence: "`src/shared/packages/pyforge-atlas/AGENTS.md` line 13 names a `spec-pyforge-atlas` file in a folder the tree does not hold; the contract is atlas's initiative ticket. The block is `bmad-project-context`'s to refresh, an interview with the operator, which an unattended session cannot answer."
+    location: "src/shared/packages/pyforge-atlas/AGENTS.md:13"
+    severity: low
+  - summary: "The root `AGENTS.md` skill rows give the harness link `.claude/skills/<name>/` as each compiled skill's root, where the real folder is `.agents/skills/<name>/`."
+    evidence: "`AGENTS.md` lines 153 to 181 hold the eight rows. The block is written by `skf-export-skill`, an attended run of the Skill Forge, so it was not edited by hand. Every link resolves, so nothing is broken for a reader that follows it."
+    location: "AGENTS.md:153"
+    severity: low
 ---
 
 # 165.6: atlas, mason and warden read the ticket tree: tests, skills and personas

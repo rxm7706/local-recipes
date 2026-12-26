@@ -5859,7 +5859,7 @@ status: open
   summary: The bmad-loop engine (`marshal factory loop`) is never wrapped; an enabled wire layer only reports its own inapplicability there.
   evidence: Marshal launches `bmad-loop run` on that engine and bmad-loop, not marshal, launches the coding CLI, so this seam has no argv to prefix. Confirmed reachable rather than impossible: bmad-loop's `adapters/profile.py` exposes `binary` / `launch_args` / `env`, `.bmad-loop/profiles/*.toml` is an overlay marshal already reads, and marshal already writes into the loop home at launch time. The missing piece is a loop-home-provisioned launcher shim, which Story 28.3 holds ("Genesis seeds the token-economy kit ... verifies caveman-skill deployment, CCR store dir"). Mitigating: `factory dispatch --fleet` is the drain engine, and it IS wrapped.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
-  origin: spec-deferred cb2a0ac6417d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred a85bfa3d5f05 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -5894,7 +5894,7 @@ status: open
   summary: `factory loop` composes policy without the repo-defaults layer, so a repo-wide `[context.wire]` is invisible AND unreported there while dispatch acts on it.
   evidence: `cli/dispatch.py::_compose_policy` folds in `read_repo_policy_defaults()`; `cli/loop_run.py`'s `policy.compose(project_slug=slug, project=..., flags={})` does not. A `[context.wire] enabled = true` in `_bmad-output/policy-defaults.toml` therefore wraps a factory dispatch and produces neither a wrap nor an `MRS-LOOP-017` on `factory loop` — the silent no-op this story set out to eliminate. The asymmetry PRE-DATES this story (the same shape feeds Story 28.1's `render_policy_toml` block); this change is what makes it produce a wrong report. Fixing it properly changes resolution for all 30 policy keys on `factory loop`, which is out of proportion to this seam. No test covers the repo-defaults layer for `[context]` on either engine.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
-  origin: spec-deferred 12bd76fc5e13 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 2186e479f685 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -6331,7 +6331,7 @@ status: open
   summary: tickets.toml's Story 28.15 operational note attributes the real 2026-08-31 stopgap to widening `[epic_surfaces]."28"` to a station-wide wildcard (Story 28.14 territory), directly conflicting with the spec/SPEC.md's claim that the stopgap was `scope_violation_mode = off` (this story's own CAP-17 territory).
   evidence: Two tracked planning documents disagree about which mechanism was actually used for the same named 2026-08-31 operator stopgap.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml (Story 28.15 operational note) vs. this spec's `warnings:` block
-  origin: spec-deferred 97033ed2d534 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred f62f68a5e41f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
@@ -7095,7 +7095,7 @@ status: open
 ### DW-AD-CITATION-2026-09-14-1: `ad_citation_check` red on `origin/main` itself — 61 NEW bare CAP/AD citations, almost all one scribe root cause — fixed; the detector's own 10-row output cap is the residual
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
-  summary: Measured 2026-09-14 against a detached `origin/main` worktree (the CI view): `scripts/ad_citation_check.py` exits 1 with **61** findings not in either ratchet baseline — 4 `[ad-citation]` and 57 `[cap-citation]`. First recorded as "14" from the detector's printed output, which shows only the first ten rows per class (`new[:10]` / `cap_new[:10]`) — the same "head truncates findings out of view" trap CLAUDE.md § Reading a detector's result warns about, worn by the detector itself; the true count came from re-running it with the cap lifted. **Root cause of 50 of the 57:** scribe's parked register `spec-scribe-knowledge-layers/later-caps.md` defines its `later-caps:CAP-6..14` in a file the detector cannot treat as a definition source (neither a spine nor a the initiative ticket capabilities block), so every hoisted Spec, memlog, `tickets.toml` binding and `specs/README.md` line that says "parked CAP-N" read as a dangling id. The remainder: four steward story artifacts citing satellite ADs bare (`pap:` credentials / local-first, `canopy:` secret references), three herald poster artifacts citing the Unifying Strategy's `canopy:CAP-19` bare, two herald lines describing the *shape* of doctor's ninth capability bullet (not a citation at all), and three scribe lines meaning the Unifying Strategy's `canopy:CAP-14`. Locally, a further 14 came from gitignored Tier-3 context/retro files CI never sees. The advisory posture of `detectors.yml` is why none of it blocked, and the CI outage window is when it accumulated.
+  summary: Measured 2026-09-14 against a detached `origin/main` worktree (the CI view): `scripts/ad_citation_check.py` exits 1 with **61** findings not in either ratchet baseline — 4 `[ad-citation]` and 57 `[cap-citation]`. First recorded as "14" from the detector's printed output, which shows only the first ten rows per class (`new[:10]` / `cap_new[:10]`) — the same "head truncates findings out of view" trap CLAUDE.md § Reading a detector's result warns about, worn by the detector itself; the true count came from re-running it with the cap lifted. **Root cause of 50 of the 57:** scribe's parked register `spec-scribe-knowledge-layers/later-caps.md` defines its `later-caps:CAP-6..14` in a file the detector cannot treat as a definition source (neither a spine nor an initiative ticket capabilities block), so every hoisted Spec, memlog, `tickets.toml` binding and `specs/README.md` line that says "parked CAP-N" read as a dangling id. The remainder: four steward story artifacts citing satellite ADs bare (`pap:` credentials / local-first, `canopy:` secret references), three herald poster artifacts citing the Unifying Strategy's `canopy:CAP-19` bare, two herald lines describing the *shape* of doctor's ninth capability bullet (not a citation at all), and three scribe lines meaning the Unifying Strategy's `canopy:CAP-14`. Locally, a further 14 came from gitignored Tier-3 context/retro files CI never sees. The advisory posture of `detectors.yml` is why none of it blocked, and the CI outage window is when it accumulated.
   evidence: Machine-independent reproduction: `git worktree add --detach <tmp> origin/main && cd <tmp> && python scripts/ad_citation_check.py` → exit 1; lift the two `[:10]` slices to see all 61. The findings pre-date the branch that recorded them (`maintenance/close-five-operator-rulings` touched none of the cited files before fixing them).
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/ (register + 19 hoisted-spec files), _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/ (4 files), _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/ (5 files), scripts/ad_citation_check.py:447-455
   severity: medium
@@ -7320,7 +7320,7 @@ status: open
   summary: No detector of doctor's flags a dev session started outside `marshal factory dispatch`. Story 46.7's approach line named one, advisory and never gating.
   evidence: No acceptance criterion asks for it, `pyforge-doctor` has no signal of a bare skill invocation to extend, and finding one from outside that session's own transcript is a design problem of its own. It belongs to a Story with its own capability.
   location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
-  origin: spec-deferred 541f60d707ba — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 620ba601a978 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -7801,13 +7801,13 @@ status: open
   resolution: 2026-11-29 — already fixed: .github/workflows/pyforge-station-tests.yml:745 defines job `testing-kit-test` (ci-surfaces: pyforge-station-tests.testing-kit-test, environment pyforge-testing-kit) running the kit suite; added by 083f0eee4a (marshal 19.5) (checked at 29ed526669; deferral burn-down, Story 134.1)
   verified: 2026-10-01 — STANDS — pixi.toml:3070 is the only definition of pyforge-testing-kit-test; pyforge-station-tests.yml's jobs are changes, core-test, the eight station jobs and guild-container (:75-337), none runs the kit suite (the kit path appears only as a shared-surface trigger at :37, :57, :112). (2026-09-30 deferral burn-down triage)
 
-### DW-marshal-74-1-2: spec-pyforge-core's the initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a non-goal, after the 2026-09-30 operator ruling retired that premise.
+### DW-marshal-74-1-2: spec-pyforge-core's initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a non-goal, after the 2026-09-30 operator ruling retired that premise.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-every-capability-ships-behind-a-flag-the-fixture/tickets/story-the-testing-kit-runs-a-story-in-both-flag-states-plan.md`
-  summary: spec-pyforge-core's the initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a non-goal, after the 2026-09-30 operator ruling retired that premise.
+  summary: spec-pyforge-core's initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a non-goal, after the 2026-09-30 operator ruling retired that premise.
   evidence: the initiative ticket:152 reads "a stdlib leaf by Q-26" and the initiative ticket:217 reads "Not `pyforge-testing-kit`". The supersession is recorded on the .memlog.md of spec-pyforge-core, spec-pyforge-testing-charter and spec-feature-flag-governance (the sanctioned reconcile path), but this story's Never clause and AGENTS.md forbid a hand edit of the initiative ticket; it is re-derived with bmad-agent-po.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:152
-  origin: spec-deferred 4513bce64f3e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 2ba2be8cb0cd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-29 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -8146,7 +8146,7 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-of-the-deferral-burn-down-marshal-s-crit/tickets/story-vcs-commit-text-is-declared-egress-and-gate-eval-plan.md`
   summary: The governed spec, architecture spine and PRD still name VcsPort for the three moved commit methods and do not list CommitPort among the AD-34 egress ports.
-  evidence: the initiative ticket, ARCHITECTURE-SPINE.md (AD-34 registry text) and the PRD name VcsPort.merge_ref_resolving and VcsPort.commit_paths_onto_remote_tip; a the initiative ticket is re-derived with bmad-agent-po, never hand-edited, so the prose fix is a spine amendment plus a re-derive, not part of this code story.
+  evidence: the initiative ticket, ARCHITECTURE-SPINE.md (AD-34 registry text) and the PRD name VcsPort.merge_ref_resolving and VcsPort.commit_paths_onto_remote_tip; an initiative ticket is re-derived with bmad-agent-po, never hand-edited, so the prose fix is a spine amendment plus a re-derive, not part of this code story.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   origin: spec-deferred b742e21b245b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
@@ -8190,7 +8190,7 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-of-the-deferral-burn-down-marshal-s-crit/tickets/story-a-marker-opt-out-is-representable-for-every-arti-plan.md`
   summary: The architecture spine, the Story 82.13 body in tickets.toml and the spec-pyforge-marshal the initiative ticket still describe managed[] as carrying one `inserted_region_span`, the S-10.2 shape; the state now records `inserted_region_spans`, one span with its own body_sha per installed region.
-  evidence: Read at ARCHITECTURE-SPINE.md (AD-58, `id`, `path`, `class`, `body_sha`, and `inserted_region_span` where applicable), tickets.toml (the managed[] field list in the state story) and the initiative ticket (AD-58). A spine edit ripples the planning chain (spine, then epics currency), a the initiative ticket is never hand-edited (re-derive with bmad-agent-po after a memlog entry), and the tickets.toml Story 82.13 body predates the plan-side scope this story grew into. Recorded in review passes 1, 2 and 3.
+  evidence: Read at ARCHITECTURE-SPINE.md (AD-58, `id`, `path`, `class`, `body_sha`, and `inserted_region_span` where applicable), tickets.toml (the managed[] field list in the state story) and the initiative ticket (AD-58). A spine edit ripples the planning chain (spine, then epics currency), an initiative ticket is never hand-edited (re-derive with bmad-agent-po after a memlog entry), and the tickets.toml Story 82.13 body predates the plan-side scope this story grew into. Recorded in review passes 1, 2 and 3.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md:1065
   origin: spec-deferred d7740fe351fb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
@@ -10144,7 +10144,7 @@ status: open
   summary: The fleet's missing-spec escalation tells the operator to write a `spec-<epic>-<seq>-*.md` file, where a ticket of the tree has a plan.
   evidence: `gather_fleet_missing_spec_escalations` reads the backlog from the ticket tree but asks `expected_story_spec_glob` for the file to name, with no test of whether the station's stories are tickets (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` line 4719, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` line 405). A station of the tree that reached it would be told to author a file no reader reads. In practice the escalation is quiet there: a ticket that is not found is never in the not-started backlog. Fix: name the ticket's plan path, or skip a station whose stories are tickets. Steward's review of its Story 165.9 found the same debt.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:4719
-  origin: spec-deferred ef8399c7a037 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred d8d5f1359811 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10157,7 +10157,7 @@ status: open
   summary: A `dispatch --stories` campaign skips the `<station>:<ref>` form the queue file accepts, without a word.
   evidence: `explicit_story_backlog` reads each `--stories` item through `normalize` and drops the ones it refuses (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py` lines 535 to 543), so `marshal:139.2` leaves the campaign with no finding, while the queue file takes that form. Fix: strip the station's own prefix, refuse another station's, and report an item that cannot be read.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py:513
-  origin: spec-deferred 4eeb9ac08160 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred a43200b7c268 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10218,7 +10218,7 @@ status: open
   summary: Ticket mode needs the station's initiative to hold a breakdown, so marshal keeps a second mode, story files in a project folder, that no station uses.
   evidence: `ticket_initiative` returns `None` for an initiative with no `tickets/tickets.toml` and no epic breakdown (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` lines 224 to 237), and its callers then read story files from `planning_specs_dir`. All nine initiatives hold a breakdown; the integration fixtures that lay out a project folder are what keeps the second mode alive. Fix: restate those fixtures as stores the testing kit builds, then remove the mode.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:224
-  origin: spec-deferred 48ccd4e94b58 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 45d66ad9c585 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10389,7 +10389,7 @@ status: open
   summary: The flag `marshal status --reconcile-ledger` names a ledger, and it reconciles each plan that reads `done` against the merges on main.
   evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py` line 531 declares the flag. The lead session kept the name when Story 139.18 moved the read to plans, because renaming a flag changes the contract `contract.md` lists. Fix: a contract Story that renames it, or a decision that the name stays.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:531
-  origin: spec-deferred 6499cc3778d2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 00e88bd13a94 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10456,13 +10456,13 @@ status: open
   status: resolved
   resolution: 2026-12-18 — obsolete: `test_the_drain_plan_lands_a_built_plan_only_once_its_follow_up_review_ran` (src/shared/packages/pyforge-marshal/tests/unit/test_needs_holds_a_ticket.py:187 read 2026-12-18) runs the drain plan on the tree before and after the follow-up review and asserts `next_story` then `land_only`, so a `followup_pass_ran` hard-wired either way fails it (marshal Story 140.3).
 
-### DW-marshal-139-9-4: CAP-256's intent and success in marshal's the initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
+### DW-marshal-139-9-4: CAP-256's intent and success in marshal's initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-marshal-s-build-session-rules-are-overrides-and-plan.md`
-  summary: CAP-256's intent and success in marshal's the initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
+  summary: CAP-256's intent and success in marshal's initiative ticket still name `parse_declared_low_risk` and `declared_low_risk`.
   evidence: 2026-12-12, the separate review of Story 139.9, DEFER 3, given as low-medium (the higher is written): the success names `core/spec_low_risk.py::parse_declared_low_risk` and `declared_low_risk: true`, and the review says to re-derive it to `parse_plan_risk` and `risk: low`; the build's memlog line "No capability text moves in this build" was therefore false. No kept file gives the proposed sentence word for word, so the close did not render it. Owner: the lead session's spec-text pass.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:995
-  origin: spec-deferred 474f514827b7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred b30de8a1fb48 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -10509,7 +10509,7 @@ status: open
   summary: The slow integration test of `marshal preflight` fails on the parked finding `MRS-LOOP-019`, which Story 139.7 added; it is outside both suites (marked slow).
   evidence: 2026-12-16: `test_preflight_end_to_end_converges_seeds_and_acknowledges` in `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py` asserts `findings:` is absent from preflight's text; the only finding is `MRS-LOOP-019 [warn] the loop homes are parked`. This Story changed only its canonical-tree line (`.agents/skills`). Closes when the test expects the parked finding while `LOOP_HOMES_PARKED` holds, or when the homes un-park.
   location: src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py:253
-  origin: spec-deferred 8e3e5696fabe — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 0d760c0a6714 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -10642,7 +10642,7 @@ status: open
   summary: Marshal's status table reads four words no plan holds, `review`, `drafted`, `contexted` and `ready`, and two of them widen what a landing moves to `done`.
   evidence: `ALIASES` reads `drafted` as `draft` and `contexted` as `ready-for-dev`, both rows a landing advances (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py` lines 58 to 63). No plan of the store holds any of the four. Fix: drop the four words, or end `drafted` and `contexted` as rows a landing advances.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:62
-  origin: spec-deferred 3b19d64e5a79 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 900e337ff659 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -11194,7 +11194,7 @@ status: open
   summary: A project slug that names no station keeps a policy path of its own, `_bmad-output/projects/<slug>/marshal-policy.toml`, which only fixture slugs such as `acme` use.
   evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py` line 479 holds `PROJECT_POLICY_RELPATH` and line 578 returns it for a slug with no initiative; every station's policy is in its initiative folder. Making every slug go through `initiative_dir` turned 581 tests red against 8 when it was tried, 504 of them on `acme`. Fix: move the drain and policy fixtures to stores the testing kit builds, then drop the path.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py:479
-  origin: spec-deferred 43523672c337 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred e686a1321ad2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -11242,7 +11242,7 @@ status: open
   summary: The ticket feed reads only the primary checkout's working tree, so a checkout that is stale, dirty or on another branch hides a sibling station's landed story from a campaign.
   evidence: `read_station_ticket_feed` runs the ticket tree's script with the canonical checkout as its root (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` lines 5699 to 5711), and nothing reads `origin/main`'s copy of the plans. The separate review of Story 139.4 found it on 2026-12-12. Fix: refuse or warn when that checkout is not a clean, current main, or read the plans at `origin/main`.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5699
-  origin: spec-deferred 1185ea99f8c7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 17be53b9afb2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
@@ -11637,7 +11637,7 @@ status: open
   summary: `marshal watch --fleet` takes its projects from the folders of `_bmad-output/projects/`, not from the station initiatives.
   evidence: The help says so and is true to the code: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py` line 180 is the help and lines 694 to 698 list the folders. A station with no project folder is left out, and a stray folder is watched. Fix: take the slugs from `pyforge.core.planning_store`, and say so in the help.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:694
-  origin: spec-deferred d854d1b3bad0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 84e98124faca — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open

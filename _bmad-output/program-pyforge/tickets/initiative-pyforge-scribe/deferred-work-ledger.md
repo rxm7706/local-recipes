@@ -844,7 +844,7 @@ sibling ledgers and the detector both use.
   summary: Steward's adoption register still routes the 15 `mc-*` skills of manticore to herald, and the tree holds none of them.
   evidence: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` line 37 has the row; `ls .agents/skills` lists no `mc-*` folder and `skills-lock.json` names none. The estate catalog quotes the register's cells as they read (AD-2), so it repeats the row. Fix: say in the row that the skills come with a manticore studio and are not installed here, or drop it, then regenerate the catalog.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md:37
-  origin: spec-deferred 9be627401296 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 9c5d369eec51 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open

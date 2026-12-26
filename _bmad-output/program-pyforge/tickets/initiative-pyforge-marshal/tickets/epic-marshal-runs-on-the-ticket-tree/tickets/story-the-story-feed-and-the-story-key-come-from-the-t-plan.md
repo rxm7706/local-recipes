@@ -51,6 +51,10 @@ deferred:
       `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (`explicit_story_backlog`). The review names no owner Story.
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5714
     severity: low
+  - summary: "The ticket feed reads only the primary checkout's working tree, so a checkout that is stale, dirty or on another branch hides a sibling station's landed story from a campaign."
+    evidence: "`read_station_ticket_feed` runs the ticket tree's script with the canonical checkout as its root (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` lines 5699 to 5711), and nothing reads `origin/main`'s copy of the plans. The separate review of Story 139.4 found it on 2026-12-12. Fix: refuse or warn when that checkout is not a clean, current main, or read the plans at `origin/main`."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5699"
+    severity: medium
 ---
 
 <intent-contract>

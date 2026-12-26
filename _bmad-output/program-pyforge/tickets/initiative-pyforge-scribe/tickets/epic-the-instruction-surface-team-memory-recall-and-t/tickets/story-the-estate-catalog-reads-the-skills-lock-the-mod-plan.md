@@ -53,6 +53,10 @@ deferred:
       real tree is affected. Closes when a case fails with the guard removed.
     location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py:585
     severity: low
+  - summary: "Steward's adoption register still routes the 15 `mc-*` skills of manticore to herald, and the tree holds none of them."
+    evidence: "`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` line 37 has the row; `ls .agents/skills` lists no `mc-*` folder and `skills-lock.json` names none. The estate catalog quotes the register's cells as they read (AD-2), so it repeats the row. Fix: say in the row that the skills come with a manticore studio and are not installed here, or drop it, then regenerate the catalog."
+    location: "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md:37"
+    severity: medium
 ---
 
 <intent-contract>

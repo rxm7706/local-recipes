@@ -30,7 +30,7 @@ deferred:
       .github/workflows/pyforge-station-tests.yml
     severity: medium
   - summary: >-
-      spec-pyforge-core's the initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a
+      spec-pyforge-core's initiative ticket still calls the testing kit "a stdlib leaf by Q-26" and lists "Not pyforge-testing-kit" as a
       non-goal, after the 2026-09-30 operator ruling retired that premise.
     evidence: |-
       the initiative ticket:152 reads "a stdlib leaf by Q-26" and the initiative ticket:217 reads "Not `pyforge-testing-kit`". The supersession is recorded on

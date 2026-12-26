@@ -47,6 +47,10 @@ deferred:
       A later steward Story that touches the test file pins them; no Story is named.
     location: src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py:464
     severity: low
+  - summary: "A Story's Work Passport id is minted from its ticket reference, so the six steward Stories that got new references have ids that differ from the ones first issued."
+    evidence: "`src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py` line 1063 builds `uuid5(NAMESPACE_DNS, \"pyforge:<station>:<row.ref>\")`, and a reference is `<epic id>.<entry id>`. The six are the entries of epic `the-bmad-suite-channel-is-a-governed-product` whose `ledger_key` starts 12-4 to 12-9. Decision owed: accept the new ids, or mint from `ledger_key`, which did not change."
+    location: "src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py:1063"
+    severity: low
 ---
 
 # 165.5: steward's own duties read the ticket tree

@@ -80,7 +80,7 @@ deferred:
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py:1419
     severity: low
   - summary: >-
-      `test_challenge_harness.py`'s deny-glob table lost its case that a the initiative ticket is readable when lane M re-pointed it
+      `test_challenge_harness.py`'s deny-glob table lost its case that an initiative ticket is readable when lane M re-pointed it
     evidence: >-
       2026-12-18, the separate review of steward Story 165.9: the "not forbidden" the initiative ticket case became an initiative
       ticket path (line 155), while the commit said no assertion changed.
@@ -106,6 +106,14 @@ deferred:
       2026-12-18, the re-review of steward Story 165.9: `test_station_tests_trigger_map.py` asserts `len(linked) > 50`,
       and the reviewer measured 90 on the Story's head.
     location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:2933
+    severity: low
+  - summary: "`is_tracked_story_spec_path` matches only `_bmad-output/projects/<project>/…/specs/spec-…`, so the frontmatter repair that runs before verify (`MRS-GATE-022`, Story 96.1) never runs on a plan of the ticket tree."
+    evidence: "`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_spec_frontmatter.py` lines 20 and 21 hold the prefix and the suffix, and lines 48 to 53 test them; a plan is `_bmad-output/program-pyforge/tickets/…/story-<slug>-plan.md` and matches neither, so a repeated top-level key in a plan reaches verify unrepaired. Found by the separate review of steward Story 165.9 and raised to medium there. Fix: ask `planning_store` whether the path is a plan or a story file."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_spec_frontmatter.py:48"
+    severity: medium
+  - summary: "Two of marshal's test doubles, `ledger_ticket_feed` and `ticket_feed_from`, build a ticket feed by hand where the testing kit can build a store."
+    evidence: "`src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py` lines 578 and 629. A feed a double builds can hold a shape no store gives, so the drain's tests can pass on one. The parsers that fed them are gone. Fix: move their callers onto `pyforge.testing_kit.ticket_store` and drop the two."
+    location: "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py:578"
     severity: low
 ---
 

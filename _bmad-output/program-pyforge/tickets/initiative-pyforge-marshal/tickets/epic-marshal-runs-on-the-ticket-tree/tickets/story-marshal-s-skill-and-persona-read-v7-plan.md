@@ -66,6 +66,10 @@ deferred:
       exits 0, its links resolve, and `ls -L` reads SKILL.md through the Devin link.
     location: src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py:385
     severity: low
+  - summary: "`marshal watch --fleet` takes its projects from the folders of `_bmad-output/projects/`, not from the station initiatives."
+    evidence: "The help says so and is true to the code: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py` line 180 is the help and lines 694 to 698 list the folders. A station with no project folder is left out, and a stray folder is watched. Fix: take the slugs from `pyforge.core.planning_store`, and say so in the help."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:694"
+    severity: low
 ---
 
 <intent-contract>
