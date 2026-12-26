@@ -8,7 +8,7 @@
 # prune a station's list once its keys have landed. A key that is `done` or absent from the
 # station's tracked ledger is otherwise ignored (never a crash).
 #
-# 2026-09-27: every override list was pruned. Each of the 59 keys was `done` or no longer
+# 2026-09-27: every override list was pruned. Each of the 59 keys was `done` or not
 # in its station's ledger, yet the lists still switched the Deps sort off for atlas,
 # marshal and steward. History of the retired orderings: git log -p on this file (atlas
 # 2026-08-30 course correction; marshal 2026-09-01 addendum F and the 2026-09-06

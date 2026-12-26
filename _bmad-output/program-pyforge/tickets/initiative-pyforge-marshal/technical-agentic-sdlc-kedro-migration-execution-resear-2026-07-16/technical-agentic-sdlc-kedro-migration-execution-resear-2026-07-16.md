@@ -189,7 +189,7 @@ Operator posture per run: launch via `bmad-loop run` (TUI attached or `tui` sepa
 
 | Story | Mode | Deterministic gate (verify command class) |
 |---|---|---|
-| 0.1 SKF legacy skill | AUTO | skill artifact exists + query smoke |
+| 0.1 SKF skill of the existing pipeline | AUTO | skill artifact exists + query smoke |
 | A1 nebi scaffold | AUTO | `verify-env` + `llms-full-check` + new `kedro-test` smoke |
 | A2 data catalog | AUTO | new `kedro-catalog-check` (catalog resolves, no inline IO) |
 | A3 IncrementalParquetDataset | **LOOP-S** (first loop story — doubles as the worktree smoke) | new unit tests (TTL round-trip) |

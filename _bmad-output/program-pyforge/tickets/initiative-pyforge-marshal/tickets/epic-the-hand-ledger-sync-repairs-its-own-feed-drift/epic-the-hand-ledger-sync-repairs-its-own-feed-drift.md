@@ -16,7 +16,7 @@ risk: low
 
 Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 and 24.3 (PRs #1577/#1578,
 #1579/#1580) each needed the identical manual `--repair-feed` + hand-promote + separate PR dance because
-`sprint-ledger-sync`'s regression guard refused a promotion over unrelated stale feed keys (13 and 14,
+The hand ledger sync's regression guard refused a promotion over unrelated stale feed keys (13 and 14,
 respectively). A new epic because Epic 51 — the `dispatch_land_finalize` reliability thread it was filed
 under — is `done` (a done key never moves).
 
@@ -24,14 +24,14 @@ under — is `done` (a done key never moves).
 2026-09-24 premise was a misread. The automatic promotions of 24.2 and 24.3 computed the promotion and died on
 the pre-push push timeout (MARSHL-CAP-277, Story 68.1); `cli/land._promote_sprint_ledger` advances the landed key in the
 tracked twin directly and only warns about feed drift. Feed drift blocked only the human fallback,
-`sprint-ledger-sync` (`scripts/promote_sprint_status.py`), whose regression guard refuses a whole sync over keys
+The hand ledger sync (the ledger promotion script), whose regression guard refuses a whole sync over keys
 the operator is not promoting. **HARD boundaries:** the repair is exactly `--repair-feed`'s one-directional pull
 of the tracked twin's values into the feed — never a key moved away from `done`, never a key the feed advances
 rewritten; `--allow-regression` stays the one way out of `done`; the automated landing path is untouched.
 
 ## Outcome
 
-Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 and 24.3 (PRs #1577/#1578, #1579/#1580) each needed the identical manual `--repair-feed` + hand-promote + separate PR dance because `sprint-ledger-sync`'s regression guard refused a promotion over unrelated stale feed keys (13 and 14, respectively).
+Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 and 24.3 (PRs #1577/#1578, #1579/#1580) each needed the identical manual `--repair-feed` + hand-promote + separate PR dance because the hand ledger sync's regression guard refused a promotion over unrelated stale feed keys (13 and 14, respectively).
 
 ## Requirements
 

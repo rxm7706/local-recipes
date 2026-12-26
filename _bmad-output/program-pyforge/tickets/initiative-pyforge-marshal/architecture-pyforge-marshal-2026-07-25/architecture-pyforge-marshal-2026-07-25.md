@@ -336,7 +336,7 @@ graph TD
 
 - **Binds:** FR-19, FR-26, FR-43, FR-44, FR-45, SM-6, AD-7, AD-8
 - **Prevents:** the same machine state — an absent adapter binary — reading as `warn`/exit 0 in one command and `unevaluable`/non-zero in another, which makes a "portability proven" matrix row true and false at once and makes SM-6 gameable.
-- **Rule:** `core/verdict.py` owns not only the projection but a total classification `classify(finding_code) -> lattice_member`; no module assigns a verdict directly. A command's verdict is the maximum over its emitted findings plus a command-declared floor. The lattice gains no members. **The context lives in the code, never in a second argument.** "Adapter not installed on this host" is **two distinct registered codes**, not one code classified two ways: `MRS-ADP-nnn-probe` classifies `warn` and is emitted only by read-only reporting surfaces declared in the registry (`adapters probe`, `adapters matrix`); `MRS-ADP-nnn-required` classifies `unevaluable` and is emitted everywhere a run depends on the adapter. *(Amended 2026-07-30, **F-10**: the earlier text declared `classify(finding_code)` total over the code alone and then, one sentence later, required the same code to classify differently per command surface — which is `classify(finding_code, command_context)`. A builder implementing the declared signature could not satisfy the declared behaviour, and the shipped `core/verdict.py:classify(code: str)` implements exactly the declared signature. Splitting the code keeps `classify` total and keeps the emitting site — which is what actually knows the context — responsible for saying which condition it observed.)* The conformance matrix distinguishes `not-attempted` (no claim made) from `unavailable` (attempted, host lacks it) from `fail`; **SM-6 counts only `pass`.**
+- **Rule:** `core/verdict.py` owns not only the projection but a total classification `classify(finding_code) -> lattice_member`; no module assigns a verdict directly. A command's verdict is the maximum over its emitted findings plus a command-declared floor. The lattice gains no members. **The context lives in the code, never in a second argument.** "Adapter not installed on this host" is **two distinct registered codes**, not one code classified two ways: `MRS-ADP-nnn-probe` classifies `warn` and is emitted only by read-only reporting surfaces declared in the registry (`adapters probe`, `adapters matrix`); `MRS-ADP-nnn-required` classifies `unevaluable` and is emitted everywhere a run depends on the adapter. The conformance matrix distinguishes `not-attempted` (no claim made) from `unavailable` (attempted, host lacks it) from `fail`; **SM-6 counts only `pass`.**
 
 ### AD-32 — Session-authored data is evidence, never a control input
 
@@ -358,7 +358,7 @@ graph TD
 
 - **Binds:** NFR-11, FR-15, FR-28, FR-43, AD-4, AD-18
 - **Prevents:** AD-18's three-point enumeration being falsified by the topology it sits next to. Notifications carry escalation reasons derived from pane content; PR bodies and commit messages are named in NFR-11 as places no credential may appear. Neither is one of AD-18's three points, and AD-18 forbids call-site redaction — so a literal-compliance builder ships the leak.
-- **Rule:** every port whose implementation emits bytes to a **durable or third-party sink** — notification, forge, VCS commit and PR text, and any persisted-record write — is a declared **egress port**. **Process spawn is explicitly carved out**: `HarnessPort` and `ProcessPort` pass argv and an environment to a child process and are **not** egress ports. *(Amended 2026-07-30, **F-15**: the earlier criterion was "emits bytes outside the process", which captures both — they spawn a child with argv and an environment. But an agent session **requires** its credentials in that environment. Classify them egress and they accept only `Redacted` payloads, so every run fails to authenticate; classify them out and the stated criterion is false, the registry's build-failing completeness check is meaningless, and NFR-11 acquires an undocumented exemption. The carve-out is justified: a child process is inside Marshal's trust boundary (AD-27) and its argv/environment are not durable — what the child then **writes** is governed by that child's own egress. Credentials still never reach a durable or third-party sink.)* All egress routes through one serializer that applies the single redactor; egress ports accept only pre-serialized redacted payloads (a `Redacted` wrapper type), and a meta-test asserts no egress adapter accepts a bare string. The egress-port set lives in one code registry; adding a port without classifying it fails the build. **Pane-derived content is redacted at capture**, before it enters `core`, because `core` cannot redact (AD-4). AD-18 is subsumed by this rule.
+- **Rule:** every port whose implementation emits bytes to a **durable or third-party sink** — notification, forge, VCS commit and PR text, and any persisted-record write — is a declared **egress port**. **Process spawn is explicitly carved out**: `HarnessPort` and `ProcessPort` pass argv and an environment to a child process and are **not** egress ports. All egress routes through one serializer that applies the single redactor; egress ports accept only pre-serialized redacted payloads (a `Redacted` wrapper type), and a meta-test asserts no egress adapter accepts a bare string. The egress-port set lives in one code registry; adding a port without classifying it fails the build. **Pane-derived content is redacted at capture**, before it enters `core`, because `core` cannot redact (AD-4). AD-18 is subsumed by this rule.
 
 ### AD-35 — Materialized policy is content-addressed and write-once per run
 
@@ -940,7 +940,7 @@ src/shared/packages/pyforge-marshal/          # EXISTING member — SEED OVERLAY
 
 Each resolves a PRD open question or fixes a non-obvious invariant.
 
-#### AD-51 — CLI: **argparse, one tree, one binary** (resolves Q-17) — *amended 2026-08-08*
+#### AD-51 — CLI: **argparse, one tree, one binary** (resolves Q-17)
 
 **Binds:** every CLI surface. **Prevents:** two verbs rendering plans differently; hand-rolled
 table/diff formatting; **two parsing frameworks inside one binary.**
@@ -1065,7 +1065,7 @@ touching content. No eject verb ships in V1.
 the artifact is classified `present-legacy`, recorded in `state.legacy[]`, and **never
 written to**. `check` may emit an **INFO** finding naming the successor (e.g. `docs/specs/`
 → Tier 2), never a HARD or DRIFT. Genesis provides no automated Tier-1→Tier-2 migration in
-V1: the legacy content is the team's work product and falls inside the never-write set.
+V1: the content already at those paths is the team's work product and falls inside the never-write set.
 
 #### AD-60 — Idempotence is defined as **plan-emptiness**, and is the universal test shape
 
@@ -1090,7 +1090,7 @@ specific per-artifact exceptions — `docs/dreams/*.md` *except the one seed at 
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/specs/README.md` at `init`* (`specs-readme`) — but this rule as originally written carried no
 mechanism to express them, so the guard's own set construction must additionally SUBTRACT the
 resolved path of every manifest entry whose `class` is `copied-managed`/`copied-seeded` and
-whose `applies_to` matches the running verb, before freezing the set — legacy paths (AD-59)
+whose `applies_to` matches the running verb, before freezing the set — the paths AD-59 names
 still win over a manifest exception if both apply to the same path. Without this, `marshal
 seed init` refuses unconditionally on its very first write (100% reproduction, since neither
 exception artifact exists yet in a fresh target), and `marshal seed adopt --apply` refuses
@@ -1559,7 +1559,7 @@ ruling of the same day.*
     state: `landed` when its commit is an ancestor of `origin/main`, `retired` when the tracked retirement ledger lists
     it. A branch retires by an annotated `refs/tags/archive/heads/<branch>` twin (`Archive-From`, `Archive-Reason`,
     `Archive-Evidence`), written only when deleting the branch would orphan commits; the branch is deleted after the
-    twin exists where the deletion happens (locally, or on `origin` by `ls-remote`). The legacy 45 `archive/*` and 698
+    twin exists where the deletion happens (locally, or on `origin` by `ls-remote`). The 45 `archive/*` and 698
     `rescue/*` tags are frozen as they are.
   - **Purge.** Deleting a `preserve/` or `archive/` tag is a purge: an operator act by explicit name, after a manifest
     is committed, needing a deliberate ruleset change. Its secret-incident fast path (a temporary ruleset edit, the
