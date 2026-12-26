@@ -626,7 +626,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
     them name a retired artifact in the rule line a hub shows. Four hubs carry 20 such lines, and `MEMORY.md` and
     `README.md` two each. 115 of the 290 archived records match.
   - *The compile and recall.* `compile.py` reads the planning store on five surfaces, each by a path it builds itself:
-    memlogs, station retros, folder the initiative ticket files, in-flight story specs (the sprint ledger says which),
+    memlogs, station retros, the initiative tickets, in-flight story specs (the sprint ledger says which),
     and the planning pointers (`tickets.toml`, the PRD, the brief and the spine). `recall.py` admits a scope by the
     prefix `_bmad-output/projects/<scope>/`.
   - *The estate catalog.* `catalog.py` reads the installed modules' manifest and
@@ -686,8 +686,8 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
     question named as the first option; the plan reads the pick of that option as ruling it, the session's reading,
     and the operator's confirmation (q) does not cover it): a container ticket's requirement and invariant lines are
     never edited by hand; they change through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md`
-    first. `CAP-35`, Story 44.4 and the card's item 8 follow it (memlog decisions of 2026-12-07; the the initiative
-    ticket render was written on the operator's approval in session ("Approve all five", 2026-12-07)). Epic 44 is also
+    first. `CAP-35`, Story 44.4 and the card's item 8 follow it (memlog decisions of 2026-12-07; the initiative ticket
+    render was written on the operator's approval in session ("Approve all five", 2026-12-07)). Epic 44 is also
     built under (m), "Attended on the branch (Recommended)": each Story in its own worktree cut from the integration
     branch, by one session, reviewed by a separate session, merged on the operator's release, by the procedure of
     steward Story 164.8; under (o), "Freeze planning on main (Recommended)": no scribe planning change lands on `main`
@@ -1087,7 +1087,7 @@ scribe-graphify-nightly-currency
 
 ### The Dream
 
-Folder the initiative ticket files already compile when they are `ready` or
+Initiative tickets already compile when they are `ready` or
 `in-progress`. Per-story specs — the atomic SM→dev handoff — do not.
 An agent mid-story asking “what does 10.1 actually bind?” gets silence,
 or would get every historical `spec-2-1-…` if we globbed the folder.
@@ -1110,7 +1110,7 @@ The ledger is the filter. Done and backlog stay out.
 
 - Do not ingest the historical corpus. Do not use frontmatter as the
   in-flight oracle.
-- Do not compile folder the initiative ticket here (already CAP-3).
+- Do not compile initiative tickets here (already CAP-3).
 - Do not compile `prd.md` / `tickets.toml` bodies (CAP-7, parked).
 
 ### Kinships
@@ -2123,13 +2123,13 @@ points at it and restates no rule. No dump of upstream docs. No new retrieval ve
 
 Owner `spec-pyforge-scribe`.
 
-## 2026-12-24 — `AGENTS.md` names a Story's result file, and says `spin` is parked
+## 2026-12-24 — `AGENTS.md` names a Story's result file, and says `marshal factory loop` is parked
 
-`AGENTS.md` is the one place the estate's cross-tool contract is written (SCRIBE-CAP-27). Read on 2026-12-24, on `main` at `c8d9f0e1`, two of its lines no longer say what is so. Item 2 of its Dream-first workflow says a Story's plan, `story-<slug>-plan.md`, holds its only status; since BMAD v7.3.0 a build ends in `story-<slug>-result.md`, and five Stories already hold their status there and have no plan. Item 3 offers `marshal factory dispatch` or `spin` as the measured front door; `spin` refuses while the loop homes are parked (MARSHL-CAP-309).
+`AGENTS.md` is the one place the estate's cross-tool contract is written (SCRIBE-CAP-27). Read on 2026-12-24, on `main` at `c8d9f0e1`, two of its lines no longer say what is so. Item 2 of its Dream-first workflow says a Story's plan, `story-<slug>-plan.md`, holds its only status; since BMAD v7.3.0 a build ends in `story-<slug>-result.md`, and five Stories already hold their status there and have no plan. Item 3 offers `marshal factory dispatch` or `marshal factory loop` as the measured front door; `marshal factory loop` refuses while the loop homes are parked (MARSHL-CAP-309).
 
 The operator was asked on 2026-12-24 whether the instruction file should change, and answered: "Reword both (Recommended)" (the steward Dream's entry of this date holds the rulings of that day).
 
-So item 2 names the result file beside the plan, and item 3 says `spin` is parked. Marshal's seed template for the same section says the same. Two comments in Scribe's instruction-surface test still say the Skills CLI installs for seven harnesses; it is given three ids while the module set names seven (STEWRD-CAP-213), and the comments say so.
+So item 2 names the result file beside the plan, and item 3 says `marshal factory loop` is parked. Marshal's seed template for the same section says the same. Two comments in Scribe's instruction-surface test still say the Skills CLI installs for seven harnesses; it is given three ids while the module set names seven (STEWRD-CAP-213), and the comments say so.
 
 Owner `spec-pyforge-scribe` (Epic 49; SCRIBE-REQ-29; SCRIBE-CAP-27 stands as written).
 
