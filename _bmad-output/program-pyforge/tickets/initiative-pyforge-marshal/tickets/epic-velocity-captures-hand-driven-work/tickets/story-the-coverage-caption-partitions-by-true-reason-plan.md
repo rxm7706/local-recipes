@@ -34,7 +34,7 @@ final_revision: e47efc11e19c5b53f04d673b8a15d9e9902ab0dd
 
 ## Code Map
 
-- Parent: `spec-dashboard-velocity-captures-hand-driven-work/SPEC.md` (MARSHL-CAP-86)
+- Parent: `spec-dashboard-velocity-captures-hand-driven-work` (MARSHL-CAP-86)
 - Surface: `pyforge.doctor.sources.fleet_scan`, `docs/dashboard/index.html`
 - Tests: caption partitions; no false "predates" for revision-bearing specs
 

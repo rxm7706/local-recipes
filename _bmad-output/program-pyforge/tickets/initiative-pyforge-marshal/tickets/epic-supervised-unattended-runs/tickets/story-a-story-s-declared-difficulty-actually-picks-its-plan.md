@@ -87,7 +87,7 @@ final_revision: '6f8d81d627'
 
 ## Design Notes
 
-**Why "authored," not "derived."** The parent Spec (`spec-adaptive-model-tiering/SPEC.md`) explicitly left this open, deferring to "a downstream story's design call." `tickets.toml`'s own `Effort:` field (S/M/L) is a PM-time estimate `_story_declared_difficulty` never reads — a derivation heuristic off it would be a second, silently-diverging signal. Authored keeps the two axes honest: this story's own `Effort: M` in tickets.toml and its declared `difficulty: heavy` here are legitimately different signals, not a restatement of each other.
+**Why "authored," not "derived."** The parent Spec (`spec-adaptive-model-tiering`) explicitly left this open, deferring to "a downstream story's design call." `tickets.toml`'s own `Effort:` field (S/M/L) is a PM-time estimate `_story_declared_difficulty` never reads — a derivation heuristic off it would be a second, silently-diverging signal. Authored keeps the two axes honest: this story's own `Effort: M` in tickets.toml and its declared `difficulty: heavy` here are legitimately different signals, not a restatement of each other.
 
 **Why `heavy`/`easy`, not a new vocabulary.** Story 6.1's own test fixture (`test_loop_run.py::_model_tier_map_policy_path`) already used exactly this shape (`heavy: {dev: opus, review: opus}`, `easy: {dev: haiku}`) as its synthetic example — reusing it for the real config keeps one vocabulary instead of two competing ones.
 

@@ -34,7 +34,7 @@ baseline_revision: 4f978f3213b
 
 ## Code Map
 
-- Parent: `spec-bmad-loop-liveness-footgun/SPEC.md` (MARSHL-CAP-64)
+- Parent: `spec-bmad-loop-liveness-footgun` (MARSHL-CAP-64)
 - Surfaces: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/harness.py`, adapter, tests
 - Deferred cite: `spec-3-7-escalation-deferral-and-resume.md` (live-engine double-drive entry)
 

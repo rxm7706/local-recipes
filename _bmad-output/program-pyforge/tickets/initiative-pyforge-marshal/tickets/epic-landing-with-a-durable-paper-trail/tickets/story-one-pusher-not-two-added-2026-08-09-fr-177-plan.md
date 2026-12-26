@@ -119,9 +119,9 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
   a `[drift]` finding on this spec's governed surface
 - [x] `spec-unified-container/.memlog.md` -- append the matching `pixi.toml` reconciliation
   entry -- prevents a `[drift]` finding on the second co-governing spec
-- [x] `spec-durable-runs/SPEC.md` -- append the dated correction to "What carries forward" --
+- [x] `spec-durable-runs` -- append the dated correction to "What carries forward" --
   keeps the retirement record accurate about the script it names
-- [x] `spec-loop-home-fleet-refresh/SPEC.md` -- resolve Q3 in frontmatter and body -- closes the
+- [x] `spec-loop-home-fleet-refresh` -- resolve Q3 in frontmatter and body -- closes the
   open question this story's own decision answers
 
 **Acceptance Criteria:**
@@ -145,7 +145,7 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
 - defer: 2 (low 2)
 - reject: 6
 - addressed_findings:
-  - `[medium]` `[patch]` (both reviewers) `spec-loop-home-fleet-refresh/SPEC.md`'s Non-goals
+  - `[medium]` `[patch]` (both reviewers) `spec-loop-home-fleet-refresh`'s Non-goals
     section still cited `loop_push_watch.py`'s docstring as authority for "the durable fix is
     out of this repo's hands" — now a dangling reference to a deleted file, directly
     contradicting the Q3 resolution added three lines above it in the same diff. Fixed: the
@@ -154,7 +154,7 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
   - `[medium]` `[patch]` (Edge Case Hunter) `spec-durable-runs/.memlog.md`'s 2026-08-09 entry
     asserted "both files exist and run" — now false for `loop_push_watch.py`. Fixed: appended a
     dated correction entry, matching the initiative ticket correction's own pattern.
-  - `[low]` `[patch]` (both reviewers) `spec-durable-runs/SPEC.md`'s "What carries forward"
+  - `[low]` `[patch]` (both reviewers) `spec-durable-runs`'s "What carries forward"
     line stated both scripts "remain live, unmodified" directly above the new Correction
     paragraph stating the opposite for one of them — a stark, avoidable contradiction. Fixed:
     reworded to past tense with a forward pointer to the correction, without rewriting the
@@ -180,7 +180,7 @@ sites (the script's own docstring, deleted with it, and `pixi.toml`'s task descr
   - `[reject]` (Blind Hunter) `prd.md`'s FR-177 is not annotated as resolved: confirmed against
     this repo's own landing precedent (Story 4.13's and 4.14's landing commits touched neither
     `prd.md` nor `tickets.toml`) — PRD/epics annotation is landing-owned, not a dev-pass concern.
-  - `[reject]` (Blind Hunter) `sprint-status-ledger.yaml` still shows `backlog` for this story:
+  - `[reject]` (Blind Hunter) the tracked ledger still shows `backlog` for this story:
     same landing-owned mechanism as above, verified by the same precedent.
   - `[reject]` (Blind Hunter) The "confirmed never auto-started anywhere" claim in the spec
     lacks an inline evidence citation: the claim itself is correct (independently re-verified
@@ -242,9 +242,9 @@ reconciled every live description that still claimed stage-boundary push was unb
 - `scripts/spec_surface_allowlist.txt` — removed the now-dead `loop_push_watch.py` entry.
 - `../../../.memlog.md`, `spec-unified-container/.memlog.md` — appended `pixi.toml`
   reconciliation entries (both co-govern the file).
-- `spec-durable-runs/SPEC.md`, `spec-durable-runs/.memlog.md` — corrected now-false claims
+- `spec-durable-runs`, `spec-durable-runs/.memlog.md` — corrected now-false claims
   that the retired script "remains live, unmodified."
-- `spec-loop-home-fleet-refresh/SPEC.md` — resolved Q3 (frontmatter + body) and fixed a stale
+- `spec-loop-home-fleet-refresh` — resolved Q3 (frontmatter + body) and fixed a stale
   Non-goals citation of the deleted script's docstring.
 - `docs/dreams/README.md` — corrected the `loop-home-fleet-refresh.md` index row, which implied
   the push mechanism still existed and merely needed starting.
@@ -253,7 +253,7 @@ reconciled every live description that still claimed stage-boundary push was unb
 low), 2 defer (logged to `deferred-work.md`: the supervisor sidecar is a single point of
 failure during a live run; its interval fallback covers only the station branch, not per-story
 branches — both pre-existing since Story 3.8, neither caused by this story), 6 reject (PRD/
-sprint-status-ledger annotation is landing-owned per verified precedent; the rest were citation
+tracked-ledger annotation is landing-owned per verified precedent; the rest were citation
 nitpicks on already-correct claims).
 
 **Verification performed:** `git ls-files scripts/loop_push_watch.py` empty; repo-wide grep for

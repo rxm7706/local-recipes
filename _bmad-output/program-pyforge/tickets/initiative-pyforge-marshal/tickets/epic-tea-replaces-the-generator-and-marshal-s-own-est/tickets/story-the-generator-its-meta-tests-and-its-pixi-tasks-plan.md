@@ -84,9 +84,9 @@ separate, not-yet-landed job.
   (done).
 - Append a dated `(event)` entry to `spec-bmad-611-era-alignment/.memlog.md` recording the
   outcome in full (done, post-review).
-- Update the MARSHL-CAP-45 prose in `spec-bmad-611-era-alignment/SPEC.md` to summarize it accurately
+- Update the MARSHL-CAP-45 prose in `spec-bmad-611-era-alignment` to summarize it accurately
   (done, post-review corrections applied).
-- Flip `sprint-status-ledger.yaml`'s `31-2-...` entry to `done` (done, post-review — the first
+- Flip the tracked ledger's `31-2-...` entry to `done` (done, post-review — the first
   draft had not actually performed this).
 - Verify `git diff --stat` for the generator/pixi-task/meta-test file set against
   `baseline_revision` is empty (done).
@@ -118,7 +118,7 @@ separate, not-yet-landed job.
   - `[low]` `[patch]` Blind Hunter: "narrowed for all 8/8 stations" was redundant phrasing — verified real (trivial); corrected to "narrowed for all 8 stations (0/8 full pass)," matching the source report's own phrasing.
   - `[low]` `[patch]` Edge Case Hunter: duplicate of the TBD-overstatement finding above (same root cause, same fix) — filed independently with a formal JSON finding block; folded into the same patch.
   - `[medium]` `[patch]` Intent Alignment: the diff's Surface (the initiative ticket prose only) diverged from the story's own Surface line (`architecture-bmad-infra.md`) and from the Then-clause's own vocabulary ("the era-alignment memlog," a concrete, actively-used file in this exact spec folder) — the `architecture-bmad-infra.md` gap was already disclosed as a `deferred` item (kept, see below), but the memlog gap was undisclosed and real — same root cause and same fix as the memlog finding above.
-  - `[high — caught before it shipped, not counted in the finding-verdict tally above since it concerns the story's OWN self-report accuracy rather than the reviewed content]` `[patch]` Intent Alignment: the paired Tier-3 story spec's Auto Run Result claimed `sprint-status-ledger.yaml` had been flipped to `done`, but the tracked ledger at the cited `baseline_revision` still read `backlog`, and `git status` showed no ledger change anywhere — a real, verified discrepancy between the story's self-report and the actual repository state, compounded by the spec's own frontmatter (`status: in-review`) contradicting its body (`Status: done`). Fixed: the ledger flip is now actually performed as part of this finalization, and frontmatter/body status agree (`done`/`done`) only after that flip is real.
+  - `[high — caught before it shipped, not counted in the finding-verdict tally above since it concerns the story's OWN self-report accuracy rather than the reviewed content]` `[patch]` Intent Alignment: the paired Tier-3 story spec's Auto Run Result claimed the tracked ledger had been flipped to `done`, but the tracked ledger at the cited `baseline_revision` still read `backlog`, and `git status` showed no ledger change anywhere — a real, verified discrepancy between the story's self-report and the actual repository state, compounded by the spec's own frontmatter (`status: in-review`) contradicting its body (`Status: done`). Fixed: the ledger flip is now actually performed as part of this finalization, and frontmatter/body status agree (`done`/`done`) only after that flip is real.
   - `[low]` `[reject]` Intent Alignment: the note's ".bmad-config.toml now records `test_architecture_writer = 'generator'`" phrasing could read as this diff having set that key — verified the key predates this diff (set by Story 31.1, unchanged here) — rejected as a rewrite: the phrasing is accurate about current state, and the sentence's own subject is the state, not a claimed action by this diff; not worth a wording change that risks introducing a new ambiguity for a reading that requires assuming the more strained interpretation.
   - `[low]` `[defer]` Intent Alignment / Blind Hunter (shared root, `architecture-bmad-infra.md` not touched): already disclosed in this spec's own `deferred:` frontmatter list before this review pass began; both reviewers independently confirmed the disclosure is present and accurate, so no further action beyond keeping it recorded.
 
@@ -146,7 +146,7 @@ already durably recorded in two other places (now three, counting the memlog).
 - `git diff baseline_revision -- _bmad/scripts/bmad_tea_playwright.py pixi.toml src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_drift.py src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py` -- expected: empty (no changes to any of these files).
 - `pixi run -e pyforge-marshal pyforge-marshal-test` -- expected: unchanged pass count (no functional change made).
 - Manual: read `spec-bmad-611-era-alignment/.memlog.md`'s newest entry and the initiative ticket's MARSHL-CAP-45 outcome note and confirm they agree with `tea-equivalence-2026-09-07.md`.
-- Manual: confirm `sprint-status-ledger.yaml`'s `31-2-...` entry actually reads `done` (not just claimed to).
+- Manual: confirm the tracked ledger's `31-2-...` entry actually reads `done` (not just claimed to).
 
 ## Auto Run Result
 
@@ -192,7 +192,7 @@ was independently verified against the source report or the live ledger. No spec
 risk can be named.
 
 **Verification performed:** `git diff baseline_revision` for the four generator/pixi-task/
-meta-test paths returned empty (confirmed byte-identical); `sprint-status-ledger.yaml` read back
+meta-test paths returned empty (confirmed byte-identical); the tracked ledger read back
 directly to confirm `31-2-...: done` is now actually present (not just claimed);
 `spec-bmad-611-era-alignment/.memlog.md` and the initiative ticket read back to confirm the corrected outcome
 text matches `tea-equivalence-2026-09-07.md`'s own figures.

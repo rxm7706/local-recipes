@@ -82,7 +82,7 @@ Status: done
 - `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` — fixture + matrix tests updated
 - `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` — derived-pin reconciler row
 - `spec-33-10-…md` — story contract
-- `sprint-status-ledger.yaml` — 33-10 → done
+- Story status — 33-10 → done
 
 **Review:** 0 patches from review layers; implementation verified directly.
 

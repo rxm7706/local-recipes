@@ -33,7 +33,7 @@ for supersession.
 
 | Artifact | Impact |
 |---|---|
-| `specs/spec-factory-console/SPEC.md` | `status: shipped` → `superseded`; `superseded_by` → steward CAP-2; dated retirement note in body |
+| `spec-factory-console` | `status: shipped` → `superseded`; `superseded_by` → steward CAP-2; dated retirement note in body |
 | `index.md` | Spec table row marks factory-console superseded |
 | `tickets.toml` | Appends `## Canopy obligations (2026-08-24)` — marshal station boundaries under Canopy; **no new epics** (last marshal epic stays 25) |
 | `deferred-work-ledger.md` | Appends `DW-CANOPY-2026-08-24` at end |
@@ -50,7 +50,7 @@ Lane 1 CMS front door.
 
 ## 4. Detailed Change Proposals (applied)
 
-### `specs/spec-factory-console/SPEC.md`
+### `spec-factory-console`
 
 **Old → new (frontmatter):**
 

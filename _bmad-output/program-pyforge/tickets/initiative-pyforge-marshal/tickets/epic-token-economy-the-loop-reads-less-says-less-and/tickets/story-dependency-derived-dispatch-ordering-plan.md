@@ -15,7 +15,7 @@ warnings: []
 
 ## Intent
 
-**Problem:** `factory drain` (no `--stories`) walks `sprint-status-ledger.yaml` in raw
+**Problem:** `factory drain` (no `--stories`) walks the tracked ledger in raw
 ledger order, which has no relationship to each story's declared `Deps:` graph — including
 cross-epic edges. Operators hand-derive topological order or risk dispatching a story
 ahead of an unmet dependency.

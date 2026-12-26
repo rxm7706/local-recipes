@@ -199,7 +199,7 @@ Verification gate -- leaving them for later would land the story against a red s
 
 **Commands:**
 - `grep -c TBD` on all 32 TEA-produced documents (8 stations x 4 files) -- expected and confirmed: 7 occurrences across atlas (4) and herald (3), 0 everywhere else -- disclosed, not a silent gap.
-- `git status --short` -- expected: only the new TEA-output files + the 8 `.bmad-config.toml` edits + the equivalence report + the refreshed `test-architecture.md` baselines + the post-review classify()/hygiene/PRD/arch/memlog files are staged/committed; no existing `tickets.toml`/`sprint-status-ledger.yaml` touched.
+- `git status --short` -- expected: only the new TEA-output files + the 8 `.bmad-config.toml` edits + the equivalence report + the refreshed `test-architecture.md` baselines + the post-review classify()/hygiene/PRD/arch/memlog files are staged/committed; no existing `tickets.toml`/the tracked ledger touched.
 - `pixi run -e pyforge-marshal pyforge-marshal-test` -- expected and confirmed: 7510 passed.
 - `pixi run -e pyforge-doctor pyforge-doctor-test` -- expected and confirmed: 1344 passed (1343 + 1 new).
 - `pixi run -e local-recipes pytest .claude/skills/conda-forge-expert/tests/meta/test_bmad_artifacts_in_sync.py::test_bmad_artifacts_integrity` -- expected and confirmed: failed before the classify() fix (5 HARD uncovered), passes after.

@@ -20,7 +20,7 @@ minted by their own memlog `capability` entries (2026-11-10) and are not rows he
 `(ready 2026-11-10)` while Stories 114.3 and 116.1 to 116.5 are open.
 
 **Inputs.** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (unchanged since `82a2b18828` until this render),
-`tickets.toml` and `sprint-status-ledger.yaml` on branch `cutover-readiness-2026-11-10` at `0f8a95114e`,
+`tickets.toml` and the tracked ledger on branch `cutover-readiness-2026-11-10` at `0f8a95114e`,
 the PRD's FR arrows, and `git ls-files`.
 
 ## Method
@@ -32,10 +32,10 @@ the PRD's FR arrows, and `git ls-files`.
    PRD requirements whose arrow names it (`FR-n <- CAP-m`, read from the story's FR/AD line). A
    story cites a capability through its title, its `FR/AD` line, or, once done, its epic's
    heading.
-2. **Ledger.** Each citing story's value is read from `sprint-status-ledger.yaml`. A story is
+2. **Ledger.** Each citing story's value is read from the tracked ledger. A story is
    open unless it reads `done`.
 3. **Date.** A `(shipped <date>)` marker set by this sweep is dated the day the last citing story
-   reached done: `git log --reverse -S'<key>: done' --format=%as -- sprint-status-ledger.yaml | head -1`,
+   reached done: `git log --reverse -S'<key>: done' --format=%as` over the tracked ledger, first line,
    taken for every citing story and maximised. A retired marker is dated from the deleting
    commit (`git log --diff-filter=D`).
 4. **Paths.** The backticked paths a capability's heading, intent and success name are checked

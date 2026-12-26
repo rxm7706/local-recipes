@@ -53,7 +53,7 @@ Measured over this checkout's journals: since the hook landed on 2026-09-20, 0 o
 - **Never silent.**
   - `_promote_sprint_ledger` writes its OUTCOME `ok: false` with the error when the publish fails (AD-6).
   - Finalize carries every finding it collected, all severities, in its resync observation.
-  - After the promotion step, finalize reads `origin/main`'s tracked `sprint-status-ledger.yaml` (the ref the promotion writes). When the landed key is absent, reads another status, or cannot be read, it adds `MRS-DISP-051` (ERROR, "the landed story's ledger key does not read done on origin/main"), which makes it exit 1 through its existing rule.
+  - After the promotion step, finalize reads `origin/main`'s tracked ledger (the ref the promotion writes). When the landed key is absent, reads another status, or cannot be read, it adds `MRS-DISP-051` (ERROR, "the landed story's ledger key does not read done on origin/main"), which makes it exit 1 through its existing rule.
   - `dispatch land` keeps finalize's `ProcessResult`. A non-zero exit becomes `MRS-DISP-020` (ERROR, naming the exit code and finalize's stderr) and `DispatchLandingVerdict.REFUSED` with the PR facts, the branch a finalize launch failure already takes. Story 56.1 already renders that in `marshal status` and in `fleet-picture`'s ATTENTION as "is on main but its ledger key is not done: finish the promote + ledger".
   - A failed blocked-twin publish is journaled by the supervisor as a WARN instead of returned silently.
 
@@ -201,7 +201,7 @@ Deferred-work row filed with this story, closed elsewhere: `DW-marshal-git-timeo
 `PYTHONPATH="$PWD/src/shared/packages/pyforge-marshal/src:$PWD/src/shared/packages/pyforge-core/src" /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.pixi/envs/pyforge-marshal/bin/python -m pytest src/shared/packages/pyforge-marshal/tests -q -m "not slow" -p no:cacheprovider` -- expected: pass. Read the verdict from the exit code, never through a pipe. Do not `git commit` or push; the run commits.
 
 **Manual checks:**
-- After the first landing through this story's code, `origin/main`'s `sprint-status-ledger.yaml` reads that story `done` in a `marshal: promote sprint-status ledger` commit, and `.steward/preflight-skips.log` names that commit's sha and the story.
+- After the first landing through this story's code, `origin/main`'s tracked ledger reads that story `done` in a `marshal: promote sprint-status ledger` commit, and `.steward/preflight-skips.log` names that commit's sha and the story.
 
 ## Auto Run Result
 

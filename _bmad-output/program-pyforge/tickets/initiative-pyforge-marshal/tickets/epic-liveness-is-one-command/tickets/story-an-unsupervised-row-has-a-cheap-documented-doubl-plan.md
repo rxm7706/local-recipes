@@ -33,7 +33,7 @@ baseline_revision: 39cee7530c
 
 ## Code Map
 
-- Parent: `spec-bmad-loop-liveness-footgun/SPEC.md` (MARSHL-CAP-66)
+- Parent: `spec-bmad-loop-liveness-footgun` (MARSHL-CAP-66)
 - Surfaces: fleet-picture docs/help, marshal status docs, `.claude/memory/` carriers, any UNSUPERVISED user-facing strings
 - Follow-up: `.claude/memory/reference/fleet-landing-pass-liveness.md` (24.2)
 

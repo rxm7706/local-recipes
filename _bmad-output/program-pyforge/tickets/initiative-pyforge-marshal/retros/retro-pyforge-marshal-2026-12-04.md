@@ -13,7 +13,7 @@ evidence:
   - 'range 9dd357308e..HEAD (9dd357308e is the merge that landed the 2026-11-26 retro; HEAD 987e1d4b75 on pyforge-steward/162-1): 769 commits, 125 merges (93 measured on the first-parent spine), the fleet''s other stations included; scripts/git_evidence.py output kept in the session scratch folder'
   - 'story commits: da5fba359d (126.1), 20c64c9be3 (127.1), fad8fed820 (128.1), 235320992c (129.1, 129.2), 1064901bfe (130.1 to 130.3), 26ffcde0db (131.1), ecc5fbfc62 (132.1), a14e019905 (133.1), c7fd679c3f (134.1), cf5f28ba9b to f90f9544ca (134.2), b4f4fed082 (135.1), 0e5c68f6c3 (136.1), 1395071acc and 073df077b2 (136.2), 6eab68b882 (136.4), a83878762d (136.7), 5ea2e817e2 (137.1), 05e6cf9bce (138.1), 2d187beed1, 74aba73825, c1888db6ae, ad1bda2067 and 969b0d47ef (87.20 to 87.24), a06d79b981 (steward 162.1)'
   - 'landing merges on origin/main (the first first-parent merge that contains each story commit): afdc9099df (126.1, subject pyforge-mason/47-1), a4be14494f (127.1, pyforge-steward/117-29), 479b25f3a6 (128.1, pyforge-scribe/37-1), 9ea38e5b0d (129.x, pyforge-scribe/38-1), c41c199d2b (130.x, pyforge-warden/35-1), 73b0a72d33 (131.1, pyforge-doctor/73-1), 6591bea0c0 (132.1 and 133.1, pyforge-herald/67-1), 3bc0160e1d (134.x, pyforge-steward/154-2), 166aabea53 (135.1, pyforge-steward/156-2), 31a4e79dd4 (136.4 and 136.7, pyforge-steward/157-2), 1a0c384199 (136.1 and 136.2, pyforge-steward/158-6), 7ebf95d801 (137.1, pyforge-marshal/137-1), 026bfb613a (138.1, marshal-deps-parsers-agree-2026-12-03), 37a15e7722, 0f8c4503cf, be76ea9419, ec9c45b4d9 and f2e0eef194 (87.20 to 87.24, pyforge-marshal/87-2N); steward 162.1 unmerged'
-  - 'sprint_status.py detect-epic --epic N on the tracked sprint-status-ledger.yaml, N = 87 and 126 to 138: pending_stories empty for every epic but 136, which lists 136-3, 136-5 and 136-6'
+  - 'sprint_status.py detect-epic --epic N on the tracked ledger, N = 87 and 126 to 138: pending_stories empty for every epic but 136, which lists 136-3, 136-5 and 136-6'
   - 'pixi run --frozen -e pyforge-marshal pyforge-marshal-test: exit 0, 14040 passed, 17 skipped, then 27 passed, 4 skipped; pyforge-marshal-live-test: exit 0, 530 passed (2026-12-04, TMPDIR on disk, this worktree)'
   - 'chain_currency_sweep_check.py --project pyforge-marshal --json before this file: exit 1, feeds code->retro at 2026-12-04 than 2026-11-26'
 ---
@@ -57,7 +57,7 @@ evidence:
   - **87.20 to 87.24** (MARSHL-CAP-287, FR-234, five fixes, 2026-12-04): `scripts/worktree_sweep.py` keeps a branch whose
     archive twin is refused, never retires `main`, and names a next step on each refusal. 87.23 and 87.24 change tests
     only.
-- **Status.** Every story key in scope reads `done` in `sprint-status-ledger.yaml` (lines 149 to 153, 161 to 171,
+- **Status.** Every story key in scope reads `done` in the tracked ledger (lines 149 to 153, 161 to 171,
   173, 176 to 178, 570 to 574). `epic-126` to `epic-135`, `epic-137`, `epic-138` and `epic-87` read `done` (lines 662 to
   683, 686 to 689, 846). `epic-136` reads `in-progress` (line 684): `136-3`, `136-5` and `136-6` read `blocked`
   (lines 172, 174, 175). Their specs say why: no Codex or Devin CLI on this machine (D31), and no tracked `.mcp.json`
@@ -216,7 +216,7 @@ Run 2026-12-04 in this worktree. Each verdict comes from the exit code; the coun
 
 The 2026-11-26 retro's verdict was **accepted-with-open-items**. It held Story 125.1 on its branch until `5ae0f4334f`
 landed; it landed with `9dd357308e`. That retro wrote no `action_items` to a ledger: the tracked
-`sprint-status-ledger.yaml` has no such key. So the selectors below are its table rows. A headless run proposes and
+the tracked ledger has no such key. So the selectors below are its table rows. A headless run proposes and
 writes no status.
 
 | # (2026-11-26) | State on 2026-12-04 | Evidence | Proposed status |
@@ -297,7 +297,7 @@ reviewed as branch work and is not part of the verdict. A human may override; th
 - The window was taken from the invocation: every marshal story landed since the 2026-11-26 retro, plus steward
   162.1. It was checked against `origin/main` merges and the tracked ledger, not auto-detected. The window starts at
   `9dd357308e`, the merge that landed that retro.
-- `sprint_status.py detect-epic --epic N` ran on the tracked `sprint-status-ledger.yaml`, not on the Tier-3 feed. It
+- `sprint_status.py detect-epic --epic N` ran on the tracked ledger, not on the Tier-3 feed. It
   ran for N = 87 and 126 to 138. `pending_stories` was empty for each, except Epic 136:
   `136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified`,
   `136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home` and
@@ -311,7 +311,7 @@ reviewed as branch work and is not part of the verdict. A human may override; th
   the story boundaries, the reviews, the tests and the ledgers (findings 5 to 9). The code lenses were not re-run
   over each hunk.
 - Phase 5's `sprint_status.py update` was not run, and no `--set-action-status` transitions were written. The
-  tracked ledger is generated (its header says to regenerate it with `sprint-ledger-sync`), and this run writes no
+  tracked ledger is generated (its header says to regenerate it with the hand ledger sync), and this run writes no
   feed. So the `epic-N-retrospective` keys stay `optional`, and the action items above are recorded only here.
 - The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retros/retro-pyforge-marshal-2026-12-04.md`. That is the station's
   tracked retro home, which the chain-currency sweep reads, not the skill's default Tier-3 path.

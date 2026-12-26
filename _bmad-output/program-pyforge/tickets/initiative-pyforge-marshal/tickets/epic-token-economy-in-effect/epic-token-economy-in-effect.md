@@ -36,9 +36,9 @@ its Spec already states. **One publisher, not one per engine:** 33.4 is the sing
 steward Story 49.8 (each is ledger `blocked` on the other until they dispatch together). Citations on this
 epic are always qualified: the Track is **`hub:CAP-3`** (not token-economy CAP-3, which is caveman
 seeding), savings telemetry is token-economy **MARSHL-CAP-180**, and run-state-as-a-service is **Unifying
-MARSHL-CAP-190** — token-economy has its own unrelated MARSHL-CAP-190 (`scope_violation_mode`). Ledger
-keys are minted by `sprint_plan.py generate` only; **no `sprint-ledger-sync` in any form** until steward
-48.1 lands.
+MARSHL-CAP-190** — token-economy has its own unrelated MARSHL-CAP-190 (`scope_violation_mode`). A Story's
+ledger key is the `ledger_key` of its entry in the epic's `tickets/tickets.toml`.
+
 
 ## Outcome
 

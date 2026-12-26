@@ -26,7 +26,7 @@ deferred:
     location: src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py:986
     severity: low
   - summary: >-
-      `_spec_open_questions` reads a station's `spec-<chain>/SPEC.md`; after steward Story 164.4's fold the Spec's text is the initiative ticket and the count reads 0. The fold points it at the ticket.
+      `_spec_open_questions` reads a station's `spec-<chain>`; after steward Story 164.4's fold the Spec's text is the initiative ticket and the count reads 0. The fold points it at the ticket.
     evidence: |-
       2026-12-12, this Story's reading 4: the Spec stage moves to the ticket after the fold, the open-question count does not.
       2026-12-12, the lead session's decision on the separate review of Story 139.14: the re-pointing is part of the post-fold integration change.
@@ -62,7 +62,7 @@ exists (spec-pyforge-marshal:MARSHL-CAP-60, amended 2026-12-06 and 2026-12-07).
    table, `pyforge.marshal.core.ticket_status.tally` (Story 139.11), which the script reaches from the checkout's
    `src/shared/packages/pyforge-marshal/src` as it reaches pyforge-core's.
 2. "`parse_sprint_status` and its readers retire": the scan's own readers retire (seventeen names, held gone by
-   `tests/scripts/test_fleet_scan_consumers.py`). The parser itself stays: `scripts/promote_sprint_status.py` and
+   `tests/scripts/test_fleet_scan_consumers.py`). The parser itself stays: the ledger promotion script and
    `scripts/deck_facts.py` import it, and marshal's land reaches it, outside this Surface (marshal Story 139.6,
    herald Story 74.3). The consumers test holds that it stays only while an importer reaches it.
 3. The sprint stage: the sprint ledger retired into the ticket tree, whose breakdowns (`tickets.toml`) hold both the

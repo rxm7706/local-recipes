@@ -53,7 +53,7 @@ gitignored Tier-3.
 | 7-2..7-5 taxonomy, write guard, manifest loader, V1 manifest | backlog | No pre-empting code (no seed module, no manifest schema in the package); write-guard-first sequencing sound; module refs ride the 7-1 naming decision | **STILL-VALID ×4** | after the naming session |
 | 7-6 Spike-0 Copier fit (CRITICAL GATE) | backlog | `copier` absent workspace-wide (verified zero pixi.toml refs) — the spike's reason to exist; failure path re-decides AD-52 | **STILL-VALID** | dispatch early; gates E10 |
 | 8-1..8-4 marker/region engine | backlog | No marker/region code anywhere in the package; self-contained ACs | **STILL-VALID ×4** | after E7 |
-| 8-5 marker deletion opt-out | **blocked** | Cross-epic dep (S-10.2); the fleet's only `blocked` key; `promote_sprint_status.py` classes it non-terminal; Tier-3 twin agrees | **STILL-VALID, correctly blocked** | unblocks at 10-2 |
+| 8-5 marker deletion opt-out | **blocked** | Cross-epic dep (S-10.2); the fleet's only `blocked` key; the ledger promotion script classes it non-terminal; Tier-3 twin agrees | **STILL-VALID, correctly blocked** | unblocks at 10-2 |
 | 9-1..9-6 detect & plan | backlog | No detect/plan code; citations now resolve (FR-93 spot-verified: "check runs offline <5s" ↔ 10-5's AC; FR-112 ↔ 8-5) | **STILL-VALID ×6** | after E7 |
 | 10-1..10-7 materialize + core verbs | backlog | Verb headings already `marshal seed <verb>` (AD-54's noun group); copier wrapper gated by 7-6 | **STILL-VALID ×7** | after 7-6 |
 | 11-1..11-6 derive/migrate/update | backlog | 11-5's Doctor delegation matches doctor's landed `sources/` registry; 11-2's symlink premise matches the live layout | **STILL-VALID ×6** | after E10 |
@@ -70,7 +70,7 @@ E7–E13's range) + `Surface:` lines for the block (OBS-R1).
 |---|---|---|---|
 | AF-R1 | E7–E12 + appendices cited the retired namespace — 195 unresolvable refs in the canonical story source; the retirement Spec's SHIPPED banner was false | reviewer-verified at all 195; `spec-genesis-installer-name-retirement` CAP-2/3 | **Fixed** (FR/AD); memlog note appended to the retirement spec recording the falsified-then-satisfied banner |
 | AF-R2 | `genesis` naming: live AD-64/FR-118 vs Part II retirement — architecture-internal contradiction; 7-1 transcribes the losing side | architecture.md:1102-1113, prd.md:1564 vs :667, AD-70 | Epic-7 dispatch guard amended (post-review) to name the real scope; → correct-course |
-| AF-R3 | Ledger epic-1 rollup stale (12/12 done) — 4th station with the same class | ledger + Tier-3 | **Fixed** via Tier-3 + `sprint-ledger-sync` |
+| AF-R3 | Ledger epic-1 rollup stale (12/12 done) — 4th station with the same class | ledger + Tier-3 | **Fixed** via Tier-3 + the hand ledger sync |
 | AF-R4 | Retired `NFR-O1` cited at 4 sites incl. a coverage-matrix row claiming coverage of a requirement that no longer exists | prd.md:1034,1637 retirement rows | **Fixed** → NFR-12 |
 | AF-R5 | S-12.5's AC semantically inverted by the renumber (typer/rich test vs amended-AD-51 prohibition) — caught by the blind pair, falsifying the draft note's "non-naming ACs verify sound" | tickets.toml:2359 (old), AD-51 amended text | **Fixed** — AC re-issued |
 | AF-R6 | Epic List table wrong for 4 epics, omitted E13, total 86 vs 103 — under a note claiming three-way verification | tickets.toml:90-108 | **Fixed** with a dated correction note |

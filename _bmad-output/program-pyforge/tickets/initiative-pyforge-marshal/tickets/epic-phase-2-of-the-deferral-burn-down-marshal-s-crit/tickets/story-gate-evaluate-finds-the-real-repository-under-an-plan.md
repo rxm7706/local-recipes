@@ -13,7 +13,7 @@ context:
 warnings: [oversized]
 deferred:
   - summary: >-
-      Three sibling loaders still resolve `scripts/promote_sprint_status.py` through `Path(__file__).resolve().parents[8]`, so they break under an installed package the way `repo_root()` did.
+      Three sibling loaders still resolve the ledger promotion script through `Path(__file__).resolve().parents[8]`, so they break under an installed package the way `repo_root()` did.
     evidence: |-
       `cli/chain.py:96` (`_load_promote`, raises RuntimeError when the file is missing), `cli/land.py:1278` (returns None, so land skips the feed sync) and `cli/deploy.py:3490` (asserts). None is a `repo_root()` consumer, the story's intent keeps every other consumer's call unchanged, and `cli/deploy.py` deliberately avoids `repo_root()` so `tests/unit/test_deploy.py` can redirect it. The script is a repo file the artifact does not ship, so the fix needs an anchor decision, not a one-line swap.
     location: >-
@@ -87,7 +87,7 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M` = `src/pyforge/marsh
 - `M/core/findings.py:1403` (`REGISTERED_CODES`, last gate code `MRS-GATE-015` at `:1946`) and `M/core/verdict.py:1247` -- `MRS-GATE-016` is free; UNEVALUABLE tier is `MRS-GATE-002/003/005/009`.
 - `M/cli/main.py:385-408` -- `main()` relays only `SystemExit`/`KeyboardInterrupt`; any other consumer's typed error would traceback.
 - `tests/unit/test_cli.py:1004` -- `_conventional_policy` patches BOTH `repo_root` bindings with `lambda: tmp_path` (keep it working); `tests/unit/test_harness_policy_render.py:556` -- the editable-only guard; `tests/unit/test_findings.py:418`, `tests/unit/test_verdict.py` -- registry tests.
-- Read-only: `M/cli/seed.py` (own target-repo resolution); the `Path(__file__).resolve().parents[8]` script loaders in `M/cli/chain.py:96`, `M/cli/land.py:1278`, `M/cli/deploy.py:3490` load `scripts/promote_sprint_status.py` and are not `repo_root()` consumers.
+- Read-only: `M/cli/seed.py` (own target-repo resolution); the `Path(__file__).resolve().parents[8]` script loaders in `M/cli/chain.py:96`, `M/cli/land.py:1278`, `M/cli/deploy.py:3490` load the ledger promotion script and are not `repo_root()` consumers.
 
 ## Tasks & Acceptance
 

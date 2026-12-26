@@ -35,7 +35,7 @@ baseline_revision: 528da5567b
 
 ## Code Map
 
-- Parent: `spec-fleet-chain-completeness/SPEC.md` (MARSHL-CAP-105; Q3 resolved)
+- Parent: `spec-fleet-chain-completeness` (MARSHL-CAP-105; Q3 resolved)
 - Extends: `core/chain_regen.py` phase-8 orphan report → stage/apply gates
 - Tests: manifest contents; default no-delete; `--stage` index-only; `--apply-orphans` disk delete; no-commit
 

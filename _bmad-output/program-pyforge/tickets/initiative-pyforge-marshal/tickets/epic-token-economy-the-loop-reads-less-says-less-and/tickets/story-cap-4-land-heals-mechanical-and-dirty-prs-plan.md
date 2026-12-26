@@ -17,7 +17,7 @@ deferred:
       conflicts (parent CAP-3 wording) — not in story ACs; defer to a follow-on.
     evidence: |-
       Intent approach mentions optional spec status union; implementation unions
-      sprint-status-ledger.yaml only. No AC requires spec status healing.
+      the tracked ledger only. No AC requires spec status healing.
     location: >-
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py
     severity: medium
@@ -30,7 +30,7 @@ deferred:
 **Problem:** PR #985 died on a ledger-only conflict, then `gh pr merge` stayed
 `DIRTY` while `merge-tree` was clean. MARSHL-CAP-138 waited for a chat.
 
-**Approach:** Union `sprint-status-ledger.yaml` keys (`done` beats `backlog`);
+**Approach:** Union the tracked ledger keys (`done` beats `backlog`);
 optionally spec `status:` ready→done. If git is clean and GitHub `mergeable` is
 false, advance `main`, retire the PR, resync ledger. Unknown conflicts escalate
 with paths named.
@@ -349,7 +349,7 @@ I want land to union ledger-only conflicts and to advance `main` when git is cle
 So that a PR like #985 does not wait on a chat session.
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-marshal-drain-self-resolution CAP-3
-**Given** a PR whose only conflict is `sprint-status-ledger.yaml` **When** land runs **Then** keys union with `done` beating `backlog`, the branch is pushed, merge is retried
+**Given** a PR whose only conflict is the tracked ledger **When** land runs **Then** keys union with `done` beating `backlog`, the branch is pushed, merge is retried
 **And** if `merge-tree` is clean and GitHub `mergeable` is false **Then** marshal advances `main`, retires the PR, resyncs the ledger
 **And** unknown conflict paths escalate named — never wait silently
 **Status:** done

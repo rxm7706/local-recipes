@@ -216,7 +216,7 @@ this story (a subclass of `FakeForge`):
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-11 (a held PR is never marked ready) entry.
 - Epic: Epic 94, its second story. The operator ruled "Fold into 94.1 (Recommended)", with no new epic; Story 94.1
   had already been dispatched, so the fold is this story. Story 94.1 has since landed (`635508ffc4`), so `epic-94`
-  reopens from `done` to `in-progress` while this story is open (the roll-up `sprint-ledger-sync` derives; doctor
+  reopens from `done` to `in-progress` while this story is open (the roll-up the hand ledger sync derives; doctor
   Story 41.5 admits it).
 - Ledger key: `94-2-a-held-pr-is-marked-ready-when-its-landing-review-passes`.
 - Ledger status at mint: `backlog`.

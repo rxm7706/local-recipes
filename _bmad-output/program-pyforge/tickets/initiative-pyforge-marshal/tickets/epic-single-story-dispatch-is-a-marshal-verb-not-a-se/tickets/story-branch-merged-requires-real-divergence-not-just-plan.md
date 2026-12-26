@@ -269,7 +269,7 @@ purely on the score.
   untouched by this diff.
 - `python3 -c "import yaml; yaml.safe_load(open('.../campaign-state.yaml'))"`-style parse
   checks not applicable here (no YAML campaign state in this story's surface); `yaml.safe_load`
-  on this spec's own frontmatter and `sprint-status-ledger.yaml` confirmed clean.
+  on this spec's own frontmatter and the tracked ledger confirmed clean.
 - Journal evidence independently re-derived from the real `journal.jsonl` files on disk
   (20 of 26 affected), not asserted from narrative alone.
 

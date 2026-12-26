@@ -34,7 +34,7 @@ baseline_revision: 6e2d536f3f
 
 ## Code Map
 
-- Parent: `spec-bmad-loop-liveness-footgun/SPEC.md` (MARSHL-CAP-65)
+- Parent: `spec-bmad-loop-liveness-footgun` (MARSHL-CAP-65)
 - Surfaces: fleet landing-pass protocol docs, `.claude/memory/` carriers, operator runbooks (grep for `engine.pid`, `grep 'bmad-loop run'`)
 - Primitive: `HarnessPort.engine_liveness` (24.1) — reference, don't reimplement
 

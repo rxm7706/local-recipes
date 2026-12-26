@@ -56,7 +56,7 @@ deferred:
 
 ## Code Map
 
-- Parent: `spec-fleet-chain-completeness/SPEC.md` (MARSHL-CAP-102; Q1–Q4 resolved)
+- Parent: `spec-fleet-chain-completeness` (MARSHL-CAP-102; Q1–Q4 resolved)
 - `cli/planning.py`, `core/chain_regen.py`, FR-52 harness seam (`ports/skill_invoke.py`, `adapters/skill_invoke_harness.py`)
 - Tests: Full phase sequence, `--minimal`, resume, blocked halt, retry, no-commit
 

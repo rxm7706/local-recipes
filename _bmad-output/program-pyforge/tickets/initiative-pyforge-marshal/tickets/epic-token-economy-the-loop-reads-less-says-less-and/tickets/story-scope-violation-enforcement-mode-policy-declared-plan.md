@@ -18,7 +18,7 @@ deferred:
   - summary: >-
       tickets.toml's Story 28.15 operational note attributes the real 2026-08-31 stopgap
       to widening `[epic_surfaces]."28"` to a station-wide wildcard (Story 28.14
-      territory), directly conflicting with the spec/SPEC.md's claim that the stopgap
+      territory), directly conflicting with the Spec's claim that the stopgap
       was `scope_violation_mode = off` (this story's own CAP-17 territory).
     evidence: |-
       Two tracked planning documents disagree about which mechanism was actually used

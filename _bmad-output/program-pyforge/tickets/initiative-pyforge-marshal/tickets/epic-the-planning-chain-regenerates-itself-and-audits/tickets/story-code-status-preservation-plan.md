@@ -34,7 +34,7 @@ baseline_revision: 12be18be5a65bf2f4f9a1af2b3ab9442e039dd26
 
 ## Code Map
 
-- Parent: `spec-fleet-chain-completeness/SPEC.md` (MARSHL-CAP-103)
+- Parent: `spec-fleet-chain-completeness` (MARSHL-CAP-103)
 - Extends: `core/chain_regen.py`, sprint ledger / epics status surfaces
 - Tests: preserve round-trip; opt-out; new keys → backlog
 

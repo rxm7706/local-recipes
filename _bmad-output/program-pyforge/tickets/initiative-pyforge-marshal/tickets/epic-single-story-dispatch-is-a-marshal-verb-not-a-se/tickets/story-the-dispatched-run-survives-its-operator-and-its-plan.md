@@ -35,7 +35,7 @@ baseline_revision: e76e1818de6
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-164)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-164)
 - Journal + attach/resume (AD-22/AD-25/AD-30); Epic 1 work-preservation discipline
 - `cli/dispatch.py`, `dispatch_supervisor`, `core/status.py`
 - Tests: terminal-survival, attach/resume, unsupervised reconcile, journal timing fields

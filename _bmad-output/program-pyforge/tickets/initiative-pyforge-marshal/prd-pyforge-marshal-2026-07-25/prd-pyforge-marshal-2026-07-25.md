@@ -444,7 +444,7 @@ Isolation covers the shared git directory, not just the working tree.
 #### FR-179: The board answers "how much is left" *(added 2026-08-09 — `docs/dreams/factory-console.md`)* ← MARSHL-CAP-5, MARSHL-CAP-96
 A fleet roll-up renders on both boards; live-only fields stay local.
 **Consequences:**
-- Per-station `done / total`, `epics done / total` and a **PyForge roll-up** row, counted from each project's **tracked** `sprint-status-ledger.yaml` via the same `parse_sprint_status` the deploy already uses — never a second parser, and never the gitignored Tier-3 feed CI cannot read.
+- Per-station `done / total`, `epics done / total` and a **PyForge roll-up** row, counted from each station's ticket tree through the one status table, `pyforge.marshal.core.ticket_status` — never a second counter.
 - **`blocked` is counted separately**, because the board's own story states are `done`/`active`/`pending` and structurally cannot distinguish a blocked story from an unstarted one. Measured 2026-08-09: 6 blocked looked identical to 119 pending.
 - **No live fields on Pages.** Run state, projection and the ATTENTION block derive from `marshal status`, which reads tmux and `~/.bmad-loops`; CI has neither, so publishing them would publish what the deploy cannot measure. `pixi run -e local-recipes fleet-picture` is the local view that adds them.
 - An epic counts as done only when every story in it is done — the same rule the report uses, so the two can never disagree.
@@ -1850,7 +1850,7 @@ isolated detached worktree (CAP-5). It must not be committed on the operator
 **2026-11-10:** the promote and fleet-scan loaders find the checkout through the guarded
 root (`cli/config.py`); outside a source checkout the landing reports `MRS-LAND-011` or
 `MRS-DEPLOY-027`, never an `IndexError` (MARSHL-CAP-229, Story 115.1).
-**2026-12-06 (the move to BMAD v7; built 2026-12-12, Story 139.6):** the promotion is one `tickets.py mark <ref> done` after a verified landing, through the core reader (FR-264): `dispatch_land.mark_plan_done_on_origin_main` marks the ticket's plan done on `origin/main` and is the landing's one status write. A ticket whose status the table of FR-262 does not mark land-only, or that has no plan, is refused before any push (`MRS-DISP-072`), and so is one whose plan already reads `done` (`MRS-DISP-073`); a mark that fails, or whose read-back is not `done`, is `MRS-DISP-071` (ERROR) and leaves `origin/main` as it was. The landing path reads no sprint ledger, feed or epic roll-up, and the Tier-3 feed and the ledger twin are no part of it; `scripts/promote_sprint_status.py` and the `sprint-ledger-sync` task stay whole, since callers outside the Story's surface still name them, and `MRS-LAND-011`, `MRS-DEPLOY-025`, `MRS-DEPLOY-027` and `MRS-DISP-051` are retired codes that nothing emits.
+**2026-12-06 (the move to BMAD v7; built 2026-12-12, Story 139.6):** the promotion is one `tickets.py mark <ref> done` after a verified landing, through the core reader (FR-264): `dispatch_land.mark_plan_done_on_origin_main` marks the ticket's plan done on `origin/main` and is the landing's one status write. A ticket whose status the table of FR-262 does not mark land-only, or that has no plan, is refused before any push (`MRS-DISP-072`), and so is one whose plan already reads `done` (`MRS-DISP-073`); a mark that fails, or whose read-back is not `done`, is `MRS-DISP-071` (ERROR) and leaves `origin/main` as it was. The landing path reads no sprint ledger, feed or epic roll-up, and the Tier-3 feed and the ledger twin are no part of it; `MRS-LAND-011`, `MRS-DEPLOY-025`, `MRS-DEPLOY-027` and `MRS-DISP-051` are retired codes that nothing emits.
 
 #### FR-137: Staleness is detectable on its own ← MARSHL-CAP-230
 A check answers "is the tracked ledger behind git?" independently of any run.
@@ -2116,8 +2116,8 @@ loop homes, and a pipeline ran through both with the hand-off owned by nobody.
   `scripts/bmad-loop-worktree` while `marshal init` (Epic 1, 10 shipped stories) is a strict
   superset — worktree plus marker↔symlink agreement, the AD-11 never-write proof, and an
   idempotent step report.
-- **The ledger hand-off is a two-sided contract.** Marshal produces
-  `sprint-status-ledger.yaml` and is accountable for it being current (**FR-136..FR-139**);
+- **The status hand-off is a two-sided contract.** Marshal's landing marks each landed
+  Story's plan `done` and is accountable for it being current (**FR-136..FR-139**);
   Steward publishes whatever it says (`steward deploy dashboard`) and never derives status
   itself. Neither station writes into the other's half.
 - **Setup routing follows one rule** — *judgment stays with the owning station, install
@@ -2136,8 +2136,8 @@ loop homes, and a pipeline ran through both with the hand-off owned by nobody.
   parity is proven **before** the old build path is removed, and `spec-factory-console` is
   corrected to "superseded by CAP-2" in the same chain. The console's residual backlog, if
   any, remains Marshal's and is not pulled into that chain. Lane 1 went live 2026-08-26
-  (`GET /` → 200). The *ledger* half of this seam is untouched: Marshal still produces
-  `sprint-status-ledger.yaml` and is accountable for its currency (FR-136..FR-139);
+  (`GET /` → 200). The *status* half of this seam stands: Marshal's landing marks each
+  landed Story's plan `done` and is accountable for its currency (FR-136..FR-139);
   whatever front door publishes it never derives status itself.
 
 Where an outcome is one station's and the mechanism another's, Charter §5's *Outcome and
@@ -2490,7 +2490,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
+and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
 check ran.*
 
@@ -4201,7 +4201,7 @@ the skill path under `.agents/skills/`; the `memlog.py` route of FR-245's body (
 line under it, which now holds of the tree (`cli/challenge.py:28`, `:1098`). Story 139.6 (L3947 to L3949): FR-136
 states the one status write and the retired codes, and FR-203, FR-215 and FR-223 each gain a dated line, since the
 landing reads no ledger, its heal unions none and its publish and `MRS-DISP-051` are gone;
-`scripts/promote_sprint_status.py` and the `sprint-ledger-sync` task stay whole (`scripts/promote_sprint_status.py`
+the ledger promotion script and its sync task stay whole on that date (the script
 exists; `pixi.toml:1912`), so FR-211's hand sync is unaffected. FR-260's line records the gate's one gap
 (`cli/gate.py:539`, L2714). FR-265's line gains the fields of Story 139.23 (TEST-CAP-8 as the Spec renders it).
 

@@ -53,7 +53,7 @@ baseline_revision: 3f4b28838bdbca05c7f425450c19d2d8240358f9
 - `tests/meta/test_source_independence.py` — `SOURCE_MODULE` map to `board.py`
 - `pixi.toml` — `chain-layers-audit-check` task
 - Continuity: Story 17-2 `dream-chain --dreams` pattern; existing `gather_chain_completeness` INV path must stay byte-identical when flag absent
-- Parent: `spec-fleet-chain-completeness/SPEC.md` MARSHL-CAP-104; epics Story 17.3
+- Parent: `spec-fleet-chain-completeness` MARSHL-CAP-104; epics Story 17.3
 
 ## Tasks & Acceptance
 

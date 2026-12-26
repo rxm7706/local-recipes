@@ -158,7 +158,7 @@ Each is a five-field contract (`## Why` · `## Capabilities` · `## Constraints`
 
 Build order from `project-parts.json`:
 
-1. **Part 4 (BMAD infrastructure)** — install BMAD-METHOD 6.10.0, the six-layer config, the multi-project layout **and both `_bmad-output/` symlinks**. See [architecture-bmad-infra.md](./architecture-bmad-infra/architecture-bmad-infra.md) § Rebuild checklist.
+1. **Part 4 (BMAD infrastructure)** — install BMAD and its modules (`docs/reference/bmad-estate-llms-full.md` lists what is installed) and the program tree under `_bmad-output/program-pyforge/`. See [architecture-bmad-infra.md](./architecture-bmad-infra/architecture-bmad-infra.md) § Rebuild checklist.
 2. **Part 1 (conda-forge-expert skill)** — 66 canonical scripts, 57 wrappers, SKILL.md, reference/, guides/, templates/, tests/. See [architecture-conda-forge-expert.md](./architecture-conda-forge-expert/architecture-conda-forge-expert.md) § Rebuild checklist.
 3. **Part 2 (conda_forge_atlas)** — the 22-phase pipeline inside Part 1's `scripts/`. Schema v29 from the start. See [architecture-conda-forge-atlas.md](./architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) § Rebuild checklist.
 4. **Part 3 (MCP server)** — `conda_forge_server.py` with 46 `@mcp.tool()` subprocess wrappers, **plus the `~/.claude.json` registration** (a clone with no registration has zero working tools).

@@ -88,7 +88,7 @@ Status: done
 - `tests/scripts/test_missing_preserve_check.py` — EMPTY_PLANES + dispatch missing/present tests
 - `tests/scripts/test_fleet_picture_baseline_drift_attention.py` — tuple unpack fix
 - `spec-33-7-…md` — story contract
-- `sprint-status-ledger.yaml` — 33-7 → done
+- Story status — 33-7 → done
 
 **Review:** 0 patches applied; 3 findings rejected as false/low.
 

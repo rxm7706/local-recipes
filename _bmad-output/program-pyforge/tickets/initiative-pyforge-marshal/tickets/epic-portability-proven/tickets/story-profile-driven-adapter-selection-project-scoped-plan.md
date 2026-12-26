@@ -98,7 +98,7 @@ baseline_revision: '27ccab3ab7f505c1b79ac645e220c6043118b067'
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
 **Summary:** landed on `main` as `ca254233ed` (2026-08-14, "Merge branch 'bmad-loop/20260813-094917-9bba/6-11-the-classifier-recognizes-a-spike-report' into land/doctor-6"); also `a747a34867` (2026-08-07, "Merge pull request #289 from rxm7706/marshal/6-1-profile-driven-adapter-selection"). Ledger row `6-1-profile-driven-adapter-selection-project-scoped: done`.
 **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/SPEC.md`, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`
+**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-bmad-drift-new-artifact-shape/.memlog.md`, `spec-bmad-drift-new-artifact-shape`, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`
 **Residual risks:** none recorded — no run record survived to carry them.
 **Follow-up review recommendation:** false
 

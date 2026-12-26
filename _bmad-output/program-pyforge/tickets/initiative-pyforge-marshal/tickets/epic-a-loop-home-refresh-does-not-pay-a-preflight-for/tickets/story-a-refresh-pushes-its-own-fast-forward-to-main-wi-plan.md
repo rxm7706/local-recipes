@@ -45,7 +45,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not export the opt-out beyond the one `git push` process.
 - Do not pass a proof for a home that was already current (no push happens) or whose fast-forward failed.
-- Do not change the hook (steward's); do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
+- Do not change the hook (steward's); do not hand-edit the tracked ledger or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 

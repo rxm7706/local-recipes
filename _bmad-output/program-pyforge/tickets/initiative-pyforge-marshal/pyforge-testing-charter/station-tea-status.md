@@ -30,7 +30,7 @@ one-line scope description, and coverage-target label swapped — every
 reference an actual story ID, module name, or FR/AD number. All six were
 created in the 2026-08-02 09:42 bulk commit (`dad47c408a`) alongside
 confirmed-fabricated content elsewhere in the same commit (a false
-sprint-status-ledger migration note, since removed).
+tracked-ledger migration note, since removed).
 
 ### Why the dashboard under-reports this
 

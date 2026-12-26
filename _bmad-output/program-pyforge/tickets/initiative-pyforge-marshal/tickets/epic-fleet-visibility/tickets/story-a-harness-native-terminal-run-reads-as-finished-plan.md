@@ -120,7 +120,7 @@ positive and must never weaken a destructive guard.
 - `core/status.py` — `harness_native_terminal` fact + `build_fleet_row` branch + `MRS-STATUS-013`
 - `core/findings.py`, `core/verdict.py` — register/classify MRS-STATUS-013 (and 012 gap-fill)
 - Tests: `test_status.py`, `test_harness_bmadloop_run_terminal_verdict.py`, `test_findings.py`
-- `sprint-status-ledger.yaml` — story 5-11 → done
+- Story status — story 5-11 → done
 
 **Review:** 5 patches applied, 2 deferred (steward live fixture; terminal+no-snapshot path), 7 rejected/false.
 

@@ -107,7 +107,7 @@ Paths sit under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/` (`<pk
 - `<pkg>/cli/config.py` -- `read_repo_policy_defaults`, `conventional_project_policy_path`, `_read_project_policy`: the repository layer and a station's project layer.
 - `<pkg>/core/findings.py` -- registered finding codes; any new code is registered here (prefer an existing `MRS-DRAIN-*` code if one fits).
 - `tests/unit/test_dispatch_fleet.py` (fleet fakes, `execute_fleet_cycle`, `run_fleet_drain`), `test_drain_plan.py`, `test_policy.py`, `test_deferred_work.py`.
-- Read-only: `sprint-status-ledger.yaml`, `deferred-work-ledger.md`, every initiative ticket, `.claude/skills/bmad-agent-dev/`.
+- Read-only: the tracked ledger, `deferred-work-ledger.md`, every initiative ticket, `.claude/skills/bmad-agent-dev/`.
 
 ## Tasks & Acceptance
 

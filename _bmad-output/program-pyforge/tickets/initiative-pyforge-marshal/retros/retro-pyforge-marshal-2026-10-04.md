@@ -70,7 +70,7 @@ a story now removes, and the fourth was a spec error:
    tightening, not a reason to switch it off.
 2. **A landing finalize promotes the twin's epic roll-up but leaves the Tier-3 feed's epic row stale.** After 41.6
    and 85.5 landed, the feed still read `epic-41: in-progress` (doctor) and `epic-85: in-progress` (marshal) while
-   the twins read `done`. The next `sprint-ledger-sync` for each station refused ("feed would un-finish 1 twin key")
+   the twins read `done`. The next hand ledger sync for each station refused ("feed would un-finish 1 twin key")
    until the feed row was reconciled by hand. Story 83.21 made finalize write the sync's roll-ups to the twin; the
    feed half is missing. → `DW-marshal-retro-2026-10-04-1`.
 3. **An operator pause is not a first-class hold.** The operator paused #1861 (85.5) as a draft. The fleet campaign

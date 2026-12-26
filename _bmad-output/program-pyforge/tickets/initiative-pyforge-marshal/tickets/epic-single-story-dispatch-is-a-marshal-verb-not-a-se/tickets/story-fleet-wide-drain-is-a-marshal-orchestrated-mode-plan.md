@@ -28,13 +28,13 @@ uncovered while CAP-1..CAP-6 shipped as marshal verbs.
 **Approach:** Add a fleet-wide drain mode to `marshal factory dispatch` (verb naming
 provisional per PRD Q-15: `marshal factory dispatch --fleet` or `marshal drain`) that reads
 each of the eight pyforge stations' ordered backlog from its tracked
-`sprint-status-ledger.yaml` (plus optional order overrides — the in-repo analog of
+the tracked ledger (plus optional order overrides — the in-repo analog of
 `queues.yaml`'s `order_overrides`), applies a campaign policy (`drain_to_zero`, `leave_one`,
 `skip_on_blocked`), and for each cycle: preflights every station's next queued story through
 CAP-2's zombie-refusal facts, launches one story per station in parallel by composing
 `run_dispatch` under MARSHL-CAP-163's per-station in-flight guard (never duplicating
 `station_in_flight_conflict`), and — when a launched story's merge-through-finalize completes
-(MARSHL-CAP-162: merge on CI green, scoped `sprint-ledger-sync --project <station>`, spec promotion) —
+(MARSHL-CAP-162: merge on CI green, scoped hand ledger sync, spec promotion) —
 chains that station's next backlog story. Deps: 22.1, 22.2, 22.4, 22.5 (all done).
 
 ## Acceptance Criteria
@@ -47,14 +47,14 @@ Lifted verbatim from `tickets.toml` Story 22.7 (the epic's exact Given/When/Then
   policies), preflights each dispatch (S-22.2's zombie refusal), launches one story per
   station in parallel (S-22.5's per-station guard and untouched FR-184 clamp posture), and
   chains each station's next story when merge-through-finalize completes (S-22.4 with
-  merge-in-agent: merge when CI green, scoped `sprint-ledger-sync --project <station>`, spec
+  merge-in-agent: merge when CI green, scoped hand ledger sync, spec
   promotion, queue regen) — the eight-station 2026-08-22/23 hand ritual replays without
   session discipline.
 
 Decomposed for traceability (same contract, restated as discrete checks):
 
 - The command reads all eight stations' ordered backlog from tracked
-  `sprint-status-ledger.yaml` files (+ optional order overrides), never from
+  the tracked ledger files (+ optional order overrides), never from
   `.cursor/pyforge-fleet-drain/queues.yaml`.
 - Campaign mode is one of `drain_to_zero` / `leave_one` / `skip_on_blocked` and is applied,
   not ignored.
@@ -62,8 +62,8 @@ Decomposed for traceability (same contract, restated as discrete checks):
   launch.
 - One story in flight per station; stations dispatch in parallel; FR-184's in-loop
   `max_parallel` clamp is untouched.
-- Merge-through-finalize (MARSHL-CAP-162: CI-green merge, scoped `sprint-ledger-sync --project
-  <station>`, spec promotion, queue-state regen) triggers the next queued story for that
+- Merge-through-finalize (MARSHL-CAP-162: CI-green merge, the station's ledger sync,
+  spec promotion, queue-state regen) triggers the next queued story for that
   station.
 - Replaying the eight-station 2026-08-22/23 campaign through this mode produces the same
   landed-story outcomes the hand ritual produced, without an operator maintaining session
@@ -77,7 +77,7 @@ Decomposed for traceability (same contract, restated as discrete checks):
   `cross_station_surface_overlap_advisories` (MARSHL-CAP-163) — never duplicate Story 22.5's
   in-flight or overlap logic inside the fleet mode.
 - Compose over MARSHL-CAP-162's landing/finalize primitives (`core/dispatch_landing.py`,
-  Story 4.1/Epic 15 promotion, `sprint-ledger-sync --project <station>`) — zero new
+  Story 4.1/Epic 15 promotion, the hand ledger sync) — zero new
   landing or promotion code paths.
 - Store campaign/queue state in-repo under `pyforge-marshal` (journal + tracked ledgers),
   never session-local `.cursor/` state — this is the Spec's named Success-signal
@@ -106,7 +106,7 @@ Decomposed for traceability (same contract, restated as discrete checks):
 | A queued story's dispatch is refused as a zombie redispatch | CAP-2's `MRS-DISP-011` applies unchanged; story is not retried this cycle |
 | A station's next story HALTs / is blocked mid-drain | `skip_on_blocked` policy: skip to that station's next queued story, report the skip and reason to the operator, leave the blocked story in backlog |
 | A queued story has no tracked spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` | Preflight refuses that dispatch naming `MRS-DISP-005` (existing CAP-1 behavior); fleet mode does not auto-draft specs — spec authoring is out of scope for this verb |
-| A dispatched story's merge-through-finalize completes (CI green) | MARSHL-CAP-162 composition runs (merge, scoped `sprint-ledger-sync --project <station>`, spec promotion, queue-state regen), then that station's next backlog story is dispatched (`drain_to_zero`) or the campaign stops at the configured `leave_remaining` (`leave_one`) |
+| A dispatched story's merge-through-finalize completes (CI green) | MARSHL-CAP-162 composition runs (merge, scoped hand ledger sync, spec promotion, queue-state regen), then that station's next backlog story is dispatched (`drain_to_zero`) or the campaign stops at the configured `leave_remaining` (`leave_one`) |
 | Two different stations both have a story ready to dispatch | Both dispatch concurrently (MARSHL-CAP-163 cross-station parallel permitted); FR-184 untouched |
 | Overlapping declared frozen surfaces between two concurrently in-flight stations | Loud advisory only (MARSHL-CAP-163 `MRS-DISP-022`), dispatch is never blocked by it |
 | Campaign mode argument is missing or not one of the three named modes | Refuse loudly naming the invalid/missing mode; never silently default to `drain_to_zero` |
@@ -220,7 +220,7 @@ optional overrides) **When** the operator runs the one documented fleet-drain co
 one story per station in parallel (S-22.5's per-station guard and untouched FR-184 clamp
 posture), and chains each station's next story when merge-through-finalize completes
 (S-22.4 with merge-in-agent: merge when CI green, scoped
-`sprint-ledger-sync --project <station>`, spec promotion, queue regen) — the eight-station
+the hand ledger sync, spec promotion, queue regen) — the eight-station
 2026-08-22/23 hand ritual replays without session discipline.
 
 ## Covers

@@ -134,7 +134,7 @@ Summary:
   - **Boundaries — pass.** No hand edit of an initiative ticket is visible: each diff is backed by memlog entries and the
     Self-validate events record the script render (the operator-approved route). Ledgers: each station's Tier-3 feed
     equals its tracked ledger on every story key (the only differences are three epic roll-up rows unchanged from
-    `main`), so the ledgers moved by feed and `sprint-ledger-sync`. No `egm-bootstrap` run: no README or other
+    `main`), so the ledgers moved by feed and the hand ledger sync. No `egm-bootstrap` run: no README or other
     bootstrap output among the branch's added files, and no mention in the diff.
   - **Failure 1 (record accuracy; fix before promotion).** The PR lands atlas Story 34.15 (`done`, minted 2026-11-01
     by the session owner from 34.14's AC3, independently reviewed twice, pass), but this spec's amended Approach scope

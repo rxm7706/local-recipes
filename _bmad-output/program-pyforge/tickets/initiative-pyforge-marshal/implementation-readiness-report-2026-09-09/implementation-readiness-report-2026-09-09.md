@@ -7,7 +7,7 @@ created: '2026-09-09'
 # Marshal — token-economy enablement readiness (2026-09-09)
 
 > Ledger keys were minted with `sprint_plan.py generate` (dry-run first, diffed, then `--set` for the
-> one `blocked` row); **no `sprint-ledger-sync` of any form was run.**
+> one `blocked` row); **no hand ledger sync of any form was run.**
 
 Gate of `spec-marshal-token-economy` **Epic 33** after the 2026-09-09 correct-course
 (`sprint-change-proposal-2026-09-09-token-economy-enablement.md`, operator-approved as fleet-readiness
@@ -22,7 +22,7 @@ decision batch § 0 rows **C5** and **C6**) bound the Dream's 2026-09-09 addendu
 
 | Concern | Where | Why it does not block |
 |---|---|---|
-| 33.4 is minted `blocked` while steward 49.8 is *also* `blocked` on it — a mutual gate that nothing resolves on its own | ledger `33-4-…: blocked`; steward `sprint-status-ledger.yaml:368` | **Deliberate and symmetrical.** Marshal `Deps:` edges are station-local, so a cross-project gate can only be expressed as ledger state. The pair dispatches together by an explicit operator act, and lands as **one publisher**. Either row flipping alone would produce the two writers CAP-18 exists to prevent |
+| 33.4 is minted `blocked` while steward 49.8 is *also* `blocked` on it — a mutual gate that nothing resolves on its own | ledger `33-4-…: blocked`; steward the tracked ledger | **Deliberate and symmetrical.** Marshal `Deps:` edges are station-local, so a cross-project gate can only be expressed as ledger state. The pair dispatches together by an explicit operator act, and lands as **one publisher**. Either row flipping alone would produce the two writers CAP-18 exists to prevent |
 | 33.3 may prove impossible — `factory loop` has no argv to prefix (`DW-FU-28-2`) | 33.3 story text | The story is written as **decision+feature**: "the wire layer acts on `factory loop`, **or** loop is declared a two-layer engine on the record". The decision is the deliverable; no developer invents it. Either branch still folds `read_repo_policy_defaults()` on both engines, which is the part that must not be skipped |
 | 33.1 blocks nine stories, so a stall there stalls the epic | Deps graph | Correct and intended — it is the Dream's own measurement-first gate, which Epic 28 bypassed and this epic restores. 33.7, 33.9 and 33.10 carry `Deps: —` and can drain in parallel with 33.1 if the operator wants throughput; 33.2–33.6 and 33.8 genuinely cannot be judged without a baseline |
 | `[epic_surfaces] "33"` is declared but the spec-surface baseline is **not** re-stamped | `marshal-policy.toml`; `scripts/.spec-surface-baseline.json` | By instruction. `marshal-policy.toml` is governed by `spec-marshal-parallel-dispatch-fanout`'s `surface:`; the reconciling memlog line is written, the scoped `--write-baseline --spec pyforge-marshal/spec-marshal-parallel-dispatch-fanout` is left to the lead after the `bmad-agent-po` re-derives (batch apply-order step 8). **Expect exactly one `drift` finding on this path until then** |

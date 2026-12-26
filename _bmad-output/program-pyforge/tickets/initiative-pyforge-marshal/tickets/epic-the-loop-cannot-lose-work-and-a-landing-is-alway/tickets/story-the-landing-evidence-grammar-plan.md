@@ -34,7 +34,7 @@ baseline_revision: 9b488aee70
 
 ## Code Map
 
-- Parent: `spec-landing-evidence-grammar/SPEC.md` (MARSHL-CAP-126)
+- Parent: `spec-landing-evidence-grammar` (MARSHL-CAP-126)
 - Grammar home: `pyforge-core` module `pyforge.core.landing_evidence` (Story 14.2 shared-spine precedent)
 - Conformance: `pyforge-core/tests/unit/test_landing_evidence.py` + doctor/marshal conformance suites
 - Recovery commits: `accc097e6a`, `5290c9bcd2`, `03d8fc8c86`

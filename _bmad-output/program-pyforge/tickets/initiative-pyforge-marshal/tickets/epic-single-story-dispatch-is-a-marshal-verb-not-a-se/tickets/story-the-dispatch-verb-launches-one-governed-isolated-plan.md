@@ -34,7 +34,7 @@ Harness goes through the FR-52 adapter seam (second engine), never scattered sub
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-159)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-159)
 - `src/shared/packages/pyforge-marshal/` — `cli/factory.py` (new subcommand), `core/`, FR-52 adapter seam
 - Journal + status surfaces for dispatched runs
 - Tests: launch provisions worktree, journals entry, status/fleet-picture visibility

@@ -128,7 +128,7 @@ The TEA column is refreshed by measurement: per-epic AC → covering-test map ac
 
 ## MARSHL-CAP-29
 
-Audit verdicts become repairs in both directions: artifact diverged from code → artifact rebuilt through the owning skills (`bmad-agent-po` + `sprint-ledger-sync`, `bmad-project-context`, `dashboard-gen`), each landing with a memlog entry naming its paths and a scoped stamp; code diverged from a still-valid contract → code corrected via quick-dev with tests; decisions corrected via `bmad-agent-po`, recorded. Success: Every fix traceable to a verdict row and an owning-skill or tested-code landing; detectors green after each landing PR.
+Audit verdicts become repairs in both directions: artifact diverged from code → artifact rebuilt through the owning skills (`bmad-agent-po`, `bmad-project-context`, `dashboard-gen`), each landing with a memlog entry naming its paths and a scoped stamp; code diverged from a still-valid contract → code corrected via quick-dev with tests; decisions corrected via `bmad-agent-po`, recorded. Success: Every fix traceable to a verdict row and an owning-skill or tested-code landing; detectors green after each landing PR.
 
 ## MARSHL-CAP-30
 
@@ -667,7 +667,7 @@ Verification is the product: before any landing, the driver itself runs the stor
 
 ## MARSHL-CAP-162
 
-A verified story lands through the existing Epic 4 machinery — `marshal land`/`deploy land-story` semantics, FR-187's detectable merge subject, Epic 15's ledger promotion — composition of shipped verbs, never a second landing/promotion path. **Merge-in-agent (2026-08-23):** the dispatch driver (or coordinating finalize step) merges with `gh pr merge --merge` when CI is green, then scoped `sprint-ledger-sync --project <station>` then marks the ticket's plan `done` — never `--squash`. Success: A dispatch-landed story is classified marshal-native by `marshal_native_merged_keys` (it never falls into FR-186's `not-loop-native` bucket), its plan reads `done` on `origin/main` — with zero new landing code paths introduced.
+A verified story lands through the existing Epic 4 machinery — `marshal land`/`deploy land-story` semantics, FR-187's detectable merge subject, Epic 15's ledger promotion — composition of shipped verbs, never a second landing/promotion path. **Merge-in-agent (2026-08-23):** the dispatch driver (or coordinating finalize step) merges with `gh pr merge --merge` when CI is green, then marks the ticket's plan `done` — never `--squash`. Success: A dispatch-landed story is classified marshal-native by `marshal_native_merged_keys` (it never falls into FR-186's `not-loop-native` bucket), its plan reads `done` on `origin/main` — with zero new landing code paths introduced.
 
 ## MARSHL-CAP-163
 

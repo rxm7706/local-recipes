@@ -46,7 +46,7 @@ evidence:
   - **125** (*Marshal's loop-runner plugin is registered under marshal's name*, `spec-pyforge-unifying-strategy:UNIFY-CAP-18`,
     chore, 2026-11-26): the `pyforge.core.hooks` entry point `bmad-loop` becomes `marshal-runner-bmad-loop` in
     `pyproject.toml`. Selection stays by `plugin_id`.
-- **Status.** Every story key and `epic-119` to `epic-125` read `done` in `sprint-status-ledger.yaml` (lines 136 and
+- **Status.** Every story key and `epic-119` to `epic-125` read `done` in the tracked ledger (lines 136 and
   143 to 148; 618 to 633). Every story spec's frontmatter reads `status: 'done'`. The `epic-N-retrospective` keys read
   `optional`. No `pending_stories`: the completeness gate passes on the tracked ledger.
 - **Landing.** Six stories are on `origin/main` (`3556bd1f2e`), each by `git merge-base --is-ancestor`; the evidence
@@ -173,7 +173,7 @@ Run 2026-11-26 in this worktree. Each verdict comes from the exit code; the coun
 ## Previous-retro follow-through
 
 The 2026-11-13 retro's verdict was **rejected** because every key of Epics 114 to 118 was then `backlog` or `blocked`.
-The ledger now reads `done` for all 22 story keys and for `epic-114` to `epic-118` (`sprint-status-ledger.yaml` lines
+The ledger now reads `done` for all 22 story keys and for `epic-114` to `epic-118` (the tracked ledger lines
 114 to 135 and 608 to 616), so the condition that forced that verdict is gone. Its six action items:
 
 | # (2026-11-13) | State on 2026-11-26 | Evidence |
@@ -230,7 +230,7 @@ missing from 119.1 and 120.1 (finding 6). Story 125.1 is accepted on its branch 
 ## Assumptions
 
 - The epics were taken from the invocation (119 to 124 landed on `origin/main`, plus 125 on this branch), not
-  auto-detected. The completeness check read the tracked `sprint-status-ledger.yaml`. `sprint_status.py detect-epic`
+  auto-detected. The completeness check read the tracked ledger. `sprint_status.py detect-epic`
   was not run, because this worktree's `implementation-artifacts/` feed is not part of the evidence for a landed
   window.
 - The EGM drift stage (the activation append step in `_bmad/custom/bmad-retrospective.toml`) was skipped:

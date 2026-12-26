@@ -45,7 +45,7 @@ deferred:
 
 ## Code Map
 
-- Parent: `spec-fleet-chain-completeness/SPEC.md` (MARSHL-CAP-106)
+- Parent: `spec-fleet-chain-completeness` (MARSHL-CAP-106)
 - Extends: `cli/planning.py`, `core/chain_regen.py` parameter surface
 
 ## Verification

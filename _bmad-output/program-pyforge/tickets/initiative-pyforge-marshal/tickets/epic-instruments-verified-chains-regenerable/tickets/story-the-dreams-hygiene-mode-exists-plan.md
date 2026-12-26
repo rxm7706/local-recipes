@@ -40,7 +40,7 @@ baseline_revision: 0c5002f42f705b43582e677a1b0db5f1f7915cc1
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py` — `Source.DREAMS_HYGIENE`
 - `pixi.toml` — `dreams-hygiene-check` task
 - Tests: `tests/unit/test_sources_chain_dreams_hygiene.py`, dispatch CLI cases
-- Parent: `spec-dream-to-code-model-self-verification/SPEC.md` capability 4
+- Parent: `spec-dream-to-code-model-self-verification` capability 4
 
 ## Design Notes
 

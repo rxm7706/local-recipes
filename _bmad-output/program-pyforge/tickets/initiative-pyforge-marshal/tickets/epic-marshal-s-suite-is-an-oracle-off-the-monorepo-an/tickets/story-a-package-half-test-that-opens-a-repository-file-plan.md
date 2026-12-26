@@ -132,7 +132,7 @@ in the code under test:
   `src/platform/config/flags.json` and `flag-overlays.json`: every CLI verb behind a kill switch reads them.
 - `cli/config.py`'s `repo_root()` and `checkout_root()`, anchored on that module's `__file__` in the editable
   layout. They led to `_bmad-output/policy-defaults.toml` (424 tests, 15 modules), the stations' tracked
-  `marshal-policy.toml` (322 tests, 13 modules), `scripts/promote_sprint_status.py` and `scripts/fleet_scan.py`
+  `marshal-policy.toml` (322 tests, 13 modules), the ledger promotion script and `scripts/fleet_scan.py`
   (43 and 26 tests), and `_bmad-output/projects` and `docs/governance/guild-roster.json` (26 tests).
 
 Marking all 1658 would have left the package half at about 85% of the suite, below the 90% floor of
@@ -155,7 +155,7 @@ fails, never skips, when what it reads is absent. These are the 36 tests Story 1
 plus one more.
 
 - `unit/test_land.py`: 10 tests moved to the new `unit/test_land_live_tree.py`. Each promotes or rolls the ledger
-  through `scripts/promote_sprint_status.py`, which `cli/land.py` loads from `checkout_root()`.
+  through the ledger promotion script, which `cli/land.py` loads from `checkout_root()`.
 - `unit/test_deploy.py`: 4 `reconcile-completions` tests moved to the new `unit/test_deploy_live_tree.py`. Without
   the script they journal MRS-DEPLOY-028.
 - `unit/test_dispatch_land_finalize.py`: 2 tests moved to the new `unit/test_dispatch_land_finalize_live_tree.py`.

@@ -135,7 +135,7 @@ local-recipes/                                  # pixi monorepo root  (NOTE: no 
 │       ├── vdb/, vdb-cache/                    # AppThreat vulnerability DB
 │       └── cve/                                # CVE feed cache
 │
-├── _bmad/                                      # Part 4: BMAD installer (BMAD-METHOD 6.10.0)
+├── _bmad/                                      # Part 4: BMAD installer
 │   ├── config.toml, config.user.toml           # layers 1-2 (installer-team / installer-user)
 │   ├── _config/skf-manifest.yaml               # SKF module v2.0.1 (separately managed)
 │   ├── bmm/  core/  skf/                       # module configs

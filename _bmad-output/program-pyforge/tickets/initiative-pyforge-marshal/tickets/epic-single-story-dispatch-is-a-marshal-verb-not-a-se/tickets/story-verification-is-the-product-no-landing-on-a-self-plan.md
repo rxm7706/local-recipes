@@ -34,7 +34,7 @@ baseline_revision: c23116e064
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-161)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-161)
 - Composition over Epic 2 standalone gate objects; frozen-surface diff read
 - `src/shared/packages/pyforge-marshal/` — dispatch verify path wired into supervisor/completion flow
 - Tests: gate-fail refusal, out-of-surface diff refusal, doctor-12.3 canonical fixture

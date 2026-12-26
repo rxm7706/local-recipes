@@ -198,7 +198,7 @@ Parts 1–4 are the **factory**: the machinery that turns upstream sources into 
 **Role**: provides multi-project planning/dev/review/retro workflows.
 
 **Components**:
-- **Installer**: `_bmad/` with config.toml (layer 1), config.user.toml (layer 2), bmm/ module, core/, scripts/ — **BMAD-METHOD 6.10.0**
+- **Installer**: `_bmad/` with `config.toml`, `custom/`, `method/`, `scripts/` and `skf/` (`docs/reference/bmad-estate-llms-full.md` lists the installed versions)
 - **Custom overlays**: `_bmad/custom/` with layers 3-4 + per-skill .toml + active-project marker
 - **Output**: `_bmad-output/projects/<slug>/` with planning + implementation artifacts per project — **14 projects**, **22 Specs**, **63 tracked per-story specs**
 - **Skills**: **93 dirs / 89 real skills** (51 `bmad-*`, 16 `skf-*`, 21 engineering-practice, 1 repo-specific)

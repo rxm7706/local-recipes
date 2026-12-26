@@ -131,7 +131,7 @@ Worth stating before the debt, because it is unusual and load-bearing:
    `supervisor/durability.py::classify_push_triggers` already detects the
    `done`-phase boundary edge per story; the same edge is precisely the
    trigger `sprint-status-auto-promote` needs (run
-   `promote_sprint_status.py` + dashboard regen) and half of
+   the ledger promotion script + dashboard regen) and half of
    `loop-home-fleet-refresh` (push side). Both dreams could be one small
    supervisor duty + one `marshal` verb rather than new products.
 3. **Turn `marshal status --reconcile-ledger` into the standing detector.**

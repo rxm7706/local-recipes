@@ -157,7 +157,7 @@ Type / Effort / Deps: fix / M / — (doctor Story 42.1 waits on this story throu
 - Never edit a file under `.claude/skills/` (installer-owned; `bmad-method install --action update` overwrites it).
 - Never round-trip a spec through a YAML serializer; the edit is line removal checked by a parse.
 - Never change a `status:`, `landing_review:` or ledger key to get past a gate, and never hand-edit an initiative ticket or a
-  `sprint-status-ledger.yaml`.
+  the tracked ledger.
 - Never change `_frontmatter_scalar`, the harness-done gate, `MRS-GATE-015` or the ruff and `environment.yaml` steps
   here.
 

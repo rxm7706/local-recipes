@@ -71,7 +71,7 @@ weaken 22.3 verify-before-land.
 ## Tasks & Acceptance
 
 **Execution:** Implement MARSHL-CAP-148..MARSHL-CAP-152 from
-`spec-marshal-parallel-dispatch-fanout/SPEC.md`. Add regression tests for
+`spec-marshal-parallel-dispatch-fanout`. Add regression tests for
 default-serial, two-member disjoint wave, surface-overlap refusal, zombie-A /
 unrelated-B allowed, asymmetric wave terminalization.
 

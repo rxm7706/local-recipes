@@ -19,7 +19,7 @@ created: '2026-09-09'
 
 > The lead re-derives every affected Spec with `bmad-agent-po` afterwards; the memlog entries this
 > apply wrote are the input to that re-derive. Ledger keys were minted with `sprint_plan.py
-> generate`, never `sprint-ledger-sync`.
+> generate`, never the hand ledger sync.
 
 ## 1. Issue summary
 
@@ -92,7 +92,7 @@ verdict says it plainly: *the fleet is built; it is not switched on.*
 | 3.1 | PRD conflicts | Done | None. No FR added. FR-51 (tiering), FR-12 (idle ladder) and E3.6 (ceilings) are exercised, not amended. The PRD gains a dated paragraph (§ 4.6). |
 | 3.2 | Architecture conflicts | Done | One recorded, not resolved here: **AD-49's non-waivable `SCOPE_VIOLATION` refuse is no longer the fleet default** — `core/policy.py:609` sets `scope_violation_mode = "warn"` in `DEFAULT_POLICY` (CAP-17, the 2026-08-31 operator decision). That is intended; `docs/dreams/marshal-dependency-aware-dispatch.md` § D described it as an opt-in and was corrected in this same pass. |
 | 3.3 | UI/UX conflicts | N/A | `marshal status` gains real savings numbers where it renders nulls today (33.1/33.4). No new surface. |
-| 3.4 | Other artifacts | Done | `marshal-policy.toml` `[epic_surfaces]` `"33"` (§ 4.5); `sprint-status-ledger.yaml` **via `sprint_plan.py generate` only**; the deferred-work ledger (§ 4.7); Story 31.4's AC text (§ 4.4); `docs/dreams/marshal-token-economy.md` Realization log (already applied). |
+| 3.4 | Other artifacts | Done | `marshal-policy.toml` `[epic_surfaces]` `"33"` (§ 4.5); the tracked ledger **via `sprint_plan.py generate` only**; the deferred-work ledger (§ 4.7); Story 31.4's AC text (§ 4.4); `docs/dreams/marshal-token-economy.md` Realization log (already applied). |
 | 4.1 | Option 1 Direct adjustment | Done | **Chosen.** Purely additive: one epic, ten stories, all `backlog`; no shipped epic reopened and no shipped CAP re-minted. |
 | 4.2 | Option 2 Rollback | Done | Rejected. Nothing shipped is wrong. Epic 28's machinery is real and complete; it is unexercised. |
 | 4.3 | Option 3 MVP review | Done | Rejected — the opposite move. *Effect* becomes part of scope, which is a scope increase by design. |
@@ -238,11 +238,11 @@ two concurrent wrapped dispatches share the first launcher's CCR store — the f
 they **stay open and STANDS** until 33.5 lands both. `DW-FU-3-6-6` (mid-session ceiling blindness) is
 named by 33.1 as what the savings block finally answers.
 
-### 4.8 `sprint-status-ledger.yaml`
+### 4.8 the tracked ledger
 
 Ten story keys plus `epic-33` and `epic-33-retrospective`, minted by
 `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH" python .claude/skills/bmad-agent-po/scripts/sprint_plan.py generate`
-against this file — dry-run first, diffed, then for real. **`sprint-ledger-sync` was not run in any
+against this file — dry-run first, diffed, then for real. **the hand ledger sync was not run in any
 form** (the tracked twin is authoritative here and the Tier-3 feed lags it by these keys, which is
 correct until steward Story 48.1 lands its `STICKY_STATUSES` guard). Story **33.4** is minted
 **`blocked`** with `--set`: it is the joint landing partner of steward 49.8, which is itself `blocked`
@@ -295,7 +295,7 @@ station"*), both approved as recommended.
 - `specs/spec-marshal-parallel-dispatch-fanout/.memlog.md` — **CAP-6** (`--type capability`), oq1/oq2
   closures, `ready → shipped`, the residual, and the `[epic_surfaces] "33"` surface-touch record.
 - `marshal-policy.toml` — `[epic_surfaces]` `"33"`. **Not stamped** (§ 4.5).
-- `sprint-status-ledger.yaml` — ten story keys + `epic-33` + `epic-33-retrospective` via
+- Story status — ten story keys + `epic-33` + `epic-33-retrospective` via
   `sprint_plan.py generate`; 33.4 set `blocked`. **No sync of any form was run.**
 - `docs/dreams/marshal-token-economy.md` — Realization-log entry naming Epic 33 and CAP-18; status
   deliberately unchanged (`specified`).

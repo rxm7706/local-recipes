@@ -59,14 +59,14 @@ constraint). Timeline: backlog, unsequenced; not on any current critical path.
 [full As-a/I-want/So-that + Why now + Acceptance Criteria — see tickets.toml]
 ```
 
-Sourced entirely from `spec-marshal-land-merge-subject/SPEC.md`'s CAP-1, constraints, and
+Sourced entirely from `spec-marshal-land-merge-subject`'s CAP-1, constraints, and
 non-goals; no scope invented beyond the Spec.
 
 **Change 2 — epic index table:** E5 story count `9` → `10`; Total `125` → `126`.
 
 **Change 3 — running footnote paragraph:** appended a sentence for Story 5.10, matching the
 exact convention the 5.7/5.8/2.8+5.9 entries already established (FR number, source, deliberate
-`sprint-status-ledger.yaml` exclusion pending next sync, running epic/total counts).
+the tracked ledger exclusion pending next sync, running epic/total counts).
 
 **Rationale (all three):** matches this file's own established, repeatedly-used convention for
 sequencing a small Dream/Spec-chain addition without a full PRD/architecture pass — see the
@@ -76,7 +76,7 @@ identical pattern for Stories 5.8, 3.11-3.13, and 2.8/5.9 in the same footnote p
 
 **Minor scope** — routed to: Developer agent (`bmad-agent-dev`), whenever the operator
 prioritizes Story 5.10. Deliverables already in place: the Story's Acceptance Criteria (in
-`tickets.toml`) and the full technical contract (`spec-marshal-land-merge-subject/SPEC.md`) — a dev
+`tickets.toml`) and the full technical contract (`spec-marshal-land-merge-subject`) — a dev
 session can implement directly against either, they agree by construction (the Story was
 derived from the Spec, not authored independently).
 

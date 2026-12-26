@@ -34,7 +34,7 @@ baseline_revision: a9ed21a903
 
 ## Code Map
 
-- Parent: `spec-fleet-chain-completeness/SPEC.md` (MARSHL-CAP-104)
+- Parent: `spec-fleet-chain-completeness` (MARSHL-CAP-104)
 - Extends: 17.3 chain-completeness audit (`pyforge-doctor` / fleet dashboard surface)
 - Dashboard: fleet chain-status / chain-completeness verdict surface
 

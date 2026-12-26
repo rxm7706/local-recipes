@@ -42,7 +42,7 @@ change; this story is test-coverage-only.
 **Never:**
 - Never changes `fleet_picture.py`'s actual behavior — the fix already landed; this story adds
   coverage only.
-- Never requires a real tracked `sprint-status-ledger.yaml` fixture on disk if the existing test
+- Never requires a real tracked ledger fixture on disk if the existing test
   harness's `_load_fleet_picture()` + mocked subprocess approach is sufficient (matches the
   established pattern in the same test file).
 

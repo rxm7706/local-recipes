@@ -32,7 +32,7 @@ Type / Effort / Deps: fix / M / —.
 
 - Given the live tree When code-linkage verify runs Then its missing count names only real specs/folders and it stays complete
 - Given `marshal chain regenerate` When invoked Then it no longer exists, and `planning chain-regenerate` still works
-- Given scripts/fleet_scan.py When imported by doctor and promote_sprint_status Then everything they use still exists
+- Given scripts/fleet_scan.py When imported by doctor and the ledger promotion script Then everything they use still exists
 - Given this story lands When its deferred-work rows are read Then each of `DW-FU-21-2`, `DW-FU-21-2-2`, `DW-marshal-75-1-2` is closed with a `resolution:` naming this story and a `verified:` line citing the `path:line` it fixed
 
 ## Boundaries & Constraints

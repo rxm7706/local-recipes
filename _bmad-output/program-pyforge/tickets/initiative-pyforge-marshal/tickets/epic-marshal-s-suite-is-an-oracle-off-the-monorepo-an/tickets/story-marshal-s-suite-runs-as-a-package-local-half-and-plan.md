@@ -28,7 +28,7 @@ deferred: []
 
 **Problem:** Steward and Doctor split their suites; steward's trigger map still lists marshal as unsplit (`test_station_tests_trigger_map.py:1782`, `UNSPLIT_ON_A_PLANNING_EDIT = {"marshal"}`). The package half a second repository could run does not exist yet.
 
-**Approach:** The module list is derived, not chosen: run steward's `derive_reads` (`test_station_tests_trigger_map.py:1046`) over marshal's job and mark exactly the modules with an outside read or a root hand-off; the regex pre-count finds 35 candidate modules (1289 tests). A candidate with 20 tests or fewer is marked whole; one with more is split as Story 116.1 does (only its reading tests move to `*_live_tree.py`): here `test_promote_sprint_status_regressions.py` (36), `test_landing_ci_pauses.py` (23) and `test_repo_root.py` (22); the four largest (`test_dispatch_landing.py` 137, `test_dispatch_land_heal.py` 132, `test_factory_challenge.py` 79, `test_dispatch_verify_fix.py` 72) are Story 116.3's. The modules that hand the repository root to code under test are recorded in this spec for steward's `ROOT_HANDOFF_INPUTS`. The package half drops `scripts` from `PYTHONPATH`: a package-half test that imports a repo script is a live read.
+**Approach:** The module list is derived, not chosen: run steward's `derive_reads` (`test_station_tests_trigger_map.py:1046`) over marshal's job and mark exactly the modules with an outside read or a root hand-off; the regex pre-count finds 35 candidate modules (1289 tests). A candidate with 20 tests or fewer is marked whole; one with more is split as Story 116.1 does (only its reading tests move to `*_live_tree.py`): here the ledger promotion script's regression tests (36), `test_landing_ci_pauses.py` (23) and `test_repo_root.py` (22); the four largest (`test_dispatch_landing.py` 137, `test_dispatch_land_heal.py` 132, `test_factory_challenge.py` 79, `test_dispatch_verify_fix.py` 72) are Story 116.3's. The modules that hand the repository root to code under test are recorded in this spec for steward's `ROOT_HANDOFF_INPUTS`. The package half drops `scripts` from `PYTHONPATH`: a package-half test that imports a repo script is a live read.
 
 Ledger key: `116-2-marshal-s-suite-runs-as-a-package-local-half-and-a-live-tree-half`. Type / Effort / Deps: chore / L / S-114.2, S-114.3, S-115.1, S-115.2, S-115.3, S-115.4, S-116.1.
 
@@ -126,14 +126,14 @@ when a test runs, never at import:
 **Split (more than 20 tests).** Only the tests that read the tree moved, each into a `*_live_tree.py` sibling:
 
 - `unit/test_chain_regen.py`: 22 tests moved into `unit/test_chain_regen_live_tree.py`, which Story 116.1 created. Each
-  renders a sprint ledger with the repository's own `scripts/promote_sprint_status.py` or guards with its
+  renders a sprint ledger with the repository's own ledger promotion script or guards with its
   `regressions`. The two helpers both files use (the planning-tree seed and the recording invoker) moved to
   `unit/_chain_regen_support.py`. 21 tests stay.
-- `unit/test_promote_sprint_status_regressions.py`: all 36 tests load `scripts/promote_sprint_status.py` and
+- The ledger promotion script's regression tests: all 36 tests load the ledger promotion script and
   `scripts/fleet_scan.py`, so no package-local test is left. The module stays at its path, marked whole, with the
   19 tests of the regression guards and the bare-sync repair. Among them is `test_main_bare_sync_doctor_24_2_fixture`,
   which steward's `case-list.md` and `launch-slice.md` cite by node id. The other 17 moved to
-  `unit/test_promote_sprint_status_regressions_live_tree.py`: the epic roll-ups, doctor Story 25.3's `--rekey`, and
+  the live-tree half of the ledger promotion script's regression tests: the epic roll-ups, doctor Story 25.3's `--rekey`, and
   Story 107.1's stale-slug and `--feed-only` cases. That sibling imports the helpers from the module. Neither file
   holds more than 20 tests, so AC2 holds without naming either. The module used to load `fleet_scan` at import;
   it now loads it when a test runs. (Review round 1: the first build moved all 36 tests, which broke the cited node
@@ -215,14 +215,14 @@ None is edited here. The closer (Story 116.5 / 58.4) or each file's owner can re
   (row `k-launch-ledger-sync`) and
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/python-foundry-cutover/launch-slice.md` (the
   ledger-sync step's A-test) cite
-  `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py::test_main_bare_sync_doctor_24_2_fixture`.
+  the ledger promotion script's regression test `test_main_bare_sync_doctor_24_2_fixture`.
   The id resolves, and steward's `tests/meta/test_cutover_case_list.py` exits 0 (4 passed). The test now runs in the
   live half. Story 114.2's AC6 command
-  (`pixi run --frozen -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py -q`)
+  (a `pytest -q` run of the ledger promotion script's regression tests in `pyforge-marshal`)
   still names the module and exits 0 (19 passed); the pytest call selects no marker.
 - Still resolve, half changed. Doctor's initiative ticket MARSHL-CAP-93 success (and `spec-pyforge-doctor/.memlog.md` and
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md`) cites
-  `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py` under
+  the ledger promotion script's regression tests under
   `pyforge-marshal-test` as the guard-retention proof. The refusal tests stay in that module. It is marked
   `live_tree`, so once steward S-124.1 lands it runs under the live task, not `pyforge-marshal-test`'s package half.
 - Still resolve, path only. Steward `tickets.toml` (lines 3171, 3175, 3427) and
@@ -255,7 +255,7 @@ because the test hands no root and names no path. They are handed to Story 116.4
 such runtime reads. No test changes in this story.
 
 - `unit/test_land.py` (10): `marshal land`'s ledger publish and epic roll-up load the root's
-  `scripts/promote_sprint_status.py` (`land._load_promote_sprint_status_module`). Without it the landing journals
+  the ledger promotion script (the loader in `cli/land.py`). Without it the landing journals
   MRS-LAND-011/012, not the verdict the test pins. The tests are `test_sprint_ledger_promoted_on_merge`,
   `test_a_failed_ledger_publish_pairs_its_intent_with_an_outcome_ok_false`,
   `test_a_landed_ledger_publish_journals_an_outcome_ok_true`,
@@ -276,7 +276,7 @@ such runtime reads. No test changes in this story.
   `test_the_replayed_inputs_reproduce_b9869e5c6d_without_the_roll_up`,
   `test_the_doctor_41_5_replay_publishes_epic_41_in_progress` and
   `test_a_stale_slug_feed_key_is_left_out_of_the_published_twin`.
-- `unit/test_deploy.py` (4): `deploy reconcile-completions` loads the root's `scripts/promote_sprint_status.py`
+- `unit/test_deploy.py` (4): `deploy reconcile-completions` loads the root's the ledger promotion script
   for `apply_epic_rollups`. Without it the run journals MRS-DEPLOY-028. The tests are
   `test_reconcile_completions_advances_and_promotes_a_not_loop_native_story`,
   `test_reconcile_completions_rolls_epic_to_done_when_last_open_story_advances`,
@@ -307,10 +307,10 @@ such runtime reads. No test changes in this story.
 
 An independent reviewer failed the first build. Each finding, then what this round did.
 
-1. **Blocker.** Where: `unit/test_promote_sprint_status_regressions.py`, deleted and moved whole to its
+1. **Blocker.** Where: the ledger promotion script's regression tests, deleted and moved whole to its
    `_live_tree.py` sibling. Problem: steward's `case-list.md` (row `k-launch-ledger-sync`) and `launch-slice.md` (the
    ledger-sync step's A-test) cite
-   `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py::test_main_bare_sync_doctor_24_2_fixture`.
+   the ledger promotion script's regression test `test_main_bare_sync_doctor_24_2_fixture`.
    Steward's live-tree `tests/meta/test_cutover_case_list.py` resolves those ids statically, so it went red with 2
    failures. Story 114.2's AC6 command also named the deleted file, and the record listed none of these.
    Fixed with the reviewer's option (a). The module is back at its path, marked whole with
@@ -346,7 +346,7 @@ So that the package half is what a repository without the monorepo can run.
 **Flag:** none (`type: chore`: tests only, no runtime behaviour)
 **Surface:** `src/shared/packages/pyforge-marshal/tests/**/*.py`
 **Given** steward's `derive_reads` over marshal's job finds 35 candidate modules (1289 tests) with an outside read or a root hand-off, and steward's trigger map keeps marshal unsplit
-**When** a candidate with 20 tests or fewer is marked whole and a larger one moves only its reading tests to a `*_live_tree.py` sibling (`test_promote_sprint_status_regressions.py`, `test_landing_ci_pauses.py`, `test_repo_root.py`), the four largest left to Story 116.3
+**When** a candidate with 20 tests or fewer is marked whole and a larger one moves only its reading tests to a `*_live_tree.py` sibling (the ledger promotion script's regression tests, `test_landing_ci_pauses.py`, `test_repo_root.py`), the four largest left to Story 116.3
 **Then** the halves partition the suite, the live half is not empty, the package half keeps at least 90% of the collected tests, and no module of more than 20 tests is marked whole except the three whose every test reads the tree
 **And** no test is lost, both halves pass selected by marker, and the modules that hand the repository root to code under test are recorded in the story spec for steward's `ROOT_HANDOFF_INPUTS`
 **Status:** done

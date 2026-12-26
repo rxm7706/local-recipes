@@ -86,7 +86,7 @@ Ledger key: `87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-
 **Never:**
 - Never change `pyforge.core.preserve_refs` or its date rule.
 - Never derive a second archive name in the sweeper.
-- Never touch the text of MARSHL-CAP-287 in the initiative ticket, and never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never touch the text of MARSHL-CAP-287 in the initiative ticket, and never hand-edit the initiative ticket or the tracked ledger.
 
 ## Acceptance Criteria
 

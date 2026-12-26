@@ -35,7 +35,7 @@ baseline_revision: b2c47f209a
 
 ## Code Map
 
-- Parent: `spec-marshal-single-story-dispatch/SPEC.md` (MARSHL-CAP-162)
+- Parent: `spec-marshal-single-story-dispatch` (MARSHL-CAP-162)
 - Composition over `cli/land.py`, `deploy`, FR-187 merge subject, Story 4.1 promotion, Epic 15 ledger
 - `dispatch_supervisor` / verification → land handoff
 - Tests: verified dispatch lands + marshal-native classification; failed verification refuses land
