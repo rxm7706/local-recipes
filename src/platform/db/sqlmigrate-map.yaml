@@ -1,7 +1,7 @@
 # First-party Django migration -> Liquibase changeset seq (canopy AD-9 / FR-23).
-# Ids are `<distribution>:<seq>`. Story 41.3 (red-team B-1 / R-12) split the
-# single global sequence into one sequence per distribution, so a station's
-# schema change no longer serializes through another distribution's numbering.
+# Ids are `<distribution>:<seq>`: one sequence per distribution (Story 41.3,
+# red-team B-1 / R-12), so a station's schema change does not serialize
+# through another distribution's numbering.
 # `default` is where a first-party Django migration lands when no distribution
 # claims it. Rollback policy and the exception process: db/README.md.
 default: python-agent-platform

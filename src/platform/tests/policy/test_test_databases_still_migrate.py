@@ -43,7 +43,7 @@ def _assert_source_is_real_django_migrate(source: str, *, label: str) -> None:
     if _FAKE_MIGRATE.search(source):
         pytest.fail(f"{label} pointed test DB creation at migrate --fake")
     if not re.search(r"""call_command\s*\(\s*["']migrate["']""", source):
-        pytest.fail(f"{label} no longer calls Django migrate")
+        pytest.fail(f"{label} does not call Django migrate")
 
 
 def _assert_test_surface_is_not_governed_ddl(source: str, *, label: str) -> None:
@@ -64,7 +64,7 @@ def _assert_pytest_addopts_keeps_migrations(addopts: str) -> None:
 
 def _assert_compose_uses_real_migrate(source: str) -> None:
     if "manage.py migrate" not in source:
-        pytest.fail("compose local platform command no longer runs manage.py migrate")
+        pytest.fail("compose local platform command does not run manage.py migrate")
     platform_cmd = source
     if "bash -c" in source:
         start = source.index("bash -c")
@@ -75,13 +75,13 @@ def _assert_compose_uses_real_migrate(source: str) -> None:
 
 def _assert_production_jobs_stay_27_2(liquibase_yaml: str, migrate_yaml: str) -> None:
     if 'helm.sh/hook-weight: "-1"' not in liquibase_yaml:
-        pytest.fail("liquibase Job hook-weight is no longer -1")
+        pytest.fail("liquibase Job hook-weight is not -1")
     if "db/liquibase_update.py" not in liquibase_yaml:
-        pytest.fail("liquibase Job no longer runs db/liquibase_update.py")
+        pytest.fail("liquibase Job does not run db/liquibase_update.py")
     if "--fake" not in migrate_yaml:
         pytest.fail("Helm migrate Job dropped --fake (27.2 contract)")
     if "manage.py" not in migrate_yaml or "migrate" not in migrate_yaml:
-        pytest.fail("Helm migrate Job no longer runs manage.py migrate")
+        pytest.fail("Helm migrate Job does not run manage.py migrate")
 
 
 def _declared_test_runner(source: str) -> str:

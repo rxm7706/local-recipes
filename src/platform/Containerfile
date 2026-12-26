@@ -44,16 +44,11 @@
 # build on an arm64 Docker host would fail `pixi install --frozen` outright
 # with no matching lock entry for the host's native arch.
 
-# pixi.toml's own `requires-pixi` floor is `>=0.77.0` (checked live), and
-# so is every other pixi pin site in the repo, including the repo-root
-# Containerfile (Story 7.1) -- which used to sit BELOW the floor its own
-# manifest declared (`ghcr.io/prefix-dev/pixi:0.76.1` against a 0.76.2
-# floor, a hard build failure when Story 10.3 first reused that tag).
-# Closed 2026-08-21 in the same pass that raised the workspace floor to
-# 0.77.0 (see pixi.toml's `requires-pixi` comment). This tag is registered
-# in `scripts/pixi_version_registry.py` -- `pixi run -e pyforge-guild
-# pixi-version-check` fails CI if it ever drifts from the workspace floor
-# again, and `bump-pixi-version` is how you change it.
+# This tag is pixi.toml's own `requires-pixi` floor, as is every other pixi
+# pin site in the repo, the repo-root Containerfile included. It is
+# registered in `scripts/pixi_version_registry.py` -- `pixi run -e
+# pyforge-guild pixi-version-check` fails CI if it drifts from the workspace
+# floor, and `bump-pixi-version` is how you change it.
 FROM --platform=linux/amd64 ghcr.io/prefix-dev/pixi:0.85.0 AS builder
 
 # WORKDIR /app -- fixed and short, mirrors the repo-root Containerfile's own
@@ -165,7 +160,7 @@ FROM --platform=linux/amd64 registry.access.redhat.com/ubi9/ubi-minimal:9.6 AS r
 # cosmetic: `pixi shell-hook`'s output bakes ABSOLUTE paths into
 # `/app/.pixi/envs/python-agent-platform/...` for this exact env, so the
 # runtime stage must reuse the identical path or the copied hook script
-# would source activation scripts that no longer exist.
+# would source activation scripts that do not exist there.
 WORKDIR /app
 
 # Only the materialized env + its activation hook -- not the whole
@@ -347,11 +342,10 @@ RUN COMPONENT_RUNTIME=local \
 # That is the intended posture for an immutable image; re-run it in a build.)
 #
 # `/app` ITSELF IS DELIBERATELY NOT IN THIS LIST -- it stays root:root 0755,
-# group `r-x`. An earlier revision made it group-writable to serve as
-# `$HOME`; review caught that POSIX takes unlink/rename permission from the
-# DIRECTORY, so that grant let the runtime user replace `/app/entrypoint.sh`
-# outright. `$HOME` moved to `/app/.home` (see the `ENV HOME=` block above)
-# precisely so this line no longer has to touch `/app`.
+# group `r-x`. POSIX takes unlink/rename permission from the DIRECTORY, so a
+# group-writable `/app` would let the runtime user replace
+# `/app/entrypoint.sh` outright. `$HOME` is `/app/.home` (see the `ENV HOME=`
+# block above) precisely so this line does not have to touch `/app`.
 #
 # This app's own `LOGGING` config (`config/settings/base.py` and
 # `production.py`) uses a `console` `StreamHandler` only -- there is no

@@ -356,7 +356,7 @@ async def _cycle_two_refetch_and_rerun_flow(
             # `authenticate_api_key` -> `check_key`), and this assert
             # keeps that from silently changing under a future upgrade.
             # Runs AFTER the real re-run so a vacuous-auth bogus run's
-            # accidental writes can no longer distort the real result.
+            # accidental writes cannot distort the real result.
             bogus = await client.post(
                 f"/api/v1/run/{flow_id}",
                 json=run_payload,
@@ -611,7 +611,7 @@ def test_pattern_b_sidecar_kill_and_restart_preserves_shared_dbgpt_schema_state(
         container_after = _dbgpt_container_id()
         assert container_after == container_before, (
             "kill+start recreated the dbgpt container (different id) instead "
-            "of reusing it -- this test's own premise no longer holds"
+            "of reusing it -- this test's own premise does not hold"
         )
 
         _assert_state_survived_kill_and_restart(

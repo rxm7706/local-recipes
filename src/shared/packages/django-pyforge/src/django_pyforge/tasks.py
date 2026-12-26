@@ -1,6 +1,6 @@
 """Celery workers behind the supervisor.
 
-Story 42.2 (red-team A-6 / R-8) adds two things to what used to be one task:
+Story 42.2 (red-team A-6 / R-8) puts two things beside ``execute_supervised_run``:
 
 * ``enqueue_supervised_run`` publishes with an explicit ``task_id`` and a
   ``sub`` message header. The id is chosen by the caller so the ``RunState``

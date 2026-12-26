@@ -219,10 +219,7 @@ WORKDIR /app/.home
 # "VERBATIM" IS NOW ACTUALLY VERIFIED, not just asserted: all four printf
 # blocks below are byte-for-byte diffed (2026-08-21) against
 # https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/v0.8.1/pilot/meta_data/
-# {alembic.ini,alembic/{README,env.py,script.py.mako}} -- an earlier revision
-# of this RUN step only `touch`ed an empty README and hand-typed abbreviated
-# versions of the other three (comments/docstrings stripped), which
-# contradicted this comment's own "copied VERBATIM" claim; caught in review.
+# {alembic.ini,alembic/{README,env.py,script.py.mako}}.
 # `env.py`'s `run_migrations_online()` SQLite branch opens a second
 # connection (`context.configure(connection=engine.connect(), ...)`) instead
 # of reusing the already-open `connection` variable from the `with

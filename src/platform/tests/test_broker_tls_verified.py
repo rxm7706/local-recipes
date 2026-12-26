@@ -165,7 +165,7 @@ def _one_ca_certificate() -> str:
     """One real CA certificate, the first in certifi's bundle.
 
     ``_readable_file`` loads a bundle before trusting it (DW-FU-41-4-9), so a
-    stand-in must parse; a bare ``BEGIN CERTIFICATE`` line no longer does.
+    stand-in must parse; a bare ``BEGIN CERTIFICATE`` line does not.
     """
     text = Path(certifi.where()).read_text(encoding="ascii")
     begin = text.index("-----BEGIN CERTIFICATE-----")
