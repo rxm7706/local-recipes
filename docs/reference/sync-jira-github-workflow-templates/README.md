@@ -5,7 +5,7 @@ sources:
   - .steward/sync-config.example.yaml
   - src/shared/packages/pyforge-steward/pyproject.toml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py
-  - archive/_bmad-output/projects/pyforge-steward/planning-artifacts/architecture/architecture-jira-github-projects-sync-2026-08-09/ARCHITECTURE-SPINE.md
+  - src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py
 verified: 2026-12-18
 ---
 
@@ -17,11 +17,8 @@ Cloud project you are syncing. They are **never installed into this repo's
 own `.github/workflows/`**; this repo (`local-recipes`) only ships `steward`
 and this documentation, it is not itself a sync participant.
 
-See the sync architecture spine,
-`archive/_bmad-output/projects/pyforge-steward/planning-artifacts/architecture/architecture-jira-github-projects-sync-2026-08-09/ARCHITECTURE-SPINE.md`,
-for the binding invariants (its AD-1 through AD-10) referenced throughout
-this document. The AD numbers here are that spine's, not the steward
-station spine's.
+The invariants the templates hold are stated below, each where it applies; the
+code that holds them is `src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py`.
 
 ## What's here
 
@@ -33,8 +30,8 @@ station spine's.
 Both call the same underlying command, `steward sync reconcile`, which
 **re-reads both linked items' current state** before deciding anything — the
 trigger (a schedule tick, a dispatched webhook payload) is only ever a
-wake-up, never trusted as the change itself (AD-9, the
-event-triggered-reconciliation paradigm).
+wake-up, never trusted as the change itself
+(event-triggered reconciliation).
 
 ## Setup, in the target repo
 
@@ -52,11 +49,11 @@ event-triggered-reconciliation paradigm).
 2. **Copy `.steward/sync-config.example.yaml`** (from this `local-recipes`
    checkout) into the target repo as `.steward/sync-config.yaml`, and fill
    in the real project/field IDs from step 1. Commit it — it is
-   non-secret, deployment-specific configuration (AD-2's control plane
+   non-secret, deployment-specific configuration (the control plane
    lives on the items themselves; this file only names *where*).
 3. **Set the target repo's secrets/variables** the templates reference:
    - `secrets.STEWARD_GITHUB_TOKEN` — a fine-grained GitHub PAT scoped to
-     Projects V2 read/write only (AD-8: least-privilege, never widened).
+     Projects V2 read/write only (least privilege, never widened).
    - `secrets.STEWARD_JIRA_EMAIL` / `secrets.STEWARD_JIRA_API_TOKEN` — the
      Atlassian account email and an API token (Jira auth resolves through
      `.agents/skills/conda-forge-expert/scripts/_http.py`'s generic `.netrc` fallback: Basic auth, email as login,
@@ -94,15 +91,14 @@ event-triggered-reconciliation paradigm).
 
 ## The opt-in near-real-time path
 
-The **default** trigger is `schedule` (AD-1) — zero infrastructure beyond
+The **default** trigger is `schedule` — zero infrastructure beyond
 the Action itself. Near-real-time is available but **opt-in**, because it
 requires infrastructure this story does not provision:
 
 - **GitHub → Jira**: GitHub's `projects_v2_item` webhook exists, but there
   is **no `on: project_v2_item` (or `projects_v2_item`) workflow trigger** —
   verified against GitHub's own "events that trigger workflows"
-  documentation (2026-08-09; see the sync spine's AD-1 amendment
-  history). Reaching `github-to-jira.yml.template`'s `repository_dispatch`
+  documentation (2026-08-09). Reaching `github-to-jira.yml.template`'s `repository_dispatch`
   trigger requires an **external receiver** you stand up yourself — a
   GitHub App with org-level Projects read access, or a webhook endpoint —
   that consumes the `projects_v2_item` webhook and calls the GitHub REST
@@ -123,8 +119,6 @@ requires infrastructure this story does not provision:
       "client_payload": { "jira_key": "{{issue.key}}" }
     }
     ```
-    This is the same `repository_dispatch` shape the intake document's Flow
-    A2 sketch described.
 
 ## Manual live-pair verification (operator follow-up, not a build-time gate)
 

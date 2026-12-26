@@ -14,10 +14,9 @@ verified: 2026-12-25
 
 # The judgement vocabulary — what each word means, positively
 
-Every word here names something that *judges* work in this estate. Until 2026-09-14 four of
-them were defined only by what they are **not** — "not a gate", "not a second verdict" — which
-is why five separate surfaces each concluded, in their own docstrings, that they were violating
-a rule they were not violating. This page states each one positively.
+Every word here names something that *judges* work in this estate. This page states each one
+positively: a word defined only by what it is **not** — "not a gate", "not a second verdict" —
+leaves a surface unable to tell whether it breaks a rule.
 
 Constitutional authority is `docs/dreams/pyforge-charter.md` § The Lexicon and § Execution
 Doctrine; where this page and the Charter disagree, the Charter wins and this page is wrong.
@@ -45,7 +44,7 @@ gates; stations judge.
 
 **detector** — a bounded, deterministic reader that produces `Finding`s and declares its own
 scope. `DETECTOR = {"scope": "repo"}` reads tracked files only and runs anywhere;
-`{"scope": "runtime"}` reads host state (tmux, `~/.bmad-loops`, gitignored Tier-3 feeds) and
+`{"scope": "runtime"}` reads host state (tmux, `~/.bmad-loops`, gitignored Tier-3 run records) and
 therefore cannot run in CI. Registered in `scripts/detectors.py`. A detector **reports**; it does
 not decide what to do about what it finds.
 

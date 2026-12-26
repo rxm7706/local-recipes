@@ -126,7 +126,7 @@ context:
 
 package:
   # Literal distribution name — `context.name` and `${{ name | lower }}`
-  # interpolation are no longer used (2026 grayskull / conda-forge convention).
+  # interpolation are not used (grayskull / conda-forge convention).
   name: example
   version: ${{ version }}
 
@@ -251,13 +251,13 @@ The environments recipe work uses. The repository has many more (one per station
 | Environment | Purpose | Features |
 |-------------|---------|----------|
 | `cfe` | **Recipe factory** (about 1.9 GB) | python + spec-kit + build + grayskull + cfe + cfe-tasks, with the marshal, doctor and mason features (rattler-build, the recipe-build and `lint` tasks, the recipe MCP server) |
-| `local-recipes` | The operator's personal lab | outside every solve-group; runs no task (the recipe factory left it for `cfe` on 2026-12-03) |
+| `local-recipes` | The operator's personal lab | outside every solve-group; runs no task |
 | `build` | Minimal `meta.yaml` builds | python + spec-kit + build (`conda-build`, and `rattler-build` through the lock; none of the recipe-factory tasks) |
 | `linux` | Linux builds via Docker | linux + python + spec-kit |
 | `win` | Windows builds | win + python + spec-kit + build |
 | `osx` | macOS builds | osx + python + spec-kit + build |
 | `grayskull` | Recipe generation only | python + spec-kit + grayskull + crm (`pypi`, `cran` tasks) |
-| `vuln-db` | CVE DB / SBOM work | python + spec-kit + vuln-db (AppThreat multi-source; `vdb-refresh`, `build-cf-atlas`, `atlas-phase`) |
+| `vuln-db` | CVE DB / SBOM work | python + spec-kit + vuln-db (AppThreat multi-source; `vdb-refresh`, `build-conda-forge-atlas`, `atlas-phase`) |
 | `gcloud` | One-time GCP auth | python + spec-kit + gcloud-sdk (linux-64 and osx-arm64 only) |
 | `pyforge-guild` | Session default for everything outside recipe work | station CLIs and the Guild tasks; a bare `pixi run <task>` resolves here (`default` is its alias) |
 | `pyforge-warden` | Warden compliance gate | pyforge-warden member (`warden` CLI, `pyforge-warden-test`) |

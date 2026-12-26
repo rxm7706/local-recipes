@@ -10,7 +10,6 @@ Dated snapshots from https://blog.bmadcode.com/tag/field-guide/. Canonical docs 
 
 | Guide | Date | URL |
 | --- | --- | --- |
-| 01 From V6 Docs to V7 Ticket Trees | 2026-12-06 | https://blog.bmadcode.com/blog/field-guide-v7-mental-model-and-migration/ |
 | 02 Poly-Repos and Microservices | 2026-12-06 | https://blog.bmadcode.com/blog/field-guide-poly-repo-and-microservices/ |
 | 03 Automating Full Epics and Multi-Session Builds | 2026-12-06 | https://blog.bmadcode.com/blog/field-guide-automating-epics-and-multi-session-builds/ |
 | 04 Review Lenses and Deferred-Work Loop | 2026-12-06 | https://blog.bmadcode.com/blog/field-guide-review-lenses-and-deferred-work/ |

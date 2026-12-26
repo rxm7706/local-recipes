@@ -20,23 +20,22 @@ say so (FTFLAG-CAP-1 on the guild initiative's ticket,
 capability's full text, with its `Success:` clause, is in the guild's capabilities companion,
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md`. This page writes the one shape a story uses to say so,
 in the frontmatter of its plan (`story-<slug>-plan.md`), or of its story file (`story-<slug>.md`) while it has no plan.
-A Story minted under BMAD v7 says it in its story file. A result file (`story-<slug>-result.md`) does not carry it.
+A Story minted from 2026-12-24 says it in its story file. A result file (`story-<slug>-result.md`) does not carry it.
 A story author copies it; `bmad-agent-dev` and Marshal read the same shape. The Qn numbers below (Q1,
-Q3, Q4, Q5) are the operator rulings that the initiative's v6 Spec listed; that Spec is kept byte for
-byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` folder.
+Q3, Q4, Q5) are operator rulings of the feature-flag Spec.
 
 ## The rule
 
-- **Who:** a story of build type `feature`: its plan's `type`, or, in a story file that came from a
-  v6 story spec, `v6_type` (a story file's own `type` names the ticket's kind). `fix`, `chore` and
+- **Who:** a story of build type `feature`: its plan's `type`, or, in a story file that
+  states it, `build_type` (a story file's own `type` names the ticket's kind). `fix`, `chore` and
   `docs` stories need no flag (Q1): a fix restores intended behaviour, and flagging it would keep
   the bug reachable.
 - **When:** a story minted on or after the rule date, **2026-09-28**. Stories that existed at that
   date are pre-rule: they warn and join the retrofit; they are never refused.
 - **What:** the story's frontmatter carries exactly one of two things, a `flag:` block or a
   `flag-exempt:` value. Carrying both is a defect, and so is carrying neither.
-- **Under BMAD v7:** FTFLAG-CAP-1, reworded on 2026-12-24, also covers every v7 Story of `type: story`
-  minted from 2026-12-24, whatever it changes: v7 writes no build type. A spike and a bug stay outside
+- **From 2026-12-24:** FTFLAG-CAP-1 also covers every Story of `type: story`
+  minted from that date, whatever it changes: BMAD writes no build type. A spike and a bug stay outside
   it. The key goes in the story file, `story-<slug>.md`. A Story in scope with neither a story file nor
   a build plan is refused by name, marked or not. So write the file with `tickets.py pull`, which copies
   the entry's own text, and give it the key when the entry is minted.
@@ -44,27 +43,26 @@ byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` 
 ### Pre-rule and post-rule
 
 The line is drawn by `docs/governance/flag-rule-baseline.json`, never by the story's own
-`created:` string. The baseline lists the plan or story file of every story whose v6 story spec was
+`created:` string. The baseline lists the plan or story file of every story that was
 in the git tree at the merge of PR #1654 (the commit where the Spec reached `ready`; the SHA is in
-the file). The move to BMAD v7 stamped it once in that form (`scripts/flag_rule_baseline.py
---convert`, doctor Story 83.6), and `converted_from` names the v6 row each path stands for. A story
+the file). A story
 is post-rule exactly when its plan or story file is absent from that list. Several `type: feature`
 stories minted on 2026-09-28 before the Spec was `ready` are therefore pre-rule, and a story cannot
 move itself across the line by editing its date. The baseline only ever shrinks (`--prune`); no
 tool adds a row.
 
-For v7 Stories the same file holds a second list, `v7_stories`: the ones in the planning store of the
+For Stories of the ticket tree the same file holds a second list, `v7_stories`: the ones in the planning store of the
 last commit on `main` before the first Story of 2026-12-24 (`v7_sha`), each written
 `<initiative>:<epic id>.<entry id>`. `scripts/flag_rule_baseline.py --stamp-v7` wrote it once from that
-commit's tree. A v7 Story of `type: story` that is not on the list is in scope. This list shrinks the same way.
+commit's tree. A Story of `type: story` that is not on the list is in scope. This list shrinks the same way.
 A Story of the list that `tickets.py move` gives a new reference needs a key.
 
 The gate judges one file for each story, and any file of an epic's `tickets/` folder that joins no
-entry. For an entry from v6, a Story of the list, a spike or a bug the file is its build plan, else its
-story file. For a Story in scope that was minted under BMAD v7 it is the story file, else the build
+entry. For an entry that carries a ledger key, a Story of the list, a spike or a bug the file is its build plan, else its
+story file. For a Story in scope minted from 2026-12-24 it is the story file, else the build
 plan. A file there that names no `ticket` and whose `type` is not `story`, `spike` or `bug` is refused,
 whatever key it holds; a note goes outside `tickets/`. Where a result file stands beside the
-story file, the gate reads the status and the proof table from it. An entry from v6, a spike or a bug
+story file, the gate reads the status and the proof table from it. A keyed entry, a spike or a bug
 with no file is not yet a story to judge. The gate lists them through Doctor's store adapter, and a
 planning store it cannot read is exit `2`, never a pass over no story.
 
@@ -187,7 +185,7 @@ retires-flag: pyforge.atlas.old_capability   # one key, or a list of keys
   and the values (not the comments) of each initiative's `marshal-policy.toml`.
   It does not read prose (`*.md`), tests (`tests`/`test` folders, `test_*.py`, `*_test.py`,
   `conftest.py`, and JS/TS test code `*.test.ts`, `*.spec.jsx` and the like), binary files, the
-  planning and history record (`_bmad-output/`, `archive/`, `docs/dreams/`, `presentations/`,
+  planning and history record (`_bmad-output/`, `docs/dreams/`, `presentations/`,
   `.agents/memory/`), `recipes/` or the spec-surface baseline. So the retiring story's own absence
   test, which must name the key, never counts.
 - **What the gate cannot see is the retiring story's own checklist.** Remove these by hand, with
@@ -213,8 +211,8 @@ FTFLAG-CAP-2's retirement path (doctor Story 34.7), written out in that capabili
 
 `scripts/flag_rule.py` is the pure reader: `classify(path)` returns `flag`, `exempt` or
 `neither` with one reason per missing field or unknown value; `is_post_rule(path)` reads the
-baseline; `in_scope(spec)` is build type `feature` (`v6_type` when the file carries one, else `type`);
-`in_v7_scope(kind, ...)` is a v7 Story that is no spike, no bug and not on the baseline's v7 list. It lives outside every station package and reads
+baseline; `in_scope(spec)` is build type `feature` (`build_type` when the file carries one, else `type`);
+`in_v7_scope(kind, ...)` is a Story of the ticket tree that is no spike, no bug and not on the baseline's v7 list. It lives outside every station package and reads
 the exemption list from the roster at run time. It judges nothing itself: `scripts/flag_gate_check.py`
 turns a verdict into a finding. It is a repo-scope detector, so `detectors-ci` runs it, and
 `pixi run -e pyforge-guild flag-gate-check` runs it alone (exit 0 clean, 1 findings, 2 when the
