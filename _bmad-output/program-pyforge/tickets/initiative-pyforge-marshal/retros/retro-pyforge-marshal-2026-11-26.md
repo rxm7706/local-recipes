@@ -74,7 +74,7 @@ prevents the next one.
    `deferred-work-ledger.md` lines 9237 (`DW-marshal-114-2-3`), 9259 (`DW-marshal-114-3-2`) and 9314
    (`DW-marshal-116-4-1`) all read `status: open`. `tests/meta/test_spec_names_live_paths.py:120-121` still carries the
    two `MARSHL-CAP-305` ALLOW entries, with the reason "open while MARSHL-CAP-305 reads ready". `grep -nE
-   'MRS-CHAIN-005|MRS-PREFLIGHT-016|MRS-REFRESH-008' core/verdict.py` exited 1 today. Epics 122 and 124 edited
+   'MRS-CHAIN-005|MRS-PREFLIGHT-016' core/verdict.py` exited 1 today. Epics 122 and 124 edited
    `core/verdict.py` and `cli/main.py`, the modules next to two of these rows, and left both rows alone.
    *Instance:* defer; each row stays open (action items 1 to 3). *Prevention:* when a story edits a module that an open
    row names, its mint lists that row and either folds it in or says why not. AGENTS.md behavioural guideline 3 makes
@@ -206,7 +206,7 @@ All are proposed; this retrospective applies none of them.
 | # | Action | Owner | Kind |
 |---|---|---|---|
 | 1 | Amend `spec-pyforge-marshal:MARSHL-CAP-305`'s guard clause to name the off-tree start (memlog change entry and render), closing `DW-marshal-116-4-1`. Carried from 2026-11-13. | marshal (next Spec story) | spec reconciliation |
-| 2 | Add verdict-lattice rows for `MRS-CHAIN-005`, `MRS-PREFLIGHT-016` and `MRS-REFRESH-008`, closing `DW-marshal-114-3-2`. Carried. | marshal | remediation |
+| 2 | Add verdict-lattice rows for `MRS-CHAIN-005` and `MRS-PREFLIGHT-016`, closing `DW-marshal-114-3-2`. Carried. | marshal | remediation |
 | 3 | Drop the two dead `MARSHL-CAP-305` ALLOW entries, closing `DW-marshal-114-2-3`. Carried. | marshal | remediation |
 | 4 | Decide whether `ad-citation-check` scans `django-*` portals and data files, or records why it does not (finding 4). | the owner of `spec-one-chain-per-station` | tooling |
 | 5 | Test fakes match argv tokens; a test that reads a file a subprocess writes waits a bounded time (finding 5). | marshal (story authors) | process lesson |

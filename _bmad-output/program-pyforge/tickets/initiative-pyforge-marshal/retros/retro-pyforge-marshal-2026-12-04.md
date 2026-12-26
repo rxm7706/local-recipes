@@ -86,8 +86,8 @@ prevents the next one.
 
 1. **The three rows carried since 2026-11-13 are closed.** Source: `deferred-work-ledger.md` lines 9409
    (`DW-marshal-114-2-3`), 9432 (`DW-marshal-114-3-2`) and 9489 (`DW-marshal-116-4-1`) read `status: closed`, each
-   resolution naming Story 126.1. `core/verdict.py` holds `MRS-REFRESH-008` (line 1067), `MRS-CHAIN-005` (1076) and
-   `MRS-PREFLIGHT-016` (1308). `grep -n MARSHL-CAP-305 tests/meta/test_spec_names_live_paths.py` exits 1. Memlog line 2407
+   resolution naming Story 126.1. `core/verdict.py` holds `MRS-CHAIN-005` (line 1055) and
+   `MRS-PREFLIGHT-016` (1293). `grep -n MARSHL-CAP-305 tests/meta/test_spec_names_live_paths.py` exits 1. Memlog line 2407
    records MARSHL-CAP-305's amendment. *Instance:* fixed. *Prevention:* none needed.
 2. **Every finding code the window added has a verdict member.** Source: `git diff 9dd357308e HEAD` adds six codes to
    `core/findings.py` (`MRS-CHECK-005`, `MRS-DEPLOY-029` to `031`, `MRS-DISP-068`, `MRS-CTX-010`) and a

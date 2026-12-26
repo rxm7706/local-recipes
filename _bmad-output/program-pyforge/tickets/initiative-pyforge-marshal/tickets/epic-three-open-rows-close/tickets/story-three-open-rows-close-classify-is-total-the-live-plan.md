@@ -27,7 +27,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** `classify` raised `ValueError` for `MRS-CHAIN-005`, `MRS-PREFLIGHT-016` and `MRS-REFRESH-008`, though each is emitted; two `ALLOW` entries of the live-path guard excuse files Story 116.4 wrote; MARSHL-CAP-305's guard clause names the audit hook but not the off-tree start that arms it.
+**Problem:** `classify` raised `ValueError` for `MRS-CHAIN-005` and `MRS-PREFLIGHT-016`, though each is emitted; two `ALLOW` entries of the live-path guard excuse files Story 116.4 wrote; MARSHL-CAP-305's guard clause names the audit hook but not the off-tree start that arms it.
 
 **Approach:** Add `_CLASSIFY_TABLE` members matching each code's emitted severity (`MRS-CHAIN-005` error; the other two warn) and a test that `classify` is total over `REGISTERED_CODES`, proven to fail by code with a row removed; set the contract's three verdict cells; drop the two entries; amend MARSHL-CAP-305 by a memlog decision and a render.
 
@@ -71,7 +71,7 @@ Ledger key: `126-1-three-open-rows-close-classify-is-total-the-live-path-guard-h
 
 ## Review (2026-11-26)
 
-An independent `bmad-review` pass read the diff against the stated intent only (the skill files excluded, being regenerated). It found nothing blocking; it confirmed each new member matches its emitted severity (`MRS-CHAIN-005` ERROR at `cli/planning.py`, `MRS-REFRESH-008` and `MRS-PREFLIGHT-016` WARN) and named the behaviour this fixes: `compute_verdict` raised for these codes, so `marshal init` with a stale Tier-3 feed and a planning chain blocked mid-run crashed instead of projecting an exit code. The contract cells and the three closed rows agree with the code.
+An independent `bmad-review` pass read the diff against the stated intent only (the skill files excluded, being regenerated). It found nothing blocking; it confirmed each new member matches its emitted severity (`MRS-CHAIN-005` ERROR at `cli/planning.py`, `MRS-PREFLIGHT-016` WARN) and named the behaviour this fixes: `compute_verdict` raised for these codes, so `marshal init` with a stale Tier-3 feed and a planning chain blocked mid-run crashed instead of projecting an exit code. The contract cells and the three closed rows agree with the code.
 
 ## Criteria (Story 126.1)
 

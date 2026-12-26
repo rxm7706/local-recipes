@@ -71,12 +71,8 @@ numbers are at `48445a6b8d`.
   `story_location`, `development_status`), so a second run is byte-identical (review S1). With no twin it reports
   `{"ok": true, "skipped": ...}`.
   An unknown key reports `{"ok": false, "error": ...}` and exits 2.
-- **The refresh step calls it.** `_sync_status_step` runs `[sys.executable, <root>/scripts/promote_sprint_status.py,
-  "--project", <slug without "pyforge-">, "--feed-only"]` through the same `PosixProcess` seam, timeout and
-  `MRS-REFRESH-008` findings. It skips when the tracked twin or the script is missing. Its `done` detail names the
-  dropped and repaired counts, or reads `in sync`. `sprint_plan.py` is neither called nor changed: it is
-  installer-owned. `core/refresh.py`'s docstring and `cli/refresh.py`'s module docstring say the step syncs the feed
-  from the tracked twin.
+- **The refresh runs no feed sync.** Each home reports three checked steps, `fast_forward`, `push` and
+  `render_policy` (`core/refresh.py`), and `cli/refresh.py` calls neither script.
 - **The landing path too.** `cli/land.py::_promote_sprint_ledger` renders the twin from the shared feed when a story
   lands. It drops the same `split_stale_keys` before its refusal check, so a landing cannot publish a stale key either
   (review S3).
@@ -93,8 +89,7 @@ Type / Effort / Deps: fix / S / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-265** (the hand ledger sync repairs unrelated feed drift itself and names every key it
   repaired): the sync also drops and names a stale-slug key, so it never promotes one.
 - **`spec-pyforge-marshal` MARSHL-CAP-132** (← `spec-loop-home-fleet-refresh` CAP-1, FR-133) and **MARSHL-CAP-134** (← CAP-3,
-  FR-135): the fleet refresh and its checked steps; `sync_status` stays a checked step reporting `done | skipped |
-  failed` (AD-21).
+  FR-135): the fleet refresh and its three checked steps, each reporting `done | skipped | failed` (AD-21).
 - This story mints no CAP and changes no initiative ticket text.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the refresh writes keys the ledger does
   not carry) entry; the operator's direction of 2026-10-25.
@@ -111,10 +106,8 @@ Type / Effort / Deps: fix / S / —.
   and keeps its head and tail byte-for-byte. Stdout is one JSON object naming the dropped and repaired keys.
 - **AC4 — `--feed-only` edges.** An absent feed is written from the twin with the header fields; an absent twin reports
   `skipped` and writes nothing; `--feed-only` without exactly one `--project` exits 2.
-- **AC5 — The refresh step.** `_sync_status_step`'s argv names `scripts/promote_sprint_status.py`, `--project acme`
-  (from slug `pyforge-acme`) and `--feed-only`, and never `sprint_plan.py`. It reports `done` with the counts, `in
-  sync`, `skipped` (no twin or no script), and `failed` with `MRS-REFRESH-008` for a non-zero exit, a non-JSON or
-  not-ok report, a launch error and a timeout.
+- **AC5 — The refresh steps.** `marshal refresh` reports `fast_forward`, `push` and `render_policy` for each home,
+  each `done`, `skipped` or `failed`, and runs no feed sync.
 - **AC6 — Once per key.** A `done` key the feed lacks appears once in the `REPAIRED` output.
 - **AC6a — Progress is never thrown away, and nothing else is kept.** A stale key further along than its story
   (`in-progress` beside `backlog`) survives `--feed-only` (listed under `kept`) and a bare sync (printed under `KEPT`,
@@ -150,9 +143,6 @@ Type / Effort / Deps: fix / S / —.
   this is unchanged.
 - A retitled story whose new key reaches only the feed is dropped by a sync until the twin carries it; a re-key goes
   through `--rekey` (doctor Story 25.3), which translates first.
-- The refresh runs the primary checkout's copy of `promote_sprint_status.py`. Until that checkout fast-forwards past
-  this story, a newer `marshal` run against it gets argparse exit 2 on `--feed-only`, and every home's `sync_status`
-  reports `failed` (`MRS-REFRESH-008`, WARN) without writing anything (review N2).
 - A project with a tracked ledger but no board key (no `tickets.toml`) reports `failed` (`unknown --project key`) where
   it used to report `skipped`. Every loop home today has both (review N3).
 

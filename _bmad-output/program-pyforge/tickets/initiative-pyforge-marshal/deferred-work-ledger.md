@@ -9292,16 +9292,16 @@ status: open
   promoted: 2026-11-13 — written by hand at the cutover-readiness close (marshal Story 116.5, branch cutover-readiness-2026-11-10)
   status: open
 
-### DW-marshal-114-3-2: Three registered finding codes have no verdict-lattice member, so classify raises on them.
+### DW-marshal-114-3-2: Two registered finding codes have no verdict-lattice member, so classify raises on them.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-spec-says-what-is-built-dated-marker/tickets/story-marshal-s-public-contract-is-one-companion-and-a-plan.md`
-  summary: `pyforge.marshal.core.verdict.classify` raises `ValueError` for `MRS-CHAIN-005` (emitted by cli/planning.py), `MRS-PREFLIGHT-016` (cli/init.py) and `MRS-REFRESH-008` (cli/refresh.py), so a verdict computed over any of them raises instead of projecting an exit code; spec-pyforge-marshal:CAP-13 and pyforge-marshal:AD-31 mean classify to be total.
-  evidence: Planned deferral of Story 114.3 (written at build). The fix is a `_CLASSIFY_TABLE` row for each in core/verdict.py, outside Story 114.3's surface; contract.md records the three as `unclassified` (its rows for MRS-CHAIN-005, MRS-PREFLIGHT-016 and MRS-REFRESH-008), so the change that adds the rows also changes their Verdict cell, and tests/meta/test_public_contract.py reds until it does. Checked 2026-11-13: `grep -n 'MRS-CHAIN-005\|MRS-PREFLIGHT-016\|MRS-REFRESH-008' core/verdict.py` prints nothing.
+  summary: `pyforge.marshal.core.verdict.classify` raises `ValueError` for `MRS-CHAIN-005` (emitted by cli/planning.py) and `MRS-PREFLIGHT-016` (cli/init.py), so a verdict computed over either of them raises instead of projecting an exit code; spec-pyforge-marshal:CAP-13 and pyforge-marshal:AD-31 mean classify to be total.
+  evidence: Planned deferral of Story 114.3 (written at build). The fix is a `_CLASSIFY_TABLE` row for each in core/verdict.py, outside Story 114.3's surface; contract.md records both as `unclassified` (its rows for MRS-CHAIN-005 and MRS-PREFLIGHT-016), so the change that adds the rows also changes their Verdict cell, and tests/meta/test_public_contract.py reds until it does. Checked 2026-11-13: `grep -n 'MRS-CHAIN-005\|MRS-PREFLIGHT-016' core/verdict.py` prints nothing.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py
   origin: spec-deferred — recorded by hand in the cutover-readiness PR (2026-11-10)
   severity: low
   promoted: 2026-11-13 — written by hand at the cutover-readiness close (marshal Story 116.5, branch cutover-readiness-2026-11-10)
-  resolution: 2026-11-26 — marshal Story 126.1 (`126-1-three-open-rows-close-classify-is-total-the-live-path-guard-holds-no-dead-entry-and-cap-305-names-both-guard-parts`), branch `broken-windows-2026-11-26`: `_CLASSIFY_TABLE` holds MRS-CHAIN-005 (error), MRS-PREFLIGHT-016 and MRS-REFRESH-008 (warn); `test_classify_is_total_over_every_registered_code` holds the table total; the contract's cells read `error` and `warn`
+  resolution: 2026-11-26 — marshal Story 126.1 (`126-1-three-open-rows-close-classify-is-total-the-live-path-guard-holds-no-dead-entry-and-cap-305-names-both-guard-parts`), branch `broken-windows-2026-11-26`: `_CLASSIFY_TABLE` holds MRS-CHAIN-005 (error) and MRS-PREFLIGHT-016 (warn); `test_classify_is_total_over_every_registered_code` holds the table total; the contract's cells read `error` and `warn`
   status: closed
 
 ### DW-marshal-115-1-1: adapters/published_plane.py is a seven-line alias that only a Doctor test names.
