@@ -17,10 +17,11 @@ platforms = [
     "linux-64", "win-64",
     # "osx-arm64-min" is the osx-arm64 subdir with a declared minimum macOS: a
     # virtual-package FLOOR, not a pin. It states the oldest macOS the lock must
-    # install on, and any newer macOS satisfies it. The floor is 14.5 (Sonoma),
-    # the minimum mlx 0.31.2+ demands (__osx >=14.5). A feature's `platforms`
-    # list names this entry, "osx-arm64-min"; a plain "osx-arm64" there is an error.
-    { name = "osx-arm64-min", subdir = "osx-arm64", macos = "14.5" },
+    # install on, and any newer macOS satisfies it. The floor is 26.0: the estate
+    # supports Apple silicon on macOS 26 and later. It satisfies mlx 0.31.2+, which
+    # needs __osx >=14.5. A feature's `platforms` list names this entry,
+    # "osx-arm64-min"; a plain "osx-arm64" there is an error.
+    { name = "osx-arm64-min", subdir = "osx-arm64", macos = "26.0" },
 ]
 
 # The estate's Python, declared once (steward Story 148.1, STEWRD-CAP-153). Every environment

@@ -2,15 +2,15 @@ version: 7
 platforms:
 - name: linux-64
   virtual-packages:
-  - __unix=0
+  - __unix=0=0
   - __linux=4.18
   - __glibc=2.28
   - __archspec=0=x86_64
 - name: osx-arm64-min
   subdir: osx-arm64
   virtual-packages:
-  - __osx=14.5
-  - __unix=0
+  - __osx=26.0
+  - __unix=0=0
   - __archspec=0=m1
 - name: win-64
   virtual-packages:
@@ -100,7 +100,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py314hfe1a184_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pthread-stubs-0.4-h7cc23a3_1004.conda
@@ -492,7 +492,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/psutil-7.2.2-py314hef190fd_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pthread-stubs-0.4-hb001647_1004.conda
@@ -806,7 +806,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openjpeg-2.5.4-h90fa87c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/psutil-7.2.2-py314hc5dbbe4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/py-lief-1.0.0-py314h2a76467_5.conda
@@ -1032,7 +1032,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixman-0.46.4-h54a6638_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/prometheus-cpp-1.3.0-h26ae035_1.conda
@@ -1331,7 +1331,7 @@ environments:
       - conda_source: pyforge-core[602b8385] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-marshal[e870e46d] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[85223d99] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[f5f6630e] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
       - conda_source: pyforge-warden[23044602] @ src/shared/packages/pyforge-warden
       osx-arm64-min:
@@ -1701,7 +1701,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/prometheus-cpp-1.3.0-hfe14bbf_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-7.35.1-py314h0d8887f_7.conda
@@ -1755,7 +1755,7 @@ environments:
       - conda_source: pyforge-core[15a246a3] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[5fd1a66b] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-marshal[53b7b3ea] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[3609988f] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[2e63ef86] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
       - conda_source: pyforge-warden[610100de] @ src/shared/packages/pyforge-warden
       win-64:
@@ -2214,7 +2214,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pango-1.58.2-h13911b6_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pcre2-10.47-h8466c1e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixman-0.46.4-h5112557_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/prometheus-cpp-1.3.0-hd44ad28_1.conda
@@ -2278,7 +2278,7 @@ environments:
       - conda_source: pyforge-core[5e465d86] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[dcfd41f6] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-marshal[311ebc74] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[0b656dcc] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[240e10ef] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-testing-kit[35cf66b9] @ src/shared/packages/pyforge-testing-kit
       - conda_source: pyforge-warden[fefd4827] @ src/shared/packages/pyforge-warden
   dbgpt-sidecar:
@@ -2793,7 +2793,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.4.2-h5585027_0.conda
@@ -3010,7 +3010,7 @@ environments:
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[852f9d7e] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[e870e46d] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[85223d99] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[f5f6630e] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0081ac4f] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[2cae03ad] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
@@ -3284,7 +3284,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.4.2-h64c0594_0.conda
@@ -3324,7 +3324,7 @@ environments:
       - conda_source: pyforge-doctor[5fd1a66b] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[d71ff0cb] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[53b7b3ea] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[3609988f] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[2e63ef86] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[ee4e34fa] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[df597f76] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
@@ -3576,7 +3576,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/orjson-3.13.0-py314h9eccc24_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.4.2-hff8d339_0.conda
@@ -3617,7 +3617,7 @@ environments:
       - conda_source: pyforge-doctor[dcfd41f6] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[fb9acf3b] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[311ebc74] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[0b656dcc] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[240e10ef] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[1e8cd6d7] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[90b9ffa0] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[35cf66b9] @ src/shared/packages/pyforge-testing-kit
@@ -3920,7 +3920,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.4-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.28.1-py311hc91d8b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pycosat-0.6.6-py314h89acca1_5.conda
@@ -4180,7 +4180,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.28.1-py311h1e0e963_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pycosat-0.6.6-py314hcd3153d_5.conda
@@ -4274,7 +4274,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/patchelf-0.19.1-hee9eb32_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.47-h8b3dc9c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py314hfe1a184_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/py-lief-1.0.0-py314h82f3a7e_5.conda
@@ -4685,7 +4685,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/patchelf-0.19.1-hdca3b7d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.47-he63d830_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.32.1-10_hb001647_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/psutil-7.2.2-py314hd98292b_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-lief-1.0.0-py314h9b27a6f_5.conda
@@ -4925,7 +4925,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/nodejs-24.22.3-h80d1838_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/numpy-2.5.3-py314h02f10f6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/psutil-7.2.2-py314hc5dbbe4_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/py-lief-1.0.0-py314h2a76467_5.conda
@@ -5021,7 +5021,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.4-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.28.1-py311hc91d8b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pycosat-0.6.6-py314h89acca1_5.conda
@@ -5280,7 +5280,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.28.1-py311h1e0e963_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pycosat-0.6.6-py314hcd3153d_5.conda
@@ -5435,7 +5435,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/msgpack-python-1.2.3-py314hf309875_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nodejs-24.22.3-h80d1838_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.28.1-py311h66afae6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pycosat-0.6.6-py314h5a2d7ad_5.conda
@@ -5765,7 +5765,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pikepdf-10.13.0.post1-py314hf3b331d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-heif-1.8.0-py314h1e4b72e_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-build-cmake-0.4.9-h67559c6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-build-python-0.8.10-h67559c6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-build-rattler-build-0.4.9-h67559c6_0.conda
@@ -7511,7 +7511,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.47-he63d830_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.32.1-10_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-build-cmake-0.4.9-hb84fa10_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-build-python-0.8.10-hb84fa10_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-build-rattler-build-0.4.9-hb84fa10_0.conda
@@ -8615,7 +8615,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pango-1.58.2-h13911b6_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pcre2-10.47-h8466c1e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-build-cmake-0.4.9-hc05bbc4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-build-python-0.8.10-hc05bbc4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-build-rattler-build-0.4.9-hc05bbc4_0.conda
@@ -9172,7 +9172,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/psutil-7.2.2-py314hef190fd_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pthread-stubs-0.4-hb001647_1004.conda
@@ -12614,7 +12614,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.4-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-build-python-0.8.10-h67559c6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-build-rattler-build-0.4.9-h67559c6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
@@ -12778,7 +12778,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-build-python-0.8.10-hb84fa10_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-build-rattler-build-0.4.9-hb84fa10_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
@@ -12863,7 +12863,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/nh3-0.3.7-py310ha413424_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nodejs-24.22.3-h80d1838_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-build-python-0.8.10-hc05bbc4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-build-rattler-build-0.4.9-hc05bbc4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
@@ -13078,7 +13078,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixman-0.46.4-h54a6638_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.4.2-h5585027_0.conda
@@ -13543,7 +13543,7 @@ environments:
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[852f9d7e] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[e870e46d] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[85223d99] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[f5f6630e] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0081ac4f] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[2cae03ad] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
@@ -14079,7 +14079,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixman-0.46.4-h784d473_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.4.2-h64c0594_0.conda
@@ -14171,7 +14171,7 @@ environments:
       - conda_source: pyforge-doctor[5fd1a66b] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[d71ff0cb] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[53b7b3ea] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[3609988f] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[2e63ef86] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[ee4e34fa] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[df597f76] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
@@ -14682,7 +14682,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pango-1.58.2-h13911b6_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pcre2-10.47-h8466c1e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixman-0.46.4-h5112557_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.4.2-hff8d339_0.conda
@@ -14785,7 +14785,7 @@ environments:
       - conda_source: pyforge-doctor[dcfd41f6] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[fb9acf3b] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[311ebc74] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[0b656dcc] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[240e10ef] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[1e8cd6d7] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[90b9ffa0] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[35cf66b9] @ src/shared/packages/pyforge-testing-kit
@@ -15530,7 +15530,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixman-0.46.4-h54a6638_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
@@ -16042,7 +16042,7 @@ environments:
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[852f9d7e] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[e870e46d] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[85223d99] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[f5f6630e] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0081ac4f] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[2cae03ad] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
@@ -16630,7 +16630,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixman-0.46.4-h784d473_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
@@ -16729,7 +16729,7 @@ environments:
       - conda_source: pyforge-doctor[5fd1a66b] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[d71ff0cb] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[53b7b3ea] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[3609988f] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[2e63ef86] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[ee4e34fa] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[df597f76] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
@@ -17380,7 +17380,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pango-1.58.2-h13911b6_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pcre2-10.47-h8466c1e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixman-0.46.4-h5112557_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
@@ -17492,7 +17492,7 @@ environments:
       - conda_source: pyforge-doctor[dcfd41f6] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[fb9acf3b] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[311ebc74] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[0b656dcc] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[240e10ef] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[1e8cd6d7] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[90b9ffa0] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[35cf66b9] @ src/shared/packages/pyforge-testing-kit
@@ -17726,7 +17726,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pgvector-0.8.1-h64af21c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixman-0.46.4-h54a6638_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
@@ -18244,7 +18244,7 @@ environments:
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[852f9d7e] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[e870e46d] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[85223d99] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[f5f6630e] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0081ac4f] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[2cae03ad] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
@@ -18357,7 +18357,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.4.2-h5585027_0.conda
@@ -18578,7 +18578,7 @@ environments:
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[852f9d7e] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[e870e46d] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[85223d99] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[f5f6630e] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0081ac4f] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[2cae03ad] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
@@ -18861,7 +18861,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.4.2-h64c0594_0.conda
@@ -18901,7 +18901,7 @@ environments:
       - conda_source: pyforge-doctor[5fd1a66b] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[d71ff0cb] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[53b7b3ea] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[3609988f] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[2e63ef86] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[ee4e34fa] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[df597f76] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
@@ -19163,7 +19163,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/orjson-3.13.0-py314h9eccc24_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.4.2-hff8d339_0.conda
@@ -19204,7 +19204,7 @@ environments:
       - conda_source: pyforge-doctor[dcfd41f6] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[fb9acf3b] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[311ebc74] @ src/shared/packages/pyforge-marshal
-      - conda_source: pyforge-mason[0b656dcc] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[240e10ef] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[1e8cd6d7] @ src/shared/packages/pyforge-scribe
       - conda_source: pyforge-steward[90b9ffa0] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[35cf66b9] @ src/shared/packages/pyforge-testing-kit
@@ -20337,7 +20337,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/patchelf-0.19.1-hee9eb32_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pydantic-core-2.46.5-py314h7e8cd81_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.14.10-hcd007b5_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.5-py314h93e9acf_0.conda
@@ -20444,7 +20444,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - conda_source: pyforge-core[602b8385] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-mason[85223d99] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[f5f6630e] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
       osx-arm64-min:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -20577,7 +20577,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pydantic-core-2.50.5-py314h50bbb68_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.14.10-h0ae1c2c_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pyyaml-6.0.5-py314h0e0a800_0.conda
@@ -20591,7 +20591,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstandard-0.25.0-py314hb910c9e_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda_source: pyforge-core[15a246a3] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-mason[3609988f] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[2e63ef86] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -20707,7 +20707,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/msgpack-python-1.2.3-py314hf309875_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nh3-0.3.7-py310ha413424_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pydantic-core-2.46.5-py314h9f07db2_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/python-3.14.10-h53f6dd8_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pywin32-ctypes-0.2.3-py314h86ab7b2_4.conda
@@ -20724,7 +20724,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstandard-0.25.0-py314hccb96ef_6.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
       - conda_source: pyforge-core[5e465d86] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-mason[0b656dcc] @ src/shared/packages/pyforge-mason
+      - conda_source: pyforge-mason[240e10ef] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-testing-kit[35cf66b9] @ src/shared/packages/pyforge-testing-kit
   pyforge-scribe:
     channels:
@@ -23720,7 +23720,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nodejs-24.22.3-h5bd7f29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.4-h781a0a9_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.28.1-py311hc91d8b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pycosat-0.6.6-py314h89acca1_5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pydantic-core-2.46.5-py314h7e8cd81_2.conda
@@ -23900,7 +23900,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nodejs-24.22.3-h2ac5512_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.28.1-py311h1e0e963_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pycosat-0.6.6-py314hcd3153d_5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pydantic-core-2.50.5-py314h50bbb68_0.conda
@@ -24014,7 +24014,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/msgpack-python-1.2.3-py314hf309875_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nodejs-24.22.3-h80d1838_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.28.1-py311h66afae6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pycosat-0.6.6-py314h5a2d7ad_5.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pydantic-core-2.46.5-py314h9f07db2_2.conda
@@ -24149,7 +24149,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/orjson-3.13.0-py314h9134c79_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.30.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/prometheus-cpp-1.3.0-h26ae035_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/py-rattler-0.28.1-py311hc91d8b8_0.conda
@@ -24535,7 +24535,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/orjson-3.13.0-py314hd8ae4e0_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.49-he63d830_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.30.0-he1c3c57_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/prometheus-cpp-1.3.0-hfe14bbf_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/py-rattler-0.28.1-py311h1e0e963_0.conda
@@ -24782,7 +24782,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/orc-2.3.1-h7d36ef4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/orjson-3.13.0-py314h9eccc24_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/prometheus-cpp-1.3.0-hd44ad28_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/py-rattler-0.28.1-py311h66afae6_0.conda
@@ -25100,7 +25100,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openjpeg-2.5.4-h90fa87c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.30.0-he9c2539_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/psutil-7.2.2-py314hc5dbbe4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/py-lief-1.0.0-py314h2a76467_5.conda
@@ -28396,7 +28396,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/jiter?source=hash-mapping
+  - pkg:pypi/jiter?source=compressed-mapping
   run_exports: {}
   size: 298687
   timestamp: 1789448773440
@@ -32517,7 +32517,7 @@ packages:
   - python_abi 3.14.* *_cp314
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=hash-mapping
+  - pkg:pypi/lxml?source=compressed-mapping
   run_exports: {}
   size: 1610598
   timestamp: 1789036689685
@@ -32692,7 +32692,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/markupsafe?source=hash-mapping
+  - pkg:pypi/markupsafe?source=compressed-mapping
   run_exports: {}
   size: 27795
   timestamp: 1791014827329
@@ -34241,22 +34241,22 @@ packages:
   run_exports: {}
   size: 111077
   timestamp: 1790186920005
-- conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
-  sha256: a5f2eac8de27f60bc69b00bb05c4abe77bec149a829d6b4641b9962674ed820d
-  md5: ff070142492c0f343b78c0fba8a67b16
+- conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.87.0-hb5a6893_0.conda
+  sha256: 32530ae7847a3d4c11154f6a14f60c6af2774464c978acf3684dbdfce58ed581
+  md5: 37864f733465434ebfc1f714451c7b1c
   depends:
   - libstdcxx >=15
   - libgcc >=15
   - __glibc >=2.17,<3.0.a0
-  - openssl >=3.5.9,<4.0a0
+  - openssl >=3.5.10,<4.0a0
   constrains:
   - __glibc >=2.17
   license: BSD-3-Clause
   license_family: BSD
   purls: []
   run_exports: {}
-  size: 35061547
-  timestamp: 1795682025457
+  size: 36278968
+  timestamp: 1797325877751
 - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-build-cmake-0.4.9-h67559c6_0.conda
   sha256: bbf9ae1d81a31a196451c86d1f9645a34a88d7fb65d27be8db9bf75257803abb
   md5: 80716ea8d68244c3850f040fd7e364ea
@@ -60154,7 +60154,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/jiter?source=hash-mapping
+  - pkg:pypi/jiter?source=compressed-mapping
   run_exports: {}
   size: 274761
   timestamp: 1789448832494
@@ -63555,7 +63555,7 @@ packages:
   - python_abi 3.14.* *_cp314
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=hash-mapping
+  - pkg:pypi/lxml?source=compressed-mapping
   run_exports: {}
   size: 1294022
   timestamp: 1789036629086
@@ -63695,7 +63695,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/markupsafe?source=hash-mapping
+  - pkg:pypi/markupsafe?source=compressed-mapping
   run_exports: {}
   size: 27300
   timestamp: 1791014736494
@@ -64980,20 +64980,20 @@ packages:
   run_exports: {}
   size: 1044930
   timestamp: 1795208415078
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
-  sha256: b339808a36d5fa6c19f351376c4694ea2622f05f71c97cf0fed568281d254768
-  md5: e06dcc7eaa9a5b349742b7be78a2d788
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.87.0-h0ae71b1_0.conda
+  sha256: a9fdf2fac455084dd4eff6259b100cbb63450b89d67cdf6132abe8298a309792
+  md5: c5b2aa28fd06173fc0a91c49327bd702
   depends:
-  - libcxx >=22
   - __osx >=11.0
+  - libcxx >=22
   constrains:
   - __osx >=11.0
   license: BSD-3-Clause
   license_family: BSD
   purls: []
   run_exports: {}
-  size: 32209545
-  timestamp: 1795682085775
+  size: 33449915
+  timestamp: 1797325891935
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-build-cmake-0.4.9-hb84fa10_0.conda
   sha256: dbe92cd9c7ec0c6c38cd304bb5932327fd4f70da1b6fefc7b91ecfcb5d98d1e0
   md5: 0fbc26de6ff5c1890f0d52afb97a6be0
@@ -72976,7 +72976,7 @@ packages:
   - vc14_runtime >=14.44.35208
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=hash-mapping
+  - pkg:pypi/lxml?source=compressed-mapping
   run_exports: {}
   size: 1275647
   timestamp: 1789036807920
@@ -73998,9 +73998,9 @@ packages:
   run_exports: {}
   size: 1000600
   timestamp: 1794884434835
-- conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
-  sha256: fc19d03ec49961f47b5f303b5cd9e89f5f81d415770c1c5434e58b925ecfd5d2
-  md5: b31851afb5747a3179256f1c0b042d8c
+- conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.87.0-he55b1ad_0.conda
+  sha256: 1868beb84f183a07cae2a0c41674262bca8d871169d15e2c15e8b6904daa948a
+  md5: 3fc59e1d1bc048b6912b9b51e467997a
   depends:
   - vc >=14.3,<15
   - vc14_runtime >=14.44.35211
@@ -74009,8 +74009,8 @@ packages:
   license_family: BSD
   purls: []
   run_exports: {}
-  size: 36017400
-  timestamp: 1795682014279
+  size: 37186233
+  timestamp: 1797325876498
 - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-build-cmake-0.4.9-hc05bbc4_0.conda
   sha256: e27b7ffac40d9e6d406aee81048edff9100177b9e7cacdfa58a1838960f42761
   md5: 9007eee1259132f0455770f7f69bcb0b
@@ -74672,7 +74672,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/pydantic-core?source=hash-mapping
+  - pkg:pypi/pydantic-core?source=compressed-mapping
   run_exports: {}
   size: 1861810
   timestamp: 1789996123032
@@ -74742,7 +74742,7 @@ packages:
   license: Apache-2.0
   license_family: APACHE
   purls:
-  - pkg:pypi/pynacl?source=hash-mapping
+  - pkg:pypi/pynacl?source=compressed-mapping
   run_exports: {}
   size: 2330939
   timestamp: 1788957168977
@@ -78009,14 +78009,14 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.2-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-- conda_source: pyforge-mason[0b656dcc] @ src/shared/packages/pyforge-mason
+- conda_source: pyforge-mason[240e10ef] @ src/shared/packages/pyforge-mason
   variants:
     target_platform: noarch
   depends:
   - conda-lock >=4.0.2
   - gh >=2.97.0
   - packaging
-  - pixi >=0.85.0
+  - pixi >=0.87.0
   - pyforge-core
   - python *
   - python >=3.14
@@ -78055,14 +78055,14 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.52.37029-hfcedb63_45.conda
   - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3b_45.conda
   - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-- conda_source: pyforge-mason[3609988f] @ src/shared/packages/pyforge-mason
+- conda_source: pyforge-mason[2e63ef86] @ src/shared/packages/pyforge-mason
   variants:
     target_platform: noarch
   depends:
   - conda-lock >=4.0.2
   - gh >=2.97.0
   - packaging
-  - pixi >=0.85.0
+  - pixi >=0.87.0
   - pyforge-core
   - python *
   - python >=3.14
@@ -78100,14 +78100,14 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uv-0.14.0-h4a07e35_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
-- conda_source: pyforge-mason[85223d99] @ src/shared/packages/pyforge-mason
+- conda_source: pyforge-mason[f5f6630e] @ src/shared/packages/pyforge-mason
   variants:
     target_platform: noarch
   depends:
   - conda-lock >=4.0.2
   - gh >=2.97.0
   - packaging
-  - pixi >=0.85.0
+  - pixi >=0.87.0
   - pyforge-core
   - python *
   - python >=3.14

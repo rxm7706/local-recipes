@@ -12,7 +12,7 @@ checked_by: llms-full-check
 > Source of truth: `pixi.toml` (workspace "staged-recipes" v0.2.0). This file is a
 > derived catalog — regenerate it whenever `pixi.toml` changes.
 > Channels: conda-forge + SelfExplainML.
-> Platforms: linux-64, win-64, osx-arm64 (macOS >= 14.5 "Sonoma" floor, required by mlx).
+> Platforms: linux-64, win-64, osx-arm64 (macOS >= 26.0 floor; mlx needs >= 14.5).
 
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-23). Prose stays hand-written; undocumenteds and ghosts still require a human.
 **Staleness detector:** `pixi run -e pyforge-guild llms-full-check` (script:
