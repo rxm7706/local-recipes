@@ -30,7 +30,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 139-14-the-fleet-scan-reads-the-ticket-tree-and-dates-the-chain-s-stages-from-it | blocked | no |
 | 139-15-the-drift-check-and-the-sync-runbook-follow-the-store | blocked | no |
 | 139-16-the-test-matrix-reads-the-initiative-and-runs-from-scripts | blocked | no |
-| 139-17-the-seed-model-follows-the-v7-store-and-the-marker-and-the-two-links-retire | blocked | no |
+| 139-17-the-seed-model-names-the-program-store-and-a-dispatch-writes-no-marker-and-no-top-level-link | blocked | no |
 | 139-18-fleet-picture-watch-and-status-read-the-ticket-tree | blocked | no |
 | 139-19-the-citation-check-and-the-governance-check-resolve-ids-and-names-after-the-fold | blocked | no |
 | 139-2-factory-dispatch-and-drain-run-one-ticket-on-the-v7-build-contract | blocked | no |
@@ -39,7 +39,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 139-4-the-story-feed-and-the-story-key-come-from-the-ticket-tree | blocked | no |
 | 139-5-a-dependency-on-another-station-s-story-holds-a-ticket-back | blocked | no |
 | 139-6-a-landing-marks-the-plan-done-and-reads-no-feed-or-ledger | blocked | no |
-| 139-7-factory-spin-refuses-by-name-and-the-loop-homes-are-parked | blocked | no |
+| 139-7-factory-loop-refuses-by-name-and-the-loop-homes-are-parked | blocked | no |
 | 139-8-the-station-policy-lives-in-the-initiative-folder | blocked | no |
 | 139-9-marshal-s-build-session-rules-are-overrides-and-gates | blocked | no |
 | 33-11-attribution-becomes-unforgeable-before-the-track-serves-a-second-principal | blocked | yes |

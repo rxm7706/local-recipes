@@ -1325,7 +1325,7 @@ def main() -> int:
                 # Story 56.1 (CAP-266): marshal status marks a refusal whose
                 # story is on `main` (a git fact). It is history only when the
                 # ticket tree -- this report's own source -- also reads the
-                # story `done`: a finalize (promote + ledger) that failed
+                # story `done`: a finalize (promote + plan mark) that failed
                 # AFTER the merge journals the same MRS-DISP-020 and still
                 # owes that work (review 1, high).
                 landed = str(live_row.get("landing_story") or "")
@@ -1337,7 +1337,7 @@ def main() -> int:
                 elif on_main:
                     needs.append(f"{slug}: landing refused ({len(errors)} finding(s)) "
                                  f"-- {codes} -- {landed or 'its story'} is on main but "
-                                 f"its ledger key is not done: finish the promote + ledger")
+                                 f"its plan is not marked done: finish the promote + plan mark")
                 else:
                     needs.append(f"{slug}: landing refused ({len(errors)} finding(s)) "
                                  f"-- {codes}")

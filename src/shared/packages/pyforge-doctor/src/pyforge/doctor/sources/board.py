@@ -1,24 +1,19 @@
-"""The board-truthfulness gather filters -- Doctor's verdict on the fleet-
-status console + its data feeds (Story 6.5, FR-15).
+"""The board-truthfulness gather filters -- Doctor's verdict on chain
+completeness and on the Guildhall console (Story 6.5, FR-15).
 
 **Why this module exists, and why it is HERE rather than in ``pyforge.marshal``.**
 
 Charter §6, ratified 2026-07-28: *"the Doctor holds the verdict on the Marshal's
-conformance — the one station that would otherwise grade itself."* The Guildhall
-board (``docs/dashboard/``) is Marshal's own console, and three read-only judges of
-it grew up OUTSIDE Doctor as repo-root scripts: ``scripts/chain_completeness_check.py``
-(does every station's plan match its record?), ``scripts/dashboard_drift_check.py``
-(does the committed board still match the feeds that fed it?) and
-``docs/dashboard/check_layout.py`` (does the board's console bar actually render
-without overlapping or clipping?). Story 6.4 proved the ledger port pattern; this
-module is the board's turn, porting all three verbatim in behavior.
+conformance — the one station that would otherwise grade itself."* This module
+holds the read-only judges ``chain-completeness`` (does every station's plan
+match its record?), ``dashboard-drift`` and ``check-layout`` (is any part of the
+Guildhall console back in the tree?), and the per-project chain-layers audit.
 
 **The independence rule, which is the entire point of this module:**
 
-    This module reads the DURABLE ARTIFACTS -- tracked planning docs, the
-    committed ``data.js``, and (for ``dashboard_drift``) the gitignored Tier-3
-    feeds and their tracked twins -- and never imports ``pyforge.marshal`` (or
-    any other station package).
+    This module reads the DURABLE ARTIFACTS -- the planning store's tickets and
+    plans, and tracked files -- and never imports ``pyforge.marshal`` (or any
+    other station package).
 
 Mirrors ``sources/ledger.py``'s and ``sources/marshal.py``'s own independence
 rationale exactly: a board-truthfulness verdict assembled from Marshal's own code
@@ -29,16 +24,9 @@ would be Marshal's self-report wearing Doctor's badge.
 the three gathers below documents its own specific "cannot evaluate" paths; see
 each function's own docstring.
 
-**One ``data.js`` reader remains.** ``_board_lines`` (used by
-``gather_chain_completeness``) parses the committed file with a fixed-prefix strip.
-It once had a sibling, ``_load_data_js``, which read the same file by regex for
-``gather_dashboard_drift``; the two were deliberately NOT unified because that is
-what their respective source scripts each did. *(2026-09-14: the sibling and the
-whole retired-Guildhall helper island it belonged to were deleted -- provably
-unreachable once the console retired. This note is kept because the reasoning still
-governs ``_board_lines``: consolidating readers would
-be a redesign this story's Boundaries explicitly rule out ("preserve, don't
-redesign"); each stays exactly as strict or as lenient as its own original.
+**The ``data.js`` reader.** ``_board_lines`` (used by
+``gather_chain_completeness``) parses ``docs/dashboard/data.js`` with a
+fixed-prefix strip. The tree holds no such file, so INV-C is not evaluated.
 """
 
 from __future__ import annotations
@@ -117,17 +105,14 @@ _CAP_MAX_RANGE_SPAN = 500
 
 def _board_lines(data_js: Path) -> dict[str, tuple[int, int]] | None:
     """``{station: (done, total)}`` from ``data.js``, or ``None`` when it
-    cannot be read -- verbatim from the original (a fixed-prefix strip, not
-    the regex ``gather_dashboard_drift`` uses; see this module's own
-    docstring for why the two stay separate)."""
+    cannot be read (a fixed-prefix strip)."""
     try:
         text = data_js.read_text(encoding="utf-8")
         if not text.startswith(_CHAIN_DATA_JS_PREFIX):
             return None
         data = json.loads(text[len(_CHAIN_DATA_JS_PREFIX) :].rstrip().rstrip(";"))
     except Exception:  # noqa: BLE001 -- "cannot read the generated board" is
-        # the one thing this function promises to degrade on, mirroring the
-        # original script's own broad except.
+        # the one thing this function promises to degrade on.
         return None
     projects = data.get("projects") if isinstance(data, dict) else None
     if not isinstance(projects, dict):
@@ -515,8 +500,7 @@ def _check_initiative(
 
 def gather_chain_completeness(target: Path) -> tuple[Finding, ...]:
     """Judge whether every capability line of the nine initiatives is covered and every entry agrees with its plan
-    (doctor Story 83.2) -- the library form of ``scripts/chain_completeness_check.py``'s own ``main()``, minus the
-    print/exit CLI surface. Every INV-A/B/C/D violation becomes one FAIL ``Finding``; a store the adapter cannot
+    (doctor Story 83.2). Every INV-A/B/C/D violation becomes one FAIL ``Finding``; a store the adapter cannot
     read, or one holding no initiative, is one cannot-evaluate WARN (``chain-completeness-unevaluable``,
     ``evidence["unevaluable"] is True``), never a vacuous OK (DOCTOR-CAP-93), and an unexpected error
     degrades through ``degrade_on_exception`` rather than raising.
@@ -941,44 +925,27 @@ _DRIFT_DONE = frozenset({"done"})
 
 
 def _load_foreign_module(path: Path, mod_name: str):
-    """``exec_module`` the Python file at ``path`` and return it -- the body
-    behind ``_load_dashboard_generate``, the same
-    ``importlib.util.spec_from_file_location`` dynamic load the original
-    ``dashboard_drift_check.py`` already used (Boundaries: preserve, don't
-    redesign). WHICH file is the caller's call, and it must never be one from
-    the tree being judged (``locate_checkout_script``, Story 40.1).
-
-    Sole caller since Story 6.9: ``gather_check_layout`` used to share this
-    helper via its own ``_load_check_layout`` (dynamically loading
-    ``check_layout.py`` to reuse its assertions), but that origin file was
-    deleted and its logic ported into this module as permanent code -- and
-    that ported code was itself deleted on 2026-09-14, once the retired
-    console made it unreachable. There is nothing left for it to load. This
-    helper's own hardening was originally consolidated from two near-copies
-    that had already drifted (only one had the ``sys.path``/``sys.modules``
-    guards below); kept as ONE helper rather than trimmed back to inline
-    code, since a future gather reusing another station's script the same
-    way ``gather_dashboard_drift`` reuses ``generate.py`` would need it again.
+    """``exec_module`` the Python file at ``path`` and return it -- the loader
+    behind ``_load_dashboard_generate`` (``scripts/fleet_scan.py``) and
+    ``_tickets_script`` (``tickets.py``). WHICH file is the caller's call, and
+    it must never be one from the tree being judged
+    (``locate_checkout_script``, Story 40.1).
 
     Three things this adds over a bare ``exec_module``, each guarding the
     Doctor PROCESS from a file it does not own:
 
-    * ``sys.path`` is snapshotted and restored. ``generate.py`` does an
-      unguarded ``sys.path.insert(0, REPO_ROOT/"scripts")`` at import time --
-      harmless in the one-shot script this was ported from, but here it
-      permanently prepends an ARBITRARY ``target``'s ``scripts/`` to Doctor's
-      import path and grows it on every call, so a later import inside Doctor
-      could resolve against a foreign tree.
+    * ``sys.path`` is snapshotted and restored. A loaded script may
+      ``sys.path.insert`` at import time, which would grow Doctor's import path
+      on every call, so a later import inside Doctor could resolve against a
+      foreign tree.
     * A half-initialised module is not left behind in ``sys.modules`` when
       ``exec_module`` raises.
     * ``SystemExit`` is converted to a plain ``Exception``. A foreign file is
       free to call ``sys.exit()`` at import; ``SystemExit`` is a
       ``BaseException``, so ``degrade_on_exception`` -- which documents that
       it deliberately never catches one -- would let it escape the gather and
-      break ``gather_dashboard_drift``'s own "never a raised exception"
-      contract. The since-deleted ``_load_data_js`` made the same conversion
-      for the same reason; the loader had been left out. ``KeyboardInterrupt``
-      is NOT converted.
+      break a gather's own "never a raised exception" contract.
+      ``KeyboardInterrupt`` is NOT converted.
     """
     if not path.is_file():
         raise FileNotFoundError(f"{path} not found")

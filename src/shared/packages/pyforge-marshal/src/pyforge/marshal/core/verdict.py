@@ -39,7 +39,7 @@ project-derived seed path was omitted. Story 1.4's real codes
 for the same reason as their ``core/policy.py`` counterparts: a malformed
 slug or an unknown project means Marshal cannot determine what to
 provision, not that a gate failed. ``MRS-INIT-003``/``MRS-INIT-004``
-classify ``Verdict.ERROR``: a marker/symlink desync or a failed
+classify ``Verdict.ERROR``: a mismatched top-level link or a failed
 ``git``/filesystem operation means a real provisioning step was attempted
 (or correctly refused) and did not converge, a stronger failure than
 "could not evaluate". ``MRS-INIT-005`` (Story 1.5: ``cli/init.py``'s
@@ -47,10 +47,10 @@ classify ``Verdict.ERROR``: a marker/symlink desync or a failed
 ``Verdict.ERROR`` as well: a real directory or file where a Tier-3 link belongs
 is a provisioning step correctly refused, not "could not evaluate". Story 1.6's
 ``cli/init.py::run_homes`` (``marshal homes``) adds ``MRS-HOMES-001`` (a
-home's or the main checkout's marker/symlink/branch-derived-slug agreement
-check failed), ``MRS-HOMES-002`` (a home's Tier-3 backlink realpath does not
-match its canonical store), and ``MRS-HOMES-003`` (a ``git``/filesystem
-operation failed while gathering state) -- all three classify
+home's or the main checkout's top-level link check failed),
+``MRS-HOMES-002`` (a home's Tier-3 backlink realpath does not match its
+canonical store), and ``MRS-HOMES-003`` (a ``git``/filesystem operation failed
+while gathering state) -- all three classify
 ``Verdict.ERROR``, the same tier as ``MRS-INIT-003/004/005``: a real
 isolation check ran and found (or could not complete) a real violation, not
 "could not evaluate". Story 1.7's ``cli/init.py::run_preflight``
@@ -1088,7 +1088,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # Story 22.7 (fleet-wide drain, FR-193 CAP-7). Only the two codes that
     # make a campaign unrunnable at all are ERROR -- an unnamed/unknown mode
     # and an unresolvable repo root. Everything else is a per-station report
-    # over a campaign that keeps going: a station whose ledger will not read,
+    # over a campaign that keeps going: a station whose tickets will not read,
     # a blocked story skipped or left in backlog, a busy station, a failed
     # supervisor spawn, an unreadable override file, a lost cycle journal.
     # A per-dispatch refusal that is NOT liveness (a missing spec, an
@@ -1135,7 +1135,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # above (MRS-DISP-001..008), not the per-station relay tier.
     "MRS-DISP-032": Verdict.ERROR,
     # `--station` naming a slug that is not among the live pyforge stations,
-    # `--stories` given without `--station`, and the tracked ledger being
+    # `--stories` given without `--station`, and the station's ticket feed being
     # unreadable while validating a fresh `--stories` sequence all make the
     # invocation a no-op before anything is provisioned -- the same ERROR
     # tier as MRS-DRAIN-010/011/012 above, not the per-station report tier.
@@ -1289,7 +1289,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # here would violate the story's own "never blocking a seed on a missing
     # optional instrument".
     "MRS-PREFLIGHT-015": Verdict.WARN,
-    # Story 126.1 (DW-marshal-114-3-2): 016, the Tier-3 feed stale against the tracked ledger, is a WARN finding.
+    # Story 126.1 (DW-marshal-114-3-2): 016, the Tier-3 feed stale against the ticket tree, is a WARN finding.
     "MRS-PREFLIGHT-016": Verdict.WARN,
     # Marshal Story 139.10 (CAP-311): `core.standalone` or `bmad.workspace` set on the checkout is reported.
     "MRS-PREFLIGHT-017": Verdict.WARN,
@@ -1429,7 +1429,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # refused (or is parked in prose, or already landed), so the plan exits
     # like the refusal it foresees. 002-004 report what a drain would do
     # anyway or what only reorders it: WARN, exit 0. 005 is UNEVALUABLE for
-    # the reason MRS-DRAIN-003's ledger read is not an ERROR: the station's
+    # the reason MRS-DRAIN-003's ticket read is not an ERROR: the station's
     # plan could not be computed, which is never a clean plan.
     "MRS-DRAINPLAN-001": Verdict.ERROR,
     "MRS-DRAINPLAN-002": Verdict.WARN,

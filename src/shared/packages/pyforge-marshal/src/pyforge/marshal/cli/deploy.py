@@ -2190,9 +2190,9 @@ def run_reconcile_completions(
     if not project_slug or not policy.is_valid_project_slug(project_slug):
         return _emit(args, "deploy reconcile-completions", data, findings, _render_text_reconcile_completions)
 
-    # Marshal Story 139.6 (CAP-229): the station's tickets, read through `pyforge.core.ticket_tree` (no process), stand
-    # where the tracked ledger did. The mark never touches the operator's checkout. AD-5: no run journal, no
-    # `state.json`, no `HarnessPort` call at all.
+    # Marshal Story 139.6 (CAP-229): the station's tickets are read through `pyforge.core.ticket_tree` (no process).
+    # The mark never touches the operator's checkout. AD-5: no run journal, no `state.json`, no `HarnessPort` call
+    # at all.
     try:
         tickets = {row.ref: row for row in ticket_tree.read_statuses(root, project_slug)}
     except (ticket_tree.TicketTreeError, planning_store.PlanningStoreError) as exc:

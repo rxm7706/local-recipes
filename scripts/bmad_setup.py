@@ -7,8 +7,8 @@ v7's ``bmad`` skill sets up ``_bmad/`` with ``scripts/setup.py``. Two things mak
 setup asks its config questions unless an answers file is given, and it rebuilds ``_bmad/scripts/`` from the skill
 whenever that folder holds anything beyond setup's own scripts, so it removes the estate's scripts there. This step:
 
-1. finds the ``bmad`` skill by name in ``.agents/skills/``, ``.claude/skills/`` or ``.devin/skills/`` (a link is
-   followed, so the skill may sit in any of them);
+1. reads the ``bmad`` skill from ``.agents/skills/``, the one real skill tree (a harness folder holds only links to
+   it and is not read);
 2. keeps the bytes and mode of each script ``docs/governance/bmad-estate-scripts.toml`` lists, from the working
    tree, else from ``HEAD``;
 3. runs the skill's ``scripts/setup.py`` with this interpreter (setup needs nothing beyond the standard library, so
@@ -30,7 +30,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_ROOTS = (".agents/skills", ".claude/skills", ".devin/skills")
+SKILL_ROOT = ".agents/skills"
 ANSWERS = "docs/governance/bmad-setup-answers.toml"
 ESTATE_SCRIPTS = "docs/governance/bmad-estate-scripts.toml"
 
@@ -40,12 +40,11 @@ class CouldNotRun(Exception):
 
 
 def bmad_skill_dir(root: Path) -> Path:
-    """The ``bmad`` skill's folder, found by name in the skill roots; ``is_file`` follows a link."""
-    for skill_root in SKILL_ROOTS:
-        candidate = root / skill_root / "bmad"
-        if (candidate / "SKILL.md").is_file():
-            return candidate
-    raise CouldNotRun(f"no `bmad` skill under {', '.join(SKILL_ROOTS)}")
+    """The ``bmad`` skill's folder under the real skill tree."""
+    candidate = root / SKILL_ROOT / "bmad"
+    if (candidate / "SKILL.md").is_file():
+        return candidate
+    raise CouldNotRun(f"no `bmad` skill under {SKILL_ROOT}")
 
 
 def listed_scripts(root: Path) -> list[str]:

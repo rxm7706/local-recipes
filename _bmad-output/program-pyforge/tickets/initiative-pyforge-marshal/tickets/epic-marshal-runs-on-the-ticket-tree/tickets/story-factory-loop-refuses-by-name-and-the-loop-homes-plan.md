@@ -4,7 +4,7 @@ type: chore
 ticket: 7
 created: '2026-12-12'
 status: done
-story: 139-7-factory-spin-refuses-by-name-and-the-loop-homes-are-parked
+story: 139-7-factory-loop-refuses-by-name-and-the-loop-homes-are-parked
 spec: spec-pyforge-marshal
 difficulty: 'medium'
 review_loop_iteration: 1
@@ -101,7 +101,7 @@ and `marshal status` give each home `home_state: "parked"` and the reason; `mars
 of the story-feed check and its Tier-3 drift check; `marshal config --write-harness-policy` refuses with the same code.
 The Tier-3 paths of `factory loop`, the supervisor and retire answer through `pyforge.core.planning_store.execution_dir`.
 
-Ledger key: `139-7-factory-spin-refuses-by-name-and-the-loop-homes-are-parked`. Type / Effort / Deps: chore / M /
+Ledger key: `139-7-factory-loop-refuses-by-name-and-the-loop-homes-are-parked`. Type / Effort / Deps: chore / M /
 steward:S-164.8 (done on this tree). Flag: none (a chore).
 
 ### Readings this Story makes

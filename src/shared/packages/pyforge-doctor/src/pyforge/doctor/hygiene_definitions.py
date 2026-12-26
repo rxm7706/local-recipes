@@ -136,9 +136,10 @@ _CONVENTIONAL_FILENAME_GLOBS = (
     "implementation-readiness-report-*.md",
     ".bmad-config*.toml",
     # Doctor Story 83.8: the initiative ticket beside its folder's files, and
-    # a fold's re-key map.
+    # a fold's re-key map. A retirement map sits where a re-key map does.
     "initiative-*.md",
     "rekey-*.md",
+    "retired-*.md",
 )
 
 #: Directory names whose CONTENTS are conventional regardless of filename --

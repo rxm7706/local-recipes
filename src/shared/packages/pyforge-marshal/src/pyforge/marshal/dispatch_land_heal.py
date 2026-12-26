@@ -114,7 +114,7 @@ def try_heal_dispatch_land_merge(
     merges against (Story 59.1). ``base`` stays the local branch the local-merge fallback merges
     into and pushes. ``probe_ref`` defaults to ``base``'s full ref. Every git read of ``base`` or
     ``head_branch`` names ``refs/heads/<branch>``, so a tag of the same name cannot stand in
-    (Story 61.1). Only the landing project's own sprint ledger and append-only Spec memlogs
+    (Story 61.1). Only the landing project's own deferred-work ledger and append-only Spec memlogs
     (``.memlog.md``, Story 78.1) are mechanical; any other conflicted path, and any memlog that
     is not append-only on both sides, escalates by name.
 
