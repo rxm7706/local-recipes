@@ -2076,13 +2076,12 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
                 ".claude/**",
                 ".github/copilot-instructions.md",
                 "_bmad/**",
-                "archive/**",
                 "docs/**",
                 "scripts/**",
                 "src/**",
             ),
             "marshal Story 114.2 (spec-pyforge-marshal:CAP-229): every path, file name and `*_check` name a live "
-            "capability of marshal's SPEC.md carries must resolve in `git ls-files` at the root; these are the trees "
+            "capability of marshal's initiative carries must resolve in `git ls-files` at the root; these are the trees "
             "those names resolve in",
         ),
         "src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
@@ -2179,23 +2178,18 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "marshal Story 139.17: read_state reads the checkout's seed state from the root, and the seeded regions "
             "of .gitignore and README.md are compared with their templates",
         ),
-        "src/shared/packages/pyforge-marshal/tests/unit/test_spin_live_tree.py": (
+        "src/shared/packages/pyforge-marshal/tests/unit/test_loop_run_live_tree.py": (
             (
                 "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
                 "_bmad-output/policy-defaults.toml",
             ),
-            "marshal Stories 3.11 and 116.4: spin renders marshal's tracked policy, in its initiative folder, and the "
+            "marshal Stories 3.11 and 116.4: a loop run reads marshal's tracked policy, in its initiative folder, and the "
             "wire layer reads the repo default at the root",
         ),
         "src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py": (
             ("_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/upstream-register.json",),
             "marshal Story 139.8: initiative_dir names marshal's initiative folder, where the tracked upstream "
             "register is read",
-        ),
-        "src/shared/packages/pyforge-marshal/tests/unit/test_v6_switch_launcher_absent_live_tree.py": (
-            ("scripts/bmad-loop-worktree",),
-            "marshal Story 139.17: git ls-files at the root proves the retired launcher and its two test modules are "
-            "untracked (they match nothing tracked by design) and the surviving sibling is tracked",
         ),
     },
     "mason_live": {
