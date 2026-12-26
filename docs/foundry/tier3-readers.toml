@@ -611,13 +611,6 @@ entry = "scribe graph compile"
 evidence = "src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:159 -- name in the skip-directory set for the file walk; skipping a missing dir is a no-op"
 
 [[reader]]
-path = "src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/__init__.py"
-touch = "inert"
-handling = "inert"
-entry = "library docstring"
-evidence = "src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/__init__.py:9 -- docstring on the draft/promote path of deferrals; no code"
-
-[[reader]]
 path = "src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py"
 touch = "both"
 handling = "degrades"

@@ -76,11 +76,11 @@ source = "team-memory:stop-only-the-processes-you-started"
 why = "stop only a process you started, by its process id"
 
 [[forbidden_allow]]
-id = "retired-launcher"
-command = "scripts/bmad-switch"
+id = "shared-launcher"
+command = "scripts/shared-launcher"
 match = "word"
 source = "agents-md:Address BMAD projects deliberately"
-why = "the retired launcher moves shared state"
+why = "the launcher moves shared state"
 
 [[guard]]
 id = "git-hooks"
@@ -191,7 +191,7 @@ def _dirty_home(home: Path, root: Path) -> None:
     )
     _json(
         root / ".claude" / "settings.local.json",
-        {"permissions": {"allow": ['Bash(pkill -f "tail -f")', "Bash(scripts/bmad-switch pyforge-herald *)"]}},
+        {"permissions": {"allow": ['Bash(pkill -f "tail -f")', "Bash(scripts/shared-launcher pyforge-herald *)"]}},
     )
     _json(
         home / ".gemini" / "antigravity-cli" / "settings.json",

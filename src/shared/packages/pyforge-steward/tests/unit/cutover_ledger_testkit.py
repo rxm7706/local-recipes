@@ -1,7 +1,7 @@
 """The notation the capability-ledger tests write a fixture's capabilities in, one line each.
 
-``- **CAP-2 — all IO is catalog-declared.** (ready 2026-10-18)`` is a capability with its number, its handle and its
-marker; ``pap:`` or ``daf:`` before ``CAP`` is an id space of its own. The tests turn each into a requirement line of an
+``- **CAP-<n> — <handle>.** (ready 2026-10-18)`` is a capability with its number, its handle and its marker; ``pap:`` or
+``daf:`` before ``CAP`` is an id space of its own. The tests turn each into a requirement line of an
 initiative ticket and a row of the capability id map.
 """
 

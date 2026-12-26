@@ -34,7 +34,7 @@ def _load_next_rehearsal_argv() -> list[str]:
     raise AssertionError(f"{unit_path.name} assigns no NEXT_REHEARSAL_ARGV literal")
 
 
-# Story 165.5: the companion sits where the fold (Story 164.4) left it, reached through the resolver.
+# Story 165.5: the companion is reached through the resolver.
 RUNBOOK_RELATIVE = (
     planning_store.initiative_dir(Path(), "steward") / "pyforge-steward" / "release-cadence.md"
 ).as_posix()

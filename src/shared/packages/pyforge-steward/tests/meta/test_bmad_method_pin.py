@@ -1,9 +1,9 @@
 """Story 164.5 (STEWRD-CAP-196): the ``bmad-method`` pin, its policy row and the lock name one v7 line.
 
-The move to BMAD v7 lifts the cap below 7 that Story 100.8 set. ``pixi.toml`` declares the package at two sites, the
+``pixi.toml`` declares the package at two sites, the
 ``python`` feature and the ``local-recipes`` feature; the pin policy holds it in those two features; and the lock
-gives every environment that composes ``python`` one version. The operator ruled a ceiling below 8 after the lift
-(2026-12-07 (ac), 'Yes, cap below 8 (Recommended)'), 7.2.1 as the move's target (2026-12-11 (by)), and conda-forge
+gives every environment that composes ``python`` one version. The operator ruled a ceiling below 8
+(2026-12-07 (ac), 'Yes, cap below 8 (Recommended)'), 7.2.1 as the floor (2026-12-11 (by)), and conda-forge
 ``bmad-method`` 7.3.0 as the installer to lock (2026-12-23).
 
 ``pin_policy_check.py`` asks only that a capped declaration has a policy row. This module holds what it does not:

@@ -83,7 +83,7 @@ ST = "pyforge-steward"
 
 #: One ticket per row, `(ref, title, status, after, description)`. The ref is `<epic id>.<entry id>`; `status` `None`
 #: writes no story file and no plan (the script's `planned`), `"backlog"` a story file and no plan, any other a plan
-#: with that status. `description` is the entry table's copy of the v6 block, where effort, FR/AD and aliases are read.
+#: with that status. `description` is the entry table's text, where effort, FR/AD and aliases are read.
 _ROWS: list[tuple] = [
     ("1.1", "Story One", "done", (), "**FR/AD:** FR-1 \u2022 **Effort:** S \u2022 **Deps:** \u2014"),
     (
@@ -346,7 +346,7 @@ def test_effort_fr_ad_and_deps_come_from_the_entry(tmp_path: Path) -> None:
     res = SprintLedgerQueryEngine(root_dir=tmp_path).query()
     by_id = {s.story_id: s for s in res.stories}
     assert set(by_id) == {"1.1", "1.2"}
-    # The deps are the entry's `after`, never the Deps text of its copy of the v6 block.
+    # The deps are the entry's `after`, never the Deps text of its description.
     assert (by_id["1.1"].deps, by_id["1.1"].effort, by_id["1.1"].fr_ad) == ([], "S", "FR-9")
     assert (by_id["1.2"].deps, by_id["1.2"].effort, by_id["1.2"].fr_ad) == (["1.1"], None, None)
 
@@ -1089,7 +1089,7 @@ def test_resolve_running_corroborates_the_reachable_station_only(tmp_path: Path)
         {
             "data": {
                 "projects": [
-                    {"slug": "pyforge-atlas", "pattern": "bmad-build-auto", "status": "running"},
+                    {"slug": "pyforge-atlas", "pattern": "bmad-agent-dev", "status": "running"},
                     {"slug": "pyforge-warden", "pattern": None, "status": "idle"},
                 ]
             }
@@ -1134,11 +1134,11 @@ def test_fetch_running_stations_reads_pattern_and_status(tmp_path: Path) -> None
             "data": {
                 "projects": [
                     {"slug": "a", "pattern": "bmad-loop", "status": "in-progress"},
-                    {"slug": "b", "pattern": "bmad-build-auto", "status": "finished"},
+                    {"slug": "b", "pattern": "bmad-agent-dev", "status": "finished"},
                     {"slug": "c", "pattern": None, "status": "idle"},
                     {"slug": "d", "pattern": "bmad-loop"},  # missing status -- never active
                     {"slug": "e", "pattern": "bmad-loop", "status": ""},  # empty status -- never active
-                    {"slug": "f", "pattern": "bmad-build-auto", "status": "paused"},  # an explicit active word
+                    {"slug": "f", "pattern": "bmad-agent-dev", "status": "paused"},  # an explicit active word
                 ]
             }
         }
@@ -1223,7 +1223,7 @@ def test_duty_resolves_running_fact_and_reports_running_when_confirmed(
         {
             "data": {
                 "projects": [
-                    {"slug": ST, "pattern": "bmad-build-auto", "status": "running"},
+                    {"slug": ST, "pattern": "bmad-agent-dev", "status": "running"},
                 ]
             }
         }
@@ -1315,8 +1315,8 @@ def test_next_reproduces_the_0800z_fleet_scenario(tmp_path: Path) -> None:
             "data": {
                 "projects": [
                     {"slug": "pyforge-doctor", "pattern": "bmad-loop", "status": "in-progress"},
-                    {"slug": "pyforge-marshal", "pattern": "bmad-build-auto", "status": "running"},
-                    {"slug": "pyforge-steward", "pattern": "bmad-build-auto", "status": "running"},
+                    {"slug": "pyforge-marshal", "pattern": "bmad-agent-dev", "status": "running"},
+                    {"slug": "pyforge-steward", "pattern": "bmad-agent-dev", "status": "running"},
                 ]
             }
         }
@@ -1392,9 +1392,8 @@ _PLAN_FIELD = re.compile(r"^(ticket|status):\s*['\"]?([^'\"\n]*?)['\"]?\s*$", re
 
 
 def _store_counts(initiative: Path) -> "tuple[int, int, collections.Counter]":
-    """The `[[epic]]` and `[[entry]]` tables of one initiative, read as `scripts/bmad_v7_verify.py` reads them for its
-    `epics` and `entries` counts, and the status of each entry's plan read from the plan's own frontmatter. One
-    difference: a sliced epic whose `tickets.toml` is lost fails here, where that script reads it as empty."""
+    """The `[[epic]]` and `[[entry]]` tables of one initiative, counted, and the status of each entry's plan read from
+    the plan's own frontmatter. A sliced epic whose `tickets.toml` is lost fails here."""
     import tomllib
 
     tickets = initiative / "tickets"

@@ -70,7 +70,7 @@ class RecordingRunner:
 def _journal_with_moves() -> dict:
     return {
         "moves": [
-            {"package": "bmad-method", "from": "6.12.0", "to": "6.12.2", "feature": "*"},
+            {"package": "bmad-method", "from": "7.2.1", "to": "7.3.0", "feature": "*"},
             {"package": "bmad-loop", "from": "0.11.0", "to": "0.12.0", "feature": "*"},
             {"package": "caveman-installer", "from": "1", "to": "2", "feature": "*"},
             {"package": "pre-commit", "from": "1", "to": "2", "feature": "*"},
@@ -182,20 +182,20 @@ def test_probe_never_writes_on_realize_path(tmp_path: Path, flag_provider) -> No
 
 
 def test_manifest_stale_probe(tmp_path: Path) -> None:
-    manifest_dir = tmp_path / "_bmad" / "_config"
+    manifest_dir = tmp_path / "_bmad" / "demo"
     manifest_dir.mkdir(parents=True)
-    manifest_dir.joinpath("manifest.yaml").write_text("installation:\n  version: 6.12.0\n", encoding="utf-8")
+    manifest_dir.joinpath("manifest.yaml").write_text("installation:\n  version: 7.2.1\n", encoding="utf-8")
     row = {
         "env": "pyforge-guild",
         "probe": {
             "expect": "locked-version",
-            "path": "_bmad/_config/manifest.yaml",
+            "path": "_bmad/demo/manifest.yaml",
             "key": "installation.version",
         },
     }
 
     def fake_locked(root: Path, env: str, package: str, platform: str) -> str | None:
-        return "6.12.2"
+        return "7.3.0"
 
     monkeypatch = pytest.MonkeyPatch()
     monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", fake_locked)
@@ -292,15 +292,15 @@ def test_realize_failed_step_marks_failed(tmp_path: Path) -> None:
 
 
 def test_probe_locked_version_file_live(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    manifest_dir = tmp_path / "_bmad" / "_config"
+    manifest_dir = tmp_path / "_bmad" / "demo"
     manifest_dir.mkdir(parents=True)
-    manifest_dir.joinpath("manifest.yaml").write_text("installation:\n  version: 6.12.2\n", encoding="utf-8")
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.2")
+    manifest_dir.joinpath("manifest.yaml").write_text("installation:\n  version: 7.3.0\n", encoding="utf-8")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.3.0")
     row = {
         "env": "pyforge-guild",
         "probe": {
             "expect": "locked-version",
-            "path": "_bmad/_config/manifest.yaml",
+            "path": "_bmad/demo/manifest.yaml",
             "key": "installation.version",
         },
     }
@@ -608,8 +608,7 @@ def test_realize_without_yes_prints_the_bmad_row_from_the_lock_and_the_module_se
 
 
 def test_the_bmad_probe_reads_the_core_tools_record(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Story 165.2: v7 writes no ``_bmad/_config/manifest.yaml``; the register's bmad-method probe reads ``[bmod]
-    version`` of the core-tools skill's ``bmod.toml`` and compares it with the locked conda version."""
+    """Story 165.2: the register's bmad-method probe reads ``[bmod] version`` of the core-tools skill's ``bmod.toml`` and compares it with the locked conda version."""
     row = yaml.safe_load((REPO_ROOT / "docs/governance/realization-register.yaml").read_text(encoding="utf-8"))
     bmad = next(r for r in row["rows"] if r["package"] == "bmad-method")
     assert bmad["probe"] == {
@@ -633,7 +632,7 @@ def test_the_bmad_probe_reads_the_core_tools_record(tmp_path: Path, monkeypatch:
     [
         (".agents/skills/bmod-core-tools/bmod.toml", b'[bmod\nversion = "7.2.1"\n'),
         (".agents/skills/bmod-core-tools/bmod.toml", b'[bmod]\nversion = "caf\xe9"\n'),
-        ("_bmad/_config/manifest.yaml", b"installation: [not a mapping\n"),
+        ("_bmad/demo/manifest.yaml", b"installation: [not a mapping\n"),
     ],
     ids=["toml-that-does-not-parse", "toml-that-is-not-utf-8", "yaml-that-does-not-parse"],
 )

@@ -1575,7 +1575,7 @@ def real_derivation() -> dict[str, JobReads]:
 # it is declared, and a stale declaration fails too); every declared glob goes through the same
 # fire check as a derived read. A declaration only adds inputs.
 
-# The planning store is the program tree (Story 164.3's conversion); a project's README.md stays beside it
+# The planning store is the program tree; a project's README.md stays beside it
 # (Story 165.5).
 _PLAN = ("_bmad-output/program-pyforge/**", "_bmad-output/projects/*/README.md")
 _PYTHON_TREES = ("src/**", "scripts/**", ".agents/scripts/**")
@@ -1845,8 +1845,8 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-core/tests/unit/test_league_measure_reads_the_tracked_catalog.py": (
             ("_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/measure-catalog.md",),
             "marshal Story 117.1 (spec-pyforge-core:CAP-14): validate_measure_cite reads steward's tracked measure "
-            "catalog from the root it is handed; the fold moved the catalog into the steward initiative's companions "
-            "folder (steward Story 165.11)",
+            "catalog from the root it is handed; the catalog is one of the steward initiative's companions "
+            "(steward Story 165.11)",
         ),
         "src/shared/packages/pyforge-core/tests/unit/test_ticket_tree_reads_the_tracked_store.py": (
             ("_bmad/method/scripts/**", "_bmad-output/program-pyforge/**"),
@@ -2278,12 +2278,12 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 168.2: load_policy reads the policy file from the root it is handed, and the check reads the "
             "checkout's tracked .claude/settings.json as the project layer of Claude Code's settings",
         ),
-        # Story 122.3 (STEWRD-CAP-179): steward's SPEC.md, oracle-map.md and contract.md,
-        # CHAIN-STANDARD.md and every live Spec, globbed at the root; since the fold, all in the program tree.
+        # Story 122.3 (STEWRD-CAP-179): steward's ticket, oracle-map.md and contract.md, and CHAIN-STANDARD.md, all in the
+        # program tree.
         "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py": (
             ("_bmad-output/program-pyforge/**",),
-            "Story 165.5: the steward Spec's archived SPEC.md, its companions, the guild's CHAIN-STANDARD.md and "
-            "every archived Spec, reached through the planning store at the root",
+            "Story 165.5: steward's initiative ticket and its companions and the guild's CHAIN-STANDARD.md, reached "
+            "through the planning store at the root",
         ),
         # Story 158.1 (STEWRD-CAP-165; Story 156.6's checks folded in): every MCP config is read from the
         # root's index, with the packaged harness profiles that gate it and Story 158.5's recorded Devin answer.
@@ -3200,7 +3200,7 @@ def test_a_filter_naming_only_the_real_tree_fails_the_meta_test(workflow_text: s
 # arrays and the conda-forge-expert net must fire on it.
 _CFE_NET_REL = ".github/workflows/cfe-regression-net.yml"
 _ESTATE_SKILL = "conda-forge-expert"  # an estate skill (estate-skills.toml): mason's, on the CFE surface
-_LOCKED_SKILL = "bmad-build"  # a locked BMAD skill (skills-lock.json), of steward's module set
+_LOCKED_SKILL = "bmad-review"  # a locked BMAD skill (skills-lock.json), of steward's module set
 _SKILL_EDIT_JOBS = ("mason_live", "steward_live")  # the owning stations' live halves
 
 

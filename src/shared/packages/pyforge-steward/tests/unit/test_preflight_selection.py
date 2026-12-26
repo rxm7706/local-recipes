@@ -664,7 +664,7 @@ def oracle_selection(repo: Path, tmp_path: Path) -> set[str]:
         {"src/shared/packages/django-herald/src/x.py": "x\n"},
         {"scripts/lint_types.py": "# touched\n"},
         # Story 164.11: one commit changes a file of an estate skill and one of a locked skill.
-        {".agents/skills/conda-forge-expert/SKILL.md": "x\n", ".agents/skills/bmad-build/SKILL.md": "x\n"},
+        {".agents/skills/conda-forge-expert/SKILL.md": "x\n", ".agents/skills/bmad-review/SKILL.md": "x\n"},
     ],
     ids=[
         "marshal",
@@ -1520,7 +1520,7 @@ def test_preflight_ci_skips_lint_types_through_its_changes_job_for_a_recipes_onl
 def test_a_skill_edit_selects_the_cfe_net_and_a_planted_harness_filter_does_not(tmp_path: Path) -> None:
     """Steward Story 164.11: an edit of the skill's real folder selects the net's pull-request lane; the same edit
     under a filter planted below the harness link (the old `.claude/skills/<skill>/**`) selects none."""
-    files = {".agents/skills/conda-forge-expert/SKILL.md": "x\n", ".agents/skills/bmad-build/SKILL.md": "x\n"}
+    files = {".agents/skills/conda-forge-expert/SKILL.md": "x\n", ".agents/skills/bmad-review/SKILL.md": "x\n"}
     (tmp_path / "real").mkdir()
     (tmp_path / "planted").mkdir()
     assert "test-ci-meta" in selected_tasks(select(make_repo(tmp_path / "real", files)))
@@ -1547,9 +1547,9 @@ def _select_for_a_link(tmp_path: Path, folder: str, skill: str) -> list[prefligh
 
 
 @pytest.mark.usefixtures("workflow_changes_bash")
-@pytest.mark.parametrize("skill", ["bmad-build", "bmad-agent-po", "conda-forge-expert", "pyforge-scribe"])
+@pytest.mark.parametrize("skill", ["bmad-nobody", "bmad-agent-po", "conda-forge-expert", "pyforge-scribe"])
 def test_a_devin_link_selects_the_lanes_its_claude_twin_selects(tmp_path: Path, skill: str) -> None:
-    """Steward Story 173.4: a name outside the tree (``bmad-build``), a persona, the recipe skill, a station skill."""
+    """Steward Story 173.4: a name outside the tree (``bmad-nobody``), a persona, the recipe skill, a station skill."""
     claude = _select_for_a_link(tmp_path / "claude", ".claude/skills", skill)
     devin = _select_for_a_link(tmp_path / "devin", ".devin/skills", skill)
 

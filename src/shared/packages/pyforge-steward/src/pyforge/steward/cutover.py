@@ -180,8 +180,8 @@ def running_loop_states(home: Path | None = None, repo_root: Path | None = None)
     """Every state file that does not show its loop over, sorted.
 
     Read under the loop home (``home``, else ``BMAD_LOOP_HOME_ROOT``, else ``~/.bmad-loops``) and, when
-    ``repo_root`` is given, under that checkout's own ``.bmad-loop/runs/`` -- where a bare ``bmad-loop`` or
-    ``bmad-build-auto`` run keeps its state. bmad-loop's run state carries ``finished`` / ``stopped`` /
+    ``repo_root`` is given, under that checkout's own ``.bmad-loop/runs/`` -- where a bare ``bmad-loop``
+    run keeps its state. bmad-loop's run state carries ``finished`` / ``stopped`` /
     ``crashed`` and no ``status`` key, so a run is running until one of those is true; a paused run counts,
     since it resumes, and so does a run whose engine died without marking it. Any other ``state.json`` is
     read by its ``status`` / ``state`` word.

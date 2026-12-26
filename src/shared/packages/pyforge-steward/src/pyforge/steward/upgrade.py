@@ -1,4 +1,4 @@
-"""Steward's ``upgrade`` duty — moving BMAD and proving the move landed (Epic 14; on v7 since Story 165.1).
+"""Steward's ``upgrade`` duty — moving BMAD and proving the move landed (Epic 14).
 
 Story 165.1 / STEWRD-CAP-196 (with STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-14 and STEWRD-CAP-15 as amended): ``upgrade
 bmad-core`` moves BMAD by pinned refs. Its pre-flight (``--target REF``, report-only) reads the module set
@@ -19,18 +19,14 @@ setup laid for its module (Story 173.1), and holds the tree to the lock check, w
 update that moves a skill to a ref no row names stops there. An apply whose installs change nothing is a refusal
 (trap 12), never a green. ``_bmad/custom/**`` changes only by a rename the pre-flight named; the scripts
 ``docs/governance/bmad-estate-scripts.toml`` lists, which carry the estate's multi-project layers (CAP-11), keep their
-bytes. Skill Forge is a row like any other (CAP-15; operator ruling 2026-12-24, Story 173.1): the
-step that laid its folders from a conda package is retired. The 6.x installer drive, its release catalogs (archived under
-``data/bmad_core_releases/``, read by no steward code), the local-customization re-apply (STEWRD-CAP-16)
-and the shim retirement (STEWRD-CAP-17) are gone: v7 keeps no manifest, ships no shims, and its package
-carries no skill source to merge against.
+bytes. Skill Forge is a row like any other (CAP-15; operator ruling 2026-12-24, Story 173.1).
 
 Story 14.4 / CAP-12: report-only pin fan-out enumeration for a bmad-method or
 bmad-loop version change — every known pin site with moved/not-moved status, the
 module set's BMAD-METHOD ref among them since Story 165.1. Foreign-station sites
 (marshal, loop-home relays) are reported, never edited.
 
-Story 14.5 / CAP-13, on v7 since Story 165.2 (STEWRD-CAP-196): post-apply prove-landed — one command judges the lock
+Story 14.5 / CAP-13 (Story 165.2, STEWRD-CAP-196): post-apply prove-landed — one command judges the lock
 against the folders (``scripts/skill_lock_check.py``), the render of every override
 (``scripts/bmad_override_check.py``), the ticket store (``tickets.py status`` on the program and on each initiative)
 and, for each loop home ``marshal homes`` lists, marshal's own answer, then reports a single verdict. A home marshal
@@ -96,7 +92,7 @@ WORKED_EXAMPLE_LOOP_HOME_COUNT = 8
 # The state ``marshal homes`` gives a home while the loop homes are parked (marshal Story 139.7):
 # the value of the ``home_state`` key of a home's row. Steward reads marshal's answer and never imports marshal.
 _HOME_STATE_PARKED = "parked"
-# The companion sits where the fold (Story 164.4) left it, reached through the resolver (Story 165.5).
+# The companion is reached through the resolver (Story 165.5).
 _INSTALL_MATRIX_REL = planning_store.initiative_dir(Path(), "steward") / "pyforge-steward" / "install-matrix.md"
 # Matrix table native URL for bmad-loop (uv-from-git class). Mirrors the
 # install-matrix.md `bmad-loop` row verbatim — the two move together (DW-FU-15-4-3).
@@ -2351,8 +2347,8 @@ MarshalCommandRunner = Callable[[Sequence[str], Path], subprocess.CompletedProce
 # so steward reads it from doctor's command by exit code -- the task runs ``python -m pyforge.doctor.sources
 # bmad-drift``, whose exit is ``exit_code_for(factory.gather(...))`` -- and never imports ``pyforge.doctor`` (Story
 # 123.2, STEWRD-CAP-182). The steward env does not ship doctor either: the 2026-09-06 prove-landed FAILed
-# on that import alone (failure-modes trap 15). Since Story 165.2 the prove-landed gate no longer runs it: it judges
-# the 6.x factory documents, and the v7 gate's rows are the lock, the overrides and the store.
+# on that import alone (failure-modes trap 15). The prove-landed gate does not run it: that gate's rows are the lock,
+# the overrides and the store.
 _BMAD_DRIFT_TASK_ARGV: tuple[str, ...] = (
     "pixi",
     "run",
@@ -2928,7 +2924,7 @@ def format_prove_landed(report: ProveLandedReport, *, as_json: bool) -> str:
 
 
 class UpgradeDuty:
-    """``steward upgrade …`` — Epic 14 (14.1–14.5), its ``bmad-core`` verb on v7 since Story 165.1."""
+    """``steward upgrade …`` — Epic 14 (14.1–14.5)."""
 
     name = "upgrade"
 
