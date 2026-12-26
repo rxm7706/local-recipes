@@ -266,7 +266,9 @@ and their lines to the session that kept this page. No note was typed.
 
 36. **Security reports.** Asked "Knowledge-packs product: where does someone report a security problem in it?", the
     operator chose "GitHub reports, 14 days (Recommended)", whose line read: "Private reports on this repository,
-    answered within 14 days. You turn the setting on." The setting is off until the operator turns it on.
+    answered within 14 days. You turn the setting on." The setting was off when the ruling was given. Later the same day the operator told the
+    lead session "Private vulnerability reporting has been turned on for local-recipes", and the GitHub API read
+    `enabled` as true.
 37. **Harness evidence.** "Leave in release 3 (Recommended)", whose line read: "Until then, claim outside only what
     release 1's three watched sessions show."
 38. **Speed.** Asked whether `check` must finish in under 5 seconds on a repository with a 5 MB lock file, "Yes, under

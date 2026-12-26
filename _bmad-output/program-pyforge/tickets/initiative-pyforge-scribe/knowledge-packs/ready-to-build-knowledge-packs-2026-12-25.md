@@ -21,8 +21,9 @@ the seven lines of the page's level 1 again. A Story whose wording has moved sin
 
 ## The first Story
 
-Story 69.1 lays the product's folder. It waits on one act first: the operator turns on GitHub private vulnerability
-reporting. Its `unknown` says so, and is cleared once the setting reads on. The command, from
+Story 69.1 lays the product's folder. Its one act is done: the operator turned on GitHub private vulnerability
+reporting on 2026-12-25 (ruling 36). The Story's `unknown` is cleared and it is no longer `hitl`; its description and
+verify are those approved. The command, from
 `marshal factory dispatch --help`, not yet run:
 
 ```bash
@@ -39,7 +40,6 @@ dispatches that release's Stories itself. The operator's words for it are not in
 
 | Story | Act | Who |
 |---|---|---|
-| Before 69.1 | Turn on GitHub private vulnerability reporting for this repository (ruling 36); it was off on 2026-12-25 | The operator |
 | 61.3 | A person who has not seen the product takes the task | The operator asks |
 | 62.3 | One watched session each on Claude Code, Cursor and Antigravity | The operator asks for each |
 | 70.2 | An agent session runs the rehearsal; the six comparisons are read and the record signed (ruling 39) | The operator signs |
