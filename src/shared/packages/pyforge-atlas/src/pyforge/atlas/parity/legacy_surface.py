@@ -3,8 +3,8 @@
 Q1's adopted default (ARCHITECTURE-SPINE AD-19):
 parity is proven by **exact row-count + value parity on the ``v_actionable_packages``-family views**,
 with timestamp/ordering-only diffs documented benign. This module freezes that
-family (the view discipline of cf-atlas-legacy
-``engineering-contracts.md`` § View discipline) and encodes the **AD-14 boundary**: B4 compares LEGACY-SURFACE
+family (the views conda-forge-expert's
+``scripts/conda_forge_atlas.py`` creates) and encodes the **AD-14 boundary**: B4 compares LEGACY-SURFACE
 outputs only — the B8/B9/B10 new-signal datasets (basilisk / release-velocity /
 migration-readiness) are NEVER parity-gated.
 

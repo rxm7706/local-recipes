@@ -5,8 +5,7 @@ description: >
   Use when running atlas pipelines, listing catalog datasets, or reading
   the station MCP surface. Invoke via `pyforge atlas …` (canopy:FR-13) — do not
   import pyforge.atlas internals. Do not use for conda-forge recipe
-  authoring (conda-forge-expert) or the legacy orchestrator skill
-  (cf-atlas-legacy). Do not use to author station personas; the persona
+  authoring (conda-forge-expert). Do not use to author station personas; the persona
   (bmad-agent-atlas) consults this skill.
 ---
 
@@ -45,12 +44,11 @@ Updated to 0.1.2 on 2026-12-16 by `skf-update-skill` at the same tier (steward S
 station contract to the v7 program store), from the source at `c2068b8b9b` and the tree as it stands: no export
 was added, moved or removed (the same 30 documented, 15 matched and 15 read by eye), and the contract is cited at
 its v7 ticket-tree path.
-This skill is **not** `cf-atlas-legacy`
-and does **not** replace `conda-forge-expert`.
+This skill does **not** replace `conda-forge-expert`.
 
 ## Description
 
-Kedro/Dagster/DuckDB data-pipeline migration of the `cf_atlas` orchestrator —
+Kedro/Dagster/DuckDB data-pipeline migration of the `conda_forge_atlas` orchestrator —
 the `pyforge.atlas` namespace package beside `pyforge.warden`
 [SRC:pyproject.toml:L8]. Atlas **provides data**; Warden uses it. Agents act
 through canopy:FR-13 grammar (`pyforge atlas …`) and canopy:FR-11 MCP
@@ -173,8 +171,7 @@ the package re-exports the `mcp/tools.py` functions they delegate to
 ## Usage
 
 Always invoke via `pyforge atlas …` from repo root. Do not
-`from pyforge.atlas import …` in other stations for station work. Do not
-point agents at `cf-atlas-legacy` for this package. Do not author recipes
+`from pyforge.atlas import …` in other stations for station work. Do not author recipes
 here — that remains `conda-forge-expert`.
 
 Exit codes (`contract.md` § *Exit codes*; the frozen domain is spec-pyforge-atlas:CAP-13):

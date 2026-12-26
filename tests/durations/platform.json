@@ -756,7 +756,7 @@
     "tests/test_marshal_loop_homes_portal.py::test_marshal_role_required": 0.0,
     "tests/test_marshal_loop_homes_portal.py::test_mcp_asgi_registers_marshal_watch_tool": 0.0,
     "tests/test_marshal_loop_homes_portal.py::test_portal_client_empty_root_is_empty_list": 0.0,
-    "tests/test_marshal_loop_homes_portal.py::test_portal_client_lists_only_marked_homes": 0.0,
+    "tests/test_marshal_loop_homes_portal.py::test_portal_client_lists_only_provisioned_homes": 0.0,
     "tests/test_marshal_loop_homes_portal.py::test_portal_client_without_declared_root_lists_nothing": 0.0,
     "tests/test_marshal_loop_homes_portal.py::test_view_uses_portal_client_only": 0.0,
     "tests/test_marshal_loop_homes_portal.py::test_watch_report_carries_each_callers_own_subject": 0.0,

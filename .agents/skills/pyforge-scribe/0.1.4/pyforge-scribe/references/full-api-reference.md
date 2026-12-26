@@ -89,7 +89,7 @@ stations and `src/platform/` do not import them: the CLI is the contract (§ *Us
   [AST:src/pyforge/scribe/cli.py:L415]
 - `index_build` — the `scribe index build` command; its options are the ones § *CLI* lists.
   [AST:src/pyforge/scribe/cli.py:L536]
-- `index_move_list() -> None` — the retired `scribe index move-list` command
+- `index_move_list() -> None` — the `scribe index move-list` command, which nothing is to be built on
   (spec-pyforge-scribe:CAP-34); it takes no option. [AST:src/pyforge/scribe/cli.py:L570]
 - `index_refresh` — the `scribe index refresh` command; its options are the ones § *CLI* lists.
   [AST:src/pyforge/scribe/cli.py:L614]

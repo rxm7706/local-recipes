@@ -11,8 +11,8 @@
 #
 # `endpoint_bases` carries EXACTLY the 22 override points, pinned as a
 # 19+1+2 STRUCTURE (review-pass P7, extended by Story 21.4): 19 LIVE
-# `resolve_*_urls` helpers (cf-atlas-legacy @ b18cbb5; spot-verified
-# against the live tree 2026-07-17), the RESERVED 20th, BASILISK_BASE_URL
+# `resolve_*_urls` helpers (conda-forge-expert's `scripts/_http.py`;
+# spot-verified against the live tree 2026-07-17), the RESERVED 20th, BASILISK_BASE_URL
 # (FR-19 — no legacy helper backed it; Story B8 landed the nodes), plus the
 # 2 Story 21.4 Tier-1 discovery points (ANACONDA_DIST_BASE_URL,
 # AOSS_PREMIUM_BASE_URL — genuinely new v1 work with no legacy helper
