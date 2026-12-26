@@ -10,10 +10,9 @@ difficulty: 'easy'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["docs/governance/preflight-budgets.toml", "src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py", "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md"]
+surface: ["docs/governance/preflight-budgets.toml", "src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-a-full-preflight-reuses-a-lane-s-green-verdict-f-plan.md
 warnings: []
@@ -66,7 +65,7 @@ Ledger key: `117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs`.
 
 **Never:**
 - Never change another row's value, `[defaults]`, or the code that reads the file.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -104,7 +103,7 @@ was removed after the run and is in no commit.
 
 - Run `2aba248a-d562-4dde-9452-411a169686fa`, started 2026-12-05T19:01:13Z, `PYFORGE_PREFLIGHT_SCOPE=full`,
   `--keep-going`, default jobs on sixteen threads, `TMPDIR` on disk, as its own `systemd-run --user` unit. The CFE data
-  copied into the worktree (`vdb/`, `cf_atlas.db`) was set aside, as CI's checkout has none. Verdict `ok`: 48 of 53
+  copied into the worktree (`vdb/`, `conda_forge_atlas.db`) was set aside, as CI's checkout has none. Verdict `ok`: 48 of 53
   lanes, 435 s. The five lanes not selected are the site build and validation lanes (`pages-build`, `pages-check` and
   the three `docs-site-validate-*`), whose workflows do not watch `pixi.toml`.
 
@@ -155,7 +154,7 @@ row of `../../../pyforge-steward/oracle-map.md`. STEWRD-CAP-175's row now names 
 the header sentence about them, adds the three lanes' six rows and names the measured run; `[defaults]` and every
 other row are unchanged (AC4). AC1 to AC4 are met.
 
-## Criteria from v6 epics.md (Story 117.54)
+## Criteria (Story 117.54)
 
 As the operator whose fresh worktree orders and sizes its first full preflight from the tracked budgets,
 I want every row of `docs/governance/preflight-budgets.toml` to name a lane a full run runs, and every such lane to have a row,
@@ -163,14 +162,13 @@ So that the CFE net and the other lanes the file missed are ordered, sized and j
 
 **Type:** chore • **Effort:** S • **Deps:** 117.15, 117.48, 153.2, 157.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `docs/governance/preflight-budgets.toml` (two dead rows dropped, three lanes given rows in both tables), `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` (new), `planning-artifacts/specs/spec-pyforge-steward/oracle-map.md` (STEWRD-CAP-175's row names it)
-**Spec:** `planning-artifacts/specs/spec-117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs.md`
+**Surface:** `docs/governance/preflight-budgets.toml` (two dead rows dropped, three lanes given rows in both tables), `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` (new), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md` (STEWRD-CAP-175's row names it)
 **Given** a full run's 53 lanes (`list_preflight_lanes` over `pixi.toml`, invoked from `pyforge-guild`), where the budgets carry rows for `test-ci@local-recipes` and `lint-types@pyforge-guild`, which name no lane, and none for `test-ci@cfe`, `platform-ci-local-test@pyforge-guild` and `preflight-prove-rows@pyforge-guild`
 **When** the two dead rows go and the three lanes get `[lanes]` and `[work]` rows from a measured full run
 **Then** a live-tree meta-test passes that fails, naming each key, when a `[lanes]` or `[work]` row names no lane of a full run (a fast-core lane excepted) or a lane of a full run is missing from either table; it fails on main's file, naming the five keys
 **And** no other row's value moves, and the budgets still never move a verdict
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8700, the archived Story 117.54's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

@@ -146,7 +146,7 @@ The drift primitive's "gated" heuristic: within a function body, a top-level `if
 **Manual checks (if no CLI):**
 - This worktree's path exceeds the known pixi-build-python worktree-path-length panic threshold (~173 bytes; see auto-memory `project_bmad_loop_worktree_path_length_limit.md`). If `pixi run` fails with "the build backend (pixi-build-python) exited prematurely," use the documented short-detached-worktree workaround rather than treating it as a code defect. (Follow-up pass 2026-07-30: `pixi run --frozen -e pyforge-steward pyforge-steward-test` bypasses the panic entirely — the failure is at env-solve time, and `--frozen` skips the solve; safe whenever the story didn't touch `pixi.toml`.)
 
-## Criteria from v6 epics.md (Story 1.2)
+## Criteria (Story 1.2)
 
 As the repo maintainer,
 I want any credential Steward resolves to be attached only to requests targeting its declared host allowlist, with the historical `JFROG_API_KEY` cross-host leak closed as a named automated test,
@@ -170,8 +170,8 @@ So that the exact failure that already happened twice in this repo cannot happen
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-1` (FR-1). Restored on the evidence of `archive-v6/epics.md` line 94, the archived FR Coverage Map (ruling (dq)): FR-1: Epic 1 (Keys) - Story 1.2 - host-scoped credential resolver extending `_http.py`
+The entry covers `STEWRD-REQ-1` (FR-1).
 
-Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-7` (FR-7), which its entry covers. The archived Story's `**FR/AD:**` field names it (`STEWRD-REQ-7` (FR-7): `archive-v6/epics.md` line 100).
+Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-7` (FR-7), which its entry covers.

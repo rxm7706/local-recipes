@@ -66,7 +66,7 @@ Recommended quality gates per Epic 20, derived from the risk assessment:
 
 - **Story 20.1**: P1-001/P1-004 (13/13 `packages_checked`, the 2026-08-21 lag fixture,
   fail-open on unreachable registry) should be the story's acceptance criteria
-  verbatim — they already are, per `epics.md`'s own Given/When/Then; this handoff
+  verbatim — they already are, per `tickets.toml`'s own Given/When/Then; this handoff
   confirms no gap between the epic text and the test plan.
 - **Story 20.2**: P0-001 (conformance test) is a **new** acceptance criterion this test
   design adds beyond the epic's current text — recommend folding it in before dispatch.
@@ -99,14 +99,8 @@ N/A — Doctor is a non-interactive backend CLI (no UI surface to instrument wit
 ## Recommended BMAD → TEA Workflow Sequence
 
 1. **TEA Test Design** (this handoff) → produced this document, scoped to Epic 20.
-2. **BMAD epic/story refinement** → fold R-4's conformance-test requirement and R-6's
-   absent-vs-malformed split into Stories 20.2/20.3's acceptance criteria before
-   dispatch (`marshal factory spin pyforge-doctor` or direct `bmad-build`/
-   `bmad-build-auto`, matching every prior epic's own dispatch convention).
-3. **Implementation** (`bmad-build-auto` / `marshal factory spin`) → developers
-   implement Stories 20.1–20.3/20.5 now, 20.4 once steward 46.2 unblocks.
-4. **`bmad-testarch-test-review` / `bmad-testarch-trace`** (not run in this session —
-   out of scope for `bmad-testarch-test-design`) → validate coverage once Epic 20's
+4. **`bmad-tea-test-review` / `bmad-tea-trace`** (not run in this session —
+   out of scope for `bmad-tea-test-design`) → validate coverage once Epic 20's
    implementation evidence exists.
 
 ## Phase Transition Quality Gates
@@ -114,6 +108,6 @@ N/A — Doctor is a non-interactive backend CLI (no UI surface to instrument wit
 | From Phase | To Phase | Gate Criteria |
 | --- | --- | --- |
 | Test Design | Story Dispatch | R-4/R-9/R-6 decisions recorded; Stories 20.2/20.3's acceptance criteria updated per this handoff |
-| Story Dispatch | Implementation | Fixtures for 20.1/20.2/20.3 constructed (all three already named concretely in `epics.md`) |
+| Story Dispatch | Implementation | Fixtures for 20.1/20.2/20.3 constructed (all three already named concretely in `tickets.toml`) |
 | Implementation | Detector Membership | Fail-open fixture-proven for each new source (Epic 20's own stated boundary) |
 | Detector Membership | Epic Closeout | `test_check_speed_budget.py` re-profiled green; retrospective records R-1/R-2/R-3's disposition (fixed, deferred, or monitored) |

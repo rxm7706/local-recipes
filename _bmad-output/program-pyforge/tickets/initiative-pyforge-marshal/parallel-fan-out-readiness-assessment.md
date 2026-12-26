@@ -22,7 +22,7 @@ never touches the vendored package or claims concurrent dispatch ships now.
 What Marshal's *own* side of the story can usefully do today is ask: if an upstream scheduler
 *did* ship tomorrow, which of Marshal's own N-stories-in-flight-adjacent machinery would already
 tolerate it, and which would need real work first? This document answers that for the four areas
-epics.md's own AC names -- worktree isolation, the journal's multi-writer design, the supervisor,
+tickets.toml's own AC names -- worktree isolation, the journal's multi-writer design, the supervisor,
 and the landing path -- each read directly against the current source, never inferred from
 memory or from what the machinery was *intended* to eventually support.
 
@@ -40,10 +40,8 @@ guessed at.
 
 **What Marshal owns.** `cli/init.py::run_init` provisions **one git worktree per project slug**
 (a "station"): "provisions an isolated loop home: a git worktree at `<loop-home-root>/<slug>` on
-branch `loop/<slug>`" (`cli/init.py:2-3`). This is per-*project*, not per-*story* -- a single
-provisioned loop home is where every story for that project's sprint gets dispatched from, one
-`marshal factory spin` invocation at a time (see § 3). Cross-project isolation is checked
-structurally: `marshal homes` (`MRS-HOMES-001/002`) verifies each home's own marker/symlink/
+branch `loop/<slug>`" (`cli/init.py:2-3`). Cross-project isolation is checked structurally:
+`marshal homes` (`MRS-HOMES-001/002`) verifies each home's own marker/symlink/
 branch-derived-slug agreement and Tier-3 backlink realpath, so two *different* projects' loop
 homes cannot silently collide on the same paths.
 
@@ -121,12 +119,8 @@ supervisor sidecar "as the LAST step, whether or not the outcome append itself s
 <spin_result.pid> <supervisor_log>` detached" (`cli/spin.py:48-50`) -- one sidecar process spawned
 per successful spin invocation, watching that invocation's one `harness.spin()` PID.
 
-**No registry of live supervisors, and no concurrent-spin guard.** `run_spin`'s own precondition
-chain (`cli/spin.py:1166-1466`, `MRS-SPIN-001` slug shape, `MRS-SPIN-002` loop home provisioned,
-`MRS-SPIN-005` story feed readable) checks nothing about whether another `marshal factory spin`
-is already running against the *same* loop home. Nothing in this tree maintains a registry of
-which loop homes currently have a live supervisor attached, and no lock prevents two overlapping
-`spin` invocations against one home.
+Nothing in this tree maintains a registry of which loop homes currently have a live supervisor
+attached, and no lock prevents two overlapping `spin` invocations against one home.
 
 **Verdict: HOLDS for 1:1 supervision; UNVERIFIED/blocking for N-in-flight.** The supervisor's own
 process model is sound for exactly what it does today -- one process, one watched PID, one idle

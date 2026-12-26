@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 110.38"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
   - docs/governance/flag-inventory/pyforge-marshal.md
@@ -99,7 +98,7 @@ Summary: built and reviewed in the MARSHL-CAP-7 retrofit PR (2026-10-26).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 110.23)
+## Criteria (Story 110.23)
 
 As the operator who can turn any capability off without a redeploy,
 I want spec-pyforge-marshal MARSHL-CAP-259 (a dispatch-only checkout still has fleet rows) behind one flag that defaults ON,
@@ -108,7 +107,6 @@ So that the capability keeps today's behaviour until the switch is turned, and t
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-259 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
 **Flag:** `pyforge.marshal.dispatch_only_fleet_rows` (default ON in dev, staging and production: a kill switch; a behaviour switch)
 **Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_retrofit_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `docs/governance/flag-inventory/pyforge-marshal.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-110-23-a-dispatch-only-checkout-still-has-fleet-rows-sits-behind-a-kill-switch.md`
 **Given** the capability reaches a user through `cli/status.py`: the placeholder row for a station with Tier-3 dispatch runs and no loop home and the inventory lists it with no flag
 **When** the retrofit lands
 **Then** `pyforge.marshal.dispatch_only_fleet_rows` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `cli/status.py`: the placeholder row for a station with Tier-3 dispatch runs and no loop home through `pyforge.core.flags`; OFF: `marshal status` lists loop homes only; a dispatch-only station has no row, as before Story 51.12

@@ -6,7 +6,7 @@ wave: E
 title: Wave E — A2A Integration, Lineage & Observability
 stories: 2
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, PRs #90/#91)
+basis: reconstructed from tracked evidence (run log, tickets.toml, PRs #90/#91)
 ---
 
 # Epic 6 · Wave E — A2A Integration, Lineage & Observability

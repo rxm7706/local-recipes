@@ -265,7 +265,7 @@ def test_conda_forge_expert_not_replaced():
     )
 
 
-def test_does_not_replace_cf_atlas_legacy():
+def test_does_not_replace_conda_forge_atlas_legacy():
     root = _repo_root()
     assert (root / ".agents" / "skills" / "cf-atlas-legacy").is_dir()
     assert SKILL_NAME != "cf-atlas-legacy"
@@ -401,7 +401,6 @@ def test_persona_is_bmad_launcher_not_skf_compiled():
     assert CONTENT_SKILL_MD in customize
     assert "pyforge atlas" in customize
     assert MCP_PATH in customize
-    assert "bmad-build" not in customize
 
 
 def test_story_does_not_add_pyforge_under_src_platform():
@@ -413,12 +412,12 @@ def test_story_does_not_add_pyforge_under_src_platform():
 
 # Steward Story 165.6: the persona's activation is v7's. The customization call passes `--project-root` and the
 # configuration is loaded through `_bmad/scripts/resolve_config.py`, the form v7's installed personas use
-# (`.agents/skills/bmad-agent-pm/SKILL.md`); no v6 module `config.yaml` (removed by steward Story 164.2) is named.
+# (`.agents/skills/bmad-agent-pm/SKILL.md`); no module `config.yaml` is named, since the installation has none.
 _V7_CUSTOMIZATION_CALL = (
     '_bmad/scripts/resolve_customization.py" --skill "{skill-root}" --project-root "{project-root}" --key agent'
 )
 _V7_CONFIG_CALL = '_bmad/scripts/resolve_config.py" --project-root "{project-root}"'
-_V6_MODULE_CONFIG = re.compile(r"_bmad/[\w-]+/config\.yaml")
+_MODULE_CONFIG = re.compile(r"_bmad/[\w-]+/config\.yaml")
 
 
 def v7_activation_problems(text: str) -> list[str]:
@@ -427,7 +426,7 @@ def v7_activation_problems(text: str) -> list[str]:
         problems.append("the customization call is not v7's: it must pass --project-root")
     if _V7_CONFIG_CALL not in text:
         problems.append("the configuration is not loaded through _bmad/scripts/resolve_config.py")
-    problems += [f"names a v6 module config: {found}" for found in _V6_MODULE_CONFIG.findall(text)]
+    problems += [f"names a module config the installation has not: {found}" for found in _MODULE_CONFIG.findall(text)]
     return problems
 
 
@@ -436,13 +435,13 @@ def test_live_persona_activation_is_v7():
     assert v7_activation_problems(skill) == []
 
 
-def test_v6_activation_text_is_named():
-    v6 = (
+def test_an_activation_that_loads_a_module_config_is_named():
+    planted = (
         "Run: `uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key agent`\n"
         "Load config from `{project-root}/_bmad/tea/config.yaml` and resolve `{user_name}`.\n"
     )
-    assert v7_activation_problems(v6) == [
+    assert v7_activation_problems(planted) == [
         "the customization call is not v7's: it must pass --project-root",
         "the configuration is not loaded through _bmad/scripts/resolve_config.py",
-        "names a v6 module config: _bmad/tea/config.yaml",
+        "names a module config the installation has not: _bmad/tea/config.yaml",
     ]

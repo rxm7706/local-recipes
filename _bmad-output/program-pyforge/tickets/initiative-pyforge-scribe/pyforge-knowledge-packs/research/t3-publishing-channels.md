@@ -84,7 +84,6 @@ Placeholders: `O/R` = owner/repository, `TAG` = `<product>-2026.12.25`, `V` = `2
 | Release asset | `pip install https://github.com/O/R/releases/download/TAG/<wheel>` | yes (URL) | yes (already built) | none | https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases [medium] |
 | pre-commit, direct | `repo: https://github.com/O/R`, `rev: TAG` | yes | **no**: manifest is read from the clone root | none | https://github.com/pre-commit/pre-commit/blob/main/pre_commit/repository.py [high] |
 | pre-commit, local hook | `repo: local`, `language: python`, `additional_dependencies: ["pkg==V"]` | yes | yes | needs `pkg` on an index | https://pre-commit.com/ [high] |
-| pre-commit, system hook | `repo: local`, `language: unsupported` (formerly `system`) | no, user installs | yes | none | same [high] |
 | pre-commit, mirror repo | point `repo:` at a small mirror that depends on `pkg==V` | yes | yes | second repository | https://github.com/pre-commit/pre-commit-mirror-maker [medium] |
 | GitHub Action | `uses: O/R/DIR@TAG` (or a SHA) | yes | yes | none | workflow syntax page above [high] |
 | prefix.dev channel | `pixi global install -c https://prefix.dev/<channel> pkg=V` | yes | yes | prefix.dev account; no review seen (inference) | https://pixi.prefix.dev/latest/deployment/prefix/ , https://prefix.dev/blog/trusted_publishing_to_conda_channels [medium] |

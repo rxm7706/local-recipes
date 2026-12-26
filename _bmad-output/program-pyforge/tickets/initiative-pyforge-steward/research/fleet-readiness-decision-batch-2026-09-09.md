@@ -24,9 +24,8 @@ Cadence: parallel read-only analysis → **this one decision batch** → apply p
 **Method.** Eight read-only agents on one shared rubric, split atlas+warden / doctor /
 herald+scribe+guild / marshal A (15 Dreams) / marshal B (14) / mason / steward A (14) / steward B (13).
 Each produced Table A (per Dream), Table B (operator decisions), Section C (old→new edits, not
-applied), D (ranked findings), E (cross-station hits). Nothing was edited by any agent; no agent ran
-`bmad-switch` or any `sprint-ledger-sync`. The reviewing session then re-verified every headline
-claim carried into § 2 directly against code (list in § 6). The per-station reports are
+applied), D (ranked findings), E (cross-station hits). The reviewing session then re-verified every
+headline claim carried into § 2 directly against code (list in § 6). The per-station reports are
 session-scoped scratch; **this file is the record.**
 
 **Inventory (frontmatter join, comment-stripped).** 131 Dream files, 35 archived, **96 live**
@@ -85,7 +84,7 @@ recommendation, the evidence pointer, and the alternative the recommending agent
 ### 2.1 Class A — close as decided or stale (approve as one block)
 
 These are declared `open_questions` that live code or a later artifact has already answered.
-Each closes by memlog → `bmad-spec` update on the owning Spec (steward-A rows also delete the
+Each closes by memlog → `bmad-agent-po` update on the owning Spec (steward-A rows also delete the
 question and leave a dated `# Answered` comment).
 
 | id | Spec | Decision | Evidence |
@@ -207,7 +206,7 @@ change, which is the precondition the Unifying Spec's own `realization-gate-home
 | guild-E3 | Charter amendment shape for CAP-1 | Close the "or the Unifying Strategy" branch **in the Charter's favour**; add the reverse cross-walk block (three Lexicon nouns with no Hub counterpart; the Cogs collision); carry an **explicit CAP-4 ruling** that an external vocabulary is cross-walked and never enters the seven. |
 
 **C5 — marshal: the STEWRD-CAP-17 publishing seam lands as `spec-marshal-token-economy` CAP-18
-(mars-B-B1).** Minted by the already-scheduled `bmad-correct-course` → Epic 33, as **one publisher
+(mars-B-B1).** Minted by the already-scheduled `bmad-agent-po` → Epic 33, as **one publisher
 story shared with CAP-7 savings telemetry** (which today is five stub getters returning `None` —
 the Layer-0 caveman getter plus four, `harness_bmadloop.py:1875-1898`). Three artifacts already name Epic 33; steward 49.8 is `blocked`
 on it; the Spec is `ready` so correct-course takes it. *Alternative:* `spec-pyforge-marshal` MARSHL-CAP-5
@@ -296,19 +295,16 @@ residual; config story only together with the missing CLI front door (warden-B8)
 `DEFERRED_SPECS`'s warden entry lists three wrong open questions (warden-E1) — fix in C8.
 
 **C10 — marshal cursor routing + budgets + retries (mars-A-B1/B4/B5/B6..B9, mars-B-B4/B7/B11).**
-`agent-tool-surface`: **federate** — HTTP station face (`mcp_http.py:137`) is the governed front
-door, stdio servers are local adapters; 46 CFE tools + atlas tools have no CLI⇄tool parity gate
-(mars-A-E6 → mason/atlas). Liveness `unknown` at resume: **warn-and-proceed**, printed reason
-(refusing would block routine resumes daily — `project_steward_unknown_landing_journal`).
-`bmad-switch-scope-enforcement`: wire `verify_scope` at `marshal factory dispatch`, defer
-skill-injection to foundry 44.5. Cursor: **run the probe, plan for NO**; fallback **CAP-3b** (allowlist,
-not a shelled-out "subagent" — the estate was burned at that seam twice); `.mdc` generation as a
-**maintained pixi task + drift detector**; assume **no inline-import analog**, verify in the same
-probe session. Fan-out: **mint `dispatch.max_parallel`** (one knob currently governs two engines and
-fires a false-context clamp warn). Retry cap **3 per story per campaign**, policy-declared. Budget
-signal: **wall-clock + idle-strand enforced by the dispatch supervisor; token ceilings advisory**
-until Epic 33's benchmark exists. `fleet-consistency-standard`: INV-2/3 mechanisation → **doctor**;
-coverage over the django tier → **testing-charter CAP-4**, not here.
+`agent-tool-surface`: **federate** — HTTP station face (`mcp_http.py:137`) is the governed front door,
+stdio servers are local adapters; 46 CFE tools + atlas tools have no CLI⇄tool parity gate (mars-A-E6 →
+mason/atlas). Cursor: **run the probe, plan for NO**; fallback **CAP-3b** (allowlist, not a shelled-out
+"subagent" — the estate was burned at that seam twice); `.mdc` generation as a **maintained pixi task +
+drift detector**; assume **no inline-import analog**, verify in the same probe session. Fan-out: **mint
+`dispatch.max_parallel`** (one knob currently governs two engines and fires a false-context clamp warn).
+Retry cap **3 per story per campaign**, policy-declared. Budget signal: **wall-clock + idle-strand
+enforced by the dispatch supervisor; token ceilings advisory** until Epic 33's benchmark exists.
+`fleet-consistency-standard`: INV-2/3 mechanisation → **doctor**; coverage over the django tier →
+**testing-charter CAP-4**, not here.
 
 **C11 — herald (herald-B1, E-1, E-4).** "Is there real pull?" → **No, and the evidence is in**:
 `herald-live-demo.yml` `disabled_manually`, 100/100 failures, last run 2026-08-24; the store is
@@ -378,7 +374,7 @@ and `spec-pyforge-atlas/SPEC.md:571`. Do not re-open the Never (re-affirmed 2026
 |---|---|---|
 | Unifying Kinships asserts `atlas-query-dashboards` as a shipped Lane-3 runtime | atlas → steward | C1 (Dream edit, steward-owned) |
 | 49.2 mints a doctor Source from a steward story | doctor → steward | C8 relay |
-| 49.7/49.8 citations (`hub:CAP-3`; Unifying STEWRD-CAP-17 ≠ token-economy STEWRD-CAP-17) | marshal-B → steward | **applied 2026-09-09** (epics.md:3018, proposal:222; 49.7 re-grounded per scribe-E1) |
+| 49.7/49.8 citations (`hub:CAP-3`; Unifying STEWRD-CAP-17 ≠ token-economy STEWRD-CAP-17) | marshal-B → steward | **applied 2026-09-09** (tickets.toml:3018, proposal:222; 49.7 re-grounded per scribe-E1) |
 | STEWRD-CAP-17 seam → token-economy STEWRD-CAP-18 | marshal-B → marshal correct-course | C5 |
 | warden spine memlog missing (P3) | steward-A → warden | D8 |
 | `pyforge-warden` path dep + `environment.yaml` | warden → steward | 48.11 |
@@ -392,11 +388,8 @@ and `spec-pyforge-atlas/SPEC.md:571`. Do not re-open the Never (re-affirmed 2026
 
 ## 4. Apply order (after approval — sequential, one station at a time)
 
-Every BMAD write-skill resolves through the per-tree `_bmad-output/planning-artifacts` symlink, so
-the apply is **never parallel**: `scripts/bmad-switch <slug>` between stations, memlog append →
-`bmad-spec` update for every Spec except `spec-pyforge-unifying-strategy` (the standing hand-edit
-exception). No `sprint-ledger-sync` on steward until 48.1 lands; new steward keys are minted with
-`sprint_plan.py generate --set`.
+No `sprint-ledger-sync` on steward until 48.1 lands; new steward keys are minted with `sprint_plan.py
+generate --set`.
 
 1. **steward** (currently switched): Class A/B steward rows; Epic 48 additions (C7); Epic 49 index
    rows + 49.4/49.2 text (C6, C15); Unifying Dream Kinships (C1 consequence); `cutover-readiness.md`
@@ -421,7 +414,7 @@ exception). No `sprint-ledger-sync` on steward until 48.1 lands; new steward key
 - Unifying Dream, Intelligence Hub Dream, token-economy Dream: the 2026-09-09 sections recorded in
   the currency review and its sprint-change proposal (approved), plus this session's corrections
   (adaptive-tiering row; `hub:CAP-3` vs token-economy CAP-3; CAP-7's four stub getters).
-- Steward `epics.md`: Epics 48/49 minted; 49.7 re-grounded (scribe-E1); 49.8 citations fixed.
+- Steward `tickets.toml`: Epics 48/49 minted; 49.7 re-grounded (scribe-E1); 49.8 citations fixed.
 - `sprint-change-proposal-2026-09-09-currency-review.md:222` citation fixed.
 - `resilience-invariants.md` BS-5/BS-6 rows marked SUPERSEDED (the Residual's false claim closed).
 
@@ -433,7 +426,7 @@ dropped anywhere (checked key-by-key against `main`).
 
 | Station | What landed | New ledger keys |
 |---|---|---|
-| steward | Epic 48: 48.1/48.2/48.7/48.8 amended, **48.9 OIDC / 48.10 root Containerfile CI / 48.11 warden path dep** minted; Epic 49: 49.2 widened + relayed, 49.4/49.6 text, **index rows 49.9–49.13** (`blocked`); Unifying SPEC.md hand-edit (companions, Residual, `## Absorbed (daf:CAP-*)` receiving the framework Spec's CAP-1 with the corrected `urls.py:98` citation); `cutover-readiness.md` P1/P2/P3/P7/P13 + G4/G7/G11 re-derived (**P3 NOT satisfied, 8 of 9**); 15 steward Dream edits; README status column synced, `extension-point` named, count line re-derived, rows for doctor's two new Dreams; reciprocal notes on 44.6/44.7/44.8/49.8; `enterprise-airgap` Kinships ↔ `miniforge-installer` | +28 (incl. the 20 from the morning's Epics 48/49) |
+| steward | Epic 48: 48.1/48.2/48.7/48.8 amended, **48.9 OIDC / 48.10 root Containerfile CI / 48.11 warden path dep** minted; Epic 49: 49.2 widened + relayed, 49.4/49.6 text, **index rows 49.9–49.13** (`blocked`); Unifying the initiative ticket hand-edit (companions, Residual, `## Absorbed (daf:CAP-*)` receiving the framework Spec's CAP-1 with the corrected `urls.py:98` citation); `cutover-readiness.md` P1/P2/P3/P7/P13 + G4/G7/G11 re-derived (**P3 NOT satisfied, 8 of 9**); 15 steward Dream edits; README status column synced, `extension-point` named, count line re-derived, rows for doctor's two new Dreams; reciprocal notes on 44.6/44.7/44.8/49.8; `enterprise-airgap` Kinships ↔ `miniforge-installer` | +28 (incl. the 20 from the morning's Epics 48/49) |
 | doctor | **Epic 21 "Realization-gate hygiene"** (16 stories: DEFERRED_SPECS prune + invariant + charter registration; `spec-status-missing`; sibling re-key + `-unreachable`; CONSTITUTIVE from roster; verifier path bug; dreams-hygiene coverage + README:71 + Kinship validator; pixi-candidate CAP-4; intake CAP-9; effect-check CAP-1..3; status-body CAP-1..5); **NEW Dreams + Specs `capability-effect-check` (49.2's implementation) and `status-body-consistency` (D1)**; runbook § Land gains CAP-6's one-line rule | +18 |
 | marshal | **Epic 33 "Token economy in effect"** (10 stories; STEWRD-CAP-18 one publisher; risk-tiered wiring; tiering fed on 8 stations + floor-raise on dispatch; watchdogs re-pointed; first live wave; `verify_scope` at dispatch; derived CFE pin) via a hand-authored correct-course product (proposal in `change-history/`, readiness report READY); 31.4 widened to the 11-file pool; 24 memlogs (77 entries); 22 Dream edits incl. **`risk-tiered-review-depth` down to `specified`** | +12 |
 | atlas | **Epic 25** (25.1 retire `views/` + the page-count literal fix; 25.2 materialize CAP-8's Parquets, `blocked` on the attended Artifactory path; 25.3 MCP parity gate); DW-H1 re-pointed to RWX; `atlas-query-dashboards` Dream archived/retired, `enterprise-data-models-and-apis` → `dreamt`; two Dream bodies re-grounded | +5 |
@@ -441,22 +434,21 @@ dropped anywhere (checked key-by-key against `main`).
 | mason | Rule 1 honoured (`conda-forge-expert` invoked); **campaign `endgame_declared: true`**; **Epic 15** (15.1 close the campaign, `blocked` = operator-dispatched; 15.2 the unwritten Rule-2 retro for 13.2) + **Epic 16** (16.1 CFE import floor; 16.2 first `mason recipe` caller; 16.3 CFE MCP parity gate; 16.4 Containerfile guard by glob); `django-accelerator-framework` Dream **archived / absorbed**, Spec → `absorbed-into: spec-pyforge-unifying-strategy`; `pyforge-mason` `realized` + dated caveat; three Dreams' currency (v8.90.1 / 117 gotchas / 46 tools) | +10 |
 | herald / scribe / guild | herald **Epic 19 "Herald in effect"** (19.1 webhook routes on the station seam; 19.2 one real ship, `blocked` foundry-side; 19.3 deck-QA gets a caller; 19.4 one real pptx deck); `DW-FU-15-1` + `DW-14-2-1` resolved; scribe **Epic 8** (8.1 the compile gets an estate-owned trigger — not a GitHub workflow, per `docs/cli-runbooks.md`); Charter memlog: `guild` question surfaced + closed, **Guildhall-referent question minted**, CAP-4 cross-walk ruling; `pyforge-charter` Dream `pitched → specified`; `scribe-mines-raw-session-transcripts` → `realized` | herald +6, scribe +3 |
 
-Ledger shape: the generator had rewritten six twins into its grouped form with six metadata keys
-(none existed at `main`); the lead re-rendered all eight through `promote_sprint_status.render`
-(canonical header + sorted keys) — parity vs `main`: **+90 keys, 0 removed, 0 changed**;
-`ledger-regression` and `story-status` green. Marshal's proposal moved to `change-history/` and
-its readiness report renamed to the date-only form the drift-check classifies. Spec-surface: scoped
-baselines stamped for doctor's `spec-sibling-dreams-drift` (surface gained its test file) and the
-two new doctor Specs, and for mason's `spec-machine-checked-recipe-knowledge` (its Spec now governs
-`scripts/failure_catalog_check.py`, so the allowlist line for that path — matching nothing —
-was removed by the lead; Story 15.1's clause reads as verified) and `spec-django-accelerator-framework`
-(three dashboard paths left its surface on absorption). Four `drift-presumed` warns predate today
-(`spec-packaging-factory` ×2 = the v8.88.1 `pr_artifacts.py` re-port; `spec-pyforge-unifying-strategy`
-← `test_dashboard_e2e.py`; `spec-python-agent-platform` ← `deploy/DR.md`) and are left for their
-owners to reconcile by memlog + scoped stamp.
+Ledger shape: the generator had rewritten six twins into its grouped form with six metadata keys (none
+existed at `main`); the lead re-rendered all eight through `promote_sprint_status.render` (canonical
+header + sorted keys) — parity vs `main`: **+90 keys, 0 removed, 0 changed**; `ledger-regression` and
+`story-status` green. Spec-surface: scoped baselines stamped for doctor's `spec-sibling-dreams-drift`
+(surface gained its test file) and the two new doctor Specs, and for mason's
+`spec-machine-checked-recipe-knowledge` (its Spec now governs `scripts/failure_catalog_check.py`, so
+the allowlist line for that path — matching nothing — was removed by the lead; Story 15.1's clause
+reads as verified) and `spec-django-accelerator-framework` (three dashboard paths left its surface on
+absorption). Four `drift-presumed` warns predate today (`spec-packaging-factory` ×2 = the v8.88.1
+`pr_artifacts.py` re-port; `spec-pyforge-unifying-strategy` ← `test_dashboard_e2e.py`;
+`spec-python-agent-platform` ← `deploy/DR.md`) and are left for their owners to reconcile by memlog +
+scoped stamp.
 
-**Phase 2 — sequential re-derive through `bmad-spec` (one switch user at a time).** 78 Spec
-folders: doctor 9 (2 new SPEC.md) → warden 4 → herald 5 → scribe 2 → Charter 1 → mason 9 →
+**Phase 2 — sequential re-derive through `bmad-agent-po` (one switch user at a time).** 78 Spec
+folders: doctor 9 (2 new the initiative ticket) → warden 4 → herald 5 → scribe 2 → Charter 1 → mason 9 →
 atlas 8 → steward 16 (Unifying SPEC skipped: hand-edit exception) → marshal 24 (+ herald and atlas
 station Specs re-rendered once more). Zero reverts; every CAP id preserved; `spec-intelligence-hub`
 reads **`ready`**; `spec-django-accelerator-framework` reads **`absorbed`** with its full prior
@@ -523,6 +515,6 @@ two lines, no floor deps · root `Containerfile` unreferenced (platform-ci build
 ~~`ACTIONS_ENABLED=false`~~ (deleted 2026-10-12); secrets = `ANACONDA_API_TOKEN`, `HERALD_WEBHOOK_SECRET` · verify-promotion
 referenced only by two workflows · platform env path deps = `pyforge-steward` only ·
 `sibling_dreams.py:118,155` keyed on title · `classify_review_tier`/`resolve_review_cycles` no
-callers outside `gate.py` + tests · marshal `epics.md` tops at Epic 32 · `driver.py:198` `total_cost_usd`.
+callers outside `gate.py` + tests · marshal `tickets.toml` tops at Epic 32 · `driver.py:198` `total_cost_usd`.
 Not independently re-run: steward-A's P7/P13 customization-pool numbers (derived read-only after the
 sandbox blocked the `steward upgrade bmad-core --json` pre-flight; method stated in that report).

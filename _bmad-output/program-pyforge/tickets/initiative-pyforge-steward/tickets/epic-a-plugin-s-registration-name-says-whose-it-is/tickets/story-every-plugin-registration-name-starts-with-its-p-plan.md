@@ -16,14 +16,13 @@ surface:
   - 'src/shared/packages/pyforge-core/pyproject.toml'
   - 'src/shared/packages/pyforge-steward/pyproject.toml'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_deploy_profile_plugins.py'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/contract.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/SPEC.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/.memlog.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/prds/prd-pyforge-steward-2026-07-25/prd.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-unifying-strategy.md
 warnings: []
 deferred: []
@@ -87,7 +86,7 @@ An independent `bmad-review` pass read the diff against the stated intent only. 
 5. **The token came from the directory name.** Fixed: it comes from `[project].name`.
 6. **A synthetic case still used `dummy`.** Fixed: `core-dummy`.
 
-## Criteria from v6 epics.md (Story 146.1)
+## Criteria (Story 146.1)
 
 As a maintainer reading the shared hook group,
 I want every registered name to start with the package that registers it, and no name registered twice,
@@ -96,7 +95,6 @@ So that a name says whose plugin it is and a second package cannot take it.
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy:UNIFY-CAP-18 (success amended with this story); canopy:FR-43 gains the consequence; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: a conformance check and registration names the registry never selects by)
 **Surface:** `src/shared/packages/pyforge-core/tests/meta/test_plugin_registration_conformance.py`, `src/shared/packages/pyforge-core/pyproject.toml`, `src/shared/packages/pyforge-steward/pyproject.toml`, `src/shared/packages/pyforge-steward/tests/unit/test_deploy_profile_plugins.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md`
-**Spec:** `planning-artifacts/specs/spec-146-1-every-plugin-registration-name-starts-with-its-package-s-token.md`
 **Given** nine names on `pyforge.core.hooks` carry no package (core's `dummy`, marshal's `bmad-loop`, mason's `rattler-build` and `conda-build`, steward's six deploy profiles), and nothing stops a second package registering a name already taken
 **When** UNIFY-CAP-18's success gains the rule through its memlog and a render, the conformance test checks every package's registrations, and core and steward rename theirs (`core-dummy`, `steward-deploy-<id>`)
 **Then** the test fails by package when a name does not start with the package token and a hyphen, and by name when a name is registered twice, with a synthetic case proving each fires

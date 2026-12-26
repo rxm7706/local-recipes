@@ -38,10 +38,9 @@ surface:
   - 'docs/how-to, docs/tutorials, docs/reference, docs/explanation pages that named the environment; generated pages regenerated'
   - '.claude/memory/ records that named the environment'
   - 'station tests that pinned the old literals'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-nothing-the-estate-runs-needs-the-recipe-factory/tickets/story-every-caller-of-the-factory-environment-moves-to-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -66,7 +65,7 @@ Ledger key: `159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-g
 
 **Always:** each caller names `cfe` or the Guild; the guard's exemptions name only files that cite the environment on purpose, each with its reason; every new test is shown red first.
 
-**Never:** write the operator's `~/.claude.json` (the operator re-points its two entries, `gemini` and `conda_forge_server`); hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+**Never:** write the operator's `~/.claude.json` (the operator re-points its two entries, `gemini` and `conda_forge_server`); hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -98,7 +97,7 @@ Ledger key: `159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-g
 - 2026-12-03, the independent review (a fresh read-only session): the draft's `migrate_to_v1` fallback handed feedrattler a local path, which can only 404 or act on a same-named feedstock outward; reverted to G84's answer with no process (test red first; an accidental cut of the server's `ATLAS_*` constants, made while editing, was restored and the module's names checked). In-process pinning readers read `sys.prefix`, not the shell's `$CONDA_PREFIX` (red first). Doctor's and steward's resurrected-task checks parse the manifest, so an inline key or a target's task counts (4 red first each). Three tests that read the old shapes follow: herald's site environment (a table since the solve-group), atlas's vizro task (no `local-recipes` task table) and the packaging test that pinned the removed `DEFAULT_GH`. The Kedro regenerator keeps the committed `dag.drawio` when `graphviz2drawio` is absent instead of deleting it (shown by a run in `pyforge-atlas`). The atlas chain's currency follows atlas's manifest motion: a retro for 2026-11-12 to 2026-12-03 and truth-up notes on its PRD, spine and epics.
 - 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.
 
-## Criteria from v6 epics.md (Story 159.4)
+## Criteria (Story 159.4)
 
 As an operator who wants zero active callers of the 9.3 GB environment,
 I want every workflow, tracked config, script and governance row that invokes it moved to `cfe` or the Guild, and the tasks nothing can run retired,
@@ -113,6 +112,6 @@ So that nothing the estate runs invokes `local-recipes` and the guard's baseline
 **And** the operator re-points the two entries of `~/.claude.json` once `cfe` exists, and an agent writes none (STEWRD-CAP-187); the amended capability texts are rendered under the operator's approval in session; the CFE edits land as `retro(cfe):` commits
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-56` (FR-57), `STEWRD-REQ-60` (FR-61) and `STEWRD-REQ-61` (FR-62). Restored on the evidence of `archive-v6/epics.md` line 11561, the archived Story 159.4's `**FR/AD:**` field: spec-pyforge-steward CAP-187 and spec-pyforge-steward CAP-188, and the amendments they owe to CAP-5, CAP-7, CAP-41, CAP-43, CAP-151, CAP-16
+The entry covers `STEWRD-REQ-56` (FR-57), `STEWRD-REQ-60` (FR-61) and `STEWRD-REQ-61` (FR-62).

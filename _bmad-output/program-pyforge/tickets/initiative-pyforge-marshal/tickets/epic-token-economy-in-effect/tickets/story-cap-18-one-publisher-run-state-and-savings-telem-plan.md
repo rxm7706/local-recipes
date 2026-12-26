@@ -8,8 +8,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 baseline_revision: 'b978aa9b2aaa7cd9ba71fcef046c67216e1ae6fe'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/stack.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/SPEC.md
   - src/shared/packages/pyforge-core/src/pyforge/core/client.py
   - src/shared/packages/pyforge-core/src/pyforge/core/assertion.py
 warnings: []
@@ -150,13 +148,13 @@ Additional checks (informal, not policy verify commands — kept out of the list
 
 This story's first dispatch attempt (run `pyforge-marshal-20260912T091844811Z-ee317554`) completed all the work above — including its own internal review pass (6 patches applied) and a self-run `pixi run -e pyforge-marshal pyforge-marshal-test` (7850 passed) — but was refused at the MRS-GATE-011 verify gate because this file's own `## Verification` **Commands:** list did not byte-match `marshal-policy.toml`'s declared `verify_commands` (missing `--frozen`, and 3 declared items against the policy's 2). The dev work itself was never at fault; the diff was preserved at `failed/33.4/changes.patch` and recovered by hand: the spec's verify-command mismatch fixed above, the preserved diff applied to a clean branch off `main`, and landed via `feat/marshal-33-4-one-publisher-run-state` after re-running the corrected commands directly.
 
-## Criteria from v6 epics.md (Story 33.4)
+## Criteria (Story 33.4)
 
 **Type:** feature • **Effort:** L • **Deps:** S-33.1 • (cross-station: joint landing with steward Story 49.8 — ledger `blocked` on each other until they dispatch together) • **FR/AD:** spec-marshal-token-economy **CAP-18** (new) + **CAP-7** • **Unifying MARSHL-CAP-190** (`spec-pyforge-unifying-strategy`, qualified — *not* token-economy MARSHL-CAP-190) • **`hub:CAP-3`** (the Track, `spec-intelligence-hub` — *not* token-economy CAP-3)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/publisher_host.py` (the single publisher module, reaching `django_pyforge.supervisor` through the host's `/stations/marshal/mcp` face — never a direct import), `ports/publisher.py`, `core/publish.py`, `dispatch_supervisor/__main__.py`, `core/journal.py`, `cli/status.py`, `cli/init.py` (`:331`), `src/shared/packages/django-pyforge/**`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py` (`:544`, by doctor's own memlog claim first)
 **Given** marshal imports `django_pyforge` **zero** times, `cli/init.py:331` resolves `Path.home() / ".bmad-loops"`, doctor's `sources/marshal.py:544` does the same, and **two** supervisors now write run state (the loop supervisor and the sibling dispatch supervisor) — so a second publisher would be two writers of one fact **When** exactly one publisher module carries both run state and MARSHL-CAP-180's savings fields to `django_pyforge.supervisor`, fed by both supervisors **Then** `grep -r django_pyforge src/shared/packages/pyforge-marshal/src/` returns **nothing**, and a meta-test proves exactly one module imports `pyforge.core.client` for publishing; the front door shows live run state; per-story timing survives the workstation; marshal and doctor read the published plane instead of `~/.bmad-loops`; and steward Story 49.8's criterion is met by this same act, not by a second implementation
 **And** doctor records the incoming surface claim in `spec-pyforge-doctor`'s memlog **before** any code lands here, or `spec-surface-check` reds the merge; and the three CAP citations stay qualified in every artifact this story touches, because token-economy's own CAP-3 and CAP-17 mean something else entirely
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-176`. Restored: `MARSHL-CAP-176` from `archive-v6/epics.md` line 5254 (Story 33.4's `**FR/AD:**` line: `token-economy CAP-3`).
+The entry covers `MARSHL-CAP-176`.

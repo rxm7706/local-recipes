@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
@@ -49,7 +48,7 @@ Type / Effort / Deps: fix / S / none.
 - Keep `run_git` the one subprocess site for `git grep`; keep the exit-code space `{0, 2, 130}`.
 
 **Never:**
-- Never delete, skip or re-mark a test to meet a time; never narrow `doctor_paths` by hand (Story 98.1, rulings 2026-10-12); never hand-edit `SPEC.md`; never reimplement a Doctor source as a subprocess.
+- Never delete, skip or re-mark a test to meet a time; never narrow `doctor_paths` by hand (Story 98.1, rulings 2026-10-12); never hand-edit the initiative ticket; never reimplement a Doctor source as a subprocess.
 
 </intent-contract>
 
@@ -90,7 +89,7 @@ Summary: built in PR #2331 (2026-10-27): `_audit` calls `board.gather_chain_laye
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 55.2)
+## Criteria (Story 55.2)
 
 As the operator whose pre-push preflight and PR CI wait on Doctor's lanes,
 I want the chain-currency sweep audits the eight stations in one process,
@@ -99,7 +98,6 @@ So that Doctor's verdicts arrive in seconds with nothing judged less.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-20 (the sweep detector) under AD-1 (library, not subprocess) and AD-2 (the closed exit-code space); AD-1 (library, not subprocess), AD-2 (closed exit-code space), AD-5 (one narrow, typed subprocess site)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/chain_currency_sweep_check.py` (`_audit` calls `pyforge.doctor.sources.board.gather_chain_layers_audit` in-process and reads `Finding.to_json_dict()`; the subprocess form stays only as the fallback when `pyforge.doctor` is unimportable, reported as COULD NOT RUN), `tests/scripts/test_chain_currency_sweep_check.py` (new; listed in `tests/scripts/scripts-lib-test.txt`)
-**Spec:** `planning-artifacts/specs/spec-55-2-the-chain-currency-sweep-audits-the-eight-stations-in-one-process.md`
 **Given** `chain_currency_sweep_check.py:_audit` spawns `python -m pyforge.doctor.sources chain-completeness --layers --project <slug> --json` eight times in series; each interpreter imports `fleet_scan` (~6 s), so the detector costs 49 s in CI and up to 2 min locally for eight small audits
 **When** `_audit` imports `board` once and calls `gather_chain_layers_audit(REPO_ROOT, slug)` for each station in the same process, filtering `Finding.to_json_dict()` rows by the same `CURRENCY_CHECKS` and `status == "fail"`, and the import failure or a raised exception becomes the station's COULD NOT RUN error exactly as a bad subprocess did
 **Then** the sweep's findings and exit codes (0 current, 1 findings, 2 could not run) are unchanged for every station and the detector runs ≤ 10 s in `detectors-ci`

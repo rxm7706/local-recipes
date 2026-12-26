@@ -70,4 +70,3 @@ Minted 2026-10-14 from the station Dream's entry of that date (CI and estate fol
 
 ## Notes
 
-- Converted from v6 `## Epic 103` (ledger key `epic-103`: done).

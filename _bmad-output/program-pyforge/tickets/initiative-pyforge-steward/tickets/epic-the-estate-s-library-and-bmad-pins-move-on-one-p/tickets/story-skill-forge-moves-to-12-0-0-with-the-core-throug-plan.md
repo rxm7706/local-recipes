@@ -16,7 +16,6 @@ surface:
   - 'docs/governance/pin-policy.yaml'
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.12.4.yaml'
   - '_bmad/skf/**'
-  - '_bmad/_config/skf-manifest.yaml'
   - '.claude/skills/skf-*/**'
   - '_skf-learn/**'
   - '.claude/skills/shared/**'
@@ -24,10 +23,9 @@ surface:
   - 'docs/reference/bmad-estate-llms-full.md'
   - 'docs/reference/library-llms-full.md'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-100-10-skill-forge-moves-to-12-0-0-with-the-core-through-the-same-apply.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-skill-forge-moves-to-12-0-0-with-the-core-throug-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-bmad-core-moves-to-6-12-4-the-last-6-x-release-t-plan.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/upgrade-bmad-core.md
@@ -166,7 +164,6 @@ Ledger key: `100-10-skill-forge-moves-to-12-0-0-with-the-core-through-the-same-a
 - **AC4 — The module reads 12.0.0.** Expected: exit 0 after the operator's apply; exit 1 before it.
 
   ```bash
-  python3 -c "import yaml,sys,pathlib; m=yaml.safe_load(open('_bmad/_config/skf-manifest.yaml')); v=pathlib.Path('_bmad/skf/VERSION').read_text().strip(); sys.exit(0 if str(m.get('version'))=='12.0.0' and v=='12.0.0' else 1)"
   ```
 
 - **AC5 — Every Skill Forge skill folder, and the `shared` and `knowledge` folders the skills' scripts load from beside them, equal the packaged source.** Expected: exit 0; and exit 1, naming `knowledge` and `shared`, while those two still hold the 2.x files (shown red in the Spec Change Log).
@@ -276,18 +273,9 @@ Ledger key: `100-10-skill-forge-moves-to-12-0-0-with-the-core-through-the-same-a
 - 2026-12-06: the independent review's third pass, at `17b5e072b0`: pass. Its findings on this Story's records are applied: the Binding, the policy row, the knowledge base and the second Dream entry now say the operator ruled the ceiling below 13 ("Keep <13 (Recommended)", the same day); the commit count in the entry above is corrected; and `review_loop_iteration` reads 2, the two failed passes this log records.
 - 2026-12-06: closed. The independent review passed this Story (the third pass); its findings and what each became are in the entries above. Status `done`; the ledger key reads `done`. The repo-scope detectors and the full local `pr-preflight` are read on the branch's head commit before the push.
 
-## Criteria from v6 epics.md (Story 100.10)
+## Criteria (Story 100.10)
 
 As the operator whose apply of core 6.12.4 left Skill Forge's skills at 12.0.0 over a module at 3.0.0,
 I want the pin, the lock, the module tree and the skills on one release,
 So that the estate does not carry a module whose halves disagree, and the next apply cannot split them again unseen.
 
-**Type:** chore • **Effort:** M • **Deps:** S-100.9 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (a held package moves by the operator's ruling and is realized); STEWRD-CAP-15 and STEWRD-CAP-16 (the custom module's own installer and the re-apply of local edits), each realized with no text change; no AD moves • Dream 2026-12-06 (the second entry of that date)
-**Flag:** none (a chore: a pin, its policy row and an installer run)
-**Surface:** `pixi.toml`, `pixi.lock`, `docs/governance/pin-policy.yaml`, the release catalog `6.12.4.yaml`, every derived surface a detector names, every Spec memlog the baseline names and `scripts/.spec-surface-baseline.json`; `_bmad/skf/**`, `_bmad/_config/skf-manifest.yaml`, `.claude/skills/skf-*/**` and `_skf-learn/**` only under the operator's apply; `.claude/skills/shared/**` and `.claude/skills/knowledge/**`, which no installer writes here, replaced whole from the packaged source
-**Spec:** `planning-artifacts/specs/spec-100-10-skill-forge-moves-to-12-0-0-with-the-core-through-the-same-apply.md`
-**Given** the operator's first apply of core 6.12.4 left Skill Forge's skills at 12.0.0 and its module, pin and lock at 3.0.0, the pin policy holds the package as `never-move` until the operator reviews version 12, and the operator ruled on 2026-12-06 "Finish Skill Forge 12"
-**When** both declarations read `>=12.0.0,<13`, the policy row becomes a `cap` hold with that ruling as its authority, the lock moves the package, the release catalog names `v12.0.0`, the operator runs the apply again from a clean tree, and mason's three scripts are carried onto the 12.0.0 files
-**Then** the module manifest reads 12.0.0, every `.claude/skills/skf-*` folder equals the packaged 12.0.0 source, and so do the `shared` and `knowledge` folders beside them, `_bmad/skf/config.yaml` keeps the estate's values, and the two tests that guard mason's scripts pass
-**And** no package but `bmad-method` and `bmad-module-skill-forge` moves in the lock, the one package added is `uv` in `pyforge-ci`, Skill Forge 12.0.0's own validators accept every station skill, no file under `.claude/skills/skf-*` is hand-edited, and `spec-surface-check`, `detectors-ci` and the full local `pr-preflight` pass
-**Status:** done

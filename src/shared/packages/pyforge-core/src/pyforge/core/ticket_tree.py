@@ -1,6 +1,6 @@
 """The one reader of the ticket tree (CORE-CAP-17; marshal Story 139.1).
 
-Two ways in. Without a process, ``read_statuses`` and ``v6_keys`` read an initiative's ``tickets.toml`` files with
+Two ways in. Without a process, ``read_statuses`` and ``ledger_keys`` read an initiative's ``tickets.toml`` files with
 ``tomllib`` and a few top-level lines of each story file's and plan's frontmatter, so a caller that has neither ``uv``
 nor an installed ``pyforge-core`` (herald's page and deck scripts, in the ``site`` environment or a blobless clone)
 loads this module from the tree with ``src/shared/packages/pyforge-core/src`` on ``sys.path`` and reads statuses.
@@ -77,7 +77,7 @@ class TicketRow:
     """One ticket as ``read_statuses`` reads it.
 
     ``ref`` is what ``find`` resolves on the initiative (``<epic id>.<entry id>`` for an entry of a listed epic),
-    ``v6_key`` the entry's ``v6_key`` or ``None``, and ``status`` the plan's status, else the story file's, else
+    ``ledger_key`` the entry's ``ledger_key`` or ``None``, and ``status`` the plan's status, else the story file's, else
     ``backlog`` (a story file exists) or ``planned`` (none does). ``story`` is the path of the ticket's own file
     (``story-``, ``spike-`` or ``bug-<slug>.md``) and ``plan`` the path of the plan the reader joined to it, each
     ``None`` when there is none; both come from the one join that sets ``status``, and both are built on the
@@ -93,7 +93,7 @@ class TicketRow:
     ref: str
     title: str
     type: str
-    v6_key: str | None
+    ledger_key: str | None
     status: str
     story: Path | None = None
     plan: Path | None = None
@@ -184,7 +184,7 @@ class _Ticket:
     file: str | None
     type: str
     title: str
-    v6_key: str | None
+    ledger_key: str | None
     status: str = ""
     plan: str | None = None
     notes: tuple[str, ...] = ()
@@ -210,14 +210,14 @@ def _read_folder(folder: Path) -> list[_Ticket]:
             raise TicketTreeError(f"{where}/{_BREAKDOWN}: every entry needs an `id`: a number, or letters and digits")
         if number in tickets:
             raise TicketTreeError(f"{where}/{_BREAKDOWN}: two entries with id {number}")
-        v6_key = entry.get("v6_key")
+        ledger_key = entry.get("ledger_key")
         tickets[number] = _Ticket(
             folder=folder.name,
             id=number,
             file=None,
             type=str(entry.get("type", "")),
             title=str(entry.get("title", "")),
-            v6_key=str(v6_key) if v6_key not in (None, "") else None,
+            ledger_key=str(ledger_key) if ledger_key not in (None, "") else None,
             notes=tuple(str(note) for note in _entry_list(entry, "notes")),
             after=tuple(_entry_list(entry, "after")),
             description=str(entry.get("description", "")),
@@ -245,7 +245,7 @@ def _read_folder(folder: Path) -> list[_Ticket]:
             seen[number] = path.name
         ticket = tickets.get(number) if number is not None else None
         if ticket is None:
-            ticket = _Ticket(folder=folder.name, id=number, file=None, type="", title="", v6_key=None)
+            ticket = _Ticket(folder=folder.name, id=number, file=None, type="", title="", ledger_key=None)
             if number is None:
                 stray.append(ticket)
             else:
@@ -330,7 +330,7 @@ def read_statuses(repo_root: Path, station: str) -> list[TicketRow]:
                 ref=ref,
                 title=ticket.title,
                 type=ticket.type,
-                v6_key=ticket.v6_key,
+                ledger_key=ticket.ledger_key,
                 status=status,
                 story=directory / ticket.file if ticket.file else None,
                 plan=directory / ticket.plan if ticket.plan else None,
@@ -342,17 +342,19 @@ def read_statuses(repo_root: Path, station: str) -> list[TicketRow]:
     return out
 
 
-def v6_keys(repo_root: Path, station: str) -> dict[str, str]:
-    """Each entry's ``v6_key`` mapped to its reference, read as ``read_statuses`` reads; the script's rows do not
+def ledger_keys(repo_root: Path, station: str) -> dict[str, str]:
+    """Each entry's ``ledger_key`` mapped to its reference, read as ``read_statuses`` reads; the script's rows do not
     carry the key. A ticket with no key (none written, an empty one, or a story file no entry lists) has no old key
     to resolve and is left out. A key two entries share raises ``TicketTreeError`` naming both."""
     keys: dict[str, str] = {}
     for row in read_statuses(repo_root, station):
-        if row.v6_key is None:
+        if row.ledger_key is None:
             continue
-        if row.v6_key in keys:
-            raise TicketTreeError(f"v6_key {row.v6_key!r} is on two entries: {keys[row.v6_key]} and {row.ref}")
-        keys[row.v6_key] = row.ref
+        if row.ledger_key in keys:
+            raise TicketTreeError(
+                f"ledger_key {row.ledger_key!r} is on two entries: {keys[row.ledger_key]} and {row.ref}"
+            )
+        keys[row.ledger_key] = row.ref
     return keys
 
 

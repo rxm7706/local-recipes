@@ -37,7 +37,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -69,7 +68,7 @@ Type / Effort / Deps: chore / L / S-56.4.
 
 **Never:**
 - Never change a source; never delete or skip a test to meet the split.
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -176,7 +175,7 @@ Build decisions:
 
 - 2026-11-10: minted from the station Dream's 2026-11-10 entry (the cutover readiness audit) and the operator's rulings of 2026-11-10.
 
-## Criteria from v6 epics.md (Story 58.2)
+## Criteria (Story 58.2)
 
 As the rebuilder whose oracle is the package-local half,
 I want the docs, factory, method, env-hygiene and Pages test modules that build their own tree to run in the package half,
@@ -185,7 +184,6 @@ So that a rebuild that deselects `live_tree` keeps the fixture tests that are it
 **Type:** chore • **Effort:** L • **Deps:** S-56.4 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-97 (realizes its oracle clause for the modules it splits; no text change); FR-28 ← DOCTOR-CAP-97; AD-1
 **Flag:** `flag-exempt: detector-or-gate` (test modules and a test-only split, no runtime path (spec-55-4's form; roster list))
 **Surface:** `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_map_hygiene.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_shelf.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_checks_env_hygiene.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_pages_liveness.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_ci_pause_drift.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_live_proof_surfaces.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_general_docs_consistency.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_flag_kill_switch.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_docs_currency.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_docs_map_hygiene.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_docs_shelf.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_bmad_method.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_checks_env_hygiene.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_pages_liveness.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ci_pause_drift.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_live_proof_surfaces.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_general_docs_consistency.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_flag_kill_switch.py`
-**Spec:** `planning-artifacts/specs/spec-58-2-the-docs-factory-method-env-hygiene-and-pages-tests-that-build-their-own-tree-run-in-the-package-half.md`
 **Given** 11 module-marked files hold 514 test functions in the live half for about 12 that read the repository (test_sources_bmad_method.py: 165 functions, 1 reader; test_checks_env_hygiene.py: 82, 3 readers), with 10 skip sites
 **When** each repository reader moves to `test_live_<same name>.py` and the original loses its mark
 **Then** none of the 11 modules carries the mark, every new test_live_ module is marked at module level, the two counts sum to 514 (the live one at most 50), and the package-half modules hold exactly the two environment skips

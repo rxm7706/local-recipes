@@ -19,7 +19,7 @@ final_revision: '8fce539e45'
 **Problem:** DOCTOR-CAP-1's id-minting algorithm (the "next free numeric suffix per
 story, querying the tracked ledger's existing maximum, never restarting at
 1") only exists today as prose instructions in
-`.claude/skills/bmad-dev-auto/step-04-review.md` (lines ~81-98), followed
+`.claude/skills/bmad-agent-dev/step-04-review.md` (lines ~81-98), followed
 manually by an LLM agent deferring one NEW finding during a live review
 pass. It has no reusable, testable code form, and it has already produced
 three real near-miss duplicate-mint incidents on 2026-08-15 (`DW-10-5-1`
@@ -163,7 +163,7 @@ mutable marker file).
 
 **Summary.** Added `mint_id_for_entry(entry, station, tier3_path, tracked_path,
 already_minted=None) -> str` to `chain.py`, porting
-`.claude/skills/bmad-dev-auto/step-04-review.md`'s id-minting prose
+`.claude/skills/bmad-agent-dev/step-04-review.md`'s id-minting prose
 (`{story}` derivation, whole-DW-token collection, whole-remainder-must-be-
 one-plain-integer suffix counting, mason-always-suffixed vs. everyone-else-
 bare-unless-taken) into real, tested code, plus its private helpers
@@ -200,7 +200,7 @@ branch, an added mason end-to-end test) round out the pass.
 
 **Residual risks:** `mint_id_for_entry` still has zero production callers (Story 8.3 is its first) -- same accepted shape as Story 8.1's `classify_tier3_entries` and Story 6.3's `degrade_on_exception` precedent. The source prose's station/path ambient cross-check has no code equivalent by design (see Design Notes) -- Story 8.3's caller must supply a trustworthy `station` value itself.
 
-## Criteria from v6 epics.md (Story 8.2)
+## Criteria (Story 8.2)
 
 **Given** an orphan entry Story 8.1 classified **When** an id is minted for it **Then** the
 id follows the owning station's own convention that DOCTOR-CAP-1 already standardized
@@ -212,15 +212,11 @@ a duplicate mint before being caught and renumbered by hand: `DW-10-5-1` against
 
 **Status:** done
 
-**Outcome (2026-08-15).** `mint_id_for_entry` (new, `pyforge/doctor/sources/chain.py`) ports
-the id-minting prose already living in `.claude/skills/bmad-dev-auto/step-04-review.md` (the pre-6.11 path; skill since renamed `bmad-build-auto`) into
-real, tested code — pure computation, no file writes. Adversarial review, executed live
-against real fleet data, caught and fixed three HIGH bugs before landing: a silent-swallow of
-unreadable ledger files as "zero tokens"; a batch-minting collision (calling the function
-repeatedly for entries sharing a derived story key without an in-batch accumulator produced 24
-identical duplicate ids against real data — the exact volume Story 8.3's bulk `--fix` mode will
-need, fixed by adding an `already_minted` accumulator parameter); and a brittle unnormalized
-`station` comparison with no validation. The spec's own anecdotal near-miss ids
-(`DW-10-5-1`/`DW-10-6-1`/`DW-13-3-1`) had since moved in the live ledgers (same-day churn); the
-identical edge-case shapes were re-verified against real, currently-live entries instead
-(steward's `DW-FU-9-3-*` series, mason's `DW-1-10-1`).
+Adversarial review, executed live against real fleet data, caught and fixed three HIGH bugs before landing: a
+silent-swallow of unreadable ledger files as "zero tokens"; a batch-minting collision (calling the function repeatedly
+for entries sharing a derived story key without an in-batch accumulator produced 24 identical duplicate ids against
+real data — the exact volume Story 8.3's bulk `--fix` mode will need, fixed by adding an `already_minted` accumulator
+parameter); and a brittle unnormalized `station` comparison with no validation. The spec's own anecdotal near-miss ids
+(`DW-10-5-1`/`DW-10-6-1`/`DW-13-3-1`) had since moved in the live ledgers (same-day churn); the identical edge-case
+shapes were re-verified against real, currently-live entries instead (steward's `DW-FU-9-3-*` series, mason's
+`DW-1-10-1`).

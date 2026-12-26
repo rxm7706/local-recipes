@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 140.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "140-1-a-redirection-after-git-push-is-not-read-as-its-remote"
+ledger_key = "140-1-a-redirection-after-git-push-is-not-read-as-its-remote"

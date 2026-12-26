@@ -8,7 +8,6 @@ baseline_revision: '26c9b77150259100cd7c9434d0a37bbac35c68df'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-agent-and-bus-containment/tickets/story-bus-delivery-semantics-and-a-deployed-consumer-plan.md
 warnings: []
 ---
@@ -57,7 +56,7 @@ warnings: []
 
 Verified locally 2026-09-26. Without the slack: 1/80 failed under contention (`assert (36825.310320274 - 36825.110409777) >= 0.2`). With it: 80/80. Ruff and ruff format are clean, run from `src/platform` as Platform CI does.
 
-## Criteria from v6 epics.md (Story 42.6)
+## Criteria (Story 42.6)
 
 As a platform developer,
 I want the real-Redis retry test to accept the backoff Redis actually enforces,

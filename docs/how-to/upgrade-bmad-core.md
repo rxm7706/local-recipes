@@ -6,14 +6,14 @@ sources:
   - scripts/skill_lock_check.py
   - scripts/bmad_setup.py
   - scripts/bmad_override_check.py
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # How to upgrade BMAD core
 
 Use the `pyforge steward upgrade` duty to move this repository's BMAD skills to a new pinned ref, judge the move before it lands, and leave it as one diff you can review: the module set, the lock and the skill folders.
 
-On BMAD v7 a move is a change of pinned refs. `docs/governance/bmad-module-set.toml` names each source the estate installs BMAD skills from, its ref (a release tag or a full commit, never a branch), the commit that ref resolved to and the skills taken from it; `skills-lock.json` is what the Skills CLI wrote when it installed the set. The duty changes the refs and installs them through the Skills CLI the locked `bmad-method` conda package carries.
+A move is a change of pinned refs. `docs/governance/bmad-module-set.toml` names each source the estate installs BMAD skills from, its ref (a release tag or a full commit, never a branch), the commit that ref resolved to and the skills taken from it; `skills-lock.json` is what the Skills CLI wrote when it installed the set. The duty changes the refs and installs them through the Skills CLI the locked `bmad-method` conda package carries.
 
 ## When to use this
 
@@ -27,7 +27,6 @@ On BMAD v7 a move is a change of pinned refs. `docs/governance/bmad-module-set.t
 
 - You want to refresh ordinary dependency pins. See [How to refresh the estate](refresh-the-estate.md).
 - You only want to know which BMAD version and modules are installed. Read the generated `docs/reference/bmad-estate-llms-full.md`.
-- You are moving the estate from BMAD v6 to v7, or back. The order around that merge and the way back from it are [Cut over to BMAD v7, and the way back](cut-over-to-bmad-v7.md).
 
 :::caution
 Do not move BMAD skills by editing `.agents/skills/`, the lock or the module set by hand: the lock check (`pixi run -e pyforge-guild skill-lock-check`) holds the three to each other and reds a hand edit. It also holds the scripts setup copies to `_bmad/<row name>/scripts/`, which agent sessions run, to the digest the apply recorded in the row: a file changed, added or removed there reds it. Skill Forge is a row like any other since steward Story 173.1 (`skf`, from its own repository): move it with `--source skf`.
@@ -71,7 +70,7 @@ apply:   nothing in this report stops it
 ```
 
 - **Retired skills.** Each skill the estate installs that a target `retired.toml` renames or removes. The apply installs the successor in its place and removes the retired name.
-- **Overrides.** Each key of a `_bmad/custom/<skill>.toml` the target skill's `customize.toml` would refuse, judged by v7's own rule (the installed `bmad` skill's `config_utils.py`). Fix each before the apply: an override that does not render stops every skill run.
+- **Overrides.** Each key of a `_bmad/custom/<skill>.toml` the target skill's `customize.toml` would refuse, judged by BMAD's own rule (the installed `bmad` skill's `config_utils.py`). Fix each before the apply: an override that does not render stops every skill run.
 - **Setup questions.** Each `[[bmod.config_questions]]` key the target asks that `docs/governance/bmad-setup-answers.toml` does not answer. Add the answer before the apply, so setup asks nothing.
 - **Migrations.** Each `migration-<n>.toml` the target ships that the installed records do not hold. Read each: setup offers it.
 
@@ -118,7 +117,7 @@ pixi run -e pyforge-guild pyforge steward upgrade prove-landed --no-init
 3. `ticket-store`: `tickets.py status` answers with no problem, for the program and for each initiative. The row names the folder of each problem.
 4. Each loop home, by marshal's own answer: `marshal homes` lists the homes, and `marshal preflight <slug> --check` judges each one and writes nothing. A failed home's line carries marshal's finding codes. A home marshal passes with warnings passes the gate, and its line says so.
 
-A home `marshal homes` reports parked (`home_state: parked`, while `factory spin` is off) is neither passed nor failed: nothing runs in it, its line is marked `[parked]`, and the report counts it (`homes:    0/0 clean, 8 parked`). The verdict passes when every other row passes. A desynced home, or a home in a state the gate does not read, fails by name.
+A home `marshal homes` reports parked (`home_state: parked`) is neither passed nor failed: nothing runs in it, its line is marked `[parked]`, and the report counts it (`homes:    0/0 clean, 8 parked`). The verdict passes when every other row passes. A desynced home, or a home in a state the gate does not read, fails by name.
 
 By default it first runs `bmad-loop init` in each loop home marshal lists (with `--loops-home DIR`, only the listed homes under `DIR`) to refresh the hook relays. That is the duty's one write outside this repository. `--no-init` skips it and only asks marshal; an agent uses `--no-init` and leaves the relay refresh to the operator.
 
@@ -154,5 +153,5 @@ The move is done when the pre-flight for the new ref reports nothing that stops 
 - No test runs the real Skills CLI, setup or the network: every program the tests' apply runs is a stand-in. The apply ran with all three on 2026-12-24 for the row `skf` at `v14.2.0` and exited 0 (steward Story 173.1). The sample in step 1 is the pre-flight run for this page at the installed ref, `v7.3.0`, against a stand-in target built from the installed skill folders; it reported nothing.
 - To install a module the set does not hold yet, write its `[[source]]` row (with the commit its tag resolves to) and the answers its setup questions need, take its names off `docs/governance/estate-skills.toml`, commit, then run the pre-flight and the apply with `--source <row>`. A folder the module no longer ships is yours to remove in the same commit; the lock check names one that stays.
 - In a clone whose BMAD setup never ran, run `pixi run -e pyforge-guild bmad-setup` before any of this, and before you write a new module's answers: setup refuses an answer no installed module asks for, and it writes the gitignored `_bmad/custom/config.user.toml`, which an apply that is the first to write it reports as a change of `_bmad/custom` and is not ok (both seen in a scratch clone, 2026-12-24).
-- The duty never calls the BMAD project switch, and it writes no release catalog: the 6.x catalogs under `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/` are archived: no steward code reads them, and one test of the conda-forge-expert skill still checks their renames.
+- The duty keeps no catalog of releases: what a target renames, removes, asks or migrates is read from the target's own records at the ref.
 - A configuration pin in `_bmad/custom/config.toml` must sit at setup's own key path. The same key at a second path makes skill rendering halt with "ambiguous config value".

@@ -9,13 +9,13 @@ mode: brownfield-catch-up
 artifacts_changed:
   - docs/dreams/pyforge-marshal.md
   - docs/dreams/marshal-token-economy.md
-  - planning-artifacts/fleet-drain-queue.yaml
-  - planning-artifacts/specs/spec-28-1-the-context-policy-block-rendered-once-for-both-engines.md
-  - planning-artifacts/specs/spec-28-4-savings-telemetry-in-journals-and-status.md
-  - planning-artifacts/specs/spec-28-8-derived-context-recomputes-only-on-source-change.md
-  - planning-artifacts/specs/spec-28-13-sanctioned-retry-after-an-operator-initiated-stop.md
-  - planning-artifacts/specs/spec-22-7-fleet-wide-drain-is-a-marshal-orchestrated-mode.md
-  - planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/fleet-drain-queue.yaml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-the-context-policy-block-rendered-once-for-both-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-savings-telemetry-in-journals-and-status-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-derived-context-recomputes-only-on-source-change-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-sanctioned-retry-after-an-operator-initiated-sto-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-fleet-wide-drain-is-a-marshal-orchestrated-mode-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 gates_to_regenerate: []
 type: sprint-change-proposal
 title: "Sprint Change Proposal — dispatch autonomy hotfixes (2026-09-01)"
@@ -75,7 +75,7 @@ Dependencies satisfied: 28.3/28.4/28.8/28.14/28.15 are `done`; 28.9 deps 28.8;
 `status:` aligned to tracked ledger (`done`).
 
 **Stories needing no spec rewrite before dispatch:** 28.7, 28.9, 28.5, 28.6, 28.10,
-28.11, 28.12 — contracts remain `ready-for-dev` and match epics.md ACs.
+28.11, 28.12 — contracts remain `ready-for-dev` and match tickets.toml ACs.
 
 ## Section 3 — Recommended Approach
 

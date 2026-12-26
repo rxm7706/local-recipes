@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - .claude/skills/conda-forge-expert/scripts/refresh_wave.py
@@ -185,7 +184,7 @@ Type / Effort / Deps: fix / M / S-25.3.
 - Do not refresh a version, or change a requirement or maintainer, on these Track A recipes.
 - Do not touch a recipe outside the 14. Do not edit `refresh_wave.py`, or any CFE file outside the `retro(cfe):`
   commit. Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -334,7 +333,7 @@ Follow-up review recommended: false
 - verdicts: implementation matches intent-contract; repair left requirements unchanged; driver not edited.
 - findings: none blocking — django-csvimport/django-grpc build failures recorded in run results.
 
-## Criteria from v6 epics.md (Story 25.4)
+## Criteria (Story 25.4)
 
 As the maintainer of the sole-maintainer recipes Story 25.1's landing damaged,
 I want the 14 recipes Wave 0 could not repair either repaired or recorded with a reason deeper than the driver's,
@@ -349,7 +348,6 @@ and the driver's checks require exactly one. Six also lack `extra.cfe-upstream-n
 their PyPI project.
 **Surface:** `recipes/<name>/` for these 14 only; the CFE retro surface, committed alone as `retro(cfe): …`; and the
 station deferred-work ledger row from 25.2's Wave 0 deferral, if it is there.
-**Spec:** `planning-artifacts/specs/spec-25-4-wave-0-s-leftover-recipes-end-repaired-or-carry-a-recorded-reason.md`
 **Given** Story 25.2's Wave 0 left these 14 `needs-review` or `failed` on 2026-10-09, and the operator re-scoped 25.2 to
 land with them recorded
 **When** the story stamps each missing CFE metadata block through conda-forge-expert (G92), with no version,
@@ -362,6 +360,5 @@ without changing the driver. Nothing leaves the local repo. The `retro(cfe):` co
 entry, and `pixi run --frozen -e pyforge-mason pyforge-mason-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 2930 (Story 25.4's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).

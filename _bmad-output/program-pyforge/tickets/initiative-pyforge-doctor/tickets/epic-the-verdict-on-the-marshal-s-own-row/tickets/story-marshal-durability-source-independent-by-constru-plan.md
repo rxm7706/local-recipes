@@ -5,14 +5,14 @@ ticket: 1
 created: "2026-08-08"
 status: done
 recovery_tier: 3
-recovery_source: "epics.md"
+recovery_source: "tickets.toml"
 recovery_date: "2026-08-09"
 ---
 
-<!-- RECOVERED 2026-08-09 Tier 3 (epics.md-derived Intent + ACs). No session transcript,
+<!-- RECOVERED 2026-08-09 Tier 3 (tickets.toml-derived Intent + ACs). No session transcript,
      bmad-loop worktree snapshot, or Tier-3 draft survived for this story — it landed via a
      hand-driven PR, not a bmad-loop run, so no spec was ever drafted to promote. Regenerated
-     from epics.md per CLAUDE.md's recovery priority order, plus its merged-commit Delivery
+     from tickets.toml per CLAUDE.md's recovery priority order, plus its merged-commit Delivery
      Record. Same class as spec-2-1. -->
 
 ## Intent
@@ -83,18 +83,19 @@ validated. That is the split working as designed.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `18a5ac49f0` (2026-08-08, "doctor: split Story 5.1 — the source shipped, the wiring did not"); also `bbd4b9f891` (2026-08-07, "herald: Story 5.1 — push regenerated exports with etag guard (DOCTOR-CAP-5)"); also `1666be6cde` (2026-08-07, "marshal: manually promote Story 5.1's spec (squash-merge blind spot)"). Ledger row `5-1-marshal-durability-source-independent-by-construction: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`, `docs/dashboard/data.js`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `18a5ac49f0` (2026-08-08, "doctor: split
+Story 5.1 — the source shipped, the wiring did not"); also `bbd4b9f891` (2026-08-07, "herald: Story 5.1 — push
+regenerated exports with etag guard (DOCTOR-CAP-5)"); also `1666be6cde` (2026-08-07, "marshal: manually promote Story
+5.1's spec (squash-merge blind spot)"). Ledger row `5-1-marshal-durability-source-independent-by-construction: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.1)
+## Criteria (Story 5.1)
 
 As the operator,
 I want Doctor to tell me when a tracked ledger has lost a completion,

@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/foundry/capability-ledger.yaml
@@ -38,8 +37,8 @@ Line numbers are at `fd06415e4d`.
 **Approach:**
 - **The decision is the contract.** `spec-pyforge-atlas`'s memlog carries the two capabilities' text and FR-15's arrow
   (the 2026-10-25 decision entry "the two capabilities Story 40.1 restores"), derived from the source Spec at
-  `86d1cdf3ee^`. The capabilities are rendered into `SPEC.md` after ATLAS-CAP-69 by an anchor-asserting script (the
-  operator's ruling named that route), and both `bmad-spec` self-validate passes are logged on the memlog.
+  `86d1cdf3ee^`. The capabilities are rendered into the initiative ticket after ATLAS-CAP-69 by an anchor-asserting script (the
+  operator's ruling named that route), and both `bmad-agent-po` self-validate passes are logged on the memlog.
 - **The rewrite.** FR-61 ← ATLAS-CAP-70, FR-63 ← ATLAS-CAP-71, FR-15 ← `Constraint "Conda-forge-only, pixi-managed, py3.14-floored
   provisioning"`; only the arrow text changes. The fold-provenance paragraph's 2026-10-25 correction gains one sentence.
 - **The ledgers.** The capability ledger classifies the two (`rebuild`, as every other `spec-pyforge-atlas` CAP), and
@@ -58,7 +57,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-pyforge-atlas` ATLAS-CAP-70, ATLAS-CAP-71** (restored by this story): the capabilities FR-61 and FR-63 derive from.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs) and **CHNSTN-CAP-3** (the station fold procedure): the fold
   that dropped them.
-- No `SPEC.md` text changes except the capabilities this story restores, rendered from the memlog decision.
+- No the initiative ticket text changes except the capabilities this story restores, rendered from the memlog decision.
 - **Origin.** `docs/dreams/pyforge-atlas.md` Realization log, the 2026-10-25 (FR-15, FR-61 and FR-63 had no capability to name) entry; the operator's rulings of 2026-10-25 on DW-atlas-39-1, "Restore 2 atlas CAPs (Recommended)" and "Cite the constraint (Recommended)".
 
 ## Acceptance Criteria
@@ -75,7 +74,7 @@ Type / Effort / Deps: chore / S / —.
 
 **Always:**
 - Change only the arrow text of the lines in the table, and re-stamp what chain currency requires in the same commit.
-- Render `SPEC.md` only from the memlog decision, by an anchor-asserting script; log both self-validate passes.
+- Render the initiative ticket only from the memlog decision, by an anchor-asserting script; log both self-validate passes.
 
 **Never:**
 - Never change an FR's number, title or body, a detector.
@@ -124,7 +123,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
 
 - 2026-10-25: minted from the Dream entry of 2026-10-25 (FR-15, FR-61 and FR-63 had no capability to name) at the operator's rulings of 2026-10-25 on DW-atlas-39-1, "Restore 2 atlas CAPs (Recommended)" and "Cite the constraint (Recommended)". `type: chore`, no flag.
 - 2026-10-25: implemented in the chain PR; moved to `in-review`.
-- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `epics.md` Status line and its ledger keys.
+- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `tickets.toml` Status line and its ledger keys.
 
 ## Review Triage Log
 
@@ -133,7 +132,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
   Atlas: FR-61 ← ATLAS-CAP-70, FR-63 ← ATLAS-CAP-71 and FR-15's constraint arrow confirmed; ATLAS-CAP-70 and ATLAS-CAP-71 restate
   `spec-kedro-org-tooling-adoption`'s Capabilities 1 and 3 faithfully, and the files they name exist. No change needed.
 
-## Criteria from v6 epics.md (Story 40.1)
+## Criteria (Story 40.1)
 
 As the operator reading the atlas PRD to learn what a requirement derives from,
 I want FR-61 and FR-63 to cite the capabilities their stories delivered, and FR-15 to cite the constraint it states,
@@ -141,8 +140,7 @@ So that no atlas FR keeps an arrow the fold counted.
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-70, ATLAS-CAP-71 (restored, shipped; ← spec-kedro-org-tooling-adoption Capabilities 1, 3) / FR-61, FR-63; FR-15 ← the Spec constraint "Conda-forge-only, pixi-managed, py3.14-floored provisioning"; spec-one-chain-per-station CHNSTN-CAP-5 and CHNSTN-CAP-3 • Dream 2026-10-25 (FR-15, FR-61 and FR-63 had no capability to name) • operator rulings 2026-10-25 on DW-atlas-39-1
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/specs/spec-pyforge-atlas/SPEC.md` (ATLAS-CAP-70, ATLAS-CAP-71, script-rendered from the memlog decision); `planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md` (three FR heading arrows, a fold-provenance sentence and a currency-reconciliation section); the spine and epics `updated:` re-stamps; `docs/foundry/capability-ledger.yaml` (two rows); the deferred-work ledger (`DW-atlas-39-1` closed)
-**Spec:** `planning-artifacts/specs/spec-40-1-fr-15-fr-61-and-fr-63-name-what-realizes-them.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md` (ATLAS-CAP-70, ATLAS-CAP-71, script-rendered from the memlog decision); `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md` (three FR heading arrows, a fold-provenance sentence and a currency-reconciliation section); the spine and epics `updated:` re-stamps; `docs/foundry/capability-ledger.yaml` (two rows); the deferred-work ledger (`DW-atlas-39-1` closed)
 **Given** `fd06415e4d`, where FR-15, FR-61 and FR-63 keep the fold's counted ATLAS-CAP-15, ATLAS-CAP-1 and ATLAS-CAP-3 and `DW-atlas-39-1` is open
 **When** the story lands
 **Then** `spec-pyforge-atlas` declares ATLAS-CAP-70 and ATLAS-CAP-71 with the memlog decision's text, FR-61 cites ATLAS-CAP-70, FR-63 cites ATLAS-CAP-71, FR-15 cites its constraint, both CAPs are classified in the capability ledger, and `DW-atlas-39-1` reads closed

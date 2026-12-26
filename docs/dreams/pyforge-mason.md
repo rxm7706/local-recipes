@@ -73,9 +73,9 @@ mason environment lock                        # conflicting worlds -> one lockfi
   locking, and the seam proof — have not started."*
 - Full planning chain landed 2026-07-25: brief → PRD (50 FRs / 16 NFRs / 13
   D-records) → architecture (16 ADs) → epics (5 epics / 38 stories). Spec:
-  `_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/SPEC.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`.
 - **2026-08-02** — a same-day sibling Dream,
-  [[pyforge-mason-recipe-validator]], proposed a native ~50-rule linting engine
+  pyforge-mason-recipe-validator, proposed a native ~50-rule linting engine
   inside Mason. It was retired the day it was created: D-1 had already decided
   this exact question (wrap, don't fork), and Mason's own Story 2.5/2.8 already
   cover CFE-verbatim validate/optimize/scan. No scope was lost — the seam
@@ -84,7 +84,7 @@ mason environment lock                        # conflicting worlds -> one lockfi
 ## Related but out of scope
 
 Mason is also the station registered to eventually repackage
-[[presenton-pixi-image]] (an air-gapped, conda-native rebuild of the Presenton
+presenton-pixi-image (an air-gapped, conda-native rebuild of the Presenton
 AI deck-generation app for OpenShift) — that Dream stays archived separately
 (blocked on its own unresolved Phase-0 decision gate) and shares no
 architecture, code, or timeline with the `mason` CLI described above. **This
@@ -93,8 +93,7 @@ Dream-level narrative is the only thing that stays separate** — as of
 consolidated into this station's own single planning-chain documents (each
 carries a "Satellite: Presenton" section) per explicit user override of the
 earlier separation decision; the Dream itself, its epics, and its
-blocked-status were deliberately left untouched. See
-`archive/docs/dreams/presenton-pixi-image.md` for the full account.
+blocked-status were deliberately left untouched.
 
 ## The frontier
 
@@ -103,7 +102,7 @@ blocked-status were deliberately left untouched. See
   environment lockfile binding, and the seam-holds proof + closing retro.
 - Multi-ecosystem autotick + scaffolders (CRAN/npm/cargo) — explicitly out of
   v1 (PRD non-goals); the factory is still Python-first
-  ([[packaging-factory]]'s standing frontier).
+  (packaging-factory's standing frontier).
 - The smart test extractor; the static dependency-version checker — named in
   the origin Dream, deferred past v1.
 - The standalone question: `mason recipe` is inert without a co-located craft
@@ -113,11 +112,11 @@ blocked-status were deliberately left untouched. See
 
 ## Kinships
 
-[[pyforge-charter]] (§5, the station's charter) · [[packaging-factory]] (the
+[[pyforge-charter]] (§5, the station's charter) · packaging-factory (the
 practice he tends) · [[pyforge-atlas]] (maps before he builds; the rebuild
 cautionary tale) · [[pyforge-warden]] (judges what he ships) ·
-[[fleet-stewardship]] (the estate, tended with Doctor) ·
-[[enterprise-airgap]] (every artifact must resolve behind a firewall) ·
+fleet-stewardship (the estate, tended with Doctor) ·
+enterprise-airgap (every artifact must resolve behind a firewall) ·
 **steward Epic 44** (the python-foundry cutover carries two of Mason's own capabilities:
 `fnd:CAP-3` → S-44.6 *"CFE comes home"* and `fnd:CAP-6` → S-44.9 *"Mason submits to
 conda-forge"* — both carry Mason's Rule 1/2 ACs, both read `blocked`, and mason's chain
@@ -131,9 +130,9 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   PRD → architecture → 5 epics / 38 stories) and its D-1 seam decision.
 - **2026-08-02** — first implementation slice shipped: Epic 1 Stories 1.1–1.4
   (workspace scaffold, CLI shell, error taxonomy, output contract) — 4/38
-  stories done. Same day, the [[pyforge-mason-recipe-validator]] sibling Dream
+  stories done. Same day, the pyforge-mason-recipe-validator sibling Dream
   was authored and retired as a direct conflict with D-1, and
-  [[presenton-pixi-image]] was archived separately (blocked, not absorbed —
+  presenton-pixi-image was archived separately (blocked, not absorbed —
   it is genuinely unrelated subject matter to this Dream). Dream refreshed to
   current state.
 - **2026-08-26** — **realized.** The station is complete per the fleet ledger
@@ -147,7 +146,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   seam-holds proof suite is green, and "Mason ships Mason" is proven at the
   dry-run/TestPyPI-rehearsal tier. The 2026-08-02 "What is real" snapshot above
   (4/38, Epics 2–5 not started) is superseded by this entry. Close-out retro:
-  `_bmad-output/projects/pyforge-mason/planning-artifacts/retros/retro-pyforge-mason-2026-08-26.md`;
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/retros/retro-pyforge-mason-2026-08-26.md`;
   as-built truth-ups landed the same day in the Spec/PRD/architecture-spine/brief
   § Currency reconciliation sections. With this flip the chain-layers audit's
   `behind-code` flag for mason is suppressed **by design** — the chain is no
@@ -157,7 +156,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   shell, the seam-holds proof suite and the `/stations/mason/` portal all genuinely run. Two
   claims in the 2026-08-26 entry do **not** hold under the exercised-in-the-estate gate
   (operator ruling,
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`
   § 2.2 row **mason-B5**): (1) the **`recipe` verb family is unavailable in mason's own pixi
   env** — `mason doctor` reports `unavailable_verbs: ('recipe',)` and
   `cfe_import_floor_missing: ('truststore', 'conda-forge-metadata')`, because
@@ -202,7 +201,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   - `src/shared/packages/pyforge-steward/src/pyforge/steward/five_tier.py:104-106` counts Mason's
     `skill` cell as present only when `conda-forge-expert/SKILL.md` exists ("Mason 11.1: CFE is
     the domain skill. Do not require pyforge-mason/").
-  - Mason Epic 11 (`epics.md` ~1552, ~1581): *`conda-forge-expert` is not replaced (no mason SKF
+  - Mason Epic 11 (`tickets.toml` ~1552, ~1581): *`conda-forge-expert` is not replaced (no mason SKF
     that supersedes CFE)*; the Domain-skill row reads *CFE never replaced*.
   - `docs/reference/agent-instruction-notes.md:134`: *Mason … deliberately has no SKF skill*.
   - The Mason Frame, `docs/foundry/frames/stations/mason.frame.md:18`: *Do not SKF-compile
@@ -215,7 +214,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   `skills/{stations,personas,domain}/`. CFE is a domain skill; a Mason station skill sits
   beside it, the same way the other seven stations' do. On B this is the tree's intended shape.
   On A it collides with the Policy line above.
-  **Questions for the operator, before `bmad-spec`:**
+  **Questions for the operator, before `bmad-agent-po`:**
   1. **Root.** Does this land on A (an `A-only` mode with an expiry, since the Policy line
      forbids a lasting path) or only on B (`B-only`, named on a Spec before `done`)? The mode
      table is B's `docs/foundry/modes.md`.
@@ -286,12 +285,9 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   (Story 72.1, the Guild environment that answers `pyforge mason`), `spec-pixi-candidate-currency`
   (governs `pixi.lock`). Owner: mason. → `spec-pyforge-mason` CAP-30 / Epic 20 / Story 20.1
   (FR-52), specced 2026-09-28.
-- **2026-09-28 (night) — Proposed: Mason packages the intake toolchain: `git-pkgs`, `forge`,
-  `gitgres`, `opengrep` and `pptxgenjs-plus-jsx`.** Operator ruling 2026-09-28, at the triage of
-  three intakes (archived under `archive/docs/intake/`): package all five. Packaging is not
-  adopting. Warden adopts `git-pkgs`, `forge` and `opengrep`, Atlas adopts `git-pkgs`, and Herald
-  adopts `pptxgenjs-plus-jsx`. `gitgres` stays a design reference that nothing in the platform
-  loads. None of the five is on conda-forge (checked 2026-09-28).
+- Packaging is not adopting. Warden adopts `git-pkgs`, `forge` and `opengrep`, Atlas adopts
+  `git-pkgs`, and Herald adopts `pptxgenjs-plus-jsx`. `gitgres` stays a design reference that
+  nothing in the platform loads. None of the five is on conda-forge (checked 2026-09-28).
   **Upstream facts** (checked 2026-09-28):
   - `git-pkgs` CLI v0.20.0 and `forge` v0.10.0: MIT, Go, `github.com/git-pkgs`, pre-1.0, one
     maintainer.
@@ -394,7 +390,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   Owner: mason. → `spec-pyforge-mason` CAP-34 / Epic 24 / Story 24.1 (FR-56), specced 2026-09-29; landed in PR #1669.
 - **2026-09-29 (evening) — Proposed: the feedstock refresh campaign joins Mason's chain.** Operator ruling,
   2026-09-29: `docs/specs/` retires (`spec-one-chain-per-station` CAP-11), and the one unfinished effort
-  there, `_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/feedstock-refresh.md`, is carried into Mason's chain before its file moves. That
+  there, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md`, is carried into Mason's chain before its file moves. That
   file is a legacy intake spec with two tracks, covering every conda-forge feedstock `rxm7706` can
   modify (769 at its 2026-06-19 count):
   - **Track A, sole-maintainer (537 feedstocks).** Waves B to F shipped on 2026-06-21 for the 252
@@ -472,8 +468,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   committed (`.cursor/wave_h_*` in its dispatch worktree). Story 25.2 stopped `blocked` after Wave A, with 96
   co-maintained recipes queued and no batch driver in the repo. Its pilot through CFE's autotick failed on a recipe with
   no `context.name`. Those uncommitted scripts also left four defects in 25.1's landing:
-  - `recipes/wasmtime-py/meta.yaml` was renamed to `.meta.yaml.wave_h_hold`, although that feedstock is still v0. An
-    early exit skipped the restore.
+  - An early exit skipped the restore.
   - 56 recipes lost their templated `pypi.org/packages/source` URL to a hashed `files.pythonhosted.org` one.
   - 78 of the 92 recipe diffs re-indent lists.
   - The CFE version carriers broke lockstep at 8.97.1. Story 22.1's landing restores it at 8.98.0.
@@ -762,7 +757,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   root, interpreter and timeout knobs); FR-49 reads CAP-5, CAP-2 (stdout carries one JSON document; a build streams its
   child output); FR-50 reads CAP-3 (a rehearsal publish must pass before the irreversible one). **Constraints:** a
   chore under `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-3 (the station fold procedure); no CAP,
-  no flag, no `SPEC.md` change; no detector rule changes. Operator ruling, 2026-10-25: "Do rows 1-5 in one PR". Owner
+  no flag, no the initiative ticket change; no detector rule changes. Operator ruling, 2026-10-25: "Do rows 1-5 in one PR". Owner
   `spec-pyforge-mason`. → Epic 32 / Story 32.1, specced 2026-10-25.
 
 - **2026-11-05 (Story 25.19's independent review) — Found: `refresh-wave` writes a record no build earned.** Two
@@ -898,13 +893,13 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   so, as does CAP-37 of `spec-pyforge-mason`, which names the entry points. **Constraints:** mason still selects its plugin by `engine_name`, so no value an operator types changes; no flag.
   Owner `spec-pyforge-mason`.
 - **2026-11-26 (mason's self-diagnosis is not called doctor) — Ruled:** mason's self-diagnosis is the top-level
-  command `mason doctor`, the name of the fleet's doctor station (operator ruling of 2026-11-26 on the open convention items: "go with your recommendations, start in the suggested order" (the recommendation: the two self-diagnosis spellings that reuse the doctor station's name are renamed, warden's `scan --doctor` to `--self-check` and `mason doctor` to `mason self-check`, and the old spelling is accepted for one release with a notice)). **For mason:** this entry decomposes as
-  Epic 46, one story: the command is `mason self-check`; `mason doctor` stays as its alias for one release, reports the
-  same data under the command name it was called by and says on stderr that it is renamed; CAP-29's grammar list, FR-34,
-  the contract and the persona prompt use the new name. **Constraints:** the exit code (always 0) and the report's fields
-  do not move; CAP-5's one documented bare-noun alias is unaffected (`self-check` has no verb level); the compiled
-  station skill is regenerated by `skf-update-skill`, not hand-edited, and is a deferred row; no flag. Owner
-  `spec-pyforge-mason`.
+  command `mason doctor`, the name of the fleet's doctor station (operator ruling of 2026-11-26 on the open convention
+  items: "go with your recommendations, start in the suggested order" (the recommendation: the two self-diagnosis
+  spellings that reuse the doctor station's name are renamed, warden's `scan --doctor` to `--self-check` and `mason
+  doctor` to `mason self-check`, and the old spelling is accepted for one release with a notice)). **Constraints:**
+  the exit code (always 0) and the report's fields do not move; CAP-5's one documented bare-noun alias is unaffected
+  (`self-check` has no verb level); the compiled station skill is regenerated by `skf-update-skill`, not hand-edited,
+  and is a deferred row; no flag. Owner `spec-pyforge-mason`.
 - **2026-11-26 (the old name goes now, and the types are checked whole) — Ruled:** operator ruling of 2026-11-26: "lets fix these - and leave no broken windows" (spec-pyforge-steward:CAP-183 and spec-pyforge-steward:CAP-185 still read ready though their stories landed; mason's hidden mypy errors in cli.py; three marshal deferred rows and DW-mason-37-2), then "should close these too" (remove `--doctor` and `mason doctor` now rather than after a release; regenerate the two compiled station skills). **For mason:** Epic 46 gains
   two stories. Story 46.2 removes `mason doctor`: `self-check` is the one command and `doctor` an invalid choice
   (exit 2); CAP-29's grammar list names `self-check` alone, and the `companions:` comments restate the PRD's and
@@ -928,7 +923,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   (the skill's Quick Start runs bare `pyforge mason` with no environment, and nothing names the credentials `ship` and
   `submit` need) and S59's strengthening of the skill test. **Ruled** (operator, 2026-11-28: "accept all 18 and fix
   them in a single pr", on the EGM sample of the same day,
-  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample). **For
   mason:** this entry decomposes as Epic 49, one chore story (49.1); no capability text moves. **Constraints:** no
   flag (fixes and chores). Owner `spec-pyforge-mason`.
 
@@ -942,7 +937,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   realized with no text change — and decomposes as Epic 50. **Constraints:** confirm each closure in
   the file, line or commit its evidence names before the row moves; a quick fix that grows past about
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
-  open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-mason`.
+  open; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-mason`.
 - **2026-12-04 (the full CFE net runs under xdist, and a skip it does not expect fails it) — Found and ruled:**
   the full net (`test-ci`, the `cfe-regression-net` job on a push to main) took 9 min 54 s on main run
   47082094341: 161 s freeing disk, 58 s installing the 9.8 GB `local-recipes` environment and a serial 350 s
@@ -967,7 +962,7 @@ Station Dream status is `specified` (Spec `spec-pyforge-mason` is `ready`). Maso
 - **2026-10-26 (every requirement derives from a capability) — Found:** the 2026-09-17 fold cut 8 of the Spec's intent and success bullets at their first line, and none of the 16 NFR lines cites a capability. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12). **For mason:** the text is restored by script from `e062c19c9d^` with every id stable; the NFR backfill is minted `backlog` as Story 33.2 (ruling (c)) so the detector baseline has an owner for every mason row it carries. Epic 33 / Story 33.1, built in the one-PR effort with the other seven stations; no mason CAP minted, no requirement changes.
 - **2026-10-26 — Fixed: the atlas's dependency graph and bot health read the conda-forge bot's split repos again.**
   A local `pr-preflight` failed `test_atlas_clis_smoke.py::test_whodepends_reverse_json`, and the same test failed in a
-  second worktree the same day: `whodepends python --reverse` returned no rows. Every local `cf_atlas.db` had 0 rows in
+  second worktree the same day: `whodepends python --reverse` returned no rows. Every local `conda_forge_atlas.db` had 0 rows in
   `dependencies`, although the build metadata listed every phase as run. The cause is upstream. GitHub now
   301-redirects `regro/cf-graph-countyfair`, the repo the atlas downloads, to `conda-forge/conda-forge-bot-data`, and
   that archive holds none of the bot's graph. cf-scripts publishes the graph as four repos:
@@ -989,7 +984,7 @@ Station Dream status is `specified` (Spec `spec-pyforge-mason` is `ready`). Maso
   → Epic 34 / Story 34.1, specced 2026-10-26.
 - **2026-11-01 (the EGM fleet audit) — Found:** the one-time fresh-context audit (marshal Story 113.7,
   spec-pyforge-marshal:CAP-302) read CAP-29, CAP-35 and Epics 19 and 25: 30 findings, 23 accepted, 7 rejected;
-  residue `_bmad-output/projects/pyforge-mason/planning-artifacts/research/egm-audit-2026-11-01.md`. Fixed in
+  residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-01.md`. Fixed in
   the same PR: Stories 4.5 (a repeated --platform keeps every value, CAP-4) and 19.6 (the skill meta-tests
   scan every skill file, CAP-29); the skill gains its outward-work caveat for --yes. Parked at backlog: 25.17
   (Epic 25's recipes rebuilt so their build records match) and 25.18 (Wave A's no-refresh residue re-bucketed
@@ -997,11 +992,11 @@ Station Dream status is `specified` (Spec `spec-pyforge-mason` is `ready`). Maso
 - **2026-11-05 (the first automated EGM audit) — Found:** `marshal factory challenge --audit` (marshal Story 113.18,
   spec-pyforge-marshal:CAP-302) read the compiled skill, CAP-35 and Epic 25: 17 high findings, 10 accepted, 7 rejected,
   0 deferred, with 67 medium and 24 low not triaged; residue
-  `_bmad-output/projects/pyforge-mason/planning-artifacts/research/egm-audit-2026-11-05.md`. CAP-35 is re-derived, and Story 25.19 is parked at `backlog`: 33 recipes still record a failed build outside Story 25.17's list, and Track A has no tracked-driver report.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-05.md`. CAP-35 is re-derived, and Story 25.19 is parked at `backlog`: 33 recipes still record a failed build outside Story 25.17's list, and Track A has no tracked-driver report.
 
 ## 2026-10-26 — Rebuild conda-forge-expert as a Skill-Forge-authored skill, slice by slice (folded from conda-forge-expert-rebuild)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/conda-forge-expert-rebuild.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/conda-forge-expert-rebuild.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## Rebuild conda-forge-expert as a Skill-Forge-authored skill, slice by slice
 
@@ -1026,8 +1021,8 @@ rejected the first time.
 **The precedent this Dream has to answer to, explicitly:** `pyforge-atlas` took the "extract
 and re-implement" path once already, in this exact repo. 80 files / 14,461 src LOC + 110 files
 / 14,682 test LOC, 32 stories, PRs #58–#105 all merged — and the legacy `conda_forge_atlas.py`
-(8,902 LOC) is *still the live runtime*. Every `build-cf-atlas` / `atlas-phase` /
-`query-cf-atlas` task and every atlas MCP tool still shells out to the old path. Nothing routes
+(8,902 LOC) is *still the live runtime*. Every `build-conda-forge-atlas` / `atlas-phase` /
+`query-conda-forge-atlas` task and every atlas MCP tool still shells out to the old path. Nothing routes
 to `pyforge.atlas`. ~29,000 lines did not displace the original, because the rebuild had no
 migration step — Mason's own D-1 rationale names this as reason #2 of three independent,
 each-sufficient reasons not to rebuild CFE the same way.
@@ -1093,7 +1088,7 @@ answered (see Realization log) — the next step was a Spec — now in place; th
 ### Kinships
 
 [[pyforge-mason]] (the D-1 decision this Dream reopens, for CFE only — not for Mason itself) ·
-[[packaging-factory]] (the practice CFE has always served; this Dream rebuilds the tool, not
+packaging-factory (the practice CFE has always served; this Dream rebuilds the tool, not
 the practice) · [[pyforge-atlas]] (the rebuild-with-no-migration cautionary tale this Dream is
 structured specifically to not repeat).
 
@@ -1125,7 +1120,7 @@ structured specifically to not repeat).
   Spec's contract. This Dream cannot read `realized` until the end cutover completes.
 
 - **2026-09-09** — **Endgame declared over slices 1–2; the campaign closes there** (operator
-  ruling, `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`
+  ruling, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`
   § 2.3 **C2**). The re-scope gate CAP-4 exists for finally got its price tag, and the answer
   was *stop*: the cost is **recurring**, not one-time — every CFE release became a byte-re-port
   obligation into two mirrors (23 qualifying retro commits in the campaign range; both re-scope
@@ -1146,7 +1141,7 @@ structured specifically to not repeat).
 
 ## 2026-10-26 — copilot-cli on conda-forge — blocked at the license (folded from copilot-cli-packaging)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/copilot-cli-packaging.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/copilot-cli-packaging.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## copilot-cli on conda-forge
 
@@ -1168,18 +1163,16 @@ next person to notice the directory does not re-litigate a settled rejection.
 
 ### Kinships
 
-[[packaging-factory]] (the practice) · [[enterprise-airgap]] (the class of
+packaging-factory (the practice) · enterprise-airgap (the class of
 license constraint that decides what may be mirrored at all).
 
 ### Realization log
 
 - **2026** — staged-recipes #32522 rejected on the LICENSE.md §2 clause.
-- **2026-07-25** — **ARCHIVED (blocked)** during the Dream-lifecycle
-  reconciliation; formerly a hardcoded console entry with no Dream file behind it.
 
 ## 2026-10-26 — DB-GPT on conda-forge — the multi-output agent stack (folded from db-gpt-packaging)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/db-gpt-packaging.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/db-gpt-packaging.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## DB-GPT on conda-forge
 
@@ -1205,18 +1198,16 @@ effort was not.
 
 ### Kinships
 
-[[packaging-factory]] (the practice) · [[pyforge-mason]] (the station).
+packaging-factory (the practice) · [[pyforge-mason]] (the station).
 Spec: `docs/specs/db-gpt-conda-forge.md` (TERMINAL — do not re-run BMAD on it).
 
 ### Realization log
 
 - **2026-07-01** — all 5 prerequisites merged; db-gpt delivered via #33883.
-- **2026-07-25** — **ARCHIVED (terminal)** during the Dream-lifecycle
-  reconciliation; formerly a hardcoded console entry with no Dream file behind it.
 
 ## 2026-10-26 — A Django-service scaffolding engine, if this repo ever births new Django-based stations (folded from django-accelerator-framework)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/django-accelerator-framework.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/django-accelerator-framework.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## A Django-service scaffolding engine, if this repo ever births new Django-based stations
 
@@ -1270,13 +1261,13 @@ engine, no recurring pain from lacking one.
 | Celery + Redis, django-health-check | **Omitted, no target** | No background-job or health-check need identified beyond what Doctor's own fleet-health role already covers differently. |
 | structlog/django-structlog + OpenTelemetry | **Omitted, no target** | This repo has its own structured-logging conventions already, unrelated to Django specifically. |
 | pytest + behave-django, Ruff/MyPy/pre-commit | **Already this repo's own convention** | Not something to port — pytest + Ruff + pre-commit discipline already applies repo-wide, Django-backed or not. |
-| Dockerfile + Helm + Harness CD | **Omitted, no target** | See [[pixi-container-image]] and [[reusable-cicd-workflows]] — no containers, no Harness. |
+| Dockerfile + Helm + Harness CD | **Omitted, no target** | See pixi-container-image and reusable-cicd-workflows — no containers, no Harness. |
 
 ### Kinships
 
 [[pyforge-steward]] (owns the one real Django surface this Dream would draw its actual local
-precedent from, not the source's own FreeMarker sample app) · [[pixi-container-image]] and
-[[reusable-cicd-workflows]] (siblings sharing the same "no current target" disposition) ·
+precedent from, not the source's own FreeMarker sample app) · pixi-container-image and
+reusable-cicd-workflows (siblings sharing the same "no current target" disposition) ·
 [[pyforge-mason]] (nominal owner by the source label; genuinely unclaimed)
 
 ### Realization log
@@ -1286,7 +1277,7 @@ precedent from, not the source's own FreeMarker sample app) · [[pixi-container-
   (Steward's dashboard, Story 9.1+), not a recurring scaffolding pain. Kept intentionally thin;
   noted that Steward's own `middleware.py`/`declarations.py` design is the real local reference a
   second Django surface should copy, not this source dream's FreeMarker tooling.
-- **2026-08-14** — **Activation trigger recorded (operator direction):** the Django/Langflow/DB-GPT family is to build on a cookiecutter-django Django service WITH FastAPI integration **based on this dream** — the engines joining as pluggable Django applications ([[langflow-django-plugin]] / [[db-gpt-django-plugin]]), on PostgreSQL + Redis + Kubernetes. This is the concrete second-Django-surface signal this dream's own Constraint was waiting for, affirmed by the operator rather than inferred. Stays `dreamt` only until the family's subject project is named; at that intake this dream is the basis and should be spec'd with (not after) the family.
+- **2026-08-14** — **Activation trigger recorded (operator direction):** the Django/Langflow/DB-GPT family is to build on a cookiecutter-django Django service WITH FastAPI integration **based on this dream** — the engines joining as pluggable Django applications (langflow-django-plugin / db-gpt-django-plugin), on PostgreSQL + Redis + Kubernetes. This is the concrete second-Django-surface signal this dream's own Constraint was waiting for, affirmed by the operator rather than inferred. Stays `dreamt` only until the family's subject project is named; at that intake this dream is the basis and should be spec'd with (not after) the family.
 - **2026-08-14** — **Air-gapped realization requirements (operator, from the source original
   django-accelerator-framework.md):** the source accelerator treats the private network as ground
   truth — Artifactory coordinates are first-class template substitutions stamped into
@@ -1308,10 +1299,10 @@ precedent from, not the source's own FreeMarker sample app) · [[pixi-container-
   django-health-check endpoints wired to K8s liveness/readiness probes, Celery's Redis broker
   in-cluster. Python 3.14 compatibility is orthogonal but constrains which mirrored package
   versions the template may pin.
-- **2026-08-14** — **Subject project NAMED: [[python-agent-platform]]** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
+- **2026-08-14** — **Subject project NAMED: python-agent-platform** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
 - **2026-08-14** — Spec authored (spec-django-accelerator-framework, pyforge-mason) closing the "spec'd with the family" obligation: CAP-1 = the accelerator contract (first realization: python-agent-platform's src/platform render, Story 10.1; second reference: steward's dashboard); CAP-2 = the templating engine, explicitly parked on the dream's own third-surface trigger.
 - **2026-09-09** — **Archived, absorbed** (operator ruling,
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`
   § 2.3 **C3**). CAP-2's third-surface trigger is **retired**, not scoped: the estate reached
   **nine** Django faces and never repeated the hand-copy the trigger watched for. Instead of a
   FreeMarker-style stamping engine it factored a declarative base class —
@@ -1324,7 +1315,7 @@ precedent from, not the source's own FreeMarker sample app) · [[pixi-container-
   repo-wide or estate-wide — measured the wrong thing. CAP-1's accelerator contract moves to
   **`spec-pyforge-unifying-strategy`**'s Lane-2 section, where the living exemplar it must not
   drift from actually lives (not `spec-python-agent-platform`, which steward Story 48.8
-  supersedes); CAP-1's evidence was in any case already stale in the mason copy (`SPEC.md:35`
+  supersedes); CAP-1's evidence was in any case already stale in the mason copy (`the initiative ticket:35`
   cites `config/urls.py:26 include("health_check.urls")`, while the live route is
   `src/platform/config/urls.py:98` via an explicit `HealthCheckView`, with `:50-55` recording the
   `include(...)` form as **deprecated**). This Dream's residual value is its decision trail. The
@@ -1336,7 +1327,7 @@ precedent from, not the source's own FreeMarker sample app) · [[pixi-container-
 
 ## 2026-10-26 — Fleet stewardship — tend every feedstock we can touch (folded from fleet-stewardship)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/fleet-stewardship.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/fleet-stewardship.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## Fleet stewardship — 769 feedstocks, none left behind
 
@@ -1377,10 +1368,10 @@ realized as recurring waves, never finished.
 - **2026-06 → 07** — waves B–F shipped; the 12-PR remediation batch (G31–G34)
   became the workflow's worked example.
 - **2026-07-23** — Dream retro-seeded; engines live as timeless workflow specs
-  (legacy tier), powered by [[packaging-factory]] intelligence from [[pyforge-atlas]].
+  (legacy tier), powered by packaging-factory intelligence from [[pyforge-atlas]].
 - **2026-09-09 (realization-gate re-read)** — `realized` **holds**, with a dated dormancy note
   (operator ruling,
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`
   § 2.2). CAP-1 (local-mirror-first) and CAP-2 (`cfe-*` metadata) are exercised **continuously**:
   70 commits touching `recipes/` since 2026-08-10 across a 7,873-directory tree. **CAP-3 — the
   recurring campaigns — is dormant.** All three engine specs are untouched since 2026-06/07
@@ -1396,7 +1387,7 @@ realized as recurring waves, never finished.
 
 ## 2026-10-26 — The CFE failure catalog is generated from the skill spec, every row lint-verified against its enforcing check (folded from machine-checked-recipe-knowledge)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/machine-checked-recipe-knowledge.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/machine-checked-recipe-knowledge.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## Machine-checked recipe knowledge
 
@@ -1413,15 +1404,10 @@ catalog↔spec drift failing CI.
 
 ### Grounding
 
-Proven in the wild by OT auto-recipe (2026-08-22 seven-repo analysis,
-`archive/docs/intake/external-repos-analysis-2026-08-22/`): 45-row
-`failure-catalog.yaml` generated from its 980-line spec, lint-resolved
-against `verify --list-checks`, "when the two disagree, the spec wins and
-the code is wrong." That repo is unlicensed/private — the PATTERN is
-adopted; no text or YAML is copied. Locally the fit is exact: the G-corpus
-lives in SKILL.md, the check surface in the CFE verify/test machinery, and
-the bmad-drift-check philosophy (detector + reconciler + baseline) is the
-same shape one level up.
+Locally the fit is exact: the G-corpus lives in SKILL.md, the check
+surface in the CFE verify/test machinery, and the bmad-drift-check
+philosophy (detector + reconciler + baseline) is the same shape one level
+up.
 
 ### What it looks like when real
 
@@ -1448,7 +1434,7 @@ CFE SKILL.md G-corpus · bmad-drift-check (the detector philosophy) ·
   `spec-machine-checked-recipe-knowledge` derived under pyforge-mason and decomposed into the
   station backlog the same day (`a20192dd84`). Spec status `ready`.
 - **2026-09-09** — **Realized, and exercised** (operator ruling,
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`
   § 2.2). `config/failure-catalog.yaml` (117 rows) derives from `SKILL.md`'s gotcha corpus via
   `scripts/failure_catalog_generator.py`, is guarded for freshness by
   `tests/meta/test_failure_catalog_freshness.py` (green), and is independently re-resolved by
@@ -1464,7 +1450,7 @@ CFE SKILL.md G-corpus · bmad-drift-check (the detector philosophy) ·
 
 ## 2026-10-26 — A custom-branded Python distributable, if this repo ever needs one (folded from miniforge-installer)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/miniforge-installer.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/miniforge-installer.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## A custom-branded Python distributable, if this repo ever needs one
 
@@ -1483,22 +1469,22 @@ because a real gap exists.
 Left thin — no scoped feature, because the premise (an org needing to lock its own custom Python
 distributable to a private channel) doesn't hold here:
 
-- IF this repo (or a future enterprise deployment of it, per [[enterprise-airgap]]) ever needs a
+- IF this repo (or a future enterprise deployment of it, per enterprise-airgap) ever needs a
   Python distribution locked to a private/mirrored channel set, the source dream's
   Conda-Constructor-based build shape is a reasonable pattern to reach for — but that's
-  [[enterprise-airgap]]'s own concern to raise if it ever becomes real, not something to
+  enterprise-airgap's own concern to raise if it ever becomes real, not something to
   pre-build here speculatively.
 
 ### What is real
 
 Nothing built or missing. `pixi` itself, installed directly per this repo's own
-[[developer-machine-bootstrap]] (also just captured, also aspirational), already serves the role
+developer-machine-bootstrap (also just captured, also aspirational), already serves the role
 a custom Miniforge distributable would serve here — one consistent way to get a working Python
 environment, for every contributor and every CI runner alike.
 
 ### Constraints
 
-- **Not to be built until a private-channel-locking need is real.** [[enterprise-airgap]] is the
+- **Not to be built until a private-channel-locking need is real.** enterprise-airgap is the
   Dream that would surface that need if it ever materializes; this Dream should not get ahead of it.
 
 ### Non-goals
@@ -1513,15 +1499,15 @@ environment, for every contributor and every CI runner alike.
 | Source feature | Disposition | Why |
 |---|---|---|
 | Custom-branded `Miniforge3_WF` installer | **Omitted, no target** | `pixi` already serves this repo's equivalent role; no private-channel-locking need exists. |
-| `construct.yaml` (Conda Constructor blueprint) | **Pattern noted, no target** | Reasonable IF a private-channel need ever materializes via [[enterprise-airgap]]; not built speculatively. |
+| `construct.yaml` (Conda Constructor blueprint) | **Pattern noted, no target** | Reasonable IF a private-channel need ever materializes via enterprise-airgap; not built speculatively. |
 | CVE-pinned package patching | **Omitted, no target** | Nothing to patch without a distributable to patch. |
 | Multi-platform build matrix (Linux x86_64/aarch64, macOS x86_64/arm64, Windows) | **Omitted, no target** | Same. |
 | Gradle build system + dual CI (Jenkins + GitHub Actions) | **Omitted, WF-infrastructure-specific** | No Jenkins presence in this repo. |
 
 ### Kinships
 
-[[enterprise-airgap]] (the Dream that would actually surface a private-channel-locking need, if
-one ever becomes real) · [[developer-machine-bootstrap]] (the sibling Dream this one's role
+enterprise-airgap (the Dream that would actually surface a private-channel-locking need, if
+one ever becomes real) · developer-machine-bootstrap (the sibling Dream this one's role
 already substantially overlaps with, via plain `pixi`) · [[pyforge-mason]] (nominal owner by the
 source label; genuinely unclaimed)
 
@@ -1531,11 +1517,11 @@ source label; genuinely unclaimed)
   Checked `pixi.toml`'s own channel declaration directly before drafting — confirmed public,
   unlocked conda-forge channels with no Artifactory-only constraint this dream's source solves
   for. Kept intentionally thin; the more honest home for this concern, if it ever becomes real, is
-  [[enterprise-airgap]], not a new standalone Dream.
+  enterprise-airgap, not a new standalone Dream.
 
 ## 2026-10-26 — The Packaging Factory (folded from packaging-factory)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/packaging-factory.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/packaging-factory.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## The Packaging Factory — every library, packaged before you ask
 
@@ -1581,9 +1567,9 @@ This is a **perpetual** dream: realized as a running factory, never "done."
 
 ### Kinships
 
-[[pyforge-mason]] (the station that tends this practice) · [[fleet-stewardship]]
+[[pyforge-mason]] (the station that tends this practice) · fleet-stewardship
 (the estate the factory keeps) · [[pyforge-atlas]] (the intelligence that feeds it) ·
-[[conda-forge-expert-rebuild]] (the campaign over the factory's own machinery — endgame
+conda-forge-expert-rebuild (the campaign over the factory's own machinery — endgame
 declared 2026-09-09 over slices 1–2) ·
 **steward Epic 44** (the python-foundry cutover moves this practice's machinery:
 `fnd:CAP-3` → S-44.6 *"CFE comes home"* relocates the whole CFE cell to
@@ -1598,7 +1584,7 @@ D11).
   history lives in the CFE CHANGELOG, the spec archives, and git.
 - **2026-07-23** — Dream retro-seeded under the Dream-first model; roadmap
   aspirations folded in as the frontier. Chapters: [[pyforge-atlas]],
-  [[pyforge-warden]], [[fleet-stewardship]], [[upstream-discovery]].
+  [[pyforge-warden]], fleet-stewardship, upstream-discovery.
 - **2026-07-23 (gist audit)** — grounding: the SelfExplainML 36-package channel drop (third-party-channel publishing!) + the rattler-build macOS codesign-stub cross-compile trick (`docs/intake/gists/`).
 - **2026-09-09 (currency re-read)** — the practice is the **most actively exercised thing in the
   fleet**, and this Dream's own body had drifted eleven minor versions behind it. Verified live
@@ -1613,7 +1599,7 @@ D11).
 
 ## 2026-10-26 — A shared base container image with pixi already installed, if this repo ever ships one (folded from pixi-container-image)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/pixi-container-image.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pixi-container-image.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## A shared base container image with pixi already installed, if this repo ever ships one
 
@@ -1670,7 +1656,7 @@ mistaking the two for overlap.
 - **The discipline is real; a repo-owned base image still is not.** The three Containerfiles above
   all build directly `FROM` the upstream `ghcr.io/prefix-dev/pixi` image — none of them, and nothing
   else in this repo, builds or publishes a custom pixi-preinstalled base image.
-  `_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pixi-container-image/SPEC.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`
   (the spec this Dream produced) keeps it that way deliberately: the official pixi image stays the
   base, and a shipped repo-owned base image stays out of scope until at least two Containerfiles
   diverge for reasons a shared custom base would actually solve — not true today, since all three
@@ -1699,7 +1685,7 @@ mistaking the two for overlap.
 ### Kinships
 
 [[pyforge-mason]] (nominal owner by the source label; genuinely unclaimed until a container
-artifact exists) · [[reusable-cicd-workflows]] and [[miniforge-installer]] (siblings in the same
+artifact exists) · reusable-cicd-workflows and miniforge-installer (siblings in the same
 source org's Tier-3 batch, sharing the same "no current PyForge target" disposition)
 
 ### Realization log
@@ -1742,7 +1728,7 @@ source org's Tier-3 batch, sharing the same "no current PyForge target" disposit
   files. No repo-owned base image was built or published — the upstream `ghcr.io/prefix-dev/pixi`
   image stays the base for every builder stage, per `spec-pixi-container-image`'s own Constraints.
 - **2026-09-09** — **Realized, with a coverage gap named** (operator ruling,
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`
   § 2.2). A **fourth** Containerfile — `src/platform/compose/mcp-host/Containerfile`
   (spec-mcp-era-isolation slice 1) — now ships and follows the same convention, so the
   "three Containerfiles, one pattern" reading above was one behind; corrected in place. The Spec
@@ -1757,7 +1743,7 @@ source org's Tier-3 batch, sharing the same "no current PyForge target" disposit
 
 ## 2026-10-26 — Presenton, conda-native — AI decks inside the regulated enterprise (folded from presenton-pixi-image)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/presenton-pixi-image.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/presenton-pixi-image.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## Presenton for the air-gapped enterprise
 
@@ -1773,11 +1759,11 @@ as an internal platform service.
 
 - Presenton repackaged with conda-forge primitives (pixi-locked image,
   OpenShift-ready), passing [[pyforge-warden]]-grade dependency gates.
-- Distribution through the [[enterprise-airgap]] machinery (Artifactory
+- Distribution through the enterprise-airgap machinery (Artifactory
   routing, offline bundles).
 - Division of labor with [[pyforge-herald|deckcraft]]: presenton = the repackaged *app*;
   deckcraft = the from-primitives *pipeline*. Complementary, not competing.
-- Stations: [[packaging-factory]] (Mason) repackages; **[[pyforge-steward]]
+- Stations: packaging-factory (Mason) repackages; **[[pyforge-steward]]
   deploys and operates** the OpenShift service.
 
 ### What is real
@@ -1788,17 +1774,16 @@ as an internal platform service.
 ### Realization log
 
 - **2026-07** — project registered in PROJECTS.md.
-- **2026-07-23** — Dream retro-seeded; awaits `bmad-spec`.
+- **2026-07-23** — Dream retro-seeded; awaits `bmad-agent-po`.
 - **2026-08-02** — **ARCHIVED (blocked)** during dream consolidation: the full
   planning chain landed 2026-07-25 (7 epics / 30 stories) and has not moved
   since — no story has entered implementation, and the Phase-0 exit criteria
   remain unresolved. See `spec-presenton-pixi-image`'s retirement record for
   the full account.
-- **2026-08-02 (same day, later)** — the brief/PRD/architecture/Spec
-  planning-chain tier (only) was consolidated into `pyforge-mason`'s own
-  single documents per explicit user override; this Dream's own narrative and
-  the epics/blocked-status were deliberately left as archived above. Originals
-  moved to `archive/_bmad-output/projects/pyforge-mason/planning-artifacts/`.
+- **2026-08-02 (same day, later)** — the brief/PRD/architecture/Spec planning-chain
+  tier (only) was consolidated into `pyforge-mason`'s own single documents per
+  explicit user override; this Dream's own narrative and the epics/blocked-status
+  were deliberately left as archived above.
 - **2026-09-08** — **the load-bearing unknown is answered; the Dream stays
   archived.** The archive note above singles out Phase-0 exit 6(a) — whether
   Microsoft's disconnected stack already ships a Copilot-for-PowerPoint
@@ -1815,13 +1800,13 @@ as an internal platform service.
   neither of which this repo can perform. The exit is ANSWERED, not formally
   CLOSED, and the other five exits are untouched. Full finding, the contradictory
   third-party source it corrects, and a per-exit state table:
-  `_bmad-output/projects/pyforge-mason/planning-artifacts/deferred-work-ledger.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md`
   entries `DW-PRESENTON-1-6-1` and `DW-PRESENTON-PHASE0-1` — the first tracked
   record this gate has ever had.
 
 ## 2026-10-26 — Dream — PyForge Mason: Recipe Validator (folded from pyforge-mason-recipe-validator)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/pyforge-mason-recipe-validator.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pyforge-mason-recipe-validator.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## PyForge Mason — Recipe Validator
 
@@ -1876,7 +1861,7 @@ Mason is done when:
 
 ## 2026-10-26 — A centrally-maintained CI/CD workflow family, if this repo ever needs more than plain Actions (folded from reusable-cicd-workflows)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1). The body below is `docs/dreams/reusable-cicd-workflows.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/reusable-cicd-workflows.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 35.1).
 
 ## A centrally-maintained CI/CD workflow family, if this repo ever needs more than plain Actions
 
@@ -1930,14 +1915,14 @@ to solve.
 | Two-tier reusable workflow architecture (step workflows + entry points) | **Pattern noted, no target** | Reasonable pattern IF a multi-repo estate ever exists here; premise doesn't hold today. |
 | Parallel lint/test/build/typecheck in one job | **Noted as a possible future optimization, not scoped** | No specific current CI bottleneck identified to justify building this now. |
 | `PIXI_FROZEN: true` frozen installs | **Already this repo's own convention** | Not something to port — this repo already runs pixi tasks with frozen lockfiles as standard practice. |
-| Kaniko in-cluster container builds | **Omitted, no target** | No containers ship from this repo (see [[pixi-container-image]]). |
+| Kaniko in-cluster container builds | **Omitted, no target** | No containers ship from this repo (see pixi-container-image). |
 | Prisma/Checkmarx/BlackDuck scanning, FCD governance gate, ThreadFix | **Omitted, WF-infrastructure-specific** | No equivalent enterprise scanning/governance infrastructure exists or is planned here. |
 | `vault-action`, HPOS Object Storage, Kafka-triggered Harness CD | **Omitted, WF-infrastructure-specific** | Same. |
 
 ### Kinships
 
 [[pyforge-mason]] (nominal owner by the source label; genuinely unclaimed until a multi-repo
-estate or a real CI bottleneck exists) · [[pixi-container-image]] and [[miniforge-installer]]
+estate or a real CI bottleneck exists) · pixi-container-image and miniforge-installer
 (siblings in the same source batch, same "no current PyForge target" disposition)
 
 ### Realization log
@@ -1958,45 +1943,41 @@ estate or a real CI bottleneck exists) · [[pixi-container-image]] and [[minifor
   secrets inject per-job via `vault-action` (HashiCorp Vault), the CI counterpart of `_http.py`'s
   env-vars-only rule; (3) container builds are in-cluster Kaniko (no Docker daemon) with separate
   `builder_base_image`/`runtime_base_image` inputs, both pulled from the internal registry and
-  published to Artifactory docker-local — composing with [[pixi-container-image]]'s base layer
+  published to Artifactory docker-local — composing with pixi-container-image's base layer
   and today's K8s/OCP deployment decision; (4) artifacts publish to Artifactory
   conda-local/pypi-local with checksum verification, and inter-job data moves through internal
   object storage rather than GitHub-hosted artifact storage; (5) the scanning/governance slots
   (Prisma, Checkmarx/BlackDuck, ThreadFix, FCD gate) all run against internal services — a
   PyForge equivalent would fill them with Warden's registry-perimeter gates on Artifactory
-  ([[enterprise-airgap]]'s frontier), not WF's own scanners.
+  (enterprise-airgap's frontier), not WF's own scanners.
 
 ## 2026-12-07 — Mason's converted history passes v7's rules
 
-- **2026-12-07 (mason's converted history passes v7's rules) — Ruled for the estate; planned for mason; held:**
-  steward's entry of this date, "The operator answers what the plan of the move to BMAD v7 left open"
-  (`docs/dreams/pyforge-steward.md`), records the operator's rulings (s) to (bf) on the plan of the move from BMAD
-  6.12.4 to v7.2.0. Mason had no lane in that plan: steward's Stories 165.6 and 165.11 carry mason's readers, and
-  no capability of `spec-pyforge-mason` moves. This entry is mason's own chain entry for the one part of those
-  rulings that is new work in mason's store, the rewrite of its converted history. It plans. It changes no code,
-  no recipe, no capability text, no story spec and no ledger status.
-  **Ruled**, by the labels the operator picked, as steward's entry records them:
-  operator ruling 2026-12-07 (am): 'Judge everything by v7 rules', on how converted `done` plans are judged;
-  operator ruling 2026-12-07 (an): 'Rewrite until clean', on how findings on converted history clear;
-  operator ruling 2026-12-07 (au): 'After the merge; gates flip when clean (Recommended)', on when the rewrite
-  runs and when `ticket-trace` and `spec-lint` start failing a pull request;
-  operator ruling 2026-12-07 (bf): 'Confirm all seven (Recommended)', which confirms seven texts as written, this
-  one among them: "The history rewrite runs station by station through the v7 dispatch, as its own Epics on main."
-  (am) and (an) went against the session's recommendation. They stand as ruled.
-  **What the rulings change for mason (this plan's reading, not the operator's words):** after the move mason's
-  capability lines are the requirement lines of its initiative ticket, and its story specs are plans (steward's
-  Stories 164.3 and 164.4). By (am) and (an) no converted line or plan is exempt and none is baselined: each is
-  rewritten until v7's two checkers, `spec_lint.py` and `tickets.py trace`, report nothing on mason's initiative.
-  By (au) and (bf) the rewrite is no part of the execution pull request. It runs after that merge, on `main`,
-  through the v7 dispatch, as an Epic of mason's own. The move merges with doctor's sources `spec-lint` and
-  `ticket-trace` advisory and their findings counted (doctor's Story 83.11), and each source starts failing a pull
-  request in a Story of doctor's Epic 84, which waits on every station's rewrite Stories.
-  **Found** (read in this tree at `0c3827120e` on 2026-12-07; each count is taken again when its Story is built):
+- Mason had no lane in that plan: steward's Stories 165.6 and 165.11 carry mason's readers, and no capability of
+  `spec-pyforge-mason` moves. This entry is mason's own chain entry for the one part of those rulings that is new
+  work in mason's store, the rewrite of its converted history. It plans. It changes no code, no recipe, no
+  capability text, no story spec and no ledger status. **Ruled**, by the labels the operator picked, as steward's
+  entry records them: operator ruling 2026-12-07 (am): 'Judge everything by v7 rules', on how converted `done`
+  plans are judged; operator ruling 2026-12-07 (an): 'Rewrite until clean', on how findings on converted history
+  clear; operator ruling 2026-12-07 (au): 'After the merge; gates flip when clean (Recommended)', on when the
+  rewrite runs and when `ticket-trace` and `spec-lint` start failing a pull request; operator ruling 2026-12-07
+  (bf): 'Confirm all seven (Recommended)', which confirms seven texts as written, this one among them: "The
+  history rewrite runs station by station through the v7 dispatch, as its own Epics on main." (am) and (an) went
+  against the session's recommendation. They stand as ruled. **What the rulings change for mason (this plan's
+  reading, not the operator's words):** after the move mason's capability lines are the requirement lines of its
+  initiative ticket, and its story specs are plans (steward's Stories 164.3 and 164.4). By (am) and (an) no
+  converted line or plan is exempt and none is baselined: each is rewritten until v7's two checkers,
+  `spec_lint.py` and `tickets.py trace`, report nothing on mason's initiative. By (au) and (bf) the rewrite is no
+  part of the execution pull request. It runs after that merge, on `main`, through the v7 dispatch, as an Epic of
+  mason's own. The move merges with doctor's sources `spec-lint` and `ticket-trace` advisory and their findings
+  counted (doctor's Story 83.11), and each source starts failing a pull request in a Story of doctor's Epic 84,
+  which waits on every station's rewrite Stories. **Found** (read in this tree at `0c3827120e` on 2026-12-07; each
+  count is taken again when its Story is built):
   - `spec-pyforge-mason` holds 37 capability lines under `## Capabilities`, `CAP-1` to `CAP-37`. 27 of them name
     a Spec after `←`: 7 name `spec-pyforge-mason` itself and 20 name one of six absorbed Specs, each with that
     Spec's own number.
-  - `epics.md` holds 51 Epics and 153 Stories before this entry's Epic, and 155 story-spec files stand under
-    `planning-artifacts/specs/` (Stories 2.5 and 5.4 have two each). The ledger reads 149 Stories `done`, 3
+  - `tickets.toml` holds 51 Epics and 153 Stories before this entry's Epic, and 155 story-spec files stand under
+    `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` (Stories 2.5 and 5.4 have two each). The ledger reads 149 Stories `done`, 3
     `blocked` and 1 `backlog`. Eleven Epic headings name a capability of another Spec.
   - No rehearsal converted mason, so mason has no count of findings yet. The measured figures are warden's
     (`docs/dreams/pyforge-warden.md`, the entry of this date).

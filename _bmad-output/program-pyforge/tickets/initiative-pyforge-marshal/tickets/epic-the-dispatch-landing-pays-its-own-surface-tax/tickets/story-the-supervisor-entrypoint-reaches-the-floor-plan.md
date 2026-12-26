@@ -9,7 +9,6 @@ followup_review_recommended: true
 baseline_revision: 'd50aedbd22c5b8a531f25d90fca1532a3cae6ace'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/coverage_thresholds.toml
 warnings: []
 deferred:
@@ -146,7 +145,7 @@ deferred:
       needs — but it is named here so the next session reading this story's deferred list sees
       it rather than inferring it was closed by Epic 53's completion.
     location: >-
-      _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
     severity: low
 declared_low_risk: false
 ---
@@ -279,7 +278,7 @@ layer order; duplicates across layers are recorded in full rather than merged, a
   - `[medium]` `[patch]` `spec-surface-check` was not clean on the branch. Same defect as the blind hunter's tenth finding; patched, with a second cause (the stray `.coverage` artifact) found and removed during verification.
   - `[medium]` `[patch]` `test_supervisor_survives_an_initial_fetch_failure` asserted only `code == 0`, so it would keep passing if the supervisor stopped journaling or stopped gathering git facts after a failed fetch — it contributed coverage without pinning behaviour. Patched to assert the session's terminal verdict, not just the exit code.
   - `[low]` `[patch]` The unreachable line at `__main__.py:1558` was disclosed in prose with no deferred-work row named anywhere. Patched: it is now a `deferred:` entry with a real location, alongside the other production observations this story recorded and did not fix.
-  - `[high]` `[bad_spec]` The AC's command measures a surface this branch does not touch; the intent's expectations live at gate stdout while the change lives in the module's coverage and in the thresholds file. The mismatch is inherited from the chain — `epics.md` Story 53.3 and the MARSHL-CAP-264 memlog Success line carry the same wording — so the correction belongs upstream, on the station Spec, not in this build's spec. Recorded, and stated in AC-1 and AC-2.
+  - `[high]` `[bad_spec]` The AC's command measures a surface this branch does not touch; the intent's expectations live at gate stdout while the change lives in the module's coverage and in the thresholds file. The mismatch is inherited from the chain — `tickets.toml` Story 53.3 and the MARSHL-CAP-264 memlog Success line carry the same wording — so the correction belongs upstream, on the station Spec, not in this build's spec. Recorded, and stated in AC-1 and AC-2.
   - `[medium]` `[bad_spec]` Expectation surface versus change surface: what the diff changes is what makes the gate pass on some *future* branch that edits `__main__.py`, which is the only branch on which the AC's sentence can ever be observed. Recorded with the finding above.
   - `[high]` `[patch]` Nothing in the diff exercised the gate surface, so the measured percentage was regression-pinned nowhere. Patched by the new `tests/meta/` test, which is the closest a test-only branch can get to the AC's surface: it asserts the measured number against the floor the gate would apply, including a per-module exception if one is ever held again.
   - `[medium]` `[bad_spec]` Port vocabulary: `HarnessPort` / `ForgePort` exist in the package but are not parameters of this entrypoint. Recorded with the Boundaries findings above.
@@ -299,7 +298,7 @@ check — `_LandsDuringFinalizeFs` chooses a particular multi-writer journal int
 package's first subprocess-with-coverage test, verified locally in `-e pyforge-marshal` but never
 yet run in CI, where the coverage plugin's environment differs.
 
-## Criteria from v6 epics.md (Story 53.3)
+## Criteria (Story 53.3)
 
 As the operator who landed 53.2 behind a dated exception,
 I want `dispatch_supervisor/__main__.py` unit-covered to the 80% floor and the exception removed,

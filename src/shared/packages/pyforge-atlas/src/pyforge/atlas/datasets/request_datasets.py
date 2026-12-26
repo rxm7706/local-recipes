@@ -1343,7 +1343,7 @@ class PyPIJsonRequestDataset(_RequestParameterizedAPIDataset):
 class PyPIJsonFanOutDataset(_ParquetRefreshStore, PyPIJsonRequestDataset):
     """Catalog entry for ``pypi_json_raw``: live per-project fan-out over the
     candidate names already resolved by ``pypi_conda_map_store`` (Story 21.2 —
-    replaces the ``cf_atlas.db`` seed; ``PYPI_JSON_LIVE_FANOUT`` is no longer a hard
+    replaces the ``conda_forge_atlas.db`` seed; ``PYPI_JSON_LIVE_FANOUT`` is no longer a hard
     gate, so live fan-out is the default fetch path).
 
     ``load()`` is a read-only projection of the persisted store (review fix #6 —

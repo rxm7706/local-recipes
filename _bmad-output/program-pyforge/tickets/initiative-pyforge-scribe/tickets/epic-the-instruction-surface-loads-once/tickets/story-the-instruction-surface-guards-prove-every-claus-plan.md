@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/tickets/story-the-instruction-surface-is-version-aware-claude-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-managed-instruction-block-carries-no-aspirat/tickets/story-the-parity-meta-test-reds-a-todo-inside-the-mana-plan.md
@@ -83,7 +82,7 @@ EGM audit 2026-11-01 findings carried: SCR-M-Z2, SCR-M-D1, SCR-M-C1, SCR-M-D2, S
 7. Reword `customInstructions` to one sentence pointing at `AGENTS.md` § *Behavioural guidelines (every harness)*,
    with no list. `test_project_settings_custom_instructions_point_at_agents_md` (:228) still passes.
 8. Append a `spec-pyforge-scribe` memlog event naming these asserts and amending SCRIBE-CAP-27's success. Then run
-   `bmad-spec` to re-derive SCRIBE-CAP-27, and SCRIBE-CAP-29 too if step 3 amends "silent". Log both self-validate passes.
+   `bmad-agent-po` to re-derive SCRIBE-CAP-27, and SCRIBE-CAP-29 too if step 3 amends "silent". Log both self-validate passes.
    `.claude/**` is allowlisted for the spec surface, but the `customInstructions` change still gets a memlog line
    because SCRIBE-CAP-29 names it.
 
@@ -145,9 +144,9 @@ typed-count assert).
   113.7's `bmad-project-context` refresh.
 - Never write `_bmad/skf/config.yaml`; this story only reads it.
 - Never edit `pixi.toml` or `environment.yaml`.
-- Never hand-edit `SPEC.md` (memlog event, then `bmad-spec`) or `sprint-status-ledger.yaml`; never run a bare
+- Never hand-edit the initiative ticket (memlog event, then `bmad-agent-po`) or `sprint-status-ledger.yaml`; never run a bare
   `spec_surface_check.py --write-baseline`.
-- Never reword Story 19.3's, 20.1's or 23.1's criteria in `epics.md`.
+- Never reword Story 19.3's, 20.1's or 23.1's criteria in `tickets.toml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -183,7 +182,7 @@ Surface: `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface
 ## Epic excerpt
 
 **Type:** fix • **Effort:** M • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-27 (FR-16), SCRIBE-CAP-29 and SCRIBE-CAP-30; a fix, no new CAP.
-See `epics.md` § Story 23.2 for the full Given / When / Then / And.
+See `tickets.toml` § Story 23.2 for the full Given / When / Then / And.
 
 ## Verification
 
@@ -291,7 +290,7 @@ Status: done (independent review passed 2026-11-01; see Review Triage Log)
 
 ### Left for the session owner
 
-- The SCRIBE-CAP-27 re-derive through `bmad-spec` and its two self-validate passes (AC10's memlog half) belong to the
+- The SCRIBE-CAP-27 re-derive through `bmad-agent-po` and its two self-validate passes (AC10's memlog half) belong to the
   re-derive phase, which reads the SCRIBE-CAP-27 success event appended here.
 - Co-governor reconciles and the scoped `--write-baseline` stamps (spec-surface-check is green on this tree).
 - Same PR as marshal Story 113.7's `bmad-project-context` refresh (`db3a81aede`), which the typed-count assert needs.
@@ -328,10 +327,10 @@ Checked and holding:
   spec-surface-check exit 0. `.claude/settings.json` diff is the one `customInstructions` line.
 
 Failures:
-1. AC10 (second half) not met: there is no SCRIBE-CAP-27 `bmad-spec` re-derive and no self-validate Pass 1 / Pass 2 logged in
+1. AC10 (second half) not met: there is no SCRIBE-CAP-27 `bmad-agent-po` re-derive and no self-validate Pass 1 / Pass 2 logged in
    `../../../.memlog.md` for this story, and `../../../initiative-pyforge-scribe.md` is unchanged in the worktree.
    Approach step 8 and AC10 put the re-derive in this story; the Auto Run Result defers it to an unnamed "re-derive
-   phase". Close it by running `bmad-spec` on the SCRIBE-CAP-27 success event and logging both self-validate passes, then
+   phase". Close it by running `bmad-agent-po` on the SCRIBE-CAP-27 success event and logging both self-validate passes, then
    return the story to `in-review`.
 
 Non-blocking observations:
@@ -378,8 +377,8 @@ mutated input. No tracked file was touched.
   - The memlog carries the surface-reconcile event that names the asserts and the SCRIBE-CAP-27 success event (Story 23.2),
     then the `(capability)` SCRIBE-CAP-27 entry that cites "Story 23.2's SCRIBE-CAP-27 success event, the re-derive its AC10 names".
   - Two self-validate events are logged after it: Pass 1 (coherence) and Pass 2 (preservation). These are the two
-    passes `bmad-spec` § Self-Validate requires, each recorded as an `--type event`.
-  - `SPEC.md` was re-derived in `812d776dba`. SCRIBE-CAP-27's intent and success are byte-identical to the memlog capability
+    passes `bmad-agent-po` § Self-Validate requires, each recorded as an `--type event`.
+  - the initiative ticket was re-derived in `812d776dba`. SCRIBE-CAP-27's intent and success are byte-identical to the memlog capability
     entry, as are SCRIBE-CAP-29's and SCRIBE-CAP-30's success. The file grows by one line (the `glossary.md` companion), as Pass 2
     states.
   - SCRIBE-CAP-27's success names what 23.2 built: the three end-state clauses, `test_the_2026_09_26_skf_end_state_holds`,
@@ -410,7 +409,7 @@ Carried, non-blocking:
 
 - Review follow-up 2026-11-01 (second review, non-blocking note): `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` no longer imports PyYAML, which no scribe manifest declares (it reached the env only through cocoindex -> watchdog); `_top_level_list` reads the top-level `ides` list of `_bmad/skf/config.yaml` with the stdlib (block and flow forms, comments, absent key). Checked: the parity file 49 passed; the live value is [`other`]; an `ides: [claude-code]` input still breaks the end-state check; ruff clean.
 
-## Criteria from v6 epics.md (Story 23.2)
+## Criteria (Story 23.2)
 
 As the maintainer of the instruction surface,
 I want each clause SCRIBE-CAP-27, SCRIBE-CAP-29 and SCRIBE-CAP-30 claim pinned by a test that fails without it: the SKF end state, the runtime check's silent and warn branches, the normalised duplicate guard over `CLAUDE.md`, every aspiration token, and no derived count typed into the managed block,
@@ -419,9 +418,8 @@ So that a regenerated SKF copy, a dropped regex branch or an untested warn path 
 **Type:** fix • **Effort:** M • **Deps:** — (same PR: the typed-count assert reads green only after marshal Story 113.7's `bmad-project-context` refresh drops the block's member and skill counts) • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-27 (FR-16), SCRIBE-CAP-29 and SCRIBE-CAP-30; a fix, no new CAP • EGM audit 2026-11-01 (SCR-M-Z2, SCR-M-D1, SCR-M-C1, SCR-M-D2, SCR-D-C4, SCR-D-C3, SCR-D-C7, SCR-D-R6; clusters SCR-2 to SCR-5)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` (the SKF end-state asserts; the stub-`claude` cases; the duplicate-H2 helper over `CLAUDE.md` and its planted self-test; the aspiration self-test's added plants; the typed-count assert on the `bmad:context` block), `scripts/claude_instruction_mode_check.py` (the no-binary branch prints nothing and exits 0), `.claude/settings.json` (`customInstructions`: one sentence pointing at `AGENTS.md` § *Behavioural guidelines (every harness)*), `_bmad/skf/config.yaml` (read, never written)
-**Spec:** `planning-artifacts/specs/spec-23-2-the-instruction-surface-guards-prove-every-clause-they-claim.md`
 **Given** at `03a7aff5d9` nothing asserts that `CLAUDE.md` carries no SKF block, that `_bmad/skf/config.yaml` `ides` is `[other]` or that `AGENTS.md` names what runs `governance-currency`; `test_runtime_mode_check_is_registered_and_silent_without_claude` passes a missing `--claude` path (the exit-2 branch) while the no-binary branch prints an ok line and neither warn branch runs; the duplicate-H2 guard is parametrized over `POINTER_FILES + CURSOR_RULES` and never reads `CLAUDE.md`; the aspiration self-test plants only `TODO:`; `customInstructions` lists five of `AGENTS.md`'s eight principles; the `bmad:context` block types "13 members" and "16 skf ones"
 **When** this story lands
 **Then** the parity test asserts `CLAUDE.md` has no `<!-- SKF:BEGIN`, `ides` equals `['other']` and `AGENTS.md`'s `governance-currency` line names `detectors-ci` and `pr-preflight`; a stub `claude` (an executable in `tmp_path` with a `sys.executable` shebang, `PATH` set to `tmp_path` only) gives absent → exit 0 with empty stdout, 2.1.276 → exit 1, 2.1.300 unpinned → exit 1, 2.1.300 pinned → exit 0, and the missing `--claude` case becomes a could-not-run test asserting exit 2; the no-binary branch prints nothing once `scripts/detectors.py`'s runtime-scope runner is shown to read empty stdout as ok (otherwise the print stays and SCRIBE-CAP-29's "silent" is amended to "exit 0, ok line" through the memlog)
-**And** the duplicate-H2 guard runs through a helper over `POINTER_FILES + tuple(CURSOR_RULES) + ("CLAUDE.md",)` (`CLAUDE.md` stays out of `POINTER_FILES`, so the 60-line rule never reaches it) and a planted self-test flags `## Behavioral Guidelines` against `## Behavioural guidelines (every harness)`; the aspiration self-test plants `FIXME:`, "not yet landed" and "not landed" between the markers and one outside them; a new assert reds a suite-member or skill-family count typed into the `bmad:context` block; `customInstructions` is one sentence pointing at `AGENTS.md` § *Behavioural guidelines (every harness)* with no list (operator ruling 2026-11-01); every new assert fails when its guarded state is broken (mutation); the station `test_skf_domain_skill(s).py` marker checks still pass; `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` green; a `spec-pyforge-scribe` memlog event names the asserts and `bmad-spec` re-derives SCRIBE-CAP-27 (and SCRIBE-CAP-29 when "silent" is amended), both self-validate passes logged; co-governor reconcile: a memlog entry on every Spec `spec-surface-check` names, then a scoped stamp per Spec, never a bare `--write-baseline`
+**And** the duplicate-H2 guard runs through a helper over `POINTER_FILES + tuple(CURSOR_RULES) + ("CLAUDE.md",)` (`CLAUDE.md` stays out of `POINTER_FILES`, so the 60-line rule never reaches it) and a planted self-test flags `## Behavioral Guidelines` against `## Behavioural guidelines (every harness)`; the aspiration self-test plants `FIXME:`, "not yet landed" and "not landed" between the markers and one outside them; a new assert reds a suite-member or skill-family count typed into the `bmad:context` block; `customInstructions` is one sentence pointing at `AGENTS.md` § *Behavioural guidelines (every harness)* with no list (operator ruling 2026-11-01); every new assert fails when its guarded state is broken (mutation); the station `test_skf_domain_skill(s).py` marker checks still pass; `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` green; a `spec-pyforge-scribe` memlog event names the asserts and `bmad-agent-po` re-derives SCRIBE-CAP-27 (and SCRIBE-CAP-29 when "silent" is amended), both self-validate passes logged; co-governor reconcile: a memlog entry on every Spec `spec-surface-check` names, then a scoped stamp per Spec, never a bare `--write-baseline`
 **Status:** done

@@ -15,7 +15,7 @@ prose:
 5. the codegraph structure-graph index is present — the same ``seed check --json``
    call that answers (3) also answers this.
 6. the planning store reads for the active project, if any: its initiative's tickets, read through
-   ``pyforge.core.ticket_tree`` (Story 165.3; the v6 Tier-3 sprint-status feed is gone on v7).
+   ``pyforge.core.ticket_tree`` (Story 165.3).
 7. scribe recall is reachable — reported, never gates the exit code (AC #8).
 8. the git hooks (pre-commit, commit-msg, pre-push) are installed — ``steward init``'s own probe
    (Story 155.3): a cloud session's fresh clone has none until its bootstrap runs ``steward setup``.
@@ -398,8 +398,8 @@ def _ticket_store_finding(*, root: Path, project: str | None) -> SessionFinding:
             name=_TICKET_STORE_FINDING,
             ok=False,
             detail=f"{folder} is not a folder: the planning store holds no initiative for active project {slug!r}",
-            remedy=f"check that this checkout holds the converted planning store ({store}, which the BMAD v7 conversion "
-            f"writes) and that {slug!r} is the station you mean",
+            remedy=f"check that this checkout holds the planning store ({store}) "
+            f"and that {slug!r} is the station you mean",
         )
     status = (
         f"uv run {planning_store.tickets_script(root).relative_to(root).as_posix()} --project-root . status {folder}"

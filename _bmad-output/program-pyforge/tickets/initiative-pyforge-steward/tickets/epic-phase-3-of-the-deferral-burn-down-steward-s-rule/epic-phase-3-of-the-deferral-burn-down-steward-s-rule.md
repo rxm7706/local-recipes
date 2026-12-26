@@ -34,4 +34,3 @@ Minted 2026-10-03 from the operator's Phase 3 rulings: steward's 7 fix rulings i
 
 ## Notes
 
-- Converted from v6 `## Epic 84` (ledger key `epic-84`: done).

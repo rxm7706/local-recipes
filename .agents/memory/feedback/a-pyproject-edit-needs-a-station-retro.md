@@ -11,4 +11,3 @@ chain-currency dates a station's code stage by the last commit to its package `p
 
 **How to apply:** Before pushing, list the stations whose pyproject.toml the branch moves and write one retro per station in the same change.
 
-**Source:** archive/.claude/memory/feedback/traps-met-renaming-registration-names-across-four-packages-2.md item (1), archive/.claude/memory/feedback/dispatch-landing-traps-learned-2026-10-07-nine-landings-in-o.md item (4)

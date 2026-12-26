@@ -34,7 +34,7 @@ def bootstrap_mod(tmp_path, monkeypatch):
 
 
 def _seed_data_dir(data_dir: Path) -> None:
-    (data_dir / "cf_atlas.db").write_text("fake")
+    (data_dir / "conda_forge_atlas.db").write_text("fake")
     parquet = data_dir / "cache" / "parquet"
     parquet.mkdir(parents=True)
     (parquet / "2026-04.parquet").write_text("p1")
@@ -49,7 +49,7 @@ class TestHardReset:
         bootstrap_mod.hard_reset(dry_run=False, reset_cache=False, assume_yes=True)
         d = bootstrap_mod.DATA_DIR
         assert d.exists()
-        assert not (d / "cf_atlas.db").exists()
+        assert not (d / "conda_forge_atlas.db").exists()
         assert not (d / "vdb" / "huge.idx").exists()
         assert (d / "cache" / "parquet" / "2026-04.parquet").exists()
         assert (d / "cache" / "parquet" / "2026-03.parquet").exists()
@@ -59,14 +59,14 @@ class TestHardReset:
         bootstrap_mod.hard_reset(dry_run=False, reset_cache=True, assume_yes=True)
         d = bootstrap_mod.DATA_DIR
         assert d.exists()
-        assert not (d / "cf_atlas.db").exists()
+        assert not (d / "conda_forge_atlas.db").exists()
         assert not (d / "cache" / "parquet").exists()
 
     def test_dry_run_changes_nothing(self, bootstrap_mod):
         _seed_data_dir(bootstrap_mod.DATA_DIR)
         bootstrap_mod.hard_reset(dry_run=True, reset_cache=False, assume_yes=False)
         d = bootstrap_mod.DATA_DIR
-        assert (d / "cf_atlas.db").exists()
+        assert (d / "conda_forge_atlas.db").exists()
         assert (d / "cache" / "parquet" / "2026-04.parquet").exists()
         assert (d / "vdb" / "huge.idx").exists()
 
@@ -81,7 +81,7 @@ class TestHardReset:
         )
         assert result is False
         d = bootstrap_mod.DATA_DIR
-        assert (d / "cf_atlas.db").exists()
+        assert (d / "conda_forge_atlas.db").exists()
         assert (d / "cache" / "parquet" / "2026-04.parquet").exists()
         assert (d / "vdb" / "huge.idx").exists()
 
@@ -99,7 +99,7 @@ class TestHardReset:
         assert called["yes"] is False
         # Nothing was actually deleted.
         d = bootstrap_mod.DATA_DIR
-        assert (d / "cf_atlas.db").exists()
+        assert (d / "conda_forge_atlas.db").exists()
 
     def test_assume_yes_skips_countdown(self, bootstrap_mod):
         """With assume_yes=True, hard_reset returns quickly (no 5s sleep)."""
@@ -124,8 +124,8 @@ class TestHardReset:
     def test_no_parquet_to_preserve(self, bootstrap_mod):
         # DATA_DIR exists, has data, but no cache/parquet subdir.
         d = bootstrap_mod.DATA_DIR
-        (d / "cf_atlas.db").write_text("fake")
+        (d / "conda_forge_atlas.db").write_text("fake")
         bootstrap_mod.hard_reset(dry_run=False, reset_cache=False, assume_yes=True)
         assert d.exists()
-        assert not (d / "cf_atlas.db").exists()
+        assert not (d / "conda_forge_atlas.db").exists()
         # No parquet to restore — still works without error.

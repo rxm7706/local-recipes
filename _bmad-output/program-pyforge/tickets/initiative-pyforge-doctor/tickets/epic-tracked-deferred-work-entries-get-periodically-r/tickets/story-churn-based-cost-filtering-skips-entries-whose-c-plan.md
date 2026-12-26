@@ -238,7 +238,7 @@ recovery introduced no regression. No re-review was run: the recovered diff is b
 what dev-1's own review pass (documented above) already adversarially reviewed and verified green;
 only the mechanical spec-surface bookkeeping was net-new in this session.
 
-## Criteria from v6 epics.md (Story 11.2)
+## Criteria (Story 11.2)
 
 **Given** an entry selected by Story 11.1 **When** its named path has zero commits since its
 last-verified date (or since authoring) **Then** it is skipped (`skip-reason: no-churn`)

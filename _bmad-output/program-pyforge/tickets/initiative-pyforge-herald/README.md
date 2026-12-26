@@ -6,4 +6,4 @@ Operations notices, CLI-triggered, local-storage). dist `pyforge-herald` /
 module `pyforge.herald` / CLI `herald`.
 
 BMAD Tier-2 output for this project (`research/`, `briefs/`, `prds/`,
-`architecture/`, `epics.md`, `specs/`).
+`architecture/`, `tickets.toml`, `specs/`).

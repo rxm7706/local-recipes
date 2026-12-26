@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-the-download-tables-fill-from-anaconda-s-monthly-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/public_sources.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/clickhouse_downloads.py
@@ -39,7 +38,7 @@ declared_low_risk: false
 - **Legacy reference:** legacy Phase P's default source is ClickHouse's public PyPI mirror, clickpy
   (`_phase_p_clickhouse`, CFA:7399). It is one query for the top 1,000 projects by downloads over
   `[today - 90, today)`, with PEP 503 names. On 2026-10-18 it wrote 1,000 rows; 39 older rows from 2026-08-29
-  remain in `cf_atlas.db`.
+  remain in `conda_forge_atlas.db`.
 - **The mirror's limits**, measured 2026-10-18:
   - The `play` user caps every result at 1,000 rows (`max_result_rows = 1000`, `result_overflow_mode = break`).
   - It is read-only, so it answers queries over GET.
@@ -147,7 +146,7 @@ Type / Effort / Deps: feature / S / Story 34.2 (done), Story 34.4 (`public_sourc
   - **After review round 1, with `PHASE_P_ENABLED=1` exported:** exit 0, 4.5 s, the same 3,000 rows, no marker.
   - **`pypi_downloads_monthly`:** 0 → 3,000 rows, 1,000 projects × `2026-07`, `2026-08` and `2026-09`, all
     `clickhouse-clickpy`.
-  - **Against legacy `cf_atlas.db`:**
+  - **Against legacy `conda_forge_atlas.db`:**
     - Legacy fetched 1,000 rows on 2026-10-18, and atlas holds the same 1,000 projects. Legacy's 39 other rows
       date from 2026-08-29.
     - Atlas's three-month sum to legacy's rolling `downloads_90d`, per project: median 1.063, range 0.73–1.78.
@@ -193,7 +192,7 @@ package; a test that touches the network; a write to the mirror (the `play` user
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data); operator
   ruling 2026-10-18 (extras: Phase P via ClickHouse).
-- Epic 34 / Story 34.9 in `planning-artifacts/epics.md`.
+- Epic 34 / Story 34.9 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 - Flag: `pyforge.atlas.live_public_sources` (`feature-flag-governance:FTFLAG-CAP-1`), registered by Story 34.4.
 
 ## Spec Change Log
@@ -216,7 +215,7 @@ package; a test that touches the network; a write to the mirror (the `play` user
     - **N3:** two residual risks are added.
     - **N4:** the tiebreak is named as new.
     - **N5:** a URL with a query string is refused.
-    - **N6:** epics.md and the ledger are promoted at landing.
+    - **N6:** tickets.toml and the ledger are promoted at landing.
     - **N7:** the kedro-viz prototype is recorded as a residual risk.
 - 2026-10-18: re-review round 2 PASS. All gates exit 0; 59 mutants, 57 killed. Every round-1 finding was tested,
   not taken from this log, and the spec-surface stamp was checked against the tree. Its nits were fixed:
@@ -228,7 +227,7 @@ package; a test that touches the network; a write to the mirror (the `play` user
   - **N4:** the misleading test parameter is trimmed.
   Promoted to `done`.
 
-## Criteria from v6 epics.md (Story 34.9)
+## Criteria (Story 34.9)
 
 As the PyPI-intelligence pipeline,
 I want `pypi_downloads_monthly` to read legacy's free ClickHouse source,
@@ -242,6 +241,6 @@ So that PyPI download counts fill without BigQuery.
 **Then** `pypi_downloads_monthly` holds rows from the ClickHouse mirror within the story's tolerance of legacy Phase P (1,000 rows, top by 90-day downloads, 2026-10-18), and no BigQuery call is made
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2567: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

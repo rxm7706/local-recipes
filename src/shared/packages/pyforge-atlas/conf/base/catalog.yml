@@ -1,5 +1,4 @@
-# pyforge-atlas — Data Catalog (Story A2; archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 5.1/§ 9, FR-1,
-# AD-2/AD-3/AD-13/AD-15).
+# pyforge-atlas — Data Catalog (Story A2; FR-1, AD-2/AD-3/AD-13/AD-15).
 #
 # Every API source and every persisted output of the seven § 5.2 pipelines is
 # declared HERE — no data-access logic ever lives in node functions (AC-2;
@@ -29,7 +28,7 @@
 #     must resolve before A3's class exists); Story A3 flips `type:` on
 #     exactly these entries and consumes their `ttls.<name>` parameter.
 #
-# Deliberately NOT declared (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 3.3/§ 3.4): `phase_state`
+# Deliberately NOT declared: `phase_state`
 # (FR-4 removes it), the 5 SQL views (query-time constructs — Waves D/F), dropped post-v25
 # tables, gemini_server + recipe-authoring surfaces + template trees +
 # authoring-time live fetches, read-CLI internals. § 13.1 Candidate /
@@ -263,7 +262,7 @@ pypi_simple_index_raw:
 # (${paths.data_root}/raw/pypi_json_raw — the refresh_pypi_json_store trigger node,
 # pipelines/pypi_intelligence/pipeline.py, is the single writer); `mapping_filepath:`
 # points at the SAME `pypi_conda_map_store` file the candidate `pypi_name` universe
-# is sourced from (no cf_atlas.db seed, never a second fetch).
+# is sourced from (no conda_forge_atlas.db seed, never a second fetch).
 pypi_json_raw:
   type: pyforge.atlas.datasets.PyPIJsonFanOutDataset
   url: ${globals:endpoint_bases.PYPI_JSON_BASE_URL}
@@ -626,7 +625,7 @@ vulnerability_package_version_vulns:
 # Story B8 output — the AD-14 new-signal PRIMARY (batch shape: conda_name,
 # advisory_id, modified). Name aligned to B4's fixture-enforced
 # EXCLUDED_NEW_SIGNAL_DATASETS ("vulnerability_basilisk_advisories", parity/
-# legacy_surface.py; renamed from the A2/B2 placeholder vulnerability_basilisk_vulns).
+# legacy_surface.py).
 # Matched BY PACKAGE NAME (never the OSV ecosystem tag). NEVER parity-gated (AD-14).
 vulnerability_basilisk_advisories:
   type: pandas.ParquetDataset

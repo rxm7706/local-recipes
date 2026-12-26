@@ -25,7 +25,7 @@ deferred:
       per station, or a spec-owned decision to only watch specific stations)
       is marshal's own spec-authoring call, not this story's to make.
     location: >-
-      _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/SPEC.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
       (surface: list)
     severity: medium
 baseline_revision: 'ec4dc5dfd471370f541a9d6e3157c253d6592de3'
@@ -35,8 +35,8 @@ baseline_revision: 'ec4dc5dfd471370f541a9d6e3157c253d6592de3'
 
 ## Intent
 
-**Problem:** `_bmad/scripts/render_skill.py` HALTs every rendering skill (`bmad-build`,
-`bmad-build-auto`, ...) with `RenderError: ambiguous config value` whenever the same
+**Problem:** `_bmad/scripts/render_skill.py` HALTs every rendering skill (`bmad-agent-dev`,
+`bmad-agent-dev`, ...) with `RenderError: ambiguous config value` whenever the same
 bare key name occurs at two different dotted paths in the merged central config
 (`load_central_config()`'s merge of `_bmad/config.toml` + `_bmad/config.user.toml` +
 `_bmad/custom/config.toml` + `_bmad/custom/config.user.toml`) -- this happened live
@@ -229,7 +229,7 @@ the BMAD installation, not this one.
 
 **Residual risks:** none rated `high`/`medium` remain unaddressed in-scope. The one deferred item (`spec-pyforge-core`'s unmatchable surface glob) is a foreign, pre-existing spec-authoring defect outside this story's own surface — recorded for marshal's own attention, does not affect this detector's own correctness or this story's own governed files.
 
-## Criteria from v6 epics.md (Story 20.2)
+## Criteria (Story 20.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-bmad-suite-lifecycle CAP-9 (G7, P8) • customization-inventory C2
 **Surface:** `sources/bmad_method.py` (or a sibling `bmad_config.py` source), `tests/unit/`, `pixi.toml` (`detectors` membership after fail-open proof; six blanket-glob specs → memlog + scoped stamps)

@@ -615,7 +615,7 @@ class LastGoodFrameDataset(AbstractDataset):
         return frame
 
     def _set_aside(self, path: Path, why: str) -> None:
-        """A copy the load cannot serve is renamed to a dot-name, so neither provenance nor the index-health board
+        """A copy the load cannot serve moves to a dot-name, so neither provenance nor the index-health board
         reports it as last-good. Kept, not deleted; a rename the data root refuses is logged."""
         logger.warning("%s: last-good %s %s -- setting it aside", type(self).__name__, path, why)
         try:

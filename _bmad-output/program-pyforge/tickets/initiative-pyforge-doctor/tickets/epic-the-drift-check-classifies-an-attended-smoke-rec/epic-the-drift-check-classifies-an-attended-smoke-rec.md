@@ -22,7 +22,7 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "the drift ch
 - A look-alike without a date still fails as `uncovered`.
 - The operator's file is classified, not deleted: its content is the original of what marshal Story 136.2's spec copies.
 - No flag: Story 82.1 is a fix (`spec-feature-flag-governance` Q1).
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -43,4 +43,3 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "the drift ch
 
 ## Notes
 
-- Converted from v6 `## Epic 82` (ledger key `epic-82`: done).

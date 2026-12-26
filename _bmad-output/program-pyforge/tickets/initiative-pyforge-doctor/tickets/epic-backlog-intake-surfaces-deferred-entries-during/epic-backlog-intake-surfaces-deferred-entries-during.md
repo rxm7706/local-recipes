@@ -14,12 +14,9 @@ risk: low
 
 ## Description
 
-**Spec binding.** Decomposes `spec-backlog-intake-check` (this station's `specs/` dir; split
-2026-08-21 from `spec-deferred-work-resolution-sweep`'s former DOCTOR-CAP-33, owner-dream
-`docs/dreams/deferred-work-resolution-sweep.md`). Trigger mechanism resolved in that Spec's
-Assumptions (not left as an Open Question): a `pyforge.doctor.sources` detector / `doctor` CLI
-verb, invoked manually by a drafting session — matching every other Doctor capability's shape,
-not a hook into `bmad-create-story` (retired in 6.11)/`bmad-create-epics-and-stories`'s own prompt instructions.
+**Spec binding.** Decomposes `spec-backlog-intake-check` (this station's `specs/` dir; split 2026-08-21 from
+`spec-deferred-work-resolution-sweep`'s former DOCTOR-CAP-33, owner-dream
+`docs/dreams/deferred-work-resolution-sweep.md`).
 
 ## Outcome
 
@@ -35,4 +32,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 13` (ledger key `epic-13`: done).

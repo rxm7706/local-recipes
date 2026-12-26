@@ -41,7 +41,6 @@ or `tests/` of its own.
 - **PRD** (Tier 2): Product requirements
 - **Architecture** (Tier 2): Design specifications
 - **Epics** (Tier 2): the epic folders and `tickets/tickets.toml` of the initiative
-- **Stories** (Tier 2): the entries of `tickets/tickets.toml`, each with its `-plan.md`; the v6 epic breakdown is archived beside them in `archive-v6/`
 - **Test Architecture** (Tier 2): Test strategy, coverage targets, fixtures
 - **Story status**: each plan's `status` (the Tier-3 sprint feed in `implementation-artifacts/`, gitignored, stays a run record)
 

@@ -9,7 +9,6 @@ baseline_revision: '861bf2bcc15d71702693a58dabada103df411cb9'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -103,8 +102,7 @@ Status: done
 
 **Residual risks:** AD-4 still depends on `scope["client"]` reporting (documented precondition); comma-folded duplicate headers remain on the ledger separately.
 
-## Criteria from v6 epics.md (Story 84.3)
+## Criteria (Story 84.3)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **Closes:** DW-FU-9-1-9 •
 **Surface:** src/shared/packages/pyforge-steward/src/pyforge/steward TrustedIngress and its middleware; steward tests
-**Spec:** `planning-artifacts/specs/spec-84-3-trusted-ingress-addresses-are-ip-networks.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

@@ -23,15 +23,11 @@ deferred:
 
 ## Intent
 
-**Problem:** A run bmad-loop started directly (without `marshal factory spin`) writes journal
-events in bmad-loop's own vocabulary (`run-start`, `story-start`, `session-start`/`session-end`,
-`story-done`, `run-stop`) with no `run-launch`/`run-resume` entry — the only shape
-`_gather_run_journal_facts` folds for a launch pid. So `launch_pid` is `None`,
-`cli/status.py`'s `journal_unreadable` branch fires, and the row degrades to `unknown` forever,
-even when the journal and `state.json` both plainly record the run as finished
-(`finished: true`, `stopped: true`, `crashed: false`). A station stuck at `unknown` is a station
-`fleet-picture` cannot assert liveness for — the precondition for the duplicate-dispatch class
-recorded 2026-08-27.
+So `launch_pid` is `None`, `cli/status.py`'s `journal_unreadable` branch fires, and the row
+degrades to `unknown` forever, even when the journal and `state.json` both plainly record the
+run as finished (`finished: true`, `stopped: true`, `crashed: false`). A station stuck at
+`unknown` is a station `fleet-picture` cannot assert liveness for — the precondition for the
+duplicate-dispatch class recorded 2026-08-27.
 
 **Approach:** Add a `HarnessPort` capability that answers whether a launch-pid-less run is
 terminal, implemented in `adapters/harness_bmadloop.py` so no bmad-loop-specific journal
@@ -130,13 +126,8 @@ positive and must never weaken a destructive guard.
 
 **Residual risks:** Multi-run homes pick the lexicographically latest `.bmad-loop/runs/` entry when no marshal launch pid exists; steward acceptance requires manual `marshal status --project pyforge-steward`.
 
-## Criteria from v6 epics.md (Story 5.11)
+## Criteria (Story 5.11)
 
-As the operator,
-I want a run that bmad-loop started directly — without `marshal factory spin` — to report its
-real state once it has finished,
-So that a station is not stuck at `unknown` forever merely because Marshal did not launch it
-itself, and `fleet-picture` can assert that station's liveness again.
 
 **Type:** feature • **Effort:** M • **Deps:** S-5.1, S-5.8 • **FR/AD:** FR-196; AD-5
 **Surface:** `core/status.py`, `cli/status.py`, `ports/harness.py`, `adapters/harness_bmadloop.py`
@@ -179,6 +170,6 @@ false positive and must not weaken any destructive guard
 **And** `pyforge-steward`'s existing home is the acceptance fixture: it reads as finished after
 this story, without a re-spin
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-196` (FR-196). Restored: `MARSHL-REQ-196` from `archive-v6/epics.md` line 1631 (Story 5.11's `**FR/AD:**` line: `FR-196`).
+The entry covers `MARSHL-REQ-196` (FR-196).

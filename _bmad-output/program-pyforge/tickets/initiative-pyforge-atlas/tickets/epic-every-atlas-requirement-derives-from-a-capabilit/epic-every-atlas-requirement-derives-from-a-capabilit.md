@@ -18,7 +18,7 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 **HARD boundaries:**
 - No CAP is renumbered or removed; ATLAS-CAP-72 is appended after ATLAS-CAP-71 with the Constraint as provenance.
 - No kernel FR moves; 41.2 renumbers only the two satellite series, with a committed re-key map.
-- `SPEC.md` is never hand-edited: memlog decision, then the anchor-asserting script render, both self-validate passes logged.
+- the initiative ticket is never hand-edited: memlog decision, then the anchor-asserting script render, both self-validate passes logged.
 
 *Amended 2026-11-10 (cutover readiness; operator rulings of 2026-11-10, `docs/dreams/pyforge-unifying-strategy.md` § Realization log): the Unity and Wasm satellites (ATLAS-CAP-18..ATLAS-CAP-31) are retired, never built, and their planning text stays on A as history. Story 41.2 is re-scoped: it renumbers nothing, and the two satellite sections of the PRD become dated `Fold provenance` record sections, so the second boundary's re-key map is not written. Story 41.3 is retired, never dispatched: its ten NFR lines are the Unity satellite's, and the 48 first-defined satellite ids it owned in the FR baseline stay there as history (DW-atlas-46-1-9, which Story 46.1 writes).*
 
@@ -41,4 +41,3 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 
 ## Notes
 
-- Converted from v6 `## Epic 41` (ledger key `epic-41`: in-progress).

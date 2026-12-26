@@ -30,7 +30,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Never:** Edit `bmad_loop`. Never implement 20.3–20.10. Never `scripts/bmad-switch`. Finalize marshal ledger only. Do not touch steward 15-4.
+**Never:** Edit `bmad_loop`. Never implement 20.3–20.10. Finalize marshal ledger only. Do not touch steward 15-4.
 
 </intent-contract>
 
@@ -90,7 +90,7 @@ Verification: `pixi run --frozen -e local-recipes pytest tests/scripts/test_bmad
 
 Residual risks: ATTENTION still expands only the first finding inline (count covers the rest; full list via `baseline-drift-check`) — same pattern as dream-chain.
 
-## Criteria from v6 epics.md (Story 20.2)
+## Criteria (Story 20.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-20.1 • **FR/AD:** FR-188 (spec-bmad-loop-baseline-drift, MARSHL-CAP-51)
 **Surface:** the S-20.1 detector's exit/report path + the operator's existing ATTENTION plane (`fleet-picture` or equivalent)
@@ -100,6 +100,6 @@ preserved ref/patch, drifted-vs-real baselines — so recovery is a named next a
 per-occurrence archaeology; such a run cannot read healthy in the containment's output; loud
 defer only, never a quiet auto-land.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-51` and `MARSHL-REQ-38` (FR-188). Restored: `MARSHL-CAP-51` from `archive-v6/epics.md` line 3339 (Story 20.2's `**FR/AD:**` line: `spec-bmad-loop-baseline-drift, CAP-2`); `MARSHL-REQ-38` from `archive-v6/epics.md` line 3339 (Story 20.2's `**FR/AD:**` line: `FR-188`).
+The entry covers `MARSHL-CAP-51` and `MARSHL-REQ-38` (FR-188).

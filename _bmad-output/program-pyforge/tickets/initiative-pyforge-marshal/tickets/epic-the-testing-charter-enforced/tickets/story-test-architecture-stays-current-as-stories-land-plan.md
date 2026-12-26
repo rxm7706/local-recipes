@@ -41,11 +41,11 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Always:** Drift is detected against the on-disk Story Coverage Matrix vs stories parsed from that station's epics. Re-run remains idempotent. TBD in output remains a hard fail. Use physical `_bmad-output/projects/<slug>/` paths; `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`.
+**Always:** Drift is detected against the on-disk Story Coverage Matrix vs stories parsed from that station's epics. Re-run remains idempotent. TBD in output remains a hard fail.
 
 **Block If:** None known for this story.
 
-**Never:** Implement 20.x baseline-drift / intent-gap stories. Never `scripts/bmad-switch`. Do not touch steward 15-3 ledgers or PR. Do not claim coordinator lock.
+**Never:** Implement 20.x baseline-drift / intent-gap stories. Do not touch steward 15-3 ledgers or PR. Do not claim coordinator lock.
 
 ## I/O & Edge-Case Matrix
 
@@ -134,7 +134,7 @@ Verification: 17 meta tests passed; `tea-playwright-check` exit 0 (8 stations); 
 
 Residual risks: gate is CLI-opt-in until CI wiring (deferred); atlas lettered story headers still invisible to the expected set (deferred).
 
-## Criteria from v6 epics.md (Story 19.4)
+## Criteria (Story 19.4)
 
 **Type:** feature • **Effort:** S • **Deps:** S-19.1 • **FR/AD:** FR-132 (spec-pyforge-testing-charter, MARSHL-CAP-5; found undecomposed, 2026-08-15 fleet-wide decomposition audit; re-cited 2026-08-27 from the double-assigned FR-193 — FR-132's § 16.1 registration is this story's title verbatim, PRD § 18.1)
 **Surface:** `scripts/bmad_tea_playwright.py` (or successor)'s own re-run path; each station's `test-architecture.md`
@@ -144,6 +144,6 @@ without its `test-architecture.md` row updated is a detectable drift, not a sile
 Herald's and Marshal's existing real test-architecture documents do not freeze at whatever
 snapshot they were generated at.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-154` (FR-132), `MARSHL-REQ-193` (FR-193) and `TEST-CAP-5`. Restored: `MARSHL-REQ-154` from `archive-v6/epics.md` line 3295 (Story 19.4's `**FR/AD:**` line: `FR-132`); `MARSHL-REQ-193` from `archive-v6/epics.md` line 3295 (Story 19.4's `**FR/AD:**` line: `FR-193`); `TEST-CAP-5` from `archive-v6/epics.md` line 3295 (Story 19.4's `**FR/AD:**` line: `spec-pyforge-testing-charter, CAP-5`).
+The entry covers `MARSHL-REQ-154` (FR-132), `MARSHL-REQ-193` (FR-193) and `TEST-CAP-5`.

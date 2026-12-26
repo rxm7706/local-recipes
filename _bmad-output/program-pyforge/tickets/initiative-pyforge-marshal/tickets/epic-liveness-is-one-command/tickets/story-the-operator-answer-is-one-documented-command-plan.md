@@ -57,7 +57,7 @@ Finalize SHA: `ff1c82c5fa5deed3d06c5045306f19a86c25e40d`
 - frontmatter `status` `shipped` → `done` (ledger row `24-2-the-operator-answer-is-one-documented-command: done`).
 - Auto Run Result `Status: shipped` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 24.2)
+## Criteria (Story 24.2)
 
 **Type:** docs+feature • **Effort:** S • **Deps:** S-24.1 • **FR/AD:** FR-195 (spec-bmad-loop-liveness-footgun, MARSHL-CAP-65)
 **Given** the tracked operator instructions (the fleet landing-pass liveness step and its
@@ -68,6 +68,6 @@ grep matches all three engine argv forms `bmad-loop (run|resume|resolve)`; and t
 2026-08-14 mason scenario (engine live under `bmad-loop resume`) answers correctly by the
 documented steps alone.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-65` and `MARSHL-REQ-195` (FR-195). Restored: `MARSHL-CAP-65` from `archive-v6/epics.md` line 3981 (Story 24.2's `**FR/AD:**` line: `spec-bmad-loop-liveness-footgun, CAP-2`); `MARSHL-REQ-195` from `archive-v6/epics.md` line 3981 (Story 24.2's `**FR/AD:**` line: `FR-195`).
+The entry covers `MARSHL-CAP-65` and `MARSHL-REQ-195` (FR-195).

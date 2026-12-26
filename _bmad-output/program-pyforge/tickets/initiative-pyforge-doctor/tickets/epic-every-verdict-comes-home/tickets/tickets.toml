@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["DOCTOR-REQ-15"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-1-profile-doctor-check-and-bring-it-inside-its-budget"
+ledger_key = "6-1-profile-doctor-check-and-bring-it-inside-its-budget"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.1"]
 hitl = false
 risk = "low"
-v6_key = "6-2-a-source-registry-doctor-owns"
+ledger_key = "6-2-a-source-registry-doctor-owns"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.2"]
 hitl = false
 risk = "low"
-v6_key = "6-3-the-repo-runtime-split-survives-the-move"
+ledger_key = "6-3-the-repo-runtime-split-survives-the-move"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.2", "6.3"]
 hitl = false
 risk = "low"
-v6_key = "6-4-the-ledger-verdicts-come-home"
+ledger_key = "6-4-the-ledger-verdicts-come-home"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.2", "6.3"]
 hitl = false
 risk = "low"
-v6_key = "6-5-the-board-verdicts-come-home"
+ledger_key = "6-5-the-board-verdicts-come-home"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.2", "6.3"]
 hitl = false
 risk = "low"
-v6_key = "6-6-the-chain-verdicts-come-home"
+ledger_key = "6-6-the-chain-verdicts-come-home"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.6"]
 hitl = false
 risk = "low"
-v6_key = "6-7-forward_dependency-comes-home-and-the-harness-coupling-is-decided"
+ledger_key = "6-7-forward_dependency-comes-home-and-the-harness-coupling-is-decided"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.6"]
 hitl = false
 risk = "low"
-v6_key = "6-8-bmad_drift-comes-home-without-breaking-the-board"
+ledger_key = "6-8-bmad_drift-comes-home-without-breaking-the-board"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.4", "6.5", "6.7", "6.8"]
 hitl = false
 risk = "low"
-v6_key = "6-9-the-scripts-shims-retire"
+ledger_key = "6-9-the-scripts-shims-retire"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["DOCTOR-REQ-15"]
 after = ["6.9"]
 hitl = false
 risk = "low"
-v6_key = "6-10-independence-is-structural-for-every-source"
+ledger_key = "6-10-independence-is-structural-for-every-source"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["DOCTOR-REQ-16"]
 after = ["6.8"]
 hitl = false
 risk = "low"
-v6_key = "6-11-the-classifier-recognizes-a-spike-report"
+ledger_key = "6-11-the-classifier-recognizes-a-spike-report"
 
 [[entry]]
 id = 12
@@ -142,19 +142,19 @@ covers = ["DOCTOR-REQ-15"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-12-bmad-drift-counts-every-pixi-environment-table-form-ones-too"
+ledger_key = "6-12-bmad-drift-counts-every-pixi-environment-table-form-ones-too"
 
 [[entry]]
 id = 13
 type = "story"
 title = "The spec-to-PRD currency edge ignores a landing's memlog bookkeeping"
 description = "the `spec → prd` feeds edge to date the Spec by its contract, not by the surface-reconcile and landing entries every landing appends to its memlog"
-verify = "it reads the Spec's contract date: the newer of `SPEC.md`'s date and the memlog's newest contract entry (any entry that is not bookkeeping), the memlog's frontmatter `updated:` when its last entry is a contract entry, and otherwise the commit date `git blame` gives the newest contract entry line at the judged tree (an uncommitted line dates to the run date); so the fixture reads current, while a `"
+verify = "it reads the Spec's contract date: the newer of the initiative ticket's date and the memlog's newest contract entry (any entry that is not bookkeeping), the memlog's frontmatter `updated:` when its last entry is a contract entry, and otherwise the commit date `git blame` gives the newest contract entry line at the judged tree (an uncommitted line dates to the run date); so the fixture reads current, while a `"
 covers = ["DOCTOR-REQ-15", "DOCTOR-CAP-20", "DOCTOR-CAP-21"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-13-the-spec-to-prd-currency-edge-ignores-a-landing-s-memlog-bookkeeping"
+ledger_key = "6-13-the-spec-to-prd-currency-edge-ignores-a-landing-s-memlog-bookkeeping"
 
 [[entry]]
 id = 14

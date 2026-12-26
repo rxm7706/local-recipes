@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 **Spec binding.** `spec-scribe-planning-pointers` CAP-1 (hoisted
-parked later-caps:CAP-7). Folder `SPEC.md` and in-flight story specs stay on
+parked later-caps:CAP-7). Folder the initiative ticket and in-flight story specs stay on
 their own surfaces.
 
 ## Outcome
@@ -28,4 +28,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 13` (ledger key `epic-13`: done).

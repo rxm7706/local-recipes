@@ -10,7 +10,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-chain-has-a-challenger-egm-goldfish-reviewer/tickets/story-the-challenger-model-is-a-claude-entry-of-marsha-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py
 deferred: []
@@ -55,8 +54,6 @@ Ledger key: `113-16-a-sonnet-can-challenge-every-station`. Type / Effort / Deps:
 
 - `same_model`, `alias_of` and `render_refusals` do not change: only what the station's session models are.
 - No station's `[challenge]` block, flag or tier map changes.
-- `drift` is Story 113.17's: its whole target is what dev sessions wrote, so it compares what `marshal factory spin` really
-  runs on.
 
 ## Binding
 
@@ -80,11 +77,10 @@ pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   all fixed here: "a stage every tier sets never falls to its baseline" overstated the code (the accepted gap now names the
   paths past the tiers), a dispatch that dropped its model override compared nothing (it now refuses), and a fallthrough-list
   tier stage's models were not session models (they now are).
-- 2026-11-04: the operator ruled the accepted gap closed. It was misdescribed here as rare fail-safe paths: bmad-loop has no
-  Cursor adapter, so on marshal every tier but `frontier` runs `marshal factory spin` on the baselines, and `drift` does read
-  what those sessions wrote. Story 113.17 narrows it, and that story's spec carries what remains.
+- 2026-11-04: the operator ruled the accepted gap closed. Story 113.17 narrows it, and that story's spec carries what
+  remains.
 
-## Criteria from v6 epics.md (Story 113.16)
+## Criteria (Story 113.16)
 
 As the operator paying for the audit,
 I want a Sonnet to pass the challenger's model check on every station and to launch,
@@ -93,13 +89,12 @@ So that a review costs the Sonnet rates and the check refuses only a model a ses
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-299 (FR-241); a fix, no new CAP; AD-10, AD-35, AD-50 • the operator's ruling of 2026-11-04 on the challenger's model, superseding the session-owner ruling of 2026-11-01 (Story 113.9 AC4)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the `[challenge]` block is read only while Story 113.2's `pyforge.marshal.egm_policy_block` is on)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`adapter_models`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (the `alias_of` docstring), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml` (the `[challenge]` comment, the catalog's Sonnet entry), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived, never by hand)
-**Spec:** `planning-artifacts/specs/spec-113-16-a-sonnet-can-challenge-every-station.md`
 **Given** `f604a1ab86`, where `session_models` counts the `[adapter]` baseline `sonnet` on all eight stations although every tier of every station sets `dev`, so every Sonnet refuses, and the catalog's `sonnet-5` is no id `claude --model` accepts (`claude-code:unrecognized_model`)
 **When** the story lands
 **Then** `adapter_models` returns a baseline only for a stage some tier leaves unset, both baselines when the station declares no tier map, and the catalog's Sonnet is `claude-sonnet-5-5` at the same rates
 **And** `claude-sonnet-5-5` renders on all eight stations, `opus` stays refused while the `easy` tier leaves `review` on its baseline, `claude-fable-5-1` stays refused on marshal, a dispatch's launch model is still compared; the `[challenge]` comment's example names `claude-sonnet-5-5`; MARSHL-CAP-299 is re-derived; cascade re-stamp and scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-241` (FR-241). Restored: `MARSHL-REQ-241` from `archive-v6/epics.md` line 11447 (Story 113.16's `**FR/AD:**` line: `FR-241`).
+The entry covers `MARSHL-REQ-241` (FR-241).

@@ -16,13 +16,12 @@ import pytest
 from pyforge.doctor.models import DoctorStatus, Source
 from pyforge.doctor.sources import __main__ as dispatch
 from pyforge.doctor.sources import frozen_path, ledger, marshal
-from pyforge.doctor.sources.feed_status import parse_development_statuses
 
 _ROWS = Path(__file__).resolve().parents[1] / "fixtures" / "plan_ledger" / "rows.py"
 
 
 def _rows():
-    """The fixture that writes a v6 ledger's rows as plans (doctor Story 83.5)."""
+    """The fixture that writes Story keys and their statuses as plans (doctor Story 83.5)."""
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("doctor_plan_ledger_rows", _ROWS)
@@ -264,7 +263,7 @@ def _alias_feed_repo(tmp_path: Path, subject: str | None) -> tuple[Path, Path]:
     target.mkdir()
     _init_repo(target)
     _git(target, "commit", "-q", "--allow-empty", "-m", "chore: initialize fixture")
-    ROWS.write(target, "atlas", {"a1-scaffold-the-kedro": "done"})  # an entry whose v6_key is the alias form
+    ROWS.write(target, "atlas", {"a1-scaffold-the-kedro": "done"})  # an entry whose ledger_key is the alias form
     if subject is not None:
         _git(target, "commit", "-q", "--allow-empty", "-m", subject)
     loop_root = tmp_path / "loop_root"
@@ -294,28 +293,28 @@ def test_an_alias_key_with_no_landing_commit_is_still_a_false_green(tmp_path: Pa
     assert findings[0].evidence["key"] == "a1-scaffold-the-kedro"
 
 
-# --- DW-FU-6-4-10 / 6-4-19 / 6-4-25: which feed rows are audited ---------------
+# --- DW-FU-6-4-10 / 6-4-19 / 6-4-25: which plans are audited -------------------
 
 
-def _feed_repo(tmp_path: Path, feed_text: str) -> Path:
-    """``feed_text``'s rows written as warden's plans (doctor Story 83.5: the Tier-3 feed before it)."""
+def _plans_repo(tmp_path: Path, statuses: dict[str, str]) -> Path:
+    """``statuses`` (Story keys and their statuses) written as warden's plans (doctor Story 83.5)."""
     target = tmp_path / "target"
     target.mkdir()
     _init_repo(target)
     _git(target, "commit", "-q", "--allow-empty", "-m", "chore: initialize fixture")
-    ROWS.write(target, "warden", parse_development_statuses(feed_text))
+    ROWS.write(target, "warden", statuses)
     return target
 
 
-def _audited(tmp_path: Path, feed_text: str) -> int:
-    target = _feed_repo(tmp_path, feed_text)
+def _audited(tmp_path: Path, statuses: dict[str, str]) -> int:
+    target = _plans_repo(tmp_path, statuses)
     findings = marshal.gather_story_status(target, loop_root=tmp_path / "loop_root")
     assert [f.status for f in findings] == [DoctorStatus.OK]
     return int(findings[0].evidence["audited"])
 
 
 def test_a_key_two_done_entries_carry_is_audited_once(tmp_path: Path) -> None:
-    """Doctor Story 83.5: two entries carrying one ``v6_key`` (a feed's duplicate line before it)."""
+    """Doctor Story 83.5: two entries carrying one ``ledger_key``."""
     from pyforge.testing_kit import ticket_store as kit
 
     target = tmp_path / "target"
@@ -324,8 +323,8 @@ def test_a_key_two_done_entries_carry_is_audited_once(tmp_path: Path) -> None:
     _git(target, "commit", "-q", "--allow-empty", "-m", "chore: initialize fixture")
     done = kit.Plan(status="done")
     entries = (
-        kit.Entry(id=1, title="foo", v6_key="1-1-foo", plan=done),
-        kit.Entry(id=2, title="foo again", v6_key="1-1-foo", plan=done),
+        kit.Entry(id=1, title="foo", ledger_key="1-1-foo", plan=done),
+        kit.Entry(id=2, title="foo again", ledger_key="1-1-foo", plan=done),
     )
     kit.build_store(target, (kit.Initiative(name="warden", epics=(kit.Epic(id=1, title="Epic 1", entries=entries),)),))
     findings = marshal.gather_story_status(target, loop_root=tmp_path / "loop_root")
@@ -334,13 +333,11 @@ def test_a_key_two_done_entries_carry_is_audited_once(tmp_path: Path) -> None:
 
 
 def test_epic_rows_are_not_audited_or_counted_as_missing_records(tmp_path: Path) -> None:
-    text = "development_status:\n  epic-1: done\n  epic-1-retrospective: done\n  1-1-foo: done\n"
-    assert _audited(tmp_path, text) == 1
+    assert _audited(tmp_path, {"epic-1": "done", "epic-1-retrospective": "done", "1-1-foo": "done"}) == 1
 
 
-def test_every_feed_shape_the_parser_accepts_is_audited(tmp_path: Path) -> None:
-    text = "development_status:\n  # note\n  1-1-foo: 'done'\n  1-2-bar: done  # landed\n  1-3-baz: backlog\n"
-    assert _audited(tmp_path, text) == 2
+def test_every_done_plan_is_audited_and_no_other(tmp_path: Path) -> None:
+    assert _audited(tmp_path, {"1-1-foo": "done", "1-2-bar": "done", "1-3-baz": "backlog"}) == 2
 
 
 # --- DW-FU-6-4-15: zero ledgers at both revisions is a WARN, not an OK ----------
@@ -354,15 +351,6 @@ def test_zero_ledgers_at_both_revisions_is_an_inventory_warn(tmp_path: Path) -> 
 
     assert [(f.check, f.status) for f in findings] == [("ledger-inventory", DoctorStatus.WARN)]
     assert findings[0].evidence["ledgers"] == 0
-
-
-# --- DW-FU-6-4-16 / 6-4-17: the shared status parser --------------------------
-
-
-def test_the_parser_ignores_column_zero_comments_and_strips_quotes_and_inline_comments() -> None:
-    text = "development_status:\n# column zero\n  1-1-foo: 'done'\n\n  1-2-bar: done  # landed\n  1-3-baz: backlog\n"
-    expected = {"1-1-foo": "done", "1-2-bar": "done", "1-3-baz": "backlog"}
-    assert parse_development_statuses(text) == expected
 
 
 # --- DW-FU-6-4-21: the working-tree guard names its own check -------------------

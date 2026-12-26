@@ -52,7 +52,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Implement 19.4. Never `scripts/bmad-switch`. Finalize marshal ledger only. Do not touch steward #675 / 15-1.
+**Never:** Implement 19.4. Finalize marshal ledger only. Do not touch steward #675 / 15-1.
 
 </intent-contract>
 
@@ -108,13 +108,13 @@ Verification: 36 meta tests passed; CLI evaluate below-floor names `pyforge.mars
 
 Residual risks: PR CI gates marshal only until matrix expansion; full-package pixi task may still red historically under-covered modules (MARSHL-CAP-4 non-goal).
 
-## Criteria from v6 epics.md (Story 19.3)
+## Criteria (Story 19.3)
 
 **Type:** test • **Effort:** M • **Deps:** S-19.1 • **FR/AD:** FR-131
 **Surface:** CI workflow + per-station thresholds
 **Given** a PR dropping a touched package below its station's threshold **Then** CI fails
 naming the uncovered module (unit >80% / integration >70%), not just printing a percentage.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-153` (FR-131). Restored: `MARSHL-REQ-153` from `archive-v6/epics.md` line 3289 (Story 19.3's `**FR/AD:**` line: `FR-131`).
+The entry covers `MARSHL-REQ-153` (FR-131).

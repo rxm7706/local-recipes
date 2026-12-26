@@ -9,7 +9,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-seed-check-judges-the-paths-the-manifest-means/tickets/story-seed-check-judges-the-paths-the-manifest-means-n-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-3-of-the-deferral-burn-down-marshal-s-rule/tickets/story-seed-honours-recorded-skips-refuses-shared-manif-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
@@ -37,7 +36,7 @@ declared_low_risk: false
   - The post-apply record reads the target as a file: `verbs/adopt.py::_managed_artifact_after_apply` (:1010, `target.read_text` at :1074, also used by `init`, `verbs/init.py:404`), and `verbs/update.py`'s own copy (:1045, `_read_materialized_text` at :1087). A directory that a commit really created therefore raises `IsADirectoryError`, and `seed init` against the full packaged manifest cannot write state.
   - The commit dispatchers look for staged file bytes at the target (`_staged_bytes_for`, adopt.py:678 and update.py:704), and `seed/fs.py` has no guarded directory-creation primitive. So an absent directory entry is never created. This is adopt's documented known limitation (2), at adopt.py:176.
   - `seed/apply/run.py`'s rollback removes a created target only `if target.is_file()` (:248-249), so a directory created by an apply that then rolls back is left behind (`DW-10-3-3`).
-- **Review L2:** `cli/seed.py::run_check` (around :489-508) reports a slug that `render_slug_paths` refuses as a `UsageError` (exit 2), whatever its source. That is right for an explicit `--project`. But a bad `BMAD_ACTIVE_PROJECT` or a bad `_bmad/custom/.active-project` marker is ambient: the operator did not pass it, so the check should not fail on it.
+- **Review L2:** `cli/seed.py::run_check` (around :489-508) reports a slug that `render_slug_paths` refuses as a `UsageError` (exit 2), whatever its source. That is right for an explicit `--project`.
 - **Review L4:** `cli/seed.py::_target_in_loop_home` (:225) has no test for a symlinked target path, or for a branch whose name only begins like a loop branch (such as `loopback-fix`).
 
 **Approach:**
@@ -119,7 +118,7 @@ Type / Effort / Deps: fix / M / S-70.1.
 - Follow-up review recommendation: false
 - Residual risk: `DW-10-3-3` parent-dir residue unchanged by design; explicit `--project` refusal unchanged.
 
-## Criteria from v6 epics.md (Story 70.2)
+## Criteria (Story 70.2)
 
 As an operator whose recorded seed skips and directory entries the seed verbs still trip over,
 I want `seed check` to honour a recorded skip, and `adopt`, `init` and `update` to create and record a directory entry,
@@ -128,12 +127,11 @@ So that check never reports an artifact the operator chose to skip, and `seed in
 **Type:** fix • **Effort:** M • **Deps:** S-70.1 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-279 (FR-225) • Stories 70.1, 86.1, 10.3 •
 **Closes:** `DW-marshal-86-1`; Story 70.1's build findings and review lows L2 and L4 (its Review Triage Log, #1831)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/check.py`, `seed/verbs/adopt.py`, `seed/verbs/update.py`, `seed/verbs/init.py`, `seed/verbs/skips.py` (the matcher, if it moves), `seed/fs.py`, `seed/apply/run.py`, `seed/detect/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py`, `src/shared/packages/pyforge-marshal/docs/finding-remedy-reference.md`; their unit tests (including `tests/unit/test_seed_verbs_update.py::_shipped_entries_for_slug`); the station deferred-work ledger
-**Spec:** `planning-artifacts/specs/spec-70-2-seed-check-honours-recorded-skips-and-every-verb-records-directory-entries.md`
 **Given** a state that records a skip for an absent entry, and a plan with an absent directory entry
 **When** `seed check` runs, and `seed adopt`, `init` or `update` applies
 **Then** check reports no `artifact-missing` for the skipped entry (INFO instead, through the one matcher `adopt` uses), and each verb creates the directory through `seed/fs.py`'s guarded primitive and records it without reading it as a file
 **And** a rolled-back apply removes a directory it created; a bad slug from `BMAD_ACTIVE_PROJECT` or the marker reads as INFO `slug-unresolved` while an explicit `--project` still exits 2; `_target_in_loop_home` is pinned for a symlinked target and a `loopback-fix` branch; `_shipped_entries_for_slug` renders through `render_slug_paths`; `DW-marshal-86-1` is closed with a cited `verified:` line; removing each rule fails its new test (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-225` (FR-225). Restored: `MARSHL-REQ-225` from `archive-v6/epics.md` line 7795 (Story 70.2's `**FR/AD:**` line: `FR-225`).
+The entry covers `MARSHL-REQ-225` (FR-225).

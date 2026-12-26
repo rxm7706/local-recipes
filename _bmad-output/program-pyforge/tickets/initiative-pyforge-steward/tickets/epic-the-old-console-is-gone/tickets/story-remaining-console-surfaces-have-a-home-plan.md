@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/console-parity-inventory.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings:
   - oversized
 deferred: []
@@ -109,7 +108,7 @@ Status: done
 
 **Verification:** 31 passed under platform-ci-test (`test_console_parity_homes.py`, `test_front_door_queries_supervisor.py`, `test_no_pyforge_import.py`).
 
-## Criteria from v6 epics.md (Story 30.1)
+## Criteria (Story 30.1)
 
 As a platform operator,
 I want every runtime-reproducible console view to exist on Lane 1 or a portal,
@@ -121,8 +120,8 @@ So that deletion does not drop a live surface.
 **And** editorial content is CMS (Epic 20)
 **And** live run state and timing come from the supervisor (S-21.5)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-2`. Restored on the evidence of `archive-v6/epics.md` line 2146, the archived Story 30.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-2 / canopy:FR-6, canopy:FR-7 • console-parity-inventory
+The entry covers `UNIFY-CAP-2`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-6` (FR-6) and `STEWRD-REQ-7` (FR-7), which its entry covers. The entry's `covers` carries it since the conversion.

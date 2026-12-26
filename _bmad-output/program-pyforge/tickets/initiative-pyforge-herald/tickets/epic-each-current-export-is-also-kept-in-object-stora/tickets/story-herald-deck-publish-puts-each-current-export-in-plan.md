@@ -101,7 +101,7 @@ Type / Effort / Deps: feature / M / S-28.1.
 - Do not edit steward-owned files (the chart's values, the seam contract, `src/platform/config/object_storage.py`).
 - Do not untrack or delete a deck export; AD-4 and HERALD-CAP-53 are unchanged.
 - Do not flip this story's ledger key, or any other `blocked` key.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -162,7 +162,7 @@ Verification: `pixi run --frozen -e pyforge-herald pyforge-herald-test` (1562 pa
 
 ## Review Triage Log
 
-## Criteria from v6 epics.md (Story 29.1)
+## Criteria (Story 29.1)
 
 As an operator inside the enterprise network,
 I want `herald deck publish <slug>` to put each current export of a deck in the object store, with its metadata,
@@ -195,6 +195,6 @@ So that git stops being the only place the exports live, and the portal has some
 **And** with the flag OFF both verbs are listed as disabled and exit 2 with a "flag off" message; the boundary test finds no `django` or `config` import in the base package; `pyforge-herald-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-38` (FR-10.1). Restored on the evidence of `archive-v6/epics.md` line 1250, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-54 (FR-10.1; D1, D2); AD-22 • cross-project gate: steward Story 74.1 must have landed first — the ledger key is minted `blocked` and the operator flips it, per AGENTS.md (marshal's `Deps:` parser is ...
+The entry covers `HERALD-REQ-38` (FR-10.1).

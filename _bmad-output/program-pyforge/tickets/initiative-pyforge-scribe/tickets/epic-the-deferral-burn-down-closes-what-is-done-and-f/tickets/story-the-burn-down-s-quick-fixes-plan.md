@@ -8,14 +8,14 @@ difficulty: 'easy'
 story: 41-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-scribe
 surface:
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_compile.py
   - src/platform/tests/test_django_pyforge_assertion.py
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_cli.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-41-2-the-burn-down-s-quick-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-burn-down-s-quick-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -45,7 +45,7 @@ Ledger key: `41-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -69,7 +69,7 @@ Ledger key: `41-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 - 2026-11-29: status done. The station's quick-fix list is closed.
 - 2026-11-29: an independent audit found DW-scribe-egm-2026-11-05-1's test passed with the table row deleted (the path is named twice elsewhere in AGENTS.md); it now slices the Read-on-trigger section and a second test proves deleting the row fails. DW-scribe-1-1-2's `origin:` line is main's text again.
 
-## Criteria from v6 epics.md (Story 41.2)
+## Criteria (Story 41.2)
 
 As an operator clearing scribe's small deferred rows,
 I want each quick fix made and proved by a test,
@@ -78,7 +78,6 @@ So that the row can close without a new capability.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** the CAP named on each fixed row (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py`, `src/platform/tests/test_django_pyforge_assertion.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py`
-**Spec:** `planning-artifacts/specs/spec-41-2-the-burn-down-s-quick-fixes.md`
 **Given** the triage lists 7 scribe quick fixes, sorted with the worst first, each still to be re-read against the tree
 **When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `scribe`'s package suite, live-tree suite and `lint-types` exit 0

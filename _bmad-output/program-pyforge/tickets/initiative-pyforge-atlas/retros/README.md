@@ -10,7 +10,7 @@ gitignored there is no tracked copy of the other 45. The deferrals were made
 honestly; the record of them was lost.
 
 A retrospective of a **shipped** effort is permanent record, in the same class as
-the story specs this repo promoted to `planning-artifacts/specs/` on 2026-07-25.
+the story specs this repo promoted to `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` on 2026-07-25.
 So these land tracked.
 
 ## Provenance
@@ -19,11 +19,6 @@ Atlas ran through an **in-session agent loop**, not `bmad-loop`, so no
 `.bmad-loop/runs/` journals exist. These retros are reconstructed from
 **tracked** evidence only:
 
-- `archive/_bmad-output/projects/pyforge-atlas/spec-archive/pyforge-atlas-effort-run-log.md` — per-wave narrative, PR
-  numbers, per-story review findings, the 54-deferral index
-- `archive/_bmad-output/projects/pyforge-atlas/spec-archive/retro-story-files/` — 20 reconstructed story files with Dev
-  Agent Record / Completion Notes / File List / Review Triage Log
-- `../archive-v6/epics.md` — intent + acceptance criteria
 - merged PRs **#58–#105** and the `main` commit log
 
 Waves map 1:1 to epics: Epic 1 = Wave 0 · 2 = A · 3 = B · 4 = C · 5 = D · 6 = E ·
@@ -34,7 +29,7 @@ Waves map 1:1 to epics: Epic 1 = Wave 0 · 2 = A · 3 = B · 4 = C · 5 = D · 6
 | Epic | Wave | Retro |
 |---|---|---|
 | 1–8 | 0, A–G | this directory, written 2026-07-25 |
-| 9 | H | this directory (`epic-9-wave-h-karpathy-wiki.md`), written 2026-08-02, plus the CFE Rule-2 retro — skill v8.78.0→v8.79.0, PR #103. The two are complementary, not duplicative: Rule-2 covers skill/phase-engineering guidance, this directory covers epic execution quality. `sprint-status.yaml` recorded Epic 9's retro `done` on the Rule-2 retro alone before the epic-format one existed — the 11-day gap between them is the currency finding that prompted writing it. |
+| 9 | H | this directory (`epic-9-wave-h-karpathy-wiki.md`), written 2026-08-02, plus the CFE Rule-2 retro — skill v8.78.0→v8.79.0, PR #103. The two are complementary, not duplicative: Rule-2 covers skill/phase-engineering guidance, this directory covers epic execution quality. `tickets.toml` recorded Epic 9's retro `done` on the Rule-2 retro alone before the epic-format one existed — the 11-day gap between them is the currency finding that prompted writing it. |
 | 10 | I | this directory (`epic-10-wave-i-post-audit-truth-up.md`), written 2026-08-02 (epic shipped 2026-07-29) |
 | 12–19 + canopy ATLAS-CAP-19 slice | post-migration growth window | this directory (`retro-pyforge-atlas-2026-08-26.md`), written 2026-08-26 as one station retro covering 2026-08-02 → 2026-08-26 (chain-currency sweep; the per-epic-retro convention resumes for future epics) |
 | 19–23 + Epic 24 at 3 of 4 (pre-rekey 20–25) | the turn-on window | this directory (`retro-pyforge-atlas-2026-09-14.md`), one station retro covering 2026-08-26 → 2026-09-14 (chain-currency sweep); written under the numbering before the 2026-09-17 rekey |

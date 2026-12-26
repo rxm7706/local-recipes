@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 42.4"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
   - docs/governance/flag-inventory/pyforge-atlas.md
@@ -98,7 +97,7 @@ Summary: built and reviewed in the ATLAS-CAP-7 retrofit PR (2026-10-26).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 42.1)
+## Criteria (Story 42.1)
 
 As the operator who can turn any capability off without a redeploy,
 I want spec-pyforge-atlas ATLAS-CAP-9 (agents trigger and read the pipeline natively) behind one flag that defaults ON,
@@ -107,7 +106,6 @@ So that the capability keeps today's behaviour until the switch is turned, and t
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-9 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
 **Flag:** `pyforge.atlas.agent_pipeline_tools` (default ON in dev, staging and production: a kill switch; a verb switch)
 **Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-atlas/tests/unit/test_retrofit_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `docs/governance/flag-inventory/pyforge-atlas.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-42-1-agents-trigger-and-read-the-pipeline-natively-sits-behind-a-kill-switch.md`
 **Given** the capability reaches a user through `mcp/tools.py::run_pipeline` and `read_dataset`; `pyforge atlas run` in `__main__.py` and the inventory lists it with no flag
 **When** the retrofit lands
 **Then** `pyforge.atlas.agent_pipeline_tools` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `mcp/tools.py::run_pipeline` and `read_dataset`; `pyforge atlas run` in `__main__.py` through `pyforge.core.flags`; OFF: the MCP trigger and read tools raise `AtlasMCPError` naming the flag; `pyforge atlas run` is listed disabled and refuses with exit 2 (the frozen domain `{0,1,2,130}` holds)

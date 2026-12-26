@@ -10,7 +10,6 @@ followup_review_recommended: false
 difficulty: medium
 baseline_revision: 20e88e8b0fd1ccd2cc38101691ac72aeb8df71cc
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-drain-self-resolution/SPEC.md
   - docs/dreams/marshal-dependency-aware-dispatch.md
 warnings: []
 deferred: []
@@ -41,7 +40,7 @@ story. Marshal package tests still refuse marshal diffs.
 
 ## Boundaries & Constraints
 
-**Never:** Skip story-caused red CI. Weaken AD-49 hard scope. `scripts/bmad-switch`.
+**Never:** Skip story-caused red CI.
 
 Ledger key: `28-22-verify-blast-radius-pre-existing-gate`.
 
@@ -110,7 +109,7 @@ Verification performed: `pixi run --frozen -e pyforge-marshal pyforge-marshal-te
 Residual risks: failure-path extraction is best-effort from pytest/pixi output;
 unparseable output keeps `MRS-GATE-001` (never weakens on ambiguity).
 
-## Criteria from v6 epics.md (Story 28.22)
+## Criteria (Story 28.22)
 
 As a marshal operator,
 I want a `verify_commands` failure outside the story diff and effective surface classified as `pre-existing-gate`,
@@ -122,6 +121,6 @@ So that a pandas collection error in `tests/packaging` cannot refuse a marshal s
 **And** transient redispatch into the same unrelated red command does not fire
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-139`. Restored: `MARSHL-CAP-139` from `archive-v6/epics.md` line 4773 (Story 28.22's `**FR/AD:**` line: `spec-marshal-drain-self-resolution CAP-5`).
+The entry covers `MARSHL-CAP-139`.

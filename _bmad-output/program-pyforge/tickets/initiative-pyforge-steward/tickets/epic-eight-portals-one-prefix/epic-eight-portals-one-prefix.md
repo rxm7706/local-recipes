@@ -37,4 +37,3 @@ Operators move between stations without changing origin.
 
 ## Notes
 
-- Converted from v6 `## Epic 19` (ledger key `epic-19`: done).

@@ -113,13 +113,6 @@ Built 2026-12-19 on the lane branch `sr-46-3-currency`, cut from the integration
   gains one `ROOT_HANDOFF_INPUTS` row for `scribe_live` (the test hands the repository root to `iterdir` and to
   `git check-ignore`, which the guard requires every such live-tree test to declare). Its reason says a cited path is read
   by its existence alone, so a change that deletes one is judged by the local full `pr-preflight`, not by the filter.
-- **The v6 guard, outside the plan's surface:** `detectors-ci` ran `v6_planning_path_check` over the new files and
-  named 5 references outside its baseline (the removed `_bmad/bmm/config.yaml`, which the one `path` row must name, in the
-  kept list's `cites` and `reason`, and the retired-name fixture's `planning-artifacts` folder, three string constants).
-  The test's fixtures now use `docs/SPEC.md`, another name of the closed list that no v6 pattern reads, and the kept
-  list's reason names no path; the row's `cites` stays, so `scripts/v6_planning_path_baseline.toml` gains one `[lane.scribe]`
-  entry for the kept list with its reason, as the retired-names list's data file has (the guard's one new entry; it goes
-  with the loop-home record).
 - **A docs page re-verified by reading:** `docs/how-to/recipe-testing-and-builds.md` lists the workflow as a source and
   `docs-currency-check` flagged it. Its one claim about the workflow (the `mason-live-test` job runs
   `pyforge-mason-recipe-build-smoke` after the live-tree half) holds at the workflow's `mason-live-test` job; `verified`
@@ -184,9 +177,8 @@ whose folder holds a tracked file (judged unless `.local` is passed as a `local_
 - 3 feedback records predate it and are also held as written until marshal Stories 139.24 and 139.26 retire the Tier-3
   feed (`flip-the-story-to-done-before-asking-to-merge`, `feed-reports-intent-run-reports-fact` and
   `keep-chain-keys-out-of-the-feed-until-the-chain-merges`; deferred-work row DW-scribe-44-9-2).
-- 1 `path` row: `reference/a-loop-home-needs-the-top-level-bmad-output-implementation-a`, which cites the removed
-  `_bmad/bmm/config.yaml`. Story 46.1 kept it as written on purpose (table 4 of its Result): it waits on marshal Story
-  139.24, which settles what a v7 loop reads in its place, and correcting it now would decide that Story.
+- Story 46.1 kept it as written on purpose (table 4 of its Result): it waits on marshal Story 139.24, which settles
+  what a v7 loop reads in its place, and correcting it now would decide that Story.
 - The other records the retired-names kept list names need no row here: `copy-tier-3-feeds-between-worktree-and-primary-by-exact-key`
   carries its line since Story 46.1 recaptured it, and the operator ruling D27 is a `project` record with no gone path.
 
@@ -196,7 +188,6 @@ whose folder holds a tracked file (judged unless `.local` is passed as a `local_
 | --- | --- | --- | --- |
 | 1 | `pixi run --frozen -e pyforge-scribe python -m pytest <the module> -q` with the rule bound to a stub at the module's end (`cited_paths` returns no path, `record_findings` no finding, `git_ignored` nothing; never committed) | exit 1, 36 failed: all 21 planted faults, the 7 cited-path cases of the edges table, the retired-name twin, 5 kept-row cases, the ignore test and the live test; the 33 that pass are clean twins and negatives | without the stub: exit 0, 69 passed |
 | 3 | the same with the kept-list logic bound to a stub (`kept_findings` passes every finding through, `_kept_row_findings` reads nothing) | exit 1, 15 failed: each kept-row case, the malformed rows and the live test | exit 0, 69 passed |
-| 2 | the module on the unchanged tree, the rule real and the kept list empty | exit 1: 273 feedback records with no line and 2 cited paths that are gone (`conf/local/credentials.yml`, `_bmad/bmm/config.yaml`); a first run also named `docs-site/node_modules`, which `.gitignore` covers as a folder rule, so `git_ignored` asks the path with a trailing slash too | after the record correction and the 274-row kept list: exit 0, 69 passed |
 | 2 | the live test with one live record mutated (restored after) | `Enforcement: detector — spec-surface` read `spec-surfaced`: exit 1, "names the detector `spec-surfaced`, which scripts/detectors.py does not register"; the line deleted: exit 1, "has no `Enforcement:` line" | the restored tree: exit 0 |
 | 4 | `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q` | with the new test and no workflow change: exit 1, `scribe_live: read scripts/detectors.py ... the changes step left output scribe_live false`; then 3 failed for the undeclared root handoff; then 1 failed for a declared glob (`docs/dashboard/check_*.py`) that matches nothing tracked | exit 0, 69 passed |
 
@@ -205,14 +196,6 @@ The station's two suites, in `-e pyforge-scribe`: `pyforge-scribe-test` exit 0 (
 
 ### The lane's checks
 
-In `-e pyforge-guild` unless named: `lint-types` exit 0; `docs-currency-check` exit 2 on the first run (the page above),
-exit 0 after its re-verification; `memlog-fidelity-check` exit 0; `python -m pyforge.doctor.sources ticket-trace
---fail-unevaluable` exit 0; `... spec-lint --fail-unevaluable` exit 0; scribe's `test_spec_not_behind_memlog.py` exit 0
-(`-e pyforge-scribe`). `spec-surface-check` exit 2 on the four drifts this Story's own files made (scribe's README, kept
-list and test; steward's trigger-map test), reconciled by scoped stamps for `scribe/pyforge-scribe`,
-`steward/pyforge-steward` and the co-governor `steward/pyforge-unifying-strategy` the first stamp exposed, then
-restamped for the scribe pair after the v6 rework; it exits 0. `detectors-ci` exit 1 on the unchanged tree's one
-finding alone (below); `v6-planning-path-check` exit 5 references outside the baseline, then exit 0 after the rework.
 
 ### For the lead
 

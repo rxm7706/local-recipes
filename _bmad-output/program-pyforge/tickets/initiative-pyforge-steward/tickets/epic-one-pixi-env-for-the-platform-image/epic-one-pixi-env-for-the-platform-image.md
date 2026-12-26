@@ -16,7 +16,7 @@ risk: low
 
 **Retroactive.** All three CAPs shipped `59083b8391` (2026-08-25, "Fold the
 platform image onto one python-agent-platform env") and were re-verified live
-2026-09-11 (SPEC.md's own dated verification notes), but no story was ever
+2026-09-11 (the initiative ticket's own dated verification notes), but no story was ever
 written, so `chain-completeness` flagged the Spec as undecomposed despite the
 code being real, tested, and running. This epic documents what already
 exists; no new implementation. Surface: `src/platform/Containerfile`,
@@ -44,4 +44,3 @@ Retroactive.
 
 ## Notes
 
-- Converted from v6 `## Epic 57` (ledger key `epic-57`: done).

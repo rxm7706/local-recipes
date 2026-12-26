@@ -41,7 +41,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-design-sync-loop CAP-6`.
 Surface: herald/deck_pipeline.py push_exports PPTX pair + --prove; state.py; README ledger etag row..
 Ledger key: `23-4-powerpoints-push-back-and-every-push-proves-itself`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-23-4-powerpoints-push-back-and-every-push-proves-itself.md`.
 
 ## Auto Run Result
 
@@ -57,7 +56,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - frontmatter `status` `ready` → `done` (ledger row `23-4-powerpoints-push-back-and-every-push-proves-itself: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 23.4)
+## Criteria (Story 23.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-23.3 • **FR/AD:** `spec-design-sync-loop` CAP-6 • closes Story 5.1's deferred binary-push follow-up
 **Surface:** `.../herald/deck_pipeline.py` (`push_exports` gains the PPTX pair once a binary `write_files` shape is proven live; a `--prove` read-back), `.../herald/state.py`, each deck README's ledger section (etag row), tests.

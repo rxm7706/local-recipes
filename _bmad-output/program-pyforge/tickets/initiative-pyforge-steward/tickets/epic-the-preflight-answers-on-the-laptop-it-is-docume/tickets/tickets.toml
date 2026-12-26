@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 125.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "125-1-steward-s-suite-and-the-preflight-module-run-on-a-macos-laptop"
+ledger_key = "125-1-steward-s-suite-and-the-preflight-module-run-on-a-macos-laptop"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "125-2-marshal-s-and-core-s-suites-and-the-seed-update-run-on-a-macos-laptop"
+ledger_key = "125-2-marshal-s-and-core-s-suites-and-the-seed-update-run-on-a-macos-laptop"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "125-3-doctor-s-mason-s-scribe-s-and-the-scripts-suites-run-on-a-macos-laptop"
+ledger_key = "125-3-doctor-s-mason-s-scribe-s-and-the-scripts-suites-run-on-a-macos-laptop"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["125.1", "125.2", "125.3"]
 hitl = false
 risk = "low"
-v6_key = "125-4-the-laptop-preflight-s-local-prerequisites-are-written-down-and-the-preflight-is-green"
+ledger_key = "125-4-the-laptop-preflight-s-local-prerequisites-are-written-down-and-the-preflight-is-green"

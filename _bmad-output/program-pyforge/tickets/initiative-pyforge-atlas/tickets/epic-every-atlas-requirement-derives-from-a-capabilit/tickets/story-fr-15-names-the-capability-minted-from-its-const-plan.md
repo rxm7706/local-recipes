@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
   - docs/dreams/pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
@@ -45,25 +44,25 @@ Type / Effort / Deps: chore / S / —.
 
 - **AC1 — FR-15's arrow.** The PRD's `#### FR-15:` heading ends with `← ATLAS-CAP-72` and no other FR line's arrow changed (a diff of the PRD's `#### FR-` lines against `92fa3edbbd` shows exactly 1 changed line).
 - **AC2 — ATLAS-CAP-72 is defined.** `../../../initiative-pyforge-atlas.md` carries `- **ATLAS-CAP-72 — …** ← Constraint "Conda-forge-only, pixi-managed, py3.14-floored provisioning"` after ATLAS-CAP-71 with an intent and a success; ATLAS-CAP-1..ATLAS-CAP-71 keep their lines' ids, order and provenance.
-- **AC3 — The cut text.** 86 intent/success bullets changed in `SPEC.md`, each the pre-fold source text in full (the restore script's report, logged in the memlog); zero bullets still end mid-sentence where the source continued.
+- **AC3 — The cut text.** 86 intent/success bullets changed in the initiative ticket, each the pre-fold source text in full (the restore script's report, logged in the memlog); zero bullets still end mid-sentence where the source continued.
 - **AC4 — AD-16 and the ledger.** AD-16 names the Constraint and ATLAS-CAP-72; `docs/foundry/capability-ledger.yaml` has `pyforge-atlas:ATLAS-CAP-72` with `mode: rebuild`; `capability-ledger-check` is green.
 - **AC5 — Gates.** `fr-without-cap` (upgraded by doctor 50.1), `chain-completeness`, `chain-currency` (atlas) and `detectors-ci` are green.
 
 ## Boundaries & Constraints
 
 **Always:**
-- Mint through the memlog decision first, then the script render; log both `bmad-spec` self-validate passes; re-stamp PRD, spine and epics in the same commit.
+- Mint through the memlog decision first, then the script render; log both `bmad-agent-po` self-validate passes; re-stamp PRD, spine and epics in the same commit.
 
 **Never:**
-- Never change an FR's number, title or body beyond FR-15's arrow; never renumber or remove a CAP; never hand-edit `SPEC.md`.
+- Never change an FR's number, title or body beyond FR-15's arrow; never renumber or remove a CAP; never hand-edit the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
 | Line | Before | After |
 |---|---|---|
 | FR-15 | `← Constraint "Conda-forge-only, pixi-managed, py3.14-floored provisioning"` | `← ATLAS-CAP-72` |
-| SPEC.md ATLAS-CAP-72 | absent | defined after ATLAS-CAP-71, provenance the Constraint |
-| SPEC.md ATLAS-CAP-1..ATLAS-CAP-69 bullets | 86 cut at the first source line | the full pre-fold text |
+| the initiative ticket ATLAS-CAP-72 | absent | defined after ATLAS-CAP-71, provenance the Constraint |
+| the initiative ticket ATLAS-CAP-1..ATLAS-CAP-69 bullets | 86 cut at the first source line | the full pre-fold text |
 | AD-16 | `(FR-15)` | + *Implements* the Constraint, ATLAS-CAP-72 |
 | capability-ledger | no ATLAS-CAP-72 row | `pyforge-atlas:ATLAS-CAP-72`, rebuild |
 
@@ -106,7 +105,7 @@ Implementation: ATLAS-CAP-72 rendered after ATLAS-CAP-71 from the memlog decisio
 
 - 2026-10-26: the independent reviews of 2026-10-26 (planning tables: FAIL then PASS on the amendments; detector diff: FAIL then PASS on round 2), every finding applied in the chain PR; no blocker open at promotion.
 
-## Criteria from v6 epics.md (Story 41.1)
+## Criteria (Story 41.1)
 
 As an operator or agent who reads FR-15 to learn what realizes it,
 I want FR-15 to cite a defined capability, ATLAS-CAP-72, minted from the Constraint it used to cite, and every atlas capability block to carry the full intent and success the fold cut,
@@ -114,8 +113,7 @@ So that a requirement never points outside the capability tier, and the arrow's 
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-72 (minted from the Constraint "Conda-forge-only, pixi-managed, py3.14-floored provisioning"); spec-one-chain-per-station CHNSTN-CAP-5 (amended 2026-10-26) and CHNSTN-CAP-3; AD-16 (names the Constraint and ATLAS-CAP-72)
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md` (FR-15's arrow; § Currency reconciliation — 2026-10-26); `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md` (ATLAS-CAP-72 appended after ATLAS-CAP-71; 86 intent/success bullets the 2026-09-17 fold cut at their first line rejoined to the pre-fold text, by script, ids stable); `.memlog.md`; the spine (AD-16 names the Constraint and ATLAS-CAP-72; § Currency reconciliation — 2026-10-26); `docs/foundry/capability-ledger.yaml` (ATLAS-CAP-72, rebuild)
-**Spec:** `planning-artifacts/specs/spec-41-1-fr-15-names-the-capability-minted-from-its-constraint-and-the-spec-s-cut-text-is-restored.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md` (FR-15's arrow; § Currency reconciliation — 2026-10-26); `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md` (ATLAS-CAP-72 appended after ATLAS-CAP-71; 86 intent/success bullets the 2026-09-17 fold cut at their first line rejoined to the pre-fold text, by script, ids stable); `.memlog.md`; the spine (AD-16 names the Constraint and ATLAS-CAP-72; § Currency reconciliation — 2026-10-26); `docs/foundry/capability-ledger.yaml` (ATLAS-CAP-72, rebuild)
 **Given** FR-15 reads `← Constraint "Conda-forge-only, pixi-managed, py3.14-floored provisioning"` (the 2026-10-25 ruling for Story 40.1) and 86 of the Spec's capability bullets end mid-sentence at `86d1cdf3ee`
 **When** the operator rules on 2026-10-26 that a requirement cites defined capabilities only
 **Then** `spec-pyforge-atlas` ATLAS-CAP-72 exists after ATLAS-CAP-71 with the Constraint as its provenance, FR-15 reads `← ATLAS-CAP-72`, AD-16 names the Constraint and ATLAS-CAP-72, the capability ledger carries ATLAS-CAP-72 as `rebuild`, and every cut bullet is the pre-fold text in full

@@ -42,7 +42,7 @@ unit test fails if they leave `AGENTS.md`; Cursor rule stays consistent
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 17.1)
+## Criteria (Story 17.1)
 
 **Type:** docs • **Effort:** S • **Deps:** S-8.6 • S-16.1 • **FR/AD:** `spec-scribe-code-navigation-owner` CAP-1
 **Surface:** `AGENTS.md` (outside `bmad:context`), `src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_navigation_owner.py`, `.cursor/rules/scribe-recall.mdc`
@@ -55,6 +55,6 @@ unit test fails if they leave `AGENTS.md`; Cursor rule stays consistent
 **And** default recall still omits `code:`; graphify is not deleted; `codegraph install --target claude` is not run; recipes/ and repo root are not nightly-graphified
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-5`. Restored on the evidence of `archive-v6/epics.md` line 665, the archived Story's `**FR/AD:**` field: `spec-scribe-code-navigation-owner` CAP-1. `docs/foundry/capability-id-map.yaml` lists that capability under `SCRIBE-CAP-5` (`cited_as`).
+The entry covers `SCRIBE-CAP-5`.

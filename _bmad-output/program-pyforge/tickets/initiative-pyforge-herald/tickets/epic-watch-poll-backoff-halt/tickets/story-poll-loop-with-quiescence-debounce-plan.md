@@ -194,6 +194,6 @@ and the determinism-boundary sweep genuinely covering the new module.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.1)
+## Criteria (Story 4.1)
 
 **Status:** done  ·  **Ledger key:** `4-1-poll-loop-with-quiescence-debounce`

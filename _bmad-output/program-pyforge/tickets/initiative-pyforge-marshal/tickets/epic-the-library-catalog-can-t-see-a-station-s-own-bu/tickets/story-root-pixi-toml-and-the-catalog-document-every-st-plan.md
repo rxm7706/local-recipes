@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -15,7 +14,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** Root pixi.toml and the catalog document every station's already-shipped, undocumented run-dep (contract recovered from epics.md Intent + ACs).
+**Problem:** Root pixi.toml and the catalog document every station's already-shipped, undocumented run-dep (contract recovered from tickets.toml Intent + ACs).
 
 **Approach:** `pixi.toml` (`[feature.local-recipes.dependencies]` plus `[feature.pyforge-marshal.dependencies]`, `[feature.pyforge-mason.dependencies]`, `[feature.pyforge-warden.dependencies]`, `[feature.pyforge-doctor.dependencies]`, `[feature.pyforge-atlas.dependencies]`), `docs/reference/library-llms-full.md` (new § 1a, `pydantic` note sharpened)
 
@@ -25,7 +24,7 @@ Type / Effort / Deps: fix / S / —.
 
 ### Living CAP citations
 
-- Cited from epics.md: `spec-library-catalog-manifest-sync` CAP-1
+- Cited from tickets.toml: `spec-library-catalog-manifest-sync` CAP-1
 
 ## Acceptance Criteria
 
@@ -33,11 +32,11 @@ Type / Effort / Deps: fix / S / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Source
 
-Contract recovered from `epics.md` Story 36.1 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 36.1 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 36.1 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 36.1)
+## Criteria (Story 36.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-library-catalog-manifest-sync` CAP-1
 **Surface:** `pixi.toml` (`[feature.local-recipes.dependencies]` plus `[feature.pyforge-marshal.dependencies]`, `[feature.pyforge-mason.dependencies]`, `[feature.pyforge-warden.dependencies]`, `[feature.pyforge-doctor.dependencies]`, `[feature.pyforge-atlas.dependencies]`), `docs/reference/library-llms-full.md` (new § 1a, `pydantic` note sharpened)

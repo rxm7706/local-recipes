@@ -12,18 +12,14 @@ type: architecture
 title: "2026-09-28  # RE-STAMPED: chain-currency cascade (spec -> PRD -> spine) for FR-9.1..FR-9.2 / CAP-53 (Epic 28). AD-4 amended (one dated version per export kind); AD-21 untouched. Prior 2026-09-27"
 ---
 
-> **Consolidated 2026-08-02.** This spine is now the single canonical Architecture for the
-> `pyforge-herald` station (explicit, same-day user override of the keep-chains-separate
-> convention). AD-1..AD-10 below are unchanged from the original 2026-08-01 authoring.
-> Herald's other live Architecture — **Moments 2–4**
-> (`architecture-herald-moments-2-4-2026-08-02`) — is folded in as
-> `## Satellite: Herald Moments 2–4 Architecture` with its own AD-1..AD-10 renumbered to
-> AD-11..AD-20 to continue this document's sequence. Its `.memlog.md` had only one decision
-> with real content (AD-1); the rest were literal `placeholder` stubs, a pre-existing defect
-> in that document — the satellite section below is reconstructed from its
-> `ARCHITECTURE-SPINE.md` prose, not from those placeholders (see this document's own
-> `.memlog.md` for the note). The original folder is archived, unmodified, at
-> `archive/_bmad-output/projects/pyforge-herald/planning-artifacts/architecture/architecture-herald-moments-2-4-2026-08-02/`.
+> **Consolidated 2026-08-02.** This spine is now the single canonical Architecture for the `pyforge-herald` station
+> (explicit, same-day user override of the keep-chains-separate convention). AD-1..AD-10 below are unchanged from the
+> original 2026-08-01 authoring. Herald's other live Architecture — **Moments 2–4**
+> (`architecture-herald-moments-2-4-2026-08-02`) — is folded in as `## Satellite: Herald Moments 2–4 Architecture`
+> with its own AD-1..AD-10 renumbered to AD-11..AD-20 to continue this document's sequence. Its `.memlog.md` had only
+> one decision with real content (AD-1); the rest were literal `placeholder` stubs, a pre-existing defect in that
+> document — the satellite section below is reconstructed from its `ARCHITECTURE-SPINE.md` prose, not from those
+> placeholders (see this document's own `.memlog.md` for the note).
 
 # Herald Pitch Orchestration Architecture
 
@@ -33,13 +29,11 @@ title: "2026-09-28  # RE-STAMPED: chain-currency cascade (spec -> PRD -> spine) 
 
 ## Paradigm: Design-Code-Bridge with Etagged Pull Model
 
-> **Superseded 2026-11-28** (AD-1..AD-4 amended; § Currency reconciliation — 2026-11-28): standalone Claude Design
-> closes on 2026-12-14 and the repository is the only source of every deck. The paradigm below is the 2026-08-01
-> record.
+> The paradigm below is the 2026-08-01 record.
 
 **Core insight**: One immutable Design prototype per station → Etagged pull into Code → Multi-format pipeline → Tracked finals + regenerable intermediates.
 
-**Design Source of Truth**: Single `.dc.html` file per station is the immutable design prototype, tracked in git at `project/{station}.dc.html`. All code-side artifacts derive from it via an explicit pull model. Design edits happen in Claude Design cloud; Code never pushes back.
+**Design Source of Truth**: Single `.dc.html` file per station is the immutable design prototype, tracked in git at `project/{station}.dc.html`. All code-side artifacts derive from it via an explicit pull model.
 
 **Etagged Pull Model**: Every Design ↔ Code transfer validates etags. Write operations fail if etags mismatch, preventing silent overwrites. The protocol is deterministic and safe across concurrent edits.
 
@@ -163,12 +157,11 @@ folder, and git history keeps it. A new export retires the version it supersedes
 `pyforge.herald.deck_versions`, is checked in the herald suite. See § Currency reconciliation —
 2026-09-28.
 
-**Amended 2026-11-28 (HERALD-CAP-9, HERALD-CAP-23, HERALD-CAP-65; FR-16.4, FR-16.5) — track sources and derived files; re-export only on
-change.** Track each deck's sources, its derived files and one current export per kind (the rule above). A pptx is
-re-exported, and so re-committed, only when its input hash changes, so an unchanged deck adds nothing to git; the
-infographic pptx and Marp pair stay (the Spec Constraint **The infographic pptx and Marp pair stay, and a pptx is
-re-exported only when its inputs change**). The five decks no station carries move to `archive/presentations/<slug>/`
-by `git mv` (CHAIN-STANDARD § 11). [ADOPTED 2026-11-28]
+**Amended 2026-11-28 (HERALD-CAP-9, HERALD-CAP-23, HERALD-CAP-65; FR-16.4, FR-16.5) — track sources and derived files;
+re-export only on change.** Track each deck's sources, its derived files and one current export per kind (the rule
+above). A pptx is re-exported, and so re-committed, only when its input hash changes, so an unchanged deck adds
+nothing to git; the infographic pptx and Marp pair stay (the Spec Constraint **The infographic pptx and Marp pair
+stay, and a pptx is re-exported only when its inputs change**). [ADOPTED 2026-11-28]
 
 ---
 
@@ -288,7 +281,6 @@ by `git mv` (CHAIN-STANDARD § 11). [ADOPTED 2026-11-28]
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ Design Cloud (Claude Design)                                 │
 │ - 9 interactive prototypes (.dc.html)                       │
 │ - Speaker notes (narration source)                          │
 │ - Visual iteration (Modernist tokens applied)               │
@@ -382,7 +374,6 @@ Build Layer (Vite):
 - ✅ 9 prototypes authored per six-act framework, etagged, tracked.
 - ✅ 54 artifacts exported (9 stations × 6 formats) and tracked.
 - ✅ All 9 PPTX files open in PowerPoint; fonts, colors, layouts preserved.
-- ✅ All 9 HTML decks render; `retired-console-check` passes (renamed from `dashboard-check`; steward 30.2, 2026-08-25).
 - ✅ All 9 narration scripts extracted and available for video pipeline.
 - ✅ Zero manual file transfers; design-code-bridge automation end-to-end.
 - ✅ Tracked footprint: ~144 files (62% reduction vs. unoptimized).
@@ -402,12 +393,9 @@ Build Layer (Vite):
 
 ## Satellite: Herald Moments 2–4 Architecture
 
-> Folded in 2026-08-02 from `architecture-herald-moments-2-4-2026-08-02/ARCHITECTURE-SPINE.md`
-> (slug `herald-moments-2-4-arch`, status `draft`, altitude `epic`, created/updated
-> 2026-08-02). AD-1–AD-10 in that document are renumbered AD-11–AD-20 here to continue this
-> spine's sequence; content is otherwise verbatim. The original folder is archived,
-> unmodified, at
-> `archive/_bmad-output/projects/pyforge-herald/planning-artifacts/architecture/architecture-herald-moments-2-4-2026-08-02/`.
+> Folded in 2026-08-02 from `architecture-herald-moments-2-4-2026-08-02/ARCHITECTURE-SPINE.md` (slug
+> `herald-moments-2-4-arch`, status `draft`, altitude `epic`, created/updated 2026-08-02). AD-1–AD-10 in that document
+> are renumbered AD-11–AD-20 here to continue this spine's sequence; content is otherwise verbatim.
 
 **Altitude**: Epic — fixes the invariants that the 7 coordinated Moments 2–4 stories must share (CLI dispatcher, web layout, automation framework, evidence protocol).
 
@@ -580,11 +568,11 @@ Claim/Notice { ID, Date, Content, Evidence: [{type, url, label}, ...] }
 
 **Finalized**: 2026-08-01 (AD-1..AD-10); Moments 2–4 satellite folded in 2026-08-02 (AD-11..AD-20, drafted 2026-08-02, status `draft` in its own document).
 **Altitude**: Feature-level (AD-1..AD-10); Epic-level (AD-11..AD-20).
-**Next Steps**: `bmad-create-epics-and-stories` for implementation breakdown (Moment 1 side); Moments 2–4 epic breakdown already exists at `planning-artifacts/epics.md` / `epics-with-stories.md`.
+**Next Steps**: `bmad-agent-po` for implementation breakdown (Moment 1 side); Moments 2–4 epic breakdown already exists at `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/tickets.toml` / `epics-with-stories.md`.
 
 ---
 
-*AD-1..AD-10 distilled from initiative-pyforge-herald.md (formerly spec-herald-pitch/SPEC.md) + prd-pyforge-herald-2026-08-01/prd.md. AD-11..AD-20 folded in 2026-08-02 from architecture-herald-moments-2-4-2026-08-02/ARCHITECTURE-SPINE.md (archived, unmodified, at archive/_bmad-output/projects/pyforge-herald/planning-artifacts/architecture/architecture-herald-moments-2-4-2026-08-02/). Decisions logged in .memlog.md.*
+Decisions logged in .memlog.md.*
 
 ---
 
@@ -592,7 +580,7 @@ Claim/Notice { ID, Date, Content, Evidence: [{type, url, label}, ...] }
 
 Reconciliation pass cascaded from the same-day brief/PRD re-dating; grounded in the as-built
 package (`src/shared/packages/pyforge-herald/src/pyforge/herald/`), the Epic 13–17 story
-specs, and the Canopy obligations recorded in `epics.md` (2026-08-24). AD-1..AD-20 above
+specs, and the Canopy obligations recorded in `tickets.toml` (2026-08-24). AD-1..AD-20 above
 stand as written **except** where marked below; the satellite's deferred decisions are now
 mostly closed by shipped code.
 
@@ -680,7 +668,7 @@ environment in the workspace.
 ## Currency reconciliation — 2026-09-14
 
 *Chain-currency sweep cascade: the PRD re-dated 2026-09-14 after reconciling against
-`spec-pyforge-herald`'s 2026-09-13 SPEC.md/memlog, which fires the `prd→arch` edge.
+`spec-pyforge-herald`'s 2026-09-13 the initiative ticket/memlog, which fires the `prd→arch` edge.
 This section is the as-built check: does the spine above still describe the station.*
 
 **No structural divergence, and two AD boundaries confirmed by the effect-gap
@@ -723,12 +711,10 @@ Reviewed after the one-chain herald fold remint. No AD added, changed, or remove
 
 ## Currency reconciliation — 2026-09-20
 
-*Chain-currency sweep: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/docs-site-bmad-method-pattern-2026-09-20.md` (an operator-asked
-seed, 09:55Z: the docs site matches BMAD-METHOD's Astro + Starlight + Pages pattern so upstream's
-skills and workflows apply unchanged) post-dated the PRD (`prd→arch` cascade); no AD added, changed or removed. It is input for `bmad-spec`, not yet
-a capability: no requirement, decision or story changes here until that pass mints the CAP.
-`updated:` bumped to record that the check ran; the six decisions the research asks for are listed
-in its § 3 and on the Dream's 2026-09-20 entry.*
+*Chain-currency sweep:
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/docs-site-bmad-method-pattern-2026-09-20.md`
+(an operator-asked seed, 09:55Z: the docs site matches BMAD-METHOD's Astro + Starlight + Pages pattern so upstream's
+skills and workflows apply unchanged) post-dated the PRD (`prd→arch` cascade); no AD added, changed or removed.
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
@@ -1146,7 +1132,7 @@ code that already sits on AD-21 or AD-23, so no AD moves:
 One reading is recorded here and not folded in. HERALD-CAP-61, the glossary and `pages.mts` cite "AD-21 rule 5"
 for the third-party-origin exemption of `dashboard/kedro-viz/` and `dashboard/vizro/assets/plotly.min.js`.
 That reading is the 2026-10-15 ruling in the Spec's memlog. Rule 5's own text names only BMAD-METHOD's
-vendored files, and a wording change to rule 5 would be an AD amendment for `bmad-architecture`, not part
+vendored files, and a wording change to rule 5 would be an AD amendment for `bmad-agent-architect`, not part
 of this stamp. Story 42.4, the audit's one herald fix story, is done and adds tests only. **Content
 changed:** this section and `updated:`. No AD is added, amended or removed.
 
@@ -1208,12 +1194,12 @@ changed is the page's content and the tests that hold it, which is not a how. **
 
 *Chain-currency cascade (PRD -> arch), HERALD-CAP-65 and HERALD-CAP-66 mint, CAP-4 and the bridge capabilities retired, Epic 67.*
 
-The PRD registered Feature Group 16 (FR-16.1, FR-16.2 ← HERALD-CAP-65; FR-16.3, FR-16.4 ← HERALD-CAP-66; FR-16.5 ← HERALD-CAP-1, HERALD-CAP-30;
-FR-16.6 ← HERALD-CAP-15, HERALD-CAP-66). The *how* moved: standalone Claude Design closes on 2026-12-14 and the operator ruled the
-repository the only source ("Repo-first", 2026-11-28). **AD-1..AD-4 are amended** in place, each keeping its id and its
-2026-08-01 text as the record: AD-1, one tracked source set per deck in the repository; AD-2, input hashes and artifact
-versions in place of etags; AD-3, the pipeline starts at the repository source and the Design-wrapped head retires;
-AD-4, a pptx is re-exported only on an input change and five decks move to the archive. One decision is added:
+The PRD registered Feature Group 16 (FR-16.1, FR-16.2 ← HERALD-CAP-65; FR-16.3, FR-16.4 ← HERALD-CAP-66; FR-16.5 ←
+HERALD-CAP-1, HERALD-CAP-30; FR-16.6 ← HERALD-CAP-15, HERALD-CAP-66). **AD-1..AD-4 are amended** in place, each
+keeping its id and its 2026-08-01 text as the record: AD-1, one tracked source set per deck in the repository; AD-2,
+input hashes and artifact versions in place of etags; AD-3, the pipeline starts at the repository source and the
+Design-wrapped head retires; AD-4, a pptx is re-exported only on an input change and five decks move to the archive.
+One decision is added:
 
 ### AD-24 — The currency check is one clone-pure script; herald wraps it and doctor judges it
 
@@ -1244,12 +1230,9 @@ untouched), so no AD is added, removed or amended. **Content changed:** this sec
 ## Currency reconciliation — 2026-12-06 (herald's part of the move to BMAD v7)
 
 *Chain-currency cascade (PRD -> arch), Epic 74.* FR-17.1 to FR-17.4 are registered (the PRD's section of this date).
-No AD is added, removed or amended at this mint. The four scripts that read the planning store change where they
-read it from, the v7 ticket tree in place of the v6 planning folders, and they read it through the one store-path
-resolver and ticket-tree reader of `pyforge-core` (marshal Story 139.1). Herald's CLI still reaches nothing of it:
-no module of `pyforge.herald` reads the planning store. AD-23 holds: the fleet board still takes another station's
-contribution as data read at build, `fleet-status.json`, and imports no code of steward's. AD-21 and AD-22 are not
-touched.
+No AD is added, removed or amended at this mint. Herald's CLI still reaches nothing of it: no module of
+`pyforge.herald` reads the planning store. AD-23 holds: the fleet board still takes another station's contribution
+as data read at build, `fleet-status.json`, and imports no code of steward's. AD-21 and AD-22 are not touched.
 
 One decision is owed an amendment, by Story 74.4, and does not move today. AD-24 says the currency check imports only
 the standard library and PyYAML, so that it runs from a blobless clone. The guard of marshal Story 139.1 lets no other
@@ -1333,19 +1316,15 @@ under the operator's standing word; not the operator's words.
   this section; the one `.claude/skills/pyforge-herald/` path (line 655) sits in the section of 2026-08-26, which the
   section of 2026-12-07 says stays as written; the `.gitignore` cite on `lib/` (line 998) is the record of the section of
   2026-10-07.
-- **Stories 74.2 and 74.5 close (L949 to L954; 2026-12-12, landed after this section's first writing); no AD moves.** The
-  two Stories keep true what the sections of 2026-12-06 and 2026-12-07 say of them, and the tree now shows it. AD-23 holds:
-  `docs-site/src/lib/status.ts` imports `node:fs` alone (line 30) and reads steward's `fleet-status.json` and
-  `ci-status.json` as data (its header, lines 6-15), with a station's built stories shown in a count of its own and never
-  as done; the measurer `docs-site/scripts/verify_claims.py` counts each station's stories through
+- **Stories 74.2 and 74.5 close (L949 to L954; 2026-12-12, landed after this section's first writing); no AD moves.**
+  The two Stories keep true what the sections of 2026-12-06 and 2026-12-07 say of them, and the tree now shows it.
+  AD-23 holds: `docs-site/src/lib/status.ts` imports `node:fs` alone (line 30) and reads steward's `fleet-status.json`
+  and `ci-status.json` as data (its header, lines 6-15), with a station's built stories shown in a count of its own
+  and never as done; the measurer `docs-site/scripts/verify_claims.py` counts each station's stories through
   `pyforge.core.planning_store` and `pyforge.core.ticket_tree`, loaded from the checkout by path (lines 42-44), and
-  `[feature.site.dependencies]` (`pixi.toml:1049-1051`) still lists `jinja2` and `pyyaml` only, so the `site` environment
-  gains no pyforge dependency. The skill tree paragraph of 2026-12-07 now holds as built: the persona
-  (`.agents/skills/bmad-agent-herald`) and the compiled skill (`.agents/skills/pyforge-herald`) are real folders with a link
-  to each under `.claude/skills/`, herald's `marshal-policy.toml` names the persona under `.agents/skills/` (lines 254 and
-  489), and `tests/unit/test_tests_name_no_retired_path.py` holds herald's tests to no string constant that names a v6
-  planning folder or a path under `.claude/skills`. The one `.claude/skills/pyforge-herald/` path of this file (line 655)
-  is still in the section of 2026-08-26, which stays as written.
+  `[feature.site.dependencies]` (`pixi.toml:1049-1051`) still lists `jinja2` and `pyyaml` only, so the `site`
+  environment gains no pyforge dependency. The one `.claude/skills/pyforge-herald/` path of this file (line 655) is
+  still in the section of 2026-08-26, which stays as written.
 
 **Content changed:** this section and `updated:`. No AD is added or removed; AD-24 reads as amended on 2026-12-12 by Story
 74.4's close, and this section records the check of that text and, on the second reading of the day, the closes of Stories

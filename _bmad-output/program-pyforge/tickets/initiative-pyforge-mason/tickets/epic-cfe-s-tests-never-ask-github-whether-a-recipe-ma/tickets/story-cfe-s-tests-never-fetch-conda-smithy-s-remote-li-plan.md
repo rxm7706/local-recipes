@@ -110,7 +110,7 @@ that govern it, then stamp scoped (AGENTS.md pre-PR item 5). Read every verdict 
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-34 (FR-56). No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-34 (FR-56). No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-22 entry (CFE's tests never fetch
   conda-smithy's remote lint data).
 - Epic: Epic 26 (done). Story 26.2 is minted `done`, so `epic-26` stays `done` (operator rule 2026-10-04: a fix story
@@ -186,7 +186,7 @@ primary checkout's `local-recipes` interpreter (conda-smithy 3.62.0).
   not yet the shared Tier-3 feed. That is deliberate, so the key cannot reach main before the merge; it is added to the
   feed at landing.
 
-## Criteria from v6 epics.md (Story 26.2)
+## Criteria (Story 26.2)
 
 As a maintainer whose PR runs the CFE regression lane or a local `pr-preflight`,
 I want CFE's tests to answer conda-smithy's hints and `bot`-schema reads locally,
@@ -199,7 +199,6 @@ flag, `spec-feature-flag-governance` Q1); AD-1; AD-15; CFE Rule 1 + Rule 2
 `tests/unit/test_stub_smithy_maintainer_lookups.py`, and the CFE version carriers
 (`.claude/skills/conda-forge-expert/{CHANGELOG.md,SKILL.md,MANIFEST.yaml,config/skill-config.yaml}`), all in one
 `retro(cfe): …` commit.
-**Spec:** `planning-artifacts/specs/spec-26-2-cfe-s-tests-never-fetch-conda-smithy-s-remote-lint-data.md`
 **Given** conda-smithy 3.62.0's lint fetches conda-forge-pinning's `linter_hints/hints.toml` for every recipe it lints,
 and resolves a `conda-forge.yml` `bot:` block through a `$ref` to regro/cf-scripts' `cf_tick_schema.json`, both from
 raw.githubusercontent.com, and Story 26.1's trap matches `github.com` only, so four tests fail with the network blocked
@@ -216,6 +215,5 @@ vendored copy of `cf_tick_schema.json`, in the pytest process and in the conda-s
 - `pixi run --frozen -e pyforge-mason pyforge-mason-test` is green.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-56` (FR-56). `MASON-REQ-56` is restored from `archive-v6/epics.md` line 3570 (Story 26.2's `FR/AD` line).

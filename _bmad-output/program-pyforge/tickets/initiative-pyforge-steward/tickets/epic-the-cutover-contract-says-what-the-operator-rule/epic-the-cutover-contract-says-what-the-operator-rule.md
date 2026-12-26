@@ -42,4 +42,3 @@ Minted 2026-11-10 from the Realization-log entries of that date on `docs/dreams/
 
 ## Notes
 
-- Converted from v6 `## Epic 120` (ledger key `epic-120`: done).

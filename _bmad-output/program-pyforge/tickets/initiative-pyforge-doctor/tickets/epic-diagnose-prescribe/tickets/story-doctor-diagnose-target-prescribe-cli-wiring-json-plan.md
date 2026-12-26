@@ -116,7 +116,7 @@ Dispatched with the diff file path only, no shared context. Two findings landed 
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.4)
+## Criteria (Story 3.4)
 
 As an **operator or Marshal**,
 I want `doctor diagnose --target <target> --prescribe` to run as one command with both human-readable and `--json` output,
@@ -132,6 +132,6 @@ So that the full partition-and-rank pipeline is reachable through Doctor's one i
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-4` and `DOCTOR-REQ-9` (FR-9). Restored `DOCTOR-CAP-4` through the PRD arrow `FR-9 ← DOCTOR-CAP-4` and the coverage map row of `archive-v6/epics.md` line 143 (`FR-9` -> this Epic); `DOCTOR-REQ-9` on `archive-v6/epics.md` line 367: Story 3.4's heading names `FR-9`.
+The entry covers `DOCTOR-CAP-4` and `DOCTOR-REQ-9` (FR-9).

@@ -40,4 +40,3 @@ Minted 2026-09-27 from the station Dream's entry of the same name: `marshal refr
 
 ## Notes
 
-- Converted from v6 `## Epic 57` (ledger key `epic-57`: done).

@@ -20,7 +20,7 @@ Minted 2026-12-07 from the station Dream's entry of that day ("Steward's part of
 - Not on the execution branch and not in the execution pull request. Each Story runs on `main` after that pull request has merged, through the v7 dispatch, and lands by pull request.
 - A requirement line changes only through `bmad-agent-po`, its decision first in the ticket's `.memlog.md` (operator ruling 2026-12-06 (n): 'Through bmad-agent-po (Recommended)'). A rewrite changes a line's form until the rule passes and never its rule or its id (this plan's reading of 'Rewrite until clean'); a line that cannot pass without a change of what it requires is listed for the operator and left.
 - No finding is cleared by a baseline, an exemption or a count allowed to stand: the operator picked 'Rewrite until clean' over 'Derive what git knows, baseline the rest (Recommended)' and 'Baseline everything found'.
-- No dated Dream entry and no archive copy is edited, whether the copy sits under `archive/` or under an initiative's `archive-v6/`. No capability number, prefix or row of the id map changes, and no Story mints, splits or renumbers an id: a requirement line that is too long is rewritten in place under its own id. No ticket's status changes.
+- No capability number, prefix or row of the id map changes, and no Story mints, splits or renumbers an id: a requirement line that is too long is rewritten in place under its own id. No ticket's status changes.
 - No Story writes, changes or infers a `baseline_revision`. A plan keeps one only when its record holds a trustworthy one, and each Story lists in its evidence the plans that have none (v7's migration rule, the plan's reading of (an); neither `tickets.py trace` nor `spec_lint.py` reads the field).
 - Every count in a Story is taken again when the Story is built. When one build cannot hold a Story, `bmad-agent-po` splits it into batches after the move, each a ticket of its own.
 - `ticket-trace` and `spec-lint` are doctor's sources (doctor's Story 83.11), advisory with their findings counted. A Story here brings steward's and the guild initiative's counts to zero and flips no gate; doctor's own Stories make each check gate when its count is zero.
@@ -48,5 +48,4 @@ Minted 2026-12-07 from the station Dream's entry of that day ("Steward's part of
 
 ## Notes
 
-- Converted from v6 `## Epic 166` (ledger key `epic-166`: backlog).
 - Validation 2026-12-19 (chain-currency cascade, arch → epics, steward Story 166.1): the tree was checked against the PRD and the architecture re-stamped the same day; neither moves a requirement, an epic's `covers` or an order, and `tickets.py trace` declares the same 325 ids as before.

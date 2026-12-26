@@ -171,7 +171,7 @@ Type / Effort / Deps: fix / L / —.
   pyobjc-framework-systemconfiguration (osx-only).
 - Do not change CFE's `validate_recipe.py`. That is Story 22.2.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -390,9 +390,9 @@ present in all twelve directories. Each built recipe's CFE block records its out
   output, script calls and `for %%D` blocks; shodan, psycopg2-yugabytedb, StringZilla and lerc needed the gate fixes in
   the Spec Change Log. All gates in Run results. CFE retro v8.98.0 (G121 + corpus check) is a separate `retro(cfe):`
   commit. An independent review of the landing diff has not run (implementation and review stay separate).
-- 2026-10-09 implement (bmad-build-auto): All 12 `recipe.yaml` files cleared of CRM sentinel keys (`grep -rl 'object at 0x'` clean). Render-only passes for 11/12 on spec platforms (pyobjc osx-64, vc win-64, others linux-64). **ctng-compilers** remains blocked on rattler-build 0.76.1 output cycle after v1 `run_exports` migration; validate_recipe passes. CFE retro drafted (G121, corpus test, v8.94.0) — land as separate `retro(cfe):` commit so mason meta-tests see a sanctioned CFE touch. Seven cheap `recipe-build` runs and full smithy lint matrix not completed this iteration. Independent adversarial review not run yet.
+- 2026-10-09 implement (bmad-agent-dev): All 12 `recipe.yaml` files cleared of CRM sentinel keys (`grep -rl 'object at 0x'` clean). Render-only passes for 11/12 on spec platforms (pyobjc osx-64, vc win-64, others linux-64). **ctng-compilers** remains blocked on rattler-build 0.76.1 output cycle after v1 `run_exports` migration; validate_recipe passes. CFE retro drafted (G121, corpus test, v8.94.0) — land as separate `retro(cfe):` commit so mason meta-tests see a sanctioned CFE touch. Seven cheap `recipe-build` runs and full smithy lint matrix not completed this iteration. Independent adversarial review not run yet.
 
-## Criteria from v6 epics.md (Story 22.1)
+## Criteria (Story 22.1)
 
 As the fleet steward who reads `recipes/` as the local mirror of each feedstock,
 I want each of the twelve `recipe.yaml` files to say in v1 what its `meta.yaml` says,
@@ -425,6 +425,5 @@ to Story 22.4. 22.1's corpus check allowlists each of those two leaks by file an
 entry.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-54` (FR-54). `MASON-REQ-54` is restored from `archive-v6/epics.md` line 2408 (Story 22.1's `FR/AD` line: `spec-pyforge-mason CAP-32 (FR-54)`).

@@ -23,10 +23,9 @@ surface:
   - 'src/shared/packages/pyforge-warden/tests/unit/test_actuator.py'
   - 'src/shared/packages/pyforge-warden/tests/unit/test_actuator_github_client.py'
   - 'src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py'
-  - '_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md
   - docs/dreams/pyforge-warden.md
 warnings: []
@@ -165,7 +164,7 @@ Ledger key: `29-1-an-unscannable-upload-fails-and-the-web-face-and-the-actuator-
 - 2026-11-25: second review, one low problem, fixed: the dismissal defect 4 permits had no operator path, because the proposals page listed `QUEUED` proposals only. `stale_approved_proposals()` in `proposals.py` and the three proposal views now give the page the stale approvals, and `fleet_proposals.html` shows each with a Dismiss form and no Approve form. `test_proposals_page_lists_a_stale_approval_with_dismiss_only`, `test_the_expiry_setting_decides_what_the_page_lists` and `test_a_stale_approval_is_dismissed_through_the_page` in `src/platform/tests/test_warden_fleet_proposal_stale_portal.py` failed on the tree before the change (the page read "No queued proposals."). The template and that test module join the surface.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 29.1)
+## Criteria (Story 29.1)
 
 As the operator who runs the compliance web face and approves fleet fix proposals,
 I want a job, a fix-PR open and an approval that cannot do their work to say so and to clean up after themselves,
@@ -174,7 +173,6 @@ So that a succeeded job is a scan that ran, a pull-request POST that failed leav
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-12, WARDEN-CAP-16, WARDEN-CAP-17, WARDEN-CAP-24, WARDEN-CAP-29 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a job that succeeds only when the scan read a manifest, an SBOM that is the engine's own, a pull-request POST that failed leaving the finding open to the next run, and a stale approval that can be dismissed)
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/views.py`, `src/shared/packages/django-warden/src/django_warden_fabric/tasks.py`, `src/shared/packages/django-warden/src/django_warden_fabric/proposals.py`, `src/shared/packages/django-warden/src/django_warden_fabric/templates/warden_fabric/fleet_proposals.html`, `src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py`, `src/platform/tests/test_warden_portal_job_outcomes.py`, `src/platform/tests/test_warden_fleet_proposal_recovery.py`, `src/platform/tests/test_warden_fleet_proposal_stale_portal.py`, `src/shared/packages/pyforge-warden/tests/unit/test_actuator.py`, `src/shared/packages/pyforge-warden/tests/unit/test_actuator_github_client.py`, `src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md`
-**Spec:** `planning-artifacts/specs/spec-29-1-an-unscannable-upload-fails-and-the-web-face-and-the-actuator-leave-nothing-behind.md`
 **Given** `DW-warden-review-2026-11-24-1` reports five defects: the upload admits any file with a listed suffix and the job discards the scan's exit code, with `sbom_json` always `{}` and returned with 200; an uploaded blob is never deleted; a failed fix-PR open leaves its branch, a missing base sha yields a parentless commit and the bearer follows a cross-host redirect; an approved proposal stays `APPROVED` if the worker dies; and a whole-run actuator failure loses its cause
 **When** each defect is first reproduced by a failing test, and then the upload and the job admit only the manifest names warden's discovery reads under the current flags (`pyforge.warden.discovery.discovered_manifest_names()`, so a native non-Python lockfile name is admitted only while `pyforge.warden.non_python_ecosystems` is on), a scan that read no manifest fails the job, the SBOM is the engine's own or `?kind=sbom` answers 404, the blob is removed when the job ends, a pull-request POST that raised deletes the ref it created and an accepted open with no url keeps its branch, a missing base sha fails the open before any commit, the token is sent to no host but the configured API host, an approved proposal older than the approval expiry can be dismissed and is never approved again, the proposals page lists such a proposal with a Dismiss form only, and a whole-run failure records its exception type and message in `actuation` and on the fleet proposal's error
 **Then** the warden suite and the platform suite exit 0 with a test per defect that fails on the tree before the fix

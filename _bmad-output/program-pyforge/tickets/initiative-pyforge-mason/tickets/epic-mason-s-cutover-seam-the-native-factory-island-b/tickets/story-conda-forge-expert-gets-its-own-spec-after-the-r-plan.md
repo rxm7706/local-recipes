@@ -15,7 +15,7 @@ context:
   - docs/foundry/capability-ledger.yaml
   - .claude/skills/conda-forge-expert/SKILL.md
 surface:
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-39-2-conda-forge-expert-gets-its-own-spec-after-the-root-of-record-flips.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-cutover-seam-the-native-factory-island-b/tickets/story-conda-forge-expert-gets-its-own-spec-after-the-r-plan.md
 deferred: []
 ---
 
@@ -48,14 +48,13 @@ Type / Effort / Deps: chore / S / —.
 **Never:**
 - Never flip this key out of `blocked`; the operator does.
 - Never spec or edit conda-forge-expert in this PR.
-- Never hand-edit a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
 **AC1 — The ledger key exists and is blocked.**
 
 ```bash
-grep -n '^  39-2-' _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml
 ```
 
 Expect: one line, ending `: blocked`.
@@ -63,7 +62,6 @@ Expect: one line, ending `: blocked`.
 **AC2 — The story spec says what it waits for.**
 
 ```bash
-grep -nE '^(status|blocking_condition):' _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-39-2-*.md
 ```
 
 Expect: `status: 'blocked'` and a `blocking_condition` that names `pyforge.cutover_root` reading `foundry`.
@@ -91,7 +89,7 @@ Expect: exit 0 after control-plane 121.7 (exit 1 today): the four `cells:` rows 
 - Parent: `spec-pyforge-mason`.
 - Requirements: none.
 - Dream: `docs/dreams/pyforge-mason.md`, Realization log, *2026-11-10 (the cutover readiness audit)*.
-- Epic 39, `### Story 39.2: conda-forge-expert gets its own Spec after the root of record flips` in `planning-artifacts/epics.md`.
+- Epic 39, `### Story 39.2: conda-forge-expert gets its own Spec after the root of record flips` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml`.
 - Wave: MINT (cutover readiness plan).
 - Findings closed: MUST 1.
 
@@ -99,7 +97,7 @@ Expect: exit 0 after control-plane 121.7 (exit 1 today): the four `cells:` rows 
 
 - Cross-station: control-plane writes the `mason:39.2` expiries in `docs/foundry/capability-ledger.yaml` (steward:S-121.7).
 
-## Criteria from v6 epics.md (Story 39.2)
+## Criteria (Story 39.2)
 
 As the operator who flips `pyforge.cutover_root`,
 I want conda-forge-expert's own Spec Story to exist with a stable key before the flip,
@@ -107,14 +105,12 @@ So that the ledger's conda-forge-expert rows can name it as their expiry.
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-19, MASON-CAP-21..MASON-CAP-26 and MASON-CAP-32..MASON-CAP-34 (their routing sentences, Story 37.1); operator rulings 2026-11-10 (ruling 3 of "Accept all"; "Accept all, run mint")
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `planning-artifacts/specs/spec-39-2-conda-forge-expert-gets-its-own-spec-after-the-root-of-record-flips.md`
-**Spec:** `planning-artifacts/specs/spec-39-2-conda-forge-expert-gets-its-own-spec-after-the-root-of-record-flips.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-cutover-seam-the-native-factory-island-b/tickets/story-conda-forge-expert-gets-its-own-spec-after-the-r-plan.md`
 **Given** conda-forge-expert has no Spec of its own and stays `A-only` until the flip
 **When** the operator flips `pyforge.cutover_root` to `foundry` and then flips this story's ledger key
 **Then** the story decides the form of CFE's Spec, its surface, the argv contract Mason's adapters rely on, the requirements MASON-CAP-19 and MASON-CAP-21..MASON-CAP-26 owe once rebuilt, and the portability of the scripts that name this repository
 **And** it closes with a CFE retro; until then it stays `blocked`, as minted, and no drain offers it
 **Status:** blocked
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-CAP-25`. `MASON-CAP-25` is restored from `archive-v6/epics.md` line 4173 (Story 39.2's `FR/AD` line).

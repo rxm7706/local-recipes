@@ -9,7 +9,6 @@ baseline_revision: "9a201b96fd"
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-one-interpreter-story-plan.md"
   - "docs/specs/db-gpt-conda-forge.md"
   - "recipes/db-gpt/recipe.yaml"
@@ -119,7 +118,7 @@ mirror into `recipes/db-gpt/`, and re-verify with a `pixi lock` probe
 - addressed_findings:
   - `[low]` `[patch]` Initial G26 patch targeted wrong upstream context (lowercase sqlalchemy + httpx lines absent in v0.8.1); fixed to match `SQLAlchemy>=2.0.25, <2.0.29` line.
 
-### 2026-09-02 — Review pass (bmad-build-auto third dispatch)
+### 2026-09-02 — Review pass (bmad-agent-dev third dispatch)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 3: (high 0, medium 0, low 3)
@@ -140,7 +139,6 @@ Files changed:
 - `recipes/db-gpt/recipe.yaml` — dbgpt-client run-dep, source patch, build.number, py3.12/py3.14 tests
 - `recipes/db-gpt/patches/0003-loosen-dbgpt-client-sqlalchemy-cap.patch` — G26 METADATA alignment
 - `docs/specs/db-gpt-conda-forge.md` — Current State addendum with feedstock PR #4 + onnxruntime caveat
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml` — 13-2 → done
 
 Review findings: pass 1 — 1 patch (wrong patch hunk); 2 deferred (sidecar runtime, full dbgpt-app 3.14 solve/onnxruntime); CFE Rule-2 retro deferred to maintenance PR. Pass 3 — 3 low patches (AC2 py3.12 pip_check, docs caveat, sprint ledger). Intent-alignment: Reading B (blocker-removal slice) holds; AC1/AC2/AC5 met; AC3/AC4 remain deferred.
 
@@ -155,7 +153,7 @@ Verification performed:
 
 Residual risks: feedstock CI not yet green; sidecar end-to-end validation waits on Steward 43.6 + onnxruntime cap work; CFE v8.86.0 retro text ready but not committed (mason guard).
 
-## Criteria from v6 epics.md (Story 13.2)
+## Criteria (Story 13.2)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** steward 43.5 • CFE G26 (DB-GPT case study)
 **Given** `dbgpt-client` pins `sqlalchemy >=2.0.25,<2.0.29` (no `cp314` in range)

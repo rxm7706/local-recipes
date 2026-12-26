@@ -6,7 +6,7 @@ created: '2026-08-09'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-module-provisioning/SPEC.md']
+context: []
 warnings: ['oversized']
 baseline_revision: '538ffa0d208f323233db55d5a234952c7621e2e3'
 final_revision: 'f1beb226ea33327669dbcdf72f3725560bb6c02b'
@@ -54,7 +54,6 @@ final_revision: 'f1beb226ea33327669dbcdf72f3725560bb6c02b'
 
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py` -- add `_format_called_process_error()` (dedupe the stderr-formatting logic currently inline in `ProvisionDuty.run()`'s except block); wrap `_run_module`'s `provision_module()` call in a local try/except naming already-landed state; add the post-success `module_install_states` verification gate before returning `ok=True`
 - `src/shared/packages/pyforge-steward/tests/conformance/test_provision_module.py` -- update `_fake_module_scripts_run` to perform the same minimal `_bmad/config.yaml`/`module-help.csv` writes the real scripts perform (so the new verification is meaningfully exercised, not vacuously true against an empty filesystem); add tests for the two new naming paths and the post-success verification gate
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/{spec-bmad-module-provisioning,spec-pyforge-steward}/.memlog.md` -- append one `(change)` entry to each, naming every touched file (S-13.2, matching Stories 6.1/6.2's own precedent)
 
 ## Tasks & Acceptance
 
@@ -130,8 +129,8 @@ Rejected (verified, not fixed): the already-computed `steps` dict (each script's
   previously entirely unguarded). `FileNotFoundError` (unregistered name / missing backend dir)
   is untouched -- it still propagates to `ProvisionDuty.run()`'s outer boundary exactly as Story
   6.1 left it. `--json` is honored on both new failure paths via the existing `_render_error`.
-- **Review pass:** Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter
-  (`bmad-review-edge-case-hunter`) ran in parallel against the full diff and independently
+- **Review pass:** Blind Hunter (`bmad-review`) and Edge Case Hunter
+  (`bmad-review`) ran in parallel against the full diff and independently
   converged on the same three real bugs in the first implementation attempt -- a false
   "provisioning is INCOMPLETE" claim on a failure against an already-installed module (no
   before-snapshot to compare against), a masked-original-error risk when the recovery read
@@ -154,7 +153,6 @@ Rejected (verified, not fixed): the already-computed `steps` dict (each script's
     every I/O Matrix row plus the three review-pass regressions (already-installed-module false
     positive, malformed-config masking, unreadable-config crash-avoidance on the post-success
     gate). 1 pre-existing test augmented with one extra assertion.
-  - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-module-provisioning/.memlog.md`
     and `.../spec-pyforge-steward/.memlog.md` -- one `(change)` entry each (S-13.2), both
     updated in this pass to describe the corrected before/after-snapshot behavior rather than
     the first draft's single-snapshot version.
@@ -208,7 +206,7 @@ Rejected (verified, not fixed): the already-computed `steps` dict (each script's
     grows a second, less-disciplined backend where the post-success gate's failure branch becomes
     live.
 
-## Criteria from v6 epics.md (Story 6.3)
+## Criteria (Story 6.3)
 
 **FR/AD:** spec-pyforge-steward STEWRD-CAP-20 / FR-21; AD-7 • **Effort:** XS • **Surface:** `provision.py`, `tests/`
 **Given** an installer that exits non-zero, or exits 0 leaving the module unimportable

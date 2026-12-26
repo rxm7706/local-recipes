@@ -132,7 +132,6 @@ Deps: none.
 Co-governing Specs: `spec-pyforge-core` (`spec-pyforge-core:CORE-CAP-8`'s station-tests lane; every station's `src/`), `spec-pyforge-doctor` (governs `docs/how-to/presentation-deck.md`).
 Kinships: steward Story 44.5 (parked; inherits the smaller tree); steward Story 59.4 (`deck-drift`, unaffected).
 Source: operator ruling 2026-09-28 on the steward Dream's 2026-09-25 repo-size seed (`docs/dreams/pyforge-unifying-strategy.md`); `docs/dreams/pyforge-herald.md` § Realization log, 2026-09-28.
-Minted 2026-09-28 from `epics.md` so `marshal factory dispatch` can resolve this spec.
 
 ## Epic excerpt
 
@@ -224,7 +223,7 @@ Review: 0 patches; `followup_review_recommended: false`.
 
 Residual: `site-check` / full `pr-preflight` not run in this auto pass — run before PR merge.
 
-## Criteria from v6 epics.md (Story 28.1)
+## Criteria (Story 28.1)
 
 As a maintainer who clones, copies or ships `local-recipes`,
 I want `presentations/` to carry only the current version of each dated deck export, and a check that reds a superseded one,
@@ -265,8 +264,6 @@ So that 54 MB of superseded exports stop riding in every working tree and copy w
     file.
   - The `.pptx` gotcha (`:659-660`) says a new dated export replaces its predecessor.
   - The worked examples keep their filenames as history (D5).
-- `_bmad-output/projects/*/planning-artifacts/specs/spec-*/.memlog.md` for the reconcile entries,
-  and `scripts/.spec-surface-baseline.json` for the scoped stamps.
 
 **Given** `presentations/` carries 74 superseded dated exports (54.14 MB) beside their current versions, no check notices, and a deck-only PR runs no herald test
 **When** the superseded exports are pruned and the rule, its meta test and the CI trigger land
@@ -274,6 +271,6 @@ So that 54 MB of superseded exports stop riding in every working tree and copy w
 **And** `pyforge-station-tests.yml` selects `herald-test` for a `presentations/**`-only diff and steward's `test_workflow_path_filters_match.py` stays green; `spec-surface-check` is green after the memlog reconcile and one scoped stamp per Spec it names; `pyforge-herald-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-36` (FR-9.1). Restored on the evidence of `archive-v6/epics.md` line 1144, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-53 (FR-9.1; D1–D5); AD-4 (amended 2026-09-28) • co-governing Specs: `spec-pyforge-core` (`spec-pyforge-core:CAP-8`'s station-tests lane; every station's `src/`), `spec-pyforge-doctor` (governs ...
+The entry covers `HERALD-REQ-36` (FR-9.1).

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 94.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-169"]
 after = ["93.1"]
 hitl = false
 risk = "low"
-v6_key = "94-1-the-review-gate-orders-review-entries-by-their-real-commit-times"
+ledger_key = "94-1-the-review-gate-orders-review-entries-by-their-real-commit-times"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-169"]
 after = ["94.1"]
 hitl = false
 risk = "low"
-v6_key = "94-2-a-held-pr-is-marked-ready-when-its-landing-review-passes"
+ledger_key = "94-2-a-held-pr-is-marked-ready-when-its-landing-review-passes"

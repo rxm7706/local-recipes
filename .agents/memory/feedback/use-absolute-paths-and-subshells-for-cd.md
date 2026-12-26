@@ -11,4 +11,3 @@ A broken `&&` chain can run a later `cd ..` from the worktree root, and `git rev
 
 **How to apply:** Never chain cd steps across commands that may fail.
 
-**Source:** archive/.claude/memory/feedback/traps-met-rebalancing-herald-s-live-shards-and-fixing-its-pa.md item (9)

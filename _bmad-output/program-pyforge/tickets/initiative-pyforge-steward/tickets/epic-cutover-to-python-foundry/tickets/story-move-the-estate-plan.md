@@ -63,7 +63,7 @@ this Story lands, with no loop running.
 4. `pyforge.cutover_root` remains `local-recipes`.
 5. Ledger key `44-5-move-the-estate` is the only 44.x key this Story may mark `done`.
 
-## Criteria from v6 epics.md (Story 44.5)
+## Criteria (Story 44.5)
 
 > **Retired 2026-11-10 — never dispatch.** Operator ruling 2 of 2026-11-10
 > (`docs/dreams/pyforge-unifying-strategy.md` § Realization log): the file-move path retires with
@@ -83,6 +83,6 @@ So that agents and loops resolve everything from the lasting root.
 **Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch as a tree copy. Suite/skills appear by re-provision from the register (Epic 54 + later). Ledger stays `backlog`. Flag flip remains attended and after the kernel is verified, not after this file-move.
 **Status:** blocked (retired 2026-11-10, never dispatched)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-2`. Restored on the evidence of `archive-v6/epics.md` line 2821, the archived Story 44.5's `**FR/AD:**` field: fnd:CAP-2 • fnd:AD-2, fnd:AD-5, fnd:AD-12, fnd:AD-13 (cell stays for 44.6), fnd:AD-15, fnd:AD-18, fnd:AD-19
+The entry covers `CUTOVR-CAP-2`.

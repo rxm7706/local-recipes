@@ -10,7 +10,6 @@ followup_review_recommended: true
 final_revision: '6ce2a9b26f'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -73,7 +72,7 @@ positive fixture proving detection fires, mirroring `test_dependency_direction.p
 `test_capability_tiers.py`'s existing regression-fixture style, plus one fixture proving a clean
 synthetic module produces zero matches.
 
-**Block If:** none identified — FR-42/FR-43, the epics.md AC block, and the four existing sibling
+**Block If:** none identified — FR-42/FR-43, the tickets.toml AC block, and the four existing sibling
 meta-tests fully specify this work's shape and style.
 
 **Never:** build `recipe.py` or any `mason recipe` verb (Epic 2's later stories' scope); expand the
@@ -644,7 +643,7 @@ already recorded. This pass narrowed the guards materially but each of the three
 found a fresh path-build or identifier-position shape, so an independent follow-up remains
 worthwhile.
 
-## Criteria from v6 epics.md (Story 2.2)
+## Criteria (Story 2.2)
 
 As a **maintainer accountable for D-1**,
 I want **tests that fail the build when recipe knowledge or a stray CFE call appears in Mason**,
@@ -697,6 +696,6 @@ exception anywhere
 
 *Effort: M. Realizes FR-42, FR-43; AD-1, AD-2, AD-3. **Critical path.***
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-42` (FR-42) and `MASON-REQ-43` (FR-43).

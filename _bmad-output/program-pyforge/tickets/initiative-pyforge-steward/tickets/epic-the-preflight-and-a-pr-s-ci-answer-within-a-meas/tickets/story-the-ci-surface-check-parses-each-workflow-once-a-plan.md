@@ -76,7 +76,7 @@ Ledger key: `117-36-the-ci-surface-check-parses-each-workflow-once-and-the-flag-
 - `test_flag_inventory.py`: 88 passed in 10.3 s, serially and with four workers; the six live checks of the first took about 16 s.
 - PyYAML's two loaders parsed all 18 workflows to equal documents.
 
-## Criteria from v6 epics.md (Story 117.36)
+## Criteria (Story 117.36)
 
 As the operator whose PRs wait on the Detectors job's library part,
 I want the CI-surface check to stop re-parsing the same workflow files, and the flag inventory's live tests to build the reports once,
@@ -85,13 +85,12 @@ So that the part's longest tests stop repeating work.
 **Type:** chore • **Effort:** S • **Deps:** 117.35 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); works with STEWRD-CAP-166; no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/_ci_surface_gates_render.py`, `scripts/_ci_surface_gates_lib.py`, `tests/scripts/test_flag_inventory.py`
-**Spec:** `planning-artifacts/specs/spec-117-36-the-ci-surface-check-parses-each-workflow-once-and-the-flag-inventory-s-tests-share-one-live-run.md`
 **Given** one `ci_surface_gates.py --check` parses workflow files 109 times with the pure-Python loader (2.7 s a run, six runs in its tests), and the flag inventory's two live tests each build the live reports (7.7 s each)
 **When** `_ci_surface_gates_render.load_yaml` parses each distinct text once, with libyaml where PyYAML has it, and gives each caller its own copy; and one module fixture runs the inventory CLI for both live tests
 **Then** the check runs in 0.17 s and its var uses, offline findings, check output and dry-run render are byte-identical to before; `test_ci_surface_gates.py` runs in 2.3 s and `test_flag_inventory.py` in 10.3 s
 **And** the CLI run stays the inventory test's subject, and every test still runs
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8412, the archived Story 117.36's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); works with CAP-166; no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

@@ -1,6 +1,6 @@
 # Herald's public contract
 
-Companion to `SPEC.md`, added 2026-11-11 (Story 50.3; HERALD-CAP-62, FR-14.1). It lists every surface a caller of herald can
+Companion to the initiative ticket, added 2026-11-11 (Story 50.3; HERALD-CAP-62, FR-14.1). It lists every surface a caller of herald can
 touch: the CLI verbs and their arguments, the MCP tools of its host face, the feature-flag keys and repository keys it
 reads, the environment variables the package and the docs-site build read, and the `HeraldError` classes with their
 exit codes. A second root that rebuilds herald from its Spec reproduces this surface from this file.
@@ -18,7 +18,7 @@ an option is written with every spelling it accepts (`--json/-j`); `-h/--help` i
 ## CLI verbs
 
 The console script is `herald` (`pyforge.herald.cli:main`); `pyforge herald …` is the same grammar after `pyforge`.
-The parser is `pyforge.herald.cli._build_parser()`. The CAP column names the capability of `SPEC.md` each verb
+The parser is `pyforge.herald.cli._build_parser()`. The CAP column names the capability of the initiative ticket each verb
 realizes; every capability that `cli.py` cites for a verb (its help, its handler's docstring and body) is one its row
 names.
 

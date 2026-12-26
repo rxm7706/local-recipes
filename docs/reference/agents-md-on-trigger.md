@@ -66,7 +66,7 @@ D52). Open the section the index names when its trigger fires. The reason behind
    `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py`, and
    `_bmad/method/scripts/tickets.py status` reads the tree. A capability's marker (`(ready <date>)`,
    then `(shipped <date>)` once met) is the `marker` field of its row in
-   `docs/foundry/capability-id-map.yaml`. `scripts/bmad_v7_fold.py --ship <id>` moves it once its covering
+   `docs/foundry/capability-id-map.yaml`. `scripts/capability_id_map.py --ship <id>` moves it once its covering
    Stories are done, and `steward cutover plan --check` fails on one left behind (the chain standard,
    `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 4);
    a status moves as § *Behavioural guidelines* item 6 says.

@@ -4,37 +4,36 @@ type: feature
 ticket: 1
 status: done
 regenerated: '2026-07-25'
-source: 'epics.md (authoritative intent + acceptance criteria) + shipped code on main'
-original_spec: 'NEVER AUTHORED as a file — wave B9-H4 ran through the in-session agent loop, not bmad-create-story (which wrote files only for waves 0/A/B1-B8), confirmed by the migration session itself. Nothing was lost; there is no original to recover. Intent+ACs below are the real epics.md contract.'
+source: 'tickets.toml (authoritative intent + acceptance criteria) + shipped code on main'
 enriched: '2026-07-25 (merged PR #90 body + main commit log; dev narrative recovered, review-triage partial)'
 ---
 
 > **Contract-spec — no original ever existed (corrected 2026-07-25).** This story
 > (wave B9–H4) was built by the atlas migration's **in-session agent loop**, which —
-> unlike `bmad-create-story` (used only for waves 0/A/B1–B8) — never emitted a per-story
+> unlike `bmad-agent-po` (used only for waves 0/A/B1–B8) — never emitted a per-story
 > spec file. The atlas migration session (`01FYyQvBJuXwySiaMUUYCqBZ`) confirmed this
 > exhaustively: no such file exists in `implementation-artifacts/`, `.bmad-loop/runs/`
 > (which never existed for atlas), any git worktree, git history, or anywhere on disk.
 > **Nothing was lost — there is no original to recover.** This file carries the
 > load-bearing contract (Intent + Acceptance Criteria **verbatim** from the tracked
-> `planning-artifacts/epics.md`) plus a dev narrative reconstructed from the merged record
+> `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`) plus a dev narrative reconstructed from the merged record
 > (the "Dev narrative" section below). A fuller BMAD-story-format reconstruction (Dev
 > Agent Record + File List + Review Triage Log, built from the agent-loop transcripts) is
 > at `../../spec-archive/retro-story-files/6-1-e1.md` — the operator's web-session archive.
 
-## Contract (from epics.md — verbatim, authoritative)
+## Contract (from tickets.toml — verbatim, authoritative)
 
 ### Story E1 (6.1): Implement the A2A communication interfaces
 
 As a CFE authoring agent,
-I want a structured A2A surface between the cf_atlas analytical agent and the conda-forge execution agents,
+I want a structured A2A surface between the conda_forge_atlas analytical agent and the conda-forge execution agents,
 So that insights, contract violations, and policy breaches arrive as structured payloads, not prose.
 
 **Acceptance Criteria:** (spec § 9 Story E1, binding)
 
-**Given** the two agents (cf_atlas analytical, `conda-forge-expert` authoring)
+**Given** the two agents (conda_forge_atlas analytical, `conda-forge-expert` authoring)
 **When** the A2A surface is built
-**Then** the `cf_atlas` analytical agent can hand a structured payload to the `conda-forge-expert` agent (publish/subscribe or direct-message — transport resolves in this story's spec, Spine Deferred)
+**Then** the `conda_forge_atlas` analytical agent can hand a structured payload to the `conda-forge-expert` agent (publish/subscribe or direct-message — transport resolves in this story's spec, Spine Deferred)
 **And** payload schemas live in the `a2a/` module — the single schema source for alerts and insights (AD-20)
 **And** payloads feeding authoring decisions carry their build timestamp (AD-17).
 
@@ -49,13 +48,13 @@ So that insights, contract violations, and policy breaches arrive as structured 
 
 *(Derived from the ACs — no original task breakdown was authored for this loop-run story.)*
 
-- [x] the `cf_atlas` analytical agent can hand a structured payload to the `conda-forge-expert` agent (publish/subscribe or direct-message — transport resolves in this story's spec, Spine Deferred)
+- [x] the `conda_forge_atlas` analytical agent can hand a structured payload to the `conda-forge-expert` agent (publish/subscribe or direct-message — transport resolves in this story's spec, Spine Deferred)
 - [x] payload schemas live in the `a2a/` module — the single schema source for alerts and insights (AD-20)
 - [x] payloads feeding authoring decisions carry their build timestamp (AD-17).
 
 ## Dev Notes
 
-**Planning metadata (from `epics.md`):**
+**Planning metadata (from `tickets.toml`):**
 
 - **FRs:** FR-11.
 - **Invariants:** AD-20 (sole structured inter-agent channel), AD-17.
@@ -97,7 +96,6 @@ than duck-typing a dict.
 
 ### References
 
-- [Source: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md#Story-E1]
 - [Source: docs/specs/cfe-atlas-datapipeline-kedro-migration.md#§9-Story-E1]
 - [Architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md]
 
@@ -141,13 +139,13 @@ than duck-typing a dict.
 
 ### Agent Model Used
 
-In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-dev-story` story-file run.
+In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-agent-dev` story-file run.
 
 ### Completion Notes List
 
 - **Impl commit `210b3a3`** — story(E1): A2A structured-payload surface between the two agents (FR-11)
   - Adds the `a2a/` module as the SINGLE schema source (AD-20) for structured
-  - inter-agent payloads between the cf_atlas analytical agent and the
+  - inter-agent payloads between the conda_forge_atlas analytical agent and the
   - conda-forge-expert authoring agent — insights and alerts are ONE discriminated
   - pydantic family (_BasePayload -> AtlasInsight kind="insight" / AtlasAlert
   - kind="alert"), never two competing dialects (the risk the architecture review
@@ -191,7 +189,7 @@ Independent/Gemini review produced follow-up fix commit(s) on PR `#90`:
 
 ### DW-E1-1 — the live cross-process A2A wire (a running fasta2a server / broker) — DEFERRED
 - source_spec: `cfe-atlas-datapipeline-kedro-migration.md` (Story E1, FR-11)
-  summary: E1 shipped the load-bearing, buildable-now half of the A2A surface — the `a2a/` module as the SINGLE payload schema source (AD-20: one discriminated family for both insights and alerts, no second dialect), the AD-17-stamped builders (`build_insight_payload` referencing a BSL metric by `semantic.METRIC_PROVENANCE` id per AD-8 / `build_alert_payload`), the exact payload↔`a2a.types.Message` serialize/deserialize round-trip (canonical JSON inside a real a2a-sdk DataPart — protobuf Struct would floatify ints, so JSON preserves the payload EXACTLY), and the resolved transport: **direct in-process message-passing** (`hand_off` → `AuthoringInbox`) proving the cf_atlas-analytical → conda-forge-expert-authoring direction offline + deterministically. The genuine cross-process wire — standing up a live `fasta2a` (FastAPI-style A2A) server or an A2A broker between two OS processes so the two agents exchange messages over a bound socket — is DEFERRED: it needs a bound socket + a second process, neither of which comes up offline in-container, and faking a broker would be dishonest (mirrors the DW-C1-1 live-Dagster-schedule and DW-D3-1 live-LLM-backend attended bring-ups). Because the message ENVELOPE is already the real a2a-sdk `Message`, the follow-up is a delivery-substrate swap (`inbox.receive(msg)` → an HTTP/broker `send`), not a schema change. Do NOT weaken the offline round-trip/hand-off gate to unattended-execute a live server.
+  summary: E1 shipped the load-bearing, buildable-now half of the A2A surface — the `a2a/` module as the SINGLE payload schema source (AD-20: one discriminated family for both insights and alerts, no second dialect), the AD-17-stamped builders (`build_insight_payload` referencing a BSL metric by `semantic.METRIC_PROVENANCE` id per AD-8 / `build_alert_payload`), the exact payload↔`a2a.types.Message` serialize/deserialize round-trip (canonical JSON inside a real a2a-sdk DataPart — protobuf Struct would floatify ints, so JSON preserves the payload EXACTLY), and the resolved transport: **direct in-process message-passing** (`hand_off` → `AuthoringInbox`) proving the conda_forge_atlas-analytical → conda-forge-expert-authoring direction offline + deterministically. The genuine cross-process wire — standing up a live `fasta2a` (FastAPI-style A2A) server or an A2A broker between two OS processes so the two agents exchange messages over a bound socket — is DEFERRED: it needs a bound socket + a second process, neither of which comes up offline in-container, and faking a broker would be dishonest (mirrors the DW-C1-1 live-Dagster-schedule and DW-D3-1 live-LLM-backend attended bring-ups). Because the message ENVELOPE is already the real a2a-sdk `Message`, the follow-up is a delivery-substrate swap (`inbox.receive(msg)` → an HTTP/broker `send`), not a schema change. Do NOT weaken the offline round-trip/hand-off gate to unattended-execute a live server.
   evidence: `tests/a2a_surface/test_a2a_payloads.py` drives the whole surface against the in-process hand-off — `test_insight_round_trip_is_exact` / `test_alert_round_trip_is_exact` (exact incl. AD-17 stamp, no int→float drift, unicode), `test_analytical_to_authoring_hand_off` (ordered exact delivery to the authoring inbox), the AD-20 single-schema-source scans (`test_ad20_no_competing_payload_schema_outside_a2a`, `test_ad20_only_a2a_schema_subclasses_the_base`) + `tests/catalog/test_no_inline_io.py::test_a2a_sdk_only_in_a2a_layer` (only `a2a/` imports the a2a SDK), AD-17 (`test_ad17_stamp_required_and_injected`, `test_ad17_stamp_on_the_wire_envelope`), AD-8 (`test_ad8_insight_metric_must_be_a_bsl_identifier`), and the degrade-not-crash edges (unknown kind / malformed JSON / non-JSON-native field / missing payload part). No socket is bound and no second process is spawned in any test (AD-11 / offline).
 
 ## Verification
@@ -214,19 +212,19 @@ Independent/Gemini review produced follow-up fix commit(s) on PR `#90`:
 - frontmatter `status` `shipped` → `done` (ledger row `6-1-implement-the-a2a-communication-interfaces: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.1)
+## Criteria (Story 6.1)
 
 - **Delivered 2026-07-18 — PR #90.** Full record: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-e-a2a-integration-lineage-observability/tickets/story-implement-the-a2a-communication-interfaces-plan.md`.
 
 As a CFE authoring agent,
-I want a structured A2A surface between the cf_atlas analytical agent and the conda-forge execution agents,
+I want a structured A2A surface between the conda_forge_atlas analytical agent and the conda-forge execution agents,
 So that insights, contract violations, and policy breaches arrive as structured payloads, not prose.
 
 **Acceptance Criteria:** (spec § 9 Story E1, binding)
 
-**Given** the two agents (cf_atlas analytical, `conda-forge-expert` authoring)
+**Given** the two agents (conda_forge_atlas analytical, `conda-forge-expert` authoring)
 **When** the A2A surface is built
-**Then** the `cf_atlas` analytical agent can hand a structured payload to the `conda-forge-expert` agent (publish/subscribe or direct-message — transport resolves in this story's spec, Spine Deferred)
+**Then** the `conda_forge_atlas` analytical agent can hand a structured payload to the `conda-forge-expert` agent (publish/subscribe or direct-message — transport resolves in this story's spec, Spine Deferred)
 **And** payload schemas live in the `a2a/` module — the single schema source for alerts and insights (AD-20)
 **And** payloads feeding authoring decisions carry their build timestamp (AD-17).
 
@@ -237,6 +235,6 @@ So that insights, contract violations, and policy breaches arrive as structured 
 - **Verify gate:** existing gates + payload round-trip fixture in `kedro-test`.
 - **Depends on:** B3 (MCP surface), Epic 5 (BSL insights to carry).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-10`. Restored on the evidence of `archive-v6/epics.md` line 138: coverage map row FR-11 -> Epic 6, E1 (PRD arrow `FR-11 <- ATLAS-CAP-10`).
+The entry covers `ATLAS-CAP-10`.

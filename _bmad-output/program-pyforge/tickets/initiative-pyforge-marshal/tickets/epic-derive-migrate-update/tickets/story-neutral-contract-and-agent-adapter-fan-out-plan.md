@@ -250,7 +250,7 @@ not a live defect). The one deferred finding (`DW-FU-11-1`) is low severity and 
 **Final:** (set after commit below)
 </content>
 
-## Criteria from v6 epics.md (Story 11.1)
+## Criteria (Story 11.1)
 
 As four different coding agents,
 I want one contract rendered into whichever entry file I read,
@@ -279,6 +279,6 @@ adding a fifth dummy adapter in a test
 **And** the tier table rendered into `GEMINI.md` matches the tier table rendered into
 `AGENTS.md` semantically (same tiers, same paths, same git dispositions)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-136` (FR-114), `MARSHL-REQ-137` (FR-115), `MARSHL-REQ-138` (FR-116) and `MARSHL-REQ-139` (FR-117). Restored: `MARSHL-REQ-136` from `archive-v6/epics.md` line 2579 (Story 11.1's `**FR/AD:**` line: `FR-114`); `MARSHL-REQ-137` from `archive-v6/epics.md` line 2579 (Story 11.1's `**FR/AD:**` line: `FR-115`); `MARSHL-REQ-138` from `archive-v6/epics.md` line 2579 (Story 11.1's `**FR/AD:**` line: `FR-116`); `MARSHL-REQ-139` from `archive-v6/epics.md` line 2579 (Story 11.1's `**FR/AD:**` line: `FR-117`).
+The entry covers `MARSHL-REQ-136` (FR-114), `MARSHL-REQ-137` (FR-115), `MARSHL-REQ-138` (FR-116) and `MARSHL-REQ-139` (FR-117).

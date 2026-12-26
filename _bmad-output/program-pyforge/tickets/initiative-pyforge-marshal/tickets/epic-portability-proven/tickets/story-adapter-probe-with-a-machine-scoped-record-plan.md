@@ -133,11 +133,6 @@ non-blocking one.
 - **The write target resolves through the SAME `_machine_state_dir()`/
   `MARSHAL_STATE_HOME` override `_ack_state_path` already established** -- one shared
   base-directory resolver, never a second env-var convention or a second default path.
-- **A probe record NEVER lands in any project's own artifacts** (loop home, Tier-3
-  store, or `planning-artifacts/`) -- `run_adapters_probe` touches the loop home only
-  to resolve the project-local profile overlay `HarnessPort.adapter_probe` reads
-  (`project` is passed for THAT resolution only, mirroring `adapter_binary`'s existing
-  contract) and writes nowhere under it.
 - **`marshal adapters probe` never mutates the loop home, the skill-tree projection,
   or the projection manifest** -- read-only with respect to every artifact `sync`/
   `conform` own; its only write is the one machine-scoped file.
@@ -251,14 +246,7 @@ non-blocking one.
   `MRS-ADP-013` (missing/blank `--adapter`), `MRS-ADP-014` (`adapter_probe` raised
   `HarnessError`), `MRS-ADP-015` (writing the machine-scoped record failed),
   `MRS-ADP-016` (a pre-existing `adapter-probes.json` was malformed JSON).
-- `src/pyforge/marshal/core/verdict.py` -- EDIT. Classify `MRS-ADP-013` at
-  `Verdict.UNEVALUABLE` (mirrors `MRS-STATUS-003`'s own "a required companion
-  argument is missing, checked before any I/O" tier), `MRS-ADP-014` at
-  `Verdict.UNEVALUABLE` (mirrors `MRS-SPIN-014`'s own "an adapter name could not be
-  resolved to a real profile" tier), `MRS-ADP-015` at `Verdict.ERROR` (mirrors
-  `MRS-ADP-006`/`008`'s own "a real write was attempted and failed" tier), `MRS-ADP-016`
-  at `Verdict.WARN` (mirrors `MRS-ADP-009`'s own "malformed bookkeeping degrades,
-  never blocks" tier).
+- `src/pyforge/marshal/core/verdict.py` -- EDIT.
 - `tests/unit/test_harness_bmadloop_probe.py` -- NEW. `adapter_probe` matrix: binary
   present + versioned + probe JSON captured; binary absent (no subprocess calls at
   all, asserted via a spy `_run`); `--version` failure degrades `binary_version` only;
@@ -358,14 +346,10 @@ non-blocking one.
   logic into `cli/adapters.py` would create a second, driftable spelling of the SAME
   path AD-37 declares as singular; extracting it into a small shared helper (reused,
   never duplicated) is the direct structural expression of "single declared path."
-- **Why the conformance matrix (AD-37's OTHER half) is explicitly out of this story's
-  scope.** The architecture's own 2026-07-30 amendment (F-7) resolved the matrix to a
-  TRACKED, per-host artifact at `planning-artifacts/conformance/matrix/<hostname>.md`
-  -- a wholly different write target, format, and story (6.6). This story's own AC
-  text and epics-doc Surface line name only the RAW probe record, which AD-37's text
-  is explicit stays machine-scoped ("Raw probe records stay machine-scoped -- they are
-  transient host facts, not a claim"). Nothing in this story writes to, or reads from,
-  the tracked matrix path.
+- This story's own AC text and epics-doc Surface line name only the RAW probe record,
+  which AD-37's text is explicit stays machine-scoped ("Raw probe records stay
+  machine-scoped -- they are transient host facts, not a claim"). Nothing in this
+  story writes to, or reads from, the tracked matrix path.
 - **Why `MRS-ADP-016`'s malformed-file degrade merges rather than overwrites.** A
   malformed `adapter-probes.json` (hand-edited, or corrupted mid-write by an unrelated
   process) is treated as an empty collection for READING purposes -- mirrors
@@ -461,18 +445,17 @@ open design questions.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `d7f2f8edc1` (2026-08-07, "Merge pull request #295 from rxm7706/marshal/6-4-adapter-probe"). Ledger row `6-4-adapter-probe-with-a-machine-scoped-record: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/conformance.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/harness.py`, `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_probe_json_contract.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_conformance.py` (+3 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `d7f2f8edc1` (2026-08-07, "Merge pull
+request #295 from rxm7706/marshal/6-4-adapter-probe"). Ledger row `6-4-adapter-probe-with-a-machine-scoped-record:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.4)
+## Criteria (Story 6.4)
 
 As the operator,
 I want to capture what an adapter actually supports on this machine,
@@ -491,6 +474,6 @@ So that portability claims rest on observation rather than on a support table.
 **And** probing an absent adapter reports it as `unavailable` and exits 0 **in this read-only reporting surface only**; the same condition is `unevaluable` anywhere a run depends on it (AD-31)
 **And** the harness's 0.9.x pure-JSON probe output shape is covered by a contract test that fails loudly on upstream drift (NFR-9)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-72` (FR-43). Restored: `MARSHL-REQ-72` from `archive-v6/epics.md` line 1738 (Story 6.4's `**FR/AD:**` line: `FR-43`).
+The entry covers `MARSHL-REQ-72` (FR-43).

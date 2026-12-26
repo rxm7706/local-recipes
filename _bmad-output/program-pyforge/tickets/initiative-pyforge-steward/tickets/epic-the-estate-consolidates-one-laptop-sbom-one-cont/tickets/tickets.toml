@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 67.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["CUTOVR-CAP-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-1-the-sbom-composes-the-laptop-bill-of-materials-on-three-platforms-with-postgresql-17-held"
+ledger_key = "67-1-the-sbom-composes-the-laptop-bill-of-materials-on-three-platforms-with-postgresql-17-held"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["CUTOVR-CAP-13"]
 after = ["67.1"]
 hitl = false
 risk = "low"
-v6_key = "67-2-one-laptop-gate-proves-the-laptop-needs-nothing-beyond-the-sbom"
+ledger_key = "67-2-one-laptop-gate-proves-the-laptop-needs-nothing-beyond-the-sbom"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["CUTOVR-CAP-13"]
 after = ["67.1"]
 hitl = false
 risk = "low"
-v6_key = "67-3-every-gap-and-every-fat-only-pin-has-a-disposition-and-an-owner"
+ledger_key = "67-3-every-gap-and-every-fat-only-pin-has-a-disposition-and-an-owner"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-5", "CUTOVR-CAP-13"]
 after = ["67.3"]
 hitl = false
 risk = "low"
-v6_key = "67-4-upstream-tickets-for-the-gaps-that-need-one"
+ledger_key = "67-4-upstream-tickets-for-the-gaps-that-need-one"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["CUTOVR-CAP-12"]
 after = ["67.2"]
 hitl = false
 risk = "low"
-v6_key = "67-5-the-estate-points-at-the-sbom"
+ledger_key = "67-5-the-estate-points-at-the-sbom"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["CUTOVR-CAP-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-6-index-herald-s-dossier-states-the-cutover-s-control-plane-herald-26-1"
+ledger_key = "67-6-index-herald-s-dossier-states-the-cutover-s-control-plane-herald-26-1"
 notes = ["needs: herald:26.1"]
 
 [[entry]]
@@ -83,7 +83,7 @@ covers = ["CUTOVR-CAP-15"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-7-index-scribe-s-instruction-surface-names-the-estate-first-scribe-21-1"
+ledger_key = "67-7-index-scribe-s-instruction-surface-names-the-estate-first-scribe-21-1"
 notes = ["needs: scribe:21.1"]
 
 [[entry]]
@@ -96,7 +96,7 @@ covers = ["CUTOVR-CAP-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-8-the-cutover-spine-drops-the-archive"
+ledger_key = "67-8-the-cutover-spine-drops-the-archive"
 
 [[entry]]
 id = 9
@@ -108,4 +108,4 @@ covers = ["CUTOVR-CAP-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-9-the-conda-recipe-manager-click-notes-state-the-cap-as-it-stands"
+ledger_key = "67-9-the-conda-recipe-manager-click-notes-state-the-cap-as-it-stands"

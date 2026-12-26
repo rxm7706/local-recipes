@@ -57,7 +57,7 @@ baseline_revision: 98feec0d412
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 12.6)
+## Criteria (Story 12.6)
 
 As a first-time adopter,
 I want to understand the four verbs, the five classes, and every finding I might hit,

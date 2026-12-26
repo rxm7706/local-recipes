@@ -133,7 +133,7 @@ channels, for **21** mirror-routing variables in total. Two more live outside `_
 | `PYPI_BASE_URL` | `https://pypi.org/simple` | Phase D, mapping refresh, recipe-generator |
 | `PYPI_JSON_BASE_URL` | `https://pypi.org` | recipe-generator PyPI JSON metadata |
 | `S3_PARQUET_BASE_URL` | `https://anaconda-package-data.s3.amazonaws.com` | Phase F S3 path |
-| `ANACONDA_API_BASE_URL` (legacy alias `ANACONDA_API_BASE`) | `https://api.anaconda.org` | Phase F API path; `detail_cf_atlas`. **Read in `conda_forge_atlas.py`, not `_http.py`** |
+| `ANACONDA_API_BASE_URL` (legacy alias `ANACONDA_API_BASE`) | `https://api.anaconda.org` | Phase F API path; `detail_conda_forge_atlas`. **Read in `conda_forge_atlas.py`, not `_http.py`** |
 | `GITHUB_BASE_URL` | `https://github.com` | Archive / tarball URLs (cf-graph download, etc.) |
 | `GITHUB_RAW_BASE_URL` | `https://raw.githubusercontent.com` | Raw-content URLs |
 | `GITHUB_API_BASE_URL` | `https://api.github.com` | Phase K REST + GraphQL. **One var covers GHES** — set to `https://<ghes>/api`. |
@@ -486,7 +486,7 @@ Two design decisions to preserve:
 2. **`--source git` only upgrades, never downgrades.** It derives DONE state from `main` commit
    subjects. The **committed `data.js` is the seed/floor** — it carries the hand-curated narrative
    plus in-flight and gated state that git history cannot derive. Refresh the seed deliberately with
-   `retired-console-check` (which reads the live per-project `sprint-status.yaml` files); never
+   `retired-console-check` (which reads the live per-project `tickets.toml` files); never
    assume the deployed site can be reconstructed from `data.js` alone, or vice versa.
 
 Permissions required by the job: `contents: read`, `pages: write`, `id-token: write`.

@@ -17,7 +17,7 @@ risk: low
 **Heading added 2026-09-14, retroactively.** Stories 29.1-29.2 and their ledger
 keys have existed and read `done` since 2026-09-02, but this epic's own `## Epic 29`
 heading was never written, so both stories rendered under Epic 28 and the board
-counted an epic `epics.md` did not declare. This file's own frontmatter already
+counted an epic `tickets.toml` did not declare. This file's own frontmatter already
 recorded the symptom without naming the cause — `storyCount`: *"183 (181 + Epic 29's
 two, never counted)"*. Found by `chain-completeness`'s new INV-B epic arm
 (doctor DW-CHAIN-COMPLETENESS-7); no story content changed.
@@ -38,4 +38,3 @@ Heading added 2026-09-14, retroactively.
 
 ## Notes
 
-- Converted from v6 `## Epic 29` (ledger key `epic-29`: done).

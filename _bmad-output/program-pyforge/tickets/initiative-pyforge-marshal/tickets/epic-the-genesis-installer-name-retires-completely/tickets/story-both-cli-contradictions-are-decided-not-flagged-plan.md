@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As a fleet operator, I want the argparse-vs-typer framework question and the `init`/`check` verb collision actually resolved in the architecture and PRD, So that the fold-in stops preserving two undecided contradictions.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `40-3-both-cli-contradictions-are-decided-not-flagged`.
 Ledger status (do not edit the ledger): `done`.
@@ -33,11 +32,11 @@ Type / Effort / Deps: docs / M / S-40.2.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: docs / M / S-40.2.
 
 ## Source
 
-Contract recovered from `epics.md` Story 40.3 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 40.3 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 40.3 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 40.3)
+## Criteria (Story 40.3)
 
 As a fleet operator,
 I want the argparse-vs-typer framework question and the `init`/`check` verb collision
@@ -82,6 +81,6 @@ tree)"* — with no "flagged, not resolved" language left
 **Status:** done — shipped `cfaa9a01ed` (2026-08-08); `grep -rn "import typer"` returns
 nothing
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-118` and `MARSHL-CAP-119`. Restored: `MARSHL-CAP-118` from `archive-v6/epics.md` line 5793 (Story 40.3's `**FR/AD:**` line: `spec-genesis-installer-name-retirement CAP-4`); `MARSHL-CAP-119` from `archive-v6/epics.md` line 5793 (Story 40.3's `**FR/AD:**` line: `CAP-5`).
+The entry covers `MARSHL-CAP-118` and `MARSHL-CAP-119`.

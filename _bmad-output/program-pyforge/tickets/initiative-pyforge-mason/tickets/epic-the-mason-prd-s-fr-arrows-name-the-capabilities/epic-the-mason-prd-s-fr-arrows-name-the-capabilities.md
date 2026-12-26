@@ -20,7 +20,7 @@ not traced), at the operator's ruling "Do rows 1-5 in one PR". The 2026-09-17 on
 chore under `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3: no CAP is minted and no flag is added. It is a new epic
 because the concern is the PRD's traceability, not any capability epic. **HARD boundaries:**
 - Only the three approved arrows change; no FR title, body or number moves.
-- No `SPEC.md` change and no detector rule change.
+- No the initiative ticket change and no detector rule change.
 - It touches no CFE file, `src/shared/packages/pyforge-mason/`, `pixi.toml` or `recipes/**` file.
 
 ## Outcome
@@ -33,4 +33,3 @@ Minted 2026-10-25 from the station Dream's entry of the same date (the PRD's sec
 
 ## Notes
 
-- Converted from v6 `## Epic 32` (ledger key `epic-32`: done).

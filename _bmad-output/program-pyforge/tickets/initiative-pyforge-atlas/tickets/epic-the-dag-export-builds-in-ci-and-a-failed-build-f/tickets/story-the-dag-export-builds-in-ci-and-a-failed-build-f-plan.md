@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-dag-export-and-the-vizro-boards-reach-pages/tickets/story-the-dag-export-reaches-pages-as-a-workflow-artif-plan.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - .github/workflows/kedro-viz-publish.yml
@@ -124,8 +123,8 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-atlas` ATLAS-CAP-62** (FR-70; the DAG export reaches Pages as a workflow artifact): its intent
   "materializes the stub `conf/local/credentials.yml` as today" still holds, and its success clause "the
   stub-credentials step unchanged" is the clause this fix moves: the step stays, named and placed as before, and its
-  content now comes from `tools/bootstrap.py`. Recorded as a decision on the Spec's memlog; `SPEC.md` is not
-  hand-edited, and the next `bmad-spec` re-derive of ATLAS-CAP-62 takes the wording. A `fix`, so no CAP is minted.
+  content now comes from `tools/bootstrap.py`. Recorded as a decision on the Spec's memlog; the initiative ticket is not
+  hand-edited, and the next `bmad-agent-po` re-derive of ATLAS-CAP-62 takes the wording. A `fix`, so no CAP is minted.
 - **AD-11** (gates are never weakened; no credential enters the workflow): the stub carries no value at all, and no
   test loses an assertion it had except the byte pin the new test replaces with a stronger one.
 - **AD-21** (every static surface atlas publishes reaches Pages as a workflow artifact): unchanged; this story makes the
@@ -194,7 +193,7 @@ Type / Effort / Deps: fix / S / none.
 - Never change the `vizro` job, the upload step, the artifact's name or retention, the flag gate (beyond its step's
   environment, AC6), `on.push.paths`, the `changes` job or a CI-pause `if:` fragment.
 - Never edit an operator's `conf/local/credentials.yml`; the measurement reads key names only.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 - Never import `pyforge.atlas` internals, Dagster or `kedro-mcp` from the tools; both stay stdlib-only (AD-1).
 
 **Deviation recorded from the orchestrator's design:**
@@ -256,7 +255,7 @@ was reconciled and stamped scoped, one `--spec` each):
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-62 (FR-70), a `fix`, so no CAP is minted and no `SPEC.md` text
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-62 (FR-70), a `fix`, so no CAP is minted and no the initiative ticket text
   changes by hand.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-17 entry (kedro-viz-publish's stub credentials
   drifted).
@@ -315,7 +314,7 @@ was reconciled and stamped scoped, one `--spec` each):
     stores-already-present path (`_ensure_store_dirs` and its message in `main`), which predates this story.
 - 2026-10-17 (implementation, `detectors-ci`): two findings on the first run, both this story's, both fixed before the
   stamps were final. `tea_playwright_check` found Story 32.1 missing from atlas's Story Coverage Matrix, so
-  `planning-artifacts/test-architecture.md` is regenerated with `_bmad/scripts/bmad_tea_playwright.py --project
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md` is regenerated with `_bmad/scripts/bmad_tea_playwright.py --project
   pyforge-atlas` (its inventory also catches up on the test files Stories 30.x and 31.1 added). `ad_citation_check`
   found the three herald co-governor memlog lines citing a bare `ATLAS-CAP-62`; those unlanded lines, in all nine
   co-governor memlogs, now cite `pyforge-atlas:ATLAS-CAP-62`.
@@ -402,7 +401,7 @@ Review-fix mutations, each on a scratch edit, undone and `cmp`-checked:
 - `REQUIRED_OUTPUTS` naming `api/viz-metadata` — 3 failed (the pin, the deployer test, one partial-build case).
 - `"nuget_token"` dropped again, after the glob change — 1 failed (`test_stub_names_every_catalog_credential_key`).
 
-## Criteria from v6 epics.md (Story 32.1)
+## Criteria (Story 32.1)
 
 As the operator who dispatched `kedro-viz-publish.yml` to hand Pages its first `kedro-viz-export`,
 I want the workflow's stub credentials to come from the one list the catalog is checked against, and `viz-build` to
@@ -412,7 +411,6 @@ So that a new catalog credential reds a PR instead of the publish run, and a fai
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-atlas ATLAS-CAP-62 (FR-70) • AD-11, AD-21 • Dream 2026-10-17 (kedro-viz-publish's stub credentials drifted) • run `39002722593`
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `.github/workflows/kedro-viz-publish.yml` (the `publish` job's stub step and its comment, and the flag step's environment, only), `src/shared/packages/pyforge-atlas/tools/bootstrap.py` (`CREDENTIAL_KEYS`, `--credentials-only`), a new `src/shared/packages/pyforge-atlas/tools/viz_build_check.py`, `pixi.toml` (`viz-build`'s `cmd` and description, `pyforge-atlas-bootstrap`'s description), a new `src/shared/packages/pyforge-atlas/tests/unit/test_viz_publish_build.py`, `src/shared/packages/pyforge-atlas/tests/unit/test_viz_export_artifact.py` (AC4's stub byte pin only), each governor's memlog, `scripts/.spec-surface-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-32-1-the-dag-export-builds-in-ci-and-a-failed-build-fails-its-task.md`
 **Given** `17670a0580`, where the workflow's stub step writes `bigquery_adc` and `github_token` as auth pairs, `conf/base/catalog.yml` names eight credential keys, `tools/bootstrap.py`'s `_CREDENTIALS_STUB` names all eight as `{}`, and `viz-build` is `rm -rf build && kedro viz build`
 **When** the workflow's `publish` job runs on a runner with no `conf/local/credentials.yml`, or `viz-build` runs where a catalog key is missing
 **Then** the stub step runs `tools/bootstrap.py --credentials-only`, which writes every key in `CREDENTIAL_KEYS` as `{}` when the file is absent or empty and leaves a non-empty file untouched; no string in the workflow names a credential key or `credentials.yml`; the flag step and every other `pixi run … python …/pyforge-atlas/tools/*.py` step runs in `-e pyforge-atlas`, where the flag prints `enabled=true`; `viz-build` on a scratch copy built that way exits 0 and writes `build/index.html`, `build/api/main` and `build/api/deploy-viz-metadata`, and `viz-publish-stage` exits 0 and fills `docs/dashboard/kedro-viz/`; with a key missing, `viz-build` exits 1 naming the missing build files

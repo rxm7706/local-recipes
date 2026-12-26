@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '49debfce5b'
 final_revision: 'f19ba4d2e5'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: []
 difficulty: 'heavy'
 ---
@@ -379,7 +378,7 @@ this module; both real findings across both passes are fixed and regression-test
 correct multi-region usage pattern, and `substitute_region` now rejects a caller's `bytes`/`str`
 mixup with the same clarity `fs.replace_span` already does one layer down.
 
-## Criteria from v6 epics.md (Story 8.3)
+## Criteria (Story 8.3)
 
 As `marshal seed update`,
 I want to replace a region's body by pure byte-span substitution,

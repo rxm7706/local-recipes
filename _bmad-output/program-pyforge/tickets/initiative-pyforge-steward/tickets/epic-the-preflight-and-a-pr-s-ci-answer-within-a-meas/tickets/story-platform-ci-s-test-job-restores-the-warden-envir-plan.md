@@ -58,7 +58,7 @@ Ledger key: `117-43-platform-ci-s-test-job-restores-the-warden-environment-from-
 
 </intent-contract>
 
-## Criteria from v6 epics.md (Story 117.43)
+## Criteria (Story 117.43)
 
 As the operator whose Platform CI run waits on its test job 2,
 I want the warden environment the golden-path tests run to be installed with the test environment, from the pixi cache,
@@ -67,13 +67,12 @@ So that no worker waits on a fresh `pixi install` in the middle of the suite.
 **Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/actions/platform-test-setup/action.yml` (two inputs, defaults unchanged), `.github/workflows/platform-ci.yml` (`test`), `docs/reference/github-workflows.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-117-43-platform-ci-s-test-job-restores-the-warden-environment-from-the-pixi-cache.md`
 **Given** the shard that runs the golden-path tests installs `pyforge-warden` at test time (the `pyforge_warden_env` fixture, under a lock), and on PR #2446 each of its four workers waited 13 to 25 s on it, so that shard ran 129 s against 109 s
 **When** the test job's setup installs `platform-ci-test` and `pyforge-warden` together, under a cache key of its own, and the `checks` job keeps its own setup unchanged
 **Then** the fixture's `pixi install` finds the environment installed and returns at once
 **And** the fixture stays, so a run without the cached environment still installs it safely
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8524, the archived Story 117.43's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

@@ -2,7 +2,7 @@
 """MITRE CWE catalog fetcher (v8.6.0 Wave B).
 
 Pulls MITRE's Common Weakness Enumeration (CWE) Research Concepts CSV and
-upserts it into the `cwe_categories` table of cf_atlas.db. Phase G / G'
+upserts it into the `cwe_categories` table of conda_forge_atlas.db. Phase G / G'
 overlay this table on vdb's per-CVE output (via `_load_cwe_categories`) to
 populate per-package `vuln_cwe_top` and `vuln_cwe_categories_json` —
 operators can triage by severity *type* (RCE vs DoS vs Info-Disclosure)
@@ -22,9 +22,9 @@ CSV format (verified 2026-05-23):
 
 Seed-mapping JSON committed at
 `.claude/skills/conda-forge-expert/data/cwe_categories_seed.json` maps the
-top-N well-known CWEs to 7 cf_atlas categories (RCE / DoS / Info-Disclosure
+top-N well-known CWEs to 7 conda_forge_atlas categories (RCE / DoS / Info-Disclosure
 / Auth-Bypass / Memory-Safety / Traversal / Injection). Any CWE not in
-the seed gets `cf_atlas_category = 'Other'` at upsert time.
+the seed gets `conda_forge_atlas_category = 'Other'` at upsert time.
 
 Usage:
     pixi run -e cfe fetch-cwe-catalog                # standard refresh
@@ -58,7 +58,7 @@ _SEED_PATH = get_skill_root() / "data" / "cwe_categories_seed.json"
 
 
 def _load_seed_mapping(path: Path = _SEED_PATH) -> dict[str, str]:
-    """Load the committed CWE-ID → cf_atlas_category seed mapping.
+    """Load the committed CWE-ID → conda_forge_atlas_category seed mapping.
 
     Drops the `_doc` metadata key (present for human readability, not data).
     Returns {} if file missing — callers degrade to 'Other' for every CWE.
@@ -126,7 +126,7 @@ def upsert_cwe_rows(
 
     sql = (
         "INSERT OR REPLACE INTO cwe_categories "
-        "(cwe_id, cwe_name, cf_atlas_category, cwe_abstraction, source_fetched_at) "
+        "(cwe_id, cwe_name, conda_forge_atlas_category, cwe_abstraction, source_fetched_at) "
         "VALUES (?, ?, ?, ?, ?)"
     )
     conn.execute("BEGIN")
@@ -211,7 +211,7 @@ def refresh_cwe(
 def _build_argparser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="fetch-cwe-catalog",
-        description="Refresh the MITRE CWE Research Concepts table in cf_atlas.db. "
+        description="Refresh the MITRE CWE Research Concepts table in conda_forge_atlas.db. "
                     "~640 KB zip pull from cwe.mitre.org; runs in seconds.",
     )
     p.add_argument("--db", type=Path, default=None,
@@ -241,7 +241,7 @@ def _print_human(result: dict[str, Any]) -> None:
         print(f"  rows_before     : {before:,}")
         print(f"  rows_after      : {after:,}")
         print(f"  net new         : {new:+,}")
-        print(f"  rows_seeded     : {seeded:,}  (mapped to a cf_atlas category)")
+        print(f"  rows_seeded     : {seeded:,}  (mapped to a conda_forge_atlas category)")
         print(f"  rows_other      : {other:,}  (defaulted to 'Other')")
         print(f"  rows_skipped    : {skipped:,}")
         print(f"  db_path         : {result.get('db_path')}")

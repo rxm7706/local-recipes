@@ -15,13 +15,12 @@ surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/**'
   - 'src/shared/packages/pyforge-doctor/tests/meta/**'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
   - 'pixi.toml'
   - 'docs/reference/detectors.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -54,7 +53,7 @@ Type / Effort / Deps: fix / M / S-59.2, S-59.3.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a the initiative ticket or `sprint-status-ledger.yaml`.
 - Never run a bare `spec_surface_check.py --write-baseline`; Story 59.8 stamps each governing Spec scoped, once, last.
 - Never move a station's code, CLI or capability to make a page true: fix the page.
 
@@ -117,7 +116,7 @@ Type / Effort / Deps: fix / M / S-59.2, S-59.3.
 
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the full documentation refresh) and the operator's ruling of 2026-11-17.
 
-## Criteria from v6 epics.md (Story 59.7)
+## Criteria (Story 59.7)
 
 As the operator who merges on a green detector,
 I want `docs-currency` to fail an authored page with no stamp, a stale or dead-referenced page, a stale generated page and a `MAP.md` that differs from its render,
@@ -126,7 +125,6 @@ So that green means every registered page was read, not that the unread ones wer
 **Type:** fix • **Effort:** M • **Deps:** S-59.2, S-59.3 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (amended 2026-11-17); FR-17 ← DOCTOR-CAP-84; AD-1
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py`, `src/shared/packages/pyforge-doctor/tests/unit/**`, `src/shared/packages/pyforge-doctor/tests/meta/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`, `pixi.toml`, `docs/reference/detectors.md`
-**Spec:** `planning-artifacts/specs/spec-59-7-docs-currency-fails-a-page-that-is-unstamped-stale-or-dead-referenced.md`
 **Given** `docs-currency` returns without a finding when a page has no `verified:`, and every class it reports is WARN although the capability promotes each to fail once green
 **When** the source gains the class `docs-currency-authored-unstamped`, reads `checked_by:` as the one page-declared exemption (the task name must resolve in `pixi.toml`), and reports map-render, generated-stale, authored-stale and authored-unstamped as FAIL
 **Then** on fixture trees: an unstamped authored page fails; a resolving `checked_by:` yields no finding and an unresolvable one fails; a moved source, a missing source path and a dead backticked reference each fail; a source touched on the `verified:` date passes; an unreadable `map.yaml` still yields one WARN and no FAIL

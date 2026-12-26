@@ -2,7 +2,7 @@
 """Surface open issues + recent closed issues from an existing conda-forge feedstock
 as planning context for the agent before recipe generation/update.
 
-v6.4 implementation of item 3c. Non-blocking — produces a structured note that
+Non-blocking — produces a structured note that
 the agent can present to the user. Never auto-applied or auto-fixed.
 
 Issue scope (per session memory D2):

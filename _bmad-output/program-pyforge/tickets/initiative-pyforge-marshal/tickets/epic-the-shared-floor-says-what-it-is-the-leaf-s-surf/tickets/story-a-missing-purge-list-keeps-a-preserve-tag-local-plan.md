@@ -17,7 +17,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/engine_preserve.py
@@ -103,7 +102,6 @@ Ledger key: `117-3-a-missing-purge-list-keeps-a-preserve-tag-local-instead-of-cr
 
 Parent: `spec-pyforge-marshal` MARSHL-CAP-287 (amended 2026-11-10; FR-234); AD-81, AD-68. Governors of `preserve_refs.py`: spec-pyforge-core, spec-pyforge-marshal, spec-pyforge-unifying-strategy and, for preserve refs, spec-pyforge-steward:STEWRD-CAP-165; Story 117.8 reconciles the core and charter Specs, Story 116.5 marshal's.
 
-- Epic: Epic 117 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 117.3: A missing purge list keeps a preserve tag local instead of crashing the push`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The shared floor says what it is: core and the testing kit before the cutover.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda (operator, "Accept all, run mint").
 
@@ -135,9 +133,9 @@ passed, as it should on both modules: `load_purge_list` keeps raising.
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-marshal` (the MARSHL-CAP-287 clause) came first; `SPEC.md` is rendered by Story 114.1.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10, the shared-floor section) and the memlog entries of `spec-pyforge-marshal` (the MARSHL-CAP-287 clause) came first; the initiative ticket is rendered by Story 114.1.
 
-## Criteria from v6 epics.md (Story 117.3)
+## Criteria (Story 117.3)
 
 As the operator whose failed run is being preserved,
 I want a missing or unparsable purge list to keep the preserve tag local with a finding,
@@ -146,13 +144,12 @@ So that the path that preserves work never dies with `FileNotFoundError` on a ro
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** a fix under spec-pyforge-marshal:MARSHL-CAP-287 (FR-234; the clause is in the memlog of 2026-11-10 and rendered by Story 114.1); AD-81, AD-68 (no `except` clause widens)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: it restores the intended fail-closed content gate)
 **Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py`, `src/shared/packages/pyforge-core/tests/unit/test_preserve_refs.py`
-**Spec:** `planning-artifacts/specs/spec-117-3-a-missing-purge-list-keeps-a-preserve-tag-local-instead-of-crashing-the-push.md`
 **Given** at `82a2b18828` `push_preserve_ref` calls `load_purge_list` on `docs/governance/preserve-purge-list.json` unguarded, and marshal's callers catch only `PreserveGitError`
 **When** `push_preserve_ref` wraps only its `load_purge_list` call, catching `OSError` and `json.JSONDecodeError`, and returns `pushed=False` with a finding under a new `ContentGateReason` member before any network call
 **Then** a missing and an unparsable purge list each leave the tag local with a finding whose reason names the purge list, and nothing reaches the bare origin; the new tests fail on the module as it was (`rc=1`, recorded in the story spec)
 **And** `load_purge_list` keeps raising for its direct callers, no exception class, default path or environment variable is added, and marshal's and steward's preserve tests, the sole-grammar meta-test, `pyforge-core-test` and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 11800 (Story 117.3's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

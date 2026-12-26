@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MASON-CAP-5", "MASON-REQ-60"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-1-mason-s-public-contract-is-written-down-and-a-meta-test-holds-the-code-to-it"
+ledger_key = "38-1-mason-s-public-contract-is-written-down-and-a-meta-test-holds-the-code-to-it"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-CAP-7", "STEWRD-CAP-175", "MASON-REQ-61"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-2-mason-s-suite-runs-as-a-package-half-and-a-live-tree-half"
+ledger_key = "38-2-mason-s-suite-runs-as-a-package-half-and-a-live-tree-half"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["MASON-CAP-7", "MASON-REQ-62"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-3-mason-s-adapters-pass-only-what-the-wrapped-scripts-declare"
+ledger_key = "38-3-mason-s-adapters-pass-only-what-the-wrapped-scripts-declare"

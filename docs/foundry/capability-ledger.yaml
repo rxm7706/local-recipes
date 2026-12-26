@@ -2578,7 +2578,7 @@ capabilities:
   - id: MARSHL-CAP-68
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: hollow `sprint-status.yaml` archival
+    heading: hollow `tickets.toml` archival
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -2902,7 +2902,7 @@ capabilities:
   - id: MARSHL-CAP-115
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: One combined epics.md (Epic 1-12), no separate epics-genesis-installer.md
+    heading: One combined tickets.toml (Epic 1-12), no separate epics-genesis-installer.md
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -5147,9 +5147,8 @@ capabilities:
     station: pyforge-steward
     heading: CFE on foundry (Phase 2)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    note: CFE from Specs; not 44.6 cell move
+    mode: B-only
+    note: CFE from Specs; not 44.6 cell move; never built, steward Stories 44.6 and 44.11 (blocked) carry it (rule 7)
   - id: CUTOVR-CAP-4
     spec: python-foundry-cutover
     station: pyforge-steward

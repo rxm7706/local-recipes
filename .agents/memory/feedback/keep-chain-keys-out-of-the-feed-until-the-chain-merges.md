@@ -11,4 +11,3 @@ A ledger promotion copies every Tier-3 feed key onto main. A key written to the 
 
 **How to apply:** Add the feed keys in the chain PR's own worktree, or after it merges.
 
-**Source:** archive/.claude/memory/feedback/dispatch-landing-traps-learned-2026-10-07-nine-landings-in-o.md item (5)

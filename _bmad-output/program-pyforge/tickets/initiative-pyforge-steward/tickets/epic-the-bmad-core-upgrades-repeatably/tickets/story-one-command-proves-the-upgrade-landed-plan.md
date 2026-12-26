@@ -37,7 +37,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Implement Epic 15 channel-product stories. Never `scripts/bmad-switch` from parallel agents. Steward 12-7 remains skipped. Finalize steward ledger only.
+**Never:** Implement Epic 15 channel-product stories. Steward 12-7 remains skipped. Finalize steward ledger only.
 
 </intent-contract>
 
@@ -86,7 +86,7 @@ PR: old PR 672
 Merge SHA: 86a4ff49ef90d3dcb90642cfa6c21d9294648c65
 Tests: 39 upgrade unit tests passed; CI green on #672
 
-## Criteria from v6 epics.md (Story 14.5)
+## Criteria (Story 14.5)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-13
 **Surface:** steward upgrade duty

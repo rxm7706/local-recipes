@@ -60,13 +60,11 @@ pyforge-warden.
 - `.github/workflows/platform-deploy.yml:53` — deploy job invokes the same script — read-only context.
 - `scripts/platform-ci-local.sh:209-214` — local replay invokes the verifier the same way — read-only.
 - `src/platform/tests/test_deploy_verify_promotion_clean_only.py` (NEW) — Story 12.1 regression suite; subprocess pattern matches `test_chart_invariants.py` / `test_openfeature_file_flags.py`.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — flip `12-1-regression-test-the-promotion-verifier-s-clean-only-refusal-cannot-be-removed-silently` from `backlog` to `done` after implementation.
 
 ## Tasks & Acceptance
 
 **Execution:**
 - `src/platform/tests/test_deploy_verify_promotion_clean_only.py` — add subprocess tests covering clean acceptance, each non-`clean` rung (`indeterminate`, `warn`, `fail`), nested-status fallback, and missing `warden` object — satisfies the WARDEN-CAP-22 regression guard without source-text assertions.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — promote story 12.1 to `done` via Tier-3 feed + `sprint-ledger-sync`.
 
 **Acceptance Criteria:**
 - Given the verifier as it stands on `main`, when the test suite runs, then a promotion record whose `warden_status` is `indeterminate`, `warn`, `fail`, or absent (with non-clean nested status) is refused with a non-zero exit and stderr naming the driver finding id.
@@ -118,7 +116,6 @@ second verdict.
 **Files changed:**
 - `src/platform/tests/test_deploy_verify_promotion_clean_only.py` (new) — 12 behavioral tests covering clean acceptance, four real non-clean lattice tokens at top-level and nested-only paths, conflicting status precedence, missing resolved status, and missing `warden` object.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-promotion-gate-that-has-seen-what-it-ships/tickets/story-regression-test-the-promotion-verifier-s-clean-o-plan.md` (new) — story contract spec.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — flipped story 12.1 from `backlog` to `done`.
 
 **Review findings breakdown:** 4 low patches applied (real status tokens, `::error::` + message symmetry, conflicting-status and null-status cases). 5 false/rejected (ledger already updated, timeout/edge-string/precondition guards, workflow edit not required). 0 deferred.
 
@@ -128,9 +125,9 @@ second verdict.
 - `pixi run -e platform-ci-test python -m pytest tests/test_deploy_verify_promotion_clean_only.py -v` from `src/platform` — 12 passed.
 - I/O matrix rows mapped to passing tests (clean, non-clean top-level, nested-only, missing warden, refusal stderr shape).
 
-**Residual risks:** None identified for the regression-guard scope. Tier-3 `sprint-status.yaml` feed is absent in this worktree; ledger was updated directly (same pattern as Story 11.1 when no feed exists).
+**Residual risks:** None identified for the regression-guard scope. Tier-3 `tickets.toml` feed is absent in this worktree; ledger was updated directly (same pattern as Story 11.1 when no feed exists).
 
-## Criteria from v6 epics.md (Story 12.1)
+## Criteria (Story 12.1)
 
 **Type:** test • **Effort:** S • **Deps:** — • **FR/AD:** spec-golden-path-conda-blind-spot CAP-5 (guard half) • readiness batch warden-B6 / D-1
 **Surface:** a new test exercising `scripts/platform-deploy-verify-promotion.py` + the lane that runs it. **One decision the story owns:** which suite hosts it — `src/platform/tests/` (the script's own neighbourhood, already run by `platform-ci.yml`, a steward-owned path that needs the `maintenance` label) or `src/shared/packages/pyforge-warden/tests/integration/` (warden-owned, but the script is not warden's file). Pick one, state why, do not create a third lane.
@@ -139,8 +136,8 @@ second verdict.
 **And** the test runs in a lane that already gates PRs (a test nothing schedules is the DW-5-2-5 shape, not a guard)
 **And** no second promotion verdict is introduced anywhere: the test asserts the existing gate, it does not compute one
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-22`. Restored on the evidence of `archive-v6/epics.md` line 808, the archived Story's `**FR/AD:**` field: spec-golden-path-conda-blind-spot CAP-5 (guard half). `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-22` (`cited_as`).
+The entry covers `WARDEN-CAP-22`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-49` (FR-49). Restored: `WARDEN-REQ-49` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-49 (`prd-pyforge-warden-2026-07-14.md` line 1361) says it shipped by Epic 12; this entry realizes `WARDEN-CAP-22`, one of the capabilities its arrow names.

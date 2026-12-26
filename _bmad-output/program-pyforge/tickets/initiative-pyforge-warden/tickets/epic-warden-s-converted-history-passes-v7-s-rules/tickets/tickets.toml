@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -11,7 +11,7 @@ after = []
 hitl = false
 risk = "low"
 refine = true
-v6_key = "39-1-warden-s-requirement-lines-pass-spec-lint-each-changed-through-bmad-agent-po"
+ledger_key = "39-1-warden-s-requirement-lines-pass-spec-lint-each-changed-through-bmad-agent-po"
 notes = ["needs: steward:165.9", "needs: doctor:83.11"]
 
 [[entry]]
@@ -25,5 +25,5 @@ after = ["39.1"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "39-2-warden-s-plans-and-entries-pass-the-ticket-trace"
+ledger_key = "39-2-warden-s-plans-and-entries-pass-the-ticket-trace"
 notes = ["needs: steward:165.9", "needs: doctor:83.11"]

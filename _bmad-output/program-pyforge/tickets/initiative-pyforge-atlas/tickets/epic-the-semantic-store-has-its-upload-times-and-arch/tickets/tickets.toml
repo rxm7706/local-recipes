@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-69"]
 after = ["37.6"]
 hitl = false
 risk = "low"
-v6_key = "38-1-the-semantic-store-reads-its-upload-times-and-archived-flag"
+ledger_key = "38-1-the-semantic-store-reads-its-upload-times-and-archived-flag"

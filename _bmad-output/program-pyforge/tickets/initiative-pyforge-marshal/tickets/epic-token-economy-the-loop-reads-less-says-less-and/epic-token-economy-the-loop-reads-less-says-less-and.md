@@ -44,4 +44,3 @@ Decomposes `spec-marshal-token-economy` (CAP-1..CAP-17; CAP-11/CAP-12 added 2026
 
 ## Notes
 
-- Converted from v6 `## Epic 28` (ledger key `epic-28`: done).

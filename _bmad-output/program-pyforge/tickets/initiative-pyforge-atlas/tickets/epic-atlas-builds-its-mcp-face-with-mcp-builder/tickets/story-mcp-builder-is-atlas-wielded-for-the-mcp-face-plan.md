@@ -23,18 +23,6 @@ deferred:
     location: >-
       src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py:145
     severity: medium
-  - summary: >-
-      The eventual integration PR for this branch needs the `maintenance` label
-      (none of this diff's three changed files are under recipes/).
-    evidence: |-
-      CLAUDE.md's always-on PR-gate rule: any change outside recipes/ requires
-      `gh pr edit <n> --repo rxm7706/local-recipes --add-label maintenance` at PR
-      open/update time. This task run does not open a PR -- the orchestrating session
-      merges this branch -- so the labeling step belongs to whichever later PR wraps
-      it.
-    location: >-
-      .claude/skills/bmad-agent-atlas/SKILL.md, src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py, _bmad-output/projects/pyforge-atlas/planning-artifacts/sprint-status-ledger.yaml
-    severity: low
 baseline_revision: '317228f3a382bc11453440362726c4ae6d84374c'
 ---
 
@@ -65,10 +53,6 @@ this row going forward.
   "Remove a name from this set the same day its own cited story lands the persona mention, never
   before") and trim its surrounding comment to name only the two still-pending entries
   (`slides-generator` → herald 18.3, `multi-repo-git-ops` → marshal 31.6).
-- Flip `24-1-mcp-builder-is-atlas-wielded-for-the-mcp-face` from `blocked` to `done` in the Tier-3
-  `_bmad-output/projects/pyforge-atlas/implementation-artifacts/sprint-status.yaml`, then promote
-  via `pixi run -e local-recipes sprint-ledger-sync -- --project atlas` (never hand-edit the
-  tracked `sprint-status-ledger.yaml`, which is generated).
 - Verify (do not restate) that `adoption-register.md` § 2 row 43 and § 1 row 10 already name atlas
   sole wielder, and that `AGENTS.md`'s existing single pointer line to the register already covers
   this row.
@@ -93,14 +77,8 @@ this row going forward.
   three: remove the `mcp-builder` key/comment mention, keep the other two, keep the module
   docstring's own historical note about Story 46.5 (that describes what 46.5 did, not current
   carve-out state, so it stays).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`
   § 2 row 43 (`mcp-builder | labs | atlas | bmad-agent-atlas | atlas 24.1`) -- already correct,
   read-only reference.
-- `_bmad-output/projects/pyforge-atlas/implementation-artifacts/sprint-status.yaml` line 236
-  (`24-1-mcp-builder-is-atlas-wielded-for-the-mcp-face: blocked`) -- flip to `done` (Tier-3,
-  backlinked; edit via Bash, not the Write/Edit tools).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml` line 79 --
-  regenerate via `sprint-ledger-sync`, never hand-edit.
 
 ## Tasks & Acceptance
 
@@ -110,8 +88,6 @@ this row going forward.
 - `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` -- drop the
   `mcp-builder` carve-out entry and its comment mention -- keeps the cross-station meta-test
   accurate the same day the persona mention lands, per its own instruction.
-- `_bmad-output/projects/pyforge-atlas/implementation-artifacts/sprint-status.yaml` -- flip
-  `24-1-...` to `done` -- Tier-3 intent record.
 - Run `pixi run -e local-recipes sprint-ledger-sync -- --project atlas` -- promotes the tracked
   twin.
 
@@ -138,7 +114,6 @@ this row going forward.
   - `[medium]` `[defer]` `_persona_mentions`/`test_skill_routing_matches_ad2_for_every_currently_provisioned_row` only checks that the literal substring `mcp-builder` appears anywhere in `bmad-agent-atlas/SKILL.md`, never that the routing line's grammar-constraint sentence itself is present -- a future edit could delete the constraint text while leaving a bare mention and this test would still pass -- verified by reading `_persona_mentions` (test_adoption_register.py:145-151), unchanged by this diff. Pre-existing test-design gap from Story 46.1, not introduced by Story 24.1's narrow surface (`.claude/skills/bmad-agent-atlas/SKILL.md` + the carve-out dict); no fix applied here.
   - `[low]` `[false]` Ledger flip of `24-1-...` from `blocked` to `done` "carries no accompanying evidence (commit hash, PR reference)" -- checked: no entry in `sprint-status-ledger.yaml` (137 stories) carries inline evidence; the file's own header states it is machine-generated from the Tier-3 feed via `sprint-ledger-sync`, and the script's own monotonic guard is the safeguard against false-dones, not per-row annotation. Not a defect of this diff.
   - `[low]` `[defer]` None of this diff's three changed paths are under `recipes/`, so the eventual integration PR needs the `maintenance` label per CLAUDE.md's always-on PR-gate rule -- real, but this task run does not open a PR (explicit instruction: the orchestrating session merges this branch), so the labeling step belongs to that later PR, not this diff. Flagged in the final report for the orchestrating session.
-  - `[low]` `[false]` Intent-alignment auditor noted the Tier-3 `implementation-artifacts/sprint-status.yaml` flip (the source `sprint-ledger-sync` promotes from) never appears in a version-control diff since that tree is excluded from tracking -- checked: confirmed on disk the Tier-3 file already reads `done` at line 236, consistent with the tracked ledger's promoted value; the invisibility is the intended Tier-3/tracked-twin boundary, not a defect.
 - patches applied (all 4 `patch`-routed findings, re-engaged step-03 implementer, re-verified):
   - `.claude/skills/bmad-agent-atlas/SKILL.md` heading renamed `## Labs skill routing (AD-2)` -> `## Utility skill routing (AD-2)` to match the `bmad-agent-steward` precedent.
   - Same file: routing line reworded to the short-alias + row-number citation style (`` `mcp-builder` (labs; see adoption-register.md § 2, row 43) ``).
@@ -174,14 +149,8 @@ module docstring to match); flipped the story's ledger entry from `blocked` to `
 - `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` -- removed the
   `mcp-builder` carve-out entry; corrected its inline comment and module docstring to the
   now-current two-remaining-sibling state.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml` -- `24-1-...`
-  flipped `blocked` -> `done` (promoted via `sprint-ledger-sync --project atlas` from the Tier-3
-  `implementation-artifacts/sprint-status.yaml`, which is not tracked in version control).
 
 **Review findings breakdown (8 total):**
-- Patched (4, all `low`): SKILL.md heading renamed to match steward's precedent; SKILL.md
-  citation reworded to the short-alias + row-number style; test file's ambiguous "here" pronoun
-  clarified; test file's stale module-docstring cardinality claim corrected.
 - Deferred (2): a pre-existing (Story 46.1) `medium`-severity test-design gap -- the AD-2
   persona-mention check only verifies a substring match, never the constraint sentence itself;
   and a `low`-severity note that the eventual integration PR needs the `maintenance` label
@@ -211,7 +180,7 @@ patched and fewer than two `medium` patched (the one `medium` finding was deferr
 above and in frontmatter `deferred`; the Playwright browser-binary gap is a pre-existing
 environmental limitation of this worktree, not introduced by this story.
 
-## Criteria from v6 epics.md (Story 23.1)
+## Criteria (Story 23.1)
 
 **Type:** docs • **Effort:** XS • **Deps:** — (after steward 46.5 — cross-station: ledger `blocked`, AD-10) • **FR/AD:** spec-bmad-suite-lifecycle CAP-6 • AD-2 • spec-21-4 (MCP faces)
 **Surface:** `.claude/skills/bmad-agent-atlas/SKILL.md` (routing line), the register § 2 row (one AGENTS.md pointer line only, AD-2/AD-11), `adoption-register.md` § 2 row

@@ -38,7 +38,7 @@ Keep `code:` nodes in the store. Default `answer()` / `scribe recall` exclude th
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `8-5-default-recall-omits-the-code-surface: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.5)
+## Criteria (Story 8.5)
 
 **Type:** feature • **Effort:** S • **Deps:** S-2.4 • S-8.4 • **FR/AD:** `spec-scribe-knowledge-layers` CAP-4
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`
@@ -46,6 +46,6 @@ Keep `code:` nodes in the store. Default `answer()` / `scribe recall` exclude th
 **And** `scribe recall --kind code` (or `answer(..., kinds={"code"})`) may return that node
 **And** Marshal `--scope` behavior is unchanged
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-14`. Restored on the evidence of `archive-v6/epics.md` line 534, the archived Story's `**FR/AD:**` field: `spec-scribe-knowledge-layers` CAP-4. `docs/foundry/capability-id-map.yaml` lists that capability under `SCRIBE-CAP-14` (`cited_as`).
+The entry covers `SCRIBE-CAP-14`.

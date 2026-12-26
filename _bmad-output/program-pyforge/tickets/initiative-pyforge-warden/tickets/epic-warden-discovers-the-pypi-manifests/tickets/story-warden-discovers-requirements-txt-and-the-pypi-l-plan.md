@@ -25,10 +25,10 @@ surface:
   - src/platform/tests/test_openfeature_file_flags.py
   - src/platform/tests/test_warden_portal_job_outcomes.py
   - docs/governance/flag-inventory/pyforge-warden.md
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/proof-map.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/proof-map.md
   - presentations/pyforge-warden/**
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -209,7 +209,7 @@ requirement line silently; read a file outside the scan target; consult a vulner
   still parses; every refusal test failed before the fix. `contract.md` unchanged: it lists no reads of discovery.
 - 2026-11-29: an independent adversarial review of the follow-up branch read the diff against the Spec after this story was first marked done; its one finding here (osv-scanner following a requirements include out of the scan target) is fixed as the line above records, and its leftover in Story 16.4's native-lockfile run is DW-warden-36-1-3. `pyforge-warden-test`, `pyforge-warden-live-test` and `lint-types` exit 0; status stays done.
 
-## Criteria from v6 epics.md (Story 36.1)
+## Criteria (Story 36.1)
 
 As a developer whose project declares its dependencies in `requirements.txt` or locks them with Poetry, PDM, uv, Pipenv or a PEP 751 lock,
 I want `warden scan` to find those files and hand each to osv-scanner's own parser,
@@ -218,7 +218,6 @@ So that the scan assesses them instead of exiting 2 with "no recognized manifest
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-2 (realized, no text change), FR-4 (realized, no text change); no AD moves
 **Flag:** `pyforge.warden.pypi_manifests` (global; on in every environment from landing, cleanup due 2027-02-27; fallback: `requirements.txt` and the PyPI lockfiles are not discovered, as before)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/pypi_manifests.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py`, `src/shared/packages/pyforge-warden/tests/unit/test_pypi_manifests.py`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `src/platform/tests/test_warden_portal_job_outcomes.py`, `docs/governance/flag-inventory/pyforge-warden.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/proof-map.md`, `presentations/pyforge-warden/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md` (DW-warden-cap2-2026-11-28-1)
-**Spec:** `planning-artifacts/specs/spec-36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles.md`
 **Given** discovery reads none of `requirements.txt`, `poetry.lock`, `pdm.lock`, `uv.lock`, `Pipfile.lock` or `pylock.toml`, and a folder holding only `requirements.txt` and `app.py` exits 2
 **When** the flag is on and each file goes to osv-scanner's own parser by path, a `requirements.txt` version kept only where a line pins it exactly
 **Then** each format's planted fixture yields its two components and the fixture advisory, and the `requirements.txt`-only folder no longer exits 2

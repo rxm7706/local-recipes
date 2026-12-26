@@ -19,7 +19,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "the review's
 **HARD boundaries:**
 - The catalog's exit 0 (current) and 1 (stale), its `--root` option and the page do not move; only a failed git listing gains exit 2 (could not run), the code `docs-currency` already reads as could-not-run.
 - `DW-doctor-80-1-1` stays `open`; only its `evidence:` line moves, never its `location:`.
-- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -40,5 +40,4 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "the review's
 
 ## Notes
 
-- Converted from v6 `## Epic 81` (ledger key `epic-81`: done).
 - Decision: 2026-12-19 (doctor Story 84.2, `tickets.py status` `undeclared_after`): Story 81.1 waits on Story 79.1, so this Epic waits on Epic 79 in the initiative's `tickets.toml`, with `needs` naming the Stories; Story 81.1 waits on Story 80.1, so this Epic waits on Epic 80 in the initiative's `tickets.toml`, with `needs` naming the Stories. No id changes.

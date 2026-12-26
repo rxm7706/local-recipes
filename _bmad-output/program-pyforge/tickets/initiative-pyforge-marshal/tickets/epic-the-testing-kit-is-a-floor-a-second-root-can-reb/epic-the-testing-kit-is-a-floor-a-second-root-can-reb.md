@@ -22,7 +22,7 @@ charter carries no status marker though Stories 19.1 to 19.5 are done, names a `
 says the kit is not yet created. The epic mints spec-pyforge-testing-charter:TEST-CAP-6 (the kit's public surface) and
 spec-pyforge-testing-charter:TEST-CAP-7 (the kit's suite runs without the host) and amends spec-pyforge-testing-charter:TEST-CAP-1,
 spec-pyforge-testing-charter:TEST-CAP-3 and spec-pyforge-testing-charter:TEST-CAP-4 (memlog 2026-11-10, rendered by Story 118.2).
-**HARD boundaries:** `SPEC.md` is never hand-edited; no file under `src/pyforge/testing_kit` changes; `cfe_surface`
+**HARD boundaries:** the initiative ticket is never hand-edited; no file under `src/pyforge/testing_kit` changes; `cfe_surface`
 stays A-only with conda-forge-expert (mason Story 39.2 is its expiry); the charter's ledger modes
 (spec-pyforge-testing-charter:TEST-CAP-3 and spec-pyforge-testing-charter:TEST-CAP-4 `rebuild`,
 spec-pyforge-testing-charter:TEST-CAP-1, spec-pyforge-testing-charter:TEST-CAP-2 and spec-pyforge-testing-charter:TEST-CAP-5
@@ -51,5 +51,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date (`spec-pyforge
 
 ## Notes
 
-- Converted from v6 `## Epic 118` (ledger key `epic-118`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): Epic 114, 117 wait on it in the initiative's `tickets.toml`, so the breakdown puts it before those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named.

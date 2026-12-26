@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 58.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-73"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "58-1-a-stations-real-mcp-tool-is-reachable-through-a-deployed-cluster"
+ledger_key = "58-1-a-stations-real-mcp-tool-is-reachable-through-a-deployed-cluster"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-74"]
 after = ["58.1"]
 hitl = false
 risk = "low"
-v6_key = "58-2-a-station-with-no-real-app-keeps-the-slice-1-stub-unchanged"
+ledger_key = "58-2-a-station-with-no-real-app-keeps-the-slice-1-stub-unchanged"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-75"]
 after = ["58.1"]
 hitl = false
 risk = "low"
-v6_key = "58-3-the-one-unproven-run-state-row-flips-to-pass"
+ledger_key = "58-3-the-one-unproven-run-state-row-flips-to-pass"

@@ -380,7 +380,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 19.4 | The CIS two-spine specs exist (CAP-7) | none observed |
 | 19.5 | Port the remaining nineteen Vizro pages (CAP-7) | none observed |
 | 20.1 | Relocate atlas data defaults and add pyforge-atlas-bootstrap | none observed |
-| 20.2 | Remove cf_atlas.db seeds from production datasets | none observed |
+| 20.2 | Remove conda_forge_atlas.db seeds from production datasets | none observed |
 | 20.3 | Tier 0 harden and `--live-catalog` contract | none observed |
 | 20.4 | Tier 1 catalog sources (SelfExplainML, Anaconda, Basilisk, AOSS) | none observed |
 | 20.5 | Tier 2 sources (about, curated orgs, Artifactory names) | none observed |

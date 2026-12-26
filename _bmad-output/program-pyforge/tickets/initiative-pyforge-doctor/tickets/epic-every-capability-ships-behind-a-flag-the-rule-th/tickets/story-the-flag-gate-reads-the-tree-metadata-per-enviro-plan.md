@@ -76,7 +76,6 @@ Type / Effort / Deps: feature / S / S-34.2 (cross-project gate: steward Stories 
 **Never:**
 - Do not start before steward Stories 76.1 and 76.2 have landed; do not flip this story's ledger key.
 - Do not write the tree's metadata or remove a flag: the owning station files the removal story (Q4).
-- Do not edit `SPEC.md` or `sprint-status-ledger.yaml`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -144,7 +143,7 @@ Verification: `pytest tests/scripts/test_flag_gate_check.py` 144 passed; `pixi r
 
 Residual risk: future drift between a `done` spec's `flag.default` and steward overlays will red the gate until the owning Smith reconciles the spec.
 
-## Criteria from v6 epics.md (Story 34.3)
+## Criteria (Story 34.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-34.2 • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-2 (its fifth red: a
 flag still in the tree 90 days after it went ON in every environment), with DOCTOR-CAP-5 as its prerequisite (Constraint *"Off in

@@ -69,7 +69,7 @@ Ledger key: `117-37-the-session-hook-s-tests-run-it-in-process`.
 - Serially, the file ran 597 tests in 62.2 s on `main` and runs 598 in 24.1 s here; the added test is the parity test.
 - The parity test covers a Claude deny and a Cursor deny, an allow, a Cursor warning (exit 1), an environment-dependent deny, a worktree commit, a hook copy's own roster, and the exit-2 failure.
 
-## Criteria from v6 epics.md (Story 117.37)
+## Criteria (Story 117.37)
 
 As the operator whose PRs wait on the Detectors job, and whose local preflight waits on the stdlib scripts lane,
 I want the session hook's tests to run the hook without starting an interpreter for each call,
@@ -78,13 +78,12 @@ So that about 600 calls stop costing 57 ms each.
 **Type:** chore • **Effort:** S • **Deps:** 117.36 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); works with STEWRD-CAP-5; no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `tests/scripts/test_pre_shell_hook.py`
-**Spec:** `planning-artifacts/specs/spec-117-37-the-session-hook-s-tests-run-it-in-process.md`
 **Given** `_run` starts `python pre-shell.py` for each of about 600 calls, 57 ms each, against 4 ms for the same compiled script run in-process
 **When** `_run` runs the compiled script in a fresh `__main__` module with the call's cwd, environment, stdin and argv and the script's directory on `sys.path`, takes its exit code from the `__main__` block, and restores the process after; `_run_process` keeps the real interpreter
 **Then** the file runs in 24.1 s serially, where it ran in 62.2 s, and every existing test keeps its result
 **And** `test_in_process_runs_match_the_real_process` holds each kind of result (Claude and Cursor denies, an allow, a Cursor warning, an environment-dependent deny, a worktree commit, a hook copy's roster, the exit-2 failure) to the real process's exit code, stdout and stderr
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8428, the archived Story 117.37's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); works with CAP-5; no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

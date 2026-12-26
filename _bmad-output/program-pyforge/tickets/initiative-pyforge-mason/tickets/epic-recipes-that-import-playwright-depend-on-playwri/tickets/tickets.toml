@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 30.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MASON-CAP-18", "MASON-CAP-23"]
 after = ["29.1"]
 hitl = false
 risk = "low"
-v6_key = "30-1-recipes-that-import-playwright-depend-on-playwright-python"
+ledger_key = "30-1-recipes-that-import-playwright-depend-on-playwright-python"

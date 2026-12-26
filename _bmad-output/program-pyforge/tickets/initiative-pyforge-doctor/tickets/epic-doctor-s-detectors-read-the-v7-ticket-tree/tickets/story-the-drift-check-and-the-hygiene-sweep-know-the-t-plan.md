@@ -11,14 +11,13 @@ review_loop_iteration: 1
 followup_review_recommended: false
 declared_low_risk: false
 flag-exempt: detector-or-gate   # a check that judges; a gated gate is a silent green (the Story's Flag line)
-surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py", "scripts/bmad_drift_check.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/hygiene_definitions.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/live_proof_surfaces.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_config.py", "scripts/docs_station_verify.py", "src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py", "src/shared/packages/pyforge-doctor/tests/unit/", "tests/scripts/", "src/shared/packages/pyforge-doctor/tests/meta/retired_planning_path_baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py", "src/shared/packages/pyforge-doctor/tests/meta/test_package_half_is_the_oracle.py", "scripts/v6_planning_path_baseline.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-the-drift-check-and-the-hygiene-sweep-know-the-t-plan.md"]
+surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py", "scripts/bmad_drift_check.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/hygiene_definitions.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/live_proof_surfaces.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_config.py", "scripts/docs_station_verify.py", "src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py", "src/shared/packages/pyforge-doctor/tests/unit/", "tests/scripts/", "src/shared/packages/pyforge-doctor/tests/meta/retired_planning_path_baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py", "src/shared/packages/pyforge-doctor/tests/meta/test_package_half_is_the_oracle.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-the-drift-check-and-the-hygiene-sweep-know-the-t-plan.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
-  - .agents/skills/bmad-build/step-04-review.md
+  - .agents/skills/bmad-agent-dev/step-04-review.md
   - .agents/skills/bmad-retrospective/workflow.md
 warnings:
   - >-
@@ -69,25 +68,6 @@ deferred:
     location: src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py:750
     severity: low
   - summary: >-
-      `docs/reference/station-verify-commands.md` is not regenerated, so its intro and the `docs-station-verify` task's
-      description in `pixi.toml` still name the v6 policy path
-    evidence: >-
-      2026-12-12, the separate review of Story 83.8. The page's line 13 names
-      `_bmad-output/projects/pyforge-<station>/planning-artifacts/marshal-policy.toml`, and the task description at
-      `pixi.toml` line 1508 names the same path; the generator reads the policy beside each initiative ticket now. The lead
-      session's note of 2026-12-16 puts the regeneration, and the description, at the wave close.
-    location: docs/reference/station-verify-commands.md:13
-    severity: low
-  - summary: >-
-      Marshal's `init` still provisions the `planning-artifacts` and `implementation-artifacts` links in a loop home, which
-      the shelf check names as strays
-    evidence: >-
-      2026-12-12, the separate review of Story 83.8 (the review's severity is 'low-medium'). `cli/init.py` line 847 builds
-      the `planning-artifacts` link path and line 2908 loops over both names to create the links. The lead session's note of
-      2026-12-16 gives it to marshal.
-    location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:847
-    severity: low
-  - summary: >-
       The speed-budget test of `doctor check` is sensitive to the load of the host
     evidence: >-
       2026-12-12, the separate review of Story 83.8. `test_check_speed_budget.py` documents its own margin as about 1.8x
@@ -101,12 +81,6 @@ deferred:
 
 ## Intent
 
-**Problem:** on the converted tree `bmad-drift` reads marshal's living documents at the v6 paths under
-`_bmad-output/projects/pyforge-marshal/planning-artifacts/`, which the conversion emptied, so it reports fourteen HARD
-`pin-missing` findings, each line without the document's path; its classifier and coverage walk know only the v6
-shapes. The hygiene sweep evaluates no station (no project folder holds `planning-artifacts/`), the shelf check calls
-`program-pyforge` and `backlog` strays, the live-proof check reads its catalogue at the retired path, and the render
-check still lists `_bmad/config.user.toml`.
 
 **Approach:** each reader takes its paths from the store adapter (`sources/store.py`) and the core resolver it wraps,
 and knows the ticket tree's shapes by dated rules, each naming its writer. No source reaches around the adapter.
@@ -120,14 +94,7 @@ and knows the ticket tree's shapes by dated rules, each naming its writer. No so
   so any of the nine initiatives, the guild's among them, classifies by the same rules.
 - **The four path constants** are `PROJ_REL`, `IMPL_REL`, `_proj` and `_impl` with `_plan` (the initiative folder):
   each is derived from `store.tier3_folder` and `store.initiative_rel`.
-- **Hollow status.** The v6 class judged a hollow `sprint-status.yaml`; in the ticket tree the status is a plan's
-  frontmatter, so an entry whose plan carries no readable `status` is the `hollow-sprint-status` WARN (the code is
-  kept: other readers parse it).
 - **Stale Dream status** reads the entries' statuses (every entry `done`, at least one) instead of the retired ledger.
-- **Orphans** are judged in each initiative folder (its `archive-v6/` and `tests/` left out) and among the direct files
-  of a station's project folder; the tree's names (`tickets/`, `tickets.toml`, `.memlog.md`, `initiative-*.md`,
-  `rekey-*.md`, a run folder's document named for its folder) are conventional; the v6 epics file and sprint ledger
-  no longer are.
 - **The finding line** leads with the subject (`_finding`'s message is `<subject>: <detail>`), and a document's
   subject is its path from the repository root.
 - **A plan as a writer** is cited `<station>:<epic>.<story>` (the agy-smoke row cites `marshal:136.2`) and resolved
@@ -138,12 +105,11 @@ and knows the ticket tree's shapes by dated rules, each naming its writer. No so
 **Always:** reach the store through `sources/store.py`; show each new or restated test red first; read every verdict
 from its exit code; keep every check code other readers parse.
 
-**Never:** edit a `SPEC.md`, a memlog, a ledger, a `tickets.toml`, the conda-forge-expert test or a Dream; edit any
+**Never:** edit a the initiative ticket, a memlog, a ledger, a `tickets.toml`, the conda-forge-expert test or a Dream; edit any
 file under `_bmad-output/` but this plan; reach the network.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.8 holds them.
 
 ## Binding
 
@@ -159,14 +125,7 @@ test; `lint-types`; the planning-store guard; the retired-path guard; the two cr
 
 ## Result
 
-Built on `v7-w2-doctor-h` from `9c5ec7258a`. Commits, in order: `ea1db9dbb4` (render config: the three layers v7
-merges), `1f65824c66` (shelf: the store and `backlog` allowed), `af16683cf6` (live-proof catalog through the adapter),
-`8a8d67c942` (`docs_station_verify.py` through the resolver), `5fc18a110c` and `ab50b165c2` (hygiene over the
-store's initiatives), `b7ccb99789` (drift check: the ticket tree's shapes, the documents in marshal's initiative, the
-subject in the line; the reference copy; the Tier-3 meta-test), `f2fe61f61b` (guard baseline), `d19170d680`
-(dispatch test on a kit store; the oracle's gap list loses three codes), `36c2e7f8de` (adapter: `tickets_script_rel`),
-`9033bd3774` (the writer column takes it), `cac91919ef` (v6 path guard pruned), `ad7be7e056` (a package-half path
-composed through the resolver), `1c035d63d7` (types for mypy).
+Built on `v7-w2-doctor-h` from `9c5ec7258a`.
 
 Each Then, its test, its red log (`/home/rxm7706/.cache/pyforge-wave2-work/lane-doctor-h/`):
 - every file of a fixture initiative classified, no `uncovered`: `test_sources_factory.py::
@@ -198,23 +157,9 @@ The And: `bmad-drift-check`, `bmad-output-hygiene-check`, `docs-shelf-occupancy-
 (`final-cfe-integrity.log`); the guard's baseline loses every row of these files except the three `sprint-status`
 rows of the first deferral (the baseline holds 16 constants in 12 rows, from 188 in 26).
 
-Bar, by failing test id against `9c5ec7258a` (doctor's two halves: start 102 ids, final 93; the unit half 3127 passed,
-0 failed): no new id; repaired nine: the three Tier-3 meta-test ids, `test_live_sources_docs_shelf::test_live_repo_gather_is_clean`,
-`test_live_sources_hygiene::test_live_repo_the_orphans_story_30_4_cited_stay_cited_by_their_records`, the three
-`test_live_sources_live_proof_surfaces` ids, and
-`test_live_hygiene_definitions::test_is_hollow_sprint_status_false_for_the_live_sprint_status_ledger` (restated as
-`..._for_the_archived_sprint_status_ledger`, reading doctor's `archive-v6/`). The 88 `test_public_contract` ids are
-Story 83.12's; `test_check_speed_budget`, `test_live_cutover_ledger`, `capability_effect_caller_reach`,
-`chain_source_spec_resolution` and `one_chain` were red at the start and are not this Story's. `tests/scripts` in
-`pyforge-ci`: the same three ids as at the start. `scripts-lib-test`: 13 ids, each red on a clone of the start commit.
-`lint-types` exits 0; the planning-store guard passes; `ad_citation_check.py` and `v6_planning_path_check.py` exit 0;
-the fold's `--repair` changes nothing. Core's exclusions ratchet passes; steward's trigger map fails the seven ids it
-failed at the start, and one of its lines now names this Story's meta-test (the root handoff below).
+Core's exclusions ratchet passes; steward's trigger map fails the seven ids it failed at the start, and one of its
+lines now names this Story's meta-test (the root handoff below).
 
-Restated tests (each stated a v6 fact the move made false): the factory suite's fixture builds marshal's initiative
-with the kit and reads its documents there; the hygiene suite's fixtures are kit-built stores of real stations;
-`test_sources_dispatch.py`'s hygiene store; the oracle's gap list loses `hollow-sprint-status`, `readme-placeholder`
-and `stale-dream-status`, which the hygiene tests now name (ceiling 22 to 19).
 
 Texts for the lead (none edited here):
 - `contract.md:447`, current: `| \`bmad-drift\` | \`_bmad-output/projects/pyforge-marshal/\` (\`.sync-baseline.json\`,
@@ -222,10 +167,6 @@ Texts for the lead (none edited here):
   initiative folder (its living documents and ticket tree, \`SYNC-RUNBOOK.md\` once it moves there), the project folder
   beside its Tier-3 folder (\`.sync-baseline.json\`, \`SYNC-RUNBOOK.md\` until then) and the Tier-3 folder it classifies;
   the capability id map (a Spec's companion folder); ...` (the rest of the row unchanged).
-- `contract.md:448`, current: `every project under \`_bmad-output/projects/\` (tests, \`sprint-status.yaml\`,
-  \`README.md\`, files outside \`hygiene_definitions\`' allow-list); \`docs/dreams/\``; proposed: `every initiative
-  of the planning store, and each station's project folder beside its Tier-3 folder (tests, each entry's plan status,
-  \`README.md\`, files outside \`hygiene_definitions\`' allow-list, \`archive-v6/\` excepted); \`docs/dreams/\``.
 - `contract.md:354`, current: `| \`sources/hygiene.py\` | \`_check_hollow_sprint_status\` | ...`; proposed: the same row
   with \`_check_hollow_plan_status\`.
 - `contract.md:458`, current: `\`_bmad/config.toml\`, \`_bmad/config.user.toml\`, \`_bmad/custom/config.toml\`,
@@ -240,8 +181,6 @@ Texts for the lead (none edited here):
 - Root handoff for `ROOT_HANDOFF_INPUTS` (steward's trigger map): `src/shared/packages/pyforge-doctor/tests/meta/
   test_bmad_drift_tier3_marshal_shapes.py` hands the repository root to `pyforge.core.ticket_tree.read_statuses` (it
   reads marshal's initiative ticket tree to resolve the `marshal:136.2` writer).
-- Surface reconcile for spec-pyforge-doctor: `sources/store.py` (adapter extension), `tests/meta/
-  test_package_half_is_the_oracle.py`, `tests/unit/test_sources_dispatch.py`, `scripts/v6_planning_path_baseline.toml`.
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 

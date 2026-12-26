@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-one-opt-in-switch-and-github-authenticates-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py
 deferred: []
@@ -124,7 +123,7 @@ network.
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-66 (FR-74), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data).
-- Epic 36 / Story 36.1 in `planning-artifacts/epics.md`.
+- Epic 36 / Story 36.1 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -147,7 +146,7 @@ network.
   keeps it, and a store no refresh has reached reads "not yet populated". The suite pins
   `pyforge.atlas.basilisk_population` off in `tests/conftest.py` (dev reads it on), like Story 35.1's flag.
 
-## Criteria from v6 epics.md (Story 36.1)
+## Criteria (Story 36.1)
 
 As the vulnerability pipeline,
 I want the public Basilisk package listing refreshed on every run, and driver nodes to query Basilisk for the conda PURL population and fetch details for matched advisories under the opt-in,
@@ -162,6 +161,6 @@ So that the listing fills unattended and the three Basilisk datasets fill once t
 **And** with the opt-in and a Basilisk token in `PYFORGE_ATLAS_BASILISK_TOKEN`, a live run's population equals `core_packages_enumerated`'s row count (operator-attended; no token exists today) (amended 2026-11-01 in place: the population is ≈ the distinct non-null `conda_name` count of `core_packages_enumerated`, one PURL per conda name, as ATLAS-CAP-66 and `live-sources.md` read since the EGM audit's re-derive, ATL-M-Z5, ATL-M-D5)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-74` (FR-74). Restored on the evidence of `archive-v6/epics.md` line 2761: spec-pyforge-atlas CAP-66 (FR-74).
+The entry covers `ATLAS-REQ-74` (FR-74).

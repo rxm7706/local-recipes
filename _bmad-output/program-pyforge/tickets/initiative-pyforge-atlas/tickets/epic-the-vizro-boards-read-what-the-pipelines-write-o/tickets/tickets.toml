@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "37-1-the-dashboard-reads-the-data-root-kedro-writes"
+ledger_key = "37-1-the-dashboard-reads-the-data-root-kedro-writes"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-CAP-63"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-2-the-pages-vizro-export-builds-the-public-atlas-data-first"
+ledger_key = "37-2-the-pages-vizro-export-builds-the-public-atlas-data-first"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-3-the-seed-gap-version-download-and-distribution-boards-read-their-datasets"
+ledger_key = "37-3-the-seed-gap-version-download-and-distribution-boards-read-their-datasets"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-4-behind-upstream-whodepends-live-catalog-coverage-and-the-universe-sbom-boards-fill"
+ledger_key = "37-4-behind-upstream-whodepends-live-catalog-coverage-and-the-universe-sbom-boards-fill"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-5-the-cve-watcher-reads-a-vulnerability-history"
+ledger_key = "37-5-the-cve-watcher-reads-a-vulnerability-history"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-6-the-release-cadence-reads-per-version-upload-times"
+ledger_key = "37-6-the-release-cadence-reads-per-version-upload-times"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-7-the-find-alternative-scores-candidates-for-archived-packages"
+ledger_key = "37-7-the-find-alternative-scores-candidates-for-archived-packages"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-8-the-export-purls-lists-the-purl-artifacts"
+ledger_key = "37-8-the-export-purls-lists-the-purl-artifacts"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-9-the-mapping-gap-classifies-the-unmapped-packages"
+ledger_key = "37-9-the-mapping-gap-classifies-the-unmapped-packages"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-10-the-bootstrap-index-health-reports-each-catalog-entry-s-freshness"
+ledger_key = "37-10-the-bootstrap-index-health-reports-each-catalog-entry-s-freshness"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["ATLAS-CAP-63", "ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "37-11-a-board-s-note-reads-data-gap-only-where-data-is-missing"
+ledger_key = "37-11-a-board-s-note-reads-data-gap-only-where-data-is-missing"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["ATLAS-CAP-63"]
 after = ["34.12"]
 hitl = false
 risk = "low"
-v6_key = "37-12-the-pages-data-build-keeps-its-last-good-copies-between-runs"
+ledger_key = "37-12-the-pages-data-build-keeps-its-last-good-copies-between-runs"
 
 [[entry]]
 id = 13
@@ -154,4 +154,4 @@ covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
 after = ["37.5", "37.12"]
 hitl = false
 risk = "low"
-v6_key = "37-13-the-cve-watcher-marks-an-earlier-run-s-diff-stale"
+ledger_key = "37-13-the-cve-watcher-marks-an-earlier-run-s-diff-stale"

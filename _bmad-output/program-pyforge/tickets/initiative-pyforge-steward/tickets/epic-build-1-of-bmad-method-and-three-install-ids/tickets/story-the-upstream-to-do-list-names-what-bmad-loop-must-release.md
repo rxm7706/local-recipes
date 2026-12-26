@@ -14,7 +14,7 @@ risk: low
 
 ## Description
 
-The upstream to-do list gains one item: bmad-loop's module record, on its `main`, requires the skill `bmad-build-auto`, which the estate dropped. The item says the fix is the project's own, what the estate holds meanwhile (three skills at `v0.13.2`, no module record) and what it does when a release lifts the requirement.
+The item says the fix is the project's own, what the estate holds meanwhile (three skills at `v0.13.2`, no module record) and what it does when a release lifts the requirement.
 
 ## Requirements
 

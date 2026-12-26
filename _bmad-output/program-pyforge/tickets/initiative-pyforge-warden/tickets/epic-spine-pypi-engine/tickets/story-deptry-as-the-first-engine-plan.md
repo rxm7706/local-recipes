@@ -9,12 +9,11 @@ final_revision: 'c509c18fa3'  # dev 3e9f0bcf1e + independent Opus review cycle (
 review_loop_iteration: 1
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/planning-artifacts/architecture.md'
   - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/implementation-artifacts/epic-1-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-3-deptry-as-the-first-engine.md); this is the ORIGINAL spec, not an epics.md regeneration. Promoted to tracked planning-artifacts/specs/ for durability. -->
+<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-3-deptry-as-the-first-engine.md); this is the ORIGINAL spec, not an tickets.toml regeneration. Promoted to tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ for durability. -->
 
 <intent-contract>
 
@@ -93,7 +92,7 @@ warnings: [oversized]
 
 **Acceptance Criteria:**
 
-*(Story 1.3 ACs from epics.md, preserved verbatim — the contract of record.)*
+*(Story 1.3 ACs from tickets.toml, preserved verbatim — the contract of record.)*
 
 **Given** a PyPI project with a missing/unused dependency, **When** I run `scan .`, **Then** deptry runs via `_engine_env()` (temp-file output, `NO_COLOR=1`, `stdin=DEVNULL`, argv-only) and its DEP001–005 findings land in the `ResolvedInventory` (FR8, and FR4 native-parser delegation). **And** deptry's exit code is **never** the gate — the verdict reads report content.
 
@@ -166,7 +165,7 @@ Status: done
 
 **Residual risks:** deptry's env-coupled classification (D1) and the `deps_assessed=inventory.count` coverage proxy (D2) are honesty limitations bounded to later stories (1.7 no-scan guard / 1.9 discovery) and do NOT affect the 1.3 exit-code gate (driven by findings/status, not coverage). Coverage over-claim on fully-`exclude`d source can read as `clean`/exit 0 — the same class as 1.2's no-scan gap, explicitly owned by Story 1.7.
 
-## Criteria from v6 epics.md (Story 1.3)
+## Criteria (Story 1.3)
 
 As a **PyPI-world developer**,
 I want deptry wired in as the first real engine so my project's hygiene findings surface,
@@ -181,8 +180,8 @@ So that I get dependency-hygiene results from one command.
 
 **Given** a project with a `[tool.deptry]` config, **When** scanned, **Then** those ignores are honored (FR9). **And** the C0c socket-deny gate holds (deptry runs with no egress). **And** DEP005's actual semantics are **verified against the pinned deptry range** (the pinned-contract label "unused-dev" may itself be wrong) and a DEP005 → `warn` row is added to the ConfigLoader hygiene policy table (added 2026-07-12).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-4` (FR-4), `WARDEN-REQ-8` (FR-8) and `WARDEN-REQ-9` (FR-9). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-4` (FR-4), `WARDEN-REQ-8` (FR-8) and `WARDEN-REQ-9` (FR-9).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4`. Restored: `WARDEN-CAP-4` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-8`, `WARDEN-REQ-9`, whose line's arrow names `WARDEN-CAP-4`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 1.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4`.

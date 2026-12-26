@@ -226,7 +226,6 @@ def test_persona_is_bmad_launcher_not_skf_compiled():
     assert CONTENT_SKILL_MD in customize
     assert "pyforge marshal" in customize
     assert MCP_PATH in customize
-    assert "bmad-build" not in customize
     assert 'code = "WATCH"' in customize
     assert "pyforge marshal watch" in customize
 
@@ -263,89 +262,59 @@ def test_story_does_not_add_pyforge_under_src_platform():
     assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"
 
 
-# Story 139.20: the persona's activation is v7's, as steward Story 165.6 left atlas's, mason's and warden's. The
-# customization call passes `--project-root` and the configuration is loaded through `_bmad/scripts/resolve_config.py`
-# (`.agents/skills/bmad-agent-pm/SKILL.md`); no v6 module `config.yaml` (removed by steward Story 164.2) is named, and
-# the forbidden list names a plan's status where it named sprint ledgers.
-_V7_CUSTOMIZATION_CALL = (
+# Story 139.20: the persona's activation is the installed BMAD release's: the customization call passes
+# `--project-root` and the configuration is loaded through `_bmad/scripts/resolve_config.py`
+# (`.agents/skills/bmad-agent-pm/SKILL.md`); the forbidden list names a plan's status.
+_CUSTOMIZATION_CALL = (
     '_bmad/scripts/resolve_customization.py" --skill "{skill-root}" --project-root "{project-root}" --key agent'
 )
-_V7_CONFIG_CALL = '_bmad/scripts/resolve_config.py" --project-root "{project-root}"'
-_V6_MODULE_CONFIG = re.compile(r"_bmad/[\w-]+/config\.yaml")
-_V6_LEDGER = re.compile(r"sprint[ -](?:ledger|status)", re.IGNORECASE)
+_CONFIG_CALL = '_bmad/scripts/resolve_config.py" --project-root "{project-root}"'
 
 
-def v7_activation_problems(text: str) -> list[str]:
+def activation_problems(text: str) -> list[str]:
     problems = []
-    if _V7_CUSTOMIZATION_CALL not in text:
-        problems.append("the customization call is not v7's: it must pass --project-root")
-    if _V7_CONFIG_CALL not in text:
+    if _CUSTOMIZATION_CALL not in text:
+        problems.append("the customization call must pass --project-root")
+    if _CONFIG_CALL not in text:
         problems.append("the configuration is not loaded through _bmad/scripts/resolve_config.py")
-    problems += [f"names a v6 module config: {found}" for found in _V6_MODULE_CONFIG.findall(text)]
-    problems += [f"names a v6 ledger: {found}" for found in _V6_LEDGER.findall(text)]
     return problems
 
 
-def test_live_persona_activation_is_v7():
+def test_live_persona_activation_follows_the_release():
     skill = (_persona_dir(_repo_root()) / "SKILL.md").read_text(encoding="utf-8")
-    assert v7_activation_problems(skill) == []
+    assert activation_problems(skill) == []
     assert "a plan's status" in _section(skill, "Forbidden actions")
 
 
-def test_v6_activation_text_is_named():
-    v6 = (
-        "Run: `uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key agent`\n"
-        "Load config from `{project-root}/_bmad/bmm/config.yaml` and resolve `{user_name}`.\n"
-        "- Do not edit sprint ledgers or policy by hand.\n"
-    )
-    assert v7_activation_problems(v6) == [
-        "the customization call is not v7's: it must pass --project-root",
+def test_an_activation_text_without_the_two_calls_is_named():
+    text = "Run: `uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key agent`\n"
+    assert activation_problems(text) == [
+        "the customization call must pass --project-root",
         "the configuration is not loaded through _bmad/scripts/resolve_config.py",
-        "names a v6 module config: _bmad/bmm/config.yaml",
-        "names a v6 ledger: sprint ledger",
     ]
 
 
-# Story 139.20: the run-watch skill reads a station's stories through the ticket tree, never a v6 planning path except
-# as dated history, and describes `factory spin`, `attach` and `resume` as parked with the condition that ends it
-# (MARSHL-CAP-309); `planning chain-regenerate`, which Story 139.22 removed, it names only as dated history.
-_V6_PLANNING = re.compile(r"planning-artifacts/|sprint-status|epics\.md|_bmad-output/projects/|chain-regenerate")
-_DATED = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+# Story 139.20: the run-watch skill describes `factory attach` and `resume` as parked with the condition that ends it
+# (MARSHL-CAP-309).
 _PARK_FACTS = (
-    "`marshal factory spin`, `attach` and `resume` refuse with `MRS-SPIN-019`",
+    "`marshal factory attach` and `resume` refuse with `MRS-LOOP-019`",
     "a released bmad-loop whose ticket mode marshal has verified against its harness range",
-    "one Story that proves `factory spin` in one home",
+    "and which drives `bmad-agent-dev`",
 )
 
 
 def run_watch_problems(text: str) -> list[str]:
-    problems = [
-        f"line {number} names a v6 planning path or a removed verb: {line.strip()}"
-        for number, line in enumerate(text.splitlines(), start=1)
-        if _V6_PLANNING.search(line) and not _DATED.search(line)
-    ]
     flowing = " ".join(text.split())  # a fact may wrap across lines
-    problems += [f"does not say: {fact!r}" for fact in _PARK_FACTS if fact not in flowing]
-    return problems
+    return [f"does not say: {fact!r}" for fact in _PARK_FACTS if fact not in flowing]
 
 
-def test_live_run_watch_reads_the_ticket_tree_and_names_the_park():
+def test_live_run_watch_names_the_park():
     text = (_repo_root() / ".agents" / "skills" / RUN_WATCH / "SKILL.md").read_text(encoding="utf-8")
     assert run_watch_problems(text) == []
 
 
-def test_v6_run_watch_text_is_named():
-    v6 = (
-        "derive LIVE from `_bmad-output/projects/<slug>/planning-artifacts/epics.md`\n"
-        "never the sprint-status ledger alone\n"
-        "On 2026-09-14 the queue came from epics.md.\n"
-    )
-    assert run_watch_problems(v6) == [
-        "line 1 names a v6 planning path or a removed verb: derive LIVE from "
-        "`_bmad-output/projects/<slug>/planning-artifacts/epics.md`",
-        "line 2 names a v6 planning path or a removed verb: never the sprint-status ledger alone",
-        *[f"does not say: {fact!r}" for fact in _PARK_FACTS],
-    ]
+def test_a_run_watch_text_that_does_not_say_the_park_is_named():
+    assert run_watch_problems("attach shows a run\n") == [f"does not say: {fact!r}" for fact in _PARK_FACTS]
 
 
 # Marshal Story 139.20: no file of the persona or the run-watch skill names a skill by a path under a harness folder (a

@@ -64,14 +64,12 @@ verdict composition or promotion scan wiring (Stories 12.2–12.5). Do not add
 - `src/platform/tests/test_deploy_verify_promotion_clean_only.py` — Story 12.1 synthetic regression (read-only; complementary).
 - `src/platform/tests/test_golden_path_promotion_verdict.py` — promotion assembly heredoc pattern to reuse.
 - `src/platform/tests/test_deploy_gates_on_promotion_verdict.py` (NEW) — WARDEN-CAP-22 integration: real scan → record → deploy verifier.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — flip 12-6 to `done`.
 
 ## Tasks & Acceptance
 
 **Execution:**
 - `src/platform/tests/test_deploy_gates_on_promotion_verdict.py` — integration tests bridging promotion assembly to deploy verifier; workflow step-order assertion.
 - `.github/workflows/platform-deploy.yml` — comment clarifying clean-only gate preserved under honest verdicts (Story 12.6).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — promote story 12-6 to `done`.
 
 **Acceptance Criteria:**
 - Given a promotion record assembled from a real scoped Warden scan whose verdict is not `clean`, when the deploy verifier runs, then it exits non-zero and stderr names the status and driver finding id.
@@ -131,7 +129,6 @@ relaxing `platform-deploy-verify-promotion.py`.
 - `src/platform/tests/test_deploy_gates_on_promotion_verdict.py` (new) — five tests: honest non-clean refusal, warn+waiver refusal, clean acceptance, promotion-script assembly drift guard, deploy workflow verifier invocation + order.
 - `.github/workflows/platform-deploy.yml` — Story 12.6 WARDEN-CAP-22 comments; verifier step name clarifies clean-only gate.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-promotion-gate-that-has-seen-what-it-ships/tickets/story-deploy-gates-on-the-verdict-preserve-the-clean-o-plan.md` (new) — story contract.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — flipped story 12-6 to `done`.
 
 **Review findings breakdown:** 7 low patches applied (shared heredoc, driver assertions, workflow run guard, script drift guard, sys.executable, skipif). 12 false/rejected. 0 deferred.
 
@@ -143,7 +140,7 @@ relaxing `platform-deploy-verify-promotion.py`.
 
 **Residual risks:** Live `python-agent-platform` closure may stay non-clean until conda→pypi mapping improves; deploy correctly refuses until then — by design.
 
-## Criteria from v6 epics.md (Story 12.6)
+## Criteria (Story 12.6)
 
 **Type:** feature • **Effort:** S • **Deps:** S-12.1 • **FR/AD:** spec-golden-path-conda-blind-spot CAP-5
 **Surface:** `scripts/platform-deploy-verify-promotion.py` (preserve, do not relax), `.github/workflows/platform-deploy.yml`
@@ -151,8 +148,8 @@ relaxing `platform-deploy-verify-promotion.py`.
 **And** `clean` is the ONLY promotable rung: a `warn` verdict is never promotable, waiver or not (the answered question). Waivers still work — they compose UPSTREAM, inside warden, turning a waived finding's contribution into `clean` — but they are never a second, deploy-side override, because exactly one consumer decides promotion
 **And** the two halves land together: the real verdict lands UNDER the gate, and the gate is never relaxed to make deploy pass
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-22`. Restored on the evidence of `archive-v6/epics.md` line 847, the archived Story's `**FR/AD:**` field: spec-golden-path-conda-blind-spot CAP-5. `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-22` (`cited_as`).
+The entry covers `WARDEN-CAP-22`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-49` (FR-49). Restored: `WARDEN-REQ-49` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-49 (`prd-pyforge-warden-2026-07-14.md` line 1361) says it shipped by Epic 12; this entry realizes `WARDEN-CAP-22`.

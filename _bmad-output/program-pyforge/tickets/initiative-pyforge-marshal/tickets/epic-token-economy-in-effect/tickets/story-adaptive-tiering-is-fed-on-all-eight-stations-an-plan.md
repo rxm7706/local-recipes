@@ -8,8 +8,8 @@ review_loop_iteration: 0
 followup_review_recommended: false
 final_revision: '7c4d3823d73acb21e1474e74d54021d584d01e53'
 context:
-  - ../../../../../../_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-adaptive-model-tiering/SPEC.md
-  - ../../../../../../_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-marshal-token-economy/SPEC.md
+  - ../../../../../../_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+  - ../../../../../../_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
 warnings: []
 deferred: []
 baseline_revision: '78fc2be72b980c64725efdb6764e1f74e57d7e32'
@@ -44,7 +44,6 @@ baseline_revision: '78fc2be72b980c64725efdb6764e1f74e57d7e32'
 
 ## Code Map
 
-- `_bmad-output/projects/pyforge-{doctor,herald,mason,scribe,steward,warden}/planning-artifacts/marshal-policy.toml` — append canonical `[model_tier_map.*]` block last; update stale "ABSENT" comment
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml:358-367` — canonical tier map to copy
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_retry.py` — add pure `apply_dispatch_retry_floor_raise` + `should_dispatch_retry_escalate`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:220-232` — extend launch model resolution with optional escalation inputs
@@ -52,12 +51,10 @@ baseline_revision: '78fc2be72b980c64725efdb6764e1f74e57d7e32'
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:1898-2022` — read-only reference for spin parity
 - `tests/unit/test_dispatch.py` — dispatch escalation integration tests
 - `tests/unit/test_dispatch_retry.py` — pure escalation unit tests (new or extend)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-11-{1,2,3}-*.md:10` — fix empty `difficulty:`
 
 ## Tasks & Acceptance
 
 **Execution:**
-- `_bmad-output/projects/pyforge-{doctor,herald,mason,scribe,steward,warden}/planning-artifacts/marshal-policy.toml` — append `[model_tier_map.heavy/medium/easy]` matching marshal — CAP-1 fleet adoption
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_retry.py` — pure floor-raise helpers — CAP-2 dispatch path
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` — escalation-aware model resolution — single owner for dispatch model pick
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` — count prior failed runs, wire escalation, journal fields — live dispatch surface
@@ -136,13 +133,9 @@ Status: done
 **Commands:**
 - `pixi run -e pyforge-marshal pyforge-marshal-test -- tests/unit/test_policy.py -k model_tier_map -v` — expected: policy composition still green
 
-## Criteria from v6 epics.md (Story 33.6)
+## Criteria (Story 33.6)
 
-**Type:** feature • **Effort:** M • **Deps:** S-33.1 • **FR/AD:** spec-adaptive-model-tiering CAP-1, **CAP-2** • FR-51 • Story 3.11, Story 3.12 • batch row **C6**
-**Surface:** `_bmad-output/projects/pyforge-{atlas,doctor,herald,mason,scribe,steward,warden}/planning-artifacts/marshal-policy.toml` (`model_tier_map`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` (`:2268-2277 _apply_retry_escalation`), `core/dispatch.py` (`:220-232 resolve_dispatch_model`), `cli/dispatch.py` (`:1400`), `core/dispatch_retry.py`, `tests/unit/**`
-**Given** CAP-1 **is** fed — 57 story specs across six stations declare a `difficulty:` and two live dispatch journals resolved `"model": "composer-2.5-fast"` — but six of eight stations carry no `model_tier_map` and journal `"model": null` (verified on mason 13.1 and steward 43.6), and **CAP-2's retry floor-raise fires only in `run_resume`** (`_apply_retry_escalation`), with no floor-raise call anywhere in `cli/dispatch.py` or `core/dispatch.py` — the live engine since ~2026-08-22 **When** the six stations gain real tier maps and the floor-raise is wired into the dispatch retry path **Then** a dispatched story on any of the eight resolves a non-null model from its declared difficulty, and a struggling retry on `factory dispatch` demonstrably runs under a stronger model than its first attempt — proven from a live dispatch journal, not a fixture
-**And** the three story specs declaring `difficulty: ''` (`spec-11-1`, `spec-11-2`, `spec-11-3`, all `:10`) are corrected or the empty value is made a lint error — `core/dispatch.py:210-218 _DIFFICULTY_RE` requires `[A-Za-z0-9_-]+`, so an empty value reads as undeclared: a declaration that looks made and is not
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-19` and `MARSHL-REQ-80` (FR-51). Restored: `MARSHL-CAP-19` from `archive-v6/epics.md` line 5266 (Story 33.6's `**FR/AD:**` line: `spec-adaptive-model-tiering CAP-1`); `MARSHL-REQ-80` from `archive-v6/epics.md` line 5266 (Story 33.6's `**FR/AD:**` line: `FR-51`).
+The entry covers `MARSHL-CAP-19` and `MARSHL-REQ-80` (FR-51).

@@ -38,4 +38,3 @@ Wave E adds no new verify gate (§ 2.5 assigns it none); its stories verify agai
 
 ## Notes
 
-- Converted from v6 `## Epic 6` (ledger key `epic-6`: done).

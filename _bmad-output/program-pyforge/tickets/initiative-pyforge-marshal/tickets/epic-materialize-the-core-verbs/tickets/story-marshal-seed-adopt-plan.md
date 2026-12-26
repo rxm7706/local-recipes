@@ -335,7 +335,7 @@ subtle git-state-timing logic worth a second independent read.
 
 - frontmatter `status` `in-review` → `done` (ledger row `10-6-marshal-seed-adopt: done`).
 
-## Criteria from v6 epics.md (Story 10.6)
+## Criteria (Story 10.6)
 
 As a team with a working repository,
 I want the model layered on without disturbing what already runs,
@@ -362,6 +362,6 @@ FR-80, FR-81, FR-82, FR-83, FR-84, FR-87, AD-60
 existing `CLAUDE.md` and a legacy convention adopts cleanly, its build-relevant files
 untouched
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-101` (FR-79), `MARSHL-REQ-102` (FR-80), `MARSHL-REQ-103` (FR-81), `MARSHL-REQ-104` (FR-82), `MARSHL-REQ-105` (FR-83), `MARSHL-REQ-106` (FR-84) and `MARSHL-REQ-109` (FR-87). Restored: `MARSHL-REQ-101` from `archive-v6/epics.md` line 2469 (Story 10.6's `**FR/AD:**` line: `FR-79`); `MARSHL-REQ-102` from `archive-v6/epics.md` line 2469 (Story 10.6's `**FR/AD:**` line: `FR-80`); `MARSHL-REQ-103` from `archive-v6/epics.md` line 2469 (Story 10.6's `**FR/AD:**` line: `FR-81`); `MARSHL-REQ-104` from `archive-v6/epics.md` line 2469 (Story 10.6's `**FR/AD:**` line: `FR-82`); `MARSHL-REQ-105` from `archive-v6/epics.md` line 2469 (Story 10.6's `**FR/AD:**` line: `FR-83`); `MARSHL-REQ-106` from `archive-v6/epics.md` line 2469 (Story 10.6's `**FR/AD:**` line: `FR-84`); `MARSHL-REQ-109` from `archive-v6/epics.md` line 2469 (Story 10.6's `**FR/AD:**` line: `FR-87`).
+The entry covers `MARSHL-REQ-101` (FR-79), `MARSHL-REQ-102` (FR-80), `MARSHL-REQ-103` (FR-81), `MARSHL-REQ-104` (FR-82), `MARSHL-REQ-105` (FR-83), `MARSHL-REQ-106` (FR-84) and `MARSHL-REQ-109` (FR-87).

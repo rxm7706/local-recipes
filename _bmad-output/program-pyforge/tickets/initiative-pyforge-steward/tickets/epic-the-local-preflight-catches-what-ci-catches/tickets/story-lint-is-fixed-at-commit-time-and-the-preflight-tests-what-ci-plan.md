@@ -140,13 +140,8 @@ and STEWRD-CAP-159 (`pr-preflight` runs the lanes CI selects).
 Built 2026-12-20 on branch `preflight-parity-2026-12-20` (cut from `closeout-2026-12-20` at `db2dc76f0a`, the Dream
 entry's commit); not pushed. `done` is marshal's.
 
-**Planning** (`6d4b0e9576`): the decision entry, two self-validate events, `STEWRD-REQ-75 (FR-76)` and `STEWRD-CAP-208`
-on the ticket (`initiative-pyforge-steward.md`, after `STEWRD-REQ-74` and after `STEWRD-CAP-207`), the capability's
-section in `capabilities-pyforge-steward.md`, FR-76 in the PRD (FR-75 stays the dropped `STEWRD-REQ-74`'s), Epic 169
-with this entry (`tickets.py add`), the id-map row (`scripts/bmad_v7_fold.py --append-row STEWRD-CAP-208`, exit 0, one
-nine-line row) and the ledger row (`pyforge steward cutover plan --append`, exit 0, `1 added`; set to `B-only` with a
-rule-7 note, as STEWRD-CAP-206 and -207 are). The append's YAML round trip exposed STEWRD-CAP-205's unquoted note, whose
-text after ` #2568` YAML read as a comment; the note is quoted now, its text whole.
+The append's YAML round trip exposed STEWRD-CAP-205's unquoted note, whose text after ` #2568` YAML read as a comment;
+the note is quoted now, its text whole.
 
 **(a) The commit hook** (`05e638db67`). `scripts/precommit_ruff_fix.py:94` (`owner_of`) takes each owner from
 `scripts/lint_types.py` (loaded from beside it); `:129` (`find_ruff`) looks in the checkout's, then the primary

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-1-define-the-boring-semantic-layer-bsl-models"
+ledger_key = "5-1-define-the-boring-semantic-layer-bsl-models"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-2-build-the-vizro-dashboard-port-the-28-clis-to-pages"
+ledger_key = "5-2-build-the-vizro-dashboard-port-the-28-clis-to-pages"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["ATLAS-REQ-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-3-integrate-vizro-ai-expose-the-nl-interface-as-an-mcp-tool"
+ledger_key = "5-3-integrate-vizro-ai-expose-the-nl-interface-as-an-mcp-tool"

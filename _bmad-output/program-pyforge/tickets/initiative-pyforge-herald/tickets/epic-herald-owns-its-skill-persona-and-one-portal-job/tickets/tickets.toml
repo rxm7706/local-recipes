@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = ["16.1"]
 hitl = false
 risk = "low"
-v6_key = "17-1-skf-domain-skill-and-bmad-persona-for-herald"
+ledger_key = "17-1-skf-domain-skill-and-bmad-persona-for-herald"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["17.1"]
 hitl = false
 risk = "low"
-v6_key = "17-2-first-portal-slice-deck-status-for-one-slug"
+ledger_key = "17-2-first-portal-slice-deck-status-for-one-slug"

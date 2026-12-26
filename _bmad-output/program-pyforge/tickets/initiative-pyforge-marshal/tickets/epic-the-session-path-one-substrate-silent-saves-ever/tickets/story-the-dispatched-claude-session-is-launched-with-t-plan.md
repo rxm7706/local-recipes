@@ -72,7 +72,7 @@ Hand-driven 2026-09-20 in the fleet PR with scribe 19.3.
 **Residual risks:** none from this change.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 46.11)
+## Criteria (Story 46.11)
 
 As a fleet operator dispatching a story to Claude Code,
 I want the launch to pass `--settings` pinning the `agents-md` mod to `claude-md-and-agents-md`,

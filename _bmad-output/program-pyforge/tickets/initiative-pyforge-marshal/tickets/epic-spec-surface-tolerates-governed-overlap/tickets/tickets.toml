@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 42.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-242"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "42-1-a-co-governed-file-is-clean-when-any-one-of-its-governing-specs-reconciled-it"
+ledger_key = "42-1-a-co-governed-file-is-clean-when-any-one-of-its-governing-specs-reconciled-it"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-243"]
 after = ["42.1"]
 hitl = false
 risk = "low"
-v6_key = "42-2-overlap-tolerance-narrows-a-false-positive-without-widening-what-counts-as-reconciled"
+ledger_key = "42-2-overlap-tolerance-narrows-a-false-positive-without-widening-what-counts-as-reconciled"

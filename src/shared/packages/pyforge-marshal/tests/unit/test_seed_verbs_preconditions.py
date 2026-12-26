@@ -470,9 +470,9 @@ def test_rung_4_and_the_write_primitive_agree_under_a_symlinked_ancestor(clean_r
         ) == rung_4_refuses, target_path
 
 
-def test_rung_4_refuses_the_planning_artifacts_directory_node(clean_repo):
-    """Story 82.11 (DW-FU-7-5-5): ``**/planning-artifacts/**`` matched only
-    what sat UNDER the directory."""
+def test_rung_4_refuses_the_directory_node_itself(clean_repo):
+    """Story 82.11 (DW-FU-7-5-5): ``**/implementation-artifacts/**`` refuses
+    the directory as well as what sits UNDER it."""
     (clean_repo / "_bmad-output" / "projects" / "demo" / "implementation-artifacts").mkdir(parents=True)
     (clean_repo / "_bmad-output" / "projects" / "demo" / "implementation-artifacts" / "PRD.md").write_text(
         "x", encoding="utf-8"

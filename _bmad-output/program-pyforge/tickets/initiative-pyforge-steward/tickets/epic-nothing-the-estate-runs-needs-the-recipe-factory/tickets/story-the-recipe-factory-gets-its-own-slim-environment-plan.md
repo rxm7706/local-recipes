@@ -27,10 +27,9 @@ surface:
   - '.claude/skills/conda-forge-expert/tests/meta/test_refresh_wave_wiring.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_pixi_task_names_one_per_environment.py'
   - 'docs/foundry/sbom-gaps.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-pinning-is-read-from-the-running-prefix.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-nothing-the-estate-runs-needs-the-recipe-factory/tickets/story-the-recipe-factory-gets-its-own-slim-environment-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - .claude/skills/conda-forge-expert/SKILL.md
 warnings: []
@@ -61,7 +60,7 @@ Ledger key: `159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-
 **Never:**
 - Never carry `conda-smithy`, `google-cloud-bigquery`, `appthreat-vulnerability-db`, `dagster`, `transformers`, `llama.cpp` or `wagtail` in `cfe`.
 - Never lower a pin or add a hold to make the solve pass.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -93,7 +92,7 @@ Ledger key: `159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-
 - 2026-12-03, the independent review: it read `cfe` at about 2,041 MiB with `du -sm` (allocated blocks); `du -sb` reads 2,000,693,090 bytes (1.86 GiB) after the suites ran in it. Both are under the 2.5 GiB bound.
 - 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.
 
-## Criteria from v6 epics.md (Story 159.2)
+## Criteria (Story 159.2)
 
 As a maintainer who builds and lints conda-forge recipes,
 I want one slim environment, composed by feature name, that carries the factory and its regression net,
@@ -102,12 +101,12 @@ So that a recipe task, the full CFE net and the recipe MCP server run without th
 **Type:** chore • **Effort:** L • **Deps:** 159.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-188 (the environment and its tasks), spec-pyforge-steward STEWRD-CAP-190 (the pinning) and spec-pyforge-steward STEWRD-CAP-187 (the window's refusal); FR-61, FR-62, FR-64; works with spec-pyforge-steward STEWRD-CAP-5, STEWRD-CAP-151 and STEWRD-CAP-175, and with `spec-pyforge-mason`; no AD moves
 **Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
 **Surface:** `pixi.toml` (the `cfe` and `cfe-tasks` features, the `cfe` environment, the factory's tasks moved by header rename, `conda-forge-pinning` in the `pyforge-mason` and `pyforge-guild` features, `cfe` composed into `pyforge-foundry-full`), `pixi.lock`, `environment.yaml`, `.claude/scripts/conda-forge-expert/native-build.sh`, `.claude/scripts/conda-forge-expert/cross-build.sh`, `.claude/skills/conda-forge-expert/scripts/recipe-generator.py`, `.claude/skills/conda-forge-expert/scripts/recipe_optimizer.py`, `.claude/skills/conda-forge-expert/scripts/refresh_wave.py`, `.claude/tools/conda_forge_server.py`, `scripts/load-env.sh`, `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, `tests/scripts/test_pre_shell_hook.py`, `.claude/skills/conda-forge-expert/tests/meta/test_no_redundant_python_min.py`, `.claude/skills/conda-forge-expert/tests/unit/test_recipe_optimizer.py`, `.claude/skills/conda-forge-expert/tests/unit/test_recipe_optimizer_python_floor.py`, `.claude/skills/conda-forge-expert/tests/meta/test_refresh_wave_wiring.py`, `docs/foundry/sbom-gaps.md` (the derived rows follow the move: `pin:pyarrow` leaves)
-**Given** the factory's 77 CFE, test and build tasks sit in `[feature.local-recipes.tasks]`; six files read `.pixi/envs/local-recipes/conda_build_config.yaml` (`native-build.sh`, `cross-build.sh`, `recipe-generator.py`, `recipe_optimizer.py`, `refresh_wave.py` and `conda_forge_server.py`, which reads it twice), the two shell scripts warning and the Python sites falling back to a literal default when it is absent; `pyforge-mason` and `pyforge-guild` carry no pinning package; only `feature.local-recipes` sources `.env`; three task names (`atlas-phase`, `build-cf-atlas`, `detail-cf-atlas`) are defined by both `local-recipes` and `vuln-db`; and the only hook rule that refuses a task run through `local-recipes` covers the `guild-tasks` set (`match_guild_task_via_local_recipes`)
+**Given** the factory's 77 CFE, test and build tasks sit in `[feature.local-recipes.tasks]`; six files read `.pixi/envs/local-recipes/conda_build_config.yaml` (`native-build.sh`, `cross-build.sh`, `recipe-generator.py`, `recipe_optimizer.py`, `refresh_wave.py` and `conda_forge_server.py`, which reads it twice), the two shell scripts warning and the Python sites falling back to a literal default when it is absent; `pyforge-mason` and `pyforge-guild` carry no pinning package; only `feature.local-recipes` sources `.env`; three task names (`atlas-phase`, `build-conda-forge-atlas`, `detail-conda-forge-atlas`) are defined by both `local-recipes` and `vuln-db`; and the only hook rule that refuses a task run through `local-recipes` covers the `guild-tasks` set (`match_guild_task_via_local_recipes`)
 **When** `cfe` is composed from the marshal and doctor features, `build`, `grayskull` and two features of its own (a tasks-only feature, and a dependency feature holding only what the composed features lack, today `pyarrow`; `rattler-build` and `conda-forge-metadata` are `pyforge-mason`'s own pins, which `cfe` names by composing that feature or one shared declaration and never copies, the solve re-trialled), the six files read the file from `$CONDA_PREFIX`, the tasks move by header rename with each name in one feature, `pyforge-foundry-full` composes the two new features, and the hook rule is generalised to every task a feature other than `local-recipes` owns, read live from `pixi.toml`; `conda-smithy`, `google-cloud-bigquery`, `appthreat-vulnerability-db`, `dagster`, `transformers`, `llama.cpp` and `wagtail` are not in `cfe`
 **Then** `pixi install -e cfe` from cold lands under 2.5 GiB on disk (about 1.9 GB in the trial); `pixi run -e cfe test-ci` runs; with `local-recipes` not installed, `mason recipe build` of a recipe using `${{ python_min }}` renders with the overlay in `pyforge-mason` and in `pyforge-guild`, and `pixi run -e cfe recipe-build` does in `cfe`; `conda_build_config.yaml` exists at each of the three prefixes; a test fails when a task name is defined in two features composed into one environment; `pixi run -e local-recipes <task>` is refused by the hook, with the roster's reason, for a task in `cfe-tasks` and for a moved atlas task (planted cases in `test_pre_shell_hook.py`); `sbom-gaps-check` stays green with the `pin:pyarrow` row gone
 **And** the CFE edits land as a `retro(cfe):` commit that moves the skill's `CHANGELOG.md`; `pixi.toml`, `pixi.lock` and `environment.yaml` move in one change; `cfe` joins no solve-group in this Story
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-60` (FR-61), `STEWRD-REQ-61` (FR-62) and `STEWRD-REQ-63` (FR-64). Restored on the evidence of `archive-v6/epics.md` line 11531, the archived Story 159.2's `**FR/AD:**` field: spec-pyforge-steward CAP-188 (the environment and its tasks), spec-pyforge-steward CAP-190 (the pinning) and spec-pyforge-steward CAP-187 (
+The entry covers `STEWRD-REQ-60` (FR-61), `STEWRD-REQ-61` (FR-62) and `STEWRD-REQ-63` (FR-64).

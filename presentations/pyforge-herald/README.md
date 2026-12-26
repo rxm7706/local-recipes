@@ -59,4 +59,4 @@ change.
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Herald Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 9 tables · facts 42/42 | as of `tree_commit_date` 2026-11-28; page 15,980 px at 1240 px; offline (bundled Archivo and IBM Plex Mono); Infographic Deck derived from it |
+| `PyForge Herald Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 9 tables · facts 42/42 | as of the tree `facts.yaml` records; page 16,052 px at 1240 px; offline (bundled Archivo and IBM Plex Mono); Infographic Deck derived from it |

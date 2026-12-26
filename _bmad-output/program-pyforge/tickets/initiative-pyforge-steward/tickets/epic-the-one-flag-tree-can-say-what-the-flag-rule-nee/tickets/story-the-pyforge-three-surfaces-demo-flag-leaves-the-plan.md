@@ -112,7 +112,7 @@ Type / Effort / Deps: chore / S / S-76.2.
   actuator's behaviour does not change.
 - Do not edit the done story specs `spec-26-4-…` or `spec-48-5-…`, or the Guild Dream. They keep the name as
   history.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -195,7 +195,7 @@ new ships behind a flag).
 
 **Residual:** Scoped `--write-baseline --spec …` stamps for co-governors remain for the human PR author (reconcile guard passed; baselines not stamped in this run per S-13.7).
 
-## Criteria from v6 epics.md (Story 76.4)
+## Criteria (Story 76.4)
 
 As the operator who ruled (2026-09-28, night) that the demo flag goes rather than stays as a kill switch,
 I want `pyforge.three_surfaces` removed from the one tree, and the host's FILE provider made ready without naming it,

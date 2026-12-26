@@ -16,7 +16,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-pages-deploy-workflow-is-steward-s-duct/tickets/story-the-pages-workflow-is-steward-s-and-fires-only-o-plan.md
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-herald.md
@@ -171,7 +170,7 @@ Type / Effort / Deps: feature / M / S-102.1.
 - Do not edit `docsite/**` or `docs-site/**`: the build steps are herald's tasks, called by name.
 - Do not set, move or delete a repository variable from any workflow step or test.
 - Do not weaken `stuck_rules` or drop a `review_by`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -261,7 +260,7 @@ Governance: memlog reconciles on `spec-pyforge-steward`, `_bmad-output/program-p
   rename-in-place of the `dashboard*` rows are the 2026-10-14 decisions on the Spec's memlog. The implementing session
   reads the landed Story 102.1 file first and follows it where it differs from the shape quoted here.
 
-## Criteria from v6 epics.md (Story 102.2)
+## Criteria (Story 102.2)
 
 As the operator who wants the fleet board and guild status refreshed every six hours without six deploys a day,
 I want one workflow in BMAD-METHOD `docs.yaml`'s shape — build on `pull_request` and `push`, deploy on `main` only when
@@ -272,7 +271,6 @@ one filter drives one workflow.
 **Type:** feature • **Effort:** M • **Deps:** S-102.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-168 (FR-41), extending STEWRD-CAP-166, with STEWRD-CAP-159; AD-4 (amended 2026-10-14), AD-1, AD-8; canopy:AD-11 • Dream 2026-10-13 (the Pages duct) • operator rulings 2026-10-13 (six-hourly schedule with the no-op skip)
 **Flag:** `pyforge.steward.pages_duty` (new; minted by this story: tree default off, dev on through the overlay; off, the deploy job deploys every build as today)
 **Surface:** `.github/workflows/pages.yml` (`pull_request`, the six-hourly cron, the `build.json` stamp step, the PR artifact upload, the deploy `if:`, concurrency, timeouts), `.github/workflows/docsite-check.yml` (deleted), `docs/governance/ci-surfaces.yaml` (`dashboard*` → `pages*`, `PAUSE_PAGES`, `docsite-check*` retired), `src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py` (new: `tree_hash`, `build_json`, `decide_deploy`, the flag read), `scripts/pages_build_stamp.py` (new), `scripts/pixi_version_registry.py` (the docsite-check site leaves), `tests/unit/test_preflight_selection.py` (the oracle moves to `pages.yml`), `tests/unit/test_ci_status.py` (a `pages` stuck case), `tests/unit/test_pages.py` and `test_pages_flag_states.py` (new), `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `docs/governance/flag-inventory/pyforge-steward.md`
-**Spec:** `planning-artifacts/specs/spec-102-2-one-pages-workflow-in-upstream-shape-builds-on-every-change-and-deploys-only-what-changed.md`
 **Given** Story 102.1's `pages.yml` deploying every green build on `main`, `docsite-check.yml` as a separate PR twin with its own filter, and the ruling that the status pages refresh per deploy and every six hours
 **When** `build` runs on `pull_request` and `push` with one filter and one six-hourly cron, runs `pages-check` and `docs-site-validate`, writes `build.json` (tree hash with `build.json` and the built-from footer excluded, built-from sha, run id, built at) and uploads the site as the Pages artifact on non-PR events and as the `pages-site` artifact on PRs; `deploy` runs only on `main` when `needs.build.outputs.changed == 'true'`, read by comparing the built hash with the live `<SITE_URL>/build.json` (absent reads as changed; flag off reads as changed); `docsite-check.yml` is deleted; the registry rows become `pages` (`PAUSE_PAGES`, `stuck_rules` kept), `pages.build`, `pages.deploy`, and `docsite-check*` retire
 **Then** a workflow test asserts the two identical `paths:` lists, the one cron, the deploy `if:` (fragment first, then the event and `changed` terms), `cancel-in-progress` true on `build` and false on `deploy`; `tree_hash` is byte-stable and ignores `build.json` and footer-listed files; `decide_deploy` is false only on an equal hash with the flag on; the stamp script prints `tree_hash=` and `changed=` and reads a 404 as changed; two `pages-check` builds of one tree hash equal (or the differing files are listed with reasons); `ci_surface_gates.py --check`, `pixi-version-check` and `flag-gate-check` exit 0; `test_ci_status.py` reads `stuck` for `pages` on five cancelled runs

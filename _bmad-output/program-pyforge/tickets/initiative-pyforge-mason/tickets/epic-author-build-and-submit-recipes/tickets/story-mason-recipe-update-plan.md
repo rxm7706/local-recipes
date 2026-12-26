@@ -60,7 +60,7 @@ exception, since `update` is not a ship target (AD-9/AD-11 do not apply).
 
 **Block If:** None identified -- the dispatch flag, argv shape, and default-write posture are all
 resolved below (Design Notes) from the real `recipe_updater.py`/`github_updater.py` and the
-convergent epics.md/PRD-review evidence.
+convergent tickets.toml/PRD-review evidence.
 
 **Never:**
 - No separate "check for a newer version" pre-step (e.g. wrapping `check_github_version`) -- both
@@ -181,9 +181,9 @@ convergent epics.md/PRD-review evidence.
     Degrades gracefully to a `{"success": false, "error": ...}` JSON body (AD-4), never a crash,
     but the help text overpromised. Corrected in `cli.py` to name `recipe.yaml` only and explain
     why.
-  - `[low]` `[patch]` The spec's own Design Notes cited "epics.md's Technical Decisions" for the
+  - `[low]` `[patch]` The spec's own Design Notes cited "tickets.toml's Technical Decisions" for the
     default-write quote, but that sentence lives in `epic-2-context.md`'s "Technical Decisions"
-    section, not `epics.md` (confirmed by grep) -- corrected the citation; the underlying claim
+    section, not `tickets.toml` (confirmed by grep) -- corrected the citation; the underlying claim
     was accurate, only its sourced file was wrong.
   - `[medium]` `[patch]` `--repo`/`--pre` given without `--github` were silently inert with zero
     signal to the user that their flag had no effect (matches the spec's deliberate "no error, no
@@ -233,7 +233,7 @@ independent signals all point the same direction, so this is a resolved reading,
 mutating verb accepts `--dry-run` and defaults to it **where the operation is irreversible**
 (FR-19, NFR-9)" -- `update`'s local file write is git-reversible, unlike `submit`'s
 externally-visible PR, so the spine's own qualifier excludes it from the default-dry-run set.
-(1) `epic-2-context.md`'s own "Technical Decisions" section (itself compiled from `epics.md`)
+(1) `epic-2-context.md`'s own "Technical Decisions" section (itself compiled from `tickets.toml`)
 describes `submit` and `update` with deliberately different
 mechanisms in the same sentence pair -- "`submit` defaults to dry-run... `update` shows the
 proposed diff before writing anything (default and `--dry-run`)". Listing "default" and
@@ -317,7 +317,7 @@ is newly discovered here, and neither yet has a corresponding heading in
 `deferred-work-ledger.md`/`deferred-work.md`; that gap pre-dates this session (also open for
 S-2.7/S-2.8/S-2.9) and is out of this repair's scope.
 
-## Criteria from v6 epics.md (Story 2.10)
+## Criteria (Story 2.10)
 
 As a **maintainer**,
 I want **to update a recipe to a newer upstream version and see the diff first**,
@@ -341,6 +341,6 @@ So that **I never apply a change I have not read**.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-14` (FR-14).

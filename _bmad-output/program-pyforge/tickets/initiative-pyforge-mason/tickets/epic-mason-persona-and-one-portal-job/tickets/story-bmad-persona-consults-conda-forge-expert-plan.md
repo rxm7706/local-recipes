@@ -9,7 +9,6 @@ baseline_revision: 865b95dc951c8a6de87d05bb10c8395a75da8008
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -35,7 +34,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally. `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key `11-1-persona-consults-conda-forge-expert`.
+Ledger key `11-1-persona-consults-conda-forge-expert`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -51,17 +50,17 @@ deferred: []
 
 ## Tasks & Acceptance
 
-**Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `planning-artifacts/specs/`.
+**Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 11.1 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
+Bind to tickets.toml Story 11.1 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 
 ## Review Triage Log
 
@@ -86,7 +85,7 @@ Summary: BMAD launcher `bmad-agent-mason` consults hand-authored `conda-forge-ex
 Files:
 - `.claude/skills/bmad-agent-mason/` — launcher SKILL.md, customize.toml, golden transcript
 - `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py` — station AC gates
-- `planning-artifacts/specs/spec-11-1-….md` — tracked story spec
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md….md` — tracked story spec
 
 Review: 4 low patches applied; follow-up score 4 → false.
 
@@ -99,7 +98,7 @@ Residual risks: the golden transcript is a checked event log, not a live LLM run
 **Commands:**
 - `pixi run --frozen -e pyforge-mason pyforge-mason-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 11.1)
+## Criteria (Story 11.1)
 
 As an autonomous agent,
 I want a `bmad-agent-mason` persona that consults `conda-forge-expert`,

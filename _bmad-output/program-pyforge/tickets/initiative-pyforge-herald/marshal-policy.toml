@@ -2,7 +2,7 @@
 #
 # The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
 # invocation flags, last wins. Found by convention at
-# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/marshal-policy.toml`; `marshal config --project-policy PATH`
 # still overrides the lookup.
 #
 # WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
@@ -313,7 +313,6 @@ verify_commands = [
   "docs/reference/**",
   "docs/explanation/**",
   "docs/dreams/README.md",
-  "archive/docs/dreams/pyforge-unifying-strategy-2026-08-23-topology.md",
   ".github/workflows/dashboard.yml",
   ".github/workflows/docsite-check.yml",
   "scripts/pixi_version_registry.py",
@@ -506,7 +505,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/**",
   "_bmad-output/projects/pyforge-herald/implementation-artifacts/**",
   ".github/workflows/herald-live-demo.yml",
-  "archive/.github/workflows/herald-live-demo.yml",
   ".github/actions-policy.toml",
   "scripts/pixi_version_registry.py",
   "pixi.toml",
@@ -630,7 +628,6 @@ verify_commands = [
   "docs/index.md",
   "docs/reference/github-workflows.md",
   "docs/explanation/enterprise-deployment.md",
-  "archive/docs/dreams/design-sync-loop.md",
   "src/prototype/packages/pyforge-atlas-kedro-viz/README.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -804,7 +801,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/brief-pyforge-herald-2026-08-01/brief-pyforge-herald-2026-08-01.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/implementation-readiness-report-2026-11-*.md",
   "docs/dreams/pyforge-herald.md",
@@ -860,7 +856,6 @@ verify_commands = [
 
 "54" = [  # deck pull --commit commits, and three CLI defects close (spec-pyforge-herald CAP-1, CAP-4, CAP-11, CAP-12, CAP-13, CAP-38, CAP-54; Story 54.1), added 2026-11-25
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
   "src/shared/packages/pyforge-herald/src/pyforge/herald/claims.py",
   "src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py",

@@ -8,8 +8,8 @@ difficulty: 'easy'
 story: 76-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-doctor
 surface:
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/epics.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
@@ -18,7 +18,7 @@ surface:
   - src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py
   - src/shared/packages/pyforge-doctor/tests/fixtures/chain/
-  - _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-76-2-the-burn-down-s-quick-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-burn-down-s-quick-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -48,7 +48,7 @@ Ledger key: `76-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -71,18 +71,9 @@ Ledger key: `76-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: status done. The station's quick-fix list is closed.
 
-## Criteria from v6 epics.md (Story 76.2)
+## Criteria (Story 76.2)
 
 As an operator clearing doctor's small deferred rows,
 I want each quick fix made and proved by a test,
 So that the row can close without a new capability.
 
-**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** the CAP named on each fixed row (realized, no text change); no AD moves
-**Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `scripts/bmad_drift_check.py`, `tests/scripts/test_bmad_drift_check_tier3_classify.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_deferred_work.py`, `src/shared/packages/pyforge-doctor/tests/fixtures/chain/`
-**Spec:** `planning-artifacts/specs/spec-76-2-the-burn-down-s-quick-fixes.md`
-**Given** the triage lists 5 doctor quick fixes, sorted with the worst first, each still to be re-read against the tree
-**When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
-**Then** the row is `resolved` with a resolution line dated 2026-11-29, and `doctor`'s package suite, live-tree suite and `lint-types` exit 0
-**And** a fix bigger than about 30 lines, or one that needs a ruling, a governance file, a Spec text change or an outward act, stays `open` and is named in the story spec's Spec Change Log
-**Status:** done

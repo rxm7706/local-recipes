@@ -85,7 +85,6 @@ final_revision: '09c851f4c6'
 - `src/shared/packages/pyforge-warden/` -- packaging precedent to mirror exactly (`pyproject.toml`, `pixi.toml`, `.gitignore`, `README.md` shape)
 - `pixi.toml` (root) `[feature.pyforge-warden.*]` block (~L1041-1087) -- template for the new `[feature.pyforge-scribe.*]` block; environments block (~L142-143) -- add the `pyforge-scribe` entry there
 - `docs/specs/claude-team-memory.md` Story 1 (L170-194) / Story 8 (L286-311) -- exact `.claude/memory/` scaffold + `README.md` acceptance criteria this story fulfills
-- `_bmad-output/planning-artifacts/architecture/architecture-pyforge-scribe-2026-07-25/ARCHITECTURE-SPINE.md` § Structural Seed, AD-1/2/3/5/6/7 -- binding file-tree + rules
 - `~/.claude/projects/<encoded-repo-path>/memory/*.md` (e.g. `feedback_python_test_convention.md`, `project_pyforge_warden.md`) -- ground truth for the CURRENT nested frontmatter shape
 
 ## Tasks & Acceptance
@@ -135,7 +134,7 @@ final_revision: '09c851f4c6'
 - rejected_findings (for record; not actioned):
   - `README.md`'s `d43899c1cb` citation "unrelated to team-memory rediscovery" — verified the commit; it's the one that added the now-duplicated `CLAUDE.md` §"BMAD ↔ conda-forge-expert integration" section, which is plausibly exactly the origin of the dated duplication pain. Citation is defensible, not confidently wrong.
   - `.claude/memory/README.md`'s "mechanical, never a translation" portability claim — the frontmatter schema genuinely is byte-compatible (AD-3's actual claim); differing physical file location (subdirs vs. flat prefix) is directory routing, not a field-level translation. Not confidently a defect.
-  - Tracked story-spec promotion missing from this diff — this repo's convention promotes a story spec to `planning-artifacts/specs/` *after* merge, not during dev; not yet due.
+  - Tracked story-spec promotion missing from this diff — this repo's convention promotes a story spec to `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/` *after* merge, not during dev; not yet due.
   - `MEMORY.md`'s 200-line cap asserted but not enforced in code — explicitly out of scope per the PRD's FR-2 ("no tooling gate required" in Wave 1); reviewer lacked that context.
   - `_truncate()` can split a multi-codepoint grapheme cluster mid-truncation for exotic Unicode `--text` — real but cosmetic-only (affects only the preview `description` field, not the stored body); fixing correctly needs a grapheme-cluster library, disproportionate to a v1 scaffold.
 
@@ -184,7 +183,7 @@ final_revision: '09c851f4c6'
 - frontmatter `status` `in-progress` → `done` (ledger row `1-1-package-scaffold-direct-capture-into-team-memory: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.1)
+## Criteria (Story 1.1)
 
 As a developer working in this repo,
 I want a `scribe` CLI that scaffolds the `pyforge-scribe` package and lets me capture a decision directly into `.claude/memory/`,
@@ -206,6 +205,6 @@ So that I can record a decision the moment I make it, without a separate app or 
 
 **And** no file outside `.claude/memory/` and the Scribe package's own source tree is written by this command (FR-7, AD-2).
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-1` (FR-1), `SCRIBE-REQ-2` (FR-2), `SCRIBE-REQ-7` (FR-7), `SCRIBE-REQ-8` (FR-8), `SCRIBE-REQ-14` (FR-14) and `SCRIBE-REQ-15` (FR-15). The entry's `covers` in the ticket tree names them; the v7 trace reads the plan for each id its ticket covers.

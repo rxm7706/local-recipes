@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 82.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-42", "MARSHL-REQ-43", "MARSHL-REQ-44"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-1-gate-evaluate-finds-the-real-repository-under-an-installed-package-and-never-passes-having-run-nothing"
+ledger_key = "82-1-gate-evaluate-finds-the-real-repository-under-an-installed-package-and-never-passes-having-run-nothing"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-22", "MARSHL-REQ-23", "MARSHL-REQ-31"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-2-marshal-land-keeps-a-live-run-s-branch-and-home-while-its-engine-is-alive-even-when-its-supervisor-is-dead"
+ledger_key = "82-2-marshal-land-keeps-a-live-run-s-branch-and-home-while-its-engine-is-alive-even-when-its-supervisor-is-dead"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-36", "MARSHL-REQ-37"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-3-a-landing-claims-only-committed-promotions-rejects-a-malformed-merge-template-and-stamps-only-reconciled-drift"
+ledger_key = "82-3-a-landing-claims-only-committed-promotions-rejects-a-malformed-merge-template-and-stamps-only-reconciled-drift"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-4-the-supervisor-attaches-despite-a-quarantined-launch-journals-its-spawn-and-every-stop-and-fails-closed-on-tampering"
+ledger_key = "82-4-the-supervisor-attaches-despite-a-quarantined-launch-journals-its-spawn-and-every-stop-and-fails-closed-on-tampering"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-REQ-12", "MARSHL-REQ-13", "MARSHL-REQ-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-5-budget-and-idle-signals-judge-staleness-monotonically-keep-a-story-s-breach-story-scoped-and-read-only-real-idleness"
+ledger_key = "82-5-budget-and-idle-signals-judge-staleness-monotonically-keep-a-story-s-breach-story-scoped-and-read-only-real-idleness"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-REQ-33"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-6-a-resumed-run-escalates-against-the-ceilings-it-launched-under-and-journals-before-it-rewrites-policy"
+ledger_key = "82-6-a-resumed-run-escalates-against-the-ceilings-it-launched-under-and-journals-before-it-rewrites-policy"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-7-factory-spin-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts"
+ledger_key = "82-7-factory-spin-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MARSHL-REQ-26", "MARSHL-REQ-6", "MARSHL-REQ-65"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-8-status-reads-landings-the-way-deploy-does-and-filters-findings-with-rows-and-teardown-keeps-nested-worktrees"
+ledger_key = "82-8-status-reads-landings-the-way-deploy-does-and-filters-findings-with-rows-and-teardown-keeps-nested-worktrees"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MARSHL-REQ-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-9-vcs-commit-text-is-declared-egress-and-gate-evaluate-writes-a-redacted-gate-record"
+ledger_key = "82-9-vcs-commit-text-is-declared-egress-and-gate-evaluate-writes-a-redacted-gate-record"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-10-a-parallel-wave-journals-each-member-s-own-outcome-and-refuse-predicate"
+ledger_key = "82-10-a-parallel-wave-journals-each-member-s-own-outcome-and-refuse-predicate"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["MARSHL-REQ-105", "MARSHL-REQ-107", "MARSHL-REQ-108", "MARSHL-REQ-109"
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-11-seed-apply-refuses-an-escaping-manifest-path-per-entry-and-guards-never-write-paths-through-symlinks-and-directories"
+ledger_key = "82-11-seed-apply-refuses-an-escaping-manifest-path-per-entry-and-guards-never-write-paths-through-symlinks-and-directories"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["MARSHL-REQ-105", "MARSHL-REQ-107", "MARSHL-REQ-108", "MARSHL-REQ-109"
 after = ["82.11"]
 hitl = false
 risk = "low"
-v6_key = "82-12-seed-apply-binds-a-plan-to-its-repository-refuses-a-directory-target-with-a-remedy-and-honours-a-skip-on-a-hand-edit"
+ledger_key = "82-12-seed-apply-binds-a-plan-to-its-repository-refuses-a-directory-target-with-a-remedy-and-honours-a-skip-on-a-hand-edit"
 
 [[entry]]
 id = 13
@@ -154,4 +154,4 @@ covers = ["MARSHL-REQ-134"]
 after = ["82.12"]
 hitl = false
 risk = "low"
-v6_key = "82-13-a-marker-opt-out-is-representable-for-every-artifact-accepted-by-preconditions-and-recorded-per-region"
+ledger_key = "82-13-a-marker-opt-out-is-representable-for-every-artifact-accepted-by-preconditions-and-recorded-per-region"

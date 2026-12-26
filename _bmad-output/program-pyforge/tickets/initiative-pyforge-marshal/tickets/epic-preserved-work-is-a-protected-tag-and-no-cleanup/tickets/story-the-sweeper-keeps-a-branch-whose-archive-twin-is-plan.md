@@ -14,10 +14,9 @@ surface:
   - 'scripts/worktree_sweep.py'
   - 'tests/scripts/test_worktree_sweep.py'
   - 'docs/how-to/manage-worktrees-with-bmad.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-the-sweeper-keeps-a-branch-whose-archive-twin-is-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py
   - .claude/memory/feedback/delete-an-unmerged-branch-only-after-an-archive-tag-holds-it.md
@@ -87,7 +86,7 @@ Ledger key: `87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-
 **Never:**
 - Never change `pyforge.core.preserve_refs` or its date rule.
 - Never derive a second archive name in the sweeper.
-- Never touch the text of MARSHL-CAP-287 in `SPEC.md`, and never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never touch the text of MARSHL-CAP-287 in the initiative ticket, and never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -154,7 +153,7 @@ Ledger key: `87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-
 - 2026-12-04: the round-2 review at `2d756d4bcf` (verdict FAIL: R2-B1, R2-N1, R2-N2; every round-1 finding resolved or accepted) was taken in full. R2-B1: a local twin is reused for an origin delete only at exactly the tip; one past it is refused with its extra commits counted. R2-N1: origin's own twin at a descendant counts as a hold, and the finding says to fetch that tag when this clone lacks the commit. R2-N2: `ls-remote --tags`. Three new tests, each red on `2d756d4bcf`.
 - 2026-12-04: left as it was, and named: a dry run still lists a row that `--execute` would refuse as `DELETE` (review N4), since previewing would need the content gate's full read on every dry run. The how-to says so.
 
-## Criteria from v6 epics.md (Story 87.20)
+## Criteria (Story 87.20)
 
 As the operator whose 2026-12-03 cleanup showed the sweeper crashing on a dated branch name after it had already deleted earlier rows,
 I want a twin that cannot reach origin to keep its branch with a finding, run after run, and `--retire main` to be refused,
@@ -162,7 +161,6 @@ So that no sweep deletes a branch whose tip origin does not hold, and no sweep e
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234; realized, no text change); AD-81 and AD-47 unchanged • Dream 2026-12-04 (a refused archive twin keeps its branch, and `--retire` never takes `main`) • **Flag:** none (a fix; `pyforge.marshal.preserve_refs` gates only the local-branch path it already gated) • **Operator-gated:** none (tests run against a bare `origin`; no real ref moves)
 **Surface:** `scripts/worktree_sweep.py` (`ensure_local_archive_twin`, `origin_preserve_and_archive_tags`, `tip_held_on_origin`, `write_and_push_archive_twin`, `execute_remote_deletes`, `run_retire_branches`, `verdict_for_engine_scratch`, `main`), `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
-**Spec:** `planning-artifacts/specs/spec-87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main.md`
 **Given** these defects in `scripts/worktree_sweep.py`:
 - `ensure_local_archive_twin` calls `preserve_refs.render_archive_heads_ref(branch)` outside any `try`. The grammar raises `PreserveRefNameError` for a name holding a `YYYY-MM-DD` digit run, and `write_and_push_archive_twin` catches only `PreserveGitError`. A dated branch whose tip is not on `origin/main` therefore crashes `--remote --execute`, `--retire` and (flag on) `--delete-merged-local-branches` after earlier rows are deleted and before the manifest is rewritten.
 - An existing `archive/heads/<branch>` tag that holds another commit is taken as the twin.
@@ -183,6 +181,6 @@ So that no sweep deletes a branch whose tip origin does not hold, and no sweep e
 
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9704 (Story 87.20's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

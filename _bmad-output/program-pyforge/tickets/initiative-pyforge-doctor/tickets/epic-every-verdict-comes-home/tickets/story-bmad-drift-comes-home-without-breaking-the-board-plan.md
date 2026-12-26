@@ -7,7 +7,6 @@ status: done
 authored: "spec-first, ahead of implementation (operator instruction 2026-08-09: seed -> Dream -> Spec -> code)"
 owner-dream: docs/dreams/pyforge-doctor.md
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md'
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md'
   - '{project-root}/scripts/bmad_drift_check.py'
   - '{project-root}/pyforge.doctor.sources.fleet_scan'
@@ -128,19 +127,19 @@ rather than pre-emptively.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `607007caa1` (2026-08-09, "doctor 6.8 (part 1): the Guild vocabulary gets exactly one home"); also `8b9cefcb8f` (2026-08-07, "marshal: Story 6.8 — Upstream contribution register"). Ledger row `6-8-bmad_drift-comes-home-without-breaking-the-board: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-dashboard-project-path-derivation/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-dream-to-code-model-self-verification/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-factory-console/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-sprint-status-auto-promote/.memlog.md`, `docs/dashboard/data.js`, `docs/dashboard/generate.py`, `docs/governance/guild-roster.json`, `scripts/.spec-surface-baseline.json`, `scripts/bmad_drift_check.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `607007caa1` (2026-08-09, "doctor 6.8 (part
+1): the Guild vocabulary gets exactly one home"); also `8b9cefcb8f` (2026-08-07, "marshal: Story 6.8 — Upstream
+contribution register"). Ledger row `6-8-bmad_drift-comes-home-without-breaking-the-board: done`. **Verification:**
+the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `6-8-bmad_drift-comes-home-without-breaking-the-board: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.8)
+## Criteria (Story 6.8)
 
 **Type:** change • **Effort:** M • **Deps:** S-6.6 • **FR/AD:** FR-15
 **Surface:** `sources/factory.py`, `pyforge.doctor.sources.fleet_scan`, `tests/`
@@ -154,6 +153,6 @@ that import exists
 
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 750: Story 6.8's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

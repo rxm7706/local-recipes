@@ -115,7 +115,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "cli": ["staleness-report"],
     },
     "platform_breakdown": {
-        "description": "Per-platform download breakdown from cf_atlas.",
+        "description": "Per-platform download breakdown from conda_forge_atlas.",
         "cli": ["platform-breakdown"],
     },
     "pyver_breakdown": {
@@ -123,7 +123,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "cli": ["pyver-breakdown"],
     },
     "channel_split": {
-        "description": "Per-channel download breakdown from cf_atlas.",
+        "description": "Per-channel download breakdown from conda_forge_atlas.",
         "cli": ["channel-split"],
     },
     "download_pr_artifacts": {
@@ -135,7 +135,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "cli": ["feedstock-health"],
     },
     "whodepends": {
-        "description": "cf_atlas dependency graph forward/reverse query.",
+        "description": "conda_forge_atlas dependency graph forward/reverse query.",
         "cli": ["whodepends"],
     },
     "behind_upstream": {
@@ -143,7 +143,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "cli": ["behind-upstream"],
     },
     "cve_watcher": {
-        "description": "Diff cf_atlas vuln_history snapshots over time.",
+        "description": "Diff conda_forge_atlas vuln_history snapshots over time.",
         "cli": ["cve-watcher"],
     },
     "version_downloads": {
@@ -151,7 +151,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "cli": ["version-downloads"],
     },
     "release_cadence": {
-        "description": "Release cadence trend classifier from cf_atlas Phase I.",
+        "description": "Release cadence trend classifier from conda_forge_atlas Phase I.",
         "cli": ["release-cadence"],
     },
     "find_alternative": {
@@ -167,7 +167,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "cli": ["pypi-only-candidates"],
     },
     "export_purls": {
-        "description": "Export purl + mapping artifacts from cf_atlas.db.",
+        "description": "Export purl + mapping artifacts from conda_forge_atlas.db.",
         "cli": ["export-purls"],
     },
     "universe_sbom": {
@@ -175,7 +175,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "cli": ["universe-sbom"],
     },
     "inventory_match": {
-        "description": "Match a user inventory against cf_atlas.db.",
+        "description": "Match a user inventory against conda_forge_atlas.db.",
         "cli": ["inventory-match"],
     },
     "recommend_2027": {
@@ -183,15 +183,15 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "cli": ["recommend-2027"],
     },
     "pypi_intelligence": {
-        "description": "Surface enriched PyPI candidates from cf_atlas.",
+        "description": "Surface enriched PyPI candidates from conda_forge_atlas.",
         "cli": ["pypi-intelligence"],
     },
     "package_health": {
-        "description": "Full health card for one package via detail_cf_atlas.",
-        "cli": ["detail-cf-atlas"],
+        "description": "Full health card for one package via detail_conda_forge_atlas.",
+        "cli": ["detail-conda-forge-atlas"],
     },
     "query_atlas": {
-        "description": "Ad-hoc read-only SQL against cf_atlas packages table.",
+        "description": "Ad-hoc read-only SQL against conda_forge_atlas packages table.",
         "cli": None,
     },
     "my_feedstocks": {

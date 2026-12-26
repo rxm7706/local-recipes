@@ -79,7 +79,7 @@ Type / Effort / Deps: feature / S / S-76.1.
 **Never:**
 - Do not remove a flag or file its removal story here; do not implement the Guild's gate (doctor's STEWRD-CAP-2 stories).
 - Do not add a metadata field outside the five without a Guild memlog entry (the gate reads exactly these).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -216,7 +216,7 @@ All four are `owner: steward`; `story` holds the full ledger key. `flags.json` h
 - Killing a flag (doctor's `disable_flag` sets only `state: DISABLED`) leaves its clock consistent: the check judges the rendered variant `compose` produces, never `state`. A `DISABLED` flag renders the tree's own `defaultVariant` (its overlay is ignored), so a killed, dated `pyforge.three_surfaces` still composes and `read_boolean` still reads it False. `test_flag_kill_switch.py` pins this against a copy of the shipped tree and overlay. Reading the clock off the rendered variant means a killed flag is still "ON everywhere" for the 90-day clock; whether a killed flag should stop the clock is doctor's gate's call (Story 34.3), not this story's.
 - The Guild's gate (doctor's STEWRD-CAP-2, Story 34.3) reads these five fields; it is not implemented here.
 
-## Criteria from v6 epics.md (Story 76.2)
+## Criteria (Story 76.2)
 
 As the Guild's flag gate (doctor's STEWRD-CAP-2 story),
 I want every flag in the tree to name its owner, story, creation date, the date it went ON everywhere and its cleanup date,

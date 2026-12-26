@@ -21,7 +21,7 @@ evidence:
 
 ## Epic summary
 
-- **Epics and stories.** Seven one-story epics (`epics.md` lines 11814 to 11975), each minted from a dated entry on
+- **Epics and stories.** Seven one-story epics (`tickets.toml` lines 11814 to 11975), each minted from a dated entry on
   `docs/dreams/pyforge-marshal.md` and an operator line quoted in the epic header:
   - **119** (*A challenge run past its ceiling is checked without a race*, `spec-pyforge-marshal:MARSHL-CAP-298`, fix, minted
     2026-11-21): `test_a_session_past_its_ceiling_exits_1_with_outcome_error` waits up to 2 s for its fake session's pid
@@ -57,7 +57,7 @@ evidence:
   stage root behind a symlinked temp directory. Story 126.4 (`bfa5fe8db8`) changed `dispatch_verify.py`,
   `adapters/session_group_psutil.py`, `seed/detect/findings.py` and `seed/detect/optout.py`, so marshal reads a zombie
   without `/proc` and its remedies name commands that exist. Marshal's memlog names both (entries 2387 to 2390).
-- **Evidence inventory.** Available: `epics.md`, the seven story specs, the ledger, the marshal Spec memlog (entries
+- **Evidence inventory.** Available: `tickets.toml`, the seven story specs, the ledger, the marshal Spec memlog (entries
   2386 to 2406 cover the window), the deferred-work ledger, the commits and merges, `git_evidence.py` output, and the
   acceptance commands re-run today. The Review section of `spec-125-1-...` is in the working tree and not yet committed:
   another agent is editing it on this branch now, and this retro reads it as found. Missing: the build agents' session
@@ -242,5 +242,5 @@ missing from 119.1 and 120.1 (finding 6). Story 125.1 is accepted on its branch 
 - Phase 5's `sprint_status.py update` was not run, and no `--set-action-status` transitions were written. This run
   writes no ledger or feed, so `epic-119-retrospective` to `epic-125-retrospective` stay `optional`, and the action
   items above are recorded only here.
-- The document lives at `planning-artifacts/retros/retro-pyforge-marshal-2026-11-26.md`, the station's tracked retro
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retros/retro-pyforge-marshal-2026-11-26.md`, the station's tracked retro
   home that the chain-currency sweep reads, not at the skill's default Tier-3 path.

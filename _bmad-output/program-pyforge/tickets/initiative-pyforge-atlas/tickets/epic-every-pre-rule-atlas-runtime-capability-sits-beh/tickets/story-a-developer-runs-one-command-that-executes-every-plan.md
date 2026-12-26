@@ -10,7 +10,6 @@ declared_low_risk: true
 flag-exempt: detector-or-gate   # a gate is never flagged (the Guild Spec's fidelity Constraint); read as this CAP's cover by the inventory
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
   - docs/governance/flag-inventory/pyforge-atlas.md
@@ -92,7 +91,7 @@ Summary: built and reviewed in the ATLAS-CAP-7 retrofit PR (2026-10-26).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 42.3)
+## Criteria (Story 42.3)
 
 As the operator who can turn any capability off without a redeploy,
 I want spec-pyforge-atlas ATLAS-CAP-20 (A developer runs one command that executes every check CI executes) behind one flag that defaults ON,
@@ -101,7 +100,6 @@ So that the capability keeps today's behaviour until the switch is turned, and t
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-20 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
 **Flag:** `flag-exempt: detector-or-gate` (a gate is never flagged: a flag-OFF gate is a silent green, the Guild Spec's fidelity Constraint)
 **Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `docs/governance/flag-inventory/pyforge-atlas.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-42-3-a-developer-runs-one-command-that-executes-every-check-ci-executes-sits-behind-a-kill-switch.md`
 **Given** the capability reaches a user through none: the capability is the local CI check-set and its parity gate (AD-32) and the inventory lists it with no flag
 **When** the retrofit lands
 **Then** the retrofit story is `flag-exempt: detector-or-gate` and cites spec-pyforge-atlas ATLAS-CAP-20, and the inventory reads the row as covered under the roster's `flag_retrofit_cover_exemptions`

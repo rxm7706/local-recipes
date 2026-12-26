@@ -1,7 +1,7 @@
 """Marshal's public surface, derived from the code (Story 114.3, MARSHL-CAP-304).
 
 ``tests/meta/test_public_contract.py`` compares what this module derives with the tables of ``contract.md`` beside
-``spec-pyforge-marshal``'s ``SPEC.md``, both ways. Nothing here is typed twice: every family is read from the code
+marshal's initiative, both ways. Nothing here is typed twice: every family is read from the code
 that defines it, so a verb, a flag, a tool, a key, a variable, a code or an exit code the code gains is an item the
 contract lacks until it says so.
 

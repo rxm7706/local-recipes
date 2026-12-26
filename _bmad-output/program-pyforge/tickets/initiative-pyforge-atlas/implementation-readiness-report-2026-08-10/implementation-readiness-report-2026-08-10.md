@@ -19,11 +19,11 @@ all corrections applied below.
 |---|---|---|
 | A-1 | Ledger rollups `epic-12`/`epic-13` stale; **three rollup keys absent entirely** (epic-10-retrospective — whose retro exists on disk — epic-12/13-retrospective) | **Fixed** — values + missing keys via Tier-3 + `sprint-ledger-sync` |
 | A-2 | **8 done-story specs unpromoted** (12-1..12-3, 13-1..13-5; byte-identical promotion verified by reviewer; fleet total recovered: 19) | **Fixed** + statuses normalized to the station's `shipped` convention (AUD-ATLAS-045); 3 spec-10-x files lack frontmatter entirely → re-plan item |
-| A-3 | 8 false `**Status:** backlog` lines in epics.md | **Fixed** → done |
-| A-4 | test-architecture.md scoped to "38 stories… 930 tests" vs 46/1073 (**Epics 12-13** missing) | → `bmad-document-project` at re-plan |
+| A-3 | 8 false `**Status:** backlog` lines in tickets.toml | **Fixed** → done |
+| A-4 | test-architecture.md scoped to "38 stories… 930 tests" vs 46/1073 (**Epics 12-13** missing) | → `bmad-project-context` at re-plan |
 | A-5 | Story-spec provenance: **12 full originals / 20 contract+reconstructed** per the station's own README (this report's draft said 30/32 — wrong against the record it never read) | accepted end state, recorded correctly now |
 | A-6 | **Two Spec kernels were `draft` while their decompositions were done** — `spec-kedro-org-tooling-adoption` (Epic 12) and `spec-upstream-discovery` (Epic 13): the exact defect class this batch was built to catch, live at the station whose draft report said "Spec status shipped ✓" | **Fixed** → `shipped`; their open_questions ride into the Phase 3 atlas chain |
-| A-7 | planning-artifacts/README.md stale in four counts (32-era) + broken `../../../CLAUDE.md` ref; package README declared "Story A1 scaffold" against 46/46 | **Fixed** — counts, link depth, status prose |
+| A-7 | _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/README.md stale in four counts (32-era) + broken `../../../CLAUDE.md` ref; package README declared "Story A1 scaffold" against 46/46 | **Fixed** — counts, link depth, status prose |
 | A-8 | Epics 12/13 have **no retro** (10 retro docs exist, for epics 1-10) | recorded; optional per convention, keys now say so |
 
 ## Done-claim sample (all held)

@@ -5,7 +5,6 @@ ticket: 5
 created: 2026-09-07
 baseline_revision: 7feefc1df8
 status: done
-v6_context: pyforge-steward
 review_loop_iteration: 1
 followup_review_recommended: false
 warnings: []
@@ -239,7 +238,6 @@ four (the AC's "the four dirs exist" is unconditional), not to route all four.
   - "## Utility skill routing (AD-2)" section — one new sentence: steward
     also wields `release-please` (labs; see adoption-register.md § 2, row
     46).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`
   - Row 10's "Wired 2026-09-06" cell stays `documented` (Boundaries — do NOT
     flip to `wired`; that's 46.9's job once the probe itself is fixed). No
     other cell in row 10 changes (the Verdict/Wielder/Provisioning-path/
@@ -248,7 +246,6 @@ four (the AC's "the four dirs exist" is unconditional), not to route all four.
   - § 2 rows 43-46 (`mcp-builder`/`slides-generator`/`multi-repo-git-ops`/
     `release-please`) are already correct and unchanged — they already name
     the right wielding stations and story keys.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-install-class-wiring/install-class-playbook.md`
   - Row for `bmad-labs-skills` (currently: "plugin path documented; enabled
     only with operator consent") — updated to record the consent list (the
     four names) and cite `steward provision --plugin labs --skill <name>` as
@@ -347,7 +344,7 @@ four (the AC's "the four dirs exist" is unconditional), not to route all four.
   `install-matrix.md`, the real `bmad-labs-skills` recipe + its installed
   share tree (`.pixi/envs/local-recipes/share/bmad-labs-skills/skills/`,
   confirming all 22 upstream skill dirs including the four consented ones
-  are present), and `epics.md`'s Story 46.5/46.9 text plus `epic-46-context.md`.
+  are present), and `tickets.toml`'s Story 46.5/46.9 text plus `epic-46-context.md`.
 
 ## Review Triage Log
 
@@ -486,7 +483,7 @@ findings introduced by either the original implementation or the patches.
 - **Why the roster's `installer` field is a fixed literal string rather than
   a real executable name:** every existing `[modules.<name>]` section's
   `installer` field names a real subprocess entry point
-  (`bmad-tea-install`, `bmad-cis-install`, etc.) because every existing
+  (`bmad-tea-install`, `bmad-creative-agent-director`, etc.) because every existing
   `CondaInstallBackend`/`SetupSkillBackend` module actually shells out to
   one. The plugin path shells out to nothing — it is a pure Python
   `shutil` copy, by design (Boundaries: "never `npx skills add`"). Recording
@@ -509,7 +506,7 @@ findings introduced by either the original implementation or the patches.
   `test_wired_column_agrees_with_live_pipeline_truth_for_every_row` disagree
   (register says `wired`, live probe still says `documented`) and fail —
   a real, mechanically-verified regression, not a hypothetical one. Story
-  46.9's own epics.md text confirms this is deliberately deferred to it:
+  46.9's own tickets.toml text confirms this is deliberately deferred to it:
   "each class probe observes the provisioning path the register names
   (labs: the named skill dirs and no other)".
 
@@ -595,7 +592,7 @@ low severity, recorded in frontmatter `deferred`), 0 false. Final state:
 - Final suite: `pixi run -e pyforge-steward pyforge-steward-test` →
   **1161 passed**.
 
-## Criteria from v6 epics.md (Story 46.5)
+## Criteria (Story 46.5)
 
 **Type:** feature • **Effort:** S • **Deps:** S-46.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-35 • AD-1, AD-6 • PRD suite:FR-6
 **Surface:** `steward provision --plugin labs --skill <name>` (new: the one wrapped writer for the plugin-path class, AD-1 — copies the named skill from the conda member's share tree pinned to the recipe's commit, or calls `npx skills add` pinned to that commit; never both), `.claude/skills/{mcp-builder,slides-generator,multi-repo-git-ops,release-please}`, the AD-9 roster (`[modules.labs]` listing each installed skill), `adoption-register.md` § 2, `bmad-agent-steward` (routes `release-please`), one meta-test asserting no other labs skill is present

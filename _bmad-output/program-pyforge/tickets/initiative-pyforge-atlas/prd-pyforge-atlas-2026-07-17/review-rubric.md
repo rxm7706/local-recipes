@@ -1,6 +1,6 @@
-# PRD Quality Review — cf_atlas Kedro/Dagster/DuckDB Migration
+# PRD Quality Review — conda_forge_atlas Kedro/Dagster/DuckDB Migration
 
-Reviewed against `.claude/skills/bmad-prd/assets/prd-validation-checklist.md`.
+Reviewed against `.claude/skills/bmad-agent-pm/assets/prd-validation-checklist.md`.
 Reviewed: `prd.md` + `addendum.md` (2026-07-17, unattended intake from spec v5.6).
 
 Calibration applied: this PRD was produced headless from an authoritative intake
@@ -201,7 +201,7 @@ compact journeys is appropriate for a single-operator internal platform; the
 UJs that exist are load-bearing (each is cited by the FRs that realize it,
 and UJ-5 anchors the thesis). Success metrics are operational/acceptance-shaped
 rather than user-facing, which matches the product. Brownfield references
-(legacy 1800 s `cf_atlas_core` cap, `_http.py` JFrog injection, `phase_state`
+(legacy 1800 s `conda_forge_atlas_core` cap, `_http.py` JFrog injection, `phase_state`
 table, the 28 CLIs) are specific and consistent with the repo's documented
 architecture. No over-formalization detected — if anything the restraint
 (four roles, five UJs, no invented personas) is a model for headless runs.

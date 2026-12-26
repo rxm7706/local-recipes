@@ -11,7 +11,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 
 **Ledger:** 228 story rows. 12 blocked, 216 done.
 
-**Verdict:** Epic 83 (epics.md, minted 2026-12-06) says every story is minted blocked and no story spec is minted until the operator releases the key. Stories 83.1–83.12 are that set. This report does not flip a key.
+**Verdict:** Epic 83 (tickets.toml, minted 2026-12-06) says every story is minted blocked and no story spec is minted until the operator releases the key. Stories 83.1–83.12 are that set. This report does not flip a key.
 
 ## Not done
 
@@ -30,4 +30,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 83-8-the-drift-check-and-the-hygiene-sweep-know-the-ticket-tree-s-shapes | blocked | no |
 | 83-9-the-version-drift-check-reads-the-skills-lock-and-the-module-records | blocked | no |
 
-No `SPEC.md` and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No the initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.

@@ -428,10 +428,10 @@ checks:
     profile: desktop
     class: usable
     severity: advisory
-    what: this checkout's conda-forge-expert data set exists (cf_atlas.db and cf_atlas_meta.json under .claude/data/conda-forge-expert/, which is per checkout); the files are never read.
+    what: this checkout's conda-forge-expert data set exists (conda_forge_atlas.db and conda_forge_atlas_meta.json under .claude/data/conda-forge-expert/, which is per checkout); the files are never read.
     probe:
-      - {kind: file, path: .claude/data/conda-forge-expert/cf_atlas.db}
-      - {kind: file, path: .claude/data/conda-forge-expert/cf_atlas_meta.json}
+      - {kind: file, path: .claude/data/conda-forge-expert/conda_forge_atlas.db}
+      - {kind: file, path: .claude/data/conda-forge-expert/conda_forge_atlas_meta.json}
     remedy:
       command: pixi run -e cfe bootstrap-data --profile maintainer
       who: operator

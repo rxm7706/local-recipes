@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MASON-CAP-4", "MASON-CAP-5", "MASON-CAP-7", "MASON-CAP-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-1-mason-s-package-and-the-repo-tooling-it-owns-close-their-open-deferrals"
+ledger_key = "27-1-mason-s-package-and-the-repo-tooling-it-owns-close-their-open-deferrals"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MASON-CAP-14", "MASON-CAP-17", "MASON-CAP-19", "MASON-CAP-21", "MASON
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals"
+ledger_key = "27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals"

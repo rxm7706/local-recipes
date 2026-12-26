@@ -43,8 +43,7 @@ real-packaged-manifest regression tests near the end of this file (mirroring
 itself was blocked on and now fixes: the REAL manifest's own
 ``dreams-readme`` (``docs/dreams/README.md``, ``copied-managed``,
 ``applies_to: both``) and ``starter-dream`` (``docs/dreams/<slug>.md``,
-``copied-seeded``, ``applies_to: init``-only; it stands in for the v6 specs
-README marshal Story 139.17 retired) entries no longer refuse against the
+``copied-seeded``, ``applies_to: init``-only) entries do not refuse against the
 manifest's own ``docs/dreams/*.md`` never-write glob, now that ``run_init``'s ``never_write =
 fs.NeverWrite(...)`` construction consumes Story 10.8's
 ``exempt=writable_exemptions(...)`` fix -- see ``verbs/init.py``'s own
@@ -933,8 +932,7 @@ def _entry_by_id(manifest: Manifest, entry_id: str) -> ManifestEntry:
 # both`, collides with `docs/dreams/*.md`) and `starter-dream` (`copied-seeded`,
 # `applies_to: init`-only -- `adopt`'s own equivalent test never exercises it,
 # since `_manifest_for_adopt` filters it out before `classify` ever sees it --
-# collides with `docs/dreams/*.md` too). Marshal Story 139.17 retired the v6
-# `specs-readme`, the case that collided with `**/planning-artifacts/**`.
+# collides with `docs/dreams/*.md` too).
 _WRITABLE_EXEMPTION_REGRESSION_CASES = (
     ("dreams-readme", _DREAMS_README),
     ("starter-dream", "docs/dreams/test.md"),

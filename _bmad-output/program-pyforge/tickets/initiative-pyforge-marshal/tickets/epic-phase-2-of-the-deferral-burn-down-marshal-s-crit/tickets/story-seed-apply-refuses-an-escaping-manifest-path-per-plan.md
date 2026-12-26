@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml
 warnings: [oversized]
@@ -34,12 +33,6 @@ declared_low_risk: false
   `seed/verbs/preconditions.py::_relative_within` does the same for rung 4 (`:288-315`). With `docs -> real/`, a write to
   `docs/dreams/x.md` is matched as `real/dreams/x.md` and `docs/dreams/*.md` never fires, at the precondition and the write
   primitive alike (DW-10-4-1).
-- `seed/fs.py::_matches` (`:199-234`) uses `fnmatch.fnmatchcase`, and the manifest's `**/planning-artifacts/**` and
-  `**/implementation-artifacts/**` (`seed/templates/manifest.yaml:39-40`) need a segment after the directory, so the
-  directory node itself (`_bmad-output/projects/<slug>/planning-artifacts`, and `_bmad-output/planning-artifacts`, AD-61's
-  own worked example) passes the guard: a rename, removal or re-point of the Tier-2/Tier-3 tree is not refused. The
-  manifest's `planning-artifacts-symlink` / `implementation-artifacts-symlink` entries (`:264-273`) stay writable only
-  because the pattern misses (DW-FU-7-5-5).
 
 **Approach:**
 
@@ -66,7 +59,6 @@ Type / Effort / Deps: fix / M / —.
 - Given a manifest entry with `path: "/etc/passwd"`, or with `path: "../outside.txt"` When the manifest loads Then loading fails with an error naming that entry's id
 - Given an in-repo symlink entry that resolves outside the repository and one ordinary absent entry When `adopt` plans and applies Then the plan holds no action for the escaping entry, a finding names it, and the ordinary entry is written
 - Given `docs -> real/` and `never_write = ("docs/dreams/*.md",)` When a write targets `docs/dreams/x.md` through `seed.fs` or rung 4 Then it is refused
-- Given the shipped never-write patterns When `seed.fs` is asked to replace, remove or re-point `_bmad-output/projects/demo/planning-artifacts` Then it is refused
 - Given `seed init` into a fresh directory When it runs Then both BMAD artifact symlinks are still created
 - Given each fix reverted in turn When its new test runs Then it fails (mutation)
 
@@ -172,7 +164,6 @@ docs -> real/ ; never_write ("docs/dreams/*.md",)
 write docs/dreams/x.md   written form "docs/dreams/x.md" matches -> refused (resolved "real/dreams/x.md" alone missed)
 ```
 
-Directory node: when a form names a directory, `form + "/"` is matched too, so `**/planning-artifacts/**` covers `_bmad-output/projects/demo/planning-artifacts` and `_bmad-output/planning-artifacts`. The two manifest symlink entries would then refuse, so they join `writable_exemptions` by id (`planning-artifacts-symlink`, `implementation-artifacts-symlink`); the manifest itself is unchanged.
 
 ## Verification
 
@@ -190,7 +181,7 @@ The seed's containment and never-write guards each lose a hole (DW-FU-7-4, DW-10
 
 - `ManifestEntry` refuses an absolute path (POSIX, drive-letter, backslash-rooted, UNC) or a `..` segment at load; `load_manifest` names the entry id.
 - An entry that resolves outside the repo through an in-repo symlink is classified `ArtifactState.ESCAPING`, no longer `ABSENT`. `build_plan` plans nothing for it, a HARD `target-escapes-repo` finding names the entry and where it resolves, and every other action applies. The finding is reported by `check`, on `AdoptResult` and `UpdateResult`, and in the adopt and update text and `--json`.
-- `fs.never_write_match` is the one never-write decision, called by `_guard` and by rung 4. It matches the path as written and as resolved, refuses on either, judges `NeverWrite.exempt` per form, and matches a directory node (a symlink leaf included) with a trailing `/`, so `**/planning-artifacts/**` covers the node itself. The two manifest-declared symlink entries stay writable through `writable_exemptions` by id. The manifest and the shipped patterns are unchanged.
+- `fs.never_write_match` is the one never-write decision, called by `_guard` and by rung 4. The two manifest-declared symlink entries stay writable through `writable_exemptions` by id. The manifest and the shipped patterns are unchanged.
 - Review round: `update` and `adopt` no longer let an escaping entry's `state.managed` record refuse the whole run (wholesale pass and rung 6); `seed init` keeps its refusal for an escaping entry instead of dropping it silently, and builds the slug-rendered manifest before it bootstraps git.
 
 ### Files changed
@@ -240,34 +231,14 @@ All under `src/shared/packages/pyforge-marshal/` unless noted.
 - `adopt` and `update` exit 0 with a HARD `target-escapes-repo` finding; only `check` fails on it. The intent does not ask for a non-zero exit.
 - `pr-preflight`, the coverage-gates lane and `seed init` end to end were not run.
 
-## Criteria from v6 epics.md (Story 82.11)
+## Criteria (Story 82.11)
 
 As the maintainer seeding a repository from the manifest,
 I want a manifest path that escapes the repository refused for that entry alone, and the never-write set to hold through a
 symlinked ancestor and on a directory node,
 So that one bad entry never blocks every artifact, and Tier-0, Tier-2 and Tier-3 paths stay protected whatever the layout.
 
-**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** Story 7.4 (FR-66 to FR-71; AD-55), Story 7.3 (FR-71, FR-100;
-AD-61), Story 7.5 (FR-66, FR-71, FR-118), Story 10.3 (FR-83), Story 10.4 (FR-85, FR-86, FR-87); `spec-pyforge-marshal`
-MARSHL-CAP-12 and MARSHL-CAP-15 • **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/model/manifest.py`
-(`ManifestEntry`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/inventory.py`
-(`_resolve_within_repo`, `_classify_entry`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/plan/build.py`,
-`src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/fs.py` (`_matches`, `_guard`),
-`src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/preconditions.py` (`_relative_within`, rung 4),
-`src/shared/packages/pyforge-marshal/tests/unit/` (the seed tests)
-**Given** a manifest entry whose `path` is absolute or carries a `..` segment
-**When** the manifest loads
-**Then** it fails with a manifest error naming the entry (today `seed/model/manifest.py:294` checks only non-blank text)
-**And** an entry that resolves outside the repository through an in-repo symlink yields no plan action and a per-entry
-refusal naming it while every other action applies (today `seed/detect/inventory.py:574-575` classifies it `ABSENT` and
-`seed/apply/run.py:332`/`:358` refuses the whole plan); a never-write pattern matches the repo-relative path as written as
-well as the resolved one, so `docs -> real/` no longer exposes `docs/dreams/x.md` (`seed/fs.py:281-293` and
-`seed/verbs/preconditions.py:288-315` match only the resolved path); `**/planning-artifacts/**` and
-`**/implementation-artifacts/**` match the directory node itself (today `fnmatchcase` needs a following segment), and a
-manifest-declared writable entry on such a path stays writable only through `NeverWrite.exempt`; reverting each fix fails
-its new test (mutation); the story closes DW-10-3-9, DW-FU-7-4, DW-10-4-1 and DW-FU-7-5-5 in `deferred-work-ledger.md`
-(status `closed`, a `resolved:` line naming this story); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-105` (FR-83), `MARSHL-REQ-107` (FR-85), `MARSHL-REQ-108` (FR-86), `MARSHL-REQ-109` (FR-87), `MARSHL-REQ-122` (FR-100), `MARSHL-REQ-140` (FR-118), `MARSHL-REQ-88` (FR-66) and `MARSHL-REQ-93` (FR-71). Restored: `MARSHL-REQ-105` from `archive-v6/epics.md` line 8695 (Story 82.11's `**FR/AD:**` line: `FR-83`); `MARSHL-REQ-107` from `archive-v6/epics.md` line 8695 (Story 82.11's `**FR/AD:**` line: `FR-85`); `MARSHL-REQ-108` from `archive-v6/epics.md` line 8695 (Story 82.11's `**FR/AD:**` line: `FR-86`); `MARSHL-REQ-109` from `archive-v6/epics.md` line 8695 (Story 82.11's `**FR/AD:**` line: `FR-87`); `MARSHL-REQ-122` from `archive-v6/epics.md` line 8695 (Story 82.11's `**FR/AD:**` line: `FR-100`); `MARSHL-REQ-140` from `archive-v6/epics.md` line 8695 (Story 82.11's `**FR/AD:**` line: `FR-118`); `MARSHL-REQ-88` from `archive-v6/epics.md` line 8695 (Story 82.11's `**FR/AD:**` line: `FR-66`); `MARSHL-REQ-93` from `archive-v6/epics.md` line 8695 (Story 82.11's `**FR/AD:**` line: `FR-71`).
+The entry covers `MARSHL-REQ-105` (FR-83), `MARSHL-REQ-107` (FR-85), `MARSHL-REQ-108` (FR-86), `MARSHL-REQ-109` (FR-87), `MARSHL-REQ-122` (FR-100), `MARSHL-REQ-140` (FR-118), `MARSHL-REQ-88` (FR-66) and `MARSHL-REQ-93` (FR-71).

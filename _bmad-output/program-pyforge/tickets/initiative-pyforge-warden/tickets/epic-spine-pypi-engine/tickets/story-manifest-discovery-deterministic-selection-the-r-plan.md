@@ -8,12 +8,11 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-1-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript 1b119a63-25ec-4a15-ba2a-ff6756852dd0.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript 1b119a63-25ec-4a15-ba2a-ff6756852dd0.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -27,7 +26,7 @@ warnings: [oversized]
 
 **Always:** `discover()` walks the full tree under target (sorted directory order, `.git` pruned, ~50,000-entry cap mirroring `has_adjacent_python_source`'s existing bound — cap exceeded fails closed, never a silent partial scan); the mature per-kind stat-honesty logic in `_discover_one` is reused unchanged, called once per visited directory, with each hit's path rewritten relative to the original target. Multi-manifest selection stays **union coverage** (already resolved in architecture.md: scan everything found, report per-manifest) — `recipe.yaml` + `meta.yaml` coexisting in one directory keep scanning both, unchanged. D2's split: (a) `discover()` returns empty AND `has_adjacent_python_source(target)` is true → `Status.ERROR`/exit 2, `ErrorKind.UNPARSABLE_MANIFEST`, owner=`"discovery"`, axis=`AXIS_INGESTION`; (b) empty AND no Python source anywhere → unchanged `not-applicable`/exit 0; (c) at least one manifest parses but the whole scan feeds zero rungs (no components, no engine findings, no errors) → `Status.INDETERMINATE`/exit 1 by default, driver `indeterminate:empty-extraction:<sanitized target path>`, axis `AXIS_INGESTION`; `--allow-empty` downgrades ONLY case (c)'s exit to 0 while `status` stays `indeterminate` (never `clean`/`not-applicable`) — implemented in `verdict.exit_code_for` (sole exit-code owner), never in `cli.py`. `environment.yaml` is a first-class discovered kind (mirrors the existing filename-equals-kind convention, its own `_DISCOVERED_KINDS` entry + matching routing rows + `extractor_for` branch), sharing `EnvironmentYmlExtractor`; both spellings coexisting scan both (union coverage). No new `ErrorKind` member — the enum is documented closed (only `WithholdReason`/`CveMatchLevel` are the sanctioned growable enums); case (a) reuses `ErrorKind.UNPARSABLE_MANIFEST`.
 
-**Block If:** Nothing here — every decision resolves from evidence already in the codebase (architecture.md's union-coverage resolution, the closed-`ErrorKind` invariant, `has_adjacent_python_source`'s existing bounded-walk precedent) or from epics.md's own explicit AC text, not a human judgment call.
+**Block If:** Nothing here — every decision resolves from evidence already in the codebase (architecture.md's union-coverage resolution, the closed-`ErrorKind` invariant, `has_adjacent_python_source`'s existing bounded-walk precedent) or from tickets.toml's own explicit AC text, not a human judgment call.
 
 **Never:** Do not implement `--warn-only` (a separate, broader adoption-mode downgrade — Epic 3 scope, not named by this story's ACs). Do not implement pyproject-embedded-pixi (`[tool.pixi.*]` tables inside `pyproject.toml`) extraction — deferred-work.md's own precedent for the analogous host/build-dependencies gap calls this a "routing-token-growth decision" for "a future extraction story," not a discovery patch; this story records the discovery-level decision (deferred, not silently dropped) without implementing the extractor widening. Do not add directory-exclusion heuristics beyond `.git` (no vendor/build-dir denylist — unspecified in any planning doc). Do not touch `verdict.py`'s rung order, the frozen exit-code enum `{0,1,2,130}`, or any other status's exit mapping — `exit_code_for` gains parameters, never a new rung or a changed lattice. Do not reshape `Component`/`ResolvedInventory` (frozen, 1.1) or the `ComplianceReport` schema — `resolved_scan_set` already exists as a field; this story populates it correctly, it does not add fields.
 
@@ -69,7 +68,7 @@ warnings: [oversized]
 - [ ] `deferred-work.md` -- close the `environment.yaml` item, narrow the pyproject-pixi item.
 - [ ] `test_discovery_extract_cli.py`, `test_verdict.py` -- regression coverage for every I/O-matrix row above.
 
-**Acceptance Criteria** *(epics.md story 1.9):*
+**Acceptance Criteria** *(tickets.toml story 1.9):*
 - Given a tree with multiple candidate manifests at any depth, when `scan <path>` runs, then discovery+classification+selection is total and deterministic — the same tree yields the same `resolved_scan_set` every time, and each dependency source-section still routes to its correct extractor (FR1/FR2).
 - Given the resolved scan set, when the report is emitted, then it remains the existing first-class `ResolvedInventory.resolved_scan_set` field, now correctly populated from the recursive walk (no schema change).
 - Given discovery finds nothing parseable while Python signals are present, then the run is `error`/exit 2; given candidates are found but the extraction is empty (ambiguous/partial), then the run is `indeterminate`/exit 1, never `clean` — both routed through the existing typed-error/rung machinery, never a new `ErrorKind`.
@@ -104,7 +103,7 @@ warnings: [oversized]
 - frontmatter `status` `draft` → `done` (ledger row `1-9-manifest-discovery-deterministic-selection-the-resolved-scan-set: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.9)
+## Criteria (Story 1.9)
 
 As a **maintainer with several manifests in one repo**,
 I want the tool to discover, classify, and deterministically select what it scans — and tell me what it chose,
@@ -122,6 +121,6 @@ So that a wrong-but-quiet manifest choice can never produce a false-green.
 
 **Given** a monorepo sweep with Python signals but an empty extraction, **When** `--allow-empty` is passed, **Then** the exit downgrades to 0 with `coverage: none` recorded — the status channel stays honest (never `clean`) — and without the flag the run stays fail-closed (FR22's one sanctioned empty-extraction downgrade — D2; owned here).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-1` (FR-1), `WARDEN-REQ-2` (FR-2) and `WARDEN-REQ-22` (FR-22). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-1` (FR-1), `WARDEN-REQ-2` (FR-2) and `WARDEN-REQ-22` (FR-22).

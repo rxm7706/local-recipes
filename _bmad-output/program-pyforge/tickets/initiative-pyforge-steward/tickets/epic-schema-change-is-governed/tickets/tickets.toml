@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-21", "UNIFY-CAP-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-1-liquibase-on-the-channel-operator-gate"
+ledger_key = "27-1-liquibase-on-the-channel-operator-gate"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-22", "STEWRD-REQ-24", "UNIFY-CAP-9"]
 after = ["27.1", "19.1"]
 hitl = false
 risk = "low"
-v6_key = "27-2-pre-upgrade-job-and-dml-only-app-role"
+ledger_key = "27-2-pre-upgrade-job-and-dml-only-app-role"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-REQ-23", "UNIFY-CAP-9"]
 after = ["27.2"]
 hitl = false
 risk = "low"
-v6_key = "27-3-stale-extraction-fails-ci"
+ledger_key = "27-3-stale-extraction-fails-ci"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-REQ-25", "UNIFY-CAP-9"]
 after = ["27.2"]
 hitl = false
 risk = "low"
-v6_key = "27-4-test-databases-still-migrate"
+ledger_key = "27-4-test-databases-still-migrate"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-REQ-21", "UNIFY-CAP-9"]
 after = ["27.1"]
 hitl = false
 risk = "low"
-v6_key = "27-5-the-jdbc-driver-ships-under-its-own-name"
+ledger_key = "27-5-the-jdbc-driver-ships-under-its-own-name"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["STEWRD-REQ-24", "UNIFY-CAP-9"]
 after = ["27.2"]
 hitl = false
 risk = "low"
-v6_key = "27-6-the-liquibase-job-runs-on-an-empty-database-and-reports-nothing-home"
+ledger_key = "27-6-the-liquibase-job-runs-on-an-empty-database-and-reports-nothing-home"

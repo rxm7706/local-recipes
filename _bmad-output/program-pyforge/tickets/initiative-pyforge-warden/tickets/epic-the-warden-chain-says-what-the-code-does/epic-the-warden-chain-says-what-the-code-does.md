@@ -31,7 +31,7 @@ Story 44.8; `spec-pyforge-warden` does not co-govern `django-warden`.
 **HARD boundaries:**
 - No product code changes and no flag is added (the operator's ruling, item 5); each piece left unbuilt is a
   deferred-work row.
-- `SPEC.md` is never hand-edited: memlog entry, then the anchor-asserting script render, both self-validate passes
+- the initiative ticket is never hand-edited: memlog entry, then the anchor-asserting script render, both self-validate passes
   logged.
 - No story appends a `Surface reconcile` line to another Spec's memlog or runs `spec_surface_check.py
   --write-baseline`: Story 25.2 writes warden's reconcile event, and doctor Story 58.4 runs every scoped stamp once,
@@ -58,4 +58,3 @@ Minted 2026-11-10 from the station Dream's entry of the same date (the cutover r
 
 ## Notes
 
-- Converted from v6 `## Epic 25` (ledger key `epic-25`: done).

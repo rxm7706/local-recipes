@@ -22,7 +22,7 @@ scratch and no longer exist.
 
 ## Mason + CFE cutover-readiness audit (read-only, nothing changed)
 
-Root `R` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes`. `SPEC` = `R/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/SPEC.md`. `PKG` = `R/src/shared/packages/pyforge-mason/src/pyforge/mason`. `CFE` = `R/.claude/skills/conda-forge-expert`.
+Root `R` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes`. `SPEC` = `R/_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`. `PKG` = `R/src/shared/packages/pyforge-mason/src/pyforge/mason`. `CFE` = `R/.claude/skills/conda-forge-expert`.
 
 **Verdict:** The Mason CLI kernel (CAP-1..7) matches the code and has a mostly package-local oracle. The Spec as a whole is not rebuild-ready: CFE has no Spec, 10 "shipped" CAPs describe blocked or closed work, and the cutover seam code is unspecified.
 
@@ -65,14 +65,13 @@ Root `R` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes`. `SPE
 ### Evidence
 | Finding | path:line | V/I | How |
 |---|---|---|---|
-| CFE "Spec" is a stub | `R/archive/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-packaging-factory/SPEC.md:1-30` | V | read |
 | Campaign closed, mirrors retired | `…/spec-pyforge-mason/campaign-state.yaml:82,85,551,683` | V | read |
 | Duplicate MASON-CAP-14..27 | `SPEC:88-153`, `688-740` | V | grep |
 | Dead path | `SPEC:697` | V | `ls` |
 | Presenton blocked but shipped | `SPEC:572,626-641` | V | read, `ls recipes/` |
 | Factory island unspecified | `PKG/resolve.py:233-342`, `PKG/recipe.py:413` | V | grep of Spec and chain |
 | Phantom `--foundry-root` | `PKG/resolve.py:315` | V | grep `cli.py` |
-| No cutover flag reader | cutover `SPEC.md:123` | V | grep |
+| No cutover flag reader | cutover `the initiative ticket:123` | V | grep |
 | Ship pinned to `recipes/` | `PKG/package.py:821`, `PKG/doctor.py:151` | V | read |
 | Submit script A-shaped | `CFE/scripts/` submit script `:46-47,339` | V | python scan |
 | Sole exit-3 path | `PKG/cli.py:1660-1669` | V | read |

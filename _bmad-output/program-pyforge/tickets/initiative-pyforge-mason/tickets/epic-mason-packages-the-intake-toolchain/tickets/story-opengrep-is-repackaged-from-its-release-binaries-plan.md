@@ -130,7 +130,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not use a prerelease asset.
 - Do not attempt an opam-at-build-time source build inside this story. That would be a separate, operator-ruled effort.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml` or `pixi.lock`; Warden wires the adoption.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -214,7 +214,7 @@ Residual risks: cosign not verified on this host; win/osx/aarch64 legs not built
 
 Operator landing: `Merge pyforge-mason/21-4-opengrep-is-repackaged-from-its-release-binaries-as-a-local-only-recipe into main`.
 
-## Criteria from v6 epics.md (Story 21.4)
+## Criteria (Story 21.4)
 
 As the Warden station, which will adopt `opengrep`,
 I want a local conda recipe that installs the `opengrep` release binary for each platform,
@@ -240,6 +240,5 @@ the recipe stays local; the story's `retro(cfe):` commit lands a CFE `CHANGELOG.
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-53` (FR-53). `MASON-REQ-53` is restored from `archive-v6/epics.md` line 2339 (Story 21.4's `FR/AD` line: `spec-pyforge-mason CAP-31 (FR-53)`).

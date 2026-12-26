@@ -115,6 +115,10 @@ On 2026-12-24 `source_commit` moved to `4947877b81`, the last commit that change
 repository's history was restarted on 2026-12-20, and the commit it named before is not in it. No export and
 no citation moved.
 On 2026-12-25 it moved to `831d4b80e8`, the commit of a later correction; again no export and no citation moved.
+Re-anchored in place at 0.1.8 on 2026-12-26, from the source at `5a0880440b` and the tree as it stands: 6 exports
+moved in `models.py` (by 4 lines) and `sources/__main__.py` (by 3), none added or removed, and every citation into
+those files follows them. The sources dispatcher holds no `fold-complete` Source; the hygiene sweep names a plan with
+no readable status `hollow-plan-status`.
 
 ## Description
 
@@ -123,7 +127,7 @@ cf_atlas signals into one schema-validated `DoctorReport`
 [SRC:pyproject.toml:L8].
 
 **The public contract** is
-`_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md`
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`
 (spec-pyforge-doctor:CAP-97): every verb path and option of `doctor` and of the
 sources dispatcher, the MCP tools django-doctor serves, the feature-flag keys (none),
 the environment variables, the exit codes and every Source with its check codes. The
@@ -185,7 +189,7 @@ tree's directory cannot take the replacement (or the tree cannot be read):
 the operator's ask. It is never part of `check` or `monitor`.
 
 **Sources dispatcher** (`python -m pyforge.doctor.sources <source> [--json]`)
-[SRC:src/pyforge/doctor/sources/__main__.py:L242-L254]: runs one ported Source against
+[SRC:src/pyforge/doctor/sources/__main__.py:L239-L251]: runs one ported Source against
 the current working directory (no target argument), the way the `*-check` pixi tasks
 and `scripts/detectors.py` run it. The sources are the keys of `DISPATCH`
 [SRC:src/pyforge/doctor/sources/__main__.py:L99] — `chain-completeness`,
@@ -221,7 +225,7 @@ herald's outputs: it runs herald's `scripts/deck_currency.py` from Doctor's own 
 
 It is never a FAIL, its subject station is herald, and it is in neither `doctor check`
 nor `detectors-ci` [SRC:src/pyforge/doctor/sources/deck_currency.py:L26-L30]
-[SRC:src/pyforge/doctor/models.py:L399]. `fleet-picture`'s ATTENTION band probes it by
+[SRC:src/pyforge/doctor/models.py:L395]. `fleet-picture`'s ATTENTION band probes it by
 name [SRC:src/pyforge/doctor/sources/__main__.py:L128-L131].
 
 <!-- [MANUAL:additional-notes] -->
@@ -269,23 +273,23 @@ That process exit is operability, not a GitHub PR gate.
 |---|---|---|
 | `main` | CLI entry (`doctor` console script) [AST:src/pyforge/doctor/__main__.py:L512] | `argv` |
 | `exit_code_for` | Project findings to exit `0` or `2` (the domain is `{0, 2, 130}`; `130` is set at the CLI boundary, never here) [AST:src/pyforge/doctor/verdict.py:L51] | `findings` / `DoctorReport` |
-| `main` | Sources dispatcher entry (`python -m pyforge.doctor.sources`) [AST:src/pyforge/doctor/sources/__main__.py:L342] | `argv` |
-| `is_gather_failure` | True when a finding says its source's own gather did not complete [AST:src/pyforge/doctor/models.py:L502] | `finding` |
+| `main` | Sources dispatcher entry (`python -m pyforge.doctor.sources`) [AST:src/pyforge/doctor/sources/__main__.py:L339] | `argv` |
+| `is_gather_failure` | True when a finding says its source's own gather did not complete [AST:src/pyforge/doctor/models.py:L498] | `finding` |
 
 ## Key Exports
 
 Public SKF extract (Forge, ast-grep), 10 exports:
 
 - `main` [AST:src/pyforge/doctor/__main__.py:L512]
-- `main` [AST:src/pyforge/doctor/sources/__main__.py:L342]
+- `main` [AST:src/pyforge/doctor/sources/__main__.py:L339]
 - `exit_code_for` [AST:src/pyforge/doctor/verdict.py:L51]
-- `is_gather_failure` [AST:src/pyforge/doctor/models.py:L502]
+- `is_gather_failure` [AST:src/pyforge/doctor/models.py:L498]
 - `DoctorStatus` [AST:src/pyforge/doctor/models.py:L39]
 - `Source` [AST:src/pyforge/doctor/models.py:L47]
-- `Partition` [AST:src/pyforge/doctor/models.py:L439]
-- `Finding` [AST:src/pyforge/doctor/models.py:L464]
-- `Prescription` [AST:src/pyforge/doctor/models.py:L533]
-- `DoctorReport` [AST:src/pyforge/doctor/models.py:L580]
+- `Partition` [AST:src/pyforge/doctor/models.py:L435]
+- `Finding` [AST:src/pyforge/doctor/models.py:L460]
+- `Prescription` [AST:src/pyforge/doctor/models.py:L529]
+- `DoctorReport` [AST:src/pyforge/doctor/models.py:L576]
 
 Console script:
 `doctor = pyforge.doctor.__main__:main` [SRC:pyproject.toml:L44-L45].
@@ -307,11 +311,11 @@ finding, a usage error or a refused actuator · `130` interrupted. Doctor never 
 
 ## Key Types
 
-**`Finding`** [AST:src/pyforge/doctor/models.py:L464] — `source`,
+**`Finding`** [AST:src/pyforge/doctor/models.py:L460] — `source`,
 `check`, `status`, `message`, `evidence`. Advisory signal, not a PR
 verdict.
 
-**`DoctorReport`** [AST:src/pyforge/doctor/models.py:L580] — schema-validated envelope of findings (+ optional
+**`DoctorReport`** [AST:src/pyforge/doctor/models.py:L576] — schema-validated envelope of findings (+ optional
 prescriptions).
 
 **`DoctorStatus`** [AST:src/pyforge/doctor/models.py:L39] — `class DoctorStatus(StrEnum)`:
@@ -320,10 +324,10 @@ prescriptions).
 **`Source`** [AST:src/pyforge/doctor/models.py:L47] — `class Source(StrEnum)`: the closed set
 of wrapped instruments, one member per gather filter.
 
-**`Partition`** [AST:src/pyforge/doctor/models.py:L439] — `class Partition(StrEnum)`:
+**`Partition`** [AST:src/pyforge/doctor/models.py:L435] — `class Partition(StrEnum)`:
 `actionable`, `blocked`, `accepted-risk`; where a `Prescription` lands.
 
-**`Prescription`** [AST:src/pyforge/doctor/models.py:L533] — one ranked remediation for a
+**`Prescription`** [AST:src/pyforge/doctor/models.py:L529] — one ranked remediation for a
 `Finding` (`diagnose` only): `finding_ref`, `partition`, `rank`, `rank_factors`,
 `action`, `root_cause`, `safe_upgrade_target`, `safe_upgrade_reason`.
 
@@ -360,7 +364,7 @@ Every verb that takes `--json` also takes `--format {text,json}`, and `--format 
 is `--json`: the parser gains the twin spelling once it is built (pyforge-core's
 `align_json_options`, Story 144.1) [SRC:src/pyforge/doctor/__main__.py:L340], and the
 sources dispatcher's parser does the same (doctor Story 65.1)
-[SRC:src/pyforge/doctor/sources/__main__.py:L338].
+[SRC:src/pyforge/doctor/sources/__main__.py:L335].
 
 <!-- [MANUAL:api-notes] -->
 Do not implement the Wave B portal pulse in this skill. Do not add

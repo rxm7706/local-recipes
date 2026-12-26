@@ -304,7 +304,6 @@ Files changed (this pass, commit `c51c596938ac4f0f1f59aca20c6d208a8997e17d`):
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` --
   added a `(change)` entry naming `pixi.toml`'s Story 1.9 edit, plus a `(correction)` entry fixing a
   pre-existing wrong "governed by three surfaces" claim found during review.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-unified-container/.memlog.md`
   -- same `(change)` entry, cross-referencing the correction above.
 - `scripts/.spec-surface-baseline.json` -- re-stamped via `spec_surface_check.py --write-baseline
   --spec pyforge-marshal/spec-pyforge-core --spec pyforge-steward/spec-unified-container` (scoped,
@@ -336,7 +335,7 @@ Verification performed:
 Residual risks: none identified for this story's own surface. The deferred `[drift-presumed]` item
 on `spec-pyforge-mason` is informational/non-gating by design and does not block this story.
 
-## Criteria from v6 epics.md (Story 1.9)
+## Criteria (Story 1.9)
 
 As a **developer of Mason**,
 I want **a fixture CFE installation the test suite drives**,

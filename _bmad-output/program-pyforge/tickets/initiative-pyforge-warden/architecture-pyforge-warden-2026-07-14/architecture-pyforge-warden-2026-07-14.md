@@ -11,8 +11,7 @@ stepsCompleted:
   - step-07-validation
   - step-08-complete
 inputDocuments:
-  - planning-artifacts/prd.md
-  - planning-artifacts/implementation-readiness-report-2026-07-11.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/implementation-readiness-report-2026-07-11/implementation-readiness-report-2026-07-11.md
   - docs/specs/pyforge-warden.md
   - docs/specs/cfe-atlas-datapipeline-kedro-migration.md
 referenceImplementation: src/shared/packages/pyforge-warden/  # pixi build member; stories 1.1-1.4 shipped (14 modules incl. models/verdict/interfaces/report/hygiene/engines/inventory; 4 runtime deps); deptry+osv-scanner conda run-deps
@@ -209,7 +208,7 @@ Per the directive to relax pure-stdlib: **stdlib where it suffices, targeted lib
 - **Determinism (NFR-R3.2) → `--deterministic` mode** pins the volatile-field set (timestamps, CycloneDX `serialNumber`/`bom-ref` from a content hash, set-ordering→sorted, abs-paths→repo-relative, DB-version); default is decision-deterministic.
 - **Engine orchestration** runs deptry + osv **in parallel** through the `_engine_env()` normalization helper (temp-file output, `NO_COLOR=1`, `stdin=DEVNULL`, utf-8 decode → undecodable = typed error).
 
-### 🚩 PRD deltas to land via `bmad-correct-course` (kept in sync)
+### 🚩 PRD deltas to land via `bmad-agent-po` (kept in sync)
 New `indeterminate` verdict state (revises J9/FR20/status vocab) · name-level CVE tier (new FR) · bundled conda→pypi map (v1 asset) · DEP001-blocks-by-default with mapping-confidence (revises FR18/Gap-A) · kill symmetric positioning (coverage-by-artifact-resolvability: pixi.lock = vuln-hero, bare recipe = hygiene + risk-surface + lock-nudge) · no-version-assumption guardrail · direct-vs-locked coverage · **library-policy NFR revisions (P1 "lean not stdlib-only", S1 "no execution not no-imports")** · the E1 supported-construct matrix as an owned deliverable. *(FR9/D1 no longer changes — TOML reversal withdrawn.)*
 
 ## Implementation Patterns & Consistency Rules
@@ -338,26 +337,25 @@ src/shared/packages/pyforge-warden/
     ├── fixtures/               # corpus, eligibility_corpus, lockfiles, osv-db, projects, SAST rules and trips, adversarial names
     ├── unit/                   # per-module
     ├── meta/                   # AST-denylist, sole-ownership walls, socket guard, public contract + proof map, live_tree marker
-    └── integration/            # renamed from conformance/ 2026-09-07: corpus, oracles, determinism, egress, performance
 ```
 
 ### Boundary contracts
 - **Internal spine (module boundary):** `ResolvedInventory` is the *only* cross-stage object. Discovery/routing/extract **produce** it; hygiene/vuln **annotate** it; report/sbom/verdict **read** it. No stage reaches around it.
 - **Security boundary:** `extract/` is a **no-execution zone** — imports no execution primitive, no `jinja2`, `safe_load` only (AST-denylist meta-test). `engines.py` is the *only* module that spawns subprocesses, always via `_engine_env()`.
-- **External contracts (versioned):** `report-schema.json` (`ComplianceReport`, `schema_version`) → stdout/`--output`; CycloneDX 1.6 SBOM → `--sbom-output`; the frozen exit-code enum `{0,1,2,130}`; the `[tool.pyforge-warden]` config-key schema. cf_atlas (FR-16/18, post-v1) consumes the report contract.
+- **External contracts (versioned):** `report-schema.json` (`ComplianceReport`, `schema_version`) → stdout/`--output`; CycloneDX 1.6 SBOM → `--sbom-output`; the frozen exit-code enum `{0,1,2,130}`; the `[tool.pyforge-warden]` config-key schema. conda_forge_atlas (FR-16/18, post-v1) consumes the report contract.
 - **Trust boundary:** the waiver file + the offline OSV DB + the baseline file are **untrusted/verified inputs** — `waiver.py` validates schema + enforces expiry (integrity delegated to git/CODEOWNERS); the DB's trust-anchor is conda package integrity + build-date staleness.
 - **One suppression engine (F8, 2026-07-16; module boundary corrected 2026-07-24):** matching-by-finding-ID + expiry is implemented ONCE — `waiver.py`'s `apply_waivers`, extended (never re-implemented) with a `baseline` parameter in story 6.8, both file formats and the matching core living in `waiver.py` itself (not a separate `baseline.py` — see the Baseline & grandfathering bullet above for why); the tie-break (waiver wins where both match; echoed once, via the 6.1 rung-discriminator) is decided there; pipeline position = policy evaluation, pre-verdict.
 
 ### Epic → structure mapping
 | Epic | Modules | FRs |
 |---|---|---|
-| **Manifest bridge** *(delivery: epics.md E1/E2)* | `discovery` · `routing` · `extract/*` · `mapping` · `inventory` | FR1–FR7 |
+| **Manifest bridge** *(delivery: tickets.toml E1/E2)* | `discovery` · `routing` · `extract/*` · `mapping` · `inventory` | FR1–FR7 |
 | **Hygiene axis** *(delivery: E1)* | `engines`(deptry) · `hygiene` | FR8–FR9 |
 | **Vulnerability axis** *(delivery: E1/E2)* | `engines`(osv) · `vuln` | FR10–FR13 |
 | **Report + gate** *(delivery: E1/E3/E4)* | `report` · `sbom` · `verdict` · `waiver` · `cli` · `config` · `determinism` · `errors` | FR14–FR31 + C0 |
-| **Multi-axis expansion** *(delivery: epics.md Epic 6, 2026-07-15/16)* | `license` · `currency` · `feeds` · `baseline` · `actuator` · `engines`(new producers) · `report`(6.1 amendment) · `models` | FR32–FR40 + NFR-S9 |
+| **Multi-axis expansion** *(delivery: tickets.toml Epic 6, 2026-07-15/16)* | `license` · `currency` · `feeds` · `baseline` · `actuator` · `engines`(new producers) · `report`(6.1 amendment) · `models` | FR32–FR40 + NFR-S9 |
 
-*(Rows are capability groupings, deliberately un-numbered since 2026-07-16 — the earlier architecture-local E-numbers collided with epics.md's delivery-epic numbers; each row cites its delivery epics inline.)*
+*(Rows are capability groupings, deliberately un-numbered since 2026-07-16 — the earlier architecture-local E-numbers collided with tickets.toml's delivery-epic numbers; each row cites its delivery epics inline.)*
 
 ### Data flow
 `cli` → `config` → `discovery` → `routing` → `extract/*` → **`inventory`** → (`engines`: deptry ‖ osv ‖ license ‖ currency in parallel — all four axes, 2026-07-15) → `hygiene`/`vuln`/`license`/`currency` annotate inventory → `report` + `sbom` (projections) + `verdict` (lattice → status + exit; exit FIXED here) → [`--open-fix-prs`: `cli` invokes `actuator` post-verdict] → `cli` assembles the final report (incl. `actuation`) and emits it (stdout) + exit code. Suppression (`waiver` + `baseline` via the one engine) applies at policy evaluation, pre-verdict. Errors surface as typed `ErrorKind` at the CLI boundary; `--bypass` routes through `waiver`.
@@ -386,7 +384,7 @@ Decisions are documented with the pinned engine contracts + versions; patterns a
 **Minor:** the P-warm p95 threshold + `--db-max-age` default need calibration against the reference corpus.
 
 ### Validation Issues Addressed
-The false-green triad + the Gap-C ecosystem-identity predicate + the E1 non-rendering strategy were the substantive issues, all resolved in § Core Architectural Decisions. One **cross-document caveat**: the architecture revised ~7 PRD-locked decisions (new `indeterminate` state, DEP001-blocks, name-level tier, library policy, kill-symmetric-positioning, etc.) — the **PRD is temporarily inconsistent until a `bmad-correct-course` pass lands those deltas** (the 🚩 list). This is scheduled next; it's why the status below is "with minor gaps," not fully turnkey.
+The false-green triad + the Gap-C ecosystem-identity predicate + the E1 non-rendering strategy were the substantive issues, all resolved in § Core Architectural Decisions. One **cross-document caveat**: the architecture revised ~7 PRD-locked decisions (new `indeterminate` state, DEP001-blocks, name-level tier, library policy, kill-symmetric-positioning, etc.) — the **PRD is temporarily inconsistent until a `bmad-agent-po` pass lands those deltas** (the 🚩 list). This is scheduled next; it's why the status below is "with minor gaps," not fully turnkey.
 
 ### Architecture Completeness Checklist
 **Requirements Analysis** — [x] context analyzed · [x] scale/complexity assessed · [x] constraints identified · [x] cross-cutting concerns mapped
@@ -398,12 +396,12 @@ The false-green triad + the Gap-C ecosystem-identity predicate + the E1 non-rend
 **Overall Status: READY WITH MINOR GAPS** *(re-affirmed 2026-07-16 post-D12: the multi-axis expansion is additive to the spine — same lattice, same inventory, one sanctioned schema amendment)* — all 16 checklist axes covered and no Critical Gaps; the original 4 bounded first-story items are closed or story-owned (map → 2.1 · confidence threshold → FR18 · denominator → 1.9 · OSV DB → the 1.4 decision record); remaining minor gap = the actuator socket-deny carve-out (story 6.9, reviewed per-epic).
 **Confidence: HIGH** — the design was adversarially stress-tested (two roundtable rounds) and the sharpest defect (beachhead false-green) was caught and fixed before ratification.
 **Key strengths:** the never-false-green acceptance spine (C0 → triad → guards); the single-model + canonical-enum discipline; the non-rendering-by-construction security posture; the honest coverage contract grounded in real engine + recipe-format facts.
-**Future enhancement (re-tiered 2026-07-16 per D12 — KEV/EPSS gates + the baseline ratchet moved INTO v1):** SARIF · registry perimeter · engine-swappability · cf_atlas promotion (backlog) · full conda↔PyPI reconciliation.
+**Future enhancement (re-tiered 2026-07-16 per D12 — KEV/EPSS gates + the baseline ratchet moved INTO v1):** SARIF · registry perimeter · engine-swappability · conda_forge_atlas promotion (backlog) · full conda↔PyPI reconciliation.
 
 ### Implementation Handoff
 **AI agent guidelines:** follow § Core Architectural Decisions + § Implementation Patterns exactly; use the single `ResolvedInventory` + canonical enums; keep `extract/` execution-free; route all subprocesses through `_engine_env()`; sort before every emit.
 **First implementation priority:** complete-the-scaffold — wire E1 (`discovery` → `routing` → `extract/*` → `inventory`) into the `cli.py` stub + stand up the corpus-conformance + differential-oracle harness, then generate `data/conda_pypi_map.json` from the atlas.
-**Execution model (2026-07-12 — "Option B"):** stories are driven by **`bmad-dev-auto`** sessions orchestrated by **`bmad-loop`** (`DEV → VERIFY → REVIEW → VERIFY → COMMIT`; policy at `.bmad-loop/policy.toml`), per `docs/specs/bmad-loop-adoption.md`. The deterministic `[verify]` gate is `pixi run -e pyforge-warden pyforge-warden-test` — so the 1.1/1.2 contract tests + C0a/C0c gates mechanically police every later story. Gates graduate: `per-story-spec-approval` (1.1/1.2) → `per-epic` (E2+). The epics' Given/When/Then ACs are the contract dev-auto's spec conversion must preserve verbatim; CRITICAL escalations resolve via `bmad-loop-resolve`; the sprint feed is `sprint-status.yaml` from `bmad-sprint-planning`.
+**Execution model (2026-07-12 — "Option B"):** stories are driven by **`bmad-agent-dev`** sessions orchestrated by **`bmad-loop`** (`DEV → VERIFY → REVIEW → VERIFY → COMMIT`; policy at `.bmad-loop/policy.toml`), per `docs/specs/bmad-loop-adoption.md`. The deterministic `[verify]` gate is `pixi run -e pyforge-warden pyforge-warden-test` — so the 1.1/1.2 contract tests + C0a/C0c gates mechanically police every later story. Gates graduate: `per-story-spec-approval` (1.1/1.2) → `per-epic` (E2+). The epics' Given/When/Then ACs are the contract dev-auto's spec conversion must preserve verbatim; CRITICAL escalations resolve via `bmad-loop-resolve`; the sprint feed is `tickets.toml` from `bmad-agent-po`.
 
 ## Currency reconciliation — 2026-08-26
 

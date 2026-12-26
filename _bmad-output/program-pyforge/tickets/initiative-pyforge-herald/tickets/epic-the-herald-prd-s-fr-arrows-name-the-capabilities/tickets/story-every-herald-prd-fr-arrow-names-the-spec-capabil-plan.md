@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
@@ -57,7 +56,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes herald's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the fold this story corrects.
-- No `spec-pyforge-herald` CAP is minted, and no `SPEC.md` text changes.
+- No `spec-pyforge-herald` CAP is minted, and no the initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-herald.md` Realization log, the 2026-10-25 (the PRD's FR arrows were mapped by
   section, not traced) entry; the operator's rulings of 2026-10-25.
 
@@ -74,7 +73,7 @@ Type / Effort / Deps: chore / S / —.
 - Change only the arrow text of the eleven lines, and re-stamp what chain currency requires in the same commit.
 
 **Never:**
-- Never change an FR's number, title or body, `SPEC.md`, or a detector.
+- Never change an FR's number, title or body, the initiative ticket, or a detector.
 
 ## I/O & Edge-Case Matrix
 
@@ -95,7 +94,7 @@ Type / Effort / Deps: chore / S / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no `SPEC.md` text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-herald.md` § *Realization log*, the 2026-10-25 (the PRD's FR arrows were mapped by
   section, not traced) entry.
 - Epic: Epic 46 (new), minted with this story. `epic-46` and `epic-46-retrospective` are minted with it.
@@ -128,7 +127,7 @@ Implementation: the eleven PRD FR arrows rewritten from the memlog table as amen
 - 2026-10-25: implemented in the chain PR (eight arrows, PRD and spine sections, re-stamps); moved to `in-review`.
 - 2026-10-25: round-1 review amendments applied on the operator's ruling "Apply all (Recommended)": FR-6.2 gains HERALD-CAP-39 and
   FR-3.2, FR-4.2 and FR-4.5 gain HERALD-CAP-38 or HERALD-CAP-39; eleven lines.
-- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `epics.md` Status line and its ledger keys.
+- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `tickets.toml` Status line and its ledger keys.
 
 ## Review Triage Log
 
@@ -140,7 +139,7 @@ Implementation: the eleven PRD FR arrows rewritten from the memlog table as amen
   48 are not); the ruling entry could read as moving FR-2.2. All applied on the operator's ruling "Apply all
   (Recommended)", with a memlog amendment and clarification; eleven lines change.
 
-## Criteria from v6 epics.md (Story 46.1)
+## Criteria (Story 46.1)
 
 As the operator reading the herald PRD to learn which capability a requirement serves,
 I want every `FR-n ← CAP-m` arrow to name the capability the Spec actually carries,
@@ -148,8 +147,7 @@ So that a requirement traces to its contract instead of to the section the fold 
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (FRs derive from CAPs) and CHNSTN-CAP-3 (the station fold procedure) • Dream 2026-10-25 (the PRD's FR arrows were mapped by section, not traced) • operator rulings 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/prds/prd-pyforge-herald-2026-08-01/prd.md` (eleven FR arrows and a currency-reconciliation section); the spine and epics `updated:` re-stamps
-**Spec:** `planning-artifacts/specs/spec-46-1-every-herald-prd-fr-arrow-names-the-spec-capability-that-realizes-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md` (eleven FR arrows and a currency-reconciliation section); the spine and epics `updated:` re-stamps
 **Given** `fd06415e4d`, where the fold commit `4251c42229` gave FR-1.1..FR-1.3 HERALD-CAP-1, FR-2.1..FR-2.3 HERALD-CAP-3 and FR-6.1..FR-6.3 HERALD-CAP-11 by section
 **When** the story lands
 **Then** each of the eleven lines carries the arrow in the spec-pyforge-herald memlog's 2026-10-25 table as amended after review, and every cited CAP exists

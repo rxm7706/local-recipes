@@ -32,4 +32,3 @@ Minted 2026-09-13 from `docs/dreams/foundry-regenerate-not-fold.md`.
 
 ## Notes
 
-- Converted from v6 `## Epic 54` (ledger key `epic-54`: done).

@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-scans-the-enterprise-fleet-one-verdict-pe/tickets/story-non-python-lockfiles-scan-through-osv-scanner-s-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-promotion-gate-that-has-seen-what-it-ships/tickets/story-the-offline-osv-database-is-provisioned-in-ci-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md
@@ -48,7 +47,7 @@ EGM audit 2026-11-01, cluster WAR-CL-6; finding WAR-M-Z2, accepted by the operat
 - `proposals.py` queues only `vuln:` outcomes whose component is PyPI or conda; any other ecosystem's finding is
   recorded in the run's report and queues nothing.
 - WARDEN-CAP-26 success names the per-ecosystem offline database as a precondition and the ruled non-Python proposal outcome,
-  through the `spec-pyforge-warden` `bmad-spec` re-derive (with WAR-CL-3's).
+  through the `spec-pyforge-warden` `bmad-agent-po` re-derive (with WAR-CL-3's).
 
 Ledger key: `16-8-the-fleet-worker-scans-non-python-lockfiles-against-provisioned-offline-dbs`.
 Type / Effort / Deps: fix / M / S-16.6 (both change the queue in `proposals.py`).
@@ -73,7 +72,7 @@ Type / Effort / Deps: fix / M / S-16.6 (both change the queue in `proposals.py`)
   finding, while a PyPI or conda `vuln:` outcome in the same run still queues one.
 - **AC5 — Offline.** The scan runs osv-scanner with `--offline`; the suite opens no socket (fixture databases only).
 - **AC6 — The contract follows.** WARDEN-CAP-26 success names the per-ecosystem offline database and the ruled non-Python
-  proposal outcome through a `bmad-spec` re-derive; no `SPEC.md` hand edit.
+  proposal outcome through a `bmad-agent-po` re-derive; no the initiative ticket hand edit.
 - **AC7 — Green.** `pixi run -e pyforge-guild platform-ci-local -- --test` and
   `pixi run --frozen -e pyforge-warden pyforge-warden-test` pass.
 
@@ -83,7 +82,7 @@ Type / Effort / Deps: fix / M / S-16.6 (both change the queue in `proposals.py`)
 inside the scan; container and artifact scanning stay out of scope.
 
 **Never:** queue a proposal for an npm, Go or Cargo finding; download a database from inside a test; hand-edit
-`SPEC.md`.
+the initiative ticket.
 
 </intent-contract>
 
@@ -185,8 +184,8 @@ What changed:
     mixed project labels the npm outcome `npm` and leaves the PyPI one unlabelled. This test was mutation-checked on a
     scratch copy of the package: dropping the `cli.py` label line makes it fail.
 - AC6: one surface-reconcile event naming every path above, and one event stating WARDEN-CAP-26's new success, were appended
-  to `../../../.memlog.md`. WARDEN-CAP-26 takes them through the `bmad-spec` re-derive phase (with WAR-CL-3).
-  `SPEC.md` was not edited.
+  to `../../../.memlog.md`. WARDEN-CAP-26 takes them through the `bmad-agent-po` re-derive phase (with WAR-CL-3).
+  the initiative ticket was not edited.
 
 Commands run (exit codes read from `$?`):
 - `bash -n scripts/platform-provision-osv-offline-db.sh`: 0.
@@ -226,11 +225,11 @@ Commands run (exit codes read from `$?`):
   - Mutation: removing the ecosystem filter in `proposals.py` turns 2 red (the queue test and the end-to-end run).
   - Reports carrying `ecosystem` validate against `report-schema.json` at 1.1.0 (reviewer probe; `actuation` is an open slot).
   - Not re-run by the reviewer: the live connected provisioning (it downloads about 260 MB of OSV databases); the implementer's run is recorded, and the fake-scanner test covers the per-ecosystem logic.
-  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; `SPEC.md` is unchanged, as required, and the line waits for the session owner's `bmad-spec` re-derive.
+  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; the initiative ticket is unchanged, as required, and the line waits for the session owner's `bmad-agent-po` re-derive.
   - Observations for the session owner, not failures: platform-ci's daily golden-path cache miss now downloads all four databases (about 260 MB, was 36 MB); `_osv_db_cache_env` sets `os.environ` for the scan's duration, which is safe under a prefork worker but not under a threaded pool.
   - Failures: none.
 
-## Criteria from v6 epics.md (Story 16.8)
+## Criteria (Story 16.8)
 
 As the operator who runs the fleet over repos with npm, Go and Cargo lockfiles,
 I want the fleet worker to read a provisioned offline OSV database for each of those ecosystems, and a vulnerability in one of them never to queue a proposal,
@@ -239,14 +238,13 @@ So that a non-Python repo gets a real security-axis answer instead of `indetermi
 **Type:** fix • **Effort:** M • **Deps:** S-16.6 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43); a fix, no new CAP • EGM audit 2026-11-01 (WAR-M-Z2; cluster WAR-CL-6) • operator ruling 2026-11-01 (a non-PyPI or conda vulnerability proposal is never queued)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `scripts/platform-provision-osv-offline-db.sh` (PyPI only today, :12), `src/shared/packages/django-warden/src/django_warden_fabric/tasks.py` (the fleet worker's scan environment points at the offline database cache), `src/shared/packages/django-warden/src/django_warden_fabric/proposals.py` (the queue filter, about :58 at `03a7aff5d9`), `.github/workflows/platform-ci.yml` (the provisioning step, about :864), `src/platform/tests/test_warden_fleet_run.py`, `src/platform/tests/test_warden_fleet_proposals.py`
-**Spec:** `planning-artifacts/specs/spec-16-8-the-fleet-worker-scans-non-python-lockfiles-against-provisioned-offline-dbs.md`
 **Given** a fleet repo whose `package-lock.json` pins a known-vulnerable npm version, and a cache the provisioning script filled for PyPI, npm, Go and crates.io
 **When** the fleet worker scans it
 **Then** osv-scanner reads the npm database offline through the worker's cache setting, and the security axis reports the `vuln:` finding instead of `offline-db-unavailable-ecosystem` (`native_lockfiles.py` about :220-221); with no database for an ecosystem the axis stays `indeterminate`, never `clean`
 **And** the run queues no proposal for that npm finding: only a `vuln:` finding on a PyPI or conda component queues one (the operator's 2026-11-01 ruling, recorded on the spec-pyforge-warden memlog)
-**And** the scan stays `--offline` with no socket opened and the tests stay hermetic (fixture databases); WARDEN-CAP-26 success names the per-ecosystem offline database as a precondition, and the ruled non-Python proposal outcome, through a `bmad-spec` re-derive; `pixi run -e pyforge-guild platform-ci-local -- --test` and `pixi run --frozen -e pyforge-warden pyforge-warden-test` are green
+**And** the scan stays `--offline` with no socket opened and the tests stay hermetic (fixture databases); WARDEN-CAP-26 success names the per-ecosystem offline database as a precondition, and the ruled non-Python proposal outcome, through a `bmad-agent-po` re-derive; `pixi run -e pyforge-guild platform-ci-local -- --test` and `pixi run --frozen -e pyforge-warden pyforge-warden-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 1104, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-26 (FR-43).
+The entry covers `WARDEN-REQ-43` (FR-43).

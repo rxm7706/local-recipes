@@ -49,4 +49,3 @@ Minted 2026-09-25 from `docs/dreams/pyforge-unifying-strategy.md` § *Where next
 
 ## Notes
 
-- Converted from v6 `## Epic 67` (ledger key `epic-67`: done).

@@ -75,7 +75,7 @@ Ledger key: `85-1-the-live-writer-lock-proof-runs-on-a-pull-request-into-another
 - Reviewed independently before landing. The review's findings changed this record and the Dream entry: the runner's `git` version, a ruling cited from a branch that does not hold it yet, the scope of "every pull request", and AC1's command.
 - Known limit, unchanged from Story 71.1's path: the step deepens `main` by at most 525 commits past its tip. A base that has not taken `main` in that many of `main`'s commits gets no merge base, and the step fails loudly on its last `git merge-base`.
 
-## Criteria from v6 epics.md (Story 85.1)
+## Criteria (Story 85.1)
 
 As the operator who lands the BMAD v7 move's planning changes by pull request into `bmad-v7-execution-2026-12-11`,
 I want `doctor-live-test` to find the merge base of `origin/main` and the pull request on that run,
@@ -84,7 +84,6 @@ So that a pull request into a base other than `main` is red only for a real fail
 **Type:** fix • **Effort:** S • **Deps:** 57.3, 71.1 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-100 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: CI wiring)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (`doctor-live-test`'s step "Name the base tip as origin/main")
-**Spec:** `planning-artifacts/specs/spec-85-1-the-live-writer-lock-proof-runs-on-a-pull-request-into-another-base.md`
 **Given** Story 57.3's step names the base tip as `origin/main` on a pull request only when its base is `main`, so pull request #2541, into `bmad-v7-execution-2026-12-11`, failed `test_writer_lock_reports_this_checkout_is_the_writer` with "no merge base of origin/main and HEAD" (run 48759281336)
 **When** the step runs on every pull request and, on one whose base is not `main` and whose checkout lacks the ref, fetches `main` and deepens both sides (25, then 100, then 400 commits) until `git merge-base` resolves, as Story 71.1's dispatched run does
 **Then** the step, run as the workflow states it on a two-commit checkout of #2541's merge commit fetched from GitHub, resolves the merge base where the execution branch left `main`, and `writer_lock.gather` reads OK where CI read the failure's message; on simulated checkouts a pull request into `main` and a dispatched branch run still read OK

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-186", "MARSHL-REQ-189", "MARSHL-CAP-235", "MARSHL-CAP-238"
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-1-a-baseline-can-be-stamped-for-one-spec"
+ledger_key = "13-1-a-baseline-can-be-stamped-for-one-spec"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-187", "MARSHL-REQ-189", "MARSHL-CAP-236"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-2-a-moved-contract-reconciles-only-the-paths-it-names"
+ledger_key = "13-2-a-moved-contract-reconciles-only-the-paths-it-names"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-188", "MARSHL-CAP-237"]
 after = ["13.1"]
 hitl = false
 risk = "low"
-v6_key = "13-3-the-no-baseline-ungoverned-and-stale-allowlist-findings-are-cleared"
+ledger_key = "13-3-the-no-baseline-ungoverned-and-stale-allowlist-findings-are-cleared"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-188"]
 after = ["13.1", "13.2"]
 hitl = false
 risk = "low"
-v6_key = "13-4-the-34-drift-findings-are-reconciled-or-recorded"
+ledger_key = "13-4-the-34-drift-findings-are-reconciled-or-recorded"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-REQ-190", "MARSHL-CAP-241"]
 after = ["13.1", "13.2"]
 hitl = false
 risk = "low"
-v6_key = "13-5-a-spec-cannot-declare-a-surface-it-has-no-contract-for"
+ledger_key = "13-5-a-spec-cannot-declare-a-surface-it-has-no-contract-for"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-REQ-191", "MARSHL-CAP-240"]
 after = ["13.2", "13.5"]
 hitl = false
 risk = "low"
-v6_key = "13-6-the-presumed-set-is-worked-down-by-measurement"
+ledger_key = "13-6-the-presumed-set-is-worked-down-by-measurement"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = ["MARSHL-REQ-24", "MARSHL-CAP-239"]
 after = ["13.2"]
 hitl = false
 risk = "low"
-v6_key = "13-7-the-producer-reconciles-the-surface-it-drifts"
+ledger_key = "13-7-the-producer-reconciles-the-surface-it-drifts"

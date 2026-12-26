@@ -10,7 +10,6 @@ followup_review_recommended: false
 warnings: [oversized]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -185,10 +184,10 @@ Closes: DW-FU-3-6-5, DW-FU-3-6-6, DW-FU-3-6-8, DW-FU-3-5-6, DW-FU-3-5-9.
 
 ### 2026-10-02 — Landing refused on a merge conflict with Story 82.4 (operator fix)
 - PR #1740 conflicted with `main` after Story 82.4 landed (MRS-DISP-038): both stories minted `MRS-SUPV-011`/`012` with different meanings, and both appended tests at the end of `tests/unit/test_supervisor.py`.
-  - `[high]` `[patch]` 82.5's two codes renumbered to the next free ones: `MRS-SUPV-014` (per-story budget breach) and `MRS-SUPV-015` (idle channels unobservable), in this spec, `core/findings.py`, `core/verdict.py`, `supervisor/__main__.py` and both tests. 82.4 keeps `011`-`013` and `MRS-SPIN-018`.
+  - `[high]` `[patch]` 82.5's two codes renumbered to the next free ones: `MRS-SUPV-014` (per-story budget breach) and `MRS-SUPV-015` (idle channels unobservable), in this spec, `core/findings.py`, `core/verdict.py`, `supervisor/__main__.py` and both tests.
   - `[high]` `[patch]` `test_supervisor.py` resolved as the 3-way merge of both bodies plus both appended blocks; 82.4's `test_a_signal_never_overrides_a_budget_stop_reason` now drives a per-RUN breach (`budget-run-tokens-exceeded`), because under this story a per-story breach no longer stops the run. `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` exit 0 (10005 passed); pyforge-core's suite exit 0 (2156 passed); `pixi run --frozen -e pyforge-guild lint-types` exit 0.
 
-## Criteria from v6 epics.md (Story 82.5)
+## Criteria (Story 82.5)
 
 As the operator whose overnight wave runs under budget ceilings and the idle ladder,
 I want usage staleness judged on a clock that cannot jump over a window that fits a real session, a story's ceiling breach
@@ -220,6 +219,6 @@ whole-string `!=`); reverting each fix fails its new test (mutation); the story 
 DW-FU-3-6-8, DW-FU-3-5-6 and DW-FU-3-5-9 in `deferred-work-ledger.md` (status `closed`, a `resolved:` line naming this
 story); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-12` (FR-12), `MARSHL-REQ-13` (FR-13) and `MARSHL-REQ-14` (FR-14). Restored: `MARSHL-REQ-12` from `archive-v6/epics.md` line 8538 (Story 82.5's `**FR/AD:**` line: `FR-12`); `MARSHL-REQ-13` from `archive-v6/epics.md` line 8538 (Story 82.5's `**FR/AD:**` line: `FR-13`); `MARSHL-REQ-14` from `archive-v6/epics.md` line 8538 (Story 82.5's `**FR/AD:**` line: `FR-14`).
+The entry covers `MARSHL-REQ-12` (FR-12), `MARSHL-REQ-13` (FR-13) and `MARSHL-REQ-14` (FR-14).

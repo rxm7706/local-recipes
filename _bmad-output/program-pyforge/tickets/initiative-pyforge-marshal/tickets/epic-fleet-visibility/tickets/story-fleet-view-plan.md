@@ -24,7 +24,7 @@ baseline_revision: '3e7b2ad1b4609b3a81a9e82e28133e12f8f840d0'
 **Always:**
 - **`cli/status.py` is a NEW top-level subcommand** (`marshal status`, wired in `cli/main.py`). No required positional argument -- fleet-wide by default; an optional `--project <slug>` scopes to one project (matching `marshal retire`'s own precedent).
 - **Fleet enumeration reuses `VcsPort.list_worktrees`** exactly as `marshal homes`/`marshal retire` already do: every worktree whose `.branch` starts with `"loop/"` is one project's row.
-- **Every field is derived from journals/run state, never a hand-maintained file** (AD-5) -- this command reads NO `sprint-status.yaml`, NO ledger, nothing an operator could forget to update. Its own worked motivation is this session's own live incident (see Intent).
+- **Every field is derived from journals/run state, never a hand-maintained file** (AD-5) -- this command reads NO `tickets.toml`, NO ledger, nothing an operator could forget to update. Its own worked motivation is this session's own live incident (see Intent).
 - **State vocabulary is the closed 4-member set the AC names**: `"idle"`, `"running"`, `"paused-on-escalation"`, `"stopped"` -- PLUS `"unsupervised"` (the AC's own "a home with a dead supervisor is shown as unsupervised, not as healthy" clause, which is not one of the four "healthy" states and must be visually/structurally distinguishable from them).
 - **Supervisor liveness reuses `ProcessPort.is_alive`** (Story 3.4, the SAME primitive the supervisor's own loop already uses to detect the harness process itself) -- the supervisor's OWN pid, read from the most recent run's journaled spin-launch entry (`cli/spin.py`'s own `{"pid": spin_result.pid, ...}` payload), never re-derived a second way.
 - **"Current story" is the `story_key` of the first `TaskPhaseSnapshot` in `RunStatusSnapshot.tasks` whose `phase` is neither `"done"` nor `"deferred"`** (mirrors `cli/retire.py`'s own established phase-literal reuse of `supervisor/durability.py::_DONE_PHASE`) -- `None` when no such task exists (every task terminal, or zero tasks).
@@ -34,7 +34,7 @@ baseline_revision: '3e7b2ad1b4609b3a81a9e82e28133e12f8f840d0'
 - **A malformed/unreadable journal for one home is reported as a per-row finding and that row's state degrades to a reportable "unknown"-shaped entry, never a hard failure for the whole sweep** (mirrors `marshal retire`'s own "one project's bad data never blocks the rest of the fleet" precedent).
 
 **Never:**
-- No read of `sprint-status.yaml`, the tracked ledger, or any other hand-maintained feed -- AD-5's own explicit prohibition.
+- No read of `tickets.toml`, the tracked ledger, or any other hand-maintained feed -- AD-5's own explicit prohibition.
 - No live subprocess call into the harness itself (no `bmad-loop status`, no shelling out per home) -- every fact is read from already-persisted journal/`state.json` files plus the one cheap `is_alive` liveness probe.
 - No reimplementation of fleet enumeration, journal-run discovery, or the merged-story-key/phase-literal machinery already shipped for `marshal retire`/`marshal deploy refresh-feed`.
 - Do not build the drill-down (`marshal status <run-id>`, Story 5.2), the escalation-queue sort/filter (Story 5.3), the ledger-vs-git discrepancy report (Story 5.4), or the durability/unpushed-work finding (Story 5.5) -- this story is the fleet-wide summary row shape ONLY; later stories extend the SAME envelope.
@@ -112,18 +112,17 @@ baseline_revision: '3e7b2ad1b4609b3a81a9e82e28133e12f8f840d0'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `36130e1bce` (2026-09-09, "Merge pull request #1102 from rxm7706/dispatch/pyforge-marshal/5.11"). Ledger row `5-1-fleet-view: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-fleet-visibility/tickets/story-a-harness-native-terminal-run-reads-as-finished-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/harness.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_run_terminal_verdict.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `36130e1bce` (2026-09-09, "Merge pull
+request #1102 from rxm7706/dispatch/pyforge-marshal/5.11"). Ledger row `5-1-fleet-view: done`. **Verification:** the
+station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.1)
+## Criteria (Story 5.1)
 
 As the operator,
 I want every loop home and its state in one command,
@@ -141,6 +140,6 @@ So that "what is running?" is one question, not five.
 **And** a home with a dead supervisor is shown as unsupervised, not as healthy
 **And** the command completes in under 10 seconds with at least seven homes present (NFR-14)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-63` (FR-36). Restored: `MARSHL-REQ-63` from `archive-v6/epics.md` line 1359 (Story 5.1's `**FR/AD:**` line: `FR-36`).
+The entry covers `MARSHL-REQ-63` (FR-36).

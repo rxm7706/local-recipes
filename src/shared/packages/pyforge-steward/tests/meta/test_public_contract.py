@@ -1,6 +1,6 @@
 """Story 122.2 (STEWRD-CAP-179, FR-53): steward's public contract is one companion, and this holds it.
 
-The contract is ``spec-pyforge-steward/contract.md`` beside the archived ``SPEC.md``: hand-written tables, one per
+The contract is ``contract.md``, a companion of steward's initiative ticket: hand-written tables, one per
 family, each row naming the capability that carries it (decision D1 of 2026-11-10: no generator). This module derives
 the code side and fails, naming the item and its family, for each item the code has and the contract lacks:
 
@@ -46,10 +46,9 @@ from pyforge.steward.cli import build_parser
 pytestmark = pytest.mark.live_tree
 
 PROGRAM = "steward"
-# Story 165.5: the steward Spec's companions sit where the fold (Story 164.4) left them, in the initiative's
-# ``pyforge-steward/`` folder; its ``SPEC.md`` is archived there byte for byte. Steward Story 165.9: the capabilities
-# steward defines, and the prose that names its verbs, are the requirement lines of the initiative ticket
-# (``STEWARD_TICKET``), as in ``test_cap_citations.py``, so a capability added after the move is read here too.
+# Story 165.5: the steward Spec's companions sit in the initiative's ``pyforge-steward/`` folder. Steward Story 165.9: the
+# capabilities steward defines, and the prose that names its verbs, are the requirement lines of the initiative ticket
+# (``STEWARD_TICKET``), as in ``test_cap_citations.py``.
 _STEWARD_INITIATIVE = planning_store.initiative_dir(Path(), "steward").as_posix()
 STEWARD_SPEC_DIR = f"{_STEWARD_INITIATIVE}/pyforge-steward"
 STEWARD_TICKET = f"{_STEWARD_INITIATIVE}/{Path(_STEWARD_INITIATIVE).name}.md"
@@ -117,13 +116,13 @@ MODULE_COLLISION_MARKER = "dropped from the flag-key scan"
 # --------------------------------------------------------------------------- where things are
 
 
-#: The fold's capability id map: each prefix with the Spec it names (Story 164.4).
+#: The capability id map: each prefix with the Spec it names.
 ID_MAP = "docs/foundry/capability-id-map.yaml"
 _PREFIXED_ID = re.compile(r"(?:(spec-[a-z0-9-]+):)?([A-Z]+)-CAP-(\d+)(?!\d)")
 
 
 def _unprefixed(text: str) -> str:
-    """Companion text with the fold's prefixed ids read back as the ids the code cites until Story 165.13: steward's
+    """Companion text with its prefixed ids read back as unprefixed ones: steward's
     ``STEWRD-CAP-n`` as ``CAP-n``, another Spec's ``spec-x:PREFIX-CAP-n`` or bare ``PREFIX-CAP-n`` as
     ``spec-x:CAP-n`` (Story 165.5)."""
     import yaml

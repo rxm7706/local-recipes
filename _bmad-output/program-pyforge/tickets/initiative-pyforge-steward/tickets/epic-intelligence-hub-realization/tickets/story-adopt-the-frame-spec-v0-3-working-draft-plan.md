@@ -53,7 +53,7 @@ Plant the nine Frames on B. Adjust when the draft freezes.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 53.5)
+## Criteria (Story 53.5)
 
 As a platform operator,
 I want the nine git-store Frames and B's first Frame tree to follow the

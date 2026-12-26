@@ -46,4 +46,3 @@ Minted 2026-10-11 from the station Dream's entry of that date (django portal pac
 
 ## Notes
 
-- Converted from v6 `## Epic 93` (ledger key `epic-93`: done).

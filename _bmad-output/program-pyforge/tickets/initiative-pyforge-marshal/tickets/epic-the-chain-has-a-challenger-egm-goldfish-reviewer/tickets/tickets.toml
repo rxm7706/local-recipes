@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 113.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,19 +10,19 @@ covers = ["MARSHL-CAP-298", "MARSHL-REQ-240"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-1-marshal-factory-challenge-runs-a-fresh-context-review-of-one-chain-artifact"
+ledger_key = "113-1-marshal-factory-challenge-runs-a-fresh-context-review-of-one-chain-artifact"
 
 [[entry]]
 id = 2
 type = "story"
 title = "the challenge policy block configures the challenger and absent means off"
 description = "a `[challenge]` block in my policy file that turns the challenger on, names its stages, reviewers, model, standards and artifact folder, and turns it off by its absence"
-verify = "the reviewer receives exactly the target artifact, the Spec's `glossary.md`, the Dream entry the artifact cites and the stage's standard (`CHAIN-STANDARD.md` plus the five-field shape for a Spec or `epics.md`; the story-spec template for a story spec) as absolute paths, every spawn asserts `omitClaudeMd: true` and `tools: [Read, Grep, Glob]`, `model` resolves against `model_cost_catalog`, and the "
+verify = "the reviewer receives exactly the target artifact, the Spec's `glossary.md`, the Dream entry the artifact cites and the stage's standard (`CHAIN-STANDARD.md` plus the five-field shape for a Spec or `tickets.toml`; the story-spec template for a story spec) as absolute paths, every spawn asserts `omitClaudeMd: true` and `tools: [Read, Grep, Glob]`, `model` resolves against `model_cost_catalog`, and the "
 covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
 after = ["113.1"]
 hitl = false
 risk = "low"
-v6_key = "113-2-the-challenge-policy-block-configures-the-challenger-and-absent-means-off"
+ledger_key = "113-2-the-challenge-policy-block-configures-the-challenger-and-absent-means-off"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-300", "MARSHL-REQ-242"]
 after = ["113.1", "113.2"]
 hitl = false
 risk = "low"
-v6_key = "113-3-dispatch-runs-the-readiness-stage-before-the-dev-session-starts"
+ledger_key = "113-3-dispatch-runs-the-readiness-stage-before-the-dev-session-starts"
 
 [[entry]]
 id = 4
@@ -46,31 +46,31 @@ covers = ["MARSHL-CAP-301", "MARSHL-REQ-243"]
 after = ["113.1", "113.2"]
 hitl = false
 risk = "low"
-v6_key = "113-4-the-drift-stage-reads-an-epic-s-code-against-its-spec-at-retro-time"
+ledger_key = "113-4-the-drift-stage-reads-an-epic-s-code-against-its-spec-at-retro-time"
 
 [[entry]]
 id = 5
 type = "story"
 title = "one audit sweep reports where the fleet stands"
-description = "one sweep over every station's Dream, Spec and `epics.md` and over the repo's own rules"
-verify = "the `rules` stage reads `AGENTS.md`, `CHAIN-STANDARD.md` and every `.claude/skills/pyforge-<station>/SKILL.md`, the `mint` and `decompose` stages read every station's Dream, `SPEC.md` and `epics.md`, one fleet report and one report per station land under Tier 3, and the exit code is 0 (amended 2026-11-01 in place: SKF compiles each station skill to `.claude/skills/pyforge-<station>/active/pyforge-"
+description = "one sweep over every station's Dream, Spec and `tickets.toml` and over the repo's own rules"
+verify = "the `rules` stage reads `AGENTS.md`, `CHAIN-STANDARD.md` and every `.claude/skills/pyforge-<station>/SKILL.md`, the `mint` and `decompose` stages read every station's Dream, the initiative ticket and `tickets.toml`, one fleet report and one report per station land under Tier 3, and the exit code is 0 (amended 2026-11-01 in place: SKF compiles each station skill to `.claude/skills/pyforge-<station>/active/pyforge-"
 covers = ["MARSHL-CAP-302", "MARSHL-REQ-244"]
 after = ["113.1", "113.2"]
 hitl = false
 risk = "low"
-v6_key = "113-5-one-audit-sweep-reports-where-the-fleet-stands"
+ledger_key = "113-5-one-audit-sweep-reports-where-the-fleet-stands"
 
 [[entry]]
 id = 6
 type = "story"
 title = "an accepted finding travels the chain's only write path"
 description = "each finding I accept to become a memlog line on the owning Spec and each I reject to stay in the report"
-verify = "one `memlog.py` entry per accepted finding (the acceptance text, the finding id, the report path) is appended to the owning Spec's `.memlog.md`, the rejected ids and reasons are written back into the report, and `SPEC.md`, every ledger and every story spec `status` are untouched"
+verify = "one `memlog.py` entry per accepted finding (the acceptance text, the finding id, the report path) is appended to the owning Spec's `.memlog.md`, the rejected ids and reasons are written back into the report, and the initiative ticket, every ledger and every story spec `status` are untouched"
 covers = ["MARSHL-CAP-303", "MARSHL-REQ-245"]
 after = ["113.1"]
 hitl = false
 risk = "low"
-v6_key = "113-6-an-accepted-finding-travels-the-chain-s-only-write-path"
+ledger_key = "113-6-an-accepted-finding-travels-the-chain-s-only-write-path"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-CAP-302", "MARSHL-REQ-244"]
 after = ["113.5"]
 hitl = false
 risk = "low"
-v6_key = "113-7-the-first-fleet-audit-runs-and-lands-its-residue"
+ledger_key = "113-7-the-first-fleet-audit-runs-and-lands-its-residue"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MARSHL-CAP-298", "MARSHL-REQ-240", "MARSHL-REQ-242", "MARSHL-REQ-244"
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-8-a-challenge-that-did-not-fully-run-never-reads-as-clean-and-watch-shows-the-readiness-result"
+ledger_key = "113-8-a-challenge-that-did-not-fully-run-never-reads-as-clean-and-watch-shows-the-readiness-result"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-9-the-challenger-model-is-a-claude-entry-of-marshal-s-own-catalog"
+ledger_key = "113-9-the-challenger-model-is-a-claude-entry-of-marshal-s-own-catalog"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-10-the-challenge-session-carries-no-house-context-checked-at-runtime"
+ledger_key = "113-10-the-challenge-session-carries-no-house-context-checked-at-runtime"
 
 [[entry]]
 id = 11
@@ -130,19 +130,19 @@ covers = ["MARSHL-CAP-298", "MARSHL-REQ-240", "MARSHL-REQ-241"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-11-the-challenger-checks-its-preconditions-before-it-spawns-a-reviewer"
+ledger_key = "113-11-the-challenger-checks-its-preconditions-before-it-spawns-a-reviewer"
 
 [[entry]]
 id = 12
 type = "story"
 title = "each stage names its standard, and decompose reads its Spec's capability range"
-description = "the decompose stage to receive the station Spec it decomposes and the mint stage the `bmad-spec` template, and the Spec to name each stage's reviewers and standard and to separate target from context"
-verify = "`default_standards(\"decompose\")` returns `CHAIN-STANDARD.md` and the station `SPEC.md` (`spec_path(root, slug)`), and `default_standards(\"mint\")` adds `.claude/skills/bmad-spec/assets/spec-template.md` (mint only, never decompose); a test in `test_factory_challenge.py` pins each of the five stages' default standards"
+description = "the decompose stage to receive the station Spec it decomposes and the mint stage the `bmad-agent-po` template, and the Spec to name each stage's reviewers and standard and to separate target from context"
+verify = "`default_standards(\"decompose\")` returns `CHAIN-STANDARD.md` and the station the initiative ticket (`spec_path(root, slug)`), and `default_standards(\"mint\")` adds `.claude/skills/bmad-agent-po/assets/spec-template.md` (mint only, never decompose); a test in `test_factory_challenge.py` pins each of the five stages' default standards"
 covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-12-each-stage-names-its-standard-and-decompose-reads-its-spec-s-capability-range"
+ledger_key = "113-12-each-stage-names-its-standard-and-decompose-reads-its-spec-s-capability-range"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = ["MARSHL-CAP-303", "MARSHL-REQ-245"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-13-resolve-writes-only-marshal-s-spec-and-prints-the-memlog-command-for-any-other"
+ledger_key = "113-13-resolve-writes-only-marshal-s-spec-and-prints-the-memlog-command-for-any-other"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = ["MARSHL-CAP-298", "MARSHL-REQ-240", "MARSHL-REQ-241", "MARSHL-REQ-244"
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-14-a-challenge-run-has-a-ceiling-and-audit-a-section-selector"
+ledger_key = "113-14-a-challenge-run-has-a-ceiling-and-audit-a-section-selector"
 
 [[entry]]
 id = 15
@@ -178,7 +178,7 @@ covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-15-the-challenge-session-can-write-its-report"
+ledger_key = "113-15-the-challenge-session-can-write-its-report"
 
 [[entry]]
 id = 16
@@ -190,7 +190,7 @@ covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-16-a-sonnet-can-challenge-every-station"
+ledger_key = "113-16-a-sonnet-can-challenge-every-station"
 
 [[entry]]
 id = 17
@@ -202,7 +202,7 @@ covers = ["MARSHL-CAP-301", "MARSHL-REQ-241", "MARSHL-REQ-243"]
 after = ["113.16"]
 hitl = false
 risk = "low"
-v6_key = "113-17-drift-refuses-a-model-a-spin-session-can-run-on"
+ledger_key = "113-17-drift-refuses-a-model-a-spin-session-can-run-on"
 
 [[entry]]
 id = 18
@@ -214,7 +214,7 @@ covers = ["MARSHL-CAP-302", "MARSHL-REQ-244", "MARSHL-REQ-245"]
 after = ["113.17"]
 hitl = false
 risk = "low"
-v6_key = "113-18-the-first-automated-audit-lands-its-residue"
+ledger_key = "113-18-the-first-automated-audit-lands-its-residue"
 
 [[entry]]
 id = 19
@@ -226,7 +226,7 @@ covers = ["MARSHL-CAP-302", "MARSHL-REQ-244"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "113-19-an-audit-run-reads-the-dream-entry-its-slice-cites"
+ledger_key = "113-19-an-audit-run-reads-the-dream-entry-its-slice-cites"
 
 [[entry]]
 id = 20

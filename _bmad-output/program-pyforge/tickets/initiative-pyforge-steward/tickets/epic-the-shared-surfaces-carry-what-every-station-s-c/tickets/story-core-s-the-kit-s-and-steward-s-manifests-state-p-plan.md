@@ -23,7 +23,6 @@ context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -156,7 +155,7 @@ before the lock that lands was written (the Approach's fallback clause; no envir
   re-lock leaves it unchanged; `pyforge steward estate reconcile` is not run (it also stages and stamps, which no
   build story does here).
 
-## Criteria from v6 epics.md (Story 124.3)
+## Criteria (Story 124.3)
 
 As someone installing a pyforge package from its own manifest,
 I want every package `pixi.toml` to state the Python 3.14 floor its pyproject already requires, `target-version-check` to read those floors, and the lock re-derived once,
@@ -165,7 +164,6 @@ So that no manifest claims a floor the code cannot run on, and the check that cl
 **Type:** feature • **Effort:** M • **Deps:** S-124.1, S-124.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (as Story 122.1 amends it: the floors include each package `pixi.toml`'s host and run `python`) • no new CAP, no AD moves
 **Flag:** none (`type: feature`, `flag-exempt: detector-or-gate`: the story changes target-version-check)
 **Surface:** `src/shared/packages/pyforge-core/pixi.toml` (the two `python` lines and the comment on :28), `src/shared/packages/pyforge-testing-kit/pixi.toml` (the two `python` lines), `src/shared/packages/pyforge-steward/pixi.toml` (the two `python` lines), `src/shared/packages/pyforge-marshal/pixi.toml` (the two `python` lines; granted by marshal), `src/shared/packages/pyforge-warden/pixi.toml` (the two `python` lines and the comment at :11-12; ceded by warden), `pixi.lock`, `scripts/target_version_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_target_version_check_surfaces.py`, `src/platform/uv.lock` (removed), `environment.yaml` (only through `pyforge steward estate reconcile` if the re-lock moves it)
-**Spec:** `planning-artifacts/specs/spec-124-3-core-s-the-kit-s-and-steward-s-manifests-state-python-3-14-a-check-holds-every-package-floor-and-the-lock-follows.md`
 **Given** eight package `pixi.toml` files say `>=3.12` while every pyproject requires 3.14, `target-version-check` claims every floor and reads none of these files, and a three-line `src/platform/uv.lock` stub from an auto-checkpoint has no reader
 **When** this story changes the five manifests it holds, the check reads `[package.host-dependencies] python` and `[package.run-dependencies] python` of every `src/shared/packages/pyforge-*/pixi.toml`, the stub is removed, and the lock moves once through `pixi lock` on an empty cache in a `git clone --shared` scratch clone
 **Then** no package manifest keeps a 3.12 floor; the check passes, reads the manifests and fires on a fixture at `>=3.12`; the stub is gone; the lock installs with `--locked` in a fresh clone; every suite passes on the new lock

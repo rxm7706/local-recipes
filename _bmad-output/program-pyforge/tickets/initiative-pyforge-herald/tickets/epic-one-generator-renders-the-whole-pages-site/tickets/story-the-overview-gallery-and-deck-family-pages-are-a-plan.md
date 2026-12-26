@@ -15,7 +15,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
@@ -130,7 +129,7 @@ Type / Effort / Deps: feature / M / 43.1.
 - Do not move, rename or delete a twin, an export or a `facts.yaml`; do not change what `build.py` renders with the flag
   off.
 - Do not load a third-party origin (AD-21); previews are the artifact's own twins.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -339,7 +338,7 @@ with the flag off nothing changes; `pages-check` and `pyforge-herald-test` are g
   one-current-version rule (fail on two dated files of a kind, never choose) is the reading of AD-4's 2026-09-28
   amendment this spec binds; the implementing session records it on the Spec memlog.
 
-## Criteria from v6 epics.md (Story 43.2)
+## Criteria (Story 43.2)
 
 As a reader of the herald pages,
 I want the overview, the infographic gallery and each deck family page rendered by the one generator with the same
@@ -349,13 +348,12 @@ So that HERALD-CAP-35's and HERALD-CAP-53's pages need no second renderer.
 **Type:** feature • **Effort:** M • **Deps:** 43.1 • **FR/AD:** spec-pyforge-herald HERALD-CAP-61 (FR-12.4), on HERALD-CAP-35 (the family is browsable and downloadable), HERALD-CAP-53 (one current version per export), HERALD-CAP-55 (the HTML twin), AD-23
 **Flag:** `pyforge.herald.pages_one_generator` (shared with 43.1)
 **Surface:** `docs-site/src/pages/herald/index.astro`, `docs-site/src/pages/herald/infographics/index.astro`, `docs-site/src/pages/herald/decks/index.astro` and `decks/[slug].astro`, loaders over `presentations/*/project/*Infographic standalone.html`, `presentations/<slug>/facts.yaml` and the current exports (`pyforge.herald.deck_versions`' rule, read as data), `docsite/content/site.yml` (the infographic include and override lists, read in place), tests
-**Spec:** `planning-artifacts/specs/spec-43-2-the-overview-gallery-and-deck-family-pages-are-astro-pages.md`
 **Given** `build.py` renders `herald/index.html`, `herald/infographics/index.html` and one `herald/decks/<slug>/index.html` per family (ten on 2026-10-14) with each export's etag and tree stamp
 **When** the site builds with the flag on
 **Then** the three page kinds are Astro pages: the gallery lists the ten infographics in `site.yml`'s order with their titles and lazy previews; each family page shows the poster, the Infographic Deck and the Executive Summary in view and offers the PPTX and Marp sources as downloads, each stamped as today; a parity test compares the set of links and download names per family between the two paths
 **And** the published twins are copied, never edited (the backbar is injected by the wrapper page, not into the file); with the flag off nothing changes; `pages-check` and `pyforge-herald-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-35` (FR-12.4). Restored on the evidence of `archive-v6/epics.md` line 2067, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-61 (FR-12.4), on CAP-35 (the family is browsable and downloadable), CAP-53 (one current version per export), CAP-55 (the HTML twin), AD-23
+The entry covers `HERALD-REQ-35` (FR-12.4).

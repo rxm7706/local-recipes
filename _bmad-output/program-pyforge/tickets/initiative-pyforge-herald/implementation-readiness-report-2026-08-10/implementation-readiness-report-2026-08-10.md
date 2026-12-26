@@ -14,8 +14,8 @@ Gate report of `spec-artifact-chain-reconciliation` (CAP-3/CAP-4). Suite:
 | # | Finding | Action |
 |---|---|---|
 | H-1 | Owning Spec `status: specified` — dream-vocabulary in a Spec field, and wrong for a 47/47 station | **Fixed** → `shipped` |
-| H-2 | epics.md Status lines: **47/47 accurate** — the only station that maintained them | none; recorded as the fleet exemplar |
-| H-3 | test-architecture.md claims "18 stories across 7 epics" (Moments 2-4 era) against a 47/47, 12-epic station — **the most stale of the batch**, contra this report's first draft which called it unfalsifiable | → `bmad-document-project` at re-plan |
+| H-2 | tickets.toml Status lines: **47/47 accurate** — the only station that maintained them | none; recorded as the fleet exemplar |
+| H-3 | test-architecture.md claims "18 stories across 7 epics" (Moments 2-4 era) against a 47/47, 12-epic station — **the most stale of the batch**, contra this report's first draft which called it unfalsifiable | → `bmad-project-context` at re-plan |
 | H-4 | Known open satellite: herald-moments-2-4-live-backend (dreamt, deliberately deferred, in DEFERRED_SPECS) | unchanged — correctly deferred |
 
 ## Done-claim sample (all held)

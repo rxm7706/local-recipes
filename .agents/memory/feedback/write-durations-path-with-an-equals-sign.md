@@ -11,4 +11,3 @@ pytest reads a bare option value that names an existing path as a test path when
 
 **How to apply:** Grep workflows for `--durations-path ` with a space when adding a shard.
 
-**Source:** archive/.claude/memory/feedback/traps-met-sharding-platform-ci-s-test-job-and-building-the-l.md item (2), archive/.claude/memory/feedback/traps-met-sharding-atlas-s-live-half-2026-11-27-pr-2419-stew.md item (2)

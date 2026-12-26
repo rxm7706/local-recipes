@@ -4,7 +4,7 @@ Maps each of the 23 atlas-relevant legacy MCP tools (reference:
 ``.claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/references/mcp-tools.md``
 + the live, READ-ONLY ``.agents/mcp/conda_forge_server.py``) to its B3
 re-exposure verdict. The legacy tools each COMPUTE a metric/health-card
-from cf_atlas.db; under AD-7 the migrated surface must not re-host that
+from conda_forge_atlas.db; under AD-7 the migrated surface must not re-host that
 logic in a tool body, so the re-exposure is structural, not a 23-function
 re-port. Verdict vocabulary:
 

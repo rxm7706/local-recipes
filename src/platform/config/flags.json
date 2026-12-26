@@ -825,21 +825,6 @@
         "cleanup_by": "2027-01-24"
       }
     },
-    "pyforge.marshal.loop_homes": {
-      "state": "ENABLED",
-      "variants": {
-        "on": true,
-        "off": false
-      },
-      "defaultVariant": "on",
-      "metadata": {
-        "owner": "marshal",
-        "story": "110-2-loop-homes-and-isolation-sits-behind-a-kill-switch",
-        "created": "2026-10-26",
-        "on_everywhere": "2026-10-26",
-        "cleanup_by": "2027-01-24"
-      }
-    },
     "pyforge.marshal.supervised_runs": {
       "state": "ENABLED",
       "variants": {

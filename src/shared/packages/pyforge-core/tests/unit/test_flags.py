@@ -55,7 +55,6 @@ _SHIPPED_CLOCKS = {
     # runtime capability, ON in every environment on mint day, so each clock runs from 2026-10-26 and the owning
     # station's retirement story is due 2027-01-24 (Q4: 90 days). Epics marshal 110, steward 114, atlas 42, scribe 29.
     "pyforge.marshal.front_door_environment": ("marshal", "110-1-", "2026-10-26", "2026-10-26", "2027-01-24"),
-    "pyforge.marshal.loop_homes": ("marshal", "110-2-", "2026-10-26", "2026-10-26", "2027-01-24"),
     "pyforge.marshal.supervised_runs": ("marshal", "110-3-", "2026-10-26", "2026-10-26", "2027-01-24"),
     "pyforge.marshal.gate_evaluate": ("marshal", "110-4-", "2026-10-26", "2026-10-26", "2027-01-24"),
     "pyforge.marshal.fleet_status": ("marshal", "110-5-", "2026-10-26", "2026-10-26", "2027-01-24"),
@@ -363,7 +362,6 @@ def test_the_shipped_tree_reads_the_same_values_in_every_environment_as_before_t
     per_environment = {
         # CAP-7 retrofit kill switches: ON in every environment.
         "pyforge.marshal.front_door_environment": {"dev": True, "staging": True, "production": True},
-        "pyforge.marshal.loop_homes": {"dev": True, "staging": True, "production": True},
         "pyforge.marshal.supervised_runs": {"dev": True, "staging": True, "production": True},
         "pyforge.marshal.gate_evaluate": {"dev": True, "staging": True, "production": True},
         "pyforge.marshal.fleet_status": {"dev": True, "staging": True, "production": True},

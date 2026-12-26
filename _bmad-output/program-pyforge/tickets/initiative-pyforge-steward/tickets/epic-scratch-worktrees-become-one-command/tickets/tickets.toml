@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-104", "STEWRD-CAP-105", "STEWRD-CAP-107", "STEWRD-CAP-108"
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-1-workspace-verbs-over-git-worktree"
+ledger_key = "13-1-workspace-verbs-over-git-worktree"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-106"]
 after = ["13.1"]
 hitl = false
 risk = "low"
-v6_key = "13-2-status-and-the-feed-mirror-decision"
+ledger_key = "13-2-status-and-the-feed-mirror-decision"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-76"]
 after = ["13.1"]
 hitl = false
 risk = "low"
-v6_key = "13-3-a-repo-set-opens-as-one-workspace"
+ledger_key = "13-3-a-repo-set-opens-as-one-workspace"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-77"]
 after = ["13.3"]
 hitl = false
 risk = "low"
-v6_key = "13-4-the-set-reports-and-tears-down-safely"
+ledger_key = "13-4-the-set-reports-and-tears-down-safely"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-107", "STEWRD-CAP-108", "STEWRD-CAP-155", "STEWRD-CAP-157"
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-5-workspace-clean-delete-removes-a-gone-or-landed-workspace-without-a-prompt-or-an-archive"
+ledger_key = "13-5-workspace-clean-delete-removes-a-gone-or-landed-workspace-without-a-prompt-or-an-archive"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-106", "STEWRD-CAP-107", "STEWRD-CAP-157", "STEWRD-CAP-158"
 after = ["13.5"]
 hitl = false
 risk = "low"
-v6_key = "13-6-a-workspace-started-from-another-branch-is-landed-once-its-branch-is-on-main"
+ledger_key = "13-6-a-workspace-started-from-another-branch-is-landed-once-its-branch-is-on-main"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = ["STEWRD-CAP-106", "STEWRD-CAP-107", "STEWRD-CAP-108", "STEWRD-CAP-155"
 after = ["13.6"]
 hitl = false
 risk = "low"
-v6_key = "13-7-a-landed-workspace-that-holds-tier-3-files-deletes-and-keeps-the-files"
+ledger_key = "13-7-a-landed-workspace-that-holds-tier-3-files-deletes-and-keeps-the-files"

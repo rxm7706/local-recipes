@@ -36,4 +36,3 @@ Retroactive, and closing a hole the Spec opened deliberately.
 
 ## Notes
 
-- Converted from v6 `## Epic 41` (ledger key `epic-41`: done).

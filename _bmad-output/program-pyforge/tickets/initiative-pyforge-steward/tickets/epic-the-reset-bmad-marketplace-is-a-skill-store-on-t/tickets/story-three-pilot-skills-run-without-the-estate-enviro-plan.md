@@ -173,7 +173,7 @@ Verdict: passed (confirmation). The loop-6 fix commit `8d47df4f50` touches none 
 
 The story moves to `done` with 109.3 in the same landing (PR #2274), after the loop-3 pass and the loop-4 to loop-7 confirmations; its two editorial residues are carried by `DW-steward-109-3-4`.
 
-## Criteria from v6 epics.md (Story 109.2)
+## Criteria (Story 109.2)
 
 As a teammate in my own repository,
 I want `@mason/environment`, `@mason/package`, and `@warden/scan` as folders I can follow without this estate's pixi environments,
@@ -182,13 +182,12 @@ So that a step either runs a real command or tells me which package is unpublish
 **Type:** docs • **Effort:** M • **Deps:** — • **FR/AD:** FR-43 ← STEWRD-CAP-170 • Dream 2026-10-21
 **Flag:** none — `type: docs`; `flag-exempt: docs-only`
 **Surface:** `docs/foundry/marketplace/skills/mason/environment/`; `.../mason/package/`; `.../warden/scan/`; `tests/unit/test_pilot_skills.py`
-**Spec:** `planning-artifacts/specs/spec-109-2-three-pilot-skills-run-without-the-estate-environment.md`
 **Given** the estate copies of those skills assume an estate install run from the local-recipes root (warden's runs `pixi run -e pyforge-warden`)
 **When** a reader follows the marketplace `steps.md` from their project directory
 **Then** no step uses `pixi run -e`; environment lock is `conda-lock lock`; package build is `pyproject-build --no-isolation` and does not upload; warden's verdict is `warden scan .`, with `deptry` and `osv-scanner` marked as probes
 **And** each skill names `pyforge-mason` or `pyforge-warden` and `pyforge-core` as unpublished on 2026-10-21 (PyPI, conda-forge, SelfExplainML 404)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 7410, the archived Story 109.2's `**FR/AD:**` field: FR-43 ← CAP-170 • Dream 2026-10-21
+The entry covers `STEWRD-REQ-43` (FR-43).

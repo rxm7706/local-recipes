@@ -67,7 +67,6 @@ AssertionError: the help names ['bmad-method', 'module-template', 'skill-forge']
 frontmatter is not closed:
 
 ```
-AssertionError: ["epic-the-coverage-gate-rule-is-enforced entry 1 (GATCOV-CAP-1): the cited plan's entry carries no v6_key and no listed epic number to tie it to doctor Story 89.1"]
 AssertionError: []
 ```
 
@@ -172,7 +171,7 @@ stands above this section is the first round. `$R` is `$S/r2` and `CO` is
 
 `BMAD_PKG=<the Guild environment>/lib/node_modules/bmad-method REF_METHOD=v7.3.0 REF_TEA=v4.10.3 unshare -rn node
 $R/plan.mjs`, exit 0. It calls `chosenModules` and `moduleCalls` of the locked package, as the review's probe does; "this
-tree" is the review's model of it, in which `method` lacks `bmad-build` and `bmad-build-auto`:
+tree" is the review's model of it, in which `method` lacks `bmad-agent-dev` and `bmad-agent-dev`:
 
 ```
 -- before: tea alone: -m tea#v4.10.3 (empty tree)
@@ -252,7 +251,6 @@ exit 1
 
 | Row | Hazard of the base | Reason |
 |---|---|---|
-| 1 | "pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml`" | the code reads the v7 install record first (`$P/src/pyforge/steward/suite.py:781` to `:805`) |
 | 5 | "npm 0.1.0 lacks `score`; exact commit pin load-bearing; `__win` variant missing" | the matrix of `4bf7728a` records each of the three as closed, and `pixi.lock` holds the win-64 build of 10.3.0 |
 | 6 | "replaces `_bmad/scripts/bmad_tea_playwright.py` + 2 meta-tests (equivalence check first)" | the cell now names the equivalence report of 2026-09-07, which passed for none of the eight stations |
 

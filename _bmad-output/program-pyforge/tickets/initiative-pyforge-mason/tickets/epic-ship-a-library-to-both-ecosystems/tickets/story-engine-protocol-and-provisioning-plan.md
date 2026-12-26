@@ -161,12 +161,7 @@ Status: done
 
 **Summary:** Story 3.1 (engine protocol and provisioning) landed via commit `005845c1de` --
 implementation and the same-session review pass (5 patches applied, 1 deferred as `DW-3-1-1`, 5
-rejected; see Review Triage Log above) were already complete and committed. This bmad-dev-auto
-resume repaired a deterministic-verification failure that surfaced *after* that commit: the
-repo-wide S-13.7 verify gate (`python scripts/spec_surface_reconcile.py`) failed with 8 `[drift]`
-findings because the governing `spec-pyforge-mason` Spec's `.memlog.md` had not been updated to
-name the files this story changed -- a reconciliation step distinct from, and outside, this
-story's own `<intent-contract>`.
+rejected; see Review Triage Log above) were already complete and committed.
 
 **Files changed by this repair pass** (no production or test code touched):
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md` --
@@ -192,7 +187,7 @@ code, so no new review pass was run against it.
 (`CfeImportFloorError`'s pre-existing missing `__reduce__`, Story 1.6) remains open on the
 deferred-work ledger as recorded in the Review Triage Log; it is out of scope for this story.
 
-## Criteria from v6 epics.md (Story 3.1)
+## Criteria (Story 3.1)
 
 As a **developer of Mason**,
 I want **every external tool behind one adapter protocol**,
@@ -221,6 +216,6 @@ So that **engine absence, version drift, and invocation are handled identically 
 
 *Effort: M. Realizes FR-40, NFR-7, NFR-10; AD-12.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-40` (FR-40).

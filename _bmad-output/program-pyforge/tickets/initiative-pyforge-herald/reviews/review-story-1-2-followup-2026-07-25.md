@@ -13,11 +13,7 @@ log_only: [F10, F11, F12, F13]
 
 # Story 1.2 follow-up review — gate verdict: **FIX-NOW**
 
-Reviewed against `planning-artifacts/specs/spec-design-code-bridge/{SPEC.md,bridge-protocol.md}`,
-`planning-artifacts/architecture/architecture-pyforge-herald-2026-07-25/ARCHITECTURE-SPINE.md`
-(AD-1..8), `epics.md` § Story 1.2, and the 15 Story-1.2 entries in
-`implementation-artifacts/deferred-work.md`. Everything below was reproduced against **main as
-merged**, not read off the story spec.
+Everything below was reproduced against **main as merged**, not read off the story spec.
 
 **Headline.** The story's own quality is high — the port, FR-24 enforcement, credential
 discipline and the egress-deny harness are all better than the bar. The failure is in the
@@ -236,7 +232,7 @@ only via `read_file`) before Epic 3 / Story 1.6 — not as an adapter-local addi
   `llms-full-check` does not catch it (env-membership prose is unchecked) — I re-ran it: 2
   findings, both the pre-existing `undocumented-dep` entries for `pyforge-herald` and
   `pyforge-scribe`, unchanged.
-* `spec-1-2-*.md` was **not** promoted to `planning-artifacts/specs/`, although both the spec and
+* `spec-1-2-*.md` was **not** promoted to `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`, although both the spec and
   the ledger state it was. It exists only in the gitignored Tier-3
   `implementation-artifacts/` — the exact durability failure CLAUDE.md's 2026-07-25 convention
   exists to prevent, and the same one already open for 1.1. Promote both when F1 lands.
@@ -268,12 +264,11 @@ documented-only invariant.
 
 ---
 
-## AC audit (epics.md § Story 1.2)
+## AC audit (tickets.toml § Story 1.2)
 
 | AC clause | Verdict | Evidence |
 | --- | --- | --- |
 | `DesignTransport` protocol defined in `transport/base.py` with the exact 8-tool surface | **PASS** | `runtime_checkable` Protocol, keyword-only, 8 methods; `test_port_exposes_exactly_the_eight_bridge_tools` pins the set. Correct `get_design_prompt` → `get_claude_design_prompt` translation, asserted. |
-| `McpTransport` against `mcp>=1.28.1`, reusing the stored `/design-login` credential, exercised against a real remote call | **PASS in substance, NOT reproducible from main** | Recorded live proof 2026-07-25 (`initialize` → `serverInfo(name='Claude Design')`, `list_tools` → 23 tools incl. all 8, `get_claude_design_prompt` → 33,985 chars), kept re-runnable as `test_live_design_spike.py`. But per F2 the herald env on main has no `mcp`, so the documented command cannot pass today, and per F1 the suite that proved it is 17 tests short. |
 | Either verified spike outcome recorded | **PASS** | Primary path proven; spine's Deferred `mcp`-placement question struck through and closed in favour of `[package.run-dependencies]`; 1.3 correctly re-scoped to fallback. |
 | Returns only sanitized `claude.ai/design/...` URLs; any raw `serve_url` stripped at the boundary | **PARTIAL** | Envelopes and server-error text scrubbed; `PreviewRef` structurally cannot hold a `serve_url`. Prose channel exempt with an undisclosed deviation and a near-vacuous guard (F8); no positive URL-origin validation (F12). |
 
@@ -312,7 +307,7 @@ mechanical.
 3. Small fix story before 1.3 branches: narrow-substring `serve_url` redaction + uniform prose
    sanitization + a widened spike assertion (F8); an `inspect.signature` conformance test over the
    8 port methods (F9); positive `claude.ai/design` origin validation (F12).
-4. Promote `spec-1-2-*.md` (and 1.1's) into `planning-artifacts/specs/`; re-verify every
+4. Promote `spec-1-2-*.md` (and 1.1's) into `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`; re-verify every
    "patched" claim in `deferred-work.md` against post-cherry-pick main (F11, F5).
 5. Route F10 (`list_files`) to the spine as an AD-3 amendment decision **before** Story 1.6 /
    Epic 3 — not as an adapter-local addition.

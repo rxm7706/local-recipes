@@ -259,7 +259,7 @@ treating the query/mutation shapes as certain.
 
 ### 2026-08-15 — Review pass
 
-Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-review-edge-case-hunter`)
+Blind Hunter (`bmad-review`) and Edge Case Hunter (`bmad-review`)
 ran independently, no shared context, against the diff since `baseline_revision`. Every finding
 was verified by hand (several via live reproduction against the actual `reconcile()` code) before
 triage, not taken at face value from either reviewer's report.
@@ -339,7 +339,7 @@ pyforge-steward-dogfood` -- clean (`steward --version && steward keys audit --dr
 
 ### 2026-08-15 — Review pass (follow-up, pass 2)
 
-Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-review-edge-case-hunter`)
+Blind Hunter (`bmad-review`) and Edge Case Hunter (`bmad-review`)
 ran again in parallel, no shared context, against the same diff since `baseline_revision`. Every
 finding below was re-verified by hand against the live code before triage (the two reviewers
 converged independently on the first three, which is what promoted the first one's severity).
@@ -421,7 +421,7 @@ entries only, no existing entry modified or re-opened):
   pre-existing status sync to repository-read permission, because GitHub answers an inaccessible
   node with partial data plus a populated `errors` array and this module treats any `errors` as a
   failure. Confirming that shape needs the live board this spec's own Block-If already defers to.
-- `[low]` `[defer]` `DW-FU-8-7-7`: Story 8.1's audit note in the tracked `epics.md` still says
+- `[low]` `[defer]` `DW-FU-8-7-7`: Story 8.1's audit note in the tracked `tickets.toml` still says
   assignee/link propagation "has no owning story", contradicting the Story 8.7 entry in the same
   file — the exact phrase a decomposition audit greps for, so it invites a duplicate story.
 
@@ -430,7 +430,7 @@ baseline-ceiling margin are already tracked as `DW-FU-8-7-3` and `DW-FU-8-7-2` �
 would duplicate entries the orchestrator owns; "duplicate `user_mapping` values should not be a
 hard load failure" re-litigates a deliberate pass-1 decision that this story is what makes the
 inverse load-bearing (documented now, rather than loosened); Story 8.7's own `Status: backlog`
-line in `epics.md` is orchestrator-owned landing bookkeeping on an unmerged branch; the test
+line in `tickets.toml` is orchestrator-owned landing bookkeeping on an unmerged branch; the test
 helper counting any `repos/` REST call as a write has no consequence today; and the unbounded
 link-repair loop requires a Jira field that accepts writes but is absent from the `fields=`
 projection, which is speculative configuration.
@@ -442,7 +442,7 @@ isolation and its test confirmed to fail, so none of the new tests is vacuous.
 
 ### 2026-08-15 — Review pass (follow-up, pass 3) — INTENT GAP, halted
 
-Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-review-edge-case-hunter`)
+Blind Hunter (`bmad-review`) and Edge Case Hunter (`bmad-review`)
 ran again in parallel, no shared context, against the same diff since `baseline_revision`. Both
 converged independently on the same root cause. Every finding below was reproduced by EXECUTION
 against the real `reconcile()` using the suite's own `FakeTransport` (multi-tick, which no existing
@@ -656,7 +656,7 @@ Status: done
 Reconciled 2026-09-20: the `blocked` verdict below is the session's own record at halt time; the story was landed afterwards and the ledger row promoted to `done` by `72c86bd002 2026-08-15 steward: promote story 8.7 to done in the tracked ledger` — that promotion is the ruling this record now reflects.
 Blocking condition: intent gap in intent contract
 
-**What ran.** A follow-up review pass (pass 3) on the `done` spec, per `bmad-dev-auto` step-01's
+**What ran.** A follow-up review pass (pass 3) on the `done` spec, per `bmad-agent-dev` step-01's
 `done` -> fresh-review route. No implementation work; no source file was modified this pass.
 
 **Outcome.** Four `intent_gap` findings, all rooted inside `<intent-contract>`, all reproduced by
@@ -711,7 +711,7 @@ re-run of this same review against the same contract will reach the same halt.
 
 - Auto Run Result `Status: blocked` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 8.7)
+## Criteria (Story 8.7)
 
 **FR/AD:** canopy:FR-140 (spec-pyforge-steward STEWRD-CAP-57 residual; found undecomposed,
 2026-08-15 fleet-wide decomposition audit) • **Effort:** M • **Deps:** S-8.1

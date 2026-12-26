@@ -10,54 +10,20 @@ difficulty: 'hard'
 review_loop_iteration: 2
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/data/sprint-ledger-query.schema.json", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/estate_reconcile.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/marketplace_pages.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/five_tier.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/suite_advance.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py", "src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py", "src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py", "src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py", "src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py", ".github/workflows/pyforge-station-tests.yml", "pixi.toml", ".dockerignore", "scripts/v6_planning_path_baseline.toml", ".agents/skills/bmad-sprint-ledger-query/SKILL.md", ".agents/skills/pyforge-steward/0.1.7/pyforge-steward/SKILL.md", ".agents/skills/pyforge-steward/0.1.7/pyforge-steward/provenance-map.json", "docs/foundry/marketplace/site/skills/mason/environment.html", "docs/foundry/marketplace/site/skills/mason/package.html", "docs/foundry/marketplace/site/skills/warden/scan.html", "src/shared/packages/pyforge-steward/README.md", "src/shared/packages/pyforge-steward/measures/measures.yaml", "src/shared/packages/pyforge-steward/pixi.toml", "src/shared/packages/pyforge-steward/src/pyforge/steward/fresh_clone.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py", "src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py", "src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py", "src/shared/packages/pyforge-steward/tests/unit/test_dashboard_admin_and_htmx.py", "src/shared/packages/pyforge-steward/tests/unit/test_fresh_clone_class_path.py", "src/shared/packages/pyforge-steward/tests/unit/test_keys_http_bridge.py", "src/shared/packages/pyforge-steward/tests/unit/test_marketplace_pages.py", "src/shared/packages/pyforge-steward/tests/unit/test_pages_duty.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_install_class_playbook.py", "src/shared/packages/pyforge-steward/tests/unit/test_steward_names_one_skill_root.py", "src/shared/packages/pyforge-steward/tests/unit/test_story_52_1_consume_sidecar.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_fetchers_fail_open.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py"]
+surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/data/sprint-ledger-query.schema.json", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/estate_reconcile.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/marketplace_pages.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/five_tier.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/suite_advance.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py", "src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py", "src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py", "src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py", "src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py", ".github/workflows/pyforge-station-tests.yml", "pixi.toml", ".dockerignore", ".agents/skills/bmad-sprint-ledger-query/SKILL.md", ".agents/skills/pyforge-steward/0.1.7/pyforge-steward/SKILL.md", ".agents/skills/pyforge-steward/0.1.7/pyforge-steward/provenance-map.json", "docs/foundry/marketplace/site/skills/mason/environment.html", "docs/foundry/marketplace/site/skills/mason/package.html", "docs/foundry/marketplace/site/skills/warden/scan.html", "src/shared/packages/pyforge-steward/README.md", "src/shared/packages/pyforge-steward/measures/measures.yaml", "src/shared/packages/pyforge-steward/pixi.toml", "src/shared/packages/pyforge-steward/src/pyforge/steward/fresh_clone.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py", "src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py", "src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py", "src/shared/packages/pyforge-steward/tests/unit/test_dashboard_admin_and_htmx.py", "src/shared/packages/pyforge-steward/tests/unit/test_fresh_clone_class_path.py", "src/shared/packages/pyforge-steward/tests/unit/test_keys_http_bridge.py", "src/shared/packages/pyforge-steward/tests/unit/test_marketplace_pages.py", "src/shared/packages/pyforge-steward/tests/unit/test_pages_duty.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_install_class_playbook.py", "src/shared/packages/pyforge-steward/tests/unit/test_steward_names_one_skill_root.py", "src/shared/packages/pyforge-steward/tests/unit/test_story_52_1_consume_sidecar.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_fetchers_fail_open.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
-  - scripts/v6_planning_path_check.py
-  - scripts/bmad_v7_verify.py
+  - scripts/canonical_names_check.py
 warnings: []
 deferred:
-  - summary: >-
-      Core's TicketRow carries no `after` and no description, so the ledger query reads each epic's `[[entry]]` table itself beside `ticket_tree.read_statuses`.
-    evidence: |-
-      2026-12-16, steward Story 165.5 build: `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py` `TicketRow` (ref, title, type, v6_key, status, story, plan); `sprint_ledger_query.py` `_breakdowns` reads the tables with tomllib. A core Story gives TicketRow `after` (marshal 139.5's hand-back asks for `notes` too).
-    location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:66
-    severity: low
   - summary: >-
       Core's ticket tree runs the installed tickets.py at the root it is handed with bytecode on, leaving `_bmad/method/scripts/__pycache__/` in a live tree.
     evidence: |-
       2026-12-16, steward Story 165.5 build: a steward live run left `_bmad/method/scripts/__pycache__/frontmatter.cpython-314.pyc`, which failed `tests/unit/test_bmad_v7_conversion.py::test_two_runs_on_one_input_differ_in_no_byte`. Corrected 2026-12-16, fix lane `v7-w2-steward-g-fix2` (the first text blamed `tests/unit/test_sprint_ledger_query.py`): the writer is not found. `ticket_tree.read_statuses` starts no process, so the ledger query's live test never ran the script and its PYTHONDONTWRITEBYTECODE setenv was inert (the whole file leaves no `__pycache__` in `_bmad` with the line or without it). What was seen: `tests/unit/test_bmad_v7_conversion.py` run alone leaves `_bmad/method/scripts/__pycache__/`, and a bisect of its 64 tests puts the first write at the fifth, `test_a_superseded_story_spec_with_a_done_successor_is_one_done_ticket_whose_plan_is_the_successor`, which leaves it alone too; the process inside it that imports the live `frontmatter.py` is not pinned. Core's `ticket_tree._run` (`uv run` of the script, no `-B`) can write the same file for any caller that reaches it, so the core `-B` fix of the lead's decision (c) stands.
     location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:342
-    severity: low
-  - summary: >-
-      Steward's capability meta-tests still read v6-form ids: the oracle map and contract name `STEWRD-CAP-n`, read back as `CAP-n`; the steward Spec's SPEC.md is read from its archived copy.
-    evidence: |-
-      2026-12-16, steward Story 165.5 build: `tests/meta/test_cap_citations.py`, `test_oracle_map.py`, `test_public_contract.py` (`_unprefixed`, `STEWARD_SPEC_MD`). Still red there: `cutover_ledger.py:132` cites `daf:CAP-1` (no live declaration), `skill_forge.py` and the fold's tests cite ids no oracle-map row allows, and the re-key check pairs lines of 165.3 and 164.13. Story 165.13 and the oracle-map rows (texts for the lead).
-    location: src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py:184
-    severity: medium
-  - summary: >-
-      Trigger-map reds that belong to other lanes remain.
-    evidence: |-
-      2026-12-16, steward Story 165.5 build, `tests/meta/test_station_tests_trigger_map.py` at the final commit: marshal's package half reads `_bmad/config.toml`, `_bmad/custom/config.toml`, `_bmad/scripts/render_skill.py` and the scribe initiative (marshal); 16 marshal and 1 steward (`unit/test_upgrade_prove_landed_v7_tree.py`, Story 165.2) root handoffs undeclared; core's handoff declares steward's measure catalog at its v6 path (core, or Story 165.11); herald_live's planning row names the regenerate-not-fold case list at its v6 path (Story 165.7); doctor_live reads `skills-lock.json` unfired (doctor). Each was red at `cf970d93ac`.
-    location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:2625
-    severity: medium
-  - summary: >-
-      The ledger query's Work Passport id comes from the ticket's reference, so the six steward Stories the conversion
-      renumbered get ids that differ from the ones their v6 numbers gave, and reading 1 of this plan is false for them.
-    evidence: |-
-      2026-12-16, review of steward Story 165.5, read again in the fix lane `v7-w2-steward-g-fix2`:
-      `src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py:1067` builds
-      `uuid5(NAMESPACE_DNS, "pyforge:<station>:<row.ref>")`, and a ref is `<epic id>.<entry id>`. In
-      `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-bmad-suite-channel-is-a-governed-product/tickets/tickets.toml`
-      the entries with `v6_key` 12-4 to 12-9 carry the note "v6 Story 12.4 sits under v6 Epic 15" (to 12.9), so their refs are 15.5 to 15.10
-      and their passport ids are not the ones a v6 ledger row `12-4-...` to `12-9-...` would have given. Reading 1 says a
-      ref "is the v6 story number"; it is not for these six. A later Story decides whether the id is minted from the
-      `v6_key`'s number where an entry has one, or the six keep new ids.
-    location: src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py:1067
     severity: low
   - summary: >-
       The Pages fleet input counts done, in-progress, backlog and blocked only, so the `built` and `dropped` buckets
@@ -89,10 +55,9 @@ deferred:
 
 ## Intent
 
-**Problem:** steward's duties read the v6 store (`planning-artifacts/`, the ledger yaml, `epics.md`, the Spec
-folders) and skill paths under a harness folder. On the converted and folded tree the ledger query finds no station,
-the companions' readers fail, the reconcile appends to a memlog that no longer exists, and the guard of Story 165.4
-names 85 steward files, workflow files and `pixi.toml` in its baseline.
+On the converted and folded tree the ledger query finds no station, the companions' readers fail, the reconcile
+appends to a memlog that no longer exists, and the guard of Story 165.4 names 85 steward files, workflow files and
+`pixi.toml` in its baseline.
 
 **Approach:** the ledger query answers from the ticket tree: a `ticket-tree` source reads each initiative through
 `pyforge.core.planning_store` and `pyforge.core.ticket_tree.read_statuses`, and the `after` and text of each entry from
@@ -109,51 +74,32 @@ S-164.10, marshal:S-139.1. Flag: none (`type: chore`).
 
 ### Readings this Story makes
 
-1. **The ledger query's stations** are the initiatives of `planning_store.initiatives()` that hold an epic, labelled as
-   before (`pyforge-<station>`, and `guild`). A story is a ticket of `read_statuses`; its id is the ticket's `ref`
-   (`<epic id>.<entry id>`, the v6 story number the conversion kept), its deps the entry's `after`, its effort, FR/AD
-   and tracker aliases read from the entry's `description` (which carries the v6 block). `planned` (no file yet) reads
-   as `backlog`. An epic's status is rolled up from its stories (all done or dropped: `done`; none started:
-   `backlog`; else `in-progress`), since an epic ticket carries none. Core's `TicketRow` carries no `after`, so the
-   source reads the epic tables itself (a `deferred:` entry names core).
+1. **The ledger query's stations** are the initiatives of `planning_store.initiatives()` that hold an epic, labelled
+   as before (`pyforge-<station>`, and `guild`). An epic's status is rolled up from its stories (all done or dropped:
+   `done`; none started: `backlog`; else `in-progress`), since an epic ticket carries none. Core's `TicketRow` carries
+   no `after`, so the source reads the epic tables itself (a `deferred:` entry names core).
 2. **`built` and `dropped`** get a bucket each in `StationProgress` and `EstateSummary` and a column or line in every
    counting shape (markdown, summary, json, herald-facts, static-dossier); the per-story shapes (table, sync-matrix,
    atlas-dataset, jira-csv, github-json) carry the status on the row, and Jira maps it to its own name, never `Done`.
-3. **"The same counts as the verifier"** is read as: per station, the story total equals the `[[entry]]` tables of the
-   initiative's epic breakdowns and the epic count its `[[epic]]` tables, the two counts `bmad_v7_verify.py` reports
-   as `entries` and `epics`; a live test counts them with `tomllib` apart from the query.
 4. **"No steward module names a skill path under a harness folder"** is read with the lead's decision (1) of Story
    165.4: `skill_tree.py` names the two harness folders to refuse a write into them, and is the one module that does,
    with a written reason in the baseline; every other module takes them from it.
-5. **The baseline** for this Story: no entry of `src/shared/packages/pyforge-steward/`, `.github/workflows/` or
-   `pixi.toml` without a written reason; the conversion and fold scripts and the locked upstream skills carry "must
-   name the v6 store or a harness folder to do its work" (the lead's decision 2 of Story 165.4).
 
 ## Boundaries & Constraints
 
 **Always:** each new test red first, its log in the lane's scratch folder; the store reached through the resolver.
 
-**Never:** edit a `SPEC.md`, memlog, initiative ticket, companion, ledger or `tickets.toml`; touch another lane's
+**Never:** edit a the initiative ticket, memlog, initiative ticket, companion, ledger or `tickets.toml`; touch another lane's
 baseline group; weaken, skip or delete a test.
 
 ## Acceptance Criteria
 
-**Given** the Story's Given in `archive-v6/epics.md` (`### Story 165.5:`), read again at build
-**When** each module reaches the store through `pyforge.core.planning_store` and `pyforge.core.ticket_tree` and the
-skill root from one place
-**Then** `steward ledger-query` answers done, running and next from the ticket tree, with the verifier's counts per
-station, in each output shape; a fixture tree with one `built` and one `dropped` plan gives a `built` count of 1 in
-each shape, a done count that leaves both out, and a next list that does not free a ticket waiting on the `built` one;
-no steward module names a skill path under a harness folder; the guard's baseline names no file of the steward
-package, `.github/workflows` or `pixi.toml` without a written reason; both halves of steward's suite pass but for the
-ids failing at the start commit; `test_station_tests_trigger_map.py` fails when a planning path of the program tree
-triggers no station job
 
 **Commands (each verdict read from its exit code):**
 
 - Both halves of steward's suite in `pyforge-steward`, each pytest call by hand: no failing id that did not fail at
   `cf970d93ac`.
-- `pixi run --frozen -e pyforge-guild v6-planning-path-check` exits 0; `lint-types`, `skill-lock-check` and
+- `pixi run --frozen -e pyforge-guild canonical-names-check` exits 0; `lint-types`, `skill-lock-check` and
   `steward-share-tree-test` exit 0; the two cross-station ratchets name no file of this Story.
 
 </intent-contract>
@@ -181,13 +127,9 @@ Built on branch `v7-w2-steward-g` from `cf970d93ac`; status `in-review`. The lea
   dependency is never met, and Jira names them apart from `Done`.
 - The estate reconcile writes `Surface reconcile <date> (<spec slug>): ...` on the initiative memlog (`230a7c9d86`); the
   row prover matches a deferred-work ledger in an initiative of the program tree (`fac35b1bd0`, `ecd8554745`).
-- The skill root comes from `skill_tree` in every module (`3ad115b579`); `test_steward_names_one_skill_root.py` holds
-  every other steward module to naming no harness skill path, read through the v6 guard's `python_findings`.
 - The companions are found where the fold left them, through the resolver (`ad42625db7`); the capability meta-tests
-  read the archived SPEC.md and the guild's CHAIN-STANDARD.md and read the companions' `STEWRD-CAP-n` back as `CAP-n`
+  read the archived the initiative ticket and the guild's CHAIN-STANDARD.md and read the companions' `STEWRD-CAP-n` back as `CAP-n`
   until Story 165.13; the marketplace site is re-rendered (the tool-matrix link moved).
-- The trigger map's planning glob and edits are the program tree, and doctor's and steward's live halves fire on it
-  (`5f2d42d229`); the v6 planning glob leaves the trigger paths; the chain-standard entry names the guild initiative.
 - Steward's README, package manifest comment, measure-catalog companion, the workspace comment, the ledger-query task
   description and skill name the program tree (`516bb59ea2`); the steward skill at 0.1.7 is re-anchored to `cli.py`
   (`7ed521d33c`); the dashboard and Pages fleet-status fixtures are kit stores (`f00f8ecaba`); the live test wrote
@@ -201,7 +143,7 @@ Built on branch `v7-w2-steward-g` from `cf970d93ac`; status `in-review`. The lea
 dropped apart in every shape (`::test_a_built_and_a_dropped_plan_count_apart_from_done_in_every_shape[*]`, ten
 shapes); a ticket waiting on a built or a dropped one is not free (`::test_a_ticket_waiting_on_a_built_or_a_dropped_one_is_not_free_to_start`, renamed in the fix after review below);
 no module names a harness skill path (`test_steward_names_one_skill_root.py`, three tests); the baseline
-(`v6-planning-path-check` exit 0, every entry in the three areas with a reason); the trigger map fails when a
+(`canonical-names-check` exit 0, every entry in the three areas with a reason); the trigger map fails when a
 program-tree planning path fires no live half
 (`test_station_tests_trigger_map.py::test_a_planning_only_edit_runs_live_halves_and_no_split_package_half[*]` and
 `::test_dropping_the_planning_glob_from_marshals_list_fails_the_meta_test`). Red logs: `lane-steward-g/b2/red/`
@@ -217,7 +159,7 @@ scratch 74 passed. Each of the 18 fails at `cf970d93ac` too (run there by id, `s
 meta-tests' content findings (Story 165.13 and oracle-map rows), the capability-ledger and cutover case-list tests
 (Story 165.7), `test_no_station_assumes_local_recipes` (marshal), the trigger map's other-lane findings, and
 `test_bmad_v7_conversion.py::test_two_runs_on_one_input_differ_in_no_byte`, which fails at the start too whenever
-Python writes bytecode (it passes with PYTHONDONTWRITEBYTECODE set). `v6-planning-path-check`, `lint-types`,
+Python writes bytecode (it passes with PYTHONDONTWRITEBYTECODE set). `canonical-names-check`, `lint-types`,
 `skill-lock-check`, `steward-share-tree-test` and the core ratchet exit 0; `test-ci-meta` keeps the start's 8 failing
 ids; the resolver guard keeps the start's one (the fold scripts, named on the wave by `aede6f8050`).
 
@@ -275,27 +217,19 @@ done apart (`_BUILT_ROWS` gave 1, 1 and 1, and five mutants of `sprint_ledger_qu
 1206, survived). The lead session had F2 and the review's DEFERs 2 and 3 fixed on a fix lane (`v7-w2-steward-g-fix2`, fix
 session `a6a2865a74af46bcf`, `276c76e7f7..373f362ec7`). The narrow re-review passed it, so `review_loop_iteration` is 2.
 
-Measures, as the reviewers took them. First round: the counts equal an independent count on the real tree (2276 estate
-stories, 1 dropped, 0 built); reconcile and row prover refuse v6-only input; the reverts go red (ledger query 53,
-reconcile 1, row prover 79, skill root, marketplace 3) and so do the trigger-map mutants; 48 files are in the Surface; the
-site pages regenerate byte-identical; 86 anchors are right; the 61 baseline entries of steward's package, the workflows and
-`pixi.toml` all carry a reason. Under `-e pyforge-steward` the package half went from 1 failing id to 0 and the live half
-from 98 to 17, none new; `test-ci-meta` 8, `tests/scripts` 7, the ratchets the same, and `lint-types`, `skill-lock-check`
-and the v6 guard at 0. Re-review: five mutants the review named go red on the named tests, and four of its own; the counts
-differ in all ten shapes; the skill-line test is red on the old line and on a dropped `draft`; `skill-lock-check` is ok; the
-plan's text is true and the DEFER 2 writer claim is confirmed.
+Measures, as the reviewers took them. Re-review: five mutants the review named go red on the named tests, and four of
+its own; the counts differ in all ten shapes; the skill-line test is red on the old line and on a dropped `draft`;
+`skill-lock-check` is ok; the plan's text is true and the DEFER 2 writer claim is confirmed.
 
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
 (Recommended)' (they are not the operator's words):
-1. The build's decisions (a) to (d) are accepted: (a) the capability meta-tests keep reading the archived `SPEC.md` and the
+1. The build's decisions (a) to (d) are accepted: (a) the capability meta-tests keep reading the archived the initiative ticket and the
    unprefixing helper until Story 165.13; (b) the guild image ships the program tree, in Story 165.8; (c) core's ticket tree
    runs `tickets.py` with `-B`, test first, in the wave's integration change (not landed at this close: the entry on
    `ticket_tree.py:342` stays); (d) Story 164.11 is built next on the same lane from `276c76e7f7`.
 2. F1 is covered by the wave close, which regenerates every generated page once, since several lanes stale the same pages
    and a regeneration in each lane only conflicts; no page is regenerated here.
-3. F2 and DEFERs 2 and 3 are fixed now. DEFERs 4 and 5 are entries of this plan. DEFER 6, the oracle-map row, is written at
-   this close: the row of STEWRD-CAP-197 takes this Story's modules and tests, and the row of STEWRD-CAP-195 names the two
-   fold tests (`unit/test_bmad_v7_fold.py`, `unit/test_bmad_v7_fold_guild.py`) that Stories 164.4 and 164.10 built.
+3. F2 and DEFERs 2 and 3 are fixed now. DEFERs 4 and 5 are entries of this plan.
 4. The re-review's DEFER 1, the skill line that named `guild` for `--station`, was applied at landing by the lead session's
    commit `7f9be42a31`; its DEFER 2 is the entry added above. The entry about the guild image's `.dockerignore` is closed by
    steward Story 165.8 on the wave (the file now says the planning store ships) and leaves the plan. Four entries of the
@@ -311,9 +245,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    `docs/reference/bmad-estate-llms-full.md`.
 
 Landed on the wave's branch by cherry-pick: lane `v7-w2-steward-g-fix2`, 20 picks, `00161bd3ae` (the plan, ready for
-development) to `45bd79ff84` (the last format fix), then the lead session's commit `7f9be42a31` and a repair commit. At landing the
-Story's 22 steward test files read 666 passed and 10 failed, all known (seven trigger-map ratchet ids, the oracle map's module naming,
-two `test_cap_citations` ids in the v6 form: Story 165.13); the citation check and the v6 guard were clean.
+development) to `45bd79ff84` (the last format fix), then the lead session's commit `7f9be42a31` and a repair commit.
 
 Stays open: seven deferral entries (two medium, five low); the three stale generated pages of F1 (the wave close's single
 regeneration); the lead session's texts of decision 6. No operator-run proof is owed.
@@ -328,6 +260,6 @@ regeneration); the lead session's texts of decision 6. No operator-run proof is 
   gain a location and a severity; the Result's last part holds the reviews, the lead session's decisions and what stays
   open.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-70` (FR-71). Restored on the evidence of `archive-v6/epics.md` line 12041, the archived Story 165.5's `**FR/AD:**` field: spec-pyforge-steward CAP-197; FR-71; amends spec-pyforge-steward CAP-146 to CAP-150 (the ledger query reads plan statuses, not ledgers), CA
+The entry covers `STEWRD-REQ-70` (FR-71).

@@ -288,7 +288,7 @@ bookkeeping.
 package's `pixi.toml`, moved memlog, path not named verbatim) were observed during
 investigation -- pre-existing, non-gating, and out of this story's Surface; not touched.
 
-## Criteria from v6 epics.md (Story 13.6)
+## Criteria (Story 13.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-13.4, S-13.5 • **FR/AD:** LB-2 + LB-3 composed
 **Given** a real merge on a station **Then** progress and a success-claim draft exist with no

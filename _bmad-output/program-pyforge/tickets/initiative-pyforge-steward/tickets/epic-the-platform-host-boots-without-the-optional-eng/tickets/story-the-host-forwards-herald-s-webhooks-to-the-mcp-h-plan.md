@@ -16,9 +16,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-mcp-era-isolation/retire-skip.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-mcp-era-isolation/cluster-required.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-platform-host-boots-without-herald-and-says-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-platform-host-boots-without-the-optional-eng/tickets/story-the-platform-host-boots-without-langflow-and-the-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
@@ -134,7 +131,7 @@ by the same ruling (its spec's banner).
 - The estate's PostgreSQL 17 (fnd:CUTOVR-CAP-12, AGENTS.md § Policy): no `postgresql`, `libpq`, `psycopg` or `pgvector` pin
   moves.
 - **No CAP is minted.** The story widens STEWRD-CAP-68's env and STEWRD-CAP-69's forward by one route. The steward memlog records
-  the widening for the next `bmad-spec` pass. `SPEC.md` is untouched.
+  the widening for the next `bmad-agent-po` pass. the initiative ticket is untouched.
 - **A flag.** A new forwarded route through a second process is new runtime behaviour, so the story is `type:
   feature` under `spec-feature-flag-governance` Q1. None of the five `flag-exempt` values fits.
 - **Deferred row `DW-steward-87-3-1`** (operator ruling 2, 2026-10-10): the trigger that ends the split, and its
@@ -242,7 +239,7 @@ by the same ruling (its spec's banner).
 - Never forward a herald path outside `/stations/herald/api/v1/webhooks/`.
 - Never write `import pyforge` or `from pyforge` under `src/platform/`.
 - Never change herald's code, the chart, compose or the Containerfile. The chart and compose are AC (13)'s row.
-- Never hand-edit `SPEC.md`, `sprint-status-ledger.yaml`, or a derived file.
+- Never hand-edit the initiative ticket, `sprint-status-ledger.yaml`, or a derived file.
 - Never flip herald's `19-2-…` ledger key. It is herald's to write.
 
 ## I/O & Edge-Case Matrix
@@ -276,7 +273,7 @@ by the same ruling (its spec's banner).
   its own row, `blocked`. That flip is herald's write; this story never touches herald's ledger.
 - Deferred: `DW-steward-87-3-1` (the trigger that ends the split) is recorded with this mint and stays open.
 - Spec: the `spec-pyforge-steward`, `spec-pyforge-unifying-strategy`, `spec-python-foundry-cutover` and
-  `spec-mcp-era-isolation` memlogs record the ruling, the retirement of 87.2 and this mint. No `SPEC.md` changes.
+  `spec-mcp-era-isolation` memlogs record the ruling, the retirement of 87.2 and this mint. No the initiative ticket changes.
 - Surface: Epic 87's `[epic_surfaces]` entry holds every path in the Always list.
 
 ## Verification
@@ -343,7 +340,7 @@ Implementation on branch `dispatch/pyforge-steward/87.3`: mcp-host env carries `
 
 Verification: `python scripts/spec_surface_reconcile.py` OK; `pixi run --frozen -e pyforge-steward pyforge-steward-test` 2292 passed; `platform-ci-test` herald webhook tests 13 passed; `flag-gate-check --spec` pass; `pixi install --frozen -e mcp-host` + herald import OK. `platform-ci-local --test` mypy leg still fails on pre-existing `pyforge-herald` webhook.py syntax check (unchanged herald source).
 
-## Criteria from v6 epics.md (Story 87.3)
+## Criteria (Story 87.3)
 
 As the operator running the platform host from the image env (`python-agent-platform`, `platform-dev`), which cannot hold `pyforge-herald` beside Langflow,
 I want herald's webhook served by the mcp-host sidecar and reached through the host,
@@ -352,7 +349,6 @@ So that a signed ship reaches herald with no change to the image env, and herald
 **Type:** feature • **Effort:** M • **Deps:** S-87.1 (its absent-herald 404 is this story's fallback) • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-68 (isolated mcp-host env) and STEWRD-CAP-69 (host proxies; sidecar down is loud), both from `spec-mcp-era-isolation`; STEWRD-CAP-10 of `spec-pyforge-unifying-strategy` kept through 87.1; pap:AD-2 • Dream 2026-10-10 (herald via the sidecar) • gates herald Story 19.2's live proof (cross-station; herald holds the gate as its own `blocked` row) • deferred row `DW-steward-87-3-1`
 **Flag:** `pyforge.steward.herald_webhook_sidecar` (openfeature-file, global; production off, staging off, dev on; fallback: Story 87.1's behaviour, nothing forwarded; cleanup 90 days after ON everywhere)
 **Surface:** `pixi.toml` (`[feature.mcp-host.dependencies]` gains the `pyforge-herald` path dependency; `[feature.mcp-host.tasks]` gains `mcp-host-serve`), `pixi.lock` (the `mcp-host` block only), `environment.yaml`, `src/platform/mcp_host/app.py`, `src/platform/config/asgi.py`, `src/platform/config/flags.json` and `flag-overlays.json`, `src/shared/packages/django-pyforge/src/django_pyforge/mcp_http.py` or a new `django_pyforge/sidecar_forward.py`, `src/platform/tests/` (new tests; `test_openfeature_file_flags.py`), `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `docs/explanation/platform-deployment-architecture.md`, the derived `docs/reference/environments.md`, `docs/foundry/sbom-gaps.md`, `docs/reference/library-llms-full.md` and `docs/governance/flag-inventory/` (through their tools), steward's `deferred-work-ledger.md` (one follow-up row).
-**Spec:** `planning-artifacts/specs/spec-87-3-the-host-forwards-herald-s-webhooks-to-the-mcp-host-sidecar.md`
 **Given** `99bc8f3cab`, where `pyforge-herald` needs `mcp >=2.2.0` and `langflow-base` / `lfx` 1.12.3 pin `mcp <2.0.0` (the image env and `platform-dev` lock `mcp 1.28.1`), Story 87.1 answers herald's paths with a 404 that says herald is not installed, and the mcp-host sidecar (`mcp 2.2.0`) already receives the host's `POST /stations/<name>/mcp` when `MCP_HOST_SIDECAR_BASE_URL` is set
 **When** `[feature.mcp-host.dependencies]` gains `pyforge-herald`, `mcp_host/app.py` serves `/stations/herald/api/v1/webhooks/*` with herald's `webhook_host.application` (loaded by module name), and the host, with the sidecar URL set and the flag ON, forwards that path family to the sidecar
 **Then** a signed `on-ship` sent to the host reaches the sidecar with its method, path, query and body byte-identical and `content-type`, `X-Hub-Signature-256` and `X-Hub-Timestamp` intact, never `Authorization` or `Cookie`; herald verifies the signature in the sidecar; the caller gets the sidecar's status and body; an unreachable sidecar is a 502 and one ERROR log. With the flag OFF or the URL unset, the host behaves exactly as today, in-process herald or 87.1's 404, and herald's non-webhook routes are never forwarded. In the sidecar, an absent herald is a 404 naming the module and a missing `HERALD_REPO_ROOT` or `HERALD_WEBHOOK_SECRET` is a 503 naming the variable, with `/health` and the MCP faces untouched.

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 133.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-1", "STEWRD-CAP-22", "STEWRD-CAP-55"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "133-1-suite-advance-refuses-before-it-edits-and-steward-s-exit-codes-stay-in-its-domain"
+ledger_key = "133-1-suite-advance-refuses-before-it-edits-and-steward-s-exit-codes-stay-in-its-domain"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-167", "STEWRD-CAP-168", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "133-2-the-workflows-and-scripts-steward-runs-do-what-they-name"
+ledger_key = "133-2-the-workflows-and-scripts-steward-runs-do-what-they-name"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "133-3-the-platform-suite-s-test-stage-runs-without-a-container-engine-on-a-utf-8-database"
+ledger_key = "133-3-the-platform-suite-s-test-stage-runs-without-a-container-engine-on-a-utf-8-database"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["CORE-CAP-11", "MARSHL-CAP-272", "TEST-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "133-4-the-front-door-streams-its-child-the-diff-guards-read-the-merge-base-and-the-portals-read-the-caller-s-identity"
+ledger_key = "133-4-the-front-door-streams-its-child-the-diff-guards-read-the-merge-base-and-the-portals-read-the-caller-s-identity"

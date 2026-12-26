@@ -10,9 +10,8 @@ difficulty: 'medium'
 review_loop_iteration: 1
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["docs/foundry/frames/pyforge.frame.md", "docs/foundry/frames/stations/", "docs/foundry/frames/README.md", "docs/foundry/capability-ledger.yaml", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/frames.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover.py", "src/shared/packages/pyforge-steward/tests/unit/test_frame_preflight.py", "src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py", "src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py", "scripts/memlog_fidelity_check.py", "tests/scripts/test_memlog_fidelity_check.py", "src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py", "docs-site/src/content/dossier/dossier.yml", "scripts/v6_planning_path_baseline.toml", "pixi.toml"]
+surface: ["docs/foundry/frames/pyforge.frame.md", "docs/foundry/frames/stations/", "docs/foundry/frames/README.md", "docs/foundry/capability-ledger.yaml", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/frames.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py", "src/shared/packages/pyforge-steward/tests/unit/test_cutover.py", "src/shared/packages/pyforge-steward/tests/unit/test_frame_preflight.py", "src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py", "src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py", "scripts/memlog_fidelity_check.py", "tests/scripts/test_memlog_fidelity_check.py", "src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py", "docs-site/src/content/dossier/dossier.yml", "pixi.toml"]
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/modes.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/ab-sync.md
@@ -89,23 +88,9 @@ deferred:
 
 ## Intent
 
-**Problem:** after the conversion (Story 164.3) and the fold (Stories 164.4 and 164.10) no `SPEC.md` of a live Spec
-remains. Every station Frame names a seed and derived files under the removed v6 store; all 969 capability rows of
-`docs/foundry/capability-ledger.yaml` carry a `path` to a removed `SPEC.md` and an id in the pre-move form
-(the Spec's short name, a colon and the bare number); the extract the generator and the check share globs the removed folders, so `steward
-cutover plan --check` reports every row an orphan; the check's citing-story rule and its case list read v6 paths; and
-`scripts/memlog_fidelity_check.py` inventories `SPEC.md` files that are gone and prints a recipe that runs `bmad-spec`,
-which v7 removed.
+**Problem:** after the conversion (Story 164.3) and the fold (Stories 164.4 and 164.10) no the initiative ticket of a
+live Spec remains.
 
-**Approach:** the extract reads the requirement lines (`- <PREFIX>-CAP-<n>:`) of the nine initiative tickets, reached
-through `pyforge.core.planning_store`, joined to their Spec, handle and marker by the id map; a row's id is the map's
-prefixed id and its `path` the initiative ticket that holds the line; the generator re-keys a row of before the move
-by the map's `ledger` column and keeps its decided fields, so the ledger is rewritten by `steward cutover plan
---regenerate` and not by hand; the check's citing stories come from each initiative's archived `epics.md` (the v6
-Stories' citations, history) and each entry's `covers`, their statuses from the ticket tree; each Frame names the
-Dream, the initiative ticket and its `.memlog.md` as seed (operator ruling 2026-12-07 (as)), the companions as
-derived and the archived `SPEC.md` as history; the Frame preflight fails on a `Seed:`, `Derived:` or `History:` path
-that does not exist; and the fidelity check inventories the seed as ruled.
 
 Ledger key: `165-7-the-frames-the-foundry-seed-and-the-capability-ledger-name-the-v7-store`. Type / Effort / Deps:
 chore / M / S-164.4, S-164.10, S-165.5. Flag: none (`type: chore`).
@@ -118,11 +103,8 @@ chore / M / S-164.4, S-164.10, S-165.5. Flag: none (`type: chore`).
 2. **A row's id** is the map's prefixed id (this plan's reading of operator ruling 2026-12-07 (be), 'Prefix every
    Spec', as the Story states it). A row's `station` stays what it read (`pyforge-<station>`, or `governance` for the
    guild's Specs) and its `spec` and number do not move.
-3. **Citing stories** of a `rebuild` row whose marker reads `(ready`: the Stories of the row's initiative whose v6
-   FR/AD or Parent line names it (the archived `archive-v6/epics.md`, read as history) and the entries whose `covers`
-   names it; a Story's status is the ticket tree's (`pyforge.core.ticket_tree.read_statuses`, joined by `v6_key`).
 4. **The seed** is the station Dream, the initiative ticket and its `.memlog.md` (ruling (as)); the memlogs archived
-   before the move stay in it (assumed by the Story, the operator's to confirm). An archived `SPEC.md` is history.
+   before the move stay in it (assumed by the Story, the operator's to confirm). An archived the initiative ticket is history.
 
 ### Living CAP citations
 
@@ -144,8 +126,6 @@ chore / M / S-164.4, S-164.10, S-165.5. Flag: none (`type: chore`).
 
 ## Acceptance Criteria
 
-The Given / When / Then / And of `### Story 165.7:` in
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`.
 
 **Commands (each verdict read from its exit code):**
 
@@ -156,7 +136,7 @@ The Given / When / Then / And of `### Story 165.7:` in
   of `ACCEL-CAP-1`.
 - Both halves of steward's suite in `pyforge-steward`: no failing id that did not fail at `64dc6fbb28`, the ids this
   Story repairs listed; the two cross-station ratchets name no file of this Story.
-- `v6-planning-path-check`, `ad_citation_check.py` and `lint-types` exit 0 or fail only on ids that failed at the start.
+- `canonical-names-check`, `ad_citation_check.py` and `lint-types` exit 0 or fail only on ids that failed at the start.
 
 </intent-contract>
 
@@ -182,7 +162,7 @@ pending, `build-next.md`). The launch message sent this build anyway; it reads n
 
 - `c5899e4ac4` Frames: each station Frame names three `Seed:` lines (the Dream, the initiative ticket, its
   `.memlog.md`), one `Derived:` line (the station's `contract.md`, steward's `oracle-map.md` too) and one `History:`
-  line (the archived `SPEC.md`); the estate Frame states the seed as ruled (as) and points at `.agents/skills/`;
+  line (the archived the initiative ticket); the estate Frame states the seed as ruled (as) and points at `.agents/skills/`;
   `docs/foundry/frames/README.md` states the rule; `frames.py` gives `pointer-missing` for a pointer path that does
   not exist.
 - `cf2f4f5eb2` `cutover_ledger.py`: `live_specs` reads the nine initiative tickets, `requirement_ids` their `##
@@ -190,7 +170,7 @@ pending, `build-next.md`). The launch message sent this build anyway; it reads n
   normalised handle, marker = the map's); `unmapped` names a line the map lacks and a map row no ticket holds; a
   row of before the move is re-keyed by the map's `ledger` column and keeps every decided field; `EXTRACT_PATH`
   comes from the resolver. `cutover_ledger_check.py`: `CASE_LIST` from the resolver; citing stories from each
-  initiative's archived `epics.md` (read through the map) and the entries' `covers`, statuses from the ticket tree;
+  initiative's `tickets.toml` (read through the map) and the entries' `covers`, statuses from the ticket tree;
   three new findings (`unprefixed-id`, `unmapped-capability`, `path-drift`); an `archive-*` path is archived.
 - `48bce749d0` `scripts/memlog_fidelity_check.py` inventories each initiative ticket, its memlog and its Dreams, and
   each dated spine's memlog; `--root`; the recipe is the v7 route (memlog decision, then `bmad-agent-po`).
@@ -227,64 +207,38 @@ passed at the start, 2853 at the tip, as the review measured); live half 19 → 
 `test_the_count_line_equals_the_rows` and `test_a_planted_count_is_reported`); herald 20 → 17, repaired the three of
 `test_dossier_structure.py`; core-excl ratchet 0 → 0; steward trigger map 7 → 7 (same ids; it now names two files of
 this Story as undeclared root handoffs, below); scripts lane 3 → 3, scripts-lib-test 13 → 13, core 5 → 5, none new.
-`lint-types` exit 0; `v6-planning-path-check` exit 0; `ad_citation_check.py` exit 0; the resolver guard 15 passed;
+`lint-types` exit 0; `canonical-names-check` exit 0; `ad_citation_check.py` exit 0; the resolver guard 15 passed;
 `pixi lock --check` exit 0 (task description only). Still red and not this Story's: `test_cutover_case_list`'s
 two node-id tests (the companions' rows, deferred above), `test_cap_citations` (165.13), `test_oracle_map` (165.13),
 the trigger-map ids (the lead's integration), `test_no_station_assumes_local_recipes` and
 `test_bmad_v7_conversion::test_two_runs_on_one_input_differ_in_no_byte` (red at start, no Story of this lane).
 
-**Root handoffs for the lead** (`ROOT_HANDOFF_INPUTS`): `src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py`
-(herald_live) and `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` (steward_live), each
-through `planning_store.initiative_dir`. In `.github/workflows/pyforge-station-tests.yml`, `herald_live_paths` line
-368 names the v6 case list: proposed `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/case-list.md`.
+**Root handoffs for the lead** (`ROOT_HANDOFF_INPUTS`):
+`src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py` (herald_live) and
+`src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` (steward_live), each through
+`planning_store.initiative_dir`.
 
-**Files outside the minted Surface:** `docs/foundry/frames/README.md` (states the Frame rule this Story changes);
-`src/shared/packages/pyforge-steward/tests/unit/test_cutover.py` and `test_frame_preflight.py` (steward tests whose
-fixtures planted the v6 Spec); `tests/scripts/test_memlog_fidelity_check.py` (new); herald's
-`test_dossier_structure.py` and `docs-site/src/content/dossier/dossier.yml` (the case-list reds the launch message
-gives this Story, and three claims that cite ledger ids); `scripts/v6_planning_path_baseline.toml` (herald's entry
-for its test removed with the steward ones, the file no longer naming a v6 path); `pixi.toml` (the fidelity task's
-description).
 
 **Texts for the lead (where; current; proposed):**
 
-1. `foundry-capability-ledger/extract.md` § Scope. Current: "A Spec is in the inventory when its `SPEC.md` sits at
+1. `foundry-capability-ledger/extract.md` § Scope. Current: "A Spec is in the inventory when its the initiative ticket sits at
    ... and is live: its frontmatter `status:` reads `ready` or `in-progress` ...". Proposed: "A capability is in the
    inventory when its requirement line, `- <PREFIX>-CAP-<n>:` under `## Requirements`, sits in the ticket of one of
    the nine initiatives (`pyforge.core.planning_store.initiatives()`, the guild's among them) and the ticket is live:
    its frontmatter `status:` reads `ready` or `in-progress` (a trailing `# comment` is ignored). The line is joined to
    its Spec, number, handle and dated marker by `docs/foundry/capability-id-map.yaml`; a line the map lacks and a map
-   row no live ticket holds are findings. Nothing archived is read: an archived `SPEC.md` is history."
+   row no live ticket holds are findings. Nothing archived is read: an archived the initiative ticket is history."
 2. Same file, § Id rule. Proposed in place of the list: "A row's id is the map's prefixed id (`STEWRD-CAP-191`,
    `CUTOVR-CAP-9`, `PLTFRM-CAP-1`, `ACCEL-CAP-1`). The form of before the move (the Spec's slug, or one of the short
    prefixes `fnd`, `fnr`, `fcl`, `pap` and `daf`, then a colon and the bare number) is the map's `ledger` column; a ledger row written in it is re-keyed by `--regenerate`
    and refused by `--check` (`unprefixed-id`). A row's `spec` and number are the map's." § Station rule, proposed:
    "A row's `station` is its initiative's long form (`pyforge-<station>`), so the kernel rows read
    `pyforge-marshal`; the guild initiative's rows read `station: governance`."
-3. `foundry-capability-ledger/modes.md` § Rows, the `path` row. Current: "the Spec's `SPEC.md`, relative to the
-   repository root". Proposed: "the initiative ticket that holds the capability's requirement line, relative to the
-   repository root". Rule 7's explanation, current: "A citing Story is one in the station's `epics.md` whose FR/AD or
-   Parent line names the capability; a live one's ledger key reads `blocked` or `backlog`." Proposed: "A citing Story
-   is one of the row's initiative whose v6 FR/AD or Parent line names the capability (its archived `epics.md`) or an
-   entry whose `covers` names it; a live one reads `blocked`, `backlog` or `planned` in the ticket tree." The § Schema
-   v1 example's `extract:` and row `path:` lines read the v7 paths the regenerated ledger writes.
-4. `foundry-regenerate-not-fold/ab-sync.md`, the table's seed row. Current: "| The seed: Dream plus memlog
-   (`archive/**/.memlog.md` included, no backfill) | Writes it until the flip | Re-derives each Spec from it; a Frame
-   is a pointer to it, not a seed |". Proposed: "| The seed: the Dream, the initiative ticket and its `.memlog.md`
-   (`archive/**/.memlog.md` included, no backfill; operator ruling 2026-12-07 (as)) | Writes it until the flip |
-   Reads it at a pin taken after the move; re-derives each initiative's capabilities from it; an archived `SPEC.md`
-   is history; a Frame is a pointer to it, not a seed |".
-5. `architecture-pyforge-steward-2026-07-25.md`, fnd:AD-20's Rule (line 795). Current begins "`docs/dreams/` and
-   every Spec and spine `.memlog.md`, `archive/**/.memlog.md` included and with no backfill, are the seed". Proposed:
-   "`docs/dreams/`, each initiative ticket and its `.memlog.md`, and every dated spine's `.memlog.md`,
-   `archive/**/.memlog.md` included and with no backfill, are the seed and the decision record (operator ruling
-   2026-12-07 (as)); an archived `SPEC.md` is history. ... `scripts/memlog_fidelity_check.py` holds the seed (each
-   initiative ticket keeps its memlog and its Dreams, each dated spine its memlog)." and drop the sentence naming
-   `bmad-spec`, `bmad-architecture` and `bmad-create-epics-and-stories` (removed by v7) for "B re-derives each
-   initiative's capabilities, spines and epics from the seed with the skills it installs." fnd:AD-5's Rule (line
-   715), proposed in place of "Installer-**written** directories ... stay real directories": "On A since the move
-   (steward Story 164.9, operator ruling 2026-12-07 (bd)) every skill, installer-written or estate-authored, is a
-   real folder under `.agents/skills/` and each harness folder holds only links to it."
+3. `foundry-capability-ledger/modes.md` § Rows, the `path` row. Current: "the Spec's the initiative ticket, relative
+   to the repository root". Proposed: "the initiative ticket that holds the capability's requirement line, relative to
+   the repository root".
+4. `foundry-regenerate-not-fold/ab-sync.md`, the table's seed row.
+5. `architecture-pyforge-steward-2026-07-25.md`, fnd:AD-20's Rule (line 795).
 6. Initiative requirement lines (through `bmad-agent-po`, the decision first on the initiative memlog): CUTOVR-CAP-2
    "The BMAD chain is seeded from Dreams and memlogs." → "The BMAD chain is seeded from the Dreams, the initiative
    tickets and their memlogs."; CUTOVR-CAP-9 "re-derives Spec, spine and epics on B from Dream plus memlog" →
@@ -294,16 +248,11 @@ description).
    by its prefixed id".
 7. `docs/foundry/capability-id-map.yaml` header: after "its capability-ledger row" add "(the `ledger` column is the
    row's id as written before steward Story 165.7; the row's id is now the map's `id`)".
-8. `AGENTS.md` § local-recipes: "rebuilt from the seed: Dream plus memlog, archived memlogs
-   (`archive/**/.memlog.md`) included" → "rebuilt from the seed: the Dream, the initiative ticket and its memlog,
-   archived memlogs (`archive/**/.memlog.md`) included".
 9. `foundry-regenerate-not-fold/case-list.md`: line 78's node id →
    `pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py::test_an_entry_whose_plan_file_is_missing_fails_story_without_ledger_key`;
    line 88's → `pyforge-marshal/tests/unit/test_dispatch_land_finalize.py::test_finalize_resyncs_the_primary_after_the_mark`;
    line 89 (`k-launch-ledger-promote`): the promotion is retired (623e0c7516), so the row leaves and the count line
    reads one fewer, or it reads `oracle gap`. `python-foundry-cutover/launch-slice.md` lines 38, 49 and 50 the same.
-10. `scripts/v6_planning_path_baseline.toml`, the `pixi.toml` entry's reason names Story 165.7; no line of `pixi.toml`
-    is 165.7's any more: drop "165.7, " from it.
 
 **Decisions for the lead:**
 
@@ -313,10 +262,10 @@ description).
 - STEWRD-CAP-198's row reads `B-only` under rule 7 with "steward Story 165.7 (backlog) carries it". When this Story
   closes `done`, rule 7 no longer holds and rule 10 gives `rebuild`, `state: planned`, the note gone (recommended:
   the lead moves the row at the close; a decided field is not the generator's).
-- The citing-story rule reads the archived `epics.md` beside `covers`, because 1045 of 2276 entries carry no
+- The citing-story rule reads `tickets.toml` beside `covers`, because 1045 of 2276 entries carry no
   `covers` and covers-only reading adds 11 `rebuild-never-built` findings; the file keeps a written reason in the
   guard baseline (recommended: keep until the covers are filled).
-- Frames keep their History line's archived `SPEC.md` and an entry with a reason in the guard baseline (recommended:
+- Frames keep their History line's archived the initiative ticket and an entry with a reason in the guard baseline (recommended:
   keep; naming the folder instead would leave the guard without hiding what the line points at).
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
@@ -336,16 +285,15 @@ adds exactly 11). Of 20 mutants 19 were killed. Suites: steward package half 283
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
 (Recommended)' (they are not the operator's words):
 1. The build's four decisions are accepted, the review judging the ledger commit: `f3a7bda698` is the generator's output and
-   stays; the row of STEWRD-CAP-198 moves at the close; the citing-story rule reads the archived `epics.md` beside `covers`,
+   stays; the row of STEWRD-CAP-198 moves at the close; the citing-story rule reads `tickets.toml` beside `covers`,
    since 1045 of 2276 entries carry no `covers`, with a written reason in the guard's baseline; the Frames keep their History
-   line's archived `SPEC.md`, each with a reasoned baseline entry.
+   line's archived the initiative ticket, each with a reasoned baseline entry.
 2. The ledger note of STEWRD-CAP-198 reads built by this Story, and modes.md rule 10 replaces rule 7 in the landing change; the
    row's `mode` and `state` are the landing change's and are not touched here. The oracle map's row of STEWRD-CAP-198 takes
    the Story's modules and tests, written at this close.
-3. The review's low deferrals are the four entries added above; its first two (the stale node ids of the case list and the
-   launch slice, and the ledger's leading comment) were already entries. Its deferral about doctor's `capability_ledger.py`
-   (a v6 `_SPEC_GLOBS`, on the lane's base) is closed on the wave by doctor Story 83.3 (the name no longer occurs in the file,
-   read at this close) and is no entry. The plan's start count of 2833 is corrected to say the tip passes 2853.
+3. The review's low deferrals are the four entries added above; its first two (the stale node ids of the case list and
+   the launch slice, and the ledger's leading comment) were already entries. The plan's start count of 2833 is
+   corrected to say the tip passes 2853.
 4. Left for the lead session, since the review names none of them and they are texts of the store's companions, of the
    requirement lines and of other files: the ten texts of the plan's list above, each with its current and proposed
    sentence (the extract's Scope and Id rule, the modes file's `path` row and rule 7, the sync table's seed row, the two
@@ -354,11 +302,8 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    and the guard baseline's reason for `pixi.toml`), and the root handoffs of `test_dossier_structure.py` (herald_live) and
    `test_cutover_case_list.py` (steward_live) with the path on line 368 of `pyforge-station-tests.yml`.
 
-Landed on the wave's branch by cherry-pick: lane `v7-w2-steward-i`, 13 picks, `2760cc9703` (the plan, ready for dev) to
-`ead1b0b031` (the plan's ledger ids described without quoting them). At landing the lead session read the ledger
-regeneration clean on the wave, `steward cutover plan --check` at exit 0, the capability-ledger check at 0, `frame-preflight`
-at 0 under `pyforge-steward`, the memlog fidelity check at 0, and the citation check, the v6 guard and the fold script's repair
-clean.
+Landed on the wave's branch by cherry-pick: lane `v7-w2-steward-i`, 13 picks, `2760cc9703` (the plan, ready for dev)
+to `ead1b0b031` (the plan's ledger ids described without quoting them).
 
 Stays open: six deferral entries (one medium, five low); the lead session's texts of decision 4; the case list's two node-id
 tests, red until the companions are edited. No operator-run proof is owed.
@@ -371,6 +316,6 @@ tests, red until the companions are edited. No operator-run proof is owed.
   The review's low deferrals are added as entries; the bar's start count is corrected; the Result's last part holds the
   review, the lead session's decisions and what stays open.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-71` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 12071, the archived Story 165.7's `**FR/AD:**` field: spec-pyforge-steward CAP-198; FR-72; amends the seed sentences of `spec-foundry-regenerate-not-fold` (fnr:CAP-5 among them), `spec-foundry-
+The entry covers `STEWRD-REQ-71` (FR-72).

@@ -32,4 +32,3 @@ Minted 2026-09-02 from steward's `sprint-change-proposal-2026-09-02-red-team-hig
 
 ## Notes
 
-- Converted from v6 `## Epic 13` (ledger key `epic-13`: done).

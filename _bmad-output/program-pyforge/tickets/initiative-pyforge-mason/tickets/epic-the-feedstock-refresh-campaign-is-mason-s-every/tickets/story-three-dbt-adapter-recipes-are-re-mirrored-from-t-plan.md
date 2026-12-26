@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
@@ -227,7 +226,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not move a recipe past its feedstock's published version, and do not run `refresh-wave` over these three.
 - Do not edit any CFE file outside the `retro(cfe):` commit. Do not touch `src/shared/packages/pyforge-mason/`,
   `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -384,7 +383,7 @@ Exit 0. Output: `dbt-core declared by: ['dbt']`; ok line for adapters. Pre-run w
 - **Verification:** Gates/builds documented in Run results; `pixi run --frozen -e pyforge-mason pyforge-mason-test` exit 0; AC 9 parse exit 0; `python scripts/spec_surface_reconcile.py` exit 0 after memlog.
 - **Residual risks:** Two recipes still fail feedstock-name vs CFE identity parse (`recipes/dspy`, `recipes/lance-namespace-urllib3-client`) — deferred, not built here.
 
-## Criteria from v6 epics.md (Story 25.16)
+## Criteria (Story 25.16)
 
 As a co-maintainer of `dbt-bigquery-feedstock`, `dbt-postgres-feedstock` and `dbt-redshift-feedstock`,
 I want each adapter's local recipe to be a mirror of its own feedstock, not a copy of `dbt-core`'s,
@@ -407,7 +406,6 @@ adapter recipe names a local recipe path. So Story 25.15's retirement of `recipe
 25.15's one-declarer check allows the three until this story lands.
 **Surface:** `recipes/dbt-bigquery/`, `recipes/dbt-postgres/` and `recipes/dbt-redshift/` only, committed per recipe;
 the story spec's run results and `deferred:` row; the CFE retro surface, committed alone as `retro(cfe): …`.
-**Spec:** `planning-artifacts/specs/spec-25-16-three-dbt-adapter-recipes-are-re-mirrored-from-their-own-feedstocks.md`
 **Given** the operator ruled "Fix in a story" on 2026-10-09, and the mint read the three feedstocks live
 **When** the story reads each feedstock live again, replaces its directory's files with the feedstock's `recipe/`
 files through conda-forge-expert (mirror first, no grayskull), keeps a v0 feedstock's `meta.yaml` byte-identical beside
@@ -424,6 +422,5 @@ outside `rxm7706/local-recipes`, no `mason recipe submit` or `mason package ship
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3334 (Story 25.16's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).

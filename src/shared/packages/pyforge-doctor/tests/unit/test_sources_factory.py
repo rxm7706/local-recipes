@@ -302,23 +302,19 @@ def _pinned_md_raw(repo: Path, rel: str, pin_line: str, body: str = "body\n") ->
 def test_compound_pin_with_matching_live_version_reports_clean(tmp_path: Path) -> None:
     """``architecture-bmad-infra.md``'s own real, deliberate format (Story
     25-7): a compound ``source_pin`` naming BOTH the BMAD-core version and
-    the conda-forge-expert skill version, e.g. ``'BMAD 6.11.0 / conda-forge-
+    the conda-forge-expert skill version, e.g. ``'BMAD 7.3.0 / conda-forge-
     expert v8.84.0'``. When the skill-version half matches live exactly,
     this must read as a fully clean pin -- neither ``pin-missing`` (the bug
     this test guards: the pre-fix regex could not parse this shape at all
     and reported the doc as unpinned) nor ``pin-behind`` on a WRONG number
     (a naive fix that made ``conda-forge-expert`` optional in front of a
-    lazy prefix-skip would latch onto ``6.11.0``, BMAD's own version, and
-    since 6.11 > the live skill version used here would misreport this
-    doc as fine for the wrong reason on this particular live version --
-    the sibling test below pins live below 6.11 specifically to catch
-    that instead)."""
+    lazy prefix-skip would latch onto ``7.3.0``, BMAD's own version)."""
     repo = tmp_path / "repo"
     _bootstrap(repo, "8.84.0")
     _pinned_md_raw(
         repo,
         "architecture-bmad-infra/architecture-bmad-infra.md",
-        "source_pin: 'BMAD 6.11.0 / conda-forge-expert v8.84.0'",
+        "source_pin: 'BMAD 7.3.0 / conda-forge-expert v8.84.0'",
     )
 
     findings = factory.gather(repo)
@@ -337,7 +333,7 @@ def test_compound_pin_on_snapshot_still_reports_behind(tmp_path: Path) -> None:
     _pinned_md_raw(
         repo,
         "validation-report-PRD.md",
-        "source_pin: 'BMAD 6.11.0 / conda-forge-expert v8.84.0'",
+        "source_pin: 'BMAD 7.3.0 / conda-forge-expert v8.84.0'",
     )
 
     findings = factory.gather(repo)
@@ -348,7 +344,7 @@ def test_compound_pin_on_snapshot_still_reports_behind(tmp_path: Path) -> None:
     assert finding.status is DoctorStatus.OK
     assert finding.evidence["severity"] == "INFO"
     assert "8.84.0" in finding.message
-    assert "6.11.0" not in finding.message
+    assert "7.3.0" not in finding.message
 
 
 def test_pin_naming_conda_forge_expert_with_no_version_after_it_still_reports_missing(
@@ -368,7 +364,7 @@ def test_pin_naming_conda_forge_expert_with_no_version_after_it_still_reports_mi
     _pinned_md_raw(
         repo,
         "architecture-bmad-infra/architecture-bmad-infra.md",
-        "source_pin: 'BMAD 6.11.0'",
+        "source_pin: 'BMAD 7.3.0'",
     )
 
     findings = factory.gather(repo)
@@ -384,7 +380,7 @@ def test_pin_naming_conda_forge_expert_with_no_version_after_it_still_reports_mi
 
 
 def test_archive_misplaced_and_stray_file_are_flagged(tmp_path: Path) -> None:
-    """A sprint-change-proposal at the planning-artifacts TOP LEVEL (not
+    """A sprint-change-proposal at the initiative folder's TOP LEVEL (not
     change-history/), a retro at the implementation-artifacts TOP LEVEL (not
     retros/), and a stray .bak file all report HARD/fixable -- verbatim from
     the original. Both misplaced files are simultaneously ``uncovered``
@@ -631,7 +627,7 @@ def test_surface_changed_reports_warn(tmp_path: Path) -> None:
 
 def test_spike_report_is_classified_and_not_flagged_uncovered(tmp_path: Path) -> None:
     """The real 2026-08-11 shape (PR #427, Marshal Story 7.6): a design-spike's
-    PASS/FAIL report at the project's ``planning-artifacts/`` root must be
+    PASS/FAIL report at the initiative folder's root must be
     classified rather than falling through to ``UNKNOWN``."""
     repo = tmp_path / "repo"
     _bootstrap(repo)
@@ -646,7 +642,7 @@ def test_spike_report_is_classified_and_not_flagged_uncovered(tmp_path: Path) ->
 
 def test_rekey_map_is_classified_and_not_flagged_uncovered(tmp_path: Path) -> None:
     """The fold PR's re-key map (Story 25.3, CHNSTN-CAP-3(g)),
-    ``planning-artifacts/rekey-YYYY-MM-DD.md``. Found live 2026-09-16 on the marshal
+    ``rekey-YYYY-MM-DD.md``. Found live 2026-09-16 on the marshal
     pilot (PR #1389): the first map ever written fell through to ``uncovered``
     because 25.3 shipped the readers but no classification rule."""
     repo = tmp_path / "repo"
@@ -702,10 +698,10 @@ def test_spike_report_look_alike_without_a_numeric_index_still_hard_fails(tmp_pa
 def test_tea_test_design_artifacts_are_classified_and_not_flagged_uncovered(
     tmp_path: Path,
 ) -> None:
-    """The real 2026-09-07 shape (Story 31.1): TEA's `bmad-testarch-test-design`
+    """The real 2026-09-07 shape (Story 31.1): TEA's `bmad-tea-test-design`
     output -- `test-design-architecture.md`, `test-design-qa.md`,
     `test-design/<slug>-handoff.md`, `test-design-progress-system.md` -- plus a
-    top-level equivalence report under `planning-artifacts/reviews/`, kept as
+    top-level equivalence report under `reviews/`, kept as
     additive artifacts alongside `test-architecture.md`. Must be classified
     rather than falling through to `UNKNOWN`."""
     repo = tmp_path / "repo"
@@ -861,7 +857,7 @@ def test_benchmark_artifact_is_classified_and_not_flagged_uncovered(
     tmp_path: Path,
 ) -> None:
     """The real 2026-09-12 shape (Story 28.31): a measured comparison record
-    committed at `planning-artifacts/benchmarks/<slug>.json`, a sibling
+    committed at `benchmarks/<slug>.json`, a sibling
     convention to `reviews/` for one-off benchmark results -- must be
     classified rather than falling through to `UNKNOWN`."""
     repo = tmp_path / "repo"
@@ -881,7 +877,7 @@ def test_preserve_manifest_is_classified_and_not_flagged_uncovered(
     tmp_path: Path,
 ) -> None:
     """The 2026-10-09 shape (marshal Story 87.16): recovery tooling writes a dated,
-    operator-reviewed manifest under `planning-artifacts/preserve-manifests/` beside
+    operator-reviewed manifest under `preserve-manifests/` beside
     a README -- both must be classified rather than falling through to `UNKNOWN`."""
     repo = tmp_path / "repo"
     _bootstrap(repo)
@@ -1302,7 +1298,7 @@ def test_unreadable_nested_dir_warns_instead_of_reporting_full_coverage(
     """``Path.rglob`` swallows ``OSError`` mid-walk and yields nothing, so an
     unreadable subdirectory read as "no files here" -- and no files reads as
     fully covered. Reproduced before the fix: one ``chmod 000`` on a nested
-    ``planning-artifacts/specs/`` erased a real ``uncovered`` HARD finding
+    ``specs/`` erased a real ``uncovered`` HARD finding
     AND a real ``stale-rule`` WARN with no WARN of any kind in their place."""
     repo = tmp_path / "repo"
     _bootstrap(repo)
@@ -1576,7 +1572,7 @@ def test_unreadable_planning_tree_keeps_the_readable_trees_hard_findings(
     tmp_path: Path,
 ) -> None:
     """``check_archive_hygiene`` scans two INDEPENDENT trees, and scanned
-    both in one try-scope -- so an unreadable ``planning-artifacts/`` took
+    both in one try-scope -- so an unreadable initiative folder took
     ``implementation-artifacts/``'s real HARD findings down with it, even
     though that tree was never visited. ``check_pins`` and
     ``check_tier_alignment`` already split their own independent halves."""
@@ -1968,7 +1964,6 @@ def test_recall_feedback_pair_is_classified_and_gather_stays_clean(tmp_path: Pat
         "token-economy-benchmark.json",
         "dispatch-runs-quarantine/stray.txt",
         "epic-x-continuity.md",
-        "bmad-build-auto-result.md",
         "randomfile.txt",
     ],
 )
@@ -2123,8 +2118,8 @@ def test_fleet_cycle_lock_is_covered_and_a_stray_copy_is_not(tmp_path: Path) -> 
 def _ticket_tree_fixture(repo: Path) -> kit.BuiltStore:
     """A clean marshal project whose initiative holds the ticket tree's shapes, each built by the testing kit or
     laid where its writer lays it: two epics (one entry with a plan and its saved attempted change, one with a story
-    file only), an epic retrospective, a companion run folder, the archived v6 records, the initiative memlog and
-    deferred-work ledger, and the guild's initiative beside it."""
+    file only), an epic retrospective, a companion run folder, the initiative memlog and deferred-work ledger, and
+    the guild's initiative beside it."""
     _bootstrap(repo)
     epics = (
         kit.Epic(
@@ -2146,14 +2141,12 @@ def _ticket_tree_fixture(repo: Path) -> kit.BuiltStore:
                 memlog="- 2026-12-16 (decision) the fixture's memlog\n",
                 deferred_work="# Deferred work\n",
                 files={
-                    "archive-v6/epics.md": "# v6 epics\n",
                     "prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md": "# PRD\n",
                     "prd-pyforge-marshal-2026-07-25/.memlog.md": "- memlog\n",
                 },
             ),
             kit.Initiative("guild", memlog="- 2026-12-16 (decision) the guild's memlog\n"),
         ),
-        files={"migration-v6-v7/migration-v6-v7.md": "# migration\n"},
     )
     _seed_all_tracked(repo)
     plan = next(iter(built.plans.values()))
@@ -2236,18 +2229,18 @@ def test_a_planted_drift_is_reported_with_its_path_in_the_finding_line(
 
 
 def test_the_living_documents_are_read_in_marshal_s_initiative_folder(tmp_path: Path) -> None:
-    """The fourteen pinned documents are read where the conversion put them, in marshal's initiative folder: a tree
-    that holds them only at the retired v6 path reports each one ``pin-missing``."""
+    """The fourteen pinned documents are read in marshal's initiative folder: a tree that holds them only elsewhere
+    reports each one ``pin-missing``."""
     repo = tmp_path / "repo"
     _bootstrap(repo)
 
     assert [f.check for f in factory.check_pins(repo)] == []
 
-    retired = factory._proj(repo) / "planning-artifacts"
+    elsewhere = factory._proj(repo) / "elsewhere"
     for rel, _cat in factory.TRACKED:
         source = factory._plan(repo) / rel
-        (retired / rel).parent.mkdir(parents=True, exist_ok=True)
-        source.rename(retired / rel)
+        (elsewhere / rel).parent.mkdir(parents=True, exist_ok=True)
+        source.rename(elsewhere / rel)
 
     missing = [f for f in factory.check_pins(repo) if f.check == "pin-missing"]
     assert len(missing) == len([cat for _rel, cat in factory.TRACKED if cat != "snapshot"]) == 14

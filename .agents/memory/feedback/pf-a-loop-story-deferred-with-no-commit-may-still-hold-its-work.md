@@ -11,4 +11,3 @@ A story that a loop home's `state.json` shows deferred or escalated with `commit
 
 **How to apply:** (1) Read the story's row in `~/.bmad-loops/<slug>/` state and the run journal. (2) List `attempt-preserve/*` branches and `preserve/` tags for the story. (3) Look for `failed/<story>/changes.patch` in the run. (4) Only then search the session transcript, and rebuild the patch from it. Recover through `bmad-loop-resolve` or `marshal factory resume`, never a bare re-arm (`reference/bmad-loop-escalation-and-landing-traps.md`).
 
-**Source:** archive/.claude/memory/project/the-stuck-orchestrator-baseline-bug-bmad-loop-s-task-baselin.md

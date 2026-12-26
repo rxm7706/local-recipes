@@ -154,7 +154,7 @@ fetcher_urls:
 # the flat `stores/pypi_conda_map.json` file is created on first export.
 # Legacy `.claude/data/conda-forge-expert/` keeps working for
 # conda-forge-expert's OWN tooling — this only removes Kedro's dependency
-# on it (Story 21.2 removes the `cf_atlas.db` SEED dependency separately).
+# on it (Story 21.2 removes the `conda_forge_atlas.db` SEED dependency separately).
 paths:
   data_root: ${env_or:PYFORGE_ATLAS_DATA_ROOT,data}
   # DW-FU-21-2 fix (Story 21.8): member-dir-relative so Kedro's real

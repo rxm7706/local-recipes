@@ -9,7 +9,7 @@ story: 55-1-atlas-s-skill-description-says-the-persona-consults-it
 spec: spec-pyforge-atlas
 surface:
   - .claude/skills/pyforge-atlas/**
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-55-1-atlas-s-skill-description-says-the-persona-consults-it.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-sample-s-skill-description-finding-reaches-a/tickets/story-atlas-s-skill-description-says-the-persona-consu-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -54,7 +54,7 @@ Ledger key: `55-1-atlas-s-skill-description-says-the-persona-consults-it`. Type 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
 - 2026-11-28 (build): the compiled skill was edited by hand, not rebuilt: the frontmatter `description` (and, where named, the [MANUAL] notes), with a Carry note in the skill's `skill-brief.yaml` so the next `skf-update-skill` run keeps the change. No compiled section moved, so every citation still holds.
 
-## Criteria from v6 epics.md (Story 55.1)
+## Criteria (Story 55.1)
 
 As an agent or operator relying on this station's contract,
 I want EGM sample finding(s) S60 fixed,
@@ -63,7 +63,6 @@ So that the text and the code say what is true.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/skills/pyforge-atlas/**`
-**Spec:** `planning-artifacts/specs/spec-55-1-atlas-s-skill-description-says-the-persona-consults-it.md`
 **Given** the description reads as telling the persona not to use the skill
 **When** it says the skill is not for authoring personas and the persona consults it
 **Then** atlas's suites pass

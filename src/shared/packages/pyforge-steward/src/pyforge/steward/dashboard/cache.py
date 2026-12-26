@@ -64,11 +64,8 @@ disproved the original claim by execution):
 Choosing a backend that can actually carry the property — and refusing one
 that cannot when the deployment runs more than one worker, which is sld:AD-5's
 other half — is the deployment perimeter's job (Story 9.5), not this
-module's; see the deferred-work ledger (drafted run-local and promoted into
-``_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md``
-when this story lands — see this package's `__init__` docstring; review pass
-3 repointed this away from the gitignored run-local path, and pass 4
-corrected it from asserting the tracked ledger already carries the entries).
+module's; see the deferred-work ledger (this package's `__init__` docstring
+says where it is).
 
 Each acquisition writes a random, per-call token as the lock's value and
 only deletes the lock if it still holds that same token (review pass 1):

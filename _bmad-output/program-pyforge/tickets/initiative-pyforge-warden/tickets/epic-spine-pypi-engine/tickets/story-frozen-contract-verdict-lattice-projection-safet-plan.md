@@ -9,12 +9,11 @@ final_revision: 'afde40c0adef6a4bea716ee9dbd15c30ce905778'  # cherry-pick of 0a1
 review_loop_iteration: 1
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/planning-artifacts/architecture.md'
   - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/implementation-artifacts/epic-1-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-1-frozen-contract-verdict-lattice-projection-safety.md); this is the ORIGINAL spec, not an epics.md regeneration. Promoted to tracked planning-artifacts/specs/ for durability. -->
+<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-1-frozen-contract-verdict-lattice-projection-safety.md); this is the ORIGINAL spec, not an tickets.toml regeneration. Promoted to tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ for durability. -->
 
 <intent-contract>
 
@@ -93,7 +92,7 @@ warnings: [oversized]
 
 **Acceptance Criteria:**
 
-*(Story 1.1 ACs from epics.md, preserved verbatim — the contract of record.)*
+*(Story 1.1 ACs from tickets.toml, preserved verbatim — the contract of record.)*
 
 **Given** the `Component` record, **When** it is defined, **Then** it carries the **full frozen field set** — `ecosystem` enum `{pypi,conda}` **closed** *(corrected 2026-07-12: pixi is a manifest format, not an ecosystem — the pixi fact lives in `provenance`)*, `provenance` a **list** of `(manifest,section)`, and `version|None`, `pypi_identity|None`, `identity_source`, `mapping_confidence`, `cve_match_level`, `extraction_mode`, `hygiene_covered`, `vuln_matchable`, `indeterminate_reason|None` all present with declared type + optionality. **And** every field's shape/type/optionality is frozen now; the two growable enums (`cve_match_level`, `WithholdReason`/`indeterminate_reason`) are declared with a conservative starter set (widening is additive, never a schema-break). **And** every non-clean status carries **`status.driver`** (axis + finding id) as part of the frozen report schema — an exit that can't say *why* is an incoherent contract (added 2026-07-12 per arch).
 
@@ -111,7 +110,7 @@ warnings: [oversized]
 
 *(Follow-up review 2026-07-13 — Blind Hunter + Edge Case Hunter + Acceptance Auditor over commit `afde40c0ad`; 31 raw findings, 22 unique after dedup: 1 decision-needed, 17 patch, 2 defer, 2 dismissed. Auditor AC verdict: 5 of 6.)*
 
-- [x] [Review][Decision] AC 6 is unmeetable as verbatim-worded — `models.py` must reference the exit literals `{0,1,2,130}` for its own (prior-triage-endorsed) `__post_init__` exit-set validation, and `Status` necessarily declares its members in the lattice order; the delivered guard enforces task 8's narrower operationalization (exit-primitive calls + ordered sequence literals), so CI passes while the AC's letter ("references the exit literals or the rung ordering") is violated by `models.py:47,53-66`. Resolve by (a) amending the AC wording to task 8's operationalization, (b) restructuring so the literal set lives only in verdict.py (circular-import cost), or (c) recording it as a documented guard bound. — RESOLVED 2026-07-13: user chose (a); AC 6 amended here and in epics.md (AC + cross-cutting-gate blurb).
+- [x] [Review][Decision] AC 6 is unmeetable as verbatim-worded — `models.py` must reference the exit literals `{0,1,2,130}` for its own (prior-triage-endorsed) `__post_init__` exit-set validation, and `Status` necessarily declares its members in the lattice order; the delivered guard enforces task 8's narrower operationalization (exit-primitive calls + ordered sequence literals), so CI passes while the AC's letter ("references the exit literals or the rung ordering") is violated by `models.py:47,53-66`. Resolve by (a) amending the AC wording to task 8's operationalization, (b) restructuring so the literal set lives only in verdict.py (circular-import cost), or (c) recording it as a documented guard bound. — RESOLVED 2026-07-13: user chose (a); AC 6 amended here and in tickets.toml (AC + cross-cutting-gate blurb).
 - [x] [Review][Patch] (high) Bare→concrete fold silently upgrades non-version-driven confidence — provenance-only fold keeps the concrete side's `hygiene_covered`/`extraction_mode`/`pypi_identity` even when the bare record was worse (raw-malformed, uncovered, conflicting identity); contradicts the C0 "merge never upgrades confidence" rule the same-identity path enforces [src/shared/packages/python-deptry-osv-scanner/src/python_deptry_osv_scanner/inventory.py:200]
 - [x] [Review][Patch] (high) Ambiguity withhold leaves `vuln_matchable=True` with `pypi_identity=None` and no `WithholdReason` — violates the locked Gap-C predicate (`vuln_matchable = pypi_identity≠None AND version exact`); needs conservative recompute + an additive `WithholdReason` member for ambiguous identity [inventory.py:301 vs inventory.py:315]
 - [x] [Review][Patch] (high) `derive_purl` mutates conda names (lowercase + `_`→`-`) — contradicts `canonical_name`'s conda no-op, collides genuinely distinct conda-forge packages (`typing_extensions` vs `typing-extensions`), and diverges from external conda purl practice incl. this repo's cfe-purls; wrong behavior is pinned by tests/unit/test_inventory.py:156 [inventory.py:122]
@@ -138,7 +137,7 @@ warnings: [oversized]
 
 ### 2026-07-13 — Follow-up review pass (Blind Hunter + Edge Case Hunter + Acceptance Auditor, deduplicated)
 - raw findings: 31 (blind 13, edge 14, auditor 4) → 22 unique after 8 cross-layer merges
-- decision_needed: 1 (AC 6 letter unimplementable → user chose: amend the AC wording; landed in spec + epics.md)
+- decision_needed: 1 (AC 6 letter unimplementable → user chose: amend the AC wording; landed in spec + tickets.toml)
 - patch: 17 (high 3, medium 5, low 9) — ALL applied + regression-tested; verify suite 156 → 180 tests, all green
 - defer: 2 (driver referential integrity → Story 1.7/E3; PEP-440 version canonicalization → extractor stories) — in deferred-work.md
 - dismiss: 2 (unicode casefold in canonical_name — name grammars are ASCII, distinct-stays-distinct is conservative; guard scanning the installed package — spec-mandated, verify gate rebuilds first)
@@ -205,7 +204,7 @@ warnings: [oversized]
 2. The error-driver finding-ID grammar (what `status.driver.finding_id` carries for operational-error verdicts) is documented as owned by Story 1.7; the schema deliberately leaves `driver.finding_id` unconstrained until then.
 3. The sole-ownership guard is a best-effort static check with stated bounds (deep indirection is out of scope); the runtime contract tests are the behavioral backstop.
 
-## Criteria from v6 epics.md (Story 1.1)
+## Criteria (Story 1.1)
 
 As a **tool maintainer**,
 I want the `ResolvedInventory`/`Component` model, the `ComplianceReport` JSON schema, and the full 7-rung verdict lattice with its exit projection frozen and unit-proven — pure data + ordering, zero I/O,
@@ -225,8 +224,8 @@ So that every later engine and format is a *producer* against a stable contract 
 
 **Given** the repo, **When** the **verdict.py sole-ownership guard** runs, **Then** CI fails if any module other than `verdict.py` invokes an exit primitive with a guarded exit value (the literals `{1,2,130}`, a module-level constant bound to one, or a string argument — `sys.exit("msg")` exits 1) or materializes the rung ORDERING as an ordered sequence literal (the lattice order or its exact reverse) (stories *feed* rungs; only `verdict.py` *projects*). *(Amended 2026-07-13, story 1.1 follow-up review: `models.py` legitimately declares the closed exit-code SET and the `Status` members for report validation — the guard targets projection behavior, not declaration.)*
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-18` (FR-18) and `WARDEN-REQ-28` (FR-28). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-18` (FR-18) and `WARDEN-REQ-28` (FR-28).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-1`. Restored: `WARDEN-CAP-1` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-28`, whose line's arrow names `WARDEN-CAP-1`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 1.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-1`.

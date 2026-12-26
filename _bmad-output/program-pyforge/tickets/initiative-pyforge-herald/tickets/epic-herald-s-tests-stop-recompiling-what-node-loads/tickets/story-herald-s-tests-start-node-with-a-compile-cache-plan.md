@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-herald/tests/conftest.py", "src/shared/packages/pyforge-herald/tests/meta/herald_build_cache.py", "src/shared/packages/pyforge-herald/tests/meta/test_node_compile_cache.py", "src/shared/packages/pyforge-herald/tests/meta/test_build_temp_root.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-the-subprocesses-the-heaviest-preflight-lanes-te-plan.md
 warnings: []
@@ -156,10 +155,9 @@ recorder wrapping `pages_astro.ts` before collection; once as shipped and once w
 
 - Each run: 860 tests under xdist plus 5 in the second command, all passed; 2,595 reports (setup, call, teardown),
   each with the same outcome in both runs.
-- `ts()` was called 455 times in each run: the 453 that 117.55 counted plus this story's two. Keyed by test id and
-  call index, with each run's temporary paths written as placeholders, 453 results are equal. The other two are this
-  story's own test reading `NODE_COMPILE_CACHE`, which differs by design. The most-called modules are `pages.mts`
-  (169), `marketplace.ts` (88) and `artifact.ts` (46).
+- Keyed by test id and call index, with each run's temporary paths written as placeholders, 453 results are equal.
+  The other two are this story's own test reading `NODE_COMPILE_CACHE`, which differs by design. The most-called
+  modules are `pages.mts` (169), `marketplace.ts` (88) and `artifact.ts` (46).
 - Every process that called `ts()` saw `NODE_COMPILE_CACHE` set as shipped, and unset with the switch.
 - A first pair of runs differed in one outcome: this story's test, which then asserted the cache was set, failed with
   the switch. `2cae4dda0a` made it hold the switch, and the pair above is the rerun.
@@ -230,7 +228,7 @@ a temporary root shares a directory below `/` with it exactly when it shares one
 - The fault is Astro's: an absolute path outside the project root is read as relative to it. This story works around
   it in herald's tests; no upstream report was filed.
 
-## Criteria from v6 epics.md (Story 73.1)
+## Criteria (Story 73.1)
 
 As the operator whose PR waits on herald's live half,
 I want every node process herald's tests start to share one compile cache for the run,
@@ -239,7 +237,6 @@ So that herald's live half stops compiling the same docs-site modules and Astro 
 **Type:** chore • **Effort:** S • **Deps:** herald 72.1, steward 117.55 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-herald/tests/conftest.py` (the session fixture sets `NODE_COMPILE_CACHE`), `src/shared/packages/pyforge-herald/tests/meta/herald_build_cache.py` (`ENV_IGNORE` leaves it out of the build key), `src/shared/packages/pyforge-herald/tests/meta/test_node_compile_cache.py` (new), `src/shared/packages/pyforge-herald/tests/meta/test_build_temp_root.py` (new; amended 2026-12-05)
-**Spec:** `planning-artifacts/specs/spec-73-1-herald-s-tests-start-node-with-a-compile-cache.md`
 **Given** 117.55's profile: 516 short `node --experimental-strip-types` calls (109.9 CPU-seconds, 453 of them through `ts()`) and the Astro builds (about 158) in `pyforge-herald-live-test`; and a hand timing of a `pages.mts` case at 0.183 CPU-seconds in a fresh process, 0.058 for a bare node start, 0.120 in a Worker and 0.083 in a fresh process with a warm `NODE_COMPILE_CACHE`
 **When** herald's session fixture sets `NODE_COMPILE_CACHE` to a directory under each worker's own base temporary directory, removed when the session finishes, and Story 72.1's build-cache key leaves that variable out
 **Then** every node child the tests start sees the cache, builds keep sharing their keys, and a whole-suite run with `HERALD_NODE_COMPILE_CACHE=0` gives every `ts()` result and test outcome the default run gives

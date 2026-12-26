@@ -247,7 +247,7 @@ inside `<intent-contract>` was touched in either session.
 pass 1 (`FleetHomeFacts.supervisor_alive` keyed on the sidecar pid, not
 `launch_pid`) remains filed in `deferred-work.md`, unchanged by this story.
 
-## Criteria from v6 epics.md (Story 4.11)
+## Criteria (Story 4.11)
 
 As the operator,
 I want landing to know whether a run is still using the branch it is about to retire,
@@ -271,8 +271,8 @@ landing mid-run is legitimate between stories; it must never be the silent defau
 of a wave during a run stays supported
 **And** a test proves both directions: live run → refusal, no live run → unchanged behaviour
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-22` (FR-172). Restored: `MARSHL-REQ-22` from `archive-v6/epics.md` line 1236 (Story 4.11's `**FR/AD:**` line: `FR-172`).
+The entry covers `MARSHL-REQ-22` (FR-172).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-9`. Restored: `MARSHL-CAP-9` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-22`, which Story 4.11 covers.

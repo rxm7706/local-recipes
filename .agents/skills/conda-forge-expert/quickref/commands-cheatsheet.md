@@ -415,7 +415,7 @@ pixi run -q -e cfe env-inspect -- --audit --json         # for piping
 
 # Freshness audit: env-vs-conda-forge-vs-PyPI for each installed package,
 # bucketed by action (cf-behind-pypi-no-PR / env-behind-cf / in-sync / …).
-# Uses cf_atlas for name mapping + bot/PR state; live-fetches PyPI by default.
+# Uses conda_forge_atlas for name mapping + bot/PR state; live-fetches PyPI by default.
 pixi run -e cfe env-inspect -- --freshness                # roots (default scope)
 pixi run -e cfe env-inspect -- --freshness --scope explicits
 pixi run -e cfe env-inspect -- --freshness --scope all    # every installed pkg
@@ -540,28 +540,28 @@ pixi run -e win build-win.env
 
 ```bash
 # Build / refresh the conda-forge atlas (~165 MB SQLite, ~10 min first time)
-pixi run -e cfe build-cf-atlas
+pixi run -e cfe build-conda-forge-atlas
 
 # Query the atlas for a single package
-pixi run -e cfe query-cf-atlas <name>
+pixi run -e cfe query-conda-forge-atlas <name>
 
 # Atlas summary stats
-pixi run -e cfe stats-cf-atlas
+pixi run -e cfe stats-conda-forge-atlas
 
 # Detail card with cross-channel + build matrix.
 # Build matrix tries api.anaconda.org first; on failure (corporate egress
 # blocks) it falls back to current_repodata.json from a conda channel
 # mirror via _http.resolve_conda_forge_urls() — see "Air-gap fallback"
 # below. Add --vdb in the vuln-db env for multi-source CVE lookup.
-pixi run -e cfe detail-cf-atlas <name>
-pixi run -e vuln-db detail-cf-atlas <name> --vdb
+pixi run -e cfe detail-conda-forge-atlas <name>
+pixi run -e vuln-db detail-conda-forge-atlas <name> --vdb
 
 # Scope the vuln scan to a specific version (defaults to latest_conda_version
 # from the atlas). Useful when you want CVEs affecting a release you're pinned to.
-pixi run -e vuln-db detail-cf-atlas <name> --version 5.2.12 --vdb --vdb-all
+pixi run -e vuln-db detail-conda-forge-atlas <name> --version 5.2.12 --vdb --vdb-all
 
 # Same as above, but using the convenience wrapper task that presets --vdb --vdb-all.
-pixi run -e vuln-db detail-cf-atlas-vdb <name> --version 5.2.12
+pixi run -e vuln-db detail-conda-forge-atlas-vdb <name> --version 5.2.12
 
 # Air-gap fallback: when api.anaconda.org is blocked but a conda channel
 # mirror is reachable, the build matrix is fetched from current_repodata.json.
@@ -571,7 +571,7 @@ pixi run -e vuln-db detail-cf-atlas-vdb <name> --version 5.2.12
 # Basic) are injected automatically when the relevant env vars are set.
 CONDA_FORGE_BASE_URL=https://artifactory.corp/artifactory/conda-forge \
 JFROG_API_KEY=$MY_KEY \
-  pixi run -e cfe detail-cf-atlas <name>
+  pixi run -e cfe detail-conda-forge-atlas <name>
 ```
 
 ### Phase P — BigQuery PyPI downloads (opt-in, admin profile)
@@ -634,8 +634,8 @@ pixi run -e vuln-db atlas-phase G
 # env via shell-hook and invoke the script directly (v8.68.0):
 eval "$(pixi shell-hook -e vuln-db)" && \
   PHASE_GP_ENABLED=1 python .agents/scripts/conda-forge-expert/atlas_phase.py "G'"
-# NOTE: single-phase atlas-phase runs write results to cf_atlas.db but do NOT
-# rewrite cf_atlas_meta.json — the meta file keeps the last FULL build's
+# NOTE: single-phase atlas-phase runs write results to conda_forge_atlas.db but do NOT
+# rewrite conda_forge_atlas_meta.json — the meta file keeps the last FULL build's
 # phase entries (G/G' may still read "skipped" there; the DB is the truth).
 
 # Refresh the lighter OSV CVE DB used by scan-vulnerabilities
@@ -657,26 +657,26 @@ pixi run -e vuln-db inventory-channel <url-or-file>
 
 ### Atlas intelligence (v7.0.0)
 
-The cf_atlas data layer (~16 schema versions, 15 phases, 12 MCP tools).
+The conda_forge_atlas data layer (~16 schema versions, 15 phases, 12 MCP tools).
 All read-side CLIs are **offline-safe**; Phase G's *fresh* vuln data
 needs the `vuln-db` env (cached counts work everywhere).
 
 ```bash
 # Build / rebuild the atlas
-pixi run -e cfe build-cf-atlas
-PHASE_E_ENABLED=1 pixi run -e cfe build-cf-atlas    # incl. cf-graph
+pixi run -e cfe build-conda-forge-atlas
+PHASE_E_ENABLED=1 pixi run -e cfe build-conda-forge-atlas    # incl. cf-graph
 PHASE_N_ENABLED=1 PHASE_N_MAINTAINER=rxm7706 \
-    pixi run -e cfe build-cf-atlas                    # + GitHub live data
+    pixi run -e cfe build-conda-forge-atlas                    # + GitHub live data
 
 # Phase F download source: auto | anaconda-api | s3-parquet (default auto;
 # auto probes api.anaconda.org once and falls through to S3 on failure)
-PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-cf-atlas
+PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-conda-forge-atlas
 PHASE_F_S3_MONTHS=24 PHASE_F_SOURCE=s3-parquet \
-    pixi run -e cfe build-cf-atlas                    # trailing-24-months cap
+    pixi run -e cfe build-conda-forge-atlas                    # trailing-24-months cap
 
 # Per-package detail card (offline)
-pixi run -e cfe detail-cf-atlas <pkg>
-pixi run -e vuln-db detail-cf-atlas-vdb <pkg>                   # with live vdb scan
+pixi run -e cfe detail-conda-forge-atlas <pkg>
+pixi run -e vuln-db detail-conda-forge-atlas-vdb <pkg>                   # with live vdb scan
 
 # Maintainer triage
 pixi run -e cfe staleness-report --maintainer <handle>

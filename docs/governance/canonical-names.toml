@@ -87,13 +87,13 @@ use = "the program tree: _bmad-output/program-pyforge/tickets/initiative-pyforge
 
 [[term]]
 id = "bmad-major-6"
-pattern = '(?<![A-Za-z0-9.-])v6(\.[0-9]+)*(?![A-Za-z0-9])|BMAD 6(?![0-9])|bmad_v7_fold|bmad_v7_convert|bmad_v7_verify|v6_planning_path|migration-v6-v7|cut-over-to-bmad-v7|legacy_preserve|bmad-v7-conversion-judgments|archive-v6'
+pattern = '(?<![A-Za-z0-9.@-])v6(\.[0-9]+)*(?![A-Za-z0-9])|BMAD 6(?![0-9])|bmad_v7_fold|bmad_v7_convert|bmad_v7_verify|v6_planning_path|migration-v6-v7|cut-over-to-bmad-v7|legacy_preserve|bmad-v7-conversion-judgments|archive-v6'
 use = ""
 exempt = ["recipes/"]
 
 [[term]]
 id = "archive-tree"
-pattern = '(?<![A-Za-z0-9_-])archive/(_bmad-output|docs|\.claude|presentations)(?![A-Za-z0-9_-])|archive/\*\*'
+pattern = '(?<![A-Za-z0-9_-])archive/(_bmad-output|docs|\.claude|presentations)(?![A-Za-z0-9_-])|(?<!heads/)(?<!tags/)archive/\*\*'
 use = ""
 
 [[term]]

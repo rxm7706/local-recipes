@@ -42,8 +42,6 @@ structural drift is a finding -- each names a deck, a surface and a line:
                     declare
     missing-path    a repository path cited in a code span that the tree does not hold
                     (a path git ignores -- a generated, untracked artifact -- is not judged)
-    moved-path      a path under ``planning-artifacts/`` cited in a code span: a v6
-                    planning path the conversion moved into the ticket tree
     retired-cap     a capability whose map row marks it ``(retired <date>`` cited where the
                     line does not say it retired: by its prefixed id (``HERALD-CAP-12``,
                     judged against the Spec the prefix names, in whichever initiative holds
@@ -137,7 +135,6 @@ CONTRACT_NAME = "contract.md"
 CORE_SRC = "src/shared/packages/pyforge-core/src"
 GUILD = "guild"
 PACKAGE = "src/shared/packages/pyforge-{st}/pyproject.toml"
-V6_PLANNING = "planning-artifacts/"
 # Flags every argparse/click/typer program takes without its contract naming them.
 UNIVERSAL_FLAGS = frozenset({"--help", "--version"})
 # Programs `pixi run` may launch that are not pixi tasks (a task name is judged only when
@@ -1026,11 +1023,6 @@ class Judge:
             if tok.startswith("./"):
                 tok = tok[2:]
             if "/" not in tok or _PLACEHOLDER.search(tok) or "://" in tok:
-                continue
-            if V6_PLANNING in tok:
-                self.findings.append(finding(deck, rel, line, "moved-path",
-                                             f"`{tok.rstrip('/')}`: a v6 planning path; the conversion moved it "
-                                             "into the ticket tree"))
                 continue
             if tok.split("/", 1)[0] not in self.tree.top:
                 continue

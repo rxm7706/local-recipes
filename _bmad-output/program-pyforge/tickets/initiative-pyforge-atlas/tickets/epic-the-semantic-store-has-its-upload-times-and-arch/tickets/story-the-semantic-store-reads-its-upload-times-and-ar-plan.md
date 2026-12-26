@@ -16,7 +16,6 @@ review_loop_iteration: 3
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - .claude/skills/conda-forge-expert/scripts/adoption_stage.py
   - .claude/skills/conda-forge-expert/scripts/version_downloads.py
@@ -119,7 +118,7 @@ Type / Effort / Deps: feature / M / Story 37.6.
 **Never:** change a core output, or `vcs_archived_feedstocks` (it is on the legacy parity surface).
 
 **Residual risk:**
-- The boards that read `semantic_packages` change their output: adoption-stage, staleness and detail-cf-atlas.
+- The boards that read `semantic_packages` change their output: adoption-stage, staleness and detail-conda-forge-atlas.
   Find-alternative's recency and stage do too. The Run results record the counts before and after.
 - A package that a live feedstock builds but attribution ties to an archived one now reads archived in every view
   (DW-atlas-37-7-3).
@@ -144,7 +143,7 @@ Type / Effort / Deps: feature / M / Story 37.6.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-24 entry.
 - Epic: Epic 38 (`backlog` until this story lands). Closes DW-atlas-37-6-2 and DW-atlas-37-7-2; opens DW-atlas-38-1-1.
 - Ledger key: `38-1-the-semantic-store-reads-its-upload-times-and-archived-flag`.
@@ -184,7 +183,7 @@ time) over Story 37.2's data root (34,720 enumerated packages) and the cf-graph 
 - After: 34,495 packages with an upload time and an age (median 270 days); 828 archived. Adoption stage: mature 13,988,
   declining 8,602, silent 7,055, stable 4,139, bleeding-edge 936. The 225 packages whose latest version's newest build
   has no timed file read `silent`, legacy's `age or 99999` rule.
-- Against legacy `cf_atlas.db` (read-only), 34,669 packages matched:
+- Against legacy `conda_forge_atlas.db` (read-only), 34,669 packages matched:
   - `latest_conda_upload`: of 34,430 set in both, 95.7% exact (95.1% before review 1, when the newest file stood for
     the newest build). The other 1,493 are newer here, and legacy's own age accounts for them: 1,228 have a newer
     latest version here, and the other 265 were rebuilt after legacy's newest record (2026-10-18).
@@ -261,7 +260,7 @@ all fixed before landing.
   docstring and the pipeline README (N5); the station suites run in the full preflight, since `pixi.toml` changed
   (N6).
 
-## Criteria from v6 epics.md (Story 38.1)
+## Criteria (Story 38.1)
 
 As the operator,
 I want `semantic_packages` to carry each package's latest upload, its age, its 30-day releases and its version count,
@@ -271,7 +270,6 @@ So that the adoption-stage, staleness, find-alternative and version-downloads bo
 **Type:** feature • **Effort:** M • **Deps:** 37.6 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-69 (FR-77) • pyforge-atlas:AD-8, AD-13, AD-14
 **Flag:** `pyforge.atlas.board_projections` (the version-downloads path)
 **Surface:** `datasets/repodata_uploads.py` (each version's newest build and its file time), `pipelines/derived_artifacts/{release_cadence,alternatives,lifecycle,pipeline}.py`, `pipelines/semantic_packages/{nodes,pipeline}.py`, `semantic/{metrics,models}.py`, `dashboard/{app,data}.py`, the catalog and node timeouts, the `pyforge-atlas-bootstrap` task in `pixi.toml` and the Pages job in `.github/workflows/kedro-viz-publish.yml` (one DAG with `semantic_packages`), docs, tests
-**Spec:** `planning-artifacts/specs/spec-38-1-the-semantic-store-reads-its-upload-times-and-archived-flag.md`
 **Given** `semantic_packages` declares its four upload inputs NULL and marks no feedstock archived on a public run, and version-downloads' `upload_date` is null
 **When** a run has written `core_repodata_uploads_raw`, `core_packages_enumerated`, the cf-graph and the attribution
 **Then** `semantic_packages` carries `latest_conda_upload`, `latest_upload_age_days`, `releases_30d` and `total_versions` as legacy derives them, and `feedstock_archived` from either source

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-5", "DOCTOR-REQ-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-1-health-scoring-fr-10"
+ledger_key = "4-1-health-scoring-fr-10"
 
 [[entry]]
 id = 2
@@ -22,19 +22,19 @@ covers = ["DOCTOR-CAP-6", "DOCTOR-REQ-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-2-persistent-fleet-health-surface-fr-11"
+ledger_key = "4-2-persistent-fleet-health-surface-fr-11"
 
 [[entry]]
 id = 3
 type = "story"
 title = "Adoption-tracking watch axis (FR-12)"
-description = "`--watch adoption` to normalize cf_atlas's `adoption-stage` and `version-downloads` signals into the same Finding shape as the existing axes"
+description = "`--watch adoption` to normalize conda_forge_atlas's `adoption-stage` and `version-downloads` signals into the same Finding shape as the existing axes"
 verify = "`doctor.sources.atlas` calls the `adoption_stage`/`version_downloads` MCP tools and normalizes their output into `Finding(source=Source.ADOPTION, ...)` objects — following Story 2.1's exact MCP-first pattern."
 covers = ["DOCTOR-CAP-7", "DOCTOR-REQ-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-3-adoption-tracking-watch-axis-fr-12"
+ledger_key = "4-3-adoption-tracking-watch-axis-fr-12"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["DOCTOR-CAP-8", "DOCTOR-REQ-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-4-safe-upgrade-path-recommendation-fr-13"
+ledger_key = "4-4-safe-upgrade-path-recommendation-fr-13"

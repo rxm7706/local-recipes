@@ -16,7 +16,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-the-pin-policy-is-declared-once-and-an-upgrade-i-plan.md
   - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - docs/dreams/pyforge-steward.md
@@ -44,11 +43,7 @@ moved. Story 100.1 gives the policy, the check and the restore; nothing yet runs
 
 - **`estate plan`.** Renders the upgrade command from the policy (`pin_policy_check.py --render-command`), runs it
   with `--dry-run --json`, and prints one row per move: package, feature, from, to, and `held-by` (the policy row,
-  if any, that will keep a clause). Below it, the BMAD table — `bmad-method` and every `bmad-*` pin: pinned floor,
-  installed version from `_bmad/_config/manifest.yaml`, upstream latest through doctor's `bmad_method` gather
-  (fail-open offline, says `unknown`) — and `days since last journal` from `.steward/estate-refresh/`. `--due` exits
-  non-zero when the last journal is older than 30 days or absent. `--json` emits the same. The plan writes nothing,
-  so an agent may run it.
+  if any, that will keep a clause). The plan writes nothing, so an agent may run it.
 - **`estate refresh`.** Refuses before any call when the tree is dirty, when the branch is `main`, or when the flag
   is off. Then: render the command; run `pixi upgrade --pinning-strategy latest-up --json --exclude …`; run
   `pin_policy_check.py --diff <base-sha>` and, on findings, `pin_policy_restore.py --from <base-sha>`; run
@@ -177,17 +172,10 @@ Verification (2026-10-13, dispatch/pyforge-steward/100.2 worktree): `test_estate
   `--transitive` is operator-only by ruling Q3 (recommended answer, adopted); the `session_denials` row is a
   governance act and lands with this story, the operator confirming the row text at review.
 
-## Criteria from v6 epics.md (Story 100.2)
+## Criteria (Story 100.2)
 
 As the operator who runs six commands from memory,
 I want `pyforge steward estate plan|refresh|status`,
 So that a refresh is one command that renders its own upgrade, judges its own result and leaves a journal.
 
-**Type:** feature • **Effort:** M • **Deps:** S-100.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (FR-40); AD-1; AD-5; AD-7; AD-8 • Dream 2026-10-13 (estate refresh)
-**Flag:** `pyforge.steward.estate_refresh` (new; minted by this story, off by default, on in dev)
-**Surface:** the steward package (an `estate` duty: `plan`, `refresh`, `status`), a shipped `estate-journal-schema.json` under `src/pyforge/steward/data/`, `.steward/estate-refresh/` (tracked journals), `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `docs/governance/flag-inventory/pyforge-steward.md`, `docs/governance/guild-roster.json`, `.claude/hooks/pre-shell.py` and `.cursor/hooks.json` (the `steward-estate-transitive` denial row, ruling Q3)
-**Given** Story 100.1's policy and check, the flag on, and a fake-subprocess `pixi`
-**When** `pyforge steward estate plan` runs
-**Then** it runs `pixi upgrade --dry-run --json` with the rendered excludes and prints one row per move (package, feature, from, to, held-by), the BMAD table (pinned floor, installed `_bmad/_config/manifest.yaml`, upstream latest through doctor's `bmad_method` reader, fail-open offline) and the days since the last journal; `--due` exits non-zero past 30 days and 0 otherwise; the plan writes nothing, so an agent may run it
-**And** `estate refresh` refuses on a dirty tree or on `main` before any call; it renders the command from the policy, runs `pixi upgrade --pinning-strategy latest-up --json` with the rendered excludes, runs `pin_policy_check.py --diff` and `pin_policy_restore.py`, runs `pixi lock`, runs `bump-pixi-version` when the `pixi` floor moved, and writes `.steward/estate-refresh/<date>.json` validating against the shipped frozen schema (`$id: urn:local-recipes:pyforge-steward:estate-journal-schema`, additive changes only) with the base SHA, the platform, every move, every loss restored, the fan-out verdict, the `realize-due` register rows (Story 100.5's register, empty until it lands) and a `bmad` block (`pinned`, `installed`, `applied: false`); a red fan-out reds the refresh and the journal says so; `pixi update` runs only under `--transitive`, and the session hook denies `steward estate refresh --transitive` to agents through a new `session_denials` row whose reason names the operator form (the hook's matcher-equals-roster assertion stays green); `estate status` prints the last journal; with the flag off every verb refuses naming the flag; the CLI duty-count assertions move with the new duty; no test calls a live `pixi`.
 **Status:** done

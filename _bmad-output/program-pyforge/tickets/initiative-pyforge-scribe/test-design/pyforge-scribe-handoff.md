@@ -15,7 +15,7 @@ projectName: 'pyforge-scribe'
 
 ## Purpose
 
-This document bridges TEA's test design outputs for **pyforge-scribe** with BMAD's epic/story decomposition workflow (`bmad-create-epics-and-stories`). Scribe's epics are already fully decomposed and 18/19 stories are `done` (see `epics.md`), so this handoff's practical use is: (a) informing the one remaining open story (7.1, currently `blocked`), and (b) informing any follow-up story minted to close the 4 high-priority risks below, rather than a pre-implementation gate for net-new epics.
+This document bridges TEA's test design outputs for **pyforge-scribe** with BMAD's epic/story decomposition workflow (`bmad-agent-po`). Scribe's epics are already fully decomposed and 18/19 stories are `done` (see `tickets.toml`), so this handoff's practical use is: (a) informing the one remaining open story (7.1, currently `blocked`), and (b) informing any follow-up story minted to close the 4 high-priority risks below, rather than a pre-implementation gate for net-new epics.
 
 ## TEA Artifacts Inventory
 

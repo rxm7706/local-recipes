@@ -216,12 +216,12 @@ patterns or explicitly out-of-scope per the story's own Never-clause.
 
 - frontmatter `status` `shipped` → `done` (ledger row `12-1-trending-ingest-fr-64: done`).
 
-## Criteria from v6 epics.md (Story 12.1)
+## Criteria (Story 12.1)
 
 **Effort:** M • **Status:** done
 **Given** a schedule **Then** GitHub-trending candidates land in a named dataset under the
 `<domain>_<entity>` convention, via an **injected** fetcher (AD-1), never inline IO.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-64` (FR-64) and `ATLAS-CAP-53`. Restored on the evidence of `archive-v6/epics.md` line 1492: Story 12.1 heading names FR-64 (PRD arrow `FR-64 <- ATLAS-CAP-53`).
+The entry covers `ATLAS-REQ-64` (FR-64) and `ATLAS-CAP-53`.

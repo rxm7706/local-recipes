@@ -9,7 +9,6 @@ baseline_revision: '378cfdf3f0cbed72caf9b2dbcfd36a124318865e'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-story-lands-only-when-its-spec-says-the-work-i/tickets/story-a-re-dispatch-never-lands-a-story-whose-review-f-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-landing-leaves-nothing-for-the-operator-to-fin/tickets/story-a-landing-promotes-the-story-s-tier-3-feed-row-a-plan.md
@@ -101,7 +100,7 @@ Type / Effort / Deps: fix / S / 93.1 (queue order, per the operator's ruling; no
   land-only path, extended by Stories 83.7, 83.10 and 83.18, whose review gate Story 89.1 added. With it, MARSHL-CAP-229
   (promotion runs on landing), realized for the tracked spec by Story 79.1, where Story 89.1 added the check that a
   failed review is never promoted. This story fixes the realization of both, so it mints no CAP and changes no
-  `SPEC.md`.
+  the initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores intended behaviour (git's
   order), and a flag would keep the defect reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-11 (a passing review read as older). Operator
@@ -243,7 +242,7 @@ in the same second. The spec fixture has a frontmatter fence with `status:` and 
 - findings:
   - (no findings from review layers)
 
-## Criteria from v6 epics.md (Story 94.1)
+## Criteria (Story 94.1)
 
 As the operator whose steward 87.5 re-dispatch was refused because its iteration-2 PASS entry read as older than the iteration-1 send-back it answered,
 I want every line `git blame` reports to carry its own commit's committer time,
@@ -252,7 +251,6 @@ So that the land-only gate, the drain plan and the landing finalize all take the
 **Type:** fix • **Effort:** S • **Deps:** S-93.1 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-169 (← spec-marshal-single-story-dispatch CAP-11; Story 89.1's review gate on the land-only path of Stories 29.2, 83.7, 83.10 and 83.18), with MARSHL-CAP-229 (Story 89.1's check in Story 79.1's tracked-spec promotion); AD-4, AD-8, AD-33 • Dream 2026-10-11 (a passing review read as older) • operator ruling 2026-10-11 "Mint fix story (Recommended)", queued after Story 93.1
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py` (`line_blame_facts` :1989-:2008, `_parse_blame_porcelain` :2011-:2041), `ports/vcs.py` (the `line_blame_facts` docstring :563-:573); their unit tests (`tests/unit/test_dispatch_land_only_spec_gate_89_1.py` or a new test module beside it)
-**Spec:** `planning-artifacts/specs/spec-94-1-the-review-gate-orders-review-entries-by-their-real-commit-times.md`
 **Given** `6b5182c155`, where `GitVcs.line_blame_facts` runs `git blame --porcelain`, which prints a commit's details (its `committer-time` among them) only the first time that commit appears in the output, and `_parse_blame_porcelain` gives every later line of the same commit `committer_time` 0. Steward 87.5's iteration-2 PASS commit `a937d924be` also changed `review_loop_iteration` and `landing_review` (lines 7 and 9 of the spec), so its PASS heading (line 388) read 0, while the older heading "2026-10-11 — Independent review, iteration 1: sent back (1 major, 4 minor, 2 info, 1 trivial)" (`ddbd78cca7`, line 398) read 1791714400. `latest_review_triage_headings` took the send-back as the latest entry, and `marshal factory dispatch` refused the land-only re-run with `MRS-DISP-063` (run `pyforge-steward-20261011T085345666Z-55f786aa`, 11:35:04Z, status `in-review`). A commit that touched only the heading line (`b80f33a196`) worked around it
 **When** the land-only gate (`cli/dispatch.py`, `cli/drain_plan.py`) or the landing finalize's promotion check (`dispatch_land_finalize/__main__.py`) orders a spec's Review Triage Log headings
 **Then** every committed line carries its own commit's committer time, whether or not it is the first line of that commit in the blame output (through `git blame --line-porcelain`, or by keeping each commit's time by sha while parsing); a committed line whose time cannot be read is left out of the map, so the gate reads the log as unevaluable and refuses, never as time 0; the all-zero sha of an uncommitted line, the tie rule and every caller are unchanged

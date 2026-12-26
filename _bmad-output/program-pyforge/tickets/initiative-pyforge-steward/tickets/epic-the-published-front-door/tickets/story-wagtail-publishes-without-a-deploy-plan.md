@@ -163,7 +163,7 @@ Verification: `pytest src/platform --ignore=src/platform/ingest` — 194 passed,
 
 Residual: first GET `/` before an editor publishes is Wagtail's welcome Page; media/RWX is 20.2.
 
-## Criteria from v6 epics.md (Story 20.1)
+## Criteria (Story 20.1)
 
 As an editor,
 I want to change a page and have it live without a rollout,
@@ -175,8 +175,8 @@ So that runbooks do not wait on a deploy.
 **And** unauthenticated admin requests redirect to the IdP; no local password or email-management surface is reachable
 **And** an authenticated user with no admin group is refused with a comprehensible error
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-12` and `UNIFY-CAP-2`. Restored on the evidence of `archive-v6/epics.md` line 1716, the archived Story 20.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-2, CAP-12 / canopy:FR-4, canopy:FR-5 • canopy:AD-13
+The entry covers `UNIFY-CAP-12` and `UNIFY-CAP-2`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-4` (FR-4) and `STEWRD-REQ-5` (FR-5), which its entry covers. The entry's `covers` carries it since the conversion.

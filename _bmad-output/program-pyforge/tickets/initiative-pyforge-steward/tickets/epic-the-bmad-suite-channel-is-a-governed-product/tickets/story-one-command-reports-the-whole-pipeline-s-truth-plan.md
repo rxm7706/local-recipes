@@ -47,7 +47,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Implement 15.2 autotick advance or later CAP stories. Never `scripts/bmad-switch`. Steward 12-7 remains skipped. Finalize steward ledger only.
+**Never:** Implement 15.2 autotick advance or later CAP stories. Steward 12-7 remains skipped. Finalize steward ledger only.
 
 </intent-contract>
 
@@ -96,7 +96,6 @@ Files changed:
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/interfaces.py` — register suite
 - `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` — new tests
 - `src/shared/packages/pyforge-steward/tests/unit/test_cli.py` — eight-duty expectations
-- planning-artifacts spec — status/triage/auto-run result
 
 Review findings: 10 patches applied; 2 deferred (live-probe coverage, dashboard wire heuristics); 8 rejected (commit hygiene, ledger finalize timing, pixi-list wording vs AC, .dev0 equality matching baseline, ahead-as-drift redesign, bare drift labels, etc.)
 
@@ -109,7 +108,7 @@ Verification:
 
 Residual risks: live network path not smoke-tested end-to-end; installed stage uses conda-meta scan rather than literal `pixi list`; dashboard wired is heuristic.
 
-## Criteria from v6 epics.md (Story 15.1)
+## Criteria (Story 15.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-21
 **Surface:** steward duty (new), consuming existing probes (npm/GitHub queries, recipe.yaml parse, api.anaconda.org listing, pixi list, .claude/skills census)

@@ -3,7 +3,7 @@
 
 Two small, idempotent steps the `pyforge-atlas-bootstrap` pixi task runs
 BEFORE the pipeline chain, so a machine with an EMPTY
-`PYFORGE_ATLAS_DATA_ROOT` and no `CF_ATLAS_DB` can complete the chain with
+`PYFORGE_ATLAS_DATA_ROOT` and no `CONDA_FORGE_ATLAS_DB` can complete the chain with
 exit 0 (the spec's "Bootstrap smoke" row):
 
 1. Create the two § 3.4 external-refresh STORE directories

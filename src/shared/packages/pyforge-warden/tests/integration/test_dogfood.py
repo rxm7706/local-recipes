@@ -1,4 +1,4 @@
-"""Dogfood gate proof (Story 5.2, epics.md AC3):
+"""Dogfood gate proof (Story 5.2, AC3):
 
 (a) Warden scanning its OWN package (a staged copy of ``pyproject.toml`` +
 ``src/`` -- see ``scripts/dogfood_scan.py``'s module docstring for why the

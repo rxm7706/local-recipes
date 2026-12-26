@@ -95,7 +95,7 @@ def test_openlineage_emits_start_and_complete_per_node(captured):
     assert by_node["double_it"] == {RunState.START, RunState.COMPLETE}
     assert by_node["tag_it"] == {RunState.START, RunState.COMPLETE}
     # every job is in our namespace
-    assert {e.job.namespace for e in events} == {"cf_atlas"}
+    assert {e.job.namespace for e in events} == {"conda_forge_atlas"}
 
 
 def test_openlineage_captures_input_output_lineage(captured):

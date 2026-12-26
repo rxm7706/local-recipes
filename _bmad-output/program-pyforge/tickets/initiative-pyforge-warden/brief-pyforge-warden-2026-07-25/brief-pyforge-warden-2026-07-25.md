@@ -8,12 +8,11 @@ inputs:
   - 'docs/dreams/pyforge-charter.md § 4 Warden'
   - 'docs/specs/pyforge-warden.md (legacy Tier-1, FR1-FR40)'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/market-dependency-compliance-sca-landscape-research-2026-07-25/market-dependency-compliance-sca-landscape-research-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/domain-dependency-compliance-verdict-semantics-research-2026-07-25/domain-dependency-compliance-verdict-semantics-research-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/technical-warden-dependency-gate-refresh-2026-08-08.md (folded 2026-08-26)'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md (folded 2026-11-01)'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-unifying-strategy/ (SPEC.md, stack.md, convergence.md — folded 2026-08-26)'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-unifying-strategy/ (the initiative ticket, stack.md, convergence.md — folded 2026-08-26)'
   - 'src/shared/packages/pyforge-warden/ (shipped package — README.md, pyproject.toml, src/pyforge/warden/*.py, tests/)'
 note: 'RETROSPECTIVE brief — Warden shipped its complete v1 on 2026-07-25 (31/31 stories, PR #110 merged) before the factory adopted the research-first convention (same-day campaign). This brief backfills the missing product-brief tier and describes what was actually built and why it was worth building, grounded in the real, shipped evidence — it is not a pre-build planning input.'
 type: brief
@@ -199,7 +198,7 @@ or maintenance axis would likely extend that same pattern rather than invent a n
 
 - No market-facing sections beyond the comparable-tool framing already grounded in
   the two 2026-07-25 research reports — Warden's actual go-to-market (internal gate,
-  eventual cf_atlas promotion per FR-16/FR-18) is unchanged by this brief.
+  eventual conda_forge_atlas promotion per FR-16/FR-18) is unchanged by this brief.
 - **Retrospective grounding, not speculative planning**: every claim above is sourced
   from the shipped PRD/architecture/epics artifacts, the shipped package at
   `src/shared/packages/pyforge-warden/`, PR #110's own merge record, and the two

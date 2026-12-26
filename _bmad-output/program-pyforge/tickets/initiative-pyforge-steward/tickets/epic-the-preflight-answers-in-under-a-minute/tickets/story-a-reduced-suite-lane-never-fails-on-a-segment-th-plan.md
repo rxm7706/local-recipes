@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-station-s-coverage-gate-reuses-its-own-suite-s-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-preflight-lane-s-scratch-lives-outside-the-che-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py
@@ -124,7 +123,7 @@ Type / Effort / Deps: fix / M / S-71.8.
   coverage gate's own run already covers, so every test runs once and the floor stays the driver's verdict". Story
   71.4 built it, citing STEWRD-CAP-159 (FR-32), with `spec-coverage-gate-independence` GATCOV-CAP-1 (the driver) as Kinship. Its
   AC is that the gate's run and the reduced run are disjoint and together equal the task's own collection. This fix
-  makes that AC hold and makes its test able to fail. It mints no CAP and changes no `SPEC.md` text.
+  makes that AC hold and makes its test able to fail. It mints no CAP and changes no the initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
 - **Deps.** S-71.8, which edits `preflight.py`'s lane environment and through it follows 71.5-71.7. At
   `875f418334`, none of 71.5-71.8 touches `preflight_suite_reduction.py`. Story 71.6 adds `-n auto` to some station
@@ -184,7 +183,7 @@ Type / Effort / Deps: fix / M / S-71.8.
 - Never skip, deselect or `xfail` a test to make a lane pass.
 - Never treat a lane run whole as reduced.
 - Never change how a terminated lane is journaled (the adjacent finding above), or 71.8's scratch location.
-- Never hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 **At landing:** `preflight.py` and `preflight_suite_reduction.py` are in the surfaces of `spec-pyforge-steward` and
 `spec-pyforge-core`, and `test_preflight_suite_reduction.py` in `spec-pyforge-steward`'s. Append the reconcile to
@@ -212,7 +211,7 @@ each Spec `spec-surface-check` names, then one scoped stamp each (AGENTS.md § P
 - Ledger key: `71-9-a-reduced-suite-lane-never-fails-on-a-segment-that-selects-no-tests`.
 - Ledger status at mint: `backlog`.
 - Deps: S-71.8 (and through it 71.5-71.7).
-- Spec: `../../../.memlog.md` records the mint; `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the mint; the initiative ticket untouched.
 - Surface: `preflight_suite_reduction.py`, `preflight.py`, and their unit tests. Epic 71 declares no
   `[epic_surfaces]` entry in steward's `marshal-policy.toml`, so marshal's derived default applies
   (`src/shared/packages/pyforge-steward/**` among it). Every path here is inside it.
@@ -268,7 +267,7 @@ Surface reconcile memlog paths (Story 71.9):
 
 Residual risk: live herald/doctor/scribe/marshal branch preflight smoke checks listed under Manual checks were not run in this dispatch.
 
-## Criteria from v6 epics.md (Story 71.9)
+## Criteria (Story 71.9)
 
 As the operator whose push selects a station's suite lane and its coverage gate,
 I want a reduced suite lane to pass when a segment the reduction added selects no tests, and to run only what its task leaves to it,
@@ -280,7 +279,6 @@ So that the lane's verdict is the station task's own, minus the tests the gate a
 `_build_reduced_shell_cmd` `:203`, `derive_suite_lane_override` `:289`, `collect_pytest_node_ids` `:383`),
 `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`_subprocess_lane` `:238`, the lane's journal entry), their unit
 tests under `src/shared/packages/pyforge-steward/tests/unit/`
-**Spec:** `planning-artifacts/specs/spec-71-9-a-reduced-suite-lane-never-fails-on-a-segment-that-selects-no-tests.md`
 **Given** `875f418334`, where the reduced lane is one `bash -lc` of segments joined by ` && `, the gate-directory segment runs `-m slow` with
 no task marker and also when the task's marker equals the gate's `not slow`, and `collect_pytest_node_ids` returns empty sets (its doubled `-q`);
 measured: doctor's and scribe's reduced lanes are that one segment (exit 5), herald and warden reach it after `integration` (exit 5), and

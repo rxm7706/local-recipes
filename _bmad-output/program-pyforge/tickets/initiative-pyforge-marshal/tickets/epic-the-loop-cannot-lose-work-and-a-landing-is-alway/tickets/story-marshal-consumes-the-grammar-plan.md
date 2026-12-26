@@ -64,7 +64,7 @@ Verification (local):
 - `pixi run -e pyforge-marshal pyforge-marshal-test` → 6015 passed
 - `test_landing_evidence_conformance.py` + promotion recovery/land-branch tests green
 
-## Criteria from v6 epics.md (Story 20.10)
+## Criteria (Story 20.10)
 
 **Type:** feature • **Effort:** S • **Deps:** S-20.8 • **FR/AD:** FR-191 (spec-landing-evidence-grammar, MARSHL-CAP-128)
 **Surface:** `core/promotion.py` (`:93-107`), `core/status.py` (MRS-STATUS-010, `:836-861`), `marshal retire`'s patch-id matching
@@ -73,6 +73,6 @@ consume the same grammar: the UNCONFIRMED pile shrinks from 26 to genuinely-unla
 (the honest "UNCONFIRMED, not proof it never landed" wording retained), and `retire` proposes
 real retirements again where recovered branches are demonstrably merged.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-128` and `MARSHL-REQ-41` (FR-191). Restored: `MARSHL-CAP-128` from `archive-v6/epics.md` line 3413 (Story 20.10's `**FR/AD:**` line: `spec-landing-evidence-grammar, CAP-3`); `MARSHL-REQ-41` from `archive-v6/epics.md` line 3413 (Story 20.10's `**FR/AD:**` line: `FR-191`).
+The entry covers `MARSHL-CAP-128` and `MARSHL-REQ-41` (FR-191).

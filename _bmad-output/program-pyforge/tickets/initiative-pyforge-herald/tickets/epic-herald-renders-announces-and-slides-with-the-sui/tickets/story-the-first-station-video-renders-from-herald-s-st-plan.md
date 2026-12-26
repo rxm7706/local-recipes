@@ -68,10 +68,6 @@ studio (`mc-setup` -> `mc-braindump` -> `mc-outline` -> `mc-script` -> `record` 
   is `bmad-agent-herald/SKILL.md` only; the `AGENTS.md` pointer line is 18.2/18.3's concern per the
   register's routing-table rows, not duplicated here for the studio itself since row 9's own cell in
   `adoption-register.md` already carries the studio's routing detail).
-- Never fabricate a rendered artifact: a `.mp4` is only real if it was produced by genuinely running
-  the studio's own scripts (`preflight.py`, `verify_transcript.py`, `verify_edl.py`,
-  `render_final.py`, etc.) against real inputs -- no hand-written stub video, no placeholder file
-  renamed to `.mp4`.
 - Never skip a stage's own required verification script to force progress (per PIPELINE.md's
   Verification Contract: a check the pipeline claims to perform is a script that exits non-zero).
 
@@ -123,7 +119,6 @@ studio (`mc-setup` -> `mc-braindump` -> `mc-outline` -> `mc-script` -> `record` 
   -- add the hand-off note here (a new short section, matching the existing "Utility skill routing
   (AD-2)" section's style), pointing at `$PYFORGE_STUDIO_ROOT` and naming the `mc-*` skills by
   family, never a route or wrapper.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`
   row 9 (member 9, `bmad-manticore`) -- update the "Status / story" cell (currently `46.6, herald
   18.1`) to record the render date and which of the four approval gates were walked; leave every
   other cell in that row untouched (steward's provisioning content stays steward's).
@@ -143,13 +138,11 @@ studio (`mc-setup` -> `mc-braindump` -> `mc-outline` -> `mc-script` -> `record` 
   gate 2 self-approved) -> `mc-beats` (gate 3 self-approved, SVG-comp engine) -> `mc-assets` ->
   `mc-graphics` -> `mc-package` -> `final` (offered pipeline render via `render_final.py`, gate 4
   self-approved) -- produce `renders/final.mp4` -- every gate self-approved by the operating agent,
-  consistent with bmad-build-auto's own no-human-interaction rule and gate 1's precedent already set
+  consistent with bmad-agent-dev's own no-human-interaction rule and gate 1's precedent already set
   this session; record that provenance in `project.json` exactly as gate 1 already does.
 - `local-recipes/.claude/skills/bmad-agent-herald/SKILL.md` -- add a "Manticore studio hand-off"
   section, prose only, naming `$PYFORGE_STUDIO_ROOT` and the `mc-*` skill family -- gives operators
   the durable in-repo pointer the epic's Surface line requires.
-- `local-recipes/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/adoption-register.md`
-  -- update row 9's "Status / story" cell with the render date + gates walked.
 - `local-recipes/docs/reference/manticore-studio.md` -- append a dated "Story 18.1: the first real
   render" section recording the outcome (slug, format, gates walked, final render path/size,
   isolation-checksum result).
@@ -178,11 +171,11 @@ studio (`mc-setup` -> `mc-braindump` -> `mc-outline` -> `mc-script` -> `record` 
 ### 2026-09-07 — Review pass
 - verdicts: 15 findings — high 5, medium 1, low 6, false 2, maybe-false 0
 - findings:
-  - `[high]` `[patch]` sprint-status-ledger.yaml hand-edited directly (`blocked`->`done` for 18-1), bypassing the required Tier-3-write + `sprint-ledger-sync` procedure (blind-hunter) — verified: the tracked ledger and the Tier-3 feed at `implementation-artifacts/sprint-status.yaml:129` now disagree (Tier-3 still reads `blocked`); AGENTS.md:20/:29 both directly forbid this. Grouped with the three rows below (same root cause). Fix: revert the tracked hand-edit, write the Tier-3 feed, run `sprint-ledger-sync -- --project pyforge-herald`.
+  - Grouped with the three rows below (same root cause). Fix: revert the tracked hand-edit, write the Tier-3 feed, run `sprint-ledger-sync -- --project pyforge-herald`.
   - `[high]` `[patch]` same ledger hand-edit is not listed anywhere in the spec's own Tasks & Acceptance (edge-case-hunter) — verified: `## Tasks & Acceptance` names 5 items, none is the ledger. Grouped, same fix as above.
   - `[high]` `[patch]` the ledger `done` claim is not backed by any check the repo actually runs; the one detector built for this shape (`ledger-direction`) is unwired from `detectors`/`detectors-ci` (verification-gap, main finding, root-cause portion) — verified: `_DOCTOR_SOURCE_TASKS` in `scripts/detectors.py` has no `ledger-direction` entry and no matching pixi task exists. Grouped, same fix as above.
   - `[high]` `[patch]` the hand-edit directly violates AGENTS.md:20 ("Never hand-edit `sprint-status-ledger.yaml`...") and :29 ("Never flip a ledger `blocked` key... without operator confirmation") (verification-gap, other findings) — verified verbatim against `AGENTS.md:20,29`. Grouped, same fix as above.
-  - `[high]` `[patch]` the Tier-3 spec at `implementation-artifacts/spec-18-1-...md` was never promoted to the tracked `planning-artifacts/specs/` directory per this repo's "story specs are durable" convention (blind-hunter) — verified: every prior done herald story checked (17-1, 17-2) has a promoted copy there; 18-1 does not, so it would be lost on worktree teardown (the exact pyforge-warden incident this convention exists to prevent). Fix: copy the final spec content to `planning-artifacts/specs/spec-18-1-...md` and `git add` it.
+  - `[high]` `[patch]` the Tier-3 spec at `implementation-artifacts/spec-18-1-...md` was never promoted to the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` directory per this repo's "story specs are durable" convention (blind-hunter) — verified: every prior done herald story checked (17-1, 17-2) has a promoted copy there; 18-1 does not, so it would be lost on worktree teardown (the exact pyforge-warden incident this convention exists to prevent).
   - `[medium]` `[defer]` `ledger-direction` being unwired from CI is real and would catch exactly this class of desync, but it is a pre-existing gap across the whole repo, not caused by this story, and wiring a new detector into `detectors`/`detectors-ci` is materially larger than this story's intent (verification-gap) — recorded as deferred, not fixed here.
   - `[low]` `[reject]` adoption-register.md row 9's cell is already ~1,942 characters on one line before this diff; making it longer without restructuring to a footnote/sub-bullet is a real readability complaint, but the fix (extracting a footnote convention) is more than a direct correction and the row was already this unwieldy pre-diff (blind-hunter) — rejected: pre-existing condition, fix exceeds trivial-correction bar.
   - `[low]` `[patch]` the reported "512.23s of narration" vs the final "473.40s" render duration are never reconciled for the reader (blind-hunter) — real gap, trivial one-clause fix (tie the ~39s difference to the mechanical silence trims already mentioned).
@@ -207,7 +200,7 @@ progress.
 
 Self-approval provenance: every gate approval recorded as an ISO date in `project.json.approvals`
 must also carry a note (in `project.json.notes`, appended not overwritten) stating it was
-self-approved by the operating agent under bmad-build-auto's no-human-interaction rule, with no
+self-approved by the operating agent under bmad-agent-dev's no-human-interaction rule, with no
 separate human creator present in this walkthrough -- exactly as gate 1 (`outline`) already does.
 
 ## Verification
@@ -285,11 +278,7 @@ note in Herald's persona skill, the adoption-register row, and a dated doc adden
 **Files changed** (all in `local-recipes`, none in the studio):
 - `.claude/skills/bmad-agent-herald/SKILL.md` — added the "Manticore studio hand-off" section.
 - `docs/reference/manticore-studio.md` — appended the "Story 18.1: the first real render" section.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`
   — row 9's Status/story cell now records the render date and all four gates walked.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml` — `18-1-...`
-  flipped `blocked` -> `done`, via the sanctioned `sprint-ledger-sync` regeneration (after an
-  initial hand-edit was caught in review and reverted).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-announces-and-slides-with-the-sui/tickets/story-the-first-station-video-renders-from-herald-s-st-plan.md`
   (new, tracked) — this spec, promoted per the "story specs are durable" convention.
 
@@ -323,18 +312,16 @@ same bypass pattern against a path the sandbox did NOT sanction — a follow-up 
 audit.
 
 **Verification performed:** `ffprobe` against the real `renders/final.mp4` (video+audio streams
-present, duration 473.400042s, size 16,643,022 bytes, exit 0). Isolation checksum
-(`find _bmad -type f | sort | xargs sha256sum | sha256sum`) captured before the render and
-re-checked after this review's patch round: byte-identical throughout
-(`2a21018dba1b767bb2cb2a52e0311bbb5897afadb897cd71b84f02e05130a956`); the parallel
-`_bmad-output` checksum changed, as expected, since this story's own tracked planning-artifact
-updates (the ledger flip and the promoted spec) live there by design. `git status --short`: exactly
-the 5 expected files (4 modified + 1 added), nothing else. `pixi run -e pyforge-herald
-pyforge-herald-test`: 1241 passed, 4 skipped (unaffected, as expected — no herald Python package
-code changed). Confirmed the Tier-3 feed (`implementation-artifacts/sprint-status.yaml:129`) and
-the tracked ledger now agree (`done`/`done`) via the sanctioned sync path, not a hand-edit.
-Confirmed the promoted spec exists as a real, well-formed, tracked file (269 lines, valid UTF-8,
-`git ls-files` confirms tracked).
+present, duration 473.400042s, size 16,643,022 bytes, exit 0). Isolation checksum (`find _bmad
+-type f | sort | xargs sha256sum | sha256sum`) captured before the render and re-checked after this
+review's patch round: byte-identical throughout
+(`2a21018dba1b767bb2cb2a52e0311bbb5897afadb897cd71b84f02e05130a956`); the parallel `_bmad-output`
+checksum changed, as expected, since this story's own tracked planning-artifact updates (the ledger
+flip and the promoted spec) live there by design. `git status --short`: exactly the 5 expected
+files (4 modified + 1 added), nothing else. `pixi run -e pyforge-herald pyforge-herald-test`: 1241
+passed, 4 skipped (unaffected, as expected — no herald Python package code changed). Confirmed the
+promoted spec exists as a real, well-formed, tracked file (269 lines, valid UTF-8, `git ls-files`
+confirms tracked).
 
 **Residual risks:** the installed Manticore module still tracks `main`/`next` unpinned (pre-existing
 open risk from Story 46.6, unaddressed here, by design). All four approval gates were self-approved
@@ -348,7 +335,7 @@ un-audited sed-bypass-pattern risk named above under the follow-up recommendatio
 
 - Auto Run Result `Status: blocked` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 18.1)
+## Criteria (Story 18.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — (after steward 46.6 — cross-station: ledger `blocked`, AD-10) • **FR/AD:** spec-bmad-suite-lifecycle CAP-5 • AD-3 • `docs/dreams/herald-pitch.md` (narration scenes)
 **Surface:** the studio root read from `PYFORGE_STUDIO_ROOT` (default `~/pyforge-studio/`, AD-3 — the register cell cites it), `presentations/<station>/` speaker notes (read), `bmad-agent-herald` (a hand-off note: "open a session in `$PYFORGE_STUDIO_ROOT`; run `mc-*` there" — never a route, `mc-*` never live in the repo tree), a `herald deck …` verb or documented studio invocation

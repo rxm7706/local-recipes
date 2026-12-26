@@ -12,7 +12,7 @@ headless: true
 
 - Tickets: Stories 39.1 and 39.2, both `done` (`tickets.py status` on the epic folder: total 2, done 2). No `built` row and no pending ticket.
 - Criteria: declared. The epic file has no `## Done when`; the criteria are its `## Requirements` line (`epic-warden-s-converted-history-passes-v7-s-rules.md:48`) and the Description's reading that each line, entry and plan is rewritten until `spec_lint.py` and `tickets.py trace` report nothing (`:18`).
-- Sources checked: the epic file and `tickets/tickets.toml`; both plans; the warden initiative ticket, its capabilities companion and `deferred-work-ledger.md`; `archive-v6/epics.md` (Stories 39.1 and 39.2); Doctor's `spec_lint.py`. The epic has no `.memlog.md`.
+- The epic has no `.memlog.md`.
 - Commits: the commits the two plans cite for the build (for example `0c63a62764`, `6b7ccf585c`) are not in this repository, whose history starts at the reset snapshot `ca9c1759` of 2026-12-20.
 
 ## Environment improvements

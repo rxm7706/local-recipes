@@ -41,7 +41,7 @@ declared_low_risk: false
 - a spec with no frontmatter or an unclosed banner is still invalid, the 45 banner-below-frontmatter files parse identically, and no second parser or gate appears
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -116,7 +116,7 @@ No `bad_spec`/`intent_gap` findings this pass — the review loop converges here
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-256`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py::_skip_leading_banner`, `.../core/spec_surface.py::_skip_leading_banner`, `.../core/spec_low_risk.py::parse_declared_low_risk`, `.../core/spec_difficulty.py::parse_declared_difficulty`, `.../core/dispatch_harness_done.py::parse_spec_status`/`_frontmatter_scalar` (reached via `cli/gate.py::_gather_review_depth` → `_find_spec_text`, `cli/spin.py::_story_declared_difficulty`, and `cli/dispatch.py`'s `blocks_harness_relaunch` harness-relaunch gate respectively), tests. Amended 2026-09-19, review pass 1 (see `## Spec Change Log`): the original text here said `spec_difficulty.py` and `dispatch_harness_done.py` "stay untouched (verified unreachable, DW-FU-50-5)" — DW-FU-50-5's reachability check only covered the `cli/gate.py` chain; both files have their own real, independently-reachable callers carrying the identical unwidened banner-misread bug.
 Ledger key: `51-8-the-banner-skip-family-is-complete`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-8-the-banner-skip-family-is-complete.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-8-the-banner-skip-family-is-complete.md`.
 
 ## Verification
 
@@ -125,7 +125,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.8 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.8 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
 **Results (against `baseline_revision`, review pass 2 — after the `bad_spec` re-derivation extending Surface to `spec_difficulty.py`/`dispatch_harness_done.py`, plus the pass-2 `patch` group closing the no-banner-leading-whitespace test gap):**
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — PASS: 8113 passed, 1 skipped, 12 deselected.
@@ -148,7 +148,6 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `tests/unit/test_promotion.py`, `tests/unit/test_spec_surface.py` — 3 new tests each (blank-line/spaces/BOM-before-banner).
 - `tests/unit/test_spec_low_risk.py` — 6 new tests (5 banner-tolerance cases from pass 1, plus `test_blank_line_with_no_banner_still_returns_false` from pass 2).
 - `tests/unit/test_spec_difficulty.py`, `tests/unit/test_dispatch_harness_done.py` — 6 new tests each (5 banner-tolerance cases from the pass-1 `bad_spec` re-derivation, plus `test_blank_line_with_no_banner_still_returns_none` from pass 2).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — `51-8-the-banner-skip-family-is-complete: backlog` → `done`.
 
 **Review findings breakdown:**
 - Pass 1: 10 findings — 1 `high` + 1 `medium` `bad_spec` (Surface amendment, code re-derived — see `## Spec Change Log`); 2 `patch` (deferred to pass 2's final commit: ledger update, regression-scan scope); 1 `defer` (a bare-BOM-with-no-banner gap, orthogonal to this story's banner-recognition scope — logged in `deferred:` below); 3 `reject` (`false`): duplicated banner-detection logic across modules (intentional convention), untested character-combination cases (stdlib `lstrip` guarantee), diff-stat staleness fixed as a `low`/`patch` instead.
@@ -164,7 +163,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 
 **Residual risks:** none identified beyond the pre-existing, deliberately out-of-scope bare-BOM-with-no-banner gap recorded in `deferred:` below.
 
-## Criteria from v6 epics.md (Story 51.8)
+## Criteria (Story 51.8)
 
 As a station whose tracked story specs carry a provenance banner,
 I want every marshal reader that skips a banner to tolerate leading whitespace or a BOM, and the last banner-blind
@@ -186,6 +185,6 @@ on `lines[0] == "---"` so a banner-topped spec's `declared_low_risk: true` silen
 **And** a spec with no frontmatter or an unclosed banner is still invalid, the 45 banner-below-frontmatter files parse
 identically, and no second parser or gate appears
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-208` (FR-208). Ruled: `MARSHL-REQ-208` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-256`, which Story 51.8 covers.

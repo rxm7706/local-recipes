@@ -13,7 +13,7 @@ Herald is the factory's **voice and visual surface**. Invisible engineering is
 failed engineering; Herald exists so nothing the factory does stays invisible.
 Not infrastructure — BMAD monorepo/multi-project machinery and cross-agent
 portability belong to [[pyforge-marshal]] (the 2026-07-23 ownership review;
-reaffirmed 2026-08-02 when [[fleet-chain-completeness]]'s orchestrated
+reaffirmed 2026-08-02 when fleet-chain-completeness's orchestrated
 regeneration machinery moved to Marshal for the same reason). Herald keeps
 the communication face only.
 
@@ -37,30 +37,19 @@ it is anyone being **told**.
 
 ## What is real
 
-- **The deck family (Moment 1 content)** — decks live on one shared engine
-  under `presentations/`, bound to the Modernist design system, with the
-  6-artifact export set proven repeatedly (`deck-export`). This is
-  production-ready. Full orchestration detail (design-code-bridge +
-  deckcraft + video-scripts + modernist-identity, the 9-station expansion,
-  artifact tracking, 7 capabilities) lived in `spec-herald-pitch` —
-  [[herald-pitch]] itself is archived (dream-level consolidation,
-  2026-08-02). **Station-level consolidation, later the same day:** those 7
-  capabilities are now folded inline into `spec-pyforge-herald/SPEC.md` as
-  HER-4..HER-10 (`spec-herald-pitch` itself is archived, unmodified, at
-  `archive/_bmad-output/projects/pyforge-herald/planning-artifacts/specs/`).
-  Their PRD/Architecture decomposition had, in fact, already run — the same
-  2026-08-01 commit that produced `spec-herald-pitch` also produced
-  `prd-pyforge-herald-2026-08-01/prd.md` and
-  `architecture-herald-pitch-2026-08-01/ARCHITECTURE-SPINE.md` — so the
-  prior wording here ("ready for... that work has not run yet") was already
-  stale before today's consolidation; both documents are now this station's
-  single canonical PRD and Architecture. The Epics decomposition is a
-  genuine gap, not a stale claim: `planning-artifacts/epics.md` /
-  `epics-with-stories.md` are entirely Moments-2-4 content — Moment 1's own
-  epic breakdown from the 2026-08-01 regeneration appears to have been
-  overwritten by later Moments-2-4 epics work and was not found anywhere in
-  the current tree during the 2026-08-02 consolidation; recoverable only via
-  git history if needed.
+- **The deck family (Moment 1 content)** — decks live on one shared engine under `presentations/`, bound to the
+  Modernist design system, with the 6-artifact export set proven repeatedly (`deck-export`). This is production-ready.
+  Full orchestration detail (design-code-bridge + deckcraft + video-scripts + modernist-identity, the 9-station
+  expansion, artifact tracking, 7 capabilities) lived in `spec-herald-pitch` — herald-pitch itself is archived
+  (dream-level consolidation, 2026-08-02). Their PRD/Architecture decomposition had, in fact, already run — the same
+  2026-08-01 commit that produced `spec-herald-pitch` also produced `prd-pyforge-herald-2026-08-01/prd.md` and
+  `architecture-herald-pitch-2026-08-01/ARCHITECTURE-SPINE.md` — so the prior wording here ("ready for... that work
+  has not run yet") was already stale before today's consolidation; both documents are now this station's single
+  canonical PRD and Architecture. The Epics decomposition is a genuine gap, not a stale claim:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/tickets.toml` / `epics-with-stories.md` are
+  entirely Moments-2-4 content — Moment 1's own epic breakdown from the 2026-08-01 regeneration appears to have been
+  overwritten by later Moments-2-4 epics work and was not found anywhere in the current tree during the 2026-08-02
+  consolidation; recoverable only via git history if needed.
 - **The bridge, mechanized (`pyforge-herald` CLI)** — the Design↔Code seed/pull
   loop proven manually on 7 decks in one day is being packaged as a
   deterministic CLI (`herald deck seed/pull/status/watch`, `SPEC-design-code-bridge`
@@ -78,7 +67,7 @@ it is anyone being **told**.
   with tests, and a CI lane that runs them
   (`.github/workflows/pyforge-station-tests.yml:160-182`).
 - **The stage** — the program console publishes the factory's state
-  ([[factory-console]], Marshal's ledger; in the persona ideal Herald
+  (factory-console, Marshal's ledger; in the persona ideal Herald
   proclaims from it).
 
 ## Moments 2–4 (Progress, Success, Operations)
@@ -103,7 +92,7 @@ remaining stories."* Epics 8–10 landed 47 stories — `herald progress`,
 `herald success`, `herald notice`, their three web tabs, and the local
 JSON/SQLite stores behind them. What was deliberately scaled down is the
 *triggering*: records are created by an operator running a CLI verb, not by a
-webhook. The live-backend version is [[herald-moments-2-4-live-backend]],
+webhook. The live-backend version is herald-moments-2-4-live-backend,
 whose Epic 13 is code-complete but has never run green in the estate — see
 that Dream's 2026-09-09 entry.
 
@@ -112,7 +101,7 @@ that Dream's 2026-09-09 entry.
 [[pyforge-charter]] (charter section) · [[pyforge-marshal]] (owns the
 re-scoped infrastructure and the fleet-chain regeneration machinery) ·
 [[pyforge-scribe]] (the inward voice to Herald's outward) ·
-[[factory-console]] (the stage Herald proclaims from).
+factory-console (the stage Herald proclaims from).
 
 ## Realization log
 
@@ -128,7 +117,7 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
   constraints said all three Moments integrate with the Herald CLI and web surface); FR-2.1 reads CAP-3 and those
   three; FR-6.1..FR-6.3 read CAP-12 and CAP-13, whose successes require evidence links. **Constraints:** a chore under
   `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-3 (the station fold procedure); no CAP, no flag, no
-  `SPEC.md` change; no detector rule changes. Operator rulings, 2026-10-25: "Do rows 1-5 in one PR" and "CAP-11..13
+  the initiative ticket change; no detector rule changes. Operator rulings, 2026-10-25: "Do rows 1-5 in one PR" and "CAP-11..13
   (Recommended)" for FR-1.x and FR-2.x. Owner `spec-pyforge-herald`. → Epic 46 / Story 46.1, specced 2026-10-25.
   **Amended the same day (the independent review; operator ruling "Apply all (Recommended)"):** FR-3.2, FR-4.2,
   FR-4.5 and FR-6.2 also cite the live-backend capabilities their automation clauses name (CAP-38, the webhook;
@@ -180,7 +169,7 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
 
 - **2026-10-13 (the Pages deployment, redesigned) — Ruled: one holistic Pages site, built by one generator, deployed by
   one steward-owned workflow only when its inputs change.** Operator ask 2026-10-13: "redesign and rework the entire
-  deployment at github pages", analysed through the CIS module (`bmad-brainstorming`, `bmad-cis-design-thinking`).
+  deployment at github pages", analysed through the CIS module (`bmad-brainstorming`, `bmad-creative-agent-director`).
   Measured that day (API `total_count`, `git log --first-parent`, live `curl`): `dashboard.yml` ran 1,342 times since
   2026-09-13 (720 deploys, 621 cancelled, 1 failure, about 24 deploys a day) because it fires on every push to `main`
   (about 1,330 pushes in 30 days, up to 176 a day); a published-inputs path filter would have deployed 132 times; the
@@ -190,7 +179,7 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
   `verify_claims.py` reports 17 drifted dossier claims as an advisory nobody reads; the deploy sat in `waiting` from
   2026-10-06 to 2026-10-12 unseen. The "two docs sites" the operator first named is the symptom; the four mechanisms
   are the problem. The analysis, 118 ideas, convergence and the target site map are in
-  `_bmad-output/projects/pyforge-herald/planning-artifacts/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md`
   and `_bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md`.
   **What it looks like when real** (operator rulings 2026-10-13; staged, each stage shippable alone):
   - **M1, trigger, cost and hygiene (one fix story, herald).** The deploy workflow fires only on the published inputs
@@ -273,7 +262,7 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
   `pages-check` and the docs validators stay the gates. No page moves, and nothing under `/herald/` changes path.
   Operator rulings 2026-10-12: layout "Sidebar group + top menu (Recommended)", group name "Herald (Recommended)", the
   chain shape "Seed on herald Dream (Recommended)" ("this should be its own dream seeds, dream to code chain"), and
-  the SPEC.md render route "Yes, script-render (Recommended)". Owner `spec-pyforge-herald`. → CAP-58 / Epic 40 /
+  the the initiative ticket render route "Yes, script-render (Recommended)". Owner `spec-pyforge-herald`. → CAP-58 / Epic 40 /
   Story 40.1, specced 2026-10-12.
 - **2026-10-12 (ci surfaces on the dossier) — Wanted: the dossier says which CI surfaces are paused or stuck, from the
   same JSON the steward CLI prints.** Today the dossier (`docsite/content/dossier.yml`) shows the A→B cutover and
@@ -518,15 +507,11 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
   CAP, no flag; a row closes only with a `resolution:` and a cited `verified:` line; the one open high row
   (DW-21-7-1, the corrupted standalone poster on the live Design project) is outside these phases.
   Owner `spec-pyforge-herald`. → Epic 35 / Story 35.1, specced 2026-10-03.
-- **2026-09-28 (night) — Proposed: a deck can be read inside the airgap, from the portal and from
-  an internal Pages site, and each current export is also kept in object storage.**
-  Source: the intake `archive/docs/intake/airgapped_pptx_architecture_specification.md`, triaged
-  2026-09-28 under operator rulings. The intake describes an implementation: python-pptx writes
-  into a PostgreSQL `BYTEA` column, a Django view streams it with a hard-coded CORS origin, and
-  PPTXjs renders it in a Wagtail template and on a GitHub Enterprise Pages page. The need behind it
-  is smaller. People inside the enterprise airgap read a deck in the browser without PowerPoint,
-  from the django-herald portal and from an internal GHE Pages site, and git stops being the only
-  place the exports live.
+- The intake describes an implementation: python-pptx writes into a PostgreSQL `BYTEA` column, a
+  Django view streams it with a hard-coded CORS origin, and PPTXjs renders it in a Wagtail template
+  and on a GitHub Enterprise Pages page. The need behind it is smaller. People inside the
+  enterprise airgap read a deck in the browser without PowerPoint, from the django-herald portal
+  and from an internal GHE Pages site, and git stops being the only place the exports live.
   **Measured 2026-09-28** on `306d7563fd`:
   - 57 tracked `.pptx` hold 121,976,204 bytes.
   - Every standard `.pptx` export comes from `marp --pptx` (`scripts/deck_export.py`), which
@@ -563,7 +548,7 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
     statically, so no browser calls the platform cross-origin.
   - A `pptxgenjs-plus` export kind writes a native `.pptx` from the Guild environment.
   **Constraints:**
-  - Git stays the archive of record ([[design-sync-loop]]), and CAP-35's downloads still build
+  - Git stays the archive of record (design-sync-loop), and CAP-35's downloads still build
     from tracked files.
   - `src/platform/` never imports `pyforge.*`.
   - There is no new package path.
@@ -643,12 +628,12 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
   the Kedro-Viz dashboard sharing one Pages artifact via `dashboard.yml`; doctor's `docs/MAP.md`
   and, since 30.2, `docs/map.yaml`; no site for the shelf itself. Done ahead, because the
   `bmad-os-diataxis` skill reads it: `docs/_STYLE_GUIDE.md` vendored verbatim with provenance.
-  Research: `planning-artifacts/research/docs-site-bmad-method-pattern-2026-09-20.md` — six
-  decisions for `bmad-spec` (owner: herald for site + deploy, doctor's `map.yaml` as the sidebar
+  Research: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/docs-site-bmad-method-pattern-2026-09-20.md` — six
+  decisions for `bmad-agent-po` (owner: herald for site + deploy, doctor's `map.yaml` as the sidebar
   source; one Pages artifact with the dossier and dashboard mounted beneath the Starlight site;
   Node via pixi; content moves nothing; validators become detectors; re-vendor never fork).
   **Kinships:** doctor 30.x (`map.yaml` ↔ `sidebar.order`), scribe 19.3 (instruction docs),
-  `dashboard.yml`'s deploy-pages race note. Status: **specified** (2026-09-27) — `bmad-spec`
+  `dashboard.yml`'s deploy-pages race note. Status: **specified** (2026-09-27) — `bmad-agent-po`
   adopted all six decisions as D1–D6 on the Spec memlog. Four were refined against the repo: the
   sidebar is generated from `map.yaml` at build time, not written into pages; the deploy workflow
   keeps its `dashboard.yml` path, reshaped to upstream's build and deploy jobs; `nodejs` joins the
@@ -660,63 +645,41 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
 - **2026-09-18** — **Epic 23 drained to zero; what its four landings deferred.**
   The Design sync loop is real: 23.1 (`deck status` enumerates the whole account,
   PR #1459), 23.2 (every presentation twinned, three design systems mirrored
-  byte-exact, #1461), 23.5 (family pages on Pages, #1463) and 23.6
-  (`herald deck sync-all`, #1465) all landed today by `marshal factory dispatch`
-  on the Claude harness — verified, merged and ledger-flipped without a human in
-  the loop, 46–66 min each. Each dispatched session deferred exactly one thing it
-  could not settle from inside its worktree, now twinned in the tracked ledger:
-  **DW-FU-23-2** — `deck_pipeline._windowed_read` has no guard against a server
-  that returns a non-advancing `last_line` (a real pagination-loop hazard; every
-  live call paged forward, so reachability is unproven); **DW-FU-23-5** — no
-  PR-gating CI lane runs `docsite/build.py` or `site-check`, and the station's
-  verify command covers none of `docsite/`, so the family-page code (and the
-  dossier/gallery/artifact code before it) can regress with every gate green;
-  **DW-FU-23-6** — `sync-all`'s idempotency AC is proven over fakes and one live
-  smoke of the skipped path only, never a seeded deck's unchanged path, because
-  no dispatch environment has live Claude Design credentials. Those three are the
-  residue of the Dream, not new dreams — a loop that can hang, a site that can
-  regress unseen, and a "second run writes nothing" promise proven only on paper.
-  Seeded as CAP-48..50 and decomposed the same day as Epic 24 (24.1..24.3);
-  Epic 23 flips `done`. DW-FU-23-6's live half is an operator-run proof (it needs
-  the credentials only a person has), so 24.3 is minted to make that proof a
-  one-command, recorded act rather than a memory.
-- **2026-08-02 (second pass)** — Folded [[herald-pitch]] (Moment 1 complete
+  byte-exact, #1461), 23.5 (family pages on Pages, #1463) and 23.6 (`herald deck
+  sync-all`, #1465) all landed today by `marshal factory dispatch` on the Claude
+  harness — verified, merged and ledger-flipped without a human in the loop,
+  46–66 min each. Those three are the residue of the Dream, not new dreams — a
+  loop that can hang, a site that can regress unseen, and a "second run writes
+  nothing" promise proven only on paper. Seeded as CAP-48..50 and decomposed the
+  same day as Epic 24 (24.1..24.3); Epic 23 flips `done`. DW-FU-23-6's live half
+  is an operator-run proof (it needs the credentials only a person has), so 24.3
+  is minted to make that proof a one-command, recorded act rather than a memory.
+- **2026-08-02 (second pass)** — Folded herald-pitch (Moment 1 complete
   orchestration, 7 capabilities) into this Dream's narrative. Dream-level
   consolidation only — `spec-herald-pitch` and its 4 companions stay fully
   live and untouched; that Spec's own PRD/Architecture/Epics decomposition
   has not run yet, unlike Moments 2–4's chain (below), which already has.
-- **2026-08-02** — Consolidated. Folded [[herald-moments-2-4-missing-surface]]'s
+- **2026-08-02** — Consolidated. Folded herald-moments-2-4-missing-surface's
   vision into this Dream (single narrative for Herald's voice-and-visual
   scope); that Dream is now `archived` / `absorbed` — its own downstream
   chain (Spec, PRD, Architecture, Epics under
-  `_bmad-output/projects/pyforge-herald/planning-artifacts/`) stays live and
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`) stays live and
   is the active execution reference for Moments 2–4, unchanged by this
-  consolidation. [[fleet-chain-completeness]] (the orchestrated-regeneration
+  consolidation. fleet-chain-completeness (the orchestrated-regeneration
   workflow that had been filed here) was reassigned to `owner: marshal` the
   same day — it is machinery, not Herald's communication-surface scope.
-- **2026-08-02 (station-level consolidation, later the same day, corrects the
-  two entries above)** — Per an explicit user override of this repo's own
-  same-day keep-chains-separate convention, both "stays fully live and
-  untouched" / "unchanged by this consolidation" claims above are now
-  **false**. The station's multiple Brief/PRD/Architecture/Spec chains were
-  merged into one of each: `brief-herald-pitch-2026-08-01/brief.md`,
-  `prd-pyforge-herald-2026-08-01/prd.md` (now also carrying the Moments 2–4
-  PRD as a Satellite section), `architecture-herald-pitch-2026-08-01/ARCHITECTURE-SPINE.md`
-  (now also carrying the Moments 2–4 architecture as AD-11..AD-20), and
-  `spec-pyforge-herald/SPEC.md` (now also carrying `spec-herald-pitch`'s
-  CAP-1..7 as HER-4..10 and `spec-herald-moments-2-4`'s CAP-1..3 as
-  HER-11..13). Every folded-in source document is preserved, unmodified, at
-  the mirrored path under `archive/_bmad-output/projects/pyforge-herald/…`
-  (a rename, not a deletion — see git history for provenance if the
-  `archive/` copy is ever removed). `product-brief-deckcraft.md` (+
-  distillate, project-context, sprint-status, 3 research files) was
-  investigated separately and found to be orphaned debris from an
-  *already-completed* 2026-08-01 consolidation (`spec-deckcraft` folded into
-  `spec-herald-pitch` CAP-2, now HER-5) whose own PRD/Architecture/Spec were
-  archived at that time; it has been moved to the same `archive/` location
-  as its siblings, not folded in as live station scope. Epics were
-  deliberately left untouched by this pass (still Moments-2-4-only; see the
-  note in "What is real" above).
+- **2026-08-02 (station-level consolidation, later the same day, corrects the two entries
+  above)** — Per an explicit user override of this repo's own same-day keep-chains-separate
+  convention, both "stays fully live and untouched" / "unchanged by this consolidation"
+  claims above are now **false**. The station's multiple Brief/PRD/Architecture/Spec chains
+  were merged into one of each: `brief-herald-pitch-2026-08-01/brief.md`,
+  `prd-pyforge-herald-2026-08-01/prd.md` (now also carrying the Moments 2–4 PRD as a
+  Satellite section), `architecture-herald-pitch-2026-08-01/ARCHITECTURE-SPINE.md` (now
+  also carrying the Moments 2–4 architecture as AD-11..AD-20), and
+  `spec-pyforge-herald/SPEC.md` (now also carrying `spec-herald-pitch`'s CAP-1..7 as
+  HER-4..10 and `spec-herald-moments-2-4`'s CAP-1..3 as HER-11..13). Epics were
+  deliberately left untouched by this pass (still Moments-2-4-only; see the note in "What
+  is real" above).
 
 - **2026-09-09 (fleet readiness pass — body re-grounded, status held)** — § *What is real*
   and § *The frontier* were both frozen at 2026-08-02 and understated the station by roughly
@@ -725,12 +688,12 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
   `epic-18` roll-up row, which reads `backlog` while 18-1/18-2/18-3 are each `done` — a
   ledger roll-up defect, not outstanding work (folded into steward 48.1). **Status held at
   `realized`** for Moment 1 and the bridge. Three satellite Dreams do *not* clear the
-  realization gate and say so in their own logs this date: [[herald-moments-2-4-live-backend]]
-  (never run green), [[deck-visual-qa]] (gate has no caller) and [[pptx-deck-generation]] /
-  [[pptx-custom-shapes]] (no real deck rendered). Herald **Epic 19 — "Herald in effect"** is
+  realization gate and say so in their own logs this date: herald-moments-2-4-live-backend
+  (never run green), deck-visual-qa (gate has no caller) and pptx-deck-generation /
+  pptx-custom-shapes (no real deck rendered). Herald **Epic 19 — "Herald in effect"** is
   minted as their single vessel (fleet-readiness decision batch 2026-09-09, row C6); steward
   Epic 49 carries the index row. One boundary claim is now pending elsewhere: this Dream's
-  and the Spec's "the Guildhall is Marshal's ([[factory-console]])" cites a `superseded` Spec
+  and the Spec's "the Guildhall is Marshal's (factory-console)" cites a `superseded` Spec
   and a retired console — the referent is a Charter amendment (batch row C12), raised on
   `docs/governance/spec-pyforge-charter/.memlog.md` this date.
 - **2026-10-14 (ci surfaces on the dossier, specced) — Ruled: the tile shows the steward's answer as it was
@@ -781,7 +744,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
 - **2026-10-26 (every requirement derives from a capability) — Found:** the 2026-09-17 fold left 20 of the Spec's capability titles as `from spec-<old>`, 12 intent/success bullets as 'See absorbed Spec memlog and git history.' and 8 cut at their first source line, so an arrow traced by Story 46.1 pointed at a block that said nothing. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12). **For herald:** the text is restored by script from `4251c42229^` (9 titles from source lines, 11 authored from intent; 8 bullets from the source, 4 authored where the source carried none; 8 rejoined), every id stable, the authored lines recorded in the memlog for review. Epic 47 / Story 47.1, built in the one-PR effort with the other seven stations; no herald CAP minted, no requirement changes.
 - **2026-11-01 (the EGM fleet audit) — Found:** the one-time fresh-context audit (marshal Story 113.7,
   spec-pyforge-marshal:CAP-302) read CAP-58..CAP-61 and Epics 39-43: 30 findings, 22 accepted, 8 rejected;
-  residue `_bmad-output/projects/pyforge-herald/planning-artifacts/research/egm-audit-2026-11-01.md`. The
+  residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/egm-audit-2026-11-01.md`. The
   2026-10-15 re-derive had left CAP-58, CAP-60 and CAP-61 at their mint text; they re-derive in the 113.7 PR.
   Fixed in the same PR: Story 42.4 (the status pages pin their snapshot lines, CAP-59, CAP-60). Still open:
   the Pages duct inputs for /changes/ and /status/runs/ (a steward chain), and the operator-owned dossier
@@ -789,9 +752,9 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
 - **2026-11-05 (the first automated EGM audit) — Found:** `marshal factory challenge --audit` (marshal Story 113.18,
   spec-pyforge-marshal:CAP-302) read the compiled skill, CAP-61 and Epics 43 and 45: 14 high findings, 4 accepted, 7 rejected,
   3 deferred, with 95 medium and 34 low not triaged; residue
-  `_bmad-output/projects/pyforge-herald/planning-artifacts/research/egm-audit-2026-11-05.md`. The accepted findings are skill findings, parked on Story 29.5. `DW-steward-43-6-1` stays open: `/changes/` and `/status/runs/` still publish "input absent".
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/egm-audit-2026-11-05.md`. The accepted findings are skill findings, parked on Story 29.5. `DW-steward-43-6-1` stays open: `/changes/` and `/status/runs/` still publish "input absent".
 - **2026-11-10 (cutover readiness) — Found:** the fleet audit at `82a2b18828` ruled herald not ready as a rebuild
-  input (`_bmad-output/projects/pyforge-herald/planning-artifacts/research/cutover-readiness-audit-2026-11-10.md`).
+  input (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md`).
   42 of the Spec's 61 capability markers are stale against a ledger that reads 152/152 stories done. Seven capability
   bodies still describe the retired docsite. The Spec lost its Constraints, Non-goals and Assumptions sections in the
   2026-09-17 fold, though its memlog holds them. It names no CLI flag, MCP tool, flag key, environment variable or exit
@@ -1031,7 +994,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   herald's glossary lacks M3, design twin, dev overlay and token stream, and nothing maps the HER-M-*/HER-D-* ids to
   the 2026-11-01 audit research file. **Ruled** (operator, 2026-11-28: "accept all 18 and fix them in a single pr", on
   the EGM sample of the same day,
-  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample). **For
   herald:** this entry decomposes as Epic 65, one chore story (65.1); no capability text moves. **Constraints:** no
   flag (fixes and chores). Owner `spec-pyforge-herald`.
 - **2026-11-28 (herald's skill citations are checked at their lines) — Found:** the EGM sample's S59 fix (PR #2453)
@@ -1050,27 +1013,22 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   appears 75 times across `presentations/`; a copied relay block teaches four commands that do not exist; capabilities
   retired on 2026-11-10 are shown as running; and one deck says A is copied and then archived. Posters carry up to 30
   dated literals and 33 story ids. All 50 stamp sidecars and nine of ten station fact ledgers were derived from a
-  dirty tree. Standalone Claude Design, herald's editing surface, closes on 2026-12-14; its 512 files were backed up
-  and diffed by blob hash, and the 77 that exist nowhere in git are kept for this change. Six independent adversarial
-  reviews of the plan, the same day, found it bound one station where five change, retired capabilities it still uses,
-  and proposed a check that could not run on a clean clone and would flag every deck every week. **Ruled** (operator,
-  2026-11-28): "we want to update all the inforgraphics and powerpoint decks to match the latest code - you can remove
-  historical referances make it current state"; "all of heralds work needs refresh = and this should became a
-  repeatable task"; "include the herald docs pages too"; the repository is the source ("Repo-first"); "retire the four
-  never-built decks" and, of deckcraft, "Retire it too"; "a raoadmap is needed to show progression and plan", built
-  from "repo data only"; "laptop plus cloud routine for check"; Claude Artifacts are viewed, commented on and edited,
-  "merge by hand - most flexibility"; one review per refresh run; and "Everything in one PR". Herald's outputs say
-  what the tree is on the day they are refreshed and nothing about earlier states; the roadmap's shipped-by-quarter
-  progression is the one stated exception. Claude Design retires: the repository holds every deck source, and
-  published Claude Artifacts are where people view, comment and edit, each edit merged into the repository by hand at
-  the start of the next refresh. The Design-wrapped infographic head (`- Infographic.dc.html`) retires with it. Five
-  decks move to `archive/presentations/`: presenton-pixi-image, unity-data-stack, wasm-analytics-stack,
-  six-quarter-roadmap and deckcraft. A check script that needs only the standard library and PyYAML judges structural
-  drift (commands, flags and paths a page cites; station rosters and verb lists; retired capabilities shown live;
-  history markers; derived files whose inputs changed) and never a count that moves with every merge; an
-  operator-owned routine runs it weekly and keeps its verdict in a private status artifact. A refresh run, on the
-  operator's laptop, merges artifact edits, re-derives the facts and every derived file from hashed inputs with a
-  pinned browser and bundled fonts, rewrites the prose the check flags, and lands as one reviewed change. **For
+  dirty tree. Six independent adversarial reviews of the plan, the same day, found it bound one station where five
+  change, retired capabilities it still uses, and proposed a check that could not run on a clean clone and would flag
+  every deck every week. **Ruled** (operator, 2026-11-28): "we want to update all the inforgraphics and powerpoint
+  decks to match the latest code - you can remove historical referances make it current state"; "all of heralds work
+  needs refresh = and this should became a repeatable task"; "include the herald docs pages too"; the repository is
+  the source ("Repo-first"); "retire the four never-built decks" and, of deckcraft, "Retire it too"; "a raoadmap is
+  needed to show progression and plan", built from "repo data only"; "laptop plus cloud routine for check"; Claude
+  Artifacts are viewed, commented on and edited, "merge by hand - most flexibility"; one review per refresh run; and
+  "Everything in one PR". Herald's outputs say what the tree is on the day they are refreshed and nothing about
+  earlier states; the roadmap's shipped-by-quarter progression is the one stated exception. The Design-wrapped
+  infographic head (`- Infographic.dc.html`) retires with it. A check script that needs only the standard library and
+  PyYAML judges structural drift (commands, flags and paths a page cites; station rosters and verb lists; retired
+  capabilities shown live; history markers; derived files whose inputs changed) and never a count that moves with
+  every merge; an operator-owned routine runs it weekly and keeps its verdict in a private status artifact. A refresh
+  run, on the operator's laptop, merges artifact edits, re-derives the facts and every derived file from hashed inputs
+  with a pinned browser and bundled fonts, rewrites the prose the check flags, and lands as one reviewed change. **For
   herald:** this entry binds `spec-pyforge-herald`: two new capabilities (herald's outputs state the present; the
   currency check and refresh run), nine retired with the Design bridge (CAP-4, 17, 24, 25, 29, 31, 34, 48, 50),
   sixteen amended (CAP-1, 8, 9, 14, 15, 20, 21, 22, 23, 30, 32, 33, 35, 36, 51, 55), with the spine's AD-1 to AD-4 and
@@ -1113,7 +1071,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   realized with no text change — and decomposes as Epic 70. **Constraints:** confirm each closure in
   the file, line or commit its evidence names before the row moves; a quick fix that grows past about
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
-  open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-herald`.
+  open; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-herald`.
 
 - **2026-12-03 (a stale bytecode directory does not fail the retired-transport test) — Ruled:** the
   steward effort of the same day found `test_herald_has_no_design_transport_left_to_construct` red on a
@@ -1126,7 +1084,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   realized with no text change — and decomposes as Epic 71, one story (71.1). **Constraints:** the test
   judges importable source (a `.py` module or package), never leftover bytecode, and still fails when a
   transport module or package is present; only the test changes; no flag (a fix); no hand edit of
-  `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-herald`.
+  the initiative ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-herald`.
 - **2026-12-05 (herald's test builds stop repeating a build they already made) — Found and ruled:** a profile of
   `pyforge-herald-live-test` alone on `52e5953e03` (2026-12-05, eight workers) took 121 s of wall and about 1,510
   CPU-seconds. Astro builds of the docs site took 797 to 825 of them (57%), and the steps each build runs (pagefind,
@@ -1171,33 +1129,26 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   and Story 72.1's build-cache key leaves that variable out. **Constraints:** each case still runs in a fresh node
   process; each worker's cache lives one run; every assertion stays as it is; no test is skipped or re-marked; the
   Pages build does not change. No flag (a chore). Owner `spec-pyforge-herald`.
-- **2026-12-06 (herald's part of the move to BMAD v7) — Found and ruled; the plan is minted and every Story is
-  held:** steward's entry of this date, "The operator rules the shape of the move to BMAD v7"
-  (`docs/dreams/pyforge-steward.md`), records the operator's rulings (a) to (k) and leaves the work by station as
-  the session's proposal: "Herald: the generated pages that read the store." This entry is herald's own chain
-  entry for that part. It plans. It changes no code, page, deck or fact. The ruling it rests on first, as steward's
-  entry records it:
-  (a) "BMAD v7 retires bmad-spec, the shared memlog.py, epics.md and sprint-status. Which planning store does the
-  estate run on after the move?", from "Split by tier (Recommended)", "Full ticket tree" and "Keep estate chain":
-  "Full ticket tree". Its text: "The v7 container ticket becomes the Spec too. SPEC.md and memlogs are archived;
-  the foundry seed and the nine Frames re-point. Closest to upstream, largest rewrite."
-  It rests also on (b): a build's last status is `built`, and marshal marks `done`; on (d): a planning pull
-  request, then one execution pull request; on (e): one program, `program-pyforge`, with one
-  `initiative-pyforge-<station>` for each station; on (g): everything is converted, finished work included
-  (steward's entry notes that upstream's status map keeps each story's own status); and on (f) and (j): the
-  capability fold runs, and a repair pass follows it.
-  **Found** (read in this tree at `b346fe314a` on 2026-12-06):
-  - *Herald's package.* 11 of its files name `planning-artifacts`, 5 `sprint-status`, 2 `epics.md` and 2
-    `SPEC.md`: tests and their fixtures, the package `README.md`, `web/README.md`, the package `pixi.toml`, and
-    one dated comment in `webhook.py`. No module of `pyforge.herald` reads the planning store.
+- **2026-12-06 (herald's part of the move to BMAD v7) — Found and ruled; the plan is minted and every Story is held:**
+  steward's entry of this date, "The operator rules the shape of the move to BMAD v7"
+  (`docs/dreams/pyforge-steward.md`), records the operator's rulings (a) to (k) and leaves the work by station as the
+  session's proposal: "Herald: the generated pages that read the store." This entry is herald's own chain entry for
+  that part. It plans. It changes no code, page, deck or fact. Its text: "The v7 container ticket becomes the Spec
+  too. the initiative ticket and memlogs are archived; the foundry seed and the nine Frames re-point. Closest to
+  upstream, largest rewrite." It rests also on (b): a build's last status is `built`, and marshal marks `done`; on
+  (d): a planning pull request, then one execution pull request; on (e): one program, `program-pyforge`, with one
+  `initiative-pyforge-<station>` for each station; on (g): everything is converted, finished work included (steward's
+  entry notes that upstream's status map keeps each story's own status); and on (f) and (j): the capability fold runs,
+  and a repair pass follows it. **Found** (read in this tree at `b346fe314a` on 2026-12-06):
+  - No module of `pyforge.herald` reads the planning store.
   - *The readers are four scripts herald's Spec governs* (checked against `scripts/.spec-surface-baseline.json`).
     `scripts/docs_roadmap.py` writes `docs/reference/roadmap.md` and the input of the site's roadmap pages; it
-    reads each station's `SPEC.md` files and the four Guild Specs for the capability lines and their first marker,
-    each sprint ledger by epic, the Epic headings of `epics.md`, and `deferred-work-ledger.md`.
+    reads each station's the initiative ticket files and the four Guild Specs for the capability lines and their first marker,
+    each sprint ledger by epic, the Epic headings of `tickets.toml`, and `deferred-work-ledger.md`.
     `scripts/deck_facts.py` derives the ten `presentations/pyforge-*/facts.yaml`: 248 of their `source`
-    expressions read the planning store (196 a sprint ledger, 42 a `SPEC.md`, 10 the companion
+    expressions read the planning store (196 a sprint ledger, 42 a the initiative ticket, 10 the companion
     `facts-ledger.md`), and it reads statuses through a function of `scripts/fleet_scan.py`, which marshal's Spec
-    governs. `scripts/deck_currency.py` reads each station's `SPEC.md` for retired capabilities, each station's
+    governs. `scripts/deck_currency.py` reads each station's the initiative ticket for retired capabilities, each station's
     `contract.md` and the sprint ledgers; it imports only the standard library and PyYAML and runs from a blobless
     clone. `docs-site/scripts/verify_claims.py` counts the dossier's `stories_epics` and `stories_open` from each
     sprint ledger at build, in the `site` environment, which carries no `pyforge-core`.
@@ -1207,195 +1158,159 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   - *Prose and derived files.* The dossier names a retired artifact on 11 lines. 91 tracked text files under
     `presentations/` do, on 489 lines, 49 derived HTML files among them. Herald's docs pages do on 19 lines, and
     `docs/how-to/presentation-deck.md` lists five files of the Spec folder under `sources:`.
-  - *Companions.* `contract.md` and ten other companions sit beside `SPEC.md`. `test_public_contract.py`,
+  - *Companions.* `contract.md` and ten other companions sit beside the initiative ticket. `test_public_contract.py`,
     `deck_currency.py`, `deck_facts.py`, the compiled skill and the deck how-to read them by path. The rehearsal's
     fold deleted a Spec folder and did not archive it, and it dropped the capability handles and the ship dates,
     which the roadmap and the decks count.
   - *Not herald's.* `scripts/fleet_scan.py` is marshal's and `scripts/docs_station_verify.py` doctor's;
     `sprint-ledger-query`, `scripts/pages_fleet_status.py` and `.github/workflows/pages.yml` are steward's.
-    `scripts/deck_export.py` and `scripts/deck_trio.py` read no planning store.
-  **For herald:** this entry binds `spec-pyforge-herald`. No capability is minted. Six are amended, each staying
-  `shipped` for its built part with its new clause tagged `(unbuilt; Story 74.n)`: `CAP-15` (deck facts are
-  derived from the ticket tree), `CAP-46` (the dossier's story figures are counted from the plan statuses),
-  `CAP-60` (the fleet board places the statuses the ticket tree holds), `CAP-62` (the contract companion sits in
-  the initiative folder), `CAP-65` (the roadmap is counted from the ticket tree) and `CAP-66` (the currency check
-  judges against the ticket tree and the carried companions). `CAP-64` is realized with no text change. The PRD
-  registers FR-17.1 to FR-17.4. It decomposes as Epic 74, six Stories, each minted `blocked` with no story spec
-  (the precedent is steward's Epic 159) and held for the v7 execution branch until the operator releases it. Story
-  74.1: the roadmap is counted from the ticket tree. Story 74.2: the dossier's figures and the fleet board count
-  the ticket tree's statuses. Story 74.3: deck facts are derived from the ticket tree. Story 74.4: the currency
-  check judges decks against the ticket tree. Story 74.5: herald's contract test, docs sources, skill and persona
-  follow the store. Story 74.6: the dossier, the decks and herald's docs pages state the v7 present.
-  **Constraints:** herald names the store only through `pyforge.core.planning_store` and
-  `pyforge.core.ticket_tree`, the resolver and reader of marshal Story 139.1, whose guard reads Python under
-  package `src/`, `scripts/` and `.claude/hooks/` only, so herald's tests, fixtures, docs-site script and board
-  files are held by a test in herald's own suite; the currency check, the fact deriver, the roadmap generator and the
-  dossier's measurer keep needing nothing installed beyond the standard library and PyYAML, so each loads those
-  two modules from the tree it judges, and a Story stops and asks if that cannot hold; a count the conversion must
-  not move (stories and epics by status, capabilities by marker, capabilities shipped in a closed quarter) equals
-  its v6 value at the conversion's parent commit; herald's outputs still state the present and name no Story,
-  Epic or pull-request id; the check stays advisory and doctor judges it; herald plans no detector and changes no
-  file another station's Spec governs; a refresh run is reviewed once by a human, and publishing to claude.ai
-  stays the operator's act; no generated page is regenerated before its Story; no hand edit of `SPEC.md` or
-  `sprint-status-ledger.yaml`; no flag, since ruling (d) lands the move in one pull request.
-  **Ruled later the same day** (steward's entry "The operator rules how the move's Stories are built, landed and
-  judged", which records the operator's rulings (l) to (p)): Epic 74 is built under (m), "Attended on the branch
-  (Recommended)": each Story in its own worktree cut from the integration branch, by one session, reviewed by a
-  separate session, merged on the operator's release, by the procedure of steward Story 164.8; under (n),
-  "Through bmad-agent-po (Recommended)": a capability clause loses its unbuilt tag through `bmad-agent-po`, which
-  records the decision in the ticket's `.memlog.md` first; under (o), "Freeze planning on main (Recommended)": no
-  herald planning change lands on `main` while the branch is open; and under (p), "One bar (Recommended)": a Story
-  is done when herald's own suites pass and it names which other lanes may still be red and why, full
-  `detectors-ci` and full `pr-preflight` being steward Story 165.9's alone. Story 74.6 waits on every Story of the
-  move but 165.9, which waits on Stories 74.1 to 74.5 and not on 74.6, so the two do not wait on each other. The
-  board's `built` count comes from `fleet-status.json` as steward Story 165.11 writes it. The render of `SPEC.md`
-  from this entry's decisions was approved by the operator in session ("Approve all seven") and is written; one
-  correction of 2026-12-07 (CAP-62 cites ruling (a) by its picked label) is rendered, written on the operator's approval in session ("Approve all five", 2026-12-07).
-  **Still the operator's:** (1) whether the refresh of the dossier, the decks and herald's docs pages after the
-  cutover rides the one execution pull request of ruling (d), or runs after it as a refresh run of its own, one
-  Story and one pull request, as the ruling of 2026-11-28 has every refresh run. (2) How the fleet board, the
-  dossier and the roadmap show a story at `built`; proposed, apart and never as done. (3) Republishing the ten
-  posters after that refresh. (4) The release of
-  every Story. Owner `spec-pyforge-herald`.
-- **2026-12-07 (herald's part of the operator's answers on the move to BMAD v7) — Ruled; distilled into the plan,
-  and every Story is still held:** steward's entry of this date, "The operator answers what the plan of the move to
-  BMAD v7 left open" (`docs/dreams/pyforge-steward.md`), records forty questions the operator answered on
-  2026-12-07, lettered (s) to (bf). A ruling is the label the operator picked. The text that stood under a choice
-  is the session's, except the seven texts the operator confirmed by (bf): "Confirm all seven (Recommended)". This
-  entry is herald's own chain entry for its part of them. It plans. It changes no code, page, deck or fact, and it
-  edits no earlier entry. Where the entry of 2026-12-06 above and this one differ, this one holds.
-  **Ruled, and what each ruling moves for herald.**
-  (av), on whether Story 74.6's refresh rides the execution pull request: "Own run after the merge (Recommended)".
-  Item (1) of *Still the operator's* above is answered. Story 74.6 waits for the execution pull request to merge
-  and then runs on `main` as a refresh run of its own: one Story and one pull request, reviewed once by a human, as
-  the ruling of 2026-11-28 has every refresh run. This plan reads three things from that. The Story now waits on
-  every Story of the move, steward's cutover Story 165.9 among them. Main's ordinary merge bar judges it, since
-  the one bar of ruling (p) is the branch's. And until it lands, main's dossier, decks and herald docs pages still
-  state the v6 chain, so Story 74.5 leaves herald's suites green on decks that are not yet refreshed.
-  (aw), on how the fleet board, the dossier and the roadmap show a Story at `built`: "Its own count, never done
-  (Recommended)". Item (2) above is answered. The proposal of 2026-12-06 had a `built` story open in the dossier's
-  figure and started on the roadmap. This plan reads (aw) as one count of its own in each of the three places. The
-  board shows the count steward Story 165.11 writes. The dossier gains a figure of its own for each station (the
-  check key `stories_built`), and a `built` story is neither done nor open there. The roadmap lists the `built`
-  stories under a heading of their own with their count, and counts none as started or done; an epic is placed by
-  its other stories. The question named those three places. A deck shows done over total and nothing else, so a
-  `built` story stays in a deck's total and never enters its done figure, and this plan adds no deck fact for it.
-  (af), on the three story specs whose status is `superseded`: "To `dropped` (Recommended)". A `dropped` story is
-  in no figure herald shows. Three story specs read `superseded` on 2026-12-07: atlas 10.5 and mason 5.4, whose
-  ledger rows read `done`, and steward 87.2, whose row reads `blocked`. This plan reads (af) as taking each out of
-  the figure its ledger row put it in (narrowed 2026-12-10 by ruling (bm), under "Amended again" below: only
-  steward 87.2 becomes `dropped`). So the rule of 2026-12-06, that a count the conversion must not move equals
-  its v6 value, gains that one exception; the Story that re-points a reader counts the stories again and names each
-  in its evidence.
-  (ah) and (ai), on the four governance Specs: "Move into the store now" and "A ninth initiative (Recommended)";
-  by (bf) the initiative is named `initiative-pyforge-guild`. The program holds nine initiatives and eighteen
-  Specs. The roadmap generator reads `docs/governance/spec-*/` by path today (`scripts/docs_roadmap.py`, lines 61
-  and 97); in Story 74.1 it reads the four from the ninth initiative, like every other Spec. The dossier's fleet
-  figure is summed over every initiative the program holds, and its count of stations stays the count of station
-  sections. The board shows one row for each entry of its input and fixes no count of rows.
-  (aj) and (be), on capability ids: "v7.2 ids everywhere (Recommended)" and "Prefix every Spec". After the fold
-  and its repair every Spec's capability ids carry a prefix, herald's own among them, and the number stays as it
-  is. The prefixes are the plan's proposal until the operator reviews them (herald's is `HERALD`), and their one
-  home is steward Story 164.4. Four of herald's files read or write a capability id. The roadmap generator prints
-  them (Story 74.1). The fact deriver writes a range of them into each deck's `spec_capabilities` row (Story 74.3).
-  The currency check reads the ones a deck cites (Story 74.4): its pattern today refuses an id that follows a
-  hyphen, so a deck that showed a retired capability live under a prefixed id would pass unseen. The contract test
-  reads the ones the CLI and `contract.md` cite (Story 74.5). Each reads the prefixed form and learns which Spec a
-  prefix names from the place steward Story 164.4 keeps the prefixes, read as data. A requirement line that a
-  conversion derives from a PRD is counted as no capability. That it keeps `R<n> (FR-<n>)` was this plan's
-  reading on 2026-12-07 and no ruling; ruling (bl) of 2026-12-10 replaces it, as the last paragraph of this
-  entry says. In this change every citation stays in today's form, since the store is v6 until the move
-  converts it.
-  (x), (aa) and (bd), on the skill tree: "Several harnesses", "All seven" and "One real tree for everything".
-  After steward Story 164.9 every skill is a real folder under `.agents/skills/`, herald's compiled skill and its
-  persona among them, and `.claude/skills/` holds one link for each. Story 74.5 re-points herald's own readers:
-  three test files (24 lines), two lines of herald's `marshal-policy.toml`, the persona's `SKILL.md` and
-  `customize.toml`, and the folder the rebuilt skill is written to. Story 74.3 re-points the fact deriver's one
-  path to the conda-forge-expert skill (`scripts/deck_facts.py`, line 597) and the ten `source` rows it writes.
-  Git matches no path below a link, so a filter must name the real tree. A direct path through a link still opens
-  the file, and the plan re-points those readers too.
-  (y), on Skill Forge: "Outside, from conda package (Recommended)". Story 74.5 still rebuilds herald's skill with
-  Skill Forge 12 as steward Story 164.7 leaves it, and stops and asks if the rebuild writes a real folder into
-  `.claude/skills/`.
-  (ak), on reconciling drift after the fold: "Line on the initiative memlog (Recommended)". A herald Story that
-  changes a governed file after the fold reconciles it by a `Surface reconcile` line on the `.memlog.md` of
-  herald's initiative ticket and a scoped stamp, as doctor's Epic 83 leaves the stamp.
-  (as), on the foundry seed: "Dream, ticket and its memlog (Recommended)". On four lines the dossier gives the
-  seed, or what a Frame names, as a Dream and its memlog. Story 74.6 states it as the Dream, the initiative ticket
-  and that ticket's memlog.
-  (am), (an) and (au), on converted history: "Judge everything by v7 rules", "Rewrite until clean" and "After the
-  merge; gates flip when clean (Recommended)"; by (bf) the rewrite runs station by station through the v7
-  dispatch, as its own Epics on main. Herald's is Epic 75, minted with this entry: two Stories, each `blocked`
-  with no story spec. Story 75.1: the requirement lines of herald's initiative pass `spec_lint.py`, each line
-  changed through `bmad-agent-po` (ruling (n)). Story 75.2: herald's plans and entries pass `tickets.py trace`.
-  The capability is steward's (`spec-pyforge-steward:CAP-200`, which steward's lane mints in this change), and
-  herald mints none. The rehearsal counted warden's store only, so herald's counts are taken when each Story is
-  built. A rewrite Story edits no dated entry of this Dream and no archive copy.
-  (s) and (t): "One PR on main first (Recommended)" and "Ride the same PR (Recommended)". This entry and what is
-  distilled from it land in that one planning pull request. This plan reads (t) as starting the freeze of ruling
-  (o) at that pull request's merge: the start of the freeze is the text under the choice, the session's, and
-  not one of the seven texts (bf) confirmed.
+    `scripts/deck_export.py` and `scripts/deck_trio.py` read no planning store. **For herald:** this entry binds
+    `spec-pyforge-herald`. No capability is minted. Six are amended, each staying `shipped` for its built part with
+    its new clause tagged `(unbuilt; Story 74.n)`: `CAP-15` (deck facts are derived from the ticket tree), `CAP-46`
+    (the dossier's story figures are counted from the plan statuses), `CAP-60` (the fleet board places the statuses
+    the ticket tree holds), `CAP-62` (the contract companion sits in the initiative folder), `CAP-65` (the roadmap is
+    counted from the ticket tree) and `CAP-66` (the currency check judges against the ticket tree and the carried
+    companions). `CAP-64` is realized with no text change. The PRD registers FR-17.1 to FR-17.4. It decomposes as Epic
+    74, six Stories, each minted `blocked` with no story spec (the precedent is steward's Epic 159) and held for the
+    v7 execution branch until the operator releases it. Story 74.1: the roadmap is counted from the ticket tree. Story
+    74.2: the dossier's figures and the fleet board count the ticket tree's statuses. Story 74.3: deck facts are
+    derived from the ticket tree. Story 74.4: the currency check judges decks against the ticket tree. Story 74.5:
+    herald's contract test, docs sources, skill and persona follow the store. Story 74.6: the dossier, the decks and
+    herald's docs pages state the v7 present. **Ruled later the same day** (steward's entry "The operator rules how
+    the move's Stories are built, landed and judged", which records the operator's rulings (l) to (p)): Epic 74 is
+    built under (m), "Attended on the branch (Recommended)": each Story in its own worktree cut from the integration
+    branch, by one session, reviewed by a separate session, merged on the operator's release, by the procedure of
+    steward Story 164.8; under (n), "Through bmad-agent-po (Recommended)": a capability clause loses its unbuilt tag
+    through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first; under (o), "Freeze
+    planning on main (Recommended)": no herald planning change lands on `main` while the branch is open; and under
+    (p), "One bar (Recommended)": a Story is done when herald's own suites pass and it names which other lanes may
+    still be red and why, full `detectors-ci` and full `pr-preflight` being steward Story 165.9's alone. Story 74.6
+    waits on every Story of the move but 165.9, which waits on Stories 74.1 to 74.5 and not on 74.6, so the two do not
+    wait on each other. The board's `built` count comes from `fleet-status.json` as steward Story 165.11 writes it.
+    The render of the initiative ticket from this entry's decisions was approved by the operator in session ("Approve
+    all seven") and is written; one correction of 2026-12-07 (CAP-62 cites ruling (a) by its picked label) is
+    rendered, written on the operator's approval in session ("Approve all five", 2026-12-07). **Still the
+    operator's:** (1) whether the refresh of the dossier, the decks and herald's docs pages after the cutover rides
+    the one execution pull request of ruling (d), or runs after it as a refresh run of its own, one Story and one pull
+    request, as the ruling of 2026-11-28 has every refresh run. (2) How the fleet board, the dossier and the roadmap
+    show a story at `built`; proposed, apart and never as done. (3) Republishing the ten posters after that refresh.
+    (4) The release of every Story. Owner `spec-pyforge-herald`.
+- **2026-12-07 (herald's part of the operator's answers on the move to BMAD v7) — Ruled; distilled into the plan, and
+  every Story is still held:** steward's entry of this date, "The operator answers what the plan of the move to BMAD
+  v7 left open" (`docs/dreams/pyforge-steward.md`), records forty questions the operator answered on 2026-12-07,
+  lettered (s) to (bf). A ruling is the label the operator picked. The text that stood under a choice is the
+  session's, except the seven texts the operator confirmed by (bf): "Confirm all seven (Recommended)". This entry is
+  herald's own chain entry for its part of them. It plans. It changes no code, page, deck or fact, and it edits no
+  earlier entry. Where the entry of 2026-12-06 above and this one differ, this one holds. **Ruled, and what each
+  ruling moves for herald.** (av), on whether Story 74.6's refresh rides the execution pull request: "Own run after
+  the merge (Recommended)". Item (1) of *Still the operator's* above is answered. Story 74.6 waits for the execution
+  pull request to merge and then runs on `main` as a refresh run of its own: one Story and one pull request, reviewed
+  once by a human, as the ruling of 2026-11-28 has every refresh run. This plan reads three things from that. The
+  Story now waits on every Story of the move, steward's cutover Story 165.9 among them. Main's ordinary merge bar
+  judges it, since the one bar of ruling (p) is the branch's. Item (2) above is answered. The proposal of 2026-12-06
+  had a `built` story open in the dossier's figure and started on the roadmap. This plan reads (aw) as one count of
+  its own in each of the three places. The board shows the count steward Story 165.11 writes. The dossier gains a
+  figure of its own for each station (the check key `stories_built`), and a `built` story is neither done nor open
+  there. The roadmap lists the `built` stories under a heading of their own with their count, and counts none as
+  started or done; an epic is placed by its other stories. The question named those three places. A deck shows done
+  over total and nothing else, so a `built` story stays in a deck's total and never enters its done figure, and this
+  plan adds no deck fact for it. (af), on the three story specs whose status is `superseded`: "To `dropped`
+  (Recommended)". A `dropped` story is in no figure herald shows. Three story specs read `superseded` on 2026-12-07:
+  atlas 10.5 and mason 5.4, whose ledger rows read `done`, and steward 87.2, whose row reads `blocked`. This plan
+  reads (af) as taking each out of the figure its ledger row put it in (narrowed 2026-12-10 by ruling (bm), under
+  "Amended again" below: only steward 87.2 becomes `dropped`). The program holds nine initiatives and eighteen Specs.
+  The roadmap generator reads `docs/governance/spec-*/` by path today (`scripts/docs_roadmap.py`, lines 61 and 97); in
+  Story 74.1 it reads the four from the ninth initiative, like every other Spec. The dossier's fleet figure is summed
+  over every initiative the program holds, and its count of stations stays the count of station sections. The board
+  shows one row for each entry of its input and fixes no count of rows. (aj) and (be), on capability ids: "v7.2 ids
+  everywhere (Recommended)" and "Prefix every Spec". After the fold and its repair every Spec's capability ids carry a
+  prefix, herald's own among them, and the number stays as it is. The prefixes are the plan's proposal until the
+  operator reviews them (herald's is `HERALD`), and their one home is steward Story 164.4. Four of herald's files read
+  or write a capability id. The roadmap generator prints them (Story 74.1). The fact deriver writes a range of them
+  into each deck's `spec_capabilities` row (Story 74.3). The currency check reads the ones a deck cites (Story 74.4):
+  its pattern today refuses an id that follows a hyphen, so a deck that showed a retired capability live under a
+  prefixed id would pass unseen. The contract test reads the ones the CLI and `contract.md` cite (Story 74.5). Each
+  reads the prefixed form and learns which Spec a prefix names from the place steward Story 164.4 keeps the prefixes,
+  read as data. A requirement line that a conversion derives from a PRD is counted as no capability. That it keeps
+  `R<n> (FR-<n>)` was this plan's reading on 2026-12-07 and no ruling; ruling (bl) of 2026-12-10 replaces it, as the
+  last paragraph of this entry says. After steward Story 164.9 every skill is a real folder under `.agents/skills/`,
+  herald's compiled skill and its persona among them, and `.claude/skills/` holds one link for each. Story 74.5
+  re-points herald's own readers: three test files (24 lines), two lines of herald's `marshal-policy.toml`, the
+  persona's `SKILL.md` and `customize.toml`, and the folder the rebuilt skill is written to. Story 74.3 re-points the
+  fact deriver's one path to the conda-forge-expert skill (`scripts/deck_facts.py`, line 597) and the ten `source`
+  rows it writes. Git matches no path below a link, so a filter must name the real tree. A direct path through a link
+  still opens the file, and the plan re-points those readers too. (y), on Skill Forge: "Outside, from conda package
+  (Recommended)". Story 74.5 still rebuilds herald's skill with Skill Forge 12 as steward Story 164.7 leaves it, and
+  stops and asks if the rebuild writes a real folder into `.claude/skills/`. (ak), on reconciling drift after the
+  fold: "Line on the initiative memlog (Recommended)". A herald Story that changes a governed file after the fold
+  reconciles it by a `Surface reconcile` line on the `.memlog.md` of herald's initiative ticket and a scoped stamp, as
+  doctor's Epic 83 leaves the stamp. (as), on the foundry seed: "Dream, ticket and its memlog (Recommended)". On four
+  lines the dossier gives the seed, or what a Frame names, as a Dream and its memlog. Story 74.6 states it as the
+  Dream, the initiative ticket and that ticket's memlog. (am), (an) and (au), on converted history: "Judge everything
+  by v7 rules", "Rewrite until clean" and "After the merge; gates flip when clean (Recommended)"; by (bf) the rewrite
+  runs station by station through the v7 dispatch, as its own Epics on main. Herald's is Epic 75, minted with this
+  entry: two Stories, each `blocked` with no story spec. Story 75.1: the requirement lines of herald's initiative pass
+  `spec_lint.py`, each line changed through `bmad-agent-po` (ruling (n)). Story 75.2: herald's plans and entries pass
+  `tickets.py trace`. The capability is steward's (`spec-pyforge-steward:CAP-200`, which steward's lane mints in this
+  change), and herald mints none. The rehearsal counted warden's store only, so herald's counts are taken when each
+  Story is built. A rewrite Story edits no dated entry of this Dream and no archive copy. (s) and (t): "One PR on main
+  first (Recommended)" and "Ride the same PR (Recommended)". This entry and what is distilled from it land in that one
+  planning pull request. This plan reads (t) as starting the freeze of ruling (o) at that pull request's merge: the
+  start of the freeze is the text under the choice, the session's, and not one of the seven texts (bf) confirmed.
   **Bind herald and move nothing in its plan:** (u), (v), (w), (z), (ab), (ac), (ad), (ae), (ag), (al), (ao), (ap),
   (aq), (ar), (at), (ax), (ay), (az), (ba), (bb) and (bc). By (ag), "Story file frontmatter (Recommended)", the
   Stories of Epics 74 and 75 declare their surface and difficulty in their story files' frontmatter once the
-  conversion has carried them there, which is steward Story 164.3's work.
-  **For herald:** this entry binds `spec-pyforge-herald`. No capability is minted. Six are amended again, each
-  in the clause of 2026-12-06 that is still tagged `(unbuilt; Story 74.n)`: `CAP-15` (a fact names a capability by
-  its prefixed id, counts no line a PRD gave as a capability, and holds no `built` or `dropped` story in a done
-  figure), `CAP-46` (the dossier counts `built` in a figure of its own and sums the fleet over nine initiatives),
-  `CAP-60` (the board's built count is its own count, and the board shows a row for each entry of its input),
-  `CAP-62` (the contract test reads a capability by its prefixed id), `CAP-65` (the roadmap reads the four
-  governance Specs from the ninth initiative, prints prefixed ids and lists the `built` stories apart) and `CAP-66`
-  (the currency check reads a cited capability by its prefixed id). The PRD restates FR-17.1 to FR-17.4 and
-  registers no new requirement. Epic 74's six Stories are amended in place; each keeps its number and stays
-  `blocked`, and Story 74.5 is retitled, its ledger key keeping the slug it was minted with. Epic 75 is minted with
-  Stories 75.1 and 75.2. `SPEC.md` is not written by this entry's session: the render is prepared as an anchored
-  script with a `--check` mode, and the lead session runs it once the operator approves.
-  **Constraints:** those of the entry of 2026-12-06 hold, with four changes. A count the conversion must not move
-  equals its v6 value but for a `superseded` story that becomes `dropped`: since ruling (bm) of 2026-12-10, only
-  one whose story spec names no successor. The four scripts still need nothing
-  installed beyond the standard library and PyYAML, and that now covers reading the prefixes: a Story stops and
-  asks if the prefixes are kept only in code, or if marshal Story 139.1's resolver does not address the ninth
-  initiative. Story 74.6 runs after the merge, so no Story of Epic 74 that the merge waits on refreshes a deck's
-  prose or a derived file. And herald names a skill only by its path under `.agents/skills/`.
-  **Still the operator's:** (1) republishing the ten posters after Story 74.6's refresh. It was not asked on
-  2026-12-07, and it is decided on the artifact that Story produces. (2) The review of the prefixes, herald's
-  among them. (3) The release of every Story. Owner `spec-pyforge-herald`.
-  **Answered 2026-12-10.** Ruling (bh), 'Answer the three now', put (1) to the operator, recorded on
-  `docs/dreams/pyforge-steward.md`, the entry 'The operator answers what the plan of the move to BMAD v7 left open'.
-  By (bi), 'You republish all ten after 74.6 (Recommended)', the operator republishes the ten posters from the repo
-  decks once Story 74.6's pull request has merged and `deck_currency.py` reports current; what follows the label is
-  the choice's text, the session's. Story 74.6 republishes nothing, and publishing stays the operator's act. The
-  memlog's question OQ-CAP-66-2 is closed; (2) and (3) stay the operator's.
-  **Amended on review, 2026-12-10.** The independent review of this planning change found four things in
-  herald's part. For the first the operator answered one more question, recorded on
-  `docs/dreams/pyforge-steward.md` in the same entry: (bl), on the form the requirement lines a conversion
-  derives from a PRD take after the move: "Prefixed REQ ids (Recommended)". Such a line takes a prefixed `REQ`
-  id. The form `<PREFIX>-REQ-<n>`, the `(FR-<n>)` kept as provenance, and the fallback to `R<n>` where steward
-  Story 164.4 finds that v7's scripts refuse the form are the choice's text, the session's. For herald the line
-  is still no capability, so a reader of herald's tells a capability by the `CAP` in its id and not by its
-  prefix alone: `CAP-15` and `CAP-65` are amended in the same clauses, and Stories 74.1, 74.3 and 75.1 follow.
-  Second, `baseline_revision`: Story 75.2 counts the plans of herald's that lack one, lists them in its evidence
-  and writes none, as v7's migration rule has it (kept only where the record holds a trustworthy one; the
-  missing ones listed, never inferred). That rule is the plan's reading of (an), "Rewrite until clean", not a
-  ruling, and `spec-pyforge-steward:CAP-200` states it once for every station. Third and fourth, two readings
-  above now carry their mark: the condition under (bi), and the start of the freeze under (t). No capability is
-  minted, and every Story stays held.
-  **Amended again, 2026-12-10.** Placing the review's findings raised one more question that reaches herald,
-  and the operator answered it, recorded on `docs/dreams/pyforge-steward.md` in the same entry: (bm), on the
+  conversion has carried them there, which is steward Story 164.3's work. **For herald:** this entry binds
+  `spec-pyforge-herald`. No capability is minted. Six are amended again, each in the clause of 2026-12-06 that is
+  still tagged `(unbuilt; Story 74.n)`: `CAP-15` (a fact names a capability by its prefixed id, counts no line a PRD
+  gave as a capability, and holds no `built` or `dropped` story in a done figure), `CAP-46` (the dossier counts
+  `built` in a figure of its own and sums the fleet over nine initiatives), `CAP-60` (the board's built count is its
+  own count, and the board shows a row for each entry of its input), `CAP-62` (the contract test reads a capability by
+  its prefixed id), `CAP-65` (the roadmap reads the four governance Specs from the ninth initiative, prints prefixed
+  ids and lists the `built` stories apart) and `CAP-66` (the currency check reads a cited capability by its prefixed
+  id). The PRD restates FR-17.1 to FR-17.4 and registers no new requirement. Epic 74's six Stories are amended in
+  place; each keeps its number and stays `blocked`, and Story 74.5 is retitled, its ledger key keeping the slug it was
+  minted with. Epic 75 is minted with Stories 75.1 and 75.2. the initiative ticket is not written by this entry's
+  session: the render is prepared as an anchored script with a `--check` mode, and the lead session runs it once the
+  operator approves. **Constraints:** those of the entry of 2026-12-06 hold, with four changes. The four scripts still
+  need nothing installed beyond the standard library and PyYAML, and that now covers reading the prefixes: a Story
+  stops and asks if the prefixes are kept only in code, or if marshal Story 139.1's resolver does not address the
+  ninth initiative. Story 74.6 runs after the merge, so no Story of Epic 74 that the merge waits on refreshes a deck's
+  prose or a derived file. And herald names a skill only by its path under `.agents/skills/`. **Still the
+  operator's:** (1) republishing the ten posters after Story 74.6's refresh. It was not asked on 2026-12-07, and it is
+  decided on the artifact that Story produces. (2) The review of the prefixes, herald's among them. (3) The release of
+  every Story. Owner `spec-pyforge-herald`. **Answered 2026-12-10.** Ruling (bh), 'Answer the three now', put (1) to
+  the operator, recorded on `docs/dreams/pyforge-steward.md`, the entry 'The operator answers what the plan of the
+  move to BMAD v7 left open'. By (bi), 'You republish all ten after 74.6 (Recommended)', the operator republishes the
+  ten posters from the repo decks once Story 74.6's pull request has merged and `deck_currency.py` reports current;
+  what follows the label is the choice's text, the session's. Story 74.6 republishes nothing, and publishing stays the
+  operator's act. The memlog's question OQ-CAP-66-2 is closed; (2) and (3) stay the operator's. **Amended on review,
+  2026-12-10.** The independent review of this planning change found four things in herald's part. For the first the
+  operator answered one more question, recorded on `docs/dreams/pyforge-steward.md` in the same entry: (bl), on the
+  form the requirement lines a conversion derives from a PRD take after the move: "Prefixed REQ ids (Recommended)".
+  Such a line takes a prefixed `REQ` id. The form `<PREFIX>-REQ-<n>`, the `(FR-<n>)` kept as provenance, and the
+  fallback to `R<n>` where steward Story 164.4 finds that v7's scripts refuse the form are the choice's text, the
+  session's. For herald the line is still no capability, so a reader of herald's tells a capability by the `CAP` in
+  its id and not by its prefix alone: `CAP-15` and `CAP-65` are amended in the same clauses, and Stories 74.1, 74.3
+  and 75.1 follow. Second, `baseline_revision`: Story 75.2 counts the plans of herald's that lack one, lists them in
+  its evidence and writes none, as v7's migration rule has it (kept only where the record holds a trustworthy one; the
+  missing ones listed, never inferred). That rule is the plan's reading of (an), "Rewrite until clean", not a ruling,
+  and `spec-pyforge-steward:CAP-200` states it once for every station. Third and fourth, two readings above now carry
+  their mark: the condition under (bi), and the start of the freeze under (t). No capability is minted, and every
+  Story stays held. **Amended again, 2026-12-10.** Placing the review's findings raised one more question that reaches
+  herald, and the operator answered it, recorded on `docs/dreams/pyforge-steward.md` in the same entry: (bm), on the
   status the conversion gives a Story whose superseded story spec names a done successor: "Successor's status
-  (Recommended)". It narrows (af). A story whose superseded story spec names a successor takes the
-  successor's status, and only a superseded story spec with no successor becomes `dropped`. The Story numbers
-  and the count under the label are the choice's text, the session's. Read again on the tree that day, atlas
-  10.5 and mason 5.4 each name a successor at `done` over a ledger row `done`, and steward 87.2 names none over
-  a row `blocked`. So the exception above covers one story, steward 87.2, which leaves steward's blocked
-  figure, and atlas 10.5 and mason 5.4 stay `done` and move no figure. `CAP-15` and `CAP-46` are amended in
-  their success clauses, and Epic 74's boundary on counts and Stories 74.2 and 74.3 follow. No capability is
-  minted, and every Story stays held.
+  (Recommended)". It narrows (af). A story whose superseded story spec names a successor takes the successor's status,
+  and only a superseded story spec with no successor becomes `dropped`. The Story numbers and the count under the
+  label are the choice's text, the session's. Read again on the tree that day, atlas 10.5 and mason 5.4 each name a
+  successor at `done` over a ledger row `done`, and steward 87.2 names none over a row `blocked`. So the exception
+  above covers one story, steward 87.2, which leaves steward's blocked figure, and atlas 10.5 and mason 5.4 stay
+  `done` and move no figure. `CAP-15` and `CAP-46` are amended in their success clauses, and Epic 74's boundary on
+  counts and Stories 74.2 and 74.3 follow. No capability is minted, and every Story stays held.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/deck-family-currency.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/deck-family-currency.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## The deck family stays current — infographics re-derived from the ledgers, not remembered
 
@@ -1420,12 +1335,11 @@ memory.**
 |---|---|
 | Fourteen of fifteen deck folders carry a standalone poster; **eleven are July stubs** — 14–48 KB, zero inline SVGs, zero act bands | `presentations/*/project/*Infographic standalone.html`; `git log -1` per file: 2026-07-24/25 |
 | Only three are at exemplar depth — warden 412 KB / 18 sections / 15 SVGs / no acts; marshal 91 KB / 19 / 3 / six acts; unifying-strategy 129 KB / 21 / 9 / six acts | same files, measured by `<section` / `<svg` / `ACT I..VI` counts |
-| **The deep ones are stale too.** Marshal quotes `bmad-method 6.10.0`, `bmad-loop 0.9.0`, "128/333 fleet-wide", "Herald 4/27", "Mason 4/48", "Doctor 5/18", "Scribe 2/13", "Steward 3/26" | `presentations/pyforge-marshal/project/*.html`; live: BMAD core 6.12.0 (`_bmad/_config/manifest.yaml`); ledgers marshal 248/249, herald 67/68, mason 66/66, doctor 95/95, scribe 20/20, steward 206/222, atlas 94/95, warden 49/49; fleet 846/865 stories, 183/188 epics (`fleet-picture`) |
 | Main has moved **4,414 commits** since the family-wide sync of 2026-07-24/25 | `git rev-list --count --since=2026-07-24 main` |
 | The Design side holds nothing newer to pull: Unity Data Stack's Infographic head and standalone are the 2026-07-25 six-section stub, body-identical to disk; the Warden project's file set is unchanged since July | DesignSync `list_files` / `get_file`, 2026-09-13, projects `0494e2b0` and `100ca8cc` |
 | `herald deck status` reports **all fifteen decks `linked: false`** — no `.herald/bridge-state.json` exists, and every README `## Design project` section predates the canonical two-line shape (DW-1-5-1) | `pixi run -e pyforge-herald herald deck status --repo-root .` |
 | `pyforge-unifying-strategy` has **no Design project** — authored repo-side 2026-08-26, never seeded | its README carries no project id; no `design/p/` link anywhere in the tree |
-| No fact in any poster cites its source, and nothing detects poster staleness: the chain-currency sweep covers planning spines, and the exemplar program names the deck/infographic family as a *purely manual* exemplar | [[chain-currency-sweep]]; [[fleet-hygiene-verification-exemplar-program]] § "narrower, purely-manual exemplars" |
+| No fact in any poster cites its source, and nothing detects poster staleness: the chain-currency sweep covers planning spines, and the exemplar program names the deck/infographic family as a *purely manual* exemplar | chain-currency-sweep; fleet-hygiene-verification-exemplar-program § "narrower, purely-manual exemplars" |
 
 ### What it looks like when real
 
@@ -1440,7 +1354,7 @@ memory.**
   status and date the poster shows, each with the command or file it was derived from, its value,
   and the date derived. A derivation step re-emits it from live sources (`fleet-picture`, the
   tracked `sprint-status-ledger.yaml` files, each station's `pyproject.toml`, the BMAD manifest,
-  `SPEC.md` capability tables, `bmad-groundtruth`); the deck README ledger summarizes it; a check
+  the initiative ticket capability tables, `bmad-groundtruth`); the deck README ledger summarizes it; a check
   reds when a rendered fact disagrees with its ledger row.
 - **Every PyForge-branded poster rebuilt to the standard from its ledger** — the eight station
   decks, genesis and unifying-strategy — authored repo-side, pushed byte-exact to the deck's
@@ -1459,7 +1373,7 @@ memory.**
 
 - **Derive, never declare.** A number, version, status or date without a `facts.yaml` row does not
   ship. Story counts come from the tracked ledgers, versions from `pyproject.toml` and the BMAD
-  manifest, capability counts from `SPEC.md`, fleet totals from `fleet-picture` — never from a
+  manifest, capability counts from the initiative ticket, fleet totals from `fleet-picture` — never from a
   prior poster or from memory.
 - **Never restrict size at authoring time.** Lay everything out; cutting is a later, visual act.
 - **Repo-side first.** This slice authors in the repo and pushes; no Design-chat authoring and
@@ -1473,21 +1387,19 @@ memory.**
   (BMAD-branded, no standalone in `project/`) are out of this slice by decision, not omission.
 - **Advisory, not a second gate.** The facts check reports; it does not become a PR verdict
   unless a later Spec promotes it.
-- **One PR per deck; four worktree agents per wave; physical paths, never `bmad-switch` inside a
-  parallel agent.** Non-recipe PRs carry the `maintenance` label.
 - **Marp-derived renders stay derived.** `src/marp/*-infographic-standalone-*.html` remain
   `deck-export` outputs; this Dream does not redefine them.
 
 ### Kinships
 
 [[pyforge-herald]] (the station — the bridge CLI, the deck family, the standard's home) ·
-[[deck-visual-qa]] (the render-to-PNG discipline this extends to the standalone poster) ·
-[[chain-currency-sweep]] (the same detector-plus-reconciler pattern, applied to presentation
-surfaces instead of planning spines) · [[fleet-hygiene-verification-exemplar-program]] (names the
+deck-visual-qa (the render-to-PNG discipline this extends to the standalone poster) ·
+chain-currency-sweep (the same detector-plus-reconciler pattern, applied to presentation
+surfaces instead of planning spines) · fleet-hygiene-verification-exemplar-program (names the
 deck/infographic family as a purely manual exemplar — this is its graduation path) ·
 [[pyforge-unifying-strategy]] (the structure, acts and length reference) · [[pyforge-warden]] (the
 density and visual-form reference) · [[pyforge-charter]] (the Genesis deck this refreshes) ·
-[[pptx-deck-generation]] (the export set the same ledger feeds in a later slice).
+pptx-deck-generation (the export set the same ledger feeds in a later slice).
 
 ### Realization log
 
@@ -1503,8 +1415,8 @@ density and visual-form reference) · [[pyforge-charter]] (the Genesis deck this
   and standalone are the 2026-07-25 six-section stub with no act bands, so the family's only
   six-act, exemplar-depth posters are Unifying Strategy and Marshal — the operator confirmed
   **Unifying Strategy as the structure, acts and length reference** and **Warden as the density
-  and visual-form reference**. Next act: `bmad-spec` derives the Spec under `pyforge-herald`.
-- **2026-09-13** — Specified. `bmad-spec` (headless, express) derived
+  and visual-form reference**. Next act: `bmad-agent-po` derives the Spec under `pyforge-herald`.
+- **2026-09-13** — Specified. `bmad-agent-po` (headless, express) derived
   `spec-deck-family-currency` under `pyforge-herald`: CAP-1 the standard, CAP-2 the fact ledger,
   CAP-3 the rebuild, CAP-4 the mirror proof, CAP-5 the staleness check; companions
   `infographic-standard.md`, `facts-ledger.md`, `deck-inventory.md`; `status: ready`,
@@ -1535,11 +1447,11 @@ density and visual-form reference) · [[pyforge-charter]] (the Genesis deck this
   Dream named turned out to be faster than expected — a poster goes stale on its own merge — so CAP-6
   was minted mid-epic and its first sweep refreshed 96 stale literals across nine posters in one
   pass. Deliberately left: the trio lockstep, the four chain decks, and Design-side polish. Retro:
-  `_bmad-output/projects/pyforge-herald/planning-artifacts/retros/retro-epic-20-2026-09-13.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-epic-20-2026-09-13.md`.
 
 ## 2026-10-26 — The whole deck family moves together — every surface, every deck, one ledger (folded from deck-family-lockstep)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/deck-family-lockstep.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/deck-family-lockstep.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## The whole deck family moves together — every surface, every deck, one ledger
 
@@ -1581,9 +1493,6 @@ mirrored — with git still the archive of record.
   export set is current in every format at once.
 - **Fourteen decks, not ten.** The four chain decks are rebuilt to the standard from their own fact
   ledgers, registered, and linked; `herald deck status` reports the whole of `presentations/`.
-- **The Design side is used as a design surface.** At least one deck goes through a real visual pass
-  in Claude Design and comes back through a byte-exact pull, proving the loop the bridge was built
-  for — and the pull discipline holds: git stays the archive of record.
 - **One sweep covers everything.** `deck-facts <slug> --refresh` walks every marked surface of a
   deck, not just its poster, and the standing sweep keeps fourteen decks current in one pass.
 
@@ -1604,17 +1513,17 @@ mirrored — with git still the archive of record.
 
 ### Kinships
 
-[[deck-family-currency]] (the realized parent — the standard, the fact ledger, CAP-6; this Dream
+deck-family-currency (the realized parent — the standard, the fact ledger, CAP-6; this Dream
 finishes the surfaces it deferred) · [[pyforge-herald]] (the station; the bridge and the deck family)
-· [[deck-visual-qa]] (the render gate every rebuilt surface passes) · [[pptx-deck-generation]] and
-[[pptx-custom-shapes]] (the export half the exec summary and marp sources feed) ·
-[[chain-currency-sweep]] (the same detector-plus-reconciler shape, one tier up).
+· deck-visual-qa (the render gate every rebuilt surface passes) · pptx-deck-generation and
+pptx-custom-shapes (the export half the exec summary and marp sources feed) ·
+chain-currency-sweep (the same detector-plus-reconciler shape, one tier up).
 
 ### Realization log
 
 - **2026-09-13** — Seeded at Epic 20's closeout, from the three slices that epic deferred by operator
   ruling (trio lockstep, the four chain decks, Design-side polish). Every row of § *Why now* was
-  measured on `main` that day, after all fourteen Epic 20 stories landed. Next act: `bmad-spec`
+  measured on `main` that day, after all fourteen Epic 20 stories landed. Next act: `bmad-agent-po`
   derives the Spec under `pyforge-herald`.
 - **2026-09-13 (same day)** — Specified. `spec-deck-family-lockstep` is `ready` with
   `open_questions: []` — the parent Spec and Epic 20's retro settled every decision this one would
@@ -1623,7 +1532,7 @@ finishes the surfaces it deferred) · [[pyforge-herald]] (the station; the bridg
   sprint ledger. Nothing else is owed before dispatch: the standard, the fact ledger, the refresh
   verb and the registry all shipped with Epic 20. Next act: drain Epic 21, starting with 21.1 —
   21.2 through 21.5 depend on it.
-- **2026-09-16** — Dream-append: dispatching Story 21.4 (`bmad-build-auto`) surfaced a real,
+- **2026-09-16** — Dream-append: dispatching Story 21.4 (`bmad-agent-dev`) surfaced a real,
   independently-reproduced blocker on the push+read-back leg — `herald deck push` raises
   `ImportError: cannot import name 'streamablehttp_client' from 'mcp.client.streamable_http'` on
   `main`, before any credential or network check. `mcp` 2.2.0 (what `pyforge-herald`'s pixi
@@ -1635,7 +1544,7 @@ finishes the surfaces it deferred) · [[pyforge-herald]] (the station; the bridg
   gap. Minted `spec-deck-family-lockstep` CAP-6 for this (binds here rather than a new Dream/Spec
   file — governance ruling `spec-one-chain-per-station`, `chain-sprawl-check` enforces it live).
   Blocks 21.4, 21.6–21.9's push leg, and all of `spec-design-sync-loop`'s Epic 23. Next act: mint
-  Story 21.12 in `epics.md` citing CAP-6, then implement via `bmad-build` (quick-dev — a single,
+  Story 21.12 in `tickets.toml` citing CAP-6, then implement via `bmad-agent-dev` (quick-dev — a single,
   low-external-blast-radius fix).
 - **2026-09-16 (same day)** — Story 21.12 landed. The fix was two distinct `mcp` 2.2.0 symbol
   renames, not one — the second (`CallToolResult.isError` → `is_error`) only surfaced on a
@@ -1651,14 +1560,14 @@ finishes the surfaces it deferred) · [[pyforge-herald]] (the station; the bridg
 
 ## 2026-10-26 — A deck is proven to look right, not merely to render without crashing (folded from deck-visual-qa)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/deck-visual-qa.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/deck-visual-qa.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## A deck is proven to look right, not merely to render without crashing
 
 ### The Dream
 
 Every deck this repo produces — Herald's existing HTML/React pipeline today, and a possible
-`.pptx` pipeline ([[pptx-deck-generation]]) tomorrow — passes some render check before being
+`.pptx` pipeline (pptx-deck-generation) tomorrow — passes some render check before being
 called done, but "renders without a JS exception" and "looks right" are different claims, and
 today's tooling only proves the first. This is not a hypothetical gap: it is a standing,
 already-recorded piece of feedback in this repo's own memory — "Visual output needs a
@@ -1679,7 +1588,7 @@ Splits cleanly into two pieces with different dependencies:
 - **Structural/format-specific gates** (`check_xml`'s OOXML element-ordering validation,
   `check_typst_safety`'s Typst-PDF-renderer crash-pattern detection, `audit_overflow`'s
   text-capacity estimation) — these are `.pptx`/OOXML-specific and inherit
-  [[pptx-deck-generation]]'s own open question about whether that pipeline is ever built at all.
+  pptx-deck-generation's own open question about whether that pipeline is ever built at all.
 - **`check_placeholders`** (regex scan for unedited "Click to add"/Lorem ipsum) — format-agnostic
   in principle; Herald's HTML pipeline already has its own `<image-slot>` placeholder convention
   (`presentation-deck.md`), so a similar unedited-placeholder scan could apply there too, though
@@ -1694,7 +1603,7 @@ already named in this repo's own accumulated feedback, not speculative.
 
 ### Constraints
 
-- **The visual-QA half does not require [[pptx-deck-generation]] to exist** — it should be scoped
+- **The visual-QA half does not require pptx-deck-generation to exist** — it should be scoped
   and potentially built against Herald's EXISTING HTML pipeline first, independent of that other
   Dream's own open question.
 - **The structural/format-specific gates DO require a `.pptx` pipeline** — OOXML-element-ordering
@@ -1712,16 +1621,16 @@ already named in this repo's own accumulated feedback, not speculative.
 | Source feature | Disposition | Why |
 |---|---|---|
 | `visual_qa` (render every slide to PNG for review) | **Included, independent of `.pptx`** | The one piece with a real, already-documented local gap to close — applies to Herald's existing HTML pipeline today. |
-| `check_xml` (OOXML element-ordering/choice-group validation) | **Contingent on [[pptx-deck-generation]]** | Meaningless without `.pptx`/OOXML artifacts. |
-| `check_typst_safety` (Typst-PDF-renderer crash patterns) | **Contingent on [[pptx-deck-generation]]** | This repo's own pipeline doesn't use Typst for PDF export (see `presentation-deck.md`'s own export chain); relevant only if a future `.pptx`-adjacent pipeline introduces a Typst step. |
-| `audit_overflow` (80%-capacity text estimation, autofit-aware) | **Contingent on [[pptx-custom-shapes]]** | Needs that Dream's own autofit engine to have an "AUTOFIT_OK/UNREADABLE" classification to audit against. |
+| `check_xml` (OOXML element-ordering/choice-group validation) | **Contingent on pptx-deck-generation** | Meaningless without `.pptx`/OOXML artifacts. |
+| `check_typst_safety` (Typst-PDF-renderer crash patterns) | **Contingent on pptx-deck-generation** | This repo's own pipeline doesn't use Typst for PDF export (see `presentation-deck.md`'s own export chain); relevant only if a future `.pptx`-adjacent pipeline introduces a Typst step. |
+| `audit_overflow` (80%-capacity text estimation, autofit-aware) | **Contingent on pptx-custom-shapes** | Needs that Dream's own autofit engine to have an "AUTOFIT_OK/UNREADABLE" classification to audit against. |
 | `check_placeholders` (unedited "Click to add"/Lorem ipsum scan) | **Reframed, format-agnostic in principle** | Herald's HTML pipeline has its own `<image-slot>` placeholder convention already; a similar unedited-content scan could apply there, though the exact regex/shape differs from PowerPoint's. |
 | PowerPoint AppleScript/COM native-app render backends | **Omitted, platform-specific** | Opt-in native rendering is a nice-to-have this Dream doesn't need to commit to; a headless PDF/PNG path (PyMuPDF/`pdftoppm`, already the source's own default) is sufficient. |
 
 ### Kinships
 
 [[pyforge-herald]] (the estate — the visual-QA half applies to Herald's EXISTING deck pipeline
-directly) · [[pptx-deck-generation]] and [[pptx-custom-shapes]] (the two sibling Dreams whose
+directly) · pptx-deck-generation and pptx-custom-shapes (the two sibling Dreams whose
 format-specific gates this one's structural half depends on)
 
 ### Realization log
@@ -1752,7 +1661,7 @@ format-specific gates this one's structural half depends on)
 
 ## 2026-10-26 — The Design sync loop — every Design project has a local twin, and one command keeps the whole family true (folded from design-sync-loop)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/design-sync-loop.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/design-sync-loop.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## The Design sync loop — every Design project has a local twin, and one command keeps the whole family true
 
@@ -1761,11 +1670,9 @@ format-specific gates this one's structural half depends on)
 The operator's ask, 2026-09-14, in their own words:
 
 > We want the repeatable DesignSync to do 3 things — 1) Every design project should be available
-> locally in `presentations/`. 2) Standalone HTML posters need to be synced (**Claude Design edits
-> win over local copies**) and refreshed to the latest facts and state of the repo. 3) The remaining
-> PowerPoint decks, Marp content (called *deck family*) in each Design project needs to be
-> refreshed. 4) The synced posters and PowerPoints should be available on GitHub Pages for users to
-> browse and download.
+> locally in `presentations/`. 3) The remaining PowerPoint decks, Marp content (called *deck
+> family*) in each Design project needs to be refreshed. 4) The synced posters and PowerPoints
+> should be available on GitHub Pages for users to browse and download.
 
 Today each of those is a hand-driven act, done by an agent in a session, one deck at a time, from
 memory of a runbook. The second sweep (2026-09-14) took nine `finalize_plan` prompts, nine
@@ -1783,13 +1690,7 @@ it twice in a row is a no-op.
 
 - **The Design account holds more projects than `presentations/` has twins.** `list_projects`
   returns 20+ (the tool pages at 20; `PyForge Scribe deck` and `PyForge Steward deck` exist and
-  were not in the first page). Fourteen are deck projects with a local twin. Beside them:
-  `Agentic AI SLDC deck` (twin: `presentations/agentic-sdlc/`, **unregistered** with herald's
-  registry); `PyForge six-quarter roadmap` and `LLM Knowledge Bases` (**no local twin at all**);
-  `REMOVED-PyForge Unifying Strategy` (the ad-hoc duplicate Story 21.11 found, renamed to mark it
-  retired); `Local recipes repository connection` (the retired mirrored-app-tree project the deck
-  spec names as the cautionary tale); and three **design systems** — `Modernist`, `Broadsheet`,
-  `Nocturne` — which are libraries the decks bind to, not decks.
+  were not in the first page). Fourteen are deck projects with a local twin.
 - **`herald deck status` reports 10 of 15 linked.** The registry (each README's machine-owned
   *Design project* section) and the gitignored `.herald/bridge-state.json` are the bridge's two
   halves; the four chain decks and `agentic-sdlc` have no registry section, so the bridge cannot
@@ -1875,12 +1776,12 @@ it twice in a row is a no-op.
 
 ### Kinships
 
-- [[deck-family-currency]] — realized; CAP-1..6 are the refresh, mirror and check the loop calls.
-- [[deck-family-lockstep]] — specified; Epic 21 derives the trio and export set the loop sequences,
+- deck-family-currency — realized; CAP-1..6 are the refresh, mirror and check the loop calls.
+- deck-family-lockstep — specified; Epic 21 derives the trio and export set the loop sequences,
   and 21.10 makes the registry see all fourteen.
-- [[pyforge-pages]] — specified; the one Pages deployment the family page extends.
+- pyforge-pages — specified; the one Pages deployment the family page extends.
 - [[pyforge-herald]] — the station; its kernel Spec owns the bridge verbs.
-- [[vocabulary-one-name-one-job]] — `DW-VOCAB-2026-09-14-3` carries the agentic-sdlc deck's
+- vocabulary-one-name-one-job — `DW-VOCAB-2026-09-14-3` carries the agentic-sdlc deck's
   Design-side edits the loop's pull direction would make routine.
 
 ### Realization log
@@ -1894,7 +1795,7 @@ it twice in a row is a no-op.
   Spec's CAP-3..6 re-derived as deltas; 21.10's "`agentic-sdlc` stays unlinked by design" superseded
   by the scope ruling. Six stories remain. Dispatch order: 21.1 → 21.2 → 21.3, then 23.1 ∥ 23.2
   beside 21.5, then 23.5/23.6/23.7, then 23.8 — whose first run *is* 21.4.
-- **2026-09-14 (later still)** — **Specified.** `bmad-spec` (headless, express) derived
+- **2026-09-14 (later still)** — **Specified.** `bmad-agent-po` (headless, express) derived
   `spec-design-sync-loop` at `ready` from this file: CAP-1 enumerate + reconcile the account,
   CAP-2 every presentation has a twin (design systems mirrored as libraries), CAP-3 pull with Design
   winning, CAP-4 the ledger re-applies, CAP-5 the family derives and PPTX regenerates (both paths per
@@ -1905,21 +1806,21 @@ it twice in a row is a no-op.
 - **2026-09-14 (later)** — The four questions answered by the operator: presentations *and* design
   systems in scope (two retired projects excluded by name); Design wins then the ledger re-applies;
   PowerPoints both ways per deck (Marp-derived default, template-filled where a `.potx` is declared);
-  the dossier site extended with a family page per deck, run on demand from a session. `bmad-spec`
+  the dossier site extended with a family page per deck, run on demand from a session. `bmad-agent-po`
   derives the Spec from this file next.
 - **2026-09-14** — Seeded from the operator's four-requirement ask, the afternoon PR #1361 landed
   the second manual sweep. Four open questions are the operator's; nothing downstream binds until
-  they are answered and `bmad-spec` derives the Spec.
+  they are answered and `bmad-agent-po` derives the Spec.
 
 ## 2026-10-26 — Herald Moments 2-4 run on a real live backend, not local-storage/CLI-triggered (folded from herald-moments-2-4-live-backend)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/herald-moments-2-4-live-backend.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/herald-moments-2-4-live-backend.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## Herald Moments 2-4 run on a real live backend, not local-storage/CLI-triggered
 
 ### The Dream
 
-`_bmad-output/projects/pyforge-herald/planning-artifacts/epics-with-stories.md`'s Epics
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/tickets.toml`'s Epics
 8-10 (Progress/Success/Operations) spec a genuinely live service: a database (PostgreSQL
 or SQLite via SQLAlchemy + Alembic migrations), a webhook HTTP endpoint receiving CI
 callbacks (`on-ship`, `on-pr-close`), and scheduled jobs (a weekly cron aggregating
@@ -1927,15 +1828,7 @@ progress, an async job re-validating evidence links every 7 days). Records get c
 automatically the moment a PR merges or closes, with zero operator action required to
 produce the raw data -- an operator only reviews/publishes.
 
-That is the vision this Dream preserves for later. It is explicitly **not** what
-Epics 8-10 build first (see [[pyforge-herald]]'s own Epics tier + the 2026-08-08 scope
-decision below) -- the first pass is scaled down to local storage (JSON/SQLite files, no
-server) with every record created via a CLI command an operator runs by hand, because
-nothing else in this repo's Herald architecture (a stateless CLI + a static web dashboard
-talking to Claude Design) has ever hosted a persistent service, and inventing one
-silently -- with no answer for where it deploys, what triggers CI to call it, or who
-operates it -- would have been exactly the kind of scope invention the four behavioral
-principles at the top of this repo's `CLAUDE.md` warn against.
+That is the vision this Dream preserves for later.
 
 ### Why It Matters
 
@@ -1999,7 +1892,7 @@ supersede.
 ### Kinships
 
 [[pyforge-herald]] (the constitutive Dream Epics 8-10 belong to; this Dream is a
-follow-up on top of it, not a replacement) · [[herald-moments-2-4-missing-surface]]
+follow-up on top of it, not a replacement) · herald-moments-2-4-missing-surface
 (archived/superseded predecessor covering the same Moments 2-4 gap at a coarser grain)
 
 ### Realization log
@@ -2025,7 +1918,7 @@ follow-up on top of it, not a replacement) · [[herald-moments-2-4-missing-surfa
   writes each job to a `${{ runner.temp }}` DB "discarded when the job ends". **A ship has
   never recorded itself.** Two corrections to the 2026-08-10 entry: the webhook path
   (`/api/herald/webhooks/on-ship`, `webhook.py:183-184`) violates the station route
-  contract — `spec-pyforge-unifying-strategy` SPEC.md:497 is an Always, "station routes are
+  contract — `spec-pyforge-unifying-strategy` the initiative ticket:497 is an Always, "station routes are
   `/stations/<name>/api/v<N>/`", and `config/asgi.py:149-150` sends every bare `/api/*`
   path to the platform FastAPI seam, so mounting the app today is a silent 404 — and
   "adopting Steward's pattern" bound only `webhook.py`'s *shape* (AD-8/AD-9), not its
@@ -2041,7 +1934,7 @@ follow-up on top of it, not a replacement) · [[herald-moments-2-4-missing-surfa
 
 ## 2026-10-26 — Herald — Moments 2–4 Missing Surface (folded from herald-moments-2-4-missing-surface)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/herald-moments-2-4-missing-surface.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/herald-moments-2-4-missing-surface.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## Herald — Moments 2–4 Missing Surface
 
@@ -2070,7 +1963,7 @@ Herald Moment 1 (deck family) is a narrative tool for *launching* ideas. But pro
 
 ### What is Real
 
-- **Specs exist** for Moments 2 and 3 in `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/` (archived from prior work).
+- **Specs exist** for Moments 2 and 3 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` (archived from prior work).
 - **Moment 1 spec is complete** and production-ready (spec-herald-pitch/).
 - **Moment 4 has zero implementation** — only a mention in the Herald Four Moments framework.
 
@@ -2102,7 +1995,7 @@ Herald Moment 1 (deck family) is a narrative tool for *launching* ideas. But pro
 
 ## 2026-10-26 — Herald's Pitch Deck — Moment 1 Orchestration (Consolidated) (folded from herald-pitch)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/herald-pitch.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/herald-pitch.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## Herald's Pitch Deck — Moment 1 Orchestration (Consolidated)
 
@@ -2133,7 +2026,6 @@ Moment 1 is simply the **first** time Herald has something to do — it is not t
 
 **The Core Problem:** Today, visual authoring and code are joined by hand. Designers manually mirror files into Design projects, work there, download, and copy back. Manual, error-prone, slow.
 
-**The Solution:** **The prototype round-trips itself.** A persona deck starts as a seeded Design project; a human refines it visually in Claude Design; a single ask in Claude Code pulls the prototype straight into `presentations/<slug>/project/`, extracts, builds, and ships — zero downloads, zero copy-paste, conflicts caught by etags instead of overwrites.
 
 **How It Works:**
 
@@ -2219,7 +2111,6 @@ Moment 1 is simply the **first** time Herald has something to do — it is not t
 **The Solution:** **One design system binds everything:** Modernist. Flat, architectural, Archivo throughout; light `#f3f2f2`, ink `#201e1d`, one red accent `#ec3013`/`#c22a10`; visible grid, 2px rules, zero corner radius, flush-left labels, black-and-white photography.
 
 **What It Is:**
-- **The Modernist design system** project in Claude Design (tokenized stylesheet, component pages, templates)
 - **Bound to all family decks** (9 pyforge stations + agentic-sdlc legacy)
 - **Family grammar** codified in `presentation-deck.md` (design defaults, font-link gotchas, proven across 100+ slides)
 - **Wordmark + banner assets** (agentic-sdlc Design project)
@@ -2341,7 +2232,6 @@ presentations/pyforge-{station}/
 - Duration: ~30s (one-time, Design project creation)
 - Tracking: ✓ **MUST TRACK** (source of truth)
 
-**STEP 2: DESIGN** (human in Claude Design)
 - Input: `{station}.dc.html` (Design project)
 - Output: Updated `{station}.dc.html` (edits in Design cloud)
 - Action: User refines visually; etagged changes tracked
@@ -2565,7 +2455,7 @@ The framework stays constant. The content changes:
 
 ### The Workflow (Four Stages)
 
-#### Stage 1: Spec & Content Generation (this Dream → bmad-spec)
+#### Stage 1: Spec & Content Generation (this Dream → bmad-agent-po)
 
 Input: This Dream + the six-act framework + per-station briefs.
 
@@ -2574,17 +2464,6 @@ Output: **Spec-Herald-Pitch-Expansion** (one SPEC kernel capturing):
 - 21 station entries (slug, thesis, domain, pain point, solution pillars, ecosystem vision, personas)
 - Design seeding contract (Modernist-bound starter prototype)
 - Export checklist (all formats, per-station)
-
-#### Stage 2: Design Authoring (Human, Claude Design)
-
-Input: Design projects seeded per-station (via `design-code-bridge` seed).
-
-Process:
-- Human refines prototype visually at claude.ai/design
-- Edits are tracked by etag (conflicts caught, no overwrites)
-- One prototype per station, 1920×1080, Archivo, brand palette
-
-Output: 21 Design prototypes, each with speaker notes (fed to narration extraction).
 
 #### Stage 3: Code & Export (Herald + deckcraft + video-scripts)
 
@@ -2660,7 +2539,7 @@ It is the **orchestration of existing capabilities** to expand Moment 1 (Pitch) 
 
 ## 2026-10-26 — Programmatic OOXML shapes for information-dense slides, if the .pptx pipeline ever exists (folded from pptx-custom-shapes)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/pptx-custom-shapes.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pptx-custom-shapes.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## Programmatic OOXML shapes for information-dense slides, if the .pptx pipeline ever exists
 
@@ -2669,13 +2548,13 @@ It is the **orchestration of existing capabilities** to expand Moment 1 (Pitch) 
 Cards, metric boxes, tables, and section labels with no template placeholder to fill — plus a
 real text-autofit engine using actual font measurement, not a guess — so an agent never
 hand-writes OOXML fill/font XML for slide content a template didn't anticipate. This capability
-is meaningless without [[pptx-deck-generation]]'s own template-parse-then-fill pipeline existing
+is meaningless without pptx-deck-generation's own template-parse-then-fill pipeline existing
 first: there is no "open canvas layout" to place custom shapes on without a `.pptx` template
 pipeline to place them inside. Strictly downstream of that Dream, not independent of it.
 
 ### What it looks like when real
 
-Not scoped independently — see [[pptx-deck-generation]]'s own "What it looks like when real."
+Not scoped independently — see pptx-deck-generation's own "What it looks like when real."
 IF that Dream is ever built (contingent on Marp's existing `.pptx` export proving genuinely
 inadequate, per its own open question), this capability would be its natural extension for
 content a template placeholder can't express: `add_card`/`add_metric_box`/`add_table`/
@@ -2686,13 +2565,13 @@ repo's own `.pptx` template (if one is ever built) actually uses.
 
 ### What is real
 
-Nothing — this Dream has no independent existence from [[pptx-deck-generation]], which itself has
+Nothing — this Dream has no independent existence from pptx-deck-generation, which itself has
 no independent existence from a verified, named audience need for editable `.pptx` output beyond
 what Herald's existing Marp export already produces.
 
 ### Constraints
 
-- **Does not exist without [[pptx-deck-generation]] existing first.** This is not a standalone
+- **Does not exist without pptx-deck-generation existing first.** This is not a standalone
   capability — building it before the base template-fill pipeline would have nothing to attach to.
 
 ### Non-goals
@@ -2704,22 +2583,22 @@ what Herald's existing Marp export already produces.
 
 | Source feature | Disposition | Why |
 |---|---|---|
-| `add_card`/`add_metric_box`/`add_table`/`add_section_label` shape API | **Pattern retained, contingent** | Sound design; contingent entirely on [[pptx-deck-generation]] existing. |
+| `add_card`/`add_metric_box`/`add_table`/`add_section_label` shape API | **Pattern retained, contingent** | Sound design; contingent entirely on pptx-deck-generation existing. |
 | Text autofit engine (Pillow-based real font measurement) | **Pattern retained, contingent** | Same — genuinely useful IF the base pipeline exists; Pillow itself is not a new dependency class for this repo. |
 | WF brand color-to-scheme-slot mapping | **Omitted, WF-specific** | No PyForge-branded template exists to map colors for. |
 | Theme font refs (`+mj-lt`/`+mn-lt`) | **Implementation detail, deferred** | Not a scoping decision — carried forward as a "when built" concern. |
 
 ### Kinships
 
-[[pptx-deck-generation]] (the base Dream this one is strictly downstream of — not a peer, a
-dependent) · [[deck-visual-qa]] (the sibling Dream that would validate this one's output, same
+pptx-deck-generation (the base Dream this one is strictly downstream of — not a peer, a
+dependent) · deck-visual-qa (the sibling Dream that would validate this one's output, same
 source batch)
 
 ### Realization log
 
 - **2026-08-14** — Dream captured while porting a sibling org's dream catalog for PyForge fit,
   alongside its two sibling deck dreams. Deliberately framed as non-independent from
-  [[pptx-deck-generation]] rather than duplicating that Dream's own "is a `.pptx` pipeline even
+  pptx-deck-generation rather than duplicating that Dream's own "is a `.pptx` pipeline even
   needed" open question here — one open question, named once, inherited by both dependents.
 - **2026-09-09 (fleet readiness pass — built, unexercised)** — § *What is real* ("Nothing —
   this Dream has no independent existence…") is superseded: Story 15.2 shipped
@@ -2729,25 +2608,22 @@ source batch)
   `content_plan.json` exists anywhere in the tree, so the "densest six-act appendix slide"
   signal has never been executed. **Status held at `specified`.** Vessel: herald Epic 19
   Story 19.4 — the same real-deck render that exercises its parent
-  [[pptx-deck-generation]] — per the fleet-readiness decision batch 2026-09-09 row C6.
+  pptx-deck-generation — per the fleet-readiness decision batch 2026-09-09 row C6.
 
 ## 2026-10-26 — A second, PowerPoint-native deck pipeline, if this repo ever needs editable .pptx output (folded from pptx-deck-generation)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/pptx-deck-generation.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pptx-deck-generation.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## A second, PowerPoint-native deck pipeline, if this repo ever needs editable .pptx output
 
 ### The Dream
 
-The source dream's template-parse-then-fill pattern — parse a `.potx`/`.pptx` template once into
-a machine-readable `spec.json` contract, let an agent write a `content_plan.json`, mechanically
-fill placeholders without touching OOXML by hand — solves a real, well-documented problem for
-audiences that need an EDITABLE PowerPoint file, not a browser deck. This repo already has a deck
-pipeline, but it produces a genuinely different artifact: Herald's own bridge (`bridge.py`,
-`deck_pipeline.py`) round-trips through Claude Design's MCP tools to a React+Vite HTML slide deck
-(`docs/how-to/presentation-deck.md`'s own workflow), never a `.pptx` file. This Dream is not a port
-of that pipeline — it shares no code with it — it is a SECOND, parallel capability for the one
-thing the HTML pipeline structurally cannot produce: a file PowerPoint itself can open and edit.
+The source dream's template-parse-then-fill pattern — parse a `.potx`/`.pptx` template once into a
+machine-readable `spec.json` contract, let an agent write a `content_plan.json`, mechanically fill
+placeholders without touching OOXML by hand — solves a real, well-documented problem for audiences
+that need an EDITABLE PowerPoint file, not a browser deck. This Dream is not a port of that
+pipeline — it shares no code with it — it is a SECOND, parallel capability for the one thing the
+HTML pipeline structurally cannot produce: a file PowerPoint itself can open and edit.
 
 ### What it looks like when real
 
@@ -2810,8 +2686,8 @@ none exists."
 
 [[pyforge-herald]] (the actual owner — decks are Herald's domain in real PyForge, corrected from
 the source's own `owner: scribe` label; scribe's real current scope is team-memory
-capture/compile/promote/recall, unrelated) · [[pptx-custom-shapes]] and
-[[deck-visual-qa]] (the two sibling dreams from the same source batch, extending and validating
+capture/compile/promote/recall, unrelated) · pptx-custom-shapes and
+deck-visual-qa (the two sibling dreams from the same source batch, extending and validating
 this one respectively — captured together, same ownership correction applies to both)
 
 ### Realization log
@@ -2847,7 +2723,7 @@ this one respectively — captured together, same ownership correction applies t
 
 ## 2026-10-26 — The public Pages root is one dossier, not two copies (folded from pyforge-pages)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/pyforge-pages.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pyforge-pages.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1).
 
 ## The public Pages root is one dossier, not two copies
 
@@ -2925,10 +2801,10 @@ Today on `main` (measured 2026-09-13, `origin/main` `08613ac92f`):
 ### Kinships
 
 [[pyforge-herald]] (proclamation — the public dossier is Herald's voice) ·
-[[factory-console]] (the Pages tree this landing page now occupies; generator
+factory-console (the Pages tree this landing page now occupies; generator
 retired, Kedro-Viz kept) · [[pyforge-steward]] (Pages deploy duct;
 `dashboard.yml`) · [[pyforge-atlas]] (Kedro-Viz at `/kedro-viz/`) ·
-[[deck-family-currency]] (infographics the gallery publishes; facts stay on
+deck-family-currency (infographics the gallery publishes; facts stay on
 their own ledger) · [[foundry-regenerate-not-fold]] (B rebuilds this surface
 from the Spec after 54.5; A pins) · [[pyforge-unifying-strategy]] (its
 `spec-python-foundry-cutover`: cargo on the kernel move list, not a 44.4 fold;
@@ -2938,7 +2814,7 @@ herald Story 26.1).
 ### Realization log
 
 - **2026-09-13** — Seeded from the operator-supplied git bundle and the
-  accompanying Pages/CI gates. Next act: `bmad-spec` under `pyforge-herald`,
+  accompanying Pages/CI gates. Next act: `bmad-agent-po` under `pyforge-herald`,
   then Story 22.1, then rebase the bundle onto `origin/main` in a steward
   worktree.
 
@@ -2949,36 +2825,25 @@ session made the three and the fix to the fold's marker rule that they waited on
 in a session apart from the build, judged all four. Stories 74.1 and 74.4 and the marker fix passed with no send-back.
 Story 74.3 was sent back on one line, which the lead session applied at the landing.
 
-**Story 74.1** (the roadmap is counted from the ticket tree) makes `scripts/docs_roadmap.py` count the roadmap from each
-initiative's capability lines, the dated marker the capability id map keeps for each, the plan statuses by epic and the
-epic and deferred-work files, every path from the planning-store resolver. A `built` story has its own list and count,
-a `dropped` story is in no figure, and the four governance Specs are read from the guild initiative. On the repaired map
-every closed quarter, the `ready` count of 48, the 790 shipped rows and all 838 capability rows equal what the v6
-generator gave at the conversion's parent commit.
+**Story 74.1** (the roadmap is counted from the ticket tree) makes `scripts/docs_roadmap.py` count the roadmap from
+each initiative's capability lines, the dated marker the capability id map keeps for each, the plan statuses by epic
+and the epic and deferred-work files, every path from the planning-store resolver. A `built` story has its own list
+and count, a `dropped` story is in no figure, and the four governance Specs are read from the guild initiative.
 
-**Story 74.3** (deck facts are derived from the ticket tree) makes `scripts/deck_facts.py` derive each station's story and
-epic counts from the ticket tree and find a deck's Spec through the map's prefixes, with no import of the fleet scan. Each
-of the ten decks was re-derived once and reads no unmarked, mismatched, drifted or unsourced fact. The counts equal v6's
-but for steward's story total, 660 against 661, because Story 87.2 is dropped, and the done counts, which the landed
-Stories raise. The review found one new failing id: a test of the fleet scan's consumers still asserted the import this
-Story removed.
+**Story 74.3** (deck facts are derived from the ticket tree) makes `scripts/deck_facts.py` derive each station's story
+and epic counts from the ticket tree and find a deck's Spec through the map's prefixes, with no import of the fleet
+scan. Each of the ten decks was re-derived once and reads no unmarked, mismatched, drifted or unsourced fact. The
+review found one new failing id: a test of the fleet scan's consumers still asserted the import this Story removed.
 
 **Story 74.4** (the currency check judges decks against the ticket tree) makes `scripts/deck_currency.py` read each
-station's contract and each capability's marker from the ticket tree and the id map, as data, with the two store modules
-loaded from the judged tree. A cited capability is read by its prefixed id, as `spec-<slug>:CAP-n` or bare; a path under
-`planning-artifacts/` cited in a code span is a `moved-path` finding. A blobless clone run exits 0 with a verdict.
+station's contract and each capability's marker from the ticket tree and the id map, as data, with the two store
+modules loaded from the judged tree. A blobless clone run exits 0 with a verdict.
 
-**The marker fix.** The fold kept a capability line's last parenthetical as its marker, so 22 rows of the id map lost
-their first dated status marker, and Story 74.1's closed-quarter counts differed from v6's. `scripts/bmad_v7_fold.py` now
-reads the first `(shipped|ready|retired) <date>` group and its `--repair` writes the 22 markers back from the archived v6
-Specs; a second run changes nothing. It is recorded on steward's memlog.
+It is recorded on steward's memlog.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
 
-1. **The marker fix is built now.** It is a fix-now into steward Story 164.4's closed fold, test first, and the 22 rows
-   are repaired by a re-runnable step of the fold's `--repair`, not by hand, so that every Story counting from the map
-   reads the v6 figures.
 2. **Story 74.1's `pages-check` Then waits for the wave's close,** after Story 74.2 and steward Story 165.11 land,
    because the full preflight runs `pages-check` and its first reader needs those two.
 3. **Story 74.3's refresh rewrites the 48 marked range literals and the 55 poster marks,** the station environments are
@@ -3011,20 +2876,19 @@ Herald's Stories 74.2 and 74.5 are built and `done` on the execution branch of t
 that order, and one separate review, by a reviewer in a session apart from the build, judged both. The review passed both with
 deferrals and no send-back; a fix session fixed them, and the narrow re-review passed the fix with two low deferrals.
 
-**Story 74.2** (the dossier's figures and the fleet board count the ticket tree's statuses) makes the dossier's measurer,
-`docs-site/scripts/verify_claims.py`, count each station's figures from the plan statuses of its initiative. A story at `built` is
-in a figure of its own, `stories_built`, which each of the eight station bands shows, and is neither done nor open; a `dropped`
-story is in no figure; an entry with no plan is open; an epic is closed when its own file reads `done`; the hero's fleet figure is
-summed over every initiative the program holds, nine with the guild's. The fleet board shows each station's `built` count as built
-and not yet accepted, never as done. The figures equal v6's for all eight stations but steward's blocked count, 21 to 20, since
-Story 87.2 converts to `dropped`.
+**Story 74.2** (the dossier's figures and the fleet board count the ticket tree's statuses) makes the dossier's
+measurer, `docs-site/scripts/verify_claims.py`, count each station's figures from the plan statuses of its initiative.
+A story at `built` is in a figure of its own, `stories_built`, which each of the eight station bands shows, and is
+neither done nor open; a `dropped` story is in no figure; an entry with no plan is open; an epic is closed when its
+own file reads `done`; the hero's fleet figure is summed over every initiative the program holds, nine with the
+guild's. The fleet board shows each station's `built` count as built and not yet accepted, never as done.
 
-**Story 74.5** (herald's contract test, docs sources, skill and persona follow the store and the one skill tree) makes the contract
-test read `contract.md` in herald's initiative and a capability by its prefixed id. A unit test holds herald's tests to no string
-constant that names `planning-artifacts` or a path under `.claude/skills`. The persona and its golden transcript name the content
-skill under `.agents/skills/` and load their config as the other station personas do; marshal's policy for herald, the two
-READMEs, the presentation how-to and the skill brief name the herald initiative and the one skill tree. The compiled skill is
-rebuilt as `pyforge-herald` 0.1.10 by the operator's attended Skill Forge update and export.
+**Story 74.5** (herald's contract test, docs sources, skill and persona follow the store and the one skill tree) makes
+the contract test read `contract.md` in herald's initiative and a capability by its prefixed id. The persona and its
+golden transcript name the content skill under `.agents/skills/` and load their config as the other station personas
+do; marshal's policy for herald, the two READMEs, the presentation how-to and the skill brief name the herald
+initiative and the one skill tree. The compiled skill is rebuilt as `pyforge-herald` 0.1.10 by the operator's attended
+Skill Forge update and export.
 
 On 2026-12-17 the operator answered the question on that rebuild. **The operator's words** are the choice picked, quoted as it was
 offered: **(cj) the diff of the herald Skill Forge rebuild:** 'Commit now (Recommended)'. The lead session committed it on the
@@ -3036,16 +2900,9 @@ These are decisions of the lead session, made under the operator's standing word
 
 1. **Stories 74.2 and 74.5 are built in one lane, 74.2 first,** after steward Story 165.11 landed: 74.5's skill rebuild reads what
    Stories 74.1 to 74.4 leave, and both edit `test_dossier_structure.py`.
-2. **The review's deferrals are fixed now, not entered:** the unpinned list of herald's store-literal check, the three links to the
-   folded one-chain standard (the three pages now name it at the guild initiative's folder), the two baseline rows without a reason
-   (the `.gitignore` row moves to steward's group, and `scripts/deck_facts.py` drops its read of the v6 install manifest), the
-   key list in `docs-site/README.md` and the dossier loader's comment.
 3. **Seven status tags read built:** HERALD-CAP-46 and HERALD-CAP-60 twice each (Story 74.2) and HERALD-CAP-62 three times
    (Story 74.5). The decision lines on herald's memlog name them; no other word of the three capabilities moves.
-4. **The skill's root line stays the harness link.** The rebuilt snippet and the managed section of `AGENTS.md` name the root as
-   `.claude/skills/pyforge-herald/`, as Skill Forge's config sets the root of every export, and the lead session's commit
-   `521cdf3f18` gives the snippet its reason in the v6-path baseline. The lead session reads the skill's Thens of Story 74.5 as
-   holding after the rebuild.
+4. The lead session reads the skill's Thens of Story 74.5 as holding after the rebuild.
 
 What stays open, and who owns it:
 

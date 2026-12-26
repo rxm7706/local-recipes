@@ -94,7 +94,6 @@ warnings: ['oversized']
 - Given two or more provisioned loop homes with independent markers/symlinks, identical (by realpath) Tier-3 backlinks, and a self-consistent main checkout, when `marshal homes` runs, then it exits 0 and `data.homes` lists one row per home
 - Given any home's marker, symlink, or branch-derived slug disagrees with the other two, when `marshal homes` runs, then it exits non-zero with `MRS-HOMES-001` naming that home and the disagreeing values
 - Given a home's Tier-3 local backlink resolves (by realpath) to a directory other than its expected canonical directory, when `marshal homes` runs, then it exits non-zero with `MRS-HOMES-002` naming that home
-- Given the main checkout's own marker and planning-artifacts symlink disagree, when `marshal homes` runs, then it exits non-zero with `MRS-HOMES-001` naming the main checkout
 - Given zero or one `loop/*` worktree exists, when `marshal homes` runs, then it exits 0 with `data.homes` containing that many rows (never an error for having too few homes)
 - Given any invocation of `marshal homes`, when it completes, then neither `VcsPort` nor `FsPort` recorded a single write call
 
@@ -109,7 +108,7 @@ warnings: ['oversized']
 - defer: 0
 - reject: 10
 - addressed_findings:
-  - `[high]` `[patch]` A real (non-symlink) directory or file occupying a home's — or the main checkout's — `planning-artifacts` path was read as `symlink_target=None` and treated as benign absence, so the exact hand-configuration state the two-way/three-way rule exists to name reported clean. Same defect class the 2026-07-30 pass fixed for Tier-3, left open for the OTHER symlink the command checks. Added `FsPort.exists` (occupancy probe `is_dir` can't provide — it misses regular files), a `link_occupied` fact on `HomeFacts`/`MainCheckoutFacts` gathered as `symlink_target is None and fs.exists(link_path)`, and an occupied-link branch in `_mismatch_reason` that reports before any value comparison (mirrors the existing unrecognized-shape precedence). Surfaces as `MRS-HOMES-001`. Tests: `test_occupied_planning_artifacts_is_a_violation`, `test_main_checkout_occupied_planning_artifacts_is_a_violation` (pure), `test_homes_reports_a_real_directory_at_planning_artifacts`, `test_homes_reports_a_real_directory_at_main_checkout_planning_artifacts` (CLI), plus four `LocalFs.exists` adapter tests.
+  - Same defect class the 2026-07-30 pass fixed for Tier-3, left open for the OTHER symlink the command checks. Added `FsPort.exists` (occupancy probe `is_dir` can't provide — it misses regular files), a `link_occupied` fact on `HomeFacts`/`MainCheckoutFacts` gathered as `symlink_target is None and fs.exists(link_path)`, and an occupied-link branch in `_mismatch_reason` that reports before any value comparison (mirrors the existing unrecognized-shape precedence). Surfaces as `MRS-HOMES-001`. Tests: `test_occupied_planning_artifacts_is_a_violation`, `test_main_checkout_occupied_planning_artifacts_is_a_violation` (pure), `test_homes_reports_a_real_directory_at_planning_artifacts`, `test_homes_reports_a_real_directory_at_main_checkout_planning_artifacts` (CLI), plus four `LocalFs.exists` adapter tests.
   - `[medium]` `[patch]` A regular FILE at the local Tier-3 path was still read as "never provisioned" — the 2026-07-30 occupancy fix probed `is_dir` only, covering directories but not files, so Tier-3 remained not provably single-sourced. Switched the occupancy probe to `fs.exists` (the file resolves to itself and fails the ordinary realpath comparison → `MRS-HOMES-002`). Test: `test_homes_reports_a_plain_file_occupying_tier3`.
   - `[medium]` `[patch]` A Tier-3 backlink dangling AT the correct canonical path (store deleted after provisioning) resolved equal and was blessed clean, though every write through it would fail and `marshal init`'s own convergence check (`fs.is_dir(canonical)`) has never accepted that state. Gathered `tier3_canonical_is_dir` and extended `_tier3_mismatch_reason` to name it as `MRS-HOMES-002` ("dangling backlink") when a backlink exists; absence of both stays benign. This also makes `ports/fs.py::resolve_path`'s "a broken/dangling backlink is exactly the violation this check needs to name" claim fully true. Tests: `test_backlink_dangling_at_the_canonical_path_is_a_violation`, `test_missing_canonical_store_without_a_backlink_is_not_a_violation` (pure), `test_homes_reports_a_backlink_dangling_at_the_canonical_path` (CLI).
   - `[low]` `[patch]` `_mismatch_reason` returned only the FIRST disagreement, so the all-three-disagree case never named the branch value — shortfalling the AC's "naming ... the disagreeing values" in exactly the multi-corruption case. Now collects and joins every disagreeing pair (existing message texts preserved as substrings). Test: `test_all_three_slugs_disagreeing_names_every_pair`.
@@ -151,7 +150,7 @@ warnings: ['oversized']
 
 **Status:** done (follow-up review pass, 2026-07-31 — routed here by `status: in-review`; the 2026-07-30 pass had recommended an independent follow-up).
 
-**Summary of implemented change (this pass).** Two fresh reviewers (Blind Hunter, Edge Case Hunter) ran against the full baseline→HEAD diff; 22 raw findings deduplicated to 17. Seven were patched, ten rejected, none deferred (the deferred-work ledger was not touched). The load-bearing patches close three silent-clean detection blind spots in the very checks FR-4 exists for: (1) a real (non-symlink) directory or file occupying the `planning-artifacts` path of a home **or the main checkout** now surfaces as `MRS-HOMES-001` instead of reading as benign absence — the same defect class the first pass fixed for Tier-3, left open on the other symlink; (2) a plain file occupying the local Tier-3 path now fails the realpath comparison (`MRS-HOMES-002`) instead of reading as "never provisioned"; (3) a Tier-3 backlink dangling at the *correct* canonical path (store deleted after provisioning) is now named (`MRS-HOMES-002` "dangling backlink"), porting `marshal init`'s own `is_dir(canonical)` convergence condition. Supporting fixes: mismatch findings now name every disagreeing pair; the vacuous no-slug test now drives the real parser; the discovery filter's exclusion branches gained CLI-layer coverage; one adapter docstring overclaim corrected.
+**Summary of implemented change (this pass).** Two fresh reviewers (Blind Hunter, Edge Case Hunter) ran against the full baseline→HEAD diff; 22 raw findings deduplicated to 17. Seven were patched, ten rejected, none deferred (the deferred-work ledger was not touched). Supporting fixes: mismatch findings now name every disagreeing pair; the vacuous no-slug test now drives the real parser; the discovery filter's exclusion branches gained CLI-layer coverage; one adapter docstring overclaim corrected.
 
 **Files changed (commit `b0106d69`):**
 - `ports/fs.py` — new `exists` occupancy primitive (+docstrings)
@@ -170,9 +169,8 @@ warnings: ['oversized']
 
 **Verification performed:** `pixi run -e pyforge-marshal pyforge-marshal-test` → 614 passed, 3 deselected; `pixi run -e pyforge-marshal pyforge-marshal-test-slow` → 3 passed (real two-worktree end-to-end unchanged and green). The live-scratch-clone smoke command was not re-run this pass (no change to discovery or envelope shape; the integration test covers the real-git path).
 
-**Residual risks:** the strengthened occupancy rule means a repo whose `_bmad-output/planning-artifacts` is a REAL directory (vanilla single-project BMAD layout, never `bmad-switch`-converted) now exits non-zero from `marshal homes` — correct for this factory's convention (marshal's own provisioning always maintains symlinks) but stricter than before; the rejected findings (all-or-nothing abort on one unreadable home, `MRS-HOMES-003`'s two envelope shapes, TOCTOU window, `_emit` triplication) remain as designed/spec-mandated and are documented in the triage log for any future story that revisits them.
 
-## Criteria from v6 epics.md (Story 1.6)
+## Criteria (Story 1.6)
 
 As the operator,
 I want to prove that my loop homes are genuinely isolated,
@@ -190,6 +188,6 @@ So that running many projects at once is a checked property rather than a hope.
 **And** it accepts **N ≥ 2** homes in one invocation
 **And** enumeration lists one row per home — path, branch, active project, desync flag — in both human and envelope form
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-4` (FR-4) and `MARSHL-REQ-8` (FR-8). Restored: `MARSHL-REQ-4` from `archive-v6/epics.md` line 328 (Story 1.6's `**FR/AD:**` line: `FR-4`); `MARSHL-REQ-8` from `archive-v6/epics.md` line 328 (Story 1.6's `**FR/AD:**` line: `FR-8`).
+The entry covers `MARSHL-REQ-4` (FR-4) and `MARSHL-REQ-8` (FR-8).

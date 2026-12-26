@@ -1,6 +1,6 @@
 # The axes of trust — four live, two vision
 
-Companion to `SPEC.md`. The kernel's Constraints declare the six-axis identity and which
+Companion to the initiative ticket. The kernel's Constraints declare the six-axis identity and which
 axes are built; this file is the per-axis catalog: what each assesses, from what data,
 with what verdict vocabulary, and under what default gating posture.
 
@@ -56,7 +56,7 @@ axis is a hard error, never a silent drop.
 | **Emits** | `latest`, `lag`, `eol_date` + verdict `supported \| eol \| unknown` |
 | **Default posture** | **flag-activated**, and **freshness-preconditioned**: `--max-lag <n>` / `--require-lts` / `--fail-on-eol` activate the gate, but a stale bundled registry → `indeterminate`, never a pass. Unconfigured → `warn` (never a silent clean). |
 | **Mode split** | edge mode (no estate at runtime) = bundled registry + local caches, with N/N-1 degrading to a **visible** `unknown` when channel data is absent. The availability-at-N/N-1 finding is fleet-mode only; edge omits it with a coverage note. |
-| **Provenance** | the bundled LTS registry's own `updated:` date is its `snapshot_at`, checked against a fixed 180-day maximum age; the report's `currency_data` slot carries that `snapshot_at` + `max_age_ok`, and a stale registry's curated lines are not consulted — a stale registry can never silently report `supported`. The bundled conda→pypi map carries no snapshot and no age check (`SPEC.md`, *Bundled data carries its own age*). |
+| **Provenance** | the bundled LTS registry's own `updated:` date is its `snapshot_at`, checked against a fixed 180-day maximum age; the report's `currency_data` slot carries that `snapshot_at` + `max_age_ok`, and a stale registry's curated lines are not consulted — a stale registry can never silently report `supported`. The bundled conda→pypi map carries no snapshot and no age check (the initiative ticket, *Bundled data carries its own age*). |
 
 ## Vision axes (named, unbuilt)
 

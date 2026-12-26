@@ -408,7 +408,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 65.1 | Herald's glossary names M3, the design twin, the dev overlay and the token st... | none observed |
 | 66.1 | Herald's skill citations are checked at their lines | none observed |
 | 67.1 | The Design-only files herald keeps land in the repository | none observed |
-| 67.2 | Five decks retire to archive/presentations/ | none observed |
 | 67.3 | The Design bridge retires with every consumer | none observed |
 | 67.4 | A currency check judges each deck's structural drift from a clean clone | none observed |
 | 67.5 | The refresh run re-derives every deck from hashed inputs after a hand merge | none observed |

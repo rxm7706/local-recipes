@@ -8,14 +8,14 @@ difficulty: 'easy'
 story: 70-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-herald
 surface:
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
   - docs/how-to/
   - scripts/
   - src/shared/packages/pyforge-herald/tests/unit/
   - src/platform/tests/
   - src/shared/packages/django-herald/src/django_herald_portal/
   - src/shared/packages/pyforge-herald/src/pyforge/herald/
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-70-2-the-burn-down-s-quick-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-burn-down-s-quick-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -45,7 +45,7 @@ Ledger key: `70-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -71,7 +71,7 @@ Ledger key: `70-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 - 2026-11-29: status done. The station's quick-fix list is closed.
 - 2026-11-29: final state after an independent audit of the branch. DW-herald-67-4-1 and DW-herald-67-5-2 are both fixed (the earlier line saying they stay open is superseded). DW-herald-67-5-2's first fix only worked against a test fake; `PixiFactsRefresher.facts_would_move` and the `FactsRefresher` Protocol now carry it, it reads `deck-facts --check`'s summary line (that check exits 0 whatever it finds), and the compiled skill and `--dry-run` help name `would-sync (facts)`. DW-herald-67-4-1 gained the stamp tests AC2 asks for. The skill's line anchors into `sync_all.py` were moved.
 
-## Criteria from v6 epics.md (Story 70.2)
+## Criteria (Story 70.2)
 
 As an operator clearing herald's small deferred rows,
 I want each quick fix made and proved by a test,
@@ -80,7 +80,6 @@ So that the row can close without a new capability.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** the CAP named on each fixed row (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md`, `docs/how-to/`, `scripts/`, `src/shared/packages/pyforge-herald/tests/unit/`, `src/platform/tests/`, `src/shared/packages/django-herald/src/django_herald_portal/`, `src/shared/packages/pyforge-herald/src/pyforge/herald/`
-**Spec:** `planning-artifacts/specs/spec-70-2-the-burn-down-s-quick-fixes.md`
 **Given** the triage lists 14 herald quick fixes, sorted with the worst first, each still to be re-read against the tree
 **When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `herald`'s package suite, live-tree suite and `lint-types` exit 0

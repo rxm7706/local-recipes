@@ -190,7 +190,7 @@ PPTX-export and deferred-live-MCP-proof gaps.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.2)
+## Criteria (Story 5.2)
 
 **Status:** done  ·  **Ledger key:** `5-2-conflict-refusal-on-export-push`
 

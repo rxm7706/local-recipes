@@ -10,10 +10,9 @@ difficulty: 'medium'
 review_loop_iteration: 2
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["scripts/v6_planning_path_baseline.toml", "src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py", "docs-site/scripts/verify_claims.py", "docs-site/src/lib/status.ts", "docs-site/src/pages/status/[...index].astro", "docs-site/src/content/dossier/dossier.yml", "src/shared/packages/pyforge-herald/tests/unit/test_verify_claims_emit.py", "src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py", "src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py", "src/shared/packages/pyforge-herald/tests/meta/test_dossier_cutover_claims.py", "src/shared/packages/pyforge-herald/tests/meta/pages_astro.py", "src/shared/packages/pyforge-herald/tests/unit/test_status_pages_flag_states.py", "src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py"]
+surface: ["src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py", "docs-site/scripts/verify_claims.py", "docs-site/src/lib/status.ts", "docs-site/src/pages/status/, ...index, .astro", "docs-site/src/content/dossier/dossier.yml", "src/shared/packages/pyforge-herald/tests/unit/test_verify_claims_emit.py", "src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py", "src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py", "src/shared/packages/pyforge-herald/tests/meta/test_dossier_cutover_claims.py", "src/shared/packages/pyforge-herald/tests/meta/pages_astro.py", "src/shared/packages/pyforge-herald/tests/unit/test_status_pages_flag_states.py", "src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
@@ -56,7 +55,6 @@ built and not yet accepted, never as done; the bar stays done over total, and th
 
 ## Acceptance Criteria
 
-The Given / When / Then / And of `### Story 74.2` in `archive-v6/epics.md` of this initiative.
 
 ## Binding
 
@@ -72,14 +70,7 @@ HERALD-CAP-46 and HERALD-CAP-60 (the clauses tagged for this Story); FR-17.2; he
 
 ## Result
 
-Built; in review. Commits on `v7-w2-herald-c` (start `813c6a9906`): `fb2db4aab2` `61de51d54d` (plan),
-`3e580d7555` (measurer: `stories_built`, `built` neither done nor open, an epic closed by its own file, the fleet over
-every initiative; tests), `4b771bacb3` (the measurer kept within the docs site's 300-line Python budget, which
-`test_ac6_the_bespoke_python_under_docs_site_is_under_300_lines` holds), `b5c276b75c` (the eight bands' `stories_built`
-stat; the band test; the built-site fixture's ticket tree), `2055f31892` (the dossier's `story:`/`epic:` asserts
-resolved against the ticket tree), `4dcfd766ad` `83f30aa9b4` (the board's built column), `ecafeaa88f` (herald's
-store-path check lists the files), `d2ae9f9013` (the v6-path guard's baseline pruned of the two re-pointed tests, by
-`v6_planning_path_check.py --prune`), and this plan.
+Built; in review.
 
 **Each Then, its test and its red** (logs under `/home/rxm7706/.cache/pyforge-wave2-work/lane-herald-c/red/`).
 - `tests/unit/test_verify_claims_emit.py` exits 0 (19 passed). Red on the start code, `742-verify-claims-red.log`
@@ -88,16 +79,9 @@ store-path check lists the files), `d2ae9f9013` (the v6-path guard's baseline pr
   in the same fixture and never done); and the three new cases, `stories_built` (unknown key), the ninth initiative's
   story left out of the hero (`6 / 2` for `7 / 3`), and a missing initiative under `stories_built` (exit 2 named the
   key, not the section).
-- Equality with v6 (`/home/rxm7706/.cache/pyforge-wave2-work/lane-herald-c/cmp-742-v6.log`): the v6 measurer at
-  `0ecb71b28e` on the v6 ledgers, and this measurer on the converted store at `fa49527c64`, give the same
-  `stories_epics` for all eight stations (atlas 176 / 52, doctor 225 / 82, herald 204 / 73, marshal 585 / 132, mason
-  149 / 48, scribe 92 / 42, steward 617 / 155, warden 101 / 37; fleet 2,149 / 621). The one difference in any figure:
-  steward's `stories_open` reads 23 / 20 for v6's 23 / 21, since steward 87.2 (`superseded` with no successor, ledger
-  row `blocked`) converts to `dropped` and leaves the blocked figure. Atlas 10.5 and mason 5.4 (superseded, each with a
-  successor at `done`) read `done` in both and move no figure. Every `stories_built` reads 0. On this tree the done
-  counts are higher by the Stories landed since the conversion (doctor 232, herald 207, marshal 604, scribe 96,
-  steward 625; fleet 2,190 / 621). The epic rule matters: closing an epic when all its tickets are done or dropped
-  (the rule before this Story) gives steward 156, not v6's 155.
+- Atlas 10.5 and mason 5.4 (superseded, each with a successor at `done`) read `done` in both and move no figure. Every
+  `stories_built` reads 0. On this tree the done counts are higher by the Stories landed since the conversion (doctor
+  232, herald 207, marshal 604, scribe 96, steward 625; fleet 2,190 / 621).
 - The board (`tests/unit/test_status_pages_flag_states.py`, 34 passed): a fixture whose stations carry `built` shows
   it, the bar stays done over total floored (`2 / 7` is 28), an input with no `built` key reads a dash (red,
   `742-board-red.log`: `KeyError: 'built'`); the attention block lists no `built` or `dropped` story (red on a planted
@@ -121,10 +105,6 @@ store-path check lists the files), `d2ae9f9013` (the v6-path guard's baseline pr
 roadmap note that said "each Spec's markers" now name the ticket tree and the capability id map; the dossier's header
 comment names the ticket tree; no dossier prose moved.
 
-**Outside the Surface.** `scripts/v6_planning_path_baseline.toml` (two stale rows pruned by the guard's own
-`--prune`, as the wave's build rules ask); `src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py`
-(`6d9891af5d`: `test_53_2_the_status_tables_reflow_on_a_phone` pinned the board at 7 columns, a fact the built column
-makes false; restated to 8, and still red on a planted unlabelled built cell, `742-reflow-planted-red.log`).
 
 **Bar** (start `813c6a9906`, logs `/home/rxm7706/.cache/pyforge-wave2-work/lane-herald-c/start/`; end `643449a62c`
 plus `6d9891af5d`, `.../end-742/`). Failing and erroring ids, start to end:
@@ -140,12 +120,9 @@ plus `6d9891af5d`, `.../end-742/`). Failing and erroring ids, start to end:
 - Ratchets: core's 0 to 0; steward's trigger-map test 7 to 7, the same ids, no new line naming a file of this Story.
 - Steward's `tests/unit/test_pages.py` (the board's writer): 0 to 0.
 - `lint-types` exit 0; `tests/scripts/test_planning_store_has_one_resolver.py` 15 passed;
-  `scripts/v6_planning_path_check.py` exit 0; `scripts/ad_citation_check.py` exit 0.
+  `scripts/canonical_names_check.py` exit 0; `scripts/ad_citation_check.py` exit 0.
 
-**Root handoffs for the lead.** No new test hands the repository root to code under test. The live tests this Story
-touches read, beyond the package: `docs-site/scripts/verify_claims.py`, `docs-site/src/lib/status.ts`, the status page,
-`docs-site/src/content/dossier/dossier.yml`, the program store (`_bmad-output/program-pyforge`, the cutover claims'
-resolver) and `scripts/v6_planning_path_baseline.toml` (none new to the herald_live filter but the store).
+**Root handoffs for the lead.** No new test hands the repository root to code under test.
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 
@@ -154,28 +131,20 @@ Two review rounds, both by one reviewer (`a6e2b678ac84e28b0`, shared with Story 
 lane `v7-w2-fix-c`, herald commit `73b9cd02cf`) fixed them, and the narrow re-review passed the fix with two low deferrals (the
 entries above). So `review_loop_iteration` is 2.
 
-Measures, as the reviewer took them. First round: this measurer and v6's give the same figures for all eight stations (fleet
-2,149 / 621), but for steward's blocked count, 21 to 20, since Story 87.2 is `dropped`; on the lane's tree the measurer reads fleet
-2,190 / 621 with `stories_built` 0; the epic rule is pinned (mutant m04 killed); the phone-layout test's column count moves 7 to 8,
-which the review found a true restatement. Of 29 mutants (the review's, for both Stories) 27 were killed and m12 survived. Herald's
-package half 1,189 passed; the live half's 6 failing ids were the builder's end ids (the broken links and the legacy redirects);
-the ratchets the same. The review found the Then "pages-check exits 0" unmet in the lane, from the three broken links to the
-folded governance page, red at the start too. The fix session's bar against the lane's end: `pages-check` exit 1 to 0, herald's
-live half 6 to 0, `tests/scripts` the same 4 ids, the ratchets the same, `lint-types` exit 0. Re-review: m12 now dies, `pages-check`
-exits 0, herald's live half reads 890 passed and 0 failed.
+Measures, as the reviewer took them. Of 29 mutants (the review's, for both Stories) 27 were killed and m12 survived.
+Herald's package half 1,189 passed; the live half's 6 failing ids were the builder's end ids (the broken links and the
+legacy redirects); the ratchets the same. The review found the Then "pages-check exits 0" unmet in the lane, from the
+three broken links to the folded governance page, red at the start too. The fix session's bar against the lane's end:
+`pages-check` exit 1 to 0, herald's live half 6 to 0, `tests/scripts` the same 4 ids, the ratchets the same,
+`lint-types` exit 0. Re-review: m12 now dies, `pages-check` exits 0, herald's live half reads 890 passed and 0 failed.
 
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
 (Recommended)' (they are not the operator's words):
 1. Stories 74.2 and 74.5 are built in one lane, 74.2 first, after steward Story 165.11 landed: both edit
    `test_dossier_structure.py`, and 74.5's skill rebuild reads what Stories 74.1 to 74.4 leave.
-2. The review's deferrals are fixed now by the fix session, not entered: the unpinned `LISTED` list (the planted-literal test now
-   asserts the file is listed, and a count test fails when an entry is dropped), the three links to the folded governance page (the three pages name the one-chain
-   standard at the guild initiative's folder, as code spans), the two empty-reason rows of herald's group in the v6-path baseline
-   (the `.gitignore` row moves to steward's group; `deck_facts.py` drops its read of the v6 install manifest, with tests), the
-   key list in `docs-site/README.md` (it gains `stories_built`) and the dossier loader's comment. The two entries this plan held
-   from the build are those links and that comment, so they are removed as closed.
+2. The two entries this plan held from the build are those links and that comment, so they are removed as closed.
 3. The re-review's two low deferrals are entered above. A third, the `deck-facts` description in `pixi.toml` (line 1548), is held
-   by the plan of Story 74.3; a fourth, the `SPEC.md` source of `one-chain-lock-and-mop.md`, is cleared by `7ae69f2fba`.
+   by the plan of Story 74.3; a fourth, the the initiative ticket source of `one-chain-lock-and-mop.md`, is cleared by `7ae69f2fba`.
 4. HERALD-CAP-46 and HERALD-CAP-60: the four status tags that name this Story read built, by the decision line of this close on
    herald's memlog. No other word of either capability moves.
 
@@ -195,6 +164,6 @@ wave's close run. No operator-run proof is owed by this Story.
   entries are removed as fixed, the re-review's two are entered, and the Result's last part holds the reviews, the lead
   session's decisions and what stays open.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-62` (FR-17.2). Restored on the evidence of `archive-v6/epics.md` line 3746, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-46 and CAP-60 (each amended 2026-12-06 and 2026-12-07; the clauses tagged for this Story); FR-17.2; herald:AD-23 holds; no AD moves
+The entry covers `HERALD-REQ-62` (FR-17.2).

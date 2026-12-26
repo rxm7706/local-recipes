@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 24.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "24-1-the-windowed-design-read-never-loops-on-a-stalled-window"
+ledger_key = "24-1-the-windowed-design-read-never-loops-on-a-stalled-window"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-49"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "24-2-the-docsite-has-a-pr-gate"
+ledger_key = "24-2-the-docsite-has-a-pr-gate"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["DOCTOR-CAP-77"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "24-3-the-second-sync-all-run-is-proven-unchanged-on-a-real-deck"
+ledger_key = "24-3-the-second-sync-all-run-is-proven-unchanged-on-a-real-deck"

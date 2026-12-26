@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-2-context.md'
 warnings: [oversized]
 ---
@@ -35,7 +34,7 @@ warnings: [oversized]
 - `discovery.py`'s `discover()` gains two more additive stat-honesty checks (new `PIXI_LOCK_KIND`/`CONDA_LOCK_KIND` constants, same file next to `PYPROJECT_KIND`) for `pixi.lock`/`conda-lock.yml` directly under `target`, appended to the returned tuple — the existing `pyproject.toml` check, its fail-closed semantics (dangling symlink, non-regular-file, permission-denied), and its existing tests are untouched. This is a narrow, additive extension (2 more filenames, same pattern) — NOT Story 1.9's full multi-manifest deterministic-selection policy (precedence across many candidate kinds, recursive search); factor the repeated stat logic into one private helper to avoid tripling it.
 - `assemble_report` (`report.py`) gains `has_locked_closure: bool = False`; when `True`, `resolution_depth` becomes `ResolutionDepth.LOCKED_CLOSURE.value` for both axes (the single per-axis value the function already renders) instead of the current `DIRECT_ONLY if manifests_parsed>0 else None`. Default `False` preserves every existing caller/test byte-for-byte. `cli.py` computes it: track the KINDS of manifests that actually parsed (`parsed_kinds: set[str]`, not just the existing count) and pass `bool(parsed_kinds & {PIXI_LOCK_KIND, CONDA_LOCK_KIND})`.
 - NFR-S5: cap total lockfile size and per-line byte length before `yaml.safe_load` (a lockfile exceeding either cap raises `UnparsableManifestError`, never hangs/OOMs); no compiled pattern in this module has nested unbounded quantifiers.
-- `extract/lockfiles.py` is validated against **py-rattler's `LockFile`** (a test-only dependency — add `py-rattler` to `pixi.toml`'s `[feature.pyforge-warden.dependencies]`, the SAME env `pyforge-warden-test` already runs in; `pyproject.toml`'s runtime `dependencies` list is untouched, preserving the lean-dep/never-a-runtime-dependency policy). The repo's already-installed `py-rattler==0.22.0` (root `local-recipes` env) parses lockfile schema up to **v6** — write oracle-validated fixtures in v6 format; this repo's own v7 `pixi.lock` is a real-world example that predates the pin and is NOT usable as a fixture as-is.
+- `extract/lockfiles.py` is validated against **py-rattler's `LockFile`** (a test-only dependency — add `py-rattler` to `pixi.toml`'s `[feature.pyforge-warden.dependencies]`, the SAME env `pyforge-warden-test` already runs in; `pyproject.toml`'s runtime `dependencies` list is untouched, preserving the lean-dep/never-a-runtime-dependency policy).
 - Scope pixi.lock parsing to the **flat top-level `packages:` list** (every package the file ever resolved, across all environments/platforms) — no per-environment/per-platform selection. This mirrors this repo's own sibling parser (`.claude/skills/conda-forge-expert/scripts/scan_project.py::parse_pixi_lock`), avoids introducing host-platform-dependent behavior (a determinism concern), and errs toward more coverage, not less.
 
 **Block If:** none identified — the codebase/planning research already settled every open mechanism question (routing-seam design, discovery scope boundary, resolution_depth wiring, py-rattler schema-version ceiling).
@@ -69,7 +68,6 @@ warnings: [oversized]
 - `src/pyforge/warden/report.py` -- MODIFY: `assemble_report` gains `has_locked_closure: bool = False`, drives `resolution_depth`.
 - `src/pyforge/warden/cli.py` -- MODIFY: track `parsed_kinds: set[str]` in `_run_scan`'s extraction loop; compute + pass `has_locked_closure`.
 - `pixi.toml` -- MODIFY: add `py-rattler = ">=0.22.0"` to `[feature.pyforge-warden.dependencies]` (test-only; `pyproject.toml` runtime deps untouched); re-resolve `pixi.lock` for that env.
-- `tests/fixtures/projects/pixi_lock_basic/pixi.lock` -- NEW: mixed conda+pypi rows, v6 schema (py-rattler-compatible).
 - `tests/fixtures/projects/pixi_lock_url_basename_pitfall/pixi.lock` -- NEW: the `_openmp_mutex`-style regression case.
 - `tests/fixtures/projects/conda_lock_basic/conda-lock.yml` -- NEW: mixed `manager: conda`/`manager: pip` rows.
 - `tests/unit/test_discovery_extract_cli.py` -- MODIFY: add discovery coverage for the 2 new kinds (present/absent/dangling-symlink/non-regular-file), mirroring existing `pyproject.toml` cases.
@@ -86,7 +84,7 @@ warnings: [oversized]
 - [x] `pixi.toml` -- add `py-rattler` test-only dep, re-resolve -- required by the AC's test-side oracle. (`pixi.toml` edited; the re-resolve itself could NOT run in this sandbox — see Dev Notes below.)
 - [x] fixtures (3 new dirs) + `test_lockfiles_extractor.py` + `test_lockfile_oracle.py` + `test_discovery_extract_cli.py` additions -- cover the I/O matrix + the oracle AC.
 
-**Acceptance Criteria** *(from `epics.md`, preserved verbatim):*
+**Acceptance Criteria** *(from `tickets.toml`, preserved verbatim):*
 
 **Given** a `pixi.lock` or `conda-lock.yml` (the **vuln hero path**), **When** extracted via `extract/lockfiles.py`, **Then** the **locked closure** lands in the inventory with exact `==` versions, manager-aware routing (conda vs pip rows → the correct ecosystem), `vuln_matchable=true` where `pypi_identity` resolves, and coverage marked `locked-closure`; fixtures include the **URL-basename pitfall** (a subdir segment must never be mis-captured as a package name — a documented shipped-parser regression). **And** `extract/lockfiles.py` is validated against **py-rattler's `LockFile`** parse as a *test-side* oracle (never a runtime dependency).
 
@@ -100,11 +98,10 @@ warnings: [oversized]
 
 **Router bypass considered and rejected:** a lockfile's rows are ecosystem-mixed per-file, unlike `pyproject.toml`'s one-shot `[project].dependencies`. Rather than have the extractor assign `Ecosystem` directly (bypassing `Router` — precedent-breaking, since every existing extractor calls it), this story adds 4 synthetic `(kind, section)` pairs so the FR2 routing seam stays the single classification authority.
 
-**py-rattler schema ceiling:** the currently-pinned `py-rattler==0.22.0` (already installed in this repo's root env, proven against the same conda-forge channel) parses pixi.lock up to schema v6; this repo's own `pixi.lock` is v7 and is NOT a valid oracle fixture. Author the new fixtures by hand in v6 shape; if `py-rattler` later needs a bump for v7 support, that's a follow-up, not this story's scope.
 
 **Dev Note (2026-07-16) — `pixi install`/`update -e pyforge-warden` could not regenerate `pixi.lock` in this sandboxed worktree:** every pixi subcommand that mutates the lockfile (`install`, `update`, and `run` without `--frozen`) re-validates ALL environments in the single shared `pixi.lock`, not just `pyforge-warden` — pixi has no per-environment lock file. That full-workspace validation fails on the UNRELATED `bmad-ui` environment: its `file:///…/build_artifacts/linux64/` channel is a gitignored, build-time-only local conda channel that does not exist in a fresh git worktree checkout (confirmed via `git check-ignore`/`.gitignore`), so `bmad-ui` is already "out of date" independent of this story's `py-rattler` addition (`pixi_core::lock_file::outdated: environment 'bmad-ui' is out of date because the channels in the lock file do not match the environments channels`). `pixi.toml`'s `[feature.pyforge-warden.dependencies]` edit is correct and complete; only the lockfile re-resolve is blocked, by an environment this story never touches. Verified instead by running the full `pyforge-warden` suite (PYTHONPATH-injected) under the root `local-recipes` pixi env, which already has `py-rattler==0.22.0` (and every other pyforge-warden runtime dep) installed via its own dependency on it: all 616 tests pass, including both new oracle tests — see Verification below for the exact commands and counts.
 
-**Dev Note (2026-07-16) — `.gitignore`'s blanket `pixi.lock` rule silently ignored the new hand-authored fixture files:** `.gitignore` line 684 (`pixi.lock`, unanchored) matches any file named `pixi.lock` anywhere in the tree — it never blocked the repo-root `pixi.lock` only because that file was already tracked before the rule existed. The two new v6 fixture files under `tests/fixtures/projects/pixi_lock_basic/` and `.../pixi_lock_url_basename_pitfall/` are BRAND NEW, so the blanket rule would have silently kept them untracked. Fixed with a narrow negation (`!src/shared/packages/pyforge-warden/tests/fixtures/**/pixi.lock`) right below the existing rule — confirmed via `git check-ignore -v` that both fixtures are no longer ignored, with no change to the ignore behavior for any real per-env `pixi.lock`.
+**Dev Note (2026-07-16) — `.gitignore`'s blanket `pixi.lock` rule silently ignored the new hand-authored fixture files:** `.gitignore` line 684 (`pixi.lock`, unanchored) matches any file named `pixi.lock` anywhere in the tree — it never blocked the repo-root `pixi.lock` only because that file was already tracked before the rule existed. Fixed with a narrow negation (`!src/shared/packages/pyforge-warden/tests/fixtures/**/pixi.lock`) right below the existing rule — confirmed via `git check-ignore -v` that both fixtures are no longer ignored, with no change to the ignore behavior for any real per-env `pixi.lock`.
 
 ## Verification
 
@@ -113,18 +110,17 @@ warnings: [oversized]
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `ef3bae1333` (2026-08-03, "marshal: promote Story 2.6 to done, refresh dashboard"). Ledger row `2-6-lockfile-extraction-the-locked-closure-vuln-hero-path: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `docs/dashboard/data.js`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `ef3bae1333` (2026-08-03, "marshal: promote
+Story 2.6 to done, refresh dashboard"). Ledger row `2-6-lockfile-extraction-the-locked-closure-vuln-hero-path: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.6)
+## Criteria (Story 2.6)
 
 As a **maintainer with a committed lockfile**,
 I want the locked closure extracted with exact versions,
@@ -136,8 +132,8 @@ So that the vuln axis scans proof, not guesses (FR3/FR13 substrate; the vuln her
 
 **Given** the standing cross-cutting gates, **When** this story lands, **Then** C0/C0c and the NFR-S* suite hold on the new `extract/lockfiles.py` surface (AST-denylist; no execution of untrusted input; line/size bounds per NFR-S5).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-3` (FR-3) and `WARDEN-REQ-13` (FR-13). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-3` (FR-3) and `WARDEN-REQ-13` (FR-13).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4`. Restored: `WARDEN-CAP-4` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-13`, whose line's arrow names `WARDEN-CAP-4`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 2.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4`.

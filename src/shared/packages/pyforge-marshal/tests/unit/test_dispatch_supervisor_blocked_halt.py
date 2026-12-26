@@ -263,7 +263,7 @@ def test_blocked_halt_reason_no_signal_when_no_spec(tmp_path: Path) -> None:
 def test_blocked_halt_reason_no_signal_without_auto_run_result(tmp_path: Path, reason: str) -> None:
     """A bare ``status: blocked`` with no ARR section is not enough signal
     that the harness itself (rather than a hand edit) produced this halt. A
-    v6 story spec's ``blocked_reason`` is none either (marshal Story 142.6)."""
+    story spec's ``blocked_reason`` is none either (marshal Story 142.6)."""
     fs = FakeFs()
     worktree = _worktree(tmp_path)
     _seed_spec(

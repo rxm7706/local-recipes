@@ -17,7 +17,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-one-opt-in-switch-and-github-authenticates-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/identity_sources.py
 deferred: []
@@ -130,7 +129,7 @@ identity sources).
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-67 (FR-75), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data).
-- Epic 36 / Story 36.2 in `planning-artifacts/epics.md`.
+- Epic 36 / Story 36.2 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -196,7 +195,7 @@ identity sources).
   - Nit: the epics Surface line drops `conf/base/catalog.yml`: the catalog already declares `credentials:
     github_token` for both stores, so it did not change.
 
-## Criteria from v6 epics.md (Story 36.2)
+## Criteria (Story 36.2)
 
 As the identity pipeline,
 I want the OT project board and the staged-recipes PR list fetched with `github_token` under the opt-in,
@@ -210,6 +209,6 @@ So that `identity_packages_primary`, the identity exports and the inventory prio
 **Then** `identity_packages_primary` holds rows from each `identity_source`, and `identity_complete_export` and `inventory_priority_assignments` hold rows; without the opt-in no request carries a credential
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-75` (FR-75). Restored on the evidence of `archive-v6/epics.md` line 2776: spec-pyforge-atlas CAP-67 (FR-75).
+The entry covers `ATLAS-REQ-75` (FR-75).

@@ -671,7 +671,6 @@ _SHIPPED_BOOLEANS = {
     # FTFLAG-CAP-7 retrofit kill switches (2026-10-26):
     # ON in every environment.
     "pyforge.marshal.front_door_environment": True,
-    "pyforge.marshal.loop_homes": True,
     "pyforge.marshal.supervised_runs": True,
     "pyforge.marshal.gate_evaluate": True,
     "pyforge.marshal.fleet_status": True,

@@ -29,7 +29,7 @@ declared_low_risk: false
 - live history is never re-attributed; the MRS-GATE scope advisory for `pyforge-core/**` is expected and recorded, not suppressed
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -41,10 +41,10 @@ declared_low_risk: false
 
 ## Binding
 
-Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-255`.
-Surface: `src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py` (`LandingEvidenceMatch` exposes the branch-derived shape a GitHub PR-merge subject matched through — `dispatch/<slug>/<key>` vs a bare station branch; parsers otherwise unchanged, no grammar tightening), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py` (new `corroborated_merged_story_keys(subjects, template, slug, *, spec_status_for)` beside the unchanged `merged_story_keys`; a `spec_status_for` reader over `origin/main:<planning-artifacts>/specs/spec-<key>-*.md` frontmatter, banner-tolerant per MARSHL-CAP-256), the three dispatch consumers `dispatch_supervisor/__main__.py` (`story_merged_on_main`), `dispatch_land.py` (already-landed check), `dispatch_land_finalize/__main__.py`; tests in both packages incl. the PR #1477 fixture; `cli/status.py`, `cli/deploy.py`, `cli/land.py` and doctor's `sources/marshal.py` untouched, verified green (`pyforge-doctor-test`, `pyforge-core-test` — outside marshal's `verify_commands`, so run by hand before land).
-Ledger key: `51-7-landing-evidence-is-intent-scoped-not-just-station-scoped`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-7-landing-evidence-is-intent-scoped-not-just-station-scoped.md`.
+Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-255`. Ledger key:
+`51-7-landing-evidence-is-intent-scoped-not-just-station-scoped`. Minted 2026-09-19 from `tickets.toml` so `marshal
+factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve
+`spec-51-7-landing-evidence-is-intent-scoped-not-just-station-scoped.md`.
 
 ## Verification
 
@@ -53,7 +53,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.7 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.7 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
 ## Review Triage Log
 
@@ -106,7 +106,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - See the named follow-up risk above: `dispatch_land_finalize` and `_reconcile_campaign_blocked`'s corroboration wiring lack dedicated fixture-level regression tests (only full-suite-green coverage).
 - The `spec_text_at_ref` primitive fetches spec content from `origin/main` at call time; if a caller's local clone has a stale or missing `origin/main` ref (never fetched), corroboration fails closed (returns not-corroborated) rather than erroring loudly — intentional per the Binding's fail-closed posture, but means a genuinely landed story could transiently read as not-yet-landed on a stale clone until the next fetch.
 
-## Criteria from v6 epics.md (Story 51.7)
+## Criteria (Story 51.7)
 
 As a station whose planning, mint and fallout branches must be allowed to mention a story key,
 I want the dispatch consumers to corroborate a station-branch landing by the tracked spec's `status: done` on `origin/main`
@@ -114,30 +114,18 @@ rather than by the branch's name,
 So that a branch like `doctor/27-4-mint` can never make a story read landed before its first dispatch, and no real
 historical landing loses its evidence.
 
-**Type:** fix • **Effort:** M • **Deps:** S-51.8 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-255 (refined 2026-09-19 night after run `…-0b70f736` blocked on an intent gap:
-corroborate by content, not name; DW-FU-50-4 no longer claimed) •
-co-governed by spec-landing-evidence-grammar / spec-pyforge-core
-**Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py` (`LandingEvidenceMatch` exposes the
-branch-derived shape a GitHub PR-merge subject matched through; parsers unchanged — no grammar tightening),
-`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py` (new `corroborated_merged_story_keys(subjects, template,
-slug, *, spec_status_for)` beside the unchanged `merged_story_keys`; a banner-tolerant `spec_status_for` reader over
-`origin/main:<planning-artifacts>/specs/spec-<key>-*.md`), the three dispatch consumers `dispatch_supervisor/__main__.py`
-(`story_merged_on_main`), `dispatch_land.py` (already-landed check), `dispatch_land_finalize/__main__.py`; tests in both packages
-incl. the PR #1477 fixture; `cli/status.py`, `cli/deploy.py`, `cli/land.py` and doctor's `sources/marshal.py` untouched — hand-verify
-with `pyforge-core-test` + `pyforge-doctor-test` before land (outside marshal's `verify_commands`).
-**Given** on 2026-09-18 doctor Story 27.4 was minted on `doctor/27-4-mint`; when PR #1477 merged, `story_merged_on_main`
-read true for 27.4 and its first dispatch completed in one second and detached from a live session (story re-keyed to
-27.5, 27.4 a reserved hole)
-**When** a station-branch match reached through a GitHub PR-merge subject counts as a landing for the dispatch consumers only
-when the key's tracked story spec on `origin/main` reads `status: done` (a mint/fallout/fix PR merges it `ready`/`backlog`; a
-landing merges the promoted twin), and the retrospective scanners are unchanged
-**Then** on the PR #1477 fixture 27.4 is absent from `promotion.corroborated_merged_story_keys` and present in
-`merged_story_keys`, while every `done` row of the eight tracked ledgers with real landing evidence still classifies
-retrospectively (the MARSHL-CAP-247 regression fixture extended; the 347-key marshal sweep yields 0 regressions), and a landing whose
-tracked spec is not `done` is not corroborated (MARSHL-CAP-252's posture)
-**And** live history is never re-attributed; the MRS-GATE scope advisory for `pyforge-core/**` is expected and recorded,
-not suppressed
+**Given** on 2026-09-18 doctor Story 27.4 was minted on `doctor/27-4-mint`; when PR #1477 merged,
+`story_merged_on_main` read true for 27.4 and its first dispatch completed in one second and detached from a live
+session (story re-keyed to 27.5, 27.4 a reserved hole) **When** a station-branch match reached through a GitHub
+PR-merge subject counts as a landing for the dispatch consumers only when the key's tracked story spec on
+`origin/main` reads `status: done` (a mint/fallout/fix PR merges it `ready`/`backlog`; a landing merges the promoted
+twin), and the retrospective scanners are unchanged **Then** on the PR #1477 fixture 27.4 is absent from
+`promotion.corroborated_merged_story_keys` and present in `merged_story_keys`, while every `done` row of the eight
+tracked ledgers with real landing evidence still classifies retrospectively (the MARSHL-CAP-247 regression fixture
+extended; the 347-key marshal sweep yields 0 regressions), and a landing whose tracked spec is not `done` is not
+corroborated (MARSHL-CAP-252's posture) **And** live history is never re-attributed; the MRS-GATE scope advisory for
+`pyforge-core/**` is expected and recorded, not suppressed
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-207` (FR-207). Ruled: `MARSHL-REQ-207` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-255`, which Story 51.7 covers.

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-18"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-1-provision-module-name"
+ledger_key = "6-1-provision-module-name"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-19"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-2-provision-list-modules"
+ledger_key = "6-2-provision-list-modules"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-3-partial-install-is-a-named-failure"
+ledger_key = "6-3-partial-install-is-a-named-failure"

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 32.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,28 +10,28 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-1-agents-md-states-the-writer-lock-and-the-seed-as-the-operator-ruled-them"
+ledger_key = "32-1-agents-md-states-the-writer-lock-and-the-seed-as-the-operator-ruled-them"
 
 [[entry]]
 id = 2
 type = "story"
 title = "A test holds the team-memory index"
 description = "a test that holds the index equal to the record files, and the superseded receipts moved out of it"
-verify = "the test holds the index and the files equal, every link resolving, every record parsing with nested `metadata.type`, and the 200-line bound; the story spec carries the manifest, one row per record with its reason and the record that supersedes it; the operator-approved records (second addendum, item 7) move with `git mv` to `archive/.claude/memory/project/` and their index lines leave `MEMORY.md`"
+verify = "the test holds the index and the files equal, every link resolving, every record parsing with nested `metadata.type`, and the 200-line bound; the story spec carries the manifest, one row per record with its reason and the record that supersedes it"
 covers = ["SCRIBE-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-2-a-test-holds-the-team-memory-index"
+ledger_key = "32-2-a-test-holds-the-team-memory-index"
 
 [[entry]]
 id = 3
 type = "story"
 title = "A Spec that is behind its memlog reds scribe's live-tree suite"
 description = "the suite to fail, naming the Spec folder and the entry, when a memlog holds a contract entry its rendered Spec has not followed"
-verify = "for every live Spec folder the test compares the working-tree memlog with the memlog at the commit that last changed `SPEC.md`, and an added entry that is not bookkeeping (as `scripts/fleet_scan.py` classifies it, imported, never redefined) fails the suite naming the folder and the entry, unless a known row with its owner holds it; the known-rows file only shrinks, judged with full history; a shal"
+verify = "for every live Spec folder the test compares the working-tree memlog with the memlog at the commit that last changed the initiative ticket, and an added entry that is not bookkeeping (as `scripts/fleet_scan.py` classifies it, imported, never redefined) fails the suite naming the folder and the entry, unless a known row with its owner holds it; the known-rows file only shrinks, judged with full history; a shal"
 covers = ["SCRIBE-CAP-35", "SCRIBE-REQ-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-3-a-spec-that-is-behind-its-memlog-reds-scribe-s-live-tree-suite"
+ledger_key = "32-3-a-spec-that-is-behind-its-memlog-reds-scribe-s-live-tree-suite"

@@ -45,4 +45,3 @@ Minted 2026-09-16 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-
 
 ## Notes
 
-- Converted from v6 `## Epic 25` (ledger key `epic-25`: done).

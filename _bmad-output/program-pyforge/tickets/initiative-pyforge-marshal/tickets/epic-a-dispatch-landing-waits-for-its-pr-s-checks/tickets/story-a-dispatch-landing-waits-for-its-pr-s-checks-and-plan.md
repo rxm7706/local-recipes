@@ -91,7 +91,7 @@ Type / Effort / Deps: feature / M / —.
 **Never:**
 - Do not change `landing_rules` or `marshal land`'s single-poll contract.
 - Do not close or force-merge a PR on a refusal.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -136,7 +136,7 @@ All paths under `src/shared/packages/pyforge-marshal/` (`PKG`); `M` = `PKG/src/p
 - `M/dispatch_supervisor/__main__.py:1090` and `M/core/journal.py:150` -- the landing outcome payload gains the
   `landing_checks` record; the new field joins `offload_fields` beside `land_findings`.
 - Read-only: `M/cli/land.py::_evaluate_required_checks` (`marshal land`'s single poll), `landing_rules`,
-  `M/dispatch_land_heal.py` (see the deferred entry), `sprint-status-ledger.yaml`, every `SPEC.md`.
+  `M/dispatch_land_heal.py` (see the deferred entry), `sprint-status-ledger.yaml`, every the initiative ticket.
 - Tests: `T/unit/test_landing_checks.py` NEW; `T/unit/test_dispatch_landing.py` (`FakeForge` at `:150` gains a green
   `check_runs`; every other `execute_dispatch_land` fake follows); `T/unit/test_forge_gh.py` (adapter on a recorded
   response); `T/unit/test_policy.py` (`:654` pins `{"max_parallel": 2}`); `T/unit/test_findings.py`, `test_verdict.py`,
@@ -409,7 +409,7 @@ Under `src/shared/packages/pyforge-marshal/`.
 - `src/pyforge/marshal/core/findings.py`, `core/verdict.py` -- `MRS-DISP-056` / `057` (ERROR).
 - `src/pyforge/marshal/core/journal.py`, `cli/dispatch.py` -- the field, the sidecar read-back, the CLI record pass-through.
 - Tests under `tests/unit/`: `test_landing_checks.py` (new), `test_dispatch_landing.py`, `test_dispatch_land_heal.py`, `test_dispatch_supervisor_spec_block.py`, `test_dispatch_supervisor_main_loop.py`, `test_forge_gh.py`, `test_findings.py`, `test_policy.py`, `test_dispatch.py`, `test_dispatch_stop_retry.py`; fixture `tests/fixtures/check_runs_main_2026-10-01.json` (a real GitHub response for `main` at `68b35f7e1c`).
-- Tracked planning: this story spec; the `.memlog.md` of `spec-pyforge-marshal` (three surface-reconcile events) and `spec-pyforge-core` (two, the co-governor the detector named). No baseline was stamped; the ledger and every `SPEC.md` are untouched.
+- Tracked planning: this story spec; the `.memlog.md` of `spec-pyforge-marshal` (three surface-reconcile events) and `spec-pyforge-core` (two, the co-governor the detector named). No baseline was stamped; the ledger and every the initiative ticket are untouched.
 
 ### Review findings breakdown
 
@@ -450,7 +450,7 @@ Every verdict below was read from an exit code or a log file, never through a pi
 - **`filter=latest`.** The adapter relies on GitHub's documented default for same-name reruns (a wrong answer is a false refusal, the safe direction).
 - **Heal paths.** The local-`main` advance takes no second wait by design (it merges the head already cleared).
 
-## Criteria from v6 epics.md (Story 80.1)
+## Criteria (Story 80.1)
 
 As the operator whose `main` must stay green,
 I want a dispatch landing to merge only after its PR's CI has finished green,
@@ -473,6 +473,6 @@ empty set inside and past the grace, a forge read error (refuse, never pass) and
 defaults; the landing journal records the runs it waited on and their conclusions; `pixi run --frozen -e
 pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-231` (FR-231). Restored: `MARSHL-REQ-231` from `archive-v6/epics.md` line 8340 (Story 80.1's `**FR/AD:**` line: `FR-231`).
+The entry covers `MARSHL-REQ-231` (FR-231).

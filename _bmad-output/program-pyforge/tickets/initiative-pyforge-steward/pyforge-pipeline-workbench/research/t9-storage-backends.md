@@ -16,7 +16,6 @@ Researched 2026-12-23. Short links: `KD` = https://github.com/kedro-org/kedro/bl
 - In `KedroSession` the run identifier and the save version are the same timestamp string — KD/kedro/framework/session/session.py , accessed 2026-12-23 [confidence: high]
 - The experimental `KedroServiceSession` (1.4+) has a UUID `session_id` and a separate `run_id` (caller-supplied or timestamp) used as save version — KD/kedro/framework/session/service_session.py , accessed 2026-12-23 [confidence: high]
 - 1.x hooks: `before_pipeline_run(run_params, pipeline, catalog)` with `run_params["run_id"]`; `before_dataset_saved(dataset_name, data, node)` and `after_dataset_saved(dataset_name, data, node)` carry no run identifier; `after_catalog_created(..., save_version, load_versions)` — KD/kedro/framework/hooks/specs.py , accessed 2026-12-23 [confidence: high]
-- In 0.19 the key is `session_id` (renamed to `run_id` in 1.0.0) — https://github.com/kedro-org/kedro/blob/0.19.15/kedro/framework/hooks/specs.py and KD/RELEASE.md , accessed 2026-12-23 [confidence: high]
 - `ParallelRunner` workers build a new hook manager from `settings.HOOKS` and entry points, and datasets must be picklable — KD/kedro/runner/task.py , KD/docs/extend/how_to_create_a_custom_dataset.md , accessed 2026-12-23 [confidence: high]
 - A generator node calls `catalog.save` (and dataset hooks) once per yielded chunk — KD/kedro/runner/task.py , accessed 2026-12-23 [confidence: high]
 - Plugins auto-register hooks via `[project.entry-points."kedro.hooks"] name = "pkg.plugin:hooks"`; auto-discovered hooks run first; `DISABLE_HOOKS_FOR_PLUGINS` turns them off — KD/docs/extend/plugins.md , https://docs.kedro.org/en/stable/extend/hooks/introduction/ , accessed 2026-12-23 [confidence: high]
@@ -153,9 +152,7 @@ Measured round trip, `to_json(orient="records", lines=True)` then `read_json` (l
 | Prefect | result metadata; `artifact` | storage_key, storage_block_id, serializer, expiration, prefect_version; artifact key, type, data, description, metadata, flow_run_id, task_run_id |
 | MLflow 3 | `datasets`, `inputs`, `runs` | name, digest, source_type, source, schema, profile; input source/destination ids, step, tags; run source_version (code revision), status, times, artifact_uri |
 | ZenML | `artifact_version` | version, version_number, type, uri, materializer, data_type, content_hash, item_count, save_type, artifact_store_id, tags, producer step link |
-| dbt | `run_results.json` v6; `manifest.json` v12 | invocation_id, generated_at, unique_id, status, timing, execution_time, adapter_response, relation_name, compiled_code; nodes checksum, columns, schema, database, tags |
 
-- Sources: https://github.com/dagster-io/dagster/blob/master/python_modules/dagster/dagster/_core/storage/event_log/schema.py (also `definitions/events.py`, `metadata/metadata_set.py`, `data_version.py`), https://github.com/PrefectHQ/prefect/blob/main/src/prefect/_internal/result_records.py (also `server/database/orm_models.py`), https://github.com/mlflow/mlflow/blob/master/mlflow/store/tracking/dbmodels/models.py , https://github.com/zenml-io/zenml/blob/main/src/zenml/zen_stores/schemas/artifact_schemas.py , https://schemas.getdbt.com/dbt/run-results/v6.json , https://schemas.getdbt.com/dbt/manifest/v12.json , accessed 2026-12-23 [confidence: high]
 - Current versions: Dagster 1.13.35, Prefect 3.9.9, MLflow 3.19.0, ZenML 0.100.0, dbt-core 1.12.8 — https://pypi.org , accessed 2026-12-23 [confidence: high]
 
 ## Q7 Standards for dataset versions

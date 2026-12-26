@@ -32,7 +32,7 @@ def atlas_mod():
 @pytest.fixture
 def db(tmp_path, atlas_mod):
     """v22 atlas with a small pypi_universe + intelligence rows for matching."""
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     for name in ("biopython", "numpy", "pytorch", "tree-sitter"):

@@ -695,11 +695,7 @@ def writable_exemptions(manifest: Manifest, inventory: Inventory) -> frozenset[s
     `copied-seeded` entry that is currently `ABSENT` (the ordinary "create
     it for the first time" case, and the shape this story's own confirmed
     defect reproduces) still needs its path exempted, precisely because the
-    write that would MAKE it present is the one rung 4 was refusing.
-
-    Story 82.11 also exempted the two top-level BMAD artifact link entries
-    by id; marshal Story 139.17 retired both entries with the move to BMAD
-    v7, and their exemption with them."""
+    write that would MAKE it present is the one rung 4 was refusing."""
     legacy_paths = {record.path for record in inventory.legacy}
     return (
         frozenset(entry.path for entry in manifest.entries if entry.artifact_class in _WRITABLE_EXEMPTION_CLASSES)

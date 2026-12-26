@@ -32,4 +32,3 @@ Goal: FR-140..FR-143: the dashboard's path plumbing stops being hand-glued.
 
 ## Notes
 
-- Converted from v6 `## Epic 16` (ledger key `epic-16`: done).

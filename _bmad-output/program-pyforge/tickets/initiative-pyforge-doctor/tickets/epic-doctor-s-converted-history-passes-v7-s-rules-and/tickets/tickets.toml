@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 84.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -11,7 +11,7 @@ after = ["83.11", "83.12"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "84-1-doctor-s-requirement-lines-pass-the-specification-linter"
+ledger_key = "84-1-doctor-s-requirement-lines-pass-the-specification-linter"
 notes = ["needs: steward:165.9"]
 
 [[entry]]
@@ -19,13 +19,13 @@ id = 2
 type = "story"
 title = "Doctor's plans and entries pass the coverage trace"
 description = "every requirement of doctor's initiative covered, and every plan of doctor's to name what it covers"
-verify = "`python -m pyforge.doctor.sources ticket-trace --json` reports no gap of any class and no `ticket-trace-undeclared` for doctor's initiative, with the count before and after, by class, in the Story's evidence; the trace baseline holds no row for doctor's initiative, each removed as its gap closed and none added; no plan's `status` or `baseline_revision` moves and no entry's `v6_key` changes; `ticke"
+verify = "`python -m pyforge.doctor.sources ticket-trace --json` reports no gap of any class and no `ticket-trace-undeclared` for doctor's initiative, with the count before and after, by class, in the Story's evidence; the trace baseline holds no row for doctor's initiative, each removed as its gap closed and none added; `ticke"
 covers = ["DOCTOR-CAP-105", "STEWRD-CAP-200"]
 after = ["83.11", "83.12"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "84-2-doctor-s-plans-and-entries-pass-the-coverage-trace"
+ledger_key = "84-2-doctor-s-plans-and-entries-pass-the-coverage-trace"
 notes = ["needs: steward:165.9"]
 
 [[entry]]
@@ -39,7 +39,7 @@ after = ["84.1", "84.2"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "84-3-ticket-trace-fails-a-pull-request-once-its-count-is-zero"
+ledger_key = "84-3-ticket-trace-fails-a-pull-request-once-its-count-is-zero"
 notes = ["needs: steward:166.1", "needs: steward:166.2", "needs: steward:166.3", "needs: steward:166.4", "needs: marshal:140.1", "needs: marshal:140.2", "needs: herald:75.1", "needs: herald:75.2", "needs: scribe:45.1", "needs: scribe:45.2", "needs: atlas:58.1", "needs: atlas:58.2", "needs: mason:52.1", "needs: mason:52.2", "needs: warden:39.1", "needs: warden:39.2"]
 
 [[entry]]
@@ -53,7 +53,7 @@ after = ["84.1", "84.2"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "84-4-spec-lint-fails-a-pull-request-once-its-count-is-zero"
+ledger_key = "84-4-spec-lint-fails-a-pull-request-once-its-count-is-zero"
 notes = ["needs: steward:166.1", "needs: steward:166.2", "needs: steward:166.3", "needs: steward:166.4", "needs: marshal:140.1", "needs: marshal:140.2", "needs: herald:75.1", "needs: herald:75.2", "needs: scribe:45.1", "needs: scribe:45.2", "needs: atlas:58.1", "needs: atlas:58.2", "needs: mason:52.1", "needs: mason:52.2", "needs: warden:39.1", "needs: warden:39.2"]
 
 [[entry]]

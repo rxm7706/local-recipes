@@ -36,4 +36,3 @@ Minted 2026-10-11 from the station Dream's entry of that date (Python 3.14 floor
 
 ## Notes
 
-- Converted from v6 `## Epic 95` (ledger key `epic-95`: done).

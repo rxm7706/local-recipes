@@ -92,10 +92,10 @@ table.tbl tr.hi td { background:#fbe4de; }
   <header style="border-bottom:3px solid var(--color-text); padding-bottom:28px;">
     <div style="display:flex; justify-content:space-between; align-items:baseline; font-size:12px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:22px;">
       <span style="color:var(--color-accent-700);">PYFORGE GUILD · THE PROVISIONER · STEWARD CHAIN · SPEC-PYFORGE-STEWARD · FOUNDRY PLATFORM</span>
-      <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">in-progress</span> · tree <span data-fact="tree_commit_date">2026-12-19</span></span>
+      <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">in-progress</span> · tree <span data-fact="tree_commit_date">2026-12-26</span></span>
     </div>
     <h1 class="xp" style="font-weight:900; font-size:78px; line-height:0.94; letter-spacing:-0.02em; margin:0;">PyForge Steward</h1>
-    <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-steward · module pyforge.steward · console script <span data-fact="console_entry">steward</span> · spec-pyforge-steward <span data-fact="spec_capabilities">STEWRD-CAP-1..200</span> · owner of spec-pyforge-unifying-strategy, the Foundry Platform</div>
+    <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-steward · module pyforge.steward · console script <span data-fact="console_entry">steward</span> · spec-pyforge-steward <span data-fact="spec_capabilities">STEWRD-CAP-1..216</span> · owner of spec-pyforge-unifying-strategy, the Foundry Platform</div>
     <p style="max-width:1040px; font-size:20px; line-height:1.45; margin:20px 0 0; font-weight:500;">The estate the factory stands on. Mason ships an artifact and stops at the registry; Doctor observes and prescribes; <b>Steward deploys, provisions and operates</b> — engines and environments present before any pre-flight runs, services on a platform rather than artifacts on a shelf, credentials with a lifecycle instead of env vars with a habit, budgets as machine-readable ceilings, a BMAD core that upgrades repeatably, and the Foundry Platform — <span class="code">src/platform/</span> — that mounts every station under one interface, one session, one grammar, one event backbone and one query plane. <span style="color:var(--color-accent-700); font-weight:700;">Nothing the factory needs is missing, and nothing it no longer needs stays privileged. Wrap, never reimplement. Duties return evidence; they never exit.</span></p>
     <div style="display:flex; gap:8px; margin-top:22px; flex-wrap:wrap;">
       <span class="tag tag-outline code">pyforge steward &lt;duty&gt; &lt;verb&gt;</span>
@@ -111,15 +111,15 @@ table.tbl tr.hi td { background:#fbe4de; }
   <div style="display:grid; grid-template-columns:repeat(5,1fr); border-bottom:2px solid var(--color-divider);">
     <div style="padding:20px 20px 20px 0; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Stories done</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="stories_done_total">637/663</span> done</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="stories_done_total">670/1050</span> done</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Epics done</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="epics_done_total">156/166</span> done</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="epics_done_total">166/210</span> done</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Capabilities</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="caps_shipped">182</span> shipped · <span data-fact="caps_ready">17</span> ready</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="caps_shipped">201</span> shipped · <span data-fact="caps_ready">13</span> ready</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Package</div>
@@ -161,7 +161,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <div style="display:grid; grid-template-columns:1.25fr 1fr 1fr 1fr; gap:0;">
       <p style="font-size:17px; line-height:1.5; margin:0; padding-right:32px;">The Implementation view names <b>Deployment &amp; Operations</b> a first-class stage of the lifecycle, and it is where Privilege Drift lives. Left without an owner, an estate runs on habit: environments materialized from memory, a site published by whoever remembers the steps, keys in environment variables with no owner and no lifecycle. The Spec names the price of that gap: <span class="code">_http.py</span> attached the <span class="code">JFROG_API_KEY</span> auth header to <b>every outbound request regardless of host</b> until a human caught it, and a committed provider key needed git history rewritten and the key rotated. <b>The same fault both times — privilege that outlived its intended scope, caught after the fact.</b> Steward is the station that owns prevention.</p>
       <div style="border-left:2px solid var(--color-divider); padding:0 24px;">
-        <div class="bignum"><span data-fact="groundtruth_pixi_envs">36</span></div>
+        <div class="bignum"><span data-fact="groundtruth_pixi_envs">34</span></div>
         <div style="font-size:14px; line-height:1.4; margin-top:8px;">pixi environments in the estate — each materializable by name through <span class="code">steward provision --env</span>, with <span class="code">environment.yaml</span> held to <span class="code">pixi.toml</span> by <span class="code">provision --verify</span></div>
       </div>
       <div style="border-left:2px solid var(--color-divider); padding:0 24px;">
@@ -169,7 +169,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div style="font-size:14px; line-height:1.4; margin-top:8px;">tracked recipes in the estate — the shipped estate whose registry Mason stops at and whose platform, cluster and keys Steward starts from</div>
       </div>
       <div style="border-left:2px solid var(--color-divider); padding:0 0 0 24px;">
-        <div class="bignum" style="font-size:40px; padding-top:6px;"><span data-fact="bmad_core_version">7.2.1</span></div>
+        <div class="bignum" style="font-size:40px; padding-top:6px;"><span data-fact="bmad_core_version">7.3.0</span></div>
         <div style="font-size:14px; line-height:1.4; margin-top:8px;">the BMAD core the whole factory plans on — moved through <span class="code">steward upgrade bmad-core</span> with a report-only pre-flight, a review branch and one prove-landed verdict, never by a remembered installer incantation</div>
       </div>
     </div>
@@ -182,7 +182,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <span class="num">02</span>
       <h2>The duties — the contract at a glance</h2>
     </div>
-    <p class="lede">Steward is a thin CLI over tools the estate already has, in Warden's lean-package shape, never a reimplementation of Vault, Backstage, ArgoCD or Kubecost. Every capability carries a success criterion written to fail when it is absent and a marker on the Spec — <span data-fact="caps_shipped">182</span> shipped, <span data-fact="caps_ready">17</span> ready, <span data-fact="caps_retired">1</span> retired. The Spec reads <span data-fact="spec_status">in-progress</span>; the Dream reads <span data-fact="dream_status">specified</span>. The duties at the heart of the contract:</p>
+    <p class="lede">Steward is a thin CLI over tools the estate already has, in Warden's lean-package shape, never a reimplementation of Vault, Backstage, ArgoCD or Kubecost. Every capability carries a success criterion written to fail when it is absent and a marker on the Spec — <span data-fact="caps_shipped">201</span> shipped, <span data-fact="caps_ready">13</span> ready, <span data-fact="caps_retired">2</span> retired. The Spec reads <span data-fact="spec_status">in-progress</span>; the Dream reads <span data-fact="dream_status">specified</span>. The duties at the heart of the contract:</p>
     <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:2px solid var(--color-divider); border-left:2px solid var(--color-divider);">
       <div style="border-right:2px solid var(--color-divider); border-bottom:2px solid var(--color-divider); padding:14px 16px; background:var(--color-accent-100);">
         <div style="display:flex; gap:6px; align-items:center;"><span style="font-size:11px; font-weight:800; color:var(--color-accent-700);">CAP-1</span><span class="chip ok">keys</span></div>
@@ -402,7 +402,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <p class="lede">The station is the post, not the person: each is a lifecycle stage plus its independent verdict, under the doctrine's sharpest line — <b>the hand that builds is never the gate that judges.</b> Steward is the estate every other station stands on, and the owner of Foundry Platform, the host that mounts them. Chips show each station's initiative in the ticket tree, stories done over stories total.</p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;">
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">01 · The Proclaimer</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="herald_stories_done_total">210/214</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">01 · The Proclaimer</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="herald_stories_done_total">214/219</span></span></div>
         <h3>Herald</h3>
         <div class="role">Visual Media Engine &amp; System Messenger</div>
         <div class="motto">"Capture the dream. Illustrate the telemetry. Proclaim the release."</div>
@@ -410,15 +410,15 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">herald deck sync-all · deck currency · progress · success · notice · scheduler</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">614/624</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">628/638</span></span></div>
         <h3>Marshal</h3>
         <div class="role">Autonomous Build Factory Supervisor &amp; BMAD Orchestrator</div>
         <div class="motto">"Enforce the spec. Guard the boundaries. Run the line."</div>
         <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">The one owner of execution: turns a Spec into validated code through gated story loops. The seam with Steward is explicit — Marshal owns the build line and its loop homes (<span class="code">marshal init</span> makes one; Steward's <span class="code">provision --runner</span> reports and points at it), Steward owns the estate the line runs on. Marshal's run state publishes to a supervisor on the platform Steward deploys.</p>
-        <div class="verbs code">marshal factory dispatch · factory spin · gate evaluate · context retrieve · status</div>
+        <div class="verbs code">marshal factory dispatch · factory drain · gate evaluate · context retrieve · status</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">03 · The Navigator</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="atlas_stories_done_total">177/183</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">03 · The Navigator</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="atlas_stories_done_total">192/198</span></span></div>
         <h3>Atlas</h3>
         <div class="role">Dependency Mapper &amp; Data Pipeline Architect</div>
         <div class="motto">"Chart the dependencies. Map the world. Define the floor."</div>
@@ -426,7 +426,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">pyforge atlas run · package · ipython</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">04 · The Guardian</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="warden_stories_done_total">101/103</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">04 · The Guardian</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="warden_stories_done_total">105/105</span></span></div>
         <h3>Warden</h3>
         <div class="role">Multi-Axis Dependency Compliance Gate</div>
         <div class="motto">"Halt the threat. Clear the axes. Protect the perimeter."</div>
@@ -434,7 +434,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">warden scan · scan --self-check</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">05 · The Artisan Builder</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="mason_stories_done_total">149/155</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">05 · The Artisan Builder</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="mason_stories_done_total">151/156</span></span></div>
         <h3>Mason</h3>
         <div class="role">Package &amp; Release Craftsman</div>
         <div class="motto">"We forge the blocks. We bind the environment. We ship the structure."</div>
@@ -442,7 +442,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">mason recipe build · package ship · environment lock · self-check</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">06 · The Physician</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="doctor_stories_done_total">244/250</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">06 · The Physician</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="doctor_stories_done_total">268/270</span></span></div>
         <h3>Doctor</h3>
         <div class="role">Ecosystem Health &amp; Diagnostics Officer</div>
         <div class="motto">"Check the vitals. Diagnose the fault. Keep the ecosystem alive."</div>
@@ -450,7 +450,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">doctor check · monitor · diagnose · backlog-intake · flags</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">07 · The Chronicler</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="scribe_stories_done_total">101/106</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">07 · The Chronicler</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="scribe_stories_done_total">116/183</span></span></div>
         <h3>Scribe</h3>
         <div class="role">Knowledge Curator &amp; Team Memory Keeper</div>
         <div class="motto">"Capture the decision. Keep the graph. Answer from memory."</div>
@@ -458,7 +458,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">scribe capture · recall · graph compile · catalog bmad-estate</div>
       </div>
       <div class="station me">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">637/663</span> · <span data-fact="steward_epics_done_total">156/166</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">670/1050</span> · <span data-fact="steward_epics_done_total">166/210</span></span></div>
         <h3>Steward</h3>
         <div class="role">Platform, Deployment &amp; Operations Officer</div>
         <div class="motto">"Provision the line. Hold the keys. Keep the lights on."</div>
@@ -466,7 +466,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">steward <span data-fact="steward_verbs">keys, deploy, provision, budget, sync, workspace, upgrade, suite, init, shell-init, setup, initrepo, validate-fast, restore, revoke, track, guards, cutover, ledger-query, catalog, measure, load, passport, glass, quarantine, session, estate, ci, pages, preflight</span></div>
       </div>
     </div>
-    <div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:24px; align-items:baseline;"><span><b>Fleet, from the ticket tree:</b> <span data-fact="fleet_stories_done_total">2233/2298</span> stories and <span data-fact="fleet_epics_done_total">623/655</span> epics done across the guild-roster stations — each read from its plan's status, never a regex, never a prior poster.</span><span class="muted" style="white-space:nowrap;">epics: herald <span data-fact="herald_epics_done_total">73/75</span> · marshal <span data-fact="marshal_epics_done_total">132/138</span> · atlas <span data-fact="atlas_epics_done_total">52/57</span> · warden <span data-fact="warden_epics_done_total">37/38</span> · mason <span data-fact="mason_epics_done_total">48/52</span> · doctor <span data-fact="doctor_epics_done_total">82/84</span> · scribe <span data-fact="scribe_epics_done_total">43/45</span></span></div>
+    <div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:24px; align-items:baseline;"><span><b>Fleet, from the ticket tree:</b> <span data-fact="fleet_stories_done_total">2381/2856</span> stories and <span data-fact="fleet_epics_done_total">656/741</span> epics done across the guild-roster stations — each read from its plan's status, never a regex, never a prior poster.</span><span class="muted" style="white-space:nowrap;">epics: herald <span data-fact="herald_epics_done_total">75/76</span> · marshal <span data-fact="marshal_epics_done_total">134/141</span> · atlas <span data-fact="atlas_epics_done_total">54/59</span> · warden <span data-fact="warden_epics_done_total">39/39</span> · mason <span data-fact="mason_epics_done_total">49/53</span> · doctor <span data-fact="doctor_epics_done_total">87/89</span> · scribe <span data-fact="scribe_epics_done_total">48/70</span></span></div>
   </section>
 
   <!-- 06 · THE DUTIES ON THE FLOOR -->
@@ -675,7 +675,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <tr><td><b>Pre-flight</b></td><td>Doctor</td><td>the engines Doctor checks are the engines Steward provisioned; an unscoped credential Doctor finds becomes a Steward fix</td><td><span class="code">doctor check --env --engines --bmad-core</span></td><td><span class="code">pyforge-doctor</span> (SKF)</td></tr>
         <tr><td><b>Capture</b></td><td>Herald</td><td>none in the loop; Herald's decks and boards publish on the Pages site Steward deploys</td><td>—</td><td><span class="code">pyforge-herald</span> (SKF)</td></tr>
         <tr><td><b>Spec → stories</b></td><td>Marshal · BMAD team</td><td>the planning chain runs on the BMAD core Steward keeps current and the suite whose pipeline truth it reports</td><td><span class="code">steward suite pipeline-truth</span></td><td><span class="code">bmad-agent-po</span></td></tr>
-        <tr><td><b>Build</b></td><td>Marshal (bmad-loop, bmad-build-auto)</td><td>loop homes are Marshal's (<span class="code">marshal init</span>); scratch worktrees for hand-driven work are Steward's; the two never overlap by ratified seam</td><td><span class="code">steward workspace start · status · clean</span></td><td><span class="code">bmad-build-auto</span> · <span class="code">bmad-review</span></td></tr>
+        <tr><td><b>Build</b></td><td>Marshal (factory dispatch, bmad-agent-dev)</td><td>loop homes are Marshal's (<span class="code">marshal init</span>); scratch worktrees for hand-driven work are Steward's; the two never overlap by ratified seam</td><td><span class="code">steward workspace start · status · clean</span></td><td><span class="code">bmad-agent-dev</span> · <span class="code">bmad-review</span></td></tr>
         <tr><td><b>Map</b></td><td>Atlas</td><td>Atlas owns the query-plane engine; the plane itself is a Foundry Platform capability Steward owns</td><td>Foundry Platform's query plane</td><td><span class="code">pyforge-atlas</span> (SKF)</td></tr>
         <tr><td><b>Audit</b></td><td>Warden</td><td>deploy profiles register as plugins on Warden's hook spec; a deploy pins a digest with a recorded verdict</td><td><span class="code">pyforge.core.hooks</span> · <span class="code">deploy_profile</span></td><td><span class="code">pyforge-warden</span> (SKF)</td></tr>
         <tr><td><b>Ship</b></td><td>Mason</td><td>the registry is where Mason stops and Steward starts; a PyPI-only platform dependency is scheduled as Mason's feedstock work</td><td>—</td><td><span class="code">conda-forge-expert</span></td></tr>
@@ -719,7 +719,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="relaystep"><span class="relaynum">✓</span><div><b>Provision · Steward</b> — every named environment present, the sync gate green, the BMAD core at its intended version and proven landed. <span class="code">steward provision --env · validate-fast · upgrade prove-landed</span></div></div>
         <div class="relaystep"><span class="relaynum">1</span><div><b>Pre-flight · Doctor</b> — toolchain and environment verified healthy on the estate Steward stood up; a missing engine fails in the first seconds. <span class="code">doctor check --env --engines</span></div></div>
         <div class="relaystep"><span class="relaynum">2</span><div><b>Capture · Herald</b> — the Dream and the station's present state become its deck family, refreshed from tracked sources. <span class="code">herald deck sync-all</span></div></div>
-        <div class="relaystep" style="border-bottom:none;"><span class="relaynum">3</span><div><b>Build · Marshal</b> — one story from its Spec through a gated, journaled run on a loop home it owns. <span class="code">marshal factory dispatch</span></div></div>
+        <div class="relaystep" style="border-bottom:none;"><span class="relaynum">3</span><div><b>Build · Marshal</b> — one story from its Spec through a gated, journaled run in a fresh worktree it owns. <span class="code">marshal factory dispatch</span></div></div>
       </div>
       <div>
         <div class="relaystep"><span class="relaynum">4</span><div><b>Map · Atlas — Audit · Warden</b> — the factory-intelligence pipelines, then the multi-axis compliance scan; the one PR gate. <span class="code">pyforge atlas run</span> · <span class="code">warden scan</span></div></div>
@@ -804,9 +804,9 @@ table.tbl tr.hi td { background:#fbe4de; }
         <tr><td><b>Configuration</b></td><td><span class="code">.steward/</span> — <span class="code">budget.yaml</span> · <span class="code">keys-inventory.yaml</span> · <span class="code">*.age</span> · <span class="code">sync-config.example.yaml</span> · <span class="code">repo-sets.example.yaml</span></td><td>tracked, repo-root, per-kind — never a blanket glob that would silently absorb a stray file dropped into the one directory designated for credential material</td><td>the Spec's own <span class="code">surface:</span> list</td></tr>
         <tr><td><b>Build</b></td><td>hatchling · pixi-build-python</td><td>wheel, sdist and <span class="code">.conda</span> from one <span class="code">pyforge-steward-build</span> task, composed of its conda and dist builds</td><td><span class="code">pixi.toml</span> tasks</td></tr>
         <tr><td><b>Tests</b></td><td>pytest · unit, meta, fixtures</td><td>meta-tests pin the doctrine: no <span class="code">sys.exit</span> in a duty, <span class="code">main()</span> the sole exit owner, the pin pair in sync, the five-tier structural check over the whole roster, the manifest-sync invariant; the keys suite covers every CAP-1 sub-claim including "never a raw value"</td><td><span class="code">pyforge-steward-test</span></td></tr>
-        <tr class="hi"><td><b>The estate it keeps</b></td><td>BMAD core <span data-fact="bmad_core_version">7.2.1</span> · bmad-loop <span data-fact="bmad_loop_version">0.12.0</span> · conda-forge-expert <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="groundtruth_pixi_envs">36</span> pixi environments · <span data-fact="recipes_count">8075</span> recipes</td><td>the core <span class="code">upgrade bmad-core</span> moves and <span class="code">prove-landed</span> verifies; the loop whose homes <span class="code">prove-landed</span> refreshes; the skill whose meta-tests are one of its gates; the environments <span class="code">provision</span> materializes; the shipped estate the platform serves</td><td><span class="code">pixi.lock</span> · skill frontmatter · <span class="code">bmad-groundtruth</span></td></tr>
+        <tr class="hi"><td><b>The estate it keeps</b></td><td>BMAD core <span data-fact="bmad_core_version">7.3.0</span> · bmad-loop <span data-fact="bmad_loop_version">0.13.2</span> · conda-forge-expert <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="groundtruth_pixi_envs">34</span> pixi environments · <span data-fact="recipes_count">8075</span> recipes</td><td>the core <span class="code">upgrade bmad-core</span> moves and <span class="code">prove-landed</span> verifies; the loop whose homes <span class="code">prove-landed</span> refreshes; the skill whose meta-tests are one of its gates; the environments <span class="code">provision</span> materializes; the shipped estate the platform serves</td><td><span class="code">pixi.lock</span> · skill frontmatter · <span class="code">bmad-groundtruth</span></td></tr>
         <tr><td><b>The platform it deploys</b></td><td><span class="code">src/platform/</span> — Django + Wagtail + HTMX on one ASGI · Celery · PostgreSQL + Redis + Kubernetes · a Helm chart with an OpenShift overlay · a Containerfile · Liquibase for governed DDL</td><td>the Foundry Platform host: cookiecutter-django with a FastAPI seam, OIDC through <span class="code">django-allauth</span>, agent-runtime engines as a pluggable app and a sidecar, egress-blocked by a failing check, its app role provably unable to alter its own schema</td><td><span class="code">src/platform/deploy/</span> · <span class="code">pyproject.toml</span> under the platform</td></tr>
-        <tr><td><b>Intelligence it reads</b></td><td>cf_atlas schema <span data-fact="groundtruth_schema_version">29</span> · <span data-fact="groundtruth_atlas_phases">22</span> atlas phases · <span data-fact="groundtruth_mcp_tools">46</span> MCP tools</td><td>the ground truth <span class="code">bmad-groundtruth</span> reports; the surfaces Foundry Platform mounts behind one session, and its query plane</td><td><span class="code">pixi run -e pyforge-guild bmad-groundtruth</span></td></tr>
+        <tr><td><b>Intelligence it reads</b></td><td>conda_forge_atlas schema <span data-fact="groundtruth_schema_version">29</span> · <span data-fact="groundtruth_atlas_phases">22</span> atlas phases · <span data-fact="groundtruth_mcp_tools">46</span> MCP tools</td><td>the ground truth <span class="code">bmad-groundtruth</span> reports; the surfaces Foundry Platform mounts behind one session, and its query plane</td><td><span class="code">pixi run -e pyforge-guild bmad-groundtruth</span></td></tr>
       </tbody>
     </table>
   </section>
@@ -825,7 +825,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <tr><td>Know whether this machine is ready for desktop, container or pod work</td><td><span class="code">pyforge steward init --profile desktop</span></td><td>one verdict per profile; each failing check with its remedy and who may run it</td><td>no — read-only</td></tr>
         <tr><td>Materialize one named pixi environment</td><td><span class="code">pyforge steward provision --env &lt;name&gt;</span></td><td><span class="code">pixi install -e</span> verbatim; an invalid name lists every real one</td><td>yes — the environment only</td></tr>
         <tr class="hi"><td>Know whether <span class="code">environment.yaml</span> still matches <span class="code">pixi.toml</span></td><td><span class="code">pyforge steward provision --verify</span></td><td>the PR CI sync gate's own verdict; non-zero on drift</td><td>no — the gate CI enforces, one verb away</td></tr>
-        <tr><td>Make a loop home for a story</td><td><span class="code">marshal init &lt;slug&gt;</span> — <b>not</b> Steward</td><td>worktree plus marker and symlink agreement plus the never-write proof; Steward's <span class="code">--runner</span> only points here</td><td>Marshal's, by ratified seam</td></tr>
+        <tr><td>Make a loop home for a story</td><td><span class="code">marshal init &lt;slug&gt;</span> — <b>not</b> Steward</td><td>worktree and branch bound to its station, plus the never-write proof; Steward's <span class="code">--runner</span> only points here</td><td>Marshal's, by ratified seam</td></tr>
         <tr><td>A scratch worktree for hand-driven work</td><td><span class="code">pyforge steward workspace start · ls · status · clean</span></td><td>own-worktrees-only bookkeeping; archive-not-delete</td><td>yes — own entries only</td></tr>
         <tr class="hi"><td>Publish the Pages site</td><td><span class="code">pyforge steward pages build</span>, then <span class="code">pyforge steward pages deploy</span></td><td>the board's input written and checked; one named workflow run; an unchanged tree deploys nothing</td><td>the live site, through the workflow</td></tr>
         <tr><td>Know which credential is attached without a host scope</td><td><span class="code">doctor check --env</span>, then <span class="code">pyforge steward keys audit --drift</span></td><td>Doctor's finding; Steward's proof the pattern stays closed against the fixed delegate</td><td>no</td></tr>
@@ -957,7 +957,7 @@ table.tbl tr.hi td { background:#fbe4de; }
           <li>Machine readiness by profile, the session check and the deferred-preflight catch-up; scratch worktrees that never touch a loop home</li>
           <li>Foundry Platform — one interface, a portal per station on one session, service faces, the grammar, events, governed DDL, flags, run state, the query plane</li>
           <li>SKF content skill, station persona, the <span class="code">/stations/steward/</span> portal and MCP face</li>
-          <li>Spec <span data-fact="caps_shipped">182</span> shipped · <span data-fact="caps_ready">17</span> ready; ticket tree <span data-fact="stories_done_total">637/663</span> stories · <span data-fact="epics_done_total">156/166</span> epics</li>
+          <li>Spec <span data-fact="caps_shipped">201</span> shipped · <span data-fact="caps_ready">13</span> ready; ticket tree <span data-fact="stories_done_total">670/1050</span> stories · <span data-fact="epics_done_total">166/210</span> epics</li>
         </ul>
       </div>
       <div class="card">
@@ -990,7 +990,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <div class="xp" style="font-weight:900; font-size:52px; line-height:1.02; letter-spacing:-0.015em; margin-top:14px; max-width:1000px;">Provision the line. Hold the keys. Keep the lights on.</div>
     <p style="font-size:18px; line-height:1.5; margin:18px 0 0; max-width:960px; opacity:0.94;">Nothing the factory needs is missing — and nothing it no longer needs stays privileged. Engines before the run; the service, its keys and its ceiling after the ship; one Foundry Platform mounting every station under one interface, one session, one grammar, one event backbone and one query plane. Wrapped, never reimplemented. Reconciled, never remembered. Evidence returned, never an exit. The Provisioner holds the estate; the hands that build stand on it.</p>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:36px; padding-top:20px; border-top:2px solid var(--color-bg); font-size:13px; font-weight:600;">
-      <span><b>PyForge Steward</b> · steward chain · <span class="code">spec-pyforge-steward</span> · <span data-fact="spec_capabilities">STEWRD-CAP-1..200</span> · <span class="code">spec-pyforge-unifying-strategy</span> · <span class="code">pyforge-steward</span> <span data-fact="package_version">0.1.0</span> · as of <span data-fact="tree_commit_date">2026-12-19</span></span>
+      <span><b>PyForge Steward</b> · steward chain · <span class="code">spec-pyforge-steward</span> · <span data-fact="spec_capabilities">STEWRD-CAP-1..216</span> · <span class="code">spec-pyforge-unifying-strategy</span> · <span class="code">pyforge-steward</span> <span data-fact="package_version">0.1.0</span> · as of <span data-fact="tree_commit_date">2026-12-26</span></span>
       <span>docs/dreams/pyforge-steward.md · <span class="code">src/shared/packages/pyforge-steward/</span> · <span class="code">src/platform/</span> · PyForge Guild · Dream to Code</span>
     </div>
   </section>

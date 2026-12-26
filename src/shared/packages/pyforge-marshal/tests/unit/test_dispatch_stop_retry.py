@@ -429,7 +429,7 @@ def test_load_station_deps_graph_returns_empty_when_the_initiative_holds_no_brea
 
 
 def test_load_station_deps_graph_reads_each_tickets_after_from_the_ticket_tree(tmp_path: Path) -> None:
-    """Steward Story 165.9: the in-flight guard's graph is the ticket tree's ``after``, never a v6 ``epics.md``."""
+    """Steward Story 165.9: the in-flight guard's graph is the ticket tree's ``after``."""
     from pyforge.testing_kit.ticket_store import Entry, Epic, Initiative, build_store
 
     from pyforge.marshal.cli.dispatch import _load_station_deps_graph

@@ -15,13 +15,12 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_devin.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py'
   - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-the-devin-dispatch-profile-launches-the-installe-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-an-antigravity-dispatch-profile-launches-agy-onc-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-a-codex-dispatch-profile-launches-codex-once-its-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-session-hook-reaches-every-first-class-harne/tickets/story-the-session-hook-covers-devin-and-devin-gets-a-t-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
 warnings: []
@@ -105,7 +104,7 @@ refuses until recorded).
 - Never guess an argv, a model map or an authcheck pattern.
 - Never write a user setting of Devin except a D38 trust entry, and never change the `[workspace_trust]` schema
   without the operator's ruling.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -204,7 +203,7 @@ the one attended step.
   Story): the surface names the tracked skill version directory, not the `active` link, which marshal's surface gate
   (`MRS-GATE-007`) cannot match, and every command carries `--frozen`. Nothing is implemented.
 
-## Criteria from v6 epics.md (Story 136.6)
+## Criteria (Story 136.6)
 
 As an operator who dispatches stories unattended,
 I want marshal's Devin profile corrected from the installed Devin CLI before steward records its hook,
@@ -213,13 +212,12 @@ So that the record MARSHL-CAP-306's gate reads admits a launch someone has seen 
 **Type:** fix • **Effort:** S • **Deps:** the operator's install and sign-in of the Devin CLI (the act steward Story 158.5 names) unblocks it; Story 136.2 (the `[workspace_trust]` table, if Devin needs it); steward Story 158.5, blocked on the same act, depends on this Story and then writes the record into this profile; their own PR, not the Phase 3 PR (D37), hand order 136.6 then 158.5's record • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-306 and MARSHL-CAP-165 (realized, no text change); FR-255 (realized); AD-19 and AD-27 as written; no CAP or FR minted
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: it corrects a stub profile that MARSHL-CAP-306's gate already refuses until recorded)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/devin.toml`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_devin.py` (new), `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py`, `.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md` (the tracked version directory `active` names)
-**Spec:** `planning-artifacts/specs/spec-136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli.md`
 **Given** `devin.toml` is a declared stub from 2026-08-27 with a guessed argv and `verified = false`; steward Story 158.5 writes its hook record and leaves argv and `verified` to marshal, which no marshal Story corrected (Fable review of `5018d3cb6f`, C9); the Devin CLI is not on this machine (D31).
 **When** the operator installs and signs in the Devin CLI, and the profile's argv and authcheck are corrected from the installed CLI's help and a live probe, with no hook record; a Devin trust store, if it has one, follows D38 or stops for the operator.
 **Then** `--harness devin` refuses with `MRS-DISP-003`, its skip reading `MRS-DISP-068`, until 158.5's record lands. A preference `[devin, cursor]` resolves `cursor`. With a fixture record, the walk reaches `devin`'s binary check. The rendered launch carries the prompt once, last.
 **And** an attended live smoke in a fresh worktree is recorded only as observed, `verified` follows it, and marshal's suites and `lint-types` exit 0.
 **Status:** blocked (D31: the Devin CLI is not on this machine; unblocks when the operator installs it, so `devin --version` exits 0 from the host `PATH`, and signs it in, the act steward 158.5 names; lands later in its own PR with 158.5, D37)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-255` (FR-255). Restored: `MARSHL-REQ-255` from `archive-v6/epics.md` line 12716 (Story 136.6's `**FR/AD:**` line: `FR-255`).
+The entry covers `MARSHL-REQ-255` (FR-255).

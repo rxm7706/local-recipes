@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-1-the-actuator-resolves-the-lowest-osv-fixed-release-the-estate-s-solver-accepts"
+ledger_key = "14-1-the-actuator-resolves-the-lowest-osv-fixed-release-the-estate-s-solver-accepts"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
 after = ["14.1"]
 hitl = false
 risk = "low"
-v6_key = "14-2-the-actuator-edits-the-manifest-and-re-solves-the-lock-in-a-throwaway-copy"
+ledger_key = "14-2-the-actuator-edits-the-manifest-and-re-solves-the-lock-in-a-throwaway-copy"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
 after = ["14.2"]
 hitl = false
 risk = "low"
-v6_key = "14-3-the-actuator-opens-the-fix-as-a-draft-pr-on-an-estate-repo"
+ledger_key = "14-3-the-actuator-opens-the-fix-as-a-draft-pr-on-an-estate-repo"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-4-the-default-solver-shares-the-manifest-edit-path-and-is-bounded"
+ledger_key = "14-4-the-default-solver-shares-the-manifest-edit-path-and-is-bounded"

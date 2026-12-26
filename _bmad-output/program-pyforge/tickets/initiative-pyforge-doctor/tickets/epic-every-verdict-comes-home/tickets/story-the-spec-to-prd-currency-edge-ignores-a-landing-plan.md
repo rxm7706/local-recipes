@@ -20,7 +20,7 @@ updated: 2026-10-07T13:42
 **Problem:** every landing on a station whose PRD is more than 2 days old reds `chain-currency`, though no requirement
 moved.
 
-- **The predicate.** The chain audit dates a station Spec's stage from two files, `SPEC.md` and the sibling
+- **The predicate.** The chain audit dates a station Spec's stage from two files, the initiative ticket and the sibling
   `.memlog.md` (`scripts/fleet_scan.py` `_stage_globs`, about :1849-:1854), taking the later `updated` of the two
   (`_stage_dates`). Each file's date follows the strict precedence in `_artifact_dates`: frontmatter `updated:` first.
   `_currency` then fires `feeds spec→prd` when that date is more than `_FEEDS_GRACE_DAYS = 2` days past the PRD's
@@ -52,7 +52,7 @@ moved.
   unchanged). Otherwise the latest commit date among its contract entry lines, read with `git blame` against the judged
   tree; a line not yet committed dates to the run date. When `git blame` cannot read the file (no git, an untracked
   file, a failed call), the frontmatter `updated:` (today's reading).
-- The Spec's **contract date** is the later of `SPEC.md`'s date (`_artifact_dates`, unchanged) and the memlog's
+- The Spec's **contract date** is the later of the initiative ticket's date (`_artifact_dates`, unchanged) and the memlog's
   contract date. The `("spec", "prd")` pair in `_currency` compares the PRD with it. Nothing else reads it.
 - The spec stage's `updated` (`updatedAt` on the board, `behind-code`, shelf life, `backfilled`) is unchanged, as are the
   2-day grace, the strict precedence for every other artifact, every other feeds edge and the sweep's exit codes.
@@ -74,7 +74,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Acceptance Criteria
 
-- Given a fixture chain whose PRD is dated 2026-10-03, whose `SPEC.md` is dated 2026-09-28, and whose memlog's contract
+- Given a fixture chain whose PRD is dated 2026-10-03, whose the initiative ticket is dated 2026-09-28, and whose memlog's contract
   entries were committed on 2026-10-04 or earlier, followed by an `(event) Surface reconcile 2026-10-07 …` entry with
   frontmatter `updated: 2026-10-07T09:00` When `_currency` runs for 2026-10-07 Then there is no `feeds spec→prd`
   finding.
@@ -84,13 +84,13 @@ Type / Effort / Deps: fix / S / —.
   surface reconcile When `_currency` runs Then `feeds spec→prd` fires, naming the 2026-10-07 date.
 - Given the same fixture with an uncommitted `(decision)` entry before the trailing surface reconcile When `_currency`
   runs Then `feeds spec→prd` fires.
-- Given `SPEC.md` re-derived with `updated: 2026-10-07` and only bookkeeping entries after 2026-10-03 When `_currency`
+- Given the initiative ticket re-derived with `updated: 2026-10-07` and only bookkeeping entries after 2026-10-03 When `_currency`
   runs Then `feeds spec→prd` fires.
 - Given a memlog whose last entry is a contract entry When `_currency` runs Then the edge reads the frontmatter
   `updated:` exactly as today.
 - Given a fixture tree that is not a git checkout When `_currency` runs Then the memlog's date is its frontmatter
   `updated:`, exactly as today.
-- Given code whose date is later than `SPEC.md`'s and a same-day trailing surface reconcile, on a chain whose Dream is
+- Given code whose date is later than the initiative ticket's and a same-day trailing surface reconcile, on a chain whose Dream is
   not `realized` When `_currency` runs Then `behind-code` for the spec stage reads as it does today (no new finding).
 - Given the live tree and a station whose PRD is more than 2 days old When a surface-reconcile entry is appended to
   its Spec memlog and `python scripts/chain_currency_sweep_check.py --project <station>` runs Then it reads current
@@ -116,7 +116,7 @@ Type / Effort / Deps: fix / S / —.
   shelf life or `backfilled`.
 - Never widen the bookkeeping class beyond the two openings above (a story mint, a correction or a validation pass is a
   contract entry here); widening it is a separate ruling.
-- Never edit a station's memlog, `SPEC.md`, PRD, spine or epics to make a finding pass, and never bump an `updated:`
+- Never edit a station's memlog, the initiative ticket, PRD, spine or epics to make a finding pass, and never bump an `updated:`
   without a reconcile (DOCTOR-CAP-24).
 - Never change `_bmad/scripts/memlog.py`: it is installer-owned BMAD code.
 - Never import `pyforge.marshal` or `pyforge.doctor` from `scripts/fleet_scan.py`; never change the sweep's exit codes.
@@ -131,7 +131,7 @@ Type / Effort / Deps: fix / S / —.
 | a `(decision)` committed 2026-10-07, then a surface reconcile | fires (2026-10-07) |
 | a `(capability)` not yet committed, then a surface reconcile | fires (run date) |
 | last entry a contract entry, `updated:` 2026-10-07 | fires, as today |
-| `SPEC.md` `updated:` 2026-10-07, only bookkeeping after 2026-10-03 | fires |
+| the initiative ticket `updated:` 2026-10-07, only bookkeeping after 2026-10-03 | fires |
 | no git (fixture tree), `updated:` 2026-10-07 | fires, as today |
 | an `(event)` about a surface that does not begin `Surface reconcile` (for example `(event) 2026-10-05 spec-surface: …`) | a contract entry: dates as today |
 
@@ -145,7 +145,7 @@ Type / Effort / Deps: fix / S / —.
 - Ledger key: `6-13-the-spec-to-prd-currency-edge-ignores-a-landing-s-memlog-bookkeeping`.
 - Ledger status at mint: `backlog`.
 - Deps: —.
-- Dispatch note: Epic 6's `[epic_surfaces]` entry in `planning-artifacts/marshal-policy.toml` admits only the default
+- Dispatch note: Epic 6's `[epic_surfaces]` entry in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/marshal-policy.toml` admits only the default
   surface. A Marshal dispatch needs `scripts/fleet_scan.py`, the runbook and the co-governor memlogs admitted first
   (that file is governed by `spec-pyforge-marshal`), or the story lands by hand, as 6.12 and 27.6 did.
 - Minted 2026-10-07 with Story 34.6, in one chain commit.
@@ -195,7 +195,7 @@ Verification:
 - Atlas probe: append Surface reconcile then `chain_currency_sweep_check.py --project pyforge-atlas` — exit 0 (probe memlog restored)
 - `python scripts/spec_surface_reconcile.py` — exit 0
 
-## Criteria from v6 epics.md (Story 6.13)
+## Criteria (Story 6.13)
 
 As the operator who hand-cascaded the herald, doctor, steward and warden PRDs on 2026-10-07 so that landings with no requirement change could pass `pr-preflight`,
 I want the `spec → prd` feeds edge to date the Spec by its contract, not by the surface-reconcile and landing entries every landing appends to its memlog,
@@ -204,13 +204,12 @@ So that a landing reds `chain-currency` only when the Spec's contract moved past
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-20, DOCTOR-CAP-21 (← spec-chain-currency-sweep CAP-1, CAP-2); FR-15 (Story 6.5, the chain-layers audit's staleness checkpoint) • reopens Epic 6 (Story 41.5) • Dream 2026-10-07 (detector gaps)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `scripts/fleet_scan.py` (the `spec` stage's memlog date as the `("spec", "prd")` pair reads it, about :1849-:1854 and :2112-:2135; governed by `spec-pyforge-marshal`), `src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_currency_feeds.py` (fixtures; it loads the real `scripts/fleet_scan.py`), `_bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md` (§ *The audit mechanics you must not fight*, one line)
-**Spec:** `planning-artifacts/specs/spec-6-13-the-spec-to-prd-currency-edge-ignores-a-landing-s-memlog-bookkeeping.md`
 **Given** a station whose PRD is dated three or more days before today and whose Spec memlog's last entry is a bookkeeping entry, an `(event)` or `(event by <anyone>)` entry whose text begins `Surface reconcile` or `Story <N>.<M> landed`, as every landing writes (measured on `966b166f76`: one such append to atlas's memlog turns `chain_currency_sweep_check.py --project pyforge-atlas` from exit 0 to exit 1)
 **When** the chain audit dates the Spec for the `spec → prd` edge
-**Then** it reads the Spec's contract date: the newer of `SPEC.md`'s date and the memlog's newest contract entry (any entry that is not bookkeeping), the memlog's frontmatter `updated:` when its last entry is a contract entry, and otherwise the commit date `git blame` gives the newest contract entry line at the judged tree (an uncommitted line dates to the run date); so the fixture reads current, while a `(capability)`, `(decision)` or other contract entry, or a re-derived `SPEC.md`, dated more than 2 days past the PRD still fires `feeds spec→prd`
+**Then** it reads the Spec's contract date: the newer of the initiative ticket's date and the memlog's newest contract entry (any entry that is not bookkeeping), the memlog's frontmatter `updated:` when its last entry is a contract entry, and otherwise the commit date `git blame` gives the newest contract entry line at the judged tree (an uncommitted line dates to the run date); so the fixture reads current, while a `(capability)`, `(decision)` or other contract entry, or a re-derived the initiative ticket, dated more than 2 days past the PRD still fires `feeds spec→prd`
 **And** a memlog `git blame` cannot read falls back to its frontmatter `updated:` (today's reading); the spec stage's displayed date, `behind-code`, shelf life, `backfilled`, the 2-day grace, every other feeds edge and the sweep's exit codes `{0, 1, 2}` are unchanged; the runbook's audit mechanics name the rule; treating every entry as a contract entry fails the new fixture (mutation)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 867: Story 6.13's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

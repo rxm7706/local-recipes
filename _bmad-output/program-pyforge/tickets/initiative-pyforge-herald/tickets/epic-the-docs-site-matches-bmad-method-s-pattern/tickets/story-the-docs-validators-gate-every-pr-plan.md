@@ -66,7 +66,6 @@ Architecture: AD-21.
 Ledger key: `27-4-the-docs-validators-gate-every-pr`.
 Ledger status at mint: `backlog`.
 Deps: S-27.2 (the reshaped `docsite-check.yml`, already path-filtered on `docs/**` and `docs-site/**`, that this extends), S-27.3 (the map check the sidebar task runs). Amended 2026-09-27 (D8): no Epic 27 story runs `pages-check` in `pr-preflight` except 27.5; this story's own leg, `docs-site-validate`, is node-only.
-Minted 2026-09-27 from `epics.md` so `marshal factory dispatch` can resolve this spec.
 
 ## Epic excerpt
 
@@ -130,7 +129,7 @@ Verification: `pixi run -e site docs-site-validate` exit 0; `pyforge-herald-test
 
 Memlog reconcile (Story 27.4): **spec-pyforge-herald** — `.github/workflows/docsite-check.yml`, `docs-site/scripts/package.json`, `docs-site/scripts/sidebar_from_map.py`, `pixi.toml`, `src/shared/packages/pyforge-herald/tests/meta/test_docs_site_validators.py`, `docs/dreams/README.md`, `docs/dreams/archive/pyforge-unifying-strategy-2026-08-23-topology.md`, `docs/how-to/disaster-recovery.md`, `docs/how-to/ocp-cluster-bringup.md`, `docs/how-to/restore-operations.md`, `docs/index.md`, `docs/reference/README.md`, `docs/reference/conda-forge-packaging-inventory-operations_replay.md`. **spec-pyforge-doctor** — `docs/how-to/antigravity-developer-startup.md`, `docs/how-to/feedstock-platform-expansion.md`, `docs/tutorials/getting-started.md`, `docs/map.yaml`, `docs/MAP.md`.
 
-## Criteria from v6 epics.md (Story 27.4)
+## Criteria (Story 27.4)
 
 As a reviewer,
 I want upstream's link and sidebar validators to run on every PR that touches the docs, and locally in `pr-preflight`,
@@ -144,6 +143,6 @@ So that a dead link or a broken sidebar order cannot merge while every gate is g
 **And** `docsite-check.yml` runs the validators on a PR that touches `docs/**`; `pr-preflight` carries the leg; the vendored validators are byte-identical to the recorded upstream commit; `test_docs_site_validators.py` passes in `pyforge-herald-test`; the fixed pages keep `docs-currency-check` and `docs-map-hygiene-check` free of new findings
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-32` (FR-8.4). Restored on the evidence of `archive-v6/epics.md` line 1064, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-52 (FR-8.4; D5, D6); AD-21
+The entry covers `HERALD-REQ-32` (FR-8.4).

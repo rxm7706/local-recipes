@@ -9,25 +9,24 @@ story: 25-8-the-living-factory-docs-are-re-grounded-and-the-drift-baseline-is-st
 spec: spec-pyforge-marshal
 surface:
   - docs/dreams/pyforge-marshal.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/.memlog.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/test-architecture.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/index.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture-mcp-server.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture-bmad-infra.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/integration-architecture.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/development-guide.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/deployment-guide.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/source-tree-analysis.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/project-overview.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/project-parts.json
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/index.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal/architecture-pyforge-marshal.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-atlas/architecture-conda-forge-atlas.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-expert/architecture-conda-forge-expert.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-mcp-server/architecture-mcp-server.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/integration-architecture.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deployment-guide.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/source-tree-analysis.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-overview.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-parts.json
   - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
   - _bmad-output/projects/pyforge-marshal/.sync-baseline.json
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-25-8-the-living-factory-docs-are-re-grounded-and-the-drift-baseline-is-stamped-after-the-reconcile.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-aligned-to-the-installed-bmad-era/tickets/story-the-living-factory-docs-are-re-grounded-and-the-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -62,9 +61,7 @@ factory as of v8.91.5. SYNC-RUNBOOK, the procedure for this, names `pixi run -e 
   directories, the MCP server's diff and its launch configs, and the paths that left the tree.
 - Give each of the eleven living documents a dated 2026-12-06 banner: the live factory row, G121 to G131 in one
   clause each, the environment roster change, one paragraph on what moved in that document's own subject, and the
-  list of statement classes its own body still carries from before the window (§ The sweep). Move
-  `source_pin` to `conda-forge-expert v8.108.0` (`BMAD 6.12.4 / conda-forge-expert v8.108.0` on
-  `architecture-bmad-infra.md`).
+  list of statement classes its own body still carries from before the window (§ The sweep).
 - Restate the body environment rosters of `index.md` and `project-overview.md`, put a dated note with the live
   rows above `integration-architecture.md`'s Family 1 table, and correct in place, each with a dated note, the body
   statements the window made false: the MCP registration (`index.md` item 7, `architecture-mcp-server.md`), the pixi
@@ -298,7 +295,7 @@ re-measured before it was fixed, and each became a sweep class rather than a lin
   `a784a82e80` (2026-11-17, doctor Stories 59.2 and 59.3).
 - Minor, fixed. `architecture.md`'s two cache-name corrections carry the 2026-12-06 date.
 
-## Criteria from v6 epics.md (Story 25.8)
+## Criteria (Story 25.8)
 
 Minted 2026-12-06 from the station Dream's entry of the same date ("the living factory docs are re-grounded to conda-forge-expert v8.108.0"), a recurrence of Story 25.7's cadence; the sentence above counts the seven stories of the 2026-08-24 mint.
 
@@ -308,8 +305,7 @@ So that `bmad-drift` reports no `surface-changed` warning and the next out-of-ba
 
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-39 (shipped 2026-09-06; no capability text moves); no AD moves
 **Flag:** none (a `docs` story, `spec-feature-flag-governance` Q1)
-**Surface:** the eleven living documents under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` (`index.md`, `architecture.md`, `architecture-cf-atlas.md`, `architecture-conda-forge-expert.md`, `architecture-mcp-server.md`, `architecture-bmad-infra.md`, `integration-architecture.md`, `development-guide.md`, `deployment-guide.md`, `source-tree-analysis.md`, `project-overview.md`) and `project-parts.json`, `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`, `_bmad-output/projects/pyforge-marshal/.sync-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-25-8-the-living-factory-docs-are-re-grounded-and-the-drift-baseline-is-stamped-after-the-reconcile.md`
+**Surface:** the eleven living documents under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` (`index.md`, `architecture.md`, `architecture-conda-forge-atlas.md`, `architecture-conda-forge-expert.md`, `architecture-mcp-server.md`, `architecture-bmad-infra.md`, `integration-architecture.md`, `development-guide.md`, `deployment-guide.md`, `source-tree-analysis.md`, `project-overview.md`) and `project-parts.json`, `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`, `_bmad-output/projects/pyforge-marshal/.sync-baseline.json`
 **Given** `.sync-baseline.json` stamped on 2026-10-04 at conda-forge-expert v8.91.8 and gotcha G120, the skill at v8.108.0 and G131, and a SYNC-RUNBOOK whose commands name an environment that exposes no task
 **When** each living document takes a dated 2026-12-06 banner stating the live factory row and what moved in its own subject, the body environment rosters and the body statements the window made false are corrected in place with a dated note, `project-parts.json` is re-measured, SYNC-RUNBOOK's commands and pointers resolve (`pyforge-guild`, `pyforge-marshal`), and `python scripts/bmad_drift_check.py --write-baseline` runs after those edits are committed
 **Then** `pixi run -e pyforge-guild bmad-drift-check` prints no `surface-changed` line, and `detectors-ci` exits 0 with no warning on its `bmad-drift` row

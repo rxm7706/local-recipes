@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-21"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-1-one-command-reports-the-whole-pipelines-truth"
+ledger_key = "15-1-one-command-reports-the-whole-pipelines-truth"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-22"]
 after = ["15.1"]
 hitl = false
 risk = "low"
-v6_key = "15-2-one-command-advances-a-stale-package-end-to-end"
+ledger_key = "15-2-one-command-advances-a-stale-package-end-to-end"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-3-five-modules-wire-through-the-provisioning-verb"
+ledger_key = "15-3-five-modules-wire-through-the-provisioning-verb"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-24"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-4-the-upgrade-gate-spot-checks-one-native-path-per-class"
+ledger_key = "15-4-the-upgrade-gate-spot-checks-one-native-path-per-class"
 
 [[entry]]
 id = 5
@@ -58,8 +58,8 @@ covers = ["STEWRD-CAP-62"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-4-the-cluster-bring-up-is-documented-reproducible-and-key-disciplined"
-notes = ["v6 Story 12.4 sits under v6 Epic 15"]
+ledger_key = "12-4-the-cluster-bring-up-is-documented-reproducible-and-key-disciplined"
+notes = []
 
 [[entry]]
 id = 6
@@ -71,8 +71,8 @@ covers = ["STEWRD-CAP-63"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-5-the-db-gpt-sidecar-joins-the-chart"
-notes = ["v6 Story 12.5 sits under v6 Epic 15"]
+ledger_key = "12-5-the-db-gpt-sidecar-joins-the-chart"
+notes = []
 
 [[entry]]
 id = 7
@@ -84,8 +84,8 @@ covers = ["STEWRD-CAP-64"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-6-redis-is-hardened-still-ephemeral"
-notes = ["v6 Story 12.6 sits under v6 Epic 15"]
+ledger_key = "12-6-redis-is-hardened-still-ephemeral"
+notes = []
 
 [[entry]]
 id = 8
@@ -97,8 +97,8 @@ covers = ["STEWRD-CAP-65"]
 after = ["15.5", "15.6", "15.7"]
 hitl = false
 risk = "low"
-v6_key = "12-7-the-12-1-tier-3-items-are-verified-on-the-live-cluster"
-notes = ["v6 Story 12.7 sits under v6 Epic 15"]
+ledger_key = "12-7-the-12-1-tier-3-items-are-verified-on-the-live-cluster"
+notes = []
 
 [[entry]]
 id = 9
@@ -110,8 +110,8 @@ covers = ["STEWRD-CAP-66"]
 after = ["15.5"]
 hitl = false
 risk = "low"
-v6_key = "12-8-github-projects-v2-lands-in-github-metrics-via-dlt"
-notes = ["v6 Story 12.8 sits under v6 Epic 15"]
+ledger_key = "12-8-github-projects-v2-lands-in-github-metrics-via-dlt"
+notes = []
 
 [[entry]]
 id = 10
@@ -123,5 +123,5 @@ covers = ["STEWRD-CAP-78", "STEWRD-CAP-79", "STEWRD-CAP-80", "STEWRD-CAP-103"]
 after = ["12.1", "12.2"]
 hitl = false
 risk = "low"
-v6_key = "12-9-ocp-as-a-portability-profile"
-notes = ["v6 Story 12.9 sits under v6 Epic 15"]
+ledger_key = "12-9-ocp-as-a-portability-profile"
+notes = []

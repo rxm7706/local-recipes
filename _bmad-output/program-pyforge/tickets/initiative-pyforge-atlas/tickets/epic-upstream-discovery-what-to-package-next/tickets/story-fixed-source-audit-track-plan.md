@@ -102,7 +102,7 @@ with ATLAS-CAP-53/ATLAS-CAP-54's own "no further human input required" precedent
 **Execution:**
 - [x] `src/pyforge/atlas/pipelines/upstream_discovery/nodes.py` -- implement `load_org_audit_candidates(org_audit_candidates: list | None) -> pd.DataFrame`: build a `repo_full_name`-column frame from the declared list, skipping any entry missing/mistyping `repo_full_name` or a non-dict entry; `None`/non-list input (or an all-invalid list) degrades to an empty frame with the `repo_full_name` column -- ATLAS-CAP-56's ingest half (FR-67), pure params-in shape (no `RefreshRequest`/cadence machinery — there is no fetch to cadence-gate).
 - [x] `src/pyforge/atlas/pipelines/upstream_discovery/pipeline.py` -- append `node(func=load_org_audit_candidates, inputs="params:org_audit_candidates", outputs="org_audit_candidates", name="load_org_audit_candidates")` and `node(func=classify_trending_candidates, inputs=["org_audit_candidates", "pypi_universe", "pypi_conda_mapping", "pypi_intelligence_enriched"], outputs="org_audit_candidates_classified", name="classify_org_audit_candidates")` -- wires ATLAS-CAP-56's two nodes, reusing ATLAS-CAP-54's classifier unchanged.
-- [x] `conf/base/parameters.yml` -- add `org_audit_candidates:`, a git-tracked list of `{repo_full_name: "org/repo"}` entries seeded with `org-audit-precedent.md`'s June-2026 Microsoft "material gaps" candidates (`microsoft/edit`, `microsoft/agent-framework`, `microsoft/qlib`, `microsoft/PyRIT`, `microsoft/promptflow`, `microsoft/semantic-kernel`, `microsoft/torchscale`, `microsoft/SEAL`, `microsoft/DiskANN`); a comment states the list is config-only, re-verified fresh every run against current atlas signals, and is NOT committed current scope (SPEC.md's own non-goal) -- the declared org-audit list FR-67 names.
+- [x] `conf/base/parameters.yml` -- add `org_audit_candidates:`, a git-tracked list of `{repo_full_name: "org/repo"}` entries seeded with `org-audit-precedent.md`'s June-2026 Microsoft "material gaps" candidates (`microsoft/edit`, `microsoft/agent-framework`, `microsoft/qlib`, `microsoft/PyRIT`, `microsoft/promptflow`, `microsoft/semantic-kernel`, `microsoft/torchscale`, `microsoft/SEAL`, `microsoft/DiskANN`); a comment states the list is config-only, re-verified fresh every run against current atlas signals, and is NOT committed current scope (the initiative ticket's own non-goal) -- the declared org-audit list FR-67 names.
 - [x] `conf/base/catalog.yml` -- append `org_audit_candidates` (`type: pandas.ParquetDataset`, `filepath: data/raw/org_audit_candidates/org_audit_candidates.parquet`, `metadata.layer: raw`) and `org_audit_candidates_classified` (`type: pandas.ParquetDataset`, `filepath: data/derived/org_audit_candidates_classified/org_audit_candidates_classified.parquet`, `metadata.layer: derived`); update the two CAP-4-pending narration comments to record ATLAS-CAP-56 landed.
 - [x] `tests/catalog/conftest.py` -- add `"org_audit": "upstream_discovery"` to `PREFIX_TO_PIPELINE`; bump `EXPECTED_PIPELINE_COUNTS["upstream_discovery"]` `2 -> 4` and `EXPECTED_TOTAL` `88 -> 90`.
 - [x] `src/pyforge/atlas/orchestration/definitions.py` -- add `"load_org_audit_candidates": 30,  # ATLAS-CAP-56 (pure in-memory params->DataFrame, no network)` and `"classify_org_audit_candidates": 120,  # ATLAS-CAP-56 (reuses ATLAS-CAP-54's classifier, no network)` to `NODE_TIMEOUTS`.
@@ -159,7 +159,7 @@ with ATLAS-CAP-53/ATLAS-CAP-54's own "no further human input required" precedent
     the `microsoft/agent-framework` repo at audit time); both are classifier-seam
     limitations for a future story to address, not a defect in this diff.
   - rejected (7, noise): committing the declared list to git-tracked `parameters.yml`
-    "violates" SPEC.md's non-goal on treating it as committed scope (the non-goal warns
+    "violates" the initiative ticket's non-goal on treating it as committed scope (the non-goal warns
     against trusting the list's OLD classification, not against reusing its repo names
     as seed input — every run re-verifies fresh via the unchanged classifier, which is
     the literal mechanism FR-67 describes; already reasoned through in this spec's
@@ -176,12 +176,12 @@ with ATLAS-CAP-53/ATLAS-CAP-54's own "no further human input required" precedent
     Never section — the identical incremental-delivery shape `trending_candidates_classified`
     itself had for one full story before ATLAS-CAP-55 landed a day later); landing ATLAS-CAP-56 before
     ATLAS-CAP-57 "doubles ungated exposure" (ATLAS-CAP-56 only produces a discovery dataset, never a
-    packaging trigger — SPEC.md's own Constraints already forbid auto-submission, and
+    packaging trigger — the initiative ticket's own Constraints already forbid auto-submission, and
     the epic's own story order already established "classified output before the ATLAS-CAP-57
     gate" as the accepted sequence via `trending_candidates_classified`); the new
     node/test docstrings cite a spec file "that does not exist" (false — verified live,
     `_bmad-output/implementation-artifacts/spec-13-4-fixed-source-audit-track.md` exists;
-    the reviewer searched only the tracked `planning-artifacts/specs/` promotion target,
+    the reviewer searched only the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` promotion target,
     which this repo's own convention populates AFTER the story merges, not before); the
     memlog's test-pass counts are "self-reported with no CI link" (independently
     re-verified live against the same commands during this review pass — see Verification
@@ -207,14 +207,14 @@ mechanism ATLAS-CAP-56's intent describes: "reusing ATLAS-CAP-54's classifier in
 audit."
 
 **Why the seed list is populated, not left empty.** `org-audit-precedent.md`'s "material gaps"
-candidates are the only declared list any planning artifact names. SPEC.md's non-goal —
+candidates are the only declared list any planning artifact names. the initiative ticket's non-goal —
 "Treating the June-2026 org-audit package list as committed current scope" — warns against
 trusting the list's OLD, implied classification, not against reusing its repo names as seed
 data: every run re-verifies fresh against whatever `pypi_conda_mapping`/`pypi_universe`/
 `pypi_intelligence_enriched` currently hold, so a candidate that has since shipped
 independently classifies to `skip`/`already-on-conda-forge` automatically — this literally
 demonstrates FR-67. The seed remains config-only, freely edited or replaced for a future
-org-audit batch with no code change (SPEC.md assumption: "a reusable workflow ... not a
+org-audit batch with no code change (the initiative ticket assumption: "a reusable workflow ... not a
 one-off manual sweep frozen at the June 2026 snapshot").
 
 ## Verification
@@ -259,8 +259,8 @@ automatically on every run (FR-67's literal contract), proven by a dedicated tes
 - `_bmad-output/implementation-artifacts/deferred-work.md` -- 2 new entries (pre-existing
   Story 13.2 classifier limitations, surfaced incidentally by this story's review).
 
-**Review findings breakdown.** Blind Hunter (`bmad-review-adversarial-general`) and Edge
-Case Hunter (`bmad-review-edge-case-hunter`) ran independently, without shared context,
+**Review findings breakdown.** Blind Hunter (`bmad-review`) and Edge
+Case Hunter (`bmad-review`) ran independently, without shared context,
 against the full diff. 12 findings total, 0 intent_gap, 0 bad_spec: 3 patch (medium 1,
 low 2) -- all applied; 2 defer (medium 2) -- appended to `deferred-work.md`, both
 pre-existing Story 13.2 classifier limitations (PyPI-less candidates like Rust/Go CLIs
@@ -321,13 +321,13 @@ correctness.
 
 - frontmatter `status` `shipped` → `done` (ledger row `12-4-fixed-source-audit-track-fr-67: done`).
 
-## Criteria from v6 epics.md (Story 12.4)
+## Criteria (Story 12.4)
 
 **Effort:** S • **Deps:** S-13.2 • **Status:** done
 **Given** the declared org-audit list **Then** each candidate's CURRENT state is
 re-verified before proposal — one that shipped independently since the list was written is
 dropped, not re-proposed.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-67` (FR-67). Restored on the evidence of `archive-v6/epics.md` line 1507: Story 12.4 heading names FR-67.
+The entry covers `ATLAS-REQ-67` (FR-67).

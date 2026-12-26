@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-nkp-cluster-with-the-data-science-pack-runs-f/tickets/story-deploy-nic-up-installs-the-packs-under-nebari-ap-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py
@@ -102,7 +101,7 @@ Summary (2026-11-01, hand-driven in the five-story EGM landing PR):
 - 2026-11-01 — independent review 1 (separate agent, read-only): AC1–AC3 met; the refusal exited 1 without the verb's `refused —` form and fired only after `nic deploy` had built the cluster → fixed: usage code 2, the `refused —` form, and `preflight_pack_clis` in `run_nic` before `nic` starts (a malformed `packs:` block refuses there too); nits (the `helm pull` comment, the test counts, the lock's environment list) fixed; AC5 (the scoped reconcile) runs last in the landing.
 - 2026-11-01 — re-review 2: every fix verified; tests hermetic with and without the CLIs on `PATH`; no new defect.
 
-## Criteria from v6 epics.md (Story 118.7)
+## Criteria (Story 118.7)
 
 As the operator who wants a Nebari platform the estate runs itself,
 I want `kubectl` and `helm` provisioned in the `pyforge-steward` environment and a missing one refused by name,
@@ -111,13 +110,12 @@ So that `deploy nic up`'s pack step runs from the environment pap:AD-16 says pro
 **Type:** fix • **Effort:** S • **Deps:** S-118.5 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-176 / FR-50 and STEWRD-CAP-177 / FR-51 (the pack step's CLIs); a fix, no new CAP; lands on pap:AD-16 (pixi-provisioned CLIs) and AD-8 (`DutyResult` only); no AD moves.
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `pixi.toml` (`kubernetes-client` and `kubernetes-helm` in `[feature.pyforge-steward.dependencies]`), `pixi.lock`, `environment.yaml` (regenerated), `src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py` (the CLI check before the first `kubectl` or `helm` call), `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py`, `docs/how-to/host-nebari.md` (the prerequisites line)
-**Spec:** `planning-artifacts/specs/spec-118-7-deploy-nic-finds-kubectl-and-helm-in-the-pyforge-steward-environment.md`
 **Given** `kubernetes-client` and `kubernetes-helm` sit only in `[feature.platform-dev.dependencies]` of `pixi.toml`, `deploy_nic_packs.py`'s `_default_runner` shells `kubectl` and `helm` through a bare `subprocess.run` that never catches `FileNotFoundError`, and `docs/how-to/host-nebari.md` says `kubectl` lives in `platform-dev` (EGM audit STW-M-C6, cluster STW-CL-9)
 **When** both packages join `[feature.pyforge-steward.dependencies]` at the floors `platform-dev` already declares (`kubernetes-client >=1.37.1`, `kubernetes-helm >=4.3.0`), the lock and `environment.yaml` are regenerated through `pixi run -e pyforge-steward pyforge steward estate reconcile`, and the pack step checks `shutil.which` for `kubectl` and `helm` before its first call
 **Then** `pixi run -e pyforge-steward kubectl version --client` and `pixi run -e pyforge-steward helm version` exit 0; with either CLI absent the pack step returns a refusing `DutyResult` that names the missing CLI and runs no subprocess, pinned by a unit test in `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py`; the how-to's prerequisites line names the `pyforge-steward` environment for both
 **And** `pyforge-station-tests` (a `pixi.toml` change fires every suite), `llms-full-check` and `lint-types` exit 0; surface-reconcile memlog entries name `pixi.toml` and `pixi.lock` in full on `spec-pyforge-steward` and on the co-governor of `src/`, each stamped scoped per Spec; the change lands in the one PR with the other four parked EGM stories (operator 2026-11-01, superseding the estate-refresh-lane note); the refusal also runs before `nic` starts, usage code 2 (independent review)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-49` (FR-50) and `STEWRD-REQ-50` (FR-51). Restored on the evidence of `archive-v6/epics.md` line 9102, the archived Story 118.7's `**FR/AD:**` field: spec-pyforge-steward CAP-176 / FR-50 and CAP-177 / FR-51 (the pack step's CLIs); a fix, no new CAP; lands on pap:AD-16 (pixi-provisioned CL
+The entry covers `STEWRD-REQ-49` (FR-50) and `STEWRD-REQ-50` (FR-51).

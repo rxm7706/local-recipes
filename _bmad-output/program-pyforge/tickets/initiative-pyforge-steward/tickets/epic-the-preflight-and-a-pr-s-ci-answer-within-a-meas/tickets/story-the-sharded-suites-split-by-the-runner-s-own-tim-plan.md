@@ -81,7 +81,7 @@ The simulated split reproduced the probe's measured shards (steward's live half 
 
 On a local subset of Platform CI's tests (the laptop collects 1,355 of the runner's 1,593), the old file split 91/129/74 s and the new one 98/101/95 s.
 
-## Criteria from v6 epics.md (Story 117.35)
+## Criteria (Story 117.35)
 
 As the operator whose PR waits on each suite's slowest shard,
 I want the durations files written from the times the CI runner takes,
@@ -90,13 +90,12 @@ So that pytest-split's groups are equal on the runner, not on a laptop.
 **Type:** chore • **Effort:** S • **Deps:** 117.34 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `tests/durations/pyforge-steward.json`, `tests/durations/pyforge-steward-live.json`, `tests/durations/pyforge-atlas.json`, `tests/durations/pyforge-atlas-live.json`, `tests/durations/pyforge-marshal.json`, `tests/durations/pyforge-marshal-live.json`, `tests/durations/platform.json`, `tests/durations/README.md`
-**Spec:** `planning-artifacts/specs/spec-117-35-the-sharded-suites-split-by-the-runner-s-own-times.md`
 **Given** the durations files were written on a laptop, and a CI run that printed every test's time (46102690187, 46102692069) shows the runner at 1.6 times steward's live-half file, 0.46 times its package half's stale one, and marshal's live half split 34 s against 2 s
 **When** each file is written from that run's times (each test's three phases summed, `sort_keys`, `indent=4`)
 **Then** split in collection order as `duration_based_chunks` does, and scored by the runner's times, each suite's heaviest shard is lighter: marshal 75 to 54 s, steward's live half 121 to 106 s, its package half 58 to 52 s, atlas 49 to 43 s, atlas's live half 41 to 33 s, marshal's live half 34 to 21 s
 **And** no test, job or lane changes, and `tests/durations/README.md` says how to write a file from the runner's times
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8396, the archived Story 117.35's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

@@ -9,18 +9,17 @@ story: 25-9-the-living-factory-docs-follow-conda-forge-expert-v8-109-0
 spec: spec-pyforge-marshal
 surface:
   - docs/dreams/pyforge-marshal.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/.memlog.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/test-architecture.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture-bmad-infra.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/source-tree-analysis.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/project-overview.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/development-guide.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/project-parts.json
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-expert/architecture-conda-forge-expert.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/source-tree-analysis.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-overview.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-parts.json
   - _bmad-output/projects/pyforge-marshal/.sync-baseline.json
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-25-9-the-living-factory-docs-follow-conda-forge-expert-v8-109-0.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-aligned-to-the-installed-bmad-era/tickets/story-the-living-factory-docs-follow-conda-forge-exper-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -115,7 +114,7 @@ preference: one PR per effort).
 - Nit, fixed in the memlog. The 25.9 memlog line gave every dated line the whole list; each line names what its
   document's subject moved.
 
-## Criteria from v6 epics.md (Story 25.9)
+## Criteria (Story 25.9)
 
 Minted 2026-12-06 from the station Dream's entry of the same date ("the living factory docs follow conda-forge-expert v8.109.0"), a recurrence of Story 25.8's cadence one release later.
 
@@ -126,7 +125,6 @@ So that `bmad-drift` prints no `surface-changed` warning on `main`.
 **Type:** docs • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-39 (shipped 2026-09-06; no capability text moves); no AD moves
 **Flag:** none (a `docs` story, `spec-feature-flag-governance` Q1)
 **Surface:** `architecture-conda-forge-expert.md`, `architecture-bmad-infra.md`, `source-tree-analysis.md`, `project-overview.md`, `development-guide.md` and `project-parts.json` under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`, `_bmad-output/projects/pyforge-marshal/.sync-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-25-9-the-living-factory-docs-follow-conda-forge-expert-v8-109-0.md`
 **Given** the baseline Story 25.8 stamped at skill v8.108.0 and the skill at v8.109.0 (steward Story 100.15's retro: the bmad-suite generator's caps and the `build-bmad-suite` repairs)
 **When** the five living documents whose subject or banner figures that release moved take a dated line and `project-parts.json` its re-measured figures, and `python scripts/bmad_drift_check.py --write-baseline` runs after those edits are committed
 **Then** `pixi run -e pyforge-guild bmad-drift-check` prints no `surface-changed` line

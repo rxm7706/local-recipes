@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-38-1-the-translator-wraps-a-factory-tool-over-stdio-and-never-claims-to-be-the-crc-fix.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -35,21 +35,20 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | a modern client with no handshake **When** it calls a wrapped child **Then** the child sees a fabricated `initialize` handshake and every `_meta` key is stripp… | it calls a wrapped child **Then** the child sees a fabricated `initialize` handshake and every `_meta` key is stripped… | the child sees a fabricated `initialize` handshake and every `_meta` key is stripped before the child sees the request | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | a handshake-era client passes through without a double `initialize` | n/a |
-| And-clause from epics.md | when the story lands | a plain-text or `text`-keyed child result wraps as `content:[{type:"text",text}]` | n/a |
-| And-clause from epics.md | when the story lands | an unsupported protocol version is rejected before the child process starts | n/a |
-| And-clause from epics.md | when the story lands | `--help` and the module docstring both state this does not change gunicorn `/stations/<name>/mcp` and does not lift `python-agent-platform` (STEWRD-CAP-72's non-CRC claim) | n/a |
-| And-clause from epics.md | when the story lands | the process imports neither `mcp` 1.x nor 2.x | n/a |
+| And-clause from tickets.toml | when the story lands | a handshake-era client passes through without a double `initialize` | n/a |
+| And-clause from tickets.toml | when the story lands | a plain-text or `text`-keyed child result wraps as `content:[{type:"text",text}]` | n/a |
+| And-clause from tickets.toml | when the story lands | an unsupported protocol version is rejected before the child process starts | n/a |
+| And-clause from tickets.toml | when the story lands | `--help` and the module docstring both state this does not change gunicorn `/stations/<name>/mcp` and does not lift `python-agent-platform` (STEWRD-CAP-72's non-CRC claim) | n/a |
+| And-clause from tickets.toml | when the story lands | the process imports neither `mcp` 1.x nor 2.x | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
-Surface: named on the story in epics.md
+Parent Spec capability: `named on the story in tickets.toml`.
+Surface: named on the story in tickets.toml
 Ledger key: `38-1-the-translator-wraps-a-factory-tool-over-stdio-and-never-claims-to-be-the-crc-fix`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-38-1-the-translator-wraps-a-factory-tool-over-stdio-and-never-claims-to-be-the-crc-fix.md`.
 
 ## Epic excerpt
 
@@ -84,7 +83,7 @@ the child sees the request
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 38.1)
+## Criteria (Story 38.1)
 
 As an MCP client operator,
 I want a stdio process that speaks MCP 1.x-legal traffic to a FastMCP 3 / mcp 1.x child,

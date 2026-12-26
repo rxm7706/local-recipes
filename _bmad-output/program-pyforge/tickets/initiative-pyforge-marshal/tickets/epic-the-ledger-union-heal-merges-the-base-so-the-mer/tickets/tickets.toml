@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 59.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-269", "MARSHL-REQ-215"]
 after = ["58.1"]
 hitl = false
 risk = "low"
-v6_key = "59-1-a-ledger-only-conflict-is-healed-by-a-merge-of-origin-main-not-a-union-commit"
+ledger_key = "59-1-a-ledger-only-conflict-is-healed-by-a-merge-of-origin-main-not-a-union-commit"

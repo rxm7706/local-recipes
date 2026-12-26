@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 51.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "51-1-a-byo-external-postgresql-deployment-overlay-exists-additive-to-the-self-hosted-default"
+ledger_key = "51-1-a-byo-external-postgresql-deployment-overlay-exists-additive-to-the-self-hosted-default"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "51-2-a-byo-external-redis-deployment-overlay-exists-additive-to-the-self-hosted-default"
+ledger_key = "51-2-a-byo-external-redis-deployment-overlay-exists-additive-to-the-self-hosted-default"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["51.1"]
 hitl = false
 risk = "low"
-v6_key = "51-3-the-backup-pitr-handoff-is-explicit-when-the-byo-postgresql-overlay-is-active"
+ledger_key = "51-3-the-backup-pitr-handoff-is-explicit-when-the-byo-postgresql-overlay-is-active"

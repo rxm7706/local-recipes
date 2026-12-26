@@ -11,4 +11,3 @@ PYTEST_ADDOPTS reaches every pytest segment of a task, so `--splits N` also spli
 
 **How to apply:** After any shard change, run each shard locally with CI's options and add up the test counts.
 
-**Source:** archive/.claude/memory/feedback/traps-met-in-the-second-pass-on-the-preflight-and-ci-time-20.md item (6), archive/.claude/memory/feedback/traps-met-sharding-atlas-s-live-half-2026-11-27-pr-2419-stew.md item (1), archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (1)

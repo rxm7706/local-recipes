@@ -66,7 +66,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not raise the cap to hide the problem.
 - Do not skip a tracked file.
-- Do not hand-edit any `SPEC.md`.
+- Do not hand-edit any the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -166,7 +166,7 @@ Status: done
 - `src/shared/packages/pyforge-doctor/tests/unit/test_checks_env_hygiene.py` -- 13 new tests over real throwaway git repos (one per matrix row, a subdirectory target, a relative target, one git call per run, git failing, a non-UTF-8 path), an autouse git-environment scrub that also neutralises the default global ignore file, and the module docstring.
 - `src/shared/packages/pyforge-doctor/tests/unit/test_cli_bridge.py` -- one `run_git` test on a real non-UTF-8 blob.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` -- `DW-OPS-2026-10-01-3` closed with the measured evidence.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md` and `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` -- surface-reconcile entries (two each) naming every governed path and its reason, appended with `memlog.py`; the detector names `spec-pyforge-core` as co-governor of the doctor package source. No `SPEC.md` was edited and no baseline was stamped.
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md` and `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` -- surface-reconcile entries (two each) naming every governed path and its reason, appended with `memlog.py`; the detector names `spec-pyforge-core` as co-governor of the doctor package source. No the initiative ticket was edited and no baseline was stamped.
 
 **Review breakdown.** 25 findings: 4 high, 0 medium, 19 low, 2 false. Patches applied: 4 grouped entries (7 rows) — the non-UTF-8 crash (4 rows, all high, one root cause), the test fixture's global-ignore leak, the open ledger row, the stale test docstring. Deferred: 0. Rejected: 18 (16 low, 2 false), each with its recorded reason in the Review Triage Log above.
 
@@ -186,7 +186,7 @@ Status: done
 - A nested repository's own `.gitignore` is not applied (one git call per run, by the spec).
 - The spec-surface baseline hashes for `env_hygiene.py`, `cli_bridge.py` and their tests are not re-stamped: the loop must not stamp its own baseline. A scoped `--write-baseline --spec pyforge-doctor/spec-pyforge-doctor` and `--spec pyforge-marshal/spec-pyforge-core` after the final commit remains for the landing.
 
-## Criteria from v6 epics.md (Story 38.4)
+## Criteria (Story 38.4)
 
 As the operator running `doctor check .` where I work,
 I want the env-hygiene walk to skip directories git does not track,
@@ -206,6 +206,6 @@ is unchanged
 tripping; on the primary checkout `doctor check .` reports complete; `pixi run --frozen -e pyforge-doctor
 pyforge-doctor-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-1`. Restored `DOCTOR-CAP-1` on `archive-v6/epics.md` line 2992: Story 38.4's `FR/AD` line names `CAP-1`.
+The entry covers `DOCTOR-CAP-1`.

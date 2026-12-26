@@ -18,7 +18,6 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
 warnings: []
 deferred: []
@@ -83,7 +82,7 @@ Ledger key: `55-1-the-dossier-is-rewritten-from-a-fresh-read-of-the-source-to-on
 
 Ten read-only passes, one per station, one for `pyforge-core` and `pyforge-testing-kit`, one across the fleet. Each audited the existing section claim by claim and returned current facts with a path for each. Parsers were read, not run (marshal's was enumerated by importing it in memory). What the read corrected, beyond removing history:
 
-- **Atlas:** all twelve pipelines are registered (the page said three were not); no Atlas code reads `cf_atlas.db` (the page said the dashboard did); the dashboard's status page reads Atlas's own Tier-3 feed.
+- **Atlas:** all twelve pipelines are registered (the page said three were not); no Atlas code reads `conda_forge_atlas.db` (the page said the dashboard did); the dashboard's status page reads Atlas's own Tier-3 feed.
 - **Doctor:** the quoted description was a misquote; `check` also runs durability by default; many more than six modules judge Marshal; package-watch data comes through the conda-forge-expert tooling, not `pyforge.atlas`.
 - **Herald:** not every write handler passes the role gate (no `deck` verb does); the portal has more than a status page.
 - **Marshal:** the MCP server is on the official `mcp` SDK, not FastMCP; "six dedicated modules" matched nothing in source; no standalone Marshal dossier exists.
@@ -102,7 +101,7 @@ Ten read-only passes, one per station, one for `pyforge-core` and `pyforge-testi
 
 Independent review by two fresh reviewers running `bmad-review`, neither given the implementer's reasoning: one checked every factual claim in the shared-spine and station sections against source, one read the page as a newcomer and as the operator. Verdict of the second: partly met, with three named changes. Accepted and applied: flag defaults stated per environment (herald and warden flags are off in the tree and on in the development overlay); marshal's state-changing MCP tools named; the atlas quote given in full; mason's subprocess and stdout rules stated as the tests state them; doctor's detectors run in-process; steward's exit 2 and exit 3 told apart; the summary says what PyForge is; a glossary opens the A→B section, which states each fact once under one Operator watch block; commands for marshal and steward are tables; every Commands heading ends with exit codes; notes about stale docstrings in other stations left the page (listed under Deferred). Not applied: moving the package quotes below the ledes (they are attributed and verbatim), and cutting the kernel table to six rows (it is the reference a reader of a station's Relationships needs). The count rule was narrowed on the Spec memlog the same day: lines, files, stories and epics are never typed; another count stands only beside the things it counts.
 
-## Criteria from v6 epics.md (Story 55.1)
+## Criteria (Story 55.1)
 
 As an operator, or someone meeting the fleet for the first time,
 I want the dossier to say what each station is for, how it is driven and what holds it, as the tree stands today,
@@ -111,13 +110,12 @@ So that I can trust a sentence on the page without asking which earlier read of 
 **Type:** docs • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-64 (minted) and HERALD-CAP-46 (amended: the `stories_open` key); FR-12.6 ← HERALD-CAP-64; FR-12.5 ← HERALD-CAP-61, HERALD-CAP-46 (amended); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: documentation, and a count the measurer adds to a page that already shows counts)
 **Surface:** `docs-site/src/content/dossier/dossier.yml`, `docs-site/src/content/ci-status.json`, `docs-site/scripts/verify_claims.py`, `docs-site/README.md`, `src/shared/packages/pyforge-herald/tests/unit/test_dossier_structure.py`, `src/shared/packages/pyforge-herald/tests/unit/test_verify_claims_emit.py`, `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py`
-**Spec:** `planning-artifacts/specs/spec-55-1-the-dossier-is-rewritten-from-a-fresh-read-of-the-source-to-one-outline-with-no-history.md`
 **Given** the dossier's station sections and its cross-fleet section tell of earlier reads of the source, type counts the build does not measure, and carry notes left unverified, while its stats bands are counted at build
 **When** each station and the kernel is read again from source on one day, each station section is written to one outline (a plain account of what the station is for, then Commands, MCP face, State, Relationships and Held by tests), the cross-fleet section is removed, the measurer gains `stories_open`, and the CI-surfaces snapshot is taken again
 **Then** the dossier's sections are the A→B cutover, the shared spine, the eight stations and § 10; no block names an earlier read; no running text types a comma-grouped figure; every station stats band shows stories open over blocked, counted from its ledger; and herald's live-tree half passes with tests that fail by name on each of those
 **And** the A→B section's and § 10's `asserts:` still resolve true against the ledgers, the flag tree and the capability ledger, and the site builds (`pages-check`)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-48` (FR-12.5) and `HERALD-REQ-53` (FR-12.6). Restored on the evidence of `archive-v6/epics.md` line 2619, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-64 (minted) and CAP-46 (amended: the `stories_open` key); FR-12.6 ← CAP-64; FR-12.5 ← CAP-61, CAP-46 (amended); no AD moves
+The entry covers `HERALD-REQ-48` (FR-12.5) and `HERALD-REQ-53` (FR-12.6).

@@ -31,7 +31,6 @@ A pack is admitted by the estate's skill checks, the check that holds it runs wh
 
 ## Boundaries
 
-- Touch point: the v6 path baseline's key for the BMAD snapshot moves with the snapshot in scribe Story 50.2; this epic's Stories do not wait for it.
 - Non-goal: the packs, the registry and the check themselves; they are scribe's (Epics 50 and 51 of scribe's initiative).
 - Non-goal: a live run of any harness. The probe gains a surface; a run waits for the operator's ask.
 

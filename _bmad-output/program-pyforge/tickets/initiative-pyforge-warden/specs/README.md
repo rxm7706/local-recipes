@@ -6,7 +6,7 @@ spec-driven build. They were originally written to Tier-3 `implementation-artifa
 of 31 story specs only 10 survived intact, 8 were 0-byte husks, and 13 were gone
 entirely (Epics 3 & 4 lost their whole spec set). For a spec-driven autonomous product
 the spec *is* the contract, so specs must be **durable and in every clone**. This
-directory (`planning-artifacts/specs/`, Tier-2, **git-tracked**) is that durable home.
+directory (`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/`, Tier-2, **git-tracked**) is that durable home.
 
 ## Portal package rename (steward Story 19.1, 2026-08-24)
 
@@ -60,8 +60,8 @@ was likely appended by a later `Edit` and would need a Write+Edit replay to reas
    `Write`/`Edit` whose `input.file_path` matches the spec; take the largest `content` (or replay
    Write+Edits in timestamp order for the exact final state). This is how the 13 were recovered.
 2. **Run worktree snapshots** — `**/.bmad-loop/runs/*/worktrees/*/**/implementation-artifacts/spec-<X-Y>-*.md`; largest surviving copy is richest.
-3. **`epics.md` regeneration** — last resort: per-story Intent + ACs only (the contract, not the narrative).
+3. **`tickets.toml` regeneration** — last resort: per-story Intent + ACs only (the contract, not the narrative).
 
 > Note (atlas): the same transcript recovery was attempted for pyforge-atlas but its dev-session
 > transcripts are **not** in the local `~/.claude/projects/` store, so atlas kept only 2 originals
-> + 30 `epics.md` contract-specs. See that project's `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/README.md`.
+> + 30 `tickets.toml` contract-specs. See that project's `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/README.md`.

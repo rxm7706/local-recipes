@@ -44,4 +44,3 @@ Minted 2026-09-28 (evening) from the station Dream's entry of the same name.
 
 ## Notes
 
-- Converted from v6 `## Epic 73` (ledger key `epic-73`: done).

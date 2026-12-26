@@ -5,7 +5,6 @@ inputDocuments:
   - docs/dreams/pyforge-charter.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
 research_type: 'domain'
 research_topic: 'Dependency-intelligence and package-ecosystem-observability tooling (libraries.io, ecosyste.ms, deps.dev / Open Source Insights) as reference points for pyforge-atlas'
 research_goals: 'Ground the RETROSPECTIVE pyforge-atlas product brief in how comparable dependency-intelligence platforms structure their data model, signal taxonomy, and read surfaces — Atlas is an internal, non-commercial conda-forge intelligence data platform, not a market product, so this report frames the three named platforms as comparable/reference tooling, never as competitors.'
@@ -93,7 +92,6 @@ deps.dev is "a service developed and hosted by Google to help developers better 
 - [Libraries.io — Wikipedia](https://en.wikipedia.org/wiki/Libraries.io) — founding, Tidelift acquisition, 2022 snapshot figures (fetched 2026-07-25 via WebFetch)
 - `gh api repos/librariesio/libraries.io` — repo metadata: AGPL-3.0, not archived, last push 2026-07-06 (2026-07-25)
 - `gh api repos/google/deps.dev` — repo metadata: not archived, last push 2026-07-21 (2026-07-25)
-- Internal: `docs/dreams/pyforge-atlas.md`, `docs/dreams/pyforge-charter.md` § Atlas/Warden, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md`, `.../architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md`, `.../epics.md` — Atlas's own shipped design, read for comparison, not as external evidence
 
 ---
 
@@ -111,7 +109,7 @@ Re-validated against the live tree on branch `research/pyforge-comprehensive-ref
   AD-5). Three weeks post-ship, the migrated pipeline is **not yet the production data path** —
   legacy retirement is gated on the unrun credentialed parity chain (DW-B4-1/2), so the freshness
   signals operators actually consume today (`staleness-report`, `behind-upstream`) still come from
-  the legacy `cf_atlas.db` TTL machinery. The comparison holds either way (the legacy layer's TTLs
+  the legacy `conda_forge_atlas.db` TTL machinery. The comparison holds either way (the legacy layer's TTLs
   are also queryable), but the *migrated* freshness contract is unexercised in production — and one
   piece is contractually incomplete: the AD-13 staleness marker has **zero consumers** in
   `pipelines/` (DW-B5-4), so the migrated path can currently render an air-gapped empty vuln store

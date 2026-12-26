@@ -18,7 +18,7 @@ deferred:
       entry was first raised) and this diff never touches that line, so it is a pre-existing
       inaccuracy, not one this change introduced.
     location: >-
-      _bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md (DW-OPS-2026-09-19-6, `raised:` line)
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md (DW-OPS-2026-09-19-6, `raised:` line)
     severity: low
 declared_low_risk: false
 baseline_revision: 'ff2455866b3379fccf333e175e5166dab351c67e'
@@ -57,10 +57,9 @@ content; unreachable / unauthenticated stay `warn` + fail-open (exit 0).
 ## Binding
 
 Parent Spec capability: `spec-pyforge-doctor DOCTOR-CAP-82` (extends DOCTOR-CAP-71).
-Surface: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/sibling_dreams.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_sibling_dreams.py`, the six local Dreams named in `DW-OPS-2026-09-19-6` (`docs/dreams/{django-accelerator-framework,enterprise-data-models-and-apis,miniforge-installer,package-inventory-eligibility,pixi-container-image,reusable-cicd-workflows}.md`: one frontmatter line each), `planning-artifacts/deferred-work-ledger.md` (`DW-OPS-2026-09-19-6` closed with the live zero).
+Surface: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/sibling_dreams.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_sibling_dreams.py`, the six local Dreams named in `DW-OPS-2026-09-19-6` (`docs/dreams/{django-accelerator-framework,enterprise-data-models-and-apis,miniforge-installer,package-inventory-eligibility,pixi-container-image,reusable-cicd-workflows}.md`: one frontmatter line each), `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` (`DW-OPS-2026-09-19-6` closed with the live zero).
 Ledger key: `29-1-a-per-dream-acknowledgement-silences-exactly-one-sibling-hash-and-the-sibling-coordinates-are-current`.
 Ledger status at mint (unchanged): `backlog`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` can resolve this file. The landing-day sibling hashes are read live (`GH_TOKEN` from the operator's shell) — never guessed.
 
 ## Verification
 
@@ -139,7 +138,7 @@ Patches applied (2): the Dream outcome append and the YAML-coercion defensive fi
 
 Follow-up review recommendation: **false** — this pass patched 0 `high` and 0 `medium` entries (2 `low` only), below the threshold for a recommended follow-up.
 
-## Criteria from v6 epics.md (Story 29.1)
+## Criteria (Story 29.1)
 
 As the operator reading `fleet-picture`'s ATTENTION block,
 I want a local Dream to carry `sibling-acknowledged: <sibling content_hash>` so that the drift check stays silent for

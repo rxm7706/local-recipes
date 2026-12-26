@@ -30,4 +30,3 @@ Minted 2026-09-14 from `spec-docs-shelf-alignment` (owner Dream `docs/dreams/doc
 
 ## Notes
 
-- Converted from v6 `## Epic 23` (ledger key `epic-23`: done).

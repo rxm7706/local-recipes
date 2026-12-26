@@ -820,7 +820,7 @@ the test suite) before being accepted as complete.
 - `DW-3-4-1`/`DW-3-5-1`/`DW-3-5-2`/`DW-3-6-1`/`DW-3-6-2`/`DW-3-6-3` (pre-existing, from prior
   stories) all remain open and untouched by this story.
 
-## Criteria from v6 epics.md (Story 3.9)
+## Criteria (Story 3.9)
 
 As a **library maintainer about to publish irreversibly**,
 I want **a real `ship` verb and a rehearsal target**,
@@ -856,6 +856,6 @@ repository configuration
 
 *Effort: M. Realizes FR-16 (verb form), FR-50, D-12; supports SM-1.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-15` (FR-15), `MASON-REQ-16` (FR-16), `MASON-REQ-24` (FR-24) and `MASON-REQ-50` (FR-50).

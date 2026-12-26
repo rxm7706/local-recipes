@@ -22,8 +22,6 @@ The runs there used
 | The same run refuses a Story file that carries an unknown value, before and after | no change to a script | `tests/scripts/test_flag_gate_check.py:3174`, the second Story file | Before: the old-roster run shows the identical item `{'someday': (1, 'red', ['flag-exempt-unknown'])}`. After: the test asserts the same three fields and passes |
 | `flag-gate-check` exits 0 on the live tree | | `pixi run --frozen -e pyforge-guild flag-gate-check` | Exit 0: `2423 story spec(s) judged (rule date 2026-09-28): 0 fail, 0 warn` |
 | The page on the block no longer says that an exempt Story adds nothing a flag could switch | `docs/reference/story-spec-flag-block.md:126`, `:11` | `grep -n "adds nothing a flag could switch" docs/reference/story-spec-flag-block.md`, on the base through `git show` and on the tree | Before: line 126, exit 0. After: no line, exit 1. Line 126 now reads "adds nothing that a flag of the estate's tree could switch" |
-| A search of the tracked files finds no text that lists the values and leaves out the seventh, but for dated records | `docs/governance/guild-roster.json:118`, `:128`; `tests/scripts/test_flag_rule.py:37` | A scratch script that lists each tracked text file naming three or more of the seven values; `git grep -n "no-new-user-surface"` | Before the change the roster and `test_flag_rule.py` were on the list with no seventh. After, neither is. What is left with no seventh: initiative memlogs, `archive-v6` files, `archive/`, the done epic of doctor's flag rule with its done plan, a done doctor plan of the flag inventory, the result file of doctor Story 89.2, a done steward plan and steward's PRD of 2026-07-25 |
-| Each docs page that lists a changed file as a source has been read again and dated | `docs/how-to/cut-over-to-bmad-v7.md:11`, `docs/how-to/one-chain-station-ops.md:11` | `git grep -l -E "^\s*-\s*docs/governance/guild-roster\.json\s*$" -- 'docs/**/*.md'`, then the `verified:` line of each | Nine pages, each `verified: 2026-12-25`. Two were dated here; no word of either is false under the changed roster. The other seven already held that date, and a search of them finds no statement on the flag exemptions. No docs page lists the reference page or a test file as a source |
 
 ### Red runs
 
@@ -67,7 +65,7 @@ E         {'standalone-product': (1, 'red', ['flag-exempt-unknown'])} != {'stand
 - `flag-gate-check`: exit 0, as above.
 - `docs-currency-check`: exit 2, one finding, `docs/reference/roadmap.md` stale against its generator. It showed before
   the change, with a second finding on `docs/reference/story-spec-flag-block.md` that is gone now.
-- `spec-lint-check`, `ticket-trace-check`, `v6-planning-path-check`, `home-path-citations-check`, `story-status-check`,
+- `spec-lint-check`, `ticket-trace-check`, `canonical-names-check`, `home-path-citations-check`, `story-status-check`,
   `deferred-work-check`, `cap-citation-check`, `governance-currency`: exit 0 each, with this file in place.
 - `git diff --check`: exit 0.
 

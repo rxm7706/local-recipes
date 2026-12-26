@@ -151,7 +151,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.2)
+## Criteria (Story 2.2)
 
 As the repo maintainer,
 I want `steward deploy dashboard` to diff the freshly built output against the committed tree and only commit+push when there's a real difference,
@@ -169,6 +169,6 @@ So that I never wonder whether an empty commit just landed for no reason.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Named 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-9` (FR-9), and the plan names them here so the ticket trace finds them. The archived Story's `**FR/AD:**` field names it (`STEWRD-REQ-9` (FR-9): `archive-v6/epics.md` line 102).
+Named 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-9` (FR-9), and the plan names them here so the ticket trace finds them.

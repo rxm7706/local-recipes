@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-session-hook-refuses-deleting-protected-bran-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04-review.md
   - .claude/hooks/pre-shell.py
@@ -104,7 +103,7 @@ Verification: `pyforge-steward-test`, `lint-types`, `tests/scripts/test_pre_shel
 
 Surface reconcile memlog paths (Story 85.4 / co-governors): `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, `tests/scripts/test_pre_shell_hook.py`, `AGENTS.md` (also on `spec-pyforge-scribe/.memlog.md` and `../../../.memlog.md`).
 
-## Criteria from v6 epics.md (Story 85.4)
+## Criteria (Story 85.4)
 
 As the operator whose cleanup deleted 98 tips reachable from nothing, 83 of them under no protected name,
 I want the session hook to deny every deletion form for a listed ref, and any branch or tag deletion whose commits no other ref reaches,
@@ -113,12 +112,11 @@ So that a repeat of the 2026-10-04 cleanup is refused in every session that has 
 **Type:** feature • **Effort:** M • **Deps:** S-85.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (FR-38), STEWRD-CAP-5; AD-1, AD-8 •
 **Flag:** exempt, `detector-or-gate` (a session guardrail; a gated guardrail allows silently)
 **Surface:** `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json` (two `session_denials` entries), `tests/scripts/test_pre_shell_hook.py`, `AGENTS.md` § Session guardrails
-**Spec:** `planning-artifacts/specs/spec-85-4-the-hook-denies-every-protected-ref-deletion-and-any-deletion-that-orphans-commits.md`
 **Given** `git tag -d archive/x`, `git push origin :refs/tags/preserve/a/b/c`, `git update-ref -d refs/heads/loop/x`, `git push --mirror`, `git fetch --prune --prune-tags`, `rm -rf ~/.bmad-loops/pyforge-atlas` or `gh pr merge 1 --delete-branch` naming a `loop/` head
 **When** the hook runs
 **Then** it denies with the widened `protected-ref-deletion` reason
 **And** deleting an unlisted branch or tag whose tip is not an ancestor of `refs/remotes/origin/main` and that no `preserve/` or `archive/` tag contains is denied by the new reachability entry, naming `marshal preserve tag` and the sweeper's `--retire`; `git tag -d feature-tag` on an ancestor of `origin/main` is allowed; an unresolvable ref is denied with a fetch remedy; AGENTS.md names both rules and the bypass a git config leaves open
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 5869, the archived Story 85.4's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (FR-38), CAP-5; AD-1, AD-8 •
+The entry covers `STEWRD-CAP-165`.

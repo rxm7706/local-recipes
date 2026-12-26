@@ -52,8 +52,6 @@ README ledger with the Design etag `PENDING-PUSH`.
 **Never:**
 - Never edit the Spec folder, `pixi.toml`, `docs/`, `scripts/`, sprint ledgers or
   `scripts/.spec-surface-baseline.json` (operator reconciles).
-- Never touch another deck's folder or the main checkout; never run `scripts/bmad-switch`;
-  never invent a fact row; never merge the PR.
 - Never restrict size at authoring time.
 
 ## I/O & Edge-Case Matrix
@@ -71,9 +69,6 @@ README ledger with the Design etag `PENDING-PUSH`.
 
 ## Tasks & Acceptance
 
-**Execution:** hand-authored 2026-09-13 in worktree `lr-wb-unify` on branch
-`herald/20-12-canopy-poster` from `origin/main` `6a49e9f223` (Wave B; physical paths, no
-`bmad-switch`).
 
 **Acceptance Criteria:** every count, version, status and date the poster prints resolves to a
 `facts.yaml` row; `--check` reports `0 unmarked, 0 mismatch`; the structure reference's arc,
@@ -138,7 +133,7 @@ in the §15 provenance line). No other layout change; the marks are inline spans
 at `.herald/deck-qa/pyforge-unifying-strategy/standalone.png` plus `tile0..5.png` reviewed;
 `spec-surface` verdict recorded in the PR body.
 
-## Criteria from v6 epics.md (Story 20.12)
+## Criteria (Story 20.12)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave B • requires the claude-design MCP connected
 **Surface:** `presentations/pyforge-unifying-strategy/project/PyForge Unifying Strategy Infographic standalone.html`, `presentations/pyforge-unifying-strategy/facts.yaml`, `presentations/pyforge-unifying-strategy/README.md` (`## Design project` section written in the canonical two-line shape via `registry.register`)

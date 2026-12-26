@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
@@ -90,7 +89,7 @@ Type / Effort / Deps: fix / M / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (FR-32; Epic 71): Story 71.1's lane list and journal,
   Story 71.2's selection, Story 71.3's concurrent lanes that "share no mutable state", Story 71.10's `cancelled`
   journaling and Story 71.11's process cleanup. This story fixes the realization of shipped behaviour, so it needs no
-  new CAP and no SPEC.md change.
+  new CAP and no the initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the bug reachable.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-10 (preflight deps run twice). Operator
@@ -204,7 +203,7 @@ Status: done
 
 **Residual risks:** Manual `pr-preflight` on docs/docsite diffs not run in this session; ledger key still `backlog` until Tier-3 feed + `sprint-ledger-sync` at land time.
 
-## Criteria from v6 epics.md (Story 88.1)
+## Criteria (Story 88.1)
 
 As the operator whose herald-sidecar pushes lost the whole preflight to a `pages-check` collision,
 I want each task in a preflight to run once, after its dependencies are green,
@@ -213,7 +212,6 @@ So that a lane never rebuilds what another lane is building, and a red dependenc
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (FR-32; Stories 71.1, 71.2, 71.3, 71.10, 71.11); AD-1, AD-8 • Dream 2026-10-10 (preflight deps run twice) • operator ruling 2026-10-10 "Mint both (Recommended)"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`_expand_task` about :96-:117, the default lane argv at about :438, the pool at about :700-:745), `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py` (only if a selected lane's dependency must be pulled in), `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py`, `test_preflight_concurrency.py`, `test_preflight_selection.py`
-**Spec:** `planning-artifacts/specs/spec-88-1-the-preflight-runs-each-task-once-after-its-dependencies.md`
 **Given** `5f141b983e`, where `_expand_task` turns `pages-check`'s `depends-on` into the lanes `docs-site-install`, `docs-site-sidebar` and `pages-build` and keeps `pages-check` as a lane too, every lane starts with no order between them, and each runs `pixi run --frozen -e <env> <task>`, which re-runs the task's dependencies. On the herald-sidecar pushes (runs `ced93a76…` and `fdba8d13…`, head `71f555eeb5`) the four pages lanes started together, and `pages-check` failed with "download size mismatch" and then "assemble_pages: collision at herald/"; each red cancelled `detectors-ci` and two doctor lanes, and `pixi run --frozen -e site pages-check` alone exits 0
 **When** the preflight runs
 **Then** every task with a `cmd` is one lane that carries its dependencies from `pixi.toml`. A lane starts only after its dependencies finish `ok` and runs as `pixi run --frozen --skip-deps -e <env> <task>`, so within one preflight no task runs twice, and the journal holds one row per task. Lanes with no order between them stay concurrent

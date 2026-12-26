@@ -169,8 +169,7 @@ dependencies.google-cloud-sdk = ">=596.0.1"
 # entirely from this factory's own conda-forge feedstocks. Pins
 # `python = "3.14.*"` -- CAP-5's one interpreter across laptop and cluster;
 # every pixi env in this file shares the same floor (Story 43.6). Promotes the
-# operator-verified 373-package conda-native solve
-# (archive/docs/dreams/enterprise-multi-agent-orchestration.md) into a first-class,
+# operator-verified 373-package conda-native solve into a first-class,
 # reproducible pixi env. Epic 11's engine-mounting stories and this epic's
 # own Story 10.3 (container image) both depend on this existing first.
 #
@@ -269,7 +268,7 @@ cachebox = ">=5.2.3,<6"           #
 liquibase = ">=5.0.4"             #
 liquibase-postgresql = { version = ">=5.0.4,<42", channel = "conda-forge" }  #
 pgjdbc = ">=42.7.15"              #
-# Host extras formerly pip / pypi-dependencies (spec-platform-image-one-pixi-env).
+# Host extras (spec-platform-image-one-pixi-env).
 # All of these have conda-forge feedstocks; overlap with Langflow fails at lock.
 # Not folded: mcp-types / httpx2 (would pull mcp 2.x; FastMCP 3.x still mcp<2).
 # django-allauth MFA extras are conda run-deps listed here (fido2, qrcode).
@@ -355,9 +354,8 @@ django-debug-toolbar = ">=9.0.0"  # Story 56.1 / pdl:CAP-1: config.settings.loca
 # -- no `fastapi` version satisfies both, confirmed live by attempting to
 # add `dbgpt-app` to `python-agent-platform` and watching the solve fail
 # with exactly this conflict -- which is the demonstrated pluggability
-# failure `archive/docs/dreams/db-gpt-django-plugin.md`'s 2026-08-21 AD-14 entry
-# records: DB-GPT moves from Pattern A (in-process Django mount, still how
-# Langflow runs) to Pattern B (its own container). This feature/environment
+# failure behind the platform's AD-14: DB-GPT runs as Pattern B (its own
+# container), where Langflow runs as Pattern A (an in-process Django mount). This feature/environment
 # exists SOLELY so `src/platform/compose/dbgpt/Containerfile`'s builder
 # stage can materialize it -- it is not installed for local dev the way
 # `platform-dev` is, so it stays off the workspace's default macOS/Windows
@@ -430,7 +428,7 @@ playwright = ">=1.64.0,<1.65"     # steward Story 131.1: one driver estate-wide 
 pyforge-steward = { path = "src/shared/packages/pyforge-steward" }  # the host imports pyforge.steward.keys / .sync (src/platform/ingest/github_projects -- the live pap:AD-2 breach) and, through steward's run-deps, pyforge.core; without it `manage.py check` dies ModuleNotFoundError: pyforge (Platform CI test job, 2026-09-04)
 pyforge-warden = { path = "src/shared/packages/pyforge-warden" }  # Story 16.1 / 48.11: django_warden_fabric/tasks.py lazy-imports pyforge.warden (cli + fleet_github_rest); platform-ci-test must ship the engine the Celery task calls (mirrors platform-dev edge)
 pyforge-herald = { path = "src/shared/packages/pyforge-herald" }  # herald Epic 19.1: station_api mounts webhook_host on the herald v1 seam
-# formerly requirements/base.txt (now pixi-owned)
+# base requirements
 python-slugify = ">=9.2.1"        #
 pillow = ">=13.0.0"               #
 rcssmin = ">=1.3.0"               #
@@ -457,10 +455,10 @@ django-crispy-forms = ">=2.7"     #
 crispy-bootstrap5 = ">=2026.9"    #
 django-compressor = ">=4.7.0"     #
 django-redis = ">=7.0.0"          #
-# formerly requirements/production.txt (now pixi-owned)
+# production requirements
 gunicorn = ">=27.0.1"             #
 django-anymail = ">=15.3"         #
-# formerly requirements/local.txt (now pixi-owned)
+# local-development requirements
 werkzeug = ">=3.1.9"              #
 watchdog = ">=6.0.0"              # werkzeug[watchdog]
 ipdb = ">=0.13.13"                #
@@ -781,12 +779,11 @@ psutil = ">=7.2.2"                # process introspection
 ruff = ">=0.17.8"                 # Story 95.1: real-ruff dispatch pre-verify oracles in pyforge-marshal-test
 
 [feature.pyforge-marshal.target.linux-64.dependencies]
-# tmux: bmad-loop's session multiplexer backend for `marshal factory spin`
-# (TmuxMultiplexer). Without it on PATH, `bmad-loop mux` reports no available
-# backend on this platform (psmux needs pwsh + Windows/WSL) and every spin
-# run finishes instantly with 0 stories done, no error surfaced to the
-# caller. Found live 2026-09-10 after a host reset removed the system tmux
-# package that spin had been relying on. linux-64/osx-arm64 only, same
+# tmux: bmad-loop's session multiplexer backend (TmuxMultiplexer). Without it
+# on PATH, `bmad-loop mux` reports no available backend on this platform
+# (psmux needs pwsh + Windows/WSL) and every bmad-loop run finishes instantly
+# with 0 stories done, no error surfaced to the caller. Found live 2026-09-10
+# after a host reset removed the system tmux package. linux-64/osx-arm64 only, same
 # shape as pyforge-atlas's duckdb-server scoping above: conda-forge doesn't
 # ship tmux for win-64.
 tmux = ">=3.8a_"                  # tmux is a terminal multiplexer. It lets you switch easily between several programs in one terminal, detach them (they keep running in the background) and reattach them to a different terminal.
@@ -938,7 +935,7 @@ cmd = "python -m pytest tests/scripts -q -n auto --dist loadgroup"
 
 # --- pyforge-guild: the Guild's session environment (steward Story 63.1, STEWRD-CAP-5) ---
 # The DEFAULT environment for every agent and harness doing planning-chain work -- Claude,
-# Cursor (IDE + Cloud Agents), Copilot, Gemini, Marshal dispatch/spin. Carries the current
+# Cursor (IDE + Cloud Agents), Copilot, Gemini, Marshal dispatch. Carries the current
 # state of PyForge (core, doctor, marshal, steward, herald, scribe, mason, testing-kit) and NOTHING
 # of the recipe factory, which runs in `cfe` (steward Story 159.2; `local-recipes` is the operator's
 # personal lab and runs no task). Tasks MOVE, never duplicate (Spec Constraint CAP-5): a task name
@@ -968,7 +965,7 @@ pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }      # run-deps
 # pyforge-foundry-full but its closure (kedro, dagster, duckdb, pandas, pyarrow, ibis, vizro, bokeh, …) adds ~257
 # packages / ~841 MB on linux-64 and moves the Guild's pins (libabseil, nodejs, protobuf, filelock via ibis); the atlas
 # seam stays `-e pyforge-atlas`.
-pyforge-marshal = { path = "src/shared/packages/pyforge-marshal" }    # dispatch / spin / seed check; run-dep bmad-loop
+pyforge-marshal = { path = "src/shared/packages/pyforge-marshal" }    # dispatch / seed check; run-dep bmad-loop
 bmad-loop = ">=0.13.2"  # the harness every loop home runs from this env; floor follows the published build (conda-forge, __unix + __win variants since 0.12.0 build 1). Keep in step with the pyforge-marshal + local-recipes sites; the pyforge-marshal site says why the floor stays at 0.12.0 for now (marshal Story 1.13).
 pyforge-steward = { path = "src/shared/packages/pyforge-steward" }    # workspace start/clean, frame-preflight; run-dep age
 pyforge-herald = { path = "src/shared/packages/pyforge-herald" }  # Story 63.6 (STEWRD-CAP-152): deck-export / deck-trio import pyforge.herald.stamps; herald's deck pipeline shells those tasks under -e pyforge-guild (herald 25.1)
@@ -1020,9 +1017,9 @@ pptxgenjs-plus = ">=4.4.2"       # Story 32.1 (CAP-57): from conda-forge since 2
 marp-cli = ">=4.2.3"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either: the estate is on nodejs 24 until the finding:nodejs-26-lts items in docs/foundry/upstream-todos.yaml close. Bump both sites together then.
 
 [feature.pyforge-guild.target.linux-64.dependencies]
-tmux = ">=3.8a_"                    # bmad-loop's spin multiplexer (see feature.pyforge-marshal.target.linux-64 for the 2026-09-10 incident)
+tmux = ">=3.8a_"                    # bmad-loop's session multiplexer (see feature.pyforge-marshal.target.linux-64 for the 2026-09-10 incident)
 codegraph = ">=1.6.7"             # Story 77.1 (MARSHL-CAP-282): `marshal factory dispatch` runs in this env and seeds each worktree's `structure-graph` index from the primary checkout's `.codegraph/` (`codegraph sync -q`), or builds one (`codegraph init -y`) when there is no base -- without the binary here the layer the policy enables fleet-wide never engaged on the dispatch path. Mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin; conda-forge, no channel pin. linux-64 only here for now. Its conda build depends on `nodejs >=24.21.0,<25.0a0`, which is why this pin moved nodejs 26.10.0 to 24.21.0 in pyforge-guild, pyforge-foundry-full and pyforge-foundry-full-stack (consistent with the caveman-installer nodejs-24 variant note beside it).
-caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill installer (~65% output-token cut), formerly `caveman` (conda-forge graduated this package under its correct name, confirmed live at 2.7.0, 2026-09-24). `caveman-install` is what `marshal seed kit`'s caveman-skill item probes for (kit.py KIT_ITEMS) and what `MRS-DISP-042` names when absent -- resolved by binary name, not package name, so this rename is transparent to marshal (see detect/kit.py). Previously left off this env on purpose (CAP-5, 2026-09-16: "caveman is a per-harness skill") on the theory the `output` layer's graceful skip made it safe to omit -- but that leaves every `marshal factory dispatch` running unwrapped by default with no local way to get the token savings. linux-64 only here for now. From conda-forge: build 2 (2026-09-25) ships a nodejs-24 variant on every platform, which is what `pyforge-foundry-full` needs -- that env unions pyforge-atlas's dagster/protobuf chain (libabseil 20260107), and conda-forge's nodejs >=26.4 builds link libabseil 20260526.
+caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill installer (~65% output-token cut). `caveman-install` is what `marshal seed kit`'s caveman-skill item probes for (kit.py KIT_ITEMS) and what `MRS-DISP-042` names when absent -- resolved by binary name, not package name (see detect/kit.py). It is in this env because without it the `output` layer skips, and every `marshal factory dispatch` runs unwrapped with no local way to get the token savings. linux-64 only here for now. From conda-forge: build 2 (2026-09-25) ships a nodejs-24 variant on every platform, which is what `pyforge-foundry-full` needs -- that env unions pyforge-atlas's dagster/protobuf chain (libabseil 20260107), and conda-forge's nodejs >=26.4 builds link libabseil 20260526.
 
 # The Detectors workflow's environment (operator decision 2026-09-04, PR #1043): pixi
 # first, pip only as the documented fallback in .github/workflows/detectors.yml.
@@ -1378,9 +1375,9 @@ cmd = "python scripts/llms_full_check.py"
 description = "Detector (Story 100.1 / CAP-167): docs/governance/pin-policy.yaml is the single estate pin registry — reds an undeclared cap/channel/exact hold, a dangling row, or a stale pixi.toml pointer; --diff and pin_policy_restore.py pair for upgrade loss detection and repair. Pass -- --json for machine output."
 cmd = "python scripts/pin_policy_check.py --check"
 
-[feature.guild-tasks.tasks.v6-planning-path-check]
-description = "Detector, steward Story 165.4 (STEWRD-CAP-197): names, by file and line, every reference to a v6 planning path in the tracked tree outside the dated records (archive folders, Dreams, memlogs, retros, changelogs and the program store itself): a v6 store path, an epics file, a sprint status file, a store SPEC.md, a _bmad/ file the v7 cleanup removed, or a skill path under a harness folder (the skills folder of .claude or .devin), written out or, in Python, built from parts. Starts from scripts/v6_planning_path_baseline.toml, the files that held one when it landed, grouped by lane; an entry whose file no longer holds one fails, so the baseline only shrinks (pass -- --prune to remove such entries; it adds none). Exit 0 clean, 1 findings, 2 cannot judge."
-cmd = "python scripts/v6_planning_path_check.py"
+[feature.guild-tasks.tasks.canonical-names-check]
+description = "Names, by file and line, every tracked file that holds a term docs/governance/canonical-names.toml rules out (the one source of the estate's names; its [[check.skip]] tables and each term's exempt prefixes are the only paths set aside, and there is no baseline). Pass -- --summary for the count of each term alone, -- --term <id> for one term. Exit 0 no match, 1 a match, 2 cannot judge."
+cmd = "python scripts/canonical_names_check.py"
 
 [feature.guild-tasks.tasks.cap-citation-check]
 description = "Detector, steward Story 165.13 (STEWRD-CAP-195): names, by file and line, each capability citation in a live file outside the program store that is written in a form of before the move -- a Spec's name, a short alias or a station's bare name before the id, a bare id beside a Spec's name, a list one of these begins -- and that python scripts/cap_citation_rewrite.py --write rewrites to the prefixed id the map gives (docs/foundry/capability-id-map.yaml, read through marshal Story 139.19's check). The tracked list scripts/cap_citation_files.toml says which files are live: dated records, files another Story rewrites and files whose subject is the forms are not read. Exit 0 none, 1 a finding, 2 cannot judge."
@@ -1428,7 +1425,7 @@ description = "Compares this pixi.toml's own declared bmad-method floor (max acr
 cmd = "python -m pyforge.doctor.sources bmad-method-version-drift"
 
 [feature.guild-tasks.tasks.story-status-check]
-description = "Detector: no story reads `done` in a sprint feed without having landed. A bmad-loop dev pass self-marks its story `done`; if the REVIEW then fails to converge the story is deferred and NOTHING rolls the feed back — a false green in the artifact the dashboard renders and the next run dispatches from, so the board over-reports AND the next run SKIPS a story that was never finished. Caught 3 live on 2026-07-31 (marshal 1-6, doctor 1-4, mason 1-3), all in the same shape: dev completed, review failed. Confirms a landing via a merge commit on any ref OR a harness-recorded commit_sha (AD-33: git owns repository facts), and reports only when the harness positively says deferred/escalated — so hand-implemented stories with no run record are never flagged. The real fix belongs upstream in bmad-loop; this is the containment. Premise note (2026-08-22): BMAD 6.11's build-auto finalize writes `done` only at true finalize (post-review), shrinking — not closing — the dev-marks-done window; pre-6.11 feeds and interrupted runs keep the premise live, so detector behavior is unchanged. Contract: spec-regenerable-factory."
+description = "Detector: no story reads `done` in its plan without having landed. A dev pass marks its own story; when the review then fails to converge, the story is deferred, and a plan left at `done` over-reports on the board and makes the next run skip a story nobody finished. Confirms a landing via a merge commit on any ref OR a harness-recorded commit_sha (AD-33: git owns repository facts), and reports only when the harness positively says deferred/escalated -- so hand-implemented stories with no run record are never flagged. Contract: spec-regenerable-factory."
 cmd = "python -m pyforge.doctor.sources story-status"
 
 [feature.guild-tasks.tasks.capability-effect-check]
@@ -1630,7 +1627,7 @@ description = "Detector (Story 99.1, STEWRD-CAP-166): docs/governance/ci-surface
 cmd = "python scripts/ci_surface_gates.py --check"
 
 [feature.guild-tasks.tasks.forward-dependency-check]
-description = "Detector: a story's own documented **Deps:** names a story in a LATER epic, and bmad-loop cannot see it. `next_actionable` (bmad_loop.sprintstatus) is a strict file-order scan within the current epic with no depends_on concept at all — confirmed against the installed library. A plain `bmad-loop run` would dispatch the forward-dependent story the moment its own epic clears, burning a dev attempt on work that can't complete yet. Found live 2026-08-03 in marshal (2-3 deps S-3.2, 2-7 deps S-4.1, 8-5 deps S-10.2); the fix is the non-standard `blocked` status (the loader does not validate against STORY_STATUSES, same mechanism `optional` relies on), then `python scripts/promote_sprint_status.py`. COVERAGE is keyed on MACHINE-READABLE refs, four classes (reworked 2026-08-08): `measured` (every declaration resolved or explicitly none) · `partial` (a real dependency stated in a grammar DEP_RE cannot parse — the ratio is named, so a station can never read as fully verified; this is how mason reported clean with 0 of 30 declarations parseable) · `no-dispatch` (the ledger positively shows 0 actionable stories, so nothing can be dispatched early — a measured fact, NOT a parse-clean claim) · `unmeasured` (no declaration and work remains, or the ledger is unreadable). Grammar: `S-<epic>.<num>` story, `S-<epic>.*` whole epic, `<station>:S-<epic>.<num>` cross-station, `—` none; prose only as trailing context. Contract: archive/docs/dreams/bmad-loop-forward-dependency-blindness.md + its Spec under pyforge-marshal."
+description = "Detector: a ticket's `after` names a ticket later in build order. An engine that picks the next actionable story in file order would dispatch the dependent story first and spend a dev attempt on work that cannot complete yet. Reads the nine initiatives' ticket trees. The last finding is the coverage: `measured` (every dependency resolved, or none declared), `partial` (some dependency resolves to no ticket), `no-dispatch` (the tree holds 0 actionable stories, so nothing can be dispatched early) or `unmeasured` (no ticket declares `after` while work remains, or the tree cannot be read) per initiative."
 cmd = "python -m pyforge.doctor.sources forward-dependency"
 
 [feature.guild-tasks.tasks.seed-claude-consent]
@@ -1638,7 +1635,7 @@ description = "Pre-approve the Claude CLI's per-workspace STARTUP dialogs (folde
 cmd = "python scripts/seed_claude_consent.py"
 
 [feature.guild-tasks.tasks.spec-surface-check]
-description = "Detector: every tracked file is governed by a spec surface: manifest or explicitly allowlisted (scripts/spec_surface_allowlist.txt), and no governed file drifted without its spec's memlog moving. Exits 2 on a failing finding; a warning alone, such as drift-presumed, exits 0. Reconcile: update the spec (bmad-spec re-derive). Contract: spec-regenerable-factory CAP-3."
+description = "Detector: every tracked file is governed by a spec surface: manifest or explicitly allowlisted (scripts/spec_surface_allowlist.txt), and no governed file drifted without its spec's memlog moving. Exits 2 on a failing finding; a warning alone, such as drift-presumed, exits 0. Reconcile: write a `Surface reconcile` line on the memlog of the governing initiative, `git add`, then a scoped stamp. Contract: spec-regenerable-factory CAP-3."
 cmd = "python -m pyforge.doctor.sources spec-surface"
 
 [feature.guild-tasks.tasks.platform-policy-suite-check]
@@ -1654,7 +1651,7 @@ description = "Detector (doctor Story 56.1, DOCTOR-CAP-94; fnd:AD-22's freeze ru
 cmd = "python -m pyforge.doctor.sources frozen-path-changed"
 
 [feature.guild-tasks.tasks.capability-ledger-check]
-description = "Detector (Story 55.2, CAPBLT-CAP-2; doctor Story 56.2, DOCTOR-CAP-95): judges every row of docs/foundry/capability-ledger.yaml against the live Spec extracts (heading + intent/success only), its mode and its expiry clock. FAIL on an orphan row (no live capability holds its id), heading drift, a row whose Spec is under archive/, a mode outside rebuild/retire/A-only/B-only, an unclassified CAP-N, A-only without an expiry, a verified-in-foundry claim without a case-list id, and an A-only expiry that is past, a Story already done or unresolved, unquoted, or 'flip' once the root of record reads foundry; WARN on mode pending, an expiry date 30 days ahead or less, and --append for capabilities or Specs added after the ledger's source_sha. A missing ledger is a cannot-evaluate WARN, never an OK. Never inventories via _node_from_text_file / a 20k SPEC prefix."
+description = "Detector (Story 55.2, CAPBLT-CAP-2; doctor Story 56.2, DOCTOR-CAP-95): judges every row of docs/foundry/capability-ledger.yaml against the live Spec extracts (heading + intent/success only), its mode and its expiry clock. FAIL on an orphan row (no live capability holds its id), heading drift, a mode outside rebuild/retire/A-only/B-only, an unclassified CAP-N, A-only without an expiry, a verified-in-foundry claim without a case-list id, and an A-only expiry that is past, a Story already done or unresolved, unquoted, or 'flip' once the root of record reads foundry; WARN on mode pending, an expiry date 30 days ahead or less, and --append for capabilities or Specs added after the ledger's source_sha. A missing ledger is a cannot-evaluate WARN, never an OK. Never inventories via _node_from_text_file / a 20k SPEC prefix."
 cmd = "python -m pyforge.doctor.sources capability-ledger"
 
 [feature.guild-tasks.tasks.writer-lock-check]
@@ -1678,11 +1675,11 @@ description = "Gate (doctor Stories 83.11 and 84.3, DOCTOR-CAP-105 and DOCTOR-CA
 cmd = "python -m pyforge.doctor.sources ticket-trace"
 
 [feature.guild-tasks.tasks.spec-lint-check]
-description = "Gate (doctor Stories 83.11 and 84.4, DOCTOR-CAP-106 and DOCTOR-CAP-107): runs the specification linter Doctor's package carries (pyforge/doctor/bmad_spec_lint/spec_lint.py: BMAD v7.2.1's, since v7.3.0 ships none; doctor Story 87.1, DOCTOR-CAP-114) over each initiative's ticket files (the initiative ticket and the epic and story tickets; never --fail-on-findings, so the linter's own exit code is not the gate; no plan, archive copy, ledger, research or companion folder) and relays one FAIL per initiative counting every finding by rule and by file, or one OK row with none. The linter skips a done or dropped ticket itself. It takes that status from the ticket file or its plan, not from a result file, so a story, spike or bug ticket whose result file reads done or dropped is not handed to it and is listed as skipped (doctor Story 88.2, DOCTOR-CAP-115). Nothing is baselined or exempted. A linter or a report it cannot read is the spec-lint-unavailable WARN, a FAIL with -- --fail-unevaluable (the blocking Detectors step's option). A row of detectors-ci and a blocking step of .github/workflows/detectors.yml; not in doctor check or monitor --fleet. Exit 0 clean, 2 on a FAIL."
+description = "Gate (doctor Stories 83.11 and 84.4, DOCTOR-CAP-106 and DOCTOR-CAP-107): runs the specification linter Doctor's package carries (pyforge/doctor/bmad_spec_lint/spec_lint.py: BMAD v7.2.1's, since v7.3.0 ships none; doctor Story 87.1, DOCTOR-CAP-114) over each initiative's ticket files (the initiative ticket and the epic and story tickets; never --fail-on-findings, so the linter's own exit code is not the gate; no plan, ledger, research or companion folder) and relays one FAIL per initiative counting every finding by rule and by file, or one OK row with none. The linter skips a done or dropped ticket itself. It takes that status from the ticket file or its plan, not from a result file, so a story, spike or bug ticket whose result file reads done or dropped is not handed to it and is listed as skipped (doctor Story 88.2, DOCTOR-CAP-115). Nothing is baselined or exempted. A linter or a report it cannot read is the spec-lint-unavailable WARN, a FAIL with -- --fail-unevaluable (the blocking Detectors step's option). A row of detectors-ci and a blocking step of .github/workflows/detectors.yml; not in doctor check or monitor --fleet. Exit 0 clean, 2 on a FAIL."
 cmd = "python -m pyforge.doctor.sources spec-lint"
 
 [feature.guild-tasks.tasks.home-path-citations-check]
-description = "Detector (doctor Story 86.2, DOCTOR-CAP-111; operator ruling 2026-12-19 (ek), principle P4): reads every tracked .md, .mdc, .toml, .yaml, .yml and .json file under the skills, the planning store, docs/, team memory, the Cursor rules, archive/ and the root instruction files, and FAILs, naming the file and the line, each citation of a file in a home directory (a path starting /home/<user>/, /Users/<user>/, ~/, $HOME/ or ${HOME}/ and ending in a file name) and each citation of a file of an agent's private memory (a wiki-link such as [[feedback_<name>]], or a link to a feedback_, project_, reference_ or user_ note that resolves to no tracked file). Not citations: a folder, a placeholder in angle brackets, and a tool's own file at its fixed place under a hidden home root (~/.netrc, ~/.pixi/config.toml). Records that are never rewritten (archive, a memlog, a dated Dream entry, a plan at done) are counted on the summary row, not judged. Tracked files and the git index only, offline; a tree it cannot list, or one with no document in scope, is a cannot-evaluate WARN. A row of detectors-ci; not in doctor check or monitor --fleet. Exit 0 clean, 2 on a FAIL."
+description = "Detector (doctor Story 86.2, DOCTOR-CAP-111; operator ruling 2026-12-19 (ek), principle P4): reads every tracked .md, .mdc, .toml, .yaml, .yml and .json file under the skills, the planning store, docs/, team memory, the Cursor rules and the root instruction files, and FAILs, naming the file and the line, each citation of a file in a home directory (a path starting /home/<user>/, /Users/<user>/, ~/, $HOME/ or ${HOME}/ and ending in a file name) and each citation of a file of an agent's private memory (a wiki-link such as [[feedback_<name>]], or a link to a feedback_, project_, reference_ or user_ note that resolves to no tracked file). Not citations: a folder, a placeholder in angle brackets, and a tool's own file at its fixed place under a hidden home root (~/.netrc, ~/.pixi/config.toml). Records that are never rewritten (a memlog, a dated Dream entry, a plan at done) are counted on the summary row, not judged. Tracked files and the git index only, offline; a tree it cannot list, or one with no document in scope, is a cannot-evaluate WARN. A row of detectors-ci; not in doctor check or monitor --fleet. Exit 0 clean, 2 on a FAIL."
 cmd = "python -m pyforge.doctor.sources home-path-citations"
 
 [feature.guild-tasks.tasks.id-mint-collision-check]
@@ -1694,7 +1691,7 @@ description = "Detector (doctor Story 86.3, DOCTOR-CAP-112; operator ruling 2026
 cmd = "python -m pyforge.doctor.sources policy-enforcers"
 
 [feature.guild-tasks.tasks.dream-chain-check]
-description = "Detector: the Dream-to-Code operating model holds — INV-0 every Spec declares owner-dream, INV-1 every Dream has a Spec (no status exempt), INV-2 the chain lives in the owning Smith's project, INV-3 the 6.10 sharded build tree. Rolls findings up BY OWNER, which is the accountability unit. Exits non-zero; the findings ARE the migration backlog. Contract: _bmad-output/EXEMPLAR-STANDARD.md."
+description = "Detector: the Dream-to-Code operating model holds — INV-0 every Spec declares owner-dream, INV-1 every Dream has a Spec (no status exempt), INV-2 the chain lives in the owning Smith's project, INV-3 the 6.10 sharded build tree. Rolls findings up BY OWNER, which is the accountability unit. Exits non-zero; the findings ARE the migration backlog."
 cmd = "python -m pyforge.doctor.sources dream-chain"
 
 [feature.guild-tasks.tasks.dreams-hygiene-check]
@@ -1706,16 +1703,12 @@ description = "Detector: the plan and story files of the planning store must car
 cmd = "python -m pyforge.doctor.sources frontmatter-duplicate-keys"
 
 [feature.guild-tasks.tasks.chain-sprawl-check]
-description = "Detector: Dream-APPEND-first is enforced, not asserted (doctor Story 25.1, CHNSTN-CAP-2). Every docs/dreams/*.md and every specs/spec-*/ folder not present at the ruling SHA (docs/governance/chain-sprawl-baseline.json, a dated snapshot that only ever shrinks) must carry `fold-exemption:` from guild-roster.json `fold_exemptions` -- else FAIL chain-sprawl-unexempted. Station Dreams, station Specs and story-spec files are the chain, not sprawl. Exempt remainders are an OK finding so the exemption is visible. Standard: docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md."
+description = "Detector: Dream-APPEND-first is enforced, not asserted (doctor Story 25.1, CHNSTN-CAP-2). Every docs/dreams/*.md, and every Spec slug under an initiative ticket's `owner-dream:` or `surface:`, that is not present at the ruling SHA (docs/governance/chain-sprawl-baseline.json, a dated snapshot that only ever shrinks) must carry `fold-exemption:` from guild-roster.json `fold_exemptions` -- else FAIL chain-sprawl-unexempted. Station Dreams and the station's own Spec are the chain, not sprawl. Exempt remainders are an OK finding so the exemption is visible. Standard: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md."
 cmd = "python -m pyforge.doctor.sources chain-sprawl"
 
 [feature.guild-tasks.tasks.fr-without-cap-check]
 description = "Detector: a product requirement names its source capability and nothing else (doctor Stories 25.2 and 50.1, CHNSTN-CAP-5 / DOCTOR-CAP-92; CHAIN-STANDARD § 2, § 6 and § 12 `FR-n <- CAP-m`). Per station PRD (prds/*/prd.md): an FR/NFR definition with no arrow and no cite is FAIL fr-without-cap unless its id is in docs/governance/fr-baseline.json `projects` (the arrowless population at snapshot; only shrinks); an arrow item that is not a `CAP-m` / `spec-<x> CAP-m` cite is FAIL fr-cites-non-capability; a cite no CAP definition line of the named Spec resolves (bare: the station's own spec-pyforge-<s>; never a closed Spec) is FAIL fr-cap-unresolved (spec-not-found / spec-unreadable / spec-closed / cap-not-defined); an id without the hyphen is FAIL fr-id-unhyphenated and a definition-shaped token outside the `FR-n` / `NFR-n` / `FR-n.m` / `NFR-Xn` family is FAIL fr-id-malformed; a second definition of one id outside a record section is FAIL fr-duplicate-id; four or more consecutive FRs citing CAPs in lockstep with no title overlap is FAIL fr-counted-run. Structural findings keyed in the baseline's `findings` map report as fr-baselined (OK); a stale `projects` id or `findings` key is WARN fr-baseline-stale; an unreadable PRD is WARN fr-prd-unreadable; fr-arrow-no-title-overlap is a per-station advisory WARN. Operator rule: the baseline only shrinks -- `scripts/fr_baseline.py --prune` is the only routine verb; `--snapshot-findings` is a one-time act, refused once `findings` exists (`--force` only after a review that names each ADDED key in the PR); `--project pyforge-<s>` re-snapshots one station's arrowless ids at its fold PR. Doctor Story 50.2: a `projects` id or `findings` key added since the merge-base of HEAD and `refs/remotes/origin/main` that no `forced` record written by `scripts/fr_baseline.py` names is FAIL fr-baseline-grown; a merge-base copy that cannot be read is WARN fr-baseline-base-unread."
 cmd = "python -m pyforge.doctor.sources fr-without-cap"
-
-[feature.guild-tasks.tasks.fold-complete-check]
-description = "Detector: a fold is complete before its file moves (doctor Story 36.1, CHNSTN-CAP-11; CHAIN-STANDARD section 11). Every archive/docs/dreams/*.md not in docs/governance/fold-complete-baseline.json (a dated list that only ever shrinks) must have each paragraph longer than 80 characters, whitespace-collapsed and headings left out, in its station Dream docs/dreams/pyforge-<owner>.md -- else FAIL fold-complete-incomplete (names the file and the count); an unreadable `owner:` is FAIL fold-complete-no-owner, an absent station Dream FAIL fold-complete-no-station-dream. Every docs/dreams/*.md still reading `status: archived` is ONE WARN with the count per station (the migration countdown, never a FAIL)."
-cmd = "python -m pyforge.doctor.sources fold-complete"
 
 [feature.guild-tasks.tasks.docs-shelf-occupancy-check]
 description = "Detector: leftover-shelf path occupancy vs the docs/MAP.md allow-list (Story 23.7, DOCTOR-CAP-54). Compares the _bmad-output/ root and the air-gap documentation cluster against MAP.md's own 'Outside this map' table and Story 23.2's fold -- a re-added dated campaign note at _bmad-output/ root, or a second air-gap how-to outside the cluster, is a finding with a quoted path. Distinct from general-docs-consistency-check (identity, not occupancy). Warn-only, read-only, fail-open -- never a second PR gate. Contract: spec-23-7-a-new-doctor-source-flags-leftover-shelf-occupancy."
@@ -1726,7 +1719,7 @@ description = "Detector: a touched surface catalogued in live-proof-surfaces.md 
 cmd = "python -m pyforge.doctor.sources live-proof-surface"
 
 [feature.guild-tasks.tasks.bmad-output-hygiene-check]
-description = "Detector: the fleet hygiene sweep over every station's own planning artifacts (Story 38.3, DOCTOR-CAP-42 / DOCTOR-CAP-43; Story 9.2 built it, 38.3 wired it). Reports dead test scaffolding, a hollow sprint or plan status, an unfilled README stub, a stale Dream status and an orphan file (non-conventional name, no inbound reference), each classified by hygiene_definitions' own predicates. Warn-only and read-only -- reported, never auto-applied, never a second PR gate."
+description = "Detector: the fleet hygiene sweep over every station's own planning artifacts (Story 38.3, DOCTOR-CAP-42 / DOCTOR-CAP-43; Story 9.2 built it, 38.3 wired it). Reports dead test scaffolding, a plan with no readable status, an unfilled README stub, a stale Dream status and an orphan file (non-conventional name, no inbound reference), each classified by hygiene_definitions' own predicates. Warn-only and read-only -- reported, never auto-applied, never a second PR gate."
 cmd = "python -m pyforge.doctor.sources bmad-output-hygiene"
 
 [feature.guild-tasks.tasks.chain-completeness-check]
@@ -1734,11 +1727,11 @@ description = "Detector: a station's board tells the truth about what it OWNS an
 cmd = "python -m pyforge.doctor.sources chain-completeness"
 
 [feature.guild-tasks.tasks.chain-currency-sweep-check]
-description = "Detector: the eight station planning spines are CURRENT -- the CAP-3 chain audit's staleness + coherence checkpoints swept across all 8 stations in one run (layers/orphans deliberately excluded: they are chain-completeness policy work, and folding the deck gap in would make this permanently red). scope=repo -- reads tracked planning artifacts, dreams, and tracked ledgers only. Exit 0 current / 1 findings (run the reconciler per _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md) / 2 could-not-run. Flags: -- --json, -- --project <slug>. Contract: archive/docs/dreams/chain-currency-sweep.md."
+description = "Detector: the eight station planning spines are CURRENT -- the CAP-3 chain audit's staleness + coherence checkpoints swept across all 8 stations in one run (layers/orphans deliberately excluded: they are chain-completeness policy work, and folding the deck gap in would make this permanently red). scope=repo -- reads the planning store's initiatives, the Dreams and the stations' packages only. Exit 0 current / 1 findings (run the reconciler per _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md) / 2 could-not-run. Flags: -- --json, -- --project <slug>."
 cmd = "python scripts/chain_currency_sweep_check.py"
 
 [feature.guild-tasks.tasks.governance-currency]
-description = "Detector: every skill, script and path named in the governance documents (_bmad-output/EXEMPLAR-STANDARD.md, AGENTS.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursor/rules/*.mdc, docs/reference/test-charter.md, docs/reference/agents-md-on-trigger.md) still resolves. Story 32.6 / spec-fleet-consistency-standard CAP-6, written because EXEMPLAR-STANDARD spent two BMAD versions naming four skills that had not existed since 6.11 with no gate noticing -- INV-4's argument applied to the prose that governs the detectors. A name resolves as a skill, a script or a pixi task/dependency, all derived from the tree; deliberate historical citations are exempted only by an explicit governance-currency:ignore-start/end marker, never a heuristic. scope=repo. Exit 0 clean / 1 findings / 2 could-not-run. Flags: -- --json, -- --file <path>."
+description = "Detector: every skill, script and path named in the governance documents (AGENTS.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursor/rules/*.mdc, docs/reference/test-charter.md, docs/reference/agents-md-on-trigger.md) still resolves. Story 32.6 / spec-fleet-consistency-standard CAP-6 -- INV-4's argument applied to the prose that governs the detectors. A name resolves as a skill, a script or a pixi task/dependency, all derived from the tree; deliberate historical citations are exempted only by an explicit governance-currency:ignore-start/end marker, never a heuristic. scope=repo. Exit 0 clean / 1 findings / 2 could-not-run. Flags: -- --json, -- --file <path>."
 cmd = "python scripts/governance_currency_check.py"
 
 [feature.guild-tasks.tasks.chain-layers-audit-check]
@@ -1746,7 +1739,7 @@ description = "Detector: Stories 17-3 + 21-1 / FR-150 + FR-192 CAP-3 — read-on
 cmd = "python -m pyforge.doctor.sources chain-completeness --layers"
 
 [feature.guild-tasks.tasks.ledger-regression-check]
-description = "Detector: no commit un-finishes a story in a tracked sprint ledger. The OUTERMOST of three guards on the same failure: promote_sprint_status.py refuses the write, --project bounds the blast radius, and this compares two TRACKED files across a revision range so it holds even when those are bypassed, hand-edited, or --allow-regression-ed. Reads only the tracked twin via git show, so it runs in bare CI where the gitignored Tier-3 feeds are invisible — the asymmetry that let one sync destroy 96 `done` markers across four stations on 2026-08-08 while printing success. `done` is the only guarded state; reopening a story is legitimate but must be its own commit. Compares origin/main..HEAD."
+description = "Detector: no commit un-finishes a story in a plan's status. The OUTERMOST of three guards on the same failure: `tickets.py` refuses the write, --project bounds the blast radius, and this compares the tracked plans across a revision range, so it holds even when those are bypassed or a plan is hand-edited. Reads only tracked plans, through git, so it runs in bare CI. `done` is the only guarded state; reopening a story is legitimate but must be its own commit. Compares origin/main..HEAD."
 cmd = "python -m pyforge.doctor.sources ledger-regression"
 
 [feature.guild-tasks.tasks.ad-citation-check]
@@ -1762,7 +1755,7 @@ description = "Detector: the plan statuses of the ticket tree versus git merge h
 cmd = "python -m pyforge.doctor.sources ledger-direction"
 
 [feature.guild-tasks.tasks.dashboard-layout-check]
-description = "Detector: the Guildhall console bar LOOKS right, not merely that its JavaScript runs (which is all check_render.js proves). Asserts chip edges, no overlap per row, one row above the 720px breakpoint, and no chip clipping its own label — across 6 viewport widths x 5 font-pressure steps via headless Chrome. Font pressure rather than live content, because both bugs it was written for are a function of text width and the live board is whatever it happens to be that minute. Reports UNKNOWN (exit 2) without a browser rather than claiming green. Contract: archive/docs/dreams/fidelity-enforcement.md."
+description = "Detector: no part of the Guildhall console is back in the tree. The layout gate it stands for retired with the generator, so an OK row says that nothing was measured, and a console file that returns is a FAIL."
 cmd = "python -m pyforge.doctor.sources check-layout"
 
 [feature.guild-tasks.tasks.fleet-picture]
@@ -1774,7 +1767,7 @@ description = "Background hourly fleet poll at :30 past each hour — git pull/p
 cmd = "bash scripts/fleet-poll-hourly.sh"
 
 [feature.guild-tasks.tasks.unpushed-work-check]
-description = "Detector: no work exists only on this disk — local branches carrying unique content that are on no remote, plus dangling commits holding real work that `git gc` may collect without warning. scope=runtime and deliberately NOT in CI: a runner has neither local branches nor dangling objects, so this check would pass vacuously there, which is a false green of the purest kind. Live cost 2026-07-31 when nothing checked: six station loop branches, ~5,150 lines on recover/*, herald 1.2's 734-line transport story (spec included) unpushed for six days, 156 dangling commits, and marshal 1.8's 1,748 lines committed 40 minutes earlier. Flags: -- --branches-only (skip the fsck scan), -- --min-files N, -- --json. Contract: archive/docs/dreams/fidelity-enforcement.md. The standing signal for between-runs staleness now that the standalone interval-push watcher is retired (Story 4.15/FR-177): S-3.10's tip comparison already covers `loop/*` station branches."
+description = "Detector: no work exists only on this disk — local branches carrying unique content that are on no remote, plus dangling commits holding real work that `git gc` may collect without warning. scope=runtime and deliberately NOT in CI: a runner has neither local branches nor dangling objects, so this check would pass vacuously there, which is a false green of the purest kind. Live cost 2026-07-31 when nothing checked: six station loop branches, ~5,150 lines on recover/*, herald 1.2's 734-line transport story (spec included) unpushed for six days, 156 dangling commits, and marshal 1.8's 1,748 lines committed 40 minutes earlier. Flags: -- --branches-only (skip the fsck scan), -- --min-files N, -- --json. The standing signal for between-runs staleness (Story 4.15/FR-177): S-3.10's tip comparison already covers `loop/*` station branches."
 cmd = "python scripts/unpushed_work_check.py"
 
 [feature.guild-tasks.tasks.mason-cfe-surface-check]
@@ -1906,10 +1899,6 @@ cmd = "python evals/review-catches-planted-defect/driver.py twin-run"
 description = "Story 45.2: re-scores a previously sealed run record from an eval-quality-review-twin-run invocation (same --out-dir) without re-invoking `claude -p`. Usage: pixi run -e pyforge-guild eval-quality-review-replay -- <path-to-a-*-record.json>. Missing record file exits non-zero with a clear message. Not a gate: never joins detectors/detectors-ci."
 cmd = "python evals/review-catches-planted-defect/driver.py replay"
 
-[feature.guild-tasks.tasks.sprint-ledger-sync]
-description = "Promote each project's Tier-3 story-status map to its TRACKED twin at planning-artifacts/sprint-status-ledger.yaml. implementation-artifacts/ is gitignored wholesale, so sprint-status.yaml is invisible to CI. Written in the feed's own shape so fleet_scan.parse_sprint_status reads both. Idempotent; run it when a story lands, then commit."
-cmd = "python scripts/promote_sprint_status.py"
-
 [feature.guild-tasks.tasks.retired-console-check]
 description = "FR-7 / Story 30.2: fail if the retired Guildhall generator, data.js, or the four dashboard-gen/watch/check/drift pixi tasks are reintroduced. Kedro-Viz is out of scope."
 cmd = "python -m pyforge.doctor.sources dashboard-drift"
@@ -1947,11 +1936,11 @@ description = "Download and update the local CVE vulnerability database"
 cmd = "python .agents/scripts/conda-forge-expert/cve_manager.py"
 
 [feature.cfe-tasks.tasks.fetch-cisa-kev]
-description = "Refresh the CISA Known Exploited Vulnerabilities table in cf_atlas.db (DW13 / Path C). Pulls ~2 MB JSON directly from cisa.gov and upserts into the `cisa_kev` table. Phase G / G' overlay this on vdb's per-CVE output so `vuln_kev_affecting_current` reflects the live CISA catalogue (vdb's aqua source ignores `kevc/` by default). Runs in seconds. Pass --dry-run to skip the DB write; --json for machine-readable output."
+description = "Refresh the CISA Known Exploited Vulnerabilities table in conda_forge_atlas.db (DW13 / Path C). Pulls ~2 MB JSON directly from cisa.gov and upserts into the `cisa_kev` table. Phase G / G' overlay this on vdb's per-CVE output so `vuln_kev_affecting_current` reflects the live CISA catalogue (vdb's aqua source ignores `kevc/` by default). Runs in seconds. Pass --dry-run to skip the DB write; --json for machine-readable output."
 cmd = "python .agents/scripts/conda-forge-expert/cisa_kev_fetcher.py"
 
 [feature.cfe-tasks.tasks.fetch-epss]
-description = "Refresh the FIRST.org EPSS scores table in cf_atlas.db (v8.6.0 Wave A — AppThreat Deep Signals). Pulls ~3 MB gzipped CSV from https://epss.empiricalsecurity.com/epss_scores-current.csv.gz (Cyentia rebranded to Empirical Security; the older epss.cyentia.com host redirects). Columns: cve, epss, percentile (both 0.0-1.0 at source). Stored percentile is normalized to 0.0-100.0 to match CISA's published convention. Phase G / G' overlay this in Wave B alongside the CWE rollup. ~30 s end-to-end; ~334k CVEs. Pass --dry-run / --json / --db / --timeout."
+description = "Refresh the FIRST.org EPSS scores table in conda_forge_atlas.db (v8.6.0 Wave A — AppThreat Deep Signals). Pulls ~3 MB gzipped CSV from https://epss.empiricalsecurity.com/epss_scores-current.csv.gz (Cyentia rebranded to Empirical Security; the older epss.cyentia.com host redirects). Columns: cve, epss, percentile (both 0.0-1.0 at source). Stored percentile is normalized to 0.0-100.0 to match CISA's published convention. Phase G / G' overlay this in Wave B alongside the CWE rollup. ~30 s end-to-end; ~334k CVEs. Pass --dry-run / --json / --db / --timeout."
 cmd = "python .agents/scripts/conda-forge-expert/epss_fetcher.py"
 
 [feature.cfe-tasks.tasks.lts-registry-gap]
@@ -1959,7 +1948,7 @@ description = "Propose lts-registry.yaml entries by diffing the endoflife.date p
 cmd = "python .agents/scripts/conda-forge-expert/lts_registry_gap.py"
 
 [feature.cfe-tasks.tasks.fetch-cwe-catalog]
-description = "Refresh the MITRE CWE Research Concepts table in cf_atlas.db (v8.6.0 Wave B — AppThreat Deep Signals). Pulls ~640 KB zip from https://cwe.mitre.org/data/csv/1000.csv.zip (Research Concepts view — note: parent v8.6.0 spec incorrectly cited 2000.csv.zip which is the Architectural Concepts view). 944 CWEs. Applies a committed seed-mapping JSON at .agents/skills/conda-forge-expert/data/cwe_categories_seed.json (top-N well-known CWEs → 7 cf_atlas categories: RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection). Anything not in the seed → 'Other'. Runs in seconds. Pass --dry-run / --json / --db / --timeout."
+description = "Refresh the MITRE CWE Research Concepts table in conda_forge_atlas.db (v8.6.0 Wave B — AppThreat Deep Signals). Pulls ~640 KB zip from https://cwe.mitre.org/data/csv/1000.csv.zip (Research Concepts view — note: parent v8.6.0 spec incorrectly cited 2000.csv.zip which is the Architectural Concepts view). 944 CWEs. Applies a committed seed-mapping JSON at .agents/skills/conda-forge-expert/data/cwe_categories_seed.json (top-N well-known CWEs → 7 conda_forge_atlas categories: RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection). Anything not in the seed → 'Other'. Runs in seconds. Pass --dry-run / --json / --db / --timeout."
 cmd = "python .agents/scripts/conda-forge-expert/cwe_catalog_fetcher.py"
 
 [feature.cfe-tasks.tasks.cwe-seed-gap]
@@ -2135,32 +2124,32 @@ cmd = "python .agents/scripts/conda-forge-expert/recipe-generator.py luarocks"
 description = "Scaffold a v1 recipe for an npm package (registry.npmjs.org)"
 cmd = "python .agents/scripts/conda-forge-expert/recipe-generator.py npm"
 
-[feature.cfe-tasks.tasks.build-cf-atlas]
+[feature.cfe-tasks.tasks.build-conda-forge-atlas]
 description = "Build the conda-forge atlas — cross-channel package map (conda-forge ↔ PyPI ↔ npm/CRAN/CPAN/LuaRocks, SQLite)"
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py build"
 
-[feature.cfe-tasks.tasks.query-cf-atlas]
+[feature.cfe-tasks.tasks.query-conda-forge-atlas]
 description = "Look up a package in the conda-forge atlas by name"
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py query"
 
-[feature.cfe-tasks.tasks.stats-cf-atlas]
+[feature.cfe-tasks.tasks.stats-conda-forge-atlas]
 description = "Show summary statistics from the conda-forge atlas"
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py stats"
 
-[feature.cfe-tasks.tasks.detail-cf-atlas]
+[feature.cfe-tasks.tasks.detail-conda-forge-atlas]
 description = "Show detailed package card from atlas + anaconda.org (use --deep for per-build artifact metadata, --files to list paths, --version VER to override the version used for vuln scans)"
-cmd = "python .agents/scripts/conda-forge-expert/detail_cf_atlas.py"
+cmd = "python .agents/scripts/conda-forge-expert/detail_conda_forge_atlas.py"
 
 [feature.cfe-tasks.tasks.test-skill]
 description = "Run the conda-forge-expert test suite (unit + integration + meta). Use --unit / --integration / --meta to scope; --keyword X to filter; --coverage for coverage report."
 cmd = "python .agents/skills/conda-forge-expert/tests/run_skill_suite.py"
 
 [feature.cfe-tasks.tasks.bootstrap-data]
-description = "Single-command full data refresh for conda-forge-expert: mapping cache + CVE DB + vdb + cf_atlas (B/B.5/B.6/C/D/E/E.5/F/G/H/J/K/L/M) + optional Phase N. Use --fresh for hard reset; --no-vdb / --no-cf-atlas to skip heavy steps; --gh + --maintainer for live GitHub data."
+description = "Single-command full data refresh for conda-forge-expert: mapping cache + CVE DB + vdb + conda_forge_atlas (B/B.5/B.6/C/D/E/E.5/F/G/H/J/K/L/M) + optional Phase N. Use --fresh for hard reset; --no-vdb / --no-conda-forge-atlas to skip heavy steps; --gh + --maintainer for live GitHub data."
 cmd = "python .agents/scripts/conda-forge-expert/bootstrap_data.py"
 
 [feature.cfe-tasks.tasks.atlas-phase]
-description = "Run a single cf_atlas phase against the existing DB (avoid the full ~30-45 min rebuild). Usage: atlas-phase <ID> (B/B.5/B.6/C/C.5/D/E/E.5/F/G/G'/H/J/K/L/M/N). Use --reset-ttl to force re-processing of every row for TTL-gated phases (F/G/H/K). --list to enumerate."
+description = "Run a single conda_forge_atlas phase against the existing DB (avoid the full ~30-45 min rebuild). Usage: atlas-phase <ID> (B/B.5/B.6/C/C.5/D/E/E.5/F/G/G'/H/J/K/L/M/N). Use --reset-ttl to force re-processing of every row for TTL-gated phases (F/G/H/K). --list to enumerate."
 cmd = "python .agents/scripts/conda-forge-expert/atlas_phase.py"
 
 [feature.cfe-tasks.tasks.staleness-report]
@@ -2168,7 +2157,7 @@ description = "List conda-forge feedstocks ordered by oldest latest_conda_upload
 cmd = "python .agents/scripts/conda-forge-expert/staleness_report.py"
 
 [feature.cfe-tasks.tasks.whodepends]
-description = "Dependency graph queries from cf_atlas Phase J. Default: forward (what does X depend on). --reverse: who depends on X. --type build|host|run|test, --limit N, --json"
+description = "Dependency graph queries from conda_forge_atlas Phase J. Default: forward (what does X depend on). --reverse: who depends on X. --type build|host|run|test, --limit N, --json"
 cmd = "python .agents/scripts/conda-forge-expert/whodepends.py"
 
 [feature.cfe-tasks.tasks.behind-upstream]
@@ -2204,7 +2193,7 @@ description = "List PyPI projects with no conda-forge equivalent. Reads the pypi
 cmd = "python .agents/scripts/conda-forge-expert/pypi_only_candidates.py"
 
 [feature.cfe-tasks.tasks.export-purls]
-description = "Export the six purl + mapping artifacts (conda purls, versioned, pypi universe, conda↔pypi TSV, recipe exceptions, non-pypi upstream TSV) from cf_atlas.db + recipes/. --out-dir DIR, --json. cyclonedx-universe-inventory Wave A/S1."
+description = "Export the six purl + mapping artifacts (conda purls, versioned, pypi universe, conda↔pypi TSV, recipe exceptions, non-pypi upstream TSV) from conda_forge_atlas.db + recipes/. --out-dir DIR, --json. cyclonedx-universe-inventory Wave A/S1."
 cmd = "python .agents/scripts/conda-forge-expert/export_purls.py"
 
 [feature.cfe-tasks.tasks.mapping-gap]
@@ -2212,11 +2201,11 @@ description = "Classify + recover conda↔PyPI mapping gaps offline (inverse-G10
 cmd = "python .agents/scripts/conda-forge-expert/mapping_gap.py"
 
 [feature.cfe-tasks.tasks.universe-sbom]
-description = "Emit the full conda-forge + PyPI universe inventory as a CycloneDX 1.6 (or SPDX 2.3) SBOM from cf_atlas.db. Slices: --actionable-only, --mapped-only, --conda-only, --pypi-only; --with-vulns, --allow-stale, --format, --out, --json. Refuses on a >14d-stale atlas (decision 6). cyclonedx-universe-inventory Wave B/S3."
+description = "Emit the full conda-forge + PyPI universe inventory as a CycloneDX 1.6 (or SPDX 2.3) SBOM from conda_forge_atlas.db. Slices: --actionable-only, --mapped-only, --conda-only, --pypi-only; --with-vulns, --allow-stale, --format, --out, --json. Refuses on a >14d-stale atlas (decision 6). cyclonedx-universe-inventory Wave B/S3."
 cmd = "python .agents/scripts/conda-forge-expert/universe_sbom.py"
 
 [feature.cfe-tasks.tasks.inventory-match]
-description = "Match a user inventory (manifests / locks / SBOMs / pip+conda list text) against cf_atlas.db: ADD / ADD-NONPYPI / UPDATE-FEEDSTOCK / UPDATE-PIN / CURRENT / UNKNOWN buckets via three-way version comparison, freshness percentile, optional --policy CI gate (exit 2 on violations) + --weights sidecar; --sbom-in/--sbom-out annotates the BOM with cfe:gap_status. cyclonedx-universe-inventory Wave C/S5."
+description = "Match a user inventory (manifests / locks / SBOMs / pip+conda list text) against conda_forge_atlas.db: ADD / ADD-NONPYPI / UPDATE-FEEDSTOCK / UPDATE-PIN / CURRENT / UNKNOWN buckets via three-way version comparison, freshness percentile, optional --policy CI gate (exit 2 on violations) + --weights sidecar; --sbom-in/--sbom-out annotates the BOM with cfe:gap_status. cyclonedx-universe-inventory Wave C/S5."
 cmd = "python .agents/scripts/conda-forge-expert/inventory_match.py"
 
 [feature.cfe-tasks.tasks.library-futures]
@@ -2258,7 +2247,7 @@ platforms = ["linux-64", "osx-arm64-min", "win-64"]
 
 [feature.vuln-db.dependencies]
 conda-forge-metadata = ">=2026.12.4"  # so --deep also works in this env
-pyarrow = ">=26.0.1"              # Phase F S3 parquet reads when build-cf-atlas runs from vuln-db
+pyarrow = ">=26.0.1"              # Phase F S3 parquet reads when build-conda-forge-atlas runs from vuln-db
 apsw = ">=3.54.1.0"               # SQLite bindings for Python (vdb backend)
 appthreat-vulnerability-db = ">=7.0.9"  # AppThreat Deep Signals vulnerability database (CVE, CISA KEV, EPSS, CWE, SPDX)
 cyclonedx-bom = ">=9.0.2"         # CycloneDX Software Bill of Materials (SBOM) generation utility.
@@ -2280,13 +2269,13 @@ TRUSTSTORE = "1"
 description = "Build/refresh the AppThreat multi-source vulnerability DB (~5-10 min first time, ~600MB at .claude/data/conda-forge-expert/vdb/). Sources: OSV + GHSA. NOTE on KEV: --cache-os was evaluated for DW13 to add AquaSource (which carries NVD + distro CVEs), but appthreat-vulnerability-db's aqua.py hardcodes `kevc` (CISA KEV) into DEFAULT_IGNORE_SOURCE_PATTERNS with no env-var override, so --cache-os would download ~33 GB and still leave vuln_kev_affecting_current=0. KEV is therefore pulled out-of-band via `fetch-cisa-kev` (Path C; <1 MB direct from cisa.gov) and Phase G / G' overlay the result onto vdb's per-CVE output."
 cmd = 'python -c "import truststore; truststore.inject_into_ssl(); from vdb.cli import main; main()" --cache'
 
-[feature.vuln-db.tasks.detail-cf-atlas]
+[feature.vuln-db.tasks.detail-conda-forge-atlas]
 description = "Detail card with --vdb on by default (multi-source vulnerability summary: NVD + GHSA + OSV + Snyk + npm + …); add --version VER to scope the affecting-set to an arbitrary release. Pass --no-vdb to skip the vuln pass for a faster card."
-cmd = "python .agents/scripts/conda-forge-expert/detail_cf_atlas.py --vdb"
+cmd = "python .agents/scripts/conda-forge-expert/detail_conda_forge_atlas.py --vdb"
 
-[feature.vuln-db.tasks.detail-cf-atlas-vdb]
-description = "Detail card with --vdb --vdb-all preset; pass <name> [--version VER] to list every CVE affecting a specific release (verbose variant of detail-cf-atlas)"
-cmd = "python .agents/scripts/conda-forge-expert/detail_cf_atlas.py --vdb --vdb-all"
+[feature.vuln-db.tasks.detail-conda-forge-atlas-vdb]
+description = "Detail card with --vdb --vdb-all preset; pass <name> [--version VER] to list every CVE affecting a specific release (verbose variant of detail-conda-forge-atlas)"
+cmd = "python .agents/scripts/conda-forge-expert/detail_conda_forge_atlas.py --vdb --vdb-all"
 
 [feature.vuln-db.tasks.scan-project]
 description = "Scan a project's manifests (pixi.lock, pixi.toml, Cargo.lock/toml, requirements.txt, pyproject.toml, environment.yml, Containerfile/Dockerfile) for CVEs. Use --github URL or local path. Add --os for OS-package lookups, --brief for summary, --sbom {cyclonedx,spdx} for SBOM output."
@@ -2296,12 +2285,12 @@ cmd = "python .agents/scripts/conda-forge-expert/scan_project.py"
 description = "Inventory a channel/mirror (conda repodata.json | PyPI Simple v1 | npm registry | crates.io). Auto-detects format. --with-vulns ON by default for conda, OFF for others. JFrog auth via env vars. --diff for upstream comparison, --health for mirror signals, --sbom for SBOM."
 cmd = "python .agents/scripts/conda-forge-expert/inventory_channel.py"
 
-[feature.vuln-db.tasks.build-cf-atlas]
+[feature.vuln-db.tasks.build-conda-forge-atlas]
 description = "Build the conda-forge atlas FROM THE VULN-DB ENV — runs Phase G (vdb summary) which needs the AppThreat vdb library importable. Set PHASE_GP_ENABLED=1 to also run Phase G' (per-version vuln scoring). All other phases run too; TTL gates keep them cheap."
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py build"
 
 [feature.vuln-db.tasks.atlas-phase]
-description = "Run a single cf_atlas phase from the vuln-db env (use for Phase G / G' which need the vdb library). Same CLI as the `cfe` version."
+description = "Run a single conda_forge_atlas phase from the vuln-db env (use for Phase G / G' which need the vdb library). Same CLI as the `cfe` version."
 cmd = "python .agents/scripts/conda-forge-expert/atlas_phase.py"
 
 [feature.local-recipes.dependencies]
@@ -2411,7 +2400,7 @@ bmad-method = ">=7.3.0,<8"        # BMAD Method v7 installer/CLI; the same claus
 # tmux lives in the linux-64/osx-arm64 target tables (no win-64 build; bmad-loop is Linux/macOS — Windows via WSL)
 # BMAD-METHOD: Agentic AI‑SDLC: AI Driven Agile Development
 bmad-eval-quality = ">=10.3.0"     # eval-quality CLI (compile/seal/preflight/score — twin-run evaluation grading) # Story 45.1 / mason 14.1 # https://github.com/bmad-code-org/bmad-eval-quality # From conda-forge, which holds a __unix and a __win variant; the floor follows the last version with BOTH variants published.
-bmad-loop = ">=0.13.2"            # deterministic ralph-loop orchestrator (+TUI); conda-forge ships __unix (tmux) and __win (uv) noarch variants since 0.12.0 build 1; 0.9.0 hardcodes /bmad-dev-auto and stalls unattended on BMAD >=6.11 # https://github.com/bmad-code-org/bmad-loop
+bmad-loop = ">=0.13.2"            # deterministic ralph-loop orchestrator (+TUI); conda-forge ships __unix (tmux) and __win (uv) noarch variants since 0.12.0 build 1 # https://github.com/bmad-code-org/bmad-loop
 #bmalph = ">=2.11.0"               # BMAD phases + Ralph loop CLI  current # PR #33557 # https://github.com/LarsCowe/bmalph
 #bmad-autopilot = ">=0.1.0"        # community precursor loop w/ PR-lifecycle automation # unix-only (skip: win) # https://github.com/martin-janci/autopilot
 #claude-mem = "*"                  # Persistent context across sessions for coding agents - captures, compresses, and re-injects session memory.
@@ -2535,7 +2524,7 @@ tesseract = ">=5.5.4"             # Google's OCR engine (binary; pairs with pyte
 transformers = ">=5.17.0"         # Hugging Face transformers (model hub + pipelines)
 xlrd = ">=2.0.2"                  # Excel .xls reader (used in markitdown's Excel loader)
 ## Data processing & conversion (ibis + adjacent ecosystem)
-google-cloud-bigquery = ">=3.46.1" # BigQuery client — cf_atlas Phase P (opt-in via PHASE_P_ENABLED=1; needs ADC creds via the `gcloud` env)
+google-cloud-bigquery = ">=3.46.1" # BigQuery client — conda_forge_atlas Phase P (opt-in via PHASE_P_ENABLED=1; needs ADC creds via the `gcloud` env)
 ibis-duckdb = ">=12.0.0"          # Ibis backend for DuckDB
 ibis-polars = ">=12.0.0"          # Ibis backend for Polars
 ibis-sqlite = ">=12.0.0"          # Ibis backend for SQLite
@@ -2654,7 +2643,7 @@ pixitainer = ">=0.9.0"            # Containerize your Pixi workspace with a sing
                                   # its own recipe is `build.skip: "not linux"` -- placing it in the cross-platform
                                   # [feature.local-recipes.dependencies] table (its former, stale ">=0.7.1" home)
                                   # breaks win-64/osx-arm64-min solves (Story 10.2, Story 10.3's pixitainer eval).
-caveman-installer = ">=5.1.0"     # Claude Code token-compression skill (~65% output-token cut), formerly `caveman` -- renamed 2026-09-24 to the package's correct upstream name now that conda-forge has graduated it (confirmed live at 2.7.0). From conda-forge: build 2 (2026-09-25) ships nodejs-24 and nodejs-26 variants on every platform, so it coexists with codegraph's nodejs-24 build here and no SelfExplainML channel pin is needed.
+caveman-installer = ">=5.1.0"     # Claude Code token-compression skill (~65% output-token cut). From conda-forge: build 2 (2026-09-25) ships nodejs-24 and nodejs-26 variants on every platform, so it coexists with codegraph's nodejs-24 build here and no SelfExplainML channel pin is needed.
 cocoindex = ">=1.0.20"            # Incremental engine for long horizon agents
 codegraph = ">=1.6.7"             # Pre-indexed code knowledge graph for coding agents - fewer tokens, fewer tool calls, 100% local. On conda-forge (all platforms, nodejs 24) since 2026-09-25; linux-64 only here for now.
 graphifyy = ">=0.9.51"            # AI coding assistant skill that turns any folder of code, docs, papers, images, or videos into a queryable knowledge graph.
@@ -2854,8 +2843,7 @@ httpx = ">=0.29.0"                # A next-generation HTTP client for Python.
 mcp = ">=2.4.0"                   # steward 21.2: official SDK for atlas MCP host face (no fastmcp in this env)
 # Story 12-1 (kedro-skills-audit-then-adopt): dev/tooling-only CLI, never a
 # pyproject.toml runtime dep. SelfExplainML conda (not conda-forge). Same floor
-# as [feature.local-recipes.dependencies]. See
-# archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-kedro-org-tooling-adoption/kedro-skills-audit-report.md.
+# as [feature.local-recipes.dependencies].
 kedro-skills = ">=0.3.0"          # Distribute AI coding skills to Kedro projects.
 # AUD-ATLAS-010: semantic/models.py imports boring_semantic_layer at module
 # level. TEST/env supply only — not a pyforge-atlas package run-dep. Conda
@@ -2918,7 +2906,7 @@ description = "Wave A gate 2 (Story A2, AD-11): catalog resolves offline w/ stub
 cmd = "pytest src/shared/packages/pyforge-atlas/tests/unit/catalog -q"
 
 [feature.pyforge-atlas.tasks.pyforge-atlas-bootstrap]
-description = "Story 21.1 (CAP-1, Epic 21 success signal): fresh-clone Kedro bootstrap on PYFORGE_ATLAS_DATA_ROOT -- no legacy bootstrap-data / CF_ATLAS_DB required on this path. tools/bootstrap.py first mkdir's the two § 3.4 external-refresh store dirs (stores/vdb, stores/osv) under the data root, lists AOSS and Anaconda as expected stale while live public sources are off (Story 27.2), then seeds an EMPTY conf/local/credentials.yml stub (every key in tools/bootstrap.py's CREDENTIAL_KEYS, which is every key conf/base/catalog.yml names, each `{}`; the same stub kedro-viz-publish.yml writes through `--credentials-only`, Story 32.1) only if the file is absent or empty -- Kedro resolves every catalog entry's `credentials:` key eagerly regardless of --pipeline, so a totally absent file would KeyError before a single node runs; every referencing dataset already no-ops offline or calls anonymously by default, so an empty stub is enough (a real operator's own credentials.yml is never touched). `kedro run --pipelines <list>` SUMS the named pipelines into ONE combined DAG and lets Kedro's own topological sort order every node -- no hand-guessed sequence: core, pypi_intelligence, vulnerability, vcs_health, upstream_discovery, derived_artifacts, seed_gaps, artifactory_downloads (Story 21.6, CAP-3: added because build_identity_packages_primary now reads artifactory_downloads' enterprise_jfrog_names as a real cross-pipeline free input -- a plain pandas.ParquetDataset with no AD-13 missing-file degrade, so it must actually be materialized once per fresh clone; params:artifactory.virtual_repos defaults to [] so the pipeline stays functionally inert -- zero live JFrog calls, zero new credentials). B5 external-refresh (vdb/OSV/mapping-cache) rides inside vulnerability's + pypi_intelligence's own trigger nodes, not a separate step. Story 38.1 adds semantic_packages: it and derived_artifacts read each other's outputs (the release cadence in, find-alternative's scorer out), so they build in this one DAG; built alone after it, semantic_packages left derived_artifacts with no semantic_packages to read on a fresh data root. Excludes universal_sbom (entry-scoped, needs --params sbom_intake_path; spec non-goal) and query_plane_cache (its input is steward's export). Exits 0 on an empty data root; credentialed-only nodes (live GitHub/BigQuery fan-out) degrade to their existing AD-13 seeded-or-empty default rather than failing the run."
+description = "Story 21.1 (CAP-1, Epic 21 success signal): fresh-clone Kedro bootstrap on PYFORGE_ATLAS_DATA_ROOT -- no legacy bootstrap-data / CONDA_FORGE_ATLAS_DB required on this path. tools/bootstrap.py first mkdir's the two § 3.4 external-refresh store dirs (stores/vdb, stores/osv) under the data root, lists AOSS and Anaconda as expected stale while live public sources are off (Story 27.2), then seeds an EMPTY conf/local/credentials.yml stub (every key in tools/bootstrap.py's CREDENTIAL_KEYS, which is every key conf/base/catalog.yml names, each `{}`; the same stub kedro-viz-publish.yml writes through `--credentials-only`, Story 32.1) only if the file is absent or empty -- Kedro resolves every catalog entry's `credentials:` key eagerly regardless of --pipeline, so a totally absent file would KeyError before a single node runs; every referencing dataset already no-ops offline or calls anonymously by default, so an empty stub is enough (a real operator's own credentials.yml is never touched). `kedro run --pipelines <list>` SUMS the named pipelines into ONE combined DAG and lets Kedro's own topological sort order every node -- no hand-guessed sequence: core, pypi_intelligence, vulnerability, vcs_health, upstream_discovery, derived_artifacts, seed_gaps, artifactory_downloads (Story 21.6, CAP-3: added because build_identity_packages_primary now reads artifactory_downloads' enterprise_jfrog_names as a real cross-pipeline free input -- a plain pandas.ParquetDataset with no AD-13 missing-file degrade, so it must actually be materialized once per fresh clone; params:artifactory.virtual_repos defaults to [] so the pipeline stays functionally inert -- zero live JFrog calls, zero new credentials). B5 external-refresh (vdb/OSV/mapping-cache) rides inside vulnerability's + pypi_intelligence's own trigger nodes, not a separate step. Story 38.1 adds semantic_packages: it and derived_artifacts read each other's outputs (the release cadence in, find-alternative's scorer out), so they build in this one DAG; built alone after it, semantic_packages left derived_artifacts with no semantic_packages to read on a fresh data root. Excludes universal_sbom (entry-scoped, needs --params sbom_intake_path; spec non-goal) and query_plane_cache (its input is steward's export). Exits 0 on an empty data root; credentialed-only nodes (live GitHub/BigQuery fan-out) degrade to their existing AD-13 seeded-or-empty default rather than failing the run."
 cmd = "python tools/bootstrap.py && kedro run --pipelines core,pypi_intelligence,vulnerability,vcs_health,upstream_discovery,derived_artifacts,seed_gaps,artifactory_downloads,semantic_packages"
 cwd = "src/shared/packages/pyforge-atlas"
 
@@ -2951,7 +2939,7 @@ description = "Story 20.1 (CAP-5, `query-plane-face` ruling 2026-08-26): the ONE
 cmd = "python -m pyforge.atlas.query_plane_boot"
 
 [feature.pyforge-atlas.tasks.query-plane-parity]
-description = "Story 20.2 (CAP-5, `query-plane-face` ruling 2026-08-26): the face-parity gate — runs an IDENTICAL fixture query set against the library face (duckdb_writer.connect_reader) and the HTTP/Arrow face raised by query_plane_boot.boot_query_plane, and asserts row-for-row agreement; a seeded-divergence negative test proves the gate is not vacuous, and the stack-down degrade path is explicitly marked not-applicable (never a silent pass). Distinct from `parity-diff` (legacy-cf_atlas.db-vs-migrated-pipeline-output, an unrelated concept). Offline, --frozen; the real-duckdb-server cases skip cleanly when the binary isn't provisioned."
+description = "Story 20.2 (CAP-5, `query-plane-face` ruling 2026-08-26): the face-parity gate — runs an IDENTICAL fixture query set against the library face (duckdb_writer.connect_reader) and the HTTP/Arrow face raised by query_plane_boot.boot_query_plane, and asserts row-for-row agreement; a seeded-divergence negative test proves the gate is not vacuous, and the stack-down degrade path is explicitly marked not-applicable (never a silent pass). Distinct from `parity-diff` (legacy-conda_forge_atlas.db-vs-migrated-pipeline-output, an unrelated concept). Offline, --frozen; the real-duckdb-server cases skip cleanly when the binary isn't provisioned."
 cmd = "pytest src/shared/packages/pyforge-atlas/tests/unit/query_plane -q"
 
 [feature.pyforge-atlas.tasks.viz]
@@ -2960,12 +2948,12 @@ cmd = "kedro viz run --no-browser"
 cwd = "src/shared/packages/pyforge-atlas"
 
 [feature.pyforge-atlas.tasks.kedro-skills-audit]
-description = "Story 12-1: list the kedro-skills registry against the real atlas project, before trusting any generated guidance. kedro-skills 0.3.0 ships seven skills, each id starting `kedro-`, and reports atlas's installed `catalog-config` as renamed to `kedro-catalog-config` (atlas Story 59.2). Atlas has audited and adopted the catalog skill only, as version 0.1.1 wrote it (ATLAS-CAP-70)."
+description = "Story 12-1: list the kedro-skills registry against the real atlas project, before trusting any generated guidance. kedro-skills 0.3.0 ships seven skills, each id starting `kedro-`, and lists atlas's installed `catalog-config` under the id `kedro-catalog-config` (atlas Story 59.2). Atlas has audited and adopted the catalog skill only, as version 0.1.1 wrote it (ATLAS-CAP-70)."
 cmd = "kedro skills list"
 cwd = "src/shared/packages/pyforge-atlas"
 
 [feature.pyforge-atlas.tasks.kedro-skills-install]
-description = "Story 12-1: install the catalog skill into the atlas project, under the id kedro-skills 0.3.0 gives it, `kedro-catalog-config` (0.1.1 called it `catalog-config`; atlas Story 59.2). --ide claude restricts the IDE-specific renderer to Claude Code (.claude/skills/); the canonical .agents/skills/ copy, .installed.json state, and the AGENTS.md block are written unconditionally regardless of --ide. Refuses on drift, exit 0, writing nothing (both managed SKILL.md copies carry an appended Atlas-overrides correction; measured against 0.3.0 on 2026-12-24). Never pass --force: it replaces the audited 0.1.1 text with 0.3.0's and drops the correction, and 0.3.0's text lands only after an audit (ATLAS-CAP-70). See kedro-skills-audit-report.md for the audited guidance."
+description = "Story 12-1: install the catalog skill into the atlas project, under the id kedro-skills 0.3.0 gives it, `kedro-catalog-config` (0.1.1 called it `catalog-config`; atlas Story 59.2). --ide claude restricts the IDE-specific renderer to Claude Code (.claude/skills/); the canonical .agents/skills/ copy, .installed.json state, and the AGENTS.md block are written unconditionally regardless of --ide. Refuses on drift, exit 0, writing nothing (both managed SKILL.md copies carry an appended Atlas-overrides correction; measured against 0.3.0 on 2026-12-24). Never pass --force: it replaces the audited 0.1.1 text with 0.3.0's and drops the correction, and 0.3.0's text lands only after an audit (ATLAS-CAP-70)."
 cmd = "kedro skills install kedro-catalog-config --ide claude"
 cwd = "src/shared/packages/pyforge-atlas"
 
@@ -3387,7 +3375,7 @@ description = "Story 19.3: run Herald's deck visual-QA gates against a built dec
 cmd = "herald deck qa"
 
 [feature.pyforge-herald.tasks.deck-sync-all]
-description = "Herald Story 67.3 (HERALD-CAP-36, amended 2026-11-28): one command that runs refresh then derive (deck-facts --refresh, deck-trio, deck-export) for every deck under presentations/ (or one --slug), printing a per-deck report; idempotent on its inputs; no Claude Design pull or push (Claude Design closed 2026-12-14) and no publish leg. Advisory, never a PR gate. Run from repo root: pixi run -e pyforge-herald deck-sync-all -- [--slug <slug>] [--dry-run]."
+description = "Herald Story 67.3 (HERALD-CAP-36, amended 2026-11-28): one command that runs refresh then derive (deck-facts --refresh, deck-trio, deck-export) for every deck under presentations/ (or one --slug), printing a per-deck report; idempotent on its inputs; no publish leg. Advisory, never a PR gate. Run from repo root: pixi run -e pyforge-herald deck-sync-all -- [--slug <slug>] [--dry-run]."
 cmd = "herald deck sync-all"
 
 [feature.pyforge-herald.tasks.herald-ship-local]

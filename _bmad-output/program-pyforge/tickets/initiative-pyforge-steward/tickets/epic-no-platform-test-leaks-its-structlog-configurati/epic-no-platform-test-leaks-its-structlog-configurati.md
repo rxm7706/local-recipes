@@ -34,4 +34,3 @@ Minted 2026-10-11 from the station Dream's entry of that date (structlog configu
 
 ## Notes
 
-- Converted from v6 `## Epic 94` (ledger key `epic-94`: done).

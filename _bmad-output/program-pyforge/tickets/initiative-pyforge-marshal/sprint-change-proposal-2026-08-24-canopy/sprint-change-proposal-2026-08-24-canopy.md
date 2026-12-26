@@ -2,15 +2,15 @@
 doc_type: sprint-change-proposal
 project_name: pyforge-marshal
 date: 2026-08-24
-via: bmad-correct-course
+via: bmad-agent-po
 scope: moderate
 status: approved
 trigger: pyforge-unifying-strategy Phase 5 (operator-approved)
 artifacts_modified:
-  - planning-artifacts/specs/spec-factory-console/SPEC.md
-  - planning-artifacts/index.md
-  - planning-artifacts/epics.md
-  - planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/index.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - docs/dreams/factory-console.md
 type: sprint-change-proposal
 title: "Sprint Change Proposal — Canopy retires the static Guildhall console"
@@ -35,7 +35,7 @@ for supersession.
 |---|---|
 | `specs/spec-factory-console/SPEC.md` | `status: shipped` → `superseded`; `superseded_by` → steward CAP-2; dated retirement note in body |
 | `index.md` | Spec table row marks factory-console superseded |
-| `epics.md` | Appends `## Canopy obligations (2026-08-24)` — marshal station boundaries under Canopy; **no new epics** (last marshal epic stays 25) |
+| `tickets.toml` | Appends `## Canopy obligations (2026-08-24)` — marshal station boundaries under Canopy; **no new epics** (last marshal epic stays 25) |
 | `deferred-work-ledger.md` | Appends `DW-CANOPY-2026-08-24` at end |
 | `docs/dreams/factory-console.md` | One Realization log line; corrects the binding-chain sentence that would otherwise lie |
 | Steward epics 18–30 | **Not copied** into marshal — steward owns CAP-2, Epics 19/20/21/29/30 |
@@ -74,7 +74,7 @@ Kedro-Viz excluded).
 
 **New:** same row, suffix **(superseded 2026-08-24 → steward CAP-2; generator until S-30.2)**
 
-### `epics.md`
+### `tickets.toml`
 
 **Old:** file ended after Epic 25 / appendices.
 

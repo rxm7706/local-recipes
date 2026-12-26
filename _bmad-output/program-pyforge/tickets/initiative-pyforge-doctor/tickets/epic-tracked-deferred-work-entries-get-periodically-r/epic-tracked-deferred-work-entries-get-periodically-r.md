@@ -37,4 +37,3 @@ Decomposes `spec-deferred-work-resolution-sweep` CAP-1..8.
 
 ## Notes
 
-- Converted from v6 `## Epic 11` (ledger key `epic-11`: done).

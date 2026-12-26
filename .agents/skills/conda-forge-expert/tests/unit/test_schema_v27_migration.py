@@ -85,7 +85,7 @@ def _seed_v26_db(db_path: Path, atlas_mod) -> None:
 class TestSchemaV27Migration:
     def test_fresh_db_has_v27_columns_and_tables(self, tmp_path, atlas_mod):
         """A brand-new DB lands at SCHEMA_VERSION >= 27 with all Wave 2 artifacts."""
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         conn = atlas_mod.open_db(db_path)
         atlas_mod.init_schema(conn)
 
@@ -135,7 +135,7 @@ class TestSchemaV27Migration:
         self, tmp_path, atlas_mod
     ):
         """v26 → v27 upgrade adds columns + tables AND writes the sentinel."""
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         _seed_v26_db(db_path, atlas_mod)
 
         # Re-open + init_schema → triggers the migration.
@@ -193,7 +193,7 @@ class TestSchemaV27Migration:
         """
         import sqlite3
 
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         _seed_v26_db(db_path, atlas_mod)
 
         call_log: list[str] = []
@@ -246,7 +246,7 @@ class TestSchemaV27Migration:
 
     def test_already_v27_db_is_idempotent_no_op(self, tmp_path, atlas_mod):
         """Re-running init_schema on a v27 DB must not re-set the sentinel."""
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         # First init lands at v27 (fresh path; no sentinel).
         conn = atlas_mod.open_db(db_path)
         atlas_mod.init_schema(conn)

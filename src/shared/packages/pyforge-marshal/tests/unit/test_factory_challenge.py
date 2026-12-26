@@ -480,7 +480,7 @@ def test_a_station_without_a_glossary_still_runs(repo: Path, tmp_path: Path, mon
 
 def test_a_session_that_changes_the_tree_is_untrusted(repo: Path, tmp_path: Path, monkeypatch) -> None:
     _flags(tmp_path, monkeypatch, egm_challenge=True, egm_policy_block=True)
-    states = iter(["", " M SPEC.md\n"])
+    states = iter(["", " M notes.md\n"])
     monkeypatch.setattr(cli, "tree_snapshot", lambda root: next(states))
     args = _args(stage="mint", target=str(cli.spec_path(repo, SLUG)))
     assert cli.run_challenge(args, runner=FakeRunner(), root=repo, now=lambda: NOW) == 1
@@ -568,8 +568,8 @@ def _chain(repo: Path) -> Path:
 
 def test_each_stage_names_its_own_default_standard(repo: Path) -> None:
     """Story 113.12 AC1-AC3 (EGM audit MAR-E2, MAR-D-R1): decompose reads the station Spec whose capability
-    range its stories claim; drift and rules are unchanged. Marshal Story 139.9 (MARSHL-CAP-310): v7's
-    build skill has no story-spec template and v7 retires bmad-spec, so readiness reads its standard from the
+    range its stories claim; drift and rules are unchanged. Marshal Story 139.9 (MARSHL-CAP-310): the
+    build skill has no story-spec template, so readiness reads its standard from the
     build skill's real folder. Marshal Story 139.12: the Spec is the station's initiative ticket, the chain standard is
     found in the guild initiative through the id map's prefix table, and mint reads the initiative template the PO
     skill ships, each under ``.agents/skills/``."""
@@ -603,7 +603,7 @@ def test_each_station_path_comes_from_the_store_and_the_id_map(repo: Path) -> No
     assert cli.epics_path(repo, SLUG) == marshal / "tickets" / "tickets.toml"
     assert all(p.is_file() for p in (cli.glossary_path(repo, SLUG), cli.epics_path(repo, SLUG)))
     _write(repo / ".claude/skills/pyforge-atlas/SKILL.md")
-    assert cli.station_skill_path(repo, "atlas") is None  # the v6 tree is never read
+    assert cli.station_skill_path(repo, "atlas") is None  # the harness folder is never read
     skill = _write(repo / cli.SKILLS_ROOT_RELPATH / "pyforge-atlas/active/pyforge-atlas/SKILL.md")
     assert cli.station_skill_path(repo, "atlas") == skill
     with pytest.raises(cli.ChallengeRefused):
@@ -1014,7 +1014,7 @@ def test_pyforge_marshal_egm_audit(flag_provider, repo: Path, tmp_path: Path, mo
     next(audit_dir.glob("pyforge-atlas.mint.*.json")).write_text("{broken", encoding="utf-8")
     assert cli.run_challenge(args, runner=runner, root=repo, now=lambda: NOW) == 0
     assert len(runner.prompts) == 7
-    assert not list((repo / "_bmad-output").rglob("research/*"))  # nothing under planning-artifacts
+    assert not list((repo / "_bmad-output").rglob("research/*"))  # nothing under the planning store
 
 
 def test_the_audit_reports_name_every_run_s_dream_choice(repo: Path, tmp_path: Path, monkeypatch, capsys) -> None:
@@ -1570,7 +1570,7 @@ def test_a_slice_is_written_only_under_tier_3(repo: Path) -> None:
 
 def test_an_artifact_dir_that_leaves_tier_3_is_no_block() -> None:
     """Story 113.14 review: a ``..`` or absolute ``artifact_dir`` excludes the block, so nothing is written there."""
-    for artifact_dir in ("implementation-artifacts/../planning-artifacts", "/tmp/egm"):
+    for artifact_dir in ("implementation-artifacts/../specs", "/tmp/egm"):
         effective, findings = policy.compose(
             project_slug=SLUG,
             repo_defaults={},
@@ -1781,48 +1781,3 @@ def test_a_dropped_launch_model_refuses_the_readiness_review(repo: Path, tmp_pat
     assert runner.prompts == []
     assert "harness's own default" in str(payload["error"])
     assert [finding.code for finding in findings] == ["MRS-DISP-067"]
-
-
-def test_spin_models_are_what_spin_renders() -> None:
-    """Story 113.17: bmad-loop has no Cursor adapter, so spin drops a Cursor tier's model and runs on the [adapter]
-    baselines whatever the tier map says; a Claude tier's model renders; a run with no declared difficulty is the
-    baselines. ``triage`` authors nothing the challenger reads."""
-    effective = _effective(catalog=FLEET_CATALOG, tiers=FRONTIER_TIERS)
-    assert sorted(cli.spin_models(effective)) == ["claude-fable-5-1", "opus", "sonnet"]
-    assert sorted(cli.spin_models(_effective(catalog=None, tiers=FRONTIER_TIERS))) == [
-        "claude-fable-5-1",
-        "opus",
-        "sonnet",
-    ]
-    assert sorted(cli.spin_models(_effective(catalog=FLEET_CATALOG, tiers={}))) == ["opus", "sonnet"]
-
-
-def test_drift_refuses_a_model_a_spin_session_can_run_on(repo: Path, tmp_path: Path, monkeypatch, capsys) -> None:
-    """Story 113.17: drift reads an epic's code, which a spin session may have written on the [adapter] baseline, so a
-    Sonnet refuses there before any spawn. Every other stage reads what no spin session authors, so it renders."""
-    _flags(tmp_path, monkeypatch, egm_challenge=True, egm_policy_block=True, egm_retro_drift=True)
-    block = {**BLOCK, "model": "claude-sonnet-5-5"}
-    monkeypatch.setattr(
-        cli, "compose_effective", lambda slug: _effective(block, catalog=FLEET_CATALOG, tiers=FRONTIER_TIERS)
-    )
-    runner = FakeRunner()
-    assert cli.run_challenge(_args(stage="drift", epic="7"), runner=runner, root=repo, now=lambda: NOW) == USAGE
-    assert runner.prompts == []
-    assert "a marshal factory spin session on sonnet" in capsys.readouterr().err
-    args = _args(stage="mint", target=str(cli.spec_path(repo, SLUG)))
-    assert cli.run_challenge(args, runner=runner, root=repo, now=lambda: NOW) == 0
-    assert runner.model == "claude-sonnet-5-5"
-
-
-def test_a_spin_policy_that_cannot_render_refuses_drift(monkeypatch) -> None:
-    """Story 113.17 review: spin can still run on the policy file on disk after a render fails, so a failed render
-    refuses ``drift`` and is never read as no model."""
-    effective = _effective(catalog=FLEET_CATALOG, tiers=FRONTIER_TIERS)
-    config = core.ChallengeConfig(enabled=True, stages=("drift",), model="claude-opus-9")
-
-    def broken(*_args: object, **_kwargs: object) -> str:
-        raise ValueError("max_dev_attempts is 0")
-
-    monkeypatch.setattr(cli, "render_policy_toml", broken)
-    reasons = cli.model_refusals(config, slug=SLUG, effective=effective, stage="drift")
-    assert any("cannot read what marshal factory spin renders" in reason for reason in reasons)

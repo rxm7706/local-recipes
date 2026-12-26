@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Mutation-only: ingest the deferrals a build or a review wrote into tracked ledgers.
 
-Hand-driven ``bmad-build-auto`` runs record deferrals in spec frontmatter (BMAD
-6.11 era). bmad-loop's ``Engine._harvest_spec_deferrals`` bridges loop runs into
-Tier-3 since 0.9.1; this script closes the hand-driven gap by promoting
-findings into each initiative's tracked ``deferred-work-ledger.md`` without a
-human relay (marshal Story 25.6 / CAP-6). Doctor Story 83.7: a build writes its
-deferrals as a ``deferred:`` list in its plan, so every plan and story file of
+bmad-loop's ``Engine._harvest_spec_deferrals`` bridges loop runs into Tier-3;
+this script closes the hand-driven gap by promoting findings into each
+initiative's tracked ``deferred-work-ledger.md`` without a human relay (marshal
+Story 25.6 / CAP-6). Doctor Story 83.7: a build writes its deferrals as a ``deferred:`` list in its plan, so every plan and story file of
 the initiative is read, and the ledger is the initiative's, both from the store
 adapter (``pyforge.doctor.sources.store``). Marshal Story 142.2: BMAD v7.3.0
 writes no such list, so a bullet under ``## Follow-ups`` of a Story's

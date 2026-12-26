@@ -10,7 +10,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-chain-has-a-challenger-egm-goldfish-reviewer/tickets/story-drift-refuses-a-model-a-spin-session-can-run-on-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/tier_routing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
@@ -22,12 +21,9 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** On the seven stations with no `model_cost_catalog`, a `marshal factory spin` launch with a declared difficulty
-writes a Cursor model under the `claude` adapter: 21 of the 33 renders of the live policies, `composer-2.5-fast` or
-`composer-2.5` in `[adapter.dev]` or `[adapter.review]`. bmad-loop has no Cursor adapter, and `claude --model composer-2.5-fast`
-exits 1 with `unrecognized_model`, so the session cannot start. The fail-safe asks only the catalog who owns a model, so it is
-silent on those stations, although every one of those tier stages names `harness = "cursor"`. On marshal the catalog catches
-it, but the run journal still records the Cursor model in `resolved_models` while the session runs on `sonnet`.
+The fail-safe asks only the catalog who owns a model, so it is silent on those stations, although every one of those
+tier stages names `harness = "cursor"`. On marshal the catalog catches it, but the run journal still records the
+Cursor model in `resolved_models` while the session runs on `sonnet`.
 
 **Approach:** Availability belongs to the resolver. `resolve_tier_launch` already takes a `check_profile` predicate that no
 caller passed. `resolve_bmadloop_tier_launch` passes one: a harness with no entry in `BMADLOOP_ADAPTER_BY_PROFILE` is
@@ -89,16 +85,12 @@ pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   adapter name and `triage`, and reads `frontier`'s model from the policy; the render docstring names the rule. Not taken: a
   second filter in the render for a caller that hands it a dispatch resolution, because only spin and `spin_models` pass one.
 
-## Criteria from v6 epics.md (Story 33.16)
+## Criteria (Story 33.16)
 
-As the operator who declared Cursor tiers on every station,
-I want a `marshal factory spin` launch to run only models its adapter can start,
-So that a declared difficulty runs its session instead of failing at launch, and the journal names what ran.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-79 and MARSHL-CAP-87 re-derived; a fix, no new CAP • the operator's ask of 2026-11-04
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/tier_routing.py` (`resolve_bmadloop_tier_launch`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (`render_policy_toml`'s fallback), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` (`_resolve_model_tiering`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`spin_models`), `src/shared/packages/pyforge-marshal/tests/unit/test_tier_routing.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_spin.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`
-**Spec:** `planning-artifacts/specs/spec-33-16-a-tier-stage-bmad-loop-cannot-launch-keeps-the-baseline.md`
 **difficulty:** medium
 **Given** the seven stations with no `model_cost_catalog`, where every Cursor tier stage names `harness = "cursor"`, bmad-loop has no Cursor adapter, the fail-safe asks only the catalog who owns a model, and so 21 of the 33 live renders write `composer-2.5-fast` or `composer-2.5` under the `claude` adapter, which `claude --model` refuses with `unrecognized_model`
 **When** the story lands

@@ -218,7 +218,7 @@ cover exhaustively. Story 7.2 will need to replace each verb stub's body with re
 logic and introduce `seed`'s own exit-code taxonomy — that migration is out of this story's
 scope by design.
 
-## Criteria from v6 epics.md (Story 7.1)
+## Criteria (Story 7.1)
 
 As the seed-installer builder,
 I want the `pyforge.marshal.seed` subpackage scaffolded inside the existing `pyforge-marshal`

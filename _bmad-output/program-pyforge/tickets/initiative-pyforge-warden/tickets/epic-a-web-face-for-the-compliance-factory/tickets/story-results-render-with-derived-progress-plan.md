@@ -74,13 +74,13 @@ keys-not-blobs task signature.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.2)
+## Criteria (Story 8.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-8.1 • **FR/AD:** spec-compliance-factory-web-face CAP-2
 **Given** engine output **Then** SBOM + vuln/license/currency reports render byte-equal to
 the CLI on the same input, and progress derives from phase position (`_phase_guard`
 pattern — monotonic by construction, no phase chooses its own number).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-47` (FR-47). Restored: `WARDEN-REQ-47` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-47 (`prd-pyforge-warden-2026-07-14.md` line 1347) says it shipped by Epic 8 (Stories 8.1–8.2).
+The entry covers `WARDEN-REQ-47` (FR-47).

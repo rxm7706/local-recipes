@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["MASON-REQ-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-1-lock-engine-adapter-and-provenance"
+ledger_key = "4-1-lock-engine-adapter-and-provenance"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-REQ-26"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-2-manifest-discovery"
+ledger_key = "4-2-manifest-discovery"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-REQ-25", "MASON-REQ-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-3-mason-environment-lock"
+ledger_key = "4-3-mason-environment-lock"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MASON-REQ-28"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-4-mason-environment-check"
+ledger_key = "4-4-mason-environment-check"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["MASON-REQ-27", "MASON-CAP-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-5-a-repeated-platform-keeps-every-value"
+ledger_key = "4-5-a-repeated-platform-keeps-every-value"

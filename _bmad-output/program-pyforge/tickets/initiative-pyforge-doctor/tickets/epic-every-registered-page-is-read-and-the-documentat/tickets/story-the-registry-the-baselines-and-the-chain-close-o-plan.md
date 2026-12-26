@@ -18,14 +18,11 @@ surface:
   - 'docs/reference/README.md'
   - 'docs/explanation/README.md'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-*/planning-artifacts/specs/spec-pyforge-*/.memlog.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/sprint-status-ledger.yaml'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -58,14 +55,14 @@ Type / Effort / Deps: chore / M / S-59.1, S-59.2, S-59.3, S-59.4, S-59.5, S-59.6
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a the initiative ticket or `sprint-status-ledger.yaml`.
 - Never run a bare `spec_surface_check.py --write-baseline`; Story 59.8 stamps each governing Spec scoped, once, last.
 - Never move a station's code, CLI or capability to make a page true: fix the page.
 
 ## Acceptance Criteria
 
 **Given** seven stories edit the shelf in parallel on one branch, a generated page's stamp and a spec-surface stamp are valid only until the next edit, and new and folded pages are not yet rows of `docs/map.yaml`
-**When** the story runs last: new and moved pages are registered and indexed, `docs-map-render` renders `MAP.md`, the six generators and the estate catalog run from the committed tree, each governing Spec's memlog names the paths that moved and is stamped scoped, DOCTOR-CAP-84 reads shipped through `bmad-spec`, and the skill-audit findings are deferred-work rows
+**When** the story runs last: new and moved pages are registered and indexed, `docs-map-render` renders `MAP.md`, the six generators and the estate catalog run from the committed tree, each governing Spec's memlog names the paths that moved and is stamped scoped, DOCTOR-CAP-84 reads shipped through `bmad-agent-po`, and the skill-audit findings are deferred-work rows
 **Then** `docs-currency-check`, `docs-map-hygiene-check`, `spec-surface-check`, `chain-completeness-check` and `story-status-check` exit 0; `pages-build`, `pages-check` and `docs-site-validate` exit 0; a full-scope `pr-preflight` exits 0 on the final head, run alone on the machine
 **And** no stamp is bare and no Spec this change did not touch is stamped; this story's own key is the last ledger write
 
@@ -121,18 +118,9 @@ Type / Effort / Deps: chore / M / S-59.1, S-59.2, S-59.3, S-59.4, S-59.5, S-59.6
 
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the full documentation refresh) and the operator's ruling of 2026-11-17.
 
-## Criteria from v6 epics.md (Story 59.8)
+## Criteria (Story 59.8)
 
 As the operator who merges the one PR,
 I want the registry, the generated pages, the spec-surface stamps and the chain closed once, after every other story's last edit, and the PR bar replayed on the final head,
 So that every stamp is valid for the head that merges.
 
-**Type:** chore • **Effort:** M • **Deps:** S-59.1, S-59.2, S-59.3, S-59.4, S-59.5, S-59.6, S-59.7 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (amended 2026-11-17); FR-17 ← DOCTOR-CAP-84; AD-1
-**Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list))
-**Surface:** `docs/map.yaml`, `docs/MAP.md`, `docs/how-to/README.md`, `docs/reference/README.md`, `docs/explanation/README.md`, `scripts/.spec-surface-baseline.json`, `_bmad-output/projects/pyforge-*/planning-artifacts/specs/spec-pyforge-*/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-59-8-the-registry-the-baselines-and-the-chain-close-once-after-every-unit-s-last-edit.md`
-**Given** seven stories edit the shelf in parallel on one branch, a generated page's stamp and a spec-surface stamp are valid only until the next edit, and new and folded pages are not yet rows of `docs/map.yaml`
-**When** the story runs last: new and moved pages are registered and indexed, `docs-map-render` renders `MAP.md`, the six generators and the estate catalog run from the committed tree, each governing Spec's memlog names the paths that moved and is stamped scoped, DOCTOR-CAP-84 reads shipped through `bmad-spec`, and the skill-audit findings are deferred-work rows
-**Then** `docs-currency-check`, `docs-map-hygiene-check`, `spec-surface-check`, `chain-completeness-check` and `story-status-check` exit 0; `pages-build`, `pages-check` and `docs-site-validate` exit 0; a full-scope `pr-preflight` exits 0 on the final head, run alone on the machine
-**And** no stamp is bare and no Spec this change did not touch is stamped; this story's own key is the last ledger write
-**Status:** done

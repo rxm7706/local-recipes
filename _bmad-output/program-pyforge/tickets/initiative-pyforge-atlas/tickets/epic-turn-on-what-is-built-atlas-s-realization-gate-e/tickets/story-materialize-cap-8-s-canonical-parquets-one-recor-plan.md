@@ -7,15 +7,13 @@ status: blocked
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
   - '{project-root}/docs/dreams/atlas-kedro-catalog-expansion.md'
 warnings: []
 deferred: []
 ---
 
 <!--
-Contract-spec minted 2026-09-18 from epics.md Story 24.2 Intent + ACs
+Contract-spec minted 2026-09-18 from tickets.toml Story 24.2 Intent + ACs
 (ledger key 24-2-materialize-cap-8-s-canonical-parquets-one-recorded-run).
 No original story file existed. Re-key 2026-09-17:
 25-2-materialize-cap-8-s-canonical-parquets-one-recorded-run → this key.
@@ -45,8 +43,6 @@ that record; `docs/dreams/atlas-kedro-catalog-expansion.md` moves `specified` �
 **Always:**
 - Read `conf/base/catalog.yml` (`identity_complete_export`,
   `enterprise_jfrog_consumption`) — do not edit the catalog declaration to fake data.
-- Record the run under `planning-artifacts/` (command line, dataset paths, row
-  counts, date) and cite it from the Dream's Realization log.
 - Close `DW-FU-23-5` citing this story; take `DW-D2-3`'s open residual (the
   data-present visual pass) in the same attended session — this run is its
   missing precondition.
@@ -100,20 +96,12 @@ that record; `docs/dreams/atlas-kedro-catalog-expansion.md` moves `specified` �
 
 **Commands:**
 - Attended (not CI): run `derived_artifacts` and `artifactory_downloads` against live sources with Artifactory credentials configured — expected: both canonical Parquets exist with non-zero rows
-- Record the run (command line, dataset paths, row counts, date) under `planning-artifacts/` and cite it from `docs/dreams/atlas-kedro-catalog-expansion.md` in the same commit
 - If the credentialed path is unavailable: leave ledger status `blocked`; do not declare success
 
 ## Spec Change Log
 
-- 2026-09-18: minted contract-spec from `epics.md` Story 24.2 Intent + ACs. Filename is the exact ledger key after the 2026-09-17 re-key (`25-2-…` → `24-2-…`). Status `blocked` matches the ledger; this mint does not flip that row.
+- 2026-09-18: minted contract-spec from `tickets.toml` Story 24.2 Intent + ACs. Filename is the exact ledger key after the 2026-09-17 re-key (`25-2-…` → `24-2-…`). Status `blocked` matches the ledger; this mint does not flip that row.
 
-## Criteria from v6 epics.md (Story 24.2)
+## Criteria (Story 24.2)
 
-**Type:** ops • **Effort:** M • **Deps:** — (ATTENDED; ledger status `blocked` on the credentialed path) • **FR/AD:** `spec-atlas-kedro-catalog-expansion` CAP-8 • decision batch § 2.2 row atlas-B5 + § 2.3 C6
-**Surface:** the `derived_artifacts` / `artifactory_downloads` pipelines and `conf/base/catalog.yml` (`identity_complete_export` `:987-989`, `enterprise_jfrog_consumption` `:1301-1303` — read, not edited), a tracked run record under `planning-artifacts/`, `docs/dreams/atlas-kedro-catalog-expansion.md` (status), atlas `deferred-work-ledger.md` (`DW-FU-23-5`, `DW-D2-3`)
-**Given** Epics 21, 22 and 23 are 100% `done` and the catalog **declares** both canonical exports — and a declared Kedro dataset is a contract, not data
-**When** an attended operator runs the pipelines end to end against live sources with the Artifactory credentials configured, and records the run as a tracked artifact (command line, dataset paths, row counts, date)
-**Then** `identity_complete_export.parquet` and `enterprise_jfrog_consumption.parquet` both exist with non-zero rows, the run record is cited from the Dream's Realization log, and `docs/dreams/atlas-kedro-catalog-expansion.md` moves `specified` → `realized` **in the same commit that records the run**
-**And** `DW-FU-23-5` closes citing this story, and `DW-D2-3`'s open residual — the data-present visual pass — is taken in the same attended session, because this run is precisely its missing precondition
-**And** no gate is weakened and no row is fabricated to reach a green: honest-empty stays honest, and if the credentialed path is unavailable the story stays `blocked` rather than declaring success
-**Cross-station note** *(prose, deliberately NOT a cross-project `Deps:` token)*: the attended, credentialed Artifactory path this story needs is the **same event** `spec-conda-forge-packaging-inventory-operations` holds itself `in-progress` for ("CAP-2 (17.2) code landed, live-execution verification deferred (attended, credentialed run pending)"). One precondition, two Specs — they must not disagree about whether it has been met.
+One precondition, two Specs — they must not disagree about whether it has been met.

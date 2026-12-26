@@ -9,7 +9,6 @@ baseline_revision: '20b7e853c38ea344441e911109f76ad7ee504d43'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - scripts/worktree_sweep.py
   - tests/scripts/test_worktree_sweep.py
   - docs/how-to/manage-worktrees-with-bmad.md
@@ -161,7 +160,7 @@ Status: done
 
 **Residual risks:** Live GitHub ruleset 422 responses are reported as findings but not replayed in CI; `live_dispatch_branches()` journal scan has no dedicated fixture test yet.
 
-## Criteria from v6 epics.md (Story 87.1)
+## Criteria (Story 87.1)
 
 As the operator whose cleanup deleted protected refs because the sweeper stops at local branches,
 I want `worktree_sweep.py --remote` and an explicit-name `--retire`, with a manifest written before any delete,

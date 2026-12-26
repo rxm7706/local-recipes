@@ -108,24 +108,25 @@ warnings: []
 - `pixi run -e pyforge-steward steward keys revoke --help` — shows `--scope`/`--inventory` as expected.
 - `ruff check` on every file this story (and 1.4-1.6) touched: only pre-existing Stories-1.1/1.2/1.3 findings remain (the `cli.py` `Sequence` import, `keys.py`'s `_http` `noqa: E402`, `test_invariants.py`'s nested `tomli` import) — zero new findings introduced across all four stories.
 
-This closes Epic 1 (Keys — Credential Lifecycle): all 7 stories done (1.1-1.7). Per this session's own instructions, `epic-1` is flipped to `done` in `sprint-status.yaml` now that all four remaining stories (1.4-1.7) are complete.
+This closes Epic 1 (Keys — Credential Lifecycle): all 7 stories done (1.1-1.7). Per this session's own instructions, `epic-1` is flipped to `done` in `tickets.toml` now that all four remaining stories (1.4-1.7) are complete.
 
 </intent-contract>
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `967913f640` (2026-08-07, "steward: sprint ledger sync — Epic 1 (Stories 1.4-1.7) done"); also `531e29d697` (2026-08-07, "steward: Story 1.7 — retiring a credential leaves a record, not a silent gap"). Ledger row `1-7-retiring-a-credential-leaves-a-record-not-a-silent-gap: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `967913f640` (2026-08-07, "steward: sprint
+ledger sync — Epic 1 (Stories 1.4-1.7) done"); also `531e29d697` (2026-08-07, "steward: Story 1.7 — retiring a
+credential leaves a record, not a silent gap"). Ledger row
+`1-7-retiring-a-credential-leaves-a-record-not-a-silent-gap: done`. **Verification:** the station's `verify_commands`
+ran in the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.7)
+## Criteria (Story 1.7)
 
 As the repo maintainer,
 I want `steward keys revoke --scope <name>` to mark an identity retired and print manual remediation guidance,
@@ -144,6 +145,6 @@ So that "this credential should no longer be trusted" is recorded even when Stew
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-6` (FR-6). Restored on the evidence of `archive-v6/epics.md` line 99, the archived FR Coverage Map (ruling (dq)): FR-6: Epic 1 (Keys) - Story 1.7 - revocation record
+The entry covers `STEWRD-REQ-6` (FR-6).

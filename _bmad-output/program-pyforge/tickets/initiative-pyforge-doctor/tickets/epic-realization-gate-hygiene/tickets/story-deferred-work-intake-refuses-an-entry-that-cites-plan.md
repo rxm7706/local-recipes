@@ -173,12 +173,12 @@ Residual risks: Entries with backticked paths only in `summary`/`evidence` pass 
 - Full suite re-verified after the fix: `pixi run --frozen -e pyforge-doctor
   pyforge-doctor-test` — 1597 passed, 1 skipped.
 
-## Criteria from v6 epics.md (Story 21.8)
+## Criteria (Story 21.8)
 
-**Type:** feature • **Effort:** S • **Deps:** — (precondition: `spec-deferred-work-resolution-sweep` carries `status: in-progress` + DOCTOR-CAP-34 (added by `bmad-spec` from its memlog this same pass)) • **FR/AD:** spec-deferred-work-resolution-sweep CAP-9 • batch § 2.2 doctor-B7
+**Type:** feature • **Effort:** S • **Deps:** — (precondition: `spec-deferred-work-resolution-sweep` carries `status: in-progress` + DOCTOR-CAP-34 (added by `bmad-agent-po` from its memlog this same pass)) • **FR/AD:** spec-deferred-work-resolution-sweep CAP-9 • batch § 2.2 doctor-B7
 **Surface:** `deferred_work_intake.py` and its doctor-side module, `tests/unit/`
 **Given** Epic 11 is 7/7 `done` while the Spec's own companion `sweep-tooling-effectiveness-2026-09-08.md` measures DOCTOR-CAP-28 matching **0 of 1,410** entries, DOCTOR-CAP-27 skipping **0** of 183 due entries, and DOCTOR-CAP-31 finding 1 near-duplicate pair where a hand sweep found 4 defect classes — with the binding constraint measured as **144 of 183** never-verified entries citing no extractable path **When** intake refuses (or explicitly flags) an entry citing no resolvable `location:` **Then** a new entry with no checkable claim cannot enter a ledger silently, an entry already in a ledger is never rewritten (the sweep is read-only and stays so), the refusal names the missing field and what a resolvable one looks like, and the never-verified population stops growing — the companion's own recommendation #1, and the reason DOCTOR-CAP-27/DOCTOR-CAP-28/DOCTOR-CAP-31 are left as written rather than rewritten to describe their own inertness
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-34`. Restored `DOCTOR-CAP-34` on `archive-v6/epics.md` line 1706: Story 21.8's `FR/AD` line names it through `docs/foundry/capability-id-map.yaml` (`cited_as` of `DOCTOR-CAP-34`).
+The entry covers `DOCTOR-CAP-34`.

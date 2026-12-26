@@ -2,7 +2,7 @@
 #
 # The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
 # invocation flags, last wins. Found by convention at
-# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml`; `marshal config --project-policy PATH`
 # still overrides the lookup.
 #
 # WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
@@ -62,7 +62,6 @@ verify_commands = [
 [epic_surfaces]
 "1" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -72,7 +71,6 @@ verify_commands = [
 ]
 "2" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -82,7 +80,6 @@ verify_commands = [
 ]
 "3" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -92,7 +89,6 @@ verify_commands = [
 ]
 "4" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -102,7 +98,6 @@ verify_commands = [
 ]
 "5" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -112,7 +107,6 @@ verify_commands = [
 ]
 "6" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -122,7 +116,6 @@ verify_commands = [
 ]
 "7" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -132,7 +125,6 @@ verify_commands = [
 ]
 "8" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -142,7 +134,6 @@ verify_commands = [
 ]
 "9" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -152,7 +143,6 @@ verify_commands = [
 ]
 "10" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -162,7 +152,6 @@ verify_commands = [
 ]
 "11" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -172,7 +161,6 @@ verify_commands = [
 ]
 "12" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -183,7 +171,6 @@ verify_commands = [
 "13" = [  # 2026-10-07: + Story 13.5's how-to sentence (governed by spec-pyforge-doctor) and every Spec memlog
           # (workspace.py's co-governor spec-pyforge-core lives under pyforge-marshal).
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -205,8 +192,6 @@ verify_commands = [
   ".claude/skills/**",
   ".agents/skills/**",
   "_bmad/**",
-  "archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-method-core-upgrade/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -215,11 +200,9 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
   # Every story writes its own status here at completion, so an epic that omits
   # it re-fires MRS-GATE-012 on its own bookkeeping (steward 43.6, 2026-09-03).
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
 ]
 "15" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -229,7 +212,6 @@ verify_commands = [
 ]
 "16" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -239,7 +221,6 @@ verify_commands = [
 ]
 "17" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -249,7 +230,6 @@ verify_commands = [
 ]
 "19" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -259,7 +239,6 @@ verify_commands = [
 ]
 "20" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -269,7 +248,6 @@ verify_commands = [
 ]
 "21" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -279,7 +257,6 @@ verify_commands = [
 ]
 "22" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -289,7 +266,6 @@ verify_commands = [
 ]
 "23" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -299,7 +275,6 @@ verify_commands = [
 ]
 "24" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -309,7 +284,6 @@ verify_commands = [
 ]
 "25" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -319,7 +293,6 @@ verify_commands = [
 ]
 "26" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -329,7 +302,6 @@ verify_commands = [
 ]
 "27" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -339,7 +311,6 @@ verify_commands = [
 ]
 "28" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -349,7 +320,6 @@ verify_commands = [
 ]
 "29" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -359,7 +329,6 @@ verify_commands = [
 ]
 "30" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -369,7 +338,6 @@ verify_commands = [
 ]
 "31" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -379,7 +347,6 @@ verify_commands = [
 ]
 "32" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -389,7 +356,6 @@ verify_commands = [
 ]
 "33" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -399,7 +365,6 @@ verify_commands = [
 ]
 "34" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -409,7 +374,6 @@ verify_commands = [
 ]
 "35" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -419,7 +383,6 @@ verify_commands = [
 ]
 "36" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -429,7 +392,6 @@ verify_commands = [
 ]
 "37" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -439,7 +401,6 @@ verify_commands = [
 ]
 "38" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -461,7 +422,6 @@ verify_commands = [
 # real surfaces are known.
 "39" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "tests/packaging/**",
   "docs/reference/library-llms-full.md",
@@ -482,7 +442,6 @@ verify_commands = [
 # names a real path, as was done for 39.
 "40" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "src/platform/**",
   "src/shared/packages/django-pyforge/**",
@@ -495,7 +454,6 @@ verify_commands = [
 ]
 "41" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "src/platform/**",
   "src/shared/packages/django-pyforge/**",
@@ -511,7 +469,6 @@ verify_commands = [
 ]
 "42" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "src/platform/**",
   "src/shared/packages/django-pyforge/**",
@@ -526,7 +483,6 @@ verify_commands = [
 ]
 "43" = [
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "src/platform/**",
   "src/shared/packages/django-pyforge/**",
@@ -546,11 +502,9 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
   # Every story writes its own status here at completion, so an epic that omits
   # it re-fires MRS-GATE-012 on its own bookkeeping (steward 43.6, 2026-09-03).
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
 ]
 "44" = [  # foundry cutover (spec-python-foundry-cutover); all stories ledger-blocked pending solutioning review
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "src/platform/**",
   "src/shared/packages/django-pyforge/**",
@@ -591,7 +545,6 @@ verify_commands = [
 
 "45" = [  # eval-quality pilot (spec-bmad-eval-quality); entry added 2026-09-06 — was missing
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -605,7 +558,6 @@ verify_commands = [
 
 "46" = [  # bmad-suite wielded (spec-bmad-suite-lifecycle CAP-1..8), added 2026-09-06
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -620,12 +572,10 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
   # Every story writes its own status here at completion, so an epic that omits
   # it re-fires MRS-GATE-012 on its own bookkeeping (steward 43.6, 2026-09-03).
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
 ]
 
 "47" = [  # BMAD estate cutover-ready (spec-bmad-suite-lifecycle CAP-9), added 2026-09-06
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -634,15 +584,12 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
   "_bmad-output/PROJECTS.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-*/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "_bmad/skf/**",
 ]
 
 "48" = [  # the chain tells the truth (spec-pyforge-unifying-strategy Residual 2026-09-09), added 2026-09-09
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -651,9 +598,7 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
   "_bmad-output/PROJECTS.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-*/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "_bmad/skf/**",
   "scripts/**",
   "AGENTS.md",
@@ -680,7 +625,6 @@ verify_commands = [
 
 "49" = [  # shipped becomes in effect — the realization gate (spec-pyforge-unifying-strategy; re-homes to hub: by memlog), added 2026-09-09
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -689,9 +633,7 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
   "_bmad-output/PROJECTS.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-*/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "_bmad/skf/**",
   "src/platform/**",
   "src/shared/packages/django-*/**",
@@ -704,7 +646,6 @@ verify_commands = [
           # none). The default surface, restated because a declared entry replaces it outright, plus the
           # platform-ci-local script, its how-to line (governed by spec-pyforge-doctor) and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -738,15 +679,12 @@ verify_commands = [
   # and pixi-task pages, and the new how-to with docs/map.yaml and docs/MAP.md (docs/foundry/** and both Specs' memlogs
   # were already in).
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
   "pixi.lock",
   "environment.yaml",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-*/**",
   "AGENTS.md",
   "docs/foundry/**",
@@ -770,7 +708,6 @@ verify_commands = [
   # Widened 2026-10-10 for Story 67.9 (the stale crm-click text): the archived Dream's one line, the crm recipe's CFE
   # comment (Rule 1; its Rule-2 retro is under .agents/skills/conda-forge-expert/** above), and every Spec memlog,
   # because pixi.toml, the catalog and the CFE carriers have co-governors in other stations.
-  "archive/docs/dreams/pixi-candidate-currency.md",
   "recipes/conda-recipe-manager/recipe.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -783,14 +720,12 @@ verify_commands = [
 ]
 "72" = [  # Mason's skill cell is two skills, and the Guild answers pyforge mason (spec-pyforge-steward CAP-160..161), added 2026-09-28
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
   "pixi.lock",
   "environment.yaml",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   # 72.1: reference pages generated from the Guild's composition
   "docs/reference/station-cheat-sheet.md",
   "docs/reference/environments.md",
@@ -808,11 +743,9 @@ verify_commands = [
 "73" = [  # the session check reads the seed check it asks (spec-pyforge-steward CAP-162), added 2026-09-28 (night):
   # Epic 73 was minted 2026-09-28 (later) without an entry, so MRS-GATE-007 would have fired on every path 73.1 touches
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   # co-governor reconciles (spec-pyforge-core governs every station's src; the platform Specs co-govern src/platform)
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -825,11 +758,9 @@ verify_commands = [
 ]
 "74" = [  # the object-storage seam gets its first consumer (spec-pyforge-steward CAP-163), added 2026-09-28 (night)
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   # 74.1: the consumer contract in the chrome, its settings, the flag key, the silo-backed test
   "src/shared/packages/django-pyforge/**",
   "src/platform/config/**",
@@ -848,11 +779,9 @@ verify_commands = [
 ]
 "75" = [  # steward keys reaches GitHub Enterprise with scoped identities (spec-pyforge-steward CAP-164), added 2026-09-28 (night)
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   # 75.1: the CLI flag reader (pyforge.core.flags.read_boolean), the flag key in the one tree, the how-to that records
   # the two identities
   "src/shared/packages/pyforge-core/**",
@@ -874,7 +803,6 @@ verify_commands = [
           # The default surface, restated because a declared entry replaces it outright, plus the platform files
           # the fix touches and every Spec memlog for the co-governor reconciles.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "scripts/.spec-surface-baseline.json",
@@ -901,7 +829,6 @@ verify_commands = [
   # ledger (the story closes its DW-13-6-1 row, nothing else there), the generated station cheat sheet, and every Spec
   # memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -927,7 +854,6 @@ verify_commands = [
   # beside the MCP proxy, the flag's core test, the bridge's explanation page, the generated flag inventory and
   # steward's deferred-work ledger (one follow-up row).
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -961,7 +887,6 @@ verify_commands = [
   # added 2026-10-10. The default surface, restated because a declared entry replaces it outright, plus every Spec
   # memlog (spec-pyforge-core co-governs the preflight modules).
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -981,7 +906,6 @@ verify_commands = [
   # added 2026-10-10. The default surface, restated because a declared entry replaces it outright, plus the
   # platform-ci-local script (on spec-pyforge-steward's surface) and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1002,7 +926,6 @@ verify_commands = [
   # Story 90.1), added 2026-10-10. The default surface, restated because a declared entry replaces it outright, plus
   # every Spec memlog (spec-pyforge-core co-governs the preflight modules).
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1023,7 +946,6 @@ verify_commands = [
   # (the index view, its route and the flag tree), the host's templates and tests, the flag's core test, the local-platform
   # tutorial (one line), the generated flag inventory, and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1049,7 +971,6 @@ verify_commands = [
   # Story 92.1), added 2026-10-11. The default surface, restated because a declared entry replaces it outright, plus the
   # host's tests (the one test file the fix changes) and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1072,7 +993,6 @@ verify_commands = [
   # pyproject.toml files (a [tool.ruff] table each, no source line), AGENTS.md (the Lint and types line), the generated
   # pixi-tasks page and its docs/map.yaml stamp, and every Spec memlog (pixi.toml has seven governing Specs).
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1099,7 +1019,6 @@ verify_commands = [
   # (the OIDC test's restoring fixture), the platform-root conftest (the session guard) and every Spec memlog (both files
   # are on spec-pyforge-unifying-strategy's surface).
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1124,7 +1043,6 @@ verify_commands = [
   # pyproject.toml targets, the files ruff changes at py314 and the 3.12 residue), AGENTS.md (the Lint and types line),
   # the generated pixi-tasks page and its docs/map.yaml stamp, and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1155,7 +1073,6 @@ verify_commands = [
   # platform-ci-local script (on spec-pyforge-steward's surface) and every Spec memlog. Its tests live under the
   # steward package, which the default surface already covers.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1177,7 +1094,6 @@ verify_commands = [
   # The one code path, src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py, sits under the
   # steward package, which the default surface already covers; scripts/lint_types.py is deliberately absent.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1200,7 +1116,6 @@ verify_commands = [
   # does not change) sit under the steward package, which the default surface already covers; no other workflow and
   # no scripts/ path is on it.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1225,7 +1140,6 @@ verify_commands = [
   # the preflight hook and the two manual twins' scripts (99.5), the flagd tree and the flag inventory (99.3), the
   # how-to, the docs map and AGENTS.md (99.7), and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1271,7 +1185,6 @@ verify_commands = [
   # realize --yes rewrites (100.5, 100.7). pixi.toml, pixi.lock and environment.yaml are the default surface; 100.7 is
   # the one story that moves pins.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1325,7 +1238,6 @@ verify_commands = [
   # replaces it outright, plus the platform-ci-local script (on spec-pyforge-steward's surface) and every Spec memlog.
   # Its three test modules live under the steward package, which the default surface already covers.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1356,7 +1268,6 @@ verify_commands = [
   # dispatch bypass); herald's dossier and docsite README where they named the retired verbs or the old filter
   # (102.3, 102.4); herald's deferred-work ledger (102.3's review: the steward deck refresh row).
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
   ".gitignore",
@@ -1417,7 +1328,6 @@ verify_commands = [
   # exception to the epic's no-consumer boundary) adds the two consumer readers of a partial ci status envelope and
   # their tests: marshal's steward adapter and landing record, and doctor's ci_pause_drift source.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1463,7 +1373,6 @@ verify_commands = [
   # CAP, no flag; Story 104.1), added 2026-10-14. The default surface, restated because a declared entry replaces it
   # outright, plus the workflow whose filters change and every Spec memlog a reconcile names.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
   ".github/workflows/cfe-regression-net.yml",
@@ -1482,7 +1391,6 @@ verify_commands = [
   # Story 98.1's rule), the regenerated TEA matrix, and every Spec memlog (spec-pyforge-core co-governs the preflight
   # module). The meta test reads pixi.toml, docs-site/ and herald's tests as data; none of them changes.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
   "scripts/.spec-surface-baseline.json",
@@ -1503,7 +1411,6 @@ verify_commands = [
   # every Spec memlog a reconcile names. pixi.toml, pixi.lock and environment.yaml are left off on purpose: the story
   # changes none of them.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
   "scripts/.spec-surface-baseline.json",
@@ -1527,7 +1434,6 @@ verify_commands = [
   # one whose docstring gives the coverage gate's reason, the deferred-work rows the story closes, the regenerated TEA
   # matrix, and every Spec memlog a reconcile names.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
@@ -1556,7 +1462,6 @@ verify_commands = [
   # 2026-10-17 chain-currency re-stamp, no FR or AD change), and every Spec memlog a reconcile names. pixi.toml,
   # pixi.lock and environment.yaml are left off on purpose: the story changes none of them.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
@@ -1580,7 +1485,6 @@ verify_commands = [
   # the regenerated TEA matrix, the PRD and spine (their 2026-10-26 FR-48 registration and re-stamp), the capability
   # ledger row and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-*/**",
@@ -1604,7 +1508,6 @@ verify_commands = [
   # flag), the generated detector reference docs, and every Spec memlog. Widened 2026-10-09 for Story 85.8: the hook's
   # registrations in .claude/settings.json (the MCP PreToolUse matcher) and .cursor/hooks.json.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "scripts/.spec-surface-baseline.json",
@@ -1635,7 +1538,6 @@ verify_commands = [
   # The default surface, restated because a declared entry replaces it outright, plus the flagd tree (84.4's flag),
   # the platform deploy files (84.1's grants), the steward ledger rows each story closes, and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
   ".gitignore",
@@ -1662,7 +1564,6 @@ verify_commands = [
           # 83.2 (settings, compose) and 83.3 (chart values, compose, chart tests) touch, the ledger rows each story
           # closes, and every Spec memlog for the co-governor reconciles.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
   ".gitignore",
@@ -1686,7 +1587,6 @@ verify_commands = [
 "81" = [  # the session check reads a declared-off kit layer as silent, added 2026-10-01.
           # The default surface, restated because a declared entry replaces it outright, plus every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
   "scripts/.spec-surface-baseline.json",
@@ -1703,7 +1603,6 @@ verify_commands = [
           # The default surface, restated because a declared entry replaces it outright, plus the CI lane, the
           # platform tests that carry requires_helm and every Spec memlog.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
   ".gitignore",
@@ -1729,7 +1628,6 @@ verify_commands = [
           # preamble and its test (Story 63.4's own surface), marshal's seed-check CLI test (the producer pin for
           # the kit shape steward reads) and every Spec memlog for the co-governor reconciles.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "scripts/.spec-surface-baseline.json",
@@ -1750,11 +1648,9 @@ verify_commands = [
 ]
 "76" = [  # the one flag tree can say what the flag rule needs (spec-feature-flag-governance CAP-5), added 2026-09-28 (night)
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-steward/implementation-artifacts/**",
   ".gitignore",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "pixi.toml",
   "pixi.lock",
   "environment.yaml",
@@ -1801,7 +1697,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/archive-v6/specs/spec-feature-flag-governance/**",
 ]
 
 "118" = [  # CAP-176..CAP-178: an NKP cluster, its packs and the gitops branch from one tracked config, added 2026-10-31.
@@ -1964,7 +1859,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/how-to/run-and-read-pr-preflight.md",
   "scripts/.spec-surface-baseline.json",
   "scripts/platform-ci-local.sh",
@@ -1994,7 +1888,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/how-to/move-vendor-extracts-through-the-corridor.md",
   "docs/how-to/pixi-tasks.md",
   "docs/how-to/run-and-read-pr-preflight.md",
@@ -2027,7 +1920,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-steward.md",
   "docs/how-to/move-vendor-extracts-through-the-corridor.md",
   "docs/tutorials/local-platform-development.md",
@@ -2048,7 +1940,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
   "docs/dreams/pyforge-steward.md",
   "docs/reference/environments.md",
@@ -2070,7 +1961,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
   "docs/dreams/pyforge-steward.md",
   "scripts/.spec-surface-baseline.json",
@@ -2084,8 +1974,6 @@ verify_commands = [
   "recipes/playwright-*/**",
 ]
 "132" = [  # The flip's loop guard reads the state bmad-loop writes (spec-python-foundry-cutover fnd:CAP-8), added 2026-11-24
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
   "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py",
   "src/shared/packages/pyforge-steward/tests/unit/test_cutover.py",
@@ -2094,8 +1982,6 @@ verify_commands = [
   ".github/workflows/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/how-to/pixi-tasks.md",
   "docs/how-to/reach-a-station-mcp-endpoint.md",
   "environment.yaml",
@@ -2145,8 +2031,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/source-tree-analysis.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/explanation/platform-deployment-architecture.md",
   "docs/map.yaml",
   "docs/reference/github-workflows.md",
@@ -2180,8 +2064,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/MAP.md",
   "docs/governance/machine-readiness.schema.json",
   "docs/governance/machine-readiness.yaml",
@@ -2220,12 +2102,9 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/gate-contract.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/**",
   "docs/dreams/pyforge-atlas.md",
   "docs/dreams/pyforge-steward.md",
@@ -2271,8 +2150,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-steward.md",
   "docs/governance/guild-roster.json",
   "docs/reference/judgement-vocabulary.md",
@@ -2292,15 +2169,12 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-steward-spec-s-capability-text-is-whole-agai/tickets/story-the-steward-spec-s-fold-cut-capability-text-is-r-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-data-safety/tickets/story-broker-tls-is-verified-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-name-one-job/tickets/story-detectors-read-one-declaration-in-progress-is-gr-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-steward.md",
   "scripts/.spec-surface-baseline.json",
 ]
@@ -2314,8 +2188,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-steward.md",
   "scripts/.spec-surface-baseline.json",
   "tests/scripts/test_pre_shell_hook.py",
@@ -2331,8 +2203,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-steward.md",
   "scripts/.spec-surface-baseline.json",
   "tests/scripts/test_pre_shell_hook.py",
@@ -2347,13 +2217,10 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-data-safety/tickets/story-broker-tls-is-verified-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-unifying-strategy.md",
   "docs/foundry/capability-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
@@ -2424,8 +2291,6 @@ verify_commands = [
 # declared block replaces the default block whole.
 "130" = [  # the changes page has its input, and the marketplace wears the site's theme (spec-pyforge-steward CAP-168, CAP-171; Stories 130.1 and 130.2), added 2026-11-22.
   "src/shared/packages/pyforge-steward/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
   "scripts/pages_changes.py",
   ".github/workflows/pages.yml",

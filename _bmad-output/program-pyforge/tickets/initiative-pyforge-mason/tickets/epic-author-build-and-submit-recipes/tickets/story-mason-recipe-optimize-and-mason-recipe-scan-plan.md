@@ -427,11 +427,6 @@ them and whose drift baseline was never re-stamped -- the identical shape Story 
 earlier, repaired the same way.
 
 **Files changed this pass (two commits):**
-- `2ae6c66499` -- reconciliation: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/
-  ../../../.memlog.md` (appended a `(change)` entry naming all 9 files this story touched,
-  plus an `(event)` entry noting the baseline re-stamp) and `scripts/.spec-surface-baseline.json`
-  (re-stamped via `spec_surface_check.py --write-baseline --spec pyforge-mason/spec-pyforge-mason`,
-  scoped to this one spec only -- verified no other spec's entry was touched).
 - `ff8d225ea4` -- fresh review pass over the diff since `baseline_revision`, covering both the
   original story diff and the reconciliation commit: corrected the reconciliation commit's own
   test-count claim (723 -> 785 was wrong; actual 723 -> 788), added a missing qualifier to two
@@ -475,7 +470,7 @@ allowlisted; no drift.`) both re-run and confirmed green against the final commi
 and the new `DW-2-8-2` (hand-declared floor-subset tuples) remain open in Tier-3 `deferred-work.md`
 for later, unrelated attention -- neither blocks this story.
 
-## Criteria from v6 epics.md (Story 2.8)
+## Criteria (Story 2.8)
 
 As a **user preparing a recipe for review**,
 I want **quality findings and a vulnerability scan**,
@@ -498,6 +493,6 @@ So that **I fix what a reviewer would flag before they see it**.
 
 *Effort: S. Realizes FR-11, FR-12.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-11` (FR-11) and `MASON-REQ-12` (FR-12).

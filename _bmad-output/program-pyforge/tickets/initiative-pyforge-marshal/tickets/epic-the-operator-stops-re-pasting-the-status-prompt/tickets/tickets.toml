@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 44.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-1-marshal-watch-ports-the-operators-ritual-into-a-real-cli-verb"
+ledger_key = "44-1-marshal-watch-ports-the-operators-ritual-into-a-real-cli-verb"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-156"]
 after = ["44.1"]
 hitl = false
 risk = "low"
-v6_key = "44-2-marshal-watch-is-reachable-over-mcp"
+ledger_key = "44-2-marshal-watch-is-reachable-over-mcp"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["44.1"]
 hitl = false
 risk = "low"
-v6_key = "44-3-the-marshal-persona-can-offer-watch-a-run-as-a-menu-action"
+ledger_key = "44-3-the-marshal-persona-can-offer-watch-a-run-as-a-menu-action"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["MARSHL-CAP-158"]
 after = ["44.1"]
 hitl = false
 risk = "low"
-v6_key = "44-4-marshal-watchs-report-is-viewable-in-the-portal"
+ledger_key = "44-4-marshal-watchs-report-is-viewable-in-the-portal"

@@ -157,7 +157,7 @@ Design Notes); nothing here requires human adjudication.
   - `[high]` `DW-FU-5-8`: `is_run_live` (the landing-safety predicate `cli/land.py` uses to refuse retiring a branch out from under a live run) still reads only `facts.supervisor_alive`, never the new `facts.engine_alive` -- in this story's own motivating scenario, `marshal land` could treat a dead-sidecar-alive-engine branch as safe to retire. Out of this story's own Boundaries-scoped surface (`derive_home_state`/`FleetHomeFacts` only); needs a dedicated follow-up story.
   - `[medium]` `DW-FU-5-8-2`: `ProcessPort.is_alive`'s bare pid-existence probe has no identity/start-time corroboration and admits a degenerate `pid: 0` journal entry as "alive" -- a pre-existing characteristic of the primitive (already true for `supervisor_alive` since Story 3.4/5.1), now given a second, verdict-flipping consumer. Cross-cutting hardening of `ProcessPort.is_alive` itself is out of this story's surface.
 - rejected:
-  - **No new row field or `Finding` announces "supervisor dead, engine alive" -- the row reads identically to a fully-supervised healthy row.** Judged: the literal contract (SPEC.md MARSHL-CAP-2 and the epics.md AC) requires only that the two FAILURE shapes -- engine-alive vs. engine-dead -- be distinguishable from each other via the report, which `state` already satisfies (`unsupervised` vs. one of the 4 healthy values). Further surfacing (a WARN, a new field) is an explicit Non-goal in both the SPEC ("left to the downstream story's design") and this story's own Boundaries; not a gap against this story's actual contract.
+  - **No new row field or `Finding` announces "supervisor dead, engine alive" -- the row reads identically to a fully-supervised healthy row.** Judged: the literal contract (the initiative ticket MARSHL-CAP-2 and the tickets.toml AC) requires only that the two FAILURE shapes -- engine-alive vs. engine-dead -- be distinguishable from each other via the report, which `state` already satisfies (`unsupervised` vs. one of the 4 healthy values). Further surfacing (a WARN, a new field) is an explicit Non-goal in both the SPEC ("left to the downstream story's design") and this story's own Boundaries; not a gap against this story's actual contract.
   - **`derive_home_state`'s `engine_alive: bool | None = None` default is unexercised speculative generality.** Judged: required, not speculative -- 9+ pre-existing pure-level tests call `derive_home_state` without `engine_alive` and must keep passing unchanged (this story's own explicit Boundaries: "every existing call site that does not pass it keeps its current result unchanged"); removing the default would force touching unrelated, already-passing tests.
 
 ### 2026-08-12 — Repair pass (deterministic verification failure; Blind Hunter + Edge Case Hunter, parallel)
@@ -197,7 +197,7 @@ Status: done
 
 **Residual risks:** `DW-FU-5-8-3` (this pass) and the two carried-over deferrals from pass 1 (`DW-FU-5-8`: `is_run_live` still ignores `engine_alive`; `DW-FU-5-8-2`: `ProcessPort.is_alive` has no pid-reuse/identity guard) remain open, all explicitly out of this story's scoped surface. `followup_review_recommended` stays `true`, carried from pass 1's substantive code fix (the `launch_pid` resolution bug), not reset by this cosmetic repair pass.
 
-## Criteria from v6 epics.md (Story 5.8)
+## Criteria (Story 5.8)
 
 As the operator,
 I want a home whose supervisor sidecar is dead but whose engine is still running to read
@@ -234,8 +234,8 @@ hand to tell them apart
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-31` (FR-181). Restored: `MARSHL-REQ-31` from `archive-v6/epics.md` line 1502 (Story 5.8's `**FR/AD:**` line: `FR-181`).
+The entry covers `MARSHL-REQ-31` (FR-181).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-113` and `MARSHL-CAP-114`. Restored: `MARSHL-CAP-113` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-31`, which Story 5.8 covers; `MARSHL-CAP-114` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-31`, which Story 5.8 covers.

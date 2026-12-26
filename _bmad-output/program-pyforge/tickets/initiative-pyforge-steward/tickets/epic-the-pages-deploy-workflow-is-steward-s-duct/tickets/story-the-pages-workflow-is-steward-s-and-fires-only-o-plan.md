@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
@@ -162,7 +161,7 @@ Type / Effort / Deps: feature / S / —.
   `kedro-viz-publish.yml` beyond its comment (atlas's file).
 - Do not touch `docsite/**`, `docs-site/**` or any herald code beyond the names this story corrects.
 - Do not widen `fetch-depth` or the sparse set without recording what needed it.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -276,7 +275,7 @@ and AC6 preflight cases green (76 tests in selection suite run); herald `test_pa
   so sparse could save at most 7.3 MB. The premise was the mint brief's (the coordinator's), not the session's.
   `tests/meta/test_pages_workflow.py` now asserts the shallow checkout and the absence of a sparse set.
 
-## Criteria from v6 epics.md (Story 102.1)
+## Criteria (Story 102.1)
 
 As the operator paying for 720 deploys and 621 cancelled runs a month from a workflow named for a retired console,
 I want the Pages workflow on steward's surface as `pages.yml`, firing only when a published input changes, with a
@@ -286,7 +285,6 @@ So that a Dream or governance edit costs no build, no deploy and no cancelled ru
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-168 (FR-41), extending STEWRD-CAP-166, with STEWRD-CAP-159; AD-4 (amended 2026-10-14), AD-1; herald herald:AD-21 kept • Dream 2026-10-13 (the Pages duct) • operator rulings 2026-10-13
 **Flag:** flag-exempt `detector-or-gate` (a workflow's `on:` block, checkout depth and sparse paths are evaluated by GitHub before any step can read a flag; the 99.2 / 99.6 precedent; the flag `pyforge.steward.pages_duty` is minted by 102.2)
 **Surface:** `.github/workflows/dashboard.yml` → `.github/workflows/pages.yml` (a `git mv`; `name`, header, `on:`, the checkout), `docs/governance/ci-surfaces.yaml` (the three `dashboard*` rows' `workflow:` field), `scripts/pixi_version_registry.py` (the setup-pixi site), `src/shared/packages/pyforge-steward/tests/meta/test_invariants.py`, `tests/unit/test_preflight_selection.py` (a new case), every tracked file that names the old path as current (`docs/MAP.md`, `docs/dashboard/README.md`, `docs/explanation/enterprise-deployment.md`, `docs/how-to/README.md`, `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md`, `docs/how-to/github-actions-recipe-ci.md`, `docs/how-to/presentation-deck.md`, `docs/reference/github-workflows.md`, `docs/governance/flag-inventory/pyforge-herald.md`, the comments of `docsite-check.yml`, `kedro-viz-publish.yml` and `platform-ci.yml`, `docsite/tools/pages_second_host.py`, `src/platform/tests/test_console_parity_homes.py`, `pyforge-herald`'s `webhook.py` and `test_pages_artifact.py` — each a co-governor reconcile), `spec-pyforge-steward` and `spec-pyforge-herald` memlogs (the surface move)
-**Spec:** `planning-artifacts/specs/spec-102-1-the-pages-workflow-is-steward-s-and-fires-only-on-the-published-inputs.md`
 **Given** `dashboard.yml` on herald's surface, `on: push: branches: [main]` with no filter, `fetch-depth: 0`, and the `dashboard`, `dashboard.build`, `dashboard.deploy` registry rows pointing at it
 **When** the file becomes `.github/workflows/pages.yml` on steward's surface with `on.push.paths` exactly `docs/tutorials/**`, `docs/how-to/**`, `docs/reference/**`, `docs/explanation/**`, `docs/index.md`, `docs/404.md`, `docs/map.yaml`, `docs/dashboard/**`, `docs-site/**`, `docsite/**`, `presentations/**` and the workflow itself, `workflow_dispatch`, one weekly cron, `fetch-depth: 1` and a sparse checkout that admits `presentations/*/project/*.html` and nothing under `presentations/*/src/pptx`
 **Then** a test parses the workflow and asserts the trigger, the cron and the absence of `pull_request`; `git log --follow` reaches the pre-rename history; the registry rows read `workflow: .github/workflows/pages.yml` with ids, switch and `stuck_rules` unchanged and `python scripts/ci_surface_gates.py --check` exits 0; `pixi-version-check` exits 0 with the `pages.yml setup-pixi` site; `pixi run --frozen -e site pages-check` exits 0 on a `--depth 1` sparse clone (recorded); `git grep 'workflows/dashboard.yml'` hits only dated log entries

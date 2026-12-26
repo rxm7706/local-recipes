@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
@@ -40,7 +39,7 @@ live site and in the repository's own prose that no stage should inherit:
 - `md_inline` in `docsite/build.py` lifts escapes, arrows and code spans into NUL-delimited slots
   (`\x00<n>\x00`) and restores them in one pass. An escape inside a code span is lifted first, so the code span's
   slot contains the escape's sentinel, and the single restore leaves it in the output. The one such span in
-  `docsite/content/dossier.yml` (`` `/stations/\*/mcp` ``, the line `epics.md` names as 1151; 1152 on the tree this
+  `docsite/content/dossier.yml` (`` `/stations/\*/mcp` ``, the line `tickets.toml` names as 1151; 1152 on the tree this
   spec was written against) renders two NUL bytes on `/herald/dossier/` and in the artifact render
   (`herald/artifact/dossier.html`), measured 2026-10-13.
 - `docsite/tools/import_artifact.py` (302 lines) is the 2026-09-13 one-time migration from the published artifact. It
@@ -140,7 +139,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not move a page, change a URL, drop a redirect or add a deploy caller (AD-21; operator ruling 2026-10-13).
 - Do not change what `docsite/build.py` renders apart from the restore loop; the dossier's blocks, family pages and
   artifact build stay as they are (HERALD-CAP-35, HERALD-CAP-43, HERALD-CAP-47).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -272,7 +271,7 @@ Status: done
 
 **Residual risks:** Scoped spec-surface baseline stamps for touched specs still belong in the landing PR (producer did not run `--write-baseline`). Operator session-close ritual for republishing the Claude artifact remains manual.
 
-## Criteria from v6 epics.md (Story 41.1)
+## Criteria (Story 41.1)
 
 As a reader of the live dossier and of the repository's docs,
 I want the dossier to render its code spans without stray bytes, the docs to describe the deploy as it is, and the
@@ -282,13 +281,12 @@ So that M2 and M3 start from a site whose known defects are gone and whose prose
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** fix under spec-pyforge-herald HERALD-CAP-52 (the docs site) and HERALD-CAP-44 (the dossier is the source), on AD-21 • Dream 2026-10-13 (the Pages deployment, redesigned)
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1)
 **Surface:** `docsite/build.py` (`md_inline`), `docsite/content/dossier.yml` (one escape), `docsite/tools/import_artifact.py` (deleted) and its mention in `docsite/README.md`, which also gains the refresh ritual; `docs/index.md`; `docs/reference/github-workflows.md`; `docs/explanation/enterprise-deployment.md`; `docs/dreams/design-sync-loop.md`; `src/prototype/packages/pyforge-atlas-kedro-viz/README.md`; herald unit tests
-**Spec:** `planning-artifacts/specs/spec-41-1-the-pages-hygiene-before-the-rework.md`
 **Given** `md_inline` lifts escapes into NUL-delimited slots before code spans, so `` `/stations/\*/mcp` `` at `dossier.yml:1151` renders two NUL bytes on `/herald/dossier/` and in the artifact render (measured 2026-10-13); `import_artifact.py` (302 lines, the 2026-09-13 one-time migration) is dead; `docs/index.md` links `dreams/pyforge-herald.md`, a path the shelf loader excludes; `docs/reference/github-workflows.md` and `docs/explanation/enterprise-deployment.md` describe the retired Guildhall deploy; two tracked files reference pre-2026-10-08 root URLs
 **When** the story lands
 **Then** `md_inline` restores slots until none remains, a regression test renders an escape inside a code span to its literal text with no `\x00`, and `grep -c $'\x00'` over the built `herald/dossier/index.html` and `herald/artifact/dossier.html` is 0; the needless escape is gone from `dossier.yml`; `import_artifact.py` is deleted and `docsite/README.md` names the refresh ritual (rebuild `dist/artifact/dossier.html`, republish "The PyForge Dossier" at session close) in place of the migration; `docs/index.md` links `/herald/`; the two docs pages describe the unified artifact and its one deploy caller; the two old-root references point at `/herald/infographics/` and `/dashboard/kedro-viz/`
 **And** `pixi run -e site pages-check`, `pixi run -e site docs-site-validate` and `pyforge-herald-test` are green; `spec-surface-check` exits 0 after the memlog reconcile names each path
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-44`. Restored on the evidence of `archive-v6/epics.md` line 1935, the archived Story's `**FR/AD:**` field, which reads: fix under spec-pyforge-herald CAP-52 (the docs site) and CAP-44 (the dossier is the source), on AD-21 • Dream 2026-10-13 (the Pages deployment, redesigned)
+The entry covers `HERALD-CAP-44`.

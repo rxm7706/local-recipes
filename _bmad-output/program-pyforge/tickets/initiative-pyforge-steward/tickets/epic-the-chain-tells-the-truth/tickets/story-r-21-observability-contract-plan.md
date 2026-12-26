@@ -141,7 +141,7 @@ Verification:
 
 Follow-up review recommended: false
 
-## Criteria from v6 epics.md (Story 48.5)
+## Criteria (Story 48.5)
 
 **Type:** feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-5` • red-team A-7, B-5
 **Surface:** `src/platform/config/observability/`, chart alert rules, `pyforge-doctor` flag kill-switch write path

@@ -67,7 +67,6 @@ acceptance criterion. This story does not pre-commit to writing follow-on code.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/structure_graph_dispatch_benchmark.py` — pure MARSHL-CAP-3 dispatch spike artifact shaping
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/benchmark.py` — `marshal benchmark structure-graph-dispatch` materializes the artifact from live measurements
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/benchmarks/structure-graph-dispatch-28-31.json` — the measured comparison (tracked)
-- `planning-artifacts/specs/spec-28-34-dispatch-structure-graph-shared-index-provisioning.md` — follow-on draft scoped by the spike recommendation
 
 ## Tasks & Acceptance
 
@@ -108,7 +107,7 @@ Status: done
 
 **Verification:** `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — 7785 passed.
 
-## Criteria from v6 epics.md (Story 28.31)
+## Criteria (Story 28.31)
 
 As a marshal operator,
 I want a documented decision on whether a per-dispatch-worktree codegraph index is worth building, before any code assumes the answer is yes,
@@ -122,6 +121,6 @@ So that dispatch does not pay an index-build cost that exceeds what a single sto
 **And** if the recommendation is "build it," the follow-on implementation story is filed separately, scoped by the spike's own findings — this story does not pre-commit to writing that code
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-176`. Restored: `MARSHL-CAP-176` from `archive-v6/epics.md` line 4887 (Story 28.31's `**FR/AD:**` line: `token-economy CAP-3`).
+The entry covers `MARSHL-CAP-176`.

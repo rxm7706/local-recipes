@@ -140,7 +140,7 @@ class TestNormalizeLicense:
 @pytest.fixture
 def db(tmp_path, atlas_mod):
     """v22 atlas with pypi_universe seeded but no conda-forge matches."""
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     # Seed candidates (pypi-only — no `packages` rows)

@@ -166,7 +166,7 @@ Status: done
 
 **Residual risks:** Full suite has one pre-existing portal import-boundary failure unrelated to this story. Doctor CLI outcome at repo root with a resolved CFE installation is inferred from probe + mocked unit tests, not a dedicated integration test.
 
-## Criteria from v6 epics.md (Story 16.1)
+## Criteria (Story 16.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-2 / MASON-CAP-5 • steward Epic 49 (C6 effect gate) • CFE Rule 1 + Rule 2
 **Surface:** `pixi.toml` (`[feature.pyforge-mason.dependencies]`), `environment.yaml` (regenerated — the sync check is ungated by the `maintenance` label), `src/shared/packages/pyforge-mason/tests/**` (a regression assertion)

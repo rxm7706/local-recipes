@@ -21,7 +21,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md
   - docs/dreams/pyforge-herald.md
   - docs-site/scripts/verify_claims.py
@@ -53,9 +52,7 @@ and the table under it in the same change, because the refusal cannot land befor
 
 - **The measurer** (`verify_claims.py`) gains only closed, structural counts. Each is a static read under `--root`:
   plain filesystem, no git call, so a fixture root that is not a work tree measures the same way.
-  1. `stories_epics`, for a station section, read from
-     `_bmad-output/projects/pyforge-<id>/planning-artifacts/sprint-status-ledger.yaml`: `development_status` keys
-     shaped `<E>-<S>-…` at `done`, over `epic-<n>` keys at `done`. Retrospective keys are ignored.
+  1. Retrospective keys are ignored.
   2. The hero keys `fleet_test_lines`, `fleet_stories_epics` and `stations`, beside `fleet_src_lines`.
   3. A table block carrying `check: src_lines`: each row's `section:` (a station id or `core`; `core` resolves to
      `pyforge-core`) supplies its Source-lines and Files cells.
@@ -96,7 +93,7 @@ Type / Effort / Deps: fix (`flag-exempt: detector-or-gate`) / L / S-52.1.
 - Never add a free-form pattern key, never type a figure to replace a removed tile, and never call git from the
   measurer.
 - Never touch the dossier's prose, the Shape column or any other block (Story 51.2's).
-- Never write `SPEC.md` or the PRD; HERALD-CAP-46 and FR-12.5 were amended at mint, and Story 50.2 writes the reconcile
+- Never write the initiative ticket or the PRD; HERALD-CAP-46 and FR-12.5 were amended at mint, and Story 50.2 writes the reconcile
   line.
 
 ## Acceptance Criteria
@@ -184,7 +181,7 @@ EOF
   plan's free-form `count:` key.
 - 2026-11-10: status set to blocked (forward dependency on a later epic; unblocked only with operator confirmation).
 
-## Criteria from v6 epics.md (Story 51.1)
+## Criteria (Story 51.1)
 
 As a reader of the dossier,
 I want every figure in a stats band and every row of the scale table counted from the tree at build,
@@ -193,13 +190,12 @@ So that no stale typed figure reaches the page, and a typed stat fails the build
 **Type:** fix • **Effort:** L • **Deps:** S-52.1 • **FR/AD:** FR-12.5 ← HERALD-CAP-61, HERALD-CAP-46 (amended 2026-11-10); spec-pyforge-herald HERALD-CAP-46 (amended 2026-11-10 by the mint: dossier figures are counted from the tree at build); herald:AD-23 (one generator; bespoke Python under `docs-site/` under 300 lines) • Dream 2026-11-10 (cutover readiness)
 **Flag:** `flag-exempt: detector-or-gate` (`type: fix`; the measurer and the schema refusal are the build's gate on what the dossier may show, and a flag-off path would be the typed-figure path this story ends)
 **Surface:** `docs-site/scripts/verify_claims.py` (closed keys `stories_epics`, `fleet_test_lines`, `fleet_stories_epics`, `stations`, and a checked table block's rows by `section:`); `docs-site/src/loaders/dossier-loader.ts` (applies the measured table rows); `docs-site/src/content.config.ts` (refuses a stat with no `check:`); `docs-site/src/content/dossier/dossier.yml` (the hero `stats:`, each section's `stats` block and the § 09.6 table's `check:` / `section:` keys and counted cells only); `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py` (fixture ledgers and `pyforge-core`); `tests/unit/test_verify_claims_emit.py`; `tests/meta/test_one_generator.py`
-**Spec:** `planning-artifacts/specs/spec-51-1-no-dossier-figure-is-typed-every-stats-band-and-the-scale-table-are-counted-at-build.md`
 **Given** on 2026-11-10 only 11 of the dossier's 42 stats carry `check:` and the § 09.6 scale table is typed, so '47 / 12', '15 duties' and 4,049 lines for core reach the page
 **When** the measurer counts the four section keys and four hero keys and the checked scale table, `dossier-loader.ts` applies the rows, `content.config.ts` refuses a stat with no `check:`, and `dossier.yml` carries four counted tiles per band and four in the hero
 **Then** `verify_claims.py --emit` on the live tree emits every new key, eight station sections and nine scale-table rows; every hero and band stat carries `check:` and the one scale table is checked with a `section:` on every row; the stale typed tiles are gone
 **And** the fixture tests cover each key and each refusal, a fixture dossier with one unchecked stat fails the build naming its section and label, bespoke Python under `docs-site/` stays under 300 lines, and `pages-check`, `pyforge-herald-test-built` and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-48` (FR-12.5). Restored on the evidence of `archive-v6/epics.md` line 2442, the archived Story's `**FR/AD:**` field, which reads: FR-12.5 ← CAP-61, CAP-46 (amended 2026-11-10); spec-pyforge-herald CAP-46 (amended 2026-11-10 by the mint: dossier figures are counted from the tree at build); herald:AD-23 (one generator; bespoke Python under `docs-site/` under ...
+The entry covers `HERALD-REQ-48` (FR-12.5).

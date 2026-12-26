@@ -14,37 +14,31 @@ risk: low
 
 ## Description
 
-**Goal:** turn on what Epic 28 built, and everything of the same shape beside it. Epic 28 shipped
-24/24 `done` and **every layer is off** — no `[context]` block exists in `policy-defaults.toml`, in
-any of the eight project `marshal-policy.toml` files, or in any of the eight rendered loop-home
-policies — so the loop today reads and says exactly what it did before the epic landed. Five more
-marshal capabilities are the same pathology: risk-tiered review depth (zero callers outside
-`tests/unit/test_gate.py`), adaptive model tiering (fed on 2 of 8 stations; the retry floor-raise
-unreachable from the live engine), parallel dispatch fan-out (`max_parallel = 1` everywhere, no live
-wave), the two Epic-20 watchdogs (observing `~/.bmad-loops`, dormant since 2026-08-22), and Unifying
-`MARSHL-CAP-190` run-state-as-a-service (marshal imports `django_pyforge` zero times). Minted by
-`sprint-change-proposal-2026-09-09-token-economy-enablement.md` from
-`docs/dreams/marshal-token-economy.md` § *Addendum (2026-09-09)* and the operator-approved
-fleet-readiness decision batch
+**Goal:** turn on what Epic 28 built, and everything of the same shape beside it. Epic 28 shipped 24/24 `done` and
+**every layer is off** — no `[context]` block exists in `policy-defaults.toml`, in any of the eight project
+`marshal-policy.toml` files, or in any of the eight rendered loop-home policies — so the loop today reads and says
+exactly what it did before the epic landed. Five more marshal capabilities are the same pathology: risk-tiered review
+depth (zero callers outside `tests/unit/test_gate.py`), adaptive model tiering (fed on 2 of 8 stations; the retry
+floor-raise unreachable from the live engine), parallel dispatch fan-out (`max_parallel = 1` everywhere, no live
+wave), the two Epic-20 watchdogs (observing `~/.bmad-loops`, dormant since 2026-08-22), and Unifying `MARSHL-CAP-190`
+run-state-as-a-service (marshal imports `django_pyforge` zero times). Minted by
+`sprint-change-proposal-2026-09-09-token-economy-enablement.md` from `docs/dreams/marshal-token-economy.md` §
+*Addendum (2026-09-09)* and the operator-approved fleet-readiness decision batch
 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`,
-rows **C5**, **C6**, **C10**, **D6**). Specs: `spec-marshal-token-economy` (CAP-1..CAP-18, CAP-18
-new), `spec-risk-tiered-review-depth`, `spec-adaptive-model-tiering` CAP-2,
-`spec-marshal-parallel-dispatch-fanout` CAP-6 (new), `spec-bmad-loop-baseline-drift`,
-`spec-bmad-loop-intent-gap-work-preservation`, `spec-bmad-switch-scope-enforcement`.
+rows **C5**, **C6**, **C10**, **D6**).
 
-**HARD boundaries:** **Story 33.1 dispatches first and alone** — the Dream's own measurement-first
-gate, which Epic 28 bypassed; no layer is enabled on any engine before a benchmark artifact records
-the off-leg, and `marshal benchmark compare`'s equivalence gate **voiding** a comparison is the
-answer, never a failed test. No shipped epic is reopened and no shipped CAP is re-minted — every
-story here exercises a criterion its Spec already states. **One publisher, not one per engine:**
-33.4 is the single `django_pyforge.supervisor` writer for both run state and savings telemetry, and
-it lands jointly with steward Story 49.8 (each is ledger `blocked` on the other until they dispatch
-together). Citations on this epic are always qualified: the Track is **`hub:CAP-3`** (not
-token-economy CAP-3, which is caveman seeding), savings telemetry is token-economy **MARSHL-CAP-180**, and
-run-state-as-a-service is **Unifying MARSHL-CAP-190** — token-economy has its own unrelated MARSHL-CAP-190
-(`scope_violation_mode`). Ledger keys are minted by `sprint_plan.py generate` only; **no
-`sprint-ledger-sync` in any form** until steward 48.1 lands. Neither `scripts/bmad-switch` nor a
-fork subagent is used to dispatch any story here.
+**HARD boundaries:** **Story 33.1 dispatches first and alone** — the Dream's own measurement-first gate,
+which Epic 28 bypassed; no layer is enabled on any engine before a benchmark artifact records the off-leg,
+and `marshal benchmark compare`'s equivalence gate **voiding** a comparison is the answer, never a failed
+test. No shipped epic is reopened and no shipped CAP is re-minted — every story here exercises a criterion
+its Spec already states. **One publisher, not one per engine:** 33.4 is the single
+`django_pyforge.supervisor` writer for both run state and savings telemetry, and it lands jointly with
+steward Story 49.8 (each is ledger `blocked` on the other until they dispatch together). Citations on this
+epic are always qualified: the Track is **`hub:CAP-3`** (not token-economy CAP-3, which is caveman
+seeding), savings telemetry is token-economy **MARSHL-CAP-180**, and run-state-as-a-service is **Unifying
+MARSHL-CAP-190** — token-economy has its own unrelated MARSHL-CAP-190 (`scope_violation_mode`). Ledger
+keys are minted by `sprint_plan.py generate` only; **no `sprint-ledger-sync` in any form** until steward
+48.1 lands.
 
 ## Outcome
 
@@ -70,8 +64,6 @@ Goal: turn on what Epic 28 built, and everything of the same shape beside it.
 - MARSHL-CAP-52: Marshal shall file the drafted upstream issue from the Dream against `bmad-code-org/bmad-loop`
 - MARSHL-CAP-61: Marshal-side compensation at the adapter seam shall park the attempt as the deferred-story path does, before an intent-gap revert discards tracked changes
 - MARSHL-CAP-62: The escalation text shall name the exact preserve ref or patch path as well as the recommended contract fix
-- MARSHL-CAP-75: One shared primitive, `verify_scope(root, expected_slug)`, shall check the `.active-project` marker, both symlink targets and the caller's expected slug in a single pass
-- MARSHL-CAP-76: Both existing guards, `scripts/bmad-switch` and `MRS-INIT-003`, shall consume the primitive instead of keeping parallel copies
 - MARSHL-CAP-224: The supervisor store shall accept, keep alive and finish a run whose process is external to the platform
 - MARSHL-CAP-225: A published external run shall be attributable to a verified subject, by an assertion the host minted from the operator's IdP bearer
 - MARSHL-CAP-227: No read of run state from a home directory shall remain in the fleet outside the publisher
@@ -89,4 +81,3 @@ Goal: turn on what Epic 28 built, and everything of the same shape beside it.
 
 ## Notes
 
-- Converted from v6 `## Epic 33` (ledger key `epic-33`: in-progress).

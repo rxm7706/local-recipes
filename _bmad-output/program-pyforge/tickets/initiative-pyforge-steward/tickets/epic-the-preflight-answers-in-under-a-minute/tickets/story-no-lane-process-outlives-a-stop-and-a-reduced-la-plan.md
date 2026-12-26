@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-selected-lanes-run-concurrently-and-share-no-mut-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-reduced-suite-lane-never-fails-on-a-segment-th-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-stopped-lane-is-journaled-cancelled-and-the-la-plan.md
@@ -92,7 +91,7 @@ Type / Effort / Deps: fix / S / S-71.10.
   - Story 71.9: reduced lanes and their segments;
   - Story 71.10: the `cancelled` journal shape this story reuses.
 
-  This fix closes the two windows those stories left open. It mints no CAP and changes no `SPEC.md` text.
+  This fix closes the two windows those stories left open. It mints no CAP and changes no the initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
 - **Deps.** S-71.10, which is `done`: PR #2009 merged as `047665dd1a`.
 - **Epic.** Epic 71 is `done`. This backlog story reopens it (`epic-71` moves to `in-progress`), which
@@ -154,7 +153,7 @@ Type / Effort / Deps: fix / S / S-71.10.
   `--keep-going`.
 - Never journal `ok` for a lane that did not run every segment, or `red` for a lane the coordinator stopped.
 - Never let a hook default to anything but `None`, or let `main()` pass one.
-- Never hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and
 `test_preflight_concurrency.py` in `spec-pyforge-steward`'s. Append the reconcile to each Spec
@@ -181,7 +180,7 @@ Type / Effort / Deps: fix / S / S-71.10.
 - Ledger key: `71-11-no-lane-process-outlives-a-stop-and-a-reduced-lane-cut-short-is-never-ok`.
 - Ledger status at mint: `backlog`.
 - Deps: S-71.10 (`done`).
-- Spec: `../../../.memlog.md` records the mint; `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the mint; the initiative ticket untouched.
 - Surface: `preflight.py` and its unit tests. Epic 71 declares no `[epic_surfaces]` entry in steward's
   `marshal-policy.toml`, so marshal's derived default (`src/shared/packages/pyforge-steward/**` among it) applies.
 
@@ -229,7 +228,7 @@ Follow-up review recommendation: false
 
 Verification: `pytest src/shared/packages/pyforge-steward/tests/unit/test_preflight_concurrency.py` — 23 passed; `python scripts/spec_surface_reconcile.py` — OK.
 
-## Criteria from v6 epics.md (Story 71.11)
+## Criteria (Story 71.11)
 
 As the operator whose push the preflight refused or who pressed Ctrl-C,
 I want no lane process to start or keep running after the preflight has stopped, and no lane that skipped a segment to read `ok`,
@@ -240,7 +239,6 @@ So that a stopped run ends when it stops, and its journal never passes a lane th
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`register_proc` `:247`, `terminate_children` `:257`,
 `_run_pixi_argv` `:288`, `_subprocess_reduced_suite_lane` `:309`, `_run_lane_in_pool` `:457`), its unit tests under
 `src/shared/packages/pyforge-steward/tests/unit/`
-**Spec:** `planning-artifacts/specs/spec-71-11-no-lane-process-outlives-a-stop-and-a-reduced-lane-cut-short-is-never-ok.md`
 **Given** `d377581be4`, where a lane past its last stop check (`:474`) registers its process (`:302`) only after `Popen`, so a
 `terminate_children()` snapshot taken in between never signals it; the segment loop checks only `cancel` (`:321`), so a segment starts after
 a stop on red; and SIGINT between segments breaks with `lane_exit` 0 (`:317`), so the lane is journaled `ok`

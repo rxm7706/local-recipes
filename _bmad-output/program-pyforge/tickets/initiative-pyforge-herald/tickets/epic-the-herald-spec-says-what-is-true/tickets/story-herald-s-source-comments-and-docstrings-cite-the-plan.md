@@ -9,7 +9,7 @@ story: '50.4'
 spec: pyforge-herald
 surface:
   - src/shared/packages/pyforge-herald/src/pyforge/herald/**/*.py   # comment and docstring lines only; not cli.py (Story 50.3) and not local_ship.py's code lines (Story 52.2)
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-50-4-herald-s-source-comments-and-docstrings-cite-the-folded-spec-s-capability-ids.md   # a Planned deferral section only, if a citation cannot be placed
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-herald-s-source-comments-and-docstrings-cite-the-plan.md   # a Planned deferral section only, if a citation cannot be placed
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: true
@@ -43,7 +43,7 @@ them is format-only, and the module does not count as touched (steward Story 66.
 
 **Approach:** A chore under CHAIN-STANDARD § 6 (code-cited ids migrate), the same family as steward:S-122.4. The map
 is the folded Spec's: each pre-remint `CAP-n` becomes the spec-pyforge-herald id that absorbed it, per the 2026-09-17
-remint table in the Spec's memlog and `planning-artifacts/rekey-2026-09-17.md`. No behaviour changes. The one memlog
+remint table in the Spec's memlog and `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/rekey-2026-09-17.md`. No behaviour changes. The one memlog
 `event` line for these paths is Story 50.2's (the closer), not this story's. This story carries the work the plan
 had reserved as `DW-herald-50-3-1`, so that row is never minted.
 
@@ -94,7 +94,7 @@ Type / Effort / Deps: chore / S / S-50.1, S-50.3, S-52.2.
 
 **Never:**
 - Never touch `cli.py` (Story 50.3) or `local_ship.py`'s code lines (Story 52.2), and never edit tests.
-- Never write `SPEC.md`, the memlog, the deferred-work ledger, this spec's `deferred:` frontmatter or any other
+- Never write the initiative ticket, the memlog, the deferred-work ledger, this spec's `deferred:` frontmatter or any other
   planning file. The one planning edit allowed is the Planned deferral section above, in this story spec.
 
 ## Acceptance Criteria
@@ -184,10 +184,7 @@ EOF
   `DW-herald-50-3-1`, whose stated blocker `scripts/coverage_gate.py`'s `ast_fingerprint` refutes.
 - 2026-11-10: status set to blocked (forward dependency on a later epic; unblocked only with operator confirmation).
 - 2026-11-11: the mint's review found that no acceptance check failed on an empty diff, and that AC2 read its verdict
-  through a pipe. The 67 sites are now listed in the Approach, measured at `82a2b18828` (70 citations in 11 modules,
-  not the earlier '71 in 22 modules', which subtracted `cli.py`'s lines from the audit's citation count); a new AC2
-  fails until each site is re-keyed or named in the Planned deferral section; AC3 (formerly AC2) reads the diff from a
-  file and judges it in Python; the package-half AC is now AC4.
+  through a pipe.
 - 2026-11-11 (second review): `transport/base.py:117` and `transport/mcp_transport.py:129` are attribute docstrings
   (string statements after an assignment), which AC1's fingerprint and `scripts/coverage_gate.py` keep as code, so
   the plan's instruction to re-key them broke AC1. Verified by a tokenize and `ast` pass over the 67 sites at
@@ -199,12 +196,12 @@ EOF
 ## Planned deferral (written at build)
 
 The row below is not in the deferred-work ledger yet. Story 50.2 writes it to
-`planning-artifacts/deferred-work-ledger.md` as `DW-herald-50-4-1` and adds it to this spec's `deferred:` frontmatter
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` as `DW-herald-50-4-1` and adds it to this spec's `deferred:` frontmatter
 in the same change, because `deferred-work-check` refuses a frontmatter deferral with no tracked twin.
 
 The map used at build. In this section a bare `CAP-n` is spec-pyforge-herald's, and a pre-fold id carries its own
 Spec's name. Each pre-fold id became the spec-pyforge-herald id that absorbed it. The 2026-09-17 remint table
-(`planning-artifacts/rekey-2026-09-17.md`, and the `←` provenance on each SPEC.md CAP heading) gives:
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/rekey-2026-09-17.md`, and the `←` provenance on each the initiative ticket CAP heading) gives:
 
 - spec-design-sync-loop CAP-1, CAP-2, CAP-3, CAP-5, CAP-6 and CAP-8 → HERALD-CAP-29, HERALD-CAP-30, HERALD-CAP-31, HERALD-CAP-33, HERALD-CAP-34 and
   HERALD-CAP-36.
@@ -240,7 +237,7 @@ CAP-1 that pptx_pipeline.py's module docstring cites. So it became HERALD-CAP-41
   - `watch.py:1`: `Epic 4's CAP-4`, the bridge's watch. It already names the folded CAP-4.
   - `watch.py:210`: `CAP-4: poll every deck`, the bridge's watch. It already names the folded CAP-4.
 
-## Criteria from v6 epics.md (Story 50.4)
+## Criteria (Story 50.4)
 
 As a reader of herald's source who looks up the capability a module serves,
 I want every comment and docstring citation under `src/shared/packages/pyforge-herald/src` to name the folded Spec's capability id,
@@ -249,7 +246,6 @@ So that a module's `CAP-n` points at the capability it realizes, not at an id fr
 **Type:** chore • **Effort:** S • **Deps:** S-50.1, S-50.3, S-52.2 • **FR/AD:** no FR or AD; CHAIN-STANDARD § 6 (code-cited ids migrate); the 2026-09-17 remint table in spec-pyforge-herald's memlog is the map; sibling of steward Story 122.4 • Dream 2026-11-10 (cutover readiness)
 **Flag:** none (`type: chore`; comment and docstring lines only)
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/**/*.py` (comment and docstring lines only; not `cli.py`, which is Story 50.3's, and not `local_ship.py`'s code lines, which are Story 52.2's); its own story spec (a Planned deferral section only, if a citation cannot be placed; Story 50.2 writes its row)
-**Spec:** `planning-artifacts/specs/spec-50-4-herald-s-source-comments-and-docstrings-cite-the-folded-spec-s-capability-ids.md`
 **Given** at `82a2b18828` 70 citations on 67 lines (the sites, listed by module and line in the story spec) in 11 modules under herald's `src` name capability ids from before the 2026-09-17 remint (the audit's 93, less `cli.py`'s 23)
 **When** each is re-keyed to the spec-pyforge-herald id that absorbed it
 **Then** each site's line text at `82a2b18828` is gone from its module, unless the story spec's Planned deferral section names it as `<module>:<line>` with its reason (at least `registry.py:437`, an f-string the push-and-prove ledger writes; `registry.py:447`, the docstring quoting it; and `transport/base.py:117` and `transport/mcp_transport.py:129`, attribute docstrings of `MODERNIST_DESIGN_SYSTEM_ID` and `_FETCH_TIMEOUT_SECONDS`: string statements that are not the first statement of a body, which the fingerprint keeps as code, so re-keying them changes the AST); the check exits 1 on today's tree and on any hollow landing; every edited module has the same syntax tree once docstrings are dropped, so `scripts/coverage_gate.py`'s `ast_fingerprint` reads it as untouched; and every added line carries a citation, judged in Python from a diff file, with no pipe, and an empty diff fails

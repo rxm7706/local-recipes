@@ -64,18 +64,19 @@ during dev/review. For the actual landing record, see `spec-deck-family-lockstep
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `e91c220927` (2026-08-29, "atlas: sync sprint-status-ledger + epics.md -- Story 21.2 done"); also `f20492af73` (2026-08-29, "atlas: remove cf_atlas.db seeds from production datasets (Story 21.2)"); also `6949c2f084` (2026-08-23, "feat(marshal): Story 21.2 orchestrated Full/minimal chain regeneration"). Ledger row `21-2-deck-trio-derives-the-infographic-deck-from-the-standalone: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-2-remove-cf-atlas-db-seeds-from-production-datasets.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `e91c220927` (2026-08-29, "atlas: sync
+sprint-status-ledger + tickets.toml -- Story 21.2 done"); also `f20492af73` (2026-08-29, "atlas: remove conda_forge_atlas.db
+seeds from production datasets (Story 21.2)"); also `6949c2f084` (2026-08-23, "feat(marshal): Story 21.2 orchestrated
+Full/minimal chain regeneration"). Ledger row `21-2-deck-trio-derives-the-infographic-deck-from-the-standalone: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 21.2)
+## Criteria (Story 21.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.1 • **FR/AD:** `spec-deck-family-lockstep` CAP-1
 **Surface:** `scripts/deck_trio.py` (`--deck`), `tests/scripts/test_deck_trio.py`, `docs/how-to/presentation-deck.md`

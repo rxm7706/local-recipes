@@ -229,7 +229,7 @@ def test_a_tree_of_tracked_links_plans_no_write():
 
 
 def test_a_recorded_tree_git_now_tracks_is_never_removed():
-    """A home parked before the move recorded `.agents/skills` as projected; it is the canonical tree now, and the
+    """A parked home recorded `.agents/skills` as projected; it is the canonical tree, and the
     harness folder of links is tracked: neither is ever planned for removal."""
     plan = plan_projection(
         {"claude": ".claude/skills"},

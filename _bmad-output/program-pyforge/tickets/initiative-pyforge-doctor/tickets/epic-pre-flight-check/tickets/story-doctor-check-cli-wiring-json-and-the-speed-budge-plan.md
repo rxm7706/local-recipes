@@ -175,7 +175,7 @@ Status: done (follow-up review pass, 2026-07-31; orchestrator-invoked fresh pass
 
 **Residual risks:** the two ledgered defers (false-green env-only flow needs a product-level decision on target validation vs. an env_hygiene sentinel; the generic synthetic degradation message is bounded by Story 1.3's frozen filter contract). The benchmark's shrinking headroom remains under watch via the previous pass's ledger entry.
 
-## Criteria from v6 epics.md (Story 1.5)
+## Criteria (Story 1.5)
 
 As an **operator or Marshal**,
 I want `doctor check --env --engines` to run as one command with both human-readable and `--json` output, fast,
@@ -193,6 +193,6 @@ So that it's a viable pre-flight gate in both an interactive terminal and an una
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-4` and `DOCTOR-REQ-9` (FR-9). Restored `DOCTOR-CAP-4` through the PRD arrow `FR-9 ← DOCTOR-CAP-4` and the coverage map row of `archive-v6/epics.md` line 143 (`FR-9` -> this Epic); `DOCTOR-REQ-9` on `archive-v6/epics.md` line 255: Story 1.5's heading names `FR-9`.
+The entry covers `DOCTOR-CAP-4` and `DOCTOR-REQ-9` (FR-9).

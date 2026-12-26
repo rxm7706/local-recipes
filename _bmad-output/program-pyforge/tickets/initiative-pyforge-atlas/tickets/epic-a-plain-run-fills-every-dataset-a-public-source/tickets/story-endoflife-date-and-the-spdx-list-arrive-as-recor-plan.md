@@ -10,7 +10,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/conf/base/catalog.yml
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/seed_gaps/nodes.py
@@ -99,7 +98,7 @@ Type / Effort / Deps: fix / S / none.
 **Always:** compose `APIDataset` for the fetch; read every verdict from an exit code.
 
 **Never:** add an HTTP client import to the package; attach a credential to either host; change a seed-gap node's
-logic; hand-edit `SPEC.md` or the ledger.
+logic; hand-edit the initiative ticket or the ledger.
 
 **Residual risk:**
 - `last_good.json` sits under the data root (gitignored); a fresh root has none, so a first run with the host down
@@ -125,9 +124,9 @@ logic; hand-edit `SPEC.md` or the ledger.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a `fix`; no `SPEC.md` text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a `fix`; no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-18 entry (atlas fills its own data), R8.
-- Epic 34 / Story 34.1 in `planning-artifacts/epics.md`.
+- Epic 34 / Story 34.1 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -143,7 +142,7 @@ logic; hand-edit `SPEC.md` or the ledger.
   marker case is logged and named under Residual risk; tests for a `ConnectionError` cause and for a valid-JSON but
   empty or wrong-shape last-good copy). Promoted to `done`.
 
-## Criteria from v6 epics.md (Story 34.1)
+## Criteria (Story 34.1)
 
 As an operator running the seed-gap reports,
 I want `pypi_endoflife_raw` and `seed_spdx_upstream_list_raw` to load parsed JSON,
@@ -158,6 +157,6 @@ So that `seed_gaps_spdx_report` and `seed_gaps_lts_registry_report` stop reading
 **And** a test feeds a recorded response and fails when the dataset returns a `Response` again (mutation)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2448: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

@@ -11,4 +11,3 @@ Running several stations' same-named test modules in one pytest call fails colle
 
 **How to apply:** Loop over stations with one pytest call each.
 
-**Source:** archive/.claude/memory/feedback/traps-met-extending-one-declaration-across-five-stations-in.md item (8)

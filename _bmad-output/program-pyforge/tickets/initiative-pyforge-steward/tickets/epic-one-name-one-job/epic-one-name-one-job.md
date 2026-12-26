@@ -43,4 +43,3 @@ Minted 2026-09-15 from `docs/dreams/vocabulary-one-name-one-job.md` after the op
 
 ## Notes
 
-- Converted from v6 `## Epic 59` (ledger key `epic-59`: done).

@@ -6,7 +6,7 @@ created: '2026-08-13'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/planning-artifacts/specs/spec-pyforge-core/SPEC.md']
+context: []
 warnings: ['oversized']
 baseline_revision: '5141daad88345935bd955e53c9a211c09c8a7f28'
 final_revision: '3b79714bc32eeaef7d686db311240fd66582e170'
@@ -194,8 +194,7 @@ assumed.
     `pyforge-core/tests/unit/test_process.py`, verifying each cited test name actually exists there.
   - `[low]` `[patch]` Blind Hunter: test function name
     `test_guard_would_fire_on_dockers_cli_bridge_if_it_were_not_excluded` read as a reference to
-    Docker containers rather than the intended possessive of "Doctor" (the station). Renamed to
-    `test_guard_would_fire_on_doctors_cli_bridge_if_it_were_not_excluded`.
+    Docker containers rather than the intended possessive of "Doctor" (the station).
   - `[low]` `[patch]` Self-caught during this pass's own re-verification (not flagged by either
     reviewer): running `ruff check` on the full diff surfaced 3 `I001` import-order violations in
     `test_cli.py` (this story's own new `from pyforge.core.process import ProcessResult` lines) and
@@ -284,7 +283,7 @@ assumed.
     this package.
   - `[low]` Blind Hunter's observation that the `DW-FU-14-4`/`DW-FU-14-4-2` ids cited in this story's
     memlogs exist only in the gitignored Tier-3 `implementation-artifacts/deferred-work.md`, not the
-    tracked `planning-artifacts/deferred-work-ledger.md` -- this is the standing, intentional shape of
+    tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- this is the standing, intentional shape of
     every DW-FU citation across this codebase's memlogs (Tier-3 is where deferred-work entries are
     minted; promotion to the tracked ledger is a separate, later act, not a defect of this citation).
 
@@ -384,7 +383,7 @@ evasion, asymmetric per-station proof depth) and the `DW-FU-14-4`/`DW-FU-14-4-2`
 citations are unchanged carry-overs from the original landing, not introduced or worsened by this
 repair.
 
-## Criteria from v6 epics.md (Story 14.4)
+## Criteria (Story 14.4)
 
 **Type:** feature • **Effort:** M • **Deps:** S-14.2, S-14.3 • **FR/AD:** FR-162, FR-163; AD-69
 **Surface:** `pyforge-core`, marshal's 7 importing modules, one sole-ownership meta-test per primitive
@@ -393,6 +392,6 @@ deliberately, Marshal's 7 modules route through it, steward's raw-propagation is
 recorded as a tested opt-out — and a sole-ownership meta-test per extracted primitive fails
 the build when a second implementation appears anywhere under `src/shared/packages/`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-184` (FR-162) and `MARSHL-REQ-185` (FR-163). Restored: `MARSHL-REQ-184` from `archive-v6/epics.md` line 3148 (Story 14.4's `**FR/AD:**` line: `FR-162`); `MARSHL-REQ-185` from `archive-v6/epics.md` line 3148 (Story 14.4's `**FR/AD:**` line: `FR-163`).
+The entry covers `MARSHL-REQ-184` (FR-162) and `MARSHL-REQ-185` (FR-163).

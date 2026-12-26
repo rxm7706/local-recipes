@@ -111,7 +111,7 @@ Checked specifically for: exception handling (`grade()` has no exception surface
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.1)
+## Criteria (Story 4.1)
 
 As an **operator**,
 I want a composite health grade (A–F) per dependency, synthesized from Doctor's own already-gathered Finding data,
@@ -127,6 +127,6 @@ So that I can tell at a glance whether a package is healthy without re-reading e
 
 **Given** `--json` on any verb that includes a grade, **When** rendered, **Then** the grade and its constituent axis scores both appear in the `DoctorReport` (parity with FR-9's existing rule).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-5` and `DOCTOR-REQ-10` (FR-10). Restored `DOCTOR-CAP-5` through the PRD arrow `FR-10 ← DOCTOR-CAP-5` and the coverage map row of `archive-v6/epics.md` line 144 (`FR-10` -> this Epic); `DOCTOR-REQ-10` on `archive-v6/epics.md` line 387: Story 4.1's heading names `FR-10`.
+The entry covers `DOCTOR-CAP-5` and `DOCTOR-REQ-10` (FR-10).

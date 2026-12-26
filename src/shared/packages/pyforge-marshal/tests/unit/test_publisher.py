@@ -312,12 +312,12 @@ def test_run_supervisor_invokes_recording_publisher_lifecycle() -> None:
 
     launch_line = prepare_for_write(
         build_entry(
-            id=JournalEntryId("spin-1", 1),
+            id=JournalEntryId("loop-1", 1),
             ts="2026-09-12T00:00:00.000Z",
             run_id="run-1",
             kind="run-launch",
             phase=Phase.OUTCOME,
-            intent_id=JournalEntryId("spin-1", 0),
+            intent_id=JournalEntryId("loop-1", 0),
             payload={"pid": 9999, "harness_run_id": "h-1"},
         )
     ).line

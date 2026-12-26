@@ -59,7 +59,6 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 
 **Trends Enabling This Work:**
 
-1. **AI-Assisted Visual Authoring** (Claude Design, Figma AI, Copilot Design)
    - Manual design labor increasingly replaced by human iteration over AI-generated drafts
    - Round-trip velocity matters: slow feedback loops kill adoption
 
@@ -95,7 +94,6 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 | **Marp** | Markdown-based (dev-first) | ✓ Native Git | 🟡 HTML + PPTX | ❌ No | Developer experience; limited visual polish |
 | **Pitch (SaaS)** | Modern web (strong UX) | ❌ None | 🟡 PPTX export | ❌ No | Cloud-only; expensive seats |
 | **Slides.com** | Reveal.js-based (technical) | 🟡 HTML first | 🟡 HTML + PDF | ❌ No | Powerful for web; no design-system sync |
-| **Claude Design + Herald** | Modern AI (claude.ai/design) | ✓ **Etagged round-trip** | ✓ **6 formats** | ✓ **Real footage** | **This work**: design-code bridge + video integration |
 
 **Herald's Unique Positioning:**
 - Only tool with automated, etagged Design ↔ Code round-trip
@@ -132,7 +130,6 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 1. **Design-Code Round-Trip Automation (Proven)**
    - 7 decks already shipped via design-code-bridge
    - Etagged protocol prevents overwrites; no competing tool has this
-   - Only achieved via tight Claude Design + Claude Code integration
 
 2. **Design-System Token Portability (Modernist)**
    - Flat, architectural, machine-readable design language
@@ -157,7 +154,6 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 
 #### FR-1: Design-Code Round-Trip (HERALD-CAP-1)
 
-**Requirement:** Automate bidirectional sync between Claude Design prototypes and repository code without manual file transfers or overwrites.
 
 **Sub-Requirements:**
 - **FR-1.1**: Seed operation creates Design project + initial prototype (1920×1080, Archivo, family palette) per station
@@ -173,7 +169,6 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 - Herald CLI commands exit cleanly with deterministic output
 
 **Interfaces:**
-- Input: Claude Design MCP tools (`read_file`, `write_files`); locally tracked git
 - Output: `.dc.html` tracked in `project/`; `.md` extracted to `src/marp/`; git commits automated
 
 ---
@@ -442,7 +437,6 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 - MCP token rotation on design-code-bridge access (security by isolation)
 
 **Acceptance Criteria:**
-- Pre-commit hook test: attempt to edit `.dc.html` → commit fails with clear message ("Design protos are read-only; edit in Claude Design")
 - Access control test: pull operation verifies MCP token validity before writing
 - Secrets scan: narration scripts and exported PPTX files contain no hardcoded API keys, passwords, or PII
 
@@ -476,7 +470,6 @@ Herald reframes the deck problem as **four continuous moments** where the factor
    - Test: `git clone` time on clean repo, `git fetch` for active contributors (target: <30s each)
 
 2. **Design Tool Limitations**
-   - Claude Design MCP read_file/write_files have size limits (testing required for complex prototypes)
    - Etagged protocol assumes stable cloud API (Design service must guarantee etag consistency)
    - Fallback: manual pull if cloud API is unavailable (graceful degradation)
 
@@ -522,14 +515,12 @@ FR-10 (Multi-Format Export)
 
 #### External Dependencies
 
-1. **Claude Design MCP Service**
    - Input: MCP API availability, etagged file read/write, large-file support (up to ~50 MB `.dc.html`)
    - Risk: API unavailability → pull operation fails; mitigation = fallback to manual file transfer (out-of-band)
    - Status: Already proven on 7 decks; low risk
 
 2. **Modernist Design System (Source)**
    - Input: Figma tokens (or canonical JSON), exported to `tokens.json`
-   - Status: Already defined; available in Sentinel project + Modernist Claude Design project
    - Risk: Token drift if Figma is edited without exporting; mitigation = CI/CD gate checks token freshness
 
 3. **bmad-manticore (Video Production)**

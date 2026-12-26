@@ -173,8 +173,8 @@ class _StationReads:
     def ticket(self, story: str) -> Mapping[str, object] | None:
         """What ``tickets.py find`` says of ``story`` in the station's initiative (marshal Story 139.4): its story
         file, its plan and its entry's text. ``None`` when ``find`` cannot resolve it. The ticket tree is the
-        drain's only feed (marshal Story 139.26). Marshal Story 139.28, review round 2: a key written before the move
-        resolves through the initiative's ``v6_key`` first (``dispatch_core.ticket_row``), as the launch resolves it,
+        drain's only feed (marshal Story 139.26). Marshal Story 139.28, review round 2: a ledger key
+        resolves through the initiative's ``ledger_key`` first (``dispatch_core.ticket_row``), as the launch resolves it,
         and ``find`` is asked for the reference."""
         if story not in self._tickets:
             row = dispatch_core.ticket_row(self.repo_root, self.slug, story)
@@ -304,7 +304,7 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
     spec_text: str | None = None
     # Marshal Story 139.2: as `dispatch_once` reads it -- the plan `find` names (the build writes it) in place of a
     # tracked story spec, and the file the ticket declares its surface in for what the spec declared. Marshal Story
-    # 139.26: the ticket tree is the only feed, so no tracked v6 story spec is read here.
+    # 139.26: the ticket tree is the only feed.
     found = reads.ticket(story)
     raw_plan = found.get("plan") if found is not None else None
     raw_story = found.get("story_file") if found is not None else None
@@ -863,8 +863,8 @@ def _ticket_entry_text(row: ticket_tree.TicketRow | None) -> str | None:
 
 
 def _scan_prose_park(reads: _StationReads, story: str) -> dispatch_prelaunch.ProsePark | None:
-    """Marshal Story 139.4: the ticket's story file and its entry, where the story's block of epics.md and its
-    tracked spec were read; the ticket tree is the drain's only feed (marshal Story 139.26)."""
+    """Marshal Story 139.4: the prose park of the ticket's story file and its entry; the ticket tree is the drain's
+    only feed (marshal Story 139.26)."""
     try:
         key = normalize(story)
     except ValueError:

@@ -1014,8 +1014,8 @@ def _rows_158_6() -> list[dict[str, Any]]:
         _advisory(
             "cfe-data",
             [
-                {"kind": "file", "path": ".claude/data/conda-forge-expert/cf_atlas.db"},
-                {"kind": "file", "path": ".claude/data/conda-forge-expert/cf_atlas_meta.json"},
+                {"kind": "file", "path": ".claude/data/conda-forge-expert/conda_forge_atlas.db"},
+                {"kind": "file", "path": ".claude/data/conda-forge-expert/conda_forge_atlas_meta.json"},
             ],
             "usable",
             "pixi run -e cfe bootstrap-data --profile maintainer",
@@ -1136,14 +1136,14 @@ def test_cfe_data_row_reads_presence_only(tmp_path: Path) -> None:
     _checkout(tmp_path, doc)
     absent = _payload_check(_one(tmp_path, doc, _deps(tmp_path)), "cfe-data")
     assert absent["status"] == "fail"
-    assert ".claude/data/conda-forge-expert/cf_atlas.db does not exist" in absent["detail"]
+    assert ".claude/data/conda-forge-expert/conda_forge_atlas.db does not exist" in absent["detail"]
     assert absent["remedy"]["command"] == "pixi run -e cfe bootstrap-data --profile maintainer"
     assert absent["remedy"]["who"] == "operator"
 
     data = tmp_path / ".claude" / "data" / "conda-forge-expert"
     data.mkdir(parents=True)
-    (data / "cf_atlas.db").write_text(SECRET, encoding="utf-8")
-    (data / "cf_atlas_meta.json").write_text(json.dumps({"x": SECRET}), encoding="utf-8")
+    (data / "conda_forge_atlas.db").write_text(SECRET, encoding="utf-8")
+    (data / "conda_forge_atlas_meta.json").write_text(json.dumps({"x": SECRET}), encoding="utf-8")
     report = _one(tmp_path, doc, _deps(tmp_path))
     assert _status(report, "cfe-data").status == OK
     for rendered in (machine.format_report(report), json.dumps(machine.report_payload(report))):

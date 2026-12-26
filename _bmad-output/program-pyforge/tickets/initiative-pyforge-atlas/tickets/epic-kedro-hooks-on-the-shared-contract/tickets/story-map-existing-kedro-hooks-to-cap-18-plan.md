@@ -29,7 +29,7 @@ deferred: []
 
 **Block If:** A change would replace Kedro's hook manager, add `import pluggy` in atlas sources, add a `pyforge.atlas.hooks` / `pyforge.atlas.plugins` entry-point group, or introduce a CI job that publishes pipeline PR pass/fail beside Warden.
 
-**Never:** Rebuild the pipeline. Grow a pipeline PR-gate book. Publish a competing PR verdict from an atlas plugin. Change TTL/admission/observability/validation behaviour. Touch other stations' ledgers. Run `scripts/bmad-switch` or `bmad-loop`.
+**Never:** Rebuild the pipeline. Grow a pipeline PR-gate book. Publish a competing PR verdict from an atlas plugin. Change TTL/admission/observability/validation behaviour. Touch other stations' ledgers.
 
 ## I/O & Edge-Case Matrix
 
@@ -118,7 +118,7 @@ Verification: `test_cap18_kedro_hook_map.py` 10 passed; `test_hooks.py` + `test_
 
 Residual: FR-43 `invoke` is registration, not the Kedro hook manager. Entry-point plugin instances are not the `settings.HOOKS` objects.
 
-## Criteria from v6 epics.md (Story 17.1)
+## Criteria (Story 17.1)
 
 As an atlas maintainer,
 I want existing pipeline/project hooks to implement the shared registration shape,

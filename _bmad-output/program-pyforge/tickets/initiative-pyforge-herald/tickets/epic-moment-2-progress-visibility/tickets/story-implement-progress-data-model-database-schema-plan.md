@@ -16,10 +16,7 @@ warnings: []
 
 **Problem:** `epics-with-stories.md`'s Epic 8 (lines 359-568) specs a `Progress` record schema
 backed by PostgreSQL/SQLite via SQLAlchemy + Alembic migrations, with composite indexes and
-database-level transactional writes. Nothing else in this repo's Herald architecture (a stateless
-CLI plus a static web dashboard talking to Claude Design) has ever hosted a persistent database or
-run migrations -- inventing one here, silently, would have been exactly the kind of unrequested
-infrastructure this repo's "Simplicity First" principle rules out.
+database-level transactional writes.
 
 **Approach (scaled-down, 2026-08-08 scope decision):** the user was asked directly how to handle
 the live-database/webhook mismatch and chose a scaled-down first pass: local JSON storage, no
@@ -183,10 +180,10 @@ documents) remains an intentional, documented tradeoff -- not a defect.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.1)
+## Criteria (Story 8.1)
 
 **Status:** done  ·  **Ledger key:** `8-1-implement-progress-data-model-database-schema`
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-7` (FR-3.1) and `HERALD-CAP-2`. Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 122 maps FR-3.1 to FR-3.4 to Epic 8, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement. Covered by operator ruling 2026-12-19 (ef), relayed by the lead, as the lane proposed: Epic 8, whose Stories build progress records from the sprint ledgers and run journals; the capability's former text says it shipped as the CLI-triggered v1 in Epics 8-10 (`capabilities-pyforge-herald.md` section HERALD-CAP-2).

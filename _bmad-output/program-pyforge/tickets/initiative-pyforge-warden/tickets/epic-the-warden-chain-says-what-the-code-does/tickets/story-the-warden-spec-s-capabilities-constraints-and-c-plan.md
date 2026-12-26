@@ -11,18 +11,17 @@ difficulty: 'heavy'
 story: '25.1'
 spec: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
 surface:
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/SPEC.md
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/.memlog.md
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/verdict-contract.md
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/axes.md
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/glossary.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/verdict-contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/axes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/glossary.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - docs/dreams/pyforge-warden.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/cutover-readiness-audit-2026-11-10.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
   - src/shared/packages/pyforge-warden/src/pyforge/warden/hooks.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/scanner_plugins.py
@@ -72,7 +71,7 @@ Type / Effort / Deps: docs / L / —.
 - Read every verdict from the exit code, never through a pipe.
 
 **Never:**
-- Do not Edit or Write `SPEC.md` (the session hook denies it).
+- Do not Edit or Write the initiative ticket (the session hook denies it).
 - Do not change product code or add a flag.
 - Do not append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline`: Story 25.2 writes warden's reconcile event and doctor Story 58.4 stamps.
 - Do not write a story or epic count into the Spec.
@@ -126,13 +125,12 @@ Type / Effort / Deps: docs / L / —.
 
 ## Binding
 
-- Story: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md` § *Story 25.1: The warden Spec's capabilities, constraints and companions say what the code does*.
 - Dream: `docs/dreams/pyforge-warden.md`, Realization log, *2026-11-10 (the cutover readiness audit)*; the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`, Realization log, second addendum).
 - Ledger key: `25-1-the-warden-spec-s-capabilities-constraints-and-companions-say-what-the-code-does`.
 - Deps: —.
 - Flag: none (a `docs` story, `spec-feature-flag-governance` Q1).
 
-## Criteria from v6 epics.md (Story 25.1)
+## Criteria (Story 25.1)
 
 As a second root that rebuilds warden from its Spec,
 I want every capability, Constraint and companion of `spec-pyforge-warden` to state what the shipped code does,
@@ -140,14 +138,13 @@ So that nothing I rebuild is a promise the code never kept, and nothing the code
 
 **Type:** docs • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-27 (FR-44; minted for the hook book Stories 9.1–9.3 shipped) and WARDEN-CAP-29 (FR-43 re-traced; the portal half of WARDEN-CAP-26, split by the operator's ruling of 2026-11-10), and the text of the capabilities it corrects, WARDEN-CAP-5..WARDEN-CAP-7 and WARDEN-CAP-9..WARDEN-CAP-26 (no other CAP minted); decisions D4 and D6; the operator ruling of 2026-09-14 (`review_required` is not built)
 **Flag:** none (`type: docs`, spec-feature-flag-governance Q1)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` (`SPEC.md`, `.memlog.md`, `verdict-contract.md`, `axes.md`, `glossary.md`); `src/shared/packages/pyforge-warden/src/pyforge/warden/hooks.py` and `src/shared/packages/pyforge-warden/src/pyforge/warden/scanner_plugins.py` named as WARDEN-CAP-27's code, unchanged here
-**Spec:** `planning-artifacts/specs/spec-25-1-the-warden-spec-s-capabilities-constraints-and-companions-say-what-the-code-does.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` (the initiative ticket, `.memlog.md`, `verdict-contract.md`, `axes.md`, `glossary.md`); `src/shared/packages/pyforge-warden/src/pyforge/warden/hooks.py` and `src/shared/packages/pyforge-warden/src/pyforge/warden/scanner_plugins.py` named as WARDEN-CAP-27's code, unchanged here
 **Given** the mint's render of 2026-11-10 (WARDEN-CAP-27, WARDEN-CAP-28 and WARDEN-CAP-29 minted; WARDEN-CAP-5..WARDEN-CAP-7 and WARDEN-CAP-9..WARDEN-CAP-26 amended; WARDEN-CAP-23..WARDEN-CAP-26 read shipped)
 **When** the story checks that text against the code and writes the non-capability text through memlog entries and the script render
 **Then** the *Runtime shape* Constraint reads Python ≥ 3.14; *Bundled data carries its own age* claims an age only for the LTS registry (the conda-to-pypi map carries no snapshot, operator ruling 2026-11-10); *Determinism discipline* says `--deterministic` is reserved and the SBOM's `serialNumber` and timestamp are volatile; the schema Constraint names the open `advisory` and `actuation` slots at 1.1.0; *Naming is a contract* names `contract.md`; the Assumptions point at the ledger as the count of record and record the `tests/conformance/` → `tests/integration/` rename; the fleet-run pointers in the Non-goals and *No silent egress* name WARDEN-CAP-29; `verdict-contract.md` loses `review_required`, `axes.md` names `fail-on-kev`, and `glossary.md` points at `contract.md`, `proof-map.md` and WARDEN-CAP-27
-**And** `SPEC.md` holds 29 capability definition lines, WARDEN-CAP-28 alone reads `(ready …)`, all nine flag keys and their per-environment truth are named, the memlog carries a capability entry for WARDEN-CAP-13..WARDEN-CAP-22 and WARDEN-CAP-27..WARDEN-CAP-29 and both self-validate passes, the frontmatter has one `updated:` key whose comment reads "WARDEN-CAP-5..WARDEN-CAP-7 and WARDEN-CAP-9..WARDEN-CAP-26 amended"; `chain-completeness-check`, `status-body-consistency-check` and `ad-citation-check` exit 0
+**And** the initiative ticket holds 29 capability definition lines, WARDEN-CAP-28 alone reads `(ready …)`, all nine flag keys and their per-environment truth are named, the memlog carries a capability entry for WARDEN-CAP-13..WARDEN-CAP-22 and WARDEN-CAP-27..WARDEN-CAP-29 and both self-validate passes, the frontmatter has one `updated:` key whose comment reads "WARDEN-CAP-5..WARDEN-CAP-7 and WARDEN-CAP-9..WARDEN-CAP-26 amended"; `chain-completeness-check`, `status-body-consistency-check` and `ad-citation-check` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-44` (FR-44) and `WARDEN-CAP-29`. Restored on the evidence of `archive-v6/epics.md` line 1388, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-27 (FR-44; ...) and CAP-29 (FR-43 re-traced; ...).
+The entry covers `WARDEN-REQ-44` (FR-44) and `WARDEN-CAP-29`.

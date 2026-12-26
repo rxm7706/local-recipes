@@ -122,7 +122,7 @@ on demand.
 - **Verification:** `pytest src/shared/packages/pyforge-marshal/tests/unit/test_worktree_checkpoint.py` — 6 passed; `pytest …/test_supervisor.py …/test_worktree_checkpoint.py` — 128 passed
 - **Residual risks:** Dispatch idle proxy is session-log-based; supervisor tick-loop paths lack dedicated integration tests.
 
-## Criteria from v6 epics.md (Story 34.2)
+## Criteria (Story 34.2)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** `docs/dreams/marshal-launch-environment-integrity.md` § *No mid-session checkpointing*
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/supervise.py` (or the dispatch/spin supervisor's own polling loop), `adapters/vcs_git.py`, `tests/unit/test_supervise*.py`

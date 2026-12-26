@@ -73,7 +73,6 @@ worktree.
   Story 14.10 rehearsal test + `NEXT_REHEARSAL_ARGV` recipe constant for 46.10 cross-check.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py` — extend `_VERSION_RE` to
   accept npm prerelease suffixes (``6.12.1-next.0``) so `@next` rehearsal targets load catalogs.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-method-core-upgrade/.memlog.md`
   — append one `(event)` line after green test run.
 
 ## Tasks & Acceptance
@@ -85,7 +84,6 @@ worktree.
   + `test_next_rehearsal_cap6_cap8_cap7_report_only` exercising preflight and apply with PATH
   stripped of `node`, one conflict, skf module -- proves the `@next` rehearsal shape without
   network.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-method-core-upgrade/.memlog.md`
   -- append dated `(event)` recording CAP-6/CAP-7/CAP-8 rehearsal signals from the green test.
 
 **Acceptance Criteria:**
@@ -142,7 +140,7 @@ Status: done
 
 **Residual risks:** Live `npx bmad-method@next` rehearsal still operator-owned; Story 46.10 verifies runbook verbatim. Rehearsal does not flip `spec-bmad-method-core-upgrade` to `shipped`.
 
-## Criteria from v6 epics.md (Story 14.10)
+## Criteria (Story 14.10)
 
 **Type:** chore • **Effort:** S • **Deps:** S-14.9 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-14, STEWRD-CAP-16 (+ answered Q2) • spec-pyforge-steward STEWRD-CAP-37 • lifecycle spine AD-7
 **Surface:** a throwaway worktree (never merged), the core-upgrade memlog (findings), `release-cadence.md` § The `@next` rehearsal (the recipe, verified verbatim by 46.10)

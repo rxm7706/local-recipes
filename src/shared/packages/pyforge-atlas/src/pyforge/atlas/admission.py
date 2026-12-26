@@ -583,7 +583,7 @@ def acquire(
             # FUSE/bind mounts) filelock 3.32 REWRITES ITS OWN CLASS to SoftFileLock behind a
             # UserWarning. Mutual exclusion would then rest on O_CREAT|O_EXCL and holder
             # liveness on filelock's marker file — not on "the kernel drops its flock", which
-            # is the exact sentence D5, the spine and SPEC.md all rest on. Relocating the
+            # is the exact sentence D5, the spine and the Spec all rest on. Relocating the
             # store onto such a mount is a SUPPORTED override, so this must fail loudly
             # rather than keep reporting success on a weaker primitive.
             lock = filelock.FileLock(

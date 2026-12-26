@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-one-opt-in-switch-and-github-authenticates-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-the-vcs-batches-come-from-the-whole-universe-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py
   - .claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py
@@ -64,7 +63,7 @@ Legacy reads:
 3. **Registries.** Maven asks for the group and the artifact; NuGet takes the last stable version; crates the newest
    stable version.
 4. **Rate.** crates and rubygems run at one request a second (catalog `rps: 1.0`).
-5. **Agent.** Every registry request names atlas in its `User-Agent`, as legacy Phase L does (`cf-atlas/phase-l`):
+5. **Agent.** Every registry request names atlas in its `User-Agent`, as legacy Phase L does (`conda-forge-atlas/phase-l`):
    crates.io answers requests' default agent with a 403.
 
 Ledger key: `35-4-gitlab-codeberg-and-the-eight-registries-fill`.
@@ -98,7 +97,7 @@ Type / Effort / Deps: feature / M / Story 35.2 (the batches), Story 35.3 (`norma
   - `--pipelines vcs_health --nodes refresh_vcs_host_stores,refresh_vcs_registry_stores,track_upstream_versions,track_registry_versions`
     exit 0 in 22 min. crates.io answered every request 403; the registry node was re-run with the `User-Agent`
     fix (39 s, exit 0).
-  - Against legacy `cf_atlas.db` (`upstream_versions`, fetched the same day): every one of legacy's 725 packages with
+  - Against legacy `conda_forge_atlas.db` (`upstream_versions`, fetched the same day): every one of legacy's 725 packages with
     a version was asked.
 
     | Source | Atlas asked / with a version | Legacy with a version | Same version where both hold |
@@ -149,7 +148,7 @@ its text.
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-65 (FR-73), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data).
-- Epic 35 / Story 35.4 in `planning-artifacts/epics.md`.
+- Epic 35 / Story 35.4 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -177,7 +176,7 @@ its text.
 - 2026-10-18: the live run found crates.io refusing requests' default `User-Agent` (403); registry requests now send
   `vcs_sources.USER_AGENT`.
 
-## Criteria from v6 epics.md (Story 35.4)
+## Criteria (Story 35.4)
 
 As the VCS-health pipeline,
 I want the GitLab, Codeberg and registry stores fetched live for the universe population,
@@ -191,6 +190,6 @@ So that `vcs_registry_versions` and the non-GitHub upstream versions fill.
 **Then** `vcs_registry_versions` holds rows within the story's tolerance of legacy L (375, 2026-10-18), and GitLab and Codeberg upstream versions within legacy K's GitLab (400) and Codeberg (26) counts; public registries send no credential
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-73` (FR-73). Restored on the evidence of `archive-v6/epics.md` line 2724: spec-pyforge-atlas CAP-65 (FR-73).
+The entry covers `ATLAS-REQ-73` (FR-73).

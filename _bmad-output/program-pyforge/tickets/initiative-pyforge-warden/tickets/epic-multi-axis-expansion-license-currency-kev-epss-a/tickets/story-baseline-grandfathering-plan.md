@@ -113,7 +113,7 @@ warnings: ['oversized']
 
 All 7 patch fixes applied; full suite re-verified green (1794 passed, was 1788, net +6 tests) after patching; mypy regressions closed (10 → 7, back to the pre-existing baseline).
 
-### 2026-07-24 — Follow-up review pass (bmad-dev-auto)
+### 2026-07-24 — Follow-up review pass (bmad-agent-dev)
 
 - intent_gap: 0
 - bad_spec: 0
@@ -127,7 +127,6 @@ All 7 patch fixes applied; full suite re-verified green (1794 passed, was 1788, 
   - `[low]` `[patch]` `architecture.md`'s 2026-07-24 module-boundary correction (previous pass) overstated the two-file-split rejection as "a circular dependency" — with `from __future__ import annotations` already in `waiver.py`, a `TYPE_CHECKING`-guarded type-only import resolves it one-directionally, so the split was avoidable-but-gratuitous, not impossible. Corrected the FR39 bullet (leads with the `feeds.py` consolidation precedent, records the `TYPE_CHECKING` resolution and why it still wasn't worth it) and dropped the "circular-import-avoiding" claim from the module-tree line.
   - `[low]` `[patch]` The flag's headline workflow (emit → human commits → `--baseline` on a later run) had no end-to-end proof — a future emitter formatting change (timestamp quoting, key order) would break re-ingestion with no guard. Added `test_emit_baseline_stanza_round_trips_through_load_baseline` (unit) + `test_emitted_stanza_committed_and_reingested_suppresses_the_finding` (E2E: emit under text format, write the scraped stanza to a file, re-scan with `--baseline`, assert `bypassed` + `origin="baseline"`).
   - `[low]` `[patch]` `apply_waivers`'s docstring (and the module docstring's mirrored sentence) claimed "a baseline match is only even attempted when NO waiver entry exists for that finding id at all" — false for a non-blocking rung with a waiver entry, where the waiver branch's status guard falls through and the baseline branch IS attempted (safely: its identical status guard makes it a no-op). Both docstrings now state the accurate structural property: on a BLOCKING rung the waiver short-circuits; a baseline entry can never suppress a rung whose id also has a waiver entry; neither branch rewrites a non-blocking rung.
-  - `[low]` `[patch]` Test-hygiene batch (Blind Hunter): the stanza-scrape loop was copy-pasted across the conformance file (factored into a `stanza_lines` helper, now used by 5 tests); `test_baseline_flag_omitted_is_identical_to_pre_6_8` promised byte-identity while asserting 4 fields (renamed to `test_baseline_flag_omitted_leaves_no_baseline_trace` with an honest docstring + strengthened to also assert no stanza and no `[baseline]`/`[baseline-expired]` lines in text format); `test_bypass_and_baseline_emit_together_under_json_format_use_stderr` asserted bare substrings (now splits stderr on the `---` line and yaml-parses BOTH stanzas independently).
 - Deferred (4, appended to `deferred-work.md` as NEW entries only): the baseline-vs-waiver expiry-default design question (`--baseline-emit` stamps `now + waiver_default_expiry_days` = 14 days — bulk adoption debt on a short-leash waiver clock; needs a product decision on a baseline-specific knob); expired suppressions (both origins) are invisible in the JSON contract (`suppressions[]` carries applied entries only, `[.*-expired]` notices are text-only — pre-existing 3.3/6.1 shape, schema frozen to this story); `report-schema.json`'s ~line-150 `suppressions` description still says "Story 6.1 populates only the waiver half" (stale post-6.8, but the schema file is spec-frozen UNTOUCHED); `load_waivers` shares the PyYAML duplicate-key last-wins gap the baseline loader just closed (waiver-only path is spec-barred this story).
 - Rejected (5): "an expired waiver permanently shadows a valid baseline entry with no signal" — the expired-waiver-wins tie-break is an explicit spec Boundary (deliberately conservative), the `[waiver-expired]` line already flags the id for review, and suppression changing when a stanza is deleted is inherent to the design; "`--baseline-emit` re-proposes expired entries with the default reason, laundering curated reasons" — the tool never writes the file, the human owns curation, and per-entry reason authoring was already rejected as deliberate in the previous pass; the shared `_SUPPORTED_VERSION` constant coupling both file formats' version checks — speculative future concern, both formats are at version 1 and a split costs nothing when actually needed; an empty `--baseline-emit` printing a `version: 1 / baseline: []` document — exact mirror of `emit_bypass_stanza`'s own empty-candidate behavior, harmless if committed; `_DEFAULT_BASELINE_REASON` naming `.warden-baseline.yaml` when `--baseline` accepts any path — the AC itself canonicalizes that filename and the reason is a human-editable default, cosmetic.
 
@@ -158,7 +157,7 @@ Because the baseline branch only runs when the waiver branch didn't match, "waiv
 
 ## Auto Run Result
 
-**Status:** done (follow-up review pass, 2026-07-24, bmad-dev-auto)
+**Status:** done (follow-up review pass, 2026-07-24, bmad-agent-dev)
 
 **Summary:** Independent follow-up review of the already-shipped story 6.8 implementation (commit `0613df2a0f`, diff vs baseline `9201b751ec`: 7 files, ~1542 insertions). Blind Hunter + Edge Case Hunter ran in parallel over the full diff; 15 raw findings deduplicated and triaged to 7 patches (2 medium, 5 low), 4 defers, 5 rejects — no intent gaps, no spec defects. All 7 patches applied and verified in commit `1f8a392abc`.
 
@@ -177,7 +176,7 @@ Because the baseline branch only runs when the waiver branch didn't match, "waiv
 
 **Residual risks:** the four deferred items (ledgered); of note, expired suppressions remain machine-invisible in JSON output until a schema-versioned story addresses both origins, and the 14-day emitted-baseline expiry stays the default pending a product decision.
 
-## Criteria from v6 epics.md (Story 6.8)
+## Criteria (Story 6.8)
 
 As a **maintainer adopting the gate over existing debt**,
 I want to accept today's findings in a committed, expiring baseline and block only new ones,
@@ -189,8 +188,8 @@ So that day-one debt doesn't force disabling the gate — and nothing is silentl
 
 **Given** a baseline entry past its `expires_at` (waiver-identical semantics), **When** the scan runs, **Then** the finding **re-blocks** until fixed or re-accepted. **And** the tool only ever **reads** the baseline (NFR-R3.1/S4); `--baseline-emit` prints a candidate stanza for the human to commit — the tool never writes the repo. **And** baseline entries are a **second input to 3.2's suppression engine** — one engine, no parallel suppression path; baseline + waiver interaction is deterministic (waiver wins where both match — one suppression, echoed once, discriminated per 6.1).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-39` (FR-39). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-39` (FR-39).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-9`. Restored: `WARDEN-CAP-9` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-39`, whose line's arrow names `WARDEN-CAP-9`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-9`.

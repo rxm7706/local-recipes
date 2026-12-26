@@ -7,7 +7,6 @@ status: done
 baseline_revision: '263ab6eebb0be49d153e3c83d95f372afc8c95d9'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-follow-up-review-a-landing-recommends-is-carri/tickets/story-finalize-carries-a-recommended-follow-up-review-plan.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
@@ -25,7 +24,7 @@ deferred: []
 - `status: open` when `origin/main` shows the story's landing as `Merge <slug>/<key> into main` or a `dispatch/<slug>/<key>` branch merge (the `factory dispatch` era, hand landings included). Otherwise `status: closed`, with the reason on the row: a bmad-loop wave landing, where the loop's own follow-up budget governed the recommendation. So no row asserts that a review never ran where the repository cannot show it.
 - Each of the 28 loop damping carries gains one `origin: review-budget-followup` line, and `core/deferred_work.render_ledger_entry` writes that line from then on, so a future loop carry is recognised too.
 - `DW-FU-51-2-1` closes, superseded by `DW-FRR-51-2` (open), which the backfill mints like any other.
-- A new meta test holds the invariant over the whole repository: every tracked story spec under `_bmad-output/projects/*/planning-artifacts/specs/` that reads `status: done` with the flag true (parsed with `core/dispatch_harness_done`) has, in its own project's tracked ledger, a row whose `source_spec:` names the spec's filename and whose `origin:` is `dispatch-followup-review` or `review-budget-followup`. A failure names each orphan and its project. A spec whose flag a later follow-up cleared is not in scope: bmad-build-auto writes `false` before its one follow-up pass and forces `false` at that pass's halt.
+- A failure names each orphan and its project. A spec whose flag a later follow-up cleared is not in scope: bmad-agent-dev writes `false` before its one follow-up pass and forces `false` at that pass's halt.
 - The rows land in all eight stations' ledgers. pyforge-atlas's ledger is governed by `spec-pyforge-atlas`, so its path is named on that Spec's memlog (`spec-surface`); the other seven are allowlisted. Epic 66's `[epic_surfaces]` entry admits all eight ledgers and that memlog.
 
 Ledger key: `66-2-every-landed-follow-up-recommendation-is-backfilled-and-held-by-a-meta-test`.
@@ -48,7 +47,7 @@ Type / Effort / Deps: chore / M / S-66.1 (the `DW-FRR-<story>` renderer and id).
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 66.2. Render every row with Story 66.1's renderer (one row shape, one id). Append rows; the only edits to an existing row are one added `origin:` line (loop carries) and `DW-FU-51-2-1`'s status and story pointer. Reconcile the atlas ledger on `spec-pyforge-atlas`'s memlog before any scoped stamp, and stamp only the Specs the detector names.
+**Always:** Implement only the Surface named in `tickets.toml` Story 66.2. Render every row with Story 66.1's renderer (one row shape, one id). Append rows; the only edits to an existing row are one added `origin:` line (loop carries) and `DW-FU-51-2-1`'s status and story pointer. Reconcile the atlas ledger on `spec-pyforge-atlas`'s memlog before any scoped stamp, and stamp only the Specs the detector names.
 
 **Never:**
 - Do not rewrite an existing row's summary, evidence or id.
@@ -56,7 +55,6 @@ Type / Effort / Deps: chore / M / S-66.1 (the `DW-FRR-<story>` renderer and id).
 - Do not mark a backfilled row `open` for a landing the repository cannot show as a `factory dispatch`-era merge.
 - Do not change `scripts/deferred_work_intake.py`, doctor's `deferred-work` source, or any station's code other than `core/deferred_work.py`.
 - Do not keep a backfill script in the tree; the rows and the meta test are the durable record.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -106,7 +104,7 @@ Verification: pyforge-marshal-test (10845 passed), pyforge-deps-test (130 passed
 - Reviewed against the intent contract: eight station ledgers gain only appended `DW-FRR-<story>` rows; the two removed lines are a missing final newline re-added (atlas) and `DW-FU-51-2-1` closed with `resolution: Superseded by DW-FRR-51-2 (Story 66.2 backfill)` — the row this story exists to supersede. Accepted.
 - Green after the fix: `lint-types`, `pyforge-marshal-test` (10845 passed), `pyforge-deps-test`, `pyforge-core-test`, `deferred-work-check`, `spec_surface_reconcile.py`, and `pyforge-doctor-test` (3187 passed; doctor's live-ledger tests read these ledgers).
 
-## Criteria from v6 epics.md (Story 66.2)
+## Criteria (Story 66.2)
 
 As a fleet operator with 181 landed follow-up recommendations that nothing ever carried,
 I want a one-time backfill that gives every `done`-and-flagged tracked spec its carrying row, and a meta test that keeps it so,
@@ -127,7 +125,7 @@ the eight tracked ledgers (backfilled `DW-FRR-<story>` rows appended; each loop 
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`,
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md`; and
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md` (the atlas ledger's surface
-reconcile). Admitted by `[epic_surfaces]` "66" in `planning-artifacts/marshal-policy.toml`.
+reconcile). Admitted by `[epic_surfaces]` "66" in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml`.
 **Given** 210 tracked story specs read `status: done` with `followup_review_recommended: true` on 2026-09-28: 28 carried by a loop
 damping row, 51.2 by the hand-filed `DW-FU-51-2-1`, 181 by nothing
 **When** the backfill renders one `DW-FRR-<story>` row per uncarried spec with 66.1's renderer into its own project's tracked ledger
@@ -141,6 +139,6 @@ spec and project when one is planted without
 `deferred-work-check` and `spec-surface-check` exit 0 (the atlas ledger reconciled on spec-pyforge-atlas's memlog);
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-221` (FR-221). Restored: `MARSHL-REQ-221` from `archive-v6/epics.md` line 7564 (Story 66.2's `**FR/AD:**` line: `FR-221`).
+The entry covers `MARSHL-REQ-221` (FR-221).

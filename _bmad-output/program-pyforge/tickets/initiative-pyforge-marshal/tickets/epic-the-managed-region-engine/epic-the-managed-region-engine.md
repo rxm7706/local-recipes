@@ -29,5 +29,4 @@ Goal: The one genuinely bespoke algorithm in the product — marker-delimited sp
 
 ## Notes
 
-- Converted from v6 `## Epic 8` (ledger key `epic-8`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 7 in the initiative's `tickets.toml`, so the breakdown puts it after that Epic; the epic-level `after` lines record the waits that its Stories' `after` already named; Story 8.5's wait on Story 10.2 stays as a note on its entry by ruling (dr).

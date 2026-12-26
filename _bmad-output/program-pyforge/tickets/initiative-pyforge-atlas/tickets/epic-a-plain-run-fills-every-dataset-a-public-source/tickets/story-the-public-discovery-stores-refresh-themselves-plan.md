@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-the-download-tables-fill-from-anaconda-s-monthly-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/public_sources.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/upstream_discovery.py
@@ -160,7 +159,7 @@ package; a test that touches the network.
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data), R4.
-- Epic 34 / Story 34.6 in `planning-artifacts/epics.md`.
+- Epic 34 / Story 34.6 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 - Flag: `pyforge.atlas.live_public_sources` (`feature-flag-governance:FTFLAG-CAP-1`), registered by Story 34.4.
 
 ## Spec Change Log
@@ -189,7 +188,7 @@ package; a test that touches the network.
     - an earlier memlog entry names `docs/map.yaml`, whose edit was reverted.
   Promoted to `done`.
 
-## Criteria from v6 epics.md (Story 34.6)
+## Criteria (Story 34.6)
 
 As the upstream-discovery and identity pipelines,
 I want GitHub trending, the about-maintainers list, the purl associator, the Anaconda distribution 2026.x list and the AOSS premium list to own public refreshers,
@@ -204,6 +203,6 @@ So that `trending_candidates_classified`, `enterprise_conda_maintainers` and the
 **And** the GitHub trending page is read unauthenticated (no credential)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2523: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

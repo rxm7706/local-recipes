@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-a-plain-run-on-a-fresh-data-root-exits-0-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-a-vulnerability-feed-that-cannot-be-reached-keep-plan.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
@@ -317,7 +316,7 @@ not committed).
   format over the atlas package and `mypy -p pyforge.atlas` exit 0 (150 files). Still open, not this follow-up: a
   subdir that answers with a JSON object holding no packages still adds no rows without failing the load.
 
-## Criteria from v6 epics.md (Story 34.15)
+## Criteria (Story 34.15)
 
 As an operator running `pyforge atlas run` over a filled data root with the network blocked,
 I want the feedstock-outputs archive, conda-forge's `current_repodata.json` set and the PyPI simple index to keep their last good frame when a fetch fails,
@@ -326,13 +325,12 @@ So that the run goes on and exits 0 with every public store under its `stale` ma
 **Type:** fix • **Effort:** M • **Deps:** 34.14 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-64 (FR-72); a fix, no new CAP • AD-2, AD-13, AD-17 • EGM audit 2026-11-01 (ATL-D-R2, ATL-D-C3: the network-blocked clause) • session-owner ruling 2026-11-01 (Story 34.14's AC3 moves here)
 **Flag:** none (a fix)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/core_sources.py` (`FeedstockOutputsArchiveDataset`, `CondaRepodataDataset`, `PyPISimpleIndexDataset` and the last-good base they share), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/__init__.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/provenance.py`, `src/shared/packages/pyforge-atlas/conf/base/catalog.yml` (the three entries), `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_core_sources_last_good.py` (new), `src/shared/packages/pyforge-atlas/tests/unit/test_vizro_static_boards.py` (the three classes join the last-good types the Pages cache covers), `src/shared/packages/pyforge-atlas/tests/integration/test_plain_run_fresh_root.py` (the network-refused run)
-**Spec:** `planning-artifacts/specs/spec-34-15-the-three-core-sources-keep-last-good-when-the-network-is-refused.md`
 **Given** `FeedstockOutputsArchiveDataset` (`core_feedstock_outputs_raw`), `CondaRepodataDataset` (`core_repodata_raw`) and `PyPISimpleIndexDataset` (`pypi_simple_index_raw`) load through `APIDataset` with no fallback, so with every fetch refused a plain run over a filled root stops at `core_feedstock_outputs_raw` with `DatasetError: ... Failed to connect to the remote server` before any node runs, whatever the data root holds (Story 34.14's Auto Run Result, 2026-11-01)
 **When** a fetch of any of the three fails, returns an HTTP error, or returns a body that does not parse to rows
 **Then** the dataset serves its last good frame from `raw/<entry>/last_good.parquet` (on a fresh root, the empty frame of its columns) under the AD-13 `.staleness.json` marker, never raises, and the run goes on; a second plain run over the root Story 34.14's run test filled, with every fetch refused, exits 0 and every public store that run filled keeps its last-good file under its `stale` marker
 **And** a good load keeps its frame as the copy and clears the marker; without `filepath` (fixtures) a failure raises as before; provenance reports the copy's age with the marker's reason; unit tests with no network cover a connect failure, an HTTP error, a malformed body and a fresh root for each of the three and fail when the fallback is removed (mutation); `pixi run --frozen -e pyforge-atlas pyforge-atlas-test` passes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2657: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

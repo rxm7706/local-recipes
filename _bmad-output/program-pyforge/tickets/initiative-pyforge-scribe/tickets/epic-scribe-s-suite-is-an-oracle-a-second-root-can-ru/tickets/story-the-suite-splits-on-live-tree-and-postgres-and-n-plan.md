@@ -24,7 +24,7 @@ surface:
   - src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py
   - src/shared/packages/pyforge-scribe/tests/meta/test_station_persona.py
   - src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-33-1-the-suite-splits-on-live-tree-and-postgres-and-no-test-skips-the-branch-it-names.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-s-suite-is-an-oracle-a-second-root-can-ru/tickets/story-the-suite-splits-on-live-tree-and-postgres-and-n-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -192,7 +192,7 @@ Re-run after the fixes (2026-11-11):
 - AC8 exits 1 (531 passed, 2 failed, 5 skipped). One failure is AC5's live test. The other is 32.3's stale
   known-rows file (finding 3). The 5 skips are closed-list sites.
 
-## Criteria from v6 epics.md (Story 33.1)
+## Criteria (Story 33.1)
 
 As a second root that runs scribe's package tests without A's tree,
 I want the tests that read the repository marked `live_tree`, those that need the server marked `postgres` and failing when it is absent, and every "extra unavailable" branch run,
@@ -201,7 +201,6 @@ So that the package half proves scribe alone and no green hides a skipped branch
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-31 (amended 2026-11-10), SCRIBE-CAP-33 (the cocoindex-absent branch); relay of spec-pyforge-steward:STEWRD-CAP-175
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-scribe/pyproject.toml` (the two markers), `tests/unit/conftest.py` (one walk-up root finder; the `postgres` fixture param marked), `tests/unit/test_graph_store_pg.py`, `test_graph_store_operations.py`, `test_navigation_owner.py`, `test_recall_semantic.py`, `test_cli.py`, `test_compile.py`, `test_extras_cocoindex_flow.py`, `test_extras_graphify.py`, `tests/meta/test_first_portal_slice.py`, `test_guild_env_membership.py`, `test_instruction_surface_parity.py`, `test_skf_skill_ownership.py`, `test_station_persona.py`, `tests/meta/test_live_tree_split.py` (new)
-**Spec:** `planning-artifacts/specs/spec-33-1-the-suite-splits-on-live-tree-and-postgres-and-no-test-skips-the-branch-it-names.md`
 **Given** scribe has no live-tree split, four unit modules find the repository through `parents[5]` / `parents[6]`, the Postgres-bound tests fail with no marker saying so, and seven tests skip when graphifyy or cocoindex is installed, which it always is in `-e pyforge-scribe`
 **When** this story lands
 **Then** `live_tree` and `postgres` are registered markers; every module that reads outside the package carries `live_tree`; every test that needs the server carries `postgres` and fails, never skips, when nothing answers on `SCRIBE_GRAPH_DSN`; one walk-up finder replaces the parent counting; the seven tests simulate the extra's absence and run; `test_live_tree_split.py` holds a closed list of the skip sites that remain, each with its reason

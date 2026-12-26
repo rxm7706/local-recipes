@@ -48,7 +48,6 @@ baseline_revision: 'ca4cc7f7d1'
 - `src/shared/packages/pyforge-steward/measures/measures.yaml` — git-tracked config (edit store); eight first-cut rows, all `on`; `archived_ids` tombstone list for ids removed from `measures`.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/measures.py` — `load_config`, `validate_add_rules` (new ids off), `refuse_reuse`, `MeasureDuty` (`check`|`list`).
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — `measure` duty wired like `catalog` (Story 60.1 precedent); duty count 26.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md` — companion prose; points at `measures.yaml` for authoritative state; heading no longer claims “all on”.
 - `src/shared/packages/pyforge-steward/tests/unit/test_measures.py` — matrix + CLI smoke tests.
 
 ## Tasks & Acceptance
@@ -88,7 +87,6 @@ baseline_revision: 'ca4cc7f7d1'
 Parent Spec capability: `spec-build-league-scorecard CAP-2`.
 Surface: a config the catalog and later consumers read..
 Ledger key: `62-2-add-switch-and-archive-without-a-rewrite`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-62-2-add-switch-and-archive-without-a-rewrite.md`.
 
 ## Verification
 
@@ -104,7 +102,6 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - `src/shared/packages/pyforge-steward/measures/measures.yaml` — eight first-cut measures declared.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/measures.py` — config loader, policy validation, duty.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` — `measure` duty registration.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md` — authoritative config pointer; heading fix.
 - `src/shared/packages/pyforge-steward/tests/unit/test_measures.py` — matrix coverage.
 - `tests/unit/test_cli.py`, `tests/unit/test_restore_duty.py` — duty count 26.
 
@@ -118,7 +115,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** Story 62.3 still owes consumer refuse paths; markdown table State column may drift from yaml until a render verb exists or operators edit both deliberately.
 
-## Criteria from v6 epics.md (Story 62.2)
+## Criteria (Story 62.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-62.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-45
 **Surface:** a config the catalog and later consumers read.

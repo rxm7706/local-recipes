@@ -108,13 +108,12 @@ def _covered(path: str, globs: list[str]) -> bool:
 
 def test_the_derivation_finds_the_scripts_the_tests_load() -> None:
     scripts = loaded_root_scripts()
-    # Blindness guard: on 2026-10-14 the CFE tests loaded these five by path. They are compared by
+    # Blindness guard: the CFE tests load these four by path. They are compared by
     # stem, not spelled as paths: this test reads the CFE tests and the workflow, never the scripts,
     # and the station-tests trigger map counts a path literal in a steward test as a read.
     assert all(PurePosixPath(path).parent == PurePosixPath("scripts") for path in scripts), sorted(scripts)
     assert {
         "fleet_picture",
-        "fleet_scan",
         "loop_stall_check",
         "spec_surface_check",
         "unpushed_work_check",

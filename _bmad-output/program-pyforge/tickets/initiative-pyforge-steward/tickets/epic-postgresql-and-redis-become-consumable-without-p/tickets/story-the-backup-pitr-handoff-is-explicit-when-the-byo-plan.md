@@ -125,11 +125,11 @@ Verification performed:
 
 Residual risks: Story 51.1 overlay file (`overlays/external-postgres/values.yaml`) not yet present — verification used `--set postgres.external.enabled=true` equivalent. Story 51.1 still owns StatefulSet/Service/PVC guards and overlay authoring.
 
-## Criteria from v6 epics.md (Story 51.3)
+## Criteria (Story 51.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-51.1 (needs the overlay's
 `postgres.external.enabled` toggle to condition on) • **FR/AD:**
-spec-pyforge-unifying-strategy AD-1 datastores exception (`SPEC.md` § Constraints, dated
+spec-pyforge-unifying-strategy AD-1 datastores exception (the initiative ticket § Constraints, dated
 2026-09-11)
 **Note:** Not a large code change so much as a real, separately-reviewable decision the
 Dream deliberately left open rather than pre-deciding — kept as its own story rather than

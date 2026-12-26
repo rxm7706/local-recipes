@@ -6,7 +6,7 @@ created: '2026-08-12'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/planning-artifacts/specs/spec-pyforge-core/SPEC.md']
+context: []
 warnings: ['oversized']
 baseline_revision: '1c3a5aa7011ecb3ccece67388916b41b65d8d72b'
 final_revision: '27704b980a9158d04545e61c43a165c168eb319e'
@@ -64,12 +64,12 @@ fully specified by AD-66/FR-157 and already-shipped sibling stations.
   subprocess guard) and no removal of any existing station's copies — that is Stories 14.2,
   14.3, and 14.4.
 - No `[project.scripts]` / console entry point and no CLI module — `pyforge-core` is a leaf
-  library, not a station; it holds no Dream and casts no verdict (SPEC.md Non-goals).
+  library, not a station; it holds no Dream and casts no verdict (the initiative ticket Non-goals).
 - No edit to any of the seven other stations' `pixi.toml` or `pyproject.toml` — none of them
   depends on `pyforge-core` yet; that wiring belongs to the extraction stories.
 - No addition to `pyforge-container`'s composed `features` list in root `pixi.toml` —
   `pyforge-core` is not a station CLI and that env only composes what already exists.
-- No station-roster data or module inside `pyforge-core` (Q1 in SPEC.md is explicitly
+- No station-roster data or module inside `pyforge-core` (Q1 in the initiative ticket is explicitly
   deferred — "Not the station roster, yet").
 - No import-linter (`lint-imports`) contract — that is Marshal's own internal-seam tool; the
   leaf constraint here follows the AST-meta-test convention every other station's
@@ -196,7 +196,7 @@ fully specified by AD-66/FR-157 and already-shipped sibling stations.
 ## Design Notes
 
 **Why "any `pyforge.X` where `X != core`" instead of enumerating the eight station names.**
-AD-66/FR-157 say "for any of the eight," but SPEC.md's own Q1 explicitly defers whether the
+AD-66/FR-157 say "for any of the eight," but the initiative ticket's own Q1 explicitly defers whether the
 station roster belongs anywhere near `pyforge-core`. Hardcoding eight literal names would (a)
 take an implicit position on Q1 by embedding roster knowledge in the leaf's own test suite, and
 (b) go stale the moment a ninth station is ever added — the exact failure mode the project's own
@@ -309,7 +309,7 @@ file's own docstring, matching every sibling meta-test's identical limitation) -
 since no code exists yet to exploit that gap and the extraction stories (14.2-14.4) inherit
 the same guard unchanged.
 
-## Criteria from v6 epics.md (Story 14.1)
+## Criteria (Story 14.1)
 
 **Type:** infra • **Effort:** S • **Deps:** none • **FR/AD:** FR-157; AD-66
 **Surface:** `src/shared/packages/pyforge-core/**` (new member), root `pixi.toml`
@@ -317,6 +317,6 @@ the same guard unchanged.
 meta-test fails the build if any of its modules imports from `pyforge.<station>`; every
 station stays independently conda-installable.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-179` (FR-157). Restored: `MARSHL-REQ-179` from `archive-v6/epics.md` line 3126 (Story 14.1's `**FR/AD:**` line: `FR-157`).
+The entry covers `MARSHL-REQ-179` (FR-157).

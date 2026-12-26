@@ -153,7 +153,7 @@ Do not reuse `config.local_dev.tokens.mint_token` (OIDC `aud`, 15m default).
 **Commands:**
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 18.3)
+## Criteria (Story 18.3)
 
 As a station service,
 I want every portal and CLI call to carry the same audience-bound JWT,
@@ -166,8 +166,8 @@ So that I can verify the end user without trusting a header.
 **And** HMAC-SHA256 and laptop-minted secrets are absent
 **And** a portal constructing a raw HTTP request to a service is a review-blocking finding
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-6`. Restored on the evidence of `archive-v6/epics.md` line 1668, the archived Story 18.3's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-6 / canopy:FR-14, canopy:FR-15 • canopy:AD-7
+The entry covers `UNIFY-CAP-6`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-14` (FR-14) and `STEWRD-REQ-15` (FR-15), which its entry covers. The entry's `covers` carries it since the conversion.

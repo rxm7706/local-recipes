@@ -57,7 +57,7 @@ Spec change: `list --json` carries `discover_runs`' engine liveness tri-state; `
 - frontmatter `status` `shipped` → `done` (ledger row `24-1-marshal-gains-the-missing-liveness-primitive: done`).
 - Auto Run Result `Status: shipped` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 24.1)
+## Criteria (Story 24.1)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-195 (spec-bmad-loop-liveness-footgun, MARSHL-CAP-64)
 **Surface:** primitive home is the story's own design decision (the Spec's open question):
@@ -69,6 +69,6 @@ Marshal-side primitive consuming `bmad-loop status <run_id> --json` returns `ali
 imports, both assertable in its tests — and spec-3-7's deferred-work entry is updated to
 name the primitive as existing.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-64` and `MARSHL-REQ-195` (FR-195). Restored: `MARSHL-CAP-64` from `archive-v6/epics.md` line 3970 (Story 24.1's `**FR/AD:**` line: `spec-bmad-loop-liveness-footgun, CAP-1`); `MARSHL-REQ-195` from `archive-v6/epics.md` line 3970 (Story 24.1's `**FR/AD:**` line: `FR-195`).
+The entry covers `MARSHL-CAP-64` and `MARSHL-REQ-195` (FR-195).

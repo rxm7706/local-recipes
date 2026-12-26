@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 deferred: []
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -34,7 +33,7 @@ warnings: []
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` literally. `BMAD_ACTIVE_PROJECT=pyforge-herald` only — never `scripts/bmad-switch`. Ledger key `17-1-skf-domain-skill-and-bmad-persona-for-herald`.
+Ledger key `17-1-skf-domain-skill-and-bmad-persona-for-herald`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -50,17 +49,17 @@ warnings: []
 
 ## Tasks & Acceptance
 
-**Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `planning-artifacts/specs/`.
+**Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 17.1 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
+Bind to tickets.toml Story 17.1 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 
 ## Review Triage Log
 
@@ -83,7 +82,7 @@ Files:
 - `.claude/skills/pyforge-herald/` — version-nested SKF content skill + brief + `active` pointer
 - `.claude/skills/bmad-agent-herald/` — launcher SKILL.md, customize.toml, golden transcript
 - `src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py` — station AC gates
-- `planning-artifacts/specs/spec-17-1-….md` — tracked story spec
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md….md` — tracked story spec
 
 Review: 1 low patch applied; follow-up score 1 → false.
 
@@ -94,7 +93,7 @@ Verification: 16 passed (`test_skf_skill_and_persona`); SKF frontmatter/output P
 **Commands:**
 - `pixi run --frozen -e pyforge-herald pyforge-herald-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 17.1)
+## Criteria (Story 17.1)
 
 As an autonomous agent,
 I want a herald SKF skill from `pyforge-herald/` and a `bmad-agent-herald` persona,

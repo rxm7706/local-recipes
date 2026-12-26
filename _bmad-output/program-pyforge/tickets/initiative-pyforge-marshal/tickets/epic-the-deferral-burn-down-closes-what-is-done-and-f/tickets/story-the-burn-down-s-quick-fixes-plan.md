@@ -8,7 +8,7 @@ difficulty: 'medium'
 story: 134-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-marshal
 surface:
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - src/shared/packages/pyforge-core/src/pyforge/core/
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/
   - src/shared/packages/pyforge-core/tests/unit/
@@ -17,9 +17,8 @@ surface:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/
   - scripts/
   - tests/scripts/
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/
@@ -41,7 +40,7 @@ surface:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/
   - tests/packaging/
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-134-2-the-burn-down-s-quick-fixes.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-burn-down-s-quick-fixes-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -71,7 +70,7 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -132,18 +131,9 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: status done. The station's quick-fix list is closed.
 - 2026-11-29: final state after an independent audit of the branch. Reopened: DW-FU-53-3 (the supervisor's two identical return arms are main's again; collapsing them made the tick spin) and DW-FU-28-3-14 (the adapter now reaches `kit_checks` through `run_preflight`, but that adapter is always the template's `claude`, so the finding cannot fire yet). Fixed again: DW-FU-28-18-3 (a refused story's block cleared on a BLOCKED row and flapped; only DISPATCHED or DRAINED clear it), DW-FU-28-3-10 (a lock timeout is a FAILED KitResult, never a raise), DW-FU-4-1-5 (fixed here, not a duplicate of DW-5-9-4), DW-marshal-82-13-3 (MarkerError is caught too). DW-FU-3-2-9 and DW-FU-3-2-10 have tests that fail on the earlier reader. DW-marshal-87-14 is test-only again: `scripts/worktree_sweep.py` is main's and never deletes a squash-merged branch. DW-FU-46-1-2's three deleted gh-argv assertions are restored. DW-5-8-2's start-time half is DW-FU-5-1, still open.
 
-## Criteria from v6 epics.md (Story 134.2)
+## Criteria (Story 134.2)
 
 As an operator clearing marshal's small deferred rows,
 I want each quick fix made and proved by a test,
 So that the row can close without a new capability.
 
-**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** the CAP named on each fixed row (realized, no text change); no AD moves
-**Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`, `src/shared/packages/pyforge-core/src/pyforge/core/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/`, `src/shared/packages/pyforge-core/tests/unit/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/`, `src/shared/packages/pyforge-marshal/tests/unit/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/`, `scripts/`, `tests/scripts/`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/`, `src/shared/packages/pyforge-core/tests/meta/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/mcp/`, `docs/reference/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/apply/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/plan/`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/`, `src/shared/packages/pyforge-marshal/tests/integration/`, `src/shared/packages/pyforge-marshal/tests/`, `src/shared/packages/pyforge-marshal/tests/meta/`, `src/shared/packages/pyforge-steward/src/pyforge/steward/`, `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/`, `tests/packaging/`
-**Spec:** `planning-artifacts/specs/spec-134-2-the-burn-down-s-quick-fixes.md`
-**Given** the triage lists 118 marshal quick fixes, sorted with the worst first, each still to be re-read against the tree
-**When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
-**Then** the row is `resolved` with a resolution line dated 2026-11-29, and `marshal`'s package suite, live-tree suite and `lint-types` exit 0
-**And** a fix bigger than about 30 lines, or one that needs a ruling, a governance file, a Spec text change or an outward act, stays `open` and is named in the story spec's Spec Change Log
-**Status:** done

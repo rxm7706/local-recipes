@@ -2,7 +2,7 @@
 #
 # The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
 # invocation flags, last wins. Found by convention at
-# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/marshal-policy.toml`; `marshal config --project-policy PATH`
 # still overrides the lookup.
 #
 # WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
@@ -202,7 +202,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
   "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   # the flag key in the one tree (spec-feature-flag-governance:CAP-1)
   "src/platform/config/flags.json",
   # pyforge.core.flags.read_boolean, if steward Story 75.1 has not landed -- in exactly 75.1's shape (spec-pyforge-core co-governs)
@@ -224,7 +223,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
   "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   # the opengrep run-dependency in the warden feature
   "pixi.toml",
   "pixi.lock",
@@ -247,7 +245,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
   "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   # 16.1-16.3: the fleet lives in django-warden (spine 2026-09-28 Decision 2); its tests live under src/platform/tests/
   "src/shared/packages/django-warden/**",
   "src/platform/tests/**",
@@ -301,7 +298,6 @@ verify_commands = [
   "src/shared/packages/pyforge-warden/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
   "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   ".gitignore",
   "pixi.toml",
   "pixi.lock",
@@ -325,14 +321,11 @@ verify_commands = [
   "src/shared/packages/pyforge-warden/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
   "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-*/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-*/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/brief-*/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/test-architecture.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/retros/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/implementation-readiness-report-*.md",
   "_bmad-output/projects/pyforge-warden/.bmad-config.toml",
   "_bmad-output/PROJECTS.md",
@@ -344,7 +337,6 @@ verify_commands = [
   "src/shared/packages/pyforge-warden/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
   "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md",
   "scripts/.spec-surface-baseline.json",
 ]
@@ -353,12 +345,10 @@ verify_commands = [
   "src/shared/packages/pyforge-warden/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
   "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
 ]
 "28" = [  # The upload and the job views answer only to the warden role (spec-pyforge-warden CAP-16), added 2026-11-24
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
   "src/platform/tests/test_warden_portal_upload_gate.py",
   "src/shared/packages/django-warden/src/django_warden_fabric/views.py",
@@ -366,7 +356,6 @@ verify_commands = [
 "29" = [  # The web face and the actuator fail honestly and leave nothing behind (spec-pyforge-warden CAP-12, CAP-16,
   # CAP-17, CAP-24, CAP-29; DW-warden-review-2026-11-24-1), added 2026-11-25
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
   "src/platform/tests/test_warden_fleet_proposal_recovery.py",
   "src/platform/tests/test_warden_fleet_proposal_stale_portal.py",
@@ -391,7 +380,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-warden.md",
   "scripts/.spec-surface-baseline.json",
   "src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py",

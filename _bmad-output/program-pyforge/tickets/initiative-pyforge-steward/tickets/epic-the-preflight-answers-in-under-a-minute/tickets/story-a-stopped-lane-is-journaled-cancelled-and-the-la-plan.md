@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-selected-lanes-run-concurrently-and-share-no-mut-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-reduced-suite-lane-never-fails-on-a-segment-th-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
@@ -84,7 +83,7 @@ Type / Effort / Deps: fix / S / S-71.9.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (FR-32): the preflight "runs them concurrently", and "a red lane still
   refuses the push". Story 71.3 built the run-and-cancel contract quoted above, citing STEWRD-CAP-159 (FR-32), and this
-  fix makes the code match that AC. It mints no CAP and changes no `SPEC.md` text.
+  fix makes the code match that AC. It mints no CAP and changes no the initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
 - **Deps.** S-71.9, and through it 71.8. 71.8 moves each lane's scratch and 71.9 makes `_subprocess_lane` run
   segments; both edit the runner this story edits, so it lands after them. At `ad6f0428ff`, `preflight.py` is
@@ -142,7 +141,7 @@ Type / Effort / Deps: fix / S / S-71.9.
 - Never journal a terminated lane `red`, and never journal a lane that failed on its own `cancelled`.
 - Never count a cancelled lane toward the verdict, and never drop an observed exit code or seconds.
 - Never change the journal path or remove a field. `cancelled_by` is additive.
-- Never hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Never hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 **At landing:** `preflight.py` is in the surfaces of `spec-pyforge-steward` and `spec-pyforge-core`, and
 `test_preflight_concurrency.py` in `spec-pyforge-steward`'s. Append the reconcile to each Spec
@@ -169,7 +168,7 @@ Type / Effort / Deps: fix / S / S-71.9.
   `<epic>-10-<slug>` form, as `14-10-…` and `44-10-…`).
 - Ledger status at mint: `backlog`.
 - Deps: S-71.9 (and through it 71.8).
-- Spec: `../../../.memlog.md` records the mint; `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the mint; the initiative ticket untouched.
 - Surface: `preflight.py` and its unit tests. Epic 71 declares no `[epic_surfaces]` entry in steward's
   `marshal-policy.toml`, so marshal's derived default (`src/shared/packages/pyforge-steward/**` among it) applies.
 
@@ -232,7 +231,7 @@ Status: done
 
 **Residual risk:** Two lanes failing concurrently on their own both remain `red` (by design); only coordinator-signalled exits become `cancelled`.
 
-## Criteria from v6 epics.md (Story 71.10)
+## Criteria (Story 71.10)
 
 As the operator reading why a push was refused,
 I want the preflight journal and its stderr to name the lane that failed, and to mark the lanes it stopped as cancelled,
@@ -243,7 +242,6 @@ So that a red run points at its cause, as Story 71.3 promised, instead of at a l
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`_RunCoordinator.terminate_children` `:219`,
 `_run_lane_in_pool` `:300`, the pool loop `:474`-`:514`, the result assembly `:516`-`:563`), its unit tests under
 `src/shared/packages/pyforge-steward/tests/unit/`
-**Spec:** `planning-artifacts/specs/spec-71-10-a-stopped-lane-is-journaled-cancelled-and-the-lane-that-stopped-the-run-red.md`
 **Given** `ad6f0428ff`, where `_run_lane_in_pool` journals every non-zero exit `red` (`:336`-`:342`), so a lane `terminate_children()` killed
 reads `red` with exit -15 and joins `red_lanes`, and the pool loop drops every future it has not collected when the run stops (`:507`-`:511`),
 so the lane that failed reads `cancelled`, exit 0, 0 s (measured on a herald branch twice: the gate `red -15`, the failing herald suite

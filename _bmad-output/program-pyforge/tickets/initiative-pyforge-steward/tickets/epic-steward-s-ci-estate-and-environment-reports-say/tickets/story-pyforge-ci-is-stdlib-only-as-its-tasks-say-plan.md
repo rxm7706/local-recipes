@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-detectors-scripts-lane-finishes-inside-its-t/tickets/story-the-aggregate-scripts-test-checks-scope-filterin-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   - pixi.toml
@@ -153,10 +152,10 @@ Type / Effort / Deps: fix / M / none.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-5: the environment and task registry. Features are composed by
   name and never copied, a task exists in exactly one feature, and back-compatibility comes from environment
-  composition (STEWRD-CAP-5's constraint). No steward CAP names `pyforge-ci` (`grep -n pyforge-ci` of steward's `SPEC.md`
+  composition (STEWRD-CAP-5's constraint). No steward CAP names `pyforge-ci` (`grep -n pyforge-ci` of steward's the initiative ticket
   finds none); STEWRD-CAP-5 is the CAP whose rules govern this composition, and it already names the `python` feature in the
   Guild's. This story moves one package between features and keeps every other environment's package set. It mints
-  no CAP and changes no `SPEC.md`.
+  no CAP and changes no the initiative ticket.
 - **Governance.** `pixi.toml` is on seven Specs' surfaces (`spec-pixi-candidate-currency`, `spec-deck-family-currency`,
   `spec-deck-family-lockstep`, `spec-pyforge-pages`, `spec-pyforge-core`, `spec-pyforge-marshal`,
   `spec-pyforge-unifying-strategy`); `pixi.lock` on `spec-pixi-candidate-currency`'s; `environment.yaml` on
@@ -304,7 +303,7 @@ Type / Effort / Deps: fix / M / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-5 (the environment and task registry: features composed by name,
-  tasks in one feature). No CAP is minted, and no `SPEC.md` text changes.
+  tasks in one feature). No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, item 3.
 - Epic: Epic 103 (new). Epic 63, which shipped STEWRD-CAP-5's Guild environment, is `done`.
 - Ledger key: `103-3-pyforge-ci-is-stdlib-only-as-its-tasks-say`.
@@ -626,7 +625,7 @@ Re-review fixes (2026-10-17, on `570690b7de`; exit codes read directly):
   new row `DW-warden-103-3-1`. Status stays `in-review`.
 - 2026-10-17 (landing): the second re-review RESOLVED; its nits 1-4 fixed, nit 5 recorded as a follow-up. The orchestrator corrected `test_exit_code_domains_are_declared.py`'s comment, which said the warden test runs in `pyforge-warden` (no CI step does; DW-warden-103-3-1). Status `done`; the ledger key and `epic-103` `done`.
 
-## Criteria from v6 epics.md (Story 103.3)
+## Criteria (Story 103.3)
 
 As the maintainer of the repo-root scripts and their tests,
 I want `pyforge-ci` to carry no runtime library, and every test that needs one to run where that library is declared,
@@ -635,7 +634,6 @@ So that a test built to skip there skips, nothing that ran stops running, and th
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (the environment and task registry) • Dream 2026-10-14 (CI and estate follow-ups) • operator ruling 2026-10-14 "yes stdlib only" • closes `DW-doctor-47-1-1`
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `pixi.toml` (`[feature.python.dependencies]` about :35-:44, a new `[feature.spec-kit.dependencies]`, `[feature.pyforge-ci.dependencies]` about :814-:822, the 14 `[environments]` entries that compose `python`, the six descriptions and their comments, a new `guild-tasks` task `scripts-lib-test`, `pr-preflight-lanes`' `depends-on`), `pixi.lock`, `environment.yaml` and the docs `estate reconcile` regenerates, `.github/workflows/detectors.yml` (the `scripts-suite` job), `tests/scripts/` (the 32 files' guards, `_doctor_dispatch`'s docstring, a new `test_pyforge_ci_is_stdlib_only.py`), `docs/reference/library-llms-full.md`
-**Spec:** `planning-artifacts/specs/spec-103-3-pyforge-ci-is-stdlib-only-as-its-tasks-say.md`
 **Given** `846d8383f5`. `pyforge-ci` composes the `python` feature, whose `spec-kit` brings 37 packages (`jsonschema`, `pyyaml`, `pydantic`, `httpx`, …), and its own feature declares `ruamel.yaml`. In `pyforge-ci` `tests/scripts` passes 1554 tests; with the `spec-kit`-only packages blocked, 845 pass and 73 fail with 9 collection errors, each for want of `yaml`, across 32 files, and those 32 pass in `pyforge-guild`. Doctor's dispatch tests run in `pyforge-ci`, and its verdict-writer test skips there only by collection order
 **When** `spec-kit` moves to its own feature, composed by the 13 other environments that compose `python`, and `ruamel.yaml` leaves the `pyforge-ci` feature
 **Then** `pixi lock` changes only `pyforge-ci`'s packages (linux-64: 146 → 106) and `estate reconcile` regenerates `environment.yaml` and the generated docs; none of `yaml`, `jsonschema`, `ruamel.yaml`, `mcp`, `pydantic`, `httpx` or `openfeature` imports in `pyforge-ci`; each of the 32 files guards its libraries with a module-level `pytest.importorskip`, so `pyforge-doctor-scripts-test` has 0 failures and 0 errors; 31 of them run in a new `scripts-lib-test` task in `pyforge-guild`, a new `scripts-suite` step and `pr-preflight` leg, and the 32nd stays with the doctor aggregate step; Doctor's dispatch and verdict-writer tests skip in `pyforge-ci` in either collection order and run in `pyforge-doctor`

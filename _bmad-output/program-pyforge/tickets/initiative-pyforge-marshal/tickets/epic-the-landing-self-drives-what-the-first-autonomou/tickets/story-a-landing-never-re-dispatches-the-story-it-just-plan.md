@@ -28,7 +28,7 @@ declared_low_risk: false
 - a genuine failed dispatch with zero changed paths and no merged evidence still blocks exactly as today (mutation test: removing the advance classification re-blocks the fixture)
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -43,7 +43,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-244`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (the fleet cycle: `_live_dispatch_story_keys` / `_station_block_evidence` / `_classify_attempt`), `.../core/dispatch_fleet.py` (`plan_station_queue`, `classify_fleet_block`, the harness-done advance reason), `.../dispatch_supervisor/__main__.py` (only if a "session exited, finalize pending" journal fact is needed), tests.
 Ledger key: `50-1-a-landing-never-re-dispatches-the-story-it-just-landed`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-50-1-a-landing-never-re-dispatches-the-story-it-just-landed.md`.
 
 ## Code Map
 
@@ -133,7 +132,7 @@ def is_advance_reason(reason: str) -> bool:
 - frontmatter `status` `in-progress` → `done` (ledger row `50-1-a-landing-never-re-dispatches-the-story-it-just-landed: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 50.1)
+## Criteria (Story 50.1)
 
 As a fleet operator running `marshal factory drain --mode drain_to_zero`,
 I want the campaign supervisor to treat the window between a dispatch session exiting and

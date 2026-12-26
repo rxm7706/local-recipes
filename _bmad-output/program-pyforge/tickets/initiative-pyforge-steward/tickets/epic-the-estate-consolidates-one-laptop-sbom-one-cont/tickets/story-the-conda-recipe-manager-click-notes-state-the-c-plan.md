@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-consolidates-one-laptop-sbom-one-cont/tickets/story-upstream-to-dos-are-tracked-in-the-repo-and-only-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-consolidates-one-laptop-sbom-one-cont/tickets/story-the-estate-points-at-the-sbom-plan.md
   - pixi.toml
@@ -93,8 +92,7 @@ notes waits on a dead PR, or asks upstream for an unpin the maintainers already 
   comments never reach it; it must still exit 0.
 - **`docs/dreams/pixi-candidate-currency.md`, site 9.** An archived Dream (owner doctor, not yet folded) whose
   2026-08-30 addendum names #44 as the long-term path back. Rewrite that clause in place to the facts and mark it with
-  the correction date. Leave the rest of the file as written. No Spec governs the file, and `fold-complete-check` reads
-  only `archive/docs/dreams/`.
+  the correction date. Leave the rest of the file as written.
 - **`recipes/conda-recipe-manager/recipe.yaml`, site 10.** Invoke `conda-forge-expert` before editing (Rule 1). The
   comment keeps its pytest-socket rationale, which is unrelated to click. It states #44's real fate: closed unmerged,
   and its final diff did cap pytest-socket, as this recipe does. It follows CFE's comment rules (`SKILL.md` § *Never Add
@@ -121,7 +119,7 @@ Type / Effort / Deps: fix / S / —.
 - **Shipped behaviour:** `spec-python-foundry-cutover` fnd:CUTOVR-CAP-13, the gap list (`docs/foundry/sbom-gaps.md`) and its
   `upstream` disposition, which an operator files outward. Its `feature:crm` row is correct; the `pixi.toml` comments
   and the catalog that describe the same gap are not. Story 67.4's `sbom-crm-click-cap` seed is where the open ask
-  lives. This story mints no CAP and changes no `SPEC.md` text.
+  lives. This story mints no CAP and changes no the initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag. Nothing runtime changes.
 - **Epic.** Epic 67 is `in-progress` (Story 67.4 is `backlog`), so the fix joins it; no new epic.
 - **Ownership.** One steward story, not a mason one. `recipes/` is in no Spec surface, and Rule 1 and Rule 2 bind the
@@ -181,7 +179,7 @@ Type / Effort / Deps: fix / S / —.
   Story 67.4 spec.
 - Never open, comment on or close anything outside this repository: no feedstock, upstream or staged-recipes PR, and
   no issue. The `sbom-crm-click-cap` seed is the operator's to file.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -209,7 +207,7 @@ Type / Effort / Deps: fix / S / —.
 - Ledger status at mint: `backlog`.
 - Deps: —. The text names the seed by id and story; it does not need Story 67.4's registry file to exist.
 - Spec: `../../../.memlog.md` records the ruling, the evidence and the mint; `spec-pyforge-steward/
-  .memlog.md` records the mint. `SPEC.md` is untouched and no CAP is minted.
+  .memlog.md` records the mint. the initiative ticket is untouched and no CAP is minted.
 - Surface: Epic 67's `[epic_surfaces]` entry already holds `pixi.toml`, `pixi.lock`, `environment.yaml`,
   `docs/reference/library-llms-full.md`, `scripts/.spec-surface-baseline.json` and `.claude/skills/conda-forge-expert/**`;
   this mint adds `docs/dreams/pixi-candidate-currency.md`, `recipes/conda-recipe-manager/recipe.yaml` and every Spec
@@ -242,7 +240,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Review Triage Log
 
-- 2026-10-10: bmad-build-auto pass — AC (1)–(6) verified locally; `spec_surface_reconcile.py` OK after memlogs; `pyforge-steward-test` green post `retro(cfe):` commit.
+- 2026-10-10: bmad-agent-dev pass — AC (1)–(6) verified locally; `spec_surface_reconcile.py` OK after memlogs; `pyforge-steward-test` green post `retro(cfe):` commit.
 
 ## Auto Run Result
 
@@ -250,7 +248,7 @@ Status: done
 
 Implemented comment-only updates at all ten stale sites; CFE retro v8.99.11 in commit `96e7267592`. Branch: `dispatch/pyforge-steward/67.9` (merge `origin/main` before PR — branch tip predates main’s doctor chain.py additions).
 
-## Criteria from v6 epics.md (Story 67.9)
+## Criteria (Story 67.9)
 
 As an agent or operator reading `pixi.toml` or the library catalog to decide where conda-recipe-manager can go,
 I want every note about its click pin to say what feedstock PR #44 became and what caps click today,
@@ -259,13 +257,12 @@ So that nobody waits on a PR that closed unmerged, or asks again for an unpin th
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** fnd:CUTOVR-CAP-13 (the gap list's `feature:crm` row and its `upstream` disposition; Story 67.4's `sbom-crm-click-cap` seed) • Dream 2026-10-10 (stale crm-click text) • CFE Rule 1 + Rule 2, mason Specs co-govern the retro
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `pixi.toml` (comments only: `:100`-`:105`, `:2120`, `:2152`, `:2203`, `:2219`-`:2225`, `:2446`), `docs/reference/library-llms-full.md` (the crm entry `:215`-`:220`, the dbt entry `:352`-`:355` and a dated header line, through the catalog's own reconciler), `docs/dreams/pixi-candidate-currency.md` (`:104` only), `recipes/conda-recipe-manager/recipe.yaml` (the CFE comment `:96`-`:99` only), the Rule-2 retro's CFE version carriers under `.claude/skills/conda-forge-expert/`, and the memlog of every Spec `spec-surface-check` names.
-**Spec:** `planning-artifacts/specs/spec-67-9-the-conda-recipe-manager-click-notes-state-the-cap-as-it-stands.md`
 **Given** `e2e58f81c6`, where those ten places call crm's click pin `click==8.2.1` and a feedstock bug, and call conda-forge/conda-recipe-manager-feedstock#44 the unpin PR or the path back; while #44 closed unmerged on 2026-09-01, #46 (merged 2026-09-03) caps click `>=8.2.1,<=8.4.1` at the feedstock's `recipe/meta.yaml:29` (0.10.6), upstream caps click since conda/conda-recipe-manager#555 and #559, and the latest click is 8.5.0
 **When** this story lands
 **Then** each place states those facts and points the open ask at Story 67.4's `sbom-crm-click-cap` seed; `git grep -n -i -E 'unpin PR|feedstock#44|#44 merges|feedstock bug|declares (plain|click unpinned)|click ?== ?8\.2\.1' -- pixi.toml docs/reference/library-llms-full.md recipes/conda-recipe-manager/recipe.yaml` prints nothing, and every `#44` left in those files and in the Dream says it closed unmerged; `llms-full-check` exits 0
 **And** text only: `pixi.toml` parses to the same TOML value and the recipe to the same YAML value as before, and `pixi.lock` and `environment.yaml` are byte-identical; conda-forge-expert is invoked before the recipe edit, and a Rule-2 retro lands in its own `retro(cfe):` commit with a PATCH `CHANGELOG.md` entry; every Spec `spec-surface-check` names gets a memlog entry and one scoped stamp; `pixi run -e pyforge-guild pyforge-station-tests` and `pr-preflight` are green; dated history in memlogs and in the archived Dreams' snapshots stays as written; nothing leaves the repository
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 4717, the archived Story 67.9's `**FR/AD:**` field: fnd:CAP-13 (the gap list's `feature:crm` row and its `upstream` disposition; Story 67.4's `sbom-crm-click-cap` seed) • Dream 2026-10-10 (st
+The entry covers `CUTOVR-CAP-13`.

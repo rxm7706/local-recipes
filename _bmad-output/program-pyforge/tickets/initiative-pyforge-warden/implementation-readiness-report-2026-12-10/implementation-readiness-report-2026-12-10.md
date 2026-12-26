@@ -19,4 +19,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 |---|---|---|
 | — | — | — |
 
-No `SPEC.md` and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No the initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.

@@ -14,9 +14,9 @@ Story 34.2's gate turns a verdict into a finding, and the two named errors below
     in_v7_scope(kind, ..) -> True for a Story minted under BMAD v7 that the baseline's v7 list does not hold
     read_frontmatter(path) -> (mapping, "") or (None, why), for a caller that reads a story once
 
-Since the move to BMAD v7 (doctor Story 83.6) a story is read from its build plan, or from its story file while it
-has no plan; the gate lists both through Doctor's store adapter. A plan's `type` is its build type; a story file's
-`type` names the ticket's kind (`story`), so the build type its v6 story spec declared is read from `v6_type`.
+A story is read from its build plan, or from its story file while it has no plan (doctor Story 83.6); the gate lists
+both through Doctor's store adapter. A plan's `type` is its build type; a story file's `type` names the ticket's kind
+(`story`), so its build type, where it states one, is read from `build_type`.
 
 BMAD v7 writes no build type: a Story file says `story`, `spike` or `bug`, and a result file has no type (doctor
 Story 89.2). So a Story of v7 is judged by its kind and by when it was minted, which is read from the baseline too:
@@ -64,8 +64,8 @@ NEITHER = "neither"
 # The six fields of a `flag:` block, in the order the reference page lists them.
 FLAG_FIELDS = ("key", "provider", "default", "scope", "fallback", "cleanup")
 
-# Doctor Story 83.6: a story file's `type` is its ticket's kind; the build type its v6 story spec declared is kept here.
-V6_TYPE_FIELD = "v6_type"
+# Doctor Story 83.6: a story file's `type` is its ticket's kind; its build type, where it states one, is kept here.
+BUILD_TYPE_FIELD = "build_type"
 
 # Doctor Story 89.2: the ticket kinds BMAD v7 writes (`tickets.py`'s `LEAF_TYPES`), the two that need no key
 # (FTFLAG-CAP-1), and the baseline's list of the v7 Stories minted before the rule reached v7.
@@ -177,7 +177,7 @@ def read_baseline(repo_root: Path | None = None) -> dict[str, Any]:
 
 
 def load_baseline(repo_root: Path | None = None) -> frozenset[str]:
-    """The pre-rule population: the plan or story file of every story whose v6 story spec existed at the ruling SHA."""
+    """The pre-rule population: the plan or story file of every story that existed at the ruling SHA."""
     return frozenset(read_baseline(repo_root)["specs"])
 
 
@@ -201,8 +201,8 @@ def is_post_rule(
     The story's own `created:` string is never read: it is a date the story declares about
     itself, and stories minted before the Spec reached `ready` carry the rule date too.
 
-    The baseline holds plans and story files only (stamped once from the v6 baseline, doctor
-    Story 83.6), so any other path is reported post-rule; callers ask it of the gate's subjects.
+    The baseline holds plans and story files only (doctor Story 83.6), so any other path is
+    reported post-rule; callers ask it of the gate's subjects.
     """
     known = baseline if baseline is not None else load_baseline(repo_root)
     return repo_relative(path, repo_root) not in known
@@ -370,8 +370,7 @@ def in_scope(
     """True when the story's build type is `feature` (Q1: `fix`, `chore` and `docs` need no flag).
 
     `spec` is a plan's or story file's path, or its already-parsed frontmatter mapping. The build
-    type is `v6_type` when the file carries one (a converted story file, doctor Story 83.6), else
-    `type`.
+    type is `build_type` when the file carries one (a story file, doctor Story 83.6), else `type`.
     """
     if isinstance(spec, Mapping):
         frontmatter: Mapping[str, Any] | None = spec
@@ -379,19 +378,20 @@ def in_scope(
         frontmatter, _ = _frontmatter(_absolute(spec, repo_root))
     if frontmatter is None:
         return False
-    build_type = frontmatter.get(V6_TYPE_FIELD) or frontmatter.get("type", "")
+    build_type = frontmatter.get(BUILD_TYPE_FIELD) or frontmatter.get("type", "")
     return str(build_type).strip() == "feature"
 
 
-def in_v7_scope(kind: str, *, ref: str, from_v6: bool, listed: Collection[str]) -> bool:
+def in_v7_scope(kind: str, *, ref: str, keyed: bool, listed: Collection[str]) -> bool:
     """True for a Story minted under BMAD v7 from 2026-12-24 (FTFLAG-CAP-1; doctor Story 89.2).
 
-    ``kind`` is the ticket's `type`, ``ref`` its `<initiative>:<epic id>.<entry id>`, ``from_v6`` whether the ticket
-    came from a v6 story spec, and ``listed`` the baseline's v7 list (``load_v7_baseline``). A kind other than `spike`
+    ``kind`` is the ticket's `type`, ``ref`` its `<initiative>:<epic id>.<entry id>`, ``keyed`` whether its entry
+    carries a ledger key, and ``listed`` the baseline's v7 list (``load_v7_baseline``). A kind other than `spike`
     and `bug` is read as a Story, so a ticket whose kind is missing or misspelt is judged and not passed over.
-    ``from_v6`` is the entry's `v6_key`: `tickets.py` never writes the field, and the gate trusts it.
+    A keyed Story states its build type and is judged by it (``in_scope``). The key is the entry's `ledger_key`:
+    `tickets.py` never writes the field, and the gate trusts it.
     """
-    return not from_v6 and kind not in V7_KINDS_OUT_OF_SCOPE and ref not in listed
+    return not keyed and kind not in V7_KINDS_OUT_OF_SCOPE and ref not in listed
 
 
 # --- the one tree (Stories 76.1 / 76.2; Story 34.3 reads through here, never a second reader) ---

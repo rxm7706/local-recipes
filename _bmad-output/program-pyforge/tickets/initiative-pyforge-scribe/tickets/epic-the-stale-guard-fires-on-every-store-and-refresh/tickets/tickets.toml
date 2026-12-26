@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-3", "SCRIBE-CAP-4", "SCRIBE-CAP-9", "SCRIBE-CAP-33", "SCRI
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-1-the-stale-guard-fires-on-every-store-and-refresh-the-dsn-and-the-cli-s-errors-follow-the-contract"
+ledger_key = "35-1-the-stale-guard-fires-on-every-store-and-refresh-the-dsn-and-the-cli-s-errors-follow-the-contract"

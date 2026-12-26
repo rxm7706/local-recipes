@@ -109,7 +109,7 @@ Fixture title: use this repo's licensed deck-dream `title:` string plus syntheti
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 16.1)
+## Criteria (Story 16.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-sibling-dreams-drift CAP-1
 **Given** local `docs/dreams/` and the sibling's (operator token) **Then** a doctor source

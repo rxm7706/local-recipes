@@ -39,4 +39,3 @@ Minted 2026-11-10 with Epic 122 from the same Dream section.
 
 ## Notes
 
-- Converted from v6 `## Epic 123` (ledger key `epic-123`: done).

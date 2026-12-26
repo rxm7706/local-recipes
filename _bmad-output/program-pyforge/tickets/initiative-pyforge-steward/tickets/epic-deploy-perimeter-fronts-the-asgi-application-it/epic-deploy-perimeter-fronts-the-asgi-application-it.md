@@ -39,4 +39,3 @@ Minted 2026-10-10 from the station Dream's entry of the same date (local host) a
 
 ## Notes
 
-- Converted from v6 `## Epic 86` (ledger key `epic-86`: done).

@@ -21,7 +21,7 @@ tier is recorded in each file's own frontmatter rather than inferred:
 | stories | tier | source |
 |---|---|---|
 | `6-2` … `6-6` (5) | 1 | **Real originals**, still present in Tier-3 `implementation-artifacts/` and promoted **verbatim** (byte-identical, as `spec-1-1` was). Full `baseline_revision`/`final_revision` frontmatter intact. |
-| `5-1`, `5-2`, `6-1` (3) | 3 | `epics.md`-derived contract + merged-PR Delivery Record. **No draft ever existed to promote** — all three landed via hand-driven PRs (#325, #323, and commit `6a7a099a44`), not bmad-loop runs, so there was nothing in Tier-3 and no worktree transcript. Same class as `spec-2-1`. Their `epics.md` entries carry unusually complete `Outcome` sections, so these recoveries are richer than contract-only. |
+| `5-1`, `5-2`, `6-1` (3) | 3 | `tickets.toml`-derived contract + merged-PR Delivery Record. **No draft ever existed to promote** — all three landed via hand-driven PRs (#325, #323, and commit `6a7a099a44`), not bmad-loop runs, so there was nothing in Tier-3 and no worktree transcript. Same class as `spec-2-1`. Their `tickets.toml` entries carry unusually complete `Outcome` sections, so these recoveries are richer than contract-only. |
 | `6-7` (1) | 0 | **Authored first-hand during implementation** (hand-driven per operator instruction, no bmad-loop run) — not a recovery at all. |
 
 Transcript search was run and came back empty for the three Tier-3 cases: the

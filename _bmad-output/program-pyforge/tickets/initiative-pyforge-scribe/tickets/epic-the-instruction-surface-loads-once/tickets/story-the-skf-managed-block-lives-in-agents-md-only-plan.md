@@ -33,7 +33,7 @@ declared_low_risk: false
 **Never:**
 - Do not hand-edit the SKF block in `AGENTS.md`.
 - Do not change `skills_output_folder`, `snippet_skill_root_override` or `forge_data_folder`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -86,7 +86,7 @@ Done 2026-09-26, in an interactive session.
 - An `_bmad` installer regeneration can reset `ides`; the config comment records the re-apply.
 - The operator noted on 2026-09-26 that the Mason line itself should eventually change: Mason should have its own skills, with conda-forge-expert one of them. That restructure is out of scope here; it is captured in team memory for a Dream entry on Mason's chain.
 
-## Criteria from v6 epics.md (Story 23.1)
+## Criteria (Story 23.1)
 
 As an agent session that loads both `AGENTS.md` and `CLAUDE.md`,
 I want the SKF skills block written into one of them,

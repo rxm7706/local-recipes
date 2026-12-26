@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 151.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-176"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "151-1-nic-comes-from-conda-forge"
+ledger_key = "151-1-nic-comes-from-conda-forge"

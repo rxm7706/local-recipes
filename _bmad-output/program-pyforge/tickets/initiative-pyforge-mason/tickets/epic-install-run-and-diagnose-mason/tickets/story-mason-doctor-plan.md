@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -291,7 +290,7 @@ Status: done
   `deferred-work.md` -- none of them block Story 1.8's own FR-34 acceptance criteria, which are
   fully met.
 
-## Criteria from v6 epics.md (Story 1.8)
+## Criteria (Story 1.8)
 
 As a **user whose setup is not working**,
 I want **one command that reports what Mason can see**,
@@ -316,6 +315,6 @@ presence and version
 
 *Effort: S. Realizes FR-34.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-31` (FR-31) and `MASON-REQ-34` (FR-34).

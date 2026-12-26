@@ -81,7 +81,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not vendor or copy `_http.py` into the package.
 - Do not catch `FileNotFoundError` around anything but the `age` / `age-keygen` subprocess calls (a missing input file
   stays the existing `CalledProcessError` / `ValueError` path).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 </intent-contract>
 
@@ -156,7 +156,7 @@ Minted 2026-10-02 by operator ruling: start Phase 2 of the deferral burn-down af
   - `[low]` `[reject]` Blind Hunter: `http_bridge()` never checks which `_http` it imported, and its `sys.path.insert(0, …)` is permanent — the removed import-time block did the same insert and the same `import _http`, so this change introduces neither; no one has met a shadowed `_http`.
   - `[false]` `[reject]` Blind Hunter: ledger rows `DW-1-3-14` / `DW-1-3-5` closed while the story is `in-review` — the spec's Execution tasks and its Binding ("Closes: DW-1-3-14, DW-1-3-5") prescribe closing them in this change; the rows land with this branch, and a loopback would revert them together with the code.
   - `[false]` `[reject]` Blind Hunter: surface reconcile incomplete and no stamp — `python scripts/spec_surface_reconcile.py` and `pixi run -e pyforge-guild spec-surface-check` both exit 0 after the final edit with both memlog entries present; this run's instructions forbid `--write-baseline`.
-  - `[low]` `[patch]` Blind Hunter: `test_cli_module_import_does_not_trigger_the_keys_bridge` names an import-time bridge that no longer exists. Fix applied: renamed to `test_cli_module_import_does_not_import_keys` (body and docstring unchanged; no other file referenced the old name).
+  - `[low]` `[patch]` Blind Hunter: `test_cli_module_import_does_not_trigger_the_keys_bridge` names an import-time bridge that no longer exists.
   - `[false]` `[reject]` Blind Hunter: test hygiene (`re.escape` on Windows, no output-file assertion on the encrypt/decrypt missing-`age` tests, `monkeypatch.delitem` leaving `_http` in `sys.modules`) — `keys` cannot import on Windows (see the first row); a spawn that fails never writes output, so the return code and stderr assertions already prove the outcome; a leftover `_http` is the same real module the bridge imports anyway.
   - `[false]` `[reject]` Blind Hunter: failure message, module docstring and skill gotcha miss the new behaviour — the message names the binary and the remedy, the docstring's per-story slices stay true, and "crash is exit 70 not 1" stays true for crashes; no harm shown.
   - `[false]` `[reject]` Blind Hunter: `http_bridge() -> ModuleType` erases static checking — `pyproject.toml` sets `ignore_missing_imports = true` with `mypy_path = "src"`, so mypy never resolved `_http`; the old `from _http import …` names were already `Any`; `lint-types` exits 0.
@@ -173,7 +173,6 @@ Minted 2026-10-02 by operator ruling: start Phase 2 of the deferral burn-down af
   - `[false]` `[reject]` Verification Gap (other finding): `dashboard/export.py` `maybe_encrypt_export` still lets a missing `age` surface as a raw `FileNotFoundError` — its docstring documents that contract and the spec scopes the clause to `KeysDuty.run`; the reviewer itself calls it not a defect.
   - `[false]` `[reject]` Intent Alignment: ACs 1–2 simulate "outside a checkout" by hiding `_http.py` from `locate_http_module`'s walk-up in a fresh interpreter rather than installing the package elsewhere — that is the observable the criterion names, and `_http` is asserted absent from `sys.modules` after both imports.
   - `[low]` `[patch]` Intent Alignment: the sync-before-keys test stops before any transport call — same root cause as the fourth row; fixed by the same appended test.
-  - `[false]` `[reject]` Intent Alignment: the mutation criterion (AC 7) is a claim the diff's tests do not encode — it is a verification-time check, and I ran it: with the clause renamed to `except KeyError` the three missing-binary tests fail (3 failed), and `keys.py` was restored byte-identical (sha256 compared).
   - `[low]` `[reject]` Intent Alignment: clause placement (`KeysDuty.run`, discriminated by `exc.filename`) versus the Never's "around the subprocess calls" — same root cause and same reason as the second row.
   - `[low]` `[patch]` Intent Alignment: reading B (every verb works outside a checkout) is only partly implemented — grouped with the Edge Case Hunter ledger row; the Design Notes already scope `repo_root()` out, and the ledger now states the residual.
   - `[false]` `[reject]` Intent Alignment: the diff changes the ledger, memlog and story status, which no acceptance criterion names — the spec's Execution tasks and Binding prescribe each.
@@ -206,7 +205,6 @@ Blocking condition: none
 - `pixi run --frozen -e pyforge-steward python -c "import pyforge.steward.sync"` — exit 0 (it failed with `ModuleNotFoundError: No module named '_http'` before the change).
 - `pixi run --frozen -e pyforge-steward pyforge-steward-coverage-gate` — exit 0, touched modules at or above the 80% unit floor.
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — exit 0, 130 passed, 3 skipped.
-- Mutation check (AC 7): with the clause renamed to `except KeyError`, the three missing-binary tests fail (3 failed); `keys.py` restored byte-identical.
 - `pixi run -e pyforge-guild pr-preflight` — exit 1, and not clean: see the first residual.
 
 **Residual risks**
@@ -215,7 +213,7 @@ Blocking condition: none
 - The clause matches on `exc.filename`, so a missing relative file literally named `age` or `age-keygen` in a non-spawn path would be reported as a missing binary; the spec's Design Notes choose this shape.
 - The harness checkpointed the work as `wip: 83.1` commits; the history wants a proper merge subject at landing (`Merge pyforge-steward/83.1 into main`).
 
-## Criteria from v6 epics.md (Story 83.1)
+## Criteria (Story 83.1)
 
 As the operator running `steward keys` or `steward sync`,
 I want the `_http.py` bridge resolved when a verb first needs it, and a missing `age` reported as a duty failure,

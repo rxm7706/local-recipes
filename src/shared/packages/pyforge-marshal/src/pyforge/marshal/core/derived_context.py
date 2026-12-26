@@ -2,26 +2,18 @@
 SPEC-marshal-token-economy CAP-5; marshal Story 139.13,
 MARSHL-CAP-178 as amended 2026-12-06).
 
-Under v6 this module declared two derived artifacts for an epic -- the
-``epic-<N>-context.md`` distill and the previous-story continuity distill --
-with their sources taken from a listing of the project's
-``planning-artifacts/`` folder, and mapped Scribe's ``index refresh`` answer
-back onto them, so ``bmad-build-auto``'s step 1 recompiled a distill only
-when its sources moved.
-
-**From the cutover the layer declares nothing.** v7's build reads the
+**The layer declares nothing.** The build reads the
 ticket's story file, its epic file and the plans of its prerequisites; it
 compiles no epic-context distill and keeps no previous-story extract, so
-there is nothing left to keep fresh. ``marshal context refresh`` reports
+there is nothing to keep fresh. ``marshal context refresh`` reports
 ``MODE_NONE_DECLARED`` and exits 0, writes no manifest and starts no scribe
 process; a policy that turns the layer on is a WARN finding naming that,
-never an error (``cli/context.py``). The declaration over the v6 listing and
-its freshness mapping are gone.
+never an error (``cli/context.py``).
 
-What stays: the layer's name and its two reads (``layer_enabled``,
+What this module holds: the layer's name and its two reads (``layer_enabled``,
 ``layer_aggressiveness``), which the policy, the bundle and the advisory
 resolve; ``DerivedArtifactDeclaration`` and ``manifest_payload``, the shape
-``core/context_bundle.py`` hashes (now with no declaration in it); the scribe
+``core/context_bundle.py`` hashes (with no declaration in it); the scribe
 ``index refresh --declare`` grammar ``adapters/scribe_cli.py`` binds; and the
 Tier-3 paths of the two distills, which doctor's Tier-3 table
 (``pyforge.doctor.sources.factory``) cites as marshal's writers.
@@ -131,16 +123,16 @@ def implementation_artifacts_relpath(project_slug: str) -> str:
 
 
 def epic_context_output_relpath(project_slug: str, epic: str) -> str:
-    """Where v6's build wrote an epic's context distill, in the Tier-3
-    folder. v7's build writes none (marshal Story 139.13); the path stays
-    because doctor's Tier-3 table names this function as its writer."""
+    """The Tier-3 path of an epic's context distill. The build writes none
+    (marshal Story 139.13); doctor's Tier-3 table names this function as its
+    writer."""
     return f"{implementation_artifacts_relpath(project_slug)}/epic-{epic}-context.md"
 
 
 def continuity_output_relpath(project_slug: str, epic: str) -> str:
-    """Where an enabled v6 layer kept the previous-story continuity extract,
-    beside the epic-context distill. Nothing writes it from the cutover
-    (marshal Story 139.13); kept for doctor's Tier-3 table, as above."""
+    """The Tier-3 path of the previous-story continuity extract, beside the
+    epic-context distill. Nothing writes it (marshal Story 139.13); it is here
+    for doctor's Tier-3 table, as above."""
     return f"{implementation_artifacts_relpath(project_slug)}/epic-{epic}-continuity.md"
 
 

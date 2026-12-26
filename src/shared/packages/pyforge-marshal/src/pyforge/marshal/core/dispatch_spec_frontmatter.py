@@ -18,7 +18,7 @@ from .model import Finding, Severity
 from .refs import ORIGIN_MAIN
 
 _STORY_SPEC_PREFIX = "_bmad-output/projects/"
-_STORY_SPEC_SUFFIX = "/planning-artifacts/specs/spec-"
+_STORY_SPEC_SUFFIX = "/specs/spec-"
 _FRONTMATTER_FENCE = "---"
 _TOP_LEVEL_KEY_RE = re.compile(r"^([A-Za-z0-9_-]+):\s*(.*)$")
 SPEC_FRONTMATTER_GATE_CODE = "MRS-GATE-022"

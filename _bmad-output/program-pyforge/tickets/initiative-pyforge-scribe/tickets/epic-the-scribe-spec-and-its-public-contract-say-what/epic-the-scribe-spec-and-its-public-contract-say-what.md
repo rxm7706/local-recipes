@@ -21,7 +21,7 @@ markers, its citations and the record of the public contract are wrong or missin
 contract and its meta-test, 31.2 re-derives the Spec from its memlog, 31.3 carries the planning chain after it, and
 31.4 closes scribe's part of the one PR at the integration head. One of the station epics of the 2026-11-10
 single-PR cutover-readiness change (branch `cutover-readiness-2026-11-10`). **HARD boundaries:** no product
-behaviour and no kill switch (second addendum, item 5); `SPEC.md` is never hand-edited (memlog entry, then the
+behaviour and no kill switch (second addendum, item 5); the initiative ticket is never hand-edited (memlog entry, then the
 anchored script render, both self-validate passes logged); the `bmad:context` block changes only through
 `bmad-project-context`; a build story never writes the ledger (the CLOSE-LEDGERS job promotes every key once).
 
@@ -51,5 +51,4 @@ Minted 2026-11-10 from the station Dream's Realization-log entry of the same dat
 
 ## Notes
 
-- Converted from v6 `## Epic 31` (ledger key `epic-31`: done).
 - Decision: 2026-12-18 (scribe Story 45.2, spec-pyforge-steward:STEWRD-CAP-200; the board rules of `bmad-agent-po` for `order_conflict`): the breakdown in the initiative's `tickets/tickets.toml` builds Epics 32 and 33 before this Epic and declares both in its `after`, because Stories 31.2 and 31.4 wait on them. No id, requirement line or entry moves.

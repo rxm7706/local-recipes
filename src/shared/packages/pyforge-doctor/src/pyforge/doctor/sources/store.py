@@ -1,7 +1,7 @@
 """The store adapter: every Doctor source reaches the BMAD v7 planning store through this module
 (``DOCTOR-CAP-104``, doctor Story 83.1).
 
-After the estate's move to BMAD v7 the planning store is one program of nine initiatives: one for each of the eight
+The planning store is one program of nine initiatives: one for each of the eight
 stations and the guild's, which holds the four governance Specs and no station. Where the store is, and where each
 initiative and each station's Tier-3 folder sit, is answered by ``pyforge.core.planning_store`` alone, and what a
 ticket's status is by ``pyforge.core.ticket_tree.read_statuses`` (marshal Story 139.1). This module wraps the two
@@ -41,8 +41,8 @@ What it hands a source, for one initiative:
   companions sit (doctor Story 83.3);
 * ``capability_companion`` and ``capability_sections``: a capability's former text, ``<intent>. Success:
   <success>``, and the lines after it (its ``verified:`` records), from the initiative's capabilities companion,
-  ``capabilities-<slug>/capabilities-<slug>.md`` beside its ticket, where the rewrite of converted history moves them
-  (doctor Story 84.6, operator ruling 2026-12-18 (dm); STEWRD-CAP-200).
+  ``capabilities-<slug>/capabilities-<slug>.md`` beside its ticket (doctor Story 84.6, operator ruling 2026-12-18
+  (dm); STEWRD-CAP-200).
 
 A requirement line is read as v7's ``tickets.py`` declares one (doctor Story 83.3): a top-level list item, a numbered
 item or a table row of a requirement section whose first token is an upper-case id, followed by ``:``, ``(``, a dash
@@ -63,13 +63,11 @@ lives in, found through the resolver, and ``packaged_spec_lint_script``, the lin
 (doctor Story 87.1, DOCTOR-CAP-114). The judged tree supplies data, never code (Charter §5), so a source runs these
 and never the judged tree's copies.
 
-A store that cannot be read raises ``StoreUnavailable``: no program ``tickets/`` folder (a tree that is not
-converted), an initiative folder that is not there (one the program's ``tickets.toml`` lists among them), a
+A store that cannot be read raises ``StoreUnavailable``: no program ``tickets/`` folder, an initiative folder that is not there (one the program's ``tickets.toml`` lists among them), a
 ``tickets.toml`` that does not parse, a ticket file that cannot be read or whose frontmatter cannot be, or an entry
 core's reader gives no row. A source turns it into one ``<source>-unevaluable`` WARN with ``unevaluable``
 (``spec-pyforge-doctor:AD-15``), never a pass and never a crash. The module reads files only: it spawns nothing
-(``spec-pyforge-doctor:AD-5``) and imports no station package (``spec-pyforge-doctor:AD-11``). No source reads the
-archived v6 copy kept beside an initiative.
+(``spec-pyforge-doctor:AD-5``) and imports no station package (``spec-pyforge-doctor:AD-11``).
 """
 
 from __future__ import annotations
@@ -93,7 +91,7 @@ _BREAKDOWN = "tickets.toml"
 #: The initiative's tracked deferred-work ledger, beside its ticket.
 _LEDGER = "deferred-work-ledger.md"
 #: Beside an initiative's ticket (doctor Story 83.5): its memlog, a station's marshal policy, and the re-key maps a
-#: fold shipped (``rekey-<date>.md``), which the conversion carried from a project's planning folder.
+#: fold shipped (``rekey-<date>.md``).
 _MEMLOG = ".memlog.md"
 _MARSHAL_POLICY = "marshal-policy.toml"
 _REKEY = re.compile(r"^rekey-[^/]+\.md$")
@@ -238,9 +236,9 @@ class EntryTicket:
     description: str = ""
 
     @property
-    def v6_key(self) -> str | None:
-        """The entry's ``v6_key``, the story's ledger key before the move, or ``None``."""
-        value = self.table.get("v6_key")
+    def ledger_key(self) -> str | None:
+        """The entry's ``ledger_key``, the Story's ``<epic>-<seq>-<slug>`` key, or ``None``."""
+        value = self.table.get("ledger_key")
         return str(value) if value not in (None, "") else None
 
 
@@ -624,7 +622,7 @@ def lint_tickets(
     """The ticket files of ``initiative`` a linter is handed (doctor Story 83.11): the initiative ticket, each epic's
     ticket (the listed epics in order, then each epic folder no ``[[epic]]`` table lists), then every story, spike and
     bug file ``pyforge.core.ticket_tree`` reads as a ticket (core's one join), sorted, whatever its status. No plan,
-    no result file, and nothing else beside the ticket: no ``archive-v6/`` copy, deferred-work ledger, memlog, research
+    no result file, and nothing else beside the ticket: no deferred-work ledger, memlog, research
     or companion folder. A ticket file that is not there is left out. ``rows``, core's rows from ``ticket_rows``, saves a
     second read of the tree (doctor Story 88.2). Raises ``StoreUnavailable`` as ``entries`` does."""
     root = Path(repo_root)
@@ -689,8 +687,8 @@ def initiative_memlog(repo_root: Path, initiative: str) -> Path:
 
 
 def tier3_folder(repo_root: Path, station: str) -> Path:
-    """A station's gitignored Tier-3 folder, as ``pyforge.core.planning_store.execution_dir`` gives it. It stays where
-    it was before the move (operator ruling 2026-12-07 (ae)) and may be absent, as on a fresh clone: a source raises
+    """A station's gitignored Tier-3 folder, as ``pyforge.core.planning_store.execution_dir`` gives it (operator ruling
+    2026-12-07 (ae)). It may be absent, as on a fresh clone: a source raises
     no finding for that. ``guild`` has no Tier-3 folder (``PlanningStoreError``)."""
     return planning_store.execution_dir(Path(repo_root), station)
 
@@ -704,7 +702,7 @@ def tier3_folder_name() -> str:
 def project_slug(initiative: str) -> str:
     """The project a finding names ``initiative`` by, the one project-name helper (doctor Stories 83.3, 83.5, 83.7 and
     83.17): for a station's initiative, in its short or its ``pyforge-`` form, its Tier-3 project, the folder
-    ``tier3_folder`` sits in (``pyforge-<station>``, the names the v6 findings gave the eight projects and the key
+    ``tier3_folder`` sits in (``pyforge-<station>``, the key
     ``scripts/.deferred-work-baseline.json`` is stamped by); for the guild's, which has no Tier 3, ``guild``. A name
     that is no initiative (``pyforge-guild`` among them) raises ``PlanningStoreError``."""
     planning_store.initiative_dir(Path(), initiative)
@@ -827,8 +825,8 @@ def epic_statuses(
 @dataclass(frozen=True)
 class PlanAtRevision:
     """One plan, or one result file (doctor Story 88.1), as a revision holds it (doctor Story 83.5): its initiative,
-    its repository-relative path, the folder name of its epic, and its frontmatter ``status``, ``story`` (the v6 ledger
-    key the conversion carried) and ``ticket``, each ``None`` when the frontmatter holds no such key."""
+    its repository-relative path, the folder name of its epic, and its frontmatter ``status``, ``story`` (the Story's
+    ``<epic>-<seq>-<slug>`` key) and ``ticket``, each ``None`` when the frontmatter holds no such key."""
 
     initiative: str
     path: str

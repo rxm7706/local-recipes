@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-54", "HERALD-REQ-38"]
 after = ["28.1"]
 hitl = false
 risk = "low"
-v6_key = "29-1-herald-deck-publish-puts-each-current-export-in-the-object-store"
+ledger_key = "29-1-herald-deck-publish-puts-each-current-export-in-the-object-store"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["HERALD-CAP-54", "HERALD-REQ-39"]
 after = ["29.1"]
 hitl = false
 risk = "low"
-v6_key = "29-2-the-published-exports-are-listed-and-streamed-behind-the-herald-role"
+ledger_key = "29-2-the-published-exports-are-listed-and-streamed-behind-the-herald-role"

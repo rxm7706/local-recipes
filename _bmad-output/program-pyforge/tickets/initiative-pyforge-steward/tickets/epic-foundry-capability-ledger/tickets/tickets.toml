@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 55.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = ["54.1"]
 hitl = false
 risk = "low"
-v6_key = "55-1-tracked-capability-ledger"
+ledger_key = "55-1-tracked-capability-ledger"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["55.1"]
 hitl = false
 risk = "low"
-v6_key = "55-2-extract-detector-in-detectors-ci"
+ledger_key = "55-2-extract-detector-in-detectors-ci"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["55.1"]
 hitl = false
 risk = "low"
-v6_key = "55-3-verified-in-foundry-joins-the-case-list"
+ledger_key = "55-3-verified-in-foundry-joins-the-case-list"

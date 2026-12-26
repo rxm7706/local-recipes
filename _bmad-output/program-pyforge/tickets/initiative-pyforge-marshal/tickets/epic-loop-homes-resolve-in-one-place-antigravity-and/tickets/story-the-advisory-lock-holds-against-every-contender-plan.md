@@ -20,14 +20,13 @@ surface:
   - 'scripts/spec_surface_check.py'
   - 'scripts/promote_sprint_status.py'
   - '.gitignore'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-7-the-advisory-lock-holds-against-every-contender.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-the-advisory-lock-holds-against-every-contender-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-landing-with-a-durable-paper-trail/tickets/story-derived-surfaces-regenerate-on-main-the-shared-s-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-an-antigravity-dispatch-profile-launches-agy-onc-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
 warnings: []
@@ -44,7 +43,7 @@ deferred: []
   sidecar `<path>.lock`. It polls `fcntl.flock(fd, LOCK_EX | LOCK_NB)` every 0.05 s (`:108`) until the lock is taken
   or `timeout_s` passes. `release_advisory_lock` (`:508-541`) unlocks, closes the descriptor, and only then unlinks
   the sidecar. The unlink came from the code review of 2026-08-06, so that no `specs.lock` is left in the tracked
-  `planning-artifacts/specs/`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 - **The race needs three contenders.**
   1. A holds the lock on the sidecar's inode I1.
   2. B has opened I1 and is polling.
@@ -72,14 +71,9 @@ deferred: []
 - **The row.** `DW-marshal-phase3-review-2026-11-30-1` records the race. Until this Story it named no carrier, and
   the fix it proposed raced too. An inode check after `flock` still admits a second holder while release unlocks
   before it unlinks: B locks I1 before A's unlink and finds I1 still at the path.
-- **Two locks for one ledger** (the fourth look at `af667ccc03`, the Medium "136.7: residual races"; it predates
-  Phase 3). `run_reconcile_completions` (`cli/deploy.py:3847`) locks `ledger_path.parent`, so its sidecar is
-  `_bmad-output/projects/<slug>/planning-artifacts.lock`. Land's `_promote_sprint_ledger` (`cli/land.py:1659`) and
-  `sprint-ledger-sync` (`scripts/promote_sprint_status.py:711`) lock the ledger file, whose sidecar is
-  `planning-artifacts/sprint-status-ledger.yaml.lock`. All three rewrite the same `sprint-status-ledger.yaml`, but the
-  reconcile never excludes the other two, so either side can overwrite the other's rewrite. The reconcile's contention
-  test (`tests/unit/test_deploy.py:4226`) holds the directory's lock, so it never saw this. Recorded as
-  `DW-marshal-phase3-review-2026-11-30-2`.
+- All three rewrite the same `sprint-status-ledger.yaml`, but the reconcile never excludes the other two, so either
+  side can overwrite the other's rewrite. The reconcile's contention test (`tests/unit/test_deploy.py:4226`) holds the
+  directory's lock, so it never saw this. Recorded as `DW-marshal-phase3-review-2026-11-30-2`.
 - **A process on old code keeps the race.** This Story fixes new code only. A process started before it lands, such
   as a long-running `factory drain`, a dispatch supervisor or a session in a worktree on an older branch, still
   unlocks and closes before it unlinks by path. So it can remove the sidecar a new-code holder holds, and a third
@@ -106,12 +100,7 @@ deferred: []
   `cli/land.py:1659` and releases it at `:1878`. Between the two it publishes the ledger commit
   (`vcs.commit_paths_onto_remote_tip`, `:1817`), a push bounded only by git's own timeout. `sprint-ledger-sync` already
   waits on that lock today. Once the reconcile takes the same lock, it waits too.
-- **Four sidecars are not ignored.** A holder that crashes leaves its sidecar behind: the kernel drops the `flock`,
-  not the file. `.gitignore:829` ignores only `planning-artifacts/specs.lock`. These four are not ignored, so a
-  `git add -A` would stage any of them:
-  - `_bmad-output/projects/<slug>/planning-artifacts.lock` (the reconcile, before this Story);
-  - `planning-artifacts/sprint-status-ledger.yaml.lock` (land and `sprint-ledger-sync`);
-  - `planning-artifacts/deferred-work-ledger.md.lock` (land's intake and finalize);
+- These four are not ignored, so a `git add -A` would stage any of them:
   - the seed kit's `.marshal-kit.lock` at the repository root (`seed/verbs/kit.py:405`).
 - **Ruling D50** (operator, 2026-11-30, the third look at `61b3b08a40`, finding T3): a marshal Story fixes the
   primitive in the Phase 3 PR. Release unlinks while it still holds the lock, then unlocks and closes. Acquire
@@ -197,9 +186,6 @@ deferred: []
     `sprint-ledger-sync` meets the same wait against land today.
 - **The four sidecars are ignored.** Beside `.gitignore:829`'s `specs.lock` line, one comment line names Story 136.7
   and AD-42 and says only a crashed holder leaves these files. Four patterns follow:
-  - `_bmad-output/projects/*/planning-artifacts.lock` (left only by a holder that crashed before this Story);
-  - `_bmad-output/projects/*/planning-artifacts/sprint-status-ledger.yaml.lock`;
-  - `_bmad-output/projects/*/planning-artifacts/deferred-work-ledger.md.lock`;
   - `/.marshal-kit.lock`.
 - **No other caller changes**, but `sprint-ledger-sync`'s win32 branch above. The port's signatures, the
   `AdvisoryLock` handle, the `FsError` refusals and each caller's timeout stay as they are.
@@ -437,7 +423,7 @@ double hold reachable).
   name another row's node in place of one of the ten.
 - Never change a caller or a caller's timeout, except `run_reconcile_completions`' lock path, which moves to the
   ledger file, and `sprint-ledger-sync`'s win32 branch, which keeps its direct write.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -598,7 +584,7 @@ four).
   command.
 
   ```bash
-  git check-ignore -q _bmad-output/projects/pyforge-marshal/planning-artifacts.lock
+  git check-ignore -q _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.lock
   git check-ignore -q _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/sprint-status-ledger.yaml.lock
   git check-ignore -q _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md.lock
   git check-ignore -q .marshal-kit.lock
@@ -688,7 +674,7 @@ four).
   - `spec-pyforge-marshal` alone governs `scripts/promote_sprint_status.py` and
     `tests/unit/test_promote_sprint_status_regressions.py` in the baseline at `5719903647`.
 - Surface gate: `scripts/spec_surface_check.py`, `scripts/promote_sprint_status.py`, `.gitignore` and
-  `planning-artifacts/deferred-work-ledger.md` lie outside marshal's default dispatch surface, and Epic 136 declares no
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` lie outside marshal's default dispatch surface, and Epic 136 declares no
   `[epic_surfaces]` entry, so a dispatched run would meet `MRS-GATE-007` on them. This Story hand-lands in the Phase 3
   PR.
 
@@ -702,7 +688,7 @@ four).
   callers can hold when three contend, said the race was closed, and no Story fixed the lock) and the operator's
   ruling D50 of that day. The Story fixes the primitive in the Phase 3 PR, Story 136.2 depends on it, and it carries
   `DW-marshal-phase3-review-2026-11-30-1`, whose fix line, caller list and severity were corrected the same day. AD-42
-  is amended, and AD-11's target (e) names this Story. MARSHL-CAP-4 is realized with no text change, so no SPEC.md text
+  is amended, and AD-11's target (e) names this Story. MARSHL-CAP-4 is realized with no text change, so no the initiative ticket text
   moves. Nothing is implemented.
 - 2026-11-30, the same day, at the coordinator's request: `scripts/spec_surface_check.py:397-417` cites marshal's
   lock as a never-unlink precedent, which stays wrong after this Story (release still unlinks, only while it holds
@@ -840,7 +826,7 @@ four).
   - L2 and L5 are rows `DW-marshal-136-7-review-2026-12-02-1` and `-2` (ruling D72): each needs a source hunk of this
     Story (a docstring, the `.gitignore` comment), which lands only with a `fixed:` line on the three rows.
 
-## Criteria from v6 epics.md (Story 136.7)
+## Criteria (Story 136.7)
 
 As an operator whose landings, drains and promotions all serialize on marshal's advisory lock,
 I want the lock to admit one holder at a time however many callers contend,
@@ -849,13 +835,12 @@ So that no ledger row, promotion or probe record is lost and no story is dispatc
 **Type:** fix • **Effort:** M • **Deps:** — (Story 136.2 depends on this Story; Story 136.4 edits `adapters/fs_local.py`, `ports/fs.py` and `tests/unit/test_fs_local.py` too and lands after this Story's independent review and its follow-ups (ruling D66), since landed first it would be the three rows' preparatory commit and read `unpinned`; steward Stories 157.1 and 157.2 put `prove-row --per-hunk` on the branch; the Phase 3 PR, ruling D50, hand order doctor 78.3 with its independent review and its follow-ups (D66), 136.1, 136.7 with its independent review and its follow-ups (D66), 136.4, 136.2, then steward 158.2) • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-4 (realized, no text change; Story 4.9 built the primitive under it); FR-33 (realized); the Spec's Constraint "Shared Tier-2 writes serialize at the integration boundary" (realized as written); AD-42 (amended 2026-11-30, ruling D50: the release and acquire order; amended again the same day after the fourth look at `af667ccc03`: release removes only the file it holds, one ledger's writers take one lock, and the mixed-version window is residual risk); AD-11's target (e) (amended 2026-11-30 to name this Story as the condition of its no-loss sentence); no CAP or FR minted
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: it restores the mutual exclusion the primitive promises; a flag would keep the double hold reachable)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/fs.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py` (the reconcile's lock path, its `MRS-DEPLOY-024` message and its comments only), `src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py`, `scripts/spec_surface_check.py` (its lock comment only; `spec-pyforge-doctor` co-governs, MARSHL-CAP-59), `scripts/promote_sprint_status.py` (its win32 branch only), `.gitignore` (four sidecar lines; `spec-pyforge-herald` co-governs), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-136-7-the-advisory-lock-holds-against-every-contender.md`
 **Given** `release_advisory_lock` (`adapters/fs_local.py:532-541`) unlocks and closes before it unlinks the sidecar, so a waiter on the old inode and a caller that opens a fresh file can both hold the lock when three contend. Every marshal lock rides this one primitive: deploy promote's lock on `specs/`, the ledger rewrite of `deploy reconcile-completions`, land's deferred-work and sprint-ledger writes (and `sprint-ledger-sync`'s), the adapters probe and smoke records, the fleet drain's cycle lock, finalize's deferred-work write, the seed kit, and Story 136.2's planned trust write (`DW-marshal-phase3-review-2026-11-30-1`; the third look at `61b3b08a40`, finding T3). The fourth look at `af667ccc03` found more (its Medium "136.7: residual races" and its 136.x Lows). The reconcile locks the ledger's directory (`cli/deploy.py:3847`), while land and `sprint-ledger-sync` lock the ledger file, so they never exclude each other (`DW-marshal-phase3-review-2026-11-30-2`). A process on old code still unlinks by path. A negative timeout leaks a descriptor. `fcntl` at module level keeps `fs_local` off win-64, where `pyforge-foundry-full` installs marshal (`DW-FU-4-9`), and `sprint-ledger-sync` writes the ledger directly there only because that import fails; once it imports, the script would exit on every write (the fifth look at `5719903647`, a Medium). Four sidecars are not ignored.
 **When** release unlinks the sidecar while it still holds the lock, and only when the path still names the file it holds, then unlocks and closes. Acquire refuses a negative timeout before it opens anything. After each successful `flock` it compares the held descriptor's device and inode with the path's; on a mismatch or a missing path it closes, checks the deadline, then retries (ruling D50). `fcntl` is imported only off win32, under a guard directly after `from pathlib import Path`, so the import change is one hunk, and acquire refuses there. The reconcile locks the ledger file. `sprint-ledger-sync` writes directly on win32, before it imports the lock. The reconcile's comments name the ledger file. The four sidecars are ignored. The mixed-version window is named as residual risk in AD-42, and the reconcile's 5 s refusal during a land push (land holds the ledger lock across its publish push) is stated as intended.
 **Then** three contenders never hold the lock at once, in one process with three descriptors and across three subprocess workers (a 30 s acquire timeout, a sleep outside the lock, one 120 s wall bound the three share). Release unlinks before it unlocks, and leaves a file it does not hold. Acquire retries past an unlinked sidecar and times out across retries. A worker process that first imports `shutil` and `tempfile`, then blocks `fcntl` and sets `sys.platform` to `win32`, imports `fs_local`, and its acquire refuses. `sprint-ledger-sync` writes the ledger on win32 without calling the lock. A holder of land's ledger lock blocks the reconcile, and its refusal names the ledger file. The ten new tests and the renamed `test_deploy.py` test go from red to green, read as one proof per AC (AC1, AC1b, AC1c, AC1d, AC1e). The existing lock tests and every other caller test pass unchanged. `prove-row --per-hunk --json` proves each of the three rows: every judged hunk of the one fix commit is `pinned`, or a pure add that reads `name-error` and is covered, and the window holds no preparatory commit (AC12; the sixth look at `8c4eb8103d`, H1).
 **And** no signature changes, and no caller or timeout changes but the reconcile's lock path and `sprint-ledger-sync`'s win32 branch. No comment, call or message in `cli/deploy.py` names the ledger's directory as the reconcile's lock, checked by grep. `scripts/spec_surface_check.py`'s lock comment (`:397-417`) states this Story's release order and names no herald module (herald deleted `pyforge.herald.locking` in `500ec4c562`), checked by grep, and CFE's pull-request lane (`test-ci-meta`) passes. The three rows are closed in the fix commit, the one commit that holds every source hunk, each with a `resolution: <date> — fixed:` line naming this Story and, in backticks, the same ten row nodes, and a `verified:` line naming this Story. Release adds no platform check, since no node could fail it. Marshal's suites and `lint-types` exit 0.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-57` (FR-33). Restored: `MARSHL-REQ-57` from `archive-v6/epics.md` line 12732 (Story 136.7's `**FR/AD:**` line: `FR-33`).
+The entry covers `MARSHL-REQ-57` (FR-33).

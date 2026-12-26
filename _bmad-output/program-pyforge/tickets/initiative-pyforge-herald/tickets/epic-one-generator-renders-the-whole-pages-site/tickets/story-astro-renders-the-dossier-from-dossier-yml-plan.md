@@ -16,7 +16,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
@@ -155,7 +154,7 @@ Type / Effort / Deps: feature / L / 41.1 (the `md_inline` restore loop the golde
   macros.
 - Do not edit the vendored validators or `site-url.mjs`; do not hand-edit `docs-site/src/sidebar.generated.json`.
 - Do not import `pyforge.*` from `docs-site/` or add a pyforge dependency to the `site` env.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -245,7 +244,7 @@ Implementation landed in worktree `dispatch/pyforge-herald/43.1`: flag `pyforge.
   Dream's 2026-10-13 entry (M3), against `dossier.yml`, `blocks.html.j2` and `content.config.ts` as they stand on
   2026-10-14. The flag is minted here and shared by the rest of Epic 43 under Q6.
 
-## Criteria from v6 epics.md (Story 43.1)
+## Criteria (Story 43.1)
 
 As a reader of the dossier,
 I want the same dossier, rendered by the docs site's generator from the same YAML,
@@ -254,13 +253,12 @@ So that the dossier and the shelf share one build, one search and one theme.
 **Type:** feature • **Effort:** L • **Deps:** 41.1 • **FR/AD:** spec-pyforge-herald HERALD-CAP-61 (FR-12.4), on HERALD-CAP-44 (the dossier is the source), AD-23
 **Flag:** `pyforge.herald.pages_one_generator` (new; minted by this story; tree default off, dev on through the overlay; selects the Astro path for `/herald/dossier/` and, as later stories land, the rest of `/herald/`)
 **Surface:** `docs-site/src/content.config.ts` (a `dossier` collection whose loader reads `docsite/content/dossier.yml` in place), `docs-site/src/components/dossier/*.astro` (one component per block type: `lede`, `prose`, `h3`, `table`, `callout`, `finding`, `stats`, `quote`, `relations`, `lattice`, `engines`, `chips`, `note`, `verify`), `docs-site/src/pages/herald/dossier/index.astro`, an inline-markdown helper in TypeScript with the `md_inline` vocabulary, `docsite/tools/assemble_pages.py` (skips the Jinja dossier when the flag is on), tests (a golden DOM comparison per block type), a flag module in the herald package, `flags.json`, `flag-overlays.json`, the flag inventory
-**Spec:** `planning-artifacts/specs/spec-43-1-astro-renders-the-dossier-from-dossier-yml.md`
 **Given** `dossier.yml` (1,434 lines, 12 sections, 14 block types) rendered by `docsite/templates/blocks.html.j2` and `build.py`, and a docs site on Astro 7.2 / Starlight 0.42 that renders only the four quadrants
 **When** the site builds with `pyforge.herald.pages_one_generator` on
 **Then** `/herald/dossier/` is an Astro page whose sections and blocks come from the `dossier` collection; for every block type a golden test renders one fixture block through the Jinja macro and through the Astro component and finds the same text content and the same block order; the inline vocabulary (`` `code` ``, bold, em, link, `<<arrow>>`, backslash escapes) renders alike, an escape inside a code span included; the page carries `data-pagefind-body`
 **And** with the flag off the Jinja dossier renders as before and no Astro dossier page is emitted; `pages-check` exits 0 in both states; `pyforge-herald-test` is green with the flag test running both states
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-35` (FR-12.4). Restored on the evidence of `archive-v6/epics.md` line 2050, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-61 (FR-12.4), on CAP-44 (the dossier is the source), AD-23
+The entry covers `HERALD-REQ-35` (FR-12.4).

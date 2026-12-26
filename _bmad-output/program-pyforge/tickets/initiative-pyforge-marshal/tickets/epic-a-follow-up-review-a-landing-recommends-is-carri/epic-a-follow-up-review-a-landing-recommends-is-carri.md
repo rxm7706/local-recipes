@@ -19,7 +19,7 @@ with `followup_review_recommended: true` has the flag copied into the tracked sp
 acts on it. Its only reader is the re-dispatch guard of a `done` story, and a drain never re-dispatches a `done` key. 51.3
 landed on 51.2's files with no review (`DW-FU-51-2-1`). Measured 2026-09-28: 210 tracked specs read `done` with the flag
 true, and 181 of them are carried by nothing. A new epic because Epic 51 is `done`. **HARD boundaries:** marshal carries the
-recommendation and never re-interprets it (the flag's meaning stays bmad-build-auto's). The carry is a tracked row, never a
+recommendation and never re-interprets it (the flag's meaning stays bmad-agent-dev's). The carry is a tracked row, never a
 dispatch. A failed write is journaled and never refuses a landing after its merge. `scripts/deferred_work_intake.py`
 (spec-pyforge-doctor) is unchanged. The backfill never marks a review owed where the repository cannot show the landing
 route.
@@ -43,4 +43,3 @@ Minted 2026-09-28 from the station Dream's 2026-09-19 (the third drain) entry, i
 
 ## Notes
 
-- Converted from v6 `## Epic 66` (ledger key `epic-66`: done).

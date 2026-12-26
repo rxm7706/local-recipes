@@ -76,7 +76,7 @@ Flag: exempt, `docs-only` (`feature-flag-governance:FTFLAG-CAP-1`, the closed li
 - Do not add a workflow, a second artifact or a second deploy caller; the page documents Story 31.1's mechanism only.
 - Do not put a credential, token or internal hostname of a real enterprise in the page; use `ghe.example`.
 - Do not edit another station's pages beyond the one `docs/map.yaml` row and the `docs/how-to/README.md` link line.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -144,7 +144,7 @@ Status: done
 
 **Residual risks:** Operator must flip `pyforge.herald.pages_second_host` only on the enterprise clone, not on public `main`.
 
-## Criteria from v6 epics.md (Story 31.2)
+## Criteria (Story 31.2)
 
 As an operator of the enterprise GitHub,
 I want a how-to that takes the repository's Pages site from mirror to a working internal URL,
@@ -167,6 +167,6 @@ So that the enterprise deploy is repeatable and does not live in one person's he
 **And** `docs-map-hygiene-check` and `docs-currency-check` exit 0, and `pyforge-herald-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-42` (FR-10.5). Restored on the evidence of `archive-v6/epics.md` line 1474, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-56 (FR-10.5; D6); AD-21 • flag-exempt: docs-only
+The entry covers `HERALD-REQ-42` (FR-10.5).

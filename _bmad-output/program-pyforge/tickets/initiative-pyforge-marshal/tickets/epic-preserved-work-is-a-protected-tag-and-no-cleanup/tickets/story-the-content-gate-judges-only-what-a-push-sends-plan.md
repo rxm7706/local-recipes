@@ -10,7 +10,6 @@ review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-a-preserve-reaches-origin-only-through-the-conte-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-legacy-refs-are-promoted-and-attempt-preserve-le-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-every-preserve-reader-sees-preserve-tags-and-ori-plan.md
@@ -27,7 +26,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/preserve.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py
-  - scripts/legacy_preserve_promote.py
   - scripts/worktree_sweep.py
 declared_low_risk: false
 ---
@@ -62,10 +60,8 @@ an earlier commit added. Line numbers are at `d287eceb0a`.
   `preserve_refs.py` is not an option.
 - **The remedy text.** `MRS-STATUS-016` (`pyforge-marshal/src/pyforge/marshal/cli/status.py:1311`) says "push each
   with `marshal preserve push`", a verb that refuses while the flag is off.
-- **The operator's push path.** `push_reviewed_rows` (`scripts/legacy_preserve_promote.py:495`) counts every
-  `pushed=True` against the per-run cap of 20. A tag already on `origin` comes back `pushed=True`, so a second run
-  re-counts the first 20 and refuses rows 21 to 27 with `push-cap-run`. A `PreserveGitError` from one row stops the
-  run.
+- A tag already on `origin` comes back `pushed=True`, so a second run re-counts the first 20 and refuses rows 21 to
+  27 with `push-cap-run`. A `PreserveGitError` from one row stops the run.
 
 **Approach:**
 1. **The process seam.** `PosixProcess` gains a concrete-only sibling method that writes bytes to a child's stdin and
@@ -108,8 +104,7 @@ an earlier commit added. Line numbers are at `d287eceb0a`.
    twin `origin` already lists. If `origin` cannot be read, it treats nothing as listed: each row's gate then refuses
    with the unreadable-remote finding, and nothing is pushed or counted. A `PreserveGitError` on one row is recorded
    as that row's refusal, and the run goes on.
-8. **The remedy.** `MRS-STATUS-016` names both push paths: `marshal preserve push` once `pyforge.marshal.preserve_refs`
-   is on, and `scripts/legacy_preserve_promote.py --push-reviewed` for a reviewed legacy twin. Status reads no flag.
+8. Status reads no flag.
 9. **The runbook.** `docs/how-to/purge-preserved-refs.md:21` describes the gate. It is updated to the sent set and the
    unreadable-remote refusal.
 
@@ -151,12 +146,8 @@ All tests use real git with a bare remote.
 - **AC8 — The process seam.** `test_process.py` covers the new bytes path: stdin is delivered, stdout comes back
   byte-exact (including non-UTF-8 bytes), and the timeout and launch-failure contracts raise `ProcessError` only.
   `run` without the new input still closes stdin.
-- **AC9 — The operator's push path.** In `tests/scripts/test_legacy_preserve_promote.py`, 25 reviewed rows, 3 already
-  on `origin`, push 20 in one run and the remaining 2 in a second. A row whose push raises `PreserveGitError` is
-  reported refused and the run continues.
-- **AC10 — Remedy text.** `MRS-STATUS-016`'s message names `marshal preserve push` with the flag it needs, and
-  `scripts/legacy_preserve_promote.py --push-reviewed`. A test in `tests/unit/test_status.py` asserts both. Today's
-  tests there assert only the code.
+- A row whose push raises `PreserveGitError` is reported refused and the run continues.
+- A test in `tests/unit/test_status.py` asserts both. Today's tests there assert only the code.
 - **AC11 — Mutation.** Each of these fails a named test:
   - judging the whole tree again instead of the sent set;
   - scanning only the tip tree's sent blobs;
@@ -216,7 +207,7 @@ All tests use real git with a bare remote.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234; AD-81). No CAP is minted, and no `SPEC.md` text
+- Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234; AD-81). No CAP is minted, and no the initiative ticket text
   changes.
 - Co-governors: `spec-pyforge-core` and `spec-pyforge-unifying-strategy` govern `preserve_refs.py`, `process.py` and
   their tests with `spec-pyforge-marshal`. Each memlog takes the surface reconcile when the code lands, with one scoped
@@ -231,9 +222,7 @@ All tests use real git with a bare remote.
   the marshal package, `scripts/**`, `tests/scripts/**`, `docs/how-to/**` and the Spec memlogs. This mint adds
   `src/shared/packages/pyforge-core/src/pyforge/core/process.py`.
 - After it lands (operator steps, not this story):
-  - Mark the manifest rows `reviewed`, then run
-    `pixi run -e pyforge-guild python scripts/legacy_preserve_promote.py --manifest-date 2026-10-22 --push-reviewed`
-    twice. The per-run cap is 20, and the manifest has 27 promotion rows.
+  - The per-run cap is 20, and the manifest has 27 promotion rows.
   - The two legacy sources, `archive/recover-scribe-1-3` and `archive/scribe-1-3-dangling-91d3571f`, are not
     manifest twins. Their twins `archive/tags/…` carry the same commits. They stay local, so the fleet check's archive
     count still lists them. `MRS-STATUS-016` counts only `preserve/*` and does not.
@@ -246,7 +235,6 @@ All tests use real git with a bare remote.
 
 **Run before the push (not dispatch gates):**
 - `pixi run --frozen -e pyforge-core pyforge-core-test` — expected: pass, with AC1–AC8's and AC11's tests.
-- `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_legacy_preserve_promote.py tests/scripts/test_worktree_sweep.py -q` — expected: pass, with AC9's tests.
 - `pixi run -e pyforge-guild pyforge-station-tests` — expected: pass (a `pyforge-core` change fires every station suite in CI).
 - AC11's six mutations — expected: each fails its named test. Restore each.
 - AC12's read-only script, from the story worktree — expected: exit 0, 0 refused, under 120 s.
@@ -259,7 +247,6 @@ All tests use real git with a bare remote.
 - AC12 (read-only, `.cursor/ac12-content-gate-live.py`): exit 0; `tags_checked=29` `refused=0` `elapsed_s=15.7`; `origin/main: 0 finding(s)`; every local-only preserve/archive tag `pass`.
 - `pixi run --frozen -e pyforge-core pyforge-core-test`: exit 0 (2563 passed).
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: exit 0 (13203 passed).
-- `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_legacy_preserve_promote.py tests/scripts/test_worktree_sweep.py -q`: exit 0.
 - `pixi run --frozen -e pyforge-guild lint-types`: exit 0.
 - `pixi run --frozen -e pyforge-guild python scripts/spec_surface_reconcile.py`: exit 0 (after memlog on `spec-pyforge-marshal`, `spec-pyforge-core`, `spec-pyforge-unifying-strategy`, and co-governor `spec-pyforge-doctor` for `docs/how-to/purge-preserved-refs.md`).
 - `pixi run --frozen -e pyforge-guild spec-surface-check`: exit 0.
@@ -280,7 +267,6 @@ All tests use real git with a bare remote.
 ## Auto Run Result
 
 - **Summary:** `run_content_gate` now judges the sent object set ( `rev-list --objects` minus `origin` heads/tags), batched `cat-file`, unreadable-remote refusal, tag/commit body scan; `PosixProcess.run_bytes` for stdin batch reads; `push_reviewed_rows` skips origin-listed twins and survives per-row git errors; `MRS-STATUS-016` names both push paths.
-- **Files:** `process.py`, `preserve_refs.py`, tests, `legacy_preserve_promote.py`, `status.py`, runbook, memlogs (see diff since `81f66ee411`).
 - **Review:** 0 patch / 0 defer / 0 reject (build-auto review pass 2026-10-25).
 - **Verification:** See `## Run results` above.
 - **Residual:** `pyforge-deps-test` atlas import pre-existing failure; operator still owns pushing 27 legacy twins.
@@ -321,21 +307,13 @@ All tests use real git with a bare remote.
   - nit: Story 103.1's stdio probe also writes to a child's stdin. Fixed: the second story to land reuses the first
     one's path (Approach 1).
 
-## Criteria from v6 epics.md (Story 87.19)
+## Criteria (Story 87.19)
 
 As the operator who asked to push the 29 preserve and archive tags that exist only locally, and saw the gate refuse 25 of them for content `origin` already holds,
 I want the content gate to judge the objects a push sends, not the whole snapshot,
 So that a clean preserve reaches `origin`, and a secret that an earlier unpushed commit added is still caught.
 
-**Type:** fix • **Effort:** M • **Deps:** S-87.15 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234); AD-81 • Dream 2026-10-25 (the content gate refuses what origin already holds) • operator ruling 2026-10-25 • **Flag:** none (`spec-feature-flag-governance` Q1, a fix; `pyforge.marshal.preserve_refs` stays off) • **Operator-gated:** every push
-**Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py` (`run_content_gate`, `push_preserve_ref`, a new `ContentGateReason`), `src/shared/packages/pyforge-core/src/pyforge/core/process.py` (a concrete-only bytes stdin/stdout path on `PosixProcess`; `ProcessPort` unchanged), their tests `test_preserve_refs.py` and `test_process.py`, `scripts/legacy_preserve_promote.py` (`push_reviewed_rows`) and `tests/scripts/test_legacy_preserve_promote.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py` (`MRS-STATUS-016`'s remedy) and `tests/unit/test_status.py`, `docs/how-to/purge-preserved-refs.md`, and the `spec-pyforge-marshal`, `spec-pyforge-core` and `spec-pyforge-unifying-strategy` memlogs
-**Spec:** `planning-artifacts/specs/spec-87-19-the-content-gate-judges-only-what-a-push-sends.md`
-**Given** `d287eceb0a`, where `run_content_gate` (`preserve_refs.py:578`) reads every blob in the tagged commit's tree with two `git` processes per blob, so today's `origin/main` itself returns 13 findings (three slide decks over the cap and synthetic strings in test fixtures and two story specs, all public) and 25 of the 29 local-only tags are refused, while a blob that an intermediate unpushed commit added and the tip removed is never read; `PosixProcess.run` closes stdin and decodes text, so no batched `git cat-file` read can run through it; and a second `--push-reviewed` run re-counts rows already pushed
-**When** the gate reads `git ls-remote <remote> 'refs/heads/*' 'refs/tags/*'` once with a timeout and judges `git rev-list --objects --ignore-missing --stdin <commit>` with the listed shas excluded, reading sent objects through one `cat-file --batch-check` and one `cat-file --batch` on a new bytes path of `PosixProcess`
-**Then** a preserve that adds only clean content on top of public files passes and is pushed; a secret in an intermediate unpushed commit, in a blob reachable on the remote only from `refs/pull/*`, or in the tag or commit message is refused; a new blob over the cap, a new planted credential, a purge-listed ancestor and a purge-listed path are still refused; an unreadable or timed-out remote is a refusal with a new named reason
-**And** the gate's process count does not grow with the number of blobs or listed refs; `push_reviewed_rows` skips a row already on `origin` and survives one row's `PreserveGitError`; `MRS-STATUS-016` names `marshal preserve push` with the flag it needs and `scripts/legacy_preserve_promote.py --push-reviewed`; six mutations each fail a named test; a read-only run from the story worktree over `origin/main` and every tag `ls-remote` does not list refuses none in under 120 s and pushes nothing; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9689 (Story 87.19's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-fold-is-proven-complete-before-its-file-moves/tickets/story-a-fold-complete-check-proves-each-archived-dream-plan.md` (its status reads `done`).
 - The work that enforces the rule: `gather_fold_complete` in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` (the `fold-complete-check` task) fails an archived Dream whose long paragraphs are not in its station Dream, judged against `docs/governance/fold-complete-baseline.json`.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-11: Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing.
 

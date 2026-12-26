@@ -83,7 +83,7 @@ Status: done
 - `pixi run -e local-recipes fleet-picture` — live check: run once with the checkout intentionally left a few commits behind (or mock in a unit test) to confirm the new line appears
 - `pixi run -e local-recipes python -m pytest tests/scripts/ -k fleet_picture -q` — new/existing tests pass
 
-## Criteria from v6 epics.md (Story 20.12)
+## Criteria (Story 20.12)
 
 **Type:** feature • **Effort:** S • **Deps:** none • **FR/AD:** FR-188 lineage (extends 20.1's staleness-detection family) — incident 2026-09-10
 **Note:** found live 2026-09-10 running concurrent multi-station dispatch campaigns: Marshal's
@@ -108,6 +108,6 @@ failure (network error, no `origin` remote, detached HEAD) — the same fault-to
 `loop_home_staleness()` already uses, never a hard failure of the read-only, never-gating report
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-38` (FR-188). Restored: `MARSHL-REQ-38` from `archive-v6/epics.md` line 3436 (Story 20.12's `**FR/AD:**` line: `FR-188`).
+The entry covers `MARSHL-REQ-38` (FR-188).

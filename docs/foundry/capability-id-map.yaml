@@ -9,9 +9,10 @@
 # that initiative (`.` beside the ticket where the initiative folds one Spec), the qualifiers the estate cited it by
 # before the move, and the prefix of its capability-ledger row ids.
 #
-# `capabilities` is written by `scripts/bmad_v7_fold.py`, one row per capability the fold carried: its prefixed id,
-# its Spec and number, each form the estate cited it by before the move, its capability-ledger row, its handle and
-# its dated marker. Story 164.10 adds the rows of the four governance Specs.
+# `capabilities` holds one row per capability: its prefixed id, its Spec and number, its initiative, its
+# capability-ledger row, each form a citation may name it by, its handle, its dated marker and its provenance.
+# `scripts/capability_id_map.py` is its one writer: `--append-row` adds a new capability's row, `--ship` moves a marker
+# from ready to shipped.
 schema: "pyforge.capability-id-map/v1"
 prefixes:
   - prefix: "ATLAS"
@@ -173,10 +174,10 @@ prefixes:
     ledger_prefix: "pyforge-charter"
     folded_by: "steward:164.10"
 
-# `dated_forms`: forms a dated record cites that no row's `cited_as` can carry (a form there makes the fold's
-# `--repair` rewrite the dated records that hold it). Derived, never typed, by
+# `dated_forms`: forms a dated record cites that no row's `cited_as` carries: `cited_as` holds the forms a rewrite
+# of citations replaces, and a dated record is not rewritten. Derived, never typed, by
 # `python scripts/ad_citation_check.py --write-dated-forms` from the remode table's "The Unifying rename";
-# `--repair` ignores this key and `write_map` keeps it with the rest of the head (marshal Story 139.19).
+# `scripts/ad_citation_check.py` reads each as the id it names (marshal Story 139.19).
 dated_forms:
   - form: "pap:CAP-7"
     id: "UNIFY-CAP-7"
@@ -5907,7 +5908,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-68"
     cited_as: ["spec-pyforge-marshal CAP-68", "spec-pyforge-marshal:CAP-68", "pyforge-marshal:CAP-68", "spec-bmad-output-hygiene CAP-2"]
-    handle: "hollow `sprint-status.yaml` archival"
+    handle: "hollow `tickets.toml` archival"
     marker: "(shipped 2026-09-16)"
     provenance: "spec-bmad-output-hygiene CAP-2"
   - id: "MARSHL-CAP-69"
@@ -6330,7 +6331,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-115"
     cited_as: ["spec-pyforge-marshal CAP-115", "spec-pyforge-marshal:CAP-115", "pyforge-marshal:CAP-115", "spec-genesis-installer-name-retirement CAP-1"]
-    handle: "One combined epics.md (Epic 1-12), no separate epics-genesis-installer.md"
+    handle: "One combined tickets.toml (Epic 1-12), no separate epics-genesis-installer.md"
     marker: "(shipped 2026-09-16)"
     provenance: "spec-genesis-installer-name-retirement CAP-1"
   - id: "MARSHL-CAP-116"

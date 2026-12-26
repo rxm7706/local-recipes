@@ -67,14 +67,6 @@ def test_seed_claude_consent_keeps_the_default_root_under_an_override(home, tmp_
     assert _load("seed_claude_consent").LOOP_ROOT == home / ".bmad-loops"
 
 
-def test_fleet_scan_discovers_a_home_under_the_override(home, tmp_path, monkeypatch):
-    override = tmp_path / "homes"
-    (override / "pyforge-zeta" / ".bmad-loop").mkdir(parents=True)
-    monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(override))
-    homes = _load("fleet_scan")._discover_loop_homes()
-    assert override / "pyforge-zeta" in homes.values()
-
-
 def test_worktree_sweep_maps_a_home_under_the_resolved_root_to_its_station(home, tmp_path, monkeypatch):
     override = tmp_path / "homes"
     monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(override))

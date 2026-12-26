@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,19 +10,19 @@ covers = ["MARSHL-CAP-45"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-1-teas-workflows-produce-every-stations-test-architecture"
+ledger_key = "31-1-teas-workflows-produce-every-stations-test-architecture"
 
 [[entry]]
 id = 2
 type = "story"
 title = "The generator, its meta-tests and its pixi tasks retire behind the equivalence check"
-description = "`pyforge-marshal-test` is green, `detectors-ci` is green, `architecture-bmad-infra.md` glosses FR-129/FR-132 as \"retired 2026-xx-xx behind TEA (Story 31.2)\", and the CAP-5 story-id drift the `--check` task guarded is re-expressed as a TEA `bmad-testarch-trace` run or an explicit accepted loss recorded in the era-alignment memlog"
-verify = "`pyforge-marshal-test` is green, `detectors-ci` is green, `architecture-bmad-infra.md` glosses FR-129/FR-132 as \"retired 2026-xx-xx behind TEA (Story 31.2)\", and the CAP-5 story-id drift the `--check` task guarded is re-expressed as a TEA `bmad-testarch-trace` run or an explicit accepted loss recorded in the era-alignment memlog"
+description = "`pyforge-marshal-test` is green, `detectors-ci` is green, `architecture-bmad-infra.md` glosses FR-129/FR-132 as \"retired 2026-xx-xx behind TEA (Story 31.2)\", and the CAP-5 story-id drift the `--check` task guarded is re-expressed as a TEA `bmad-tea-trace` run or an explicit accepted loss recorded in the era-alignment memlog"
+verify = "`pyforge-marshal-test` is green, `detectors-ci` is green, `architecture-bmad-infra.md` glosses FR-129/FR-132 as \"retired 2026-xx-xx behind TEA (Story 31.2)\", and the CAP-5 story-id drift the `--check` task guarded is re-expressed as a TEA `bmad-tea-trace` run or an explicit accepted loss recorded in the era-alignment memlog"
 covers = []
 after = ["31.1"]
 hitl = false
 risk = "low"
-v6_key = "31-2-the-generator-its-meta-tests-and-its-pixi-tasks-retire-behind-the-equivalence-check"
+ledger_key = "31-2-the-generator-its-meta-tests-and-its-pixi-tasks-retire-behind-the-equivalence-check"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-3-tea-test-review-is-a-marshal-review-lens"
+ledger_key = "31-3-tea-test-review-is-a-marshal-review-lens"
 
 [[entry]]
 id = 4
@@ -46,19 +46,19 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-4-every-in-place-edited-installer-owned-file-is-governed-by-a-marshal-spec-surface"
+ledger_key = "31-4-every-in-place-edited-installer-owned-file-is-governed-by-a-marshal-spec-surface"
 
 [[entry]]
 id = 5
 type = "story"
 title = "Loop-home readiness is defined for the cutover flip"
-description = "it names what a re-provisioned home must contain after the flip (remote, `pyforge.toml` name, rendered policy naming `bmad-build-auto`, relays refreshed, no in-flight run), the check that proves it (`marshal homes --json` fields or `bmad-loop validate`), and who runs it (attended, steward 44.12's flip); `DW-CC-2026-09-04-1`'s \"residue to retire\" wording is reconciled with it"
-verify = "it names what a re-provisioned home must contain after the flip (remote, `pyforge.toml` name, rendered policy naming `bmad-build-auto`, relays refreshed, no in-flight run), the check that proves it (`marshal homes --json` fields or `bmad-loop validate`), and who runs it (attended, steward 44.12's flip); `DW-CC-2026-09-04-1`'s \"residue to retire\" wording is reconciled with it"
+description = "it names what a re-provisioned home must contain after the flip (remote, `pyforge.toml` name, rendered policy naming `bmad-agent-dev`, relays refreshed, no in-flight run), the check that proves it (`marshal homes --json` fields or `bmad-loop validate`), and who runs it (attended, steward 44.12's flip); `DW-CC-2026-09-04-1`'s \"residue to retire\" wording is reconciled with it"
+verify = "it names what a re-provisioned home must contain after the flip (remote, `pyforge.toml` name, rendered policy naming `bmad-agent-dev`, relays refreshed, no in-flight run), the check that proves it (`marshal homes --json` fields or `bmad-loop validate`), and who runs it (attended, steward 44.12's flip); `DW-CC-2026-09-04-1`'s \"residue to retire\" wording is reconciled with it"
 covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-5-loop-home-readiness-is-defined-for-the-cutover-flip"
+ledger_key = "31-5-loop-home-readiness-is-defined-for-the-cutover-flip"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-6-bmad-os-gh-triage-and-multi-repo-git-ops-are-marshal-wielded"
+ledger_key = "31-6-bmad-os-gh-triage-and-multi-repo-git-ops-are-marshal-wielded"

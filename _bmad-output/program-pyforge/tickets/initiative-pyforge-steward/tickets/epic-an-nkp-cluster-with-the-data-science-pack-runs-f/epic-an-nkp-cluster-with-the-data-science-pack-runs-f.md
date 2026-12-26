@@ -45,4 +45,3 @@ Minted 2026-10-31 from the station Dream's section of the same date (Nebari host
 
 ## Notes
 
-- Converted from v6 `## Epic 118` (ledger key `epic-118`: in-progress).

@@ -41,4 +41,3 @@ Minted 2026-09-15 from `docs/dreams/work-passports-dated-extracts.md` after the 
 
 ## Notes
 
-- Converted from v6 `## Epic 61` (ledger key `epic-61`: done).

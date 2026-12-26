@@ -80,7 +80,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-261` (a).
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py` (the prompt constant), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py` and `cli/dispatch.py` (the derived guard appended to the effective verify commands), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py::check_spec_binding` (implicit derived guard), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (the shared constant only; rendering unchanged), tests in `tests/unit/`.
 Ledger key: `53-1-the-dispatched-session-is-told-and-gated-like-a-loop-session`.
-Minted 2026-09-20 from `epics.md` so `marshal factory dispatch` can resolve this file; next marshal slot.
 
 ## Verification
 
@@ -130,7 +129,7 @@ Minted 2026-09-20 from `epics.md` so `marshal factory dispatch` can resolve this
 
 **Residual risks:** the deferred `reclassify_pre_existing_gate_findings` gap (above) remains: a dispatch session whose own drift is entirely on non-`.py` governed files, occurring alongside an unrelated pre-existing `.py` drift elsewhere in the repo, could still land with its own drift silently downgraded to WARN. `main`'s own `spec-surface-check` CI gate is an independent backstop that would still catch the residual drift after landing.
 
-## Criteria from v6 epics.md (Story 53.1)
+## Criteria (Story 53.1)
 
 As a fleet operator dispatching a story,
 I want the session to be told it must name every governed path it changes (and cite a repo path on every deferral), and to have the S-13.7 surface guard in its own verification,

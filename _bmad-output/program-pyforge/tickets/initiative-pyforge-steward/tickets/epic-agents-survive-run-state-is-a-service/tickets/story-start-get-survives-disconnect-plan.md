@@ -119,7 +119,7 @@ Status: done
 
 **Residual risks:** Replica proof is a second DB connection, not a second Deployment. Production runner is registered on first atlas MCP ASGI build; tests inject a dummy runner.
 
-## Criteria from v6 epics.md (Story 21.3)
+## Criteria (Story 21.3)
 
 As an autonomous agent,
 I want a multi-minute operation to return a handle immediately and be fetchable after a drop,
@@ -131,8 +131,8 @@ So that a 30s idle timeout does not lose the work.
 **And** `get_*` succeeds on a different replica; possession of the handle without the assertion is refused
 **And** handles are opaque, high-entropy, and TTL'd; progress notifications / sticky sessions / stream replay are not the survival mechanism
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 1771, the archived Story 21.3's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-4 / canopy:FR-12 • canopy:AD-6, canopy:AD-12
+The entry covers `UNIFY-CAP-4`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-12` (FR-12), which its entry covers. The entry's `covers` carries it since the conversion.

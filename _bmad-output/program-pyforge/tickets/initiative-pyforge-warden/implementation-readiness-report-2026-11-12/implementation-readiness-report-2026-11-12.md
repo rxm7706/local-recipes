@@ -6,7 +6,7 @@ updated: '2026-11-12'
 status: final
 type: implementation-readiness
 gate: PASS
-scope: 'The readiness gate of bmad-sprint-planning (references/readiness-gate.md), run for readiness only (no tracking generated, no ledger or feed written) over warden''s planning chain after Story 25.2 re-stamped the brief, PRD, spine and epics and rendered CAP-28''s marker. Written by Story 25.2''s close step; it replaces the 2026-08-10 report as warden''s current gate.'
+scope: 'The readiness gate of bmad-agent-po (references/readiness-gate.md), run for readiness only (no tracking generated, no ledger or feed written) over warden''s planning chain after Story 25.2 re-stamped the brief, PRD, spine and epics and rendered CAP-28''s marker. Written by Story 25.2''s close step; it replaces the 2026-08-10 report as warden''s current gate.'
 ---
 
 # Warden — implementation readiness, 2026-11-12
@@ -22,13 +22,12 @@ dated entry on the station Dream. The concerns below are recorded with owners an
 
 | Artifact | Path (under `planning-artifacts/` unless noted) | Date |
 |---|---|---|
-| Dream | `docs/dreams/pyforge-warden.md` (`status: specified`; *What is real* points at the ledger for counts and at `archive/docs/specs/pyforge-warden.md` for the legacy intake) | Realization log through 2026-11-10 |
 | Research | `../research/cutover-readiness-audit-2026-11-10.md` (newest of the station's research) | 2026-11-10 |
 | Brief | `../brief-pyforge-warden-2026-07-25/brief-pyforge-warden-2026-07-25.md` | 2026-11-12 |
 | Spec | `../initiative-pyforge-warden.md` (spec-pyforge-warden:WARDEN-CAP-1 to WARDEN-CAP-29, all 29 `shipped`; WARDEN-CAP-28 since 2026-11-11) with `verdict-contract.md`, `axes.md`, `extraction-contract.md`, `glossary.md`, `contract.md` and `proof-map.md` | 2026-11-12 |
 | PRD | `../prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md` (FR-1..FR-50, FR-51 next free; every FR and NFR line cites a defined capability) | 2026-11-12 |
 | Architecture | `../architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md` (module tree re-drawn as built; no numbered AD, row DW-warden-cutover-2026-11-10-7) | 2026-11-12 |
-| Epics | `epics.md` (Epics 1 to 27; 84 `### Story` headings and 26 `## Epic` headings, each with its ledger key) | 2026-11-12 |
+| Epics | `tickets.toml` (Epics 1 to 27; 84 `### Story` headings and 26 `## Epic` headings, each with its ledger key) | 2026-11-12 |
 | Story specs | `specs/spec-<epic>-<story>-*.md`, one per story of Epics 25 to 27 | 2026-11-10 |
 | Test architecture | `test-architecture.md` (regenerated 2026-11-12: 84 stories, 89 test files) | 2026-11-12 |
 | Retro | `../retros/retro-pyforge-warden-2026-11-12.md` (Epics 25 to 27) | 2026-11-12 |

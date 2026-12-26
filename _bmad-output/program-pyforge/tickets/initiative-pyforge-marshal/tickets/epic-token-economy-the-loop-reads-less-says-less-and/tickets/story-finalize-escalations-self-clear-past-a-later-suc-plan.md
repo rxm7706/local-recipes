@@ -84,7 +84,7 @@ Status: done
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test -- -k "finalize_escalation or gather_fleet_finalize"` — expected: all pass, including the two new matrix cases
 - `pixi run -e pyforge-marshal marshal status --project pyforge-marshal --format json` — expected: no `33.2` reference anywhere in the output
 
-## Criteria from v6 epics.md (Story 28.25)
+## Criteria (Story 28.25)
 
 As a marshal operator,
 I want a station's finalize-escalation report to reflect its newest dispatch run, not any past failure buried in history,

@@ -26,9 +26,8 @@ from pyforge.testing_kit.flags import flag_states, flagd_tree
 
 from pyforge import marshal as marshal_package
 from pyforge.marshal.adapters.fs_local import LocalFs
-from pyforge.marshal.adapters.harness_bmadloop import HarnessError
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
-from pyforge.marshal.cli import spin as spin_module
+from pyforge.marshal.cli import loop_run as loop_run_module
 from pyforge.marshal.cli import status as status_cli
 from pyforge.marshal.core import status
 from pyforge.marshal.core.identity import normalize, render_merge_subject
@@ -73,7 +72,6 @@ def _home(
     *,
     path: Path = Path("/loop-homes/acme"),
     branch: str = "loop/acme",
-    marker: str | None = None,
     symlink: Path | None = None,
     tier3_local: Path | None = None,
     tier3_canonical: Path = _CANONICAL,
@@ -83,7 +81,6 @@ def _home(
     return status.HomeFacts(
         path=path,
         branch=branch,
-        marker_text=marker,
         symlink_target=symlink,
         tier3_local_realpath=tier3_local,
         tier3_canonical_realpath=tier3_canonical,
@@ -96,14 +93,12 @@ def _main(
     *,
     path: Path = Path("/repo"),
     branch: str | None = "main",
-    marker: str | None = None,
     symlink: Path | None = None,
     link_occupied: bool = False,
 ) -> status.MainCheckoutFacts:
     return status.MainCheckoutFacts(
         path=path,
         branch=branch,
-        marker_text=marker,
         symlink_target=symlink,
         link_occupied=link_occupied,
     )
@@ -120,7 +115,6 @@ def test_home_facts_rejects_a_non_loop_branch():
         status.HomeFacts(
             path=Path("/x"),
             branch="main",
-            marker_text=None,
             symlink_target=None,
             tier3_local_realpath=None,
             tier3_canonical_realpath=Path("/y"),
@@ -136,16 +130,14 @@ def test_two_clean_homes_are_not_desynced():
     acme = _home(
         path=Path("/loop-homes/acme"),
         branch="loop/acme",
-        marker="acme\n",
-        symlink=Path("projects/acme/planning-artifacts"),
+        symlink=Path("projects/acme/implementation-artifacts"),
         tier3_local=acme_canonical,
         tier3_canonical=acme_canonical,
     )
     beta = _home(
         path=Path("/loop-homes/beta"),
         branch="loop/beta",
-        marker="beta\n",
-        symlink=Path("projects/beta/planning-artifacts"),
+        symlink=Path("projects/beta/implementation-artifacts"),
         tier3_local=beta_canonical,
         tier3_canonical=beta_canonical,
     )
@@ -157,37 +149,14 @@ def test_two_clean_homes_are_not_desynced():
     assert [row["active_project"] for row in result.homes] == ["acme", "beta"]
 
 
-# --- marker/symlink desync: MRS-HOMES-001 -----------------------------------------
+# --- the link against the home's own branch: MRS-HOMES-001 -----------------------
 
 
-def test_home_marker_symlink_desync_reports_mrs_homes_001():
-    home = _home(
-        marker="other-project\n",
-        symlink=Path("projects/yet-another/planning-artifacts"),
-        tier3_local=_CANONICAL,
-    )
-    result = status.evaluate_homes((home,), _CLEAN_MAIN)
-    assert len(result.findings) == 1
-    finding = result.findings[0]
-    assert finding.code == "MRS-HOMES-001"
-    assert finding.severity is Severity.ERROR
-    assert str(home.path) in finding.path
-    assert "other-project" in finding.message
-    assert "yet-another" in finding.message
-    assert result.homes[0]["desynced"] is True
-
-
-# --- the blind spot: agrees with itself but not its own branch --------------------
-
-
-def test_home_agrees_with_itself_but_not_branch_reports_mrs_homes_001():
-    """Closes the deferred-work blind spot: MRS-INIT-003's own two-way check
-    would treat this as clean (marker == symlink), but the home's directory
-    is keyed by loop/bar, not the foo both agree on."""
+def test_a_link_that_names_another_project_than_the_branch_reports_mrs_homes_001():
+    """The home's directory is keyed by loop/bar; its link names foo."""
     home = _home(
         branch="loop/bar",
-        marker="foo\n",
-        symlink=Path("projects/foo/planning-artifacts"),
+        symlink=Path("projects/foo/implementation-artifacts"),
         tier3_local=_CANONICAL,
     )
     result = status.evaluate_homes((home,), _CLEAN_MAIN)
@@ -197,50 +166,26 @@ def test_home_agrees_with_itself_but_not_branch_reports_mrs_homes_001():
     assert "foo" in finding.message
     assert "bar" in finding.message
     row = result.homes[0]
-    assert row["slug"] == "bar"  # branch-derived, never the marker/symlink value
+    assert row["slug"] == "bar"  # branch-derived, never the link's value
     assert row["active_project"] == "foo"
     assert row["desynced"] is True
 
 
-def test_marker_alone_present_and_matching_branch_is_not_a_violation():
-    """A legitimately partial provision (interrupted before the symlink
-    step) always agrees with the branch by construction -- not a violation."""
-    home = _home(marker="acme\n", symlink=None, tier3_local=None)
-    result = status.evaluate_homes((home,), _CLEAN_MAIN)
-    assert result.findings == ()
-    row = result.homes[0]
-    assert row["active_project"] == "acme"
-    assert row["desynced"] is False
-
-
-def test_marker_alone_present_and_disagreeing_with_branch_is_a_violation():
-    """Unlike MRS-INIT-003's own two-way rule (which requires BOTH marker
-    and symlink present before comparing), the branch is ALWAYS known, so a
-    single divergent field is itself real evidence of tampering."""
-    home = _home(branch="loop/acme", marker="rogue\n", symlink=None, tier3_local=None)
-    result = status.evaluate_homes((home,), _CLEAN_MAIN)
-    assert len(result.findings) == 1
-    assert result.findings[0].code == "MRS-HOMES-001"
-    assert "rogue" in result.findings[0].message
-    assert result.homes[0]["desynced"] is True
-
-
 def test_unrecognized_symlink_shape_is_a_violation():
     """Ported from cli/init.py's own MRS-INIT-003: a symlink target that
-    EXISTS but doesn't parse as projects/<slug>/planning-artifacts is
+    EXISTS but doesn't parse as projects/<slug>/implementation-artifacts is
     evidence of hand configuration, reported on its own."""
-    home = _home(marker=None, symlink=Path("/somewhere/else"), tier3_local=None)
+    home = _home(symlink=Path("/somewhere/else"), tier3_local=None)
     result = status.evaluate_homes((home,), _CLEAN_MAIN)
     assert len(result.findings) == 1
     assert result.findings[0].code == "MRS-HOMES-001"
     assert "unrecognized" in result.findings[0].message
 
 
-def test_occupied_planning_artifacts_is_a_violation():
-    """A real (non-symlink) occupant at the planning-artifacts path is one
-    step further gone than an unrecognized symlink target -- previously it
-    read as benign absence (review finding)."""
-    home = _home(marker="acme\n", symlink=None, link_occupied=True, tier3_local=None)
+def test_an_occupied_link_path_is_a_violation():
+    """A real (non-symlink) occupant at the implementation-artifacts path is one
+    step further gone than an unrecognized symlink target (review finding)."""
+    home = _home(symlink=None, link_occupied=True, tier3_local=None)
     result = status.evaluate_homes((home,), _CLEAN_MAIN)
     assert len(result.findings) == 1
     assert result.findings[0].code == "MRS-HOMES-001"
@@ -248,31 +193,12 @@ def test_occupied_planning_artifacts_is_a_violation():
     assert result.homes[0]["desynced"] is True
 
 
-def test_all_three_slugs_disagreeing_names_every_pair():
-    """The multi-corruption case (review finding): with marker, symlink,
-    and branch all pairwise disagreeing, the finding must name EVERY
-    disagreeing value, not just the first pair."""
-    home = _home(
-        branch="loop/zeta",
-        marker="alpha\n",
-        symlink=Path("projects/beta/planning-artifacts"),
-        tier3_local=None,
-    )
-    result = status.evaluate_homes((home,), _CLEAN_MAIN)
-    assert len(result.findings) == 1
-    message = result.findings[0].message
-    assert "alpha" in message
-    assert "beta" in message
-    assert "zeta" in message
-
-
 # --- Tier-3 realpath mismatch: MRS-HOMES-002 --------------------------------------
 
 
 def test_tier3_realpath_mismatch_reports_mrs_homes_002():
     home = _home(
-        marker="acme\n",
-        symlink=Path("projects/acme/planning-artifacts"),
+        symlink=Path("projects/acme/implementation-artifacts"),
         tier3_local=Path("/somewhere/else"),
         tier3_canonical=_CANONICAL,
     )
@@ -287,8 +213,7 @@ def test_tier3_realpath_mismatch_reports_mrs_homes_002():
 
 def test_tier3_and_slug_mismatch_both_fire_independently():
     home = _home(
-        marker="other\n",
-        symlink=Path("projects/yet-another/planning-artifacts"),
+        symlink=Path("projects/yet-another/implementation-artifacts"),
         tier3_local=Path("/somewhere/else"),
         tier3_canonical=_CANONICAL,
     )
@@ -299,7 +224,7 @@ def test_tier3_and_slug_mismatch_both_fire_independently():
 
 
 def test_unprovisioned_tier3_backlink_is_not_a_violation():
-    home = _home(marker="acme\n", symlink=Path("projects/acme/planning-artifacts"), tier3_local=None)
+    home = _home(symlink=Path("projects/acme/implementation-artifacts"), tier3_local=None)
     result = status.evaluate_homes((home,), _CLEAN_MAIN)
     assert result.findings == ()
     assert result.homes[0]["desynced"] is False
@@ -310,8 +235,7 @@ def test_backlink_dangling_at_the_canonical_path_is_a_violation():
     itself is gone (review finding: previously blessed as clean) -- marshal
     init's own convergence check has always required is_dir(canonical)."""
     home = _home(
-        marker="acme\n",
-        symlink=Path("projects/acme/planning-artifacts"),
+        symlink=Path("projects/acme/implementation-artifacts"),
         tier3_local=_CANONICAL,
         tier3_canonical=_CANONICAL,
         tier3_canonical_is_dir=False,
@@ -329,8 +253,7 @@ def test_missing_canonical_store_without_a_backlink_is_not_a_violation():
     an unprovisioned home whose canonical store also doesn't exist yet is
     still just 'never provisioned'."""
     home = _home(
-        marker="acme\n",
-        symlink=Path("projects/acme/planning-artifacts"),
+        symlink=Path("projects/acme/implementation-artifacts"),
         tier3_local=None,
         tier3_canonical_is_dir=False,
     )
@@ -339,12 +262,12 @@ def test_missing_canonical_store_without_a_backlink_is_not_a_violation():
     assert result.homes[0]["desynced"] is False
 
 
-# --- main checkout: two-way check, same code --------------------------------------
+# --- main checkout: the link's shape, same code --------------------------------------
 
 
-def test_main_checkout_desync_reports_mrs_homes_001_naming_main():
-    main = _main(marker="other\n", symlink=Path("projects/elsewhere/planning-artifacts"))
-    home = _home(marker="acme\n", symlink=Path("projects/acme/planning-artifacts"), tier3_local=_CANONICAL)
+def test_an_unshaped_link_in_the_main_checkout_reports_mrs_homes_001_naming_main():
+    main = _main(symlink=Path("/somewhere/else"))
+    home = _home(symlink=Path("projects/acme/implementation-artifacts"), tier3_local=_CANONICAL)
     result = status.evaluate_homes((home,), main)
     assert len(result.findings) == 1
     finding = result.findings[0]
@@ -356,8 +279,8 @@ def test_main_checkout_desync_reports_mrs_homes_001_naming_main():
 
 
 def test_main_checkout_untouched_is_self_consistent():
-    """'Untouched' == both absent, matching the spec's own framing: there is
-    no stored baseline, only self-consistency at invocation time."""
+    """'Untouched' == no link: there is no stored baseline, only the link's own
+    shape at invocation time."""
     result = status.evaluate_homes((), _CLEAN_MAIN)
     assert result.findings == ()
     assert result.main_checkout == {
@@ -369,21 +292,11 @@ def test_main_checkout_untouched_is_self_consistent():
     }
 
 
-def test_main_checkout_marker_alone_present_is_not_a_violation():
-    """The main checkout has no branch-derived third leg -- a single
-    present field is a benign partial state, exactly MRS-INIT-003's own
-    two-way rule."""
-    main = _main(marker="acme\n", symlink=None)
-    result = status.evaluate_homes((), main)
-    assert result.findings == ()
-    assert result.main_checkout["desynced"] is False
-
-
-def test_main_checkout_occupied_planning_artifacts_is_a_violation():
+def test_an_occupied_link_path_in_the_main_checkout_is_a_violation():
     """Same occupancy rule as a home's (review finding): a real directory
-    materialized at the main checkout's planning-artifacts path is named,
+    materialized at the main checkout's implementation-artifacts path is named,
     never read as 'symlink absent'."""
-    main = _main(marker=None, symlink=None, link_occupied=True)
+    main = _main(symlink=None, link_occupied=True)
     result = status.evaluate_homes((), main)
     assert len(result.findings) == 1
     finding = result.findings[0]
@@ -403,7 +316,7 @@ def test_zero_homes_reports_empty_homes_and_the_main_checkout():
 
 
 def test_one_home_reports_a_single_row():
-    home = _home(marker="acme\n", symlink=Path("projects/acme/planning-artifacts"), tier3_local=_CANONICAL)
+    home = _home(symlink=Path("projects/acme/implementation-artifacts"), tier3_local=_CANONICAL)
     result = status.evaluate_homes((home,), _CLEAN_MAIN)
     assert len(result.homes) == 1
     assert result.findings == ()
@@ -416,11 +329,10 @@ def test_findings_are_ordered_homes_then_main_checkout():
     desynced_home = _home(
         path=Path("/loop-homes/acme"),
         branch="loop/acme",
-        marker="other\n",
-        symlink=Path("projects/yet-another/planning-artifacts"),
+        symlink=Path("projects/yet-another/implementation-artifacts"),
         tier3_local=_CANONICAL,
     )
-    desynced_main = _main(marker="x\n", symlink=Path("projects/y/planning-artifacts"))
+    desynced_main = _main(symlink=Path("/somewhere/else"))
     result = status.evaluate_homes((desynced_home,), desynced_main)
     assert [f.path for f in result.findings] == [
         str(desynced_home.path),
@@ -433,14 +345,7 @@ def test_findings_are_ordered_homes_then_main_checkout():
 # explains WHY they are duplicated rather than imported -- core/ never
 # imports from cli/). A silent divergence between the two would make
 # `marshal homes` and `marshal init` disagree about what counts as a valid
-# symlink/marker shape (review finding: no test previously proved this).
-
-
-def test_slug_from_marker_matches_cli_init_copy():
-    from pyforge.marshal.cli import init as init_cli
-
-    for value in (None, "", "  ", "acme", "  acme  \n", "acme\n"):
-        assert status._slug_from_marker(value) == init_cli._slug_from_marker(value)
+# symlink shape (review finding: no test previously proved this).
 
 
 def test_slug_from_symlink_target_matches_cli_init_copy():
@@ -448,11 +353,11 @@ def test_slug_from_symlink_target_matches_cli_init_copy():
 
     for target in (
         None,
-        Path("projects/acme/planning-artifacts"),
-        Path("/absolute/projects/acme/planning-artifacts"),
+        Path("projects/acme/implementation-artifacts"),
+        Path("/absolute/projects/acme/implementation-artifacts"),
         Path("projects/acme/other-artifacts"),
         Path("wrong/depth"),
-        Path("projects/acme/nested/planning-artifacts"),
+        Path("projects/acme/nested/implementation-artifacts"),
     ):
         assert status._slug_from_symlink_target(target) == init_cli._slug_from_symlink_target(target)
 
@@ -656,7 +561,7 @@ class TestDeriveHomeState:
 
     def test_parked_plus_finished_is_awaiting_operator_not_stopped(self):
         """Matrix row 'Parked + finished': the confirm is the next action,
-        not a re-spin -- the park outranks `stopped`."""
+        not a new run -- the park outranks `stopped`."""
         state = status.derive_home_state(
             finished=True,
             paused_stage=None,
@@ -890,7 +795,7 @@ class TestBuildFleetRow:
 
     def test_missing_spec_escalation_overrides_idle_with_awaiting_operator(self):
         """Story 28.19: remaining backlog + MRS-DISP-005 must not read idle."""
-        spec_glob = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-39-4-*.md"
+        spec_glob = "_bmad-output/projects/pyforge-marshal/specs/spec-39-4-*.md"
         facts = status.FleetHomeFacts(
             slug="pyforge-marshal",
             branch="loop/pyforge-marshal",
@@ -1450,8 +1355,7 @@ class TestSortFleetRows:
 
 
 # =============================================================================
-# Story 5.4: `core.status.reconcile_plans_vs_git` (the ledger's before marshal
-# Story 139.18) -- pure comparison core (AD-4), driven entirely by plain `frozenset[str]` args, no ports/I/O.
+# Story 5.4: `core.status.reconcile_plans_vs_git` -- pure comparison core (AD-4), driven entirely by plain `frozenset[str]` args, no ports/I/O.
 # =============================================================================
 
 
@@ -1494,258 +1398,8 @@ class TestReconcilePlansVsGit:
 # `core.status.not_loop_native_completions`/`render_ledger_advancements` --
 # pure, no I/O, no fixtures touching disk or git; every input is a plain
 # value. Reported label is `"not-loop-native"` (Spec Change Log,
-# 2026-08-12), never `"bmad-quick-dev"`.
+# 2026-08-12), never a build skill's name.
 # =============================================================================
-
-
-class TestNotLoopNativeCompletions:
-    """``not_loop_native_candidates`` models the CALLER's own already-
-    computed `(corroborated_keys & full_merged_keys) - marshal_native_keys`
-    difference (review fix, 2026-08-12, low-severity: this function's
-    signature was narrowed to take that already-computed set directly
-    instead of re-deriving it -- closing a two-places-compute-the-same-
-    thing desync risk; see `cli/deploy.py::run_reconcile_completions`,
-    which computes it exactly once and passes the same value to both this
-    function and its own `MRS-DEPLOY-026` finding). Eligibility now also
-    requires the row's CURRENT status be literally `backlog` (review fix,
-    2026-08-12, medium-severity: `blocked`/`in-progress`/`optional` must
-    never be silently force-advanced), so the signature takes
-    `ledger_backlog_keys` -- already-filtered to that one status -- rather
-    than the two `ledger_done_keys`/`ledger_all_keys` sets this function
-    used to take."""
-
-    def test_corroborated_non_native_key_at_backlog_is_advanced(self):
-        """The headline case: a not-loop-native-completed story present in
-        the caller's own `not_loop_native_candidates`, with a live ledger
-        row at `backlog`."""
-        result = status.not_loop_native_completions(
-            ledger_backlog_keys=frozenset({"5.9"}),
-            not_loop_native_candidates=frozenset({"5.9"}),
-        )
-        assert result == frozenset({"5.9"})
-
-    def test_marshal_native_key_is_excluded_by_the_callers_own_candidate_set(self):
-        """A key landed via `deploy land-story`/bmad-loop -- Story 5.4's
-        own sync already owns this case -- is excluded by the CALLER's own
-        `(corroborated_keys & full_merged_keys) - marshal_native_keys`
-        computation before it ever reaches this function; modeled here by
-        simply never including it in `not_loop_native_candidates`."""
-        result = status.not_loop_native_completions(
-            ledger_backlog_keys=frozenset({"4.3"}),
-            not_loop_native_candidates=frozenset(),  # caller already excluded 4.3
-        )
-        assert result == frozenset()
-
-    def test_uncorroborated_key_is_excluded_even_if_present_in_ledger(self):
-        """A git match with no valid/durable spec -- possible cross-project
-        collision -- never triggers a write on its own; the caller never
-        adds it to `not_loop_native_candidates` in the first place."""
-        result = status.not_loop_native_completions(
-            ledger_backlog_keys=frozenset({"7.1"}),
-            not_loop_native_candidates=frozenset(),
-        )
-        assert result == frozenset()
-
-    def test_key_absent_from_ledger_is_excluded_never_invented(self):
-        """This story's own Boundaries: "never advance a key absent from
-        the ledger map entirely" -- a candidate key with no ledger row at
-        all is absent from `ledger_backlog_keys` too."""
-        result = status.not_loop_native_completions(
-            ledger_backlog_keys=frozenset(),
-            not_loop_native_candidates=frozenset({"9.1"}),
-        )
-        assert result == frozenset()
-
-    def test_already_done_key_is_a_clean_no_op(self):
-        """AD-21's convergence property: already `done` never re-advances,
-        never re-reports -- modeled by the key being ABSENT from
-        `ledger_backlog_keys` (its row is `done`, not `backlog`)."""
-        result = status.not_loop_native_completions(
-            ledger_backlog_keys=frozenset(),
-            not_loop_native_candidates=frozenset({"5.9"}),
-        )
-        assert result == frozenset()
-
-    def test_blocked_row_is_never_force_advanced(self):
-        """Review fix, 2026-08-12, medium-severity: a `blocked` row is a
-        DELIBERATE operator signal -- corroborated git+spec evidence must
-        never silently overwrite it. Modeled by the key being absent from
-        `ledger_backlog_keys` (its row is `blocked`, not `backlog`)."""
-        result = status.not_loop_native_completions(
-            ledger_backlog_keys=frozenset(),
-            not_loop_native_candidates=frozenset({"6.1"}),
-        )
-        assert result == frozenset()
-
-    def test_in_progress_row_is_never_force_advanced(self):
-        result = status.not_loop_native_completions(
-            ledger_backlog_keys=frozenset(),
-            not_loop_native_candidates=frozenset({"6.2"}),
-        )
-        assert result == frozenset()
-
-    def test_mixed_batch_advances_only_the_eligible_keys(self):
-        """One key of each disqualifying shape, plus one genuinely
-        eligible key, in a single call -- proves the conditions combine
-        correctly, not just in isolation. `4.3` (Marshal-driven) is
-        modeled as already excluded from `not_loop_native_candidates`,
-        mirroring what the caller's own difference would produce; `1.1`
-        is a candidate but its row is NOT `backlog` (done/blocked/etc.,
-        absent from `ledger_backlog_keys`); `9.1` has no row at all."""
-        result = status.not_loop_native_completions(
-            ledger_backlog_keys=frozenset({"5.9"}),
-            not_loop_native_candidates=frozenset({"1.1", "5.9", "9.1"}),
-        )
-        assert result == frozenset({"5.9"})
-
-    def test_empty_everything_is_empty(self):
-        assert (
-            status.not_loop_native_completions(
-                ledger_backlog_keys=frozenset(),
-                not_loop_native_candidates=frozenset(),
-            )
-            == frozenset()
-        )
-
-
-class TestRenderLedgerAdvancements:
-    _LEDGER = (
-        "# GENERATED -- do not hand-edit.\n"
-        "#\n"
-        "# project: marshal\n"
-        "development_status:\n"
-        "  1-1-package-spine: done\n"
-        "  5-8-a-dead-supervisor-sidecar: backlog\n"
-        "  5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger: backlog\n"
-    )
-
-    def test_no_raw_keys_returns_the_text_unchanged(self):
-        result, matched = status.render_ledger_advancements(self._LEDGER, frozenset())
-        assert result == self._LEDGER
-        assert matched == frozenset()
-
-    def test_a_duplicated_raw_key_is_rewritten_on_every_line(self):
-        raw_key = "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger"
-        ledger = self._LEDGER + f"  {raw_key}: backlog\n"
-        result, matched = status.render_ledger_advancements(ledger, frozenset({raw_key}))
-        assert result.count(f"{raw_key}: done") == 2
-        assert f"{raw_key}: backlog" not in result
-        assert matched == frozenset({raw_key})
-
-    def test_only_the_named_line_changes_byte_for_byte_otherwise(self):
-        raw_key = "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger"
-        result, matched = status.render_ledger_advancements(self._LEDGER, frozenset({raw_key}))
-
-        expected = self._LEDGER.replace(f"{raw_key}: backlog", f"{raw_key}: done")
-        assert result == expected
-        assert matched == frozenset({raw_key})
-        # Every OTHER line is untouched, including the sibling backlog row.
-        assert "5-8-a-dead-supervisor-sidecar: backlog" in result
-        assert "1-1-package-spine: done" in result
-        assert "# project: marshal" in result
-
-    def test_multiple_raw_keys_all_advance_in_one_pass(self):
-        raw_keys = frozenset(
-            {
-                "5-8-a-dead-supervisor-sidecar",
-                "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger",
-            }
-        )
-        result, matched = status.render_ledger_advancements(self._LEDGER, raw_keys)
-        assert "5-8-a-dead-supervisor-sidecar: done" in result
-        assert "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger: done" in result
-        assert "1-1-package-spine: done" in result  # unaffected, already done
-        assert matched == raw_keys
-
-    def test_a_key_already_done_is_rewritten_to_done_again_idempotently(self):
-        result, matched = status.render_ledger_advancements(self._LEDGER, frozenset({"1-1-package-spine"}))
-        assert result == self._LEDGER  # `done` -> `done` is byte-identical
-        assert matched == frozenset({"1-1-package-spine"})
-
-    def test_unmatched_raw_key_is_silently_ignored_never_raises(self):
-        result, matched = status.render_ledger_advancements(self._LEDGER, frozenset({"99-9-nonexistent"}))
-        assert result == self._LEDGER
-        assert matched == frozenset()
-
-    def test_partial_match_reports_only_what_actually_matched(self):
-        """Review fix, 2026-08-12, high-severity: the second key does not
-        exist in the ledger text -- the caller must see it as UNMATCHED,
-        never over-reported as advanced."""
-        raw_key = "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger"
-        result, matched = status.render_ledger_advancements(self._LEDGER, frozenset({raw_key, "99-9-nonexistent"}))
-        assert f"{raw_key}: done" in result
-        assert matched == frozenset({raw_key})
-
-    def test_indentation_is_preserved(self):
-        raw_key = "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger"
-        result, _matched = status.render_ledger_advancements(self._LEDGER, frozenset({raw_key}))
-        assert f"  {raw_key}: done" in result
-        assert f"   {raw_key}: done" not in result
-
-    def test_a_key_that_is_a_textual_prefix_of_another_never_cross_matches(self):
-        """Exact match on the WHOLE pre-colon segment, never a prefix
-        test -- a hypothetical "5-9" must never match the real
-        "5-9-a-story-finished-by-hand..." row."""
-        result, matched = status.render_ledger_advancements(self._LEDGER, frozenset({"5-9"}))
-        assert result == self._LEDGER
-        assert matched == frozenset()
-
-    def test_trailing_newline_is_preserved_exactly(self):
-        text = "development_status:\n  5-9-x: backlog\n"
-        result, matched = status.render_ledger_advancements(text, frozenset({"5-9-x"}))
-        assert result == "development_status:\n  5-9-x: done\n"
-        assert result.endswith("\n")
-        assert matched == frozenset({"5-9-x"})
-
-    def test_no_trailing_newline_is_preserved_exactly(self):
-        text = "development_status:\n  5-9-x: backlog"
-        result, matched = status.render_ledger_advancements(text, frozenset({"5-9-x"}))
-        assert result == "development_status:\n  5-9-x: done"
-        assert not result.endswith("\n\n")
-        assert matched == frozenset({"5-9-x"})
-
-    def test_crlf_line_endings_are_preserved_line_by_line(self):
-        """Review fix, 2026-08-12, medium-severity: a CRLF-checked-out
-        file used to have exactly its matched line's ending silently
-        downgraded to bare `\\n`, producing a file with MIXED endings --
-        every line's own ending, matched or not, must round-trip exactly."""
-        text = "development_status:\r\n  5-8-a: backlog\r\n  5-9-x: backlog\r\n"
-        result, matched = status.render_ledger_advancements(text, frozenset({"5-9-x"}))
-        assert result == "development_status:\r\n  5-8-a: backlog\r\n  5-9-x: done\r\n"
-        assert matched == frozenset({"5-9-x"})
-
-    def test_trailing_comment_on_a_matched_line_is_preserved(self):
-        """Review fix, 2026-08-12, medium-severity: a trailing `# comment`
-        after the status value used to be silently dropped on a matched
-        line."""
-        text = "development_status:\n  5-9-x: backlog  # some note\n"
-        result, matched = status.render_ledger_advancements(text, frozenset({"5-9-x"}))
-        assert result == "development_status:\n  5-9-x: done  # some note\n"
-        assert matched == frozenset({"5-9-x"})
-
-
-class TestRenderLedgerStatusRewrites:
-    """Story 83.21: the same line rewrite, to any status per key -- the epic roll-up writes `in-progress`
-    and `backlog` as well as `done`."""
-
-    def test_each_key_takes_its_own_status_and_every_other_byte_stays(self):
-        text = "# header\ndevelopment_status:\r\n  9-1-a: done\r\n  epic-9: backlog  # stale\r\n  epic-10: done\r\n"
-        result, matched = status.render_ledger_status_rewrites(text, {"epic-9": "in-progress", "epic-10": "backlog"})
-        assert result == (
-            "# header\ndevelopment_status:\r\n  9-1-a: done\r\n  epic-9: in-progress  # stale\r\n  epic-10: backlog\r\n"
-        )
-        assert matched == frozenset({"epic-9", "epic-10"})
-
-    def test_no_rewrites_and_an_unmatched_key_leave_the_text_unchanged(self):
-        text = "development_status:\n  epic-9: backlog\n"
-        assert status.render_ledger_status_rewrites(text, {}) == (text, frozenset())
-        assert status.render_ledger_status_rewrites(text, {"epic-99": "done"}) == (text, frozenset())
-
-    def test_rewrites_only_development_status_rows_not_header_comments(self):
-        text = "# 5-9-x: looks-like-a-key\ndevelopment_status:\n  5-9-x: backlog\n"
-        result, matched = status.render_ledger_status_rewrites(text, {"5-9-x": "done"})
-        assert result == ("# 5-9-x: looks-like-a-key\ndevelopment_status:\n  5-9-x: done\n")
-        assert matched == frozenset({"5-9-x"})
 
 
 # =============================================================================
@@ -1834,22 +1488,11 @@ class _FakeHarness:
         snapshots: dict[tuple[str, str], RunStatusSnapshot | None] | None = None,
         *,
         terminal_verdicts: dict[tuple[str, str], HarnessRunTerminalVerdict] | None = None,
-        ledger_statuses: tuple[tuple[str, str], ...] = (),
-        ledger_raises: bool = False,
-        ledger_error_message: str = "sprint status file not found",
     ) -> None:
         self.snapshots = snapshots or {}
         self.terminal_verdicts = terminal_verdicts or {}
         self.calls: list[tuple[str, str]] = []
         self.terminal_verdict_calls: list[tuple[str, str]] = []
-        # Story 5.4: `_reconcile_ledger`'s `HarnessPort.ledger_story_statuses`
-        # call -- `ledger_raises` mirrors `sprintstatus.load`'s own
-        # `SprintStatusError` (missing file, invalid YAML, ...), always
-        # surfaced by the real adapter as a `HarnessError`.
-        self.ledger_statuses = ledger_statuses
-        self.ledger_raises = ledger_raises
-        self.ledger_error_message = ledger_error_message
-        self.ledger_calls: list[Path] = []
 
     def run_status_snapshot(self, project, run_id):
         self.calls.append((str(project), run_id))
@@ -1858,12 +1501,6 @@ class _FakeHarness:
     def run_terminal_verdict(self, project, run_id):
         self.terminal_verdict_calls.append((str(project), run_id))
         return self.terminal_verdicts.get((str(project), run_id), "unknown")
-
-    def ledger_story_statuses(self, path):
-        self.ledger_calls.append(path)
-        if self.ledger_raises:
-            raise HarnessError(self.ledger_error_message)
-        return self.ledger_statuses
 
 
 class _FakeProcess:
@@ -1959,16 +1596,16 @@ def _outcome_line(
     ts: str = "2026-08-06T00:00:00.000Z",
 ) -> str:
     """A minimal, valid ``phase: outcome`` ``run-launch`` journal line --
-    the SAME shape ``cli/spin.py`` itself journals (``{"pid": ...,
-    "harness_run_id": ...}``). Mirrors ``test_spin.py::_outcome_line``'s
+    the SAME shape ``cli/loop_run.py`` itself journals (``{"pid": ...,
+    "harness_run_id": ...}``). Mirrors ``test_loop_run.py::_outcome_line``'s
     identical shape."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 1),
+        id=JournalEntryId("loop-1", 1),
         ts=ts,
         run_id=run_id,
         kind="run-launch",
         phase=Phase.OUTCOME,
-        intent_id=JournalEntryId("spin-1", 0),
+        intent_id=JournalEntryId("loop-1", 0),
         payload={"pid": pid, "harness_run_id": harness_run_id},
     )
     return prepare_for_write(entry).line
@@ -1989,12 +1626,12 @@ def _resume_outcome_line(
     ``_gather_run_journal_facts``'s launch-pid resolution, which a dead
     engine-liveness regression could silently never reach again."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 2),
+        id=JournalEntryId("loop-1", 2),
         ts=ts,
         run_id=run_id,
         kind="run-resume",
         phase=Phase.OUTCOME,
-        intent_id=JournalEntryId("spin-1", 0),
+        intent_id=JournalEntryId("loop-1", 0),
         payload={"pid": pid, "harness_run_id": harness_run_id},
     )
     return prepare_for_write(entry).line
@@ -2107,10 +1744,10 @@ def _seed_run_journal(tmp_path: Path, *, run_id: str, lines: list[str]) -> Path:
 
 
 def _stub_latest_run_dir(monkeypatch, run_dir_map: dict[str, Path | None]) -> None:
-    """Stubs ONLY ``cli/spin.py``'s own ``_latest_run_dir`` -- the SAME
+    """Stubs ONLY ``cli/loop_run.py``'s own ``_latest_run_dir`` -- the SAME
     per-module-attribute patching ``test_retire.py::_stub_run_discovery``
     establishes (``cli/status.py`` imports it LOCALLY inside ``run_status``,
-    so the live function is re-resolved off ``spin_module`` at call time).
+    so the live function is re-resolved off ``loop_run_module`` at call time).
     ``_resolve_harness_run_id_for_resume`` stays REAL: it reads the SAME
     real journal file ``cli/status.py``'s own journal-fold logic reads,
     proving both read paths agree on one real file rather than two
@@ -2119,7 +1756,7 @@ def _stub_latest_run_dir(monkeypatch, run_dir_map: dict[str, Path | None]) -> No
     def _latest_run_dir(home, slug):
         return run_dir_map.get(slug)
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _latest_run_dir)
 
 
 def _snapshot(
@@ -2658,7 +2295,7 @@ class TestRunStatus:
 
     def test_poisoned_harness_run_id_recovers_via_filesystem_discovery(self, tmp_path, capsys, monkeypatch):
         """2026-08-15, ``spec-marshal-status-harness-run-id-poisoning``
-        CAP-1: a launch-time poll timeout (``MRS-SPIN-004``) journals
+        CAP-1: a launch-time poll timeout journals
         ``harness_run_id: null`` PERMANENTLY -- reproduced live against a
         real, healthy ``pyforge-doctor`` run that reported `unknown` for
         its entire life despite a real, readable bmad-loop run directory
@@ -4160,7 +3797,6 @@ class TestReconcileLedgerCli:
         assert payload["verdict"] == "unevaluable"
         assert exit_code == 1
         # Refused before any I/O -- the ledger was never even looked up.
-        assert harness.ledger_calls == []
         # Code review (2026-08-07, Edge Case Hunter): this refusal path's
         # own data_version-2 payload must still satisfy schemas/status.json
         # (required: ["project", "discrepancies"]) -- the original version
@@ -4187,12 +3823,10 @@ class TestReconcileLedgerCli:
         codes = [f["code"] for f in payload["findings"]]
         assert codes == ["MRS-STATUS-006"]
         assert exit_code == 1
-        assert harness.ledger_calls == []
         assert payload["data"]["discrepancies"] == []
         _validate_against_status_schema(payload["data"])
 
-    # Marshal Story 139.18: the report reads the station's plans from its ticket tree (a kit-built store), not the v6
-    # ledger twin; each test below states what its ledger form stated, on the plans.
+    # Marshal Story 139.18: the report reads the station's plans from its ticket tree (a kit-built store).
 
     def test_a_project_with_no_ticket_tree_reports_mrs_status_005(self, tmp_path, capsys, monkeypatch):
         monkeypatch.setattr(status_cli, "repo_root", lambda: tmp_path)
@@ -4678,9 +4312,11 @@ class TestTicketBoardViewPins:
 
     def _rows(self):
         return [
-            ticket_tree.TicketRow(ref="9.3", title="Third in build order", type="story", v6_key=None, status="done"),
-            ticket_tree.TicketRow(ref="9.1", title="First", type="story", v6_key=None, status="shipped"),
-            ticket_tree.TicketRow(ref="9.2", title="Second", type="story", v6_key=None, status="built"),
+            ticket_tree.TicketRow(
+                ref="9.3", title="Third in build order", type="story", ledger_key=None, status="done"
+            ),
+            ticket_tree.TicketRow(ref="9.1", title="First", type="story", ledger_key=None, status="shipped"),
+            ticket_tree.TicketRow(ref="9.2", title="Second", type="story", ledger_key=None, status="built"),
         ]
 
     def test_one_row_per_ticket_in_the_order_given_with_its_title(self):
@@ -4709,9 +4345,9 @@ class TestTicketBoardViewPins:
 
     def test_the_payload_counts_the_done_tickets_by_merge_and_lists_a_landed_one_only_when_asked(self):
         rows = [
-            ticket_tree.TicketRow(ref="9.1", title="Landed", type="story", v6_key=None, status="done"),
-            ticket_tree.TicketRow(ref="9.2", title="Not landed", type="story", v6_key=None, status="done"),
-            ticket_tree.TicketRow(ref="9.3", title="Built", type="story", v6_key=None, status="built"),
+            ticket_tree.TicketRow(ref="9.1", title="Landed", type="story", ledger_key=None, status="done"),
+            ticket_tree.TicketRow(ref="9.2", title="Not landed", type="story", ledger_key=None, status="done"),
+            ticket_tree.TicketRow(ref="9.3", title="Built", type="story", ledger_key=None, status="built"),
         ]
         view = status.ticket_board_view(rows, merged_refs=frozenset({"9.1"}))
         listed = view.to_payload()
@@ -4723,15 +4359,15 @@ class TestTicketBoardViewPins:
         assert counted["totals"] == listed["totals"] and counted["totals"]["done"] == 2
 
     def test_a_done_ticket_with_no_merge_evidence_is_neither_counted_as_landed_nor_dropped(self):
-        rows = [ticket_tree.TicketRow(ref="9.1", title="Done", type="story", v6_key=None, status="done")]
+        rows = [ticket_tree.TicketRow(ref="9.1", title="Done", type="story", ledger_key=None, status="done")]
         payload = status.ticket_board_view(rows).to_payload(list_landed=False)
         assert [row["ref"] for row in payload["rows"]] == ["9.1"]
         assert (payload["done_with_merge"], payload["done_without_merge"]) == (0, 0)
 
     def test_a_blocked_reason_shows_on_a_blocked_ticket_only(self):
         rows = [
-            ticket_tree.TicketRow(ref="9.4", title="Held", type="story", v6_key=None, status="blocked"),
-            ticket_tree.TicketRow(ref="9.5", title="Built", type="story", v6_key=None, status="built"),
+            ticket_tree.TicketRow(ref="9.4", title="Held", type="story", ledger_key=None, status="blocked"),
+            ticket_tree.TicketRow(ref="9.5", title="Built", type="story", ledger_key=None, status="built"),
         ]
         board = status.ticket_board_view(rows, blocked_reasons={"9.4": "waits", "9.5": "stale"})
         assert [row["blocked_reason"] for row in board.rows] == ["waits", None]
@@ -6120,7 +5756,7 @@ class TestAwaitingOperatorTextProjections:
 
     def test_missing_spec_remedy_projects_the_spec_glob_in_text(self):
         """Story 28.19: text status names the expected spec glob, not confirm."""
-        spec_glob = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-39-4-*.md"
+        spec_glob = "_bmad-output/projects/pyforge-marshal/specs/spec-39-4-*.md"
         remedy = f"missing tracked spec: author {spec_glob}"
         text = status_cli._render_text_status(
             {
@@ -6941,7 +6577,7 @@ class TestStatusReadsLandingsTheWayDeployDoes:
         """``--reconcile-ledger`` is the module's other reader: a story whose
         merge is only on ``origin/main`` is merged for it too, so a ``done``
         plan is not reported as ``done-plan-not-merged`` (marshal Story
-        139.18: the plans of a kit-built store, the v6 ledger before)."""
+        139.18: the plans of a kit-built store)."""
         monkeypatch.setattr(status_cli, "repo_root", lambda: tmp_path)
         _marshal_store(tmp_path, [kit.Entry(1, "Landed", plan=kit.Plan(status="done"))])
         vcs = _FakeVcs(
@@ -7342,7 +6978,6 @@ class TestPreserveDebt:
         msg = next(f["message"] for f in payload["findings"] if f["code"] == "MRS-STATUS-016")
         assert "marshal preserve push" in msg
         assert "pyforge.marshal.preserve_refs" in msg
-        assert "legacy_preserve_promote.py --push-reviewed" in msg
 
     def test_a_tag_origin_lists_is_no_debt_and_adds_no_row_key(self, tmp_path, capsys, monkeypatch):
         _exit, payload, row = _debt_sweep(

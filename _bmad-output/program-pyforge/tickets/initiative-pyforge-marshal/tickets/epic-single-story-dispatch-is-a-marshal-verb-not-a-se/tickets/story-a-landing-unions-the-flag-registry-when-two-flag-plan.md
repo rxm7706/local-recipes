@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-a-landing-heals-a-spec-surface-baseline-conflict-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py
@@ -239,7 +238,7 @@ Status: done
 
 **Residual risk:** The platform pytest leg of the healed-tree check depends on the `platform-ci-test` pixi env in the dispatch worktree; it is exercised via fakes in unit tests, not a full platform-ci run in this session.
 
-## Criteria from v6 epics.md (Story 22.19)
+## Criteria (Story 22.19)
 
 As the operator who merged `origin/main` into herald 29.1's branch by hand to union the flag registry, and then watched warden 14.3's landing refused on the same files,
 I want the CAP-4 heal to union the four flag-registry files the way that hand merge did, and to re-run the flag gate and both flag test modules on the healed tree before it pushes,
@@ -248,7 +247,6 @@ So that two flag stories landing one after the other both land, with no hand mer
 **Type:** fix • **Effort:** M • **Deps:** S-22.18 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-137 (← spec-marshal-drain-self-resolution CAP-3; Story 28.20, the CAP-4 heal) on MARSHL-CAP-162's dispatch landing (← spec-marshal-single-story-dispatch CAP-4; Story 22.4), reusing MARSHL-CAP-284's healed-head check wait (Story 80.1) • Dream 2026-10-07 (flag registry conflict)
 **Flag:** none
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py` (`is_mechanical_conflict_path` about :173, `unknown_conflict_paths` about :202: the four registry paths become mechanical; two pure unions, one for the JSON files and one for the Python dict literals), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py` (`try_heal_dispatch_land_merge` about :69-:197, `_resolve_mechanical_conflicts` about :200-:275, `_try_union_heal` about :278-:343: the healed-tree check before the push), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (the heal call and its `MRS-DISP-038` refusal about :1582-:1625: hands in the healed-tree check); marshal tests
-**Spec:** `planning-artifacts/specs/spec-22-19-a-landing-unions-the-flag-registry-when-two-flag-stories-land-in-turn.md`
 **Given** a dispatch branch and a `main` that each added a different flag key since the merge base to `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, core's `tests/unit/test_flags.py` (`_SHIPPED_CLOCKS`, `expected`, `per_environment`) and the platform's `tests/test_openfeature_file_flags.py` (`_SHIPPED_BOOLEANS`), as herald 29.1 (operator merge `e5432aa8d6`) and warden 14.3 (PR #1903, run `pyforge-warden-20261007T093623012Z-77c754d3`, refused with `MRS-DISP-038`) did on 2026-10-07, so `forge.merge_pr` fails and the heal finds those files among the conflicted paths
 **When** `try_heal_dispatch_land_merge` runs
 **Then** each JSON file resolves to a three-way key-wise union of the parsed documents (`main`'s keys in `main`'s order, then each key only the branch added), written as `json.dumps(doc, indent=2) + "\n"`; each Python registry resolves only when every conflict hunk is a pure addition of complete dict entries on both sides inside one of the four named dict literals, keeping `main`'s added lines then the branch's; the heal then runs `flag-gate-check` and the two flag test modules on the healed tree, and only when all pass pushes once, waits for the healed head's checks (Story 80.1) and retries the merge, so the landed tree carries both keys in all four files

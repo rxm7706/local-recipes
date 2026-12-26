@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 62.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-44"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "62-1-the-catalog-names-eight-measures-and-their-states"
+ledger_key = "62-1-the-catalog-names-eight-measures-and-their-states"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-45"]
 after = ["62.1"]
 hitl = false
 risk = "low"
-v6_key = "62-2-add-switch-and-archive-without-a-rewrite"
+ledger_key = "62-2-add-switch-and-archive-without-a-rewrite"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-46"]
 after = ["62.1"]
 hitl = false
 risk = "low"
-v6_key = "62-3-consumers-cite-on-rows-only"
+ledger_key = "62-3-consumers-cite-on-rows-only"

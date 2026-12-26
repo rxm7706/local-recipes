@@ -8,7 +8,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/checks/env_hygiene.py
   - .claude/memory/feedback/the-local-pr-preflight-marshal-lane-pyforge-marshal-test-can.md
@@ -52,7 +51,7 @@ the numbers.
 
 - **Shipped behaviour.** `spec-pyforge-doctor` DOCTOR-CAP-1 (the fast `doctor check` pre-flight) and NFR-4 (`doctor
   check`'s default run stays within the five-second pre-flight promise, and a benchmark test guards it). Story 1.5
-  shipped the benchmark, and Story 41.4 moved it to a warm median. No CAP is minted, and no `SPEC.md` text changes.
+  shipped the benchmark, and Story 41.4 moved it to a warm median. No CAP is minted, and no the initiative ticket text changes.
 - **No flag.** This is a test-only `fix` (`spec-feature-flag-governance` Q1).
 - **Origin.** `docs/dreams/pyforge-doctor.md` Realization log, 2026-10-12 (the speed budget under preflight load),
   and the operator's ask the same day: "yes, chain the doctor budget test fix too".
@@ -112,7 +111,7 @@ the numbers.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-doctor` DOCTOR-CAP-1 and NFR-4. No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capabilities: `spec-pyforge-doctor` DOCTOR-CAP-1 and NFR-4. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-12 (the speed budget under preflight load)
   entry.
 - Epic: Epic 44 (new), minted with this story.
@@ -182,7 +181,7 @@ the numbers.
   The reviewer's own mutants (wall as CPU, children dropped, `process_time` in place of `os.times()`, system time
   dropped) each failed a named test. The helper tests passed 6 of 6 runs beside 32 busy loops.
 
-## Criteria from v6 epics.md (Story 44.1)
+## Criteria (Story 44.1)
 
 As the operator whose local preflight went red three times on doctor's speed budget while the test passes alone,
 I want the budget judged on the CPU a `doctor check` run spends, with the wall time shown beside it,
@@ -190,8 +189,7 @@ So that other lanes' load cannot fail the budget, and a real regression in docto
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-1 (the fast `doctor check` pre-flight) and NFR-4 (the five-second speed budget; Stories 1.5 and 41.4) • Dream 2026-10-12 (the speed budget under preflight load) • operator ask 2026-10-12 "yes, chain the doctor budget test fix too"
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py`; `planning-artifacts/deferred-work-ledger.md` (`DW-doctor-44-1`)
-**Spec:** `planning-artifacts/specs/spec-44-1-the-doctor-check-speed-budget-is-judged-on-the-cpu-the-check-spends.md`
+**Surface:** `src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` (`DW-doctor-44-1`)
 **Given** `c447946b3f`, where one `doctor check` on the repo root spends 2.75 s of CPU (self plus children; children about 0.4 s) against 2.73 s of wall time when idle. About 95% is `env_hygiene`: discovery 0.33 s over 2720 `.py` files, then 2.24 s scanning them (178 parsed). The same code spends 2.31 s on the 2026-10-04 tree. The test judges the median wall time of five runs after one warm-up
 **When** the test runs beside preflight's other lanes, or alone
 **Then** it judges the median CPU of the five runs (`os.times()` user plus system, self plus reaped children) against the unchanged 5.0 s budget. Its failure message shows each run's CPU and wall seconds. One `(wall, cpu)` helper is pinned by three tests: a CPU burn reads as CPU, a sleep does not, a waited child's CPU counts. `DW-doctor-44-1` records the scan's growth with its numbers

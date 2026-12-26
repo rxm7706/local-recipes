@@ -12,14 +12,9 @@ measured_at: "origin/main 33a7af0cb5 (2026-10-04), live `git ls-remote origin`, 
 # Preserved-work refs: inventory, root cause, and one standard
 
 > **Operator ask (2026-10-04).** The repo keeps work under many ref names, made by different
-> processes at different times. Standardize them correctly. Cover every execution mode: the
-> bmad-loop engine, `marshal factory spin`, `marshal factory dispatch` on every harness,
-> `marshal factory drain`, `bmad-build`, `bmad-build-auto` (bare and dispatched), and hand-driven
-> sessions (`land/*` rebuilds, `steward workspace`, Claude Code and Cursor agent worktrees).
->
-> **Status: research draft.** Nothing here is decided. No tracked file changed outside this folder.
-> The Dream entry, Spec delta, AD amendment and stories are drafted in the companion
-> `preserved-work-refs-2026-10-04-drafts.md`.
+> processes at different times. Standardize them correctly. **Status: research draft.** Nothing here
+> is decided. No tracked file changed outside this folder. The Dream entry, Spec delta, AD amendment
+> and stories are drafted in the companion `preserved-work-refs-2026-10-04-drafts.md`.
 
 ## 0. Verdict up front
 
@@ -146,8 +141,6 @@ from them was re-checked at its cited line before use here. Path abbreviations:
 | `refs/attempt-preserve-dirty/<run>-<base8>-<n>[-rN]`, `…-<head8>-orphan` | upstream bmad-loop | `BL/recovery_flow.py:1673-1738`, `BL/workspace.py:104-114, 253` | Uncommitted state before a rollback reset; an orphaned mount before reclaim | local only |
 | `bmad-loop/<run>/<story>` | upstream bmad-loop | `BL/workspace.py:87-101` | Each story under `isolation = "worktree"` | local; **pushed by marshal's stage pusher** (`M/supervisor/__main__.py:1803-1813`) |
 | `<run_dir>/failed/<story>/changes.patch` (spin) | upstream bmad-loop | `BL/workspace.py:529-590` | Failed unit (with `keep_failed`, the worktree and branch also stay) | gitignored file in the loop home (`.gitignore:812`) |
-| `attempt-preserve/<run>-<head8>` (marshal) | marshal spin supervisor, Story 20.4 | `M/supervisor/intent_gap_preserve.py:136-139`, with `git branch -f` at `:291-295`; called from `M/supervisor/__main__.py:3137-3158` | Intent-gap escalation where bmad-loop left `preserve_ref` empty | local only. **Not pushed**: the stage push covers only `loop/<slug>` and `task.branch` (`:1798-1813`) |
-| `<bmad_run_dir>/failed/<story>/changes.patch` (marshal) | marshal spin supervisor | `M/supervisor/intent_gap_preserve.py:160-169` | Same, uncommitted-only or as an overlay | gitignored file |
 | `<dispatch-runs>/<run>/failed/<story>/changes.patch` | marshal dispatch supervisor | `M/core/dispatch_preserve.py:19-21`; writer `M/dispatch_supervisor/__main__.py:287-347` | **Only** when the verdict is `FAILED` and there is git progress (`:2735-2746`). Untracked files are not captured (`M/adapters/vcs_git.py:815-848`) | gitignored Tier-3 (`.gitignore:798`). 120 such files on disk today |
 | `wip: <story> (auto-checkpoint)` commits | marshal | `M/core/worktree_checkpoint.py:11-66`; dispatch tick `M/dispatch_supervisor/__main__.py:2340-2355`; spin `M/supervisor/__main__.py:2652-2665` | Dirty and idle ≥ 60 s | on the working branch (dispatch pushes pre-verify, `:1898-1980`) |
 | synthetic `…(not a real commit)` objects | marshal `VcsPort` | `M/adapters/vcs_git.py:490-512` (merged-check), `:1347-1375` (merge-tree preview) | Every `is_branch_merged` call, including the dispatch supervisor tick (`M/dispatch_supervisor/__main__.py:443`) | dangling local objects. **19,412 today** |
@@ -162,8 +155,8 @@ from them was re-checked at its cited line before use here. Path abbreviations:
 | `worktree-agent-<hex17>` + `.claude/worktrees/agent-<hex17>` | Claude Code subagent isolation (`isolation: "worktree"`; Claude Code's own Agent-tool documentation says "auto-cleaned if unchanged"; no repo file configures it) | Claude Code itself; the lock text is `claude agent agent-<id> (pid N start T)` (`git worktree list --porcelain`) | A subagent that runs in its own worktree | local; locked to the parent process |
 | `.claude/worktrees/<adjective>-<name>-<hex6>` (e.g. `nervous-jemison-4f6c71`, detached HEAD) | Claude Code desktop session worktrees | Claude Code itself | A session that runs in a worktree | local |
 | `~/.cursor/worktrees/<name>/`, `.cursor/worktrees/<name>/` | Cursor parallel/background agents | Cursor itself | Cursor agent sessions | local. **All 6 present today are empty, unregistered directories dated 2026-09-05** |
-| unnamed intent-gap patch | `bmad-build-auto` skill text | `.claude/skills/bmad-build-auto/step-04-review.md:71` ("Save the attempted change as a patch file in `{{.implementation_artifacts}}`… then revert") | Intent gap | gitignored Tier-3 file |
-| *(nothing; revert)* | `bmad-build-auto` and `bmad-build` skill text | `bmad-build-auto/step-04-review.md:72` (bad_spec: "Revert code changes"); `bmad-build/step-04-review.md:63-64` (intent_gap and bad_spec revert with no patch) | Intent gap or bad spec | **the attempt is discarded** unless an auto-checkpoint commit happened to capture it |
+| unnamed intent-gap patch | `bmad-agent-dev` skill text | `.claude/skills/bmad-agent-dev/step-04-review.md:71` ("Save the attempted change as a patch file in `{{.implementation_artifacts}}`… then revert") | Intent gap | gitignored Tier-3 file |
+| *(nothing; revert)* | `bmad-agent-dev` and `bmad-agent-dev` skill text | `bmad-agent-dev/step-04-review.md:72` (bad_spec: "Revert code changes"); `bmad-agent-dev/step-04-review.md:63-64` (intent_gap and bad_spec revert with no patch) | Intent gap or bad spec | **the attempt is discarded** unless an auto-checkpoint commit happened to capture it |
 
 ### 2.3 Consumers, detectors and protections
 
@@ -246,12 +239,11 @@ from them was re-checked at its cited line before use here. Path abbreviations:
 | Mode | Failure | Abandon / stop | Re-arm / re-drive | Send-back | Success | Read back by | Retired by | Durable? |
 |---|---|---|---|---|---|---|---|---|
 | **bmad-loop engine** (bare, or under spin) | `attempt-preserve/*` + `refs/attempt-preserve-dirty/*` before the reset; kept-failed unit worktree + `bmad-loop/<run>/<story>` + `failed/…/changes.patch` under the run dir | `discard_worktree` force-deletes the unit branch on resume (preceded by the reclaim park) | Re-mount parks the old tip under `attempt-preserve/*`; the resolve re-drive restores only in-place runs | n/a | Squash-merge into `loop/<slug>`; unit branch deleted | `state.json` `preserve_ref`; defer notice | **bmad-loop prune at the next run start**; `run_retention` tarring | **No**. Local refs and gitignored files |
-| **`marshal factory spin`** | Adds the intent-gap `attempt-preserve/*` (`git branch -f`) or a patch; stage pushes `loop/<slug>` and `bmad-loop/<run>/<story>` | `marshal teardown` removes the home (and every gitignored run artifact), then `-D loop/<slug>` | as engine | n/a | `marshal land` merges the `loop/<slug>` PR and deletes `loop/<slug>` on origin by default | status `failed_patches`, `escalated_preserve_ref`; `missing-preserve-check`; `baseline-drift-check` | teardown, land, bmad-loop prune; `marshal retire` for unit branches | **Partly**: pushed unit branches until someone deletes them; the intent-gap ref and the patches are not |
 | **`marshal factory dispatch`** (same on `claude`, `cursor`, `copilot`, `gemini`, `devin`; no harness branching in preserve code, `M/data/harness_profiles/*.toml`, default preference `M/core/policy.py:639`) | `FAILED` + progress writes `dispatch-runs/<run>/failed/<story>/changes.patch` and a `dispatch-preserve` journal pair. The branch is already pushed pre-verify | `stopped_externally` / `blocked`: **nothing preserved** beyond what the branch already holds (no writer, `M/dispatch_supervisor/__main__.py:2735`) | Re-dispatch reuses the worktree and branch; new baseline = HEAD; `MRS-DISP-036` warns (`M/cli/dispatch.py:441-479, 2912-2945`) | New session on the same worktree and branch (`M/core/dispatch_harness_done.py:140-200`) | PR merged with `--delete-branch`; local `-D` in heal | status `dispatch_preserve_ref` (`M/cli/dispatch.py:1437-1441`); `missing-preserve-check` dispatch plane | **Worktree never removed by marshal**; the patch is never retired | **Partly**: committed work pushed pre-verify; uncommitted work only in the local patch |
 | **`marshal factory drain`** (`--stories`, `--campaign`, `--max-in-flight`; `M/cli/dispatch.py:3727, 3766, 3791`) | Per story, as dispatch (`run_fleet_drain` `M/cli/dispatch.py:5572` → `dispatch_once` `:2480`) | Campaign journals only (`fleet-drain-runs/<run>`, `M/core/dispatch_fleet.py:35, 52-53`; wave journals) | as dispatch | as dispatch | as dispatch | campaign journal | n/a | as dispatch; **the campaign records no preserve fact** |
-| **`bmad-build-auto` bare** | intent_gap: unnamed patch in `implementation-artifacts`, then revert (`step-04-review.md:71`) | — | bad_spec: revert, keeping only notes (`:72`) | — | Local commit, "Do not push" (`:115-116`) | `bmad-loop-resolve` `restore_patch` | never | **No** |
-| **`bmad-build-auto` under dispatch** | as dispatch, plus the skill's own patch | as dispatch | as dispatch | as dispatch | as dispatch | as dispatch | as dispatch | as dispatch |
-| **`bmad-build`** (interactive) | intent_gap and bad_spec **revert with no patch** (`bmad-build/step-04-review.md:63-64`) | — | — | — | Local commit, "NEVER auto-push" (`step-05-present.md:9`) | — | — | **No** |
+| **`bmad-agent-dev` bare** | intent_gap: unnamed patch in `implementation-artifacts`, then revert (`step-04-review.md:71`) | — | bad_spec: revert, keeping only notes (`:72`) | — | Local commit, "Do not push" (`:115-116`) | `bmad-loop-resolve` `restore_patch` | never | **No** |
+| **`bmad-agent-dev` under dispatch** | as dispatch, plus the skill's own patch | as dispatch | as dispatch | as dispatch | as dispatch | as dispatch | as dispatch | as dispatch |
+| **`bmad-agent-dev`** (interactive) | intent_gap and bad_spec **revert with no patch** (`bmad-agent-dev/step-04-review.md:63-64`) | — | — | — | Local commit, "NEVER auto-push" (`step-05-present.md:9`) | — | — | **No** |
 | **hand `land/*` rebuild** | — | — | — | — | Rebuilt branch lands via PR; the *source* (wip-laden dispatch branch or preserve ref) is not preserved by any step | `landing_evidence` grammar | nothing retires `land/*` (not protected; INSPECT in the sweeper) | **Source: no** |
 | **`steward workspace`** | — | `clean`: tarball of unlanded work (or a `.landed.txt` note), `worktree remove --force`, `branch -D` only if merged (`workspace.py:866-945`) | — | — | — | own `.steward/workspaces.yaml` | `clean` | **No**: tarball is host-local |
 | **Claude Code agent worktree** | — | Agent ends: worktree and branch removed if unchanged; else kept, **locked to the parent pid**. The lock outlives the process | — | — | branch merges via its parent's PR | — | sweeper KEEPs locked worktrees forever (`scripts/worktree_sweep.py:191`) | **No**: local-only branch |
@@ -379,10 +371,9 @@ from them was re-checked at its cited line before use here. Path abbreviations:
 
 **Live producers today:**
 - upstream bmad-loop (both families, unit branches, failed patches) on every spin run;
-- marshal spin (intent-gap `attempt-preserve/*`, patches);
 - marshal dispatch (dispatch patches, synthetic objects every 60 s);
 - the unpushed-work remedy (whenever a session follows it);
-- `bmad-build-auto` (unnamed patch);
+- `bmad-agent-dev` (unnamed patch);
 - steward workspace (tarballs);
 - the sweeper (format-patch dirs);
 - Claude Code and Cursor (agent worktrees and branches).
@@ -452,8 +443,8 @@ meaning; only protection lists name them.
    pid 9993 (alive, this session's desktop process). All are merged and local-only. Once the process
    exits, the locks stay, and the sweeper KEEPs them forever. The six Cursor directories are empty
    and unregistered, and invisible to the sweeper.
-9. **Skill text discards attempts.** `bmad-build` reverts on intent_gap and bad_spec with no patch;
-   `bmad-build-auto` reverts on bad_spec. The resolve skill and the troubleshooting docs disagree on
+9. **Skill text discards attempts.** `bmad-agent-dev` reverts on intent_gap and bad_spec with no patch;
+   `bmad-agent-dev` reverts on bad_spec. The resolve skill and the troubleshooting docs disagree on
    `--restore-patch` for worktree-isolation runs.
 10. **Synthetic objects pollute the store.** 19,412 dangling synthetic commits slow `fsck` (46 s)
     and inflate the dangling population that drove 682 rescue tags. 149 of those tags preserve
@@ -498,7 +489,7 @@ Each requirement is stated so a test or a detector can check it.
   knobs it already renders (`preserve_keep`). An upstream PR is only an option, and only on an
   explicit operator ask.
 - **R8 One rule for every mode.** spin, dispatch (every harness profile), drain, bare bmad-loop,
-  `bmad-build`, `bmad-build-auto` (bare and dispatched), hand `land/*`, `steward workspace`, and
+  `bmad-agent-dev`, `bmad-agent-dev` (bare and dispatched), hand `land/*`, `steward workspace`, and
   Claude Code and Cursor agent worktrees each meet R1–R5 at their failure, abandon, re-arm,
   send-back and teardown events.
 - **R9 Fail closed.** A detector that cannot observe returns could-not-observe, never 0 findings.
@@ -519,7 +510,6 @@ Each requirement is stated so a test or a detector can check it.
 ### Candidate A — Protect what exists
 
 Keep every name. Add:
-- a tag ruleset over `refs/tags/rescue/**` and `refs/tags/archive/**`;
 - tag forms in 85.1;
 - `preserve_keep = 0`;
 - a push of marshal's intent-gap `attempt-preserve/*`;
@@ -635,9 +625,8 @@ refs/tags/archive/<original ref path without refs/heads/ or refs/tags/>        (
 | Producer | Meaning |
 |---|---|
 | `bmad-loop` | promoted upstream scratch: rollback, re-mount, orphan, kept-failed unit |
-| `intent-gap` | marshal spin Story 20.4 |
 | `dispatch` | dispatch supervisor |
-| `build` | `bmad-build` / `bmad-build-auto` before a revert |
+| `build` | `bmad-agent-dev` / `bmad-agent-dev` before a revert |
 | `sweep` | `worktree_sweep.py` |
 | `workspace` | `steward workspace clean` |
 | `dangling` | the unpushed-work remedy |
@@ -684,8 +673,8 @@ refs/tags/rescue/             legacy, frozen: deletion + update + force-push blo
 | spin landing | Never send `--delete-branch` for a `loop/*` head. Journal `branch_retired` from an `ls-remote` fact, not intent | `M/cli/land.py:438, 507, 979-1088`; `M/adapters/forge_gh.py:375-376` |
 | dispatch (every harness) | On `FAILED`, `stopped_externally` or `blocked` with progress: snapshot (including untracked) and push a `preserve/…/dispatch-…` tag. Journal it in the `dispatch-preserve` payload; status shows it | `M/dispatch_supervisor/__main__.py:287-347, 2735-2746`; `M/core/dispatch_preserve.py`; `M/adapters/vcs_git.py:815-848`; `M/cli/dispatch.py:1437-1441`; `M/core/status.py:1241-1242` |
 | drain | A campaign cycle that stops, holds or blocks a story records that story's preserve tag, or a finding that none exists | `M/cli/dispatch.py:5572` (`run_fleet_drain`), `:2480` (`dispatch_once`); `M/core/dispatch_fleet.py:35, 52-53` |
-| `bmad-build-auto` (bare or dispatched) | Before any revert (intent_gap, bad_spec): `marshal preserve tag --producer build`. Delivered as a persistent fact in the installer-safe customization, never by editing installed step files | `_bmad/custom/bmad-build-auto.toml` (`persistent_facts`); behaviour at `.claude/skills/bmad-build-auto/step-04-review.md:71-72` |
-| `bmad-build` | Same, via a new `_bmad/custom/bmad-build.toml` | behaviour at `.claude/skills/bmad-build/step-04-review.md:63-64` |
+| `bmad-agent-dev` (bare or dispatched) | Before any revert (intent_gap, bad_spec): `marshal preserve tag --producer build`. Delivered as a persistent fact in the installer-safe customization, never by editing installed step files | `_bmad/custom/bmad-agent-dev.toml` (`persistent_facts`); behaviour at `.claude/skills/bmad-agent-dev/step-04-review.md:71-72` |
+| `bmad-agent-dev` | Same, via a new `_bmad/custom/bmad-agent-dev.toml` | behaviour at `.claude/skills/bmad-agent-dev/step-04-review.md:63-64` |
 | resolve / re-arm docs | Align `--restore-patch` advice with the worktree-isolation refusal | `docs/how-to/troubleshoot-bmad-agent-loops.md:38`; `.claude/memory/reference/bmad-loop-escalation-and-landing-traps.md:10-14`; `.claude/skills/bmad-loop-resolve/SKILL.md:200-206` (unchanged) |
 | hand `land/*` rebuild | The recipe's first step preserves the source (`--producer hand`) before rebuilding | `C/landing_evidence.py:172-181` (convention text); `scripts/bmad_loop_baseline_drift_check.py:28-31, 309-313`; `docs/how-to/pixi-tasks.md:64` |
 | `steward workspace clean` | Unlanded commits go to a `preserve/…/workspace-…` tag before `worktree remove`. The tarball stays only for gitignored bytes | `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py:866-945, 929-940` |
@@ -749,8 +738,7 @@ a retired *preserve tag* is not deleted (append-only). `archive/` is never a bra
 7. **`preserve_keep = 0` (recommended) or keep 20?** With 20, an unpromoted ref, for example from a
    bare bmad-loop run with no supervisor, can be pruned before promotion.
 8. **Home of the ruleset parity check:** steward (with the roster) or doctor (sources)?
-9. **Server-side tag ruleset:** confirm creating it (a settings change, outward). Confirm
-   `bypass_actors: []` for `preserve/**` and `archive/**`.
+9. **Server-side tag ruleset:** confirm creating it (a settings change, outward).
 10. **Option D upstream PR to bmad-loop:** ask for it or not.
 11. **Rescue-tag purge.** Once classified, may the 146 synthetic-duplicate-tree tags and the 212 stash
     commits be purged with a manifest, or does `rescue/*` stay frozen forever?

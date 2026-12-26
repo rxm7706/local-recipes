@@ -8,7 +8,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-platform-fifteen-factors/SPEC.md
   - src/platform/config/settings/base.py
   - src/platform/config/settings/production.py
   - src/platform/config/startup/stage_one.py
@@ -135,7 +134,7 @@ Status: done
 - `pytest tests/test_chart_invariants.py -k test_image_inventory` — passed
 - `pytest tests/test_startup_required_settings.py` — 23 passed
 
-## Criteria from v6 epics.md (Story 48.9)
+## Criteria (Story 48.9)
 
 **Type:** decision+feat • **Effort:** M • **Deps:** S-48.4 • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-86 (production half) • fleet readiness 2026-09-09, stB-B1 • co-decided with Story 49.6
 **Surface:** `src/platform/deploy/charts/platform/templates/` (a Keycloak `Deployment` + `Service` + its chart values), `src/platform/config/settings/production.py`, `src/platform/config/settings/base.py:564-580` (`COMPONENT_OIDC_*`), `docs/reference/enterprise-deployment.md`

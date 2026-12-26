@@ -7,8 +7,7 @@
 # `[feature.pyforge-atlas.dependencies]` table. `pixi-build-python` builds
 # this into a conda package.
 #
-# The Kedro pipeline implementation (Waves A–H) is delivered story-by-story
-# against archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md.
+# The Kedro pipeline implementation (Waves A–H) is delivered story-by-story.
 
 [package]
 name = "pyforge-atlas"

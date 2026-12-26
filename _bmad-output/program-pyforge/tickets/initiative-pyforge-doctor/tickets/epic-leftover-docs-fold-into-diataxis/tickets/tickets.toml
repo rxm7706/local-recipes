@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "23-1-entry-points-are-indexes-one-owner-per-fact"
+ledger_key = "23-1-entry-points-are-indexes-one-owner-per-fact"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["23.1"]
 hitl = false
 risk = "low"
-v6_key = "23-2-fold-the-getting-started-and-air-gap-cluster-stub-the-binders"
+ledger_key = "23-2-fold-the-getting-started-and-air-gap-cluster-stub-the-binders"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "23-3-sunset-docs-specs-by-frontmatter-status"
+ledger_key = "23-3-sunset-docs-specs-by-frontmatter-status"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "23-4-empty-the-intake-inbox-per-its-own-readme"
+ledger_key = "23-4-empty-the-intake-inbox-per-its-own-readme"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "23-5-archive-citations-for-the-five-already-moved-_bmad-output-files"
+ledger_key = "23-5-archive-citations-for-the-five-already-moved-_bmad-output-files"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "23-6-map-names-publish-roots-do-not-mint-an-empty-vizro-tree"
+ledger_key = "23-6-map-names-publish-roots-do-not-mint-an-empty-vizro-tree"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = []
 after = ["23.6"]
 hitl = false
 risk = "low"
-v6_key = "23-7-a-new-doctor-source-flags-leftover-shelf-occupancy"
+ledger_key = "23-7-a-new-doctor-source-flags-leftover-shelf-occupancy"

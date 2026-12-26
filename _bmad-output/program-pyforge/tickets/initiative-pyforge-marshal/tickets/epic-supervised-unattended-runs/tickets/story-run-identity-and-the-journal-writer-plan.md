@@ -93,7 +93,7 @@ final_revision: '3ed99f85ed29500b108d173613866fd1a9085b8f'
 - [x] `deferred-work.md` -- update the Story-1.9 entry; log the two follow-ups above.
 
 **Acceptance Criteria:**
-*(Story 3.1's ACs from `epics.md`, preserved as the contract of record; parenthetical notes mark what this story satisfies vs. defers.)*
+*(Story 3.1's ACs from `tickets.toml`, preserved as the contract of record; parenthetical notes mark what this story satisfies vs. defers.)*
 - Given any run or session invocation, when the identifier is minted, then Marshal mints it at `intent` time, before any spawn — globally unique, `<slug>-<utc-compact>-<random>`, sortable chronologically within a slug but not across the fleet; fleet-wide chronology sorts on `ts`, never on the id (satisfied for RUN ids via `mint_run_id`; session-namespace minting deferred — no session concept exists yet, see Never)
 - And the harness's own identifier is recorded as `harness_run_id` on the first `outcome` entry and is never a key, a path segment, or a grouping field (`JournalEntry.payload: Mapping` is generic enough to carry `harness_run_id`; no real caller writes one yet — deferred to the launch story that first spawns a harness process)
 - And run directories are created with `mkdir`, which already fails `EEXIST`; a collision is a hard finding, never an append (`create_dir_exclusive` raises `DirectoryAlreadyExistsError`; classifying it as a registered `Finding` is deferred to the CLI-wiring story per Never, since no caller exists yet to attribute one to)
@@ -173,7 +173,7 @@ Status: `done`.
 - The 5 deferred findings (sidecar-threshold wording tension, `intent_id` self-reference, `writer_id` length bound, dir-vs-file collision diagnostics, fsync-failure/retry-duplication hazard) remain open in `deferred-work.md`; none block this story, but Story 3.2 (the fold) and Story 3.3 (the launch/retry caller) should read them before building on top of these primitives.
 - The journal's READ side (fold, quarantine-on-malformed-line, `unevaluable` scoping) is entirely unbuilt -- Story 3.2's own scope, a hard prerequisite for `cli/gate.py`'s existing `--run`/`MRS-GATE-005` stub to ever produce a real answer.
 
-## Criteria from v6 epics.md (Story 3.1)
+## Criteria (Story 3.1)
 
 As the operator,
 I want every run to have a Marshal-owned identity and an append-only journal written safely,
@@ -196,6 +196,6 @@ So that nine concurrent homes can share one store without braiding their histori
 **And** timestamps carry millisecond precision and total order is **`(ts, writer_id, counter)`** — a total order without cross-writer coordination, explicitly **not** a causal order; no consumer may infer causality from adjacency (AD-28)
 **And** a concurrency test with a long-lived writer and repeated short-lived writers produces zero malformed lines **and zero duplicate `(writer_id, counter)` pairs** — the malformed-line assertion alone tests atomicity, not identity, and would pass while the id invariant was violated
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-18` (FR-18). Restored: `MARSHL-REQ-18` from `archive-v6/epics.md` line 686 (Story 3.1's `**FR/AD:**` line: `FR-18`).
+The entry covers `MARSHL-REQ-18` (FR-18).

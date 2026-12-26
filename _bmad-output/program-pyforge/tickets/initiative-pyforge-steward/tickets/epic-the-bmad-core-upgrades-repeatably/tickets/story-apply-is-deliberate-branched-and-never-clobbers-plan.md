@@ -18,20 +18,18 @@ deferred: []
 
 **Problem:** After STEWRD-CAP-9's report-only pre-flight (Story 14.1), there is still no deliberate apply path that snapshots/branches first and never clobbers `_bmad/custom/**` (`spec-bmad-method-core-upgrade` CAP-2).
 
-**Approach:** Given a clean tree and a STEWRD-CAP-9 report, the steward upgrade wrapper snapshots/branches first, runs `bmad-method install --action update -y` non-interactively (installer remains the only writer of `_bmad/bmm/**` / `_bmad/core/**`), refuses to start when legacy-name customization files would halt the shims, and lands the installer diff for review — never applied blind. `_bmad/custom/**` is byte-identical afterward or the run reports why not.
 
 ## Acceptance Criteria
 
 - Apply path requires a clean tree and consumes STEWRD-CAP-9 report input (or equivalent pre-flight gate).
 - Snapshots/branches before invoking the installer.
-- Runs `bmad-method install --action update -y` non-interactively; steward never reimplements writing `_bmad/bmm/**` or `_bmad/core/**`.
 - Refuses to start when legacy-name customization files would halt shims (names them).
 - Lands installer diff for review — never applied blind to the working tree without a branch/review surface.
 - `_bmad/custom/**` is byte-identical after the run, or the run reports why not.
 
 ## Boundaries & Constraints
 
-**Never:** Implement STEWRD-CAP-11 re-apply of clobbered custom (Story 14.3), STEWRD-CAP-12 pin fan-out, or STEWRD-CAP-13 verification gate. Never call `scripts/bmad-switch`. Never silently overwrite `_bmad/custom/**`. Foreign-station pin sites are reported, never edited.
+**Never:** Implement STEWRD-CAP-11 re-apply of clobbered custom (Story 14.3), STEWRD-CAP-12 pin fan-out, or STEWRD-CAP-13 verification gate. Never silently overwrite `_bmad/custom/**`. Foreign-station pin sites are reported, never edited.
 
 </intent-contract>
 
@@ -46,7 +44,6 @@ deferred: []
 
 **CLI surface:** `steward upgrade bmad-core --target X.Y.Z --apply` extends the 14.1 verb rather than adding a sibling. Default (no `--apply`) remains report-only. STEWRD-CAP-9 is consumed in-process as the apply gate (equivalent to requiring a prior report).
 
-**Review surface:** apply creates `steward/bmad-core-upgrade-<target>` (or `--branch`), runs the installer, and leaves the installer working-tree diff on that branch for human review — never auto-merges, never writes `_bmad/bmm/**` / `_bmad/core/**` itself.
 
 **Custom check:** sha256 per file under `_bmad/custom/**` before vs after; byte-identical → ok; otherwise `ok=False` with named paths (STEWRD-CAP-11 re-apply is out of scope).
 
@@ -72,7 +69,6 @@ deferred: []
 
 Status: done
 
-Summary: Extended `steward upgrade bmad-core` with STEWRD-CAP-10 `--apply`: clean-tree gate, in-process STEWRD-CAP-9 preflight (refuse on legacy-name custom with named paths), create review branch first, invoke `bmad-method install --action update -y` (installer sole writer of `_bmad/bmm/**`/`_bmad/core/**`), leave installer diff on the branch for review, and prove `_bmad/custom/**` byte-identical or report why not.
 
 Files changed:
 - `upgrade.py` — apply engine, custom fingerprint, review-branch helpers
@@ -88,12 +84,5 @@ Verification: `pixi run --frozen -e pyforge-steward pytest` on upgrade apply + f
 
 Residual risks: real `bmad-method` must be on PATH for live apply (tests inject `--installer` / runner); STEWRD-CAP-11 still owns re-applying clobbered resolve_config layers.
 
-## Criteria from v6 epics.md (Story 14.2)
+## Criteria (Story 14.2)
 
-**Type:** feature • **Effort:** M • **Deps:** S-14.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-10
-**Surface:** steward upgrade duty
-**Given** a clean tree and a STEWRD-CAP-9 report **Then** the wrapper snapshots/branches first, runs
-`bmad-method install --action update -y` non-interactively (the installer stays the only
-writer of `_bmad/bmm/**`/`_bmad/core/**`), refuses to start when legacy-name customization
-files would halt the shims, and lands the installer diff for review — never applied blind;
-`_bmad/custom/**` is byte-identical afterward or the run reports why not.

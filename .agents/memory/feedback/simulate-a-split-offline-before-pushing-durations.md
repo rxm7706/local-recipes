@@ -11,4 +11,3 @@ pytest-split's `duration_based_chunks` cuts contiguously in collection order, an
 
 **How to apply:** Simulate old and new files; keep the new one only if its longest shard drops.
 
-**Source:** archive/.claude/memory/feedback/traps-met-building-the-remaining-test-and-ci-levers-in-one-c.md item (2), archive/.claude/memory/feedback/traps-met-rebalancing-the-live-halves-ci-shards-and-cutting.md item (2), item (3), archive/.claude/memory/feedback/traps-met-rebalancing-herald-s-live-shards-and-fixing-its-pa.md item (4)

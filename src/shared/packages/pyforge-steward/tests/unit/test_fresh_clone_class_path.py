@@ -239,7 +239,7 @@ def test_prove_fails_when_playbook_improvises_installer(tmp_path: Path):
     matrix.parent.mkdir(parents=True, exist_ok=True)  # the playbook's folder since CHNSTN-CAP-11
     matrix.write_text("npx bmad-method install\n", encoding="utf-8")
     playbook.write_text(
-        FRESH_CLONE_HEADING  # the heading as the fold wrote it (Story 165.5)
+        FRESH_CLONE_HEADING  # the heading as the page writes it (Story 165.5)
         + "\n\nDrive `new Installer()` from the transcript.\n",
         encoding="utf-8",
     )

@@ -85,9 +85,9 @@ baseline_revision: '27ccab3ab7f505c1b79ac645e220c6043118b067'
 - defer: 0
 - reject: 0
 - addressed_findings:
-  - `high` `patch` (Blind Hunter) **The resolved model-tier policy never reached the harness.** `_resolve_model_tiering` rendered the difficulty-tiered policy in-memory (`render_policy_toml`) only to extract `adapter_name` for the preflight check, then discarded it -- the ACTUAL `.bmad-loop/policy.toml` `bmad-loop run` reads is only ever written by `write_policy_toml`, whose sole caller (`marshal config --write-harness-policy`) always passes `difficulty=None`. The outcome journal's own `resolved_models` field therefore described a model tier the spawned process never actually applied. Fixed: once the adapter resolves, `_resolve_model_tiering` now calls `write_policy_toml(effective_policy, home, difficulty=governing)`, persisting the SAME resolution it reports. A write failure (new `MRS-SPIN-015`, `Verdict.WARN`, alongside 007/013's identical "reported, never blocks an already-viable launch" tier) degrades to whatever policy was already on disk rather than aborting the launch. New tests: `test_spin_persists_the_resolved_model_tier_to_the_loop_homes_policy_toml`, `test_spin_unwritable_loop_home_degrades_policy_write_to_mrs_spin_015`.
+  - `high` `patch` (Blind Hunter) **The resolved model-tier policy never reached the harness.** `_resolve_model_tiering` rendered the difficulty-tiered policy in-memory (`render_policy_toml`) only to extract `adapter_name` for the preflight check, then discarded it -- the ACTUAL `.bmad-loop/policy.toml` `bmad-loop run` reads is only ever written by `write_policy_toml`, whose sole caller (`marshal config --write-harness-policy`) always passes `difficulty=None`. The outcome journal's own `resolved_models` field therefore described a model tier the spawned process never actually applied. Fixed: once the adapter resolves, `_resolve_model_tiering` now calls `write_policy_toml(effective_policy, home, difficulty=governing)`, persisting the SAME resolution it reports. New tests: `test_spin_persists_the_resolved_model_tier_to_the_loop_homes_policy_toml`, `test_spin_unwritable_loop_home_degrades_policy_write_to_mrs_spin_015`.
   - `medium` `patch` (Edge Case Hunter) A trailing YAML comment on an otherwise well-formed declaration (`difficulty: heavy  # rationale`) silently fell through to `None` -- the bare-token charset check saw the comment text and rejected the whole value, discarding a real, deliberate declaration exactly the module's own docstring says must never happen. Fixed: `_strip_trailing_comment` (YAML's own whitespace-preceded/not-inside-a-quote rule) strips the comment before either the `ast.literal_eval` or bare-token branch runs. New tests: `test_present_bare_scalar_with_trailing_comment_returns_the_value`, `test_present_quoted_scalar_with_trailing_comment_returns_the_value`, `test_present_bare_scalar_with_immediately_adjacent_hash_is_not_a_comment` (a `#` not preceded by whitespace is correctly NOT treated as a comment).
-  - `medium` `patch` (Edge Case Hunter) `_story_declared_difficulty`'s first-readable-candidate-wins short circuit could mask a valid declaration behind an earlier, stale, malformed sibling spec file (e.g. a `-2` re-run's well-formed `difficulty:` shadowed by the original's malformed multi-line block) -- diverging from `_large_spec_bytes`'s own "scan every candidate" discipline for the identical re-run scenario. Fixed: every candidate is now consulted; the first one that yields an actual declared value wins, and `MRS-SPIN-013` is only registered if NO candidate ultimately resolves a real value. New test: `test_spin_valid_sibling_spec_file_is_not_masked_by_an_earlier_malformed_one`.
+  - `medium` `patch` (Edge Case Hunter) `_story_declared_difficulty`'s first-readable-candidate-wins short circuit could mask a valid declaration behind an earlier, stale, malformed sibling spec file (e.g. a `-2` re-run's well-formed `difficulty:` shadowed by the original's malformed multi-line block) -- diverging from `_large_spec_bytes`'s own "scan every candidate" discipline for the identical re-run scenario. New test: `test_spin_valid_sibling_spec_file_is_not_masked_by_an_earlier_malformed_one`.
 
 **Follow-up review recommendation: false** -- all three findings are isolated, each covered by a dedicated new test proving the fix; no new design questions opened.
 
@@ -106,7 +106,7 @@ baseline_revision: '27ccab3ab7f505c1b79ac645e220c6043118b067'
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.1)
+## Criteria (Story 6.1)
 
 As the operator,
 I want adapter and model choices to resolve per project from declarative profiles,
@@ -125,6 +125,6 @@ So that two homes can run different agents simultaneously and Marshal never bran
 **And** an unknown adapter is handled generically or reported `unevaluable` — never a crash
 **And** per-story model tiering maps a story's declared difficulty class to per-stage models, with an undeclared story taking the mechanical default; where the harness supports only run-level selection, Marshal batches stories by tier and reports the batching (FR-51)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-77` (FR-48) and `MARSHL-REQ-80` (FR-51). Restored: `MARSHL-REQ-77` from `archive-v6/epics.md` line 1682 (Story 6.1's `**FR/AD:**` line: `FR-48`); `MARSHL-REQ-80` from `archive-v6/epics.md` line 1682 (Story 6.1's `**FR/AD:**` line: `FR-51`).
+The entry covers `MARSHL-REQ-77` (FR-48) and `MARSHL-REQ-80` (FR-51).

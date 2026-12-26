@@ -540,7 +540,7 @@ def _v1_to_v2_test_migration(view, state: SeedState) -> Plan:
         target_state=ArtifactState.PRESENT_CONFORMANT,
         target_path="new-name.txt",
         chosen_anchor=(),
-        rationale="v1->v2: renamed from old-name.txt",
+        rationale="v1->v2: takes the place of old-name.txt",
     )
     tier_action = Action(
         artifact_id="tiers-file",

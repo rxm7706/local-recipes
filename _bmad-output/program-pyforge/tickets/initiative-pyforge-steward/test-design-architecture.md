@@ -15,14 +15,13 @@ inputDocuments:
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md'
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/*.py (module inventory, read directly)'
   - 'src/shared/packages/pyforge-steward/tests/{unit,conformance,meta}/*.py (test inventory, read directly)'
-  - '.claude/skills/bmad-testarch-test-design/resources/knowledge/risk-governance.md'
-  - '.claude/skills/bmad-testarch-test-design/resources/knowledge/probability-impact.md'
-  - '.claude/skills/bmad-testarch-test-design/resources/knowledge/nfr-criteria.md'
-  - '.claude/skills/bmad-testarch-test-design/resources/knowledge/adr-quality-readiness-checklist.md'
-  - '.claude/skills/bmad-testarch-test-design/resources/knowledge/test-levels-framework.md'
+  - '.claude/skills/bmad-tea-test-design/resources/knowledge/risk-governance.md'
+  - '.claude/skills/bmad-tea-test-design/resources/knowledge/probability-impact.md'
+  - '.claude/skills/bmad-tea-test-design/resources/knowledge/nfr-criteria.md'
+  - '.claude/skills/bmad-tea-test-design/resources/knowledge/adr-quality-readiness-checklist.md'
+  - '.claude/skills/bmad-tea-test-design/resources/knowledge/test-levels-framework.md'
 ---
 
 # Test Design for Architecture: pyforge-steward (system-level)
@@ -40,7 +39,7 @@ inputDocuments:
 
 ## Executive Summary
 
-**Scope:** `pyforge-steward` began as a four-duty CLI (`keys` / `deploy` / `provision` / `budget`, FR-1..18) but its package (`src/shared/packages/pyforge-steward/`) has since absorbed the wielding surface for the entire estate: 47 epics / 190 stories in `epics.md`, and an as-built module roster that grew from 4 duty adapters to **18** (`bootstrap`, `budget`, `cli`, `deploy`, `deploy_profiles`, `five_tier`, `fresh_clone`, `interfaces`, `keys`, `provision`, `restore`, `revoke`, `suite`, `suite_advance`, `sync`, `upgrade`, `workspace`, plus the `dashboard/` optional-extra subpackage). This test design covers the package as a system: the original CLI-package spine (AD-1..AD-9) remains authoritative for the dispatcher/duty-protocol shape, and six companion spines govern the epics layered on top (secure live dashboards, jira-github sync, unified container, the pyforge-unifying-strategy Canopy, the python-foundry cutover, and the bmad-suite lifecycle).
+**Scope:** `pyforge-steward` began as a four-duty CLI (`keys` / `deploy` / `provision` / `budget`, FR-1..18) but its package (`src/shared/packages/pyforge-steward/`) has since absorbed the wielding surface for the entire estate: 47 epics / 190 stories in `tickets.toml`, and an as-built module roster that grew from 4 duty adapters to **18** (`bootstrap`, `budget`, `cli`, `deploy`, `deploy_profiles`, `five_tier`, `fresh_clone`, `interfaces`, `keys`, `provision`, `restore`, `revoke`, `suite`, `suite_advance`, `sync`, `upgrade`, `workspace`, plus the `dashboard/` optional-extra subpackage). This test design covers the package as a system: the original CLI-package spine (AD-1..AD-9) remains authoritative for the dispatcher/duty-protocol shape, and six companion spines govern the epics layered on top (secure live dashboards, jira-github sync, unified container, the pyforge-unifying-strategy Canopy, the python-foundry cutover, and the bmad-suite lifecycle).
 
 **Business Context** (from PRD):
 
@@ -54,7 +53,7 @@ inputDocuments:
 - **Key Decision 2:** No standing service anywhere in scope — no secrets-manager server (AD-3), no GitOps controller (AD-4), no automated budget enforcer (AD-6). Steward is a CLI, not a platform daemon, even as its duty count has quadrupled.
 - **Key Decision 3:** Cross-station coupling is refused by design (AD-5, AD-9) — Steward reports what another station (Marshal) owns rather than wrapping it, and any new outbound HTTP call is one new row in `_http.py`'s existing override table, never a parallel config mechanism.
 
-**Expected Scale** (from ADR + epics.md):
+**Expected Scale** (from ADR + tickets.toml):
 
 - Single operator, no multi-tenant surface (PRD §2.2) for the CLI-package core; the estate-facing epics (9, 26, 34, 41, 42) scale to multi-role dashboard viewers and multi-agent MCP callers, governed by the Canopy spine's AD-1..canopy:AD-23.
 - 18 duty modules, 67 test files (`tests/unit` + `tests/conformance` + `tests/meta`), 190 stories across 47 epics as of this run.
@@ -129,7 +128,7 @@ inputDocuments:
 | R-2 | TECH | AD-5's "report, not delegate" boundary (Steward never imports `pyforge.marshal`) could regress if a future provisioning story reintroduces coupling under time pressure. | 1 | 3 | 3 | A `tests/meta` import-boundary test asserting `pyforge.steward` never imports `pyforge.marshal` (or any other station's internals) would make the boundary self-enforcing rather than convention-only. | Dev |
 | R-4 | SEC | FR-7's JFrog cross-host leak pattern is closed by a named regression test — probability is now low precisely because the test exists, but the impact of a silent regression (the test being weakened or deleted) remains critical. | 1 | 3 | 3 | Keep `test_keys_host_scoping.py` + `fixtures/ungated_jfrog_auth.py` in the `conformance/` tier (not `unit/`), which this repo's own convention treats as FR-level and harder to quietly delete. | QA |
 | R-5 | SEC | NFR-7 ("credential values never printed") is enforced by `test_keys_plaintext_secret_scan.py`; same low-probability-but-critical-impact shape as R-4. | 1 | 3 | 3 | No new action — confirm this meta test runs in every CI matrix cell, not only the default one. | QA |
-| R-7 | PERF | Estate query-plane (Epic 34) and Lane-3 Vizro-over-estate-cache (Epic 36) carry no declared latency/staleness SLO in the epics.md text reviewed — "read-only live attach" (34.1) and "Kedro writes the Parquet cache" (34.2) describe mechanism, not a threshold. | 2 | 2 | 4 | Convert to an explicit NFR once Architecture declares a threshold (see NFR table, Performance row — marked UNKNOWN). | Architecture |
+| R-7 | PERF | Estate query-plane (Epic 34) and Lane-3 Vizro-over-estate-cache (Epic 36) carry no declared latency/staleness SLO in the tickets.toml text reviewed — "read-only live attach" (34.1) and "Kedro writes the Parquet cache" (34.2) describe mechanism, not a threshold. | 2 | 2 | 4 | Convert to an explicit NFR once Architecture declares a threshold (see NFR table, Performance row — marked UNKNOWN). | Architecture |
 | R-8 | OPS | Fresh-machine "validate-fast" path (Epic 17) is tested by `test_fresh_clone_class_path.py` at the unit level only — a unit test can assert the *logic* that classifies a fresh clone but cannot prove a truly fresh machine reaches green, which is the story's actual promise. | 2 | 2 | 4 | A CI job on an ephemeral runner (no cache reuse) exercising the real `steward` fresh-clone verb would close this testability gap; short of that, document the unit-test's scope limitation explicitly. | QA |
 | R-12 | DATA | AD-6 (unifying spine) "Cache ≠ broker" — conflating Redis-as-cache with Redis-as-broker semantics is a well-known distributed-systems failure mode (dropped events under memory pressure, e.g. eviction of a message meant for delivery). | 2 | 2 | 4 | Confirm the estate's Redis deployment uses separate logical instances/DBs for cache vs. CloudEvents-on-Redis-Streams (AD-8 unifying), not one shared instance with one eviction policy. | Architecture |
 | R-15 | TECH | Container-build AD-4 (unified-container: "Dashboard imports may not be unconditional at module level") has no explicit test found asserting the base (non-`[dashboard]`) install path never imports Django/Channels at module import time — only functional `test_dashboard_*` unit tests exist, which run inside an environment where the extra IS installed. | 2 | 2 | 4 | Add a `tests/meta` test that imports `pyforge.steward.cli` in a subprocess with the `[dashboard]` extra absent and asserts no ImportError and no Django import in `sys.modules`. | Dev |
@@ -303,7 +302,7 @@ This is deliberate architectural discipline (the wrap-don't-reimplement doctrine
 2. If not covered, extend the existing suite rather than starting a new one — the pattern (preflight → apply → reconcile → prove-landed) already fits shim retirement.
 
 **Owner:** Dev
-**Timeline:** Story 14.9/14.10 (per epics.md, these exist as of this run)
+**Timeline:** Story 14.9/14.10 (per tickets.toml, these exist as of this run)
 **Status:** Planned
 **Verification:** A new or extended `test_upgrade_*` case demonstrates a stale shim is removed on apply and the removal is proven, not merely attempted.
 
@@ -342,7 +341,7 @@ This is deliberate architectural discipline (the wrap-don't-reimplement doctrine
 #### Assumptions
 
 1. The `test-architecture.md` baseline (mechanically generated by `_bmad/scripts/bmad_tea_playwright.py`, wired to the `tea-playwright-check` pixi task) is a separate, deterministic artifact serving a different purpose (a story-ID-to-test-file drift check) and is not superseded or duplicated by this document.
-2. `epics.md`'s "done" markers in `sprint-status-ledger.yaml` are trusted as of this run's read; no live CI status was independently re-verified.
+2. `tickets.toml`'s "done" markers in `sprint-status-ledger.yaml` are trusted as of this run's read; no live CI status was independently re-verified.
 3. Story 46.3 (TEA's own provisioning, the story this test-design run implements) is itself out of scope for self-assessment in this document — it produced the workflow being executed, not a risk subject of it.
 
 #### Dependencies

@@ -6,7 +6,7 @@ updated: '2026-11-11'
 status: final
 type: implementation-readiness
 gate: PASS
-scope: 'The readiness gate of bmad-sprint-planning (references/readiness-gate.md), run for readiness only (no tracking generated, no ledger written) over scribe''s planning chain after Story 31.2 re-derived spec-pyforge-scribe and Story 31.3 re-stamped the brief, PRD, spine and epics. Written by Story 31.3; the previous gate report is implementation-readiness-report-2026-08-10.md.'
+scope: 'The readiness gate of bmad-agent-po (references/readiness-gate.md), run for readiness only (no tracking generated, no ledger written) over scribe''s planning chain after Story 31.2 re-derived spec-pyforge-scribe and Story 31.3 re-stamped the brief, PRD, spine and epics. Written by Story 31.3; the previous gate report is implementation-readiness-report-2026-08-10.md.'
 ---
 
 # Scribe — implementation readiness, 2026-11-11
@@ -27,7 +27,7 @@ rulings of 2026-11-10. The concerns below are recorded with owners and do not bl
 | Spec | `../initiative-pyforge-scribe.md` (SCRIBE-CAP-1 to SCRIBE-CAP-35, AD-1 to AD-9) with `contract.md` and `glossary.md` | 2026-11-11 |
 | PRD | `../prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md` (FR-1 to FR-17, FR-51 to FR-54) | 2026-11-11 |
 | Architecture | `../architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md` (AD-1 to AD-9) | 2026-11-11 |
-| Epics | `epics.md` (Epics 1 to 33; every Story heading has its ledger key) | 2026-11-11 |
+| Epics | `tickets.toml` (Epics 1 to 33; every Story heading has its ledger key) | 2026-11-11 |
 | Story specs | `specs/spec-<epic>-<story>-*.md`, one per story of Epics 31 to 33 | 2026-11-10 to 2026-11-11 |
 | Retro | `../retros/retro-pyforge-scribe-2026-11-11.md` (Epics 31 to 33) | 2026-11-11 |
 | UX | none; no open story depends on a UX decision | n/a |

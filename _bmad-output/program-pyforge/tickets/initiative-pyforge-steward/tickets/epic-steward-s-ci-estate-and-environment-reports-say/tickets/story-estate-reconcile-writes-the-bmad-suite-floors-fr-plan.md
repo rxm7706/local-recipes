@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-every-derived-surface-regenerates-from-the-lock-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-the-first-refresh-lands-through-the-path-plan.md
   - .claude/skills/conda-forge-expert/SKILL.md
@@ -111,7 +110,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-167 (Story 100.3, `estate reconcile`): every derived surface
   regenerates by its own generator, the `bmad-suite` metapackage by `generate-bmad-suite` when a `bmad-*` floor moved,
   and the run is journaled. Story 100.7 ran it first and found the floors network-dependent. This story makes the
-  generator's reconcile run deterministic and journaled. It mints no CAP and changes no `SPEC.md`.
+  generator's reconcile run deterministic and journaled. It mints no CAP and changes no the initiative ticket.
 - **conda-forge-expert.** `bmad_suite_metapackage.py` and its tests are conda-forge-expert's. AGENTS.md § *Where
   things are*: invoke the `conda-forge-expert` skill before any edit there, and close the effort with a retro that
   edits the skill's `SKILL.md` and `CHANGELOG.md` with a semver bump; the effort is not done until it lands.
@@ -220,7 +219,7 @@ steward test runs reconcile against a fake runner and a tmp tree.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-167 (Story 100.3's `estate reconcile`, first run by Story 100.7).
-  No CAP is minted, and no `SPEC.md` text changes.
+  No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, item 2.
 - Epic: Epic 103 (new). Epic 100, which shipped STEWRD-CAP-167, is `done`.
 - Ledger key: `103-2-estate-reconcile-writes-the-bmad-suite-floors-from-the-batch-not-the-network`.
@@ -260,7 +259,7 @@ Implementation complete pending final review pass. Batch mode (`--journal`, `--j
 - 2026-10-14: minted from `DW-steward-100-7-2` (Story 100.7's Rule-2 retro, CFE v8.100.3). `type: fix`, no flag,
   no CAP. Bound to `spec-pyforge-steward` STEWRD-CAP-167 through Stories 100.3 and 100.7.
 
-## Criteria from v6 epics.md (Story 103.2)
+## Criteria (Story 103.2)
 
 As the operator landing an estate refresh,
 I want reconcile to set each bmad-suite floor from what the refresh moved and journal every floor with its source,
@@ -269,7 +268,6 @@ So that two reconciles of one batch write the same recipe, and no floor rises pa
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (Stories 100.3, 100.7); AD-1, AD-8 • Dream 2026-10-14 (CI and estate follow-ups) • closes `DW-steward-100-7-2`
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `.claude/skills/conda-forge-expert/scripts/bmad_suite_metapackage.py` (`generate` about :331, `main` about :397, a batch mode and a JSON report), `.claude/skills/conda-forge-expert/tests/unit/test_bmad_suite_metapackage_rewrite.py`, `.claude/skills/conda-forge-expert/SKILL.md`, `.claude/skills/conda-forge-expert/CHANGELOG.md`, `.claude/skills/conda-forge-expert/MANIFEST.yaml`, `.claude/skills/conda-forge-expert/config/skill-config.yaml`, `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_reconcile.py` (`_build_generators` about :98-:105, `run_reconcile` about :322), `src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py`
-**Spec:** `planning-artifacts/specs/spec-103-2-estate-reconcile-writes-the-bmad-suite-floors-from-the-batch-not-the-network.md`
 **Given** `846d8383f5`. The generator sets each member's floor to its upstream latest and silently falls back to the member recipe's version when a lookup fails; reconcile runs it whenever the batch moves a `bmad-*` package and journals only its exit code. Story 100.7's two reconciles on one branch wrote `bmad-loop >=0.13.2`, then `>=0.12.0`, while the lock held 0.12.0; main's `bmad-method >=6.12.2` and `bmad-module-skill-forge >=3.0.0` sit above their member recipes because the batch moved them
 **When** `estate reconcile` runs `generate-bmad-suite` for a batch
 **Then** it runs the generator in a new batch mode (`--journal <journal> --json`) that makes no upstream lookup: a member the batch moves gets the highest version the batch moved it to, any other member keeps the higher of its current floor and its member recipe's version, and no floor falls; reconcile writes the generator's per-member report (floor before and after, source, the move) to the journal and names each changed floor in its summary, and a generator failure or unreadable report fails reconcile with exit 1

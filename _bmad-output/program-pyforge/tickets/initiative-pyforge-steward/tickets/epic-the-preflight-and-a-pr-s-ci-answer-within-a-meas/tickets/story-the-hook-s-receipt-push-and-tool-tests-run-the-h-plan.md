@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["tests/scripts/test_pre_shell_hook.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-the-subprocesses-the-heaviest-preflight-lanes-te-plan.md
 warnings: []
@@ -220,7 +219,7 @@ docstring names the three tests that still start a real interpreter.
 - Main's file ran in this worktree, not in the primary checkout; both sets of runs share one checkout and one
   environment.
 
-## Criteria from v6 epics.md (Story 117.56)
+## Criteria (Story 117.56)
 
 As the operator waiting on a follow-up commit's preflight,
 I want the hook tests that run `pre-shell.py` once per payload in a fresh interpreter to run it in-process, as the rest of the file does,
@@ -229,13 +228,12 @@ So that `pyforge-doctor-scripts-test` stops paying about 74 ms of interpreter st
 **Type:** chore • **Effort:** S • **Deps:** 117.37, 117.55, 157.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `tests/scripts/test_pre_shell_hook.py` (`_hook_child` runs through `_run` under a 15-second watchdog and takes a `hook_path`; the parity test gains a case per rule and payload shape; a new test that `_hook_child` starts no `pre-shell.py` process)
-**Spec:** `planning-artifacts/specs/spec-117-56-the-hook-s-receipt-push-and-tool-tests-run-the-hook-in-process.md`
 **Given** 117.55's profile: 717 launches of `.claude/hooks/pre-shell.py` used 53.1 of `pyforge-doctor-scripts-test`'s 140.1 recorded CPU-seconds, 708 of them through `_hook_child`, which 38 test functions of Stories 157.3, 157.4, 158.1, 158.2 and 158.6 reach; and Story 117.37's `_run` already runs the hook in-process at about 4 ms a call (the station Dream's entry of 2026-12-05; operator ruling "Yes, mint both")
 **When** `_hook_child` runs the hook through `_run`
 **Then** each payload's verdict, reason, exit code and crash check is the one a real interpreter gives, held by the parity test for every roster rule and payload shape those tests judge, and `_hook_child` starts no `pre-shell.py` process
 **And** the module's median CPU, three runs each on main's file and the branch the same day, falls by at least 30 CPU-seconds (40 until the operator's ruling of 2026-12-05, "Amend gate, land": a launch costs about 55 ms without xdist, not 117.55's 74 ms under xdist), `pyforge-doctor-scripts-test`'s median CPU is lower with no median growing by more than 10% and 2 seconds, and the hook, the roster and every assertion stay as they are
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8732, the archived Story 117.56's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

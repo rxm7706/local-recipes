@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/estate_realize.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py", "src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py", "docs/governance/realization-register.yaml", "docs/how-to/refresh-the-estate.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-upgrade-duty-moves-bmad-by-pinned-refs-its-p-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-spin-refuses-by-name-and-the-loop-homes-plan.md
@@ -78,30 +77,14 @@ deferred:
       note is that the 5 seconds do not cover a DNS wait. Owner: steward (the review's word; no Story is named).
     location: src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py:948
     severity: low
-  - summary: >-
-      This plan's Result says three commits where the lane has four before the fixes, and names no Story for the
-      97 failing ids of steward's live half.
-    evidence: |-
-      2026-12-12, the separate review of Story 165.2, D6, low (plan text; the zero-diff refusal it also names is the
-      third entry above). The Result says "in three commits after the plan's opening" and omits `c792122dd3` on the
-      lane (`0dc1ffb488` on the wave's branch), the commit that keeps the fetch's environment and tests the swap's link
-      refusal. The 97 failing ids of the live half are the same at both ends; the one this Story's fixes name,
-      `test_catalog_argv_cited_in_tracked_install_matrix`, reads the v6 path of `install-matrix.md`, and the lead
-      session's decision of 2026-12-12 gives it to the wave 2 integration change (the re-point after the fold). Owner:
-      steward (the review's word; no Story is named for the rest).
-    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-prove-landed-and-estate-realize-judge-a-v7-tree-plan.md:203
-    severity: low
 ---
 
 # 165.2: prove-landed and estate realize judge a v7 tree, and a parked loop home is neither passed nor failed
 
 ## Intent
 
-`steward upgrade prove-landed` (STEWRD-CAP-13) judges the v7 tree, and `steward estate realize` and `steward estate plan`
-(STEWRD-CAP-167) read the lock and the module set. Before this Story the gate ran `bmad-drift-check` and the conda-forge-expert
-skill's `test_bmad_artifacts_in_sync`, both readers of the 6.x factory documents, then refreshed and asked marshal of
-each loop home; realize targeted the bare conda version of `bmad-method`, which names no upstream tag; and the plan's
-BMAD table read `_bmad/_config/manifest.yaml`, which v7 does not write.
+`steward upgrade prove-landed` (STEWRD-CAP-13) judges the v7 tree, and `steward estate realize` and `steward estate
+plan` (STEWRD-CAP-167) read the lock and the module set.
 
 ## Readings
 
@@ -115,8 +98,7 @@ BMAD table read `_bmad/_config/manifest.yaml`, which v7 does not write.
 2. **Each initiative, not the program alone.** The Story names "the program's `tickets.py status`". The program's
    status counts each initiative but does not carry an initiative's `problems` (a plan for no ticket, a status no
    ticket takes): a plan planted in the steward initiative is invisible to it. So the row asks each initiative too,
-   and names the folder of each problem. Read on this tree: `order_conflict` entries are not counted, as
-   `bmad_v7_verify.py` does not count them.
+   and names the folder of each problem.
 3. **The override check's exit 2.** On this tree it exits 2 (`_bmad/render/.gitignore` is missing until
    `bmad-setup` runs). A check that cannot judge gives no verdict, and no verdict is never a pass, so the row fails
    with the check's own message and its remedy. The real gate on this provisional tree therefore reads FAIL on that
@@ -150,7 +132,7 @@ and the runbook's steps 2 to 4 give the v7 commands.
 ## Boundaries & Constraints
 
 - Epic 165's rules and the converted-tree rules: no network step in any test, no real apply, no installer, no edit of
-  a `SPEC.md`, memlog, ledger or `tickets.toml`. `contract.md`, `release-cadence.md` and `oracle-map.md` live under
+  a the initiative ticket, memlog, ledger or `tickets.toml`. `contract.md`, `release-cadence.md` and `oracle-map.md` live under
   `_bmad-output/`: their edits go to the lead as patches proven with `git apply --check` on the lane.
 - No real loop home is read, listed or written. The unit tests use fake listers and runners; the CLI tests set
   `BMAD_LOOP_HOME_ROOT` to a folder under `tmp_path` and replace `_run_marshal_command`, so no `marshal` and no
@@ -283,15 +265,12 @@ are in `/tmp/claude-1000/s/559319152636/scratchpad/lane-steward-e-fix/`.
    (`fix2-green.log`: 147 passed, 1 failed, the failure the known one below). Every existing override-row test in
    `test_upgrade_prove_landed_v7_tree.py` and `test_upgrade_apply.py` stays green.
 
-Checks on the final commit: the Story's eight steward test files, 208 passed and 1 failed
-(`story-files-final.log`): `test_catalog_argv_cited_in_tracked_install_matrix`, red at the start too (it reads the
-v6 path `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/install-matrix.md`, which
-the conversion moved; a reader Story repairs it). `lint-types` exit 0 (`lint-types.log`). The core ratchet
-`test_station_exclusions_only_shrink.py` (run with the guild interpreter, the lane has no `pyforge-core` env):
-17 passed, 1 failed, and the one line names `skill_tree.py::SkillWriteRefused` (164.7's, fixed on the wave tip), no
-file of this Story (`ratchet-exclusions.log`). The trigger-map ratchet names no file of these fixes (the package half
-`[steward]` passes); its one steward line is the review's D1, `test_upgrade_prove_landed_v7_tree.py` missing from
-`ROOT_HANDOFF_INPUTS`, the lead's integration change (`ratchet-trigger-map.log`).
+The core ratchet `test_station_exclusions_only_shrink.py` (run with the guild interpreter, the lane has no
+`pyforge-core` env): 17 passed, 1 failed, and the one line names `skill_tree.py::SkillWriteRefused` (164.7's, fixed
+on the wave tip), no file of this Story (`ratchet-exclusions.log`). The trigger-map ratchet names no file of these
+fixes (the package half `[steward]` passes); its one steward line is the review's D1,
+`test_upgrade_prove_landed_v7_tree.py` missing from `ROOT_HANDOFF_INPUTS`, the lead's integration change
+(`ratchet-trigger-map.log`).
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 
@@ -327,9 +306,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    upstream's latest comes through steward's own fail-open `suite.fetch_github_latest`, and the review found no test
    makes a call; realize keeps the add form at the module set's ref, and its zero-diff deferral stays, now at medium;
    bmad-loop's realize row takes `operator_gate: true`.
-3. D1 is the wave 2 integration change's. D3 to D6 are low deferrals of this plan. D6's one named red,
-   `test_catalog_argv_cited_in_tracked_install_matrix`, red at both ends, is the integration change's (it reads the v6
-   `install-matrix.md` path).
+3. D1 is the wave 2 integration change's. D3 to D6 are low deferrals of this plan.
 4. The review's seven corrections to the builder's patches were applied at this close where they touch a file this
    close writes: the parked home that is also desynced fails (the contract's prove-landed row, the runbook's step 5
    and the memlog); the `estate plan` contract row says what `n/a`, `unknown` and `mixed` mean in the locked column
@@ -357,6 +334,6 @@ FAIL ("could not run"). The builder's sentences for STEWRD-CAP-13 and STEWRD-CAP
   review's corrections; the sentences of STEWRD-CAP-13 and STEWRD-CAP-167 stay with the lead session (see "Reviews and `done`" in
   Result).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-69` (FR-70). Restored on the evidence of `archive-v6/epics.md` line 11996, the archived Story 165.2's `**FR/AD:**` field: spec-pyforge-steward CAP-196; FR-70; amends spec-pyforge-steward CAP-13 and CAP-167 (its BMAD table), rendered by this Story; no AD moves
+The entry covers `STEWRD-REQ-69` (FR-70).

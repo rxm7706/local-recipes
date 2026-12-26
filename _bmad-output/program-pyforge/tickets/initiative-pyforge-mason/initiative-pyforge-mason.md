@@ -2,8 +2,8 @@
 type: initiative
 title: "pyforge-mason"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md, ../../../../../../archive/docs/dreams/packaging-factory.md, ../../briefs/brief-pyforge-mason-2026-07-25/brief.md, ../../briefs/brief-pyforge-mason-2026-07-25/addendum.md, ../../prds/prd-pyforge-mason-2026-07-25/review-adversarial.md]
-companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md, ../../prds/prd-pyforge-mason-2026-07-25/prd.md, ../../architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md, ../../epics.md, ../../../../../../archive/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-packaging-factory/SPEC.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/campaign-state.yaml, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/capabilities-pyforge-mason/capabilities-pyforge-mason.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md, ../../briefs/brief-pyforge-mason-2026-07-25/brief.md, ../../briefs/brief-pyforge-mason-2026-07-25/addendum.md, ../../prds/prd-pyforge-mason-2026-07-25/review-adversarial.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md, ../../prds/prd-pyforge-mason-2026-07-25/prd.md, ../../architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/campaign-state.yaml, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/capabilities-pyforge-mason/capabilities-pyforge-mason.md]
 after: []
 status: in-progress
 risk: low
@@ -115,7 +115,7 @@ It's 11pm in a SCIF.
 - MASON-CAP-21: `failure-catalog.yaml` shall derive from SKILL.md gotchas with greppable signatures and `enforced_by:` pointers.
 - MASON-CAP-22: Every non-null pointer shall resolve against the live check surface, so catalog-to-SKILL.md drift fails CI.
 - MASON-CAP-23: conda-forge-expert shall run the autonomous recipe lifecycle loop that its SKILL.md specifies.
-- MASON-CAP-24: `cf_atlas.db` shall answer what to work on, whether it is safe, and what depends on it.
+- MASON-CAP-24: `conda_forge_atlas.db` shall answer what to work on, whether it is safe, and what depends on it.
 - MASON-CAP-25: `conda_forge_server.py` shall expose recipe-authoring, atlas and scanning tools to agent sessions.
 - MASON-CAP-26: Every conda-forge effort shall end with a Rule-2 retro that lands skill edits plus a CHANGELOG semver entry.
 - MASON-CAP-27: Every estate Containerfile shall follow one pixi base-layer convention.
@@ -179,15 +179,12 @@ It's 11pm in a SCIF.
 - companion — contract.md
 - companion — ../../prds/prd-pyforge-mason-2026-07-25/prd.md
 - companion — ../../architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md
-- companion — ../../epics.md
-- companion — ../../../../../../archive/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-packaging-factory/SPEC.md
 - companion — feedstock-refresh.md
 - companion — campaign-state.yaml
 - companion — capabilities-pyforge-mason/capabilities-pyforge-mason.md, each capability's former line text, intent and Success
 
 ## Notes
 
-- Converted from `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` by `scripts/bmad_v7_convert.py` (steward Story 164.3); the v6 tracking sources are in `archive-v6/`.
 - Assumption: The Charter's verb cadence (`recipe build`, `package --ship`, `environment lock`) is binding product scope, taken verbatim and never confirmed with a stakeholder.
 - Assumption: "Dual-ecosystem" means conda-forge + PyPI. npm, CRAN, CPAN and LuaRocks are *source* ecosystems for recipe generation, not ship targets.
 - Assumption: The target operator is the individual maintainer or small team already using pixi — not conda-forge core infrastructure, where the autotick-bot is the incumbent and Mason would be redundant.

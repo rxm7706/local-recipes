@@ -114,7 +114,7 @@ def test_full_composition_maps_all_twelve_keys_and_keeps_template_baseline_elsew
     assert doc["gates"]["retrospective"] == "notify"
     assert doc["review"]["enabled"] is True
     assert doc["sweep"]["auto"] == "never"
-    assert doc["dev"]["skill"] == "bmad-dev-auto"
+    assert "dev" not in doc
     assert doc["stories"]["source"] == "sprint-status"
     assert doc["mux"] == {}
 
@@ -712,7 +712,7 @@ def test_cli_write_harness_policy_warns_when_no_counterpart_exists(tmp_path, mon
 
     from pyforge.marshal.core import status as status_core
 
-    monkeypatch.setattr(status_core, "LOOP_HOMES_PARKED", False)
+    monkeypatch.setattr(status_core, "TICKET_MODE_VERIFIED", True)
 
     from pyforge.marshal.cli.main import main
 

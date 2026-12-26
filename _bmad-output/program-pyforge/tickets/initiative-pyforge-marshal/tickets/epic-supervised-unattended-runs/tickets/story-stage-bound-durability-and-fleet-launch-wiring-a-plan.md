@@ -17,7 +17,6 @@ baseline_revision: '060fc7352f06515d5b0f4cdf34bd581e6f5034a7'
 
 **Problem:** worst-case data loss today is bounded only by whatever wall-clock interval an operator remembers to configure (or forgets to) — there is no push tied to a run's own structure, and no watcher starts unless someone invokes one by hand. This is the gap FR-61/AD-46 name: durability that scales with an arbitrary timer instead of the run's own stage transitions, and a watcher nobody remembers to start.
 
-**Approach:** add a `VcsPort.push` primitive (git push only, no force, no rewrite — mirrors the read-only-except-for-`add_worktree`/`remove_worktree`/`delete_branch` discipline the rest of `VcsPort` already keeps); a new pure `supervisor/durability.py` module classifying `RunStatusSnapshot`-shaped task-phase transitions into push triggers (`review-verdict-recorded`, `dev-commit-landed`, `story-merged`) plus an interval fallback; and supervisor tick-loop + `run_spin` wiring so every `factory spin` launch starts the interval-push watcher automatically, with no separate CLI action.
 
 ## Boundaries & Constraints
 
@@ -25,7 +24,7 @@ baseline_revision: '060fc7352f06515d5b0f4cdf34bd581e6f5034a7'
 - `VcsPort.push(repo_root, branch)` is a **plain `git push`** against the branch's already-configured upstream (or `origin <branch>` if none is configured yet) — read-only against the working tree, and the **only** write is the remote-tracking ref update a push performs by construction. No `--force`, no `--force-with-lease`, no `push -u` that would silently rewrite a remote branch's tracking config against the operator's own choice. Raises `VcsCommandError` on any git failure; the caller treats a push failure as a registered `WARN`, never a run-halting condition (AD-46 names durability as best-effort against transient network conditions, never a new refusal gate).
 - Stage-boundary detection is a **pure classification** over two consecutive `RunStatusSnapshot`-derived task-phase reads (mirrors `evaluate_escalation`'s and `evaluate_ceiling`'s shape — no I/O in `core`/`supervisor/durability.py`'s classifying function itself). `supervisor/durability.py::classify_push_triggers(previous_phases: Mapping[str, str], current_phases: Mapping[str, str]) -> tuple[PushTrigger, ...]` returns one `PushTrigger(story_key, boundary)` per story whose phase crossed one of the three named transitions since the last observation — `review-verdict-recorded` (`Phase.REVIEW_VERIFY` newly reached), `dev-commit-landed` (a story's `commit_sha` newly non-`None`), `story-merged` (`Phase.DONE` newly reached). A story can cross more than one boundary between two ticks (the whole point of tick-based observation, not event streaming) — every crossed boundary in the interval is reported, not just the last.
 - The tick loop keeps the previous tick's phase/commit-sha snapshot (mirrors 3.7's already-journaled `set[str]` pattern for deferrals) and diffs against the current one every tick while `watched_alive`; each `PushTrigger` observed pushes the run's station branch (the loop-home's own integration branch, e.g. `loop/<slug>`) and, when the triggering story ran in worktree-isolation mode (`task.branch` non-empty), that story's own per-story branch too. One `"stage-push"` journal observation per push attempt (`story_key`, `boundary`, `branch`, `outcome: pushed | push-failed`), never silently skipped.
-- The **interval-push watcher is the floor**, not the primary mechanism: a separate, coarser timer (default matching the existing supervisor poll interval's order of magnitude — reuse the already-configured idle-threshold-derived cadence rather than inventing a new policy key) that pushes unconditionally on expiry, catching whatever the three named boundaries miss (a long `DEV_RUNNING` stretch with no phase crossing yet, a story that never reaches `DONE` because the run itself pauses first). It is wired into `run_spin` directly — every `factory spin` launch starts it as part of the same supervisor sidecar the idle ladder and budget ceilings already run inside, with no new CLI flag and no separate `marshal factory watch` action.
+- The **interval-push watcher is the floor**, not the primary mechanism: a separate, coarser timer (default matching the existing supervisor poll interval's order of magnitude — reuse the already-configured idle-threshold-derived cadence rather than inventing a new policy key) that pushes unconditionally on expiry, catching whatever the three named boundaries miss (a long `DEV_RUNNING` stretch with no phase crossing yet, a story that never reaches `DONE` because the run itself pauses first).
 - The watcher **exits when the fleet does**: it is not a separate process — it lives inside the same supervisor tick loop `run_spin` already spawns, so it terminates exactly when that loop's own detach/exit path runs, with no independent lifetime to leak.
 
 **Never:**
@@ -45,7 +44,6 @@ baseline_revision: '060fc7352f06515d5b0f4cdf34bd581e6f5034a7'
 | Interval watcher expiry | Configured interval elapses with no intervening stage-boundary push for the run's station branch | Unconditional push attempted; journaled `"stage-push"` with `boundary: "interval"` | Push failure -> `WARN`, tick continues |
 | `git push` fails (no network, rejected non-fast-forward) | `VcsPort.push` raises `VcsCommandError` | Caught at the call site, one `WARN` finding registered, tick loop continues unaffected | Never propagates past the tick |
 | Run has no remote configured for the branch | `git push` with no upstream and no `origin` reachable | Same `VcsCommandError` path as any other push failure — no special-cased detection, no silent skip | Same `WARN` handling |
-| `run_spin` launches | Any `factory spin` invocation | Interval-push watcher starts inside the same supervisor sidecar, no separate invocation, no new argv flag | N/A |
 | Supervisor detaches / run ends | Tick loop's normal exit path runs (idle-defer, budget breach, escalation, clean finish) | Watcher stops with the tick loop — no orphaned timer, no separate process to reap | N/A |
 
 
@@ -79,7 +77,7 @@ baseline_revision: '060fc7352f06515d5b0f4cdf34bd581e6f5034a7'
 - [x] `deferred-work.md` — log any scope narrowed during implementation (e.g. if per-story branch push for non-isolated runs turns out to be a no-op worth naming explicitly).
 
 **Acceptance Criteria:**
-*(Story 3.8's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 3.8's ACs from `tickets.toml`, preserved as the contract of record.)*
 - Given a running story, when the dev commit lands, the review verdict is recorded, or the story merges, then the supervisor pushes the affected station and per-story branches at that boundary, never on a wall-clock interval alone
 - And push is read-only against working trees and remotes — never a force-push, never a rewrite
 - Given a fleet launch, when it starts, then the interval-push watcher (the floor for whatever the stage hooks miss) starts automatically, with no separate manual invocation required
@@ -87,7 +85,7 @@ baseline_revision: '060fc7352f06515d5b0f4cdf34bd581e6f5034a7'
 
 ## Design Notes
 
-**"Fleet launch" is `factory spin`, not a separate multi-project command.** No `marshal factory fleet`/multi-project launch command exists in the shipped CLI (`cli/spin.py` has only `spin`/`attach`/`resume`); Epic 3's own goal statement — "the operator can launch a gated run and walk away" — and AD-46's own text ("wired into fleet launch by default rather than a separate manual invocation") read together as: a single `factory spin` run already drives a *fleet of stories* through the loop unattended, and that run is the "fleet launch" the watcher wires into. If a genuine multi-project fleet-launch command lands later (none is currently scoped in any backlog epic), the watcher wiring described here still applies unchanged — it lives in the supervisor sidecar every launch path already spawns.
+If a genuine multi-project fleet-launch command lands later (none is currently scoped in any backlog epic), the watcher wiring described here still applies unchanged — it lives in the supervisor sidecar every launch path already spawns.
 
 **Why boundary detection is two-consecutive-snapshot diffing, not a single-read classifier.** `evaluate_escalation`/`evaluate_ceiling` classify a single observation because escalation and budget-breach are level-triggered (true or not, right now). A stage boundary is edge-triggered — "review verdict just got recorded" is only knowable by comparing against what was true last tick. Reusing a level-triggered shape here would either push on every tick a story sits in `REVIEW_VERIFY` (spam, and no `"stage-push"` count would mean anything) or need its own separate already-journaled `set[str]` per boundary type, three of them — the diff-against-previous-snapshot shape is the simpler primitive and is verified in one pure function instead of three ad hoc dedup sets.
 
@@ -110,7 +108,6 @@ baseline_revision: '060fc7352f06515d5b0f4cdf34bd581e6f5034a7'
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
 **Manual checks (if no CLI):**
-- Launch a real `factory spin` run against a throwaway loop home with a story that reaches `REVIEW_VERIFY` and then `DONE`; confirm the station branch is pushed at each observed boundary (`git log --oneline <remote>/loop/<slug>` advances without a manual push) and that a `"stage-push"` observation appears in the run journal for each.
 
 ## Review Triage Log
 
@@ -209,7 +206,7 @@ baseline_revision: '060fc7352f06515d5b0f4cdf34bd581e6f5034a7'
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.8)
+## Criteria (Story 3.8)
 
 As the operator,
 I want the supervisor to push a run's work at its own stage boundaries rather than on a timer, with the fallback watcher on by default,
@@ -231,8 +228,8 @@ So that worst-case loss is bounded by the run's own structure, and nobody has to
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-19` (FR-61). Restored: `MARSHL-REQ-19` from `archive-v6/epics.md` line 839 (Story 3.8's `**FR/AD:**` line: `FR-61`).
+The entry covers `MARSHL-REQ-19` (FR-61).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-90`. Restored: `MARSHL-CAP-90` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-19`, which Story 3.8 covers.

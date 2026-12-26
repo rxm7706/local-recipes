@@ -20,18 +20,17 @@ surface:
   - pixi.lock
   - docs/dreams/pyforge-marshal.md
   - docs/reference/bmad-estate-llms-full.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - docs-site/src/content/dossier/dossier.yml
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/.memlog.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/test-design-architecture.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/test-architecture.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-1-13-marshal-admits-bmad-loop-0-13-and-caps-the-harness-below-0-14.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-design-architecture.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-provisioned-verified-loop-homes/tickets/story-marshal-admits-bmad-loop-0-13-and-caps-the-harne-plan.md
 review_loop_iteration: 1
 followup_review_recommended: false
 context:
@@ -85,7 +84,7 @@ the suite. The operator asked for marshal's half on 2026-12-06 ("Do this task he
 3. Move the range to `>=0.11.0,<0.14` in `pyproject.toml`, the package `pixi.toml` and the FR-52 constants
    (`_HARNESS_MAX_MINOR_EXCLUSIVE`, `HARNESS_VERSION_RANGE_TEXT`); the boundary tests move from 0.13.2 to 0.14.0, and
    new tests hold 0.13.0 and 0.13.2 in range.
-4. Truth up the chain: MARSHL-CAP-8's stated range (memlog line, then a script render of `SPEC.md`), the PRD, the spine,
+4. Truth up the chain: MARSHL-CAP-8's stated range (memlog line, then a script render of the initiative ticket), the PRD, the spine,
    `test-design-architecture.md`, the generated `bmad-estate-llms-full.md`.
 
 Ledger key: `1-13-marshal-admits-bmad-loop-0-13-and-caps-the-harness-below-0-14`. Type / Effort / Deps: fix / S / none.
@@ -165,7 +164,7 @@ moves.
   this story as branch work; its one blocker, the missing ledger key, lands here through the Tier-3 feed and
   `sprint-ledger-sync`.
 
-## Criteria from v6 epics.md (Story 1.13)
+## Criteria (Story 1.13)
 
 Minted 2026-12-06 from the station Dream's entry of the same date ("marshal admits bmad-loop 0.13 and caps the harness below 0.14"), a fix-forward of Story 1.9's harness range that closes marshal's half of `DW-steward-100-15-2`.
 
@@ -176,13 +175,12 @@ So that the `estate` solve-group can take bmad-suite 2026.12.6 when it is upload
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-52, FR-57; spec-pyforge-marshal MARSHL-CAP-8 (its stated harness range moves to `>=0.11.0,<0.14`; no other capability text moves); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-marshal/pyproject.toml`, `src/shared/packages/pyforge-marshal/pixi.toml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/harness.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_init.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_preflight.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_probe_json_contract.py`, root `pixi.toml` (comments only), `pixi.lock`, `docs-site/src/content/dossier/dossier.yml`
-**Spec:** `planning-artifacts/specs/spec-1-13-marshal-admits-bmad-loop-0-13-and-caps-the-harness-below-0-14.md`
 **Given** marshal's pin `bmad-loop >=0.11.0,<0.13`, which keeps the `estate` solve-group from taking bmad-suite 2026.12.6 (floor `bmad-loop >=0.13.2`)
 **When** every `bmad_loop` module, file and CLI flag marshal reaches is checked against 0.13.2, marshal's full suite runs in an environment that carries 0.13.2, and the pin, the package `pixi.toml` and the FR-52 range constants move to `<0.14` together
 **Then** `marshal --version` and preflight treat 0.13.2 as in range and 0.14.0 as same-major out of range, the `probe-adapter --json` contract guard pins its key set per minor (0.13 adds `hook_trust` and `workspace_trust`), `adapter_probe` passes the CLI as the positional the installed parser takes and the loop home as `--project` (it sent `--cli`, so every probe exited 2), `tests/meta/test_manifest_sync.py` holds the three spellings equal, and a solve of the `estate` group that requires `bmad-loop >=0.13.2`, bmad-suite 2026.12.6's floor, succeeds
 **And** the estate's `bmad-loop` floors stay `>=0.12.0`, because conda-forge's 0.13.2 build drops the TUI run requirements (`DW-steward-100-15-3`); the floor moves with the suite
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-81` (FR-52) and `MARSHL-REQ-86` (FR-57). Restored: `MARSHL-REQ-81` from `archive-v6/epics.md` line 462 (Story 1.13's `**FR/AD:**` line: `FR-52`); `MARSHL-REQ-86` from `archive-v6/epics.md` line 462 (Story 1.13's `**FR/AD:**` line: `FR-57`).
+The entry covers `MARSHL-REQ-81` (FR-52) and `MARSHL-REQ-86` (FR-57).

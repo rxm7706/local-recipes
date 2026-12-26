@@ -1,16 +1,4 @@
-# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
-
-[[entry]]
-id = 1
-type = "story"
-title = "`factory spin` refuses a second launch against a live loop home"
-description = "the second call refuses before launching anything, naming the live run's id/pid, using the SAME `station_in_flight_conflict` check `factory dispatch` already applies — not a second, independently-drifting implementation"
-verify = "the second call refuses before launching anything, naming the live run's id/pid, using the SAME `station_in_flight_conflict` check `factory dispatch` already applies — not a second, independently-drifting implementation"
-covers = []
-after = []
-hitl = false
-risk = "low"
-v6_key = "34-1-factory-spin-refuses-a-second-launch-against-a-live-loop-home"
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 2
@@ -22,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-2-a-dispatch-spin-sessions-worktree-is-checkpointed-before-it-can-be-lost-to-a-crash"
+ledger_key = "34-2-a-dispatch-spin-sessions-worktree-is-checkpointed-before-it-can-be-lost-to-a-crash"
 
 [[entry]]
 id = 3
@@ -34,7 +22,7 @@ covers = []
 after = ["34.2"]
 hitl = false
 risk = "low"
-v6_key = "34-3-factory-drain-tells-a-crashed-session-apart-from-a-genuinely-failed-one"
+ledger_key = "34-3-factory-drain-tells-a-crashed-session-apart-from-a-genuinely-failed-one"
 
 [[entry]]
 id = 4
@@ -46,4 +34,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-4-the-attention-blocks-own-refused-verdict-check-gets-the-same-test-coverage-its-station-state-sibling-has"
+ledger_key = "34-4-the-attention-blocks-own-refused-verdict-check-gets-the-same-test-coverage-its-station-state-sibling-has"

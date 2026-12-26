@@ -38,7 +38,7 @@ R-001–R-004 identified in the system-level review.
   system-level risks that should surface as quality gates on any future epic touching (a) the
   test-design generator itself, or (b) the Herald web dashboard's load characteristics.
 - **Epic 18** (the only open epic) inherits no NEW risks from this review beyond what its own
-  epics.md entries already record (cross-station `blocked` on Steward 46.2/46.5/46.6) — its
+  tickets.toml entries already record (cross-station `blocked` on Steward 46.2/46.5/46.6) — its
   test design is deliberately deferred (see `test-design-qa.md` § Not in Scope) until code
   exists to assess.
 
@@ -81,7 +81,7 @@ component behavior directly.
 
 1. **TEA Test Design** (`TD`) → this handoff document (done)
 2. **BMAD Correct Course / Epic Refresh** → if R-001/R-002/R-004 are prioritized, add them as
-   follow-up stories in the relevant owning station's epics.md (not necessarily Herald's own,
+   follow-up stories in the relevant owning station's tickets.toml (not necessarily Herald's own,
    for R-001)
 3. **TEA ATDD** (`AT`) → only needed for genuinely new stories (R-002/R-004 follow-ups), not
    for the already-shipped Epics 1–17

@@ -9,7 +9,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/app.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/static_export.py
@@ -78,7 +77,7 @@ page's kind.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-atlas` ATLAS-CAP-63, ATLAS-CAP-69. No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capabilities: `spec-pyforge-atlas` ATLAS-CAP-63, ATLAS-CAP-69. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-22 entry (filled boards still read "Data gap").
 - Epic: Epic 37 (in progress). Story 37.11 is minted `done`.
 - Ledger key: `37-11-a-board-s-note-reads-data-gap-only-where-data-is-missing`; status at mint `done`.
@@ -140,7 +139,7 @@ Run 2026-10-22 in the landing worktree on `ab50b079a8`, every verdict read from 
   `pyforge-atlas:AD-17`. Nit applied: the after-review bullet names its commit. Nit left: the core memlog's
   `updated:` stays at its last append, since the line fix was an edit, not an append; spec-surface passes.
 
-## Criteria from v6 epics.md (Story 37.11)
+## Criteria (Story 37.11)
 
 As a reader of the Vizro boards, live or on Pages,
 I want a board that shows data to describe it, not to call its own note a data gap,
@@ -148,13 +147,12 @@ So that "Data gap" means the board's data is missing.
 
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-63 and ATLAS-CAP-69 (FR-71, FR-77; no new CAP); AD-17 • **Flag:** none (`spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/{app.py,static_export.py}`, `tests/unit/test_dashboard_app.py`, `tests/unit/test_dashboard_static_export.py`
-**Spec:** `planning-artifacts/specs/spec-37-11-a-board-s-note-reads-data-gap-only-where-data-is-missing.md`
 **Given** `dashboard/app.py` labels every `PageDef.note` "**Data gap:**", so a board with data (behind-upstream's 95 rows on Pages) reads as a gap
 **When** a note on a page with a data function and an available dataset reads "**About this board:**", and "**Data gap:**" stays for a shell page, the identity workbook's `gap_message`, and a page whose AD-17 provenance is unavailable
 **Then** every board's label matches its data: over Story 37.2's public-run data root, 15 boards read "About this board" (each with a stamped dataset) and 15 read "Data gap" (each with an unavailable stamp)
 **And** the static export still drops a live-scan note under either label; no board's data or note text changes; the atlas unit and dashboard integration tests pass
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-77` (FR-77). Restored on the evidence of `archive-v6/epics.md` line 2951: FR/AD names FR-77.
+The entry covers `ATLAS-REQ-77` (FR-77).

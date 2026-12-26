@@ -6,7 +6,7 @@ wave: F
 title: Wave F — The DuckDB Singularity
 stories: 4
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, PRs #92–#95)
+basis: reconstructed from tracked evidence (run log, tickets.toml, PRs #92–#95)
 ---
 
 # Epic 7 · Wave F — The DuckDB Singularity

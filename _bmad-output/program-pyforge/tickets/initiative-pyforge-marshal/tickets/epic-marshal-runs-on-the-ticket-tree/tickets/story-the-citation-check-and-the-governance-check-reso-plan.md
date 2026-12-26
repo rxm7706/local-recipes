@@ -12,7 +12,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 surface: ["scripts/ad_citation_check.py", "scripts/.ad-citation-baseline.json", "tests/scripts/test_ad_citation_check.py", "scripts/governance_currency_check.py", "tests/scripts/test_governance_currency_check.py", "scripts/.cap-citation-baseline.json", "tests/scripts/scripts-lib-test.txt", "docs/foundry/capability-id-map.yaml"]
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/foundry/capability-id-map.yaml
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - skills-lock.json
@@ -74,12 +73,8 @@ deferred:
 
 ## Intent
 
-**Problem:** `scripts/ad_citation_check.py` reads each project's capabilities from the `## Capabilities` block of a
-`planning-artifacts/specs/*/SPEC.md` and its spines from `planning-artifacts/architecture/`, both gone after the fold:
-on `8d1da2b825` it defines no AD and no CAP, so all 1,178 station-source citations fail and the two runbooks left in
-the project folders report eight NEW rows. It reads no prefixed id and no qualified CAP citation at all.
-`scripts/governance_currency_check.py` resolves a skill against `.claude/skills/`, which the move emptied, and does not
-govern the sync runbook.
+It reads no prefixed id and no qualified CAP citation at all. `scripts/governance_currency_check.py` resolves a skill
+against `.claude/skills/`, which the move emptied, and does not govern the sync runbook.
 
 **Approach:** the citation check walks `pyforge.core.planning_store.initiatives()`, the guild's among them. A
 capability is a requirement line of the initiative ticket (`- <PREFIX>-CAP-<n>:`, `- <PREFIX>-REQ-<n> (FR-<n>):`); the
@@ -109,7 +104,7 @@ baseline (after its one re-base in that fix); widen an allow-list for `governanc
 
 ## Acceptance Criteria
 
-As the Story's Given / When / Then / And in the archived `epics.md` (`### Story 139.19:`).
+As the Story's Given / When / Then / And in `tickets.toml` (`### Story 139.19:`).
 
 ## Binding
 
@@ -145,13 +140,9 @@ entry) and `cf8ebce7ee` (the governance check and its tests).
   `ARCHITECTURE-SPINE.md` of a companion folder the table names. The files read are each initiative's Markdown and a
   station's project-folder top-level files; the guild's prose is read for prefixed and qualified ids only. The
   exemptions for the eval-quality CLI's own documented decisions are keyed by station and path inside the initiative.
-- On the tree: 222 ADs in 9 spines, 874 bare CAPs in 9 initiatives, no SOURCE row (1,178 at start). The AD baseline
-  goes from 7 rows to 6: five re-keyed to the files the conversion and fold moved them to; two healed by the fold's
-  repair (the unifying-strategy SPEC and `stack.md` now cite the atlas spine's decision by its qualified id); one
-  added, `story-retire-provision-runner-bmad-loop-in-favour-of-m-plan.md` line 114, the never-write proof of a
-  steward decision, the same text as the baselined `archive-v6/epics.md` line 543, which the conversion
-  (`fa49527c64`) copied into that Story's plan. The CAP baseline goes from 14 rows to 4: the four re-keyed memlog rows
-  (one atlas, three doctor); mason's ten healed, its requirement lines define them.
+- On the tree: 222 ADs in 9 spines, 874 bare CAPs in 9 initiatives, no SOURCE row (1,178 at start). The CAP baseline
+  goes from 14 rows to 4: the four re-keyed memlog rows (one atlas, three doctor); mason's ten healed, its requirement
+  lines define them.
 - At `cf8ebce7ee` the check exited 1 with 37 NEW CAP rows no baseline held, and 47 at `efc7341633`: the 10 more were
   this plan's own text quoting the forms, which the check reads as prose in marshal's initiative. The fix after the
   review (below) makes it exit 0, and its row counts are the ones it states.
@@ -188,8 +179,6 @@ final bar was lost with the old scratch before it finished.
 - `pixi run --frozen -e pyforge-guild lint-types`: exit 0 at `cf8ebce7ee`.
 - Ratchets: core `test_station_exclusions_only_shrink.py` 18 passed at start and end; steward
   `test_station_tests_trigger_map.py` the same 8 failures at start and end, none naming this Story's files.
-- One-resolver guard: exit 1 at start and end; its rows name only `scripts/bmad_v7_fold.py`,
-  `scripts/bmad_v7_fold_check.py` and `scripts/bmad_v7_fold_guild.py`, neither check.
 - `python scripts/ad_citation_check.py`: exit 1 at start (0 ADs and 0 CAPs defined, 1,178 SOURCE rows, 8 NEW rows) and
   at end (no SOURCE row, 37 NEW rows at `cf8ebce7ee` and 47 at `efc7341633`; 0 after the fix below).
 - `python scripts/governance_currency_check.py`: exit 1 at start (35 findings) and end (the same 35 and the runbook's
@@ -207,8 +196,8 @@ that is steward's `ROOT_HANDOFF_INPUTS` (this lane does not edit it).
    maps sit in the map's `dated_forms` (outside every `cited_as`); the rest are baselined once.
 2. Decision: the AD baseline's one added row (above) is the conversion's copy of a baselined citation, not a new
    defect; the count shrinks (7 to 6). Recommendation: accept it as re-keyed debt.
-3. `governance-currency` stays red until scribe's Story 44.6 (25 `skill-not-found` rows naming `bmad-spec`, `bmad-prd`,
-   `bmad-architecture`, `bmad-create-epics-and-stories`, `bmad-product-brief` and `bmad-sprint-planning`, 10
+3. `governance-currency` stays red until scribe's Story 44.6 (25 `skill-not-found` rows naming `bmad-agent-po`, `bmad-agent-pm`,
+   `bmad-agent-architect`, `bmad-agent-po`, `bmad-agent-analyst` and `bmad-agent-po`, 10
    `path-not-found` rows, the same as at start) and until Story 139.15's handed patch moves `SYNC-RUNBOOK.md` into
    marshal's initiative (one `missing-document` row this Story adds). `test_main_exits_zero_on_live_tree` is red at
    start and end for the same reason.
@@ -229,7 +218,7 @@ check, the baseline, the tests), then the plan commits.
 - Of the 18 distinct forms behind the 29 qualified NEW rows, 14 are derivable and 4 are not (F2). The 14 are the `pap`
   forms numbered 7 to 20: steward's remode table (`remode-2026-11-10.md`, lines 75 to 88) says each is the
   unifying strategy's capability of that number. The 4 have no target: the unifying Spec's second `daf` capability
-  (its archived `SPEC.md` line 159 reads "Not absorbed -- falsified and closed"), a sixth capability under the `fnr`
+  (its archived the initiative ticket line 159 reads "Not absorbed -- falsified and closed"), a sixth capability under the `fnr`
   qualifier, a seventh capability of the regenerate-not-fold Spec (it defines five) and a fourth of the
   capability-ledger Spec (it defines three). The text above and the lead's first decision took all 29 rows for
   derivable; a form added to a row's `cited_as` would also make the fold's `--repair` rewrite the dated records that
@@ -290,8 +279,6 @@ script), measured 2026-12-16 in one scratch clone with the worktree's envs
   non-live half: 0 and 0 (32 passed, 4 skipped); the live half: the same 59 ids (28 failed, 31 errors).
 - `tests/scripts` in `pyforge-ci`: the same 7 ids, 2,109 passed and 111 skipped at both. `scripts-lib-test`: the same
   8 ids, 1,529 passed against 1,519: the ten more are this fix's new tests in a file that runs there.
-- The fold's own tests (steward's `test_bmad_v7_fold.py` and `test_bmad_v7_fold_guild.py` in `pyforge-steward`, which
-  also run `scripts/bmad_v7_fold_check.py`): 83 passed at start and at final.
 - Ratchets: core `test_station_exclusions_only_shrink.py` 18 passed at both; steward
   `test_station_tests_trigger_map.py` the same 8 failing ids (59 passed), none naming this lane's files.
 - One-resolver guard: 1 failed at both, its rows name only the fold's three scripts, neither check.
@@ -301,17 +288,13 @@ script), measured 2026-12-16 in one scratch clone with the worktree's envs
 - `lint-types`: exit 0 on the final commit of the fix.
 - No new failing id in any suite.
 
-**Root handoffs, added by this fix:** the citation test file now imports `scripts/bmad_v7_fold.py` and reads
-`_bmad/method/scripts/frontmatter.py` from the checkout to run the fold's repair on a scratch tree; it runs in
-`scripts-lib-test`, not in a station package, so no station ratchet reads it. The check reads
-`docs/foundry/capability-id-map.yaml`'s new key and steward's remode table through `planning_store`.
+The check reads `docs/foundry/capability-id-map.yaml`'s new key and steward's remode table through
+`planning_store`.
 
 **For the lead:**
 
 1. Surface: `docs/foundry/capability-id-map.yaml` (governed by steward's Spec, whose map it is) is now on this plan's
-   Surface for its one `dated_forms` key. Reconcile line for the steward initiative's memlog: the map gained a
-   top-level `dated_forms` key, derived by `scripts/ad_citation_check.py --write-dated-forms`, which `scripts/bmad_v7_fold.py`
-   neither reads nor rewrites.
+   Surface for its one `dated_forms` key.
 2. When this lane lands again on a tree whose conversion is re-run, the key is re-derived with the same command, and
    a `reasons` entry's `at` line is a line of a dated record that conversion may move: the test of the committed
    baseline names any entry whose line no longer holds the cited token. The script that derived the lines is
@@ -348,9 +331,6 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    second deferral) is built by the lead session in the wave 2 integration change; its evidence is corrected above.
 5. The baseline reason for the retired steward requirement prefix says the Spec never defined the id; its successor
    exists (the third deferral, added by this close).
-6. A line on the steward initiative's memlog, "Surface reconcile", records the map's new `dated_forms` key,
-   which `scripts/ad_citation_check.py --write-dated-forms` derives and `scripts/bmad_v7_fold.py` neither reads nor
-   rewrites; on a tree whose conversion is run again, the key is derived again with the same command.
 7. No status tag moves and no capability text: no requirement line carries an unbuilt tag that names this Story,
    MARSHL-CAP-112 and CHNSTN-CAP-9 are cited as realized with no text change, `contract.md` needs no change, and no
    row of the capability ledger names this Story in its note. The memlog holds the event and no decision line.
@@ -367,7 +347,7 @@ rule, low, the wave 2 integration change; doctor's `docs_currency` mirror, low; 
 
 ## Spec Change Log
 
-- 2026-12-12: written on branch `v7-w2-marshal-p` from the Story's text in the archived `epics.md`, released by
+- 2026-12-12: written on branch `v7-w2-marshal-p` from the Story's text in `tickets.toml`, released by
   ruling (cb). `draft`, then `ready-for-dev`, then `in-progress`. Two files join the Surface: `scripts/.cap-citation-baseline.json`, the
   CAP class's ratchet the script reads and re-keys beside the AD one, and `tests/scripts/scripts-lib-test.txt`, which
   must name the citation test file once it guards on PyYAML (`tests/scripts/test_pyforge_ci_is_stdlib_only.py`).

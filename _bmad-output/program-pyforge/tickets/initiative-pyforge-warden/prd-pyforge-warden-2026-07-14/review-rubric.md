@@ -1,6 +1,6 @@
 # PRD Quality Review — pyforge-warden
 
-*Reviewed 2026-07-16 against `.claude/skills/bmad-prd/assets/prd-validation-checklist.md`. PRD: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd.md` (no addendum.md). Frozen contracts (7-rung verdict lattice, exit enum `{0,1,2,130}`, one-verb CLI) and the canonical FR1–FR40 block are treated as settled per the spec (D12, 2026-07-16), not re-litigated here.*
+*Reviewed 2026-07-16 against `.claude/skills/bmad-agent-pm/assets/prd-validation-checklist.md`. PRD: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd.md` (no addendum.md). Frozen contracts (7-rung verdict lattice, exit enum `{0,1,2,130}`, one-verb CLI) and the canonical FR1–FR40 block are treated as settled per the spec (D12, 2026-07-16), not re-litigated here.*
 
 ## Overall verdict
 
@@ -38,7 +38,7 @@ Omissions are explicit and repeatedly boundary-marked at exactly the places a re
 
 ## Downstream usability — adequate
 
-The FR-label crosswalk table in § Functional Requirements ("*Requirement-ID conventions (read first)*") is the load-bearing navigation device and it works: every colliding narrative label (FR5/FR7/FR8/FR9/FR10/FR11, FR-NEW-A–F, the spec's FR-K1/L1/L2/C1/C2/B1/A1) resolves to a canonical FR, NFR aliases are mapped, and the `cf_atlas FR-16/FR-18` vs PRD-FR16/FR18 trap is explicitly disarmed. IDs FR1–FR40 are contiguous and unique. Journeys carry their implied requirements forward into a summary table that Step-9 visibly consumed. What's missing for a chain-top PRD is a glossary — this document runs on an unusually dense frozen vocabulary and currently defines it only inline at first use.
+The FR-label crosswalk table in § Functional Requirements ("*Requirement-ID conventions (read first)*") is the load-bearing navigation device and it works: every colliding narrative label (FR5/FR7/FR8/FR9/FR10/FR11, FR-NEW-A–F, the spec's FR-K1/L1/L2/C1/C2/B1/A1) resolves to a canonical FR, NFR aliases are mapped, and the `conda_forge_atlas FR-16/FR-18` vs PRD-FR16/FR18 trap is explicitly disarmed. IDs FR1–FR40 are contiguous and unique. Journeys carry their implied requirements forward into a summary table that Step-9 visibly consumed. What's missing for a chain-top PRD is a glossary — this document runs on an unusually dense frozen vocabulary and currently defines it only inline at first use.
 
 ### Findings
 - **medium** No glossary, and the axis/dimension terminology drifts (§ CLI Requirements, § FRs, § State-Machine Behaviors) — FR15 defines coverage "**per axis**… (v1: hygiene, vulnerability, license, currency)," but `--require-full-coverage` "*promotes any `skipped` **dimension***," the crashed-engine cell reports "*per-**dimension** status*," and J5 says "**per-axis** `coverage`." Likewise "status" / "verdict" / "rung" circulate around the same lattice. Story extraction will lean on these nouns; a 10-line glossary (axis, dimension→axis, verdict/status/rung, coverage kinds, finding vs component, gating) removes the ambiguity cheaply. *Fix:* add a Glossary section and normalize "dimension" → "axis" (or declare them synonyms there).

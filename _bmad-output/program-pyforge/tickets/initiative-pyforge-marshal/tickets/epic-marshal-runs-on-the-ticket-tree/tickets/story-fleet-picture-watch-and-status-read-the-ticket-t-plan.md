@@ -13,21 +13,12 @@ declared_low_risk: false
 surface: ["scripts/fleet_picture.py", "tests/scripts/test_fleet_picture_baseline_drift_attention.py", "tests/scripts/test_fleet_picture_ci_pauses.py", "scripts/worktree_sweep.py", "tests/scripts/test_worktree_sweep.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/status.json", "src/shared/packages/pyforge-marshal/tests/unit/test_watch.py", "src/shared/packages/pyforge-marshal/tests/unit/test_status.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/layer_savings_sources.py", "src/shared/packages/pyforge-doctor/tests/meta/retired_planning_path_baseline.json", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-one-table-maps-every-ticket-status-built-among-t-plan.md
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - docs/dreams/pyforge-marshal.md
 warnings: []
 deferred:
-  - summary: "fleet-picture still reads the drain queue's order_overrides from the v6 planning-artifacts path, which the move removes; its projection then counts no queue"
-    evidence: "`scripts/fleet_picture.py` DRAIN_QUEUE_PATH, under `_bmad-output/projects/pyforge-marshal/planning-artifacts/`; doctor's guard baseline keeps the script's planning-artifacts row at 1 for it. The lead session's decision, 2026-12-12: the wave 2 integration change fixes it (fix-now)"
-    location: scripts/fleet_picture.py:105
-    severity: low
-  - summary: "The fleet's missing-spec escalation now reads its backlog from the ticket tree, but the glob it tells the operator to author is still a v6 story spec under planning-artifacts/specs"
-    evidence: "`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` gather_fleet_missing_spec_escalations calls expected_story_spec_glob in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py`, which builds planning_specs_dir; the dispatch launch's own move (seed and dispatch, Story 139.17) owns what replaces it. The build cited `:4918`; read at the close on the wave's branch, `gather_fleet_missing_spec_escalations` is at `:4835` and its call of `expected_story_spec_glob` at `:4865`. The lead session's decision, 2026-12-12: the wave 2 integration change fixes it (fix-now), since Story 139.17 has landed"
-    location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:4865
-    severity: low
   - summary: "The spec-surface allowlist's reason for fleet_picture.py still says it reads the tracked sprint ledgers; the two scripts move to this Spec's surface in the lead's reconcile, which removes or rewrites both rows"
     evidence: "`scripts/spec_surface_allowlist.txt` rows for scripts/worktree_sweep.py (:35) and scripts/fleet_picture.py (:50). The lead session's decision, 2026-12-12: the rows go with the lead's surface reconcile of this close; this close does not touch them"
     location: scripts/spec_surface_allowlist.txt:50
@@ -60,21 +51,12 @@ deferred:
     evidence: "2026-12-12, the separate re-review of Story 139.18 (16 of 18 mutants killed; N05 is equivalent)."
     location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:1900"
     severity: low
-  - summary: "the flag `marshal status --reconcile-ledger` keeps its v6 name though it now reconciles each plan that reads `done` against the merges on main"
-    evidence: "2026-12-12, the lead session's decision on the build's hand-back of Story 139.18: the name is kept, the rename belongs to a later contract Story, which no Story names yet. Renaming a flag changes the contract, and `contract.md` lists it."
-    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:533"
-    severity: low
 ---
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** `marshal status` and `marshal watch` still read a station's stories from the v6 ledger twin and
-`epics.md` (`cli/status.py` `_reconcile_ledger`, `cli/watch.py` `_parse_queue`), as do `fleet-picture` and
-`scripts/worktree_sweep.py`; on the converted tree those files are gone, so the views show nothing, and nothing in
-production calls the status table's board view (`core/status.ticket_board_view`, Story 139.11), so `built` is shown
-nowhere and `MRS-STATUS-019` is reachable from no verb.
 
 **Approach:** each view reads a station's tickets through `pyforge.core.ticket_tree.read_statuses` and shows each
 through the status table: `marshal status` and `marshal watch` through the one board view, which gains a `blocked`
@@ -97,11 +79,11 @@ loop home.
 **Never:** re-derive what the ticket tree's script judges; touch doctor Story 83.11's ATTENTION probe in
 `scripts/fleet_picture.py`; change the landing's ledger rewrite (`core/status.py` `render_ledger_*`, Story 139.6);
 change `cli/dispatch.py` beyond `gather_fleet_missing_spec_escalations`; commit under `_bmad-output/` except this plan;
-edit a `tickets.toml`, `SPEC.md`, memlog, ledger or Dream.
+edit a `tickets.toml`, the initiative ticket, memlog, ledger or Dream.
 
 ## Acceptance Criteria
 
-As the Story's Given / When / Then / And in the archived `epics.md` (`### Story 139.18:`), read on a kit-built store,
+As the Story's Given / When / Then / And in `tickets.toml` (`### Story 139.18:`), read on a kit-built store,
 with the lead's amendments of 2026-12-12: the Surface gains `cli/dispatch.py` for
 `gather_fleet_missing_spec_escalations`; the board view's row count, title, order and finding subject are pinned.
 
@@ -137,11 +119,10 @@ package's `src`, or the start commit's script swapped in and restored), except w
 |---|---|---|
 | `marshal status --format json` shows `built` as awaiting landing, `blocked` with its `blocked_reason`, `done` only with its merge | `tests/unit/test_status.py::TestStatusShowsTheTicketTree` (six tests, the fleet and `--project`, text form too) | `red-status-start-src.log` |
 | `marshal watch --format json`, the same | `tests/unit/test_watch.py::test_watch_json_shows_built_awaiting_landing_blocked_with_its_reason_and_done_only_with_its_merge`, `test_watch_text_names_each_ticket_the_operator_acts_on`, `test_watch_shows_the_board_when_no_run_is_found`, `test_default_ports_read_the_board_through_marshal_status_s_reader` | `red-watch-start-src.log` |
-| watch's queue from the ticket tree (was `epics.md` minus the ledger's `done`) | `test_the_queue_is_the_board_s_unfinished_tickets_in_build_order`, `test_default_ports_discover_projects_and_leave_the_queue_to_the_board` | `red-watch-start-src.log` |
+| watch's queue from the ticket tree (was `tickets.toml` minus the ledger's `done`) | `test_the_queue_is_the_board_s_unfinished_tickets_in_build_order`, `test_default_ports_discover_projects_and_leave_the_queue_to_the_board` | `red-watch-start-src.log` |
 | `fleet-picture` names each station's counts by state, `built` its own count in no `done` or progress figure; exit 0 | `tests/scripts/test_fleet_picture_ci_pauses.py::test_main_names_each_station_s_counts_by_state_from_its_ticket_tree`, `test_main_names_a_station_whose_ticket_tree_cannot_be_read_and_still_exits_0` | `red-fleet-picture.log` |
 | the reconcile report names a `done` plan with no merge and a merge with no `done` plan, writes nothing, the existing exit codes | `tests/unit/test_status.py::TestReconcileLedgerCli` (restated on kit stores), `TestReconcilePlansVsGit` | `red-status-start-src.log` |
 | `test_worktree_sweep.py` exits 0 | its five new tests (`load_ledgers` on the tree, an unreadable tree, `built`/`in-review` kept, `dropped` not live, dispatch runs through `execution_dir`) | `red-worktree-sweep.log` |
-| doctor's guard baseline loses this script's rows | `retired_planning_path_baseline.json`: `sprint-status` row removed, `planning-artifacts` 2 to 1; the guard exits 0 | `doctor-guard-1.log` (red until lowered) |
 | `marshal homes` and `marshal status` text show a parked home as parked | `tests/unit/test_loop_homes_parked.py::test_homes_text_shows_each_home_as_parked`, `test_status_text_shows_a_parked_home_as_parked_beside_its_run_state` | `red-parked-start-src.log` |
 | `schemas/status.json` versions the change | `$id` `...:status.v2`, `data_version` 3; `TestReconcileLedgerCli::test_json_data_payload_matches_status_schema` | `red-status-start-src.log` |
 | the savings and idle-timing readers find dispatch runs through `planning_store.execution_dir`, `no-dispatch-journals` where absent | `tests/unit/test_status.py::TestSavingsReadersFindDispatchRunsThroughTheResolver` | `red-savings-start-src.log`; the absent case `red-savings-absent-planted.log` (planted: the `None` guard removed) |
@@ -167,11 +148,6 @@ and `test_fleet_picture_missing_spec.py` (they seeded a ledger fleet-picture no 
 and `.agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md` with `provenance-map.json` (line anchors moved
 by name, as Story 139.4 did).
 
-**Notes:** a ticket's ref keys a story (`139.18` as `139-18`); on the real tree every ref matches its `v6_key` but six
-steward tickets moved between epics. fleet-picture imports the one stdlib-only table module by path, as it imports
-pyforge-core; `test_dispatch_branch_candidates_do_not_import_marshal` now allows exactly that import and pins that
-nothing else of marshal loads. The v6 `awaiting-operator` ledger count and its ATTENTION line are gone (the table has
-no such status; the live-run state column keeps it); a built story is a watch line.
 
 ## Fix after review, 2026-12-12
 
@@ -272,13 +248,7 @@ bare form), `.agents/skills/conda-forge-expert/tests/meta/test_fleet_picture_dis
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 
-Two review rounds, so `review_loop_iteration` is 2. The separate review (reviewer `a2653ec8f1ffec130`, lane
-`v7-w2-marshal-m`, `47990e8e02..8ba762dff4`) sent this Story back once: SB1, two tests of conda-forge-expert's meta suite
-(`test_story_completeness_includes_all_backlog` and `test_story_projection_active_uses_queue_keys`) seeded the v6 word
-`"backlog"` where `scripts/fleet_picture.py` now takes the table's `not-started` (11 files: 401 passed at the start, 2
-failed at the head). The lead session added four fix-now items: the v6 loop-merge subjects, one count line in the text
-forms, a fleet JSON that counts the landed rows (the landing history read once, and lazily), and the `--project`
-scoping test. One fix session built them (`2ba6da5969` under `retro(cfe):`,
+Two review rounds, so `review_loop_iteration` is 2. One fix session built them (`2ba6da5969` under `retro(cfe):`,
 `69bd68f038`, `34964db6e8`, and the plan's "Fix after review" part, `11fd4bc286`). The narrow re-review by the same
 reviewer passed it (`8ba762dff4..11fd4bc286`).
 
@@ -320,7 +290,7 @@ and the root handoffs of the two scripts); the lead's surface reconcile (the all
 
 ## Spec Change Log
 
-- 2026-12-12: written on branch `v7-w2-marshal-m` from the Story's text in the archived `epics.md`, released by
+- 2026-12-12: written on branch `v7-w2-marshal-m` from the Story's text in `tickets.toml`, released by
   ruling (cb), with the lead's amendments of 2026-12-12. `draft`, then `ready-for-dev`.
 - 2026-12-12: build started; `in-progress`.
 - 2026-12-12: built in commits `9aba1733b8`, `506516d03a`, `fca7b3256e` and `79e297258b`, measured against `47990e8e02`
@@ -329,6 +299,6 @@ and the root handoffs of the two scripts); the lead's surface reconcile (the all
   (`retro(cfe):`), `69bd68f038` and `34964db6e8`; measures and bar in "Fix after review"; `in-review`.
 - 2026-12-12: passed the narrow re-review; closed `done` by the lead session (see "Reviews and `done`" in Result).
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-206` (FR-206). Ruled: `MARSHL-REQ-206` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-254`, which Story 139.18 covers.

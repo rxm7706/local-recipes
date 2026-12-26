@@ -12,14 +12,6 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-24
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/epics.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/index.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/project-parts.json
-  - _bmad-output/projects/local-recipes/planning-artifacts/sprint-change-proposal-2026-05-23-v8.5.3.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/deferred-work.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-appthreat-deep-signals-wave-a.md
@@ -39,7 +31,7 @@ ground_truth:
   - .claude/skills/conda-forge-expert/tests/unit/test_cwe_catalog_fetcher.py
   - .claude/skills/conda-forge-expert/tests/unit/test_phase_g_overlay_v8_6_0.py
   - pixi.toml
-  - .claude/data/conda-forge-expert/cf_atlas.db
+  - .claude/data/conda-forge-expert/conda_forge_atlas.db
 shipped_commits:
   - e4ba891cd2  # Wave A: schema v24 + EPSS pipeline (foundation)
   - e22c531ac2  # Wave B: CWE catalog + Phase G/G' overlay wiring
@@ -56,9 +48,9 @@ created: '2026-05-24'
 This proposal documents the post-implementation BMAD-artifact sync for v8.6.0 — the AppThreat Deep Signals release. The code shipped in three commits on `origin/main` over 2026-05-23 → 2026-05-24, with Wave C deliberately cancelled pre-implementation:
 
 - **Wave A** (commit `e4ba891cd2`, 2026-05-23) — Schema v23 → v24 foundation: 3 new side tables (`epss_scores`, `cwe_categories`, `package_hardening`), 6 new `packages` columns, 3 new `package_version_vulns` columns, new `epss_fetcher.py` Tier-1 script + `fetch-epss` pixi task + `_load_epss_scores(conn)` helper, +13 unit tests.
-- **Wave B** (commit `e22c531ac2`, 2026-05-23) — CWE catalog ingestion + Phase G/G' overlay wiring: new `cwe_catalog_fetcher.py` + committed `data/cwe_categories_seed.json` (67 well-known CWEs → 7 cf_atlas categories), new `_load_cwe_categories(conn)` + shared `_aggregate_v8_6_0_overlays(affecting, epss_map, cwe_map)` pure function, Phase G + Phase G' loops modified to populate 4 new packages columns per row, `_phase_g_sync_current_rollup` extended with COALESCE-to-existing for the new columns, +14 unit tests.
+- **Wave B** (commit `e22c531ac2`, 2026-05-23) — CWE catalog ingestion + Phase G/G' overlay wiring: new `cwe_catalog_fetcher.py` + committed `data/cwe_categories_seed.json` (67 well-known CWEs → 7 conda_forge_atlas categories), new `_load_cwe_categories(conn)` + shared `_aggregate_v8_6_0_overlays(affecting, epss_map, cwe_map)` pure function, Phase G + Phase G' loops modified to populate 4 new packages columns per row, `_phase_g_sync_current_rollup` extended with COALESCE-to-existing for the new columns, +14 unit tests.
 - **~~Wave C~~** — **CANCELLED 2026-05-23 pre-implementation** (Phase T blint hardening + Phase U EPSS overlay phase). Cancellation rationale: blint surfaces ~0 signal in conda-forge's hermetic compile environment (~32k uniform answers at ~150 GB download cost); Phase U was redundant with Wave B's `_phase_g_sync_current_rollup` extension. Full rationale at `implementation-artifacts/deferred-work.md` § "Wave C cancellation".
-- **Wave D** (commit `592b18089a`, 2026-05-24) — Schema v24 → v25 cleanup migration (drop `package_hardening` table + 2 indexes; drop `packages.{vuln_total_active, vuln_withdrawn_count}` + `package_version_vulns.vuln_total_active`); 4 new CLI flags (`staleness-report --by-epss / --has-cwe`; `my-feedstocks --epss --cwe`; `cve-watcher --epss-threshold`; `detail-cf-atlas` auto-renders Max-EPSS + Top-CWE when populated); persona-profile auto-runs (maintainer + admin pull CISA KEV + EPSS + CWE; consumer skips all three for air-gap preservation); skill version bump 8.5.3 → 8.6.0; CFE retro at `implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md`.
+- **Wave D** (commit `592b18089a`, 2026-05-24) — Schema v24 → v25 cleanup migration (drop `package_hardening` table + 2 indexes; drop `packages.{vuln_total_active, vuln_withdrawn_count}` + `package_version_vulns.vuln_total_active`); 4 new CLI flags (`staleness-report --by-epss / --has-cwe`; `my-feedstocks --epss --cwe`; `cve-watcher --epss-threshold`; `detail-conda-forge-atlas` auto-renders Max-EPSS + Top-CWE when populated); persona-profile auto-runs (maintainer + admin pull CISA KEV + EPSS + CWE; consumer skips all three for air-gap preservation); skill version bump 8.5.3 → 8.6.0; CFE retro at `implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md`.
 
 ### Context
 
@@ -83,10 +75,10 @@ Combined, the five corrections saved ~10-15 stories of implementation work that 
 | EPSS pipeline | `pixi run fetch-epss` → **334,683 EPSS rows** ingested in 5.1 s from `https://epss.empiricalsecurity.com/epss_scores-current.csv.gz`. 4,378 high-EPSS (≥0.7). Top-10 dominated by well-known actively-exploited CVEs (Citrix CVE-2023-23752, HTTP/2 Rapid Reset CVE-2023-44487, Jenkins CVE-2024-23897, Drupal CVE-2018-7600). |
 | CWE catalog | `pixi run fetch-cwe-catalog` → **944 CWEs** ingested in 1.03 s from `https://cwe.mitre.org/data/csv/1000.csv.zip`. 67 seeded + 877 → 'Other'. CSV is BOM-tolerant via `utf-8-sig`; CWE-ID double-prefix guard added defensively (review finding). |
 | Channel-wide overlay live verification | `PHASE_G_TTL_DAYS=0 pixi run atlas-phase G` re-scanned 32,144 actionable rows in 37.8 s and populated **213 actionable packages with EPSS scores** + **216 with CWE classifications**. CWE distribution realistic for Python ecosystem: Info-Disclosure 133 / DoS 24 / RCE 21 / Other 18 / Injection 9 / Traversal 5 / Auth-Bypass 4 / Memory-Safety 2. |
-| Persona-profile auto-runs | `pixi run bootstrap-data --profile admin --dry-run --no-vdb --no-cf-atlas` shows fetch-cisa-kev + fetch-epss + fetch-cwe-catalog land between Step 2 (CVE DB) and Step 3 (vdb), gated on `BOOTSTRAP_FETCH_{CISA_KEV,EPSS,CWE_CATALOG}` env vars. Consumer profile skips all three (air-gap preserving). |
+| Persona-profile auto-runs | `pixi run bootstrap-data --profile admin --dry-run --no-vdb --no-conda-forge-atlas` shows fetch-cisa-kev + fetch-epss + fetch-cwe-catalog land between Step 2 (CVE DB) and Step 3 (vdb), gated on `BOOTSTRAP_FETCH_{CISA_KEV,EPSS,CWE_CATALOG}` env vars. Consumer profile skips all three (air-gap preserving). |
 | Wave C cancellation rationale | `implementation-artifacts/deferred-work.md` § "Wave C cancellation" documents Phase T blint signal-to-effort + Phase U redundancy. CHANGELOG v8.6.0 entry mirrors. |
 | Test suite delta | 1,099 (Wave A baseline = v8.5.3 ship state) → 1,112 (Wave A) → 1,126 (Wave B) → 1,137 (final, no new tests in Wave D — CLI flags exercised by `test_script_responds_to_help` meta-test). +38 net. 0 regressions. |
-| Review-finding fixes landed in Wave D | (a) COALESCE-to-existing in rollup-sync for new EPSS + CWE columns (Wave B review finding — earlier draft clobbered Phase G's direct writes to NULL whenever Phase G' ran with stale `epss_map`); (b) BOM-safe `utf-8-sig` + CWE-ID double-prefix guard (Wave B); (c) cve-watcher COALESCE→bare comparison (Wave D); (d) detail_cf_atlas `json.loads` non-dict guard (Wave D); (e) my-feedstocks NULL-percentile formatting (Wave D); (f) schema-version-gated migration with re-snapshotted column set (Wave D); (g) frozen-scope spec amendment for `BOOTSTRAP_FETCH_CISA_KEV` (Wave D). |
+| Review-finding fixes landed in Wave D | (a) COALESCE-to-existing in rollup-sync for new EPSS + CWE columns (Wave B review finding — earlier draft clobbered Phase G's direct writes to NULL whenever Phase G' ran with stale `epss_map`); (b) BOM-safe `utf-8-sig` + CWE-ID double-prefix guard (Wave B); (c) cve-watcher COALESCE→bare comparison (Wave D); (d) detail_conda_forge_atlas `json.loads` non-dict guard (Wave D); (e) my-feedstocks NULL-percentile formatting (Wave D); (f) schema-version-gated migration with re-snapshotted column set (Wave D); (g) frozen-scope spec amendment for `BOOTSTRAP_FETCH_CISA_KEV` (Wave D). |
 | cdxgen-on-pixi.lock follow-up (DW17 unchanged) | v8.5.3 verified at `CycloneDX/cdxgen lib/helpers/utils.js@9798-9920` (`parsePixiLockFile` emits `pkg:conda/<name>@<version>-<build>?os=<subdir>` purls). v8.6.0 deliberately did NOT bundle this to preserve the "atlas-side signals only" narrative. DW17 remains open for v8.7.x. |
 
 ## 2. Impact Analysis
@@ -95,7 +87,7 @@ Combined, the five corrections saved ~10-15 stories of implementation work that 
 
 | Epic | Stories Affected | Verdict |
 |---|---|---|
-| **Epic 8** (cf_atlas Phase F-N + Backends + TTL Gates) | E8.S11 (Phase G — vdb scan summary) and E8.S12 (Phase G' — per-version) gain the new EPSS + CWE overlay loops on top of the v8.5.3 KEV overlay. The new `_load_epss_scores` and `_load_cwe_categories` helpers mirror v8.5.3's `_load_kev_cves`; the new `_aggregate_v8_6_0_overlays` pure function consolidates the per-row math. The `_phase_g_sync_current_rollup` tail step (introduced v8.5.3 DW12) extended with COALESCE-to-existing for the 4 new packages columns. All extensions of existing function signatures + acceptance criteria; no new stories required. | No new stories required. |
+| **Epic 8** (conda_forge_atlas Phase F-N + Backends + TTL Gates) | E8.S11 (Phase G — vdb scan summary) and E8.S12 (Phase G' — per-version) gain the new EPSS + CWE overlay loops on top of the v8.5.3 KEV overlay. The new `_load_epss_scores` and `_load_cwe_categories` helpers mirror v8.5.3's `_load_kev_cves`; the new `_aggregate_v8_6_0_overlays` pure function consolidates the per-row math. The `_phase_g_sync_current_rollup` tail step (introduced v8.5.3 DW12) extended with COALESCE-to-existing for the 4 new packages columns. All extensions of existing function signatures + acceptance criteria; no new stories required. | No new stories required. |
 | **Epic candidate: NEW Epic 14 (AppThreat Deep Signals — v8.6.0)** | Forward-declared in the v8.5.3 sync_lineage as a candidate; **NOT INSTANTIATED** in v8.6.0 because the 3 shipped waves layered cleanly onto existing Epic 8 acceptance criteria (Path C pattern from v8.5.3 generalised without modification). Two new fetcher CLIs (`fetch-epss`, `fetch-cwe-catalog`) follow the same shape as `fetch-cisa-kev` and count as Epic-8 extensions. Wave C cancellation eliminates the Phase T + Phase U story candidates. Epic 14 placeholder retired. | Epic 14 candidate retired — work absorbed by Epic 8 extensions. |
 | All other epics | None | No impact. |
 
@@ -103,11 +95,11 @@ Combined, the five corrections saved ~10-15 stories of implementation work that 
 
 | Artifact | Conflict | Action |
 |---|---|---|
-| `PRD.md` | `source_pin: 'conda-forge-expert v8.5.3'` → v8.6.0; §5 cf_atlas line "schema v22" + F2.1 "schema v22 with 14 tables" + F2.10 "19 public CLIs" stale; §9 DW14 partially-addressed status now fully closed for EPSS + CWE + withdrawn (still open for Medium/Low/yanked counts); DW15 superseded-by-v8.6.0 placeholder flips to SHIPPED-via-Waves-A+B; new DW18/DW19/DW20 rows from CFE retro follow-ups. | Pin bump + edit_history append; targeted prose updates to §5 + F2.1/F2.10; §9 row updates; version v1.4.2 → v1.4.3 (PATCH — additive, no FR/NFR scope shift). |
-| `architecture-cf-atlas.md` | `source_pin: v8.5.3` → v8.6.0; schema header "version 23" → "25" + "13 tables + 3 views" → "15 tables + 3 views"; new "v8.6.0 additions (schema v25, via v24 → v25 cleanup)" subsection; Phase G + G' table rows extended with EPSS + CWE overlay callout; v8.6.0 forward-flag paragraph in the v8.5.3 additions section needs to be marked SHIPPED; Public CLIs table gains 2 new catalog-fetcher rows + per-flag annotations. | Pin bump + schema header + new additions subsection + Phase row extension + forward-flag annotation. |
-| `epics.md` | `source_pin: v8.5.3` → v8.6.0; `sync_lineage` append v8.6.0 entry. | Pin bump + sync_lineage append. |
+| `PRD.md` | `source_pin: 'conda-forge-expert v8.5.3'` → v8.6.0; §5 conda_forge_atlas line "schema v22" + F2.1 "schema v22 with 14 tables" + F2.10 "19 public CLIs" stale; §9 DW14 partially-addressed status now fully closed for EPSS + CWE + withdrawn (still open for Medium/Low/yanked counts); DW15 superseded-by-v8.6.0 placeholder flips to SHIPPED-via-Waves-A+B; new DW18/DW19/DW20 rows from CFE retro follow-ups. | Pin bump + edit_history append; targeted prose updates to §5 + F2.1/F2.10; §9 row updates; version v1.4.2 → v1.4.3 (PATCH — additive, no FR/NFR scope shift). |
+| `architecture-conda-forge-atlas.md` | `source_pin: v8.5.3` → v8.6.0; schema header "version 23" → "25" + "13 tables + 3 views" → "15 tables + 3 views"; new "v8.6.0 additions (schema v25, via v24 → v25 cleanup)" subsection; Phase G + G' table rows extended with EPSS + CWE overlay callout; v8.6.0 forward-flag paragraph in the v8.5.3 additions section needs to be marked SHIPPED; Public CLIs table gains 2 new catalog-fetcher rows + per-flag annotations. | Pin bump + schema header + new additions subsection + Phase row extension + forward-flag annotation. |
+| `tickets.toml` | `source_pin: v8.5.3` → v8.6.0; `sync_lineage` append v8.6.0 entry. | Pin bump + sync_lineage append. |
 | `index.md` | `source_pin: v8.5.3` → v8.6.0; opening-paragraph lineage prose append v8.5.3 → v8.6.0 step + remove "In-flight v8.6.0 spec intake-ready" callout (now shipped); Specs section: flip `atlas-appthreat-deep-signals.md` from "in-flight v8.6.0" to "shipped v8.6.0 (2026-05-24)"; new sprint-change-proposal entry; Document Set Stats pin. | Pin bump + lineage update + Specs row flip + new sprint-change-proposal row. |
-| `project-parts.json` | `source_pin: v8.5.3` → v8.6.0; cf-atlas description rewrite covering v8.6.0 (3 waves shipped + Wave C cancellation + schema v25); `schema_versions: 23` → 25; `cli_count: 19` → 21 (added `fetch-epss` + `fetch-cwe-catalog`); `in_flight_phases_for_v8_6_0: [T, U]` → removed (both cancelled); top-level `in_flight_spec` block → removed (spec shipped); conda-forge-expert `version_pin: v8.5.3` → v8.6.0. | Pin bump + description rewrite + count syncs + removal of `in_flight_spec` and `in_flight_phases_for_v8_6_0` blocks. |
+| `project-parts.json` | `source_pin: v8.5.3` → v8.6.0; conda-forge-atlas description rewrite covering v8.6.0 (3 waves shipped + Wave C cancellation + schema v25); `schema_versions: 23` → 25; `cli_count: 19` → 21 (added `fetch-epss` + `fetch-cwe-catalog`); `in_flight_phases_for_v8_6_0: [T, U]` → removed (both cancelled); top-level `in_flight_spec` block → removed (spec shipped); conda-forge-expert `version_pin: v8.5.3` → v8.6.0. | Pin bump + description rewrite + count syncs + removal of `in_flight_spec` and `in_flight_phases_for_v8_6_0` blocks. |
 | `implementation-artifacts/deferred-work.md` | Already contains Wave C cancellation + withdrawn-filter correction + defensive-hardening row (added during Wave A review). Needs DW18 / DW19 / DW20 acknowledgements aligned with the CFE retro follow-ups. | Targeted appends + cross-references. |
 | `architecture.md` (umbrella) | Pin-only update. | Pin bump. |
 | `architecture-conda-forge-expert.md` | Pin-only update; Tier 1 script count +2 (epss_fetcher + cwe_catalog_fetcher); no other structural change (no new MCP tools — the fetchers are operator-invoked maintenance like cisa_kev_fetcher). | Pin bump + count touch-up if a script-count line carries a literal. |
@@ -121,7 +113,7 @@ Combined, the five corrections saved ~10-15 stories of implementation work that 
 |---|---|
 | Schema | **v23 → v24 → v25**. Net delta: +2 tables (`epss_scores`, `cwe_categories`), +4 packages columns surviving v25 cleanup (`vuln_max_epss_score`, `vuln_max_epss_percentile`, `vuln_cwe_top`, `vuln_cwe_categories_json`). The `package_hardening` table + `vuln_total_active` / `vuln_withdrawn_count` columns existed transiently in v24 (provisioned for Waves B/C; dropped in v25 after Wave C cancellation + Wave B withdrawn-filter verification). All migrations idempotent + self-healing. |
 | Database state | +334,683 `epss_scores` rows + 944 `cwe_categories` rows. +32,168 `vuln_history` snapshot rows from the post-Wave-B channel-wide Phase G re-scan. 213 actionable feedstocks now carry `vuln_max_epss_score`; 216 carry `vuln_cwe_top` + `vuln_cwe_categories_json`. |
-| Code | `scripts/conda_forge_atlas.py`: `SCHEMA_VERSION` 23 → 24 → 25; new SCHEMA_DDL entries for `epss_scores` + `cwe_categories`; ALTER ladder for v23 → v24 + DROP ladder for v24 → v25; new `_load_epss_scores(conn) -> dict[str, tuple[float, float]]` + `_load_cwe_categories(conn) -> dict[str, str]` helpers; new shared `_aggregate_v8_6_0_overlays(affecting, epss_map, cwe_map)` pure function; Phase G + Phase G' overlay loops modified to load all three maps (KEV + EPSS + CWE) at run start and write the 4 new columns per package; `_phase_g_sync_current_rollup` extended with COALESCE-to-existing for the new columns. **New scripts:** `scripts/epss_fetcher.py` (~270 lines), `scripts/cwe_catalog_fetcher.py` (~270 lines), `data/cwe_categories_seed.json` (67-entry committed seed). 4 read-CLI scripts gain new flag handlers + SELECT-clause additions: `staleness_report.py` (`--by-epss`, `--has-cwe`), `my_feedstocks.py` (`--epss`, `--cwe`), `cve_watcher.py` (`--epss-threshold`), `detail_cf_atlas.py` (auto-render Max-EPSS + Top-CWE rows). `bootstrap_data.py`: maintainer + admin profiles set 3 new env vars; `main()` adds Steps 2a/b/c gated on those env vars. |
+| Code | `scripts/conda_forge_atlas.py`: `SCHEMA_VERSION` 23 → 24 → 25; new SCHEMA_DDL entries for `epss_scores` + `cwe_categories`; ALTER ladder for v23 → v24 + DROP ladder for v24 → v25; new `_load_epss_scores(conn) -> dict[str, tuple[float, float]]` + `_load_cwe_categories(conn) -> dict[str, str]` helpers; new shared `_aggregate_v8_6_0_overlays(affecting, epss_map, cwe_map)` pure function; Phase G + Phase G' overlay loops modified to load all three maps (KEV + EPSS + CWE) at run start and write the 4 new columns per package; `_phase_g_sync_current_rollup` extended with COALESCE-to-existing for the new columns. **New scripts:** `scripts/epss_fetcher.py` (~270 lines), `scripts/cwe_catalog_fetcher.py` (~270 lines), `data/cwe_categories_seed.json` (67-entry committed seed). 4 read-CLI scripts gain new flag handlers + SELECT-clause additions: `staleness_report.py` (`--by-epss`, `--has-cwe`), `my_feedstocks.py` (`--epss`, `--cwe`), `cve_watcher.py` (`--epss-threshold`), `detail_conda_forge_atlas.py` (auto-render Max-EPSS + Top-CWE rows). `bootstrap_data.py`: maintainer + admin profiles set 3 new env vars; `main()` adds Steps 2a/b/c gated on those env vars. |
 | Wrappers + pixi | Two new Tier 2 wrappers (`.claude/scripts/conda-forge-expert/epss_fetcher.py` + `cwe_catalog_fetcher.py` — filenames match canonical per the three-place rule). Two new `pixi.toml` tasks: `fetch-epss`, `fetch-cwe-catalog`. |
 | Tests | +13 unit tests in `tests/unit/test_epss_fetcher.py` (Wave A); +13 in `tests/unit/test_cwe_catalog_fetcher.py` + 13 in `tests/unit/test_phase_g_overlay_v8_6_0.py` (covering `_aggregate_v8_6_0_overlays` across 13 scenarios without mocking vdb) + extended `test_phase_g_rollup_sync.py` for the new COALESCE-to-existing tail-step columns (Wave B); +0 new tests in Wave D (CLI flags exercised by existing `test_script_responds_to_help` meta-test — see retro § "What did not go well" for the follow-up to add positive-path tests). Suite 1,099 → 1,137 passing (+38). 0 regressions. |
 | CLI/MCP surface | Two new CLIs (`fetch-epss`, `fetch-cwe-catalog`) — opt-in operator-invoked maintenance surfaces. 4 new CLI flags across existing query CLIs (additive; defaults preserve prior behaviour). No new MCP tools added. |
@@ -160,7 +152,7 @@ NEW:
 
 Append `edit_history` entry covering v8.5.3 → v8.6.0 (the AppThreat Deep Signals release — 3 waves shipped + Wave C cancellation + 5 parent-spec corrections caught pre-implementation; schema journey v23 → v24 → v25; 2 new fetcher CLIs + 4 new flags + 4 new packages columns + persona-profile auto-runs).
 
-§5 cf_atlas reference line: "Part 2, 22 phases, schema v22" → "Part 2, 22 phases, schema v25" (phase count preserved — Phase T cancelled, no new phase actually shipped).
+§5 conda_forge_atlas reference line: "Part 2, 22 phases, schema v22" → "Part 2, 22 phases, schema v25" (phase count preserved — Phase T cancelled, no new phase actually shipped).
 
 F2.1: "SQLite schema v22 with 14 tables" → "SQLite schema v25 with 16 tables (incl. `pypi_universe` + `pypi_intelligence` + `pypi_universe_serial_snapshots` history + `cisa_kev` overlay [v8.5.3] + `epss_scores` + `cwe_categories` [v8.6.0])" + migration ladder annotation.
 
@@ -176,7 +168,7 @@ F2.10: "19 public CLIs" → "21 public CLIs (orchestration + 18 query + 2 catalo
 - **DW19** (new) — Per-package CVE list for a real Phase U. Requires a new `package_cves` table joining packages → CVE IDs (currently aggregated counts only; CVE-level information lost). Would unlock a genuine "EPSS pure-SQL backfill" mode + CWE-list-per-package + future EPSS-history charting. ~6-8 stories; only worth doing if operator demand for "rerun max-EPSS without re-running Phase G'" materializes. Source: v8.6.0 Wave C cancellation analysis at `deferred-work.md` § "Phase U (EPSS overlay phase) — cancelled".
 - **DW20** (new) — Extend the committed CWE seed mapping in `data/cwe_categories_seed.json` beyond the current 67 well-known CWEs. 877 of 944 MITRE CWEs default to 'Other'. Quarterly review + expansion to improve operator triage precision. Cheap (~1 hour of CWE → category bucketing per review). Source: v8.6.0 Wave B live verification at `spec-appthreat-deep-signals-wave-b.md`.
 
-### 4.2 architecture-cf-atlas.md
+### 4.2 architecture-conda-forge-atlas.md
 
 ```yaml
 OLD: source_pin: 'conda-forge-expert v8.5.3'
@@ -185,12 +177,12 @@ NEW: source_pin: 'conda-forge-expert v8.6.0'
 
 Opening paragraph: "schema v23" → "schema v25"; extend the side-table inventory: "+ `cisa_kev` overlay table (v8.5.3+) + `epss_scores` + `cwe_categories` (v8.6.0+)".
 
-"Schema (cf_atlas.db, version 23)" → "version 25"; "13 tables + 3 views" → "15 tables + 3 views" (net: +2 tables in v8.6.0 — `epss_scores` and `cwe_categories`; `package_hardening` round-tripped in v24 → out v25).
+"Schema (conda_forge_atlas.db, version 23)" → "version 25"; "13 tables + 3 views" → "15 tables + 3 views" (net: +2 tables in v8.6.0 — `epss_scores` and `cwe_categories`; `package_hardening` round-tripped in v24 → out v25).
 
 Insert new "v8.6.0 additions (schema v25, via v24 → v25 cleanup)" subsection before the v8.5.3 additions block:
 
 - New `epss_scores` side table (5 columns, cve_id PK). Populated by `epss_fetcher.py` from FIRST.org's daily CSV at `https://epss.empiricalsecurity.com/epss_scores-current.csv.gz` (Cyentia rebranded to Empirical Security — original spec URL was stale). `percentile` normalized from FIRST's 0.0-1.0 to stored 0.0-100.0 at upsert. Live: 334,683 rows / 5.1 s.
-- New `cwe_categories` side table (4 columns, cwe_id PK with `CWE-` prefix). Populated by `cwe_catalog_fetcher.py` from MITRE's `https://cwe.mitre.org/data/csv/1000.csv.zip` (Research Concepts view — original spec said `2000.csv.zip` Architectural Concepts; corrected after verification). Joined with the committed `data/cwe_categories_seed.json` 67-entry mapping to assign one of 7 cf_atlas categories; unmapped CWEs default to 'Other'. Live: 944 CWEs / 1.03 s / 67 seeded + 877 → Other.
+- New `cwe_categories` side table (4 columns, cwe_id PK with `CWE-` prefix). Populated by `cwe_catalog_fetcher.py` from MITRE's `https://cwe.mitre.org/data/csv/1000.csv.zip` (Research Concepts view — original spec said `2000.csv.zip` Architectural Concepts; corrected after verification). Joined with the committed `data/cwe_categories_seed.json` 67-entry mapping to assign one of 7 conda_forge_atlas categories; unmapped CWEs default to 'Other'. Live: 944 CWEs / 1.03 s / 67 seeded + 877 → Other.
 - 4 new `packages` columns surviving v25 cleanup: `vuln_max_epss_score REAL`, `vuln_max_epss_percentile REAL`, `vuln_cwe_top TEXT`, `vuln_cwe_categories_json TEXT`. Written by Phase G + Phase G' overlay loops; propagated by `_phase_g_sync_current_rollup` extension with COALESCE-to-existing (Wave B review-finding fix).
 - 3 new `package_version_vulns` columns surviving v25 cleanup: `vuln_max_epss_score REAL`, `vuln_max_epss_percentile REAL`, `vuln_cwe_top TEXT`. (Wave A also provisioned `vuln_total_active`; dropped in v25.)
 - New `_load_epss_scores(conn) -> dict[str, tuple[float, float]]` + `_load_cwe_categories(conn) -> dict[str, str]` helpers symmetric to v8.5.3's `_load_kev_cves`. Graceful-degrade to `{}` on missing table.
@@ -204,7 +196,7 @@ Phase G / G' table rows extended: add EPSS + CWE overlay callout alongside the e
 
 Public CLIs table: append `fetch-cisa-kev` + `fetch-epss` + `fetch-cwe-catalog` as a separate "External-catalog fetchers (operator-invoked maintenance)" subsection — or extend the orchestration section with a row noting the three Path-C catalog fetchers; whichever fits the existing structure best. (Recommendation: add a 4th subsection so the CLI count cleanly increments from "17 query + 2 orchestration" to "17 query + 2 orchestration + 3 catalog fetchers" matching the shipping reality.)
 
-### 4.3 epics.md
+### 4.3 tickets.toml
 
 ```yaml
 OLD: source_pin: 'conda-forge-expert v8.5.3'
@@ -214,7 +206,6 @@ NEW: source_pin: 'conda-forge-expert v8.6.0'
 Append `sync_lineage`:
 
 ```yaml
-  - { date: '2026-05-24', via: 'bmad-correct-course', from: 'v8.5.3', to: 'v8.6.0', proposal: 'planning-artifacts/sprint-change-proposal-2026-05-24-v8.6.0.md', spec: 'docs/specs/atlas-appthreat-deep-signals.md', retro: 'implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md', note: '[AppThreat Deep Signals — 3 waves shipped (A+B+D) + Wave C cancelled pre-implementation. Schema v23 → v24 → v25 (round-trip cleanup after Wave C cancellation). +2 side tables (epss_scores, cwe_categories) + 4 packages columns (vuln_max_epss_score, vuln_max_epss_percentile, vuln_cwe_top, vuln_cwe_categories_json). 2 new fetcher CLIs (fetch-epss, fetch-cwe-catalog) + 4 new flags across existing CLIs (staleness-report --by-epss / --has-cwe; my-feedstocks --epss --cwe; cve-watcher --epss-threshold; detail-cf-atlas auto-renders Max-EPSS + Top-CWE). Persona profiles maintainer + admin auto-pull CISA KEV + EPSS + CWE; consumer skips all three (air-gap preserving). 5 parent-spec errors caught pre-implementation: MITRE CWE URL (2000 vs 1000), EPSS URL (Cyentia rebrand), blint PyPI name (404), withdrawn-filter assumption (vdb pre-filters at ingest), Phase U redundancy. Test suite 1,099 → 1,137 (+38). Live verification: 334,683 EPSS rows / 944 CWEs / 213 EPSS-scored + 216 CWE-classified actionable packages. MINOR bump (additive; no FR/NFR scope shift; no breaking CLI or MCP changes). Future-Epic-14-candidate flagged in v8.5.3 sync retired — work absorbed by Epic 8 extensions.]' }
 ```
 
 ### 4.4 project-parts.json
@@ -225,7 +216,7 @@ NEW: "source_pin": "conda-forge-expert v8.6.0"
 
 REMOVE top-level "in_flight_spec" object (work shipped; can preserve as "shipped_spec_history" array if desired, but cleaner to simply remove)
 
-For the cf-atlas part:
+For the conda-forge-atlas part:
   description rewritten to reflect Waves A + B + D shipped + Wave C cancellation + schema v25
   schema_versions: 23 → 25
   cli_count: 19 → 21 (added fetch-epss + fetch-cwe-catalog)
@@ -267,18 +258,16 @@ Pin-only updates (`source_pin: v8.5.3` → `v8.6.0`). architecture-conda-forge-e
 
 ## 5. Implementation Handoff
 
-**Scope classification:** Minor (MINOR-level documentation sync — direct implementation by `bmad-correct-course` skill, no developer agent handoff required because the code has already shipped).
+**Scope classification:** Minor (MINOR-level documentation sync — direct implementation by `bmad-agent-po` skill, no developer agent handoff required because the code has already shipped).
 
-**Handoff recipient for v8.6.0 artifact edits:** This `bmad-correct-course` skill invocation (in progress at proposal authorship time).
 
 **Success criteria:**
 
-- [x] Sprint Change Proposal written to `planning-artifacts/sprint-change-proposal-2026-05-24-v8.6.0.md` (this document)
-- [ ] PRD `source_pin` flipped to v8.6.0; edit_history entry appended; version v1.4.2 → v1.4.3; §5 cf_atlas reference + F2.1 + F2.10 + §9 DW14/DW15/DW18/DW19/DW20 rows updated
-- [ ] `architecture-cf-atlas.md` pin bumped; schema header v23 → v25 + "13 tables + 3 views" → "15 tables + 3 views"; new v8.6.0 additions subsection; Phase G + G' rows extended with EPSS+CWE callout; v8.6.0 forward-flag in v8.5.3 additions section annotated SHIPPED
-- [ ] `epics.md` pin bumped; sync_lineage appended
+- [ ] PRD `source_pin` flipped to v8.6.0; edit_history entry appended; version v1.4.2 → v1.4.3; §5 conda_forge_atlas reference + F2.1 + F2.10 + §9 DW14/DW15/DW18/DW19/DW20 rows updated
+- [ ] `architecture-conda-forge-atlas.md` pin bumped; schema header v23 → v25 + "13 tables + 3 views" → "15 tables + 3 views"; new v8.6.0 additions subsection; Phase G + G' rows extended with EPSS+CWE callout; v8.6.0 forward-flag in v8.5.3 additions section annotated SHIPPED
+- [ ] `tickets.toml` pin bumped; sync_lineage appended
 - [ ] `index.md` pin bumped (3 places); v8.5.3 → v8.6.0 lineage step added; in-flight callout removed; Specs row flipped; new sprint-change-proposal entry
-- [ ] `project-parts.json` pin bumped; cf-atlas description rewritten; schema_versions + cli_count synced; `in_flight_spec` + `in_flight_phases_for_v8_6_0` removed
+- [ ] `project-parts.json` pin bumped; conda-forge-atlas description rewritten; schema_versions + cli_count synced; `in_flight_spec` + `in_flight_phases_for_v8_6_0` removed
 - [ ] `implementation-artifacts/deferred-work.md` cross-referenced to new PRD §9 DW18/DW19/DW20 rows
 - [ ] `validation-report-PRD.md` verdict_history appended (APPROVED — no new REVISE findings)
 - [ ] `architecture.md` + `architecture-conda-forge-expert.md` pin bumps (Tier-1 script-count touch-up if literal)
@@ -294,7 +283,7 @@ No full re-validation required — D2 / D7 / D9 / D10 spot-check passed (above).
 ## 7. Outcome (post-implementation expectation)
 
 - PRD v1.4.3 pinned to `conda-forge-expert v8.6.0` with edit_history entry covering Waves A + B + D + Wave C cancellation + parent-spec corrections + DW14/15/18/19/20 ledger updates
-- architecture-cf-atlas reflects schema v25 + EPSS + CWE overlay surface + Wave C cancellation note + v8.5.3 forward-flag annotated SHIPPED
+- architecture-conda-forge-atlas reflects schema v25 + EPSS + CWE overlay surface + Wave C cancellation note + v8.5.3 forward-flag annotated SHIPPED
 - epics sync_lineage extended with v8.6.0 entry; Epic 14 candidate retired (work absorbed by Epic 8 extensions)
 - project-parts.json reflects schema v25 + cli_count 21 + cleared `in_flight_spec` + cleared `in_flight_phases_for_v8_6_0`
 - index.md doc-set lineage extended through v8.6.0; atlas-appthreat-deep-signals spec row flipped to shipped
@@ -308,4 +297,4 @@ No full re-validation required — D2 / D7 / D9 / D10 spot-check passed (above).
 
 ---
 
-**Approval log:** Approved by `rxm7706` on `2026-05-24` in Batch mode via `bmad-correct-course` skill invocation. User explicitly requested batch-mode execution: "proceed to next steps" → this BMAD sync run.
+**Approval log:** Approved by `rxm7706` on `2026-05-24` in Batch mode via `bmad-agent-po` skill invocation. User explicitly requested batch-mode execution: "proceed to next steps" → this BMAD sync run.

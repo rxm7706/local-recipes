@@ -42,4 +42,3 @@ Minted 2026-09-28 from the station Dream's entry *the fix-PR actuator finishes t
 
 ## Notes
 
-- Converted from v6 `## Epic 14` (ledger key `epic-14`: done).

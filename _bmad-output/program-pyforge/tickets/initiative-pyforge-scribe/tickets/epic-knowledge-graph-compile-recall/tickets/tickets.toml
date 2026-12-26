@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-1-graphstore-port-flat-file-v1-adapter"
+ledger_key = "2-1-graphstore-port-flat-file-v1-adapter"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["SCRIBE-REQ-9", "SCRIBE-REQ-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-2-nightly-compile-from-named-tool-surfaces"
+ledger_key = "2-2-nightly-compile-from-named-tool-surfaces"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["SCRIBE-REQ-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-3-fact-supersession-in-the-compiled-graph"
+ledger_key = "2-3-fact-supersession-in-the-compiled-graph"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["SCRIBE-REQ-12", "SCRIBE-REQ-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-4-scribe-recall-grounded-cited-answers"
+ledger_key = "2-4-scribe-recall-grounded-cited-answers"

@@ -11,4 +11,3 @@ metadata:
 
 **How to apply:** Read the lock's build records, not only its environments, after moving Python.
 
-**Source:** archive/.claude/memory/feedback/traps-met-holding-the-platform-to-one-pixi-one-python-and-on.md item (1), item (3)

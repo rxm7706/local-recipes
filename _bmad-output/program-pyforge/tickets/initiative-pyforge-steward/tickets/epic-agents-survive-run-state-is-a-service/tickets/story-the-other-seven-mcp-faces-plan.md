@@ -111,7 +111,7 @@ Status: done
 
 **Residual risks:** Identity faces only (`station_face`). Marshal FastMCP stdio unchanged. DualEra ASGI wrapper is rebuilt per `mcp_asgi_app()` call; discovery binds one instance into `_mcp_apps`.
 
-## Criteria from v6 epics.md (Story 21.4)
+## Criteria (Story 21.4)
 
 As an autonomous agent,
 I want every station on the same POST pattern,
@@ -121,8 +121,8 @@ So that I do not learn eight transports.
 **Given** the atlas face **When** the remaining seven stations register MCP tokens **Then** `POST /stations/<name>/mcp` conforms to the same dual-era checks
 **And** host dispatch is a pattern, not a per-station list
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-4`. Restored on the evidence of `archive-v6/epics.md` line 1783, the archived Story 21.4's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-4 / canopy:FR-11 • canopy:AD-1, canopy:AD-5
+The entry covers `UNIFY-CAP-4`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-11` (FR-11), which its entry covers. The entry's `covers` carries it since the conversion.

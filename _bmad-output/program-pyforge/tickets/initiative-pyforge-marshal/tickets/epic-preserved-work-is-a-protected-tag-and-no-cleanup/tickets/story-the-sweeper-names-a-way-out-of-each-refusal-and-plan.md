@@ -14,11 +14,10 @@ surface:
   - 'scripts/worktree_sweep.py'
   - 'tests/scripts/test_worktree_sweep.py'
   - 'docs/how-to/manage-worktrees-with-bmad.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-holds-a-deleted-tip.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-the-sweeper-names-a-way-out-of-each-refusal-and-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-the-sweeper-keeps-a-branch-whose-archive-twin-is-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
 warnings: []
@@ -57,7 +56,7 @@ Ledger key: `87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-
 
 **Never:**
 - Never move or delete a preserve or archive tag, locally or on `origin`.
-- Never change `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, `SPEC.md` or `sprint-status-ledger.yaml` by hand.
+- Never change `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or `sprint-status-ledger.yaml` by hand.
 
 ## Acceptance Criteria
 
@@ -95,7 +94,7 @@ Ledger key: `87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-
 - 2026-12-04: minted from the station Dream's entry "2026-12-04, later", on the operator's "Yes, fix nits".
 - 2026-12-04: status done. Five tests were red on the Story 87.20 script and are green after the change; the file passes whole (79 passed, 2 skipped).
 
-## Criteria from v6 epics.md (Story 87.21)
+## Criteria (Story 87.21)
 
 As the operator who reads a sweep's findings and manifest to decide what to do next,
 I want each refusal to name the step that clears it, and each deleted branch's row to name the tag that holds its tip,
@@ -103,7 +102,6 @@ So that a branch the sweep keeps is not kept forever by accident, and a deleted 
 
 **Type:** fix • **Effort:** XS • **Deps:** S-87.20 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234; realized, no text change); AD-81 and AD-47 unchanged • Dream 2026-12-04, later (the sweeper names a way out of each refusal, and the tag that holds a deleted tip) • the operator's "Yes, fix nits" of 2026-12-04 • **Flag:** none (a fix) • **Operator-gated:** none (tests run against a bare `origin`; no real ref moves)
 **Surface:** `scripts/worktree_sweep.py` (`ensure_local_archive_twin`, `origin_holder_of_tip`, `write_and_push_archive_twin`), `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
-**Spec:** `planning-artifacts/specs/spec-87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-holds-a-deleted-tip.md`
 **Given** the third independent review of PR #2481 found three nits:
 - R3-N1: a twin name held by an unrelated commit, locally or on `origin`, refuses the branch on every run (no sweep moves a preserve or archive tag), but the finding gave no way out.
 - R3-N2: a tip this clone never fetched read as "failed to create local archive tag".
@@ -112,13 +110,12 @@ So that a branch the sweep keeps is not kept forever by accident, and a deleted 
 **When** these changes land:
 - The taken-name findings name the hand route: archive the tip under another date-free `archive/heads/` name and send it to `origin`.
 - `write_and_push_archive_twin` refuses a tip this clone lacks with a finding that says to fetch the branch.
-- `origin_holder_of_tip` (renamed from `tip_held_on_origin`) returns the tag that holds the tip on `origin`, and that tag lands in the row's `archive_tag`.
 
 **Then** every refusal's finding says how to clear it, and every deleted row names its holding tag. A dated branch archived by hand under a date-free name and sent to `origin` is deleted by the next `--remote --execute`, with that tag in its row.
 **And** five new tests in `tests/scripts/test_worktree_sweep.py` fail on the Story 87.20 script and pass on the new one; the file passes whole (79 passed, 2 skipped); the how-to names each way out and the manifest's holding tag.
 **Amended 2026-12-04 (Story 87.22, the review of PR #2482, N1):** the Then held for the refusals this story touched, not for every refusal; a content-gate refusal, an unreadable `origin`, a failed `git tag`, a push error and `github-delete-refused` gain their next step in Story 87.22, and "every deleted row names its holding tag" means every row a tag holds: a tip already on `origin/main` needs no tag and leaves `archive_tag` empty.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9733 (Story 87.21's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["WARDEN-CAP-22", "WARDEN-REQ-49"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-1-regression-test-the-promotion-verifier-s-clean-only-refusal-cannot-be-removed-silently"
+ledger_key = "12-1-regression-test-the-promotion-verifier-s-clean-only-refusal-cannot-be-removed-silently"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["WARDEN-CAP-18", "WARDEN-REQ-48"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-2-environment-scoped-lockfile-extraction"
+ledger_key = "12-2-environment-scoped-lockfile-extraction"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["WARDEN-CAP-19", "WARDEN-REQ-49"]
 after = ["12.2"]
 hitl = false
 risk = "low"
-v6_key = "12-3-the-promotion-scans-the-shipped-closure"
+ledger_key = "12-3-the-promotion-scans-the-shipped-closure"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["WARDEN-CAP-20", "WARDEN-REQ-49"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-4-the-offline-osv-database-is-provisioned-in-ci"
+ledger_key = "12-4-the-offline-osv-database-is-provisioned-in-ci"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["WARDEN-CAP-21", "WARDEN-REQ-49"]
 after = ["12.3", "12.4"]
 hitl = false
 risk = "low"
-v6_key = "12-5-the-verdict-is-honest-and-specific"
+ledger_key = "12-5-the-verdict-is-honest-and-specific"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["WARDEN-CAP-22", "WARDEN-REQ-49"]
 after = ["12.1"]
 hitl = false
 risk = "low"
-v6_key = "12-6-deploy-gates-on-the-verdict-preserve-the-clean-only-promotion-gate"
+ledger_key = "12-6-deploy-gates-on-the-verdict-preserve-the-clean-only-promotion-gate"

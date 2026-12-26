@@ -13,10 +13,9 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # not gated: an added spelling of an existing option; a flag would make one spelling work on some machines only
 surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/__main__.py'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
 warnings: []
 deferred: []
@@ -72,7 +71,7 @@ Ledger key: `65-1-doctor-s-verbs-take-both-spellings-for-json`.
 
 Independent review by a fresh reviewer running `bmad-review`, given the diff and the stated intent only. Applied from the review: doctor's second command line, `python -m pyforge.doctor.sources`, is aligned too, with its contract row.
 
-## Criteria from v6 epics.md (Story 65.1)
+## Criteria (Story 65.1)
 
 As a caller scripting more than one station,
 I want doctor's verbs to take `--format {text,json}` as well as `--json`,
@@ -81,7 +80,6 @@ So that the same spelling works on every station.
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-185 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: an added spelling of an option each verb already has)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/__main__.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`
-**Spec:** `planning-artifacts/specs/spec-65-1-doctor-s-verbs-take-both-spellings-for-json.md`
 **Given** doctor's verbs take `--json` and not `--format {text,json}`
 **When** its parser builder calls `pyforge.core.cli_output.align_json_options`
 **Then** each such verb also takes `--format {text,json}` with the same result, and `contract.md` lists it, with the kernel module in its import-closure table

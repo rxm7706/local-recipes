@@ -56,4 +56,3 @@ Minted 2026-09-16 from the operator-ruled token-savings consolidation: the five 
 
 ## Notes
 
-- Converted from v6 `## Epic 46` (ledger key `epic-46`: done).

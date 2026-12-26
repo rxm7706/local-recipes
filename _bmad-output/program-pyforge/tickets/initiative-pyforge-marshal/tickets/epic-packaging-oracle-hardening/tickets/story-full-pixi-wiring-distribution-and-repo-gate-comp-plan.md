@@ -86,7 +86,7 @@ Status: done
 - `pixi run -e pyforge-marshal pyforge-marshal-build` — conda + wheel/sdist OK
 - `llms-full-check` — exit 1 pre-existing on main (82 drift); copier not among findings
 
-## Criteria from v6 epics.md (Story 12.1)
+## Criteria (Story 12.1)
 
 As the repo,
 I want Genesis wired into the workspace exactly like `pyforge-warden`,
@@ -120,6 +120,6 @@ decision table's "Scaffold a project → cookiecutter (+ cruft)" line reconciled
 adoption; `pixi run -e local-recipes llms-full-check` passes
 **And** Linux and macOS are first-class; Windows is best-effort for `init`/`check` (NFR-C3)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-144` (FR-122). Restored: `MARSHL-REQ-144` from `archive-v6/epics.md` line 2743 (Story 12.1's `**FR/AD:**` line: `FR-122`).
+The entry covers `MARSHL-REQ-144` (FR-122).

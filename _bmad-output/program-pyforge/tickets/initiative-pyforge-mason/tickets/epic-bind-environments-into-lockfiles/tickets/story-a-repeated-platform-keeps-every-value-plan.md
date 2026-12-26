@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-bind-environments-into-lockfiles/tickets/story-mason-environment-lock-plan.md
@@ -24,7 +23,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** MASON-CAP-4's success (`SPEC.md`, "platform targeting is repeatable"), FR-27 in the PRD and Story 19.3's AC
+**Problem:** MASON-CAP-4's success (the initiative ticket, "platform targeting is repeatable"), FR-27 in the PRD and Story 19.3's AC
 all call `--platform` repeatable. `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py` registers it on
 `environment lock` (`:890-896`) and `environment check` (`:935-943`) as a plain store. A second `--platform`
 overwrites the first with no warning, and `environment.lock` / `environment.check`
@@ -103,7 +102,7 @@ Mode: in the EGM landing PR (marshal Story 113.7).
 
 **Never:**
 
-- Edit the PRD, re-derive MASON-CAP-4, or hand-edit any `SPEC.md` or `sprint-status-ledger.yaml`.
+- Edit the PRD, re-derive MASON-CAP-4, or hand-edit any the initiative ticket or `sprint-status-ledger.yaml`.
 - Append a repeated `--to`: an outward ship takes its targets from one flag only.
 - Change `--output`'s required shape or any other verb's flags.
 
@@ -276,7 +275,7 @@ Commands (each verdict read from `$?`):
   `L1510`) now sit about 30-57 lines early. Refresh them through `skf-update-skill` when the skill is next
   regenerated. They must never be hand-edited (AC 7).
 
-## Criteria from v6 epics.md (Story 4.5)
+## Criteria (Story 4.5)
 
 As a user locking or checking an environment for several platforms,
 I want `--platform` to keep every value I pass, repeated or comma-separated, and a repeated `package ship --to` refused,
@@ -291,7 +290,6 @@ So that a lock never silently covers fewer platforms than I named, and an outwar
 (only with `environment.py`); `.claude/skills/mason-environment/SKILL.md` (only if its wording changes) and
 `.claude/skills/pyforge-mason/**` (only through `skf-update-skill`); one dated Change Log line on
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-bind-environments-into-lockfiles/tickets/story-mason-environment-lock-plan.md`.
-**Spec:** `planning-artifacts/specs/spec-4-5-a-repeated-platform-keeps-every-value.md`
 **Given** MASON-CAP-4's success, FR-27 and Story 19.3 call `--platform` repeatable, while `cli.py` registers it on
 `environment lock` and `environment check` as a plain store, so `--platform linux-64 --platform osx-arm64` locks
 `osx-arm64` alone, with no warning (EGM audit MAS-D-R4, MAS-D-C3)
@@ -309,6 +307,6 @@ re-derived and the PRD is not edited; `pixi run --frozen -e pyforge-mason pyforg
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-27` (FR-27).

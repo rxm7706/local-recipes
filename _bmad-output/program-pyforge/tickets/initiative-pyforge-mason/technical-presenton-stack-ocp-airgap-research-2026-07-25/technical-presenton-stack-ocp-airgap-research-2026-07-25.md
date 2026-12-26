@@ -1,7 +1,6 @@
 ---
 stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments:
-  - '{project-root}/_bmad-output/projects/presenton-pixi-image/planning-artifacts/prd.md'
   - '{project-root}/docs/dreams/presenton-pixi-image.md'
   - '{project-root}/docs/dreams/enterprise-airgap.md'
   - '{project-root}/docs/reference/enterprise-deployment.md'

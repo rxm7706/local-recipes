@@ -16,10 +16,9 @@ surface:
   - 'src/shared/packages/pyforge-testing-kit/**'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_object_store_seam_boundaries.py'
   - 'src/shared/packages/pyforge-*/tests/**'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -109,7 +108,7 @@ Ledger key: `136-3-the-host-s-ingest-imports-steward-s-transport-by-its-public-n
 
 - 2026-11-25: session lead, on PR #2388's Platform CI `test` job: `src/platform/tests/test_warden_portal_audit_start_get.py::test_platform_diff_has_no_pyforge_import` keeps its own copy of the guard (it cannot import the kit) and had no carve-out, so `pipeline.py`'s changed import line redded it. It now holds a copy of the four paths and the two modules and applies them as the kit does; steward's `test_object_store_seam_boundaries.py` gains `test_the_platform_guards_copy_of_the_carve_out_matches_the_kit`, which reds the copy drifting from the kit. `platform-ci-local -- --test` exit 0 (1,570 passed); the seam module exit 0 (11 passed).
 
-## Criteria from v6 epics.md (Story 136.3)
+## Criteria (Story 136.3)
 
 As a maintainer of the one dated carve-out under `src/platform/ingest/github_projects/`,
 I want the pipeline to import `default_transport`, and the diff guard to admit an edit of a carved-out file that shrinks the breach,
@@ -118,7 +117,6 @@ So that the carve-out can shrink without every station suite turning red.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-182 (the public name `default_transport`; realized, no text change) and pap:AD-2 (the host never imports `pyforge.*`; the dated carve-out DW-steward-74-1 stands and only shrinks); reads `spec-pyforge-core` (the testing kit's diff guard; no text change)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: an import reads a name that already exists, and a guard reads the allowlist another test already holds)
 **Surface:** `src/platform/ingest/github_projects/pipeline.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py`, `src/shared/packages/pyforge-testing-kit/**`, `src/shared/packages/pyforge-steward/tests/meta/test_object_store_seam_boundaries.py`, `src/shared/packages/pyforge-*/tests/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-136-3-the-host-s-ingest-imports-steward-s-transport-by-its-public-name.md`
 **Given** `DW-steward-cutover-2026-11-10-3` reports that the host pipeline imports steward's private `_default_transport`, and that every station suite's diff guard refuses any edit of that file
 **When** the kit's diff guard admits the four carved-out files and nothing else, and the pipeline imports `default_transport`
 **Then** the pipeline imports the public name, every one of the 20 guards passes on this branch, a test shows the guard still reds a changed `src/platform` file outside the four that imports `pyforge`, and the allowlist is written in one place two tests read

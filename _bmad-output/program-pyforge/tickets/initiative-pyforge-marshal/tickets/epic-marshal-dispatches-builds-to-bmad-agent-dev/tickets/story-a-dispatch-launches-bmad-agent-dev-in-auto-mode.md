@@ -21,7 +21,7 @@ The build harness launches `bmad-agent-dev` in auto mode for a ticket and for a 
 - **MARSHL-CAP-313 — launch:** The build harness shall write launch text that names `bmad-agent-dev` and auto mode.
 - **MARSHL-CAP-313 — status:** WHEN a ticket's status sits in a result file, marshal shall read the status as a plan's.
 - **MARSHL-CAP-313 — template:** The plan template path and the retrieval override shall name the new skill.
-- **MARSHL-CAP-313 — callers:** No live caller shall name `bmad-build-auto` outside history.
+- **MARSHL-CAP-313 — callers:** No live caller shall name `bmad-agent-dev` outside history.
 - **MARSHL-CAP-313 — session:** The Story shall start no harness session.
 
 ## Invariants & Boundaries
@@ -34,9 +34,9 @@ The build harness launches `bmad-agent-dev` in auto mode for a ticket and for a 
 | --- | --- | --- | --- |
 | launch | the adapter's launch text for a ticket and for a story spec | names `bmad-agent-dev` and auto mode | unit test, red before the change |
 | result file | a ticket whose status sits in a result file | reads `built` | unit test |
-| callers | a search of live callers | no `bmad-build-auto` outside history | meta-test |
+| callers | a search of live callers | no `bmad-agent-dev` outside history | meta-test |
 
-Verify: the launch text names bmad-agent-dev and auto mode; a ticket whose status sits in a result file reads as built; no live caller outside history names bmad-build-auto; both marshal suites exit 0
+Verify: the launch text names bmad-agent-dev and auto mode; a ticket whose status sits in a result file reads as built; no live caller outside history names bmad-agent-dev; both marshal suites exit 0
 
 ## References
 

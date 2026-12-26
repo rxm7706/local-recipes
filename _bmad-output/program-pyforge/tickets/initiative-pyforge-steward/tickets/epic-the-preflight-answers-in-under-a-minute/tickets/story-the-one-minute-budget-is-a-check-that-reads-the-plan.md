@@ -16,7 +16,7 @@ deferred:
     evidence: |-
       Story AC requires measured wall time on reference hardware; this auto run verified journal semantics via unit tests and `python scripts/spec_surface_reconcile.py` only.
     location: >-
-      _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-71-7-the-one-minute-budget-is-a-check-that-reads-the-journal.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-the-one-minute-budget-is-a-check-that-reads-the-plan.md
     severity: medium
 declared_low_risk: false
 ---
@@ -58,7 +58,7 @@ Type / Effort / Deps: feature / S / S-71.2, S-71.3, S-71.4, S-71.5, S-71.6.
 **Never:**
 - Do not make the check a `depends-on` of `pr-preflight`, a step of the `pre-push` hook, a detector, or a CI lane.
 - Do not red a shared-surface run for its length.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -115,7 +115,7 @@ Follow-up review recommended: false
 
 Residual risks: Reference-laptop under-60s measurement deferred (see frontmatter `deferred`).
 
-## Criteria from v6 epics.md (Story 71.7)
+## Criteria (Story 71.7)
 
 As the operator who wants the minute to stay a minute,
 I want a check that reads the preflight journal and reds a single-station run over 60 s, naming its slowest lanes,

@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - .claude/skills/pyforge-marshal/skill-brief.yaml
@@ -218,8 +217,6 @@ pipe):
   `.preflight_verify` (`cli.py:1939-1953`). `skf-validate-brief-schema.py` reads each brief as valid (exit 0
   ×4, no errors or warnings).
 - **AC2, verbs against the real `--help`.** All of these exit 0:
-  - marshal under `-e pyforge-guild`: `marshal --help`, `factory`, `factory dispatch`, `factory spin`,
-    `factory challenge`, `factory challenge resolve`, `context`, `context advisory`, `context retrieve`, `seed`.
   - steward under `-e pyforge-guild`: `steward --help`, `keys`, `keys exec`, `estate`, `estate plan`,
     `estate realize`, `ci`, `ci status`, `ci vars`, `ci pause`, `preflight`, `preflight verify-deferred`,
     `workspace`, `budget`, `pages`, `revoke`, `restore`.
@@ -345,7 +342,7 @@ Landing conditions (the session owner's):
 3. Run the chain-currency reconcile for steward.
 4. Get `pyforge-steward-test` and the mason meta-tests to exit 0, as described above.
 
-## Criteria from v6 epics.md (Story 29.4)
+## Criteria (Story 29.4)
 
 As an autonomous agent working in this repo,
 I want the marshal, steward, scribe and atlas station skills recompiled from the CLI and MCP modules they carry today,
@@ -354,15 +351,14 @@ So that a verb AGENTS.md tells me to run, and an MCP tool the station host regis
 **Type:** fix • **Effort:** M • **Deps:** S-29.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-15 / canopy:FR-37 • canopy:AD-17 (the compile Story 29.1 built); a fix, no new CAP
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `.claude/skills/pyforge-marshal/skill-brief.yaml`, `.claude/skills/pyforge-steward/skill-brief.yaml`, `.claude/skills/pyforge-scribe/skill-brief.yaml`, `.claude/skills/pyforge-atlas/skill-brief.yaml` (each `scope.include` widened), `.claude/skills/pyforge-marshal/0.1.0/pyforge-marshal/SKILL.md`, `.claude/skills/pyforge-steward/0.1.0/pyforge-steward/SKILL.md`, `.claude/skills/pyforge-scribe/0.1.0/pyforge-scribe/SKILL.md`, `.claude/skills/pyforge-atlas/0.1.0/pyforge-atlas/SKILL.md` (recompiled by `skf-update-skill`, MANUAL blocks preserved), `AGENTS.md` (the SKF block, written by `skf-export-skill` only, plus a per-skill root pointer outside its markers), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md` (DW-FU-42-2-11 and DW-steward-75-1-2 close); the station-MCP how-to under `docs/how-to/` (new, a doc in the same PR) is cited from each MANUAL block
-**Spec:** `planning-artifacts/specs/spec-29-4-the-station-skills-are-recompiled-to-cover-the-verbs-the-contract-names.md`
 **Given** the four station skills are compiles of `865b95dc951` whose `skill-brief.yaml` scopes list only the first CLI modules (marshal `main`/`status`/`check`/`init`/`seed`, steward `cli.py`, scribe `capture`/`compile`/`recall`, atlas `mcp/tools.py`), so marshal `factory dispatch`/`spin`, `context`, `challenge`, steward `estate`, `ci`, `preflight` and scribe `catalog` are missing, and the atlas skill names `mcp/tools.py` functions instead of the tools `mcp/server.py` registers (EGM audit RUL-C3, RUL-D7; clusters RUL-CL2, RUL-CL13)
 **When** each brief's `scope.include` widens (marshal `src/pyforge/marshal/cli/spin.py`, `cli/dispatch.py` (where `factory dispatch` registers), `cli/context.py`, `cli/challenge.py`; steward `src/pyforge/steward/estate.py`, `ci.py` and `preflight_verify.py`, the duty modules `cli.py` resolves for `estate`, `ci` and `preflight`; scribe `src/pyforge/scribe/catalog.py`; atlas `src/pyforge/atlas/mcp/server.py`), `skf-update-skill` runs once per skill with its MANUAL blocks preserved, and one `skf-export-skill` run regenerates the AGENTS.md SKF block
 **Then** each recompiled `SKILL.md` lists the verbs AGENTS.md names for its station, the atlas skill's Key API names the registered `run_<p>_pipeline`, `read_atlas_dataset` and `list_atlas_*` tools, each MANUAL block cites the station-MCP how-to, AGENTS.md carries a pointer to each skill's `active/` root outside the SKF markers (`snippet_skill_root_override` cannot give per-skill roots), and DW-FU-42-2-11 and DW-steward-75-1-2 close after a re-check against the recompiled files
 **And** `pyforge-steward-test` (the SKF meta-tests), `governance-currency` and the instruction-surface parity test exit 0; the `spec-pyforge-unifying-strategy` surface is reconciled on its memlog and stamped `--spec pyforge-steward/spec-pyforge-unifying-strategy`, then chain-currency re-runs for steward; this story runs last among the PR's code changes (operator ruling 2026-11-01)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-15`. Restored on the evidence of `archive-v6/epics.md` line 2110, the archived Story 29.4's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-15 / canopy:FR-37 • canopy:AD-17 (the compile Story 29.1 built); a fix, no new CAP
+The entry covers `UNIFY-CAP-15`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-37` (FR-37), which its entry covers. The entry's `covers` carries it since the conversion.

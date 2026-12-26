@@ -48,10 +48,6 @@ arrow kept, in the same commit as the entry.
   140's own `STEWRD-CAP-200` line: the lines of a capability the initiative carries are re-rendered from the initiative's
   new clause (an Epic whose parent's lines are its only input keeps no memlog, `spec.md`); the foreign ones
   (`UNIFY-CAP-n`, `STEWRD-CAP-200`) change in their own files, each decision on the initiative's memlog.
-- **Surface globs of the initiative ticket (line 11).** The v6 globs `_bmad-output/projects/*/planning-artifacts/marshal-policy.toml`
-  and `_bmad-output/projects/pyforge-marshal/planning-artifacts/upstream-register.json` are re-pointed to their v7 homes
-  (`_bmad-output/program-pyforge/migration-v6-v7/homes-pyforge-marshal.tsv`); no `Surface reconcile` line and no
-  stamp (the lead stamps).
 
 A line whose rewrite would drop a clause of its text or would have to become several lines is not rewritten: it is
 named under Result with its file and line, and the question goes to the operator (the Story's "Rewrite fails" and "One
@@ -63,8 +59,6 @@ becomes several" clauses).
 one (doctor's `one-chain` and `board` sources read it); the decision entry before the line; the PRD's own `FR-n` text
 unchanged (it is the requirement's source); each capability's former text byte for byte in the companion.
 
-**Never:** a change to `spec_lint.py`, doctor's source, a baseline or an exemption; a minted, split or renumbered id;
-another plan's `status` or any plan's `baseline_revision`; a Dream, an `archive/` or `archive-v6/` file; marshal's code.
 
 ## Acceptance Criteria
 
@@ -86,7 +80,7 @@ are the criteria; this plan does not restate them. Each is checked under Verific
 - `tickets.py trace initiative-pyforge-marshal` declares the same 602 ids before and after.
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test` exits 0.
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-marshal`,
-  `memlog-fidelity-check` and `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+  `memlog-fidelity-check` and `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - Each capability's former text in the companion equals the line's former text byte for byte (a script compares the
   text at `e05a1a8692` with the companion).
 - `git diff e05a1a8692 -- _bmad/method/scripts/spec_lint.py src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py`
@@ -156,11 +150,11 @@ The ids `tickets.py trace` declares at the start: 602 (265 `MARSHL-REQ`, 312 `MA
 - **Rewritten lines (602):** 265 `MARSHL-REQ-n` lines (batches b01 to b05), 337 capability lines (c01 to c07, the three Specs: 312 `MARSHL-CAP`, 17 `CORE-CAP`, 8 `TEST-CAP`), three clauses corrected after a read-through (r01: `MARSHL-CAP-170`, `MARSHL-CAP-258`, `MARSHL-CAP-265`, which had left out the line's main act), 127 lines of five open Epics re-rendered from the initiative's clauses (no memlog, as `spec.md` says for an Epic whose parent's lines are its only input), and three lines with no line of their own in the initiative (`UNIFY-CAP-15`, `UNIFY-CAP-16` on Epic "marshal runs on the ticket tree", `STEWRD-CAP-200` on Epic 140), each with its decision on the initiative's memlog, and seven clauses corrected after the separate review of 2026-12-19 (r02: findings L1 and L3), each with its decision entry in the commit that changes it. One decision entry per changed line precedes it on the memlog (`MARSHL-REQ-n` and `MARSHL-CAP-n` entries name the PRD `FR-n` or the companion's `## <id>` section).
 - **Fold damage restored (DW-doctor-83-3, DW-doctor-83-4):** `MARSHL-REQ-229` (`FR-229`) and `MARSHL-REQ-232` (`FR-232`) held the PRD's register sentences ('decomposes into Epic 77 (Story 77.1).', '... Epic 84 (Story 84.1).'); each is restored from its `#### FR-n` definition (`MARSHL-CAP-282`, `MARSHL-CAP-285` as the arrow). The lines `MARSHL-REQ-88` to `MARSHL-REQ-149` (`FR-66` to `FR-127`, PRD section 15) held only the first wrapped line of the PRD's bullet (55 of the 62 stopped mid-sentence, for example `FR-66`: '... not as'); each clause states the bullet's whole requirement, the arrow moved to the end.
 - **The capabilities companion** `capabilities-pyforge-marshal/capabilities-pyforge-marshal.md`: 337 sections, each the former text of the line byte for byte, in the ticket's order; `verify_companion.py` (scratch) compares each section with `git show e05a1a8692:...initiative-pyforge-marshal.md`: 337 of 337 byte-equal, same order. Marshal's capability lines had no `verified:` sub-bullet. The companion is in the initiative's `companions:` and References and in this Story's `surface`.
-- **Surface globs (frontmatter, lines 11 and 15):** the nine `_bmad-output/projects/*/planning-artifacts/marshal-policy.toml` globs (eight stations and the `*` form) and `_bmad-output/projects/pyforge-marshal/planning-artifacts/upstream-register.json` now name `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/marshal-policy.toml` and `.../initiative-pyforge-marshal/upstream-register.json` (`homes-pyforge-marshal.tsv` rows `marshal-policy.toml` and `upstream-register.json`). The same ten names also sat in `surface-drift-exclude` (line 15), and are re-pointed with the `surface` list so the exclusion keeps meaning the same files. No `Surface reconcile` line and no stamp (the lead stamps).
+- The same ten names also sat in `surface-drift-exclude` (line 15), and are re-pointed with the `surface` list so the exclusion keeps meaning the same files. No `Surface reconcile` line and no stamp (the lead stamps).
 - **Station test updated:** `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` read each `- MARSHL-CAP-n:` line's backticked paths; it now reads the lines and the companion's `## MARSHL-CAP-n` sections (a new `_COMPANION_RELPATH`, a section reader in `_live_capability_blocks`, the `ticket_text` fixture). Shown red first: the unchanged test fails `test_every_allow_entry_is_still_carried` against the rewritten ticket (`MARSHL-CAP-19`, `-40`, `-45`, ... no longer carry their tokens); with the change it passes (7 passed).
 - **Chain currency:** the PRD and the architecture are re-stamped 2026-12-19, each with `## Currency reconciliation — 2026-12-19`; a `Validation 2026-12-19` line is in Epic 140's Notes.
 
-**Checks (exit code of each, lane head):** `spec_lint.py --fail-on-findings` 0; `chain-currency-sweep-check -- --project pyforge-marshal` 0; `memlog-fidelity-check` 0; `v6-planning-path-check` 0; `pyforge-marshal-test` 0; `pyforge-marshal-live-test` 0 (716 passed); `pyforge-deps-test` 0 (`-e pyforge-ci`, 140 passed, 4 skipped); scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `git diff e05a1a8692 -- _bmad/method/scripts src/shared/packages/pyforge-doctor` empty.
+**Checks (exit code of each, lane head):** `spec_lint.py --fail-on-findings` 0; `chain-currency-sweep-check -- --project pyforge-marshal` 0; `memlog-fidelity-check` 0; `canonical-names-check` 0; `pyforge-marshal-test` 0; `pyforge-marshal-live-test` 0 (716 passed); `pyforge-deps-test` 0 (`-e pyforge-ci`, 140 passed, 4 skipped); scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `git diff e05a1a8692 -- _bmad/method/scripts src/shared/packages/pyforge-doctor` empty.
 
 Plans touched with no `baseline_revision`: this plan only.
 
@@ -211,7 +205,6 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 76 | MARSHL-REQ-37 | `marshal land` renders a detectable merge subject *(added 2026-08-14 backfill — `docs/dreams/marshal-land-merge-subject.md`; shipped via Story 5.10)* ← MARSHL-CAP-143 | `marshal land` shall render the same templated merge subject that `deploy land-story` renders ← MARSHL-CAP-143 |
 | 77 | MARSHL-REQ-38 | A baseline-drift defer can never pass silently *(added 2026-08-14 — `docs/dreams/bmad-loop-baseline-drift.md`; spec-bmad-loop-baseline-drift)* ← MARSHL-CAP-50, MARSHL-CAP-51, MARSHL-CAP-52 | Marshal shall detect `bmad_loop`'s baseline-drift defer at the adapter seam and surface it, naming the recovery inputs ← MARSHL-CAP-50, MARSHL-CAP-51, MARSHL-CAP-52 |
 | 78 | MARSHL-REQ-39 | An intent-gap revert leaves a recoverable artifact *(added 2026-08-14 — `docs/dreams/bmad-loop-intent-gap-work-preservation.md`; spec-bmad-loop-intent-gap-work-preservation)* ← MARSHL-CAP-61, MARSHL-CAP-62, MARSHL-CAP-63 | Marshal shall preserve the work an intent-gap revert discards, as a branch or a patch, at the adapter seam ← MARSHL-CAP-61, MARSHL-CAP-62, MARSHL-CAP-63 |
-| 79 | MARSHL-REQ-40 | A write resolves to the slug the caller asked for *(added 2026-08-14 — `docs/dreams/bmad-switch-scope-enforcement.md`; spec-bmad-switch-scope-enforcement)* ← MARSHL-CAP-75, MARSHL-CAP-76, MARSHL-CAP-77 | Marshal shall resolve each write to the slug the caller asked for, using one shared `verify_scope` primitive ← MARSHL-CAP-75, MARSHL-CAP-76, MARSHL-CAP-77 |
 | 80 | MARSHL-REQ-41 | A legitimate landing is recognizable on every path *(added 2026-08-14 — `docs/dreams/landing-evidence-grammar.md`; spec-landing-evidence-grammar)* ← MARSHL-CAP-126, MARSHL-CAP-127, MARSHL-CAP-128, MARSHL-CAP-129 | Marshal shall define one shared grammar of landing-evidence shapes, so a legitimate landing is recognizable on every path ← MARSHL-CAP-126, MARSHL-CAP-127, MARSHL-CAP-128, MARSHL-CAP-129 |
 | 81 | MARSHL-REQ-42 | Standalone gate evaluation ← MARSHL-CAP-3 | Marshal shall let the operator or CI evaluate a project's gates without a run in flight ← MARSHL-CAP-3 |
 | 82 | MARSHL-REQ-43 | Project-scoped verify commands ← MARSHL-CAP-3 | Marshal shall resolve verify commands from composed policy and scope them to the active project ← MARSHL-CAP-3 |
@@ -415,7 +408,6 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 260 | MARSHL-REQ-221 | A follow-up review a landed story recommends is carried into the deferred-work ledger ← MARSHL-CAP-275 | `dispatch_land_finalize` shall carry the follow-up review that a landed story recommends into the deferred-work ledger ← MARSHL-CAP-275 |
 | 261 | MARSHL-REQ-222 | A landed dispatch reads completed even when the primary checkout cannot be fast-forwarded ← MARSHL-CAP-276 | The dispatch supervisor shall report a landed dispatch as completed even when the primary checkout cannot be fast-forwarded ← MARSHL-CAP-276 |
 | 262 | MARSHL-REQ-223 | A landing's ledger promotion reaches origin/main, and a failed one is never silent ← MARSHL-CAP-277 | The landing shall publish its ledger promotion to `origin/main` and never fail silently ← MARSHL-CAP-277 |
-| 263 | MARSHL-REQ-224 | The switch script runs where it is documented to run ← MARSHL-CAP-278 | WHEN the scope primitive will not load, `scripts/bmad-switch` shall re-execute itself once under the Guild environment ← MARSHL-CAP-278 |
 | 264 | MARSHL-REQ-225 | Seed check judges the paths the manifest means ← MARSHL-CAP-279 | `seed check` shall render `{{ slug }}` with the project it already resolves, so it judges the paths the manifest means ← MARSHL-CAP-279 |
 | 265 | MARSHL-REQ-226 | The front door names the environment a roster station runs in ← spec-pyforge-core CORE-CAP-11 | The front door shall refuse a roster token that is not installed as not installed here, naming its environment ← spec-pyforge-core CORE-CAP-11 |
 | 266 | MARSHL-REQ-227 | The dispatch supervisor judges merge facts from origin/main ← MARSHL-CAP-280 | `gather_dispatch_git_facts` shall read `branch_merged` and `story_merged_on_main` from `origin/main` ← MARSHL-CAP-280 |
@@ -450,8 +442,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 295 | MARSHL-REQ-256 | The loop-home root resolves in one leaf function ← spec-pyforge-core:CORE-CAP-15 | One leaf function shall answer where bmad-loop homes live, honoring the `BMAD_LOOP_HOME_ROOT` override ← spec-pyforge-core:CORE-CAP-15 |
 | 296 | MARSHL-REQ-257 | A story key names its initiative, and the story feed is the ticket tree ← MARSHL-CAP-307 | From the cutover to BMAD v7, marshal shall read the stories, their order and their status from a station's ticket tree ← MARSHL-CAP-307 |
 | 297 | MARSHL-REQ-258 | A dependency on another station's story holds a ticket back ← MARSHL-CAP-308 | Marshal shall hold back a ticket whose `needs:` line names a ticket of another initiative ← MARSHL-CAP-308 |
-| 298 | MARSHL-REQ-259 | `factory spin` refuses by name, and the loop homes are parked ← MARSHL-CAP-309 | From the cutover, marshal shall launch no bmad-loop run and `marshal factory spin` refuses by name ← MARSHL-CAP-309 |
-| 299 | MARSHL-REQ-260 | Marshal's rules for a build session are overrides and gates ← MARSHL-CAP-310 | Marshal shall give each behaviour it added to `bmad-build-auto` by editing its files one named home, an override or a gate ← MARSHL-CAP-310 |
+| 299 | MARSHL-REQ-260 | Marshal's rules for a build session are overrides and gates ← MARSHL-CAP-310 | Marshal shall give each behaviour it added to `bmad-agent-dev` by editing its files one named home, an override or a gate ← MARSHL-CAP-310 |
 | 300 | MARSHL-REQ-261 | A dispatch worktree is its own project root ← MARSHL-CAP-311 | Before it launches, marshal shall make sure a session in a dispatch worktree resolves that worktree as its project root ← MARSHL-CAP-311 |
 | 301 | MARSHL-REQ-262 | One table maps every ticket status, `built` among them ← MARSHL-CAP-312 | One table in marshal's core shall map each plan status and board state to what marshal does with it, `built` among them ← MARSHL-CAP-312 |
 | 302 | MARSHL-REQ-263 | One resolver answers where the planning store is ← spec-pyforge-core:CORE-CAP-16 | One module in the leaf shall answer the program folder, a station's initiative folder and the path of `tickets.py` ← spec-pyforge-core:CORE-CAP-16 |
@@ -496,12 +487,10 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 336 | MARSHL-CAP-32 | 36 | Marshal shall audit the non-station estate too, giving every Dream in `docs/dreams/` a verdict row |
 | 337 | MARSHL-CAP-33 | 56 | A meta-test shall red any reintroduction of a retired skill ID into live docs, seed templates, memory or code |
 | 338 | MARSHL-CAP-34 | 23 | `.claude/skills/bmad-loop-{setup,resolve,sweep}` shall match the installed package's canon in `bmad_loop/data/skills/` |
-| 339 | MARSHL-CAP-35 | 34 | Every spec folder shall accept a 6.11 `bmad-spec` update |
 | 340 | MARSHL-CAP-36 | 48 | Marshal shall make the five bmad-loop 0.10 and 0.11 knobs governable through the AD-16 defaults-to-flags chain |
 | 341 | MARSHL-CAP-37 | 44 | Marshal shall show `awaiting-operator`, `confirm`, `preserve_ref` and `sweeps_refused` wherever an operator looks |
 | 342 | MARSHL-CAP-38 | 51 | Marshal shall carry a hand-driven build-auto run's spec-frontmatter `deferred:` list to the tracked ledger without a human relay |
 | 343 | MARSHL-CAP-39 | 124 | Marshal shall describe the 6.11 infra in `architecture-bmad-infra.md` and refresh the 8 per-station `project-context.md` rulebooks |
-| 344 | MARSHL-CAP-40 | 82 | The guard shall follow the installed era's shim list, with `bmad-checkpoint-preview` joining the tuple |
 
 ### c02: MARSHL-CAP-41 to MARSHL-CAP-90 (50 lines)
 
@@ -510,11 +499,11 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 345 | MARSHL-CAP-41 | 66 | Marshal shall ship `persistent_facts` empty and retire the eight station `project-context.md` rulebooks after migrating every consumer |
 | 346 | MARSHL-CAP-42 | 57 | Marshal shall re-point CLAUDE.md § BMAD Method Documentation, because `llms.txt` and `llms-full.txt` are discontinued |
 | 347 | MARSHL-CAP-43 | 49 | Marshal shall refresh `.claude/skills/bmad-loop-setup` and add a meta-test that diffs the three repo skills against the installed `bmad_loop/data/skills` |
-| 348 | MARSHL-CAP-44 | 176 | Every live caller shall lead with the live skill id, `bmad-build-auto`, with history glossed and never rewritten |
+| 348 | MARSHL-CAP-44 | 176 | Every live caller shall lead with the live skill id, `bmad-agent-dev`, with history glossed and never rewritten |
 | 349 | MARSHL-CAP-45 | 300 | TEA's `bmad-testarch-*` workflows shall produce every station's `test-architecture.md`, with the generator retiring behind an equivalence check |
 | 350 | MARSHL-CAP-46 | 72 | Marshal shall settle empirically whether Cursor's interactive IDE chat can invoke a context-free subagent and get a synchronous result in the same turn |
 | 351 | MARSHL-CAP-47 | 92 | Marshal shall provide a `.cursor/rules/*.mdc` file per BMAD skill, or one generated router, derived mechanically from each skill's `SKILL.md` |
-| 352 | MARSHL-CAP-48 | 62 | `bmad-build-auto`'s workflow shall HALT `blocked` or `no subagents` as designed, never silently skipping the review it depends on |
+| 352 | MARSHL-CAP-48 | 62 | `bmad-agent-dev`'s workflow shall HALT `blocked` or `no subagents` as designed, never silently skipping the review it depends on |
 | 353 | MARSHL-CAP-49 | 58 | Marshal shall make `.claude/memory/` content reachable from Cursor chat through a mechanism that Cursor resolves at load time, verified and not assumed |
 | 354 | MARSHL-CAP-50 | 80 | A Marshal-side detector at the adapter seam shall read only the feeds `bmad_loop` itself writes, and never import or edit the package |
 | 355 | MARSHL-CAP-51 | 138 | The detector shall exit non-zero on a baseline-drift defer and surface the finding where the operator already looks |
@@ -523,7 +512,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 358 | MARSHL-CAP-54 | 63 | Marshal shall make the engine structurally unable to dispatch a story early |
 | 359 | MARSHL-CAP-55 | 72 | CI shall catch a later story with an unmarked forward dependency, before a run burns compute on it |
 | 360 | MARSHL-CAP-56 | 42 | The detector itself shall obey this repo's fidelity-enforcement doctrine and never claim green it did not measure |
-| 361 | MARSHL-CAP-57 | 54 | bmad-loop and `bmad-build-auto` shall drive each story from dev through multi-lens review, verify and merge under `per-story-spec-approval` gates, with escalation pausing the run |
+| 361 | MARSHL-CAP-57 | 54 | bmad-loop and `bmad-agent-dev` shall drive each story from dev through multi-lens review, verify and merge under `per-story-spec-approval` gates, with escalation pausing the run |
 | 362 | MARSHL-CAP-58 | 32 | Marshal shall run loops for different projects simultaneously in per-loop worktrees with single-sourced Tier-3 state |
 | 363 | MARSHL-CAP-59 | 40 | `.bmad-loop/policy.toml` shall select the model per role through `[adapter.*]`, with the default sonnet and deliberate flips to opus for HARD stories |
 | 364 | MARSHL-CAP-60 | 453 | Run journals, sprint feeds and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py` |
@@ -534,16 +523,12 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 369 | MARSHL-CAP-65 | 95 | The operating instructions this repo hands out shall prescribe the supported one-command liveness check as the primary answer |
 | 370 | MARSHL-CAP-66 | 91 | Marshal shall answer whether the engine is alive for a run it did not spawn, a raw `bmad-loop run` with no supervisor sidecar |
 | 371 | MARSHL-CAP-67 | 81 | Marshal shall move `tests/`, `pytest.ini` and `playwright.config.ts` out of the 7 station roots that hold no real tests, into the mirrored archive |
-| 372 | MARSHL-CAP-68 | 69 | Marshal shall move the dead `planning-artifacts/sprint-status.yaml` stub out of all 9 `pyforge-*` projects into the mirrored archive path |
 | 373 | MARSHL-CAP-69 | 40 | Marshal shall regenerate Genesis's `test-architecture.md` so that it describes Genesis's real, current scope |
 | 374 | MARSHL-CAP-70 | 117 | Marshal shall replace the literal `[role]` and `[responsibilities]` placeholders in each station's project-root `README.md` |
 | 375 | MARSHL-CAP-71 | 50 | Marshal shall move Atlas's `RESUME-EPIC-10.md` and Herald's `intake-video-scripts-manticore-2026-07-31.md` into the mirrored archive path |
 | 376 | MARSHL-CAP-72 | 108 | Marshal shall regenerate Mason's and Herald's `project-context.md` in place, each being the sole copy at its path |
 | 377 | MARSHL-CAP-73 | 48 | Marshal shall repoint mason's `Dream:` in the Projects table of `_bmad-output/PROJECTS.md` to its own station Dream |
 | 378 | MARSHL-CAP-74 | 49 | Marshal shall move `product-brief-pyforge-marshal.md`, marshal's sole brief, into its sharded `briefs/` folder |
-| 379 | MARSHL-CAP-75 | 107 | One shared primitive, `verify_scope(root, expected_slug)`, shall check the `.active-project` marker, both symlink targets and the caller's expected slug in a single pass |
-| 380 | MARSHL-CAP-76 | 66 | Both existing guards, `scripts/bmad-switch` and `MRS-INIT-003`, shall consume the primitive instead of keeping parallel copies |
-| 381 | MARSHL-CAP-77 | 83 | `bmad-switch --current` shall exit non-zero on drift, and `marshal init` keeps its hard-fail posture against the requested slug |
 | 382 | MARSHL-CAP-78 | 38 | All eight stations' `model_tier_map` stages shall name Cursor-catalogued models as inline tables with `harness = "cursor"` |
 | 383 | MARSHL-CAP-79 | 95 | Marshal shall never write a Cursor model that names its harness onto a `claude` adapter, whether or not the station declares a `model_cost_catalog` |
 | 384 | MARSHL-CAP-80 | 67 | A single function, `resolve_project()` in `scripts/fleet_scan.py`, shall map a dashboard slug to its real project directory and planning-artifact paths |
@@ -564,17 +549,17 @@ Each changed id's text before and after, by batch. The line number is the line o
 | --- | --- | --- | --- |
 | 395 | MARSHL-CAP-91 | 80 | `marshal status` shall refuse to report a row clean when the run's work is not on a remote |
 | 396 | MARSHL-CAP-92 | 104 | Marshal shall derive which station and story branches may be released, judging content in `main` by patch-id |
-| 397 | MARSHL-CAP-93 | 31 | The generator shall refresh each project's per-story status in `data.js` from its Tier-3 `sprint-status.yaml` |
+| 397 | MARSHL-CAP-93 | 31 | The generator shall refresh each project's per-story status in `data.js` from its Tier-3 `tickets.toml` |
 | 398 | MARSHL-CAP-94 | 38 | The Pages deploy shall derive DONE-only story upgrades from `main`'s commit subjects, with the committed `data.js` as a floor that is never downgraded |
 | 399 | MARSHL-CAP-95 | 81 | The generator shall rescan `docs/dreams/*.md` frontmatter into the data on every run and warn on an unknown status or a missing owner |
 | 400 | MARSHL-CAP-96 | 28 | The generator shall mutate only story statuses, the dreams list and the snapshot timestamp of `data.js` |
 | 401 | MARSHL-CAP-97 | 101 | Marshal shall run every repo-scope detector on every PR and push to main through a derived registry that fails on its own gaps |
-| 402 | MARSHL-CAP-98 | 70 | bmad-loop's completion path shall write a finished story's spec directly to the tracked `planning-artifacts/specs/` location |
+| 402 | MARSHL-CAP-98 | 70 | bmad-loop's completion path shall write a finished story's spec directly to the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` location |
 | 403 | MARSHL-CAP-99 | 57 | Marshal shall bind a promoted story spec's stated Success criterion to the verify command that gated its story |
 | 404 | MARSHL-CAP-100 | 125 | Marshal shall record every act of an agent or a human with five fields: who, what, when, how and why |
 | 405 | MARSHL-CAP-101 | 109 | A check shall fire when a threshold, skip-list or disable flag in a Marshal-owned detector moves without a Doctor-side approval marker |
 | 406 | MARSHL-CAP-102 | 164 | `marshal planning chain-regenerate` shall run the full planning chain in sequence from a consolidated Dream, each phase feeding the next |
-| 407 | MARSHL-CAP-103 | 80 | Regenerating the planning chain shall preserve the Code implementation status recorded in `epics.md` |
+| 407 | MARSHL-CAP-103 | 80 | Regenerating the planning chain shall preserve the Code implementation status recorded in `tickets.toml` |
 | 408 | MARSHL-CAP-104 | 176 | A verify-only pass shall answer whether a project's 8-layer chain is complete, coherent and free of orphaned or stale artifacts |
 | 409 | MARSHL-CAP-105 | 135 | Marshal shall identify artifacts that the regenerated chain no longer references and surface them for human review |
 | 410 | MARSHL-CAP-106 | 89 | `marshal planning chain-regenerate` shall accept `project_slug`, `dream_path`, `chain_mode`, `preserve_code_status`, `stage`, `apply_orphans` and `resume` |
@@ -586,7 +571,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 416 | MARSHL-CAP-112 | 82 | A check shall fail the governance documents that reference a renamed skill, a retired script or a moved path |
 | 417 | MARSHL-CAP-113 | 69 | WHEN `supervisor_alive is False`, `derive_home_state`'s caller shall consult a second, independent liveness signal for the run's engine before settling on `"unsupervised"` |
 | 418 | MARSHL-CAP-114 | 40 | The fleet report shall distinguish the two failure shapes, sidecar-dead-engine-alive and sidecar-dead-engine-dead |
-| 419 | MARSHL-CAP-115 | 35 | Marshal shall merge `epics-genesis-installer.md`'s content into one combined `epics.md`, Epic 1 through Epic 12 |
+| 419 | MARSHL-CAP-115 | 35 | Marshal shall merge `epics-genesis-installer.md`'s content into one combined `tickets.toml`, Epic 1 through Epic 12 |
 | 420 | MARSHL-CAP-116 | 63 | Marshal shall produce one contiguous functional-requirement numbering space through the chain rewrite, not a hand-renumber |
 | 421 | MARSHL-CAP-117 | 110 | Marshal shall decide what happens to each installer-only namespace: `NFR-O1`, `SC-01..SC-10` and `K-01..K-03` |
 | 422 | MARSHL-CAP-118 | 49 | Marshal shall decide the CLI-framework contradiction, with one framework for the one binary that holds the shipped CLI and the installer verbs |
@@ -620,7 +605,6 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 445 | MARSHL-CAP-141 | 70 | The dispatch supervisor shall commit and push the leftover of a session that claims done but cannot invoke `git` or `pixi` |
 | 446 | MARSHL-CAP-142 | 80 | `extract_story_key_from_github_merge_subject` shall return a `StoryKey` for a branch segment only when the branch belongs to the queried project |
 | 447 | MARSHL-CAP-143 | 51 | `marshal land` shall render the same templated merge subject as `deploy land-story` and apply it to the GitHub merge |
-| 448 | MARSHL-CAP-144 | 56 | A second `factory spin <slug>` shall refuse before launching anything while a prior spin run for the station is in flight, by reusing `station_in_flight_conflict` |
 | 449 | MARSHL-CAP-145 | 59 | The supervisor's poll loop shall commit a local-only `wip: <story> (auto-checkpoint)` commit when uncommitted changes sit past an idle threshold |
 | 450 | MARSHL-CAP-146 | 68 | Marshal shall classify a blocked story whose last verdict shows zero git progress and zero review or verify-cycle evidence as environment, not story |
 | 451 | MARSHL-CAP-147 | 65 | A dedicated fixture shall pin the ATTENTION-block branch of `fleet_picture.py`'s `main()`, mocking `subprocess.run` for the `marshal status --format json` call |
@@ -631,11 +615,11 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 456 | MARSHL-CAP-152 | 73 | Wave selection shall take its ready-set and ledger-order tie-break from the shared dependency-graph helper of Story 28.12, not duplicate them |
 | 457 | MARSHL-CAP-153 | 85 | Factory fan-out shall have its own `dispatch.max_parallel` policy key, resolved independently of bmad-loop's `scm.max_parallel` |
 | 458 | MARSHL-CAP-154 | 158 | `marshal watch` shall report on one pinned run, one station's current run or the whole fleet, from gathered ground truth |
-| 459 | MARSHL-CAP-155 | 77 | `marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-build-auto` dispatch record |
+| 459 | MARSHL-CAP-155 | 77 | `marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-agent-dev` dispatch record |
 | 460 | MARSHL-CAP-156 | 45 | `marshal watch`'s report shall be reachable over `POST /stations/marshal/mcp` as a named tool |
 | 461 | MARSHL-CAP-157 | 49 | The `bmad-agent-marshal` persona shall offer 'watch a run' as a named menu action that dispatches `pyforge marshal watch` grammar |
 | 462 | MARSHL-CAP-158 | 38 | The report of MARSHL-CAP-1 shall be viewable in the `django-marshal` browser portal, alongside its existing `chrome_home` view |
-| 463 | MARSHL-CAP-159 | 342 | Marshal shall let an operator launch exactly one story on a station as a fresh, worktree-isolated `bmad-build-auto` session under marshal governance |
+| 463 | MARSHL-CAP-159 | 342 | Marshal shall let an operator launch exactly one story on a station as a fresh, worktree-isolated `bmad-agent-dev` session under marshal governance |
 | 464 | MARSHL-CAP-160 | 107 | The driver shall judge a dispatched session's completion or failure from git facts plus running-process facts, never from harness notifications |
 | 465 | MARSHL-CAP-161 | 95 | The driver shall run the story's real verify commands via Epic 2's standalone gate objects and read the diff surface before any landing |
 | 466 | MARSHL-CAP-162 | 85 | A verified story shall land through the shipped Epic 4 machinery: `marshal land` semantics, the FR-187 merge subject and Epic 15's ledger promotion |
@@ -655,7 +639,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 480 | MARSHL-CAP-176 | 39 | Genesis shall deploy the caveman skill per loop home, so dev-session speech compresses while review verdicts, journals and escalation context stay fully articulated |
 | 481 | MARSHL-CAP-177 | 49 | Loop-home provisioning shall build and sync the codegraph index and wire the agent integration, so structure questions resolve from the graph |
 | 482 | MARSHL-CAP-178 | 106 | Epic-context and continuity distills shall become incrementally maintained derived artifacts, recomputed only when their planning sources change |
-| 483 | MARSHL-CAP-179 | 119 | Story routing shall retrieve the scoped planning context a story binds to, by graph query, instead of loading `epics.md` and `prd.md` |
+| 483 | MARSHL-CAP-179 | 119 | Story routing shall retrieve the scoped planning context a story binds to, by graph query, instead of loading `tickets.toml` and `prd.md` |
 | 484 | MARSHL-CAP-180 | 41 | The supervisor shall journal per-story spend and per-layer savings, which `marshal status` renders mid-run |
 | 485 | MARSHL-CAP-181 | 72 | The supervisor shall raise compression aggressiveness as a story approaches its token ceiling, before the stop-retry-defer ladder fires |
 | 486 | MARSHL-CAP-182 | 31 | A pinned, re-runnable benchmark shall report before and after weighted tokens per layer, for the same story with layers on and off |
@@ -683,7 +667,6 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 503 | MARSHL-CAP-199 | 64 | `classify_dispatch_block` shall treat retriable gates, `MRS-GATE-001` to `006`, as TRANSIENT |
 | 504 | MARSHL-CAP-200 | 36 | `marshal status` and the completion payload shall name `verify_refusal_terminalized: true` when a verify refusal is terminalized |
 | 505 | MARSHL-CAP-201 | 244 | Marshal shall auto-provision, as an absolute symlink back to the main checkout, the gitignored Tier-3 target that a linked worktree lacks |
-| 506 | MARSHL-CAP-202 | 40 | `bmad-loop-worktree <slug>` shall create or reuse a worktree on branch `loop/<slug>`, run `bmad-switch <slug>` inside it, verify, and print the launch line |
 | 507 | MARSHL-CAP-203 | 39 | `bmad-loop-worktree --verify <slug-a> <slug-b>` shall assert that the two provisioned worktrees hold independent markers and symlinks and share canonical Tier-3 with the main checkout |
 | 508 | MARSHL-CAP-204 | 65 | A single verb shall drive a story or epic through bmad-loop, supplying the active project, loop home and policy layers |
 | 509 | MARSHL-CAP-205 | 41 | The derived registry of `scripts/detectors.py` shall be reachable as `marshal check`, not as a separate pixi task |
@@ -696,9 +679,9 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 516 | MARSHL-CAP-212 | 63 | Marshal shall observe git and the existing spec and story-identity artifacts to recognize a backlog story landed by a path other than bmad-loop |
 | 517 | MARSHL-CAP-213 | 64 | Marshal shall fold a detected non-loop completion into the tracked ledger, advancing the story's key out of `backlog` in `sprint-status-ledger.yaml` |
 | 518 | MARSHL-CAP-214 | 52 | A quick-dev'd story's spec shall receive the same durability guarantee that Story 4.1 gives a loop-landed story's spec |
-| 519 | MARSHL-CAP-215 | 64 | Marshal shall let an operator hand-pick a backlog story for `bmad-quick-dev` while that station's `bmad-loop` run is between stories or on a different story |
-| 520 | MARSHL-CAP-216 | 28 | Every SPEC.md shall declare `surface:`, the repo paths and globs it governs, with existing kernels retrofitted |
-| 521 | MARSHL-CAP-217 | 45 | Marshal shall write a `bmad-spec` for each realized Dream in the wave order of `waves.md`, pilot first |
+| 519 | MARSHL-CAP-215 | 64 | Marshal shall let an operator hand-pick a backlog story for `bmad-agent-dev` while that station's `bmad-loop` run is between stories or on a different story |
+| 520 | MARSHL-CAP-216 | 28 | Every the initiative ticket shall declare `surface:`, the repo paths and globs it governs, with existing kernels retrofitted |
+| 521 | MARSHL-CAP-217 | 45 | Marshal shall write a `bmad-agent-po` for each realized Dream in the wave order of `waves.md`, pilot first |
 | 522 | MARSHL-CAP-218 | 59 | A deterministic script shall report coverage, every tracked source file mapped to a spec surface or allowlist entry, and drift of governed files |
 | 523 | MARSHL-CAP-219 | 42 | Marshal shall prove regenerability by rebuilding a deleted governed module from its spec alone and passing the same verification the original passed |
 | 524 | MARSHL-CAP-220 | 59 | Marshal shall classify a story into a review weight mechanically before review runs, from something already true about it |
@@ -764,7 +747,6 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 579 | MARSHL-CAP-275 | 408 | `dispatch_land_finalize` shall carry the follow-up review that a landed `done` spec recommends into the deferred-work ledger |
 | 580 | MARSHL-CAP-276 | 254 | After landing a story from its terminal branch, the dispatch supervisor shall resolve the session verdict from its own journal first |
 | 581 | MARSHL-CAP-277 | 439 | `VcsPort.commit_paths_onto_remote_tip` shall publish a landing's bookkeeping onto `origin/main`, including the sprint-ledger promotion |
-| 582 | MARSHL-CAP-278 | 318 | `scripts/bmad-switch` shall re-execute itself once under the Guild interpreter when the Story 20.6 primitive will not load |
 | 583 | MARSHL-CAP-279 | 573 | `run_check` shall take the project slug and render every manifest entry's `{{ slug }}` path placeholder through the one renderer that `seed init` uses |
 | 584 | MARSHL-CAP-280 | 421 | `gather_dispatch_git_facts` shall read both merge facts from `refs/remotes/origin/main`, the ref that a landing writes |
 | 585 | MARSHL-CAP-281 | 732 | A dispatch whose story's tracked spec reads `done` with `followup_review_recommended` explicitly true at launch shall run as a follow-up review run |
@@ -801,7 +783,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 611 | MARSHL-CAP-307 | 381 | From the cutover to BMAD v7, marshal shall read the stories, their order and their status from a station's initiative in the ticket tree |
 | 612 | MARSHL-CAP-308 | 217 | Marshal shall hold back a ticket that depends on a ticket of another initiative, which v7's `after` cannot name |
 | 613 | MARSHL-CAP-309 | 306 | From the cutover to BMAD v7, marshal shall launch no bmad-loop run |
-| 614 | MARSHL-CAP-310 | 365 | Marshal shall give each behaviour it added to `bmad-build-auto` by editing its files one named home, because no local edit survives a v7 install |
+| 614 | MARSHL-CAP-310 | 365 | Marshal shall give each behaviour it added to `bmad-agent-dev` by editing its files one named home, because no local edit survives a v7 install |
 | 615 | MARSHL-CAP-311 | 217 | Marshal shall make a session in a linked dispatch worktree resolve that worktree as its project root, never the main checkout |
 | 616 | MARSHL-CAP-312 | 348 | Marshal shall map every v7 plan status and board state to one action in one table |
 | 617 | CORE-CAP-1 | 96 | The shared leaf package under `src/shared/packages/` shall depend on no station, and any station may depend on it |

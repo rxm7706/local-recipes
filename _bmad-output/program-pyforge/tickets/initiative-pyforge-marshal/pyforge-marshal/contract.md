@@ -1,10 +1,10 @@
 # Public contract — pyforge-marshal
 
-Companion to `SPEC.md` (spec-pyforge-marshal:MARSHL-CAP-304; decision D1 of the 2026-11-10 cutover readiness design pass). It
+Companion to the initiative ticket (spec-pyforge-marshal:MARSHL-CAP-304; decision D1 of the 2026-11-10 cutover readiness design pass). It
 names every way marshal is addressed and every signal it emits: each CLI verb path and flag, each MCP tool, each
 feature-flag key and environment variable it reads, each diagnostic code and each exit code. A reader holding only the
 Spec folder can rebuild that surface from it; the behaviour behind each name is the capability that governs it in
-`SPEC.md`. The persona grammar is `pyforge marshal …` (FR-13); the console script `marshal` takes the same verb paths.
+the initiative ticket. The persona grammar is `pyforge marshal …` (FR-13); the console script `marshal` takes the same verb paths.
 
 The guard is `src/shared/packages/pyforge-marshal/tests/meta/test_public_contract.py`, a `live_tree` module of
 marshal's suite (this file sits outside the package). It never types an inventory: `tests/_support/contract_inventory.py`
@@ -68,7 +68,6 @@ verbs are the rows under it. A verb whose kill switch is off stays listed and re
 | `marshal factory dispatch-resume` | `--format`, `--json` |
 | `marshal factory drain` | `--mode`, `--station`, `--stories`, `--leave-remaining`, `--once`, `--max-cycles`, `--tick-seconds`, `--campaign`, `--format`, `--harness`, `--max-in-flight`, `--retry-environment-blocks`, `--plan`, `--all-stories`, `--check-env`, `--json` |
 | `marshal factory resume` | `--format`, `--json` |
-| `marshal factory spin` | `--epic`, `--story`, `--max-count`, `--foreground`, `--format`, `--json` |
 | `marshal gate` | — |
 | `marshal gate evaluate` | `--project`, `--run`, `--scope-check`, `--story`, `--format`, `--json` |
 | `marshal homes` | `--format`, `--json` |
@@ -177,7 +176,6 @@ core contract, not this table.
 | `pyforge.marshal.landing_ci_pauses` | A landing records which CI surfaces were paused when it merged (Story 100.1). |
 | `pyforge.marshal.landing_memlog_union` | Kill switch: a landing unions append-only memlogs instead of refusing (Story 110.32). |
 | `pyforge.marshal.ledger_promotion_to_origin` | Kill switch: a landing's ledger promotion reaches `origin/main`, and a failed one is never silent (Story 110.27). |
-| `pyforge.marshal.loop_homes` | Kill switch: loop homes and isolation (Story 110.2). |
 | `pyforge.marshal.loop_runner` | Not a `flags.json` key: the name of the `pyforge.core.hooks` hook spec marshal's loop runner plugs into (Story 26.1; `bmad-loop` is the default plugin's `plugin_id`, registered as `marshal-runner-bmad-loop`). The derivation admits it because it is shaped like one. |
 | `pyforge.marshal.managed_regions` | Kill switch: managed-region upgrades (Story 110.8). |
 | `pyforge.marshal.model_list_refresh` | Kill switch: an operator-run refresh reads every harness's live model list and reports drift (Story 110.33). |
@@ -237,7 +235,7 @@ conformance vocabulary of `marshal seed check` and the other seed verbs.
 
 `pyforge.marshal.core.findings.REGISTERED_CODES` (format `MRS-<AREA>-<NNN>`, never reused or renumbered; marshal's AD-15), each
 with the lattice member `pyforge.marshal.core.verdict.classify` gives it (marshal's AD-31). `classify` is total: every
-registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, `MRS-PREFLIGHT-016` and `MRS-REFRESH-008`).
+registered code has a member (Story 126.1).
 
 | Code | Verdict |
 |---|---|
@@ -466,6 +464,19 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-LAND-010` | `warn` |
 | `MRS-LAND-012` | `warn` |
 | `MRS-LAND-013` | `warn` |
+| `MRS-LOOP-001` | `unevaluable` |
+| `MRS-LOOP-002` | `error` |
+| `MRS-LOOP-003` | `error` |
+| `MRS-LOOP-006` | `warn` |
+| `MRS-LOOP-007` | `warn` |
+| `MRS-LOOP-008` | `warn` |
+| `MRS-LOOP-010` | `error` |
+| `MRS-LOOP-011` | `error` |
+| `MRS-LOOP-012` | `warn` |
+| `MRS-LOOP-016` | `warn` |
+| `MRS-LOOP-017` | `warn` |
+| `MRS-LOOP-018` | `warn` |
+| `MRS-LOOP-019` | `warn` |
 | `MRS-MATRIX-001` | `warn` |
 | `MRS-MATRIX-002` | `error` |
 | `MRS-MDL-001` | `warn` |
@@ -487,7 +498,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-PREFLIGHT-002` | `error` |
 | `MRS-PREFLIGHT-003` | `error` |
 | `MRS-PREFLIGHT-004` | `error` |
-| `MRS-PREFLIGHT-005` | `error` |
 | `MRS-PREFLIGHT-006` | `error` |
 | `MRS-PREFLIGHT-007` | `error` |
 | `MRS-PREFLIGHT-008` | `error` |
@@ -498,7 +508,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-PREFLIGHT-013` | `warn` |
 | `MRS-PREFLIGHT-014` | `error` |
 | `MRS-PREFLIGHT-015` | `warn` |
-| `MRS-PREFLIGHT-016` | `warn` |
 | `MRS-PREFLIGHT-017` | `warn` |
 | `MRS-PRESERVE-001` | `error` |
 | `MRS-PRESERVE-002` | `gate-failed` |
@@ -510,7 +519,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-REFRESH-005` | `warn` |
 | `MRS-REFRESH-006` | `warn` |
 | `MRS-REFRESH-007` | `warn` |
-| `MRS-REFRESH-008` | `warn` |
 | `MRS-RETIRE-001` | `unevaluable` |
 | `MRS-RETIRE-002` | `warn` |
 | `MRS-RETIRE-003` | `warn` |
@@ -522,25 +530,6 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-SMOKE-005` | `unevaluable` |
 | `MRS-SMOKE-006` | `error` |
 | `MRS-SMOKE-007` | `warn` |
-| `MRS-SPIN-001` | `unevaluable` |
-| `MRS-SPIN-002` | `error` |
-| `MRS-SPIN-003` | `error` |
-| `MRS-SPIN-004` | `warn` |
-| `MRS-SPIN-005` | `error` |
-| `MRS-SPIN-006` | `warn` |
-| `MRS-SPIN-007` | `warn` |
-| `MRS-SPIN-008` | `warn` |
-| `MRS-SPIN-009` | `warn` |
-| `MRS-SPIN-010` | `error` |
-| `MRS-SPIN-011` | `error` |
-| `MRS-SPIN-012` | `warn` |
-| `MRS-SPIN-013` | `warn` |
-| `MRS-SPIN-014` | `unevaluable` |
-| `MRS-SPIN-015` | `warn` |
-| `MRS-SPIN-016` | `warn` |
-| `MRS-SPIN-017` | `warn` |
-| `MRS-SPIN-018` | `warn` |
-| `MRS-SPIN-019` | `warn` |
 | `MRS-STATUS-001` | `warn` |
 | `MRS-STATUS-002` | `warn` |
 | `MRS-STATUS-003` | `unevaluable` |

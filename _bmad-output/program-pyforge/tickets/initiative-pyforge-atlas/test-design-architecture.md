@@ -9,7 +9,6 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md
   - pixi.toml (pyforge-atlas verify-gate task descriptions)
 ---
@@ -24,11 +23,11 @@ is retired and before further automated coverage is committed to the Dagster dae
 **Author:** Rxm7706 (TEA — Master Test Architect)
 **Status:** Architecture Review Pending
 **Project:** pyforge-atlas
-**PRD Reference:** `planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md`
-**ADR Reference:** `planning-artifacts/architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md`
+**PRD Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md`
+**ADR Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md`
 
 > **Retrofit note:** this is a *system-level* test design produced after most of the system already
-> shipped (24 epics / 91 stories in `epics.md`, per the mechanically-generated baseline
+> shipped (24 epics / 91 stories in `tickets.toml`, per the mechanically-generated baseline
 > `test-architecture.md`). TEA was not present at intake. Accordingly, "blockers" below are reframed
 > from "pre-implementation" to "pre-legacy-retirement" — the one gate this system has not yet passed.
 
@@ -36,7 +35,7 @@ is retired and before further automated coverage is committed to the Dagster dae
 
 ## Executive Summary
 
-**Scope:** The Kedro/Dagster/DuckDB migration of the legacy `cf_atlas` orchestrator: 10 as-built
+**Scope:** The Kedro/Dagster/DuckDB migration of the legacy `conda_forge_atlas` orchestrator: 10 as-built
 pipeline packages (the sealed seven — core, pypi_intelligence, vulnerability, vcs_health,
 universal_sbom, seed_gaps, derived_artifacts — plus `upstream_discovery`, `artifactory_downloads`,
 `query_plane_cache`), a BSL/Ibis semantic layer, a Vizro dashboard + WASM read surface, MCP/A2A agent

@@ -20,7 +20,7 @@ retired genesis-installer satellite. The architecture recorded a complete
 renumbering mapping on 2026-08-08 (Part II: `FR1..62` → `FR-66..127`,
 `AD-01..15` → `AD-51..65` verbatim table) — but **neither side finished**:
 
-- **epics.md never received the renumbering at all** — 195 citations in the
+- **tickets.toml never received the renumbering at all** — 195 citations in the
   retired namespace, unresolvable against the current PRD. The
   `spec-genesis-installer-name-retirement` Spec is banner-stamped **SHIPPED
   2026-08-08** with success defined as "zero bare forms outside archive/" —
@@ -49,7 +49,7 @@ gitignored Tier-3.
 
 | Claim | Ledger | Code reality (citation) | Verdict | Action |
 |---|---|---|---|---|
-| 7-1 package skeleton (`pyforge-genesis`, `genesis` entry point) | backlog | Story text **faithfully transcribes live AD-64** — which Part II's preamble + AD-70 contradict ("the name `genesis` is retired"; one argparse tree, "two parsers in one binary" prevented). No later decision revives the name (PROJECTS.md records the project dissolved 2026-08-02) | **CONTRADICTED** — by the architecture's own internal split, not by the story's sloppiness | `bmad-correct-course` must re-issue **AD-64 + FR-118 + Part II body + the story ACs together**; fixing stories against the current upstream would re-transcribe the retired name |
+| 7-1 package skeleton (`pyforge-genesis`, `genesis` entry point) | backlog | Story text **faithfully transcribes live AD-64** — which Part II's preamble + AD-70 contradict ("the name `genesis` is retired"; one argparse tree, "two parsers in one binary" prevented). No later decision revives the name (PROJECTS.md records the project dissolved 2026-08-02) | **CONTRADICTED** — by the architecture's own internal split, not by the story's sloppiness | `bmad-agent-po` must re-issue **AD-64 + FR-118 + Part II body + the story ACs together**; fixing stories against the current upstream would re-transcribe the retired name |
 | 7-2..7-5 taxonomy, write guard, manifest loader, V1 manifest | backlog | No pre-empting code (no seed module, no manifest schema in the package); write-guard-first sequencing sound; module refs ride the 7-1 naming decision | **STILL-VALID ×4** | after the naming session |
 | 7-6 Spike-0 Copier fit (CRITICAL GATE) | backlog | `copier` absent workspace-wide (verified zero pixi.toml refs) — the spike's reason to exist; failure path re-decides AD-52 | **STILL-VALID** | dispatch early; gates E10 |
 | 8-1..8-4 marker/region engine | backlog | No marker/region code anywhere in the package; self-contained ACs | **STILL-VALID ×4** | after E7 |
@@ -60,7 +60,7 @@ gitignored Tier-3.
 | 12-1..12-6 packaging, oracle, hardening | backlog | 12-1 owns the pixi wiring 7-1 defers; 12-5's AC now matches amended AD-51 (fixed this landing); empty-plan oracle premise sound | **STILL-VALID ×6** | last |
 
 **Disposition: 34 STILL-VALID, 1 correctly blocked, 1 CONTRADICTED (7-1,
-architecture-internal).** One `bmad-correct-course` session: AD-64 + FR-118 +
+architecture-internal).** One `bmad-agent-po` session: AD-64 + FR-118 +
 Part II body + story-text naming (54 `genesis` occurrences measured across
 E7–E13's range) + `Surface:` lines for the block (OBS-R1).
 
@@ -72,11 +72,11 @@ E7–E13's range) + `Surface:` lines for the block (OBS-R1).
 | AF-R2 | `genesis` naming: live AD-64/FR-118 vs Part II retirement — architecture-internal contradiction; 7-1 transcribes the losing side | architecture.md:1102-1113, prd.md:1564 vs :667, AD-70 | Epic-7 dispatch guard amended (post-review) to name the real scope; → correct-course |
 | AF-R3 | Ledger epic-1 rollup stale (12/12 done) — 4th station with the same class | ledger + Tier-3 | **Fixed** via Tier-3 + `sprint-ledger-sync` |
 | AF-R4 | Retired `NFR-O1` cited at 4 sites incl. a coverage-matrix row claiming coverage of a requirement that no longer exists | prd.md:1034,1637 retirement rows | **Fixed** → NFR-12 |
-| AF-R5 | S-12.5's AC semantically inverted by the renumber (typer/rich test vs amended-AD-51 prohibition) — caught by the blind pair, falsifying the draft note's "non-naming ACs verify sound" | epics.md:2359 (old), AD-51 amended text | **Fixed** — AC re-issued |
-| AF-R6 | Epic List table wrong for 4 epics, omitted E13, total 86 vs 103 — under a note claiming three-way verification | epics.md:90-108 | **Fixed** with a dated correction note |
+| AF-R5 | S-12.5's AC semantically inverted by the renumber (typer/rich test vs amended-AD-51 prohibition) — caught by the blind pair, falsifying the draft note's "non-naming ACs verify sound" | tickets.toml:2359 (old), AD-51 amended text | **Fixed** — AC re-issued |
+| AF-R6 | Epic List table wrong for 4 epics, omitted E13, total 86 vs 103 — under a note claiming three-way verification | tickets.toml:90-108 | **Fixed** with a dated correction note |
 | AF-R7 | **5 done-story specs unpromoted** (4-11..4-15, the five most recent Epic-4 landings — including the story *about* the ledger reaching tracked state) | git ls-files vs implementation-artifacts | **Fixed** — promoted (3rd station: mason 6, marshal 5) |
-| AF-R8 | **FR-128..FR-163 — 36 PRD-defined FRs with zero decomposition anywhere** (8 absorbed Specs: testing-charter, loop-home-fleet-refresh, sprint-status-auto-promote, dashboard-path-derivation, detector-self-verification, fleet-chain-completeness, agent-tool-surface, pyforge-core); AD-66/67/71 bind stories that do not exist | prd.md:6; probe of FR-1..180 vs epics.md | The fleet's largest decomposition gap — routed to Phase 3 planning (this is the 10-1/FR-157 memory's other half: FR-157 has an AD and no story) |
-| AF-R9 | test-architecture.md scoped to "All 50 stories (E1–E6)", 53 stories/3 epics missing — against FR-132 ("test architecture stays current") | test-architecture.md:7,154,412 | → `bmad-document-project` at marshal re-plan (3rd station, same class) |
+| AF-R8 | **FR-128..FR-163 — 36 PRD-defined FRs with zero decomposition anywhere** (8 absorbed Specs: testing-charter, loop-home-fleet-refresh, sprint-status-auto-promote, dashboard-path-derivation, detector-self-verification, fleet-chain-completeness, agent-tool-surface, pyforge-core); AD-66/67/71 bind stories that do not exist | prd.md:6; probe of FR-1..180 vs tickets.toml | The fleet's largest decomposition gap — routed to Phase 3 planning (this is the 10-1/FR-157 memory's other half: FR-157 has an AD and no story) |
+| AF-R9 | test-architecture.md scoped to "All 50 stories (E1–E6)", 53 stories/3 epics missing — against FR-132 ("test architecture stays current") | test-architecture.md:7,154,412 | → `bmad-project-context` at marshal re-plan (3rd station, same class) |
 | AF-R10 | `epics-with-stories.md` derived twin never regenerated (50/6 vs 103/13); repo-level `index.md` parked here, stale (5 packages vs 8, self-contradicting env counts); README SYNC-RUNBOOK link broken (fixed) | epics-with-stories.md:6-9; index.md:41 | Twin + index → same document-project session; link **fixed** |
 | AF-R11 | Two live CRITICAL escalation records in Tier-3 for story 4.12 — which is done and demonstrably landed (`cli/land.py:87`, `adapters/vcs_git.py:1003`) | runs/…99e553ef, …c396f50d | Re-spin preflight hazard (steward-AF-4 class): clear/annotate before spin; S-5.3's queue will show 2 resolved-but-open CRITICALs |
 

@@ -9,8 +9,8 @@ story: 130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness
 spec: spec-pyforge-marshal
 surface:
   - .claude/skills/pyforge-marshal/**
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/glossary.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/glossary.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-sample-s-accepted-marshal-findings-are-fixed/tickets/story-marshal-s-skill-and-glossary-say-what-the-challe-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -55,7 +55,7 @@ Ledger key: `130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-h
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
 - 2026-11-28 (build): the compiled skill was edited by hand, not rebuilt: the frontmatter `description` (and, where named, the [MANUAL] notes), with a Carry note in the skill's `skill-brief.yaml` so the next `skf-update-skill` run keeps the change. No compiled section moved, so every citation still holds.
 
-## Criteria from v6 epics.md (Story 130.2)
+## Criteria (Story 130.2)
 
 As an agent or operator relying on this station's contract,
 I want EGM sample finding(s) S25, S28, S29, S30 fixed,
@@ -64,7 +64,6 @@ So that the text and the code say what is true.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-298 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/skills/pyforge-marshal/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/glossary.md`
-**Spec:** `planning-artifacts/specs/spec-130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do.md`
 **Given** the skill omits that drift refuses a spin-session model and what `challenge resolve` records, its description names verbs the body does not centre on, and the glossary never glosses `--harness`
 **When** the [MANUAL] notes, the description (and the brief that keeps it) and the glossary are corrected by hand
 **Then** the marshal skill's meta-tests pass and no compiled section moves

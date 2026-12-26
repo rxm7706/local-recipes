@@ -17,17 +17,16 @@ surface:
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/doctor_source_child.py'
   - 'tests/scripts/test_detectors_blocking_steps.py'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md'
   - 'pixi.toml'
   - 'environment.yaml'
   - 'docs/how-to/pixi-tasks.md'
   - 'docs/how-to/run-a-deferral-burn-down.md'
   - 'docs/map.yaml'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-1-a-resolution-line-a-branch-writes-cites-only-what-exists.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-cursor-pilot-s-audit-closes-doctor-s-four-ga/tickets/story-a-resolution-line-a-branch-writes-cites-only-wha-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-cursor-pilot-burns-down-four-small-warden-rows/tickets/story-the-cursor-pilot-s-four-warden-fixes-plan.md
   - docs/dreams/pyforge-doctor.md
   - AGENTS.md
@@ -299,7 +298,7 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
 - **`main` is merged in first (the seventh look at `a68f8a10f1`, M-g; the timing was stated only in the gitignored
   gap analysis).** Before this story's preparatory commit, merge `origin/main` into the branch, so no conflict
   resolution lands in a row's window. Resolve everything in the merge commit itself:
-  - an append-only file (a `.memlog.md`, a Dream, an `epics.md`, a deferred-work ledger, `docs/map.yaml`'s rows) keeps
+  - an append-only file (a `.memlog.md`, a Dream, an `tickets.toml`, a deferred-work ledger, `docs/map.yaml`'s rows) keeps
     both sides' entries, `main`'s first;
   - a generated file is regenerated, never merged by hand: each `sprint-status-ledger.yaml` by
     `pixi run --frozen -e pyforge-guild sprint-ledger-sync -- --project <station>`, each station's
@@ -334,7 +333,7 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
 - Never rewrite a ledger row's lines that `main` holds to make the check pass. A line this branch wrote and `main` does not yet hold may be corrected in place (operator ruling D69 of 2026-12-01): the citation pass judges only the lines that stand on the row at head, each attributed to the first commit in the range that wrote that exact text. Any other failing row is corrected, re-cited or reopened by its owning station.
 - Never list `docs/how-to/run-a-deferral-burn-down.md` in this spec's `context:`. That would make it a burn-down story
   under Story 78.3's check.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 </intent-contract>
 
@@ -660,7 +659,7 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   backs a line naming a merge of `origin/main` into a branch, the same class as `DW-doctor-78-1`. The commit changes
   `hunk_survival.py`, so it re-cites the row (D64). Still `in-review` until AC9.
 
-## Criteria from v6 epics.md (Story 78.1)
+## Criteria (Story 78.1)
 
 As an operator reading a closed deferred-work row,
 I want every path, line, test and commit its resolution line cites to exist,
@@ -669,7 +668,6 @@ So that a closure with invented evidence fails the pull request that wrote it.
 **Type:** feature • **Effort:** L • **Deps:** — in this station (cross-station, same PR, and not a cycle: this story's preparatory and fix commits come before steward Stories 157.1 to 157.4 close their rows, and AC9 runs `prove-row --per-hunk` once steward Stories 157.1 and 157.2 land it; the story reads `done` only after AC9) • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-29 and DOCTOR-CAP-102 (each amended 2026-11-30); DOCTOR-CAP-78 (the range, realized); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py`, `src/shared/packages/pyforge-doctor/tests/unit/doctor_source_child.py`, `tests/scripts/test_detectors_blocking_steps.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md`, `pixi.toml`, `environment.yaml`, `docs/how-to/pixi-tasks.md`, `docs/how-to/run-a-deferral-burn-down.md`, `docs/map.yaml`
-**Spec:** `planning-artifacts/specs/spec-78-1-a-resolution-line-a-branch-writes-cites-only-what-exists.md`
 **Given** `deferred-work` judges only the shape of a resolution line's citations, and `hunk-survival` passes a `fixed:` line written by a planning-only commit as a planning-only closure, so the audit's three fabricated lines on `39eade43aa` pass both blocking CI gates
 **When** `hunk-survival` resolves each citation of each line its range writes at the range's head (a path among head's tracked files, its line or symbol, a test node's file and its `def`, a SHA as an ancestor of head), and fails a `fixed:` line written by a planning-only commit that names no commit that changed code, for lines dated or committed on or after `RESOLUTION_EVIDENCE_CUTOFF`
 **Then** each of the audit's probes on `39eade43aa` FAILs, as `hunk-survival-citation` naming the path, the test node or the SHA, and as `hunk-survival-unbacked-fix` for the `fixed:` line committed alone; a URL and an all-digit run id are not judged

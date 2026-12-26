@@ -602,10 +602,10 @@ def test_ac6_the_rolling_tag_matches_no_protected_pattern() -> None:
         for ruleset in document["rulesets"]
         for glob in ruleset.get("conditions", {}).get("ref_name", {}).get("include", [])
     ]
-    assert "refs/tags/archive/**" in patterns  # the read is real
+    assert any(glob.startswith("refs/tags/") for glob in patterns)  # the read is real
     tag_ref = f"refs/tags/{pages.RELEASE_TAG}"
     assert not [glob for glob in patterns if _pattern(glob).match(tag_ref)]
-    assert _pattern("refs/tags/archive/**").match("refs/tags/archive/x")  # the matcher is alive
+    assert _pattern("refs/tags/kept/**").match("refs/tags/kept/x")  # the matcher is alive
 
 
 def test_ac6_the_rolling_tag_is_not_a_version() -> None:

@@ -85,7 +85,7 @@ architecture (the RWX storage-class prerequisite; the undefined exception proced
 |---|---|---|---|
 | 1.1 | Triggering story | Done | None red. Trigger is the seed Dream's recommendation 6. Story 20.2 is `done` and its bind is proven on CRC. |
 | 1.2 | Problem type | Done | Misread requirements + missing architecture. Not a technical limitation; not a strategic pivot. |
-| 1.3 | Evidence | Done | Parent spine AD-1 / AD-6 / canopy:AD-13; canopy spine 85 / 98 / 100 / 184; 12.1 verification § Proofs + finding 1; `values.yaml` 11 / 250–256; `media-pvc.yaml`; the five mounting templates; `test_chart_invariants.py` 1999 / 2052; `deploy/README.md:211`; `DR.md:15`; `resilience-invariants.md:106`; `epics.md:1343` (NFR-C2), `:1583` (20.2). |
+| 1.3 | Evidence | Done | Parent spine AD-1 / AD-6 / canopy:AD-13; canopy spine 85 / 98 / 100 / 184; 12.1 verification § Proofs + finding 1; `values.yaml` 11 / 250–256; `media-pvc.yaml`; the five mounting templates; `test_chart_invariants.py` 1999 / 2052; `deploy/README.md:211`; `DR.md:15`; `resilience-invariants.md:106`; `tickets.toml:1343` (NFR-C2), `:1583` (20.2). |
 | 2.1 | Current epic completable | Done | Epic 20 stays `done`; nothing reopens. |
 | 2.2 | Epic-level change | Done | None. |
 | 2.3 | Remaining epics | Done | Epic 44 inherits `pap:AD-1..17` and canopy `AD-1..23` read-only; the `fnd` spine carries no media or storage decision. Unaffected. |

@@ -3,7 +3,7 @@
 FIXTURE mode is the SHIPPED in-loop gate: it proves the comparator's plumbing
 (row-count + value drift + benign classification + evidence emission) offline,
 with no real DB. CREDENTIALED mode is exercised ONLY via a synthetic in-memory
-SQLite fixture DB + a synthetic Kedro provider — never a real ``cf_atlas.db``.
+SQLite fixture DB + a synthetic Kedro provider — never a real ``conda_forge_atlas.db``.
 A green fixture-mode run is NOT evidence of legacy parity (PARITY_NOTES.md).
 """
 
@@ -74,7 +74,7 @@ def test_credentialed_mode_requires_provider():
     caller-supplied, so the loop can never silently fabricate a credentialed
     run."""
     with pytest.raises(ValueError, match="kedro_frame_provider"):
-        run_parity(legacy_db="/nonexistent/cf_atlas.db")
+        run_parity(legacy_db="/nonexistent/conda_forge_atlas.db")
 
 
 def test_credentialed_mode_against_synthetic_db_matches():
@@ -117,7 +117,7 @@ def test_credentialed_mode_end_to_end_reads_view_from_db(tmp_path):
     URI) against a synthetic on-disk DB + synthetic provider."""
     from .parity_runner import _synthetic_pair
 
-    db = tmp_path / "synthetic_cf_atlas.db"
+    db = tmp_path / "synthetic_conda_forge_atlas.db"
     with closing(sqlite3.connect(str(db))) as conn:
         build_synthetic_legacy_db(conn)
 

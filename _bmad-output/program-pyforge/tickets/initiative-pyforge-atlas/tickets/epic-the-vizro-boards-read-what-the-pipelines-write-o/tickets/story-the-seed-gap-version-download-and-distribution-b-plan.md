@@ -9,7 +9,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/data.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/semantic/models.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/derived_artifacts/nodes.py
@@ -95,7 +94,7 @@ Type / Effort / Deps: fix / M / Story 37.1 (the data root).
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77), a fix.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-19.
-- Epic 37 / Story 37.3 in `planning-artifacts/epics.md`.
+- Epic 37 / Story 37.3 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -115,7 +114,7 @@ Type / Effort / Deps: fix / M / Story 37.1 (the data root).
 - 2026-10-19: written with the implementation (branch `atlas-37-3-boards-read-their-datasets`, stacked on Story
   37.1 at `94793a3910`).
 
-## Criteria from v6 epics.md (Story 37.3)
+## Criteria (Story 37.3)
 
 As the operator,
 I want the six boards whose content a pipeline already writes to read it,
@@ -128,6 +127,6 @@ So that they render rows instead of "backing file not found".
 **Then** the six boards render those rows with their dimension names unchanged
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-77` (FR-77). Restored on the evidence of `archive-v6/epics.md` line 2840: FR/AD names FR-77.
+The entry covers `ATLAS-REQ-77` (FR-77).

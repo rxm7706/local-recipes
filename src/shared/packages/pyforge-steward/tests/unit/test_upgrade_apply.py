@@ -99,7 +99,7 @@ def test_an_add_apply_moves_the_rows_and_the_layout_check_exits_0(tmp_path: Path
     argvs = fake.argvs()
     assert all(Path(args[0]).name == "node" and args[1] == "/fake/cli.mjs" for args in argvs[:3])
     assert [args[2:] for args in argvs[:3]] == [
-        ("add", f"{BMAD_METHOD}/skills/core-tools#{TARGET_REF}", "-s", "bmad-help", "-a", *THREE, "-y"),
+        ("add", f"{BMAD_METHOD}/skills/core-tools#{TARGET_REF}", "-s", "bmad-delta", "-a", *THREE, "-y"),
         (
             "add",
             f"{BMAD_METHOD}/skills/method#{TARGET_REF}",
@@ -134,7 +134,7 @@ def test_an_add_apply_moves_the_rows_and_the_layout_check_exits_0(tmp_path: Path
     text = (repo / "docs/governance/bmad-module-set.toml").read_text(encoding="utf-8")
     assert "# The BMAD module set of the fixture: a comment the apply keeps." in text
     assert "# The method row." in text
-    assert set(read_lock(repo)) == {"bmad-help", "bmad-alpha", "bmad-gamma", "bmod-method", "bmad-tea"}
+    assert set(read_lock(repo)) == {"bmad-delta", "bmad-alpha", "bmad-gamma", "bmod-method", "bmad-tea"}
     assert report.custom_changes == ()
     assert any(
         "setup moved _bmad/custom/bmad-beta.toml to _bmad/custom/bmad-gamma.toml" in note for note in report.notes
@@ -210,7 +210,7 @@ def test_a_retired_skill_the_skills_cli_removed_whole_is_named_and_nothing_else_
     named = [note for note in report.notes if note.startswith("retired skill ")]
     assert [note.split()[2] for note in named] == ["bmad-beta", "bmad-old"]
     assert all("the Skills CLI's remove left" not in note for note in named)
-    assert set(read_lock(repo)) == {"bmad-help", "bmad-alpha", "bmad-gamma", "bmod-method", "bmad-tea"}
+    assert set(read_lock(repo)) == {"bmad-delta", "bmad-alpha", "bmad-gamma", "bmod-method", "bmad-tea"}
 
 
 @pytest.mark.parametrize("ref", ["main", "next", "7.3", None])

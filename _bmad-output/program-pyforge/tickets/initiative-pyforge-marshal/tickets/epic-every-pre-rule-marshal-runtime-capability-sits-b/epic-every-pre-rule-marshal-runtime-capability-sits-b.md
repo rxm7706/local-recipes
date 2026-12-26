@@ -52,7 +52,6 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 - MARSHL-CAP-267: WHEN `marshal refresh` has itself fast-forwarded `loop/<slug>` to `origin/main`, it shall send that proven fast-forward past the pre-push preflight
 - MARSHL-CAP-275: `dispatch_land_finalize` shall carry the follow-up review that a landed `done` spec recommends into the deferred-work ledger
 - MARSHL-CAP-277: `VcsPort.commit_paths_onto_remote_tip` shall publish a landing's bookkeeping onto `origin/main`, including the sprint-ledger promotion
-- MARSHL-CAP-278: `scripts/bmad-switch` shall re-execute itself once under the Guild interpreter when the Story 20.6 primitive will not load
 - MARSHL-CAP-279: `run_check` shall take the project slug and render every manifest entry's `{{ slug }}` path placeholder through the one renderer that `seed init` uses
 - MARSHL-CAP-281: A dispatch whose story's tracked spec reads `done` with `followup_review_recommended` explicitly true at launch shall run as a follow-up review run
 - MARSHL-CAP-282: The dispatch path shall realize the `structure-graph` context layer that policy enables for every station
@@ -83,4 +82,3 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 
 ## Notes
 
-- Converted from v6 `## Epic 110` (ledger key `epic-110`: in-progress).

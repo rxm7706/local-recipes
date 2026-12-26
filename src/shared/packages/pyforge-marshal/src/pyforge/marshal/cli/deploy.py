@@ -339,7 +339,7 @@ def add_deploy_subparser(subparsers: argparse._SubParsersAction) -> None:
         description=(
             "Detects, from git and the ticket tree alone, every ticket merged "
             "to main via a route Marshal itself did not drive (labeled "
-            "not-loop-native -- covers a human-run bmad-quick-dev session "
+            "not-loop-native -- covers a human-run build session "
             "merged as a plain PR, and any other route a templated or "
             "bmad-loop-native subject cannot distinguish from it) whose plan "
             "the tree holds, and marks that plan done on origin/main through "

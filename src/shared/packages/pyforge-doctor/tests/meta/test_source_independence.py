@@ -133,7 +133,6 @@ SOURCE_MODULE: dict[Source, str] = {
     Source.CAPABILITY_LEDGER: "capability_ledger.py",  # Story 55.2
     Source.CHAIN_SPRAWL: "one_chain.py",  # Story 25.1 (CHNSTN-CAP-2)
     Source.FR_WITHOUT_CAP: "one_chain.py",  # Story 25.2 (CHNSTN-CAP-5)
-    Source.FOLD_COMPLETE: "one_chain.py",  # Story 36.1 (CHNSTN-CAP-11)
     Source.DOCS_MAP_HYGIENE: "docs_map_hygiene.py",  # Story 30.1 (DOCTOR-CAP-83)
     Source.DOCS_SHELF_OCCUPANCY: "docs_shelf.py",  # Story 23.7 (DOCTOR-CAP-54)
     Source.LIVE_PROOF_SURFACE: "live_proof_surfaces.py",  # Story 26.1 (DOCTOR-CAP-77)
@@ -355,7 +354,7 @@ def test_env_hygiene_is_out_of_scope_by_design():
 #: nothing itself. ``store.py`` joined on 2026-12-12 with doctor Story 83.1 (DOCTOR-CAP-104): it is the
 #: store adapter every source reads the ticket tree through, judges no station, and gathers nothing itself; it is held
 #: to the rule by ``test_the_store_adapter_imports_no_station_and_spawns_nothing`` below.
-NON_SOURCE_MODULES = frozenset({"__init__.py", "__main__.py", "feed_status.py", "store.py"})
+NON_SOURCE_MODULES = frozenset({"__init__.py", "__main__.py", "store.py", "story_status.py"})
 
 
 def test_every_real_sources_file_is_mapped_by_at_least_one_source():

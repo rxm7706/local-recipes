@@ -9,12 +9,10 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - scripts/cfe_rebuild_guard_check.py
   - tests/scripts/test_cfe_rebuild_guard_check.py
   - src/shared/packages/pyforge-mason/tests/unit/test_cfe_rebuild_guard_merges.py
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-phase-4-5-of-the-deferral-burn-down-mason-s-open/tickets/story-mason-s-package-and-the-repo-tooling-it-owns-clo-plan.md
 deferred: []
 declared_low_risk: false
@@ -250,7 +248,6 @@ Summary: `cfe_rebuild_guard_check.py` now reads SHA candidates from YAML strings
 Files changed:
 - `scripts/cfe_rebuild_guard_check.py` — SHA reader, loader int scalars, comparison rule, docstring/remedy
 - `tests/scripts/test_cfe_rebuild_guard_check.py` — Story 28.1 AC coverage (fixed SHAs, no commits)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml` — ledger sync for 28.1 done
 
 Red-first (AC 7): new parametrized/unit tests fail against `origin/main`'s guard (int commit fields dropped); pass on this branch.
 
@@ -264,7 +261,7 @@ Follow-up review recommended: false
 
 Residual risk: two distinct YAML int scalars that parse to the same integer in one document would share one map entry (unlikely for SHA/order fields in practice).
 
-## Criteria from v6 epics.md (Story 28.1)
+## Criteria (Story 28.1)
 
 As the maintainer whose PR runs the `scripts-suite` job,
 I want the CFE-rebuild guard to read a SHA the same way whether YAML loaded it as a string or a number,
@@ -274,7 +271,6 @@ So that a brief that names its retro never gets a false `brief-defect`, and the 
 flag, `spec-feature-flag-governance` Q1); AD-1; AD-15
 **Surface:** `scripts/cfe_rebuild_guard_check.py` and `tests/scripts/test_cfe_rebuild_guard_check.py`. No CFE-surface
 path, and no Mason package path.
-**Spec:** `planning-artifacts/specs/spec-28-1-the-rebuild-guard-reads-a-sha-field-whatever-type-yaml-gives-it.md`
 **Given** PyYAML's `safe_load` reads an unquoted all-digit SHA prefix (`commit: 4139357790`) as an `int`, and
 `_amendment_sha_tokens` keeps only `str` values. PR #2031's `scripts-suite` job failed
 `test_brief_must_name_every_retro_at_or_older_than_the_pointer` that way (Detectors run 37990293221), and it fails

@@ -33,7 +33,7 @@ deferred:
 
 **Problem:** Team memory lives at `.claude/memory/`, a Claude-only path, while every harness is meant to read it. On 2026-12-19, 111 tracked files outside the archive, the planning store and the Dreams name that path (instruction files, skills, scribe's code and tests, workflows, documents), and 126 records name it among themselves.
 
-**Approach:** Operator ruling 2026-12-19 (el). The records, hubs, index and README move by `git mv` to `.agents/memory/`, the plan's proposed home (Epic 46, Notes), and `.gitignore` gains `!/.agents/memory/`. Scribe's team-memory path is one declared constant that capture, recall, compile and promote read; the tests, the bare `@` import in `CLAUDE.md`, AGENTS.md's boot line (within its byte budget), the harness copies (re-rendered by Story 46.4's generator), the skills, the workflows' path filters and the documents are re-pointed. A dated deck, a versioned skill folder kept as history, a memlog, a dated Dream entry and a plan at `done` keep their text; the Result lists each such remainder. `archive/.claude/memory/` stays as written, and a record pruned after the move goes under `archive/.agents/memory/`, which the README's pruning section says. The operator's private pointer stubs keep their old target; re-pointing them is the lead's act.
+**Approach:** Operator ruling 2026-12-19 (el). The records, hubs, index and README move by `git mv` to `.agents/memory/`, the plan's proposed home (Epic 46, Notes), and `.gitignore` gains `!/.agents/memory/`. Scribe's team-memory path is one declared constant that capture, recall, compile and promote read; the tests, the bare `@` import in `CLAUDE.md`, AGENTS.md's boot line (within its byte budget), the harness copies (re-rendered by Story 46.4's generator), the skills, the workflows' path filters and the documents are re-pointed. The operator's private pointer stubs keep their old target; re-pointing them is the lead's act.
 
 Ledger key: `46-5-team-memory-moves-to-a-neutral-home`. Type / Effort / Deps: chore / hard / Stories 46.1 to 46.4. Lane group: layout.
 
@@ -56,7 +56,6 @@ Ledger key: `46-5-team-memory-moves-to-a-neutral-home`. Type / Effort / Deps: ch
 - Never write a home-directory path, or the name of a file in an agent's private memory, into a repository file.
 - Never edit a dated Dream entry, a memlog line already written, or a plan at `done`; never hand-edit `MEMORY.md` except to add a new hub's line.
 - Never rewrite a record's text in the move beyond the paths it names.
-- Never move `archive/.claude/memory/`.
 
 ## Acceptance Criteria
 
@@ -102,7 +101,6 @@ First-pass build (operator ruling 2026-12-19: tests, reviews, full preflight and
 - The ledger row's `note` still reads "never built".
 
 **Remainders that keep `.claude/memory`** (AC2)
-- `archive/` (including `archive/.claude/memory/`, which stays as written; the one archived record whose file name carried the retired organisation name was renamed in place to `...-ot-ft-cdo-...` so a live record's citation resolves).
 - `.memlog.md` files, plans at `done`, and the dated research, retro, PRD, brief and architecture documents under `_bmad-output/program-pyforge/`.
 - Container tickets, `tickets.toml` files and `deferred-work-ledger.md` files there, which change only through `bmad-agent-po` with a memlog line first.
 - `docs/dreams/*.md` (dated entries), `presentations/` (dated decks), the versioned skill folders `.agents/skills/pyforge-scribe/0.1.0` to `0.1.3` kept as history, and the operator record `.bmad-loop/operator/8-1-...json`.

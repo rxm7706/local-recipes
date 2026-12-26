@@ -34,11 +34,9 @@ evidence:
     (*Merge pyforge-steward/144-1 into main*).
   - Epic 45 / Story 45.1, minted and built in `5ae0f4334f` on this branch; `git merge-base --is-ancestor 5ae0f4334f
     origin/main` is false, so it has not landed.
-- **Completeness.** `sprint_status.py detect-epic --epic <n>` on `implementation-artifacts/sprint-status.yaml` returns
-  `story_count` 1 and an empty `pending_stories` for each of 40 to 45. The tracked ledger agrees
-  (`sprint-status-ledger.yaml` lines 141-146 `done`, 229-240 `epic-4x: done`, every `epic-4x-retrospective: optional`).
-  Epic 45 reads `done` before it has landed. That is this repository's in-PR promotion rule (`AGENTS.md` § Pre-PR
-  checklist item 7), not a gap.
+- The tracked ledger agrees (`sprint-status-ledger.yaml` lines 141-146 `done`, 229-240 `epic-4x: done`, every
+  `epic-4x-retrospective: optional`). Epic 45 reads `done` before it has landed. That is this repository's in-PR
+  promotion rule (`AGENTS.md` § Pre-PR checklist item 7), not a gap.
 - **Mason surface moved.** `cli.py` (+50 −31), `package.py` (+52 −15), `pypi_index.py` (+27 −6), `recipe.py`,
   `exit_codes.py`, `engines/gh.py`, `models.py` docstrings, and `pyproject.toml` (two entry-point names). Tests: `test_cli.py`
   +288 −25, `test_package.py` +145, `test_pypi_index.py` +33, the new `tests/meta/test_exit_codes_match_the_exit_declaration.py` (65 lines).
@@ -50,8 +48,8 @@ evidence:
   skill text, 2026-11-12), the cutover-readiness ledger close (`89be2feb3c`, `df2a292e18`), and the CFE retros
   `ebe8a46400`, `f8ec252d21`, `af6e66dbd7`, `df6d96e271` and `2335c039dd` (recipe-factory work under the
   conda-forge-expert skill, not a mason epic). This retro reads them only where they touch a mason story.
-- **Evidence inventory.** Available: `epics.md` lines 4360-4520, the six story specs `spec-40-1-*` to `spec-45-1-*`,
-  the per-story commits, `deferred-work-ledger.md`, the Spec memlog and `SPEC.md`'s `updated:` trail, both test
+- **Evidence inventory.** Available: `tickets.toml` lines 4360-4520, the six story specs `spec-40-1-*` to `spec-45-1-*`,
+  the per-story commits, `deferred-work-ledger.md`, the Spec memlog and the initiative ticket's `updated:` trail, both test
   halves and each story's acceptance command run today. Missing: the build agents' session logs, so process lessons
   come from the story specs' change logs and review sections only. Story 45.1's `## Review (2026-11-26)` section was in
   the working tree uncommitted when this retro read it (another agent's write); it is cited as read, not as landed.
@@ -76,21 +74,21 @@ what would prevent the next one.
    the `pyforge.mason.cli` override shrinks or stays empty.
 2. **Epic 42 changed a declared contract, and the chain moved with it.** Source: `spec-42-1-*` § Spec Change Log
    (test-first: 8 failed on the unchanged `cli.py`, then 17 passed; the platform row 3 failed, then 90 passed),
-   `SPEC.md` `updated:` (MASON-CAP-2 and MASON-CAP-5 amended 2026-11-25), `contract.md` (+15 −12 over the range), the compiled skill
+   the initiative ticket `updated:` (MASON-CAP-2 and MASON-CAP-5 amended 2026-11-25), `contract.md` (+15 −12 over the range), the compiled skill
    0.1.1, and `DW-mason-41-1-1` (`status: closed`, resolution naming Story 42.1 and the operator ruling "Exit 1 on
    failure"). Story 41.1 had first closed the finding as not a defect, because `contract.md` § *Exit codes* stated
    exit 0. It handed the choice to the operator as a ledger row instead of changing the contract on its own reading
    (`spec-41-1-*` § Spec Change Log, defect 2). *Instance:* accept; it is the expected route. *Prevention:* none needed.
    This is the pattern to keep: a reviewer's finding that contradicts a written contract becomes an operator row, not a fix.
-3. **`spec-pyforge-mason`'s `companions:` comments still trail the chain.** Source: `SPEC.md` lines 32-33 still read
+3. **`spec-pyforge-mason`'s `companions:` comments still trail the chain.** Source: the initiative ticket lines 32-33 still read
    `FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13` and `AD-1..AD-16 + AD-25/AD-26`, and `DW-mason-37-2` reads `status: open`. The
    Spec was re-rendered twice in this range (42.1 and 45.1), and each render says "nothing else re-derived"
-   (`SPEC.md` `updated:`). The prior retro's action 2 named "the next re-derive". The anchored, scoped renders these
+   (the initiative ticket `updated:`). The prior retro's action 2 named "the next re-derive". The anchored, scoped renders these
    stories used do not count as that re-derive. *Instance:* defer. The row stays open; no surface reads the comments.
-   *Prevention:* the open row names the event that closes it, a full `bmad-spec` re-derive, not "the next re-derive".
+   *Prevention:* the open row names the event that closes it, a full `bmad-agent-po` re-derive, not "the next re-derive".
 4. **Epic 45 needed a Spec amendment its Epic said it would not.** Source: `spec-45-1-*` § Review (2026-11-26), finding
    1, in the working tree: "Mason MASON-CAP-37 named the old entry points". The fix was a memlog decision plus an anchored
-   render, and Epic 45's HARD boundaries now name MASON-CAP-37 (`epics.md` lines 4484-4486). The review also found three
+   render, and Epic 45's HARD boundaries now name MASON-CAP-37 (`tickets.toml` lines 4484-4486). The review also found three
    stations' tests pinning the old names (finding 2). *Instance:* fixed in the story. *Prevention:* when a story renames
    an identifier, the mint greps the Spec and the tests for the old literal before it writes "no capability text moves".
 
@@ -145,8 +143,7 @@ All run 2026-11-26 from the worktree root. Each verdict is read from the exit co
 
 ## Previous-retro follow-through
 
-`implementation-artifacts/sprint-status.yaml` carries no `action_items` (0 matches today), so nothing can be followed
-through by id. The 2026-11-12 retro's five proposed items, checked by hand:
+The 2026-11-12 retro's five proposed items, checked by hand:
 
 | # (2026-11-12) | Item | Landed? | Evidence |
 |---|---|---|---|
@@ -165,7 +162,7 @@ All proposed; this retrospective applies none of them.
 | # | Action | Owner | Kind |
 |---|---|---|---|
 | 1 | Type the dispatch result in `cli.py` (one variable per result type, or a typed union narrowed per branch), so `cli.py:1339, 1475, 1496, 1552, 1561, 1590, 1647, 1656` type-check, then delete the `pyforge.mason.cli` override. A Story under spec-pyforge-mason MASON-CAP-5, minted through the Dream. | mason | remediation |
-| 2 | Re-word `DW-mason-37-2` so it names the closing event (a full `bmad-spec` re-derive of `spec-pyforge-mason`), or run that re-derive. | mason (next re-derive) | spec reconciliation |
+| 2 | Re-word `DW-mason-37-2` so it names the closing event (a full `bmad-agent-po` re-derive of `spec-pyforge-mason`), or run that re-derive. | mason (next re-derive) | spec reconciliation |
 | 3 | Append a closing line (commit, merge, review) to `spec-40-1-*`, `spec-43-1-*` and `spec-44-1-*`, and fix 40.1's Binding `(backlog)`. | change integrator | spec reconciliation |
 | 4 | A rename story's mint greps the Spec, `contract.md` and every station's tests for the old literal before it declares "no capability text moves" (finding 4). | marshal (plan mint) | process lesson |
 | 5 | A story whose surface includes a module with a mypy override carries an AC that the override does not grow (finding 1). | marshal (plan mint) | process lesson |
@@ -210,5 +207,5 @@ branch's evidence; it has not landed on `origin/main`. No human decision was ava
   (v8.105.2, `ded8971009`) is cited as evidence only.
 - Phase 5's `sprint_status.py update` was not run, and no ledger, feed, epics, Spec, memlog or Dream was edited. The
   `epic-40-retrospective` to `epic-45-retrospective` keys stay `optional`, and the action items are recorded here only.
-- The document lives at `planning-artifacts/retros/retro-pyforge-mason-2026-11-26.md`, which is the station's tracked
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/retros/retro-pyforge-mason-2026-11-26.md`, which is the station's tracked
   retro home and the place the chain-currency sweep reads, not the skill's default Tier-3 path.

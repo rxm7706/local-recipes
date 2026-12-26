@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-nkp-cluster-with-the-data-science-pack-runs-f/tickets/story-nebi-pack-and-the-data-science-pack-reach-health-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-an-nkp-cluster-with-the-data-science-pack-runs-f/tickets/story-deploy-nic-up-installs-the-packs-under-nebari-ap-plan.md
@@ -268,7 +267,7 @@ Observations (not defects, for a follow-up):
   collects `tests/integration`, so no new test runs. `pyforge-steward-nkp-probes` exits 0 (27 passed, and 3 skipped
   with no cluster), and so does the meta-test. Surface reconcile is on the `spec-pyforge-steward` memlog.
 
-## Criteria from v6 epics.md (Story 118.6)
+## Criteria (Story 118.6)
 
 As the operator who wants a Nebari platform the estate runs itself,
 I want the sign-in, spawn and landing-card checks the attended kind runs relied on to be tracked probes behind one pixi task,
@@ -277,13 +276,12 @@ So that STEWRD-CAP-177's success can be repeated on any cluster, and Story 118.3
 **Type:** fix • **Effort:** M • **Deps:** S-118.5 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-177 / FR-51 (the success line's sign-in, spawn and landing-card observables); a fix, no new CAP; lands on AD-1 (the probes call the cluster's own endpoints and `nic outputs`, never reimplement them); no AD moves.
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/tests/integration/` (new: the attended probes and their kubeconfig skip guard), `pixi.toml` (one task under `[feature.pyforge-steward.tasks]` for the attended probe run), `docs/how-to/host-nebari.md` (names the command), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md` (dated notes on DW-steward-118-1, DW-steward-118-2 and DW-steward-118-2-2)
-**Spec:** `planning-artifacts/specs/spec-118-6-the-attended-nkp-sign-in-spawn-and-landing-probes-are-tracked-commands.md`
 **Given** the attended runs of 2026-10-31 closed DW-steward-118-1, DW-steward-118-2 and DW-steward-118-2-2 on `kc_signin.py`, `hub_signin.py` and `landing_cards.py`, scratch scripts no commit tracks, so STEWRD-CAP-177's sign-in, spawn and landing-card observables cannot be repeated and Story 118.3 AC3 has nothing to run on Hetzner (EGM audit STW-D-R4, cluster STW-CL-10)
 **When** `src/shared/packages/pyforge-steward/tests/integration/` gains attended probes for the landing SPA's Keycloak auth-code + PKCE sign-in (Story 118.1 AC2), the hub's OAuth sign-in with a `small-instance` spawn, and the landing page's JupyterHub and Nebi cards, each reading the domain and the admin credential from `nic outputs --show-secrets` at run time, storing neither, and skipping with the reason named when no kubeconfig is reachable
 **Then** one pixi task in `[feature.pyforge-steward.tasks]` runs them (`pyforge-steward-test` and `pyforge-steward-live-test` still collect only `tests/unit` and `tests/meta`), `docs/how-to/host-nebari.md` names that command, and DW-steward-118-1, DW-steward-118-2 and DW-steward-118-2-2 each carry a dated note citing it; the Keycloak bootstrap job keeps the tracked `kubectl` check of Story 118.2's spec and is out of scope
 **And** with no kubeconfig the task exits 0 with every probe skipped; the probes take the domain from the config so Story 118.3 AC3 reuses them on Hetzner; `pyforge-steward-test` and `lint-types` exit 0 and the spec-surface stamp is scoped to `pyforge-steward/spec-pyforge-steward`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-50` (FR-51). Restored on the evidence of `archive-v6/epics.md` line 9086, the archived Story 118.6's `**FR/AD:**` field: spec-pyforge-steward CAP-177 / FR-51 (the success line's sign-in, spawn and landing-card observables); a fix, no new CAP; lands on AD-1 (th
+The entry covers `STEWRD-REQ-50` (FR-51).

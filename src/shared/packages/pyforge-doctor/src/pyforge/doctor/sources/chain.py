@@ -108,7 +108,7 @@ __all__ = (
 # Ported from scripts/dream_chain_check.py -- see that script's own module
 # docstring for the full four-invariant rationale (INV-0 every Spec declares
 # owner-dream, INV-1 every Dream has a Spec, INV-2 the chain follows the owner,
-# INV-3 the 6.10 sharded planning tree).
+# INV-3 the sharded planning tree).
 
 #: Fallback when ``guild-roster.json`` is unreadable -- the roster's
 #: ``guild_dreams``, not a parallel source of truth (Story 21.4); held to it by
@@ -417,9 +417,9 @@ def _probe(p: Path) -> os.stat_result | None:
     ``docs/dreams/``) silently zeroed every Dream and a real
     ``dream-without-spec`` FAIL vanished with no WARN; ``chmod 000`` on a
     project's ``implementation-artifacts/`` turned two real deferred-work
-    FAILs into a confident ``deferred-work ok``; and an unreadable
-    ``planning-artifacts/specs/spec-<slug>/`` silently un-governed that
-    spec's whole surface -- the exact silent-governance-loss defect
+    FAILs into a confident ``deferred-work ok``; and an unreadable folder
+    above an initiative ticket silently un-governed its Specs' whole
+    surface -- the exact silent-governance-loss defect
     ``_collect_surfaces``'s own docstring exists to prevent, one directory
     level up.
 
@@ -550,8 +550,8 @@ def _covers_dreams_values(raw: object) -> list[str]:
 
 
 def _spec_entry(ticket: store.InitiativeTicket, slug: str, project: str, target: Path) -> dict:
-    """One Spec's collected fields, from its initiative ticket's frontmatter by Spec slug (doctor Story 83.3): the
-    shape the v6 reader built from a ``SPEC.md``. A value of the wrong shape raises, for the caller to isolate."""
+    """One Spec's collected fields, from its initiative ticket's frontmatter by Spec slug (doctor Story 83.3). A value
+    of the wrong shape raises, for the caller to isolate."""
     owner_dream = ticket.by_spec("owner-dream").get(slug)
     return {
         "project": project,
@@ -596,7 +596,7 @@ def _collect_specs(target: Path, findings: list[dict]) -> list[dict]:
             except OSError, UnicodeDecodeError:
                 text = None
             if path is not None and text is not None and _frontmatter_parse_text(text)[1]:
-                # A ticket whose frontmatter does not parse is the v6 reader's unparseable Spec, one level up.
+                # A ticket whose frontmatter does not parse is an unparseable Spec, one level up.
                 findings.append(
                     _unparseable_frontmatter_item(inv="INV-0", subject=project, path=path, project=project, text=text)
                 )
@@ -668,9 +668,9 @@ def _append_spec_entry(
 
 
 def _check_initiative_sharded(target: Path, initiative: str, findings: list[dict]) -> None:
-    """Append one station initiative's INV-3 findings to the CALLER's ``findings`` (doctor Story 83.3): the v7 shards
+    """Append one station initiative's INV-3 findings to the CALLER's ``findings`` (doctor Story 83.3): the shards
     are a ``prd-*`` and an ``architecture-*`` companion folder beside the initiative ticket and its ``tickets.toml``,
-    all through the store adapter. The check kinds and remedies are the v6 reader's."""
+    all through the store adapter."""
     project = store.project_slug(initiative)
     names = {p.name.lower() for p in store.initiative_folder(target, initiative).iterdir()}
     if not store.companion_folders(target, initiative, "prd"):
@@ -909,7 +909,7 @@ def dream_chain_orphan_index(target: Path) -> dict[str, list[str]]:
 
 def gather_dream_chain(target: Path) -> tuple[Finding, ...]:
     """Judge whether every Dream has a Spec in its owner's project and every
-    project uses the 6.10 sharded planning tree -- the library form of
+    project uses the sharded planning tree -- the library form of
     ``scripts/dream_chain_check.py``'s own ``main()``, minus the print/exit
     CLI surface. Every INV-0/1/2/3 violation becomes one FAIL ``Finding``; a
     clean chain degrades to a vacuous OK rather than raising.
@@ -1316,8 +1316,8 @@ def _parse_readme_dream_statuses(readme: Path) -> dict[str, str]:
 
     The Status cell may carry modifiers (``realized · perpetual``); only the
     first whitespace/·-delimited token is compared to frontmatter ``status:``.
-    Dreams omitted from the curated map (archived satellites) are absent
-    here and are not treated as drift.
+    A Dream the curated map leaves out is absent here and is not treated as
+    drift.
     """
     try:
         text = readme.read_text(encoding="utf-8")
@@ -1331,20 +1331,6 @@ def _parse_readme_dream_statuses(readme: Path) -> dict[str, str]:
         if slug and token:
             out[slug] = token
     return out
-
-
-_ARCHIVED_DREAMS_REL = ("archive", "docs", "dreams")
-
-
-def _archived_dream_slugs(target: Path) -> set[str]:
-    """Stems of the Dreams under ``archive/docs/dreams/`` (CAP-11's one archive
-    home), so a Kinship wikilink naming a moved Dream still resolves. An absent
-    or unreadable archive contributes nothing -- never a finding of its own."""
-    adir = target.joinpath(*_ARCHIVED_DREAMS_REL)
-    try:
-        return {p.stem for p in adir.iterdir() if p.suffix == ".md" and p.is_file()}
-    except OSError:
-        return set()
 
 
 def _gather_dreams_hygiene(target: Path) -> tuple[Finding, ...]:
@@ -1393,12 +1379,6 @@ def _gather_dreams_hygiene(target: Path) -> tuple[Finding, ...]:
     readme_statuses = _parse_readme_dream_statuses(dreams_dir / "README.md")
     dream_paths = [p for p in entries if p.suffix == ".md" and p.name != "README.md"]
     dream_slugs = {p.stem for p in dream_paths}
-    # CHNSTN-CAP-11 (CHAIN-STANDARD section 11): an archived
-    # Dream lives under archive/docs/dreams/, and a Kinship wikilink that names
-    # it still resolves -- readers follow the move (sibling-drift does the same).
-    # Only the wikilink check reads the union: the README and roster checks walk
-    # docs/dreams/ alone, because an archived Dream has no row and no status to judge.
-    link_targets = dream_slugs | _archived_dream_slugs(target)
     dream_count = len(dream_paths)
     dream_meta: dict[str, dict[str, str]] = {}
 
@@ -1550,15 +1530,14 @@ def _gather_dreams_hygiene(target: Path) -> tuple[Finding, ...]:
 
         for match in _KINSHIP_WIKILINK_RE.finditer(kinship_body):
             link_slug = match.group(1).strip().removesuffix(".md")
-            if link_slug and link_slug not in link_targets:
+            if link_slug and link_slug not in dream_slugs:
                 findings.append(
                     Finding(
                         source=Source.DREAMS_HYGIENE,
                         check="kinship-wikilink-dead",
                         status=DoctorStatus.WARN,
                         message=(
-                            f"Dream {slug!r} Kinship wikilink [[{link_slug}]] does not resolve under docs/dreams/ "
-                            "or archive/docs/dreams/"
+                            f"Dream {slug!r} Kinship wikilink [[{link_slug}]] does not resolve under docs/dreams/"
                         ),
                         evidence={
                             "subject": slug,
@@ -1752,8 +1731,7 @@ def _glob_to_re(pattern: str) -> re.Pattern:
 
 class SurfaceUnevaluable(Exception):
     """A Spec's slug sits in its initiative ticket's ``surface`` mapping but no glob can be read from its value
-    (DW-FU-6-6-9; doctor Story 83.4 moved the read from ``SPEC.md`` to the ticket): no value at all, or a value that is
-    neither a list of globs nor one glob. ``_collect_surfaces`` reports ONE named ``spec-surface-unevaluable`` WARN for
+    (DW-FU-6-6-9; doctor Story 83.4): no value at all, or a value that is neither a list of globs nor one glob. ``_collect_surfaces`` reports ONE named ``spec-surface-unevaluable`` WARN for
     that Spec, exactly as it does for a ticket that cannot be read.
 
     Not raised for an EXPLICIT empty sequence (``[]``): the fold writes it for a Spec with no live surface, and an
@@ -1895,7 +1873,7 @@ def _load_allowlist(path: Path) -> list[tuple[str, str]] | None:
       "no allowlist entry" -- and every real entry silently becomes a
       ``stale-allowlist`` FAIL. ``_check_spec_surface`` turns this into a
       ``spec-surface-unevaluable`` WARN and suppresses the unsound coverage
-      findings, the same treatment an unreadable SPEC.md surface gets."""
+      findings, the same treatment an unreadable surface gets."""
     try:
         text = path.read_text(encoding="utf-8")
     except FileNotFoundError:
@@ -2305,9 +2283,8 @@ def _collect_surfaces(target: Path) -> tuple[dict[str, dict], list[dict]]:
     Nothing that cannot be read reads as "governs nothing": no store, an
     initiative folder or ticket that cannot be read, and a Spec whose value is
     no list of globs are each a WARN item naming what went dark, so coverage is
-    suppressed rather than turned into a confident ``ungoverned`` storm -- the
-    silent-governance-loss defect the v6 reader's docstring records having
-    fixed, one level up. The adapter's ``initiatives`` answers ``False`` for a
+    suppressed rather than turned into a confident ``ungoverned`` storm, which
+    would be a silent governance loss. The adapter's ``initiatives`` answers ``False`` for a
     folder under an unreadable ``tickets/``, so each initiative it does not
     list is probed with ``_probe``, which raises where ``is_dir`` would lie."""
     specs: dict[str, dict] = {}
@@ -2405,7 +2382,7 @@ def _stale_surface_findings(specs: dict[str, dict], files: list[str]) -> list[di
     the mirror of ``stale-allowlist``, which judged only the allowlist, so a
     retired or misspelt glob stopped governing anything without a word.
 
-    ``specs`` holds only the Specs whose SPEC.md parsed (``_collect_surfaces``
+    ``specs`` holds only the Specs whose surface was read (``_collect_surfaces``
     never admits an unreadable one), so a Spec whose surface is unknown is
     never judged here; the existing ``spec-surface-unevaluable`` WARN names
     it. Judged by ``_glob_to_re``'s own compiled regex -- the matcher
@@ -2482,7 +2459,7 @@ def _check_spec_surface(target: Path, files: list[str]) -> tuple[list[dict], lis
     # per-spec -- so an unknown surface or unknown exemption set does make
     # part of it unsound. But the two halves are NOT equally unsound, and
     # suppressing both wholesale (the shape review found here) lets ONE
-    # unreadable SPEC.md discard every unrelated file's real coverage FAIL:
+    # unreadable surface discard every unrelated file's real coverage FAIL:
     #
     # * `ungoverned` IS unsound under an unknown surface -- a file the dark
     #   spec really owns would be reported "no spec surface".
@@ -2938,11 +2915,8 @@ class Tier3Shape(StrEnum):
     (a non-DW ``## Deferred from: ...`` heading immediately owning a
     bulleted ``- source_spec:`` field).
 
-    The epics.md AC text describes the fourth shape as "a headed entry with
-    more than one `- source_spec:` bullet stacked under it" -- live
-    verification across all 8 projects found the real mechanics narrower and
-    different (this story's own Design Notes): no genuine
-    one-header/multiple-related-bullets shape exists anywhere in the fleet.
+    No genuine one-header/multiple-related-bullets shape exists anywhere in
+    the fleet (this story's own Design Notes).
     """
 
     IDENTIFIED_BULLETED = "identified-bulleted"
@@ -3315,46 +3289,38 @@ def _consume_plain_field_block(
 
 # --- Story 8.2: mint_id_for_entry ------------------------------------------
 #
-# Ports the "Minting the id" prose (lines ~81-98 of the review step of `bmad-build-auto`, BMAD 6.11 to 7.2; the
-# skill left the estate with steward Story 170.5) into reusable, testable code -- that procedure has so
-# far only ever been followed BY HAND, one finding at a time, by an LLM
-# agent mid-review-pass, and has already produced three real near-miss
-# duplicate-mint incidents (Intent). Pure computation: reads `tier3_path`/
+# The id-minting rule as reusable, testable code: followed by hand, one
+# finding at a time, by an LLM agent mid-review-pass, it produced three real
+# near-miss duplicate-mint incidents (Intent). Pure computation: reads `tier3_path`/
 # `tracked_path` to collect existing ids, never writes to either -- Story
 # 8.3's future `--fix` mode owns the append.
 #
 # `station` is an explicit caller-supplied parameter, never resolved from
-# `_bmad/scripts/resolve_config.py` or the active-project marker the way
-# step-04-review.md's own step 1 does -- see this story's Design Notes for
-# why: a library function meant to be called in a loop over all 8 projects
-# cannot trust ambient per-worktree state that only ever names ONE active
-# project at a time.
+# `_bmad/scripts/resolve_config.py`: a library function meant to be called in
+# a loop over all 8 projects cannot trust ambient per-worktree state that
+# only ever names ONE active project at a time (this story's Design Notes).
 
 #: Two leading numeric groups plus an optional single trailing letter
-#: (`<digits>-<digits><letter>?`) -- step-04-review.md step 2, verbatim.
+#: (`<digits>-<digits><letter>?`).
 #: `re.match` anchors at position 0 and does not require consuming the rest
 #: of the string, so trailing text after the second group (a title slug, a
 #: glued extra character) is accepted and discarded, matching the prose's
 #: own `spec-2-1-3-way-merge-....md` -> `2-1` (not `2-1-3`) example.
 _STORY_KEY_RE = re.compile(r"^(\d+-\d+[A-Za-z]?)")
 
-#: step-04-review.md step 2's sanitize step: everything outside this set
-#: becomes `-`.
+#: The sanitize step: everything outside this set becomes `-`.
 _SANITIZE_RE = re.compile(r"[^A-Za-z0-9-]+")
 
-#: Generic container stems step-04-review.md step 2 names by name: durable
-#: story specs live at `planning-artifacts/specs/spec-<slug>/SPEC.md`, whose
-#: stem is the constant `SPEC` -- using it directly would collapse every
-#: spec in the fleet onto the same story key. Matched case-insensitively
-#: (Review Triage Log 2026-08-15, item 6) -- `Spec.md`/`Readme.md`/
-#: `INDEX.md` are the same generic container under a different casing, not
-#: a distinct story key.
+#: Generic container stems (`spec-<slug>/README.md`): using the stem directly
+#: would collapse every document of that name in the fleet onto the same
+#: story key. Matched case-insensitively (Review Triage Log 2026-08-15,
+#: item 6) -- `Spec.md`/`Readme.md`/`INDEX.md` are the same generic container
+#: under a different casing, not a distinct story key.
 _GENERIC_STEMS = frozenset({"spec", "readme", "index"})
 
 #: The whole remainder after a base id must be exactly one plain integer to
-#: count toward that base's suffix -- step-04-review.md step 3's own
-#: `DW-1-10-1` vs base `DW-1-1` example (remainder `0-1`, not a plain
-#: integer, counts for nothing).
+#: count toward that base's suffix: `DW-1-10-1` against base `DW-1-1` leaves
+#: the remainder `0-1`, not a plain integer, which counts for nothing.
 _PLAIN_INT_RE = re.compile(r"^[0-9]+$")
 
 #: A backtick-quoted span -- the fleet's real `source_spec` values wrap the
@@ -3370,14 +3336,13 @@ _BACKTICK_SPAN_RE = re.compile(r"`([^`]*)`")
 
 
 def _strip_spec_prefix(name: str) -> str:
-    """Strip a leading ``spec-`` if present -- step-04-review.md step 2's
-    own first move, applied identically to a filename stem and to a parent
-    directory name (both are named "stripped the same way" in the prose)."""
+    """Strip a leading ``spec-`` if present, applied identically to a filename
+    stem and to a parent directory name."""
     return name.removeprefix("spec-")
 
 
 def _sanitize_story_key(raw: str) -> str:
-    """step-04-review.md step 2's sanitize step, verbatim: replace every
+    """The sanitize step: replace every
     character outside ``[A-Za-z0-9-]`` with ``-``, collapse runs of ``-``,
     and trim leading/trailing ``-`` -- so the id stays a single parseable
     token that no consumer's ``rstrip("-")`` can fold onto a different id."""
@@ -3386,9 +3351,8 @@ def _sanitize_story_key(raw: str) -> str:
 
 
 def _derive_story_key(source_spec: str) -> str:
-    """Port of step-04-review.md step 2's ``{story}`` derivation rule,
-    applied to a ``LegacyEntry.fields["source_spec"]`` value rather than to
-    ``{spec_file}`` directly (this story's own scope, Intent) -- the fleet's
+    """The ``{story}`` derivation rule,
+    applied to a ``LegacyEntry.fields["source_spec"]`` value (this story's own scope, Intent) -- the fleet's
     real ledgers wrap that field in a markdown code span (`` `path.md` ``),
     which is stripped before the value is parsed as a path.
 
@@ -3446,8 +3410,8 @@ def _derive_story_key(source_spec: str) -> str:
 
     story = _sanitize_story_key(candidate)
     if not story:
-        # Sanitizing emptied it -- step-04-review.md's own final fallback:
-        # the parent directory name, sanitized the same way.
+        # Sanitizing emptied it -- the final fallback: the parent directory
+        # name, sanitized the same way.
         story = _sanitize_story_key(_strip_spec_prefix(path.parent.name))
     if not story:
         raise ValueError(f"could not derive a non-empty story key from source_spec: {source_spec!r}")
@@ -3489,7 +3453,7 @@ def _collect_dw_tokens(tier3_path: Path, tracked_path: Path) -> set[str]:
 
 
 def _next_free_suffix(base_id: str, collected: set[str]) -> int | None:
-    """step-04-review.md step 3's whole-remainder-must-be-a-plain-integer
+    """The whole-remainder-must-be-a-plain-integer
     counting rule: a collected id counts toward ``base_id``'s suffix only
     when it IS ``base_id`` (counts as ``1``), or is ``base_id`` followed by
     ``-`` and a remainder that is one plain integer and nothing else --
@@ -3554,8 +3518,7 @@ def mint_id_for_entry(
     already_minted: set[str] | None = None,
 ) -> str:
     """Mint the next free ``DW-`` id for ``entry`` per station convention
-    (Story 8.2) -- the reusable, testable form of step-04-review.md's
-    "Minting the id" prose. Pure computation: reads ``tier3_path``/
+    (Story 8.2). Pure computation: reads ``tier3_path``/
     ``tracked_path`` to collect existing ids via ``_collect_dw_tokens``,
     never writes to either (that's Story 8.3).
 
@@ -3747,10 +3710,10 @@ def mint_story_identity(number: str, title: str) -> StoryIdentity:
 
 # --- Story 25.6 / CAP-6: spec-frontmatter `deferred:` intake -----------------
 #
-# Hand-driven ``bmad-build-auto`` runs record deferrals in spec frontmatter;
-# bmad-loop's ``Engine._harvest_spec_deferrals`` bridges loop runs into Tier-3
-# since 0.9.1. This block closes the hand-driven gap: parse the 6.11-era
-# frontmatter shape, detect missing tracked twins, and supply the pure helpers
+# A hand-driven build records deferrals in frontmatter; bmad-loop's
+# ``Engine._harvest_spec_deferrals`` bridges loop runs into Tier-3. This block
+# closes the hand-driven gap: parse the ``deferred:`` list, detect missing
+# tracked twins, and supply the pure helpers
 # ``scripts/deferred_work_intake.py`` uses to append into the tracked ledger.
 
 HARVEST_ORIGIN = "spec-deferred"
@@ -3799,11 +3762,9 @@ _LEDGER_ORIGIN_FIELD_RE = re.compile(
 class SpecDeferredFinding:
     """One well-formed deferred finding read from a spec's frontmatter.
 
-    Doctor Story 83.7: read from a plan, ``spec_rel`` is the plan's path relative to the checkout root; ``aliases``
-    are other file names a ledger row's ``source_spec:`` may give the same file by (``spec-<v6_key>.md``, the v6 story
-    spec its entry was converted from, which rows written before the move name), and ``story_key`` the
-    ``<epic>-<entry>`` an intake id is minted from (``DW-<station>-<story_key>``), or ``None`` to mint from the
-    file's name.
+    Doctor Story 83.7: read from a plan, ``spec_rel`` is the plan's path relative to the checkout root, the value a
+    ledger row's ``source_spec:`` names it by, and ``story_key`` the ``<epic>-<entry>`` an intake id is minted from
+    (``DW-<station>-<story_key>``), or ``None`` to mint from the file's name.
 
     Marshal Story 142.2: ``bullet`` says in words where a bullet stands (``parse_bullet_deferrals``), and is empty for
     a ``deferred:`` item; ``unread_severity`` is a bullet's last sentence when that begins with ``Severity`` and does
@@ -3816,7 +3777,6 @@ class SpecDeferredFinding:
     fingerprint: str
     spec_path: Path
     spec_rel: str
-    aliases: tuple[str, ...] = ()
     story_key: str | None = None
     bullet: str = ""
     unread_severity: str = ""
@@ -4180,14 +4140,13 @@ def discover_plan_deferrals(target: Path, initiative: str) -> tuple[SpecDeferred
 
     The files are the Markdown files of each listed epic's ``tickets/`` folder (``store.ticket_files``), then
     ``store.initiative_deferred_work``, each finding's ``spec_rel`` its path relative to ``target``. A file that joins
-    an entry carries the entry's ``spec-<v6_key>.md`` as an alias and mints from the entry's reference (``83.7`` mints
-    ``83-7``). Raises ``store.StoreUnavailable`` when the initiative's tree cannot be read."""
-    joined: dict[Path, tuple[tuple[str, ...], str]] = {}
+    an entry mints from the entry's reference (``83.7`` mints ``83-7``). Raises ``store.StoreUnavailable`` when the
+    initiative's tree cannot be read."""
+    joined: dict[Path, str] = {}
     for entry in store.entries(target, initiative):
-        aliases: tuple[str, ...] = (f"spec-{entry.v6_key}.md",) if entry.v6_key else ()
         for path in (entry.plan, entry.story_file):
             if path is not None:
-                joined[path] = (aliases, entry.ref.replace(".", "-"))
+                joined[path] = entry.ref.replace(".", "-")
     out: list[SpecDeferredFinding] = []
     notes = store.initiative_deferred_work(target, initiative)
     for spec_path in (*store.ticket_files(target, initiative), notes):
@@ -4206,8 +4165,7 @@ def discover_plan_deferrals(target: Path, initiative: str) -> tuple[SpecDeferred
         )
         if spec_path == notes or spec_path.name.endswith(store.RESULT_SUFFIX) or v7_3_0_plan:
             findings += parse_bullet_deferrals(spec_path, text, project_dir=target)
-        aliases, story_key = joined.get(spec_path, ((), None))
-        out.extend(replace(finding, aliases=aliases, story_key=story_key) for finding in findings)
+        out.extend(replace(finding, story_key=joined.get(spec_path)) for finding in findings)
     return tuple(out)
 
 
@@ -4237,7 +4195,7 @@ def frontmatter_deferral_in_tracked(finding: SpecDeferredFinding, tracked_text: 
     origin_needle = f"{HARVEST_ORIGIN} {finding.fingerprint}"
     if origin_needle not in tracked_text:
         return False
-    return any(_source_spec_cited_in(name, tracked_text) for name in (finding.spec_rel, *finding.aliases))
+    return _source_spec_cited_in(finding.spec_rel, tracked_text)
 
 
 #: Historical marker stamped on ledger entries admitted before Story 21.8's
@@ -4351,7 +4309,7 @@ def format_frontmatter_intake_entry(
 def legacy_entry_for_frontmatter_deferral(finding: SpecDeferredFinding) -> LegacyEntry:
     """The anonymous entry intake mints ``finding``'s id from (``mint_id_for_entry``): its ``source_spec`` is the
     file, or, for a plan that joins an entry, ``spec-<story_key>.md``, so the id is ``DW-<station>-<epic>-<entry>``
-    as a v6 story spec's was (doctor Story 83.7). Only the id is minted from it; the ledger block names the file."""
+    (doctor Story 83.7). Only the id is minted from it; the ledger block names the file."""
     source_spec = f"spec-{finding.story_key}.md" if finding.story_key else finding.spec_rel
     return LegacyEntry(
         shape=Tier3Shape.LEGACY_FLAT,
@@ -4570,7 +4528,7 @@ def _check_project_deferred_work(
     answering ``False`` for an unreadable ancestor -- ``Path.is_file()`` made
     an unreadable ``implementation-artifacts/`` read as "this project defers
     nothing" (two real FAILs became a confident ``deferred-work ok``,
-    reproduced live during review) and an unreadable ``planning-artifacts/``
+    reproduced live during review) and an unreadable initiative folder
     read as "the tracked ledger does not exist", asserting the WHOLE record
     was gitignored about a project whose ledger is right there. The caller's
     per-project try/except turns both into a named WARN.
@@ -4742,14 +4700,13 @@ def _check_project_deferred_work(
 
 
 def _followup_review_findings(target: Path) -> list[dict]:
-    """Story 33.1 / CAP-86, moved to the ticket tree by doctor Story 83.6 (CAP-104): every ``done`` plan with an
+    """Story 33.1 / CAP-86, on the ticket tree (doctor Story 83.6, CAP-104): every ``done`` plan with an
     explicit follow-up flag is carried on its initiative's deferred-work ledger (marshal 66.2's predicate).
 
     Each initiative's entries come from the store adapter; an entry with no plan is read from its story file. A
     ledger row carries a plan when its ``origin:`` is a follow-up carry and its ``source_spec:`` names the plan's
-    file, or the v6 story spec its entry was converted from (``spec-<v6_key>.md``: the rows written before the move
-    name that file, and the conversion left them as written). A store, or an initiative, the adapter cannot read is
-    one ``deferred-work-unevaluable`` WARN each (``store.unevaluable``), never a silent pass."""
+    file. A store, or an initiative, the adapter cannot read is one ``deferred-work-unevaluable`` WARN each
+    (``store.unevaluable``), never a silent pass."""
 
     def unevaluable(reason: str) -> dict:
         finding = store.unevaluable(Source.DEFERRED_WORK, f"the follow-up-review check: {reason}")
@@ -4791,8 +4748,7 @@ def _followup_review_findings(target: Path) -> list[dict]:
                 continue
             if not _is_followup_review_scope(dict(fm or {}), False):
                 continue
-            v6_key = entry.v6_key
-            if path.name in carried or (v6_key and f"spec-{v6_key}.md" in carried):
+            if path.name in carried:
                 continue
             findings.append(
                 {
@@ -5044,12 +5000,12 @@ def resolve_source_spec(
 ) -> SourceSpecResolution:
     """Resolve a deferred-work ``source_spec`` at HEAD.
 
-    Tries the repo root first (paths already recorded as repo-relative, e.g.
-    ``_bmad-output/projects/<slug>/planning-artifacts/specs/...``), then the
-    owning project's directory (project-relative paths such as
-    ``planning-artifacts/specs/...``). A resolver miss without project
-    context is ``NOT_LOCATED``, not ``ABSENT`` -- a failed lookup is not
-    evidence the spec file is missing (Story 21.5).
+    Tries the repo root first (a path recorded relative to the checkout: a
+    plan's path under the planning store), then the owning project's
+    initiative folder (a path recorded relative to it, such as
+    ``tickets/epic-<slug>/tickets/story-<slug>-plan.md``). A resolver miss
+    without project context is ``NOT_LOCATED``, not ``ABSENT`` -- a failed
+    lookup is not evidence the file is missing (Story 21.5).
     """
     normalized = _normalize_source_spec_path(raw)
     if not normalized:
@@ -5080,12 +5036,12 @@ def resolve_source_spec(
         )
 
     if project:
-        project_candidate = repo_root / "_bmad-output" / "projects" / project / normalized
-        if _is_file(project_candidate):
+        initiative_candidate = repo_root / store.initiative_rel(project) / normalized
+        if _is_file(initiative_candidate):
             return SourceSpecResolution(
                 status=SourceSpecResolutionStatus.PRESENT,
-                resolved_path=project_candidate.resolve(),
-                resolution_basis="project_root",
+                resolved_path=initiative_candidate.resolve(),
+                resolution_basis="initiative_folder",
                 normalized=normalized,
             )
         return SourceSpecResolution(
@@ -5672,14 +5628,12 @@ _PATH_TOKEN_RE = re.compile(r"`([\w][\w./-]*(?:\.[A-Za-z0-9]+|/[\w.-]+))(?::\d+)
 #: makes a "not skipped" verdict mean "this code moved" instead of "this
 #: token was never a path".
 #:
-#: `db` and `jsonl` name real artifacts here (`cf_atlas.db`,
+#: `db` and `jsonl` name real artifacts here (`conda_forge_atlas.db`,
 #: `journal.jsonl`) that are gitignored runtime state rather than tracked
 #: files, so the meta-test cannot see them; they are listed deliberately.
 #: `csv`, `j2`, `mjs`, `patch` and `tpl` were added BY that meta-test on its
 #: first run -- a hand-written list omits the rarest thing, which is the
-#: whole reason the guard exists. It did so again for `gz`: a ledger row
-#: cites `v7-governed.json.gz`, the tracked cutover-parity fixture of
-#: `tests/fixtures/spec_surface_cutover/` (doctor Story 83.4), by its basename.
+#: whole reason the guard exists. It did so again for `gz`.
 _PATH_EXTENSIONS = frozenset(
     {
         "bat",

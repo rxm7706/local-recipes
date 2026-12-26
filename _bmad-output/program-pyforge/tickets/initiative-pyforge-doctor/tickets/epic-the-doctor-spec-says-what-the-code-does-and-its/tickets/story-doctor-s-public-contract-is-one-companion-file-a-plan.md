@@ -12,12 +12,11 @@ followup_review_recommended: false
 declared_low_risk: false
 flag-exempt: docs-only   # prose and planning artifacts only; the capabilities it writes down are existing code (spec-feature-flag-governance Q2; roster list)
 surface:
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
   - 'src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -31,7 +30,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** Decision D1: the station records its public contract in contract.md beside SPEC.md, and a meta-test in its own tests/meta fails when the code has a verb, flag, MCP tool, flag key, environment variable or diagnostic the file lacks.
+**Problem:** Decision D1: the station records its public contract in contract.md beside the initiative ticket, and a meta-test in its own tests/meta fails when the code has a verb, flag, MCP tool, flag key, environment variable or diagnostic the file lacks.
 
 **Approach:** Hand-written contract.md (no generator, no CLI verb) with the thirteen sections the acceptance names; a live-tree meta-test compares it with the code both ways. A new computed `check=` site must be added to the table or the test fails, so 'every diagnostic' holds without refactoring 19 call sites. `companions: contract.md` enters the Spec frontmatter in Story 57.3's re-derive.
 
@@ -51,7 +50,7 @@ Type / Effort / Deps: feature / L / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5.
 
 **Never:**
 - Never generate contract.md or add a CLI verb for it; never change a source to fit the table.
-- Never hand-edit `SPEC.md` (memlog, then `bmad-spec` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
+- Never hand-edit the initiative ticket (memlog, then `bmad-agent-po` or the anchored script render with both self-validate passes logged); never append a `Surface reconcile` line to another Spec's memlog or run `spec_surface_check.py --write-baseline` (Story 58.4 stamps every Spec once, last on the branch); never add new behaviour or a kill switch beyond this story's capability text (operator ruling of 2026-11-10: each gap is a deferred-work row).
 
 ## Acceptance Criteria
 
@@ -162,8 +161,8 @@ An independent reviewer failed the first attempt. Each finding, and what the fix
    `__main__._run_check`'s `engines_name`, and board.py `_gather_chain_layers_audit`'s loop-bound `check`; 6 + 1 + 5 +
    4 + 1 + 1 + 1 = 19. The Notes' "six pyforge.core modules" is eight in the code (`verdict`, `report`, `hooks`,
    `landing_evidence`, `published_loop`, `roster`, `cutover_root`, `flags`). The AC4 command is unchanged (no oracle
-   fault); the station Spec's own wording is corrected at Story 57.3's re-derive, by memlog and `bmad-spec`, never a
-   hand edit of `SPEC.md`.
+   fault); the station Spec's own wording is corrected at Story 57.3's re-derive, by memlog and `bmad-agent-po`, never a
+   hand edit of the initiative ticket.
 
 ## Review findings (build, round 2, 2026-11-11)
 
@@ -228,7 +227,7 @@ An independent reviewer failed the round-1 fix. Each finding, and what this roun
    pass-throughs in status_body_consistency.py, warden's `check.name`, `__main__._gather_engines`'s `name`, and
    board.py `_gather_chain_layers_audit`'s loop-bound `check`; 6 + 1 + 5 + 4 + 1 + 1 + 1 = 19. AC4's Expected text
    and the Notes line are read through this correction; the station Spec's wording is corrected at Story 57.3's
-   re-derive, by memlog and `bmad-spec`, never a hand edit of `SPEC.md`.
+   re-derive, by memlog and `bmad-agent-po`, never a hand edit of the initiative ticket.
 
 contract.md's reading rules (§ the code side, *Environment variables*, *Check codes*, *Computed check sites*) and
 the test module's docstring now state exactly these rules.
@@ -295,7 +294,7 @@ contract.md's reading rules (§ the code side: *Feature-flag keys*, *Environment
 *Computed check sites*; § Feature-flag keys) and the test module's docstring state exactly these rules. The module
 now holds 99 tests (62 before this round).
 
-## Criteria from v6 epics.md (Story 57.2)
+## Criteria (Story 57.2)
 
 As the rebuilder who must know everything Doctor exposes and reads,
 I want Doctor's public contract written once, in `contract.md` beside the Spec, with a meta-test that reds what it lacks,
@@ -304,13 +303,12 @@ So that a rebuild has one list of verbs, flags, MCP tools, environment variables
 **Type:** feature • **Effort:** L • **Deps:** S-56.1, S-56.2, S-56.3, S-56.4, S-56.5 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-97 (minted 2026-11-10); FR-28 ← DOCTOR-CAP-97; AD-1, AD-2, AD-3, AD-5
 **Flag:** `flag-exempt: docs-only` (prose and planning artifacts only; the capabilities it writes down are existing code (spec-feature-flag-governance Q2; roster list))
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`, `src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py`
-**Spec:** `planning-artifacts/specs/spec-57-2-doctor-s-public-contract-is-one-companion-file-and-a-meta-test-reds-what-it-lacks.md`
 **Given** no Spec names Doctor's MCP tools, the sources dispatcher, its import closure, the inputs each source reads, or which capability governs each source (audit MUST 3, SHOULD bridges)
 **When** `contract.md` lists every section decision D1 names plus inputs and bridges, and `tests/meta/test_public_contract.py` reads the code's parsers, DISPATCH, the Source enum, the check codes, the environment reads, the exit constants and django-doctor's MCP tool constants
 **Then** a code entry the file lacks and a file entry the code lacks each fail the test, on the live tree and on synthetic input (8 or more mutation cases), and the 19 computed `check=` sites and the one computed environment read equal the `## Computed check sites` table
 **And** the meta-test is a live-tree module (it reads the Spec folder and django-doctor); `lint-types`, `pyforge-doctor-test` and the flag gate stay green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-28` (FR-28). Restored `DOCTOR-REQ-28` on `archive-v6/epics.md` line 3801: Story 57.2's `FR/AD` line names `FR-28`.
+The entry covers `DOCTOR-REQ-28` (FR-28).

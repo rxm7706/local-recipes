@@ -11,4 +11,3 @@ On Python 3.14 multiprocessing defaults to forkserver and fails without a `__mai
 
 **How to apply:** Keep the Popen handles in a list and terminate them in a finally block.
 
-**Source:** archive/.claude/memory/feedback/traps-met-rebalancing-herald-s-live-shards-and-fixing-its-pa.md item (8)

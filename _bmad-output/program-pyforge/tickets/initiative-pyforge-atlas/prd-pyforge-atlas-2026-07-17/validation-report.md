@@ -1,7 +1,6 @@
-# Validation Report — cf_atlas Kedro/Dagster/DuckDB Migration PRD
+# Validation Report — conda_forge_atlas Kedro/Dagster/DuckDB Migration PRD
 
-- **PRD:** `_bmad-output/planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md`
-- **Rubric:** `.claude/skills/bmad-prd/assets/prd-validation-checklist.md`
+- **Rubric:** `.claude/skills/bmad-agent-pm/assets/prd-validation-checklist.md`
 - **Run at:** 2026-07-17T02:15:00Z (headless; browser-open skipped)
 - **Grade:** Good — *as-reviewed the strict rule gave Fair (2 distinct High
   findings, 0 Critical, no thin/broken dimensions); every finding from both
@@ -20,15 +19,6 @@ preamble promising per-FR testability a third of the FRs didn't carry, an
 adjective-bar metric — plus dangling references (Q5, the trendshift index
 entry).
 
-The adversarial cross-check against spec v5.6 materially sharpened the
-picture: FR substance, story arithmetic (32), the five attended events, the
-six verify gates, Q-defaults, and the § 12 boundary all verify clean (no
-scope drift in either direction), but it caught a fabricated headline
-population figure ("~29,000 feedstocks"), an SM coverage hole (the Universal
-SBOM family FR-13/16/17 and AC-3's orchestration substance had no validating
-metric), an unreconciled `bmad-switch` project-slug hazard the repo documents
-as an artifact-overwrite near-miss, and three dropped spec § 2 obligations
-(TEA/atdd fixtures, CIS two-spine before frontend, § 2.1 agent-legibility).
 All findings from both reviewers were applied directly to the PRD in this
 run; none required re-elicitation.
 
@@ -71,10 +61,6 @@ artifacts; the bar covers all 28.
 Fix applied: SM-11 (SBOM intake) and SM-12 (orchestration operations, AC-3)
 added; § 7 preamble discloses they extend the spec's AC list.
 
-**[Adversarial F3]** — `bmad-switch` slug never reconciled: spec § 2.5/§ 14 say `local-recipes`, the intake created `pyforge-atlas`; CLAUDE.md documents this desync as an artifact-overwrite near-miss.
-Fix applied: § 6.2 now names `scripts/bmad-switch pyforge-atlas`
-as the loop precondition, explicitly superseding the spec literal; recorded
-as § 9.11 and in the Assumptions Index.
 
 **[Adversarial F4]** — Three spec § 2 obligations dropped, not compressed: TEA `atdd` red-phase fixtures (Wave B), CIS two-spine `DESIGN.md`+`EXPERIENCE.md` before frontend (Waves D/G), § 2.1 agent-legibility for dashboards.
 Fix applied: TEA/atdd + per-wave operating loop added to § 6.2; CIS two-spine

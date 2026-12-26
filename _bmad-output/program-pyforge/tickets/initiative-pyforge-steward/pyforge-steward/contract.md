@@ -1,6 +1,6 @@
 # Public contract — Steward
 
-Companion to `SPEC.md` (STEWRD-CAP-179, ready 2026-11-10; FR-53; canopy:AD-7, the CLI is the sole public contract; decision
+Companion to the initiative ticket (STEWRD-CAP-179, ready 2026-11-10; FR-53; canopy:AD-7, the CLI is the sole public contract; decision
 D1 of 2026-11-10: hand-written tables, no generator). It records everything steward serves to a caller and everything
 it needs from the tree: every CLI verb path and flag, the verbs it has retired, the MCP tools and targets of the steward
 face, every feature-flag key steward reads or owns, every environment variable it reads, every exit code it defines,
@@ -29,9 +29,9 @@ the code side and fails, naming the family and the item, when the code has an it
 - **MCP names:** the `*_TOOL` constants of django-steward's `mcp_asgi.py`, and the `STEWARD_DUTIES` keys and the
   `StationVerb("steward", ...)` row of django-pyforge's `station_cli.py`, read with `ast`, never imported.
 
-The other way, it fails when this file or `SPEC.md` names a steward verb path in a code span that is neither in the
+The other way, it fails when this file or the initiative ticket names a steward verb path in a code span that is neither in the
 parser nor in *Retired verbs* below, or when a retired verb is in the parser again, and when a row under any `##`
-heading below that holds a table names no capability (a bare `CAP-n` must be defined in `SPEC.md`).
+heading below that holds a table names no capability (a bare `CAP-n` must be defined in the initiative ticket).
 
 Environment reads and flag keys built by concatenation or held in a value passed in at run time are out of an AST
 scan's reach: a name assembled from pieces (`"STEWARD_" + name`), a mapping handed to a function as a parameter, or a
@@ -148,7 +148,7 @@ root. `main()` is the sole owner of the exit code (canopy:AD-8): a duty returns 
 
 ## Retired verbs
 
-A retired verb is a usage error (exit 2). This file and `SPEC.md` may name these and no other verb the parser lacks.
+A retired verb is a usage error (exit 2). This file and the initiative ticket may name these and no other verb the parser lacks.
 
 | Verb path | Retired | Now | Capability |
 |---|---|---|---|
@@ -404,7 +404,6 @@ relative to the repository root, which `repo_root()` finds by walking up to the 
 | The `[dashboard]` extra (Django, Channels, daphne): only `pyforge.steward.dashboard` imports it, and the base package runs its CLI without it | the host and django-atlas | STEWRD-CAP-109, STEWRD-CAP-115 |
 | `docs/governance/machine-readiness.yaml` and its schema `docs/governance/machine-readiness.schema.json` (`$id: urn:local-recipes:governance:machine-readiness`): the profiles and checks; a requirement is a row, and only a new kind of probe is code. `tests/meta/test_machine_readiness_data.py` holds the file to the schema, to `pixi.toml`'s environments, to the realization register and to the files its floors are declared in. Also read: `pixi.lock` (which platforms carry an environment) and `.pixi/envs/<name>/conda-meta/pixi` (whether it is materialized) | `steward init`; `steward validate-fast` and `steward initrepo` take their prerequisites from its `desktop` software rows | STEWRD-CAP-183 |
 | What `steward init` shells, all read-only: each tool row's version command (`pixi --version`, `git --version`, `gh --version`, `kind version`, …); `git config --get` and `git rev-parse --git-common-dir`; `gh auth status` and `gh api rate_limit`, `bmad-drift-check` and `marshal seed check --json` through `session.py`, the last two with `pixi run --as-is`; the realization register's probes through `estate_realize.run_probe` (`pixi run --as-is -x`); `pixi project export conda-environment -e build` through `provision.py`; each `command` row as `pixi run --as-is -x -e <env> …` (the station CLIs, `warden scan --self-check`, `pyforge mason --format json self-check`, `pyforge steward estate status`, `python scripts/scribe_pg.py status`, `kubectl`, `helm template`, `pyforge steward deploy nic validate`); and with `--deep` only, `<engine> run --rm --platform linux/amd64 busybox true`, `kubectl cluster-info`, `crc status` and `oc whoami` | `steward init` | STEWRD-CAP-183, STEWRD-CAP-162, STEWRD-CAP-167, STEWRD-CAP-3 |
-| Tracked files it reads: `pixi.toml`, `environment.yaml`, `docs/governance/ci-surfaces.yaml`, `docs/governance/pin-policy.yaml`, `docs/governance/realization-register.yaml`, `docs/governance/preflight-budgets.toml`, `docs/foundry/capability-ledger.yaml`, `docs/foundry/frames/`, `docs/foundry/marketplace/`, `.github/workflows/*.yml`, `_bmad/_config/manifest.yaml`, `skills-lock.json`, `docs/governance/bmad-module-set.toml` and `.agents/skills/bmod-core-tools/bmod.toml` (the estate plan's BMAD table and realize's BMAD row, STEWRD-CAP-196), every station's `planning-artifacts/sprint-status-ledger.yaml` and `epics.md`, `.steward/keys-inventory.yaml`, and this Spec's `install-class-playbook.md` and `install-matrix.md` | the duties that name them | STEWRD-CAP-166, STEWRD-CAP-167, STEWRD-CAP-175, spec-python-foundry-cutover:CUTOVR-CAP-9, CAP-123, CAP-169, CAP-159, CUTOVR-CAP-10, CAP-146, CUTOVR-CAP-1, CAP-27 |
 | `docs/governance/machine-baseline.toml`: the policy of the machine baseline (the settings and allowlist files of each harness to read, relative to the home folder or the checkout; the allows the repository forbids, each naming where it forbids them; the guards each machine needs). Read-only to the check; the files it names are the user's own, and only `steward setup` with the flag on, and never under `--dry-run`, writes one (Claude Code's user settings, the documented `attribution` key). `tests/meta/test_machine_baseline_policy.py` holds each forbidden allow's source to a roster `session_denials` row, an AGENTS.md phrase, a team-memory record or an entry of the checked-in settings | `steward session check` (the three machine-baseline rows), `steward setup` | STEWRD-CAP-203 |
 | Local state under `.steward/` (gitignored, all but the tracked `keys-inventory.yaml`): the preflight journals `preflight-runs.jsonl` and `preflight-skips.log`, `estate-refresh/` journals, `ci-vars.json`, `ci-status.json`, the workspace bookkeeping, `keys-exec.log` | the duties that write them | STEWRD-CAP-159, STEWRD-CAP-156, STEWRD-CAP-167, STEWRD-CAP-166, STEWRD-CAP-104, STEWRD-CAP-164 |
 

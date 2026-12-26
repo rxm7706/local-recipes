@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,4 +10,4 @@ covers = ["MASON-CAP-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-1-the-fleet-picture-attention-test-stubs-the-ci-pause-probe"
+ledger_key = "31-1-the-fleet-picture-attention-test-stubs-the-ci-pause-probe"

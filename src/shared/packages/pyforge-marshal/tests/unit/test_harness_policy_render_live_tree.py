@@ -42,7 +42,7 @@ def test_conventional_project_policy_path_lands_on_the_repo_root(tmp_path):
 def test_cli_refuses_to_write_the_harness_policy_while_the_loop_homes_are_parked(tmp_path, capsys):
     """Story 139.7 (MARSHL-CAP-309): no verb writes a bmad-loop
     policy while the loop homes are parked. `marshal config --project
-    pyforge-marshal --write-harness-policy <home>` refuses with MRS-SPIN-019 and
+    pyforge-marshal --write-harness-policy <home>` refuses with MRS-LOOP-019 and
     marshal's usage exit, and writes nothing."""
     from pyforge.marshal.cli.main import main
     from pyforge.marshal.core.verdict import EXIT_USAGE
@@ -50,7 +50,7 @@ def test_cli_refuses_to_write_the_harness_policy_while_the_loop_homes_are_parked
     rc = main(["config", "--project", "pyforge-marshal", "--write-harness-policy", str(tmp_path), "--format", "json"])
     captured = capsys.readouterr()
     assert rc == EXIT_USAGE
-    assert captured.err.startswith("marshal config: MRS-SPIN-019 ")
+    assert captured.err.startswith("marshal config: MRS-LOOP-019 ")
     assert not (tmp_path / ".bmad-loop").exists()
 
 
@@ -62,7 +62,7 @@ def test_cli_writes_the_harness_policy_via_the_convention_layer_once_unparked(tm
     from pyforge.marshal.cli.main import main
     from pyforge.marshal.core import status as status_core
 
-    monkeypatch.setattr(status_core, "LOOP_HOMES_PARKED", False)
+    monkeypatch.setattr(status_core, "TICKET_MODE_VERIFIED", True)
     rc = main(
         [
             "config",

@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
 deferred: []
@@ -46,7 +45,7 @@ Rows: 21 (8 medium, 13 low).
 
 **Always:** Keep MCP tool bodies to their two shapes and `mcp/server.py`'s lazy fastmcp import. Run any process through `pyforge.core.process`. Keep semantic-layer reads pure Ibis (FR-8). Give the e2e suite its real Chromium, as the CI lane provisions it. Fix each defect where the shipped behaviour lives now and pin it with a test that fails without the fix. A re-ingested twin closes with the row it repeats, citing the same fix.
 
-**Never:** Never import `subprocess`, `sqlite3`, Dagster or `kedro-mcp` under `src/pyforge/atlas` outside the sanctioned seams (AD-1, AD-4). Never load a CDN script into the portal chrome. Never read the gitignored Tier-3 `sprint-status.yaml` from a test. Never close a row without a landed fix and a cited `verified:` line (no blanket closure).
+**Never:** Never import `subprocess`, `sqlite3`, Dagster or `kedro-mcp` under `src/pyforge/atlas` outside the sanctioned seams (AD-1, AD-4). Never load a CDN script into the portal chrome. Never read the gitignored Tier-3 `tickets.toml` from a test. Never close a row without a landed fix and a cited `verified:` line (no blanket closure).
 
 </intent-contract>
 
@@ -97,11 +96,10 @@ Minted 2026-10-03 from the operator's Phase 4+5 ruling (open medium and low defe
 
 - 2026-10-04, landing regression (hotfix): Story 27.3's `dashboard/scan_submit.py` shelled `env-inspect` through `-e local-recipes`. Steward's `test_no_station_assumes_local_recipes.py` refuses that, because only `pyforge-guild` exists at runtime (spec-pyforge-steward:STEWRD-CAP-152). The PR's CI never ran `steward-test`, since 27.3 touched no steward path, so the violation reached main. Atlas 27.4's PR surfaced it. Fixed: `env-inspect` runs `.claude/scripts/conda-forge-expert/env_inspect.py` in `pyforge-guild`, which needs nothing the guild env lacks. The test `test_env_inspect_runs_in_the_guild_env_never_local_recipes` pins it.
 
-## Criteria from v6 epics.md (Story 27.3)
+## Criteria (Story 27.3)
 
 **Type:** fix • **Effort:** L • **Deps:** S-26.1 • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • AD-1, AD-4, AD-7, AD-8, AD-17
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/query_plane_boot.py`, `src/shared/packages/pyforge-atlas/tests/query_plane/`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/` (`app.py`, `data.py`, `factory_status.py`, `__init__.py`), `src/shared/packages/pyforge-atlas/src/pyforge/atlas/semantic/`, `src/shared/packages/pyforge-atlas/tests/dashboard/`, `src/shared/packages/pyforge-atlas/tests/integration/dashboard/`, `src/shared/packages/pyforge-atlas/tests/pipelines/semantic_packages/`, `src/shared/packages/pyforge-atlas/README.md`, `src/shared/packages/django-pyforge/` (`base.html` and a vendored htmx static file), the atlas deferred-work ledger
-**Spec:** `planning-artifacts/specs/spec-27-3-the-read-surfaces-render-what-design-specifies-on-real-data.md`
 **Given** the 21 open rows against the query plane, the dashboard, the semantic layer and the portal chrome
 **When** the story lands
 **Then** the yielded plane raises a typed error, the parity gate covers NULL, date, timestamp, decimal and blob values, every page renders its declared DESIGN.md controls, the scan pages run a scan through `pyforge.core.process`, and the e2e suite passes against fixture data with navigation and main landmarks

@@ -11,4 +11,3 @@ metadata:
 
 **How to apply:** Resolve `git rev-parse HEAD` before querying runs.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (9)

@@ -6,7 +6,7 @@ wave: H
 title: Wave H — The AI Software Factory & Karpathy Wiki
 stories: 4
 date: 2026-08-02
-basis: reconstructed from tracked evidence (epics.md, sprint-status.yaml,
+basis: reconstructed from tracked evidence (tickets.toml, tickets.toml,
   deferred-work-ledger.md DW-H1..DW-H4, PRs #99/#100/#101/#102, CFE Rule-2 retro PR #103)
 ---
 

@@ -52,4 +52,4 @@ Each station keeps one chain: a new folder needs an exemption, a requirement cit
 ## Notes
 
 - Decision: 2026-12-19 — operator ruling (dx), 'Guild epics per Spec (Recommended)': one epic for each guild Spec, each entry naming the station Story that built the mechanism, each entry's plan citing that Story's plan as evidence and moved to done through `tickets.py mark`.
-- Evidence: the 14 entries read the stations' archived `epics.md` `FR/AD:` lines (each names the guild capability its Story realizes) and the stations' done plans.
+- Evidence: the 14 entries read the stations' `tickets.toml` `FR/AD:` lines (each names the guild capability its Story realizes) and the stations' done plans.

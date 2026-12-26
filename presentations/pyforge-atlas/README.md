@@ -72,4 +72,4 @@ the contract) · **II** the cast · **III** running the line · **IV** the produ
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Atlas Infographic standalone.html` | 21 numbered sections + creed · 6 acts · 3 SVG · 8 tables · facts 148/148 | as of the poster's generated stamp; page 20,608 px at 1240 px, no overflow, no remote request; Infographic Deck derived from it |
+| `PyForge Atlas Infographic standalone.html` | 21 numbered sections + creed · 6 acts · 3 SVG · 8 tables · facts 148/148 | as of the poster's generated stamp; page 20,573 px at 1240 px, no overflow, no remote request; Infographic Deck derived from it |

@@ -21,7 +21,7 @@ requirements name no capability, while FR-32..FR-41 (written later by Spec rende
 concern is the PRD's traceability, not any capability epic. Epic 110, not 109: the open draft PR #2274 claims 109.
 **HARD boundaries:**
 - Only the 31 approved arrows are added; no FR title, body or number moves.
-- No `SPEC.md` change and no detector rule change.
+- No the initiative ticket change and no detector rule change.
 
 ## Outcome
 
@@ -33,4 +33,3 @@ Minted 2026-10-25 from the station Dream's entry of the same date (FR-1..FR-31 n
 
 ## Notes
 
-- Converted from v6 `## Epic 110` (ledger key `epic-110`: done).

@@ -16,7 +16,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/dreams/pyforge-marshal.md
@@ -268,7 +267,7 @@ Review: 0 patch/defer items. followup_review_recommended: false.
 
 Residual risk: `PAUSE_ALL_CI` has no steward row (documented in spec); steward flag off yields `unknown` until operator enables `pyforge.steward.ci_pause_control`.
 
-## Criteria from v6 epics.md (Story 100.1)
+## Criteria (Story 100.1)
 
 As the operator who reads a green merge in a landing's paper trail and cannot tell a skipped gate from a passed one,
 I want each dispatch landing to record which CI surfaces were paused when it merged, in its journal, its PR body and its promotion record,
@@ -277,13 +276,12 @@ So that whoever reads the landing knows which gates did not run.
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-292 (FR-239); reads pyforge-steward:STEWRD-CAP-166 (steward Story 99.3, done); AD-4, AD-8, AD-15, AD-40, AD-71 • Dream 2026-10-12 (ci pauses at merge) and 2026-10-14 (ci pauses at merge, specced) • plan PLAN-2026-10-12 § 4.4 and § 6
 **Flag:** `pyforge.marshal.landing_ci_pauses` (OFF: no steward read, no `ci_pauses_at_merge` key, the PR body unchanged)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (`execute_dispatch_land`, after `_wait_for_landing_checks` and before `forge.merge_pr`; the PR-body line beside `_dispatch_pr_body`; the finalize argv), a new `adapters/steward_cli.py` (the only module that invokes steward), a pure envelope-to-list rule in `core/`, `core/journal.py` (the field constant), `dispatch_supervisor/__main__.py` and `cli/dispatch.py` (the outcome copies), `dispatch_land_finalize/__main__.py` (`--ci-pauses-at-merge` and the finalize record), `core/findings.py` (one WARN-class code); `src/platform/config/flags.json` and `flag-overlays.json`; marshal tests
-**Spec:** `planning-artifacts/specs/spec-100-1-a-landing-records-which-ci-surfaces-were-paused-when-it-merged.md`
 **Given** the flag on and a verified dispatch landing whose PR checks concluded green, while two pause switches are `true` and six workflows are disabled by hand
 **When** the landing merges
 **Then** it reads `pyforge steward ci status --json` once, before the merge, and journals `ci_pauses_at_merge` as `{"state": "read", "surfaces": [...], "fetched_at": ...}`: each row declared `paused-manually` and each row whose live switch is `true` and that is neither `opt-in-off` nor `retired`, sorted. The PR body gains `CI paused at merge: <ids>`, and the finalize record carries the same object. An all-live read writes `surfaces: []` and `none`. A steward that cannot be read writes `{"state": "unknown", "reason": ...}` and `unknown (<reason>)`, and the landing still merges
 **And** a failed PR-body edit is a WARN and the landing reads `LANDED`; the flag off makes no steward call and writes no key; one test file runs both flag states through `flag_states`; dropping the overdue-pause rule, the explicit empty list or the unknown path fails a named test (mutation); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-239` (FR-239). Restored: `MARSHL-REQ-239` from `archive-v6/epics.md` line 10192 (Story 100.1's `**FR/AD:**` line: `FR-239`).
+The entry covers `MARSHL-REQ-239` (FR-239).

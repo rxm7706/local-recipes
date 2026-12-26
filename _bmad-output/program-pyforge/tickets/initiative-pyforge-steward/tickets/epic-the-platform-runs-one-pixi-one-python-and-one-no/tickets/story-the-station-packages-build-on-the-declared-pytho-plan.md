@@ -26,7 +26,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/test_target_version_check_surfaces.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - pixi.toml
 warnings: []
@@ -88,7 +87,7 @@ Ledger key: `149-1-the-station-packages-build-on-the-declared-python-and-the-loc
 - `test_target_version_check_surfaces.py` seeds the host pin, the family packages and build records, and gains six cases: a build host off the declaration, a family package off it, three host specs that are not the pin (`>=3.14`, `*`, `3.14.7.*`), and a mutation that would hide a build host. 43 pass.
 - AC1: exit 0. AC2: 43 passed.
 
-## Criteria from v6 epics.md (Story 149.1)
+## Criteria (Story 149.1)
 
 As the operator of the estate,
 I want every Python in the lock, the station packages' build hosts included, to be the declared one,
@@ -97,7 +96,6 @@ So that no other Python is installed or used when pixi builds or installs an env
 **Type:** chore • **Effort:** S • **Deps:** 148.1, 148.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-*/pixi.toml` (the ten station packages), `pixi.lock`, `scripts/target_version_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_target_version_check_surfaces.py`
-**Spec:** `planning-artifacts/specs/spec-149-1-the-station-packages-build-on-the-declared-python-and-the-lock-holds-no-other.md`
 **Given** the lock keeps the ten station packages' 43 build hosts at Python 3.14.7, 3.14.8, 3.15.0 and 3.15.2, and `cpython` and `python-gil` at 3.14.7 in 76 environment-platform pairs
 **When** each package's build host pins `python = "3.14.10.*"`, and `cpython` and `python-gil` are locked once pinned and once without
 **Then** every Python record in the lock is 3.14.10, and only `cpython` and `python-gil` move in the environments

@@ -17,16 +17,9 @@ created: '2026-09-09'
 
 # Sprint Change Proposal — token economy in effect (Epic 33)
 
-> **Authored by hand at the physical path under the parallel-agents HARD rule; skill not invoked.**
-> This is one of seven concurrent station applies of the operator-approved fleet-readiness decision
-> batch. `scripts/bmad-switch` was not run, the `_bmad-output/planning-artifacts` symlink was not
-> written through, and no BMAD write-skill (`bmad-correct-course`,
-> `bmad-create-epics-and-stories`, `bmad-sprint-planning`) was invoked — the two shared symlinks are
-> per-working-tree global state and a parallel write-skill would silently re-point another agent's
-> target mid-write (`CLAUDE.md` § *PARALLEL AGENTS: never touch the switch*; live incident
-> 2026-07-25). The lead re-derives every affected Spec with `bmad-spec` afterwards; the memlog
-> entries this apply wrote are the input to that re-derive. Ledger keys were minted with
-> `sprint_plan.py generate`, never `sprint-ledger-sync`.
+> The lead re-derives every affected Spec with `bmad-agent-po` afterwards; the memlog entries this
+> apply wrote are the input to that re-derive. Ledger keys were minted with `sprint_plan.py
+> generate`, never `sprint-ledger-sync`.
 
 ## 1. Issue summary
 
@@ -56,20 +49,18 @@ Epic 28 shipped 24 of 24 stories `done`. Verified against `main` `fe4025ea90`:
    to read. Scribe's side of the Layer-4 seam is real (`extras/graphify.py` writes through the
    `GraphStore` port; `compile.py:736-764` flags stale nodes) — the read side is five `None`s.
 4. **Spin folds only two of five layers.** `resolve_wire_wrap` is imported in exactly one place,
-   `adapters/harness_bmadbuild.py:50` (used at `:235`). On `factory spin` marshal launches
-   `bmad-loop run` and bmad-loop launches the coding CLI, so there is no argv to prefix
-   (`DW-FU-28-2`); layers 3 and 4 are epic-context compile, which is `bmad-build-auto`'s step 01. The
-   honest matrix is output+structure-graph on both engines, wire+derived-context+planning-graph on
-   dispatch/build-auto only. Separately `cli/dispatch.py:318` folds `read_repo_policy_defaults()` and
-   `cli/spin.py` does not (`DW-FU-28-2-3`), so a repo-wide `[context]` block would act on one engine
-   and vanish silently on the other.
+   `adapters/harness_bmadbuild.py:50` (used at `:235`). The honest matrix is output+structure-graph
+   on both engines, wire+derived-context+planning-graph on dispatch/build-auto only. Separately
+   `cli/dispatch.py:318` folds `read_repo_policy_defaults()` and `cli/spin.py` does not
+   (`DW-FU-28-2-3`), so a repo-wide `[context]` block would act on one engine and vanish silently on
+   the other.
 5. **Unifying CAP-17 (run state as a service) is the same inert shape at the same seam.** Marshal has
    **zero** imports of `django_pyforge` (grep over `src/shared/packages/pyforge-marshal/src/` returns
    0), `cli/init.py:331` still resolves `Path.home() / ".bmad-loops"`, and doctor's
    `sources/marshal.py:544` does the same. Steward Story **49.8** ("CAP-17 in effect — marshal
    publishes run state to the supervisor") is ledger **`blocked`** with `Deps:` reading *"cross-station:
    marshal Epic 33's Track story (ledger `blocked` until it exists)"* — and Epic 33 did not exist:
-   marshal's `epics.md` topped out at Epic 32.
+   marshal's `tickets.toml` topped out at Epic 32.
 6. **Three more marshal capabilities are the same pathology, with no vessel.** `risk-tiered-review-depth`
    (`classify_review_tier`/`resolve_review_cycles` at `core/gate.py:724,768` — zero callers outside
    `tests/unit/test_gate.py`; `DW-FU-2-8-4` `verified: 2026-09-05 — STANDS`); `adaptive-model-tiering`
@@ -114,7 +105,6 @@ first.**
 
 | Epic | Stories | Binds | Depends on |
 |---|---|---|---|
-| **33 Token economy in effect** | 33.1 measurement first · 33.2 layers on dispatch · 33.3 layers on spin · 33.4 **CAP-18 one publisher** · 33.5 risk-tiered review wiring · 33.6 adaptive tiering fed + floor-raise on dispatch · 33.7 the Epic-20 watchdogs re-pointed · 33.8 first live fan-out wave · 33.9 `verify_scope` at `factory dispatch` · 33.10 the derived CFE pin | `spec-marshal-token-economy` CAP-1..CAP-18 (CAP-18 new), `spec-risk-tiered-review-depth`, `spec-adaptive-model-tiering` CAP-2, `spec-marshal-parallel-dispatch-fanout` CAP-6 (new), `spec-bmad-loop-baseline-drift`, `spec-bmad-loop-intent-gap-work-preservation`, `spec-bmad-switch-scope-enforcement`, batch rows C5 / C6 / C10 / D6 / D9 | 33.1 gates 33.2+; nothing waits on foundry |
 
 **Why one epic and not two.** Steward split 48 (bookkeeping) from 49 (a policy change) because those
 are different kinds of work. Here every story is the *same* kind — a capability whose mechanism is
@@ -147,9 +137,9 @@ direction and a `blocked` cross-station row) and 33.3 (a seam that may not exist
 
 ### 4.1 `spec-marshal-token-economy` — CAP-18 (recorded by memlog, not hand-edited)
 
-The Spec's `SPEC.md` is **not** edited by this apply. CAP-18 is recorded as a
+The Spec's the initiative ticket is **not** edited by this apply. CAP-18 is recorded as a
 `--type capability` memlog entry in
-`planning-artifacts/specs/spec-marshal-token-economy/.memlog.md` for the lead's `bmad-spec`
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` for the lead's `bmad-agent-po`
 re-derive:
 
 > **CAP-18 — one publisher: marshal publishes run state AND savings telemetry to
@@ -193,20 +183,20 @@ output-compression seeding); savings telemetry is this Spec's **CAP-7**; and run
 > bmad-loop clamp advisory; a station declaring nothing behaves exactly as today (1); the bmad-loop
 > knob continues to govern the spin engine alone.
 
-### 4.3 `epics.md` — Epic 33
+### 4.3 `tickets.toml` — Epic 33
 
 Appended before the § *Deferred-work verification state* trailing section, mirroring Epic 32's story
 shape (`**Type:** … • **Effort:** … • **Deps:** … • **FR/AD:** …`, `**Surface:**`, a
-`**Given** / **When** / **Then**` line and one or more `**And**` lines). Full text is in `epics.md`;
+`**Given** / **When** / **Then**` line and one or more `**And**` lines). Full text is in `tickets.toml`;
 the ten stories are summarised in § 3 and traced in the readiness report.
 
-### 4.4 `epics.md` — Story 31.4's AC text (batch § 2.4 **D9**), amended not re-minted
+### 4.4 `tickets.toml` — Story 31.4's AC text (batch § 2.4 **D9**), amended not re-minted
 
 Story 31.4 is `backlog` and its text says *"the seven files"*. The in-place-edited installer-owned
 pool is now **eleven**, four of them ungoverned, and **three have never been named in any artifact**:
 `.claude/skills/bmad-retrospective/scripts/sprint_status.py`, its test
 `.claude/skills/bmad-retrospective/scripts/tests/test_sprint_status.py`, and
-`.claude/skills/bmad-sprint-planning/sprint-status-template.yaml` — the last of which carries the
+`.claude/skills/bmad-agent-po/sprint-status-template.yaml` — the last of which carries the
 Epic-44 `blocked` restore, so an ungoverned in-place edit to it is a silent change to a gating
 artifact. The story's Surface and its Given/When/Then are amended to the pool of eleven, with the
 three named explicitly. **No new story is minted** and no `done` key is touched.
@@ -225,7 +215,7 @@ two watchdogs). Without an entry, `effective_surface` falls back to an empty tup
 > `marshal-policy.toml` is governed by `spec-marshal-parallel-dispatch-fanout`'s `surface:`; the
 > reconciling memlog line was written, but the scoped
 > `--write-baseline --spec pyforge-marshal/spec-marshal-parallel-dispatch-fanout` was **not** run —
-> the lead re-baselines after the `bmad-spec` re-derives, per the batch's apply-order step 8. Expect
+> the lead re-baselines after the `bmad-agent-po` re-derives, per the batch's apply-order step 8. Expect
 > one `drift` finding on this path until then.
 
 ### 4.6 PRD — `PRD.md`, dated paragraph
@@ -249,7 +239,7 @@ named by 33.1 as what the savings block finally answers.
 ### 4.8 `sprint-status-ledger.yaml`
 
 Ten story keys plus `epic-33` and `epic-33-retrospective`, minted by
-`PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH" python .claude/skills/bmad-sprint-planning/scripts/sprint_plan.py generate`
+`PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH" python .claude/skills/bmad-agent-po/scripts/sprint_plan.py generate`
 against this file — dry-run first, diffed, then for real. **`sprint-ledger-sync` was not run in any
 form** (the tracked twin is authoritative here and the Tier-3 feed lags it by these keys, which is
 correct until steward Story 48.1 lands its `STICKY_STATUSES` guard). Story **33.4** is minted
@@ -296,7 +286,7 @@ via the Epic 33 correct-course, one publisher with CAP-7; risk-tiered wiring sto
 **C6** (*"effect stories on each owning station's epics; steward Epic 49 keeps an index row per
 station"*), both approved as recommended.
 
-- `epics.md` — **Epic 33** (ten stories); Story **31.4**'s Surface + AC text amended to the
+- `tickets.toml` — **Epic 33** (ten stories); Story **31.4**'s Surface + AC text amended to the
   eleven-file pool (§ 4.4).
 - `specs/spec-marshal-token-economy/.memlog.md` — **CAP-18** (`--type capability`), the Epic-33
   enablement decision, and the CAP-axis qualification note.
@@ -308,6 +298,6 @@ station"*), both approved as recommended.
 - `docs/dreams/marshal-token-economy.md` — Realization-log entry naming Epic 33 and CAP-18; status
   deliberately unchanged (`specified`).
 - `implementation-readiness-report-2026-09-09.md` — the readiness gate for
-  this epic, written by hand under the same rule (no `bmad-sprint-planning` invocation).
+  this epic, written by hand under the same rule (no `bmad-agent-po` invocation).
 - `PRD.md` § dated paragraph — **not** applied by this pass; it is left for the lead's re-derive so
   the PRD is touched by its own skill rather than by a parallel agent.

@@ -57,4 +57,3 @@ Minted 2026-10-04 from the station Dream's entry of the same date (later): a han
 
 ## Notes
 
-- Converted from v6 `## Epic 87` (ledger key `epic-87`: done).

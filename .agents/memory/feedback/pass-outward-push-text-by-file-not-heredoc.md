@@ -11,4 +11,3 @@ The session hook reads heredoc text: a capture or commit message containing the 
 
 **How to apply:** Use -F/--file forms for long messages.
 
-**Source:** archive/.claude/memory/feedback/traps-met-declaring-the-estate-s-python-once-and-moving-pixi.md item (12)

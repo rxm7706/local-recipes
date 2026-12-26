@@ -750,12 +750,12 @@ def dispatch_policy_path(slug: str, repo_root: Path) -> Path:
     folder, ``pyforge.core.planning_store.initiative_dir`` (marshal Story 139.2, by the rule Story 139.8's
     ``cli.config.conventional_project_policy_path`` names). That function resolves its own root from where marshal is
     installed or invoked; the supervisor and the landing pass the checkout they run on, so the rule is applied to
-    ``repo_root`` here. A slug that names no station keeps its folder under ``_bmad-output/projects/``."""
+    ``repo_root`` here. A slug that names no station has its folder under ``_bmad-output/projects/``."""
     root = dispatch_core.canonical_repo_root(repo_root)
     try:
         return planning_store.initiative_dir(root, slug) / POLICY_BASENAME
     except planning_store.PlanningStoreError:
-        return root / "_bmad-output" / "projects" / slug / "planning-artifacts" / POLICY_BASENAME
+        return root / "_bmad-output" / "projects" / slug / POLICY_BASENAME
 
 
 def compose_dispatch_policy(slug: str, repo_root: Path) -> EffectivePolicy:
@@ -798,7 +798,7 @@ def resolve_spec_text_for_story(
 
 def _ticket_file_name(repo_root: Path, project_slug: str, story_key: StoryKey, worktree: Path) -> str | None:
     """The name of the file ``resolve_spec_text_for_story`` reads in the worktree of a ticket, ``None`` for a story of
-    a checkout from before the move (marshal Story 142.4)."""
+    a project with no ticket breakdown (marshal Story 142.4)."""
     if dispatch_core.ticket_initiative(repo_root, project_slug) is None:
         return None
     path = dispatch_core.ticket_plan_path(worktree, project_slug, render_feed_key(story_key))

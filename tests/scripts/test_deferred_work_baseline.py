@@ -10,7 +10,7 @@ own S-13.1 scoped-baseline-stamping test shape (that file's
 ``test_spec_given_without_write_baseline_is_a_usage_error``, and
 ``test_bare_invocation_redirects_to_the_doctor_source``) with ``--project``
 in place of ``--spec`` and per-project deferred-work.md fixtures in place of
-per-spec SPEC.md fixtures.
+that file's per-Spec ones.
 """
 from __future__ import annotations
 

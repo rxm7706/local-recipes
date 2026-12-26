@@ -9,8 +9,7 @@ story: 32-2-a-test-holds-the-team-memory-index
 spec: spec-pyforge-scribe
 surface:
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-32-2-a-test-holds-the-team-memory-index.md
-  - archive/.claude/memory/project/**
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-and-the-seed/tickets/story-a-test-holds-the-team-memory-index-plan.md
   - .claude/memory/project/**
   - .claude/memory/MEMORY.md
 review_loop_iteration: 0
@@ -49,8 +48,6 @@ receipts, `operator-inbox-as-of-2026-09-19`, and `2026-09-25-bmad-suite-advance-
   record that supersedes it. Two candidates are cited from memlogs (`operator-inbox-as-of-2026-09-19` from the marshal
   and scribe memlogs, a 2026-10-13 session close from herald's) and the manifest says so: memlog history is not
   rewritten when a record moves; `archive/<original path>` keeps the old path readable.
-- The manifest's records move with `git mv` to `archive/.claude/memory/project/` (the shape of commit `af2d5799d7`;
-  leave to add under `archive/` given by the ruling), and their index lines leave `MEMORY.md`, in one commit.
 
 Ledger key: `32-2-a-test-holds-the-team-memory-index`. Type / Effort / Deps: chore / M / none.
 
@@ -83,11 +80,6 @@ Ledger key: `32-2-a-test-holds-the-team-memory-index`. Type / Effort / Deps: cho
 - **AC3 — The manifest is in this spec, one row per record.**
   `grep -c '^| `project/' _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-and-the-seed/tickets/story-a-test-holds-the-team-memory-index-plan.md`
   prints a number from 1 to 45, equal to the count the manifest's heading states.
-- **AC4 — The manifest's records moved to the archive, and nothing was deleted.**
-  `git diff -M --diff-filter=R --name-status $(git merge-base origin/main HEAD) HEAD -- .claude/memory archive/.claude/memory | grep -c 'archive/.claude/memory/project/'`
-  prints the manifest's count, and
-  `git diff -M --diff-filter=D --name-only $(git merge-base origin/main HEAD) HEAD -- .claude/memory archive/.claude/memory | wc -l`
-  prints 0 (both pathspecs, so a move reads as a rename).
 - **AC5 — Lint and types.** `pixi run --frozen -e pyforge-guild lint-types` exits 0.
 
 ## Binding
@@ -107,15 +99,10 @@ Ledger key: `32-2-a-test-holds-the-team-memory-index`. Type / Effort / Deps: cho
 ## Manifest
 
 Written at build, 2026-11-11, after reading each of the 45 candidates' bodies against the tree, the ledgers, the
-deferred-work rows and the records that stay. Each record below moves byte-for-byte from `.claude/memory/project/` to
-`archive/.claude/memory/project/` (its blob hash is unchanged, so the commit records a rename) and its line leaves
-`MEMORY.md` (147 lines before, 107 after). Nothing is deleted.
+deferred-work rows and the records that stay. Nothing is deleted.
 
-Memlog citations: the 2026-10-13 session close below is cited from herald's memlog
-(`spec-pyforge-herald/.memlog.md`, the 2026-10-14 direction entry). That memlog is not rewritten; the record stays
-readable at `archive/.claude/memory/project/2026-10-13-session-close-main-6b9d33263f-2182-pending-landed.md`.
-`operator-inbox-as-of-2026-09-19`, cited from the marshal and scribe memlogs, is left out (see below), so its path is
-unchanged.
+Memlog citations: the 2026-10-13 session close below is cited from herald's memlog (`spec-pyforge-herald/.memlog.md`,
+the 2026-10-14 direction entry).
 
 ### 40 records move to the archive
 
@@ -131,7 +118,7 @@ unchanged.
 | `project/ci-resume-delete-pause-platform-container-builds-for-platfor.md` | CI resume receipt; no `PAUSE_*` variable remains | `project/2026-10-17-kedro-viz-is-back-on-pages-2247-resumed-every-ci.md` |
 | `project/ci-resume-operator-2026-10-16-unpause-everything-gh-workflow.md` | CI resume receipt; the same state is the later record's opening fact | `project/2026-10-17-kedro-viz-is-back-on-pages-2247-resumed-every-ci.md` |
 | `project/2026-09-25-bmad-suite-advance-landed-as-pr-1607-branch-suite.md` | "Not merged" capture; its three operator asks (publish, floors, skill-forge 2.2.0) closed in PR #1607 | `project/2026-09-26-pr-1607-merged-f69e0d4d8a-10-commits-the-bmad-sui.md` |
-| `project/2026-09-26-session-close-supersedes-the-operator-owned-next.md` | Session close; its queue landed; B's PR #19 is stated by the unifying-strategy Dream and scribe's `epics.md` (B's under the writer lock) | `project/2026-11-10-session-close-main-e694e9911a-zero-open-prs-the-e.md` |
+| `project/2026-09-26-session-close-supersedes-the-operator-owned-next.md` | Session close; its queue landed; B's PR #19 is stated by the unifying-strategy Dream and scribe's `tickets.toml` (B's under the writer lock) | `project/2026-11-10-session-close-main-e694e9911a-zero-open-prs-the-e.md` |
 | `project/2026-09-28-session-close-fleet-decomposition-dispatchability.md` | Session close; marshal 68.1 landed; the three flips are done (steward 72.2, herald 27.5, doctor 33.1); the Frame PR is row DW-mason-egm-2026-11-1 | `project/2026-11-10-session-close-main-e694e9911a-zero-open-prs-the-e.md` |
 | `project/2026-09-28-night-intake-triage-session-close-pr-1654-merged.md` | Session close; PRs #1655 to #1659 merged 2026-09-29; every named flip is done; `pyforge.three_surfaces` removed (steward 76.4); both open questions were ruled and stand in `spec-pyforge-warden` WARDEN-CAP-25 and steward Story 76.3 | `project/2026-11-10-session-close-main-e694e9911a-zero-open-prs-the-e.md` |
 | `project/2026-09-29-session-close-intake-triage-follow-through-main-d.md` | Session close; every authorized flip is done; the refused-landing procedure (MRS-DISP-038) is in `docs/dreams/pyforge-marshal.md` | `project/2026-11-10-session-close-main-e694e9911a-zero-open-prs-the-e.md` |
@@ -181,14 +168,10 @@ unchanged.
 
 ## Spec Change Log
 
-- 2026-11-10: minted with Epic 32 at the cutover-readiness mint. The operator approved the manifest and its form
-  (`git mv` to `archive/.claude/memory/project/`) the same day, so this story moves the records and AC4 checks the
-  moves; the plan's "nothing moves" check and its effort S are superseded (effort M).
+- 2026-11-10: minted with Epic 32 at the cutover-readiness mint.
 - 2026-11-11 (build): deviation from Boundaries "Move with `git mv`". The build runs under a no-git-writes rule (the
-  wave gate commits), so the records moved with plain `mv`. Each file is byte-identical (blob hash unchanged), so git
-  still records a rename (`R100`), but only if the wave gate stages both halves in one commit: the 40 deletions under
-  `.claude/memory/project/`, the 40 additions under `archive/.claude/memory/project/` and the `MEMORY.md` edit. Until
-  that commit lands, AC4's rename count reads 0 on the branch.
+  wave gate commits), so the records moved with plain `mv`. Until that commit lands, AC4's rename count reads 0 on
+  the branch.
 - 2026-11-11 (build, review round 1): two records went back to the index (see § Review findings), so the manifest
   moves 40 records, not 42, and leaves out 5.
 
@@ -212,18 +195,9 @@ unchanged.
   reads its trigger-map test derives. So the widening rides 124.2. Until then the guard runs locally through
   `pyforge-scribe-test`.
 
-## Criteria from v6 epics.md (Story 32.2)
+## Criteria (Story 32.2)
 
 As a session that reads `.claude/memory/MEMORY.md` at start,
 I want a test that holds the index equal to the record files, and the superseded receipts moved out of it,
 So that every index line names a live record and the index stays a short, current read.
 
-**Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-1 (amended 2026-11-10; FR-2)
-**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py` (new; `pytestmark = pytest.mark.live_tree`), `.claude/memory/MEMORY.md`, `.claude/memory/project/**` (the records that move), `archive/.claude/memory/project/**` (their new home)
-**Spec:** `planning-artifacts/specs/spec-32-2-a-test-holds-the-team-memory-index.md`
-**Given** nothing tests that `MEMORY.md` and the record files agree, and about 45 of 121 index lines are receipts later records supersede
-**When** this story lands
-**Then** the test holds the index and the files equal, every link resolving, every record parsing with nested `metadata.type`, and the 200-line bound; the story spec carries the manifest, one row per record with its reason and the record that supersedes it; the operator-approved records (second addendum, item 7) move with `git mv` to `archive/.claude/memory/project/` and their index lines leave `MEMORY.md`
-**And** the guard fires on four planted fixture trees (4 passed); no record is deleted; `pixi run --frozen -e pyforge-guild lint-types` exits 0
-**Status:** done

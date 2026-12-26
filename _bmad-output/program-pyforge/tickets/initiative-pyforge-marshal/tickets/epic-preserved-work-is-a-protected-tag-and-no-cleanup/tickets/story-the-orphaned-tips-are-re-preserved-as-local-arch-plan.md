@@ -104,7 +104,7 @@ Minted 2026-10-04 under the operator's ruling of the same day.
 - **Verification:** `pytest tests/scripts/test_orphan_tip_archive.py` (6 passed); `pyforge-doctor-scripts-test` (1435 passed); `pyforge-marshal-test` (12174 passed); `pyforge-deps-test` (130 passed); `lint-types` (exit 0); `python scripts/spec_surface_reconcile.py` (exit 0).
 - **Residual risks:** Operator must run dry-run against the primary clone and `--execute` locally; push remains gated on Story 87.15 and per-row review. Optional follow-up: pin archive tag names against `pyforge.core.preserve_refs` when Story 87.3 test is added.
 
-## Criteria from v6 epics.md (Story 87.16)
+## Criteria (Story 87.16)
 
 As the operator whose 2026-10-04 cleanup left 98 deleted tips, and 8 retired ones, reachable from nothing in the only clone that holds them,
 I want a tracked manifest of every orphaned tip and a local annotated archive tag for each, pushed only after review,
@@ -112,12 +112,11 @@ So that `git gc` cannot collect them while the review runs.
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234); AD-81 • **Operator-gated:** `--execute` and every push
 **Surface:** a one-off, dry-run-default script under `scripts/` and its test; a tracked manifest under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/preserve-manifests/`
-**Spec:** `planning-artifacts/specs/spec-87-16-the-orphaned-tips-are-re-preserved-as-local-archive-tags.md`
 **Given** the 2026-10-04 branch-deletion activity (`before` shas, read through an injectable reader) and Story 87.1's retirement table
 **When** the script runs dry
 **Then** the tracked manifest lists every tip reachable from no ref, with the `refs/tags/archive/heads/<branch>` tag it would write, and nothing changes
 **And** `--execute`, run by the operator, writes local annotated tags only; no row is pushed until the operator marks it reviewed and Story 87.15's gate passes it; a tip already reachable is skipped
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9641 (Story 87.16's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

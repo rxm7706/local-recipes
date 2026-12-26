@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-follow-up-review-a-landing-recommends-is-carri/tickets/story-finalize-carries-a-recommended-follow-up-review-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-follow-up-review-a-landing-recommends-is-carri/tickets/story-every-landed-follow-up-recommendation-is-backfil-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-drain-runs-the-follow-up-review-a-landed-story/tickets/story-a-follow-up-review-run-is-judged-and-landed-by-i-plan.md
@@ -68,9 +67,6 @@ operator named. The other was a meta-test exemption for the open PR's own story.
   - build `deferred_work.followup_review_candidate(spec_text, key, spec_rel)`. It returns a candidate only for a spec
     that reads `done` with the flag an explicit truthy, through the same readers the meta-test's predicate uses
     (`parse_spec_status`, `followup_review_recommended`);
-  - read the branch's `_bmad-output/projects/<slug>/planning-artifacts/deferred-work-ledger.md` in the worktree, and
-    keep the candidate only if `deferred_work.followup_review_to_promote(candidate, ledger_text)` returns it (no row
-    is headed `DW-FRR-<story>` yet, open or closed);
   - append `deferred_work.render_followup_review_entry(row, promoted_date=<today>, promoted_label=…,
     landing_evidence=…)` with `deferred_work.append_ledger_entry`. The label and evidence name the dispatch landing,
     not finalize. Then commit only that file on the branch with a `marshal:` subject that names the row id.
@@ -200,7 +196,7 @@ Verification:
 - `python scripts/spec_surface_reconcile.py` — exit 0 after memlog reconcile
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — 1 pre-existing failure (`pyforge-herald` conda run-deps vs pyproject; unrelated to this diff)
 
-## Criteria from v6 epics.md (Story 22.21)
+## Criteria (Story 22.21)
 
 As the operator who added `DW-FRR-29-2` to herald 29.2's branch by hand after its landing was refused on its own `marshal-test`,
 I want a landing whose story spec reads `done` with `followup_review_recommended: true` to write that story's `DW-FRR-<story>` row on the branch before CI sees it,
@@ -209,7 +205,6 @@ So that a story's own recommendation never reds the check that gates its landing
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-275 (FR-221; Story 66.1's carry, Story 66.2's meta-test) on MARSHL-CAP-162's dispatch landing (← spec-marshal-single-story-dispatch CAP-4; Story 22.4), ahead of MARSHL-CAP-284's check wait (Story 80.1); MARSHL-CAP-281's close (Story 73.1) unchanged • Dream 2026-10-08 (verify and landing order)
 **Flag:** none
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (`execute_dispatch_land` about :1151: the story spec it already resolves about :1249-:1258; the row is written and committed after `may_attempt_dispatch_landing` about :1392 and before the landing's push about :1401), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py` (`followup_review_candidate`, `followup_review_to_promote`, `render_followup_review_entry`, `append_ledger_entry`, reused); `dispatch_land_finalize/__main__.py`'s `_carry_followup_row` (about :177) stays as the post-merge backstop; marshal tests
-**Spec:** `planning-artifacts/specs/spec-22-21-a-story-that-recommends-a-follow-up-review-lands-with-its-row.md`
 **Given** a dispatch branch whose story spec reads `status: done` with `followup_review_recommended: true` and whose station's `deferred-work-ledger.md` heads no `DW-FRR-<story>` row, as herald 29.2's did on 2026-10-08 (PR #1912: run `pyforge-herald-20261008T043732276Z-071a3953` verified, then its landing was refused with `MRS-DISP-056` because `marshal-test` failed `tests/meta/test_followup_review_carried.py::test_no_done_and_flagged_spec_is_uncarried_across_the_eight_projects` on that spec)
 **When** `execute_dispatch_land` lands it
 **Then** before its push it appends exactly one `### DW-FRR-<story>:` row (`render_followup_review_entry`: `origin: dispatch-followup-review`, `source_spec` naming the spec, `status: open`) to the branch's ledger and commits it, so the head whose checks the landing waits on (Story 80.1) carries the row and the meta-test is green on that tree; after the merge, finalize's carry finds the row on `origin/main` and publishes nothing, leaving exactly one open row
@@ -224,6 +219,6 @@ the acceptance oracle for the full eight-station campaign. The Spec's remaining 
 supervisor) are story-level design decisions inside 22.1/22.5/22.2 respectively, not
 operator blockers.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-221` (FR-221). Restored: `MARSHL-REQ-221` from `archive-v6/epics.md` line 3891 (Story 22.21's `**FR/AD:**` line: `FR-221`).
+The entry covers `MARSHL-REQ-221` (FR-221).

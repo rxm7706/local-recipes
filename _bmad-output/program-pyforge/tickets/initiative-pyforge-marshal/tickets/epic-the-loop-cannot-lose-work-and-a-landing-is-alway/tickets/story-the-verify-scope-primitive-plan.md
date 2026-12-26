@@ -10,33 +10,14 @@ context: []
 warnings: []
 baseline_revision: e922ab953b2f
 followup_review_recommended: true
-deferred:
-  - summary: >-
-      Until 20.7, cli/init.py and scripts/bmad-switch still ship divergent
-      slug-parse / desync bodies alongside pyforge.marshal.scope.
-    evidence: |-
-      CAP-1 ships the sole new primitive but intentionally leaves legacy
-      guards in place; never-two-parallel-copies is satisfied for the new
-      module, with body retirement deferred to CAP-2.
-    location: >-
-      cli/init.py:_slug_from_symlink_target; scripts/bmad-switch:desync_warning
-    severity: medium
-  - summary: >-
-      MRS-INIT-003 today inspects only planning-artifacts; verify_scope
-      requires both artifact symlinks — 20.7 must absorb the widening.
-    evidence: |-
-      Blind-hunter / design note: semantic widening when CAP-2 replaces the
-      guard with verify_scope.
-    location: >-
-      cli/init.py:MRS-INIT-003 vs pyforge.marshal.scope.verify_scope
-    severity: low
+deferred: []
 ---
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** FR-190 MARSHL-CAP-75 (`spec-bmad-switch-scope-enforcement`): callers need one cheap primitive that detects active-project marker/symlink drift (DW-1-4-2 blind spots) without inferred agreement. Story 20.7 will hard-wire guards; this story only ships the shared primitive.
+Story 20.7 will hard-wire guards; this story only ships the shared primitive.
 
 **Approach:** Implement `verify_scope(root, expected_slug)` as one shared module. Placement (import path vs Genesis COPIED-MANAGED copy) is this story's design decision under never-two-parallel-copies — document it. Three file reads + string compares; no subprocess. Do not implement 20.7 guard hard-fail wiring yet.
 
@@ -51,7 +32,7 @@ deferred:
 
 ## Boundaries & Constraints
 
-**Never:** Two parallel copies of the primitive. Never implement 20.7 hard-fail wiring in this story. Never change `scripts/bmad-switch` behavior beyond exporting/consuming the new primitive if needed for tests. Finalize marshal ledger only. Do not touch steward 16-3 / PR #688.
+**Never:** Two parallel copies of the primitive. Never implement 20.7 hard-fail wiring in this story. Finalize marshal ledger only. Do not touch steward 16-3 / PR #688.
 
 </intent-contract>
 
@@ -66,10 +47,9 @@ deferred:
 |--------|---------|
 | Import path under `pyforge.marshal` (this choice) | **Selected.** One module both 20.7 callers can import; monorepo already installs `pyforge-marshal` via pixi. |
 | Under `pyforge.marshal.core` | **Rejected.** AD-4 forbids I/O in `core/**`; this primitive is three filesystem reads. |
-| Genesis COPIED-MANAGED twin checked into this repo | **Rejected for MARSHL-CAP-75.** Would be a second body unless mechanically generated; violates never-two-parallel-copies *here*. Body is stdlib-only so Genesis *may* later deliver this single file alongside `bmad-switch` without forking — delivery is not a second source in this repo. |
 | Standalone under `scripts/` only | **Rejected.** `cli/init.py` would either path-hack or reimplement; recreates the divergent-pair failure mode. |
 
-**Rationale:** MARSHL-CAP-76 (story 20.7) must retire both `scripts/bmad-switch` and `cli/init.py` MRS-INIT-003 bodies by importing **this** module. Import-path keeps a single source of truth; stdlib-only (`dataclasses` + `pathlib`) keeps the door open for Genesis delivery without a marshal dependency in foreign checkouts — without shipping two copies today.
+Import-path keeps a single source of truth; stdlib-only (`dataclasses` + `pathlib`) keeps the door open for Genesis delivery without a marshal dependency in foreign checkouts — without shipping two copies today.
 
 **Out of scope (20.7):** Do not replace `desync_warning` / MRS-INIT-003 hard-fail behavior yet. DW-1-4-2 stays open until 20.7 closes it.
 
@@ -79,7 +59,6 @@ deferred:
 |------|------|
 | `src/shared/packages/pyforge-marshal/src/pyforge/marshal/scope.py` | **Sole** `verify_scope` + `ScopeDrift` + `UNRECOGNIZED` implementation |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_verify_scope.py` | Agree / A-vs-B / unrecognized / missing / no-subprocess AST matrix |
-| `scripts/bmad-switch` (`desync_warning`, `read_link_slugs`) | Legacy soft guard — **unchanged** this story |
 | `…/cli/init.py` (`_slug_from_symlink_target`, MRS-INIT-003) | Legacy hard guard — **unchanged** this story |
 | deferred-work-ledger `DW-1-4-2` | Reference only; closeout is 20.7 |
 
@@ -90,7 +69,6 @@ deferred:
 - [x] Unit tests: agree → `None`; B-vs-A → `ScopeDrift`; unrecognized shapes → `"unrecognized"`
 - [x] Run unit tests (pass)
 - [x] Review patches: UNRECOGNIZED expected-slug false-pass; UnicodeDecodeError; is_symlink OSError; `.`/`..` slugs
-- [ ] ~~Wire `bmad-switch --current` / MRS-INIT-003~~ → story 20.7
 - [ ] ~~Close DW-1-4-2~~ → story 20.7
 
 ## Verification
@@ -125,7 +103,6 @@ Files changed:
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/scope.py` — sole primitive
 - `src/shared/packages/pyforge-marshal/tests/unit/test_verify_scope.py` — unit matrix (14 tests)
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-loop-cannot-lose-work-and-a-landing-is-alway/tickets/story-the-verify-scope-primitive-plan.md` — design notes + triage
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-bmad-switch-scope-enforcement/SPEC.md` — placement decision recorded
 
 Review findings: 7 patches applied; 2 deferred (legacy parallel bodies until 20.7; planning-only vs both-links widening); 6 rejected (noise / overkill / by-design).
 
@@ -135,16 +112,9 @@ Verification: `pixi run -e pyforge-marshal pytest …/test_verify_scope.py -q` �
 
 Residual risks: legacy guards still soft until 20.7; DW-1-4-2 still open.
 
-## Criteria from v6 epics.md (Story 20.6)
+## Criteria (Story 20.6)
 
-**Type:** feature • **Effort:** S • **Deps:** none • **FR/AD:** FR-190 (spec-bmad-switch-scope-enforcement, MARSHL-CAP-75)
-**Surface:** one new shared module — where it physically lives (import path vs Genesis COPIED-MANAGED copy) is this story's design decision under the never-two-parallel-copies constraint
-**Given** marker and both symlinks all pointing at slug B **Then** `verify_scope(root, "A")`
-returns a `ScopeDrift` naming found-vs-expected, an unrecognized symlink-target shape returns a
-drift reporting "unrecognized" — never inferred agreement — (DW-1-4-2 blind spots (2) and (1)),
-and the all-agree happy path returns `None`; three file reads and string compares, no subprocess,
-cheap enough for a write-skill preflight.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-75` and `MARSHL-REQ-40` (FR-190). Restored: `MARSHL-CAP-75` from `archive-v6/epics.md` line 3376 (Story 20.6's `**FR/AD:**` line: `spec-bmad-switch-scope-enforcement, CAP-1`); `MARSHL-REQ-40` from `archive-v6/epics.md` line 3376 (Story 20.6's `**FR/AD:**` line: `FR-190`).
+The entry covers `MARSHL-CAP-75` and `MARSHL-REQ-40` (FR-190).

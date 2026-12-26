@@ -24,9 +24,8 @@ version = "0.*"
 python = "3.14.10.*"    # steward Story 149.1: the build host runs the estate's one Python, pixi.toml's [feature.interpreter.dependencies]; target-version-check holds the two equal
 hatchling = "*"
 
-# Runtime deps. The MCP SDK left with the Claude Design transport (herald
-# Story 67.3 retired it; steward Story 152.3 dropped the declaration): no
-# module of this package imports `mcp`.
+# Runtime deps. No module of this package imports `mcp`, so the MCP SDK is
+# not declared.
 [package.run-dependencies]
 python = ">=3.14"
 httpx2 = ">=2.5.0"        # Story 6.4's evidence-link HTTP client; evidence.py imports it directly

@@ -32,7 +32,6 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
 warnings: []
 deferred: []
@@ -131,7 +130,7 @@ herald's own `site.yml` `doors`, keyed by the registry's section keys, and `docs
 **AC1 as written builds with the flag off locally:** set `PYFORGE_SITE_SHELL=1` (as `pages.yml` does through
 `python -m pyforge.herald.pages_env`) to run the header check; `tests/meta/test_site_shell.py` does.
 
-## Criteria from v6 epics.md (Story 53.1)
+## Criteria (Story 53.1)
 
 As a reader who moves between the docs, the dossier, the boards and the marketplace,
 I want the same header on every page, with the menu, search and the theme toggle, and dark when I have chosen nothing,
@@ -140,13 +139,12 @@ So that the site reads as one product and I never lose my way back.
 **Type:** feature • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-63; FR-15.1 ← HERALD-CAP-63; pyforge-herald:AD-23 (amended 2026-11-22)
 **Flag:** `pyforge.herald.site_shell` (openfeature-file; on in production, staging and dev; off keeps each shell's own header and the system-scheme default)
 **Surface:** `docs-site/src/components/**`, `docs-site/src/layouts/**`, `docs-site/src/lib/**`, `docs-site/src/styles/**`, `docs-site/astro.config.mjs`, `docs-site/scripts/**`, `docs/map.yaml`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, the two flag-contract tests, `src/shared/packages/pyforge-herald/tests/**`
-**Spec:** `planning-artifacts/specs/spec-53-1-every-page-carries-the-one-header-and-dark-is-the-default.md`
 **Given** the docs carry Starlight's header, the herald pages one of their own with no search or theme toggle, and the mounted Vizro and marketplace pages none, and a reader with no stored theme gets the system scheme
 **When** the flag is on and the site is built
 **Then** every HTML page the site serves, redirect stubs and authored twins excepted, holds the one header (`data-pf-header`) with the registry's menu grouped by section, the search control and the theme toggle, one `<main>` and a skip link; a page with no stored theme resolves to dark; each door on the home carries its registry description; and sidebar groups other than the current page's start closed
 **And** with the flag off the built pages match today's shells, and `pages-check` exits 0 in both states
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-51` (FR-15.1). Restored on the evidence of `archive-v6/epics.md` line 2537, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-63; FR-15.1 ← CAP-63; pyforge-herald:AD-23 (amended 2026-11-22)
+The entry covers `HERALD-REQ-51` (FR-15.1).

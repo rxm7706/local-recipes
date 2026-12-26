@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 124.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-175"]
 after = ["121.4"]
 hitl = false
 risk = "low"
-v6_key = "124-1-every-suite-that-marked-its-live-tree-readers-has-its-two-task-halves"
+ledger_key = "124-1-every-suite-that-marked-its-live-tree-readers-has-its-two-task-halves"
 
 [[entry]]
 id = 2
@@ -22,8 +22,8 @@ covers = ["STEWRD-CAP-175"]
 after = ["120.5", "121.1", "121.2", "121.3", "121.6", "121.7", "123.1", "123.2", "123.3", "124.1", "124.4"]
 hitl = false
 risk = "low"
-v6_key = "124-2-each-split-suite-runs-its-live-tree-half-as-its-own-ci-job"
-notes = ["waited on 122.2 (archived Deps, archive-v6/epics.md:9644); kept as a note by ruling (eg)", "waited on 122.3 (archived Deps, archive-v6/epics.md:9644); kept as a note by ruling (eg)"]
+ledger_key = "124-2-each-split-suite-runs-its-live-tree-half-as-its-own-ci-job"
+notes = []
 [[entry]]
 id = 3
 type = "story"
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-153"]
 after = ["124.1", "124.2"]
 hitl = false
 risk = "low"
-v6_key = "124-3-core-s-the-kit-s-and-steward-s-manifests-state-python-3-14-a-check-holds-every-package-floor-and-the-lock-follows"
+ledger_key = "124-3-core-s-the-kit-s-and-steward-s-manifests-state-python-3-14-a-check-holds-every-package-floor-and-the-lock-follows"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "124-4-the-cutover-ledger-write-kill-switch-joins-the-flag-tree-and-every-shipped-flag-table"
+ledger_key = "124-4-the-cutover-ledger-write-kill-switch-joins-the-flag-tree-and-every-shipped-flag-table"
 
 [[entry]]
 id = 5
@@ -58,5 +58,5 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "124-5-each-persona-names-the-mcp-tools-its-station-s-face-serves-and-the-host-spec-governs-the-personas-and-says-what-scribe-s-graph-store-is"
-notes = ["waited on 122.2 (archived Deps, archive-v6/epics.md:9692); kept as a note by ruling (eg)"]
+ledger_key = "124-5-each-persona-names-the-mcp-tools-its-station-s-face-serves-and-the-host-spec-governs-the-personas-and-says-what-scribe-s-graph-store-is"
+notes = []

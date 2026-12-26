@@ -55,7 +55,7 @@ story's surface. Mutate a ledger file. Emit a `FAIL` status.
 | Fresh | `verified:` date within the threshold | No `Finding` for this entry | No error expected |
 | Anonymous entry | Heading-less bullet entry | Ignored — never selected | No error expected |
 | Closed/done entry | `status: done`, no `verified:` line | Selected same as an open entry | No error expected |
-| No ledger for a project | `planning-artifacts/deferred-work-ledger.md` absent | Zero findings for that project | No error, no exception |
+| No ledger for a project | `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` absent | Zero findings for that project | No error, no exception |
 | Unreadable ledger | Project ledger raises on read | One isolated WARN finding for that project only | Other projects' findings unaffected |
 | No projects tree | `_bmad-output/projects/` absent under target | One WARN "cannot be evaluated here" | Mirrors `gather_deferred_work`'s vacuous-target Finding |
 | Fleet-wide none due | Every entry fresh or absent | One vacuous OK finding, never an empty tuple | No error expected |
@@ -152,7 +152,7 @@ story's surface. Mutate a ledger file. Emit a `FAIL` status.
 - defer: 0
 - reject: 7: (high 0, medium 0, low 7)
 - addressed_findings:
-  - `[low]` `[patch]` The `pixi.toml` `due-for-verification-check` task's description cited `Contract: spec-11-1-due-for-verification-entries-are-selected-per-project` -- unlike every other `Contract:` line in `pixi.toml`, which names something that resolves on disk today, this one named the story's own gitignored Tier-3 `implementation-artifacts/` draft spec, not yet promoted into a tracked `planning-artifacts/specs/` directory. Corrected to `Contract: spec-deferred-work-resolution-sweep CAP-1`, the real owning capability spec.
+  - `[low]` `[patch]` The `pixi.toml` `due-for-verification-check` task's description cited `Contract: spec-11-1-due-for-verification-entries-are-selected-per-project` -- unlike every other `Contract:` line in `pixi.toml`, which names something that resolves on disk today, this one named the story's own gitignored Tier-3 `implementation-artifacts/` draft spec, not yet promoted into a tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` directory. Corrected to `Contract: spec-deferred-work-resolution-sweep CAP-1`, the real owning capability spec.
   - `[low]` `[patch]` This repair pass's own draft addition to `../../../.memlog.md` mischaracterized `sources/__main__.py`'s docstring fix as "correction from 'ten' to no-longer-pinning-a-number" -- the docstring's opening sentence does drop "the ten", but a new second sentence still pins a live count ("Eleven total today"). Corrected the memlog prose to describe the count as relocated, not eliminated.
   - `[low]` `[reject]` (x7) A claimed dangling `DW-FU-11-1` deferred-work id (verified FALSE on direct inspection -- the id exists, fully written, in this project's Tier-3 `implementation-artifacts/deferred-work.md`; the reviewer's search evidently missed the symlinked/gitignored file) plus six documentation-quality nitpicks (unverifiable bidirectional cross-memlog references, subjective precedent-language framing, a pixi.toml content claim already independently verified accurate by this session, a misread "nine governed paths" undercount that in fact correctly scopes to this spec's own files, an unitemized "22 tests" count, and a true-but-non-actionable observation that the mechanical `spec_surface_reconcile.py` gate does not itself vouch for prose accuracy) were each checked directly against the live repo and found to be noise, not real defects.
 
@@ -197,7 +197,6 @@ itself, without touching the intent contract or any production/test code.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`
   -- new entry naming all nine doctor-governed paths this story changed, plus a repair-pass
   review addendum.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/.memlog.md`
   -- cross-package reconciliation entry naming `pixi.toml`'s change (a doctor story touching a
   steward-governed file), plus a repair-pass review addendum.
 - `pixi.toml` -- one-line fix: the new `due-for-verification-check` task's `Contract:` reference
@@ -240,7 +239,7 @@ minted.
 comment-only `pixi.toml` correction; the story's own production code, tests, and intent
 contract are byte-identical to the prior session's landed and reviewed state.
 
-## Criteria from v6 epics.md (Story 11.1)
+## Criteria (Story 11.1)
 
 **Given** the fleet's tracked deferred-work ledgers **When** a sweep selector runs **Then** it
 returns exactly the entries with no `verified:` line or a `verified:` date past a staleness

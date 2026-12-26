@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-every-command-a-session-denial-names-as-the-sanc-plan.md
   - tests/scripts/test_session_denial_forms.py
   - docs/governance/guild-roster.json
@@ -89,7 +88,7 @@ Type / Effort / Deps: fix / S / —.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-165 (FR-38) and STEWRD-CAP-5 (Story 63.3: "a one-line reason naming the
   sanctioned form"): Story 85.6's check proves that every command a denial names exists. Proving it must not perform
   it: a guardrail test that runs a scoped stamp does the write AGENTS.md § Pre-PR item 5 keeps for a reconcile. A
-  fix of 85.6's check; it mints no CAP and changes no `SPEC.md` text.
+  fix of 85.6's check; it mints no CAP and changes no the initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag; the change is test code only.
 - **Origin.** Found on 2026-10-08 during marshal Story 69.1's fix; re-measured on `488837c504` (above).
 
@@ -159,7 +158,7 @@ Type / Effort / Deps: fix / S / —.
 - Ledger key: `85-7-the-session-denial-form-check-never-stamps-the-real-spec-surface-baseline`.
 - Ledger status at mint: `backlog`.
 - Deps: — (Story 85.6, the check this story fixes, is `done`).
-- Spec: `../../../.memlog.md` records the mint; `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the mint; the initiative ticket untouched.
 - Governance: the roster, the hook's `MATCHERS` and every reason are unchanged.
 - Surface: `tests/scripts/test_session_denial_forms.py` only. Epic 85's `[epic_surfaces]` entry already admits
   `tests/scripts/**`.
@@ -217,7 +216,7 @@ Type / Effort / Deps: fix / S / —.
   - Verified: AC1 to AC7 (both mutants re-run after the fixes: direct run fails 8 of the new tests including the
     baseline and marker tests; no depth counter fails the subparser test).
 
-## Criteria from v6 epics.md (Story 85.7)
+## Criteria (Story 85.7)
 
 As the operator whose local scripts-suite runs rewrite steward's section of `scripts/.spec-surface-baseline.json` because Story 85.6's check runs every script it probes,
 I want the check to decide whether a script's parser accepts the argv without running the script's body,
@@ -226,13 +225,12 @@ So that running the tests, `pr-preflight` or a push never stamps a baseline that
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (FR-38) and STEWRD-CAP-5 (Story 85.6's check of "a one-line reason naming the sanctioned form") • Dream 2026-10-08 (denial probe)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `tests/scripts/test_session_denial_forms.py` (`_script_accepts_argv`, about :109, and new tests beside it)
-**Spec:** `planning-artifacts/specs/spec-85-7-the-session-denial-form-check-never-stamps-the-real-spec-surface-baseline.md`
 **Given** the roster on `488837c504`, whose `spec-surface-bare-write-baseline` reason names `python scripts/spec_surface_check.py --write-baseline --spec <project>/<spec>`, filled in as `pyforge-steward/spec-pyforge-steward`; `_script_accepts_argv` runs `[sys.executable, script, *argv]` with `cwd=REPO_ROOT`, so three tests over the live roster each run a real scoped stamp (measured: one run rewrote the baseline from 1,073,738 to 1,075,879 bytes, steward's entry only)
 **When** the check probes a script's argv
 **Then** it runs a `sys.executable -c` bootstrap that wraps argparse's parse entry points with a depth counter, runs the script with `runpy.run_path(script, run_name="__main__")`, `sys.argv = [script, *argv]` and the script's directory on `sys.path`, and ends the process with exit 0 when the outermost parse succeeds, before any of the script's body runs; a rejection still prints `unrecognized arguments` or `invalid choice:` and fails naming the flag; a script with no argparse import is reported unprobeable and never run, and one that exits before it parses is unprobeable, never accepted
 **And** probing `spec_surface_check.py --write-baseline --spec pyforge-steward/spec-pyforge-steward` leaves the baseline's bytes and mtime unchanged, and `pyforge-doctor-scripts-test` leaves the file byte-identical; a `tmp_path` fixture that writes a marker after `parse_args()` is accepted with the marker absent and rejected for an unknown flag; a subparser fixture is accepted for `sub --known` and rejected for `sub --known --bogus`; every existing test in the file still passes; the roster, the hook and the probed scripts do not change; putting the direct run back fails the new tests (mutation)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 5916, the archived Story 85.7's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (FR-38) and CAP-5 (Story 85.6's check of "a one-line reason naming the sanctioned form") • Dream 2026-10-08 (d
+The entry covers `STEWRD-CAP-165`.

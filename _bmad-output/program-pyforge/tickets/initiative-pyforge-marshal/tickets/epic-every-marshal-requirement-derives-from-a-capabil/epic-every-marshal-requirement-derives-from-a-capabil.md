@@ -14,9 +14,9 @@ risk: low
 
 ## Description
 
-Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit ("yes forbid it"; ruling (a): FR-120 ← MARSHL-CAP-14, MARSHL-CAP-15). Story 108.1 re-points the five requirements that cite a Spec Constraint at the capabilities the Constraint bounds, lets A-04, A-05, P-10 and L-01 name the Constraints they implement, restores the Spec text the pilot fold cut (124 placeholder titles, 11 one-letter titles, 138 placeholder bullets, 280 cut bullets), and carries the rule into every harness run through `_bmad/custom/` — `bmad-prd.toml`, `bmad-architecture.toml`, `bmad-spec.toml` (`persistent_facts`) and the `fr-arrow` review lens in `bmad-build.toml`, the placement Story 74.3 set for the feature-flag mandate. Story 108.2 (the 33 lettered NFRs name the capabilities they bound; ruling (c)) is minted `backlog` as the owner of the marshal rows the upgraded `fr-without-cap` baseline carries. A chore epic under `spec-one-chain-per-station` CHNSTN-CAP-5 as amended and MARSHL-CAP-8; no CAP, no flag.
+Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit ("yes forbid it"; ruling (a): FR-120 ← MARSHL-CAP-14, MARSHL-CAP-15). Story 108.1 re-points the five requirements that cite a Spec Constraint at the capabilities the Constraint bounds, lets A-04, A-05, P-10 and L-01 name the Constraints they implement, restores the Spec text the pilot fold cut (124 placeholder titles, 11 one-letter titles, 138 placeholder bullets, 280 cut bullets), and carries the rule into every harness run through `_bmad/custom/` — `bmad-agent-pm.toml`, `bmad-agent-architect.toml`, `bmad-agent-po.toml` (`persistent_facts`) and the `fr-arrow` review lens in `bmad-agent-dev.toml`, the placement Story 74.3 set for the feature-flag mandate. Story 108.2 (the 33 lettered NFRs name the capabilities they bound; ruling (c)) is minted `backlog` as the owner of the marshal rows the upgraded `fr-without-cap` baseline carries. A chore epic under `spec-one-chain-per-station` CHNSTN-CAP-5 as amended and MARSHL-CAP-8; no CAP, no flag.
 **HARD boundaries:**
-- No CAP is renumbered, added or removed; `SPEC.md` is never hand-edited (memlog decision, script render, both self-validate passes logged); 292 capability lines before and after.
+- No CAP is renumbered, added or removed; the initiative ticket is never hand-edited (memlog decision, script render, both self-validate passes logged); 292 capability lines before and after.
 - No FR number, title or body changes beyond the five arrows; no marshal code changes.
 - A mandate lives in `_bmad/custom/*.toml`, never in an installer-owned `SKILL.md`.
 
@@ -54,4 +54,3 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 
 ## Notes
 
-- Converted from v6 `## Epic 108` (ledger key `epic-108`: in-progress).

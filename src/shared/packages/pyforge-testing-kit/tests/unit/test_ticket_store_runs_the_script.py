@@ -50,8 +50,8 @@ INITIATIVES = [
                 1,
                 "The resolver",
                 entries=(
-                    Entry(1, "Build the resolver", v6_key="1-1-a", story=DECLARED, plan=Plan("done", DECLARED)),
-                    Entry(2, "Build the reader", after=(1,), risk="medium", v6_key="1-2-b", story=DECLARED),
+                    Entry(1, "Build the resolver", ledger_key="1-1-a", story=DECLARED, plan=Plan("done", DECLARED)),
+                    Entry(2, "Build the reader", after=(1,), risk="medium", ledger_key="1-2-b", story=DECLARED),
                     Entry(3, "Wire the guard", after=(1, "2.1"), notes=("needs: doctor:1.1",)),
                 ),
             ),
@@ -146,9 +146,8 @@ READER_INITIATIVES = [
         memlog="---\ntopic: pyforge-doctor\n---\n\n- (decision) 2026-12-12: one adapter.\n",
         deferred_work="# Deferred Work\n\n## DW-1-1-1 — a row\n",
         files={
-            "archive-v6/epics.md": "# v6 epics\n",
-            "archive-v6/.memlog.md": "- (decision) 2026-07-25: the v6 memlog.\n",
-            "archive-v6/retros/epic-1-retro-2026-07-25.md": "# Epic 1 retrospective\n",
+            "notes/.memlog.md": "- (decision) 2026-07-25: a memlog of a folder beside the ticket.\n",
+            "retros/epic-1-retro-2026-07-25.md": "# Epic 1 retrospective\n",
             "spec-pyforge-doctor/contract.md": "# Contract\n",
             "research-readers/research-readers.md": "---\ntype: research\n---\n\n# Research\n",
             f"{PRD}/{PRD}.md": "---\ntype: prd\nstatus: final\n---\n\n# PRD\n\nThe readers' requirements.\n",
@@ -218,7 +217,7 @@ READER_INITIATIVES = [
 @pytest.fixture(scope="module")
 def reader_built(tmp_path_factory):
     root = tmp_path_factory.mktemp("reader-store")
-    store = build_store(root, READER_INITIATIVES, files={"migration-v6-v7/migration-v6-v7.md": "# Migration\n"})
+    store = build_store(root, READER_INITIATIVES, files={"roadmap/roadmap.md": "# Roadmap\n"})
     install_tickets_script(root, _repo_root())
     return store
 
@@ -231,14 +230,15 @@ def test_status_reports_no_problem_on_a_store_that_uses_every_reader_field(reade
         assert not payload.get("problems"), payload.get("problems")
 
 
-def test_status_lists_a_run_folder_by_its_main_file_and_reads_past_the_memlogs_and_the_archive(reader_built):
+def test_status_lists_a_run_folder_by_its_main_file_and_reads_past_the_memlogs_and_the_retrospectives(reader_built):
     payload = ticket_tree.status(reader_built.root, "doctor")
     run = {"path": f"{PRD}/{PRD}.md", "template": "prd", "status": "final"}
     assert run in payload["unadopted_runs"], payload["unadopted_runs"]
     folder = reader_built.epics["doctor:1"]
     assert (folder / ".memlog.md").is_file() and (folder / f"{folder.name}-retrospective.md").is_file()
-    archive = reader_built.initiatives["doctor"] / "archive-v6"
-    assert (archive / ".memlog.md").is_file() and (archive / "retros" / "epic-1-retro-2026-07-25.md").is_file()
+    doctor = reader_built.initiatives["doctor"]
+    assert (doctor / "notes" / ".memlog.md").is_file()
+    assert (doctor / "retros" / "epic-1-retro-2026-07-25.md").is_file()
 
 
 def test_trace_declares_each_requirement_id_written_and_reads_each_cover_given(reader_built):

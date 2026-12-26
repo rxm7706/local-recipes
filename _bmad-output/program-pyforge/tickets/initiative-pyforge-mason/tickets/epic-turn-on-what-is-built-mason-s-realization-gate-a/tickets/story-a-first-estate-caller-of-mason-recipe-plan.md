@@ -141,7 +141,7 @@ Residual risk: the pre-existing portal meta-test failure will red `mason-test` C
 - findings:
   - `[defer]` `[defer]` Pre-existing `test_django_mason_has_no_raw_http_pyforge_or_minio` failure — Story 49.14's `boot_reconcile.py` imports `pyforge.mason.boot`; present at baseline `8348928ac02`, not introduced by 16.2
 
-## Criteria from v6 epics.md (Story 16.2)
+## Criteria (Story 16.2)
 
 **Type:** feature • **Effort:** S • **Deps:** 16.1 • **FR/AD:** spec-pyforge-mason MASON-CAP-2 • steward Epic 49 (C6 effect gate, "has a caller outside its own test file") • CFE Rule 1 + Rule 2
 **Surface:** `pixi.toml` (one task), or `.github/workflows/**` (one step), plus whatever documentation names the route

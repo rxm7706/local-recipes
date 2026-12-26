@@ -19,12 +19,11 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py'
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py'
   - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-marshal-merges-its-mcp-entry-into-the-tracked-mc-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-marshal-completes-the-tracked-skill-links-in-a-l-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-session-hook-reaches-every-first-class-harne/tickets/story-the-session-hook-covers-the-copilot-cloud-agent-plan.md
   - docs/dreams/pyforge-marshal.md
@@ -155,7 +154,7 @@ is tracked; a flag would keep the breakage reachable).
 - Never add a finding code, an exit code or a `.gitignore` line.
 - Never compare the merged file with the servers the policy declares now; the comparison is with HEAD's tracked
   content plus the entries `init` recorded, as MARSHL-CAP-133 reads.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -311,7 +310,7 @@ Guards that must stay green unchanged:
   (`.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md`), not the `active` link, which marshal's surface gate
   (`MRS-GATE-007`) cannot match. Nothing is implemented.
 
-## Criteria from v6 epics.md (Story 136.5)
+## Criteria (Story 136.5)
 
 As an operator whose loop homes are worktrees of a repository that will track a root `.mcp.json` without `marshal`,
 I want `marshal init`, `preflight` and `refresh` to merge marshal's entry into that tracked file in the home and keep it there,
@@ -320,13 +319,12 @@ So that marshal's MCP entry stays present and the home stays clean.
 **Type:** fix • **Effort:** M • **Deps:** — (it unblocks with steward Story 158.4, blocked, which carries the tracked `.mcp.json`, ruling D40, depends on this Story, and lands after it or in its commit, in 158.4's own PR once the operator unblocks 158.4, D37; re-review M17) • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-133 (amended 2026-11-30; its comparison reads HEAD's tracked content plus the entries init recorded, and each added clause is tagged `(unbuilt; Story 136.5, blocked)`, D46 and D47); FR-134 (amended with it); MARSHL-CAP-1 / FR-5 (realized); AD-43 (amended); no CAP or FR minted
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: it keeps a loop home working once the file is tracked; a flag would keep the breakage reachable)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py`, `src/shared/packages/pyforge-marshal/tests/unit/`, `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py`, `.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md` (the tracked version directory `active` names), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`
-**Spec:** `planning-artifacts/specs/spec-136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home.md`
 **Given** a loop home's fast-forward to a `main` that tracks a root `.mcp.json` without `marshal` (reproduced 2026-11-30, git 2.53.0). It silently replaces marshal's ignored rendered `.mcp.json` (`.gitignore:36-40`). Then `init` skips the present file, preflight reds with `MRS-PREFLIGHT-012` (`cli/init.py:596-611`), and merging into the tracked file would make the home dirty.
 **When** `init` merges each declared server a tracked `.mcp.json` lacks, never changing an existing entry, records what it added, and sets skip-worktree on it in that home. `refresh` restores and re-merges that file around a fast-forward, comparing it with HEAD's tracked content plus the recorded entries, and refuses a hidden hand edit with `MRS-REFRESH-003`.
 **Then** `.mcp.json` lists its tracked servers and `marshal`, `git status --porcelain` is empty, preflight passes, a fast-forward past an upstream `.mcp.json` change succeeds, and a policy change after `init` does not refuse the home. The nine named tests in the story spec go from red to green, each AC naming its nodes. Live homes migrate with one `marshal init <slug>` each, which preflight names. A bmad-loop isolation worktree sees the tracked file without `marshal` and reaches marshal through its CLI.
 **And** an untracked `.mcp.json` keeps its behaviour, with the existing tests at `test_mcp_registration.py:68`, `test_init.py:687` and `test_init_worktree.py:377` unchanged. No finding code or exit code is added. Marshal's suites and `lint-types` exit 0.
 **Status:** blocked (D40: no tracked `.mcp.json` until the Copilot CLI's record exists; unblocks with steward Story 158.4, on every act 158.4 names: the operator's Copilot cloud agent session, its environment, the Copilot CLI's install and sign-in, and the recorded Devin answer; lands later in 158.4's PR, D37)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-156` (FR-134) and `MARSHL-REQ-5` (FR-5). Restored: `MARSHL-REQ-156` from `archive-v6/epics.md` line 12700 (Story 136.5's `**FR/AD:**` line: `FR-134`); `MARSHL-REQ-5` from `archive-v6/epics.md` line 12700 (Story 136.5's `**FR/AD:**` line: `FR-5`).
+The entry covers `MARSHL-REQ-156` (FR-134) and `MARSHL-REQ-5` (FR-5).

@@ -32,7 +32,7 @@ followup_review_recommended: false
 - Schema isolation: tables in `scribe_schema` only (parent AD-5). `CREATE EXTENSION vector` in the same PostgreSQL instance (parent AD-1 — not a fourth kind, not MinIO).
 - Local path remains `FlatFileGraphStore` (owner `scribe`). Durable plugin owner is `steward` (`PG_GRAPHSTORE_OWNER`).
 - Concurrent `commit()` calls serialize (transaction + advisory lock) so the durable table is never a torn mix of two writers.
-- `BMAD_ACTIVE_PROJECT=pyforge-steward`. Write this spec at `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/` literally.
+- `BMAD_ACTIVE_PROJECT=pyforge-steward`.
 
 **Block If:** none.
 
@@ -81,7 +81,7 @@ followup_review_recommended: false
 - `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_operations.py` — same suite vs JSON and PG — canopy:FR-35
 - `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_pg.py` — concurrency, isolation, anti-JSON, host boundary — canopy:FR-35 / parent AD-1 / AD-5
 - `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py` — PG entry point present; factory still engine-free
-- this spec — tracked under steward `planning-artifacts/specs/` — include in the implementation PR
+- this spec — tracked under steward `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` — include in the implementation PR
 
 **Acceptance Criteria:**
 - Given the existing GraphStore port, when the suite runs, then it passes against both the durable driver and the local path.
@@ -125,7 +125,7 @@ Summary: First durable GraphStore driver is PostgreSQL/pgvector in `scribe_schem
 
 Verification: `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` — 176 passed (SCRIBE_GRAPH_DSN to pgvector/pgvector:pg17 on :5433).
 
-## Criteria from v6 epics.md (Story 28.1)
+## Criteria (Story 28.1)
 
 As a steward operator,
 I want the graph store on PostgreSQL/pgvector with a local path remaining,
@@ -136,8 +136,8 @@ So that the JSON file is not the production backend.
 **And** callers do not branch on which driver is active
 **And** concurrent writers do not corrupt the durable store
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-14`. Restored on the evidence of `archive-v6/epics.md` line 2055, the archived Story 28.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-14 / canopy:FR-35 • parent AD-1, parent AD-5
+The entry covers `UNIFY-CAP-14`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-35` (FR-35), which its entry covers. The entry's `covers` carries it since the conversion.

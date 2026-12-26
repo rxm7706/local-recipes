@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-names-the-ci-surfaces-that-drifted-stuck/tickets/story-doctor-names-every-ci-surface-that-drifted-stuck-plan.md
   - docs/dreams/pyforge-doctor.md
   - scripts/fleet_picture.py
@@ -53,7 +52,7 @@ passes on the tree it lands on.
 
 - **Shipped behaviour.** `spec-pyforge-doctor` DOCTOR-CAP-89 (Story 45.1, the ci-pause-drift source and its `fleet-picture`
   probe, the first one this test missed) and DOCTOR-CAP-91 (Story 48.2, the Pages-liveness probe, the second). No CAP is
-  minted, and no `SPEC.md` text changes. The PRD and the architecture spine each gain a dated currency section and no
+  minted, and no the initiative ticket text changes. The PRD and the architecture spine each gain a dated currency section and no
   FR or AD (the spec-to-PRD edge went stale on this mint).
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1).
 - **conda-forge-expert Rule 2.** The test sits under `.claude/skills/conda-forge-expert/`, so the CFE retro lands with
@@ -117,7 +116,7 @@ passes on the tree it lands on.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-89 (Story 45.1). No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-89 (Story 45.1). No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-22 (the fleet-picture probe guard) entry.
 - Epic: Epic 45 (done). Story 45.3 is minted `done`, so `epic-45` stays `done`. 45.2 was the unlanded branch's number.
 - Ledger key: `45-3-the-fleet-picture-meta-test-names-every-probe-main-calls`.
@@ -165,7 +164,7 @@ passes on the tree it lands on.
   the code-before-chain commit order stands (the 2026-09-29 ruling's precedent); the 2026-10-18 addendum's "new epic"
   plan yields to the 2026-10-04 rule (a fix story goes into its done epic).
 
-## Criteria from v6 epics.md (Story 45.3)
+## Criteria (Story 45.3)
 
 As the operator whose CFE regression lane went red twice on a new ATTENTION probe that its meta-test did not stub,
 I want that meta-test to fail by name whenever `main()` calls a probe `_PROBES` does not list,
@@ -174,7 +173,6 @@ So that the next probe is stubbed in the change that adds it, not found later as
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-89 (Story 45.1, whose `ci_pause_drift_findings` the meta-test first missed; Story 48.2's `pages_liveness_findings`, under DOCTOR-CAP-91, was the second) • conda-forge-expert Rule 2 (the retro lands in the same change) • Dream 2026-10-22 (the fleet-picture probe guard)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/skills/conda-forge-expert/tests/meta/test_fleet_picture_main_attention.py`; the conda-forge-expert retro carriers (`CHANGELOG.md`, `SKILL.md`, `MANIFEST.yaml`, `config/skill-config.yaml`); `marshal-policy.toml` `[epic_surfaces]."45"`
-**Spec:** `planning-artifacts/specs/spec-45-3-the-fleet-picture-meta-test-names-every-probe-main-calls.md`
 **Given** `a81732d0a3`, where `main()` calls eleven probes and the meta-test's `_PROBES` lists the same eleven, but nothing compares the two, so a twelfth probe left unstubbed would read the faked `subprocess.run` and turn the file's three tests red without naming it (as Stories 45.1 and 48.2 did)
 **When** the meta-test file runs, alone or in `pixi run -e local-recipes test-ci`
 **Then** a new test reads `scripts/fleet_picture.py` with `ast` and asserts that `_PROBES` lists the module-level `*_findings` and `*_staleness` functions `main()` calls, each once and in `main()`'s call order, naming each missing probe ("stub them here") and each extra one

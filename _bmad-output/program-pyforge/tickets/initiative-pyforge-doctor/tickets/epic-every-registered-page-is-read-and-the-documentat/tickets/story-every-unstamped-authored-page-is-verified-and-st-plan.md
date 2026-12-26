@@ -19,7 +19,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -52,7 +51,7 @@ Type / Effort / Deps: chore / L / —.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a the initiative ticket or `sprint-status-ledger.yaml`.
 - Never run a bare `spec_surface_check.py --write-baseline`; Story 59.8 stamps each governing Spec scoped, once, last.
 - Never move a station's code, CLI or capability to make a page true: fix the page.
 
@@ -109,7 +108,7 @@ Type / Effort / Deps: chore / L / —.
 
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the full documentation refresh) and the operator's ruling of 2026-11-17.
 
-## Criteria from v6 epics.md (Story 59.3)
+## Criteria (Story 59.3)
 
 As the reader who cannot tell a checked page from an unchecked one,
 I want every authored page that never carried a stamp verified against the tree and stamped,
@@ -118,7 +117,6 @@ So that no authored page is invisible to `docs-currency`.
 **Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (amended 2026-11-17); FR-17 ← DOCTOR-CAP-84; AD-1
 **Flag:** `flag-exempt: docs-only` (documentation pages only; no runtime path (roster list))
 **Surface:** `docs/how-to/**`, `docs/reference/**`, `docs/explanation/**`, `docs/tutorials/**`
-**Spec:** `planning-artifacts/specs/spec-59-3-every-unstamped-authored-page-is-verified-and-stamped.md`
 **Given** 38 of the 57 authored pages in `docs/map.yaml` carry neither `sources:` nor `verified:`, and `docs-currency` skips a page without them; the oldest was last edited 2026-09-07
 **When** each page gets the full verification pass and one of three outcomes: verified and stamped with a narrow `sources:` list; made a generated page (Story 59.1's `github-workflows.md`); or `checked_by:` its own detector (`docs/reference/library-llms-full.md`, `llms-full-check`)
 **Then** every `kind: authored` page in `docs/map.yaml` carries `verified:` and a non-empty `sources:` whose every path exists, or a `checked_by:` naming a pixi task; `docs/reference/agent-instruction-notes.md` keeps its historical sections and its headings

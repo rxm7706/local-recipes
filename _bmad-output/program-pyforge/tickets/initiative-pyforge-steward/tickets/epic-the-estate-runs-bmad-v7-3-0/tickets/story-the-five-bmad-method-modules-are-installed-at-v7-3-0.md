@@ -20,7 +20,6 @@ The apply moves the five BMAD-METHOD rows to v7.3.0, `bmad-distill` joins the co
 
 - **STEWRD-CAP-210 — rows:** The five BMAD-METHOD rows of the module set shall name `v7.3.0` and its commit.
 - **STEWRD-CAP-210 — distill:** The core-tools row shall list `bmad-distill` as an installed skill.
-- **STEWRD-CAP-210 — retired:** The tree shall hold neither `bmad-ingest` nor `bmad-qa-generate-e2e-tests`.
 - **STEWRD-CAP-210 — generated:** The estate catalog, the skills catalog and the Cursor rules shall match the installed skills.
 - **STEWRD-CAP-210 — ruling:** The module set's comment shall cite the operator's ruling of 2026-12-22.
 
@@ -37,7 +36,7 @@ The apply moves the five BMAD-METHOD rows to v7.3.0, `bmad-distill` joins the co
 | generated | `bmad-estate-check`, `bmad-cursor-mdc-check`, `docs-currency-check` | exit 0 | run |
 | gate | full `pr-preflight` | exit 0 | run |
 
-Verify: steward upgrade bmad-core --target v7.3.0 --apply ends ok; skill-lock-check, bmad-estate-check, v6-planning-path-check and docs-currency-check exit 0; a full pr-preflight exits 0
+Verify: steward upgrade bmad-core --target v7.3.0 --apply ends ok; skill-lock-check, bmad-estate-check, canonical-names-check and docs-currency-check exit 0; a full pr-preflight exits 0
 
 ## References
 

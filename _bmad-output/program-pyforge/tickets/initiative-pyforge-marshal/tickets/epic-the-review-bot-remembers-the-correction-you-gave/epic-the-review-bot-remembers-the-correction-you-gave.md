@@ -42,4 +42,3 @@ Minted 2026-09-18 from `spec-marshal-recall-in-the-loop` (`fold-exemption: cross
 
 ## Notes
 
-- Converted from v6 `## Epic 47` (ledger key `epic-47`: done).

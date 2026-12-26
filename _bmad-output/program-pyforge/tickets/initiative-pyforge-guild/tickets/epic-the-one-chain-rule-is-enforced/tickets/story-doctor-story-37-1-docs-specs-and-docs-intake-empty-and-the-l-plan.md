@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-intake-spec-tier-retires-and-the-inta/tickets/story-docs-specs-and-docs-intake-empty-and-the-legacy-plan.md` (its status reads `done`).
 - The work that enforces the rule: `docs/specs/` and `docs/intake/` are emptied, the legacy tier's index and check retire, and doctor's sources read the archive home.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-11: Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing.
 

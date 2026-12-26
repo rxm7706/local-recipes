@@ -11,7 +11,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 
 **Ledger:** 646 story rows. 4 backlog, 36 blocked, 605 done, 1 in-progress.
 
-**Verdict:** Backlog 109.4, 114.9, 117.9 and 118.3, and in-progress 109.5, have story specs. 109.5's deliverable is a dated desk test and a Wizard-of-Oz note, not a new design. Epics 164 and 165 (epics.md, minted 2026-12-06) stay blocked: they run on the one execution branch and reach main only in that pull request. Epic 44's remaining rows, 117.51, 121.5, 158.3–158.5 and 87.2 stay blocked.
+**Verdict:** Backlog 109.4, 114.9, 117.9 and 118.3, and in-progress 109.5, have story specs. 109.5's deliverable is a dated desk test and a Wizard-of-Oz note, not a new design. Epics 164 and 165 (tickets.toml, minted 2026-12-06) stay blocked: they run on the one execution branch and reach main only in that pull request. Epic 44's remaining rows, 117.51, 121.5, 158.3–158.5 and 87.2 stay blocked.
 
 ## Not done
 
@@ -59,4 +59,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 44-9-mason-submits-to-conda-forge | blocked | yes |
 | 87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it | blocked | yes |
 
-No `SPEC.md` and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No the initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.

@@ -39,4 +39,3 @@ HARD: S-19.1 (canopy:FR-9b) before any story here that revokes app-role DDL.
 
 ## Notes
 
-- Converted from v6 `## Epic 27` (ledger key `epic-27`: done).

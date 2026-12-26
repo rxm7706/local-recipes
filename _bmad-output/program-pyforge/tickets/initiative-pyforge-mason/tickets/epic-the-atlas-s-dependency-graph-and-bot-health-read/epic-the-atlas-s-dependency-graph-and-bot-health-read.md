@@ -16,7 +16,7 @@ risk: low
 
 Minted 2026-10-26 from the station Dream's entry of the same date, on a `pr-preflight` failure two worktrees hit that
 day: `test_atlas_clis_smoke.py::test_whodepends_reverse_json` found no row, because the `dependencies` table was empty in
-every local `cf_atlas.db`. GitHub now redirects `regro/cf-graph-countyfair` to `conda-forge/conda-forge-bot-data`,
+every local `conda_forge_atlas.db`. GitHub now redirects `regro/cf-graph-countyfair` to `conda-forge/conda-forge-bot-data`,
 which holds none of the bot's graph; CFE's atlas phases still downloaded it, and Phase J committed an empty table. The
 fix was implemented before the chain was written, so the story is minted at `done`, as Stories 24.1 and 26.2 were
 (operator ruling 2026-09-29). **HARD boundaries:**
@@ -28,7 +28,7 @@ fix was implemented before the chain was written, so the story is minted at `don
 
 ## Outcome
 
-Minted 2026-10-26 from the station Dream's entry of the same date, on a `pr-preflight` failure two worktrees hit that day: `test_atlas_clis_smoke.py::test_whodepends_reverse_json` found no row, because the `dependencies` table was empty in every local `cf_atlas.db`.
+Minted 2026-10-26 from the station Dream's entry of the same date, on a `pr-preflight` failure two worktrees hit that day: `test_atlas_clis_smoke.py::test_whodepends_reverse_json` found no row, because the `dependencies` table was empty in every local `conda_forge_atlas.db`.
 
 ## Requirements
 
@@ -44,4 +44,3 @@ Minted 2026-10-26 from the station Dream's entry of the same date, on a `pr-pref
 
 ## Notes
 
-- Converted from v6 `## Epic 34` (ledger key `epic-34`: done).

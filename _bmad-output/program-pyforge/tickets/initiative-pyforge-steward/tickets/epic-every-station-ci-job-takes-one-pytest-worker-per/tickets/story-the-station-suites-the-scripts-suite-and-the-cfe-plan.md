@@ -14,10 +14,9 @@ surface:
   - '.github/workflows/pyforge-station-tests.yml'
   - '.github/workflows/detectors.yml'
   - '.github/workflows/cfe-regression-net.yml'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-run-four-workers-on-ci.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-station-ci-job-takes-one-pytest-worker-per/tickets/story-the-station-suites-the-scripts-suite-and-the-cfe-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-full-cfe-net-runs-under-xdist-and-a-skip-it/tickets/story-the-full-cfe-net-runs-under-xdist-and-a-skip-it-plan.md
 warnings: []
@@ -136,7 +135,7 @@ Four nits, also fixed:
 - the workflow comment says every xdist task;
 - the full net's workflow-level value gets a branch dispatch.
 
-## Criteria from v6 epics.md (Story 160.1)
+## Criteria (Story 160.1)
 
 As the operator waiting on a pull request's CI,
 I want every CI job that runs a suite under `-n auto` to start one worker per vCPU,
@@ -145,7 +144,6 @@ So that the station jobs stop running on half their runner.
 **Type:** chore • **Effort:** S • **Deps:** mason 51.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 (realized; no text change); no AD moves
 **Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
 **Surface:** `.github/workflows/pyforge-station-tests.yml`, `.github/workflows/detectors.yml`, `.github/workflows/cfe-regression-net.yml`, `docs/reference/github-workflows.md` (if its render moves)
-**Spec:** `planning-artifacts/specs/spec-160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-run-four-workers-on-ci.md`
 **Given** `pyforge-station-tests.yml` (twelve xdist jobs across atlas, doctor, herald, marshal, steward and warden, both halves), `detectors.yml` (`scripts-suite`) and the `cfe-meta` job pass `-n auto`, which starts two workers on the 4-vCPU runner
 **When** each workflow sets `PYTEST_XDIST_AUTO_NUM_WORKERS: "4"` in its top-level `env`
 **Then** each job that is not slower on four workers runs its test step with `PYTEST_XDIST_AUTO_NUM_WORKERS: 4` in its `env` on the pull request's CI, and passes

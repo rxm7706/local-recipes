@@ -76,10 +76,8 @@ deferred:
 
 ## Intent
 
-**Problem:** `pyforge.core.ticket_tree.TicketRow` held ref, title, type, `v6_key`, status, `story` and `plan`, and
-`read_statuses` dropped each entry's `notes`, `after` and `description` although it parses the `tickets.toml` that
-holds them. Three readers parsed the breakdown again beside it: marshal's `ticket_notes` (with `_breakdown_tables`
-and `_BREAKDOWN_FILENAME`, DW-marshal-139-5-2), steward's ledger query `_breakdowns` (DW-steward-165-5), and doctor's
+Three readers parsed the breakdown again beside it: marshal's `ticket_notes` (with `_breakdown_tables` and
+`_BREAKDOWN_FILENAME`, DW-marshal-139-5-2), steward's ledger query `_breakdowns` (DW-steward-165-5), and doctor's
 store adapter, whose dependency and capability sources read `entry.table` for `after` and `description`. The drain
 plan's prose-park scan ran `tickets.py find` for each backlog ticket to get the entry's text.
 
@@ -99,7 +97,7 @@ doctor's `EntryTicket` carries both from the row it already holds.
 - `core/dispatch.py` is outside the Story's Surface: its own `_BREAKDOWN_FILENAME` (the file-name constant of
   `ticket_initiative`, which reads no table) is renamed `_TICKETS_TOML` so the Then's `git grep` prints nothing.
 - `test_needs_holds_a_ticket.py` and doctor's tests are not edited.
-- No `SPEC.md`, memlog, Dream, ledger or `tickets.toml` is edited; CORE-CAP-17's amendment goes to the lead.
+- No the initiative ticket, memlog, Dream, ledger or `tickets.toml` is edited; CORE-CAP-17's amendment goes to the lead.
 
 ## Acceptance Criteria
 

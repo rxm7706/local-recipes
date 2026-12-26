@@ -38,4 +38,3 @@ Minted 2026-11-10 from the station Dream's entry of the same date (the cutover r
 
 ## Notes
 
-- Converted from v6 `## Epic 27` (ledger key `epic-27`: done).

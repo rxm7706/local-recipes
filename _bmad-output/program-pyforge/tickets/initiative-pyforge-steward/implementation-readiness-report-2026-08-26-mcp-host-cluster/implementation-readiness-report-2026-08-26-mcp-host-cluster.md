@@ -34,7 +34,7 @@ check + docs). Slice 3 stays parked. Epic 34 is a different queue.
 
 ## Dispatch order
 
-1. `bmad-build` + `spec-34-1-read-only-live-attach.md`
-2. Then `bmad-build` + `spec-35-1-cluster-requires-mcp-host.md`
+1. `bmad-agent-dev` + `spec-34-1-read-only-live-attach.md`
+2. Then `bmad-agent-dev` + `spec-35-1-cluster-requires-mcp-host.md`
 
 `BMAD_ACTIVE_PROJECT=pyforge-steward`. Physical paths only.

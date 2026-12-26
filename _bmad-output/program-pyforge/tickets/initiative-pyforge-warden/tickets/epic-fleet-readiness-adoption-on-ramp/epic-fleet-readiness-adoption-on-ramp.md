@@ -26,5 +26,4 @@ Survive fleet deployment and make adoption stick; defend the anti-metric.
 
 ## Notes
 
-- Converted from v6 `## Epic 5` (ledger key `epic-5`: done).
 - Retrospective: epic-fleet-readiness-adoption-on-ramp-retrospective.md

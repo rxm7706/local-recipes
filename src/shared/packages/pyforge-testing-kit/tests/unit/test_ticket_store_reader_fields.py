@@ -7,9 +7,9 @@ by its shape, read back with ``tomllib`` and the text of each file. The fields a
 an epic and an entry, an entry table's other keys, a plan's body, frontmatter values that are lists of mappings (a
 plan's ``deferred:`` list), the initiative's ``.memlog.md`` and ``deferred-work-ledger.md``; then an epic file's
 frontmatter and body, an entry no ``[[entry]]`` table lists (a plan no entry names), and files by a path relative to
-the program's folder, an initiative or an epic's folder (a retrospective, a plan's patch, companion and run folders,
-``archive-v6/``, ``migration-v6-v7/``), a path that leaves its folder refused. The module imports nothing but the
-standard library, ``pytest``, the kit and ``pyforge-core``.
+the program's folder, an initiative or an epic's folder (a retrospective, a plan's patch, companion and run folders),
+a path that leaves its folder refused. The module imports nothing but the standard library, ``pytest``, the kit and
+``pyforge-core``.
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ def _doctor() -> Initiative:
                         1,
                         "Read the ticket",
                         risk="low",
-                        v6_key="83-1-read-the-ticket",
+                        ledger_key="83-1-read-the-ticket",
                         covers=("DOCTOR-CAP-1",),
                         description="the adapter reads the ticket",
                         verify="the unit test exits 0",
@@ -180,7 +180,7 @@ def test_an_entry_carries_its_covers_description_verify_and_the_chosen_table_key
         "description": "the adapter reads the ticket",
         "verify": "the unit test exits 0",
         "risk": "low",
-        "v6_key": "83-1-read-the-ticket",
+        "ledger_key": "83-1-read-the-ticket",
         "covers": ["DOCTOR-CAP-1"],
         "hitl": False,
     }
@@ -277,7 +277,7 @@ def test_the_memlog_and_the_deferred_work_ledger_sit_beside_the_initiative_ticke
 
 def test_the_core_reader_reads_a_store_that_uses_the_new_fields(built, tmp_path):
     rows = ticket_tree.read_statuses(tmp_path, "doctor")
-    assert [(r.ref, r.status, r.v6_key) for r in rows] == [
+    assert [(r.ref, r.status, r.ledger_key) for r in rows] == [
         ("1.1", "done", "83-1-read-the-ticket"),
         ("1.2", "backlog", None),
     ]
@@ -306,7 +306,7 @@ def test_a_new_field_the_script_would_refuse_is_refused_before_it_is_written(tmp
 
 _FIELDS_OF_139_3 = {
     Plan: ["status", "frontmatter"],
-    Entry: ["id", "title", "type", "after", "risk", "notes", "v6_key", "story", "body", "plan"],
+    Entry: ["id", "title", "type", "after", "risk", "notes", "ledger_key", "story", "body", "plan"],
     Epic: ["id", "title", "entries", "slug", "description"],
     Initiative: ["name", "epics", "title"],
     BuiltStore: ["root", "store", "initiatives", "story_files", "plans"],
@@ -351,12 +351,12 @@ def with_files(tmp_path, no_process) -> BuiltStore:
         "doctor",
         epics=(_epic_with_files(),),
         files={
-            "archive-v6/epics.md": "# v6 epics\n",
+            "research/notes.md": "# Notes\n",
             "spec-pyforge-doctor/contract.md": "# Contract\n",
             "research-one/research-one.md": "---\ntype: research\n---\n",
         },
     )
-    return build_store(tmp_path, [doctor], files={"migration-v6-v7/migration-v6-v7.md": "# Migration\n"})
+    return build_store(tmp_path, [doctor], files={"roadmap/roadmap.md": "# Roadmap\n"})
 
 
 def test_an_epic_file_carries_its_frontmatter_after_its_covers_and_its_body_after_its_heading(with_files):
@@ -410,8 +410,8 @@ def test_files_are_written_with_their_text_beside_the_program_an_initiative_and_
     folder = planning_store.initiative_dir(tmp_path, "doctor")
     epic = folder / "tickets" / "epic-one"
     written = {
-        store / "migration-v6-v7" / "migration-v6-v7.md": "# Migration\n",
-        folder / "archive-v6" / "epics.md": "# v6 epics\n",
+        store / "roadmap" / "roadmap.md": "# Roadmap\n",
+        folder / "research" / "notes.md": "# Notes\n",
         folder / "spec-pyforge-doctor" / "contract.md": "# Contract\n",
         folder / "research-one" / "research-one.md": "---\ntype: research\n---\n",
         epic / "epic-one-retrospective.md": RETRO,

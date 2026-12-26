@@ -212,7 +212,7 @@ def production_reconcile_seams(runner: Callable[[list[str], Path], Any]) -> Reco
 
 def initiative_memlog(root: Path, spec_name: str) -> Path:
     """The memlog a ``<project>/<spec>`` key's surface reconcile is written to: the initiative's ``.memlog.md``
-    (Story 165.5; the fold of Story 164.4 put each Spec's memlog there). ``pyforge-guild`` keys the guild initiative."""
+    (Story 165.5). ``pyforge-guild`` keys the guild initiative."""
     project = spec_name.partition("/")[0]
     initiative = "guild" if project in ("guild", "pyforge-guild") else project
     return planning_store.initiative_dir(root, initiative) / ".memlog.md"

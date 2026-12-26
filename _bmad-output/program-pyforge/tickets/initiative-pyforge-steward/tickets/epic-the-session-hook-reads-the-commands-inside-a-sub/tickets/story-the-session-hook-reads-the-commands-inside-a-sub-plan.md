@@ -95,7 +95,7 @@ Ledger key: `139-1-the-session-hook-reads-the-commands-inside-a-substitution`.
 - 2026-11-25: after the fixes: AC1 exit 0 (576 passed: the 544 of `main` and 32 new), AC3 exit 0 (17 passed). The review's old-against-new probe over 108 commands: 0 regressions, 47 changed, each from allow to deny on a command bash would run. Timed: an unterminated backtick over 200,000 characters 0.66 s, a 50,000-line unquoted here-document 0.37 s, everything else under 0.2 s.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec, its findings applied; the full local `pr-preflight` gates the PR that lands it (branch `hook-reads-substitutions-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 139.1)
+## Criteria (Story 139.1)
 
 As an operator who relies on the session hook,
 I want a command written inside `$(...)`, backticks or a process substitution refused as if it were written plainly,
@@ -104,7 +104,6 @@ So that wrapping a denied command in a substitution does not get it past the hoo
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (the closed `session_denials` list: each denial refuses every form of the command its reason names; realized, no text change) and STEWRD-CAP-165 (the protected refs; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: the denials refuse a form they missed, and a gated safety hook is a silent pass)
 **Surface:** `.claude/hooks/pre-shell.py`, `tests/scripts/test_pre_shell_hook.py`
-**Spec:** `planning-artifacts/specs/spec-139-1-the-session-hook-reads-the-commands-inside-a-substitution.md`
 **Given** the session hook splits a command line on `&&`, `||`, `;`, `|` and newlines and reads a `bash -c` payload, but never the command inside `$(...)`, backticks, `<(...)` or `>(...)`, so `cat $(bash scripts/submit_pr.sh)`, its backtick form and `x=$(pixi add numpy)` pass a hook that denies the same command written plainly
 **When** the hook also reads the body of every command substitution and process substitution outside single quotes and outside here-document bodies, and gives each body the rules a plain command gets
 **Then** each such form is denied with the reason its plain form gets, a nested substitution is read at every level, and a substitution in single quotes, an escaped `\$(`, an arithmetic `$((...))` or a here-document body (a commit message or PR body that only mentions a command) is still allowed

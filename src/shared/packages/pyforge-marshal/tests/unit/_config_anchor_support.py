@@ -1,7 +1,7 @@
 """Move ``cli/config.py``'s checkout anchor to a made-up module file, leaving ``config.__file__`` alone (Story 116.4,
 MARSHL-CAP-305).
 
-``test_repo_root.py`` and ``test_checkout_root.py`` build each layout (a source checkout, an environment prefix, a
+``test_repo_root.py`` builds each layout (a source checkout, an environment prefix, a
 prefix too shallow to index) by moving the file ``_editable_checkout_root()`` anchors on. Rebinding the module's
 ``__file__`` would move it too, but coverage.py names a traced file by its frame's ``__file__``: every ``config.py``
 line first run under the rebinding is filed under the made-up path, which does not exist, and drops out of the

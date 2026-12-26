@@ -37,4 +37,3 @@ Formalize the hand-run `dashboard-gen` + push loop.
 
 ## Notes
 
-- Converted from v6 `## Epic 2` (ledger key `epic-2`: done).

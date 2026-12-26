@@ -9,7 +9,7 @@ legacy orchestrator run before parity can be trusted as the retirement gate
 (AD-19).
 
 This module is that CAPTURE TOOLING. B4 ships the tool; the actual recapture runs
-at the attended credentialed event (there is no credentialed ``cf_atlas.db`` in
+at the attended credentialed event (there is no credentialed ``conda_forge_atlas.db`` in
 the loop). In-loop it is exercised against a SYNTHETIC capture source — no real DB
 is touched. A recaptured fixture is stamped ``provenance:
 "credentialed-legacy-capture-<date>"`` so it is distinguishable from a shape-only
@@ -34,7 +34,7 @@ class LegacyCaptureSource(Protocol):
     """A source of legacy per-node input/output snapshots.
 
     The ATTENDED event supplies an implementation backed by the credentialed
-    ``cf_atlas.db`` (reading each node's real input frames + its real legacy
+    ``conda_forge_atlas.db`` (reading each node's real input frames + its real legacy
     OUTPUT snapshot). Tests supply a synthetic implementation — so no real DB is
     ever opened in the loop.
     """

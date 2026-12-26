@@ -11,4 +11,3 @@ A PR can be merged under the operator's account before Auto-fix or monitoring is
 
 **How to apply:** Check `gh pr view <n> --json state,mergeCommit` before assuming a PR is open.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-herald-s-test-builds-keep-the-docs-pages-th.md item (9)

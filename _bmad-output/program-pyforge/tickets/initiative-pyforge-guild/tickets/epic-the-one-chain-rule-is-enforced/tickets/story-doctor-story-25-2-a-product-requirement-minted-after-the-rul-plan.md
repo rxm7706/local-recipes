@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-a-product-requirement-minted-after-the-rule-date-plan.md` (its status reads `done`).
 - The work that enforces the rule: `gather_fr_without_cap` in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` (the `fr-without-cap-check` task) fails a PRD requirement minted after the rule date that cites no defined capability, judged against `docs/governance/fr-baseline.json`.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-5: Every PRD requirement shall cite one or more defined capabilities, never a Constraint, a Charter clause, an AD or a decision id.
 

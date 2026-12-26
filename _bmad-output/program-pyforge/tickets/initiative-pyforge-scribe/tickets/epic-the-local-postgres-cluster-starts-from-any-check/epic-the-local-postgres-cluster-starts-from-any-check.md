@@ -38,4 +38,3 @@ Minted 2026-09-25 from the station Dream's entry of the same date (found landing
 
 ## Notes
 
-- Converted from v6 `## Epic 22` (ledger key `epic-22`: done).

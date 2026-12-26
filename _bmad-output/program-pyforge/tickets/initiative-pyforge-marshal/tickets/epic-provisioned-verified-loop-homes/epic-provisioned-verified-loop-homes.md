@@ -57,4 +57,3 @@ Goal: the operator can stand up an isolated loop home for any project in one ide
 
 ## Notes
 
-- Converted from v6 `## Epic 1` (ledger key `epic-1`: done).

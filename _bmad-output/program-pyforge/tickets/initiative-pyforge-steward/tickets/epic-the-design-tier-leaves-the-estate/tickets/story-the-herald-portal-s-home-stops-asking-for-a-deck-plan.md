@@ -16,7 +16,7 @@ surface:
   - src/platform/tests/test_herald_portal_home.py
   - src/platform/tests/test_herald_portal_deck_viewer.py
   - tests/durations/platform.json
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-design-tier-leaves-the-estate/tickets/story-the-herald-portal-s-home-stops-asking-for-a-deck-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -32,7 +32,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** the herald portal's home (`chrome_home` in `django_herald_portal/views.py`) invokes `deck status pyforge-herald` through `PortalClient` (`DECK_STATUS_ARGV`, `PORTAL_DECK_SLUG`) and `home.html` renders the answer in a `herald-deck-status` section (slug, linked, sync, stale mirror). `herald deck status` reports a deck's link to its Claude Design project; standalone Claude Design closes on 2026-12-14 and herald's Epic 67 retires the verb with the bridge. A home that still calls it would fail on a tree where the verb is gone.
+A home that still calls it would fail on a tree where the verb is gone.
 
 **Approach:**
 
@@ -88,7 +88,7 @@ Ledger key: `152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status`. Typ
 - 2026-11-28: in review (integration after wave 3). `platform-ci-local -- --test` exits 0 with the platform suite's herald tests (`test_herald_portal_home.py`, `test_herald_portal_deck_viewer.py`) passing, and no `.py` under `src/platform/` imports `pyforge.*`.
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 152.2)
+## Criteria (Story 152.2)
 
 As an operator opening the herald portal,
 I want its home to render without calling `herald deck status`,
@@ -97,7 +97,6 @@ So that the page works on a tree where that verb is gone.
 **Type:** chore • **Effort:** S • **Deps:** herald 67.3 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-3 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/django-herald/src/django_herald_portal/views.py`, `src/shared/packages/django-herald/src/django_herald_portal/templates/herald_portal/home.html`, `src/shared/packages/django-herald/pyproject.toml` (its description names the one-slug deck status), `src/platform/tests/test_herald_portal_deck_status.py` (renamed `test_herald_portal_home.py`), `src/platform/pyproject.toml` (the renamed test's mypy override).
-**Spec:** `planning-artifacts/specs/spec-152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status.md`
 **Given** `chrome_home` invokes `deck status pyforge-herald` through `PortalClient` and the home template renders the answer, while herald's Epic 67 retires that verb with the Design bridge
 **When** the view stops invoking it, the template drops the deck-status section and keeps the portal body and the published-decks link behind `pyforge.herald.deck_viewer`, and the platform test follows
 **Then** `GET /stations/herald/` answers 200 for the `pyforge:station:herald` role and 403 without it, and renders no `herald-deck-status` section

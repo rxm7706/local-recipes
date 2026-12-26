@@ -10,9 +10,9 @@ documentsIncluded:
   spec: docs/specs/pyforge-warden.md (upstream source of truth, D12)
   prd: planning-artifacts/prd.md
   architecture: planning-artifacts/architecture.md
-  epics: planning-artifacts/epics.md
+  epics: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml
   ux: null (N/A by design — non-interactive CI CLI)
-assessmentScope: BMAD-native go/no-go over the full refinement chain (bmad-prd → bmad-architecture → bmad-create-epics-and-stories, each with reviewer gates) — the verification pass the owner requested over the direct-authored planning set
+assessmentScope: BMAD-native go/no-go over the full refinement chain (bmad-agent-pm → bmad-agent-architect → bmad-agent-po, each with reviewer gates) — the verification pass the owner requested over the direct-authored planning set
 priorReports: 2026-07-11 · 2026-07-12 · 2026-07-15 · 2026-07-16 (all preserved; this report supersedes them)
 date: 2026-07-16
 type: implementation-readiness
@@ -30,12 +30,10 @@ created: '2026-07-16'
 | Type | Status | File |
 |---|---|---|
 | **Spec (upstream)** | ✅ D12 tiering (v1 / v1.x / vision); wins conflicts | `docs/specs/pyforge-warden.md` |
-| **PRD** | ✅ BMAD-refined (update + validate intents; 24 extraction gaps + 2C/3H/9M reviewer findings fixed; `validation-report.md`) | `planning-artifacts/prd.md` — canonical **FR1–FR40**, 23 NFR IDs + C0 |
-| **Architecture** | ✅ BMAD-refined (3-lens gate: good-spine PASS · versions 2H corrected · adversarial 3C/4H/3M all closed as binding rules) | `planning-artifacts/architecture.md` |
-| **Epics & Stories** | ✅ BMAD-refined (closing rules folded into ACs; verifier + this gate's triage applied) | `planning-artifacts/epics.md` — **6 epics / 31 stories** (1.1–1.4 shipped; 2.6 + 6.10 gate-added) |
+| **Epics & Stories** | ✅ BMAD-refined (closing rules folded into ACs; verifier + this gate's triage applied) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` — **6 epics / 31 stories** (1.1–1.4 shipped; 2.6 + 6.10 gate-added) |
 | UX Design | ⏭ N/A by design | — |
 
-**Audit trail:** every decision/change of the refinement chain is in `planning-artifacts/.memlog.md`
+**Audit trail:** every decision/change of the refinement chain is in `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md`
 (20 bootstrap decisions + all change entries); reviewer outputs in `review-*.md` +
 `reviews/review-arch-*.md` + `validation-report.md`.
 
@@ -92,7 +90,7 @@ None.
 
 1. 6.10's runs-first sequencing was prose-only → 6.1 now carries the mirror HARD gate
    ("6.1 HARD-gated on 6.10's decision record"), both gates flagged for mechanical encoding in
-   `sprint-status.yaml`.
+   `tickets.toml`.
 2. 6.4's default-on KEV gate would have flipped every shipped fixture `indeterminate` → 6.4 now
    ships a **hermetic fixture KEV feed** (the 1.4 precedent) + a named, testable opt-out
    (`policy.fail_on_kev = false`, config-table-driven).
@@ -105,13 +103,13 @@ Fixed: the two stale cross-references · frontmatter/body count drift · 6.2/6.3
 (6.4 → 6.2 → 6.3) · gate sentences added to 6.2/6.6 ACs · 6.6's publish block given mechanical
 homes (sprint-feed release-gate row + spec DoD checkbox). Monitored: 6.3 remains the largest
 single-session Epic-6 producer; the E6-before-E5 inversion stays numeric-sort bait **until
-`bmad-sprint-planning` regenerates the feed** — which is this report's standing condition.
+`bmad-agent-po` regenerates the feed** — which is this report's standing condition.
 
 ## Summary and Recommendations
 
 ### Overall Readiness Status
 
-**READY** — one condition: **regenerate `sprint-status.yaml` (31 stories) before any bmad-loop
+**READY** — one condition: **regenerate `tickets.toml` (31 stories) before any bmad-loop
 execution**, encoding the three mechanical gates this pass defined (6.10→6.1 and 6.1→6.x HARD
 gates; 6.6's release-gate row). The planning chain is now triply verified: direct-authored →
 BMAD-method-refined (per-artifact reviewer gates) → independently adversarially checked (Fable
@@ -124,7 +122,7 @@ None.
 ### Recommended Next Steps
 
 1. Merge PR #63.
-2. `bmad-sprint-planning` → 31-story feed with the three mechanical gates.
+2. `bmad-agent-po` → 31-story feed with the three mechanical gates.
 3. Resume loop-driven implementation at the E1 tail (1.5–1.9) per the wedge-first order;
    story 6.10 (design spike) precedes the 6.1 HARD gate when Epic 6 opens.
 4. At effort closeout: the CFE Rules 1 & 2 retro (owed; recorded in the spec DoD).

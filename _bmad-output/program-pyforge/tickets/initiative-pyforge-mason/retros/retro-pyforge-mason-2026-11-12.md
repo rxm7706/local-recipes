@@ -29,17 +29,11 @@ evidence:
 - **Stories built and reviewed on the branch:** 37.1 (`839fc04c9f`), 37.2 (`22d63ea328`), 37.3, 38.1, 38.3 and 39.1
   (`ffe1438da1`, twins `7c17b13f03`), 38.2 (`e455948f1f`). Each build commit says the story passed an independent
   review and the wave gate.
-- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on
-  `implementation-artifacts/sprint-status.yaml`, 2026-11-12): Epic 37: 37-1, 37-2, 37-3, 37-4; Epic 38: 38-1, 38-2,
-  38-3; Epic 39: 39-1, 39-2. The tracked ledger reads the same (`sprint-status-ledger.yaml` lines 127-135: blocked or
-  backlog). Every built key is promoted by the change's CLOSE-LEDGERS job, after this retro; 37.4 is the story writing
-  this document; 39.2 is minted `blocked` until the root of record flips (operator ruling 2026-11-10) and never runs in
-  this change.
-- **Evidence inventory.** Available: the epics and story specs (`planning-artifacts/epics.md` lines 3993-4183;
-  `planning-artifacts/specs/spec-37-*` to `spec-39-*`), the per-story commits, the story specs' review and gate
-  records (38.2 § Review findings rounds 1-2 and § Build round 3; 38.3 and 39.1 § Gate findings), the Spec memlog,
-  both test halves run today. Missing: session logs of the build agents (not kept in the tree), so process lessons
-  come from the review and gate records the story specs carry, nothing else.
+- The tracked ledger reads the same (`sprint-status-ledger.yaml` lines 127-135: blocked or backlog). Every built key
+  is promoted by the change's CLOSE-LEDGERS job, after this retro; 37.4 is the story writing this document; 39.2 is
+  minted `blocked` until the root of record flips (operator ruling 2026-11-10) and never runs in this change.
+- Missing: session logs of the build agents (not kept in the tree), so process lessons come from the review and gate
+  records the story specs carry, nothing else.
 
 ## Findings
 
@@ -56,7 +50,7 @@ next one.
    37.1's Notes give the row (summary plus `airgap_contract.py:71`), so a later frontmatter row dedupes against it;
    the frontmatter edit is an integrator's call. *Prevention:* a deferral row a build may not write in its own
    frontmatter is written by the closer only if the closer's `files_owned` names the spec; mint it so.
-2. **`spec-pyforge-mason`'s `companions:` comments trail the reviewed chain.** Source: `SPEC.md` frontmatter
+2. **`spec-pyforge-mason`'s `companions:` comments trail the reviewed chain.** Source: the initiative ticket frontmatter
    `companions:` (`FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13` for the PRD, `AD-1..AD-16 + AD-25/AD-26` for the spine)
    against the PRD at FR-1..FR-64 and the spine with AD-27 and AD-28 after Story 37.2 (`22d63ea328`); recorded in
    `spec-37-2-...` § Planned deferral. *Instance:* defer, ledger row through Story 37.4; the next re-derive restates both
@@ -65,7 +59,7 @@ next one.
    leading `./` stripped instead of a run of dots and slashes; the unresolved-root error stops naming a
    `--foundry-root` flag that never existed) plus help and docstring text in `cli.py` (2 lines) and `models.py`
    (1 line); `pyproject.toml` gains the `live_tree` marker; `pixi.toml` moves the Python floor to 3.14 (decision D6).
-   No new import edge, no new verb, no flag, matching Epic 37's HARD boundaries (`epics.md` lines 4002-4010).
+   No new import edge, no new verb, no flag, matching Epic 37's HARD boundaries (`tickets.toml` lines 4002-4010).
    *Instance:* accept.
 
 ### Story boundaries (diff-scope review, inline)
@@ -113,7 +107,7 @@ next one.
 ### Records this change closes or carries
 
 10. **Story 5.4's first spec read blocked beside a `done` ledger key.** Source: the 2026-11-10 audit
-    (`planning-artifacts/research/cutover-readiness-audit-2026-11-10.md` line 53, § SHOULD RECHECK, *Stories*),
+    (`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/cutover-readiness-audit-2026-11-10.md` line 53, § SHOULD RECHECK, *Stories*),
     `spec-5-4-free-inheritance-verification.md` (`status: 'blocked'`) against
     `spec-5-4-free-inheritance-verification-2.md` (`status: 'done'`) and the ledger key `5-4-free-inheritance-verification: done`.
     *Instance:* fix now, in Story 37.4 (the first spec reads `superseded`, pointing at the recheck).
@@ -146,10 +140,9 @@ next one.
 
 ## Previous-retro follow-through
 
-`implementation-artifacts/sprint-status.yaml` carries no `action_items` (read 2026-11-12: zero entries), so there was
-nothing to follow through on by id. The prior retro, `retro-pyforge-mason-2026-09-20.md`, left two carry-forward notes
-and no tracked items: run `lint-types` before pushing (the wave gates run it; 38.2 § Build round 3, AC9), and drop an
-`unused-ignore` when seen (no instance in this range's diff).
+The prior retro, `retro-pyforge-mason-2026-09-20.md`, left two carry-forward notes and no tracked items: run
+`lint-types` before pushing (the wave gates run it; 38.2 § Build round 3, AC9), and drop an `unused-ignore` when seen
+(no instance in this range's diff).
 
 ## Action items
 
@@ -190,5 +183,5 @@ either closed in this change or an open ledger row by ruling. No blocking findin
 - Phase 5's `sprint_status.py update` was not run: this change writes no Tier-3 feed or ledger outside its
   CLOSE-LEDGERS job, so `epic-37-retrospective`, `epic-38-retrospective` and `epic-39-retrospective` stay as they are
   and the action items above are recorded here only.
-- The document lives at `planning-artifacts/retros/retro-pyforge-mason-2026-11-12.md`, the path Story 37.4 names (the
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/retros/retro-pyforge-mason-2026-11-12.md`, the path Story 37.4 names (the
   station's tracked retro home, which the chain-currency sweep reads), not the skill's default Tier-3 path.

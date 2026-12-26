@@ -47,5 +47,4 @@ Goal: Repair the instrument Marshal already owns.
 
 ## Notes
 
-- Converted from v6 `## Epic 13` (ledger key `epic-13`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `order_conflict`): no Epic waits on this Epic and it declares no `after`; its place in the initiative's `tickets.toml` moves one later only because Epic 14, which Epic 7 waits on, now stands before Epic 7.

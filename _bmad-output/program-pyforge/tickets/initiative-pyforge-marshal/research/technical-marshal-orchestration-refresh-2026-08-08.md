@@ -1,13 +1,7 @@
 # Technical research — Marshal orchestration, 2026-08-08 refresh
 
-> **Refreshes** `technical-bmad-ecosystem-verification-research-2026-07-31.md`
-> (whose upstream-verification verdicts are carried, not re-litigated — § 5)
-> and grounds a fresh debt/opportunity survey in the shipped package:
-> `src/shared/packages/pyforge-marshal/` — **34,173 src LOC / 46 modules,
-> 44,616 test LOC / 65 files (1.3× source)**, 14 top-level `marshal`
-> subcommands, all 50 Epic 1–6 stories `done` in
-> `planning-artifacts/sprint-status-ledger.yaml`. Companion docs of the same
-> date: `domain-marshal-orchestration-2026-08-08.md`,
+> Companion docs of the same date:
+> `domain-marshal-orchestration-2026-08-08.md`,
 > `market-marshal-orchestration-refresh-2026-08-08.md`,
 > `technical-pyforge-unification-2026-08-08.md`.
 
@@ -41,7 +35,7 @@ table be derived instead of hand-counted — this doc's own § 1 is the use case
 Worth stating before the debt, because it is unusual and load-bearing:
 
 - **Zero TODO/FIXME/XXX markers in src.** Debt is tracked out-of-band in
-  `planning-artifacts/deferred-work-ledger.md` (493 lines, 35 entries
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` (493 lines, 35 entries
   `status: open`, 11 done) — the ledger, not the code, is the debt registry.
 - **17 meta-tests enforce the architecture by AST/import-lint** (AD-3
   bmad_loop containment, AD-4 core purity — `core/**` may not import

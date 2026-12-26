@@ -12,7 +12,7 @@ deferred:
     evidence: "`scripts/governance_currency_check.py` `DOCUMENTS = (_bmad-output/EXEMPLAR-STANDARD.md, AGENTS.md, CLAUDE.md, docs/reference/test-charter.md)`; PR #1513's GEMINI.md carried a wrong coverage-gate command that no detector saw."
     location: scripts/governance_currency_check.py
     severity: low
-  - summary: "`AGENTS.md` is 476 lines and `CLAUDE.md` 357 after this story; Claude Code's guidance is under 200 lines per instruction file and BMAD's is 'only what is expensive to rediscover'. A Copilot or Devin session loads both. The shrink (nested `AGENTS.md` per station, path-scoped `.claude/rules/` and `.github/instructions/*.instructions.md`, CLAUDE.md deduplicated against the import) is Dream item (4), a later `bmad-spec` pass."
+  - summary: "`AGENTS.md` is 476 lines and `CLAUDE.md` 357 after this story; Claude Code's guidance is under 200 lines per instruction file and BMAD's is 'only what is expensive to rediscover'. A Copilot or Devin session loads both. The shrink (nested `AGENTS.md` per station, path-scoped `.claude/rules/` and `.github/instructions/*.instructions.md`, CLAUDE.md deduplicated against the import) is Dream item (4), a later `bmad-agent-po` pass."
     evidence: "`wc -l AGENTS.md CLAUDE.md` on the branch; code.claude.com/docs/en/memory 'Size: target under 200 lines per CLAUDE.md file'."
     location: AGENTS.md
     severity: low
@@ -75,7 +75,7 @@ per-tool file, dangling memory path).
 - `.claude/memory/feedback/{a-pr-from-a-parallel-agent-…,coverage-gates-run-per-station-…,before-pushing-a-non-recipe-branch-…}.md` + `MEMORY.md` — three direct captures (`scribe capture --type feedback`).
 - `scripts/spec_surface_allowlist.txt` — `GEMINI.md` leaves the allowlist; `spec-pyforge-scribe` surface takes `GEMINI.md`, `.gemini/settings.json`, `.github/copilot-instructions.md`, the test.
 - `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` — 18 tests (the gate).
-- Chain: `docs/dreams/pyforge-scribe.md` (2026-09-19 entry), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/spec-pyforge-scribe/{.memlog.md,SPEC.md}` (SCRIBE-CAP-27, constraint, surface), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md`, `epics.md` (Epic 19), `sprint-status-ledger.yaml`, `docs/foundry/capability-ledger.yaml`.
+- Chain: `docs/dreams/pyforge-scribe.md` (2026-09-19 entry), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/spec-pyforge-scribe/{.memlog.md,the initiative ticket}` (SCRIBE-CAP-27, constraint, surface), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md`, `tickets.toml` (Epic 19), `sprint-status-ledger.yaml`, `docs/foundry/capability-ledger.yaml`.
 
 ## Binding
 
@@ -157,7 +157,7 @@ Minted 2026-09-19 at the review of PR #1513: the parallel session's PR carried n
   - **Not live-verified** (docs only): Gemini, Cursor (account out of usage), Copilot cloud agent / CLI / VS Code chat, Devin, Codex — research doc § 5.
 - **Files changed:** see Code Map.
 
-## Criteria from v6 epics.md (Story 19.1)
+## Criteria (Story 19.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** `spec-pyforge-scribe` SCRIBE-CAP-27
 **difficulty:** medium

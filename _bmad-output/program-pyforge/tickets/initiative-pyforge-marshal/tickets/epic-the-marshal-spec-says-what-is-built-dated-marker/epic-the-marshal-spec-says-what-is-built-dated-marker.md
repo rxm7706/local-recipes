@@ -24,7 +24,7 @@ Constraint says Python `>=3.12` and a `genesis` entry point, and the public cont
 flag keys, 333 diagnostic codes, two exit domains) is mostly absent. The epic mints spec-pyforge-marshal:MARSHL-CAP-304 (the
 public contract is one companion, and a meta-test keeps it complete; memlog 2026-11-10, rendered by Story 114.1) and
 carries the Spec-truth chores under spec-one-chain-per-station:CHNSTN-CAP-6 and spec-one-chain-per-station:CHNSTN-CAP-9. **HARD
-boundaries:** `SPEC.md` is never hand-edited (memlog entry, then the anchored script render, both self-validate passes
+boundaries:** the initiative ticket is never hand-edited (memlog entry, then the anchored script render, both self-validate passes
 logged as memlog events; the per-PR approval of 2026-11-10); a marker is `(ready <date>)`, `(shipped <date>)` or
 `(retired <date>[: <reason>])` with an optional qualifier, never a separate never-built marker; a capability never built routes `B-only`
 when a live `blocked` or `backlog` story carries it and reads `(retired 2026-11-10: never built)` when none does; no new
@@ -66,5 +66,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date, *The Spec say
 
 ## Notes
 
-- Converted from v6 `## Epic 114` (ledger key `epic-114`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 115, 117, 118 in the initiative's `tickets.toml`, so the breakdown puts it after those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named; Stories 114.2 and 114.3 wait on Story 116.1, which stays a note on their entries by ruling (dr).

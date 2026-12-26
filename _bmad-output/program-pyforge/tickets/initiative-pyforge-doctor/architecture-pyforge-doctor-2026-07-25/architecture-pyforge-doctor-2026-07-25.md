@@ -6,7 +6,7 @@ altitude: feature
 paradigm: facade over existing instruments (pipes-and-filters gather → normalize →
   rank)
 scope: pyforge-doctor v1 — the doctor CLI (check/monitor/diagnose verbs) as an in-repo
-  pixi workspace member consolidating pyforge-warden + cf_atlas
+  pixi workspace member consolidating pyforge-warden + conda_forge_atlas
 status: final
 created: '2026-07-25'
 updated: '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (chain-currency cascade for the PRD's section of this date)
@@ -18,7 +18,7 @@ currency_review: 'Reviewed 2026-09-24 — prd→arch cascade (doctor Story 30.3 
   2026-09-17 (prd→arch cascade after the one-chain doctor
   fold). No AD added or changed. Reviewed 2026-09-14 — chain-currency sweep cascade
   (the PRD re-dated 2026-09-14 after reconciling against spec-pyforge-doctor''s 2026-09-12
-  SPEC.md + 2026-09-14 memlog). Appended § Currency reconciliation — 2026-09-14: the
+  the initiative ticket + 2026-09-14 memlog). Appended § Currency reconciliation — 2026-09-14: the
   as-built sources/ divergence bullet was found STALE against live code and corrected
   (20 modules, 22 dispatcher entries); the four new sources named by the Spec delta
   (capability_ledger, capability_effect, general_docs_consistency, status_body_consistency,
@@ -71,7 +71,7 @@ title: "Architecture Spine — pyforge-doctor"
 **Facade over existing instruments**, internally a **pipes-and-filters** pipeline
 (gather → normalize → partition/rank) with exactly one narrow subprocess exception.
 Doctor's own code is *coordination and ranking*, not detection: it never spawns a
-scan engine or a database query that warden or cf_atlas doesn't already own.
+scan engine or a database query that warden or conda_forge_atlas doesn't already own.
 
 - **Facade layer** (`pyforge.doctor.cli`) — the three verbs (`check`/`monitor`/
   `diagnose`), each a thin entrypoint composing the filters below.
@@ -91,8 +91,8 @@ graph LR
     CLI --> GA["doctor.sources.atlas"]
     CLI --> GE["doctor.checks.env_hygiene"]
     GW --> W["pyforge.warden.engines.run_doctor_checks (library call)"]
-    GA -->|MCP client| A["cf_atlas MCP tools"]
-    GA -->|CLI fallback, no MCP client| AC["cf_atlas CLI subprocess (doctor.cli_bridge)"]
+    GA -->|MCP client| A["conda_forge_atlas MCP tools"]
+    GA -->|CLI fallback, no MCP client| AC["conda_forge_atlas CLI subprocess (doctor.cli_bridge)"]
     GW --> N["doctor.normalize -> Finding"]
     GA --> N
     GE --> N
@@ -178,7 +178,7 @@ graph LR
   never a shell string; `NO_COLOR=1`; `stdin=DEVNULL`; bounded timeout; typed failure
   via a `Finding` with `status=fail`, never a raw traceback).
 
-### AD-6 — `monitor --fleet` prefers cf_atlas's MCP tools; CLI is the fallback
+### AD-6 — `monitor --fleet` prefers conda_forge_atlas's MCP tools; CLI is the fallback
 
 - **Binds:** FR-4, FR-5
 - **Prevents:** two divergent code paths (MCP vs. CLI) producing different Finding
@@ -559,7 +559,7 @@ reopen, no module boundary moved, nothing to add to the divergence list above.
 ## Currency reconciliation — 2026-09-14
 
 *Chain-currency sweep cascade: the PRD re-dated 2026-09-14 after reconciling against
-`spec-pyforge-doctor`'s 2026-09-12 SPEC.md and 2026-09-14 memlog, which fires the
+`spec-pyforge-doctor`'s 2026-09-12 the initiative ticket and 2026-09-14 memlog, which fires the
 `prd→arch` edge. This section is the as-built check: does the spine above still
 describe the package.*
 
@@ -642,7 +642,7 @@ or changed. `updated:` bumped.*
 
 *`prd→arch` cascade for FR-20 / DOCTOR-CAP-87 (Epic 35, capability-ledger's post-PIN check reads only live Specs). The change
 sits inside the existing `capability-ledger` source (`sources/capability_ledger.py`), in the same gather pipeline: the
-post-PIN loop reads each added `SPEC.md`'s frontmatter `status` with the reader `iter_live_specs` already uses and skips a
+post-PIN loop reads each added the initiative ticket's frontmatter `status` with the reader `iter_live_specs` already uses and skips a
 non-live Spec. No new component, port, finding kind or station boundary. AD-2's exit domain is unchanged (the finding is
 still a WARN, which never changes the exit code), and the source stays read-only. No AD added or changed. `updated:`
 bumped.*
@@ -736,7 +736,7 @@ Checked against every AD. It lands on them as written:
   no station. It is not AD-11's case, which forbids building the Marshal durability verdict from the station it
   judges: this source judges the CI surfaces, and a broken or absent steward reads as `ci-pause-unobserved`, never as a
   clean fleet.
-- **AD-6.** `monitor --fleet` gains no `ci` axis; its axes stay cf_atlas Watch axes.
+- **AD-6.** `monitor --fleet` gains no `ci` axis; its axes stay conda_forge_atlas Watch axes.
 - **NFR-1 and NFR-4.** Read-only, and not in `doctor check`'s default set, so the speed budget does not move.
 
 **Content changed:** this section only. `updated:` bumped. No AD added, amended or removed.
@@ -990,7 +990,7 @@ cutover.
 - **One decision is left to Story 83.1:** whether "a source reaches the planning store only through the adapter" is
   written as an AD when it lands, or stays a capability rule held by its guard. This section does not add it.
 - **What the spine names that the move retires.** The `sources/` modules listed in the dated counts above read
-  `epics.md`, a `SPEC.md`, a sprint ledger or a story spec today; those counts and lists stay as written, as dated
+  `tickets.toml`, a the initiative ticket, a sprint ledger or a story spec today; those counts and lists stay as written, as dated
   record. The Story that moves a module records it in its own reconciliation.
 - **Read-only holds (NFR-1).** Neither new source writes; the trace baseline is a tracked data file a Story stamps,
   never a source.
@@ -1078,7 +1078,7 @@ landings beside them. Each move read against the ADs:
 - **Modules.** Stories 83.2 to 83.11 changed what `sources/chain.py`, `ledger.py`, `marshal.py`,
   `status_body_consistency.py`, `burn_down_audit.py`, `frontmatter_duplicate_keys.py` and `bmad_method.py` read (lines
   1389, 1391 and 1398); none moves a port, an adapter boundary or the gather -> normalize -> rank pipeline. The dated
-  counts and lists above (20 modules, 22 dispatcher entries; the modules that read `epics.md` or a ledger) stay as dated
+  counts and lists above (20 modules, 22 dispatcher entries; the modules that read `tickets.toml` or a ledger) stay as dated
   record, as the section of 2026-12-06 says.
 
 **Content changed:** this section, AD-11's artifact sentence and test cite, AD-13's test path and `updated:`. No AD is added or

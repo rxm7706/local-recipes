@@ -211,5 +211,5 @@ def test_herald_marshal_dry_run_regenerable_without_tbd(tea, project: str):
 
 
 def test_generator_version_is_3_0_0(tea):
-    """3.0.0 from marshal Story 139.16: the tickets of the initiative replace epics.md as the source."""
+    """3.0.0 from marshal Story 139.16: the tickets of the initiative are the source."""
     assert tea.GENERATOR_VERSION == "3.0.0"

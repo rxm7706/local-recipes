@@ -376,7 +376,7 @@ by this second pass (only `pyproject.toml`'s already-matching floor was tightene
 `environment.yaml`/`pixi.lock` do not need regenerating again beyond what the first pass already
 produced.
 
-## Criteria from v6 epics.md (Story 14.2)
+## Criteria (Story 14.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-14.1 • **FR/AD:** HERALD-CAP-1
 **Surface:** render gate in `src/pyforge/herald/deck_qa.py`, tests; verification target `presentations/agentic-sdlc/`
@@ -391,6 +391,6 @@ recorded serve-mode decision** (built `dist/` opened as `file://` vs a throwaway
 server — the Spec's second open question, resolved by spiking hash-routing under headless
 Chromium against the real deck).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-26`. Restored on the evidence of `archive-v6/epics.md` line 395, the archived Story's `**FR/AD:**` field, which reads: CAP-1. `spec-deck-visual-qa` CAP-1 is `HERALD-CAP-26` (`cited_as`).
+The entry covers `HERALD-CAP-26`.

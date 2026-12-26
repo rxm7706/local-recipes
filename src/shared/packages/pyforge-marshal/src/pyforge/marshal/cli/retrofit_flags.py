@@ -5,7 +5,7 @@ runtime and minted before the rule date sits behind one flag that defaults ON (Q
 live here; the behaviour-shaped switches read their key at the one site the behaviour lives (``core/policy.py``,
 ``cli/status.py``, ...) and are not in this table.
 
-* **A verb switch (Q3).** ``VERB_FLAGS`` maps a verb path -- ``("status",)``, ``("factory", "spin")`` -- to the keys
+* **A verb switch (Q3).** ``VERB_FLAGS`` maps a verb path -- ``("status",)``, ``("factory", "drain")`` -- to the keys
   that gate it. With a key OFF the verb stays listed in ``--help`` marked disabled (:func:`mark_disabled_help`)
   and refuses with marshal's usage code: :func:`require_verb_flags` raises ``pyforge.core.flags.FlagOff``, which
   ``cli/main.py`` already projects to ``EXIT_USAGE``. No new exit code (the frozen domain holds).
@@ -44,7 +44,6 @@ _DISPATCH_VERBS: tuple[tuple[str, ...], ...] = (
 
 # key -> the verb paths it gates (one row per CAP; the inventory's reach column names the module).
 KEY_VERBS: Mapping[str, tuple[tuple[str, ...], ...]] = {
-    "pyforge.marshal.loop_homes": (("factory", "spin"),),  # CAP-1
     "pyforge.marshal.supervised_runs": (
         ("factory", "attach"),
         ("factory", "resume"),

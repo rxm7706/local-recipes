@@ -335,7 +335,7 @@ rule, not a signal that residual work remains.
 
 **Residual risks:** The two frontmatter `deferred` items (cross-source de-duplication by identity; CycloneDX `specVersion` compatibility) are real, intentionally out-of-scope gaps for Story 7.2 and a later hardening pass respectively -- neither blocks this story's own AC. The AST-denylist meta-test's non-coverage of `sources.py` for subprocess-egress detection (noted in the pass-2 triage log, not recorded in frontmatter `deferred`) is a pre-existing, shared-infrastructure gap this story's own code does not trigger (no subprocess call exists in `sources.py`), but a future edit to this file would not be caught by that specific mechanism.
 
-## Criteria from v6 epics.md (Story 7.1)
+## Criteria (Story 7.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-package-inventory-eligibility CAP-1
 **Given** two heterogeneous evidence sources **Then** each ingests through a pluggable
@@ -343,8 +343,8 @@ fetch/parse/validate/ingest adapter (feeds.py's shape generalized) without touch
 union core, and the Component identity API (PEP-503-canonical, purl-derived) collapses
 `scikit_learn`/`sklearn` to one identity — adapter-facing, standalone.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 593, the archived Story's `**FR/AD:**` field: spec-package-inventory-eligibility CAP-1. `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-13` (`cited_as`).
+The entry covers `WARDEN-CAP-13`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-46` (FR-46). Restored: `WARDEN-REQ-46` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-46 (`prd-pyforge-warden-2026-07-14.md` line 1340) says it shipped by Epic 7 (Stories 7.1–7.3).

@@ -56,12 +56,6 @@ any slice lands, per the story's AC — this story ships the guard, not the rebu
   `campaign.callers` with `resolves_to: "legacy"` is a finding (`legacy-caller-at-endgame`).
   While `endgame_declared` is false (true throughout Epic 6), this clause is vacuously clean —
   the real caller-resolution population is future cutover work, not this story's.
-- Extend `campaign-state.yaml`'s real, tracked instance
-  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`)
-  with the new fields at their inert defaults (`equivalence: null`, `brief_path: null`,
-  `brief_mirrored_through: null` per slice; `endgame_declared: false`, `callers: []` at the
-  `campaign:` level) and update its schema-documenting header comments — the real file must
-  stay clean under the new detector the moment this story lands.
 - Exit codes match `mason_cfe_surface_check.py`: 0 clean, 1 findings, 2 could not run (bad/missing
   campaign-state.yaml, or `git log` failed). `--json` machine output supported.
 - Tests live at `tests/scripts/test_cfe_rebuild_guard_check.py`, real tmp git repos (the
@@ -101,7 +95,6 @@ mechanics are fully specified above.
 - `scripts/cfe_rebuild_guard_check.py` -- new detector script, three clauses, modeled on `scripts/mason_cfe_surface_check.py`.
 - `scripts/detectors.py` -- no edit needed; auto-discovers via the `*_check.py` glob + `DETECTOR` dict, same as every sibling.
 - `pixi.toml` -- add `[feature.local-recipes.tasks.cfe-rebuild-guard-check]` beside the existing `mason-cfe-surface-check` block (~pixi.toml:653-655).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml` -- add the three new state hooks at inert defaults + header comment update.
 - `tests/scripts/test_cfe_rebuild_guard_check.py` -- new, fixture-based, modeled on `tests/scripts/test_mason_cfe_surface_check.py`.
 
 ## Tasks & Acceptance
@@ -109,7 +102,6 @@ mechanics are fully specified above.
 **Execution:**
 - [x] `scripts/cfe_rebuild_guard_check.py` -- implement three-clause detector (constants, `campaign_state()` YAML loader, `retro_commits_since()` git scan, `scan()` producing findings, `main()` with `--json`/`--since`) -- the guard itself
 - [x] `pixi.toml` -- register `cfe-rebuild-guard-check` task -- makes the detector discoverable/runnable per `scripts/detectors.py`'s pixi-task requirement
-- [x] `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml` -- add `equivalence`/`brief_path`/`brief_mirrored_through` per slice and `endgame_declared`/`callers` under `campaign:`, all at inert defaults; update header comments describing the new fields -- keeps the real file green under the new detector
 - [x] `tests/scripts/test_cfe_rebuild_guard_check.py` -- one red-proving fixture per clause (a/b/c) + one clean-repo case + the two `exit 2` unknown cases -- proves each clause red before any slice lands, per the story's AC
 
 **Acceptance Criteria:**
@@ -145,7 +137,7 @@ None — no bad_spec loopback occurred; the corrected intent-contract held on th
   - `[low]` `[reject]` "campaign-state.yaml's new header comment duplicates the script docstring, no sync enforcement" — rejected: deliberate, matching MASON-CAP-17's "resumable from state alone" intent — a fresh session must understand the schema from campaign-state.yaml alone, without opening the detector script.
   - `[low]` `[reject]` "`environment.yaml` regeneration step missing from the diff" — rejected as a code-diff finding: verified `pixi project export conda-environment -e build` is currently byte-identical to the tracked file (task-only `pixi.toml` change, no new dependency); regeneration is re-checked at landing per this repo's standing PR-open procedure regardless.
   - `[low]` `[reject]` "`maintenance` label requirement not demonstrable from the diff" — rejected as a code-diff finding: PR metadata, not a file change; applied at PR-open time per this repo's standing procedure, outside this review's visibility.
-  - `[low]` `[reject]` "the story's spec was not yet promoted to tracked `planning-artifacts/specs/`" — rejected as a code-diff finding: per CLAUDE.md's own convention, promotion happens *after* the story merges, not before — correctly out of scope for a pre-merge review pass.
+  - `[low]` `[reject]` "the story's spec was not yet promoted to tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/`" — rejected as a code-diff finding: per CLAUDE.md's own convention, promotion happens *after* the story merges, not before — correctly out of scope for a pre-merge review pass.
 
 ## Design Notes
 
@@ -158,7 +150,7 @@ a maintainer one look at a retro's CHANGELOG entry, a false negative costs silen
 knowledge in a parallel-run replacement. Refining it to real per-slice file targeting, if ever
 wanted, is separable follow-up work, not a gap in this story.
 
-SPEC.md's MASON-CAP-16 text still points to `scripts/dream_chain_check.py` as the structural style
+the initiative ticket's MASON-CAP-16 text still points to `scripts/dream_chain_check.py` as the structural style
 precedent; that script no longer exists as a scanned file (Story 6.9 ported it into
 `pyforge.doctor.sources`, an in-process gather with no file for `detectors.py` to AST-scan). The
 live, current precedent is `scripts/mason_cfe_surface_check.py`, which this story follows
@@ -190,7 +182,6 @@ state hooks these clauses read.
 - `scripts/cfe_rebuild_guard_check.py` (new) — the three-clause detector.
 - `tests/scripts/test_cfe_rebuild_guard_check.py` (new) — 29 tests, real tmp-git-repo fixtures, one red-proving case per clause plus the review-driven robustness cases.
 - `pixi.toml` (modified) — registered the `cfe-rebuild-guard-check` task.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml` (modified) — additive schema: `equivalence`/`brief_path`/`brief_mirrored_through` per slice, `endgame_declared`/`callers` under `campaign:`.
 
 **Review findings breakdown:** 5 patches applied (1 medium: a crash-instead-of-exit-2 gap on malformed nested YAML shapes; 4 low: rename-line parsing hardening, empty-string `brief_path` handling, `--topo-order` for deterministic "newest retro" selection, JSON error-payload key parity with the sibling detector), 3 deferred (`DW-6-2-1/2/3`, all low, logged to the Tier-3 deferred-work feed — none block this story), 6 rejected (by-design or out-of-code-diff-scope: the endgame-flag strictness, the vacuous-while-nothing-has-progressed live-repo tests, deliberate schema/docstring duplication, and three landing-procedure items — `environment.yaml` regen, the `maintenance` PR label, and post-merge spec promotion — that are handled by this repo's standing landing procedure rather than this code diff). Zero intent_gap, zero bad_spec — the corrected intent-contract held; no loopback needed.
 
@@ -198,7 +189,7 @@ state hooks these clauses read.
 
 **Residual risks:** All three `defer` items are low-severity and non-blocking (see above; logged as `DW-6-2-1/2/3`). No high or unaddressed medium findings remain. `followup_review_recommended: false` — the patched findings are small, well-contained, and individually well-tested; none touch behavior/API/security/data-integrity surface beyond what the fixture suite already exercises.
 
-## Criteria from v6 epics.md (Story 6.2)
+## Criteria (Story 6.2)
 
 **Given** the slice map **Then** MASON-CAP-16's detector (registered in `scripts/detectors.py`)
 enforces all three parallel-run clauses — (a) a parallel slice with a red or stale

@@ -93,7 +93,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 DEFAULT_REPORT_PATH = data_dir_or_cwd() / "inventory-match-report.md"
 
 BUCKETS = ("ADD", "ADD-NONPYPI", "UPDATE-FEEDSTOCK", "UPDATE-PIN",
@@ -1644,8 +1644,8 @@ def main() -> int:
 
     if not DB_PATH.exists():
         sys.stderr.write(
-            f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e cfe build-cf-atlas` first.\n")
+            f"conda_forge_atlas.db not found at {DB_PATH}. "
+            "Run `pixi run -e cfe build-conda-forge-atlas` first.\n")
         return 1
 
     deps: list[Any] = []

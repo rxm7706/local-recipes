@@ -18,7 +18,6 @@ surface:
   - 'src/shared/packages/pyforge-core/tests/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/run-and-read-pr-preflight.md
 warnings: []
@@ -79,7 +78,7 @@ Ledger key: `125-2-marshal-s-and-core-s-suites-and-the-seed-update-run-on-a-maco
 
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the laptop preflight) and the operator's ruling of the same date.
 
-## Criteria from v6 epics.md (Story 125.2)
+## Criteria (Story 125.2)
 
 As the operator who runs the preflight on a macOS laptop,
 I want the seed engine compares resolved paths, core answers a process's start time on macOS as well, and the two tests state what they need of git,
@@ -88,7 +87,6 @@ So that a red lane on my machine means a defect in my change.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 (realizes: the preflight answers; no text change); FR-49 ← STEWRD-CAP-175; no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/**`, `src/shared/packages/pyforge-marshal/tests/**`, `src/shared/packages/pyforge-core/src/pyforge/core/process.py`, `src/shared/packages/pyforge-core/tests/**`
-**Spec:** `planning-artifacts/specs/spec-125-2-marshal-s-and-core-s-suites-and-the-seed-update-run-on-a-macos-laptop.md`
 **Given** `marshal seed update` fails with a path that is not in the subpath of its resolved twin when the temporary directory is a symlink; core's `process_start_time` reads `/proc` only, so it returns `None` on macOS and a marshal liveness test fails; one marshal test expects a commit with no identity to fail, which macOS git does not do; one marshal test's `git init` fails
 **When** the seed engine compares resolved paths, core answers a process's start time on macOS as well, and the two tests state what they need of git
 **Then** `pyforge-marshal-test`, `pyforge-marshal-live-test`, `pyforge-core-package-test` and `pyforge-core-live-test` exit 0 on macOS and are unchanged on Linux; `pyforge.core` stays mypy strict

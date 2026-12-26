@@ -24,7 +24,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Use `PluginRegistry` / `ENTRY_POINT_GROUP = "pyforge.core.hooks"` from `pyforge.core.hooks` — do not mint a second floor, a ninth package, or a `pyforge.marshal.hooks` group. Default plugin id is `bmad-loop`; in-tree fallback constructs `BmadLoopHarness()` when that id is absent from a loaded registry. `resolve_loop_runner` is the production default factory for injected `HarnessPort` (keep `cli/main.py` constructing `BmadLoopHarness()` so `--version` tests can still monkeypatch that name). Loop/story success must not call `publish_verdict` for a spec marshal does not own. AD-3 stays: only `adapters/harness_bmadloop.py` imports `bmad_loop`. Write specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` — never `scripts/bmad-switch`.
+**Always:** Use `PluginRegistry` / `ENTRY_POINT_GROUP = "pyforge.core.hooks"` from `pyforge.core.hooks` — do not mint a second floor, a ninth package, or a `pyforge.marshal.hooks` group. Default plugin id is `bmad-loop`; in-tree fallback constructs `BmadLoopHarness()` when that id is absent from a loaded registry. `resolve_loop_runner` is the production default factory for injected `HarnessPort` (keep `cli/main.py` constructing `BmadLoopHarness()` so `--version` tests can still monkeypatch that name). Loop/story success must not call `publish_verdict` for a spec marshal does not own. AD-3 stays: only `adapters/harness_bmadloop.py` imports `bmad_loop`.
 
 **Block If:** S-32.1 symbols (`HookSpec`, `PluginRegistry`, `SecondVerdictError`, `publish_verdict`) are missing from installed `pyforge.core.hooks`.
 
@@ -116,7 +116,7 @@ Do not close estate-wide `DW-OM-2026-08-24` from this station-only story.
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 26.1)
+## Criteria (Story 26.1)
 
 As a marshal operator,
 I want the loop runner as a plugin on the shared contract,
@@ -127,6 +127,6 @@ So that swapping a runner or ACP adapter does not fork marshal.
 **And** an alternate runner plugin can register without a process fork
 **And** a passed loop is not published as a Warden (PR-gate) verdict
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-74` (FR-45). Restored: `MARSHL-REQ-74` from `archive-v6/epics.md` line 4460 (Story 26.1's `**FR/AD:**` line: `FR-45`).
+The entry covers `MARSHL-REQ-74` (FR-45).

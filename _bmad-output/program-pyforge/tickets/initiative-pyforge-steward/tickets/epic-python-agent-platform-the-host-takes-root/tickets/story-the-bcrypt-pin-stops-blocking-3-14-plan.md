@@ -312,7 +312,7 @@ conda-forge-packaging-inventory-operations.md`, status `dreamt`) -- out of scope
 for whoever picks up that Dream next.
 </content>
 
-## Criteria from v6 epics.md (Story 10.4)
+## Criteria (Story 10.4)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** pap:PLTFRM-CAP-5 (release gate)
 **Surface:** langflow-feedstock (maintainer flow), upstream langflow issue
@@ -325,6 +325,6 @@ via the local-mirror-first maintainer flow (edit `recipes/`, build locally, push
 rerender). Dev session invokes `conda-forge-expert` (Rule 1). Success: a py3.14 solve of
 langflow + dbgpt + django completes cleanly.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-5`. Restored on the evidence of `archive-v6/epics.md` line 906, the archived Story 10.4's `**FR/AD:**` field: pap:CAP-5 (release gate)
+The entry covers `PLTFRM-CAP-5`.

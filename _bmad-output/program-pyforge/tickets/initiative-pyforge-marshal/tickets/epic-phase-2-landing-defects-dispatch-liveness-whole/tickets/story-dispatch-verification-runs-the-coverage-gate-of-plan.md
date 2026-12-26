@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
   - scripts/coverage_gates_ci.py
   - .github/workflows/coverage-gates.yml
@@ -152,7 +151,7 @@ Status: done
 
 **Residual risk:** Scribe coverage gate needs Postgres locally (`scribe-pg-up`); operator starts cluster before re-dispatch when scribe `src/` is touched.
 
-## Criteria from v6 epics.md (Story 83.12)
+## Criteria (Story 83.12)
 
 As the operator who saw a dispatch PR go red on the coverage gate after verification passed,
 I want dispatch verification to run each touched station's named-module coverage gate,

@@ -11,4 +11,3 @@ Skill Forge is the row `skf` of `docs/governance/bmad-module-set.toml` (operator
 
 **How to apply:** move it with `pyforge steward upgrade bmad-core --target <tag> --source skf`, report-only first and then with `--apply`; never edit a file under `.agents/skills/bmod-skf/`, `.agents/skills/skf-*` or `_bmad/skf/scripts/`, since the lock check reds the first two and setup rewrites the third; its settings are `[modules.skf]` in `_bmad/custom/config.toml`.
 
-**Source:** archive/.claude/memory/feedback/the-bmad-6-12-core-installer-clones-a-custom-module-s-reposi.md

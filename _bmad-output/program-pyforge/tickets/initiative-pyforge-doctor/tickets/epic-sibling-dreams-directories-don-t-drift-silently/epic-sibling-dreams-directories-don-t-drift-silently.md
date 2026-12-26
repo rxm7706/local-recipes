@@ -28,4 +28,3 @@ Decomposes `spec-sibling-dreams-drift` CAP-1 (seeded 2026-08-22 from the seven-r
 
 ## Notes
 
-- Converted from v6 `## Epic 16` (ledger key `epic-16`: done).

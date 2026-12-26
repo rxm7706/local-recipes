@@ -32,12 +32,10 @@ evidence:
 - **Diff range:** `34cec70dd2..HEAD`; `34cec70dd2` is main at the Dream's read and the parent of the first chain
   commit `3f188dc7c1`, so no epic commit falls outside the range. 14 commits, no merges (`merge_count` 0,
   `merges_measured` 0). The working tree adds the uncommitted verify-round-2 fixes (Epic summary evidence list).
-- **Stories:** all 20 are `done` in the tracked ledger (`planning-artifacts/sprint-status-ledger.yaml` lines 182-201)
-  and in each story spec's frontmatter. `sprint_status.py detect-epic --epic 67` on the tracked ledger:
-  `story_count` 20, `pending_stories` []. Each story spec's last Spec Change Log line records the branch review: six
-  independent adversarial reviewers, findings fixed in two rounds, each round verified by a separate reviewer.
-- **Evidence inventory.** Available: the Spec (`SPEC.md` lines 399-406 for HERALD-CAP-65 and HERALD-CAP-66, the `.memlog.md`
-  close-out entries), `epics.md` § Epic 67 (lines 3154-3482), the twenty story specs and their Spec Change Logs, the
+- Each story spec's last Spec Change Log line records the branch review: six independent adversarial reviewers,
+  findings fixed in two rounds, each round verified by a separate reviewer.
+- **Evidence inventory.** Available: the Spec (the initiative ticket lines 399-406 for HERALD-CAP-65 and HERALD-CAP-66, the `.memlog.md`
+  close-out entries), `tickets.toml` § Epic 67 (lines 3154-3482), the twenty story specs and their Spec Change Logs, the
   commits above and their messages, the Dream entry, herald's how-to (`docs/how-to/presentation-deck.md`), and runs
   made for this retrospective. Session evidence that is not tracked: the review notes and the refresh-run logs of the
   integrating session; each is named below by file only, and every finding resting on one also cites a tracked source.
@@ -58,7 +56,7 @@ next one.
    and that a slug of `..` wrote `<root>/published.json`. *Instance:* fixed (`published.check_url`, `check_slug`,
    `check_artifact_name`); re-run today: a query-string url and the slug `../..` both exit 2 and write nothing
    (§ Behavior verification). *Prevention:* a story that adds a tracked file fed by operator input carries an acceptance
-   criterion for what may enter it; Story 67.5's criteria named the file's shape only (`epics.md` Story 67.5).
+   criterion for what may enter it; Story 67.5's criteria named the file's shape only (`tickets.toml` Story 67.5).
 2. **The stamps did not cover every input that shapes a derived file's bytes.** Source: spec-67-5 § Spec Change Log,
    rounds 1 and 2; the HERALD-CAP-33 close-out entry in herald's memlog. Round 1: the Infographic Deck's stamp hashed only
    the poster though the deck inlines the bundled fonts, and the tools recorded herald's constant package version
@@ -163,7 +161,7 @@ next one.
 
 ### Chain and bookkeeping
 
-18. **`epics.md` still reads `backlog` for all twenty stories, and one flag date disagrees.** Source: `epics.md`
+18. **`tickets.toml` still reads `backlog` for all twenty stories, and one flag date disagrees.** Source: `tickets.toml`
     lines 3178 to 3482 (twenty `**Status:** backlog` lines; Epics 50 to 52 and 60 to 66 read `done`); line 3235
     (`cleanup by 2027-03-01`) against `spec-67-5-…md` frontmatter and `src/platform/config/flags.json`
     (`cleanup_by` 2027-02-26, `on_everywhere` plus 90 days). `story-status-check` passed (it reads the ledger), so no
@@ -189,9 +187,7 @@ next one.
 22. **No new cross-station edge; the check stays clone-pure.** Source: `git grep` finds no `pyforge.<other station>`
     import in herald's `src`; `scripts/deck_currency.py` imports the standard library and `yaml` only (AD-24). It is
     1,097 lines, the `scripts/deck_facts.py` pattern (1,349); AD-24 sets no size bound. *Instance:* accept.
-23. **Five decks moved to the archive and three design-system trees landed.** Source: `git_evidence.py`:
-    `archive/presentations` 195 paths (+26,945), the five `presentations/<slug>` trees removed; `presentations/_design-systems`
-    137 paths (+11,605, Story 67.1 and its widened scope). *Instance:* accept.
+23. *Instance:* accept.
 
 ## Behavior verification
 
@@ -218,8 +214,7 @@ Run by this retrospective on 2026-11-28, from the worktree root; exit codes read
 
 ## Previous-retro follow-through
 
-`implementation-artifacts/sprint-status.yaml` carries no `action_items` key (read 2026-11-28), so nothing is
-addressable by id. The prior retro, `retro-pyforge-herald-2026-11-12.md`, listed six prose actions:
+The prior retro, `retro-pyforge-herald-2026-11-12.md`, listed six prose actions:
 
 | Prior # | Action | Landed? | Evidence | Status it argues for |
 |---|---|---|---|---|
@@ -239,7 +234,7 @@ All proposed; none is applied by this retrospective.
 | # | Action | Owner | Kind | Deferred-work row |
 |---|---|---|---|---|
 | 1 | After the close-out's Spec renders and ledger promotion, and from a clean tree: regenerate `docs/reference/roadmap.md` (`docs-roadmap`) and the two branch-generated pages `docs-currency-check` names, run `herald deck sync-all` so the facts and their marked literals match (then `deck-facts --check` reads 0 drifted, per the how-to's § Verify), and re-run `deck-currency` and `docs-currency-check` to exit 0 (finding 17). | integrating session | remediation | none needed: inside this PR |
-| 2 | Set the twenty Story 67.x `**Status:**` lines in `epics.md` to `done` and Story 67.5's flag cleanup date to 2027-02-26 (finding 18). | integrating session | spec reconciliation | none needed: inside this PR |
+| 2 | Set the twenty Story 67.x `**Status:**` lines in `tickets.toml` to `done` and Story 67.5's flag cleanup date to 2027-02-26 (finding 18). | integrating session | spec reconciliation | none needed: inside this PR |
 | 3 | Resolve `DW-herald-50-4-1` citing Story 67.3 (`500ec4c562`), and narrow `DW-herald-52-1-2` to `test_cli_epic6.py` (finding 19). | herald (integrating session) | spec reconciliation | existing: `DW-herald-50-4-1`, `DW-herald-52-1-2` |
 | 4 | Write the ruled "one review per refresh run" into HERALD-CAP-66 and the how-to's refresh run as a step before landing: each changed claim read against its source, retired product and surface names, local `src`/`href` targets a head loads, each Executive Summary rendered at its frame; and say that a `current` verdict does not mean nothing needs re-deriving (findings 5, 7, 8, 9, 14). A Story under spec-pyforge-herald carries it. | herald | spec reconciliation + process lesson | none exists; one is needed until the Story is minted |
 | 5 | Make `sync-all`'s per-step cap configurable (or scaled to the step) and print a summary line counting `failed` decks, keeping the advisory exit 0 (finding 13). | herald | remediation | none exists; one is needed |
@@ -250,7 +245,7 @@ All proposed; none is applied by this retrospective.
 
 ## Acceptance verdict
 
-**Machine verdict: rejected** (headless, criteria declared in `epics.md` § Epic 67 and the story specs). No story is
+**Machine verdict: rejected** (headless, criteria declared in `tickets.toml` § Epic 67 and the story specs). No story is
 unfinished (`pending_stories` []). One declared criterion fails in the tree as read: Story 67.8's "doctor's
 `docs-currency` passes on it" — `docs-currency-check` exits 2 with `docs/reference/roadmap.md` stale against its
 generator, because the close-out moved the Specs and ledgers it reads after it was generated (finding 17). The
@@ -274,11 +269,8 @@ closes the failing criterion; a human may then override to **accepted-with-open-
 
 ## Assumptions
 
-- The epic was taken from the invocation (67), not auto-detected. `detect-epic --epic 67` on the Tier-3 feed
-  (`implementation-artifacts/sprint-status.yaml`, which is backlinked to the primary checkout and was last updated
-  2026-11-10) returned `story_count` 0: the feed carries no Epic 67 key. The tracked ledger in this worktree carries
-  all twenty, so `detect-epic --epic 67` was run on it: `story_count` 20, `pending_stories` [], retro key
-  `epic-67-retrospective` at `optional`.
+- The tracked ledger in this worktree carries all twenty, so `detect-epic --epic 67` was run on it: `story_count`
+  20, `pending_stories` [], retro key `epic-67-retrospective` at `optional`.
 - The machine verdict is **rejected** on one failing declared criterion; no human decision was available.
 - `bmad-review` was not invoked: six independent adversarial reviewers read the full branch and two verify rounds
   checked their fixes (every story spec's last Spec Change Log line; `34c1da6b84`), and this run separates review from
@@ -287,7 +279,7 @@ closes the failing criterion; a human may then override to **accepted-with-open-
 - The EGM drift stage of the skill's append steps applies to `pyforge-marshal` epics only, so it was skipped.
 - Phase 5's `sprint_status.py update` was not run: this retrospective writes no ledger or feed, so
   `epic-67-retrospective` stays `optional` and the action items above are recorded here only.
-- The document lives at `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`, the station's tracked retro
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-28.md`, the station's tracked retro
   home that the chain-currency sweep reads, not the skill's default Tier-3 path.
 - The working tree's uncommitted changes (the verify-round-2 fixes) were read as part of the epic's state.
 

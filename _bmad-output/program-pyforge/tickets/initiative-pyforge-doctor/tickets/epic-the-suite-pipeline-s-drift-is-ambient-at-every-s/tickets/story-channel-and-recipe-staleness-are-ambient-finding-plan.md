@@ -454,7 +454,7 @@ new checks require local `.pixi/envs` install state, inherited from Story 14.1's
 no fleet-picture-layer meta-test names the two new checks specifically, though the generic
 pass-through mechanism already covers them structurally).
 
-## Criteria from v6 epics.md (Story 15.2)
+## Criteria (Story 15.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-15.1 • **FR/AD:** spec-bmad-suite-channel-product CAP-5
 **Surface:** `sources/bmad_method.py` (new stages), fleet-picture ATTENTION

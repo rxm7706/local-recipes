@@ -6,7 +6,7 @@ that a session reads ONE current picture of the BMAD Method this repo runs on:
   installed modules          each module's record (`bmod.toml` with `[bmod]`) beside the skills in
                              `.agents/skills/`, and the tracked `skills-lock.json` (each locked skill's
                              source, ref and content hash); a Skill Forge 12 install's own record
-                             (`_bmad/_config/skf-manifest.yaml`), when the tree holds one
+                             (`skf-manifest.yaml`), when the tree holds one
   skills by owner            the `SKILL.md` frontmatter of each skill folder git lists under
                              `.agents/skills/`, the one real tree; a skill's module is the one its own
                              record names

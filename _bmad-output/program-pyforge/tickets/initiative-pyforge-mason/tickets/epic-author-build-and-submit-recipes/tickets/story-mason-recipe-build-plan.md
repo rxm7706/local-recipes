@@ -252,7 +252,7 @@ guarantee for this specific wrapped tool.
   `--target-platform`, ...) -- disclosed as a deliberate scope cut, not a defect, in `build_native`'s
   docstring; out of this story's AC.
 
-## Criteria from v6 epics.md (Story 2.6)
+## Criteria (Story 2.6)
 
 As a **user**,
 I want **to build a recipe on my machine**,
@@ -278,6 +278,6 @@ So that **I know it works before I ask anyone to review it**.
 
 *Effort: S. Realizes FR-9.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-9` (FR-9).

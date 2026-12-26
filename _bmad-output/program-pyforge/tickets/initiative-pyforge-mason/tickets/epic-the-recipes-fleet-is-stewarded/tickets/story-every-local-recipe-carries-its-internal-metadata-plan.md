@@ -13,7 +13,7 @@ deferred:
       Strip-on-push half of CAP-2 was not independently re-checked against a
       real published feedstock file on the 2026-09-11 realization-gate pass.
     evidence: >-
-      Spec verified: line (git `0cf57f3389` SPEC.md) and epics.md Story 17.2
+      Spec verified: line (git `0cf57f3389` the initiative ticket) and tickets.toml Story 17.2
       Status: meta-test 6/6 including the cfe-conda-name duplicate-key guard;
       absence of cfe-* on a live published feedstock rests on SKILL.md step 8b
       / G60 / G62 and prior worked examples.
@@ -69,12 +69,11 @@ keeps the block parseable. No new implementation.
 
 - `.claude/skills/conda-forge-expert/SKILL.md` — `cfe-*` field contract, step 8b strip, G60, G62.
 - `.claude/skills/conda-forge-expert/tests/meta/test_recipe_yaml_parse_audit.py` — parse + `cfe-conda-name` duplicate-key guard.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-fleet-stewardship/` — MASON-CAP-19 (folded pointer; body in git `0cf57f3389`).
 
 ## Tasks & Acceptance
 
 **Execution:**
-- `docs` — bind MASON-CAP-19 to Story 17.2 (already in `epics.md`).
+- `docs` — bind MASON-CAP-19 to Story 17.2 (already in `tickets.toml`).
 - `docs` — this file is the tracked story-spec promotion.
 
 **Acceptance Criteria:**
@@ -84,7 +83,7 @@ keeps the block parseable. No new implementation.
 
 ## Spec Change Log
 
-- 2026-09-18: Promoted tracked `spec-<ledger-key>.md` from `epics.md` + MASON-CAP-19 verified line. No new implementation.
+- 2026-09-18: Promoted tracked `spec-<ledger-key>.md` from `tickets.toml` + MASON-CAP-19 verified line. No new implementation.
 
 ## Review Triage Log
 
@@ -111,7 +110,7 @@ Status: done
 **Summary:** Practice already in force. This file is the missing tracked story spec
 for ledger key `17-2-every-local-recipe-carries-its-internal-metadata-stripped-on-push`.
 
-## Criteria from v6 epics.md (Story 17.2)
+## Criteria (Story 17.2)
 
 As a recipe maintainer,
 I want each local recipe to carry `cfe-*` internal metadata that never reaches an

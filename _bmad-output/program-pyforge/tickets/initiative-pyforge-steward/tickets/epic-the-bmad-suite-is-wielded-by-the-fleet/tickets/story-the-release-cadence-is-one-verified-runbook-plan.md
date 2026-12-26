@@ -61,17 +61,13 @@ the runbook and cross-checks the rehearsal argv plus the nine verification block
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/release-cadence.md`
   — **edit**: add `Verified pass` under steps 1–9; rewrite `@next` rehearsal as argv fence matching
   `NEXT_REHEARSAL_ARGV`.
 - `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_next_rehearsal.py` — **read-only**:
   `NEXT_REHEARSAL_ARGV` canonical recipe (Story 14.10).
 - `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py` — **new**:
   meta gate for nine blocks, argv parity, disclaimer, no-improvised scan.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md`
   — append `(event)` for CAP-8 runbook verification.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` — flip
-  `46-10-…` to `done` via Tier-3 feed + `sprint-ledger-sync`.
 
 ## Tasks & Acceptance
 
@@ -130,7 +126,7 @@ Status: done
 
 **Residual risks:** Live `npx bmad-method@next` throwaway worktree rehearsal remains operator-owned; fixture proof is the shipped gate.
 
-## Criteria from v6 epics.md (Story 46.10)
+## Criteria (Story 46.10)
 
 **Type:** chore • **Effort:** S • **Deps:** S-14.10 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-37 • AD-7 • PRD suite:FR-8
 **Surface:** `specs/spec-bmad-suite-lifecycle/release-cadence.md` (verified against the 14.9 apply and the 14.10 rehearsal)

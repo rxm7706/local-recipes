@@ -44,7 +44,7 @@ def _story_plan(root: Path, reference: str) -> Path:
     a writer that is a plan is cited this way, since only the store adapter spells the ticket tree's paths)."""
     station, _, number = reference.partition(":")
     prefix = number.replace(".", "-") + "-"
-    plans = [row.plan for row in ticket_tree.read_statuses(root, station) if (row.v6_key or "").startswith(prefix)]
+    plans = [row.plan for row in ticket_tree.read_statuses(root, station) if (row.ledger_key or "").startswith(prefix)]
     assert len(plans) == 1 and plans[0] is not None, (reference, plans)
     return plans[0]
 
@@ -69,7 +69,6 @@ _EXPECTED_MARSHAL_SEGMENTS = frozenset(
         "runs",
         "session-advisories",
         "sessions",
-        "sprint-status.yaml",
         "token-economy-benchmark-{}.json",
         "token-economy-benchmark-per-layer-{}.json",
     }
@@ -170,21 +169,12 @@ _SHAPE_TABLE: tuple[_ShapeRow, ...] = (
         "session-advisories",
     ),
     _ShapeRow(
-        # The story spec a run drafts into Tier-3 (``spin.py``) and the conformance-smoke
-        # home's fixture spec (marshal Story 139.25 retired ``deploy recover-spec``'s copy).
+        # The story spec a run drafts into Tier-3, and the conformance-smoke home's fixture spec.
         ("spec-{}-{}{}.md", "spec-1-1-marshal-conformance-smoke.md"),
         "implementation-artifacts/spec-97-2-some-story.md",
         "tracked:spec",
-        MARSHAL_SRC / "cli" / "spin.py",
-        'stem = f"spec-{render_filename_slug(key)}"',
-    ),
-    _ShapeRow(
-        ("sprint-status.yaml",),
-        "implementation-artifacts/sprint-status.yaml",
-        "local:sprint-feed",
-        # Doctor Story 83.8: the landing no longer writes the feed; the adapter-smoke scaffold does.
         MARSHAL_SRC / "cli" / "adapters.py",
-        "sprint-status.yaml",
+        '_SMOKE_SPEC_FILENAME = f"spec-{_SMOKE_STORY_KEY}.md"',
     ),
     _ShapeRow(
         ("token-economy-benchmark-{}.json",),
@@ -267,7 +257,6 @@ _WRITER_TOKENS: dict[str, str | tuple[str, ...]] = {
     r"^fleet-drain-runs/[A-Za-z0-9._-]+/.*": "_FLEET_RUNS_DIRNAME",
     r"^fleet-drain-runs/campaign\.lock$": '/ "campaign"',
     r"^epic-\d+-context\.md": "-context.md",
-    r"^sprint-status(-[a-z0-9-]+)?\.yaml": '"sprint-status.yaml"',
     r"^worktree-verdicts-\d{4}-\d{2}-\d{2}\.json": "implementation-artifacts/worktree-verdicts-",
     r"^recall-feedback__[^/]+__[^/]+\.md": "recall_feedback_artifact_stem",
     r"^recall-feedback__[^/]+__[^/]+\.md\.query-ran": '.query-ran"',
@@ -519,8 +508,7 @@ class _Scope:
         if returned is not None:
             return _Scope(module, self.index, (_locals_of(fn),)).render(returned, depth + 1)
         # Doctor Story 83.8: marshal's Tier-3 helpers return ``execution_dir(...)`` and, for a slug that names no
-        # station, the folder it always had (``cli/spin.py``'s ``_tier3_path``, ``core/dispatch.py``'s
-        # ``execution_rel``). A function whose every return renders to a Tier-3 directory returns one.
+        # station, the folder it always had (``core/dispatch.py``'s ``execution_rel``). A function whose every return renders to a Tier-3 directory returns one.
         rendered = [
             _Scope(module, self.index, (_locals_of(fn),)).render(node.value, depth + 1)
             for node in _own_nodes(fn)
@@ -552,7 +540,7 @@ class _Scope:
             return self._render_return(chosen, depth)
         # Otherwise every same-named top-level function in the tree: one definition, or
         # several that all render the same template (``_tier3_path`` is duplicated
-        # verbatim in ``cli/spin.py`` and ``supervisor/__main__.py``).
+        # verbatim in two of marshal's modules).
         rendered = {self._render_return(d, depth) for d in self.index.functions.get(name, [])}
         if len(rendered) == 1 and None not in rendered:
             return rendered.pop()
@@ -745,41 +733,43 @@ def test_every_tier3_rule_names_a_real_writer() -> None:
             assert token in source, (pattern, rule.writer, token)
 
 
+#: What the document engine's skill says of the document a run folder holds.
+_RUN_DOCUMENT = "`{doc}` is `{run}/{id}-{slug}.md`"
+
 #: For each row of ``TICKET_TREE_SHAPES`` and ``PROGRAM_SHAPES`` (doctor Story 83.8), keyed by its pattern: the
 #: literal its cited writer must carry, so every new row names a real writer that still writes or names the shape.
 _TREE_WRITER_TOKENS: dict[str, str] = {
-    r"^{folder}\.md$": 'plan["writes"][f"{init_name}.md"]',
+    r"^{folder}\.md$": "Each container keeps its own file (`<type>-<slug>.md`)",
     r"^tickets/tickets\.toml$": 'BREAKDOWN = "tickets.toml"',
     r"^tickets/(epic-[a-z0-9-]+)/\1\.md$": 'path = folder / f"{folder.name}.md"',
     r"^tickets/epic-[a-z0-9-]+/tickets/tickets\.toml$": "(tickets_dir(d) / BREAKDOWN)",
-    # Steward Story 170.5: the two Build skills left the estate, so each row of theirs names the file of
-    # `bmad-agent-dev` that writes the shape, or, for the patch no skill writes now, the fixture that names it.
+    # Each build shape names the file of `bmad-agent-dev` that writes it, or, for the patch no skill writes, the
+    # fixture that names it.
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.md$": (
         "to the existing `plan` path from `tickets.py find`"
     ),
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.patch$": "tickets/story-read-plan.patch",
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+\.md$": 'LEAF_TYPES = ("story", "spike", "bug")',
     r"^tickets/(epic-[a-z0-9-]+)/\1-retrospective\.md$": "epic-<slug>-retrospective.md",
-    r"^archive-v6/.+$": 'moves[f] = f"{ARCHIVE}/{f}"',
-    r"^\.memlog\.md$": "its memlog is the initiative's",
-    r"^deferred-work-ledger\.md$": "if path.name == DEFERRED and target is not None",
+    r"^\.memlog\.md$": "one log per container ticket, written by SPEC",
+    r"^deferred-work-ledger\.md$": "findings into each initiative's tracked ``deferred-work-ledger.md``",
     r"^deferred-work\.md$": "{{ initiative_folder }}/deferred-work.md",
     r"^[A-Za-z0-9][A-Za-z0-9._-]*-result\.md$": (
         "or a remote URL/issue, write `{{ initiative_folder }}/<slug>-result.md`"
     ),
     r"^tickets/(epic-[a-z0-9-]+)/\1-result\.md$": "as `epic-<slug>-result.md`",
     r"^spec-[a-z0-9][a-z0-9._-]*\.md$": "`{{ initiative_folder }}/spec-<slug>.md` when unticketed",
-    r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$": 'kind, stem = "sprint-change-proposal"',
-    r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$": 'kind, stem = "implementation-readiness"',
-    r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$": '"kind": "research"',
-    r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$": 'kind, stem = "prfaq"',
-    r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$": 'kind, stem = "document"',
+    # A document's run folder, `<name>/<name>.md`, and what the run keeps beside it.
+    r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$": _RUN_DOCUMENT,
+    r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$": _RUN_DOCUMENT,
+    r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$": _RUN_DOCUMENT,
+    r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$": _RUN_DOCUMENT,
+    r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$": _RUN_DOCUMENT,
     r"^((?:prd|architecture|brief)-[a-z0-9-]+-\d{4}-\d{2}-\d{2})/(?:\.memlog\.md|reviews/[A-Za-z0-9._-]+\.md)$": (
-        'DOC_GROUPS = {"prds": ("prd", "prd.md")'
+        "is the run folder holding `{doc}`, its declared companions"
     ),
-    r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$": 'kind, stem = "prd", (f"prd-{project}"',
-    r"^([a-z][a-z0-9.-]*)/\1\.md$": 'kind, stem = "document"',
-    r"^migration-v6-v7/.+$": '(out / "migration-v6-v7.md")',
+    r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$": _RUN_DOCUMENT,
+    r"^([a-z][a-z0-9.-]*)/\1\.md$": _RUN_DOCUMENT,
 }
 
 
@@ -887,8 +877,8 @@ _TIER3_HELPER = (
     ],
 )
 def test_fixture_helper_defined_twice_still_resolves(tmp_path: Path, files: dict[str, str], where: str) -> None:
-    """``cli/gate.py`` builds ``sessions/`` through ``_tier3_path``, which ``cli/spin.py``
-    and ``supervisor/__main__.py`` both define: the scan follows the calling module's
+    """``cli/gate.py`` builds ``sessions/`` through ``_tier3_path``, which two of marshal's
+    modules define: the scan follows the calling module's
     import, or accepts several definitions that render the same (review iteration 2)."""
     fake_src = tmp_path / "marshal"
     fake_src.mkdir()

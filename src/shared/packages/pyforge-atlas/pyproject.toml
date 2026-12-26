@@ -5,7 +5,7 @@ requires = ["hatchling"]
 [project]
 name = "pyforge-atlas"
 version = "0.1.0"
-description = "Kedro/Dagster/DuckDB data-pipeline migration of the cf_atlas orchestrator (pyforge.atlas namespace package beside pyforge.warden)."
+description = "Kedro/Dagster/DuckDB data-pipeline migration of the conda_forge_atlas orchestrator (pyforge.atlas namespace package beside pyforge.warden)."
 readme = "README.md"
 requires-python = ">=3.14"
 license = { text = "MIT" }

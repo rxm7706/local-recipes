@@ -11,4 +11,3 @@ The preflight selection understands only `matrix.<key> == '<value>'` as a step `
 
 **How to apply:** Read `.steward/preflight-runs.jsonl` for the selection after a workflow edit.
 
-**Source:** archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (4)

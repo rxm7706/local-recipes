@@ -16,7 +16,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-ci-surfaces-are-declared-once-and-the-workfl-plan.md
   - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/governance/ci-surfaces.yaml
@@ -142,7 +141,7 @@ Status: in-review
 
 Implementation: `steward ci status|vars` behind `pyforge.steward.ci_pause_control`; frozen `ci-status-schema.json`; fixture-backed unit tests (AC1–AC6). Verification: `pyforge-steward-test` green; `test_ci_status.py` green; `spec_surface_reconcile.py` green after memlog reconcile on `spec-pyforge-steward`, `spec-pyforge-unifying-strategy`, and co-governor `spec-pyforge-core`. Scoped baseline stamp deferred to PR author (no `--write-baseline` in this run).
 
-## Criteria from v6 epics.md (Story 99.3)
+## Criteria (Story 99.3)
 
 As the operator whose Pages deploy sat stuck for six days with nothing reporting it,
 I want one command that shows, per CI surface, whether it is live, paused, drifted, stuck or overdue, and why,
@@ -157,6 +156,6 @@ So that what is off, since when and until when is one read, and Doctor, Herald a
 **And** `--json` validates against the shipped, frozen schema (`$id: urn:local-recipes:pyforge-steward:ci-status-schema`, additive changes only); `ci vars --refresh` writes the gitignored `.steward/ci-vars.json` with `fetched_at`; an unauthenticated `gh` or a 0/60 rate limit refuses with a documented exit code (AD-8), never a green table; with the flag off the duty refuses naming the flag; the CLI duty-count assertions move with the new duty.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6515, the archived Story 99.3's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39); AD-1; AD-8 • Dream 2026-10-12 (ci pause control plane)
+The entry covers `STEWRD-CAP-166`.

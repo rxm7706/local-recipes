@@ -9,11 +9,13 @@ child against a tree whose ``bmad`` skill is a link to this checkout's, so the r
 """
 from __future__ import annotations
 
+import importlib.util
 import os
 import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
@@ -55,6 +57,14 @@ def _tree(tmp_path: Path, *, skill_root: str = ".agents/skills", link_from: str 
     (root / "docs" / "governance").mkdir(parents=True)
     (root / TABLE).write_text(ROW, encoding="utf-8")
     return root
+
+
+def _load(check: Path) -> ModuleType:
+    spec = importlib.util.spec_from_file_location("bmad_override_check_live", check)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def _run(root: Path) -> subprocess.CompletedProcess[str]:
@@ -208,47 +218,36 @@ def test_a_missing_input_is_could_not_run(tmp_path: Path, missing: str) -> None:
     assert "[bmad-override-check] could-not-run -- " in result.stdout
 
 
-# ---- the live table (rulings and the Story's And) ----------------------------------------------------------------
-
-EDITED_INSTALLER_FILES = (
-    "bmad-build-auto/compile-epic-context.md",
-    "bmad-build-auto/spec-template.md",
-    "bmad-build-auto/step-01-clarify-and-route.md",
-    "bmad-build-auto/step-04-review.md",
-    "bmad-sprint-planning/references/generate-tracking.md",
-    "bmad-sprint-planning/scripts/tests/test_sprint_plan.py",
-    "bmad-sprint-planning/sprint-status-template.yaml",
-    "bmad-retrospective/scripts/tests/test_sprint_status.py",
-    "bmad-spec/assets/stories-schema.md",
-    "bmad-brainstorming/assets/brain-methods.csv",
-)
-REMOVED_OVERRIDES = ("bmad-spec.toml", "bmad-prd.toml", "bmad-architecture.toml", "bmad-cis-design-thinking.toml")
+# ---- the live table ------------------------------------------------------------------------------------------------
 
 
 def _live_rows() -> list[dict]:
     return tomllib.loads((ROOT / TABLE).read_text(encoding="utf-8"))["row"]
 
 
-def test_each_edited_installer_file_has_a_row() -> None:
-    subjects = {row["subject"] for row in _live_rows()}
-    for name in EDITED_INSTALLER_FILES:
-        assert any(s.startswith(f".claude/skills/{name}") for s in subjects), name
+def test_the_live_table_has_no_finding() -> None:
+    check = _load(CHECK)
+    tracked = [p for paths in check.overrides(ROOT).values() for p in paths if not p.name.endswith(".user.toml")]
+    assert check.disposition_findings(ROOT, _live_rows(), tracked) == []
 
 
-def test_each_removed_override_s_rules_have_a_home_or_an_end() -> None:
-    rows = _live_rows()
-    for name in REMOVED_OVERRIDES:
-        mine = [row for row in rows if row["subject"].startswith(f"_bmad/custom/{name}")]
-        assert mine, name
-        for row in mine:
-            assert (row.get("override") and row.get("key")) or (row.get("reason") and row.get("owner")), row["id"]
+def test_every_key_a_live_override_sets_has_a_row() -> None:
+    """The check asks for one row per override file; a second rule under another key of the same file would pass it."""
+    named = {(row.get("override"), row.get("key")) for row in _live_rows()}
+    set_keys = {
+        (path.relative_to(ROOT).as_posix(), f"{table}.{key}")
+        for paths in _load(CHECK).overrides(ROOT).values()
+        for path in paths
+        if not path.name.endswith(".user.toml")
+        for table, keys in tomllib.loads(path.read_text(encoding="utf-8")).items()
+        for key in keys
+    }
+    assert set_keys - named == set()
 
 
-def test_the_build_auto_rows_are_written_from_cap_310() -> None:
-    rows = [row for row in _live_rows() if row["subject"].startswith(".claude/skills/bmad-build-auto/")]
-    assert len({row["subject"].split(" ")[0] for row in rows}) == 4
-    # steward Story 165.13: a row cites its capability by its prefixed id, the one form the map gives it
-    assert all(row.get("source") == "MARSHL-CAP-310" for row in rows), [r["id"] for r in rows]
+def test_each_live_row_names_its_override_as_its_subject() -> None:
+    wrong = [row["id"] for row in _live_rows() if row.get("override") and not row["subject"].startswith(f"{row['override']} {row['key']}")]
+    assert wrong == []
 
 
 # ---- the live walk (DW-steward-164-2-5) ----------------------------------------------------------------------------
@@ -256,13 +255,7 @@ def test_the_build_auto_rows_are_written_from_cap_310() -> None:
 
 def _walked(check: Path, root: Path) -> list[str]:
     """The override files the check's own walk, ``overrides``, reads under ``root``'s ``_bmad/custom/``."""
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location("bmad_override_check_walk", check)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return sorted(path.name for paths in module.overrides(root).values() for path in paths)
+    return sorted(path.name for paths in _load(check).overrides(root).values() for path in paths)
 
 
 def test_the_walk_reads_every_override_file_of_the_live_tree() -> None:
@@ -273,6 +266,5 @@ def test_the_walk_reads_every_override_file_of_the_live_tree() -> None:
         for path in (ROOT / "_bmad" / "custom").glob("*.toml")
         if path.name.removesuffix(".toml").removesuffix(".user") not in {"config", "rules"}
     )
-    # Eight since steward Story 170.5: the two Build override files left the estate with their skills.
     assert "bmad-tea.toml" in expected and len(expected) >= 8, expected
     assert _walked(CHECK, ROOT) == expected

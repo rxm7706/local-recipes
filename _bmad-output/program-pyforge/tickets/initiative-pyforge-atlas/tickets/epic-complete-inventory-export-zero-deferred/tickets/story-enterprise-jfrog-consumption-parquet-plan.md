@@ -6,13 +6,7 @@ created: '2026-08-30'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/stories.yaml'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-artifactory-download-intelligence/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-3-priority-rules-in-kedro.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -384,7 +378,7 @@ Verification performed:
 
 Residual risks: Real Artifactory `/api/consumption/rollup` endpoint shape is mock-served only; live attended bring-up remains a later story. `enterprise_jfrog_names` still maps to `upstream_discovery` via the generic `enterprise` prefix (21.5 convention); only `enterprise_jfrog_consumption` maps to `artifactory_downloads`.
 
-## Criteria from v6 epics.md (Story 22.2)
+## Criteria (Story 22.2)
 
 **Type:** feature • **Effort:** L • **Deps:** S-21.5, Epic 15 • **Status:** done
 **Given** mock or attended Artifactory transport **When** rollup runs **Then**

@@ -16,8 +16,6 @@ review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-vizro-bootstrap-health-pages-plan.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipeline_registry.py
@@ -129,7 +127,7 @@ Type / Effort / Deps: feature / M / Story 37.1 (the data root).
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-19 entry (the Vizro boards read their data).
 - Epic: Epic 37 (in progress). Closes DW-atlas-37-10-1.
 - Ledger key: `37-10-the-bootstrap-index-health-reports-each-catalog-entry-s-freshness`.
@@ -209,7 +207,7 @@ from its exit code. The numbers are those after the review rework.
     - every `stat` sits behind an `OSError` guard;
     - `docs/how-to/pixi-tasks.md` stays as generated (a residual above).
 - 2026-10-23: drafted from Story 37.10, DW-atlas-37-10-1 and Story 20.9's open path.
-- 2026-11-01: epics.md amended in place (append-only, EGM audit ATL-D-R6, ATL-D-C1): the Story 37.10 block gains the Flag line `pyforge.atlas.board_projections` (Story 37.4's, extended to this board; dev on, staging and production off) and its Then line reads "with the flag on", as this spec's `flag:` block has said since mint; this spec is otherwise unchanged.
+- 2026-11-01: tickets.toml amended in place (append-only, EGM audit ATL-D-R6, ATL-D-C1): the Story 37.10 block gains the Flag line `pyforge.atlas.board_projections` (Story 37.4's, extended to this board; dev on, staging and production off) and its Then line reads "with the flag on", as this spec's `flag:` block has said since mint; this spec is otherwise unchanged.
 
 ## Review Triage Log
 
@@ -227,7 +225,7 @@ from its exit code. The numbers are those after the review rework.
   - timed the vdb and S3 store scans;
   - reproduced the real-data counts exactly.
 
-## Criteria from v6 epics.md (Story 37.10)
+## Criteria (Story 37.10)
 
 As the operator,
 I want a node that reads every catalog entry's last write and row count,
@@ -241,6 +239,6 @@ So that the bootstrap-index-health board shows which datasets are stale or empty
 **Then** bootstrap-index-health renders `catalog_entry`, `tier`, `regenerated_at` and `row_count` (amended 2026-11-01 in place: with `pyforge.atlas.board_projections` on, as the story spec's `flag:` block states, EGM audit ATL-D-C1)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-77` (FR-77). Restored on the evidence of `archive-v6/epics.md` line 2937: FR/AD names FR-77.
+The entry covers `ATLAS-REQ-77` (FR-77).

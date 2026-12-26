@@ -21,7 +21,6 @@ covers-dreams:
 
 ## Description
 
-pyforge-atlas, converted from its v6 planning folder.
 
 ## Outcome
 
@@ -146,7 +145,7 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-CAP-33: Adapter results shall join the identity space that Phase C already maintains, so an Artifactory-observed package resolves to the same PyPI or conda-forge identity
 - ATLAS-CAP-34: Atlas shall flag a package pulled from Artifactory with no public PyPI counterpart as internal or private
 - ATLAS-CAP-35: Atlas shall ship the Artifactory work as the Kedro pipeline `artifactory_downloads`, which follows the phase conventions and writes five Parquet datasets under the data root
-- ATLAS-CAP-36: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CF_ATLAS_DB` or legacy `.claude/data/`
+- ATLAS-CAP-36: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CONDA_FORGE_ATLAS_DB` or legacy `.claude/data/`
 - ATLAS-CAP-37: Atlas shall declare every live source of the inventory verification matrix in `catalog.yml`, fetch it at the dataset layer and materialize it as Parquet
 - ATLAS-CAP-38: Kedro ingest of the PURL Associator, OT board, overlays and identity export shall replace the identity script's parallel HTTP and GraphQL fetches
 - ATLAS-CAP-39: The inventory scripts shall stop owning public-index fetch and identity join, and orchestrate only ranking, JFROG telemetry, dashboard canvases and optional issue creation
@@ -240,7 +239,7 @@ pyforge-atlas, converted from its v6 planning folder.
 ## Boundaries
 
 - Non-goal: **A public, versioned API tier** — access is agent-mediated (MCP + `a2a`) and no HTTP surface exists. **Deferred, not refused**: it is committed as a real future capability, tracked as **DC-1** in the PRD § 6.4. Non-goal *for this scope*, not forever.
-- Non-goal: **Live production bring-ups** — Dagster daemon, PostgreSQL servers and an RWX-capable storage class, live Wagtail, agno LLM synthesis, and the production `vss` retriever each ship a seam and run against local/embedded defaults. *(Storage kind re-pointed 2026-09-09, batch § 2.3 C16 / row atlas-B6: this line read "MinIO/PostgreSQL servers", a phrase inherited from atlas's own DW-H1 ledger heading rather than chosen here. `docs/dreams/pyforge-unifying-strategy.md:406-408` — "No MinIO as a fourth core kind", re-affirmed 2026-09-05. The Non-goal itself is unchanged: this Spec provisions no servers.)* Tracked as **DC-2…DC-6** in the PRD § 6.4. *(Each was properly deferred at build time — `DW-C1-1`/`DW-G3`, `DW-H1`…`DW-H4`. The live Tier-3 ledger is truncated to 9 and gitignored, but the complete set of **52** is consolidated and tracked at `planning-artifacts/deferred-work-ledger.md`; DC-2…DC-6 are the contract-level re-statement of the six that outlived the migration.)*
+- Non-goal: **Live production bring-ups** — Dagster daemon, PostgreSQL servers and an RWX-capable storage class, live Wagtail, agno LLM synthesis, and the production `vss` retriever each ship a seam and run against local/embedded defaults. *(Storage kind re-pointed 2026-09-09, batch § 2.3 C16 / row atlas-B6: this line read "MinIO/PostgreSQL servers", a phrase inherited from atlas's own DW-H1 ledger heading rather than chosen here. `docs/dreams/pyforge-unifying-strategy.md:406-408` — "No MinIO as a fourth core kind", re-affirmed 2026-09-05. The Non-goal itself is unchanged: this Spec provisions no servers.)* Tracked as **DC-2…DC-6** in the PRD § 6.4. *(Each was properly deferred at build time — `DW-C1-1`/`DW-G3`, `DW-H1`…`DW-H4`. The live Tier-3 ledger is truncated to 9 and gitignored, but the complete set of **52** is consolidated and tracked at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`; DC-2…DC-6 are the contract-level re-statement of the six that outlived the migration.)*
 - Non-goal: **A separate graph, vector, or dataframe engine** — one engine, by decision, not by omission.
 - Non-goal: **Continued SQLite and hand-rolled checkpoint-table orchestration.**
 - Non-goal: **Standalone binaries or JVM dependencies**, and any non-conda-forge provisioning path outside the two recorded exceptions.
@@ -293,7 +292,6 @@ pyforge-atlas, converted from its v6 planning folder.
 
 ## Notes
 
-- Converted from `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` by `scripts/bmad_v7_convert.py` (steward Story 164.3); the v6 tracking sources are in `archive-v6/`.
 - Dropped: ATLAS-REQ-23, ATLAS-REQ-24, ATLAS-REQ-25, ATLAS-REQ-26, ATLAS-REQ-27, ATLAS-REQ-28, ATLAS-REQ-29, ATLAS-REQ-30, ATLAS-REQ-31, ATLAS-REQ-32, ATLAS-REQ-33, ATLAS-REQ-34, ATLAS-REQ-35, ATLAS-REQ-36, ATLAS-REQ-37, ATLAS-REQ-38, ATLAS-REQ-39, ATLAS-REQ-40, ATLAS-REQ-41, ATLAS-REQ-42, ATLAS-REQ-43, ATLAS-REQ-44, ATLAS-REQ-45, ATLAS-REQ-46, ATLAS-REQ-47, ATLAS-REQ-48, ATLAS-REQ-49, ATLAS-REQ-50, ATLAS-REQ-51, ATLAS-REQ-52, ATLAS-REQ-53, ATLAS-REQ-54, ATLAS-REQ-55, ATLAS-REQ-56, ATLAS-REQ-57, ATLAS-REQ-58, ATLAS-REQ-59, ATLAS-REQ-60 — the Unity Data Stack satellite these FR-23 to FR-60 requirements came from is retired and was never built, so their text binds nothing (PRD `prd-pyforge-atlas-2026-07-17.md` line 3654, "Retire both", 2026-11-10); operator ruling 2026-12-19 (dt), 'Dropped (Recommended)', recorded on `docs/dreams/pyforge-steward.md`.
 - Assumption: The 2026-07-18 migration's story set was **complete** at 32 of 32; the station has added epics since, so this contract is written in the present tense as a standing description of what Atlas is, not a plan for building it, and each capability's marker says what is built, open or retired.
 - Assumption: The stack bets remain current: a 2026-07-25 currency review found every component actively maintained with no deprecations. The orchestration binding's single-maintainer bus factor is a confirmed **watch item**, not an active problem — the recorded exit ramps are the standing mitigation, and the replaceable-glue constraint is what makes them cheap.

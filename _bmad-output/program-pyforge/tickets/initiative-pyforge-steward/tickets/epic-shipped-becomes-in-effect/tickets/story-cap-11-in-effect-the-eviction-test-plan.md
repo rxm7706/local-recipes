@@ -106,8 +106,8 @@ Status: done
 
 **Residual risks:** Tests skip when `redis-server` is not on PATH (same as other platform real-Redis tests).
 
-## Criteria from v6 epics.md (Story 49.5)
+## Criteria (Story 49.5)
 
-**Type:** test • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-11 (`SPEC.md` success) • Story 40.2
+**Type:** test • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-11 (the initiative ticket success) • Story 40.2
 **Surface:** `src/platform/tests/` (a real-Redis test), chart `hpa.yaml` if 48.2 has not landed it
 **Given** the chart split is real and no test fills the cache **When** a test fills `redis-cache` to its `allkeys-lru` limit while tasks are queued on `redis-broker` **Then** no queued task, stream entry or PEL entry is lost, and the test fails without the split

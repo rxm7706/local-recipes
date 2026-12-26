@@ -11,11 +11,10 @@ review_loop_iteration: 1
 followup_review_recommended: false
 declared_low_risk: false
 flag-exempt: detector-or-gate   # a check that judges; a gated gate is a silent green (the Story's Flag line)
-surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/ticket-trace-baseline.json", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_ticket_trace.py", "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ticket_trace.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_spec_lint.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_store.py", "src/shared/packages/pyforge-doctor/tests/unit/test_models.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_registry.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py", "src/shared/packages/pyforge-doctor/tests/meta/test_source_independence.py", ".agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md", ".agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/metadata.json", ".agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/provenance-map.json", ".agents/skills/pyforge-doctor/skill-brief.yaml", "scripts/fleet_picture.py", "tests/scripts/test_fleet_picture_ticket_trace.py", "tests/scripts/scripts-lib-test.txt", "scripts/v6_planning_path_baseline.toml", "pixi.toml"]
+surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/ticket-trace-baseline.json", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json", "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_ticket_trace.py", "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ticket_trace.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_spec_lint.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_store.py", "src/shared/packages/pyforge-doctor/tests/unit/test_models.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_registry.py", "src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py", "src/shared/packages/pyforge-doctor/tests/meta/test_source_independence.py", ".agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/SKILL.md", ".agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/metadata.json", ".agents/skills/pyforge-doctor/0.1.8/pyforge-doctor/provenance-map.json", ".agents/skills/pyforge-doctor/skill-brief.yaml", "scripts/fleet_picture.py", "tests/scripts/test_fleet_picture_ticket_trace.py", "tests/scripts/scripts-lib-test.txt", "pixi.toml"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deck_currency.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
@@ -112,9 +111,8 @@ gate.
 - **A gap** is `<class> <where> <id>` as the baseline keeps it: the bare id for the initiative's uncovered ids,
   `<epic folder> <id>` for an epic's, `<ref> <id>` for a dangling cover or a plan's missing id, `<ref> <names>` for an
   undeclared wait, `<epic> <after>` for an unpinned wait or an order conflict.
-- **The linter's files** are the initiative ticket, each epic's ticket and each leaf ticket core's reader joins
-  (`store.lint_tickets`); no plan, nothing under `archive-v6/`, no ledger, no research, no companion folder, no memlog.
-  A ticket is known by core's join, not by its name: a story titled "... no plan" has a file name ending in `-plan.md`.
+- A ticket is known by core's join, not by its name: a story titled "... no plan" has a file name ending in
+  `-plan.md`.
 - **fleet-picture** folds ticket-trace's WARNs into one ATTENTION line (the Surface's "probe line only"), since the
   source raises a WARN per initiative and class (41 on the tree). spec-lint has no probe (DOCTOR-CAP-106 names none).
 
@@ -123,13 +121,12 @@ gate.
 **Always:** reach the store through `sources/store.py`; launch a child process only through `cli_bridge`; show each new
 test red first; read every verdict from its exit code.
 
-**Never:** edit a `SPEC.md`, a memlog, a ledger, a `tickets.toml`, the contract or a Dream; edit any file under
+**Never:** edit a the initiative ticket, a memlog, a ledger, a `tickets.toml`, the contract or a Dream; edit any file under
 `_bmad-output/` but this plan; add either source to `detectors-ci`, a blocking step, `doctor check`'s default set or
 `monitor --fleet`'s axes; decide the operator's open question on `chain-completeness`; reach the network.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.11 holds them.
 
 ## Binding
 
@@ -139,20 +136,10 @@ The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.11 h
 
 ## Verification
 
-**Commands:** `pixi run --frozen -e pyforge-doctor pytest
-src/shared/packages/pyforge-doctor/tests/unit/test_sources_ticket_trace.py
-src/shared/packages/pyforge-doctor/tests/unit/test_sources_spec_lint.py -q`; doctor's two halves, `tests/scripts` and
-`scripts-lib-test` compared by failing test id with the start commit (`c52271d62d`); `lint-types`; the planning-store
-guard; the two cross-station ratchets; the citation guard, the v6 planning path guard and the fold repair.
 
 ## Result
 
-Built, in review. Commits on `v7-w2-doctor-h` from `c52271d62d`: `0dfdd0234d` (the store adapter hands
-`lint_tickets`, `checkout_tickets_script` and `checkout_spec_lint_script`, with their tests), `3a68528aed` (the two
-sources, their registration, dispatch rows, schema values, listing tests, their own tests and the stamped baseline),
-`73620fee94` (the compiled doctor skill re-anchored in place at 0.1.8), `2729be2fe8` (the two pixi tasks),
-`e1f6655413` (the fleet-picture ATTENTION line and its test), `11dc50dfe1` and `aa2fd0046e` (the v6 planning path
-guard).
+Built, in review.
 
 **Each Then, its test** (`tests/unit/test_sources_ticket_trace.py`, `tests/unit/test_sources_spec_lint.py`; live =
 marked `live_tree`, running Doctor's checkout copy of the script over a kit-built store):
@@ -225,7 +212,7 @@ Run times on the tree: `ticket-trace` 24 s (18 runs, four at once), `spec-lint` 
 `python /home/rxm7706/.cache/pyforge-wave2-work/lane-doctor-h/b2/stamp.py . src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/ticket-trace-baseline.json`
 (it writes `ticket_trace.gaps(<root>)`, sorted, with the stamping commit).
 
-**The bar:** on the final code commit `aa2fd0046e`, each environment's binaries run directly (pixi waited on a shared repodata lock): doctor's package half 3166 passed (start 3127); doctor's live half and the speed-budget test, with `tests/scripts` and `scripts-lib-test`, fail on the same ids as at the start commit `c52271d62d`: doctor 93 = 93, `tests/scripts` 3 = 3, `scripts-lib-test` 13 = 13; none new, none repaired (this Story is named to repair none). `tests/scripts` skips one test more, `test_no_runtime_library_is_importable_in_pyforge_ci`, which skips outside a `pixi run` of `pyforge-ci` (the direct binary), and the new fleet-picture module, which skips there by design and runs in `scripts-lib-test`. `lint-types`' five legs exit 0; the planning-store guard 15 passed; core's exclusion ratchet 18 passed; steward's trigger-map ratchet fails the same 7 tests as at the start, its root-handoff list one item longer: `tests/unit/test_live_sources_ticket_trace.py` hands the repository root to `ticket_trace.gaps` (for the lead's `ROOT_HANDOFF_INPUTS`). The citation guard and the v6 planning path guard exit 0; the fold repair changes nothing. Logs `final-*` in the scratch folder above.
+**The bar:** on the final code commit `aa2fd0046e`, each environment's binaries run directly (pixi waited on a shared repodata lock): doctor's package half 3166 passed (start 3127); doctor's live half and the speed-budget test, with `tests/scripts` and `scripts-lib-test`, fail on the same ids as at the start commit `c52271d62d`: doctor 93 = 93, `tests/scripts` 3 = 3, `scripts-lib-test` 13 = 13; none new, none repaired (this Story is named to repair none). `tests/scripts` skips one test more, `test_no_runtime_library_is_importable_in_pyforge_ci`, which skips outside a `pixi run` of `pyforge-ci` (the direct binary), and the new fleet-picture module, which skips there by design and runs in `scripts-lib-test`. `lint-types`' five legs exit 0; the planning-store guard 15 passed; core's exclusion ratchet 18 passed; steward's trigger-map ratchet fails the same 7 tests as at the start, its root-handoff list one item longer: `tests/unit/test_live_sources_ticket_trace.py` hands the repository root to `ticket_trace.gaps` (for the lead's `ROOT_HANDOFF_INPUTS`). Logs `final-*` in the scratch folder above.
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 
@@ -271,6 +258,6 @@ and the skill and page texts that Story 83.12 writes. No operator-run proof is o
 
 </intent-contract>
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-38` (FR-38) and `DOCTOR-REQ-39` (FR-39). Restored `DOCTOR-REQ-38` on `archive-v6/epics.md` line 5021: Story 83.11's `FR/AD` line names `FR-38`; `DOCTOR-REQ-39` on `archive-v6/epics.md` line 5021: Story 83.11's `FR/AD` line names `FR-39`.
+The entry covers `DOCTOR-REQ-38` (FR-38) and `DOCTOR-REQ-39` (FR-39).

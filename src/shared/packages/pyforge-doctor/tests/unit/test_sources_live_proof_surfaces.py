@@ -103,13 +103,13 @@ _CATALOG_HEADER = (
 )
 
 _HERALD_GLOB = "`src/shared/packages/pyforge-herald/src/pyforge/herald/transport/**`"
-_HERALD_PROOF = "run `herald deck push --prove` against a live Design credential."
+_HERALD_PROOF = "run `herald deck push --prove` against a live credential."
 _ATLAS_GLOB = "`src/shared/packages/pyforge-atlas/wasm/**`"
 _ATLAS_PROOF = "No single documented live-proof command as of this writing -- named gap."
 
 _MINIMAL_CATALOG = (
     _CATALOG_HEADER
-    + _table_row("herald", "Claude Design MCP bridge", _HERALD_PROOF, _HERALD_GLOB)
+    + _table_row("herald", "Third-party MCP bridge", _HERALD_PROOF, _HERALD_GLOB)
     + _table_row("atlas", "Chromium/DuckDB/WASM pipeline", _ATLAS_PROOF, _ATLAS_GLOB)
     + _table_row("scribe", "Empty-glob row", "some proof text", "")
 )
@@ -132,7 +132,7 @@ def test_parse_catalog_extracts_rows_and_glob_tokens() -> None:
     assert len(rows) == 3
     herald, atlas, scribe = rows
     assert herald.station == "herald"
-    assert herald.surface == "Claude Design MCP bridge"
+    assert herald.surface == "Third-party MCP bridge"
     assert herald.how_to_prove == _HERALD_PROOF
     assert herald.surface_globs == ("src/shared/packages/pyforge-herald/src/pyforge/herald/transport/**",)
     assert atlas.surface_globs == ("src/shared/packages/pyforge-atlas/wasm/**",)
@@ -264,7 +264,7 @@ _WARDEN_PROOF = "warden scan queries the live feeds directly at scan time."
 _MULTI_ROW_CATALOG = (
     _CATALOG_HEADER
     + _table_row("warden", "Live OSV/CISA-KEV/EPSS feeds", _WARDEN_PROOF, _WARDEN_GLOBS_CELL)
-    + _table_row("herald", "Claude Design MCP bridge", _HERALD_PROOF, _HERALD_GLOB)
+    + _table_row("herald", "Third-party MCP bridge", _HERALD_PROOF, _HERALD_GLOB)
 )
 
 

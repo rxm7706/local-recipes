@@ -17,11 +17,10 @@ surface:
   - 'src/shared/packages/pyforge-mason/tests/unit/test_pypi_index.py'
   - 'src/shared/packages/pyforge-mason/tests/unit/test_package.py'
   - 'src/shared/packages/pyforge-mason/tests/unit/test_cli.py'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
   - docs/dreams/pyforge-mason.md
 warnings: []
@@ -60,7 +59,7 @@ Ledger key: `41-1-the-pypi-test-rehearsal-asks-the-index-it-uploads-to-and-a-wra
 - Never change an exit code or add one: projecting a failed wrapped tool to exit 1 is an operator decision with its own Dream entry.
 - Never reach a real index from a test; the package half runs with no network.
 - Never add a flag, a ship target, an option or an environment variable.
-- Never hand-edit a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -131,7 +130,7 @@ Ledger key: `41-1-the-pypi-test-rehearsal-asks-the-index-it-uploads-to-and-a-wra
 - 2026-11-25: the station closer closed `DW-mason-review-2026-11-24-1` in the ledger's own form (`status: closed` with a `resolution:` line, branch `review-defects-2026-11-25`) and opened `DW-mason-41-1-1` for the operator's decision whether a failed wrapped tool projects to exit 1; the acceptance text reads `closed` where it read `resolved`, the word this ledger uses. Left to landing: the ledger key and the spec-surface reconcile.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 41.1)
+## Criteria (Story 41.1)
 
 As the operator who ships a package with `package ship --to pypi-test,pypi`,
 I want the version check before each upload to ask the index that upload goes to, and each recipe verb's exit on a failed wrapped tool held to what `contract.md` states,
@@ -139,8 +138,7 @@ So that a re-run after a failed real upload reaches pypi instead of failing the 
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-3 (realized, no text change), MASON-CAP-5 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a repeat ship reads the rehearsal as `terminal` when TestPyPI already has the version, as MASON-CAP-3's rehearsal gate intends)
-**Surface:** `src/shared/packages/pyforge-mason/src/pyforge/mason/pypi_index.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/package.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py`, `src/shared/packages/pyforge-mason/tests/unit/test_pypi_index.py`, `src/shared/packages/pyforge-mason/tests/unit/test_package.py`, `src/shared/packages/pyforge-mason/tests/unit/test_cli.py`, `planning-artifacts/specs/spec-pyforge-mason/contract.md`
-**Spec:** `planning-artifacts/specs/spec-41-1-the-pypi-test-rehearsal-asks-the-index-it-uploads-to-and-a-wrapped-tool-s-failure-exits-as-the-contract-says.md`
+**Surface:** `src/shared/packages/pyforge-mason/src/pyforge/mason/pypi_index.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/package.py`, `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py`, `src/shared/packages/pyforge-mason/tests/unit/test_pypi_index.py`, `src/shared/packages/pyforge-mason/tests/unit/test_package.py`, `src/shared/packages/pyforge-mason/tests/unit/test_cli.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md`
 **Given** `pypi_index.version_exists` builds its URL from the pypi.org JSON index alone, `ship_pypi` calls it for the `pypi-test` target and writes a `https://pypi.org/project/` reference for it, and the reviewer reported that `recipe build`, `scan`, `optimize`, `update` and `submit` exit 0 when the wrapped tool failed
 **When** each defect is first reproduced by a test that fails on the unfixed tree, the version check takes the index base of the target it serves and the reference is derived from that base, and one test holds the five verbs' exit to `contract.md`'s exit-code table
 **Then** a `pypi-test` target whose version TestPyPI already has reads `terminal` with a `test.pypi.org` reference and no upload, the `pypi` target after it is attempted, a `pypi` target still asks pypi.org, and a repository with no known JSON index reads `pending` with no upload

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["UNIFY-CAP-12", "UNIFY-CAP-6"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-1-idp-bearer-is-verified-before-mint"
+ledger_key = "40-1-idp-bearer-is-verified-before-mint"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["UNIFY-CAP-11", "UNIFY-CAP-8"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-2-redis-broker-is-durable-and-bounded"
+ledger_key = "40-2-redis-broker-is-durable-and-bounded"

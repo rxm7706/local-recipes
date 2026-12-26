@@ -461,18 +461,6 @@ def test_a_prefixed_id_whose_prefix_the_map_does_not_name_is_not_judged(tree):
     assert "retired-cap" not in _rules(_judge(tree))
 
 
-@pytest.mark.parametrize("cited", [
-    "_bmad-output/projects/pyforge-atlas/planning-artifacts/epics.md",
-    "planning-artifacts/specs/spec-pyforge-atlas/SPEC.md",
-])
-def test_a_path_under_planning_artifacts_is_drifted_as_moved(tree, cited):
-    _poster(tree, f'<p>See <span class="code">{cited}</span>.</p>')
-    rules = _rules(_judge(tree))
-    assert [f["detail"] for f in rules["moved-path"]] == [
-        f"`{cited}`: a v6 planning path; the conversion moved it into the ticket tree"]
-    assert "missing-path" not in rules
-
-
 def test_a_tree_without_the_capability_id_map_cannot_be_judged(tree, capsys):
     (tree / deck_currency.ID_MAP).unlink()
     assert deck_currency.main(["--root", str(tree), "--json"]) == 2

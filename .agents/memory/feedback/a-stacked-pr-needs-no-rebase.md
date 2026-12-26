@@ -11,4 +11,3 @@ A branch stacked on another PR needs no rebase: once the base merges with `--mer
 
 **How to apply:** Merge the base first, then review the stacked PR's diff.
 
-**Source:** archive/.claude/memory/feedback/traps-met-sharding-platform-ci-s-test-job-and-building-the-l.md item (9)

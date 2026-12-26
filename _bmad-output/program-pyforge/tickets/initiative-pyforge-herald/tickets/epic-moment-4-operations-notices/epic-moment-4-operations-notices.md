@@ -26,4 +26,3 @@ Moment 4 — operations notices
 
 ## Notes
 
-- Converted from v6 `## Epic 10` (ledger key `epic-10`: done).

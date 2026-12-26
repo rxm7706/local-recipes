@@ -1,9 +1,9 @@
 # pyforge-atlas — DESIGN.md (technical/visual spine)
 
 **Produced by:** the CIS Carson/Maya planning pass (Story 20.4, ATLAS-CAP-7), closing `DW-D2-1`. Carson
-(`bmad-cis-agent-brainstorming-coach`) ran the divergent EMPATHIZE/IDEATE pass (recorded at
+(`bmad-creative-agent-director`) ran the divergent EMPATHIZE/IDEATE pass (recorded at
 `_bmad-output/brainstorming/brainstorm-atlas-19-page-spine-2026-08-28/`); Maya
-(`bmad-cis-agent-design-thinking-coach`) then ran the full `bmad-cis-design-thinking` workflow —
+(`bmad-creative-agent-director`) then ran the full `bmad-creative-agent-director` workflow —
 EMPATHIZE through TEST — recorded verbatim at
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/design-thinking-atlas-19-pages-2026-08-28.md`,
 this document's authoring source.
@@ -20,17 +20,15 @@ stays untouched here. Everything below remains a design SPEC, not executable cod
 
 ## 0. How Carson and Maya derived "19"
 
-The epics.md arithmetic for this story is literal: **28-page target minus the 9 pages
+The tickets.toml arithmetic for this story is literal: **28-page target minus the 9 pages
 already in `PAGE_INVENTORY` = 19.** Carson's divergent pass took that literally and
 enumerated the full 28-CLI read surface first, before letting Maya converge it — because a
 spine built on a fuzzy count would fail the AC's "a partial spine that skips pages does not
 satisfy the AC" bar.
 
-**Divergent inventory (Carson).** The 28-CLI surface is three buckets (§ 3.3 of
-`archive/_bmad-output/projects/pyforge-atlas/spec-archive/ATLAS-BMAD-SPECS-CONSOLIDATED.md`):
 
 - **17 atlas read CLIs** (canonical scripts under `.claude/skills/conda-forge-expert/scripts/`):
-  `detail_cf_atlas`, `staleness_report`, `feedstock_health`, `whodepends`, `behind_upstream`,
+  `detail_conda_forge_atlas`, `staleness_report`, `feedstock_health`, `whodepends`, `behind_upstream`,
   `my_feedstocks`, `query_atlas` (the ad-hoc-SQL MCP tool — ships without its own CLI wrapper,
   but is one of the 17 read tools; ad-hoc questions were § 3.2's named "Rigid Read Surface"
   gap), `cve_watcher`, `version_downloads`, `release_cadence`, `find_alternative`,
@@ -43,13 +41,13 @@ satisfy the AC" bar.
 
 **Already shipped against this spine (19 of the 19, plus the pre-spine CLI ports):** every
 page id declared in §§ 3–5 below is present in `PAGE_INVENTORY` today, alongside the seven
-pre-spine CLI ports (`detail-cf-atlas`, `staleness-report`, `feedstock-health`, `whodepends`,
+pre-spine CLI ports (`detail-conda-forge-atlas`, `staleness-report`, `feedstock-health`, `whodepends`,
 `behind-upstream`, `my-feedstocks`, `query-atlas`) and non-CLI dashboard pages (`estate-cache`,
 identity/bootstrap health pages, `factory-status`, …). **`PAGE_INVENTORY` length is
 `len(PAGE_INVENTORY)` at test time** — Story 27.4's planning gate reads the live tuple rather
 than a stale constant here.
 
-**Remaining CLI questions: 28 − 7 = 21.** To land the epics.md-mandated count of exactly 19
+**Remaining CLI questions: 28 − 7 = 21.** To land the tickets.toml-mandated count of exactly 19
 pages without dropping a single question (the PARTIAL_PAGE_COVERAGE edge case is explicit:
 "do not close DW-D2-1 on partial coverage"), Maya's convergent pass merges the three
 per-dimension download-breakdown CLIs — `platform_breakdown`, `pyver_breakdown`,
@@ -110,7 +108,7 @@ Each of the 19 pages below is specified with:
   `semantic/models.py` today (only `build_feedstock_health_model`,
   `build_package_maintainers_model`, `build_packages_model`, `build_estate_cache_model` ship).
   Story 20.5 (or a preceding data-modeling story) adds them.
-- **Source dataset** — the cf_atlas table(s)/phase(s) the model would bind to, so the Kedro
+- **Source dataset** — the conda_forge_atlas table(s)/phase(s) the model would bind to, so the Kedro
   node that materializes the migrated Parquet has a named target.
 - **Layout** — Vizro components (`Card`, `AgGrid`, `Graph`, `Filter`), mirroring the existing
   `_data_page`/`_shell_page` factory shapes in `dashboard/app.py`. *(2026-12-24, atlas Story 59.1: from Vizro 1.0 the
@@ -138,7 +136,7 @@ Each of the 19 pages below is specified with:
 - **`kind`:** `no-bsl-shell` until the model ships, then `bsl-shell` until the snapshot-diff
   dataset materializes.
 - **Cross-link:** direct navigation to `library-futures` (§ 4.6) — a security lead deciding
-  whether a CVE-flagged package is even worth keeping needs that jump without a `detail-cf-atlas`
+  whether a CVE-flagged package is even worth keeping needs that jump without a `detail-conda-forge-atlas`
   detour.
 
 ### 3.2 `version-downloads` — Version Downloads
@@ -180,7 +178,7 @@ Each of the 19 pages below is specified with:
 
 - **Ports:** `adoption_stage`.
 - **BSL model:** re-use `build_packages_model.adoption_stage` (already declared — the
-  `staleness-report`/`query-atlas`/`detail-cf-atlas` shells all project it today). This page
+  `staleness-report`/`query-atlas`/`detail-conda-forge-atlas` shells all project it today). This page
   is the dedicated lifecycle-classifier VIEW: a single-dimension breakdown
   (bleeding-edge / stable / mature / declining / silent) across the whole portfolio or one
   maintainer's scope, not a per-package row-list.

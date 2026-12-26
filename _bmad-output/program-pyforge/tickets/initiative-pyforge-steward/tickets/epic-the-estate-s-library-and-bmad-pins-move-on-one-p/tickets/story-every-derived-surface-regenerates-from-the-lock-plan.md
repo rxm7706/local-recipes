@@ -16,7 +16,6 @@ flag:
   cleanup: with Story 100.2's flag, 90 days after ON in every environment (spec-feature-flag-governance Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-one-command-moves-the-library-pins-on-the-policy-plan.md
   - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - scripts/llms_full_check.py
@@ -178,17 +177,10 @@ Type / Effort / Deps: feature / M / S-100.2.
   hand-written.
 - 2026-10-13: Story 100.3 implemented — `estate reconcile` + `--fix-floors` (build-auto dispatch).
 
-## Criteria from v6 epics.md (Story 100.3)
+## Criteria (Story 100.3)
 
 As the author who regenerated `environment.yaml` by hand and left the catalog with 81 drifts,
 I want `estate reconcile` to regenerate every derived surface by its own generator, run every check, and write the memlog line and scoped stamp on each governing Spec,
 So that a refresh PR is green on its first push and the reconcile is a step, not a ritual.
 
-**Type:** feature • **Effort:** M • **Deps:** S-100.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (FR-40); AD-1; AD-8 • Dream 2026-10-13 (estate refresh)
-**Flag:** `pyforge.steward.estate_refresh` (Story 100.2's)
-**Surface:** the steward package (`estate reconcile`), `scripts/llms_full_check.py` (`--fix-floors`) and its tests, `docs/reference/library-llms-full.md` (its header's floor re-sync prompt replaced by the command), `docs/reference/bmad-estate-llms-full.md`, `docs/dreams/pyforge-unifying-strategy.md` (the env-matrix block), `docs/reference/environments.md`, `docs/how-to/pixi-tasks.md`, `environment.yaml`, `recipes/bmad-suite/recipe.yaml` (through `generate-bmad-suite`), `_bmad-output/projects/*/planning-artifacts/specs/spec-*/.memlog.md`, `scripts/.spec-surface-baseline.json`
-**Given** a journaled refresh in a worktree
-**When** `estate reconcile` runs
-**Then** it regenerates, each by its own generator and never by regex: `environment.yaml` (`pixi project export conda-environment -e build`), the library catalog's floors (`llms_full_check.py --fix-floors`: only the version floors of existing rows move, prose byte-identical, a new or ghost row stays a finding), the BMAD-estate catalog (`scribe catalog bmad-estate --write`), the env matrix (`pixi_env_matrix.py --update`), the generated docs (`docs-environments`, `docs-pixi-tasks`), the pixi-version sites when the `pixi` floor moved (`bump-pixi-version`), and the `bmad-suite` metapackage (`generate-bmad-suite`) when a `bmad-*` floor moved; then runs `llms-full-check`, `bmad-estate-check`, `pixi-version-check`, `target-version-check`, `sbom-gaps-check`, `platform-policy-suite-check`, `pin-policy-check` and `pixi lock --check`, each verdict journaled by exit code
-**And** it reads the Specs whose surface governs each moved file from `scripts/.spec-surface-baseline.json` (never a hard-coded list; seven for `pixi.toml` today), appends one `(event)` line per Spec through `_bmad/scripts/memlog.py append` naming the paths and the journal, runs `spec_surface_check.py --write-baseline --spec <project>/<spec>` for exactly those after `git add`, re-runs `spec-surface-check` (exit 0), and refuses naming the file on a memlog without frontmatter; `--fix-floors` over the 2026-10-13 batch fixture brings `llms-full-check` from 81 findings to 0 with the prose unchanged; no test calls a live generator that needs the network.
 **Status:** done

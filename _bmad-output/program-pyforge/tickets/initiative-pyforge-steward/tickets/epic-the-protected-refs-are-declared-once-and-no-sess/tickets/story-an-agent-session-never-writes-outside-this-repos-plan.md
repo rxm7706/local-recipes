@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-hook-denies-every-protected-ref-deletion-and-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-every-command-a-session-denial-names-as-the-sanc-plan.md
   - .claude/hooks/pre-shell.py
@@ -276,7 +275,7 @@ Type / Effort / Deps: feature / M / —.
   `mason-feedstock-platform-expansion` `:406`, `:437`; `mason-feedstock-failure-remediation` `:277`). Rewording them to
   hand the operator the command is mason's chain: CFE edits carry the retro and semver rule. It is named here as a
   follow-up.
-- Never edit `SPEC.md` or `sprint-status-ledger.yaml` by hand.
+- Never edit the initiative ticket or `sprint-status-ledger.yaml` by hand.
 
 **At landing:** the roster, the hook and AGENTS.md sit in several Specs' surfaces (`spec-pyforge-steward`,
 `spec-pyforge-scribe` for AGENTS.md, and others `spec-surface-check` names). Append the reconcile to each named Spec,
@@ -314,7 +313,7 @@ then one scoped stamp each (AGENTS.md § Pre-PR item 5).
 - Ledger key: `85-8-an-agent-session-never-writes-outside-this-repository`.
 - Ledger status at mint: `backlog`.
 - Deps: —.
-- Spec: `../../../.memlog.md` records the mint and the ruling; `SPEC.md` untouched; no CAP minted.
+- Spec: `../../../.memlog.md` records the mint and the ruling; the initiative ticket untouched; no CAP minted.
 - Governance: the operator's ruling of 2026-10-09 adds four `session_denials` entries.
 - Surface: `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, `tests/scripts/test_pre_shell_hook.py`
   and AGENTS.md sit in Epic 85's `[epic_surfaces]` entry. `.claude/settings.json` and `.cursor/hooks.json` are added to
@@ -380,7 +379,7 @@ Verification:
 
 Residual risks: Cursor MCP path remains instruction-only; repo scripts invoking gh/git push are not seen by the hook; dry_run truthiness is strict boolean true only.
 
-## Criteria from v6 epics.md (Story 85.8)
+## Criteria (Story 85.8)
 
 As the operator who ruled on 2026-10-09 that "everything mason does with these recipes is local — NO PRs to conda-forge or feedstocks — external repos",
 I want the session hook to deny every push, PR, issue, fork, API write, submission or upload aimed outside `rxm7706/local-recipes`, naming what stays open,
@@ -390,7 +389,6 @@ So that outward work happens only when I run it, after I have confirmed it, and 
 **Flag:** exempt, `detector-or-gate` (a session guardrail; a gated guardrail allows silently)
 **Surface:** `docs/governance/guild-roster.json` (four `session_denials` entries, the count in its comment), `.claude/hooks/pre-shell.py` (four matchers, the `mcp` kind),
 `.claude/settings.json` (the MCP `PreToolUse` registration), `.cursor/hooks.json` (only with a Cursor before-MCP deny), `tests/scripts/test_pre_shell_hook.py`, AGENTS.md § Session guardrails
-**Spec:** `planning-artifacts/specs/spec-85-8-an-agent-session-never-writes-outside-this-repository.md`
 **Given** `fc68067136`, where `session_denials` enforces one outward form (`gh-pr-create-missing-repo`, roster `:359`), `.claude/settings.json` pre-allows
 `Bash(git push *)` and `Bash(gh *)` (`:14`, `:22`), MCP tools never reach the hook (`pre-shell.py:80`, `:1115`), and skill text instructs pushes and PRs to
 conda-forge feedstocks and staged-recipes

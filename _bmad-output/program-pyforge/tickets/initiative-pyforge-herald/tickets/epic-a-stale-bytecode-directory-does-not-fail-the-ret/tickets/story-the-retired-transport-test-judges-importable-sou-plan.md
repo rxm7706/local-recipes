@@ -9,7 +9,7 @@ story: 71-1-the-retired-transport-test-judges-importable-source-not-leftover-byt
 spec: spec-pyforge-herald
 surface:
   - src/shared/packages/pyforge-herald/tests/unit/test_cli_deck_qa.py
-  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-71-1-the-retired-transport-test-judges-importable-source-not-leftover-bytecode.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-stale-bytecode-directory-does-not-fail-the-ret/tickets/story-the-retired-transport-test-judges-importable-sou-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -39,7 +39,7 @@ Ledger key: `71-1-the-retired-transport-test-judges-importable-source-not-leftov
 
 **Always:** show the original test red with a bytecode-only `transport/` directory present before the change; keep the check on importable source; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; change production code; make the test pass by deleting a directory from a checkout.
+**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; change production code; make the test pass by deleting a directory from a checkout.
 
 </intent-contract>
 
@@ -64,22 +64,18 @@ Ledger key: `71-1-the-retired-transport-test-judges-importable-source-not-leftov
 - 2026-12-03: status done. AC1 was shown red before the change, with a bytecode-only `transport/` directory in the worktree's package tree; the same run passes after the change, with the directory present and absent. The directory was removed from the worktree afterwards.
 - 2026-12-03: independent review in two fresh sessions (code and tests; chain artifacts and claims) before merge. No blocker. Fixed: the helper also finds a sourceless package or an extension module (`.pyc`, `.so`, `.pyd` outside `__pycache__`), with a test; the story, its Epic and the memlog stand as written. The PRD and spine restamps first made for the chain-currency edge were reverted: the Spec's memlog line is a bookkeeping event, so only the Epic mint needs the epics stamp.
 
-## Criteria from v6 epics.md (Story 71.1)
+## Criteria (Story 71.1)
 
-As an operator running herald's suite on a long-lived checkout,
-I want the test that proves herald ships no Claude Design transport to ignore a stale `__pycache__` directory,
-So that a leftover directory cannot turn a retired capability's proof red.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** HERALD-CAP-4 and HERALD-CAP-25 (retired 2026-11-28, realized with no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-herald/tests/unit/test_cli_deck_qa.py`
-**Spec:** `planning-artifacts/specs/spec-71-1-the-retired-transport-test-judges-importable-source-not-leftover-bytecode.md`
 **Given** a checkout holding an untracked `pyforge/herald/transport/` that contains only `__pycache__`, where `importlib.util.find_spec("pyforge.herald.transport")` returns a namespace spec
 **When** `test_herald_has_no_design_transport_left_to_construct` asks for the importable source under that name instead of for a spec
 **Then** the test passes there and in a clean checkout, and fails when a `transport` module or package with source is present
 **And** two new tests, one with a bytecode-only directory and one with a real module and a real package, pin both directions
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-4` and `HERALD-CAP-25`. Restored on the evidence of `archive-v6/epics.md` line 3615, the archived Story's `**FR/AD:**` field, which reads: CAP-4 and CAP-25 (retired 2026-11-28, realized with no text change); no AD moves
+The entry covers `HERALD-CAP-4` and `HERALD-CAP-25`.

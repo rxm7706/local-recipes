@@ -21,10 +21,8 @@ of the heading is not recognized as the section, and content inside a
 fenced code example is not distinguished from real structure: both are
 rare, out-of-scope hand-edit shapes.
 
-The README's ``## Design project`` section and its parser, the dated
-push-and-prove Ledger rows and the excluded-projects list retired on
-2026-11-28 with the Claude Design bridge (HERALD-CAP-4, HERALD-CAP-29,
-CAP-34; herald Story 67.3).
+A deck README has no ``## Design project`` section and no push-and-prove
+Ledger rows: the repository is the only source of every deck.
 """
 
 from __future__ import annotations

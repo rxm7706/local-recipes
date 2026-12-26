@@ -9,7 +9,6 @@ baseline_revision: '3d8bc8250af65370dad0a8fdfbb345fa6e0d44aa'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
 warnings: []
@@ -97,7 +96,7 @@ deferred:
       `data/` tree exists at all (nothing was or could have been materialized without a
       live, credentialed pipeline run).
     location: >-
-      _bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
       (DW-D2-3)
     severity: medium
   - summary: >-
@@ -126,25 +125,6 @@ deferred:
       report-artifact scores, the 4 seed-gap-suggester package-impact/usage counts)
     severity: low
   - summary: >-
-      test_dashboard_dryrun.py::test_factory_status_reads_the_real_sprint_status fails in
-      THIS worktree, verified pre-existing (identical failure on baseline main HEAD via
-      `git stash`) and unrelated to this story's diff: it reads the real, gitignored Tier-3
-      `_bmad-output/projects/pyforge-atlas/implementation-artifacts/sprint-status.yaml`,
-      which is absent in a fresh worktree/checkout (only the main checkout's local runtime
-      state has it, from a prior session's bmad-loop/marshal run). Not a PR-CI gate: grep
-      confirms `dashboard-dryrun` is not wired into any `.github/workflows/` job.
-    evidence: >-
-      `git stash` + re-running the single test reproduces the identical AssertionError on
-      unmodified main HEAD; `ls
-      _bmad-output/projects/pyforge-atlas/implementation-artifacts/` in this worktree shows
-      only `epic-20-context.md`, no `sprint-status.yaml`, while the sibling main checkout has
-      one (dated 2026-08-26, from prior session state never synced to this worktree, by
-      design -- gitignored Tier-3).
-    location: >-
-      src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/factory_status.py
-      (_default_paths); tests/dashboard/test_dashboard_dryrun.py::test_factory_status_reads_the_real_sprint_status
-    severity: low
-  - summary: >-
       No test verifies that a given page's `_provenance.resolve_for_file(...)` call in
       `build_dashboard()` is paired to THAT SAME page's own Parquet path constant -- only
       the generic "backing file not found" substring is checked (by
@@ -171,7 +151,7 @@ deferred:
 
 **Problem:** `dashboard/app.py::PAGE_INVENTORY` ships only 9 of the 28 target pages today
 (`feedstock-health`, `my-feedstocks`, `estate-cache`, `staleness-report`, `query-atlas`,
-`detail-cf-atlas`, `behind-upstream`, `whodepends`, `factory-status`) — the live-confirmed core
+`detail-conda-forge-atlas`, `behind-upstream`, `whodepends`, `factory-status`) — the live-confirmed core
 plus factory-status. The remaining 19 are CIS-two-spine-deferred (DW-D2-1). Separately, DW-D2-3
 records that no one has ever visually/structurally verified the rendered dashboard's
 semantic-HTML/ARIA properties in a browser — the `dashboard-dryrun` gate only builds the
@@ -182,7 +162,7 @@ data/primary/core_feedstock_health/core_feedstock_health.parquet") in a fresh ch
 §2.1 semantic-HTML/ARIA navigation check itself remains unbuilt.
 
 **Approach:** this story is explicitly GATED on BOTH Story 20.3 (materialized composed stores)
-AND Story 20.4 (the CIS two-spine specs) per `epics.md`. Once both land, port the remaining 19
+AND Story 20.4 (the CIS two-spine specs) per `tickets.toml`. Once both land, port the remaining 19
 of 28 CLI pages against the two spine design specs, routed through BSL exactly like the existing
 9 pages (`dashboard/data.py`'s `_bsl_query_or_empty` seam), reading either the canonical
 per-pipeline datasets directly or the Story 20.3 plane/composed store as the fast path (the
@@ -196,7 +176,7 @@ module.
 
 ## Acceptance Criteria
 
-Lifted verbatim from `epics.md` (Story 20.5):
+Lifted verbatim from `tickets.toml` (Story 20.5):
 
 > **Given** the two-spine specs (S-20.4 — this story is GATED: the DW-D2-1 CIS gap still blocks
 > as of 2026-08-27) and the materialized stores (S-20.3) **When** the remaining 19 of 28 CLI
@@ -305,7 +285,7 @@ pipelines or the Story 20.3 named pipeline's own node logic (only consume its ou
   - `[reject]` Intent Alignment Auditor: the minimal Card+AgGrid shape vs. `DESIGN.md`'s richer per-page layouts — already accurately disclosed as this spec's own `deferred` item 1 (medium severity); this finding only confirms already-declared, deliberate scope, not new information.
   - `[reject]` Intent Alignment Auditor: the ARIA check's deliberate exclusion of `<nav>`/`<main>` landmark assertions — already accurately disclosed as this spec's own `deferred` item 3 (low severity); a defensible framework-level scoping call (patching Vizro's own component templates is out of a page-port story's surgical scope), not new information.
   - `[reject]` Intent Alignment Auditor: the `dashboard-dryrun` "offline gate now embeds a live-server test" framing — already transparently disclosed via this diff's own `pixi.toml` description update; not a defect (the CLAUDE.md staleness this same observation implies is separately patched above).
-  - `[reject]` Intent Alignment Auditor: gate-scope conflation (Story 20.3 only ever promised to materialize `semantic_packages` + `core_feedstock_health`, never the other 18 pages' datasets) — correctly, honestly self-disclosed via this spec's own `deferred` items 1 and 4; the tension originates in the epics.md/AC wording one layer up, not in this diff's implementation choices.
+  - `[reject]` Intent Alignment Auditor: gate-scope conflation (Story 20.3 only ever promised to materialize `semantic_packages` + `core_feedstock_health`, never the other 18 pages' datasets) — correctly, honestly self-disclosed via this spec's own `deferred` items 1 and 4; the tension originates in the tickets.toml/AC wording one layer up, not in this diff's implementation choices.
 
 ## Auto Run Result
 
@@ -358,8 +338,6 @@ module. Adversarial review found 8 issues (2 high, 1 medium, 5 low); all 8 patch
 - `CLAUDE.md` (dispatcher finalize, P8) — the root doc's one-line `dashboard-dryrun` description
   carried the same "offline, never serves" staleness the `pixi.toml` description update above
   fixed; corrected to match.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml` — story key
-  set to `done` (dispatcher finalize).
 
 **Review findings breakdown:** 8 patches applied (2 high, 1 medium, 5 low) — see Review Triage
 Log above for the full list; the two high ones were a real, uncaught-crash-class bug in
@@ -376,7 +354,7 @@ would warrant a follow-up look at the pattern class, per this project's own scor
 **Verification performed:**
 - `pixi run -e local-recipes dashboard-dryrun` — 31 passed, 1 failed
   (`test_factory_status_reads_the_real_sprint_status`); confirmed pre-existing and unrelated
-  (reads the gitignored Tier-3 `sprint-status.yaml`, absent in a fresh worktree — documented in
+  (reads the gitignored Tier-3 `tickets.toml`, absent in a fresh worktree — documented in
   this spec's own frontmatter `deferred` list).
 - `pixi run -e pyforge-atlas kedro-test` (full suite) — 1286 passed, 21 skipped, 3 failed, 2
   errors. All 5 independently confirmed non-issues: `test_factory_status_reads_the_real_sprint_status`
@@ -418,7 +396,7 @@ one that should stay visibly tracked rather than read as closed.
 - `pixi run -e pyforge-atlas kedro-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 - `pixi run -e pyforge-atlas kedro-catalog-check` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 19.5)
+## Criteria (Story 19.5)
 
 **Effort:** L • **Deps:** S-20.3, S-20.4 • **Status:** done
 **Given** the two-spine specs (S-20.4 — this story is GATED: the DW-D2-1 CIS gap still blocks

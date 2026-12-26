@@ -86,15 +86,11 @@ a genuine `equivalence: "green"`.
   for the port (sha256 source of truth).
 - `.claude/skills/cfe-recipe-generation/1.0.0/cfe-recipe-generation/scripts/github_version_checker.py`
   -- NEW, byte-identical copy.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md`
   -- cross-slice-shared-imports table + `github_updater.py` row + Slice 1 cross-slice-dependencies prose.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   -- slice-1 `equivalence`/`status`/`next_action`.
 - `.claude/skills/conda-forge-expert/tests/integration/test_slice1_equivalence.py` --
   `test_github_updater_known_cross_slice_gap` assertions flip.
 - `.claude/skills/conda-forge-expert/tests/unit/test_github_updater.py` -- unmodified, re-run only.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml` --
-  `6-3-...` -> `done` once landed.
 
 ## Tasks & Acceptance
 
@@ -277,11 +273,9 @@ replacement against live traffic, per the file's own status_vocabulary semantics
   `test_github_updater_known_cross_slice_gap` to `test_github_updater_gap_closed`; strengthened
   its assertions to parse JSON and check the specific `error` field; fixed a docstring claim
   that became inaccurate once the compiled side started reaching real network code
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/slice-map.md`
   -- documents the cross-slice dependency: new cross-slice-shared-imports table row, fixed
   `github_updater.py`'s row, fixed Slice 1's cross-slice-dependencies prose, clarified the
   Slice-5 table's row-count note
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   -- slice-1 `equivalence: null → "green"`, rewritten `next_action` pointing at MASON-CAP-17's gate as
   the real next step, explicit provenance note recording the operator's decision
 
@@ -321,7 +315,7 @@ identity). `metadata.json`'s exports_total/public_api_coverage remain stale for 
 and the triage log for a future pass (e.g. once `setup-forge` runs in a station worktree) to pick
 up.
 
-## Criteria from v6 epics.md (Story 6.3)
+## Criteria (Story 6.3)
 
 **Given** the recipe-generation slice (generator + satellites + MCP tools + wrappers +
 G54/G91/G94c/G98 knowledge as verbatim brief inputs) **Then** MASON-CAP-15 end-to-end:

@@ -34,4 +34,3 @@ Minted 2026-09-24 from the station Dream's token-economy sub-thread, 2026-09-24 
 
 ## Notes
 
-- Converted from v6 `## Epic 55` (ledger key `epic-55`: done).

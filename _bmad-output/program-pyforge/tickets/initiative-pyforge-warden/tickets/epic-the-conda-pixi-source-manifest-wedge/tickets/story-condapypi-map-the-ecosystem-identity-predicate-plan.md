@@ -10,7 +10,7 @@ context: []
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript a6257624-efb4-49a7-8568-ad317e8a9ec5.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript a6257624-efb4-49a7-8568-ad317e8a9ec5.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -33,7 +33,7 @@ warnings: [oversized]
 **Block If:** none — Gap C is architecturally resolved; the confidence threshold and DEP001-gate mechanism are this story's own concrete design calls (see Design Notes).
 
 **Never:**
-- Rebuild or mutate `cf_atlas.db` — copy the main checkout's already-current DB into this worktree's `.claude/data/conda-forge-expert/` rather than running `build-cf-atlas`.
+- Rebuild or mutate `conda_forge_atlas.db` — copy the main checkout's already-current DB into this worktree's `.claude/data/conda-forge-expert/` rather than running `build-conda-forge-atlas`.
 - Implement the "parselmouth-direct refresh mode" (`export-purls --pixi-map`) — not built in CFE yet.
 - Populate `WithholdReason.NATIVE_NONPYPI` — the map's "no match" signal can't distinguish "native, will never map" from "not yet mapped"; every map-driven miss stays `UNMAPPED_ECOSYSTEM`.
 - Build `recipe.yaml`/`meta.yaml`/`environment.yml`/`pixi.toml` extractors or new manifest fixtures (Stories 2.2/2.3) — `extract/lockfiles.py` is the only current conda-component producer.
@@ -69,7 +69,7 @@ warnings: [oversized]
 
 **Execution:**
 - [ ] `src/pyforge/warden/scripts/generate_conda_pypi_map.py` -- write the TSV→JSON converter (parse `conda_purl`/`pypi_purl`, filter `match_source != none`, sort keys) -- AC1
-- [ ] Invoke the `conda-forge-expert` skill to provision atlas data (copy `cf_atlas.db` from the main checkout) and run `export-purls`, then run the converter to populate `data/conda_pypi_map.json` -- AC1
+- [ ] Invoke the `conda-forge-expert` skill to provision atlas data (copy `conda_forge_atlas.db` from the main checkout) and run `export-purls`, then run the converter to populate `data/conda_pypi_map.json` -- AC1
 - [ ] `src/pyforge/warden/extract/lockfiles.py` -- gate `_conda_component` on `match_confidence == "verified"` -- AC2, AC3
 - [ ] `src/pyforge/warden/engines.py` -- widen `OsvScannerEngine.run()`'s candidate filters to `pypi_identity is not None` -- AC2
 - [ ] `src/pyforge/warden/hygiene.py` + `interfaces.py` -- upgrade `DEFAULT_HYGIENE_POLICY["DEP001"]`, wire the scan-wide `dep001_trusted` gate -- AC3
@@ -87,7 +87,7 @@ warnings: [oversized]
 - **Confidence trust threshold:** only `match_confidence=="verified"` (`parselmouth`/`recipe_source_url` sources) is trusted; `"likely"` (`name_coincidence`) is treated as unmapped for both vuln-matching and DEP001 — safer to under-claim than risk a wrong-package CVE match.
 - **DEP001 gate is scan-wide, not per-finding:** deptry's `module` field is an import name, not a distribution name, and can't be reliably correlated to one `Component` without Story 2.2's synthesized front-door (not yet built). `dep001_trusted` is one boolean per scan, false only when the inventory shows positive evidence of an ambiguous (not absent, not verified) mapping somewhere — the concrete "story-owned" reading of Gap-A's threshold decision.
 - **PEP-503 normalization already exists** (`inventory.canonical_name`, used by `_resolve_conda_pypi_identity` since 2.6) — no new normalization code needed; the once-open deferred-work concern about differently-spelled-but-equivalent packages closes once the real map ships through this existing path.
-- **`match_confidence` values are `verified`/`likely`/`n/a`** in the real atlas data (not the `parselmouth`/`name_coincidence`/`none` `match_source` vocabulary epics.md's AC text names) — the two are correlated 1:1 for the shipped sources; the JSON map's `match_confidence` field is the one production code actually reads.
+- **`match_confidence` values are `verified`/`likely`/`n/a`** in the real atlas data (not the `parselmouth`/`name_coincidence`/`none` `match_source` vocabulary tickets.toml's AC text names) — the two are correlated 1:1 for the shipped sources; the JSON map's `match_confidence` field is the one production code actually reads.
 
 ## Verification
 
@@ -111,7 +111,7 @@ warnings: [oversized]
 - frontmatter `status` `draft` → `done` (ledger row `2-1-conda-pypi-map-the-ecosystem-identity-predicate: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.1)
+## Criteria (Story 2.1)
 
 As a **conda/pixi maintainer**,
 I want my conda dependencies mapped to their PyPI identity (or honestly withheld),

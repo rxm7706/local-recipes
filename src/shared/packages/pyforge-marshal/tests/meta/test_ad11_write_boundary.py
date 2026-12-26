@@ -58,10 +58,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-import pyforge.marshal.cli.spin as spin_module
+import pyforge.marshal.cli.loop_run as loop_run_module
 from pyforge.marshal.cli.init import run_homes, run_init, run_preflight, run_teardown
-from pyforge.marshal.cli.spin import run_spin
+from pyforge.marshal.cli.loop_run import run_resume
 from pyforge.marshal.core.egress import Redacted
+from pyforge.marshal.core.journal import JournalEntryId, Phase, build_entry, prepare_for_write
 from pyforge.marshal.core.verdict import EXIT_OK
 from pyforge.marshal.ports.vcs import WorktreeEntry
 
@@ -161,8 +162,8 @@ class _RecordingFs:
     THIS fixture's fresh-provision scenario but implemented so the guard
     would not crash if a future scenario pre-seeds a stale local Tier-3
     directory) so ``run_init`` can reach every one of its writes
-    (tier3_backlink's ``ensure_dir``/symlink repoint, the planning-artifacts
-    and top-level implementation-artifacts symlink repoints, marker write),
+    (tier3_backlink's ``ensure_dir``/symlink repoint, the top-level
+    implementation-artifacts symlink repoint),
     recording each write path."""
 
     def __init__(
@@ -177,7 +178,7 @@ class _RecordingFs:
         # seed-file loop probes `exists()` on plain FILE paths (a home
         # destination, a main-checkout source), never `is_dir()`.
         self._files = files if files is not None else set()
-        # Story 3.3: `run_spin` gates its whole write path on the Tier-3
+        # `run_resume` gates its whole write path on the Tier-3
         # BACKLINK existing (a real symlink), so a scenario driving it must
         # be able to say one does. Defaults to empty -- the "no symlinks at
         # all" world every pre-existing scenario already described.
@@ -196,7 +197,7 @@ class _RecordingFs:
         return None
 
     def is_dir(self, path: Path) -> bool:
-        # A seeded symlink resolves as a directory: `run_spin`'s backlink
+        # A seeded symlink resolves as a directory: `run_resume`'s backlink
         # gate probes presence with `read_symlink_target` and then
         # DANGLING-ness with `is_dir` (a review finding -- a link whose
         # target was removed passed the presence check and then made
@@ -244,14 +245,11 @@ class _RecordingFs:
         self._files.add(dst)
 
     def append_line(self, path: Path, line: str, *, fsync: bool) -> None:
-        # Story 3.1 implemented this speculatively (no CLI wiring existed
-        # yet). Story 3.3's `run_spin` is the first scenario that actually
-        # reaches it -- see this module's own `test_spin_writes_...` below.
+        # Reached by this module's own `test_resume_writes_...` below.
         self.write_paths.append(path)
 
     def create_dir_exclusive(self, path: Path) -> None:
-        # Story 3.1: same precedent as append_line above, likewise first
-        # reached by Story 3.3's `run_spin` scenario.
+        # Reached by the same scenario as append_line above.
         self.write_paths.append(path)
 
 
@@ -260,13 +258,13 @@ def test_every_observed_write_resolves_under_the_home_or_canonical_tier3_store(t
     slug = "acme"
     repo_root = tmp_path / "repo"
     home = tmp_path / "loop-homes" / slug
-    planning_dir = repo_root / "_bmad-output" / "projects" / slug / "planning-artifacts"
+    project_dir = repo_root / "_bmad-output" / "projects" / slug
     # The home-side twin: the in-home project gate probes the tree the
     # symlink will resolve in, right after the worktree step.
-    home_planning_dir = home / "_bmad-output" / "projects" / slug / "planning-artifacts"
+    home_project_dir = home / "_bmad-output" / "projects" / slug
 
     vcs = _RecordingVcs(repo_root)
-    fs = _RecordingFs({planning_dir, home_planning_dir})
+    fs = _RecordingFs({project_dir, home_project_dir})
 
     args = argparse.Namespace(slug=slug, format="text")
     exit_code = run_init(args, vcs=vcs, fs=fs)
@@ -275,15 +273,14 @@ def test_every_observed_write_resolves_under_the_home_or_canonical_tier3_store(t
     all_writes = vcs.write_paths + fs.write_paths
     # Non-vacuous: a full successful init writes the worktree (vcs) AND,
     # from cli/init.py's fs-port calls: tier3_backlink's canonical
-    # ensure_dir + local symlink repoint, the planning-artifacts symlink
-    # repoint, the top-level implementation-artifacts symlink repoint (Story
-    # 136.8), and the marker write -- five fs writes total. If this drops
+    # ensure_dir + local symlink repoint, and the top-level
+    # implementation-artifacts symlink repoint (Story 136.8) -- three fs
+    # writes total. If this drops
     # the guard would trivially pass without checking anything.
     assert vcs.write_paths, "no vcs write was observed -- the guard would be vacuous"
-    assert len(fs.write_paths) == 5, (
-        "expected exactly tier3_backlink's ensure_dir + symlink repoint, "
-        "the planning-artifacts and top-level implementation-artifacts "
-        "symlink repoints, and the marker write"
+    assert len(fs.write_paths) == 3, (
+        "expected exactly tier3_backlink's ensure_dir + symlink repoint and "
+        "the top-level implementation-artifacts symlink repoint"
     )
     assert home / "_bmad-output" / "implementation-artifacts" in fs.write_paths
 
@@ -328,12 +325,12 @@ class _RecordingHarness:
     reaches its two writes (the seed-file copy, the ack-state write) without
     tripping any OTHER finding first. Harness methods are all reads -- never
     recorded, mirroring ``_RecordingVcs``'s own read/write split -- with one
-    Story 3.3 exception: ``spin`` is handed a LOG PATH it will write to, so
-    that path is recorded (``spin_log_paths``) and guarded like any other
+    exception: ``resume`` is handed a LOG PATH it will write to, so
+    that path is recorded (``resume_log_paths``) and guarded like any other
     write target."""
 
     def __init__(self) -> None:
-        self.spin_log_paths: list[Path] = []
+        self.resume_log_paths: list[Path] = []
 
     def binary_present(self, binary: str) -> bool:
         return True
@@ -353,67 +350,48 @@ class _RecordingHarness:
     def adapter_first_run_note(self, adapter_name: str, project: Path) -> str:
         return "run claude once"
 
-    def story_feed_error(self, project: Path) -> str | None:
-        return None
-
-    def ledger_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
-        return ()
-
     def adapter_skill_trees(self, project: Path) -> dict[str, str]:
         """Story 6.3: `run_preflight`'s own new `gather_conformance_findings`
         step. Empty -- no configured adapter's declared tree differs from
         canonical -- so this fake stays converged with no new write surface."""
         return {}
 
-    # --- Story 3.3's three additions ------------------------------------------
-    def story_feed_keys(self, project: Path) -> tuple[str, ...]:
-        return ("1-1-first-story", "1-2-second-story")
+    # --- what `cli/loop_run.py::run_resume` calls -------------------------------
+    def run_status_snapshot(self, project: Path, run_id: str) -> None:
+        return None
 
-    def spin(
-        self,
-        project: Path,
-        *,
-        epic: int | None,
-        story: str | None,
-        max_count: int | None,
-        log_path: Path,
-    ):
-        from pyforge.marshal.ports.harness import SpinResult
+    def engine_liveness(self, project: Path, run_id: str) -> str:
+        return "dead"
 
+    def resume(self, project: Path, run_id: str, *, log_path: Path) -> int:
         # A read from this guard's standpoint (it launches a process, it does
         # not write through FsPort) -- but the LOG PATH it is handed is a
         # real write target, so record it for the assertion below.
-        self.spin_log_paths.append(log_path)
-        return SpinResult(pid=4242, harness_run_id="20260803T101112000Z-abcd1234")
+        self.resume_log_paths.append(log_path)
+        return 4242
 
 
 class _RecordingProcess:
     """Fakes ``ProcessPort``'s ``spawn_detached`` for Story 3.4's supervisor
-    spawn, on exactly the same principle ``_RecordingHarness.spin`` uses: the
+    spawn, on exactly the same principle ``_RecordingHarness.resume`` uses: the
     call itself launches a process (not a write this guard tracks), but the
     LOG PATH it is handed is a real write target -- ``PosixProcess.
     spawn_detached`` ``open(log_path, "wb")``s it, truncating or creating a
     file entirely OUTSIDE ``FsPort`` -- so that path is recorded and guarded
     like any other.
 
-    Injecting this at all is the review finding this class exists for: the
-    Story 3.3 scenario below passed no ``process=``, so it drove the REAL
-    ``PosixProcess`` and thereby (a) left a genuine non-``FsPort`` write into
-    the canonical Tier-3 store completely unguarded -- invisible to
-    ``fs.write_paths``, whose count assertion still passed -- and (b) stood
-    one ``_RecordingFs`` behaviour change (any fake that actually creates the
-    run directory) away from spawning a real detached Python process out of a
-    meta-test. This is verbatim the omission class this file's own docstring
-    records the Story 3.3 review catching one story earlier."""
+    Injecting this at all is a review finding: a scenario that passes no
+    ``process=`` drives the REAL ``PosixProcess``, whose non-``FsPort`` write
+    ``fs.write_paths`` never sees."""
 
     def __init__(self) -> None:
         self.spawn_log_paths: list[Path] = []
 
     def run(self, argv, *, cwd: Path, timeout_s: float | None = None):  # pragma: no cover
-        raise AssertionError("run_spin must never call ProcessPort.run")
+        raise AssertionError("run_resume must never call ProcessPort.run")
 
     def is_alive(self, pid: int) -> bool:  # pragma: no cover
-        raise AssertionError("run_spin must never call ProcessPort.is_alive")
+        raise AssertionError("run_resume must never call ProcessPort.is_alive")
 
     def spawn_detached(self, argv, *, cwd: Path, log_path: Path) -> int:
         self.spawn_log_paths.append(log_path)
@@ -529,43 +507,19 @@ def test_teardown_produces_zero_fs_writes_and_its_one_vcs_write_resolves_under_t
         )
 
 
-def test_spin_writes_resolve_under_the_home_and_reach_it_through_the_tier3_backlink(tmp_path, monkeypatch):
-    """Story 3.3: ``marshal factory spin`` is the FIRST command in this
-    package that writes a journal, and the first scenario this guard drives
-    that reaches ``create_dir_exclusive``/``append_line`` at all (both were
-    implemented speculatively by Story 3.1).
+def test_resume_writes_resolve_under_the_home_and_reach_it_through_the_tier3_backlink(tmp_path, monkeypatch):
+    """``cli/loop_run.py::run_resume`` writes a run journal: the scenario of this guard that reaches
+    ``create_dir_exclusive``/``append_line``, and that hands two paths written outside ``FsPort`` to a process (the
+    harness's log and the supervisor sidecar's own ``supervisor.log``).
 
-    Review finding (Blind Hunter): this guard was extended for stories
-    1.4/1.5/1.6/1.7/1.8 but NOT for 3.3 -- and the defect the same review
-    pass found is exactly the class it exists to catch. ``run_spin`` gated
-    only on ``fs.is_dir(home)``, so against a home with NO Tier-3 backlink
-    its ``ensure_dir(parents=True)`` fabricated the local
-    ``_bmad-output/.../implementation-artifacts/runs/`` tree as real
-    directories and journaled into them -- paths that resolve under the home
-    (so the containment assertion below alone would have passed) but that do
-    NOT reach the canonical store, dying with the next ``marshal teardown``
-    (NFR-8). Containment under the home therefore cannot be the whole claim
-    here -- it holds either way. The second assertion is what distinguishes
-    the two worlds: the backlink must have been READ, which is what makes
-    those in-home paths a view of the canonical store rather than a second,
-    local copy of it. (The refusal behaviour when the backlink is absent is
-    ``test_spin.py``'s own
-    ``test_spin_missing_tier3_backlink_refuses_before_any_write``.)
+    Containment under the home cannot be the whole claim: a home with NO Tier-3 backlink would hold a local
+    ``_bmad-output/.../implementation-artifacts/runs/`` tree of real directories, inside the home and never in the
+    canonical store, dying with the next ``marshal teardown`` (NFR-8). The second assertion is what distinguishes the
+    two worlds: the backlink must have been READ, which is what makes those in-home paths a view of the canonical
+    store rather than a second, local copy of it. (``test_loop_run.py`` holds the refusal when it is absent.)
 
-    Extended again for Story 3.4 (follow-up review finding, both reviewers),
-    which added a SECOND non-``FsPort`` write target to this same command:
-    the supervisor sidecar's own ``supervisor.log``, opened directly by
-    ``PosixProcess.spawn_detached``. The identical omission repeated one
-    story later -- this scenario passed no ``process=``, so the real adapter
-    ran and the new write went entirely unguarded while the count assertion
-    above kept passing. See ``_RecordingProcess``'s own docstring.
-
-    Wire declared explicitly off (Story 46.4 made the undeclared default
-    ``"auto"``, which would otherwise attempt a real, non-deterministic PATH
-    lookup for ``headroom`` and -- when it resolves -- write a fifth,
-    unaccounted-for ``FsPort`` write, ``compression-ladder.json``, breaking
-    this guard's own fixed count) -- incidental to this test's own intent,
-    which is purely about write containment, not wire disposition."""
+    Wire declared explicitly off: its undeclared default, ``"auto"``, would attempt a real PATH lookup for
+    ``headroom`` and, when it resolves, write ``compression-ladder.json`` too, breaking this guard's own fixed count."""
     monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(tmp_path / "loop-homes"))
     slug = "acme"
     home = tmp_path / "loop-homes" / slug
@@ -573,14 +527,27 @@ def test_spin_writes_resolve_under_the_home_and_reach_it_through_the_tier3_backl
     tier3_canonical = tmp_path / "repo" / "_bmad-output" / "projects" / slug / "implementation-artifacts"
     policy_path = tmp_path / "marshal-policy.toml"
     policy_path.write_text('[context.wire]\nenabled = false\naggressiveness = "high"\n', encoding="utf-8")
-    monkeypatch.setattr(spin_module, "conventional_project_policy_path", lambda _slug: policy_path)
+    monkeypatch.setattr(loop_run_module, "conventional_project_policy_path", lambda _slug: policy_path)
 
+    prior_run_id = "acme-20260801T000000000Z-aaaa"
+    prior_run_dir = tier3_local / "runs" / prior_run_id
+    prior_run_dir.mkdir(parents=True)
+    launched = build_entry(
+        id=JournalEntryId("loop-1", 1),
+        ts="2026-08-01T00:00:00.000Z",
+        run_id=prior_run_id,
+        kind="run-launch",
+        phase=Phase.OUTCOME,
+        intent_id=JournalEntryId("loop-1", 0),
+        payload={"pid": 4242, "harness_run_id": "20260803T101112000Z-abcd1234"},
+    )
     fs = _RecordingFs({home}, symlinks={tier3_local: tier3_canonical})
+    fs._texts[prior_run_dir / "journal.jsonl"] = prepare_for_write(launched).line + "\n"
     harness = _RecordingHarness()
     process = _RecordingProcess()
 
-    args = argparse.Namespace(slug=slug, epic=None, story=None, max_count=None, foreground=False, format="text")
-    exit_code = run_spin(args, fs=fs, harness=harness, process=process)
+    args = argparse.Namespace(slug=slug, format="text", factory_command="resume")
+    exit_code = run_resume(args, fs=fs, harness=harness, process=process)
 
     assert exit_code == EXIT_OK
     # Non-vacuous: the run directory's parent (ensure_dir), the run directory
@@ -588,18 +555,15 @@ def test_spin_writes_resolve_under_the_home_and_reach_it_through_the_tier3_backl
     # outcome, and Story 82.4's `supervisor-spawn` observation, all to the same
     # journal.jsonl) -- five recorded writes.
     assert len(fs.write_paths) == 5, f"unexpected write set: {fs.write_paths}"
-    assert harness.spin_log_paths, "no spin log path was observed -- the guard would be vacuous"
-    # Story 3.4: the supervisor's own log is the SECOND non-FsPort write
-    # target this command hands out, and it must be guarded exactly like the
-    # harness log above -- without this the guard is blind to it entirely.
+    assert harness.resume_log_paths, "no harness log path was observed -- the guard would be vacuous"
     assert process.spawn_log_paths, (
-        "no supervisor log path was observed -- run_spin no longer spawns a "
+        "no supervisor log path was observed -- run_resume no longer spawns a "
         "supervisor, or stopped routing it through the injected ProcessPort, "
         "and this half of the guard has gone vacuous"
     )
 
     home_resolved = home.resolve()
-    guarded_paths = [*fs.write_paths, *harness.spin_log_paths, *process.spawn_log_paths]
+    guarded_paths = [*fs.write_paths, *harness.resume_log_paths, *process.spawn_log_paths]
     for path in guarded_paths:
         resolved = Path(path).resolve()
         assert home_resolved in resolved.parents, f"write to {path} does not resolve under the provisioned home {home}"
@@ -611,7 +575,7 @@ def test_spin_writes_resolve_under_the_home_and_reach_it_through_the_tier3_backl
     # written, which is the part that makes the line above mean "reaches the
     # canonical store" rather than merely "is inside the home".
     assert fs.symlink_reads == [tier3_local], (
-        f"run_spin wrote without first confirming the Tier-3 backlink -- symlink reads were {fs.symlink_reads}"
+        f"run_resume wrote without first confirming the Tier-3 backlink -- symlink reads were {fs.symlink_reads}"
     )
 
 

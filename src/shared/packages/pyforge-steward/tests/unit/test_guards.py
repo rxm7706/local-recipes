@@ -52,7 +52,9 @@ def test_source_grounding_is_first_library_addition() -> None:
 def test_outcome_is_the_library_gap() -> None:
     assert library_gaps() == ("outcome",)
     assert LIBRARY["outcome"].in_library is False
-    assert LIBRARY["outcome"].blocked_on == "archive/docs/dreams/build-league-scorecard.md"
+    assert (
+        LIBRARY["outcome"].blocked_on == "docs/dreams/pyforge-steward.md § Build League and Balanced Product Scorecard"
+    )
 
 
 def test_every_row_refuses_a_second_verdict() -> None:
@@ -130,7 +132,7 @@ def test_lacking_without_spec_is_outcome() -> None:
 
 
 def test_lacking_reads_spec(tmp_path: Path) -> None:
-    spec = tmp_path / "SPEC.md"
+    spec = tmp_path / "spec.md"
     spec.write_text("hub_guards:\n  - algorithmic\n", encoding="utf-8")
     result = GuardsDuty().run(build_parser().parse_args(["guards", "lacking", "--spec", str(spec)]))
     assert result.ok is True
@@ -156,7 +158,7 @@ def test_not_a_detectors_ci_member() -> None:
 
 
 def test_lacking_with_a_missing_spec_is_a_failed_duty_naming_the_path(tmp_path: Path) -> None:
-    missing = tmp_path / "no-such" / "SPEC.md"
+    missing = tmp_path / "no-such" / "spec.md"
     result = GuardsDuty().run(build_parser().parse_args(["guards", "lacking", "--spec", str(missing)]))
     assert result.ok is False
     assert str(missing) in result.summary
@@ -164,7 +166,7 @@ def test_lacking_with_a_missing_spec_is_a_failed_duty_naming_the_path(tmp_path: 
 
 
 def test_lacking_with_a_spec_that_is_not_utf8_is_a_failed_duty(tmp_path: Path) -> None:
-    spec = tmp_path / "SPEC.md"
+    spec = tmp_path / "spec.md"
     spec.write_bytes(b"hub_guards:\n  - \xff\xfe\n")
     result = GuardsDuty().run(build_parser().parse_args(["guards", "lacking", "--spec", str(spec)]))
     assert result.ok is False
@@ -172,7 +174,7 @@ def test_lacking_with_a_spec_that_is_not_utf8_is_a_failed_duty(tmp_path: Path) -
 
 
 def test_lacking_with_a_missing_spec_exits_1_not_70(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    missing = tmp_path / "SPEC.md"
+    missing = tmp_path / "spec.md"
     assert main(["guards", "lacking", "--spec", str(missing)]) == 1
     err = capsys.readouterr().err
     assert str(missing) in err

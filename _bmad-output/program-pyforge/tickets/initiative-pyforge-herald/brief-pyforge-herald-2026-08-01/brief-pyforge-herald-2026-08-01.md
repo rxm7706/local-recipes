@@ -9,24 +9,17 @@ type: brief
 ---
 
 > **Consolidated 2026-08-02.** This brief is now the single canonical Brief for the
-> `pyforge-herald` station (per an explicit, same-day user override of the
-> keep-chains-separate convention this repo otherwise follows). Content below is
-> unchanged from its original 2026-08-01 authoring at
-> `planning-artifacts/briefs/brief-herald-pitch-2026-08-01/brief.md`. No other live Brief
-> existed to fold in: Herald's Moments 2–4 chain (`spec-herald-moments-2-4` →
-> `prd-herald-moments-2-4-2026-08-02` → `architecture-herald-moments-2-4-2026-08-02`) went
-> straight from Dream to Spec to PRD with no separate Brief tier of its own — its PRD is
-> now folded into `prd-pyforge-herald-2026-08-01/prd.md` as a satellite section instead. A
-> second candidate, `product-brief-deckcraft.md` (+ its distillate), was investigated and
-> found to be orphaned debris from an *already-completed, separate* 2026-08-01
-> consolidation (`spec-deckcraft` → `spec-herald-pitch` CAP-2 "Deckcraft Framework"; see
-> commit `409b3357bd`) whose PRD/Architecture/Spec were archived at that time — the brief
-> itself was left behind by oversight. It has now been moved to
-> `archive/_bmad-output/projects/pyforge-herald/planning-artifacts/briefs/` alongside its
-> already-archived siblings, not folded in here, since folding it in would resurrect scope
-> (a full AI-generation PPTX pipeline) that this station's chain deliberately narrowed away
-> from in that prior pass — only the "render markdown to PPTX" slice survived, as HERALD-CAP-2 /
-> HER-5 below.
+> `pyforge-herald` station (per an explicit, same-day user override of the keep-chains-separate
+> convention this repo otherwise follows). No other live Brief existed to fold in: Herald's
+> Moments 2–4 chain (`spec-herald-moments-2-4` → `prd-herald-moments-2-4-2026-08-02` →
+> `architecture-herald-moments-2-4-2026-08-02`) went straight from Dream to Spec to PRD with no
+> separate Brief tier of its own — its PRD is now folded into
+> `prd-pyforge-herald-2026-08-01/prd.md` as a satellite section instead. A second candidate,
+> `product-brief-deckcraft.md` (+ its distillate), was investigated and found to be orphaned
+> debris from an *already-completed, separate* 2026-08-01 consolidation (`spec-deckcraft` →
+> `spec-herald-pitch` CAP-2 "Deckcraft Framework"; see commit `409b3357bd`) whose
+> PRD/Architecture/Spec were archived at that time — the brief itself was left behind by
+> oversight.
 
 # Herald Pitch Expansion — Moment 1 Orchestration
 
@@ -158,7 +151,7 @@ Herald's **Four Moments of Proclamation** reframe deck work as a continuous prac
 
 ## Next Steps
 
-Feed this brief into **`bmad-prd`** → **`bmad-architecture`** → **`bmad-create-epics-and-stories`** to decompose into product requirements, technical architecture, and implementation stories.
+Feed this brief into **`bmad-agent-pm`** → **`bmad-agent-architect`** → **`bmad-agent-po`** to decompose into product requirements, technical architecture, and implementation stories.
 
 **Moment 1 estimated timeline:** 6–9 business days (seeding 1 day, design authoring 3–5 days asynchronous, code-side export 1 day, QA 1–2 days).
 
@@ -182,7 +175,7 @@ intake record; these deltas correct what a reader must no longer take at face va
    scheduler — the automation this brief deferred to "Moment 2 or beyond"), deck visual-QA
    gates, the PowerPoint-native editable-deck pipeline, exporter hook plugins, and the
    station SKF skill + `/stations/herald/` portal slice. Status lives in
-   `epics.md` + `sprint-status-ledger.yaml`, not in this brief's success-criteria checklists.
+   `tickets.toml` + `sprint-status-ledger.yaml`, not in this brief's success-criteria checklists.
 2. **Market framing superseded** (per
    `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/market-herald-post-ship-landscape-research-2026-08-08/market-herald-post-ship-landscape-research-2026-08-08.md`): what shipped is a
    records-with-lifecycles + dashboard system, so Herald's nearest analogue category moved
@@ -212,7 +205,7 @@ intake record; these deltas correct what a reader must no longer take at face va
 
 *Chain-currency sweep: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/docs-site-bmad-method-pattern-2026-09-20.md` (an operator-asked
 seed, 09:55Z: the docs site matches BMAD-METHOD's Astro + Starlight + Pages pattern so upstream's
-skills and workflows apply unchanged) post-dated this document. It is input for `bmad-spec`, not yet
+skills and workflows apply unchanged) post-dated this document. It is input for `bmad-agent-po`, not yet
 a capability: no requirement, decision or story changes here until that pass mints the CAP.
 `updated:` bumped to record that the check ran; the six decisions the research asks for are listed
 in its § 3 and on the Dream's 2026-09-20 entry.*

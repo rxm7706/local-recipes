@@ -32,7 +32,7 @@ declared_low_risk: false
 **Never:**
 - Do not merge PRs #1563 / #1564 / #1576; port their payload by hand where this story names it.
 - Do not flip any Epic 44 `blocked` key or `pyforge.cutover_root`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 - Do not edit `rxm7706/python-foundry`.
 - Do not open upstream issues here (Story 67.4, outward).
 
@@ -52,7 +52,6 @@ Parent Spec capability: `spec-python-foundry-cutover fnd:CUTOVR-CAP-13`.
 Dream: `docs/dreams/pyforge-unifying-strategy.md` § *Where next* → *Consolidation — 2026-09-25*.
 Ledger key: `67-3-every-gap-and-every-fat-only-pin-has-a-disposition-and-an-owner`.
 Ledger status at mint: `backlog`.
-Minted 2026-09-25 from `epics.md` so `marshal factory dispatch` can resolve `spec-67-3-every-gap-and-every-fat-only-pin-has-a-disposition-and-an-owner.md`.
 
 ## Epic excerpt
 
@@ -93,7 +92,7 @@ Verification:
 
 followup_review_recommended: false
 
-## Criteria from v6 epics.md (Story 67.3)
+## Criteria (Story 67.3)
 
 As the operator,
 I want a tracked list, derived from `pixi.toml`, of every residual solve gap and every package pinned only in the fat `local-recipes` feature,
@@ -107,6 +106,6 @@ So that each one is promoted, dropped or sent upstream on purpose, and Mason's c
 **And** `sbom-gaps-check` reds when the derivation finds a row the file lacks (a feature outside the SBOM and layer, or a fat-only pin), or the file keeps a row the derivation no longer finds; rows whose fix is conda-forge packaging name Mason as owner and become Mason stories in a later mint
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 4642, the archived Story 67.3's `**FR/AD:**` field: fnd:CAP-13 • Dream 2026-09-25 (campaign phase 3)
+The entry covers `CUTOVR-CAP-13`.

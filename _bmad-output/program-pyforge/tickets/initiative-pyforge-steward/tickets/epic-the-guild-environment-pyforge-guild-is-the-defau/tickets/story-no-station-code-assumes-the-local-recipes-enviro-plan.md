@@ -48,7 +48,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-steward STEWRD-CAP-152`.
 Surface: `pixi.toml` (`guild-tasks`, `[feature.pyforge-guild.dependencies]`), `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py`, `upgrade.py`, `suite.py`, `src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py` (new), the steward provision/upgrade test fixtures.
 Ledger key: `63-6-no-station-code-assumes-the-local-recipes-environment-at-runtime`.
-Minted 2026-09-20 from `epics.md` so `marshal factory dispatch` can resolve this file.
 
 ## Verification
 
@@ -76,7 +75,7 @@ Minted 2026-09-20 from `epics.md` so `marshal factory dispatch` can resolve this
 **Residual risks:** the Guild grew 85 MB; an operator on macOS/Windows has no skf source in the Guild (the package is linux-64 only, as in the factory env) — `steward upgrade` reports it, as before.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 63.6)
+## Criteria (Story 63.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-63.5 • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-152 • cross-station: marshal 46.12 and herald 25.1 own their shell-outs; this story owns the Guild side and the guard
 **Surface:** `pixi.toml` (`guild-tasks` gains `deck-export`, `deck-facts`, `deck-trio`, `platform-ci-local`, `wasm-build` and the bmad-loop probes' tasks, with their deps in `[feature.pyforge-guild.dependencies]`; the size delta reported), `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py`, `upgrade.py`, `suite.py` (the `.pixi/envs/local-recipes` lookups read the Guild env's `share/` and `bin/`), `src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py` (new: every station's `src/` scanned for `-e local-recipes` / `.pixi/envs/local-recipes`), the affected steward tests' fixtures.

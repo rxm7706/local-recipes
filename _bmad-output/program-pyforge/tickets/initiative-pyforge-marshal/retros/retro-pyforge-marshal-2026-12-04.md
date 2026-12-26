@@ -22,7 +22,7 @@ evidence:
 
 ## Epic summary
 
-- **Epics and stories.** Twelve judged epics (`epics.md` lines 12080 to 12425), five stories added to Epic 87 (lines
+- **Epics and stories.** Twelve judged epics (`tickets.toml` lines 12080 to 12425), five stories added to Epic 87 (lines
   9626 to 9713), and four landed stories of Epic 136 (line 12441). Each was minted from a dated entry on
   `docs/dreams/pyforge-marshal.md` and an operator line quoted in the epic header:
   - **126** (*Three open rows close*, MARSHL-CAP-13, MARSHL-CAP-305, fix, minted 2026-11-26): `_CLASSIFY_TABLE` gains three codes,
@@ -71,7 +71,7 @@ evidence:
   `pyproject.toml` from `tomlkit>=0.13,<0.13.3` to `tomlkit>=0.13,!=0.13.3,<1` and the package `pixi.toml` to match.
   Its spec reads `status: 'in-progress'` (line 5), and steward's ledger agrees (line 300). Two follow-up commits on
   this branch, `93d8ea8a66` and `987e1d4b75`, truth up marshal's PRD and spine and stamp the surface.
-- **Evidence inventory.** Available: `epics.md`, the 28 story specs of the window, the ledger, the marshal Spec memlog
+- **Evidence inventory.** Available: `tickets.toml`, the 28 story specs of the window, the ledger, the marshal Spec memlog
   (entries 2407 to 2594), the deferred-work ledger, the commits and merges, PRs #2461 and #2481 to #2485,
   `git_evidence.py` output, and today's suite runs. Missing: the build agents' session logs, and the Phase 3
   side-session notes (`review-136-43.md`) that two deferred rows cite. So process lessons come only from the story
@@ -100,12 +100,12 @@ prevents the next one.
    2298. Also, the spec's `surface:` (lines 12 to 19) lists marshal's spine but not marshal's PRD, which `93d8ea8a66`
    edits. The cap itself is lifted as the story says. The lock diff across `a06d79b981` removes only tomlkit 0.13.2
    and 0.15.1, and the `pyforge-marshal` environment imports tomlkit 0.15.2 (Behavior verification). Marshal
-   `epics.md:208` (Story 1.1's acceptance) still reads "tomlkit capped `<0.13.3`"; that is a done story's record.
+   `tickets.toml:208` (Story 1.1's acceptance) still reads "tomlkit capped `<0.13.3`"; that is a done story's record.
    *Instance:* defer both texts to Story 162.1's own close, since it is in progress and its surface lists `pixi.toml`
-   (action item 3). Accept `epics.md:208` as history. *Prevention:* a range lift greps the repository for the old
+   (action item 3). Accept `tickets.toml:208` as history. *Prevention:* a range lift greps the repository for the old
    range string before close, not only the files that declared it.
 4. **Story 136.4's key still names the half that moved to 136.5.** Source: ledger line 173 reads
-   `136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home`. `epics.md:12594` titles
+   `136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home`. `tickets.toml:12594` titles
    the story "marshal completes the tracked skill links in a loop home". Memlog line 2554 records rulings D71 and D75:
    136.4 is the skill-links half, and the `.mcp.json` half is 136.5 (D40). *Instance:* accept; a key keeps the slug
    it was minted with, and the spec and epic say what the story holds. *Prevention:* none.
@@ -133,7 +133,7 @@ prevents the next one.
    action item 7 asked a mint to list such a row. *Instance:* defer; the row stays open (action item 2).
    *Prevention:* a process lesson alone did not hold twice, so propose a mint-time check (action item 6).
 7. **Tests that a broken implementation passes were found three times.** Sources:
-   - 87.23: `epics.md:9707`: every test that reached `github-delete-refused` replaced `delete_remote_branch`, so
+   - 87.23: `tickets.toml:9707`: every test that reached `github-delete-refused` replaced `delete_remote_branch`, so
      swapping `DELETE_REFUSED` and `DELETE_FAILED` inside it still passed all 87 tests.
    - The burn-down audit, `f90f9544ca`: "The journal duplicate-key and non-finite tests now fail on the earlier
      reader, and the three deleted gh-argv assertions are restored."
@@ -203,7 +203,7 @@ Run 2026-12-04 in this worktree. Each verdict comes from the exit code; the coun
   - `load_profiles(repo_root)` returns no overlay error. `antigravity` and `claude` carry `hook_live_verified`
     2026-12-02, and `cursor` 2026-12-03, read through the tracked overlay (137.1). `copilot`, `devin` and `gemini`
     carry none. No `codex` profile exists (136.3 is blocked).
-  - `spec_deps.story_deps_from_epics` over steward's `epics.md` reads Epic 159's Deps as a chain: 159.2 on 159.1,
+  - `spec_deps.story_deps_from_epics` over steward's `tickets.toml` reads Epic 159's Deps as a chain: 159.2 on 159.1,
     159.3 on 159.2, 159.4 on 159.2 and 159.3, 159.5 on 159.4, 159.6 on 159.5 (138.1).
   - `tomlkit.__version__` is 0.15.2 (162.1).
 - Not exercised end to end: an unattended dispatch on any harness; the agy trust write to a real settings file;
@@ -313,5 +313,5 @@ reviewed as branch work and is not part of the verdict. A human may override; th
 - Phase 5's `sprint_status.py update` was not run, and no `--set-action-status` transitions were written. The
   tracked ledger is generated (its header says to regenerate it with `sprint-ledger-sync`), and this run writes no
   feed. So the `epic-N-retrospective` keys stay `optional`, and the action items above are recorded only here.
-- The document lives at `planning-artifacts/retros/retro-pyforge-marshal-2026-12-04.md`. That is the station's
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retros/retro-pyforge-marshal-2026-12-04.md`. That is the station's
   tracked retro home, which the chain-currency sweep reads, not the skill's default Tier-3 path.

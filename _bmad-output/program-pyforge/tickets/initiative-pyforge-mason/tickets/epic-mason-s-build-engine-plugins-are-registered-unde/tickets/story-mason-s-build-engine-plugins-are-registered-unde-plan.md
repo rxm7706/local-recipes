@@ -13,12 +13,11 @@ declared_low_risk: false
 surface:
   - 'src/shared/packages/pyforge-mason/pyproject.toml'
   - 'src/shared/packages/pyforge-mason/tests/unit/test_build_hooks.py'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/SPEC.md'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/.memlog.md'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
 warnings: []
 deferred: []
@@ -82,7 +81,7 @@ An independent `bmad-review` pass read the diff against the stated intent only. 
 5. **The token came from the directory name.** Fixed: it comes from `[project].name`.
 6. **A synthetic case still used `dummy`.** Fixed: `core-dummy`.
 
-## Criteria from v6 epics.md (Story 45.1)
+## Criteria (Story 45.1)
 
 As a maintainer reading the shared hook group,
 I want mason's plugins registered under mason's name,
@@ -91,7 +90,6 @@ So that the name says whose plugin it is.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy:UNIFY-CAP-18 (realized here); spec-pyforge-mason MASON-CAP-37 amended to name the new entry points; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: registration names the registry never selects by)
 **Surface:** `src/shared/packages/pyforge-mason/pyproject.toml`, `src/shared/packages/pyforge-mason/tests/unit/test_build_hooks.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md`
-**Spec:** `planning-artifacts/specs/spec-45-1-mason-s-build-engine-plugins-are-registered-under-mason-s-name.md`
 **Given** mason registers `rattler-build` and `conda-build` on `pyforge.core.hooks`
 **When** it registers `mason-engine-rattler-build` and `mason-engine-conda-build` instead
 **Then** the conformance test's name check passes for mason, and `contract.md` and MASON-CAP-37 name the new registration, with the `engine_name` a caller selects by

@@ -28,4 +28,4 @@ Correct-course in place. Do not mint a sibling spec. Re-derive living contract f
 
 ## Handoff
 
-Next session: `bmad-build` on `spec-34-1-read-only-live-attach.md` only. Do not re-dispatch 18–32.
+Next session: `bmad-agent-dev` on `spec-34-1-read-only-live-attach.md` only. Do not re-dispatch 18–32.

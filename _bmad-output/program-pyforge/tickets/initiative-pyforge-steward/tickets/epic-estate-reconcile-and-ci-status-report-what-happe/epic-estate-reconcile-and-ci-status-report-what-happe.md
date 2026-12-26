@@ -27,7 +27,7 @@ STEWRD-CAP-166 and STEWRD-CAP-167 fixes, is `done`. *(Revised at review, 2026-10
 generator reds the run, no reconcile could exit 0 in its own env. The orchestrator ruled it fixed inside this story:
 the generator runs in `pyforge-guild`, as the checks do.)*
 **HARD boundaries:**
-- A fix: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), no `SPEC.md` change.
+- A fix: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), no the initiative ticket change.
 - In `estate reconcile`, these do not change: `generate-bmad-suite`'s early stop and report, the existing gating and
   warn checks and their order, the exit codes, and the spec-surface reconcile. The journal's `reconcile` block
   changes only additively: a `label` on every generator row, an `error` on a failed one, and one more check row.
@@ -57,4 +57,3 @@ Minted 2026-10-17 from the station Dream's Realization log entry of the same dat
 
 ## Notes
 
-- Converted from v6 `## Epic 108` (ledger key `epic-108`: done).

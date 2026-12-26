@@ -41,7 +41,7 @@ deferred:
       story's addition, further widening the gap from the literal "9".
     evidence: |-
       Confirmed live: `len(_UNSETTABLE_KEYS) == 28`. This is DW-3-13-1 in
-      planning-artifacts/deferred-work-ledger.md, open since Story 3.13, re-verified multiple
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md, open since Story 3.13, re-verified multiple
       times (most recently 2026-09-05 at 27 members) with "not fixed here" as the established
       precedent each time a story adds a member adjacent to the stale comment -- fixing the
       literal is a dedicated cleanup out of every contributing story's own bounded scope. This
@@ -136,10 +136,6 @@ independently re-confirmed via JSON output before writing this claim).
   a 30-minute wall-clock budget matching the tool's own `--timeout-ms` default, requires deleting
   the temp `--json` file after reading it, and falls back to the 80 default when an ancestor
   `policy.toml`'s `min_score` key exists but doesn't parse as a plain integer.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-bmad-611-era-alignment/{.memlog.md,SPEC.md}`
-  -- `.memlog.md` gained the primary dated `(decision)` entry (calibration plan, first ten PRs);
-  `SPEC.md`'s CAP-13 prose gained a short outcome summary, following the same
-  memlog-first-SPEC.md-second convention 31.2's own review pass established for this exact spec.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` -- appended a
   fresh `verified: 2026-09-07` line to the pre-existing, open `DW-3-13-1` entry (stale key-count
   comment in `cli/config.py`), following that entry's own established re-verification precedent
@@ -171,7 +167,7 @@ independently re-confirmed via JSON output before writing this claim).
 - Re-render all 8 loop-home policies; verify `bmad-loop validate`'s `policy: OK` line for each
   (done; re-confirmed via fresh JSON output during the review pass).
 - Record the calibration plan in `spec-bmad-611-era-alignment`'s `.memlog.md`, summarized in
-  `SPEC.md` (done).
+  the initiative ticket (done).
 - Reconcile the 5 foreign spec-surface entries `core/policy.py`/`cli/config.py`/
   `schemas/policy.json`/`adapters/harness_bmadloop.py`/`tests/unit/test_policy.py` tripped
   (`spec-adaptive-model-tiering`, `spec-bmad-loop-intent-gap-work-preservation`,
@@ -360,8 +356,8 @@ this story. **Report to the orchestrating session:** this diff touches no file u
 so per this repo's always-on PR-gate rule, whichever PR eventually carries this branch's changes
 needs the `maintenance` label added at open/update time.
 
-## Criteria from v6 epics.md (Story 31.3)
+## Criteria (Story 31.3)
 
 **Type:** feature • **Effort:** S • **Deps:** — (after steward 46.3 — cross-station: ledger `blocked`, AD-10) • **FR/AD:** CAP-4 • AD-4, AD-10 • Spec open question 2 (`--min-score`)
-**Surface:** `_bmad/custom/bmad-review.toml` (the lens as a `bmad-review` customize override — never a harness-policy key, never an in-place skill edit, AD-4), `core/policy.py` + `policy.json` (`review.min_score` knob, exact TOML scalar type — the value 46.3's task takes as its argument), `tests/unit/test_harness_policy_render.py`, the 8 loop homes (re-render), `planning-artifacts/marshal-policy.toml`
+**Surface:** `_bmad/custom/bmad-review.toml` (the lens as a `bmad-review` customize override — never a harness-policy key, never an in-place skill edit, AD-4), `core/policy.py` + `policy.json` (`review.min_score` knob, exact TOML scalar type — the value 46.3's task takes as its argument), `tests/unit/test_harness_policy_render.py`, the 8 loop homes (re-render), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml`
 **Given** the pixi task from steward 46.3 **When** the review step's `bmad-review` override runs `tea-test-review --base origin/main --min-score {review.min_score}` as a lens beside `edge-case-hunter` (refused while the AD-9 roster lacks `tea`, AD-10) **Then** its findings are appended to the review output as `warn`-severity observations, the run's `done`/`review` routing is unchanged by the score, `bmad-loop validate` is 8/8 after re-render, and the knob defaults to 80 with the calibration plan (first ten PRs) recorded in the era-alignment memlog

@@ -43,7 +43,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not add a skip the hook cannot prove — under pre-commit it sees one ref.
 - Do not add a second opt-out variable.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -87,7 +87,7 @@ Verified closed under real pre-commit 4.6.2 with the real script: H1 (no ref-bas
 
 - `[nit]` `[patch]` `_hook_repo(with_origin_main=…)` in `tests/scripts/test_lint_types_gate.py` was always true after H1; the dead branch and parameter are removed.
 
-## Criteria from v6 epics.md (Story 68.2)
+## Criteria (Story 68.2)
 
 As the operator whose skip journal named `main` for eight `loop/*` pushes,
 I want every `pre-push` skip line to name the refs and commits that were actually pushed, and the hook to add no skip it cannot prove,

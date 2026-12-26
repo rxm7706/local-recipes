@@ -8,7 +8,6 @@ baseline_revision: '03b3a7141e8a83184f945284923e282cf60ac142'
 review_loop_iteration: 0 # no bad_spec loopback occurred; the one review pass resolved as patches
 followup_review_recommended: true # 1 medium + 9 low patched: 3*1 + 1*9 = 12 >= 5
 context:
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-bmad-611-era-alignment/SPEC.md'
 warnings: [oversized]
 deferred:
   - summary: >-
@@ -48,14 +47,14 @@ deferred:
       src/shared/packages/pyforge-marshal/tests/unit/test_policy.py
     severity: low
   - summary: >-
-      spec-bmad-611-era-alignment SPEC.md frontmatter still reads status ready
+      spec-bmad-611-era-alignment the initiative ticket frontmatter still reads status ready
       while its chain is mid-flight (25.1-25.4 done).
     evidence: |-
       CLAUDE.md requires spec status kept current (draft -> ready -> in-progress
       -> shipped); none of stories 25.1-25.3 flipped it either. Flip to
       in-progress, or to shipped at Epic 25 closeout.
     location: >-
-      _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-bmad-611-era-alignment/SPEC.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     severity: low
 ---
 
@@ -71,7 +70,7 @@ deferred:
 
 **Always:**
 - Exact TOML scalar types: booleans as TOML booleans, ints as ints, strings as strings — bmad-loop 0.11's `_limit_bool` rejects coercible mismatches at load (`limits.dev_contract_nudge must be a boolean`). Build values as native Python types; tomlkit preserves them.
-- `[dev] skill = "bmad-dev-auto"` stays untouched (the adapter discriminator).
+- `[dev] skill = "bmad-agent-dev"` stays untouched (the adapter discriminator).
 - Repo defaults are DELIBERATE and documented in the rendered template's comments: `review_on_timeout = "retry"` (stock — retry-then-salvage ladder is the right first response to a review timeout), `review_on_status_contradiction = "escalate"` (stock — matches the fleet's escalate-don't-silently-retry posture), `dev_contract_nudge = true` (stock — the marker-repair nudge closes the exact `## Auto Run Result` omission this fleet's own detectors chase), `operator_enabled = true` (stock — the fleet WANTS parked-not-dead semantics; `awaiting-operator` is the honest outcome for human-only ACs), `stream_capture_kb = 256` (stock — generous for real pytest tails, bounds a runaway chatty verifier).
 - Marshal-side validation fails BEFORE bmad-loop's own `PolicyError`: enum vocabularies `{retry, salvage-if-done, defer}` / `{escalate, retry}` as module frozensets + validators mirroring `_valid_gate_mode`; bools via `_valid_bool`; `stream_capture_kb` as int-not-bool `>= 0` (0 = capture nothing is legal on both sides).
 - New keys are SEED (scalar operator-tunable knobs — the `gate_mode`/attempt-count analog), reported via MRS-POLICY-003 on malformed values, read only via `seed_view()` (AD-26).
@@ -167,12 +166,12 @@ SEED (not STATIC) because all five are scalar operator-tunable knobs — the `ga
 - **Verification:** marshal suite 5185 passed (5152 pre-story). `marshal config --project pyforge-marshal --write-harness-policy <tmp>` -> all five keys rendered with exact TOML scalar types (bool/int/str, tomllib-verified). All 8 loop homes re-rendered identically; `bmad-loop validate` exit 0, zero FAILs, zero warnings, per home (a pre-existing dirty `.bmad-loop/bmad_loop_hook.py` — the 0.11.0 upgrade's own relay refresh, byte-identical to the installed package canon — was committed per home on its `loop/<slug>` branch to clear the worktree-clean check; not caused by this story). CFE meta gates 8 passed. `spec_surface_reconcile.py` OK; memlog entries appended to the four owning specs (spec-pyforge-marshal, spec-adaptive-model-tiering, spec-bmad-loop-intent-gap-work-preservation, spec-horizontal-run-concurrency) and scoped `--write-baseline` stamped exactly those four entries after `git add`.
 - **Notes:** `_bmad-output/policy-defaults.toml` unchanged by design (all five defaults match DEFAULT_POLICY/stock). Re-rendering pyforge-marshal's home dropped a leftover `[adapter.dev] model = "opus"` table from a previous difficulty-batched per-run render — the documented run-START projection semantics; the next spin re-applies tiering. Nothing deferred.
 - **Review findings breakdown:** 10 patched (1 medium, 9 low — all applied and re-verified), 4 deferred (frontmatter `deferred:` list), 9 rejected as noise. Follow-up review recommendation: **true** — no high, but 3×1 medium + 1×9 low = 12 ≥ 5 (patched counts: medium 1, low 9).
-- **Orchestrator re-verification (post-review-pass, independent):** marshal suite 5187 passed; CFE meta pair 8 passed; `spec_surface_reconcile.py` OK 0 findings; `bmad-loop validate` exit 0 / zero warnings in all 8 homes; every home's rendered policy carries the five knobs at repo defaults with exact TOML types and the patched template comments; `[dev] skill = "bmad-dev-auto"` intact everywhere.
+- **Orchestrator re-verification (post-review-pass, independent):** marshal suite 5187 passed; CFE meta pair 8 passed; `spec_surface_reconcile.py` OK 0 findings; `bmad-loop validate` exit 0 / zero warnings in all 8 homes; every home's rendered policy carries the five knobs at repo defaults with exact TOML types and the patched template comments; `[dev] skill = "bmad-agent-dev"` intact everywhere.
 - **Residual risks:** the four deferred items (dormant repo_defaults layer being the material one); `followup_review_recommended: true` per the severity-score formula — all patched findings were doc/test-hardening, none behavioral.
 - **Landing note (parent-session commingling incident):** this story's dev-pass diff was swept into main commit `24c4dce923` (a steward-subjected commit made in the shared working tree while it sat on this story's branch, then fast-forwarded onto main) — deliberately not rewritten; the story's own commit on `marshal/25-4-policy-knob-parity` carries the review pass, the ledger flip, and the properly-attributed `marshal 25.4:` subject for merge detection.
 - **Review pass 1 (2026-08-22, 10 findings, all applied):** enum-mirror drift-guard test (marshal frozensets asserted equal to the installed `bmad_loop.policy` constants; `"defer"` round-trips the installed `loads()` — every member of both vocabularies now loads live); `_valid_capture_kb` -> `_valid_stream_capture_kb` with the `_valid_parallel_count`-style magnitude guard + arbitrary-precision-int test; "retry-then-salvage ladder" mischaracterization fixed in DEFAULT_POLICY + template comments; load-strictness overclaim fixed in `render_policy_toml` docstring + mapping comment (only `limits.dev_contract_nudge` is load-strict; `operator.enabled`/`verify.stream_capture_kb` are `bool()`/`int()`-coerced — marshal stays strict for all five at compose); SEED parenthetical rescoped to 9-of-11; `test_config_prints_all_twenty_keys` -> `_twenty_eight_keys`; `_FIELD_ORDER` block comment gained the Story 25.4 sentence; usage-error test documents key-based rejection; the four memlogs' `updated:` stamps bumped per memlog.py's append semantics. Post-fix: suite 5187 passed, homes re-rendered + validate clean 8/8, reconcile OK, scoped re-stamp of the four baseline entries.
 
-## Criteria from v6 epics.md (Story 25.4)
+## Criteria (Story 25.4)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-bmad-611-era-alignment CAP-4 (AD-16)
 **Surface:** `core/policy.py`, `adapters/harness_bmadloop.py` render pipeline, `policy-defaults.toml`, loop-home policy re-render
@@ -182,6 +181,6 @@ defaults→project→flags chain with a deliberate repo default and exact TOML s
 (0.11 rejects coercible mismatches), rendered policies pass `bmad-loop validate`, and the
 marshal suite stays green.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-36`. Restored: `MARSHL-CAP-36` from `archive-v6/epics.md` line 4296 (Story 25.4's `**FR/AD:**` line: `spec-bmad-611-era-alignment CAP-4`).
+The entry covers `MARSHL-CAP-36`.

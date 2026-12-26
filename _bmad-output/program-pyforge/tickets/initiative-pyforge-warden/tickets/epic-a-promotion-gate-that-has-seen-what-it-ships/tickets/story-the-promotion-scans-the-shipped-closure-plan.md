@@ -63,7 +63,6 @@ manifest staging as a fallback.
 - `scripts/platform-ci-local.sh:198-202` — no change required if script defaults match; verify local replay inherits scoped scan.
 - `src/shared/packages/pyforge-warden/tests/integration/test_pixi_lock_environment_scope.py` — WARDEN-CAP-18 oracle helpers to reuse for promotion-closure assertion.
 - `src/platform/tests/test_golden_path_promotion_closure.py` (NEW) — subprocess the scoped `warden scan` command the script uses; assert inventory identities match WARDEN-CAP-18 oracle and no `no-version` withholds.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — flip `12-3-the-promotion-scans-the-shipped-closure` to `done` after verification.
 
 ## Tasks & Acceptance
 
@@ -71,7 +70,6 @@ manifest staging as a fallback.
 - `scripts/platform-golden-path-promotion.sh` — scoped root lockfile scan; delete scratch manifest staging and its comment.
 - `.github/workflows/platform-ci.yml` — explicit CI env vars for pixi selector.
 - `src/platform/tests/test_golden_path_promotion_closure.py` — behavioral test of the promotion scan command (WARDEN-CAP-19 oracle + no `no-version`).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — promote story 12.3 to `done`.
 
 **Acceptance Criteria:**
 - Given Story 12.2's selector, when `golden-path-promotion` runs, then it scans the resolved `python-agent-platform` environment out of the root `pixi.lock` and the scratch-dir staging of a bare `pixi.toml` is gone.
@@ -131,7 +129,6 @@ explicit `PIXI_ENVIRONMENT` / `PIXI_PLATFORM`.
 - `.github/workflows/platform-ci.yml` — explicit pixi selector env vars on promotion step.
 - `src/platform/tests/test_golden_path_promotion_closure.py` (new) — WARDEN-CAP-19 oracle test.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-a-promotion-gate-that-has-seen-what-it-ships/tickets/story-the-promotion-scans-the-shipped-closure-plan.md` (new).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml` — story 12.3 → `done`.
 
 **Review findings breakdown:** 2 patches applied (extractor cross-check in test; code map/design notes); 6 rejected as false/out-of-scope; 1 low rejected (JSON metadata not in WARDEN-CAP-19).
 
@@ -144,7 +141,7 @@ explicit `PIXI_ENVIRONMENT` / `PIXI_PLATFORM`.
 
 **Residual risks:** Verdict may stay non-clean until Story 12.4 provisions the offline OSV DB; promotion still records whatever verdict warden returns.
 
-## Criteria from v6 epics.md (Story 12.3)
+## Criteria (Story 12.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-12.2 • **FR/AD:** spec-golden-path-conda-blind-spot CAP-2
 **Surface:** `scripts/platform-golden-path-promotion.sh`, the `golden-path-promotion` job in `.github/workflows/platform-ci.yml`
@@ -152,8 +149,8 @@ explicit `PIXI_ENVIRONMENT` / `PIXI_PLATFORM`.
 **And** the promotion record's components equal the WARDEN-CAP-18 set, and every component carries a locked version (no `NO_VERSION` arising from an unresolved manifest)
 **And** the script's own comment explaining why it scanned a bare manifest is removed with the workaround it described
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-19`. Restored on the evidence of `archive-v6/epics.md` line 824, the archived Story's `**FR/AD:**` field: spec-golden-path-conda-blind-spot CAP-2. `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-19` (`cited_as`).
+The entry covers `WARDEN-CAP-19`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-49` (FR-49). Restored: `WARDEN-REQ-49` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-49 (`prd-pyforge-warden-2026-07-14.md` line 1361) says it shipped by Epic 12; this entry realizes `WARDEN-CAP-19`.

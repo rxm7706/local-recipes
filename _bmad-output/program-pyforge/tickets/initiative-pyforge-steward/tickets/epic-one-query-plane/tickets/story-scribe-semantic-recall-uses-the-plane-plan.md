@@ -8,7 +8,6 @@ baseline_revision: 9d3ad9105b
 updated: '2026-08-26'
 baseline_commit: 9d3ad9105b
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -49,18 +48,18 @@ deferred: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `79fbe9fa65` (2026-08-26, "Merge pull request #871 from rxm7706/steward/34-5-scribe-semantic-on-the-plane"). Ledger row `34-5-scribe-semantic-recall-uses-the-plane: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-query-plane/tickets/story-scribe-semantic-recall-uses-the-plane-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-atlas/tests/test_scribe_plane_recall.py`, `src/shared/packages/pyforge-scribe/pyproject.toml`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plane.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plugins.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `79fbe9fa65` (2026-08-26, "Merge pull
+request #871 from rxm7706/steward/34-5-scribe-semantic-on-the-plane"). Ledger row
+`34-5-scribe-semantic-recall-uses-the-plane: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 34.5)
+## Criteria (Story 34.5)
 
 As a teammate,
 I want `scribe recall --semantic` to rank on the plane behind the store port,
@@ -72,6 +71,6 @@ So that canopy:FR-36 survives the rebuild.
 **And** lexical recall is unchanged
 **And** a private Chroma / in-memory DuckDB path fails the test
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-19`. Restored on the evidence of `archive-v6/epics.md` line 2364, the archived Story 34.5's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-19 / canopy:FR-50, canopy:FR-36 • canopy:AD-22
+The entry covers `UNIFY-CAP-19`.

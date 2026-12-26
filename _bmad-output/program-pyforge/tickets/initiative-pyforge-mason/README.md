@@ -7,5 +7,5 @@ recipe authoring, builds natively for `package` (PyPI/conda-forge ship) and
 / module `pyforge.mason` / CLI `mason`.
 
 BMAD Tier-2 output for this project (`research/`, `briefs/`, `prds/`,
-`architecture/`, `epics.md`, `specs/`). Includes the absorbed Presenton
+`architecture/`, `tickets.toml`, `specs/`). Includes the absorbed Presenton
 satellite chain (`epics-presenton-pixi-image.md`).

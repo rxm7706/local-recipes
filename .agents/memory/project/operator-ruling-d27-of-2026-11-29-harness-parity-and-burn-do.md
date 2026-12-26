@@ -1,6 +1,6 @@
 ---
 name: "operator-ruling-d27-of-2026-11-29-harness-parity-and-burn-do"
-description: "D27: a script render of SPEC.md under the hook needs the operator's approval each time"
+description: "D27: a script render of the initiative ticket under the hook needs the operator's approval each time"
 metadata:
   type: project
 ---

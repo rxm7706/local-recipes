@@ -1,5 +1,4 @@
-"""The compiled marshal skill and its brief describe the tree the BMAD v7 move left (Story 139.20) and what the code
-does (Story 142.3).
+"""The compiled marshal skill and its brief describe the tree (Story 139.20) and what the code does (Story 142.3).
 
 MARSHL-CAP-157, -159, -229, -307, -309, -312 and -313. The compiled skill is the version under
 ``.agents/skills/pyforge-marshal/`` that ``active`` names. A new version is built with ``skf-update-skill`` and
@@ -10,10 +9,9 @@ MARSHL-CAP-157, -159, -229, -307, -309, -312 and -313. The compiled skill is the
   that exist, and starts and ends on a line that is not blank (the ``[AST:...]`` anchors are held by
   ``test_skf_domain_skill.py``), and a citation of a TOML file covers a line that sets the key, or the value, the text
   before it names (Story 142.3);
-* the skill and its brief name the station contract where the conversion left it (``pyforge-marshal/contract.md`` in
-  the initiative's ticket tree), name no ``planning-artifacts`` path, no sprint-status file, no ``epics.md`` and no
-  ``chain-regenerate`` (Story 139.22 removed it) except on a dated line, and write no skill path under a harness folder;
-* the body and the CLI contracts reference describe ``factory spin``, ``attach`` and ``resume`` as parked, in the words
+* the skill and its brief name the station contract where it is (``pyforge-marshal/contract.md`` in the initiative's
+  ticket tree), and write no skill path under a harness folder;
+* the body and the CLI contracts reference describe ``factory attach`` and ``resume`` as parked, in the words
   of ``core.status.PARKED_REASON`` itself: each cause and the condition that ends the park (MARSHL-CAP-309); each list
   that calls verbs parked names the verbs the parser marks ``[parked]``, all of them and no other (Story 142.3);
 * each top-level verb of the command line's own parser has a row in the body's verb table and a paragraph in the CLI
@@ -37,8 +35,8 @@ from pathlib import Path
 import pytest
 from pyforge.core.planning_store import initiative_dir
 
+from pyforge.marshal.cli.loop_run import PARKED_HELP_MARK
 from pyforge.marshal.cli.main import _build_parser
-from pyforge.marshal.cli.spin import PARKED_HELP_MARK
 from pyforge.marshal.core.status import PARKED_CODE, PARKED_REASON
 
 pytestmark = pytest.mark.live_tree
@@ -52,13 +50,6 @@ _TOML_SETTING = re.compile(r"\s*(?P<key>[\w.-]+)\s*=\s*(?P<value>\S.*)")
 _CONTRACT_PATH = re.compile(r"(?P<path>_bmad-output/program-pyforge/[^`\s]*contract\.md)")
 #: Spelled in two pieces, so this module names none.
 _HARNESS_SKILL_PATH = re.compile(r"\.(?:" + "claude" + "|" + "devin" + ")/" + "skil" + "ls/")
-#: Each spelled in pieces, so this module names none of the v6 paths its check looks for.
-_PLANNING = "-".join(("planning", "artifacts"))
-_SPRINT = "-".join(("sprint", "status"))
-_EPICS = ".".join(("epics", "md"))
-_REGENERATE = "-".join(("chain", "regenerate"))
-_V6_STORE = re.compile("|".join(re.escape(name) for name in (_PLANNING, _SPRINT, _EPICS, _REGENERATE)))
-_DATED = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 
 
 def _repo_root() -> Path:
@@ -132,11 +123,9 @@ def parked_verbs() -> frozenset[str]:
 
 
 def park_facts() -> tuple[str, ...]:
-    """What a text that describes the park must say (MARSHL-CAP-309), taken from the code that parks the three verbs:
-    the code they refuse with, and each clause of ``PARKED_REASON``. The reason names the retired sprint-status feed; a
-    skill may not (``stale_text_problems``), so that name is left out of the clause."""
-    reason = " ".join(PARKED_REASON.split()).replace(f"{_SPRINT} ", "")
-    clauses = tuple(re.split(r"(?<=[:;.]) ", reason))
+    """What a text that describes the park must say (MARSHL-CAP-309), taken from the code that parks the verbs:
+    the code they refuse with, and each clause of ``PARKED_REASON``."""
+    clauses = tuple(re.split(r"(?<=[:;.]) ", " ".join(PARKED_REASON.split())))
     return (PARKED_CODE, *clauses)
 
 
@@ -192,7 +181,7 @@ def named_commands(text: str, tree: Mapping[str, frozenset[str]], *, cell: bool 
     """The commands ``text`` names, as ``(verb, sub-verb)``, the sub-verb empty where none is named. A code span with no
     ``marshal`` before it names one where its first word is a verb that has sub-verbs and a second word follows. In a
     first ``cell`` of the verb table every code span names one, and a word that is no verb is a sub-verb of the verb
-    before it: ```factory spin`, `attach```. A line of a fenced block is read as a code span."""
+    before it: ```factory attach`, `resume```. A line of a fenced block is read as a code span."""
     found: set[tuple[str, str]] = set()
     group = ""
     for match in _COMMAND.finditer(_FENCE.sub(lambda block: re.sub("(?m)^", "`", block["lines"]), text)):
@@ -242,16 +231,13 @@ def contract_problems(text: str, root: Path, station: str = STATION) -> list[str
     return problems
 
 
-def stale_text_problems(text: str) -> list[str]:
-    """Each line of ``text`` that names a v6 planning path, a sprint-status file, ``epics.md`` or the removed
-    ``chain-regenerate`` without a date (a dated line is history), or a skill path under a harness folder."""
-    problems: list[str] = []
-    for n, line in enumerate(text.splitlines(), start=1):
-        if _V6_STORE.search(line) and not _DATED.search(line):
-            problems.append(f"line {n} names a v6 planning path or a removed verb")
-        if _HARNESS_SKILL_PATH.search(line):
-            problems.append(f"line {n} names a skill path under a harness folder")
-    return problems
+def harness_path_problems(text: str) -> list[str]:
+    """Each line of ``text`` that names a skill path under a harness folder."""
+    return [
+        f"line {n} names a skill path under a harness folder"
+        for n, line in enumerate(text.splitlines(), start=1)
+        if _HARNESS_SKILL_PATH.search(line)
+    ]
 
 
 def park_problems(text: str) -> list[str]:
@@ -305,36 +291,32 @@ def test_every_src_citation_of_the_active_skill_resolves() -> None:
     ] == []
 
 
-def test_the_active_skill_names_the_contract_where_the_conversion_left_it() -> None:
+def test_the_active_skill_names_the_contract_where_it_is() -> None:
     root = _repo_root()
     text = (_active_package(root) / "SKILL.md").read_text(encoding="utf-8")
     assert contract_problems(text, root) == []
 
 
-def test_the_brief_names_the_contract_and_the_glossary_where_the_conversion_left_them() -> None:
+def test_the_brief_names_the_contract_and_the_glossary_where_they_are() -> None:
     root = _repo_root()
     text = (_skill_dir(root) / "skill-brief.yaml").read_text(encoding="utf-8")
     folder = (initiative_dir(root, STATION) / f"pyforge-{STATION}").relative_to(root).as_posix()
     assert f"url: {folder}/contract.md" in text
     assert f"url: {folder}/glossary.md" in text
     assert (root / folder / "glossary.md").is_file()
-    assert _PLANNING not in text  # the brief's own notes name what the move retired
 
 
-def test_the_active_skill_names_no_stale_path() -> None:
+def test_the_active_skill_names_no_harness_skill_path() -> None:
     root = _repo_root()
     package = _active_package(root)
     for name, text in _skill_texts(package).items():
-        assert stale_text_problems(text) == [], name
-    snippet = (package / "context-snippet.md").read_text(encoding="utf-8")
-    # Skill Forge writes the snippet's root through the harness link (snippet_skill_root_override); it names no v6 path.
-    assert [problem for problem in stale_text_problems(snippet) if "harness folder" not in problem] == []
+        assert harness_path_problems(text) == [], name
 
 
 def test_the_brief_names_no_harness_skill_path() -> None:
     root = _repo_root()
     text = (_skill_dir(root) / "skill-brief.yaml").read_text(encoding="utf-8")
-    assert [problem for problem in stale_text_problems(text) if "harness folder" in problem] == []
+    assert harness_path_problems(text) == []
 
 
 def test_the_active_skill_describes_the_loop_homes_as_parked() -> None:
@@ -391,7 +373,7 @@ def test_a_citation_that_starts_or_ends_on_a_blank_line_is_named(tmp_path: Path)
         assert src_citation_problems(f"[SRC:a.py:{lines}]", tmp_path) == [f"[SRC:a.py:{lines}]: a.py is blank there"]
 
 
-def test_a_contract_named_at_the_v6_place_is_named() -> None:
+def test_a_contract_named_at_another_place_is_named() -> None:
     root = _repo_root()
     expected = (initiative_dir(root, STATION) / f"pyforge-{STATION}" / "contract.md").relative_to(root).as_posix()
     other = "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md"
@@ -403,74 +385,53 @@ def test_a_contract_named_at_the_v6_place_is_named() -> None:
     assert contract_problems("No contract here.", root) == [f"does not name the contract at {expected}"]
 
 
-def test_a_stale_line_is_named() -> None:
-    planted = (
-        "clean\n"
-        f"see `_bmad-output/projects/x/{_PLANNING}/specs/contract.md`\n"
-        f"a queue read from {_EPICS} and the {_SPRINT} ledger\n"
-        f"run `marshal planning {_REGENERATE}`\n"
-        f"on 2026-12-12 Story 139.22 removed {_REGENERATE}, and {_EPICS} went to archive-v6\n"
-        f"each directory of `.{'claude'}/skills/` git lists\n"
-    )
-    assert stale_text_problems(planted) == [
-        "line 2 names a v6 planning path or a removed verb",
-        "line 3 names a v6 planning path or a removed verb",
-        "line 4 names a v6 planning path or a removed verb",
-        "line 6 names a skill path under a harness folder",
-    ]
-    assert stale_text_problems("reads the initiative's `tickets.toml` and `.agents/skills/`\n") == []
+def test_a_harness_skill_path_is_named() -> None:
+    planted = f"clean\neach directory of `.{'claude'}/skills/` git lists\n"
+    assert harness_path_problems(planted) == ["line 2 names a skill path under a harness folder"]
+    assert harness_path_problems("reads the initiative's `tickets.toml` and `.agents/skills/`\n") == []
 
 
 def test_a_skill_that_does_not_say_the_park_is_named() -> None:
-    v6 = "factory spin detach-launches a bmad-loop run; attach and resume follow it.\n"
-    assert park_problems(v6) == [f"does not say: {fact!r}" for fact in park_facts()]
-    # The code's own reason, wrapped as a page wraps it and without the retired feed's name, says every fact.
-    said = f"The three refuse with {PARKED_CODE}: " + PARKED_REASON.replace(f"{_SPRINT} ", "")
+    silent = "factory attach shows a bmad-loop run; resume follows it.\n"
+    assert park_problems(silent) == [f"does not say: {fact!r}" for fact in park_facts()]
+    # The code's own reason, wrapped as a page wraps it, says every fact.
+    said = f"Both refuse with {PARKED_CODE}: {PARKED_REASON}"
     assert park_problems(said.replace(", ", ",\n")) == []
 
 
 def test_a_cause_the_code_adds_to_the_park_is_named(monkeypatch: pytest.MonkeyPatch) -> None:
-    said = "The three refuse with MRS-SPIN-019: the homes are parked: one cause."
+    said = "Both refuse with MRS-LOOP-019: the homes are parked: one cause."
     monkeypatch.setitem(park_facts.__globals__, "PARKED_REASON", "the homes are parked: one cause.")
     assert park_problems(said) == []
     monkeypatch.setitem(park_facts.__globals__, "PARKED_REASON", "the homes are parked: one cause. A second cause.")
     assert park_problems(said) == ["does not say: 'A second cause.'"]
 
 
-_PARK_LIST = "`factory spin`, `attach`\nand `resume` refuse.\n"
+_PARK_LIST = "`factory attach`\nand `resume` refuse.\n"
 
 
 @pytest.mark.parametrize(
     ("text", "problem"),
     [
-        (f"**Factory spin, attach and resume are parked.** {_PARK_LIST}", None),
-        ("| `factory spin`, `attach`, `resume` | Parked: each refuses |\n| `factory drain` | Runs |", None),
-        (f"{_PARK_LIST}```bash\nmarshal factory drain --mode M\nmarshal factory spin S   # parked\n```\n", None),
+        (f"**Factory attach and resume are parked.** {_PARK_LIST}", None),
+        ("| `factory attach`, `resume` | Parked: each refuses |\n| `factory drain` | Runs |", None),
+        (f"{_PARK_LIST}```bash\nmarshal factory drain --mode M\nmarshal factory attach S   # parked\n```\n", None),
+        ("**Factory attach, resume and drain are parked.**", "calls ['attach', 'drain', 'resume'] parked"),
+        ("`factory attach`, `resume` and `drain` stay", "calls ['attach', 'drain', 'resume'] parked"),
         (
-            "**Factory spin, attach, resume and drain are parked.**",
-            "calls ['attach', 'drain', 'resume', 'spin'] parked",
+            "| `factory attach`, `resume`, `drain` | Parked: each refuses |",
+            "calls ['attach', 'drain', 'resume'] parked",
         ),
-        (
-            "`factory spin`, `attach` and `resume` and `drain` stay",
-            "calls ['attach', 'drain', 'resume', 'spin'] parked",
-        ),
-        (
-            "| `factory spin`, `attach`, `resume`, `drain` | Parked: each refuses |",
-            "calls ['attach', 'drain', 'resume', 'spin'] parked",
-        ),
-        (
-            "| `factory spin`, `attach` | Parked: each refuses |\n| `factory resume` | Resumes a run |",
-            "calls ['attach', 'spin'] parked",
-        ),
+        ("| `factory attach` | Parked: it refuses |\n| `factory resume` | Resumes a run |", "calls ['attach'] parked"),
         (f"{_PARK_LIST}| `factory drain` | Parked: it refuses |", "calls ['drain'] parked"),
-        (f"{_PARK_LIST}`factory checkpoint` and `spin` act on a run", "calls ['checkpoint', 'spin'] parked"),
+        (f"{_PARK_LIST}`factory checkpoint` and `attach` act on a run", "calls ['attach', 'checkpoint'] parked"),
         (f"{_PARK_LIST}```\nmarshal factory drain # parked\n```\n", "has the line 'marshal factory drain # parked'"),
         (f"{_PARK_LIST}```\nmarshal factory attach S\n```\n", "has the line 'marshal factory attach S'"),
         ("nothing here", "lists no parked verb"),
     ],
 )
 def test_a_list_of_parked_verbs_that_is_not_the_parsers_is_named(text: str, problem: str | None) -> None:
-    parked = frozenset({"spin", "attach", "resume"})
+    parked = frozenset({"attach", "resume"})
     assert parked == parked_verbs()
     assert park_list_problems(text, parked) == ([] if problem is None else [problem])
 

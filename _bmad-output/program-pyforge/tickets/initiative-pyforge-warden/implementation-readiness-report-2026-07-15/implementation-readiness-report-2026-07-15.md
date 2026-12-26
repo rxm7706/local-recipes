@@ -10,10 +10,10 @@ documentsIncluded:
   spec: docs/specs/pyforge-warden.md (upstream source of truth — spec-first since 2026-07-15)
   prd: planning-artifacts/prd.md
   architecture: planning-artifacts/architecture.md
-  epics: planning-artifacts/epics.md
+  epics: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml
   ux: null (N/A by design — non-interactive CI CLI)
 assessmentScope: full go/no-go re-run after the story-0.1 spec-first replan (multi-axis v1; FR32–FR38 + NFR-S9 + Epic 6)
-priorReport: planning-artifacts/implementation-readiness-report-2026-07-12.md (preserved; assessed the pre-replan two-engine shape)
+priorReport: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/implementation-readiness-report-2026-07-12/implementation-readiness-report-2026-07-12.md (preserved; assessed the pre-replan two-engine shape)
 date: 2026-07-15
 type: implementation-readiness
 title: "Implementation Readiness Assessment Report"
@@ -30,13 +30,11 @@ created: '2026-07-15'
 | Type | Status | File |
 |---|---|---|
 | **Spec (upstream)** | ✅ present — the sole source of truth since the 2026-07-15 spec-first replan | `docs/specs/pyforge-warden.md` (v1 / v1.x / vision tiering; § Reconciliation + § Release map + § Vision catalog) |
-| **PRD** | ✅ present (whole, no duplicates) | `planning-artifacts/prd.md` (2026-07-15 — story-0.1 replan banner; canonical FRs grown to **FR1–FR38**, sections I–K; NFR-S9) |
-| **Architecture** | ✅ present (whole, no duplicates) | `planning-artifacts/architecture.md` (2026-07-15 — § Multi-axis reconciliation; axisDataContracts; four-axis pipeline) |
-| **Epics & Stories** | ✅ present (whole, no duplicates) | `planning-artifacts/epics.md` (2026-07-15 — 6 epics / **26 stories**; Epic 6 = multi-axis expansion 6.1–6.6) |
+| **Epics & Stories** | ✅ present (whole, no duplicates) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` (2026-07-15 — 6 epics / **26 stories**; Epic 6 = multi-axis expansion 6.1–6.6) |
 | UX Design | ⏭ N/A by design (non-interactive CI CLI; confirmed 2026-07-11) | — |
 
 **Supplementary context:** the adversarial review
-(`planning-artifacts/adversarial-review-pyforge-warden-spec-2026-07-15.md`) is this replan's
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/adversarial-review-pyforge-warden-spec-2026-07-15.md`) is this replan's
 evidence base — its T1/T2/T4/T-a/T-b never-false-green trades are each closed by a named FR +
 story below. The two prior readiness reports are preserved; both assessed the **pre-replan
 two-engine product** and are historical.
@@ -101,7 +99,7 @@ activate by a policy-table flip (6.5 AC) in a v1.x effort.
 
 ### Stats
 
-6 epics · 26 stories (4 already implemented: 1.1–1.4 per `sprint-status.yaml`/code) · 38 FRs +
+6 epics · 26 stories (4 already implemented: 1.1–1.4 per `tickets.toml`/code) · 38 FRs +
 23 NFRs, all covered · delivery order E1 → E2 → E3/E4 → E6 → E5 (strictly backward deps
 preserved; E6 consumes only frozen E1/E2 surfaces and owns the one sanctioned amendment).
 
@@ -144,21 +142,21 @@ None.
 
 ### 🟠 Major Issues (2)
 
-1. **`sprint-status.yaml` is stale** — it encodes the 20-story plan. `bmad-sprint-planning`
+1. **`tickets.toml` is stale** — it encodes the 20-story plan. `bmad-agent-po`
    must re-run before any bmad-loop execution of E6+; until then the loop's feed disagrees with
-   epics.md. *(Remediation: run sprint planning as the first post-merge action.)*
+   tickets.toml. *(Remediation: run sprint planning as the first post-merge action.)*
 2. **Architecture reconciled targetedly, not regenerated** — § Multi-axis reconciliation +
    amended sections are authoritative, but deep sections (e.g. § Starter Template, validation
    narrative) still narrate the two-engine era in places. Acceptable for E6 execution (the
-   reconciliation section wins); a full `bmad-document-project`-style regen is deliberately
+   reconciliation section wins); a full `bmad-project-context`-style regen is deliberately
    deferred.
 
 ### 🟡 Minor Issues (3)
 
 1. FR33/FR35 live in the canonical block as marked-non-v1 rows — a contract-completeness
    convention worth revisiting if it confuses a dev agent.
-2. The architecture's capability E-numbers ≠ epics.md delivery epic numbers (its new "E5 —
-   multi-axis" row = epics.md Epic 6); a clarifying note is in place, but the double numbering
+2. The architecture's capability E-numbers ≠ tickets.toml delivery epic numbers (its new "E5 —
+   multi-axis" row = tickets.toml Epic 6); a clarifying note is in place, but the double numbering
    is a standing wading tax.
 3. The deck/infographic status-column defects catalogued in the adversarial review (§4 items
    9–15) remain unfixed — presentation artifacts, not contract, but they will mislead until
@@ -166,7 +164,7 @@ None.
 
 ### Remediation
 
-Ordered: (1) merge this replan; (2) re-run `bmad-sprint-planning`; (3) execute E6 loop-driven
+Ordered: (1) merge this replan; (2) re-run `bmad-agent-po`; (3) execute E6 loop-driven
 starting at 6.1; (4) fix the deck/infographic status columns in a follow-on docs pass.
 
 ## Summary and Recommendations
@@ -187,7 +185,7 @@ channel-provenance axis (must read pixi config layers).
 ### Recommended Next Steps
 
 1. Merge PR #63 (review report + spec re-tier + this replan).
-2. `bmad-sprint-planning` → refresh `sprint-status.yaml` for 26 stories.
+2. `bmad-agent-po` → refresh `tickets.toml` for 26 stories.
 3. Resume loop-driven implementation at the remaining E1 tail (1.5–1.9) per the wedge-first
    order; E6 unlocks after E4.
 4. At effort closeout: the CFE Rules 1 & 2 retro (owed — recorded in the spec's DoD).

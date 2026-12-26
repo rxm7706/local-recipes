@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 50.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "50-1-the-silo-conda-forge-recipe-exists-and-is-pixi-installable"
+ledger_key = "50-1-the-silo-conda-forge-recipe-exists-and-is-pixi-installable"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-96"]
 after = ["50.1"]
 hitl = false
 risk = "low"
-v6_key = "50-2-local-dev-object-storage-silo-default-garage-alternative-pixi-provisioned"
+ledger_key = "50-2-local-dev-object-storage-silo-default-garage-alternative-pixi-provisioned"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["50.2"]
 hitl = false
 risk = "low"
-v6_key = "50-3-a-minimal-s3-client-seam-proves-the-exception-end-to-end"
+ledger_key = "50-3-a-minimal-s3-client-seam-proves-the-exception-end-to-end"

@@ -1,6 +1,6 @@
 # Atlas Operations Guide
 
-Operational guide for keeping `cf_atlas.db` and the vulnerability index
+Operational guide for keeping `conda_forge_atlas.db` and the vulnerability index
 fresh. Covers cron schedules, full backfill strategies, and recovery.
 
 This is the doc that closes the "Phase H/N full conda-forge-wide
@@ -43,7 +43,7 @@ pixi run -e cfe bootstrap-data --profile maintainer --with-per-version-vulns
 pixi run -e cfe bootstrap-data --profile maintainer --dry-run
 
 # Silence the end-of-run no-profile advisory (when running legacy by design)
-BUILD_CF_ATLAS_QUIET=1 pixi run -e cfe bootstrap-data
+BUILD_CONDA_FORGE_ATLAS_QUIET=1 pixi run -e cfe bootstrap-data
 ```
 
 Explicit env vars and explicit CLI flags always win over profile
@@ -59,21 +59,21 @@ under `--profile maintainer` runs ~3-5 min (Phase H drops ~5 min → ~30 s
 thanks to the schema v21 serial-aware eligible-rows gate).
 
 > **Known issue / follow-up — `--profile admin` can silently drop Phase
-> F/K/N (observed 2026-07-09).** The `cf_atlas_core` sub-step (every phase
+> F/K/N (observed 2026-07-09).** The `conda_forge_atlas_core` sub-step (every phase
 > *except* F/K/N) has a **HARD** 1800 s (30-min) wall-clock cap and, on
 > timeout, **aborts the remaining F/K/N sub-steps**. On a cold run this cap
 > is undersized: Phase R's first 5,000-candidate JSON pull alone is ~15 min
 > (+ Phase E ~5 min + Phase H ~6 min), so core blows past 30 min.
-> **Symptom:** the bootstrap summary reports `✗ cf-atlas-core` /
-> `✗ cf-atlas-build` and `cf_atlas_meta.json`'s `phases_run` is missing
+> **Symptom:** the bootstrap summary reports `✗ conda-forge-atlas-core` /
+> `✗ conda-forge-atlas-build` and `conda_forge_atlas_meta.json`'s `phases_run` is missing
 > F/K/N — even though the core phases actually *finished* (the atlas
 > process is an orphaned grandchild of the killed `pixi` wrapper, so it
 > completes and stamps the DB). **Workaround:** raise the cap —
-> `BOOTSTRAP_CF_ATLAS_CORE_TIMEOUT=5400 pixi run -e cfe
+> `BOOTSTRAP_CONDA_FORGE_ATLAS_CORE_TIMEOUT=5400 pixi run -e cfe
 > bootstrap-data --profile admin` — or run the dropped phases afterward
 > with `pixi run -e cfe atlas-phase F` / `atlas-phase K` /
 > `atlas-phase N` (note: `atlas-phase` writes the DB but does **not** update
-> `cf_atlas_meta.json`'s `phases_run`/`built_at`). **Fix candidates:** size
+> `conda_forge_atlas_meta.json`'s `phases_run`/`built_at`). **Fix candidates:** size
 > the cap from the cold Phase-R pull, or move Phase R (and E/H) into their
 > own SOFT-failure sub-steps so a slow enrichment can't abort F/K/N.
 
@@ -138,18 +138,18 @@ has run.
 # warm run only re-fetches packages whose PyPI serial moved (~30 s).
 0 3 * * *  cd /path/to/repo && \
     pixi run -e cfe bootstrap-data --profile maintainer --no-vdb \
-        >> ~/.cache/cf-atlas.log 2>&1
+        >> ~/.cache/conda-forge-atlas.log 2>&1
 
 # Daily 04:00 — vdb risk summary (Phase G needs vuln-db env)
 0 4 * * *  cd /path/to/repo && \
-    pixi run -e vuln-db build-cf-atlas >> ~/.cache/cf-atlas.log 2>&1
+    pixi run -e vuln-db build-conda-forge-atlas >> ~/.cache/conda-forge-atlas.log 2>&1
 
 # Weekly Sunday 02:00 — full vdb refresh + channel-wide admin sweep
 # (mark-broken, archive sweeps, cross-channel CVE; Phase N is channel-wide
 # under --profile admin, ~30-60 s for ~700 batched GraphQL POSTs).
 0 2 * * 0  cd /path/to/repo && \
     pixi run -e cfe bootstrap-data --profile admin \
-        >> ~/.cache/cf-atlas.log 2>&1
+        >> ~/.cache/conda-forge-atlas.log 2>&1
 ```
 
 For air-gapped / firewall-blocked environments, swap the daily line:
@@ -161,7 +161,7 @@ For air-gapped / firewall-blocked environments, swap the daily line:
 # profile instead — explicit env still wins if you need to override one.
 0 3 * * *  cd /path/to/repo && \
     pixi run -e cfe bootstrap-data --profile consumer --no-vdb \
-        >> ~/.cache/cf-atlas.log 2>&1
+        >> ~/.cache/conda-forge-atlas.log 2>&1
 ```
 
 ### Channel-wide vs per-maintainer (and which profile to pick)
@@ -203,9 +203,9 @@ recoverable via TTL re-fetch):
 pixi run -e cfe bootstrap-data --fresh
 
 # Keep vdb but rebuild atlas
-rm .claude/data/conda-forge-expert/cf_atlas.db
-pixi run -e cfe build-cf-atlas
-PHASE_E_ENABLED=1 pixi run -e cfe build-cf-atlas
+rm .claude/data/conda-forge-expert/conda_forge_atlas.db
+pixi run -e cfe build-conda-forge-atlas
+PHASE_E_ENABLED=1 pixi run -e cfe build-conda-forge-atlas
 ```
 
 ### Recovery playbook — when phase X fails, do Y
@@ -217,15 +217,15 @@ a phase fails, hangs, or finishes with errors logged in `packages.*_last_error`.
 
 | Phase | Symptom | Recovery |
 |---|---|---|
-| **B** (conda enumeration) | Crash / partial DB | `rm cf_atlas.db && build-cf-atlas` (B is single-transaction; rerun rebuilds in ~2 min) |
-| **B.5** (feedstock outputs) | Crash | Rerun `build-cf-atlas` — the tarball download is cached and the parse is idempotent |
+| **B** (conda enumeration) | Crash / partial DB | `rm conda_forge_atlas.db && build-conda-forge-atlas` (B is single-transaction; rerun rebuilds in ~2 min) |
+| **B.5** (feedstock outputs) | Crash | Rerun `build-conda-forge-atlas` — the tarball download is cached and the parse is idempotent |
 | **C / C.5** (parselmouth / source-URL match) | Wrong PyPI mapping | Force refresh via `update-mapping-cache` then rerun `atlas-phase C` |
-| **D** (PyPI enumeration) | Crash mid-run | Rerun `build-cf-atlas`; D's UPSERTs converge |
+| **D** (PyPI enumeration) | Crash mid-run | Rerun `build-conda-forge-atlas`; D's UPSERTs converge |
 | **E** (cf-graph) | Corrupted tarball | `rm cf-graph-<kind>.tar.gz` (`node_attrs`, `pr_info`, `version_pr_info` or `pr_json`) then `PHASE_E_ENABLED=1 atlas-phase E`; then `atlas-phase J` and `atlas-phase M` |
 | **E.5** (archived feedstocks) | GraphQL 502 | `atlas-phase E.5` retries cleanly |
 | **F** (downloads) | api.anaconda.org blocked / slow | `PHASE_F_SOURCE=s3-parquet atlas-phase F` (v7.6+ S3 backend) |
 | **F** (downloads) | Some rows have `downloads_last_error` | `atlas-phase F --reset-ttl` to retry all rows in one pass, or NULL just the failures (recipe below) |
-| **G** (vdb summary) | vdb env not active | Run from `vuln-db` env: `pixi run -e vuln-db build-cf-atlas` |
+| **G** (vdb summary) | vdb env not active | Run from `vuln-db` env: `pixi run -e vuln-db build-conda-forge-atlas` |
 | **G'** (per-version vulns) | Crash / partial | Rerun in `vuln-db` env with `PHASE_GP_ENABLED=1` — TTL 30d, per-row resume |
 | **H** (PyPI versions) | Hangs on pypi.org | `PHASE_H_SOURCE=cf-graph atlas-phase H` (v7.7+ offline path) |
 | **H** (PyPI versions) | Need yanked status after cf-graph run | Reset cf-graph rows, then `PHASE_H_SOURCE=pypi-json atlas-phase H` (recipe below) |
@@ -247,7 +247,7 @@ for one package):
 # Example: force Phase H to re-fetch numpy on the next run
 pixi run -e cfe python -c "
 import sqlite3
-conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
+conn = sqlite3.connect('.claude/data/conda-forge-expert/conda_forge_atlas.db')
 conn.execute('UPDATE packages SET pypi_version_fetched_at=NULL WHERE conda_name=?', ('numpy',))
 conn.commit()
 "
@@ -268,7 +268,7 @@ Backfill PEP 592 yanked status after a cf-graph cold start:
 # Reset just the cf-graph-tagged rows so pypi-json can repopulate yanked
 pixi run -e cfe python -c "
 import sqlite3
-conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
+conn = sqlite3.connect('.claude/data/conda-forge-expert/conda_forge_atlas.db')
 conn.execute(\"UPDATE packages SET pypi_version_fetched_at=NULL \"
              \"WHERE pypi_version_source = 'cf-graph'\")
 conn.commit()
@@ -283,7 +283,7 @@ Retry just the rows that errored in the last run:
 # Phase F example — same pattern works for any phase with a *_last_error column
 pixi run -e cfe python -c "
 import sqlite3
-conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
+conn = sqlite3.connect('.claude/data/conda-forge-expert/conda_forge_atlas.db')
 conn.execute('UPDATE packages SET downloads_fetched_at=NULL '
              'WHERE downloads_last_error IS NOT NULL')
 conn.commit()
@@ -301,7 +301,7 @@ state without running anything:
 ```bash
 pixi run -e cfe python -c "
 import sqlite3
-conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
+conn = sqlite3.connect('.claude/data/conda-forge-expert/conda_forge_atlas.db')
 conn.row_factory = sqlite3.Row
 for r in conn.execute('SELECT * FROM phase_state'):
     print(dict(r))
@@ -314,7 +314,7 @@ checkpoint completed:
 ```bash
 pixi run -e cfe python -c "
 import sqlite3, time
-conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
+conn = sqlite3.connect('.claude/data/conda-forge-expert/conda_forge_atlas.db')
 conn.execute(\"UPDATE phase_state SET status='completed', \"
              \"run_completed_at=? WHERE phase_name='N'\", (int(time.time()),))
 conn.commit()
@@ -334,7 +334,7 @@ the network-bound phases by default:
 2. Copy `.claude/data/conda-forge-expert/` to the air-gapped machine.
 3. All atlas read-side CLIs work without network access.
 4. Phase F / Phase G fresh fetches need the vuln-db env on a connected box;
-   the *cached counts* in `cf_atlas.db` work everywhere.
+   the *cached counts* in `conda_forge_atlas.db` work everywhere.
 5. The `--enrich-vulns-from-atlas` flag on `scan-project --sbom` reads
    from the cached counts — produces SBOMs with vuln annotations even
    when offline.
@@ -352,17 +352,17 @@ v7.6.0, Phase F has an `s3-parquet` backend that reads
 
 ```bash
 # Default: auto-probe api.anaconda.org once, fall through to S3 on failure
-pixi run -e cfe build-cf-atlas
+pixi run -e cfe build-conda-forge-atlas
 
 # Force S3 (skip the probe — useful behind a strict firewall)
-PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-cf-atlas
+PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-conda-forge-atlas
 
 # Reduced footprint: trailing 24 months instead of full 9+ years
-PHASE_F_S3_MONTHS=24 PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-cf-atlas
+PHASE_F_S3_MONTHS=24 PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-conda-forge-atlas
 
 # JFrog mirror of the bucket (parquet files served from your Artifactory)
 export S3_PARQUET_BASE_URL=https://artifactory.example.com/artifactory/anaconda-package-data
-PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-cf-atlas
+PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-conda-forge-atlas
 ```
 
 Every populated `packages` row carries a `downloads_source` discriminator
@@ -397,10 +397,10 @@ locally; the read is offline and finishes in ~30 seconds.
 pixi run -e cfe bootstrap-data --fresh
 
 # Force cf-graph on a warm run (e.g. behind a pypi.org firewall)
-PHASE_H_SOURCE=cf-graph pixi run -e cfe build-cf-atlas
+PHASE_H_SOURCE=cf-graph pixi run -e cfe build-conda-forge-atlas
 
 # Force pypi-json (real-time, carries PEP 592 yanked)
-PHASE_H_SOURCE=pypi-json pixi run -e cfe build-cf-atlas
+PHASE_H_SOURCE=pypi-json pixi run -e cfe build-conda-forge-atlas
 
 # bootstrap-data: explicit override (default 'auto' = cf-graph on --fresh)
 pixi run -e cfe bootstrap-data --phase-h-source pypi-json
@@ -427,14 +427,14 @@ without lowering the global TTL, NULL their `pypi_version_fetched_at`:
 ```bash
 pixi run -e cfe python -c "
 import sqlite3
-conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
+conn = sqlite3.connect('.claude/data/conda-forge-expert/conda_forge_atlas.db')
 conn.execute(\"UPDATE packages SET pypi_version_fetched_at=NULL \"
              \"WHERE pypi_version_source = 'cf-graph'\")
 conn.commit()
 print(f'reset rows: {conn.total_changes}')
 "
 # Now backfill yanked precisely:
-PHASE_H_SOURCE=pypi-json pixi run -e cfe build-cf-atlas
+PHASE_H_SOURCE=pypi-json pixi run -e cfe build-conda-forge-atlas
 ```
 
 ---
@@ -443,7 +443,7 @@ PHASE_H_SOURCE=pypi-json pixi run -e cfe build-cf-atlas
 
 After full bootstrap:
 
-- `cf_atlas.db`: ~200 MB
+- `conda_forge_atlas.db`: ~200 MB
 - `cf-graph-{node_attrs,pr_info,version_pr_info,pr_json}.tar.gz`: ~50 MB cached together (the bot's split graph, v8.102.0)
 - `vdb/`: ~2.5 GB (apsw multi-source vuln index)
 - `cve/`: ~50 MB (legacy OSV)

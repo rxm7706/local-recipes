@@ -120,7 +120,7 @@ warnings: ['oversized']
 
 ## Design Notes
 
-**Resolved: WARN-promotion for warden checks is out of scope here.** `deferred-work.md`'s spec-1-2 entry asks whether warden's ok-with-caveat states (stale-but-optional feeds, air-gapped) deserve `WARN` promotion before the report contract hardens, naming it "Story 1.3's tri-state design decision." Story 1.3's own epics.md ACs, however, only require the tri-state *model* (introspection + per-check filtering) — they don't mandate a specific status re-mapping for any source. Story 1.4's own AC already names `status=warn_or_fail` for the new env-hygiene check, making Story 1.4 — not this one — the epic's designated live `WARN` producer. Touching Story 1.2's already-shipped, three-times-reviewed `gather()` mapping here would be unrequested scope creep against a hardened file; left untouched.
+**Resolved: WARN-promotion for warden checks is out of scope here.** `deferred-work.md`'s spec-1-2 entry asks whether warden's ok-with-caveat states (stale-but-optional feeds, air-gapped) deserve `WARN` promotion before the report contract hardens, naming it "Story 1.3's tri-state design decision." Story 1.3's own tickets.toml ACs, however, only require the tri-state *model* (introspection + per-check filtering) — they don't mandate a specific status re-mapping for any source. Story 1.4's own AC already names `status=warn_or_fail` for the new env-hygiene check, making Story 1.4 — not this one — the epic's designated live `WARN` producer. Touching Story 1.2's already-shipped, three-times-reviewed `gather()` mapping here would be unrequested scope creep against a hardened file; left untouched.
 
 **Why the catalog is hand-maintained, not queried:** no warden API returns check names without running them, and AD-1's import allowlist sanctions only `run_doctor_checks` itself (no metadata-only sibling function exists to import instead). The static list is therefore Doctor's own duplicate of `run_doctor_checks`'s documented order, safety-netted by a test that calls the real function once and diffs the name sets — any future warden rename/reorder fails that test loudly rather than letting `--list` silently drift.
 
@@ -160,7 +160,7 @@ def gather_one(category: str, name: str, target: Path) -> Finding | None:
 - **Verification:** `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` → **119 passed** (was 116), no `pixi-build-python` panic.
 - **Residual risks:** the catalog-dispatch coherence tripwire will intentionally go red when Story 1.4 registers `"env"` (as will the labeled env-empty-tuple tripwire) — both now carry comments directing that implementer; the live tests still assume two consecutive live gathers agree (the sibling file's established idiom).
 
-## Criteria from v6 epics.md (Story 1.3)
+## Criteria (Story 1.3)
 
 As an **operator**,
 I want every check `doctor check` runs to report `ok`/`warn`/`fail` and be individually nameable,
@@ -174,6 +174,6 @@ So that a `warn`-level finding doesn't get treated as a build-blocking failure, 
 
 **Given** `doctor check --engines osv-scanner` (one named check), **When** it runs, **Then** its result is identical to running the full `--engines` suite and filtering to that one check's Finding.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-2` (FR-2). Restored `DOCTOR-REQ-2` on `archive-v6/epics.md` line 225: Story 1.3's heading names `FR-2`.
+The entry covers `DOCTOR-REQ-2` (FR-2).

@@ -87,7 +87,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not rewrite any ledger line.
 - Do not fail a line dated before the cutoff.
-- Do not hand-edit any `SPEC.md`.
+- Do not hand-edit any the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -245,7 +245,7 @@ Status: done
 - Frontmatter deferrals #1–#3 describe pre-41.1 gaps; writer and pixi guidance are aligned on head — deferrals kept for audit trail until a planning edit retires them.
 - Ledger row reconciliation and full `pr-preflight` remain for the landing harness.
 
-## Criteria from v6 epics.md (Story 38.1)
+## Criteria (Story 38.1)
 
 As the operator trusting a re-verified deferral,
 I want a new `verified:` line that cites no `file:line` and no measured fact refused by the deferred-work check,
@@ -264,6 +264,6 @@ never fail
 **And** tests cover a cited line, a bare line, a pre-cutoff bare line, a line citing only a command and exit code, and a
 `path:line-line` range; on `main` the check stays green; `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-29`. Restored `DOCTOR-CAP-29` on `archive-v6/epics.md` line 2938: Story 38.1's `FR/AD` line names `CAP-29`.
+The entry covers `DOCTOR-CAP-29`.

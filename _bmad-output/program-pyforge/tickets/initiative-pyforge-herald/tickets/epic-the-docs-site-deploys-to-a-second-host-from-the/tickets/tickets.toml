@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-56", "HERALD-REQ-42"]
 after = ["27.2"]
 hitl = false
 risk = "low"
-v6_key = "31-1-the-pages-artifact-builds-for-the-host-that-deploys-it"
+ledger_key = "31-1-the-pages-artifact-builds-for-the-host-that-deploys-it"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-56", "HERALD-REQ-42"]
 after = ["31.1"]
 hitl = false
 risk = "low"
-v6_key = "31-2-how-to-deploy-the-docs-site-to-github-enterprise-pages"
+ledger_key = "31-2-how-to-deploy-the-docs-site-to-github-enterprise-pages"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["HERALD-CAP-56", "HERALD-REQ-42"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-3-the-public-pages-build-loads-no-third-party-resource-from-herald-s-own-pages"
+ledger_key = "31-3-the-public-pages-build-loads-no-third-party-resource-from-herald-s-own-pages"

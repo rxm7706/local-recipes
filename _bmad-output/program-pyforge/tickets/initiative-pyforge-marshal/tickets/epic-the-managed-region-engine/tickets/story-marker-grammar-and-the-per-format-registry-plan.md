@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '90cd67b4e9f1b17a9f106dace30f8bbbe978266c'
 final_revision: '7f51bc983846d6cdccd315ccf689496d4745c3b7'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -220,7 +219,6 @@ requires human input.
     layered-validation design kept above (not de-duplicated) — not a new defect on its own.
 
 
-
 - **Why `manifest.py` changes belong in this story, not a follow-up:** S-7.4's Surface never
   included format/name-token validation — its own spec explicitly rejected adding it, on the
   documented grounds that "the registry does not exist yet" and "S-8.1 builds the registry and
@@ -324,7 +322,7 @@ Residual risk: none identified for this story. `DW-FU-8-1` is a pre-existing led
 (no mechanism in this repo flips a deferred-work entry's `status:` when its closing story lands),
 out of this story's own Surface, recorded for whoever next reconciles that ledger.
 
-## Criteria from v6 epics.md (Story 8.1)
+## Criteria (Story 8.1)
 
 As a model artifact in any file format,
 I want one canonical marker grammar rendered in the right comment syntax,
@@ -348,6 +346,6 @@ matching `marshal-seed:end`
 registered format
 **And** an artifact declaring a format not in the registry is a manifest load error (S-7.4)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-130` (FR-108) and `MARSHL-REQ-132` (FR-110). Restored: `MARSHL-REQ-130` from `archive-v6/epics.md` line 2056 (Story 8.1's `**FR/AD:**` line: `FR-108`); `MARSHL-REQ-132` from `archive-v6/epics.md` line 2056 (Story 8.1's `**FR/AD:**` line: `FR-110`).
+The entry covers `MARSHL-REQ-130` (FR-108) and `MARSHL-REQ-132` (FR-110).

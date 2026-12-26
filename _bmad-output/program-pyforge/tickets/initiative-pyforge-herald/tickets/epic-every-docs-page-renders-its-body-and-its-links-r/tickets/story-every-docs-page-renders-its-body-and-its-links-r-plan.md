@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - docs-site/src/loaders/shelf-docs-loader.ts
   - docs-site/astro.config.mjs
@@ -129,7 +128,7 @@ check: every shelf page's body is non-empty and every local link in it resolves 
 
 ## Epic excerpt
 
-Story 44.1 in `epics.md` § Epic 44: every docs page renders its body and its links resolve.
+Story 44.1 in `tickets.toml` § Epic 44: every docs page renders its body and its links resolve.
 
 ## Verification
 
@@ -191,7 +190,7 @@ Status: done
 - `docs/reference/developer-guide.md` — badge images become text links
 - `src/shared/packages/pyforge-herald/tests/meta/test_pages_shelf_check.py` — new; three fixtures gain a shelf body
 
-## Criteria from v6 epics.md (Story 44.1)
+## Criteria (Story 44.1)
 
 As a reader of the docs shelf on Pages,
 I want each page to show the text its markdown file holds, with links that go somewhere,
@@ -200,7 +199,6 @@ So that the documentation site documents something.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** fix under spec-pyforge-herald HERALD-CAP-52 (the docs site), on herald:AD-21 (zero third-party origins, one artifact) • Dream 2026-10-14 (every docs page is empty) • operator ask in session
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1)
 **Surface:** `docs-site/src/loaders/shelf-docs-loader.ts`, `docs-site/src/lib/shelf.mjs` (new), `docs-site/src/rehype-shelf-links.js` (new, local), `docs-site/src/rehype-markdown-links.js` and `docs-site/src/rehype-base-paths.js` (new, vendored byte-identical), `docs-site/astro.config.mjs`, `docs-site/README.md`, `docs-site/package.json`, `docs-site/package-lock.json`, `docsite/tools/assemble_pages.py`, `docs/index.md`, `docs/reference/developer-guide.md`, herald tests
-**Spec:** `planning-artifacts/specs/spec-44-1-every-docs-page-renders-its-body-and-its-links-resolve.md`
 **Given** the live site on 2026-10-14, where the markdown container of every shelf page holds 0 words and `pages-check` walks links on herald pages only
 **When** the site builds
 **Then** every shelf page's markdown container holds its file's text; every local link in a shelf body resolves inside the artifact under the base path (a `README.md` link to its directory index; a link to a repo file the shelf does not publish to that file's repository page); no shelf page loads an image from another origin

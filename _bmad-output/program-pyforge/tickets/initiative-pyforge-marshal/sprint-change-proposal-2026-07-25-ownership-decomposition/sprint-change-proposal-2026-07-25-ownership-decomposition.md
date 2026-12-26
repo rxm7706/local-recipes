@@ -2,13 +2,13 @@
 doc_type: sprint-change-proposal
 project_name: local-recipes
 date: 2026-07-25
-via: bmad-correct-course
+via: bmad-agent-po
 scope: moderate
 status: implemented
 source_pin: 'conda-forge-expert v8.80.0'
 artifacts_modified:
-  - planning-artifacts/PRD.md
-  - planning-artifacts/epics.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml
 type: sprint-change-proposal
 title: "Sprint Change Proposal — ownership decomposition + currency re-sync"
 created: '2026-07-25'
@@ -18,7 +18,7 @@ created: '2026-07-25'
 
 ## 1. Issue Summary
 
-`PRD.md` and `epics.md` were the last two artifacts left behind by the 2026-07-25
+`PRD.md` and `tickets.toml` were the last two artifacts left behind by the 2026-07-25
 SYNC-RUNBOOK reconciler run, which deliberately excluded them from its write scope.
 Two distinct problems, one structural and one of currency:
 
@@ -35,7 +35,7 @@ is worse — a partial 2026-07-06 re-grounding updated some spots and left other
 - `PRD.md` line 40 said *"42-tool MCP API"* while lines 37 and 150 already said 46.
 - `F3.2` said *"42 `@mcp.tool()` registrations"* in a row whose **own acceptance
   column** asserted *"All 46 tools"*.
-- `epics.md` Epic 10 was titled *"+ 42 Tools"* with a goal of *"all 42 tool
+- `tickets.toml` Epic 10 was titled *"+ 42 Tools"* with a goal of *"all 42 tool
   registrations"* — and an acceptance line reading *"All 46 MCP tools callable"*.
 
 A reader had no way to tell which number was live.
@@ -45,10 +45,10 @@ A reader had no way to tell which number was live.
 | Artifact | Impact |
 |---|---|
 | `PRD.md` | New § 0 (ownership), new § Part 5 (F5.1–F5.5), 12 count corrections, feature total 57 → 62 |
-| `epics.md` | New Epic 15 (delegating), Wave 6 row, Epic 10 corrections, 14 → 15 epics / 232 → 239 stories |
+| `tickets.toml` | New Epic 15 (delegating), Wave 6 row, Epic 10 corrections, 14 → 15 epics / 232 → 239 stories |
 | Five product projects | **None** — deliberately. Epic 15 cites them; it does not restate them. |
 | `architecture.md` | **Not modified** — and correctly so: the one defect reported against it was **retracted**, see § 5. |
-| Any `SPEC.md` | **Not modified** — `bmad-spec` is their single writer. |
+| Any the initiative ticket | **Not modified** — `bmad-agent-po` is their single writer. |
 
 ## 3. Recommended Approach — Direct Adjustment (chosen)
 
@@ -59,7 +59,7 @@ loop would then be grounding four other stations' work.
 | Part | Scope | Owning Dream | Station |
 |---|---|---|---|
 | 1 | conda-forge-expert skill | `packaging-factory` *(practice)* | Mason |
-| 2 | cf_atlas pipeline | `pyforge-atlas` | Atlas |
+| 2 | conda_forge_atlas pipeline | `pyforge-atlas` | Atlas |
 | 3 | FastMCP tool surface | `agent-tool-surface` **(authored 2026-07-25)** | Marshal |
 | 4 | BMAD infrastructure | `pyforge-marshal` · `pyforge-genesis` · `regenerable-factory` · `agent-portability` | Marshal |
 | 5 | pyforge-packages | the five product Dreams | Warden · Atlas · Herald · Scribe · Doctor |
@@ -97,7 +97,7 @@ owns *the ability to rebuild the whole*, not the crafts that fill it.
 | Total features 57 | **62** (54 in parts + 8 cross-cutting) |
 | ~1,600 recipes | **~1,660** (1,664 dirs, churny) |
 
-### epics.md
+### tickets.toml
 - **NEW Epic 15** — Part 5, **delegating and story-light** (7 stories covering only the
   integration contract). E15.S5–S7 point at the five product projects as authoritative.
   ~100 product stories were **not** copied in.
@@ -139,7 +139,7 @@ owns *the ability to rebuild the whole*, not the crafts that fill it.
   **system** gaps, distinct from the `G1-G107` recipe-authoring gotchas. Untouched by
   every prior sync; untouched here.
 - **§ 9 Deferred Work** — no DW row is demonstrably shipped in this span.
-- **All `SPEC.md` files** — `bmad-spec` is their single writer.
+- **All the initiative ticket files** — `bmad-agent-po` is their single writer.
 - **`architecture.md`** — already re-grounded, and **verified correct** on every
   count this run challenged it on (11 atlas tools · 57 Tier-2 wrappers · 100 Part-1
   test files · 188 Part-5 test files). See § 5.

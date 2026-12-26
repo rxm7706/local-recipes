@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-lint-types-and-the-pre-push-gate-are-checks-not/tickets/story-lint-and-types-gate-the-ten-packages-locally-and-plan.md
   - scripts/lint_types.py
   - scripts/target_version_check.py
@@ -108,7 +107,7 @@ Type / Effort / Deps: feature / M / none.
 - **`spec-pyforge-steward` STEWRD-CAP-153** (lint and types gate the ten `pyforge-*` packages, locally and on the runners
   alike). Story 66.1 built it as one set of tasks that one CI lane and `pr-preflight`'s leg call verbatim. This story
   runs the same tasks, lane and leg over nine more packages, for ruff and ruff format, so it adds no capability and
-  mints no CAP. STEWRD-CAP-153's text still says "the ten `pyforge-*` packages"; this story does not change `SPEC.md`.
+  mints no CAP. STEWRD-CAP-153's text still says "the ten `pyforge-*` packages"; this story does not change the initiative ticket.
 - **Flag:** `flag-exempt: detector-or-gate` (`docs/governance/guild-roster.json` `flag_exemptions`): the story changes
   a gate.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-11 (django portal packages under lint-types).
@@ -211,7 +210,7 @@ Type / Effort / Deps: feature / M / none.
   entry. That is the ratchet working. Marshal's pre-verify ruff pass (Stories 83.9 and 83.15) covers only
   `pyforge-*` files, so once a django package is unlisted, a dispatched story that edits it gets no automatic format
   pass, and `lint-types` in `pr-preflight` and CI catches what it misses.
-- `STEWRD-CAP-153`'s `SPEC.md` text keeps saying "the ten `pyforge-*` packages" until a later `bmad-spec` pass folds a dated
+- `STEWRD-CAP-153`'s the initiative ticket text keeps saying "the ten `pyforge-*` packages" until a later `bmad-agent-po` pass folds a dated
   clause.
 
 ## I/O & Edge-Case Matrix
@@ -234,7 +233,7 @@ Type / Effort / Deps: feature / M / none.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-153, as built by Story 66.1. No CAP is minted, and no `SPEC.md`
+- Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-153, as built by Story 66.1. No CAP is minted, and no the initiative ticket
   text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (django portal packages under
   lint-types) entry.
@@ -328,9 +327,9 @@ Status: done
 
 - 2026-10-11: minted from the operator's ruling "Gate all, clean herald (Recommended)". `type: feature`,
   `flag-exempt: detector-or-gate`, no CAP; bound to `spec-pyforge-steward` STEWRD-CAP-153 through Story 66.1.
-- 2026-10-11: bmad-build-auto implementation landed (lint gate + NOT_YET_CLEAN ratchet).
+- 2026-10-11: bmad-agent-dev implementation landed (lint gate + NOT_YET_CLEAN ratchet).
 
-## Criteria from v6 epics.md (Story 93.1)
+## Criteria (Story 93.1)
 
 As the operator whose lint gate is green while nine portal packages go unlinted,
 I want `lint-types` to check and format-check every django portal package under a table it declares, with an explicit list of the packages not yet clean,
@@ -339,7 +338,6 @@ So that a new finding anywhere fails the gate, and the list only shrinks as each
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (Story 66.1); AD-1 • Dream 2026-10-11 (django portal packages under lint-types) • operator ruling 2026-10-11 "Gate all, clean herald (Recommended)"
 **Flag:** exempt, `detector-or-gate` (the story changes the lint gate; a gated gate reports a silent green)
 **Surface:** `scripts/lint_types.py` (`packages()` about :36-:37, the count check about :55-:58, the per-package loop about :60-:76, the docstring), the nine `src/shared/packages/django-*/pyproject.toml` (a `[tool.ruff]` table only), `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_not_yet_clean.py` (new), `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py` (new), `.github/workflows/lint-types.yml` (the header comment only), `pixi.toml` (the `ruff`, `ruff-format` and `ruff-format-fix` descriptions and their comment block), `docs/how-to/pixi-tasks.md` and `docs/map.yaml` (through `docs-pixi-tasks`), `environment.yaml` (regenerated, expected unchanged), `AGENTS.md` (the *Lint and types* line)
-**Spec:** `planning-artifacts/specs/spec-93-1-the-lint-gate-covers-the-nine-django-portal-packages-and-its-not-yet-clean-list-only-shrinks.md`
 **Given** `2b5e0d649b`, where `lint_types.py`'s `packages()` globs only `pyforge-*` and no django-* `pyproject.toml` has a `[tool.ruff]` table; under ruff 0.16.9's own defaults the nine report 215 findings, and under the ten packages' shared table at target `py312` they report 64 (61 I001, 3 F401) and 19 files to reformat, with doctor, mason and scribe already format-clean
 **When** `pixi run -e pyforge-guild lint-types` runs
 **Then** its `ruff` and `ruff-format` verbs cover the ten `pyforge-*` packages and the nine `django-*` packages, each from its own directory and its own `[tool.ruff]` table: the ten packages' shared table with `target-version = "py312"`, the floor of the django packages' `requires-python` (at `py314`, `ruff format` writes the 3.14-only `except A, B:`). A django-* package without a table is a finding. `NOT_YET_CLEAN` in `lint_types.py` maps each package to the verbs it is not yet clean for, seeded from the measurement. A listed package's findings are reported and do not fail the verb; any unlisted package fails on any finding; a listed package that is clean fails the verb and names the entry to remove; a listed package whose tool exits other than 0 or 1 still fails; a bad entry is could-not-run

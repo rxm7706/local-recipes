@@ -45,7 +45,7 @@ from pyforge.core import planning_store
 pytestmark = pytest.mark.live_tree
 
 PROFILES = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles"
-# Steward Story 165.11: Story 158.5's record is its plan in the steward initiative since the conversion.
+# Steward Story 165.11: Story 158.5's record is its plan in the steward initiative.
 DEVIN_SPEC = (
     planning_store.initiative_dir(Path(), "steward")
     / "tickets"
@@ -445,7 +445,7 @@ def test_live_tree_the_manifest_is_tracked_and_the_gemini_server_is_named_by_no_
 
 def test_the_devin_record_is_story_158_5s_plan_in_the_store() -> None:
     """Steward Story 165.11 (STEWRD-CAP-197): Devin's recorded answer is read from Story 158.5's plan in the steward
-    initiative, a tracked file, never from the v6 story spec the conversion moved."""
+    initiative, a tracked file."""
     root = Path(__file__).resolve().parents[6]
     assert (root / DEVIN_SPEC).is_file()
     assert _show(root, DEVIN_SPEC) is not None

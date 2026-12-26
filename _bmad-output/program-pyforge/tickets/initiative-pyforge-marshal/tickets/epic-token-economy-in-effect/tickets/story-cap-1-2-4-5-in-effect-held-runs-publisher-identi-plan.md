@@ -8,9 +8,6 @@ review_loop_iteration: 1
 followup_review_recommended: true
 baseline_revision: 'fd331a54c43a3e27fcb493ec44a9ff02608da242'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/brownfield.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/stack.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-in-effect/tickets/story-cap-18-one-publisher-run-state-and-savings-telem-plan.md
   - src/shared/packages/django-pyforge/src/django_pyforge/supervisor.py
   - src/shared/packages/django-pyforge/src/django_pyforge/roles.py
@@ -29,9 +26,9 @@ deferred:
       documentary).
     evidence: |-
       Explicit non-goal in spec; steward 49.8 owns the live verification gate at
-      `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-49-8-cap-17-in-effect-marshal-publishes-run-state-to-the-supervisor.md`.
+      `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-shipped-becomes-in-effect/tickets/story-cap-17-in-effect-marshal-publishes-run-state-to-plan.md`.
     location: >-
-      _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-49-8-cap-17-in-effect-marshal-publishes-run-state-to-the-supervisor.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-shipped-becomes-in-effect/tickets/story-cap-17-in-effect-marshal-publishes-run-state-to-plan.md
     severity: medium
   - summary: >-
       CAP-5 deployed-profile device-code/PKCE login against a real IdP not implemented.
@@ -110,7 +107,6 @@ verification shows a published-plane equivalent exists.
   allow-lists only `adapters/publisher_host.py` plus sites carrying a `# CAP-4: loop-home FILE
   read -- <what>` tag.
 - Record the incoming `django-pyforge/**` and realm surface claim in
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-pyforge-doctor/.memlog.md`
   or the relevant steward spec's memlog BEFORE this story's `django-pyforge/**` edits land, per
   the cross-station surface-claim rule already used for Story 33.4 — otherwise `spec-surface-check`
   reds the merge.
@@ -194,9 +190,6 @@ verification shows a published-plane equivalent exists.
 - `src/shared/packages/django-pyforge/**/tests/` — **CREATE/MODIFY**: held-run lifecycle tests
   (publish/heartbeat/lost/terminal-rewrite), the `MAX_RUNNING_PER_SUB` per-tool override test, and
   a `station_granted("marshal", ...)` 200/403 test against the new persona.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/.memlog.md` —
-  **APPEND** the landing/deferral record on completion (per its own "Realized on effect, never on
-  ledger" constraint — do not just flip the ledger row).
 
 ## Tasks & Acceptance
 
@@ -302,7 +295,7 @@ This story is the direct continuation of Story 33.4 (marshal Epic 33), which del
 only the mechanical publisher core (token-economy CAP-18/CAP-7) and named CAP-1/CAP-2/CAP-4/CAP-5
 as its own known deferral — see `spec-33-4-...md`'s Residual Risks and
 `spec-run-state-one-publisher/.memlog.md`'s 2026-09-12 partial-landing entry. Steward Story 49.8
-stays `backlog` (not `blocked`) on this story's completion, per the epics.md Story 33.12 block's
+stays `backlog` (not `blocked`) on this story's completion, per the tickets.toml Story 33.12 block's
 own cross-station note, and should not be dispatched until this story's CAP-1/CAP-4 core (at
 minimum) is live and verified.
 
@@ -391,7 +384,7 @@ intact throughout the recovery. Fixed directly in this worktree, then re-verifie
 high-severity `complete_held_run` patch touched cross-package supervisor semantics) — this
 recovery pass did not touch that code path and defers to the dev session's own review triage on it.
 
-## Criteria from v6 epics.md (Story 33.12)
+## Criteria (Story 33.12)
 
 **Type:** feature • **Effort:** L • **Deps:** S-33.4 • **FR/AD:** spec-run-state-one-publisher CAP-1, CAP-2, CAP-4, CAP-5 • cross-station: unblocks steward Story 49.8, which stays `blocked` on this story's completion, not the other way around
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/publisher_host.py` (held-run/heartbeat/terminal-row semantics, identity mint/re-mint), `core/publish.py`, `cli/init.py:331`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py:544` (re-point, doctor's own memlog claim first), `src/shared/packages/django-pyforge/**` (assertion mint for `marshal`, the `marshal` realm role, `pyforge login`'s bearer-file writer — incoming surface claim recorded in steward's memlog before this lands), `cli/status.py` (render held runs alongside MCP runs)
@@ -400,6 +393,6 @@ recovery pass did not touch that code path and defers to the dev session's own r
 **Then** a bmad-loop run appears at `/runs/` sourced from the published plane with no operator-home access, a completed run's timing survives the workstation, `revoke --sub <subject>` cancels a run and its next heartbeat gets a terminal answer, and CAP-17's criterion is fully met — steward Story 49.8 can then close on this act
 **And** the CAP-4 kind-aware guard (a new non-test-code check matching the `.bmad-loops` literal and the run-state file names) reds any future run-state read outside the publisher and explicitly tagged loop-home-file sites; CAP-3's deployed, egress-blocked proof exercise is still NOT this story's job — it stays attended, documentary, and separate
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-224`, `MARSHL-CAP-225`, `MARSHL-CAP-227` and `MARSHL-CAP-228`. Restored: `MARSHL-CAP-224` from `archive-v6/epics.md` line 5304 (Story 33.12's `**FR/AD:**` line: `spec-run-state-one-publisher CAP-1`); `MARSHL-CAP-225` from `archive-v6/epics.md` line 5304 (Story 33.12's `**FR/AD:**` line: `CAP-2`); `MARSHL-CAP-227` from `archive-v6/epics.md` line 5304 (Story 33.12's `**FR/AD:**` line: `CAP-4`); `MARSHL-CAP-228` from `archive-v6/epics.md` line 5304 (Story 33.12's `**FR/AD:**` line: `CAP-5`).
+The entry covers `MARSHL-CAP-224`, `MARSHL-CAP-225`, `MARSHL-CAP-227` and `MARSHL-CAP-228`.

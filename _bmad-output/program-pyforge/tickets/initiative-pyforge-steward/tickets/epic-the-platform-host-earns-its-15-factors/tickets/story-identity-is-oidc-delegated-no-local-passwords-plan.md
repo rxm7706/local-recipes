@@ -29,7 +29,7 @@ baseline_revision: 9b488aee70
 
 ## Boundaries & Constraints
 
-**Never:** Chart rewrites beyond env/values seams. Never `scripts/bmad-switch`. Finalize steward ledger only. Do not touch marshal 20-8. Skip 12-7 forever.
+**Never:** Chart rewrites beyond env/values seams. Finalize steward ledger only. Do not touch marshal 20-8. Skip 12-7 forever.
 
 </intent-contract>
 
@@ -62,7 +62,7 @@ Blocking condition: none
 - frontmatter `status` `shipped` → `done` (ledger row `16-5-identity-is-oidc-delegated-no-local-passwords: done`).
 - Auto Run Result `Status: shipped` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 16.5)
+## Criteria (Story 16.5)
 
 **Type:** feature • **Effort:** L • **Deps:** 16.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-86
 **Given** a Keycloak realm-as-code local substrate (devinfra pattern: aud+roles claims,

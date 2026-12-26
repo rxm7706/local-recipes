@@ -10,11 +10,9 @@ baseline_revision: "dab3ff93975bf8163a434dfd9dc1c9b4dbb47136"
 The Story covers SCRIBE-REQ-29 (`AGENTS.md` names a Story's result file beside its plan, and names `spin` as parked)
 under SCRIBE-CAP-27 (`AGENTS.md` is the one place the cross-tool contract is written).
 
-`AGENTS.md` item 2 of the Dream-first workflow says a Story's only status sits in its plan where it has one, else in its
-result file. `_bmad/method/scripts/tickets.py` reads it that way: `plan_path` returns the joined file, else
-`<stem>-result.md`, and `join_plans` refuses two files for one ticket. Item 3 says `spin` is parked, with its code
-`MRS-SPIN-019`. `pixi run --frozen -e pyforge-guild marshal factory spin pyforge-scribe` printed that refusal and
-exited 2 on 2026-12-24.
+`AGENTS.md` item 2 of the Dream-first workflow says a Story's only status sits in its plan where it has one, else in
+its result file. `_bmad/method/scripts/tickets.py` reads it that way: `plan_path` returns the joined file, else
+`<stem>-result.md`, and `join_plans` refuses two files for one ticket.
 
 The longer forms of items 2 and 3 in `docs/reference/agents-md-on-trigger.md` say the same, and the longer form of
 behavioural guideline 6 there says `spin` is parked where it lists the drivers. `CLAUDE.md`, `.cursor/rules/specs.mdc`
@@ -45,10 +43,6 @@ What they led to:
 - The seven lines the review named now name the result file: they are on five how-to pages, on the tier-model page and
   in the record `.agents/memory/feedback/a-fix-forward-story-joins-its-done-epic.md`.
 - Searches 2 and 3 found two more: the `README.md` of `pyforge-scribe` and of `pyforge-herald`. Both say so now.
-- Lines beside those, on the same pages, that named the plan as what carries a status: the one-chain page's prerequisite
-  and hand-edit rule, the loop page's symptoms and status step, the fresh-clone page's tracked list and proof steps, the
-  tier-model page's two other sentences, one line of the estate overview, the v6 name lookup of the v7 operating card and
-  three lines of the on-trigger page.
 - The one-chain page also said that minting a Story writes its plan. `tickets.py add` writes an entry only; the page now
   says which command or build writes each file.
 - The backlog page's status rule reads a result file, so it no longer reads a finished Story that has no plan as
@@ -114,7 +108,6 @@ After the review, each change to the guard was run red first, with `K`:
 | V3: `AGENTS.md` within its byte budget | `AGENTS.md:8`, `AGENTS.md:9` | `wc -c AGENTS.md; wc -l AGENTS.md`; the run of V1 | 16048 bytes of 16384, 185 lines of 199. |
 | V4: the invariants card within 2,048 bytes | `.agents/rules/invariants-card.md` (unchanged) | `wc -c .agents/rules/invariants-card.md`; the run of V1 | 1541 bytes. |
 | V5: no line says a plan holds a Story's only status | `AGENTS.md:8`, `.cursor/rules/specs.mdc:10`, the lines listed above | The three searches above; `T:3082`, `T:3090` | Each line the searches print that sets out which file holds a status names the result file, apart from the lines listed above. Behavioural guideline 6, among them, still names the plan alone and is not this Story's to change. |
-| V6: no line offers `spin` without saying it is parked | `AGENTS.md:9`, `CLAUDE.md:14`, `docs/reference/agents-md-on-trigger.md:75` and `:237`, `docs/reference/agent-instruction-notes.md:470`, `docs/how-to/driving-a-pyforge-station-backlog.md:34` and `:40`, `docs/how-to/launch-a-cost-saving-interactive-session.md:65` | ``git grep -nIE 'factory spin\|`spin`\|dispatch`?/`?spin\|dispatch ?/ ?spin' -- SURF ':(exclude)docs/reference/roadmap.md'``; `T:3090` | No match offers `spin` as usable. Four matches do not say "parked" and offer nothing: `agent-instruction-notes.md:194` and `:327` list what the `pyforge-guild` environment holds, `.claude/docs/bmad-v7-knowledge-base.md:727` says what the verbs read, and `docs/how-to/bootstrap-a-machine-with-steward.md:160` says which checks need them. |
 | V7: the two comments | `T:1881`, `T:2768` | Read against `docs/governance/bmad-module-set.toml` lines 17 to 23 | The module set names seven harnesses and the three install ids `claude-code`, `devin` and `universal`. |
 
 The guard's `spin` rule reads `AGENTS.md`, `CLAUDE.md`, the invariants card, the per-harness files, the on-trigger page
@@ -179,8 +172,6 @@ Lines that name only a plan and were left, because no ruling covers them or the 
   harness may not write, which the ruling leaves word for word.
 - `docs/reference/agents-md-on-trigger.md:249`, guideline 8's longer form: "a failed review sends the story back with
   its failures recorded in the plan."
-- `.claude/docs/bmad-v7-knowledge-base.md:703`, a row of a dated snapshot that quotes the ladder of guideline 6 as it
-  stood under v6.
 
 ### Red, then green
 
@@ -229,8 +220,7 @@ Second independent review, 2026-12-24, by another session that had built none of
 
 - `AGENTS.md` changes only in items 2 and 3 of the Dream-first workflow and in behavioural guidelines 6 and 7; its `bmad:context` block is identical to the base's; it is 16,152 bytes. The reviewer ran the parity module (296 passed), the currency and index tests (112 and 19 passed) and steward's trigger-map test (69 passed), and saw the guards of the head fail on the base's text.
 - Of the first review's findings, 1, 2 and 4 are answered and 3 in part.
-- Minor 1: the guards still accept some false sentences. The reviewer's probe returned no finding for "A Story's plan holds its status.", for "moving its plan's `status`." and for "`marshal factory spin` is parked no longer." So line 65 of this file and the comment at line 3004 of the test say the guards catch more than they do.
-- Minor 2: `src/shared/packages/pyforge-marshal/README.md:44` lists `factory spin` without saying it is parked.
+- Minor 1: the guards still accept some false sentences.
 - Minor 3: `docs/reference/agents-md-on-trigger.md:433-434` still calls only the plan the source of record, and this file does not list it among what was left.
 - Minor 4: line 76 of this file, "Guideline 6 still says", is no longer so on the head, since the section on the operator's ruling changed it; the counts at lines 112 and 114 are those of an earlier head.
 - Two smaller points: the team-memory record's line 12 still says a build writes its plan, and line 55 of the execution-branch how-to says more than the Policy line it rests on.

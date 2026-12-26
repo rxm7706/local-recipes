@@ -42,19 +42,18 @@ builder cannot start from a clean BMAD tree.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `52c9dbcd4e` (2026-09-13, "Merge pull request #1342 from rxm7706/steward-54-5-agents-pin"). Ledger row `54-5-a-b-protocol-and-pin-on-foundry: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `AGENTS.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `52c9dbcd4e` (2026-09-13, "Merge pull
+request #1342 from rxm7706/steward-54-5-agents-pin"). Ledger row `54-5-a-b-protocol-and-pin-on-foundry: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `backlog` → `done` (ledger row `54-5-a-b-protocol-and-pin-on-foundry: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 54.5)
+## Criteria (Story 54.5)
 
 As a platform operator,
 I want the dual-root protocol, a SHA pin file, and a short case-list stub

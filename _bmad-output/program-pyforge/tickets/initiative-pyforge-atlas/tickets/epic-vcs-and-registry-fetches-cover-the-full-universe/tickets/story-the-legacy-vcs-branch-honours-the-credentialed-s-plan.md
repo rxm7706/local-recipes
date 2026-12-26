@@ -10,7 +10,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-one-opt-in-switch-and-github-authenticates-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-gitlab-codeberg-and-the-eight-registries-fill-plan.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
@@ -310,7 +309,7 @@ that the rule holds by construction and not because of how kedro handles a POST.
   `~/.netrc` out. The change is to the docstring only; behaviour is unchanged. `test_credentialed_switch.py` exits 0,
   and the atlas suite, ruff and `mypy -p pyforge.atlas` exit 0 (recorded on spec-34-15's Dev Notes, the same run).
 
-## Criteria from v6 epics.md (Story 35.5)
+## Criteria (Story 35.5)
 
 As an operator who has not set `PYFORGE_ATLAS_CREDENTIALED=1`,
 I want a VCS host or registry request on the flag-off branch to carry no credential,
@@ -319,13 +318,12 @@ So that the Spec Constraint "with it unset no request carries a credential" hold
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-65 (FR-73); a fix, no new CAP • AD-2, AD-11 • EGM audit 2026-11-01 (ATL-M-D4) • operator ruling 2026-11-01 (fix the code to honour the switch; staging and production set it explicitly)
 **Flag:** none (a fix; the flag-on path behind Story 35.1's `pyforge.atlas.live_vcs_universe` does not change)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py` (`_request_kwargs`, the flag-off branch), `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_credentialed_switch.py`
-**Spec:** `planning-artifacts/specs/spec-35-5-the-legacy-vcs-branch-honours-the-credentialed-switch.md`
 **Given** with `pyforge.atlas.live_vcs_universe` off (the staging and production overlays in `src/platform/config/flag-overlays.json`), `_request_kwargs` hands the catalog `credentials` to `APIDataset` whether or not `PYFORGE_ATLAS_CREDENTIALED=1` is set, and `test_credentialed_switch.py` pins that send
 **When** a `VcsHostSeedDataset` or `RegistryUpstreamDataset` fetches on the flag-off branch
 **Then** without the switch the request carries no credential and a no-op auth keeps `~/.netrc` out; with `PYFORGE_ATLAS_CREDENTIALED=1` the flag-off branch sends the catalog credential as it does today, so a staging or production run that means the credentialed request sets the switch explicitly
 **And** a transport-fixture test fails if a flag-off request carries a credential without the switch (mutation), the two pinning tests assert the Constraint instead of the unconditional send, the flag-on path is byte-identical, and `pixi run --frozen -e pyforge-atlas pyforge-atlas-test` passes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-73` (FR-73). Restored on the evidence of `archive-v6/epics.md` line 2738: spec-pyforge-atlas CAP-65 (FR-73).
+The entry covers `ATLAS-REQ-73` (FR-73).

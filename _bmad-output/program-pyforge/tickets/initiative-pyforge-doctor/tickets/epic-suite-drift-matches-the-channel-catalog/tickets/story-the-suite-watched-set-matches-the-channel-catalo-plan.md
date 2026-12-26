@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - docs/dreams/bmad-suite-channel-product.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-suite-pipeline-s-drift-is-ambient-at-every-s/tickets/story-github-releases-unblind-the-npm-invisible-packag-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-suite-pipeline-s-drift-is-ambient-at-every-s/tickets/story-channel-and-recipe-staleness-are-ambient-finding-plan.md
 warnings: []
@@ -123,12 +122,12 @@ doctor relays ambient WARNs for installed/pinned members only.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `770672a156` (2026-09-01, "doctor: Story 19.1 manifest-driven suite drift + steward Epic 39 ledger"). Ledger row `19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-suite-drift-matches-the-channel-catalog/tickets/story-the-suite-watched-set-matches-the-channel-catalo-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-metapackage/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-metapackage/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `scripts/.spec-surface-baseline.json`, `scripts/fleet_picture.py` (+4 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `770672a156` (2026-09-01, "doctor: Story
+19.1 manifest-driven suite drift + steward Epic 39 ledger"). Ledger row
+`19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry: done`. **Verification:**
+the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
@@ -139,15 +138,15 @@ doctor relays ambient WARNs for installed/pinned members only.
 
 The sibling folder `spec-19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry/`
 held only a `.memlog.md` (topic "Story 19.1 — the suite watched set matches the channel catalog and upstream follows
-the recipe registry", last updated 2026-09-09T06:10) and no `SPEC.md`, so no Spec discovery ever read it. Doctor
+the recipe registry", last updated 2026-09-09T06:10) and no the initiative ticket, so no Spec discovery ever read it. Doctor
 Story 57.1 folds its three lines here verbatim, at scribe's request, and the folder goes (no baseline key names it):
 
 > # memlog — Story 19.1
 >
 > - (event) 2026-09-01: Story 19.1 shipped — `_manifest_suite_members`, `_resolve_upstream_latest`, `_fetch_pypi_latest_version`; rewired `_gather_suite_findings` and CORE channel/recipe drift to registry-aware upstream; 123 unit tests in `test_sources_bmad_method.py`. Depends on steward `suite-members.yaml` (DOCTOR-CAP-1).
-> - (note by claude) 2026-09-09 hygiene (post-merge follow-up pass): this memlog gained the frontmatter it never had, so `memlog.py append` accepts it. NOTE for whoever reads this next: this directory holds ONLY this memlog — it has no SPEC.md, and `chain.py::_collect_surfaces` selects spec dirs with `sd.name.startswith('spec-') and _is_file(sd / 'SPEC.md')`, so this directory is NOT discovered as a spec and nothing here is governed or drift-checked. The real Story 19.1 artifact is the FLAT sibling file `spec-19-1-....md` one level up. Left in place rather than folded/deleted: the entry below is the only record of its shape and deleting a tracked file is not this pass's call. Tracked as a follow-up.
+> - (note by claude) 2026-09-09 hygiene (post-merge follow-up pass): this memlog gained the frontmatter it never had, so `memlog.py append` accepts it. NOTE for whoever reads this next: this directory holds ONLY this memlog — it has no the initiative ticket, and `chain.py::_collect_surfaces` selects spec dirs with `sd.name.startswith('spec-') and _is_file(sd / 'the initiative ticket')`, so this directory is NOT discovered as a spec and nothing here is governed or drift-checked. The real Story 19.1 artifact is the FLAT sibling file `spec-19-1-....md` one level up. Left in place rather than folded/deleted: the entry below is the only record of its shape and deleting a tracked file is not this pass's call. Tracked as a follow-up.
 
-## Criteria from v6 epics.md (Story 19.1)
+## Criteria (Story 19.1)
 
 As a factory operator,
 I want doctor's ambient bmad-suite drift to watch every SelfExplainML channel product and resolve

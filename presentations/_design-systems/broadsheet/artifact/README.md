@@ -67,6 +67,6 @@ States are built in: hovers and pressed states come from the accent ramp, keyboa
 - `components/Buttons`, `Forms`, `Cards`, `Navigation`, `Table`, `Dialog` — a live preview and a guide each.
 - `theme.json` and `theme.md` — the parameters the system was derived from.
 
-## Not carried
+## Not in this system
 
-The Deck and Landing starter templates and their vendored scripts (`deck-stage.js`, `image-slot.js`, `support.js`, `ds-base.js`) were not carried into this system: they depend on the retired Claude Design runtime. The standalone `thumbnail.html` is replaced by the cover. Where this guide still mentions decks, slides or the landing, it is describing the system's direction, not files that ship here.
+The Deck and Landing starter templates and their scripts (`deck-stage.js`, `image-slot.js`, `support.js`, `ds-base.js`) stay in the repository, under `presentations/_design-systems/broadsheet/templates/`. The cover serves as the thumbnail. Where this guide mentions decks, slides or the landing, it describes the system's direction, not files that ship here.

@@ -10,7 +10,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py
@@ -58,7 +57,7 @@ context:
   stays without a `[challenge]` block. It is a governed path: reconcile it on the memlog of every Spec
   `spec-surface-check` names, then stamp each scoped.
 - **The contract follows the code.** The memlog events for MAR-M-Z3, MAR-M-D5 and MAR-D-C3 and the operator's decision
-  are already on `spec-pyforge-marshal` (commit `7dde4a0202`). Re-derive MARSHL-CAP-299 with `bmad-spec`: the challenger is
+  are already on `spec-pyforge-marshal` (commit `7dde4a0202`). Re-derive MARSHL-CAP-299 with `bmad-agent-po`: the challenger is
   Claude-only on the packaged claude profile (memlog deviation 3), reviewers inherit its `--model`, "session model"
   means the station's `model_tier_map` plus its adapter models, and the repo default never carries `[challenge]`. Then
   the cascade re-stamp and the scoped stamp.
@@ -93,7 +92,7 @@ Type / Effort / Deps: fix / M / —.
   renders on another station and refuses on marshal with a reason naming the frontier model; that refusal is the
   design working and stays. No catalog entry or price is added
   (`src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`).)
-- **AC5 — The contract.** MARSHL-CAP-299 is re-derived by `bmad-spec` (both self-validate passes logged);
+- **AC5 — The contract.** MARSHL-CAP-299 is re-derived by `bmad-agent-po` (both self-validate passes logged);
   `spec-surface-check`, `chain-currency-sweep-check` and `chain-completeness-check` exit 0.
 - **AC6 — Mutation.** Dropping the provider filter fails AC1's Gemini case; dropping the adapter models from
   `session_models` fails AC3's. Restore each.
@@ -111,7 +110,7 @@ Type / Effort / Deps: fix / M / —.
 
 **Never:**
 - Never ship a `[challenge]` block in the repo default or in `marshal-policy.toml`; never fall back to the author's
-  model; never hand-edit `SPEC.md`.
+  model; never hand-edit the initiative ticket.
 - A story that fails its independent review twice drops to `backlog` and the landing PR proceeds without it (operator
   ruling 2026-11-01).
 
@@ -133,7 +132,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-299 (a fix; no CAP minted)
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py`,
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`, their tests,
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml` (comment only) and the re-derived
-  `SPEC.md`; within `marshal-policy.toml` `[epic_surfaces]."113"`.
+  the initiative ticket; within `marshal-policy.toml` `[epic_surfaces]."113"`.
 - Minted 2026-11-01 by the EGM fleet audit (marshal Story 113.7); implemented in the Story 113.7 landing PR.
 
 ## Verification
@@ -150,7 +149,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-299 (a fix; no CAP minted)
 ## Auto Run Result
 
 Status: done (independent review passed 2026-11-01; see Review Triage Log)
-to the session owner's re-derive phase (`bmad-spec`, the cascade re-stamp and the scoped stamp).
+to the session owner's re-derive phase (`bmad-agent-po`, the cascade re-stamp and the scoped stamp).
 
 **The ruling (2026-11-01).** The session owner answered the Ask-first question below with option 2, under the
 operator's ruling that the challenger reads marshal's catalog filtered to Anthropic entries and is never a station's own
@@ -247,7 +246,7 @@ Before the ruling `marshal-policy.toml` was unchanged: its comment already named
 - `pixi run --frozen -e pyforge-guild spec-surface-check`: exit 0, after the memlog surface-reconcile event and before
   any stamp.
 
-**Left to the session owner (AC5).** The `bmad-spec` re-derive of MARSHL-CAP-299 from the 113.9 behaviour event, the cascade
+**Left to the session owner (AC5).** The `bmad-agent-po` re-derive of MARSHL-CAP-299 from the 113.9 behaviour event, the cascade
 re-stamp and the scoped stamp, then `chain-currency-sweep-check` and `chain-completeness-check`.
 
 ## Spec Change Log
@@ -286,7 +285,7 @@ re-stamp and the scoped stamp, then `chain-currency-sweep-check` and `chain-comp
   - AC4 (as amended): met. The comment example is `claude-fable-5-1` with the marshal caveat. `grep` finds no
     `[challenge]` table in `marshal-policy.toml` or `_bmad-output/policy-defaults.toml` (exit 1). The live test and
     the live check agree: the example refuses only on marshal, with the frontier-model reason.
-  - AC5: deferred-to-render (the `bmad-spec` re-derive of MARSHL-CAP-299, the cascade re-stamp and the scoped stamp). Before
+  - AC5: deferred-to-render (the `bmad-agent-po` re-derive of MARSHL-CAP-299, the cascade re-stamp and the scoped stamp). Before
     any stamp, `pixi run --frozen -e pyforge-guild spec-surface-check` exits 0. Its only output is a warn about
     `spec-pyforge-unifying-strategy`, which is not this story's.
   - AC6: met, re-run by me on scratch copies of the package placed first on `PYTHONPATH`. The shared tree was never
@@ -305,11 +304,11 @@ re-stamp and the scoped stamp, then `chain-currency-sweep-check` and `chain-comp
     - `scripts/lint_types.py ruff`, `ruff-format` and `mypy` each exit 0.
   - Boundaries: `provider_declaring_model` is reused, and the catalog is not parsed a second way. The challenger stays
     on the packaged claude profile. No `[challenge]` block ships. There is no author-model fallback: an empty `model`
-    refuses at render. No flag was added, and no `SPEC.md` was touched.
+    refuses at render. No flag was added, and no the initiative ticket was touched.
   - Failures: none.
 
 - 2026-11-01 — reviewer: independent session, second review. I did not write this work. I judged the committed code
-  (`origin/main..HEAD`) and the rendered `SPEC.md` against this spec, not against the Auto Run Result. **Verdict:
+  (`origin/main..HEAD`) and the rendered the initiative ticket against this spec, not against the Auto Run Result. **Verdict:
   pass**; status stays `done`.
   - AC1 holds. `render_refusals` calls `provider_declaring_model` and accepts only `CHALLENGER_PROVIDER`
     (`anthropic`). Another provider's id refuses with a reason naming the provider, and an absent id refuses.
@@ -373,7 +372,7 @@ re-stamp and the scoped stamp, then `chain-currency-sweep-check` and `chain-comp
       `test_challenge_harness.py`) exits 0 (158 passed). Each mutant was restored, and `git status` shows the live
       package untouched.
 
-## Criteria from v6 epics.md (Story 113.9)
+## Criteria (Story 113.9)
 
 As a station that opts into the challenger,
 I want `[challenge].model` checked against marshal's own `model_cost_catalog`, Anthropic entries only, for every `--project`, and compared after alias normalisation with every model the station runs,
@@ -381,14 +380,13 @@ So that the render never passes a model the claude profile cannot launch, never 
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-299 (FR-241); a fix, no new CAP; AD-10, AD-19, AD-35 • EGM audit 2026-11-01 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, cluster MAR-CL5: MAR-M-Z3, MAR-M-D5, MAR-D-C3) • operator ruling 2026-11-01: marshal's own `model_cost_catalog` for every `--project`, filtered to Anthropic entries; implemented in the Story 113.7 landing PR
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the `[challenge]` block is read only while Story 113.2's `pyforge.marshal.egm_policy_block` is on)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (`render_refusals`, `_cataloged_models`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/model_cost.py` (`provider_declaring_model`, reused), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`session_models`, `challenge_config`, `readiness_for_dispatch`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (passes the run's resolved launch model to the readiness hook), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml` (`[model_list]` aliases, read), `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_core.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml` (the `[challenge]` comment example only; no block), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-spec`, never by hand)
-**Spec:** `planning-artifacts/specs/spec-113-9-the-challenger-model-is-a-claude-entry-of-marshal-s-own-catalog.md`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py` (`render_refusals`, `_cataloged_models`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/model_cost.py` (`provider_declaring_model`, reused), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`session_models`, `challenge_config`, `readiness_for_dispatch`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (passes the run's resolved launch model to the readiness hook), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml` (`[model_list]` aliases, read), `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_core.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml` (the `[challenge]` comment example only; no block), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-agent-po`, never by hand)
 **Given** `03a7aff5d9`, where `_cataloged_models` and `render_refusals` (`core/challenge.py:172-200`) accept any provider's catalog id from the `--project` station's own policy (only marshal's declares a catalog, so the other seven refuse), the claude profile passes the id verbatim to `--model`, `session_models` (`cli/challenge.py:152-164`) reads only `model_tier_map`, no alias is normalised, and the `marshal-policy.toml` comment example (`:1014`) names `claude-fable-5-1`, marshal's own frontier dev and review model
 **When** the story lands
 **Then** the render reads marshal's own `model_cost_catalog` for every `--project` and accepts only an id for which `provider_declaring_model(catalog, model)` (`core/model_cost.py:95`) is `anthropic`, refusing any other with the usage code and a reason; the id is checked against the claude profile's `[model_list]` aliases and normalised before the same-model check; `session_models` adds the `[adapter]` and `[adapter.review]` models to `model_tier_map`'s; the dispatch readiness hook compares against the run's resolved launch model; the `marshal-policy.toml` example names `sonnet-5`
 **And** a Gemini or OpenAI catalog id, an id absent from the catalog, an alias of a station model and the station's own frontier model each refuse at render in `test_challenge_core.py`, and a non-marshal `--project` with an Anthropic id renders; the repo default still carries no `[challenge]` block; MARSHL-CAP-299 is re-derived (the challenger is Claude-only on the packaged claude profile, reviewers inherit its `--model`, "session model" means the station's `model_tier_map` plus its adapter models, the repo default never carries `[challenge]`) with the cascade re-stamp and a scoped stamp for every Spec `spec-surface-check` names; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-241` (FR-241). Restored: `MARSHL-REQ-241` from `archive-v6/epics.md` line 11335 (Story 113.9's `**FR/AD:**` line: `FR-241`).
+The entry covers `MARSHL-REQ-241` (FR-241).

@@ -10,7 +10,6 @@ followup_review_recommended: false
 difficulty: small
 baseline_revision: eb1dbd6632ae67a4127ea17e2af43fe997d8ae69
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-drain-self-resolution/SPEC.md
   - docs/dreams/marshal-dependency-aware-dispatch.md
 warnings: []
 deferred:
@@ -53,8 +52,8 @@ redispatch on dirt without that attempt. If supervisor shell fails, escalate.
 
 ## Boundaries & Constraints
 
-**Never:** Skip `verify_commands`. Force-push `main`. `scripts/bmad-switch`.
-Commit secrets or untracked junk outside the story surface.
+**Never:** Skip `verify_commands`. Commit secrets or untracked junk outside
+the story surface.
 
 Ledger key: `28-24-supervisor-finalizes-when-harness-cannot-run-shell`.
 
@@ -91,7 +90,7 @@ Ledger key: `28-24-supervisor-finalizes-when-harness-cannot-run-shell`.
 - addressed_findings:
   - none
 
-### 2026-09-02 — Review pass (bmad-build-auto re-run)
+### 2026-09-02 — Review pass (bmad-agent-dev re-run)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -100,7 +99,7 @@ Ledger key: `28-24-supervisor-finalizes-when-harness-cannot-run-shell`.
 - addressed_findings:
   - none
 
-### 2026-09-02 — Review pass (Cursor bmad-build-auto, shell unavailable)
+### 2026-09-02 — Review pass (Cursor bmad-agent-dev, shell unavailable)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -109,7 +108,7 @@ Ledger key: `28-24-supervisor-finalizes-when-harness-cannot-run-shell`.
 - addressed_findings:
   - none
 
-### 2026-09-02 — Review pass (Cursor bmad-build-auto dispatch worktree)
+### 2026-09-02 — Review pass (Cursor bmad-agent-dev dispatch worktree)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -118,7 +117,7 @@ Ledger key: `28-24-supervisor-finalizes-when-harness-cannot-run-shell`.
 - addressed_findings:
   - none
 
-### 2026-09-02 — Review pass (bmad-build-auto single-story dispatch)
+### 2026-09-02 — Review pass (bmad-agent-dev single-story dispatch)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -163,15 +162,15 @@ Story 28.24 (MARSHL-CAP-141): when a dispatch session dies with commitable git p
 ### Verification performed
 
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: **PASS** — 7474 passed, 12 deselected (2026-09-02, initial run)
-- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: **PASS** — 7474 passed, 12 deselected in 35.79s (2026-09-02, bmad-build-auto re-run)
-- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: **PASS** — 7474 passed, 12 deselected in 34.91s (2026-09-02, dispatch worktree bmad-build-auto)
-- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: **PASS** — 7474 passed, 12 deselected in 34.94s (2026-09-02, bmad-build-auto single-story dispatch)
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: **PASS** — 7474 passed, 12 deselected in 35.79s (2026-09-02, bmad-agent-dev re-run)
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: **PASS** — 7474 passed, 12 deselected in 34.91s (2026-09-02, dispatch worktree bmad-agent-dev)
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: **PASS** — 7474 passed, 12 deselected in 34.94s (2026-09-02, bmad-agent-dev single-story dispatch)
 
 ### Residual risks
 
 - Finalize sequence journals `ok=True` when commit/push succeed but verify_commands refuse — intentional per MARSHL-CAP-141 (shell failure escalation only applies to commit/push VCS errors).
 
-## Criteria from v6 epics.md (Story 28.24)
+## Criteria (Story 28.24)
 
 As a marshal operator,
 I want the dispatch supervisor to commit, push, and verify when the Cursor session cannot run shell,

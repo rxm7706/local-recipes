@@ -20,7 +20,7 @@ to follow before the PR that empties it (doctor Story 37.1). Atlas's factory-sta
 CAP and registers no FR for this story: the CAP is the Guild Spec's, enumerated here and in that Spec's `.memlog.md`, as
 doctor's relay epics do. **HARD boundaries:**
 - No file moves in this story.
-- The page's other sources (the build stamp, `sprint-status.yaml`, `epics.md`) are unchanged.
+- The page's other sources (the build stamp, `tickets.toml`, `tickets.toml`) are unchanged.
 - No dataset is added to the catalog.
 
 Steward Epic 77, herald Epic 34 and marshal Epic 76 carry the other readers. The story is a `chore`.
@@ -35,4 +35,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 26` (ledger key `epic-26`: done).

@@ -1,7 +1,7 @@
 """The credentialed-parity-run comparator (Story B4, AC-1/AC-2).
 
 Compares the Kedro Parquet outputs of the legacy-surface (Q1) views against the
-legacy ``cf_atlas.db`` tables and reports row-count + value drift per view,
+legacy ``conda_forge_atlas.db`` tables and reports row-count + value drift per view,
 emitting a ``ParityEvidenceRecord`` for each.
 
 Two modes:
@@ -14,7 +14,7 @@ Two modes:
   run is NOT evidence of legacy parity (PARITY_NOTES.md).
 - **CREDENTIALED** (``legacy_db=<path>`` + a ``kedro_frame_provider``) — the
   ATTENDED wave-boundary event (AD-19). Reads ``SELECT * FROM <view>`` from the
-  real read-only ``cf_atlas.db`` and diffs against the caller-composed Kedro
+  real read-only ``conda_forge_atlas.db`` and diffs against the caller-composed Kedro
   frame. The per-view Kedro composition (join keys, the actionable filter) is
   finalized against the real schema at the event (DW-B4) — hence the provider is
   caller-supplied, never defaulted.
@@ -151,7 +151,7 @@ def run_parity(
             )
         return records
 
-    # CREDENTIALED MODE — attended, real cf_atlas.db.
+    # CREDENTIALED MODE — attended, real conda_forge_atlas.db.
     if kedro_frame_provider is None:
         raise ValueError(
             "credentialed mode requires a kedro_frame_provider that composes each "
@@ -183,7 +183,7 @@ def run_parity(
 def build_synthetic_legacy_db(conn: sqlite3.Connection) -> None:
     """Create the 5 legacy-surface views as tables with synthetic rows in a
     caller-supplied SQLite connection — for exercising CREDENTIALED mode WITHOUT
-    a real ``cf_atlas.db`` (tests only). Each view's synthetic legacy frame equals
+    a real ``conda_forge_atlas.db`` (tests only). Each view's synthetic legacy frame equals
     its ``_synthetic_pair`` legacy side so a matching synthetic provider yields
     zero material drift."""
     for v in LEGACY_SURFACE_VIEWS:

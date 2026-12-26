@@ -8,7 +8,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred:
   - summary: >-
@@ -122,8 +121,7 @@ Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` co
     `str.replace` to that renderer.
 - 2026-10-04, post-landing re-review of the send-back fix (a22a7dd4c3): it found one regression that had reached main with #1818. The LOW-3 one-spelling refusal broke `tests/unit/test_seed_verbs_check.py::test_referenced_entries_are_never_reported_absent`, whose `referenced` entry path is a URL (`//` reads as an empty segment). Hotfix: `_require_repo_relative_path(..., one_spelling=...)` applies the `.` / empty-segment refusal only to non-`referenced` entries, the same exclusion the one-owner rule makes; the absolute and `..` refusals still apply to every entry. Tests: `test_a_referenced_entry_keeps_any_spelling_of_its_path` (url, dot, empty) and `test_a_referenced_entry_still_refuses_a_parent_segment`. Every `test_seed_*` file passes (1936). The rest of the re-review held: MEDIUM-1 and LOW-2/3/4 fixed, mutants M3u, M7 and M15–M17 killed.
 
-## Criteria from v6 epics.md (Story 86.1)
+## Criteria (Story 86.1)
 
 **Type:** fix • **Effort:** M • **Deps:** — • **Closes:** DW-FU-11-4, DW-FU-7-4-4, DW-FU-7-5-2 •
 **Surface:** src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/** (verbs/adopt.py, verbs/update.py, model/manifest.py, model/artifact.py) and seed tests
-**Spec:** `planning-artifacts/specs/spec-86-1-seed-honours-recorded-skips-refuses-shared-manifest-paths-and-pins-directory-entries.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

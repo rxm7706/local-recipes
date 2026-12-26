@@ -12,10 +12,9 @@ followup_review_recommended: false
 declared_low_risk: false
 surface:
   - 'src/shared/packages/pyforge-atlas/**'
-  - '_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - docs/dreams/pyforge-atlas.md
 warnings: []
@@ -94,13 +93,13 @@ Ledger key: `53-3-atlas-s-comments-cite-the-test-layout-and-the-specs-that-exist
 
 - 2026-11-25: reproduction on the unchanged tree: `git grep -c "tests/catalog\|tests/parity\|spec §"` counts 89 hits in 50 files under the package; AC1 exits 1 with 38 of 48 cited test paths unresolved. A wider scan (every `tests/<x>` citation whose first segment is not in today's layout) finds 98 across `src/`, `conf/`, `tools/` and `tests/`.
 - 2026-11-25: finding: the gate's fingerprint (`scripts/coverage_gate.py` `ast_fingerprint`) drops every docstring as well as every import, so a docstring-only edit is not a touched module. Every docstring citation was therefore changed; no module's docstrings were left, and no module is listed.
-- 2026-11-25: change: 71 files (3 `conf/base/*.yml`, 33 under `src/pyforge/atlas/`, 33 test modules, `tests/unit/parity/PARITY_NOTES.md`, `tools/lasuite_bringup.py`), 135 citations. Each old test path now names the path `git ls-files` has (all under `tests/unit/` except `tests/integration/dashboard/conftest.py` and `test_dashboard_e2e.py`); the six cited `::test` functions exist. Each `spec § n` names `archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md` (sections 3.3, 3.4, 4.5, 5.1, 5.2, 5.4, 5.5, 5.9, 9, 11, 12, 13.1 and FR-3, FR-20, FR-21 are in the file), and `docs/specs/trendshift-conda-forge.md` gains its `archive/` prefix. Two comments cited the repository root's `tests/packaging/test_dependency_completeness.py`, which exists but not under the package; they now name the test and the root folder in words, so AC1's package-relative check holds.
+- 2026-11-25: change: 71 files (3 `conf/base/*.yml`, 33 under `src/pyforge/atlas/`, 33 test modules, `tests/unit/parity/PARITY_NOTES.md`, `tools/lasuite_bringup.py`), 135 citations. Each old test path now names the path `git ls-files` has (all under `tests/unit/` except `tests/integration/dashboard/conftest.py` and `test_dashboard_e2e.py`); the six cited `::test` functions exist. Two comments cited the repository root's `tests/packaging/test_dependency_completeness.py`, which exists but not under the package; they now name the test and the root folder in words, so AC1's package-relative check holds.
 - 2026-11-25: left, because each is a string literal and changing it changes a statement: `parity/legacy_surface.py` lines 64 and 74 (`scope_note=` values holding `spec §3.3`), `tests/unit/catalog/test_catalog_resolution.py` line 59 (an assertion message holding `tests/catalog/conftest.py`), `tests/unit/orchestration/conftest.py` line 96 and `tests/unit/test_admission.py` line 354 (the generated stub's text holding `tests/orchestration/conftest.py`). After the sweep the row's grep counts 3 hits in 2 files, all among these.
 - 2026-11-25: no statement changed: for all 71 files' Python modules the AST with docstrings stripped equals `git show HEAD:<file>`, except the three files Story 53.2 changes (`observability.py` and its two test modules). Working-tree coverage gate over the AST-changed files: one touched module, `pyforge.atlas.observability` (Story 53.2's), exit 0. `lint-types` for pyforge-atlas: ruff, ruff-format and mypy ok.
 - 2026-11-25: AC1 exit 0 (46 cited paths, 0 unresolved); AC2 exit 0 (as written it diffs `origin/main...HEAD` and sees no uncommitted file, so the working-tree run above is the verdict that counts until the commit); AC3 exit 0 (2995 passed, 27 skipped; 53 passed, 5 skipped). `pyforge-atlas-live-test` exit 0 (341, 164 and 103 passed).
 - 2026-11-25: closed. Implemented, independently reviewed against this spec (a read-only reviewer over the whole diff), its findings applied; the deferred-work row or rows are closed in their ledgers by the session lead, and the full local `pr-preflight` gates the PR that lands it (branch `named-blocker-rows-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 53.3)
+## Criteria (Story 53.3)
 
 As a reader who follows a comment in the atlas package to a test or a spec section,
 I want each cited test path and spec section to be one that exists,
@@ -109,7 +108,6 @@ So that a citation leads somewhere.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-73 (the package says what the tree has; realized, no text change); reads spec-pyforge-steward:STEWRD-CAP-175 (the touched-module coverage floor counts an AST change; no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: comments and docstrings name paths that exist)
 **Surface:** `src/shared/packages/pyforge-atlas/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-53-3-atlas-s-comments-cite-the-test-layout-and-the-specs-that-exist.md`
 **Given** `DW-atlas-46-1-1` reports comments and docstrings in the atlas package that cite the pre-`tests/unit/` test layout and section numbers of an archived intake spec
 **When** every `#` comment and config citation is corrected, and each docstring citation is corrected wherever the touched-module coverage floor still holds
 **Then** each remaining test-path citation under the package resolves with `git ls-files`, each spec citation names a file that exists, and atlas's coverage gate passes on the branch
