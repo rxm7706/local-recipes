@@ -4,7 +4,7 @@ type: story
 parent: epic-every-marshal-requirement-derives-from-a-capabil
 after: ['108.1']
 hitl: false
-v6_type: chore
+build_type: chore
 v6_status: backlog
 created: '2026-10-26'
 review_loop_iteration: 0

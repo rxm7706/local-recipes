@@ -804,6 +804,18 @@ def test_each_live_row_is_the_story_the_gate_judges_for_a_keyed_entry():
     assert [rel for rel in flag_rule.read_baseline()["specs"] if rel not in keyed] == []
 
 
+def test_each_live_keyed_story_judged_from_its_story_file_states_its_build_type():
+    """A keyed Story's build type decides its scope (`in_scope`), and its Story file's `type` is its ticket's kind. One
+    that states no build type would leave the rule's scope and no finding would say so."""
+    silent = []
+    for subject in flag_gate_check.subjects(REPO_ROOT):
+        frontmatter, _why = flag_rule.read_frontmatter(subject.rel, repo_root=REPO_ROOT)
+        judged_as_a_kind = frontmatter is not None and frontmatter.get("type") in flag_rule.V7_KINDS
+        if subject.v6_key and judged_as_a_kind and not frontmatter.get(flag_rule.BUILD_TYPE_FIELD):
+            silent.append(subject.rel)
+    assert silent == []
+
+
 def test_the_reference_pages_yaml_examples_classify_as_written(tmp_path: Path):
     page = (REPO_ROOT / "docs/reference/story-spec-flag-block.md").read_text(
         encoding="utf-8"

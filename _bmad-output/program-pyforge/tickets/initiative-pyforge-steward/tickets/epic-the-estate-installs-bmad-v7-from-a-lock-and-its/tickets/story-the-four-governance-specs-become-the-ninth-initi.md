@@ -4,7 +4,7 @@ type: story
 parent: epic-the-estate-installs-bmad-v7-from-a-lock-and-its
 after: ['164.4']
 hitl: false
-v6_type: chore
+build_type: chore
 v6_status: in-review
 created: '2026-12-12'
 story: 164-10-the-four-governance-specs-become-the-ninth-initiative

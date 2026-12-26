@@ -472,7 +472,6 @@ jobs:
             scripts/fleet_scan.py
             scripts/index_freshness_check.py
             scripts/missing_preserve_check.py
-            scripts/promote_sprint_status.py
             scripts/spec_surface_check.py
             scripts/spec_surface_reconcile.py
             src
@@ -499,8 +498,6 @@ jobs:
             _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
             _bmad/scripts/resolve_customization.py
             _bmad/skf
-            archive/docs/specs/feedstock-failure-remediation.md
-            archive/docs/specs/feedstock-platform-expansion.md
             docs/how-to/feedstock-failure-remediation.md
             docs/how-to/feedstock-platform-expansion.md
             docs/reference/agent-instruction-notes.md
@@ -543,7 +540,6 @@ jobs:
             _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml
             _bmad/custom/config.toml
             _bmad/scripts/resolve_customization.py
-            archive/docs/intake/sentinel
             docs/dreams/README.md
             docs/foundry/capability-id-map.yaml
             docs/governance
@@ -612,8 +608,6 @@ jobs:
             _bmad-output/program-pyforge
             '_bmad-output/projects/*/.bmad-config.toml'
             '_bmad-output/projects/*/README.md'
-            archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/SPEC.md
-            archive/docs/dreams/build-league-scorecard.md
             docs-site/scripts
             docs-site/src/lib
             docs/404.md

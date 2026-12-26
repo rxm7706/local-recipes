@@ -924,7 +924,7 @@ def test_real_roster_protected_refs_shape() -> None:
     assert by_ref["refs/tags/preserve/"]["kind"] == "preserve-tag"
     assert by_ref["refs/tags/archive/"]["kind"] == "archive-tag"
     assert by_ref["refs/tags/rescue/"]["kind"] == "legacy"
-    # Story 165.9 (STEWRD-CAP-199; operator ruling 2026-12-07 (at)): the tag on main at the last v6 commit, one exact
+    # Story 165.9 (STEWRD-CAP-199; operator ruling 2026-12-07 (at)): the pre-bmad-v7 tag on main, one exact
     # ref (no trailing slash), never moved or deleted.
     assert by_ref["refs/tags/pre-bmad-v7"]["kind"] == "cutover-tag"
     assert by_ref["refs/tags/pre-bmad-v7"]["rules"] == [
