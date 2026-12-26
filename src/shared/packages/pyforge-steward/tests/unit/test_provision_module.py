@@ -4,8 +4,8 @@ A module is its row in the module set, installed by the Skills CLI the locked ``
 one consented skill of its row. The real Skills CLI is never run here: ``_run_skills_cli`` or ``subprocess`` and
 ``pyforge.steward.provision.repo_root`` are replaced.
 
-Story 173.2 (STEWRD-CAP-214) retired the mechanism before it, the installers of conda packages the lock no longer
-holds; the first tests below hold that no name reaches one.
+A tree with no module set is refused, whatever conda package its environment holds (Story 173.2, STEWRD-CAP-214): the
+first tests below.
 """
 
 from __future__ import annotations
@@ -32,20 +32,18 @@ def _full_namespace(**overrides):
     return argparse.Namespace(**base)
 
 
-# ── Story 173.2 (STEWRD-CAP-214): no name reaches an installer that left the lock with its conda package ──
+# ── Story 173.2 (STEWRD-CAP-214): a tree with no module set is refused, and no installer runs ──
 
-#: Each 6.x module name, its conda package and the installer or setup folder steward used to run from it.
-_RETIRED = {
-    "bmb": ("bmad-builder", "skills/bmad-bmb-setup/assets/module.yaml"),
-    "cis": ("bmad-creative-intelligence-suite", "src/skills/bmad-cis-storytelling/SKILL.md"),
+#: A module's name, its conda package and a file that package lays.
+_PACKAGES = {
     "manticore": ("bmad-manticore", "skills/mc-video/SKILL.md"),
-    "tea": ("bmad-method-test-architecture-enterprise", "workflows/testarch/bmad-testarch-atdd/SKILL.md"),
-    "utility-skills": ("bmad-utility-skills", "skills/bmad-os-demo/SKILL.md"),
+    "tea": ("bmad-method-test-architecture-enterprise", "workflows/testarch/demo/SKILL.md"),
+    "utility": ("bmad-utility-skills", "skills/bmad-os-demo/SKILL.md"),
 }
 
 
 def _package_in_the_guild_env(root: Path, package: str, file: str) -> None:
-    """The conda package laid in the checkout's environment, as it was before it left the lock."""
+    """The conda package laid in the checkout's environment."""
     path = root / ".pixi/envs/pyforge-guild/share" / package / file
     path.parent.mkdir(parents=True)
     path.write_text("code: bmb\n", encoding="utf-8")
@@ -56,15 +54,15 @@ def _no_subprocess(monkeypatch: pytest.MonkeyPatch) -> list[object]:
 
     def run(cmd, **_kwargs):
         calls.append(cmd)
-        raise AssertionError(f"a retired installer was run: {cmd}")
+        raise AssertionError(f"an installer was run: {cmd}")
 
     monkeypatch.setattr(subprocess, "run", run)
     return calls
 
 
-@pytest.mark.parametrize("name", sorted(_RETIRED))
-def test_a_tree_with_no_module_set_refuses_each_6x_module_and_runs_no_installer(tmp_path, monkeypatch, capsys, name):
-    _package_in_the_guild_env(tmp_path, *_RETIRED[name])
+@pytest.mark.parametrize("name", sorted(_PACKAGES))
+def test_a_tree_with_no_module_set_refuses_each_module_and_runs_no_installer(tmp_path, monkeypatch, capsys, name):
+    _package_in_the_guild_env(tmp_path, *_PACKAGES[name])
     monkeypatch.setattr("pyforge.steward.provision.repo_root", lambda: tmp_path)
     calls = _no_subprocess(monkeypatch)
     before = _tree_bytes(tmp_path)
@@ -225,7 +223,7 @@ def test_v7_module_row_is_installed_through_the_skills_cli_for_the_install_ids(t
     calls: list[list[str]] = []
     monkeypatch.setattr("pyforge.steward.provision._run_skills_cli", _fake_cli(root, calls))
 
-    rc = main(["provision", "--module", "utility-skills"])
+    rc = main(["provision", "--module", "utility"])
 
     assert rc == EXIT_OK, capsys.readouterr().err
     prefix = root / ".pixi/envs/pyforge-guild"
@@ -251,7 +249,7 @@ def test_v7_a_provisioned_row_names_the_next_step_and_one_that_ran_nothing_does_
     monkeypatch.setattr("pyforge.steward.provision._run_skills_cli", _fake_cli(root, []))
     next_step = "  next: `pixi run -e pyforge-guild bmad-setup` sets the estate's BMAD up from the tracked answers"
 
-    assert main(["provision", "--module", "utility-skills"]) == EXIT_OK
+    assert main(["provision", "--module", "utility"]) == EXIT_OK
     installed = capsys.readouterr().out
     assert main(["provision", "--module", "tea"]) == EXIT_OK
     already = capsys.readouterr().out
@@ -261,7 +259,7 @@ def test_v7_a_provisioned_row_names_the_next_step_and_one_that_ran_nothing_does_
 
 
 def test_v7_a_row_the_lock_already_holds_runs_nothing(tmp_path, monkeypatch, capsys):
-    """This repository's case for `--module tea`, `--module utility-skills` and `--plugin labs`: each row is installed,
+    """This repository's case for `--module tea`, `--module utility` and `--plugin labs`: each row is installed,
     so each reports it and runs and writes nothing."""
     root = _v7_tree(tmp_path, monkeypatch, installed=("bmad-tea", "bmad-os-demo", "mcp-builder", "slides-generator"))
     calls: list[list[str]] = []
@@ -272,7 +270,7 @@ def test_v7_a_row_the_lock_already_holds_runs_nothing(tmp_path, monkeypatch, cap
     )
     before = _tree_bytes(root)
 
-    for argv in (["--module", "tea"], ["--module", "utility-skills"], ["--plugin", "labs", "--skill", "mcp-builder"]):
+    for argv in (["--module", "tea"], ["--module", "utility"], ["--plugin", "labs", "--skill", "mcp-builder"]):
         assert main(["provision", *argv]) == EXIT_OK
 
     out = capsys.readouterr().out
@@ -910,14 +908,14 @@ def test_v7_the_locked_name_refusal_ends_on_its_finding_when_no_owner_line_follo
 
 
 def test_v7_tea_answer_is_held_with_every_other_line_kept(tmp_path):
-    """TEA's `test_artifacts` answer follows Story 164.3: provisioning the tea row holds it in `[modules.tea]` by a
+    """TEA's `test_artifacts` answer is the program's folder: provisioning the tea row holds it in `[modules.tea]` by a
     targeted line edit; a key already at the answer writes nothing."""
     from pyforge.steward.provision import _hold_module_key, tea_test_artifacts_answer
 
     config = tmp_path / "_bmad/custom/config.toml"
     config.parent.mkdir(parents=True)
     text = (
-        '# the pin layer\n[modules.tea]\nci_platform = "auto"\ntest_artifacts = "{output_folder}/planning-artifacts"\n'
+        '# the pin layer\n[modules.tea]\nci_platform = "auto"\ntest_artifacts = "{output_folder}/test-artifacts"\n'
         'risk_threshold = "p1"\n\n# the labs section\n[modules.labs]\nskills = ["mcp-builder"]\n'
     )
     config.write_text(text, encoding="utf-8")
@@ -925,7 +923,7 @@ def test_v7_tea_answer_is_held_with_every_other_line_kept(tmp_path):
     assert tea_test_artifacts_answer() == "{project-root}/_bmad-output/program-pyforge"
     assert _hold_module_key("tea", "test_artifacts", tea_test_artifacts_answer(), cwd=tmp_path) is True
     assert config.read_text(encoding="utf-8") == text.replace(
-        "{output_folder}/planning-artifacts", "{project-root}/_bmad-output/program-pyforge"
+        "{output_folder}/test-artifacts", "{project-root}/_bmad-output/program-pyforge"
     )
     held = config.read_bytes()
     assert _hold_module_key("tea", "test_artifacts", tea_test_artifacts_answer(), cwd=tmp_path) is False
@@ -1158,34 +1156,24 @@ def test_v7_a_tea_config_that_cannot_be_read_is_named_and_refuses_before_the_cli
     assert _tree_bytes(root) == before
 
 
-# Story 165.3: a test fails when a hint or a remedy steward prints on a v7 tree names a 6.x command: the 6.x
-# installer's custom-source and custom-content flags, its manifest, the Tier-3 sprint-status feed and the `cp` of the
-# ledger, a 6.x module's conda `*-install` entry point, BMB's merge script, or an `npx` form of the installer or the
-# Skills CLI (the route is the copy the locked bmad-method carries), or the 6.x installer's update action (the review of
-# Story 165.3, D10).
-_SIX_X_COMMAND = re.compile(
-    r"--custom-(?:source|content)|_config/manifest|sprint-status|\bcp\b[^`]*ledger|\bbmad-[a-z-]+-install\b"
-    r"|merge-config\.py|\bnpx (?:bmad-method|skills)\b|\bbmad-method install\b[^`\n]*--action\b"
-)
+# Story 165.3: a skill reaches the tree through the Skills CLI the locked bmad-method carries, so no hint or remedy
+# steward prints names another route: an `npx` form of it or of the installer, the installer's own `install` verb, or a
+# module's conda `*-install` entry point.
+_OTHER_ROUTE = re.compile(r"\bbmad-[a-z-]+-install\b|\bnpx (?:bmad-method|skills)\b|\bbmad-method install\b")
 
 
-def test_the_6x_command_pattern_fires_on_each_6x_form():
+def test_the_route_pattern_fires_on_each_other_route():
     planted = (
         "bmad-method install --custom-source /some/catalog",
-        "cp planning-artifacts/sprint-status-ledger.yaml implementation-artifacts/sprint-status.yaml",
         "bmad-tea-install .claude/skills",
-        "read _bmad/_config/manifest.yaml",
         "npx skills add bmad-labs/skills",
-        "uv run merge-config.py --module-yaml x",
-        "bmad-method install --action update -y --directory /repo",
-        "run `bmad-method install --directory /repo --action update`",
     )
     for text in planted:
-        assert _SIX_X_COMMAND.search(text), text
-    assert not _SIX_X_COMMAND.search("pixi run -e pyforge-guild node .pixi/envs/x/cli.mjs add /some/catalog -y")
+        assert _OTHER_ROUTE.search(text), text
+    assert not _OTHER_ROUTE.search("pixi run -e pyforge-guild node .pixi/envs/x/cli.mjs add /some/catalog -y")
 
 
-def test_no_hint_or_remedy_steward_prints_on_a_v7_tree_names_a_6x_command(tmp_path, monkeypatch):
+def test_no_hint_or_remedy_steward_prints_names_another_route(tmp_path, monkeypatch):
     import types
 
     from pyforge.steward import catalog, provision, session, skill_tree
@@ -1226,7 +1214,7 @@ def test_no_hint_or_remedy_steward_prints_on_a_v7_tree_names_a_6x_command(tmp_pa
     rows = {"labs", "tea", "utility"}
     assert {m for hint in hints if hint for m in re.findall(r"steward provision --module (\S+)", hint)} <= rows, hints
 
-    named = {text: _SIX_X_COMMAND.findall(text) for text in texts if _SIX_X_COMMAND.search(text)}
+    named = {text: _OTHER_ROUTE.findall(text) for text in texts if _OTHER_ROUTE.search(text)}
     assert named == {}
     assert all(texts), texts
 

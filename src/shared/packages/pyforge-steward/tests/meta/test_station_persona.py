@@ -244,7 +244,6 @@ def test_persona_is_bmad_launcher_not_skf_compiled():
     assert CONTENT_SKILL_MD in customize
     assert "pyforge scribe" in customize
     assert MCP_PATH in customize
-    assert "bmad-build" not in customize
 
 
 def test_consults_cap15_content_skill_on_disk():

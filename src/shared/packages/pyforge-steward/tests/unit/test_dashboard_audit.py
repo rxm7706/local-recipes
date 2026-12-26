@@ -795,7 +795,7 @@ def test_the_shipped_migration_matches_the_model():
     # for the two rename questions -- `ask_rename`/`ask_rename_model` are the
     # only questioner methods without a `if not self.dry_run` guard. Renaming
     # a field therefore made this test print
-    # "Was auditentry.actor renamed to ...? [y/N]" and die with
+    # its rename question and die with
     # `OSError: pytest: reading from stdin while output is captured`,
     # bypassing the `except SystemExit` branch and the message below
     # entirely -- reproduced by execution. Non-interactively Django answers

@@ -1,9 +1,8 @@
 """Steward's ``suite`` duty — bmad-suite channel pipeline truth (Epic 15 / CAP-21).
 
-Story 15.1: one command reports, for each active suite package (six since the
-move to BMAD v7, Story 164.6; 13 before), upstream latest (npm and/or GitHub per
-package class), recipe version, SelfExplainML channel version, installed
-version, and wired-or-not — with drift named per stage. Every probe is fail-open: one failure never aborts the whole report.
+Story 15.1: one command reports, for each of the six active suite packages
+(Story 164.6), upstream latest (npm and/or GitHub per package class), recipe
+version, SelfExplainML channel version, installed version, and wired-or-not — with drift named per stage. Every probe is fail-open: one failure never aborts the whole report.
 
 Consumes the same probe shapes doctor already uses (npm registry, GitHub
 releases/tags, ``recipe.yaml`` parse, ``api.anaconda.org``, conda-meta /
@@ -37,7 +36,6 @@ from pyforge.core import planning_store
 
 from .interfaces import DutyResult
 from .provision import (
-    _V6_MODULE_NAMES,
     applied_core_version,
     install_record_states,
     module_install_states,
@@ -58,9 +56,9 @@ _USER_AGENT = "pyforge-steward/suite-pipeline-truth"
 
 # The Dream / install-matrix roster — the operator's 13 rows, never derived from
 # pixi pins (skill-forge has no pin; doctor's watched set is a different cut).
-# Story 164.6: seven rows are `deprecated` since the move to BMAD v7 (operator
-# rulings 2026-12-07 (aq) and (ar); the second 2026-12-06 Dream entry's (b)),
-# mirroring recipes/bmad-suite/suite-members.yaml; six stay active.
+# Story 164.6: seven rows are `deprecated` (operator rulings 2026-12-07 (aq) and
+# (ar); the second 2026-12-06 Dream entry's (b)), mirroring
+# recipes/bmad-suite/suite-members.yaml; six are active.
 BASELINE_ID_2026_08_22 = "2026-08-22-research-matrix"
 
 
@@ -97,8 +95,7 @@ INSTALL_CLASS_STUDIO_MODULE = "studio-module"
 _PYFORGE_STUDIO_ROOT_ENV = "PYFORGE_STUDIO_ROOT"
 _PYFORGE_STUDIO_ROOT_DEFAULT = "~/pyforge-studio"
 
-#: The steward Spec's companions, where the fold (Story 164.4) left them: the initiative's ``pyforge-steward/``
-#: folder, reached through the resolver (Story 165.5).
+#: The steward Spec's companions: the initiative's ``pyforge-steward/`` folder, reached through the resolver (Story 165.5).
 SPEC_COMPANIONS_REL = planning_store.initiative_dir(Path(), "steward") / "pyforge-steward"
 INSTALL_CLASS_PLAYBOOK_REL = (SPEC_COMPANIONS_REL / "install-class-playbook.md").as_posix()
 INSTALL_MATRIX_REL = (SPEC_COMPANIONS_REL / "install-matrix.md").as_posix()
@@ -127,14 +124,12 @@ class SuitePackageDef:
     wire_policy: str = "census"  # census | skip | n/a
     wire_bmad_dirs: tuple[str, ...] = ()
     wire_skill_prefixes: tuple[str, ...] = ()
-    wire_skill_names: tuple[str, ...] = ()
-    # Story 46.9: ALL of these must be present (vs. wire_skill_names's ANY).
+    # Story 46.9: ALL of these must be present, and they are the row's one signal.
     wire_skill_names_all: tuple[str, ...] = ()
-    wire_bmad_config_keys: tuple[str, ...] = ()
     install_class: str = INSTALL_CLASS_MODULE
     wire_pixi_task: str | None = None  # vscode-extension class: pixi task name
     cli_bin: str | None = None  # cli class: executable expected on PATH (default: name)
-    # Story 46.9: the module's code, or the 6.x name of the module-set row it became, read from the install record.
+    # Story 46.9: the module's code or the name of its module-set row, read from the install record.
     module_code: str | None = None
     # Story 164.6: left the suite's active set; the row stays, as the manifest's does (CAP-40).
     deprecated: bool = False
@@ -146,7 +141,6 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         name="bmad-method",
         npm_name="bmad-method",
         github_repo="bmad-code-org/BMAD-METHOD",
-        wire_bmad_dirs=("core", "bmm"),
         install_class=INSTALL_CLASS_INSTALLER_TREE,
     ),
     SuitePackageDef(
@@ -159,8 +153,6 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         name="bmad-method-test-architecture-enterprise",
         npm_name="bmad-method-test-architecture-enterprise",
         github_repo="bmad-code-org/bmad-method-test-architecture-enterprise",
-        wire_skill_prefixes=("bmad-testarch-", "bmad-tea", "bmad-teach-me-testing"),
-        wire_skill_names=("bmad-tea",),
         module_code="tea",
     ),
     SuitePackageDef(
@@ -168,21 +160,13 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         deprecated=True,
         npm_name="bmad-builder",
         github_repo="bmad-code-org/bmad-builder",
-        wire_bmad_config_keys=("bmb",),
-        wire_skill_names_all=(
-            "bmad-bmb-setup",
-            "bmad-agent-builder",
-            "bmad-workflow-builder",
-            "bmad-module-builder",
-            "bmad-eval-runner",
-        ),
+        module_code="bmb",
     ),
     SuitePackageDef(
         name="bmad-creative-intelligence-suite",
         deprecated=True,
         npm_name="bmad-creative-intelligence-suite",
         github_repo="bmad-code-org/bmad-module-creative-intelligence-suite",
-        wire_skill_prefixes=("bmad-cis-",),
         module_code="cis",
     ),
     SuitePackageDef(
@@ -193,9 +177,6 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         wire_skill_prefixes=("skf-",),
         install_class=INSTALL_CLASS_OWN_INSTALLER,
     ),
-    # 2026-09-05 (Story 45.1): bmad-method-wds-expansion retired from the roster —
-    # upstream deprecated (folded into bmm as the bmad-ux skill); provision still
-    # refuses `--module wds`. bmad-eval-quality took its seat.
     SuitePackageDef(
         name="bmad-eval-quality",
         npm_name="eval-quality",  # npm 0.1.0 lags the commit-pinned 0.2.0 line
@@ -208,8 +189,7 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         deprecated=True,
         npm_name=None,
         github_repo="bmad-code-org/bmad-utility-skills",
-        wire_skill_prefixes=("bmad-os-",),
-        module_code="utility-skills",
+        module_code="utility",
     ),
     SuitePackageDef(
         name="bmad-labs-skills",
@@ -487,9 +467,9 @@ def read_installed_version(repo: Path, package: str) -> str | None:
 
 def read_applied_core_version(repo: Path) -> str | None:
     """Fail-open: the APPLIED BMAD core version (what the tree runs), as opposed to ``read_installed_version``'s
-    pixi-env conda-meta scan (what is pinned). Story 165.3: read from the v7 install record, the version of the module
+    pixi-env conda-meta scan (what is pinned). Story 165.3: read from the install record, the version of the module
     record that lists the ``bmad`` skill, else the lock's release tag for ``bmad`` (``provision.applied_core_version``);
-    ``None`` on a tree with no record. The 6.x ``_bmad/_config/manifest.yaml`` is not read."""
+    ``None`` on a tree with no record."""
     return applied_core_version(cwd=repo)
 
 
@@ -499,17 +479,6 @@ def _skills_census(repo: Path) -> set[str]:
         return {p.name for p in skills.iterdir() if p.is_dir() or p.is_symlink()}
     except OSError:
         return set()
-
-
-def _bmad_config_keys(repo: Path) -> set[str]:
-    path = repo / "_bmad" / "config.yaml"
-    try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except OSError, yaml.YAMLError:
-        return set()
-    if not isinstance(data, dict):
-        return set()
-    return {str(k) for k in data}
 
 
 def _pixi_task_declared(repo: Path, task: str) -> bool:
@@ -538,22 +507,10 @@ def _plugin_path_documented(repo: Path) -> bool:
 
 
 def _module_census_hit(repo: Path, pkg: SuitePackageDef) -> str | None:
-    """STEWRD-CAP-23 ``--module`` census only. Returns a detail string on hit.
+    """The skill and ``_bmad/`` folders a row names, as a detail string when they are there.
 
-    Story 46.9 review finding (HIGH, reproduced live against this repo's own
-    `_bmad/config.yaml`): ``wire_skill_names_all``, when declared, is the
-    SOLE, EXCLUSIVE signal for that package -- it returns immediately,
-    whether it hits or misses, rather than merely being "checked first."
-    An earlier draft let a miss fall through to `bmad-builder`'s own
-    auxiliary `wire_bmad_config_keys=("bmb",)` check, which independently
-    reports a hit from the `bmb:` key `merge-config.py` writes regardless
-    of whether all five skill dirs actually landed -- silently reintroducing
-    the exact "wired on partial provisioning" false-positive this field was
-    added to eliminate, live-reproducible against this repo's own real
-    `_bmad/config.yaml` (which genuinely carries that key). No other
-    package declares `wire_skill_names_all` alongside a second wire_* field
-    today, so this exclusivity has no effect on any other row.
-    """
+    ``wire_skill_names_all``, when declared, is the row's one signal: it returns whether it hits or misses, so a part
+    of the names never reads as wired (Story 46.9)."""
     if pkg.wire_skill_names_all:
         skills = _skills_census(repo)
         if all(name in skills for name in pkg.wire_skill_names_all):
@@ -562,15 +519,8 @@ def _module_census_hit(repo: Path, pkg: SuitePackageDef) -> str | None:
     if pkg.wire_bmad_dirs:
         if all((repo / "_bmad" / d).is_dir() for d in pkg.wire_bmad_dirs):
             return f"_bmad dirs: {', '.join(pkg.wire_bmad_dirs)}"
-    if pkg.wire_bmad_config_keys:
-        keys = _bmad_config_keys(repo)
-        if any(k in keys for k in pkg.wire_bmad_config_keys):
-            return f"_bmad/config.yaml keys: {', '.join(pkg.wire_bmad_config_keys)}"
-    if pkg.wire_skill_names or pkg.wire_skill_prefixes:
+    if pkg.wire_skill_prefixes:
         skills = _skills_census(repo)
-        for name in pkg.wire_skill_names:
-            if name in skills:
-                return f"{_SKILLS.as_posix()} has {name}"
         for prefix in pkg.wire_skill_prefixes:
             if any(s.startswith(prefix) or s == prefix.rstrip("-") for s in skills):
                 return f"{_SKILLS.as_posix()} matches prefix {prefix!r}"
@@ -598,20 +548,9 @@ def probe_wired(repo: Path, pkg: SuitePackageDef) -> StageProbe:
             )
         if pkg.install_class == INSTALL_CLASS_INSTALLER_TREE:
             record = read_install_record(cwd=repo)
-            if record is not None:  # Story 165.3: the v7 install record, the lock and each module's bmod.toml
-                return _installer_tree_wired_from_record(record, repo)
-            dirs = pkg.wire_bmad_dirs or ("core", "bmm")
-            if all((repo / "_bmad" / d).is_dir() for d in dirs):
-                return StageProbe(
-                    value="present",
-                    ok=True,
-                    detail=f"installer tree: _bmad/{', _bmad/'.join(dirs)}",
-                )
-            return StageProbe(
-                value="missing",
-                ok=True,
-                detail="installer tree: _bmad/core + _bmad/bmm not both present, and no v7 install record",
-            )
+            if record is None:
+                return StageProbe(value="missing", ok=True, detail="installer tree: no install record")
+            return _installer_tree_wired_from_record(record, repo)
         if pkg.install_class == INSTALL_CLASS_RUNNER_HOME:
             locator = repo / "scripts" / "bmad-loop-worktree"
             if locator.is_file():
@@ -732,13 +671,11 @@ def probe_wired(repo: Path, pkg: SuitePackageDef) -> StageProbe:
             )
         # Story 46.9 (AD-9): a registered module_code reads the states
         # `--list-modules` reports, instead of re-deriving an imprecise
-        # skills/_bmad census a second way. `bmb` (no module_code) still
-        # falls through to the (now five-name-aware) census below.
+        # skills/_bmad census a second way.
         if pkg.module_code is not None:
             # Story 165.3: the states are the install record's, keyed by module and by module-set row.
-            code = _V6_MODULE_NAMES.get(pkg.module_code, pkg.module_code)
-            source = f"install record: {code}"
-            state = module_install_states(cwd=repo).get(code)
+            source = f"install record: {pkg.module_code}"
+            state = module_install_states(cwd=repo).get(pkg.module_code)
             if state == "installed":
                 return StageProbe(value="wired", ok=True, detail=f"{source} installed")
             return StageProbe(
@@ -756,7 +693,7 @@ def probe_wired(repo: Path, pkg: SuitePackageDef) -> StageProbe:
 
 
 def _installer_tree_wired_from_record(record, repo: Path) -> StageProbe:
-    """The installer tree's wired stage on v7: the module record that lists the ``bmad`` skill, installed by the
+    """The installer tree's wired stage: the module record that lists the ``bmad`` skill, installed by the
     record's own reading and its module-set row's (``provision.install_record_states``)."""
     owner = next((module for module in record.modules if "bmad" in module.skills), None)
     if owner is None:
@@ -785,8 +722,7 @@ def _installer_tree_installed_stage(repo: Path, name: str, *, hooks: ProbeHooks)
     and disagree -- naming the disagreement via a documented, stable
     ``detail`` sentinel (``name_drifts`` matches on it) rather than a new
     ``StageProbe`` field. Falls back to the conda-meta read, unchanged,
-    when the tree holds no install record (Story 165.3: the v7 record, not
-    the 6.x manifest)."""
+    when the tree holds no install record."""
     applied = read_applied_core_version(repo)
     env = hooks.installed(repo, name)
     if applied is None:
@@ -977,7 +913,7 @@ def build_pipeline_truth_report(
 
 # ── 2026-08-22 research matrix (recorded baseline shape) ───────────────────
 
-# Values from archive/docs/dreams/bmad-suite-channel-product.md + install-matrix.md
+# Values recorded on that day, with install-matrix.md beside them
 # (channel bmad-method 6.3.0 relic; TEA tag-unreleased 1.23.3; npm-stale
 # builder/CIS/WDS; wired vs unwired census from the Dream).
 BASELINE_2026_08_22: dict[str, dict[str, str | None]] = {

@@ -1,9 +1,7 @@
 """Steward Story 165.1 (CAP-11 as amended): what a BMAD move may not change.
 
-The 6.x reconcile restored ``_bmad/custom/`` and the estate's resolver from ``.bak`` files and snapshots, because the
-6.x installer overwrote them. v7 writes neither: setup moves a renamed skill's override to the new name and rebuilds
-``_bmad/scripts/``, from which ``bmad-setup`` restores the scripts ``docs/governance/bmad-estate-scripts.toml`` lists,
-the estate's multi-project layers among them. So after an apply ``_bmad/custom/**`` may differ only by a rename the
+Setup moves a renamed skill's override to the new name and rebuilds ``_bmad/scripts/``, where ``bmad-setup`` restores
+the scripts ``docs/governance/bmad-estate-scripts.toml`` lists, the estate's multi-project layers among them. So after an apply ``_bmad/custom/**`` may differ only by a rename the
 pre-flight named, with its bytes kept; the listed scripts keep their bytes; and any other change of the two fails the
 apply, by name (STEWRD-CAP-196). A module's own scripts under ``_bmad/<code>/scripts/`` are setup's to write, Skill
 Forge's among them (Story 173.1). Every program the apply runs is ``upgrade_testkit.FakeTools``.

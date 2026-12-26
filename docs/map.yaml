@@ -171,10 +171,6 @@ pages:
     quadrant: how-to
     owner: steward
     kind: authored
-  - path: how-to/cut-over-to-bmad-v7.md
-    quadrant: how-to
-    owner: steward
-    kind: authored
   - path: how-to/diagnose-with-doctor.md
     quadrant: how-to
     owner: doctor

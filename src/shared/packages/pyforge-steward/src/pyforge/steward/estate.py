@@ -882,9 +882,8 @@ def _write_journal(path: Path, doc: dict[str, Any], root: Path) -> None:
     path.write_text(json.dumps(_journal_portable(doc, root), indent=2) + "\n", encoding="utf-8")
 
 
-# Story 165.2 (CAP-167 as amended, STEWRD-CAP-196): the plan's BMAD table on v7 reads the lock and the
-# module set, never ``_bmad/_config/manifest.yaml``, which v7 does not write. A package's locked ref is the lock's ref
-# for the module-set source whose repository the package is named for (``bmad-code-org/BMAD-METHOD`` is
+# Story 165.2 (CAP-167 as amended, STEWRD-CAP-196): the plan's BMAD table reads the lock and the module set. A package's
+# locked ref is the lock's ref for the module-set source whose repository the package is named for (``bmad-code-org/BMAD-METHOD`` is
 # ``bmad-method``, ``bmad-labs/skills`` is ``bmad-labs-skills``); a package no source is named for is ``n/a``.
 # Upstream's latest is that repository's latest release, asked fail-open.
 _BMOD_CORE_RECORD = Path(".agents/skills/bmod-core-tools/bmod.toml")

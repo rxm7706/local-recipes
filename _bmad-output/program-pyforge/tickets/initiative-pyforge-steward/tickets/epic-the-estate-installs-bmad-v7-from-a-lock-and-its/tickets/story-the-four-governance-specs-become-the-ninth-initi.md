@@ -12,6 +12,7 @@ review_loop_iteration: 2
 surface: [".github/workflows/pyforge-station-tests.yml", "_bmad/custom/bmad-agent-architect.toml", "_bmad/custom/bmad-agent-pm.toml", "_bmad/custom/bmad-agent-po.toml", "_bmad/custom/bmad-agent-dev.toml", "_bmad/custom/bmad-agent-dev.toml", "_bmad/custom/bmad-tea.toml", "docs/governance/coverage-thresholds.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/marshal-policy.toml", "docs/foundry/capability-id-map.yaml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/", "docs/governance/spec-one-chain-per-station/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/"]
 context:
   - docs/dreams/pyforge-steward.md
+  - .agents/skills/bmad/scripts/migrate_v6.py
   - _bmad/method/scripts/tickets.py
 warnings: []
 deferred:

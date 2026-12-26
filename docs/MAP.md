@@ -198,7 +198,6 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`how-to/bootstrap-a-machine-with-steward.md`](how-to/bootstrap-a-machine-with-steward.md) | steward | authored |
 | [`how-to/build-a-story-on-the-bmad-v7-execution-branch.md`](how-to/build-a-story-on-the-bmad-v7-execution-branch.md) | steward | authored |
 | [`how-to/configure-your-coding-agent.md`](how-to/configure-your-coding-agent.md) | scribe | authored |
-| [`how-to/cut-over-to-bmad-v7.md`](how-to/cut-over-to-bmad-v7.md) | steward | authored |
 | [`how-to/deploy-the-docs-site-to-github-enterprise-pages.md`](how-to/deploy-the-docs-site-to-github-enterprise-pages.md) | herald | authored |
 | [`how-to/detect-concurrent-agent-activity.md`](how-to/detect-concurrent-agent-activity.md) | fleet | authored |
 | [`how-to/diagnose-with-doctor.md`](how-to/diagnose-with-doctor.md) | doctor | authored |

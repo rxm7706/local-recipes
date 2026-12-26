@@ -13,7 +13,7 @@ verified: 2026-12-25
 
 # Build a Story on the BMAD v7 execution branch
 
-How a Story of the move to BMAD v7 is built, reviewed, released, landed in a wave and judged. This is the procedure Epic 164 of `spec-pyforge-steward` names; STEWRD-CAP-199 is its capability. Every Story of the move is built this way. The order around the move's merge into `main`, and the way back from it, is [Cut over to BMAD v7, and the way back](cut-over-to-bmad-v7.md).
+How a Story of the move to BMAD v7 is built, reviewed, released, landed in a wave and judged. This is the procedure Epic 164 of `spec-pyforge-steward` names; STEWRD-CAP-199 is its capability. Every Story of the move is built this way.
 
 ## The branch
 

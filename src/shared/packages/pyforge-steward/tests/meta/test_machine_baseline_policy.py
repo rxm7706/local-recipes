@@ -47,7 +47,7 @@ def test_the_policy_loads_and_holds_each_kind_of_row() -> None:
     assert {f.harness for f in policy.files} >= {"claude-code", "antigravity", "cursor", "codex"}
     assert {g.id for g in policy.guards} == {"git-hooks", "folder-trust", "attribution-off"}
     assert len({rule.id for rule in policy.forbidden}) == len(policy.forbidden), "a forbidden-allow id is used twice"
-    assert {"git-push-main", "kill-by-name", "retired-bmad-launcher"} <= {rule.id for rule in policy.forbidden}
+    assert {"git-push-main", "kill-by-name", "gh-api-delete"} <= {rule.id for rule in policy.forbidden}
 
 
 def test_every_forbidden_allow_names_a_source_that_resolves() -> None:
@@ -110,7 +110,6 @@ def test_the_policy_run_on_a_fixture_machine_reports_what_the_audit_found_on_a_r
             "permissions": {
                 "allow": [
                     'Bash(pkill -f "http.server 8000")',
-                    "Bash(bash scripts/bmad-switch pyforge-herald)",
                     "Bash(git push)",
                 ]
             }
@@ -123,7 +122,6 @@ def test_the_policy_run_on_a_fixture_machine_reports_what_the_audit_found_on_a_r
 
     allows = rows["machine-allows"].items
     assert sorted(item.split(": ", 1)[1].split(" -- ")[0] for item in allows) == [
-        "Bash(bash scripts/bmad-switch pyforge-herald)",
         'Bash(pkill -f "http.server 8000")',
         "command(git push origin main)",
     ]

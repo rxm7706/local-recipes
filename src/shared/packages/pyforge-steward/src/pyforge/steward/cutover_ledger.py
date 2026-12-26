@@ -1,25 +1,20 @@
-"""The capability ledger's generator (Story 121.1; CUTOVR-CAP-9, CAPBLT-CAP-1; re-pointed to the v7 store by steward
-Story 165.7, STEWRD-CAP-198).
+"""The capability ledger's generator (Story 121.1; CUTOVR-CAP-9, CAPBLT-CAP-1; steward Story 165.7, STEWRD-CAP-198).
 
 Derives the rows of ``docs/foundry/capability-ledger.yaml`` from the live capabilities and keeps every decided field.
 The inventory is ``extract.md`` and the shape is ``modes.md`` section *Schema v1*, both companions of the
 capability-ledger Spec in the steward initiative; this module restates neither, it follows them:
 
 * ``live_specs(root)`` reads the nine initiative tickets (``pyforge.core.planning_store``), parses each frontmatter as
-  YAML (so ``status: ready   # note`` is ``ready``) and keeps status ``ready`` or ``in-progress``. Nothing archived is
-  read: the v6 ``SPEC.md`` files the fold archived are history, not capabilities.
+  YAML (so ``status: ready   # note`` is ``ready``) and keeps status ``ready`` or ``in-progress``.
 * ``requirement_ids(text)`` takes the requirement lines (``- <PREFIX>-CAP-<n>:``) of a ticket's ``## Requirements``;
   ``id_map(root)`` reads ``docs/foundry/capability-id-map.yaml``, which gives each prefixed id its Spec, number,
-  handle, dated marker and the ledger id it was written with before the move (``ledger``). ``live_caps(root)`` joins
-  the two: a row's id is the map's prefixed id, its ``path`` the ticket, its ``heading`` the handle normalised the way
-  doctor's ``extract_caps`` normalises a heading. ``unmapped(root)`` names a requirement line the map lacks and a map
-  row no live ticket holds.
-* ``extract_caps(text)`` still reads the v6 heading forms (``**CAP-n — title**``, ``**CAP-n** — title``,
-  ``**pap:CAP-n — title**``, ``### `daf:CAP-n` — title``) of an archived Spec, and ``cap_id(spec, n, prefix)`` the id
-  rule of before the move: the ledger id an archived Story's FR/AD line names. ``marker(text)`` reads a status token.
+  handle, dated marker and unprefixed ledger id (``ledger``). ``live_caps(root)`` joins the two: a row's id is the
+  map's prefixed id, its ``path`` the ticket, its ``heading`` the handle normalised (``_normalise``).
+  ``unmapped(root)`` names a requirement line the map lacks and a map row no live ticket holds.
+* ``marker(text)`` reads a status token.
 * ``regenerate(root, ledger)`` rewrites the derived fields and keeps the decided ones, re-modes a row to ``retire``
   where its capability's marker reads retired, drops a row with no live capability, adds a missing row as
-  ``rebuild``, ``planned``, ``defaulted: <today>``, and keeps ``cells:``. A row written before the move (its id the
+  ``rebuild``, ``planned``, ``defaulted: <today>``, and keeps ``cells:``. A row written with its unprefixed id (the
   map's ``ledger``) is the row of its prefixed id: it keeps its decided fields and only its id is written anew.
   ``append(root, ledger)`` only adds missing rows, the same way. Both write deterministic YAML and leave the file
   byte-identical when nothing changed.
@@ -32,7 +27,7 @@ The functions take no flag: ``steward cutover plan`` (Story 121.2) reads the kil
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -44,7 +39,6 @@ from pyforge.core.atomic_write import atomic_write_text
 from pyforge.core.process import PosixProcess, ProcessError
 
 __all__ = (
-    "CUTOVER_PREFIXES",
     "DEFAULTED_ROW",
     "DEFAULT_LEDGER",
     "EXTRACT_PATH",
@@ -60,15 +54,12 @@ __all__ = (
     "SCHEMA",
     "STATES",
     "STATUS_WORDS",
-    "CapHeading",
     "CutoverLedgerError",
     "LedgerReport",
     "LiveCap",
     "LiveSpec",
     "MapRow",
     "append",
-    "cap_id",
-    "extract_caps",
     "id_map",
     "live_caps",
     "live_specs",
@@ -86,8 +77,7 @@ DEFAULT_LEDGER = Path("docs/foundry/capability-ledger.yaml")
 EXTRACT_PATH = (
     planning_store.initiative_dir(Path(), "steward") / "foundry-capability-ledger" / "extract.md"
 ).as_posix()
-#: The capability id map (steward Story 164.4): each prefixed id's Spec, number, handle, marker and ledger id before
-#: the move.
+#: The capability id map: each prefixed id's Spec, number, handle, marker and unprefixed ledger id.
 ID_MAP = Path("docs/foundry/capability-id-map.yaml")
 MODES: tuple[str, ...] = ("rebuild", "retire", "A-only", "B-only", "pending")
 STATES: tuple[str, ...] = ("planned", "rebuilding", "verified-in-foundry", "cut")
@@ -132,75 +122,34 @@ _QUOTED_KEYS: frozenset[str] = frozenset({"updated", "source_sha", "expiry", "de
 
 # extract.md § Scope (Story 165.7): the initiative tickets whose status is one of these.
 LIVE_STATUSES: frozenset[str] = frozenset({"ready", "in-progress"})
-# The guild's initiative holds the four governance Specs; their rows keep the station they read before the move.
+# The guild's initiative holds the four governance Specs; the station their rows read is `governance`.
 _GUILD = "guild"
 _GOVERNANCE_STATION = "governance"
 _STATION_PREFIX = "pyforge-"
-# A ticket's requirement section, its end, and a requirement line: `- <PREFIX>-CAP-<n>:` (the form the fold writes).
+# A ticket's requirement section, its end, and a requirement line: `- <PREFIX>-CAP-<n>:`.
 _REQUIREMENTS_RE = re.compile(r"^##[ \t]+Requirements[ \t]*$")
 _LEVEL_TWO_RE = re.compile(r"^##[ \t]")
 _REQUIREMENT_RE = re.compile(r"^-[ \t]+(?P<id>(?P<prefix>[A-Z][A-Z0-9]*)-CAP-\d+):")
-
-# extract.md § Id rule: the three cutover Specs carry a short prefix; `pap` only for a prefixed heading.
-CUTOVER_PREFIXES: Mapping[str, str] = {
-    "python-foundry-cutover": "fnd",
-    "foundry-regenerate-not-fold": "fnr",
-    "foundry-capability-ledger": "fcl",
-}
-_HEADING_PREFIX = "pap"
-# extract.md § Heading forms: `daf` only for the heading form the unifying-strategy Spec writes `daf:CAP-1` in
-# (steward Story 164.4, operator ruling 2026-12-10 (bn)).
-_DAF_PREFIX = "daf"
-_HEADING_PREFIXES = (_HEADING_PREFIX, _DAF_PREFIX)
 
 # Report codes (CAPBLT-CAP-1): what the generator did to a row.
 DEFAULTED_ROW = "defaulted-row"
 ORPHAN_DROPPED = "orphan-dropped"
 REMODED_BY_MARKER = "remoded-by-marker"
 
-# extract.md § Heading forms. One `-` or `*` bullet after optional indentation, then the bold capability number:
-# `**CAP-n — title**` / `**pap:CAP-n — title**` (title inside the bold) or `**CAP-n**` (title after the dash).
-_HEADING_RE = re.compile(
-    r"^[ \t]*(?:[-*][ \t]+)?\*\*(?:(?P<prefix>pap):)?CAP-(?P<n>\d+)"
-    r"(?:[ \t]+[—–-][ \t]*(?P<title>.+?)\*\*(?P<tail>.*)|\*\*(?P<rest>.*))$"
-)
-# ``### `daf:CAP-n` — title``: a Markdown heading, the id in a code span, the title after the dash.
-_DAF_HEADING_RE = re.compile(
-    r"^###[ \t]+`(?P<prefix>daf):CAP-(?P<n>\d+)`[ \t]+[—–-][ \t]*(?P<title>.+?)(?P<tail>)[ \t]*(?P<rest>(?!x)x)?$"
-)
-_PLAIN_DASH_RE = re.compile(r"^[ \t]*[—–-][ \t]*(?P<title>.*)$")
-_SECTION_RE = re.compile(r"^#{1,6}[ \t]")
-_INTENT_RE = re.compile(r"^\s*[-*]?\s*\*\*intent:\*\*\s*(.+)$", re.IGNORECASE)
-_SUCCESS_RE = re.compile(r"^\s*[-*]?\s*\*\*success:\*\*\s*(.+)$", re.IGNORECASE)
-
-# modes.md § Marker tokens: the pinned forms, and the legacy retired form inside the bold title (CUTOVR-CAP-7).
+# modes.md § Marker tokens: the pinned forms, and the bare retired form (CUTOVR-CAP-7).
 _PINNED_RE = re.compile(r"\((?P<word>ready|shipped|retired) (?P<date>\d{4}-\d{2}-\d{2})(?!\d)")
 _LEGACY_RETIRED_RE = re.compile(r"\bRETIRED (?P<date>\d{4}-\d{2}-\d{2})(?!\d)")
-# Any other parenthesised status word on a heading line is unknown (Story 121.6's `unknown-marker`).
+# Any other parenthesised status word in a marker is unknown (Story 121.6's `unknown-marker`).
 STATUS_WORDS: tuple[str, ...] = ("ready", "shipped", "retired", "minted", "unbuilt", "deleted", "never built")
 _STATUS_PAREN_RE = re.compile(
     r"\(\s*(?:" + "|".join(re.escape(word) for word in STATUS_WORDS) + r")\b[^)]*\)?",
     re.IGNORECASE,
 )
-_PLAIN_TITLE_END_RE = re.compile(r"←|" + _STATUS_PAREN_RE.pattern, re.IGNORECASE)
 _ID_NUMBER_RE = re.compile(r"CAP-(\d+)$")
 
 
 class CutoverLedgerError(ValueError):
     """A Spec frontmatter or the ledger cannot be read as the generator needs it; nothing was written."""
-
-
-@dataclass(frozen=True)
-class CapHeading:
-    """One capability heading of a Spec (extract.md § What is taken): never the Why or the body."""
-
-    n: int
-    prefix: str
-    heading: str
-    line: str
-    tail: str
-    intent: str
-    success: str
 
 
 @dataclass(frozen=True)
@@ -218,7 +167,7 @@ class LiveSpec:
 @dataclass(frozen=True)
 class LiveCap:
     """A live capability: the derived fields of its ledger row, the marker the map carries for it, the prefix of its
-    id and the ledger id it was written with before the move (``ledger``, empty where the map gives none)."""
+    id and its unprefixed ledger id (``ledger``, empty where the map gives none)."""
 
     id: str
     spec: str
@@ -280,103 +229,29 @@ class LedgerReport:
 
 
 def _normalise(title: str) -> str:
-    # extract.md § Heading forms: doctor's normalisation, byte for byte.
     return title.strip().rstrip(".").rstrip("*").strip()
 
 
-def _plain_title(rest: str) -> str:
-    dash = _PLAIN_DASH_RE.match(rest)
-    if dash is None:
-        return ""
-    title = dash.group("title")
-    end = _PLAIN_TITLE_END_RE.search(title)
-    return _normalise(title[: end.start()] if end else title)
+def marker(text: str) -> tuple[str, str] | None:
+    """The status a capability's marker carries (modes.md § Marker tokens).
 
-
-def _first(rx: re.Pattern[str], lines: Iterable[str]) -> str:
-    for line in lines:
-        hit = rx.match(line)
-        if hit:
-            return hit.group(1).strip()
-    return ""
-
-
-def extract_caps(text: str) -> tuple[CapHeading, ...]:
-    """The capability headings of a Spec's text, in file order; the first heading of a number wins."""
-    lines = text.splitlines()
-    hits: list[tuple[int, re.Match[str]]] = []
-    for idx, line in enumerate(lines):
-        hit = _HEADING_RE.match(line) or _DAF_HEADING_RE.match(line)
-        if hit:
-            hits.append((idx, hit))
-    caps: list[CapHeading] = []
-    seen: set[tuple[str, int]] = set()
-    for pos, (idx, hit) in enumerate(hits):
-        prefix = hit.group("prefix") or ""
-        n = int(hit.group("n"))
-        end = hits[pos + 1][0] if pos + 1 < len(hits) else len(lines)
-        block = lines[idx + 1 : end]
-        for offset, line in enumerate(block):
-            if _SECTION_RE.match(line):
-                block = block[:offset]
-                break
-        if (prefix, n) in seen:
-            continue
-        seen.add((prefix, n))
-        if hit.group("title") is not None:
-            heading = _normalise(hit.group("title"))
-            tail = hit.group("tail")
-        else:
-            heading = _plain_title(hit.group("rest"))
-            tail = hit.group("rest")
-        caps.append(
-            CapHeading(
-                n=n,
-                prefix=prefix,
-                heading=heading,
-                line=lines[idx],
-                tail=tail,
-                intent=_first(_INTENT_RE, block),
-                success=_first(_SUCCESS_RE, block),
-            )
-        )
-    return tuple(caps)
-
-
-def cap_id(spec: str, n: int, prefix: str = "") -> str:
-    """extract.md § Id rule: ``fnd``/``fnr``/``fcl`` for the cutover Specs, ``pap`` only for a prefixed heading, else
-    ``<spec>:CAP-n``."""
-    if prefix not in ("", *_HEADING_PREFIXES):
-        raise ValueError(f"no short prefix {prefix!r}: only a {_HEADING_PREFIX}: or {_DAF_PREFIX}: heading carries one")
-    if spec in CUTOVER_PREFIXES:
-        return f"{CUTOVER_PREFIXES[spec]}:CAP-{n}"
-    if prefix:
-        return f"{prefix}:CAP-{n}"
-    return f"{spec}:CAP-{n}"
-
-
-def marker(line: str) -> tuple[str, str] | None:
-    """The status a heading line carries (modes.md § Marker tokens).
-
-    ``('ready'|'shipped'|'retired', date)`` for a pinned form after the bold title (or the legacy ``RETIRED date``
-    inside it); ``('unknown', text)`` for any other parenthesised status word; ``None`` when the line carries none.
-    A pinned form anywhere on the line wins over an unknown one before it.
+    ``('ready'|'shipped'|'retired', date)`` for a pinned form (or the bare ``RETIRED date``); ``('unknown', text)`` for
+    any other parenthesised status word; ``None`` when the text carries none. A pinned form anywhere wins over an
+    unknown one before it.
     """
-    hit = _HEADING_RE.match(line)
-    tail = line if hit is None else (hit.group("tail") if hit.group("title") is not None else hit.group("rest"))
     found: list[tuple[int, str, str]] = []
-    pinned = _PINNED_RE.search(tail)
+    pinned = _PINNED_RE.search(text)
     if pinned:
-        found.append((line.find(pinned.group(0)), pinned.group("word"), pinned.group("date")))
-    legacy = _LEGACY_RETIRED_RE.search(line)
+        found.append((pinned.start(), pinned.group("word"), pinned.group("date")))
+    legacy = _LEGACY_RETIRED_RE.search(text)
     if legacy:
         found.append((legacy.start(), "retired", legacy.group("date")))
     if found:
         _, word, when = min(found)
         return (word, when)
-    unknown = _STATUS_PAREN_RE.search(tail)
+    unknown = _STATUS_PAREN_RE.search(text)
     if unknown:
-        return ("unknown", _parenthesised(tail, unknown.start()))
+        return ("unknown", _parenthesised(text, unknown.start()))
     return None
 
 
@@ -719,8 +594,8 @@ def _write(
 def _existing(rows: list[dict[str, Any]], caps: Mapping[str, LiveCap]) -> tuple[dict[str, dict[str, Any]], list[str]]:
     """The ledger row each live capability keeps, by its prefixed id, and the ids of the rows none keeps.
 
-    A capability keeps the first row of its prefixed id, else the first row of the ledger id the map gives it before
-    the move (Story 165.7: a row keeps its Spec and its number, and only the written form of its id changes)."""
+    A capability keeps the first row of its prefixed id, else the first row of its unprefixed ledger id (Story 165.7:
+    a row keeps its Spec and its number, and only the written form of its id changes)."""
     first: dict[str, int] = {}
     for idx, row in enumerate(rows):
         first.setdefault(row["id"], idx)

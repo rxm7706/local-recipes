@@ -35,7 +35,6 @@ scripts/spec_surface_reconcile.py     # bmad-loop's own install-free S-13.7 veri
 scripts/deferred_work_baseline.py     # mutation-only stamper (Story 7.2) — never a detector, no pixi task, no DETECTOR marker; mirrors scripts/spec_surface_check.py's own allowlisted shape (Boundaries: the story keeps this producer out of spec-pyforge-doctor-governed sources/chain.py, which stays read-only). Stamps the dated cut-off Story 7.3 will arm chain.py::_anonymous() against.
 scripts/worktree_sweep.py            # operator hygiene sweep (dry-run default, --execute): classifies registered worktrees by ledger status + origin presence + dirt class; interim home until the rule set folds into `marshal retire` (DW-HYGIENE-2026-09-05-1)
 scripts/orphan_tip_archive.py        # Story 87.16 one-off orphan-tip archive recovery (CAP-287 FR-234): GitHub branch_deletion activity + Story 87.1 retirement table, manifest under preserve-manifests/, local annotated archive tags only
-scripts/legacy_preserve_promote.py   # Story 87.12 one-off legacy ref promotion (CAP-287 FR-234): dry-run manifest for attempt-preserve-dirty, kept branches, legacy tags, rescue/dangling classification; local preserve/archive twins via pyforge.core.preserve_refs; push only reviewed rows through content gate
 scripts/.deferred-work-baseline.json  # data stamped by the script above (Story 7.2) — per-project count of anonymous Tier-3 deferred-work entries grandfathered at this commit. Not yet read by any detector (Story 7.3's job); same allowlisted-data treatment as its stamper.
 scripts/deferred_work_promote.py      # mutation-only promoter (Story 8.3) — never a detector, no pixi task, no DETECTOR marker; same allowlisted shape as scripts/deferred_work_baseline.py above (Boundaries: keeps this producer out of spec-pyforge-doctor-governed sources/chain.py, which stays read-only). Imports chain.py's read-only classify_tier3_entries/mint_id_for_entry (Stories 8.1/8.2) and owns the only write site for promoting a legacy Tier-3 orphan into the tracked deferred-work ledger.
 scripts/chain_sprawl_baseline.py      # mutation-only stamper (doctor Story 25.1, CHNSTN-CAP-2) — never a detector, no pixi task, no DETECTOR marker; --snapshot once at the ruling SHA, --prune only ever removes. Same allowlisted shape as deferred_work_baseline.py above. Its detector is `python -m pyforge.doctor.sources chain-sprawl` (sources/one_chain.py, spec-pyforge-doctor's surface); its data is docs/governance/chain-sprawl-baseline.json (docs/governance/** above). The owning Spec is guild-owned under docs/governance/ and so cannot declare a surface here.
@@ -113,22 +112,15 @@ scripts/_docs_gen_common.py          # pyforge-doctor Story 30.3, same class as 
 scripts/_ci_surface_gates_render.py  # Story 99.2 CAP-166 pause-fragment render module; memlog names surface gain pending bmad-spec re-derive of spec-pyforge-steward
 scripts/ensure-cfe-env.sh  # Story 100.7 CAP-167 verify-env script (the recipe-factory smoke estate verify runs; renamed from ensure-local-recipes-env.sh by steward Story 159.4 when the factory moved to cfe); memlog names surface gain pending bmad-spec re-derive of spec-pyforge-steward
 scripts/ci_canary.py  # Story 99.6 CAP-166 weekly canary matrix helper; memlog names surface gain pending bmad-spec re-derive of spec-pyforge-steward
-# --- the BMAD v7 move's own scripts (wave 2, 2026-12-17). Planning is frozen on main until the move merges (AGENTS.md
-# § Policy): a code fix that adds a file no Spec's surface covers lists it here; each line goes when its Spec's
-# surface claims the file after the move merges.
-scripts/bmad_v7_convert.py           # steward Story 164.3: converts the v6 planning tree into the program store; the move's one-shot converter, kept to re-run the conversion proof
-scripts/bmad_v7_fold.py              # steward Stories 164.4 and 164.10: folds each Spec into its initiative ticket; its --repair keeps citations and paths current after every landing
-scripts/bmad_v7_fold_check.py        # steward Story 164.4: checks the fold's output against its rules
-scripts/bmad_v7_fold_guild.py        # steward Story 164.10: folds the four governance Specs into the guild initiative
-scripts/bmad_v7_verify.py            # steward Story 164.3: verifies the converted store against the v6 tree it came from
+# --- scripts no Spec's surface claims yet; each line goes when its Spec's surface claims the file.
+scripts/canonical_names_check.py     # steward: names every tracked file that holds a term docs/governance/canonical-names.toml rules out
+scripts/capability_id_map.py         # steward (STEWRD-CAP-201, STEWRD-REQ-86): the capability id map's one writer: appends a new capability's row, moves a marker to shipped
+scripts/capability_citations.py      # steward: cuts a line into the capability ids it cites; read by the citation rewrite and its check
 scripts/bmad_tea_playwright.py       # the test-architecture matrix generator the tea_playwright_check detector reads (prefixed ids since the green-fix lane g9, 2026-12-17)
 scripts/fresh_clone_proof.py         # steward Story 165.12 (STEWRD-CAP-194): proves a fresh clone with an empty Tier 3 passes the gates and can dispatch
-scripts/v6_planning_path_check.py    # steward Story 165.4: the guard that no live file names a retired v6 planning path
-scripts/v6_planning_path_baseline.toml  # steward Story 165.4: the guard's baseline, grouped by the lane that clears each entry; only shrinks
 scripts/cap_citation_rewrite.py      # steward Story 165.13: rewrites each live capability citation to its prefixed id (operator ruling (ch)); re-run at each landing
 scripts/cap_citation_files.toml      # steward Story 165.13: the rewrite's and the check's list of live, dated, kept and elsewhere files
 scripts/cap_citation_check.py        # steward Story 165.13: the repo detector that no live file cites a capability in a pre-move form
-scripts/bmad_v7_cutover.py           # steward Story 165.9 (STEWRD-CAP-199): the cutover's Deps check and the Tier-3 copy, verify and restore outside every checkout; a one-shot tool of the merge and the way back
 .agents/memory/**        # team memory's neutral home (scribe Story 46.5), moved from .claude/memory/ under .claude/**; the same allowlisting, at the new path
 .agents/hooks/**         # the session guard's neutral home (steward Story 168.5), moved from .claude/hooks/ under .claude/**
 scripts/harness_live_probe.py  # steward Story 168.6's live-run probe; governed here until the Story's closeout adds it to steward's surface

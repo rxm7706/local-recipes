@@ -123,7 +123,7 @@ def test_compiled_skill_is_agentskills_compliant_with_provenance():
 
 def test_the_brief_names_its_contract_where_the_store_holds_it():
     """Steward Story 165.10: each `doc_urls` entry of the brief names a file this checkout holds -- the contract in
-    steward's initiative after the move, never its v6 path -- so the next rebuild reads it."""
+    steward's initiative -- so the next rebuild reads it."""
     root = _repo_root()
     brief = (root / ".agents" / "skills" / SKILL_NAME / "skill-brief.yaml").read_text(encoding="utf-8")
     urls = re.findall(r"(?m)^\s*-\s*url:\s*(\S+)\s*$", brief)

@@ -612,8 +612,6 @@ jobs:
             _bmad-output/program-pyforge
             '_bmad-output/projects/*/.bmad-config.toml'
             '_bmad-output/projects/*/README.md'
-            archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/SPEC.md
-            archive/docs/dreams/build-league-scorecard.md
             docs-site/scripts
             docs-site/src/lib
             docs/404.md
@@ -638,12 +636,8 @@ jobs:
             recipes/click-help-colors
             scripts/bmad-loop-worktree
             scripts/bmad_override_check.py
-            scripts/bmad_v7_convert.py
-            scripts/bmad_v7_fold.py
-            scripts/bmad_v7_fold_check.py
-            scripts/bmad_v7_fold_guild.py
-            scripts/bmad_v7_verify.py
             scripts/cap_citation_files.toml
+            scripts/capability_id_map.py
             scripts/ci_canary.py
             scripts/claude_instruction_mode_check.py
             scripts/coverage_gates_ci.py
@@ -661,7 +655,6 @@ jobs:
             scripts/precommit_ruff_fix.py
             scripts/skill_lock_check.py
             scripts/target_version_check.py
-            scripts/v6_planning_path_check.py
             scripts/tests
             skills-lock.json
             src/platform

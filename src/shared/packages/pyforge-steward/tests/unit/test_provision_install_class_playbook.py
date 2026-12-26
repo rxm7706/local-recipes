@@ -23,7 +23,6 @@ import yaml
 
 from pyforge.steward.cli import INSTALL_CLASS_PLAYBOOK, build_parser
 from pyforge.steward.fresh_clone import NATIVE_CMD
-from pyforge.steward.provision import _V6_MODULE_NAMES
 from pyforge.steward.suite import SUITE_PACKAGES
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
@@ -146,8 +145,8 @@ def test_the_module_help_names_only_rows_the_module_set_holds(capsys):
     help_text = " ".join(capsys.readouterr().out.split())
     assert "by the name of its row in docs/governance/bmad-module-set.toml" in help_text
 
-    codes = {code for pkg in SUITE_PACKAGES for code in (pkg.module_code, *pkg.wire_bmad_config_keys) if code}
-    pieces = {pkg.name for pkg in SUITE_PACKAGES} | codes | set(_V6_MODULE_NAMES)
+    codes = {pkg.module_code for pkg in SUITE_PACKAGES if pkg.module_code}
+    pieces = {pkg.name for pkg in SUITE_PACKAGES} | codes
     short = {name.removeprefix(prefix) for name in pieces for prefix in ("bmad-", "bmad-module-")}
     pieces |= {name for name in short if "-" in name}  # "skill-forge"; a bare "loop" or "template" is a common word
     named = pieces & set(re.findall(r"[a-z][a-z0-9-]*[a-z0-9]", help_text))
@@ -253,7 +252,7 @@ def test_the_studio_remedy_lays_core_tools_from_the_module_sets_ref():
         ("bmad-method install --directory x -m core-tools#<ref>,bmad-loop#<ref>", "it lays method without a ref"),
         ("bmad-method install --directory x --modules core-tools --yes", "it lays core-tools without a ref"),
         ("bmad-method install -m core-tools#<ref>,method#<ref> -y", "it names no other project (--directory)"),
-        ("bmad-method install --directory x -m core-tools#v6", "the module set holds another ref for core-tools"),
+        ("bmad-method install --directory x -m core-tools#v7.0", "the module set holds another ref for core-tools"),
         ("bmad-method install --directory x -m core-tools#v7,method#<ref>,tea#v4", None),
     ],
 )

@@ -5147,9 +5147,8 @@ capabilities:
     station: pyforge-steward
     heading: CFE on foundry (Phase 2)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    note: CFE from Specs; not 44.6 cell move
+    mode: B-only
+    note: CFE from Specs; not 44.6 cell move; never built, steward Stories 44.6 and 44.11 (blocked) carry it (rule 7)
   - id: CUTOVR-CAP-4
     spec: python-foundry-cutover
     station: pyforge-steward

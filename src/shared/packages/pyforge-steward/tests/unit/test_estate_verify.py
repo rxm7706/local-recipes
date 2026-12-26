@@ -127,12 +127,12 @@ def _fixture_root(tmp_path: Path) -> Path:
     (root / "docs/governance/realization-register.yaml").write_text(
         "version: 1\nrows:\n"
         "  - package: bmad-method\n    env: pyforge-guild\n    class: installer-tree\n"
-        "    probe:\n      expect: locked-version\n      path: _bmad/_config/manifest.yaml\n"
+        "    probe:\n      expect: locked-version\n      path: _bmad/demo/manifest.yaml\n"
         "      key: installation.version\n    test: [bmad-drift-check]\n",
         encoding="utf-8",
     )
-    (root / "_bmad/_config").mkdir(parents=True)
-    (root / "_bmad/_config/manifest.yaml").write_text("installation:\n  version: 6.12.0\n", encoding="utf-8")
+    (root / "_bmad/demo").mkdir(parents=True)
+    (root / "_bmad/demo/manifest.yaml").write_text("installation:\n  version: 7.2.1\n", encoding="utf-8")
     (root / ".steward/estate-refresh").mkdir(parents=True)
     (root / ".github/workflows").mkdir(parents=True)
     (root / ".github/workflows/lint-types.yml").write_text(
@@ -177,7 +177,7 @@ def test_verify_refuses_when_estate_refresh_off(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, flag_provider: dict[str, bool]
 ) -> None:
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     on = flag_provider["pyforge.steward.estate_refresh"]
     runner = RecordingRunner(root=root)
     result = run_verify(
@@ -222,7 +222,7 @@ def test_format_status_platforms_and_load_latest(tmp_path: Path) -> None:
 
 def test_worktree_first_then_default_tier_installs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     runner = RecordingRunner(root=root)
     result = run_verify(
         _deps(root, runner),
@@ -263,7 +263,7 @@ def test_no_install_argv_targets_working_tree(tmp_path: Path) -> None:
 
 def test_platform_excluded_env_is_lock_solved(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     runner = RecordingRunner(root=root)
     result = run_verify(
         _deps(root, runner),
@@ -332,7 +332,7 @@ def test_manual_rows_and_stale_probe_red_run(tmp_path: Path, monkeypatch: pytest
     runner = RecordingRunner(root=root)
     monkeypatch.setattr(
         "pyforge.steward.estate_realize._locked_version",
-        lambda *a, **k: "6.12.2",
+        lambda *a, **k: "7.3.0",
     )
     result = run_verify(
         _deps(root, runner),
@@ -355,7 +355,7 @@ def test_manual_rows_and_stale_probe_red_run(tmp_path: Path, monkeypatch: pytest
 
 def test_probe_filter_runs_one_probe(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     runner = RecordingRunner(root=root)
     result = run_verify(
         _deps(root, runner),
@@ -537,7 +537,7 @@ def test_register_test_given_as_a_string_is_one_test(tmp_path: Path, monkeypatch
     root = _fixture_root(tmp_path)
     reg = root / "docs/governance/realization-register.yaml"
     reg.write_text(reg.read_text(encoding="utf-8").replace("test: [bmad-drift-check]", "test: marshal seed check"))
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     runner = RecordingRunner(root=root)
     result = _verify(root, runner, probe_filter="bmad-method")
     tests = [r for r in result.details["verify"]["rows"] if r.get("kind") == "register-test"]
@@ -557,7 +557,7 @@ def test_lanes_resolve_from_the_pr_preflight_env(tmp_path: Path, monkeypatch: py
         return []
 
     monkeypatch.setattr(ev, "list_preflight_lanes", _lanes)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     _verify(root, RecordingRunner(root=root))
     assert seen.get("invoking_env") == "pyforge-guild"
 
@@ -568,7 +568,7 @@ def test_verify_writes_into_the_latest_refresh_journal(tmp_path: Path, monkeypat
     jdir = root / ".steward/estate-refresh"
     for name in ("2026-10-14.json", "2026-10-14-2.json"):
         (jdir / name).write_text(json.dumps({"base_sha": name, "verify": {}}), encoding="utf-8")
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     result = _verify(root, RecordingRunner(root=root), probe_filter="bmad-method")
     assert sorted(p.name for p in jdir.glob("*.json")) == ["2026-10-14-2.json", "2026-10-14.json"]
     assert json.loads((jdir / "2026-10-14-2.json").read_text())["verify"]["rows"]
@@ -710,7 +710,7 @@ def test_probe_for_an_env_this_verify_did_not_install_is_skipped(
     root = _fixture_root(tmp_path)
     reg = root / "docs/governance/realization-register.yaml"
     reg.write_text(reg.read_text(encoding="utf-8").replace("env: pyforge-guild", "env: platform-dev"))
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.2")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.3.0")
     result = _verify(root, RecordingRunner(root=root))
     probe = next(r for r in result.details["verify"]["rows"] if r.get("kind") == "probe")
     assert probe["verdict"].startswith("skipped: platform-dev not installed")
@@ -722,7 +722,7 @@ def test_register_test_runs_in_the_env_that_defines_its_task(tmp_path: Path, mon
     root = _fixture_root(tmp_path)
     import pyforge.steward.estate_verify as ev
 
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     monkeypatch.setattr(
         ev,
         "_environment_holding_task",
@@ -766,7 +766,7 @@ def test_verify_env_runs_in_cfe_though_foundry_full_composes_it_first(
     `cfe-tasks` feature is composed into pyforge-foundry-full too, which the manifest lists first, so the lane names
     `cfe` instead of taking the first environment that holds the task."""
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     runner = RecordingRunner(root=root)
     result = _verify(root, runner)
     lane = next(row for row in result.details["verify"]["rows"] if row.get("name") == "verify-env")
@@ -860,7 +860,7 @@ def test_a_second_verify_is_refused_while_one_holds_the_lock(tmp_path: Path, mon
     from pyforge.steward.estate import EXIT_ESTATE_REFUSAL
 
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     lock = root / ".steward/estate-verify/lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("a+") as held:
@@ -880,7 +880,7 @@ def test_every_child_sees_a_tmpdir_on_disk(tmp_path: Path, monkeypatch: pytest.M
     import os
 
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     monkeypatch.setenv("TMPDIR", "/memory/tmp")
     seen: list[str | None] = []
 
@@ -951,7 +951,7 @@ def test_a_run_that_raises_restores_tmpdir_releases_the_lock_and_keeps_its_scrat
     import os
 
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     monkeypatch.setenv("TMPDIR", "/memory/tmp")
 
     class Boom(RecordingRunner):
@@ -985,7 +985,7 @@ def test_without_a_scratch_parent_the_preflight_rule_chooses_it(
     import pyforge.steward.estate_verify as ev
 
     root = _fixture_root(tmp_path)
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     chosen = tmp_path / "preflight-rule"
     asked: list[object] = []
 
@@ -1016,7 +1016,7 @@ def test_a_register_test_that_ran_as_a_lane_reuses_its_verdict(tmp_path: Path, m
     root = _fixture_root(tmp_path)
     reg = root / "docs/governance/realization-register.yaml"
     reg.write_text(reg.read_text(encoding="utf-8").replace("test: [bmad-drift-check]", "test: lint-types"))
-    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "7.2.1")
     monkeypatch.setattr(ev, "select_lanes_for_paths", _one_lane_selection("lint-types"))
     runner = RecordingRunner(root=root)
     result = _verify(root, runner)

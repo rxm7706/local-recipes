@@ -2,20 +2,17 @@
 """Rewrite every live citation of a capability outside the store to its prefixed id (steward Story 165.13,
 STEWRD-CAP-195; operator rulings 2026-12-07 (aj): 'v7.2 ids everywhere (Recommended)' and (be): 'Prefix every Spec').
 
-Inside the program store the fold's repair (steward Story 164.4) wrote every id with its Spec's prefix. Outside it the
-estate still cited a capability in the forms of before the move: ``spec-x CAP-n``, ``spec-x:CAP-n``, a short alias
-with a colon (``fnd:CAP-12``), a bare ``CAP-n`` beside a Spec's name, and a list one of these begins. This script reads
-those forms as the fold and marshal Story 139.19's citation check read them, and writes each as the id the map gives
-it. It holds no form, prefix or id of its own:
+Outside the program store a citation is the plain prefixed id. This script reads the other forms a writer may use:
+``spec-x CAP-n``, ``spec-x:CAP-n``, a short alias with a colon (``fnd:CAP-12``), a bare ``CAP-n`` beside a Spec's
+name, and a list one of these begins, and writes each as the id the map gives it. It holds no prefix or id of its own:
 
 * the map, ``docs/foundry/capability-id-map.yaml``, is read through ``ad_citation_check._read_id_map``: a form
   resolves when a row's ``cited_as`` lists it, or the map's ``dated_forms`` does and its id is still a row (the rule
   of the check, so the two never disagree on what a form names); a qualifier is one the table's ``cited_by`` lists;
-* a line is cut into citations by the fold's own tokenizer, ``bmad_v7_fold.cite_tokens`` (a list is what its judgment
-  F03 calls one);
-* a station's bare name (``steward CAP-165``) names that station's own Spec, as judgment G03 read it inside the store
-  (steward bug 164.21): the stations are the table's rows whose initiative bears the Spec's own name, and
-  ``cite_tokens`` below reads the form for this script and for the check.
+* a line is cut into citations by ``capability_citations.cite_tokens`` (a list is what its ``GLUE`` joins);
+* a station's bare name (``steward CAP-165``) names that station's own Spec (steward bug 164.21): the stations are the
+  table's rows whose initiative bears the Spec's own name, and ``cite_tokens`` below reads the form for this script
+  and for the check.
 
 Four kinds of citation are rewritten, each to the id the map gives its form:
 
@@ -30,8 +27,7 @@ Four kinds of citation are rewritten, each to the id the map gives its form:
 
 A citation loses its qualifier where the qualifier stands alone before it: ``spec-x CAP-n`` and ```spec-x` CAP-n``
 become ``X-CAP-n``, and a Spec's name that stands before a short alias of the same Spec goes with it
-(``spec-x fnd:CAP-n``). Where a bracket stands between, the qualifier stays and the id after it takes the prefix (the
-fold's form, judgment F11). A citation the map holds no row for stays as written and is listed with its reason, so
+(``spec-x fnd:CAP-n``). Where a bracket stands between, the qualifier stays and the id after it takes the prefix. A citation the map holds no row for stays as written and is listed with its reason, so
 every id written is a row of the map. Two guards keep a reading from naming the wrong owner: a bare id is not read as
 the line's Spec's (a named or a continued one) when the same file cites that number with the same item marker
 (``CAP-6 (c)``) under another prefix; and a list one id of which cannot be placed stays whole as written, never half in
@@ -48,16 +44,15 @@ map's and are left, as the check leaves them.
 
 Where: every tracked text file outside the store (``pyforge.core.planning_store.store_root``) that the list
 ``scripts/cap_citation_files.toml`` does not set aside. The list is the judgment of which files are live: its
-``[dated]`` entries are dated records (Dream entries, memlogs, retros, archive copies, change logs, files named by
-their date; a ``[live]`` entry, such as team memory, wins over a dated glob), its ``[elsewhere]`` entries are files another Story rewrites (named in each reason), and its ``[kept]``
-entries hold the earlier forms as their subject (the map, the checks and converters that read the forms, their
-tests and stamped records); every other file is live. In a Python file only comments and docstrings are read: a
+``[dated]`` entries are dated records (Dream entries, memlogs, retros, change logs, files named by their date; a ``[live]`` entry, such as team memory, wins over a dated glob), its ``[elsewhere]`` entries are files another Story rewrites (named in each reason), and its ``[kept]``
+entries hold the other forms as their subject (the map, the checks that read the forms, their tests and stamped
+records); every other file is live. In a Python file only comments and docstrings are read: a
 string constant is behaviour (help, output, a pattern, a fixture). In a team-memory record the ``**Why:**`` paragraph
 keeps the form it had (the Story's rule; the rule and its *How to apply* take the prefixed id).
 
     python scripts/cap_citation_rewrite.py            # what --write would change, and each citation it cannot place
     python scripts/cap_citation_rewrite.py --write    # rewrite the live files
-    python scripts/cap_citation_rewrite.py --list     # each file holding a form of before the move, and its judgment
+    python scripts/cap_citation_rewrite.py --list     # each file holding another form than the id, and its judgment
 
 The counts it prints hold ``before = written + not resolved``. A second ``--write`` changes nothing. Exit 0 done;
 2 it cannot run (no git work tree, an unreadable map or list).
@@ -67,7 +62,6 @@ from __future__ import annotations
 
 import argparse
 import ast
-import importlib.util
 import io
 import re
 import subprocess
@@ -76,7 +70,6 @@ import tokenize
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
-from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 _SCRIPTS = Path(__file__).resolve().parent
@@ -84,6 +77,7 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 import ad_citation_check
+import capability_citations
 from pyforge.core import planning_store
 
 LIST_REL = "scripts/cap_citation_files.toml"
@@ -105,7 +99,7 @@ OWNER_WORDS = frozenset(
 )
 _OWNER_BEFORE = re.compile(r"(?<![A-Za-z0-9_-])([a-z]+)(?:'s|’s)?[`*]*\s+[`*(\[]*$")
 #: The word a bare ``CAP-n`` stands right after, read as a station's name when ``Forms.stations`` holds it: the gap is
-#: the one the fold reads after a Spec's name, without the colon. A word after a dot or a slash is part of a module's
+#: the one read after a Spec's name, without the colon. A word after a dot or a slash is part of a module's
 #: name or a path, and a name that ends in ``s`` may take the apostrophe alone (``atlas'``).
 _WORD_BEFORE = re.compile(
     r"(?<![A-Za-z0-9_./-])(?P<word>[A-Za-z]+)[`*]*(?P<possessive>['’][sS]|(?<=[sS])['’])?[`*]*\s+[`*(\[]*$"
@@ -126,25 +120,12 @@ class CannotRun(Exception):
     """The script cannot judge (exit 2)."""
 
 
-def _load_fold() -> ModuleType:
-    """The fold (steward Story 164.4), for its tokenizer: loaded by path, as the fold loads its own helpers."""
-    path = _SCRIPTS / "bmad_v7_fold.py"
-    spec = importlib.util.spec_from_file_location("bmad_v7_fold_for_cap_citation", path)
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-FOLD = _load_fold()
-
-
 # ----------------------------------------------------------------------------------------------------- the map
 
 
 @dataclass(frozen=True)
 class Forms:
-    """What the map says: each form of before the move -> its prefixed id, the ids, each qualifier's prefix, and each
+    """What the map says: each other form -> its prefixed id, the ids, each qualifier's prefix, and each
     station's bare name -> the qualifier of its own Spec."""
 
     by_form: dict[str, str]
@@ -204,11 +185,11 @@ def load_forms(root: Path) -> Forms:
 
 
 def cite_tokens(line: str, forms: Forms, above: str = "") -> list[dict]:
-    """The fold's tokens of one line, and one form more: a bare ``CAP-n`` right after a station's name is qualified by
+    """The tokenizer's ids of one line, and one form more: a bare ``CAP-n`` right after a station's name is qualified by
     that station's own Spec (``station``), and the bare ids of a list it begins continue it. A token after the name's
     possessive says so (``possessive``): its Spec is one reading of two. The line's first citation may begin on the
     line ``above`` it (``split``)."""
-    toks = FOLD.cite_tokens(line)
+    toks = capability_citations.cite_tokens(line)
     if toks:
         toks[0].update(_split_citation(above, line, toks[0], forms))
     for tok in toks:
@@ -245,7 +226,7 @@ def _split_citation(above: str, line: str, tok: dict, forms: Forms) -> dict:
     if read["prefix"] and (
         span is None or forms.qualifier_prefix.get(read["qual"]) != read["prefix"]
     ):
-        return {}  # the fold's form, a bracket between, or a name of another Spec
+        return {}  # a bracket between, or a name of another Spec
     return {
         "kind": read["kind"],
         "qual": read["qual"],
@@ -545,10 +526,10 @@ def _qualifier_span(
     # a prefixed id (``DOCTOR-CAP-22``) has its prefix glued to the number: the qualifier stands before the prefix
     anchor = tok["start"] - (len(tok["prefix"]) + 1 if tok["prefix"] else 0)
     head = line[:anchor]
-    m = FOLD.QUAL_SPEC.search(head)
+    m = capability_citations.QUAL_SPEC.search(head)
     alias = False
     if m is None or re.match(r"spec-\d", m.group(1)):
-        m = FOLD.QUAL_WORD.search(head)
+        m = capability_citations.QUAL_WORD.search(head)
         alias = m is not None
         m = m or _WORD_BEFORE.search(head)
     assert m is not None, "the tokenizer read a qualifier here"
@@ -570,7 +551,7 @@ def _qualifier_span(
 def _spec_before_alias(before: str, alias: str, forms: Forms) -> int | None:
     """Where the Spec's name that stands just before a short alias starts (markup included), when it names the same
     Spec as the alias; None otherwise (a name of another Spec, a bracket or other text between)."""
-    m = FOLD.QUAL_SPEC.search(before)
+    m = capability_citations.QUAL_SPEC.search(before)
     if m is None or re.match(r"spec-\d", m.group(1)):
         return None
     prefix = forms.qualifier_prefix.get(alias)
@@ -1029,7 +1010,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--list",
         action="store_true",
-        help="each file holding a form of before the move, judged",
+        help="each file holding another form than the prefixed id, judged",
     )
     ap.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     ap.add_argument("--list-file", type=Path, default=None, help=argparse.SUPPRESS)
