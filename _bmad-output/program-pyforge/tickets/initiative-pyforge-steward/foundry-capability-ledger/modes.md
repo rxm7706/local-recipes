@@ -192,7 +192,7 @@ The generator and the check read these forms and no others:
 | `(ready YYYY-MM-DD…)` | the contract binds; its success is not met yet |
 | `(shipped YYYY-MM-DD…)` | its success is met |
 | `(retired YYYY-MM-DD[: <reason>])` | retired; the row is `retire` |
-| `RETIRED YYYY-MM-DD` | the bare retired form, with no parentheses |
+| `RETIRED YYYY-MM-DD` | retired, in the bare form with no parentheses; the generator reads it and nothing writes it |
 
 After the date, `CHAIN-STANDARD.md` § 4 (as steward Story 120.3 amends it)
 names three qualifiers that follow a semicolon: `not met: <clause>, DW-<id>`,

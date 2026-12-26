@@ -524,7 +524,7 @@ fold-exemption:
 - **Always:** co-located portals reach station code in-process; HTTP only under `STATION_REMOTE=1` (43.3). **Never:** a portal view awaiting its own gunicorn pool.
 - **Always:** deploys pin an image digest with a recorded Warden verdict (43.4). **Never:** `latest`.
 - **Always:** the interpreter topology is one recorded AD with a measured per-env matrix (43.5). **Decision 2026-09-02 (hybrid a+c):** one interpreter `3.14.*` for every env once Mason 13.1 / 13.2 loosen `onnxruntime <1.24` and `sqlalchemy <2.0.29` (43.6 flips the pins); `mcp-host` stays as MCP-SDK isolation (langflow pins `mcp <2`). **Never:** describe `mcp-host` as an interpreter shim.
-- **Always:** a ledger sync never moves a `blocked` story off `blocked` and never drops a key the tracked twin holds; the twin's `blocked` is sticky in both `sprint_plan.py` and `promote_sprint_status.py` (48.1). **Never:** `--repair-feed` as a pre-write ritual until 48.1 lands.
+- **Always:** a Story's status is the `status` of its plan, or of its result file where it has no plan; a build moves it as far as `built`, marshal's landing marks the plan `done`, and a ticket's mark goes through `_bmad/method/scripts/tickets.py` (`AGENTS.md`, behavioural guideline 6). **Never:** `done` written on a plan by hand; a `blocked` key flipped without the operator.
 - **Always:** every capability in this Spec carries a `**verified:**` line naming which clause of its success criterion has a live exercise and which is fixture-only (49.1). **Never:** a Dream flips to `realized` on ledger bookkeeping; it flips on effect (Dream § Where next).
 - **Always:** cross-spine CAP citations are qualified (`fnd:`, `suite:`, `sld:`, `pap:`, `hub:`) exactly as ADs and FRs are; a bare `CAP-n` means Unifying (48.7).
 - Solutioning before implementation (operator 2026-09-04): this Spec, the cutover spine and Epic 44 are BMAD Phase 3 artifacts the operator reviews and refines in iterations; no story spec is drafted and no 44.x leaves ledger `blocked` until the operator flips it.
@@ -556,7 +556,6 @@ fold-exemption:
 - CUTOVR-CAP-3 and CUTOVR-CAP-6 are Mason work under Rule 1 and Rule 2: `conda-forge-expert` is invoked and a CFE retro lands. Marshal's `Deps:` parser is station-local, so Mason gates are ledger state, as 43.6 was behind Mason 13.
 - `DW-RT-2026-09-02-2..6` (R-18..R-22) never block CUTOVR-CAP-2; they stay steward-owned ledger entries.
 - Cite this Spec's ids as `fnd:CAP-N` outside this file; the evergreen Spec is not re-derived.
-- The Tier-3 feed is repaired (`sprint-ledger-sync --project steward --repair-feed`, then `story-status-check`) before any ledger write.
 - A writes every Dream, Frame, Spec and the capability ledger until the `pyforge.cutover_root` flip; B reads A at the SHA in its `docs/foundry/PIN.md` and writes none of them; the flip hands the writer lock to B.
 - Factory / CFE / recipes stay invented on A until a foundry CFE exists. Kernel package commits only on B.
 - The eight folded station Specs on A are B's starting contracts (`spec-pyforge-atlas`, `spec-pyforge-doctor`, `spec-pyforge-herald`, `spec-pyforge-mason`, `spec-pyforge-scribe`, `spec-pyforge-warden`, plus marshal and steward). B also inherits Dream-append-first, the fold-exemption list, the seam rule, FR ← CAP, and companions-as-record. Regenerate on B; do not fold again.
