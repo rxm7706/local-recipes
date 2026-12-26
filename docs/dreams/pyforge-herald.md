@@ -692,9 +692,14 @@ factory-console (the stage Herald proclaims from).
   Satellite section), `architecture-herald-pitch-2026-08-01/ARCHITECTURE-SPINE.md` (now
   also carrying the Moments 2–4 architecture as AD-11..AD-20), and
   the `spec-pyforge-herald` Spec (now also carrying `spec-herald-pitch`'s CAP-1..7 as
-  HER-4..10 and `spec-herald-moments-2-4`'s CAP-1..3 as HER-11..13). Epics were
-  deliberately left untouched by this pass (still Moments-2-4-only; see the note in "What
-  is real" above).
+  HER-4..10 and `spec-herald-moments-2-4`'s CAP-1..3 as HER-11..13).
+  `product-brief-deckcraft.md` (+ distillate, project-context, sprint-status, 3 research
+  files) was investigated separately and found to be orphaned debris from an
+  *already-completed* 2026-08-01 consolidation (`spec-deckcraft` folded into
+  `spec-herald-pitch` CAP-2, now HER-5) whose own PRD/Architecture/Spec were archived at
+  that time; it went to the archive with its siblings, not folded in as live station scope.
+  Epics were deliberately left untouched by this pass (still Moments-2-4-only; see the note
+  in "What is real" above).
 
 - **2026-09-09 (fleet readiness pass — body re-grounded, status held)** — § *What is real*
   and § *The frontier* were both frozen at 2026-08-02 and understated the station by roughly
@@ -1028,7 +1033,9 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   appears 75 times across `presentations/`; a copied relay block teaches four commands that do not exist; capabilities
   retired on 2026-11-10 are shown as running; and one deck says A is copied and then archived. Posters carry up to 30
   dated literals and 33 story ids. All 50 stamp sidecars and nine of ten station fact ledgers were derived from a
-  dirty tree. Six independent adversarial reviews of the plan, the same day, found it bound one station where five
+  dirty tree. The standalone design service, herald's editing surface, closes on 2026-12-14; its 512 files were backed
+  up and diffed by blob hash, and the 77 that exist nowhere in git are kept for this change. Six independent
+  adversarial reviews of the plan, the same day, found it bound one station where five
   change, retired capabilities it still uses, and proposed a check that could not run on a clean clone and would flag
   every deck every week. **Ruled** (operator, 2026-11-28): "we want to update all the inforgraphics and powerpoint
   decks to match the latest code - you can remove historical referances make it current state"; "all of heralds work
@@ -1271,9 +1278,10 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   the CLI and `contract.md` cite (Story 74.5). Each reads the prefixed form and learns which Spec a prefix names from
   the place steward Story 164.4 keeps the prefixes, read as data. A requirement line that a conversion derives from a
   PRD is counted as no capability. That it keeps `R<n> (FR-<n>)` was this plan's reading on 2026-12-07 and no ruling;
-  ruling (bl) of 2026-12-10 replaces it, as the last paragraph of this entry says. (x), (aa) and (bd), on the skill
-  tree: "Several harnesses", "All seven" and "One real tree for everything". After steward Story 164.9 every skill is
-  a real folder under `.agents/skills/`, herald's compiled skill and its persona among them, and
+  ruling (bl) of 2026-12-10 replaces it, as the last paragraph of this entry says. In this change every citation stays
+  in the form of the day, since the store takes the v7 form only when the move converts it. (x), (aa) and (bd), on the
+  skill tree: "Several harnesses", "All seven" and "One real tree for everything". After steward Story 164.9 every
+  skill is a real folder under `.agents/skills/`, herald's compiled skill and its persona among them, and
   `.claude/skills/` holds one link for each. Story 74.5 re-points herald's own readers: three test files (24 lines),
   two lines of herald's `marshal-policy.toml`, the persona's `SKILL.md` and `customize.toml`, and the folder the
   rebuilt skill is written to. Story 74.3 re-points the fact deriver's one path to the conda-forge-expert skill
@@ -1538,6 +1546,9 @@ mirrored — with git still the archive of record.
   export set is current in every format at once.
 - **Fourteen decks, not ten.** The four chain decks are rebuilt to the standard from their own fact
   ledgers, registered, and linked; `herald deck status` reports the whole of `presentations/`.
+- **The Design side is used as a design surface.** At least one deck goes through a real visual
+  pass in the design service and comes back through a byte-exact pull, proving the loop the bridge
+  was built for — and the pull discipline holds: git stays the archive of record.
 - **One sweep covers everything.** `deck-facts <slug> --refresh` walks every marked surface of a
   deck, not just its poster, and the standing sweep keeps fourteen decks current in one pass.
 
@@ -1735,7 +1746,14 @@ it twice in a row is a no-op.
 
 - **The Design account holds more projects than `presentations/` has twins.** `list_projects`
   returns 20+ (the tool pages at 20; `PyForge Scribe deck` and `PyForge Steward deck` exist and
-  were not in the first page). Fourteen are deck projects with a local twin.
+  were not in the first page). Fourteen are deck projects with a local twin. Beside them:
+  `Agentic AI SLDC deck` (twin: `presentations/agentic-sdlc/`, **unregistered** with herald's
+  registry); `PyForge six-quarter roadmap` and `LLM Knowledge Bases` (**no local twin at
+  all**); `REMOVED-PyForge Unifying Strategy` (the ad-hoc duplicate Story 21.11 found, its
+  title marking it retired); `Local recipes repository connection` (the retired
+  mirrored-app-tree project the deck spec names as the cautionary tale); and three **design
+  systems** — `Modernist`, `Broadsheet`, `Nocturne` — which are libraries the decks bind to,
+  not decks.
 - **`herald deck status` reports 10 of 15 linked.** The registry (each README's machine-owned
   *Design project* section) and the gitignored `.herald/bridge-state.json` are the bridge's two
   halves; the four chain decks and `agentic-sdlc` have no registry section, so the bridge cannot
@@ -1876,10 +1894,10 @@ produce the raw data -- an operator only reviews/publishes.
 That is the vision this Dream preserves for later. It is explicitly **not** what Epics 8-10 build first (see
 [[pyforge-herald]]'s own Epics tier + the 2026-08-08 scope decision below) -- the first pass is scaled down to local
 storage (JSON/SQLite files, no server) with every record created via a CLI command an operator runs by hand, because
-nothing else in this repo's Herald architecture (a stateless CLI + a static web dashboard) has ever hosted a
-persistent service, and inventing one silently -- with no answer for where it deploys, what triggers CI to call it,
-or who operates it -- would have been exactly the kind of scope invention the behavioral principles in this repo's
-`AGENTS.md` warn against.
+nothing else in this repo's Herald architecture (a stateless CLI + a static web dashboard talking to the design
+service) has ever hosted a persistent service, and inventing one silently -- with no answer for where it deploys,
+what triggers CI to call it, or who operates it -- would have been exactly the kind of scope invention the
+behavioral principles in this repo's `AGENTS.md` warn against.
 
 ### Why It Matters
 
@@ -2076,6 +2094,8 @@ Moment 1 is simply the **first** time Herald has something to do — it is not t
 **Purpose:** Automate the round-trip between Design (claude.ai/design) and Code (this repo).
 
 **The Core Problem:** Today, visual authoring and code are joined by hand. Designers manually mirror files into Design projects, work there, download, and copy back. Manual, error-prone, slow.
+
+**The Solution:** **The prototype round-trips itself.** A persona deck starts as a seeded Design project; a human refines it visually in the design service; a single ask in Claude Code pulls the prototype straight into `presentations/<slug>/project/`, extracts, builds, and ships — zero downloads, zero copy-paste, conflicts caught by etags instead of overwrites.
 
 **How It Works:**
 
@@ -2522,6 +2542,7 @@ Input: One prototype seeded per station, under `presentations/<slug>/`.
 
 Process:
 - Human refines the prototype visually
+- Edits are tracked by etag (conflicts caught, no overwrites)
 - One prototype per station, 1920×1080, Archivo, brand palette
 
 Output: 21 Design prototypes, each with speaker notes (fed to narration extraction).
@@ -2892,22 +2913,29 @@ Story 74.3 was sent back on one line, which the lead session applied at the land
 **Story 74.1** (the roadmap is counted from the ticket tree) makes `scripts/docs_roadmap.py` count the roadmap from
 each initiative's capability lines, the dated marker the capability id map keeps for each, the plan statuses by epic
 and the epic and deferred-work files, every path from the planning-store resolver. A `built` story has its own list
-and count, a `dropped` story is in no figure, and the four governance Specs are read from the guild initiative.
+and count, a `dropped` story is in no figure, and the four governance Specs are read from the guild initiative. On
+the repaired map every closed quarter, the `ready` count of 48, the 790 shipped rows and all 838 capability rows
+equal what the earlier store's generator gave at the conversion's parent commit.
 
 **Story 74.3** (deck facts are derived from the ticket tree) makes `scripts/deck_facts.py` derive each station's story
 and epic counts from the ticket tree and find a deck's Spec through the map's prefixes, with no import of the fleet
 scan. Each of the ten decks was re-derived once and reads no unmarked, mismatched, drifted or unsourced fact. The
-review found one new failing id: a test of the fleet scan's consumers still asserted the import this Story removed.
+counts equal the earlier store's but for steward's story total, 660 against 661, because Story 87.2 is dropped, and
+the done counts, which the landed Stories raise. The review found one new failing id: a test of the fleet scan's
+consumers still asserted the import this Story removed.
 
 **Story 74.4** (the currency check judges decks against the ticket tree) makes `scripts/deck_currency.py` read each
 station's contract and each capability's marker from the ticket tree and the id map, as data, with the two store
-modules loaded from the judged tree. A cited capability is read by its prefixed id, as `spec-<slug>:CAP-n` or bare.
-A blobless clone run exits 0 with a verdict.
+modules loaded from the judged tree. A cited capability is read by its prefixed id, as `spec-<slug>:CAP-n` or bare;
+a path of the earlier store's planning folder cited in a code span is a `moved-path` finding. A blobless clone run
+exits 0 with a verdict.
 
-**The marker fix.** 22 rows of the id map lacked their first dated status
-marker, so Story 74.1's closed-quarter counts missed them. Each row holds the
-first `(shipped|ready|retired) <date>` group of its capability line. It is
-recorded on steward's memlog.
+**The marker fix.** The fold kept a capability line's last parenthetical as
+its marker, so 22 rows of the id map lost their first dated status marker, and
+Story 74.1's closed-quarter counts differed from the earlier store's. The fold
+script reads the first `(shipped|ready|retired) <date>` group, and its
+`--repair` wrote the 22 markers back from the archived Specs; a second run
+changed nothing. It is recorded on steward's memlog.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's
 standing word of 2026-12-11, 'Pre-approve, keep final gate (Recommended)'. They
@@ -2952,7 +2980,9 @@ measurer, `docs-site/scripts/verify_claims.py`, count each station's figures fro
 A story at `built` is in a figure of its own, `stories_built`, which each of the eight station bands shows, and is
 neither done nor open; a `dropped` story is in no figure; an entry with no plan is open; an epic is closed when its
 own file reads `done`; the hero's fleet figure is summed over every initiative the program holds, nine with the
-guild's. The fleet board shows each station's `built` count as built and not yet accepted, never as done.
+guild's. The fleet board shows each station's `built` count as built and not yet accepted, never as done. The figures
+equal the earlier store's for all eight stations but steward's blocked count, 21 to 20, since Story 87.2 converts to
+`dropped`.
 
 **Story 74.5** (herald's contract test, docs sources, skill and persona follow the store and the one skill tree) makes
 the contract test read `contract.md` in herald's initiative and a capability by its prefixed id. A unit test holds

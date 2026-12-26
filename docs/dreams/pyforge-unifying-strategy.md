@@ -337,7 +337,7 @@ built), `filelock` (atlas only). **Implemented in a different station than named
 zero in warden), `graphviz2drawio` (an atlas prototype script; zero in herald). **Not built
 anywhere:** `taplo` + `sqlfluff` (zero hits in any `.py`; doctor's 2026-08-26 retro records "no story
 exists"), `markitdown`, `vizro-mcp` / `vizro-e2e-flow`, and `kedro-mcp` (architecturally banned as
-load-bearing).
+load-bearing). Two BSL metric names that item 3 once listed exist nowhere in the repo.
 
 **Measured 2026-09-12 (manifest-sync gap — a `library-llms-full.md` audit, but the inverse
 finding: not "should bind," but "already bound, invisible to the chain").** Every `pyforge-*`
@@ -1212,10 +1212,13 @@ factory-console (Guildhall — Lane 1, realized/absorbed into marshal narrative)
      deletes `pyforge/atlas/views/` again (its 2026-09-18 return was a mistake). Warden CAP-26 splits
      into a kernel capability (`rebuild`) and a portal capability (`A-only`); its schema stays
      1.1.0, and the map-snapshot Constraint and the SBOM text are narrowed to what the code does.
-  7. **Seed and chores.** `scribe capture --supersedes` stays library-only. Story 120.3 also re-derives `spec-coverage-gate-independence`. Two per-PR approvals are given: the initiative
-     ticket renders run through the anchored script render with both self-validate passes logged, and scribe Story
-     32.1 refreshes the `bmad:context` block of `AGENTS.md` from these rulings with the whole block shown in the
-     PR. The session refreshes `docs-site/src/content/ci-status.json` at the end of the branch; `DW-21-7-1` stays
+  7. **Seed, memory and chores.** The seed includes the archive folder's memlogs, with no backfill.
+     `scribe capture --supersedes` stays library-only. The 45 superseded team-memory records move with `git mv` to
+     the archive folder. Story 120.3 also re-derives `spec-coverage-gate-independence`. Two per-PR approvals are
+     given: the initiative ticket renders run through the anchored script render with both self-validate passes
+     logged, and scribe Story 32.1 refreshes the `bmad:context` block of `AGENTS.md` from these rulings with the
+     whole block shown in the PR. The session refreshes `docs-site/src/content/ci-status.json` at the end of the
+     branch; `DW-21-7-1` stays
      open.
 
   This entry mints no capability. The mint that follows writes each station's Dream entry, Spec

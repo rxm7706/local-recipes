@@ -647,7 +647,9 @@ forward. That dream is archived; this one is the real record.
   service with its own auth and its own drift), and a dev pass's own
   self-report is never evidence of that, only a live proof is. This fleet
   already has several such surfaces, each documented only in its own station's
-  prose, nowhere aggregated: herald's live webhook host (opt-in only,
+  prose, nowhere aggregated: herald's MCP bridge to the design service (a push
+  isn't proven until read back through the live serve URL, harness stripped,
+  byte-compared), herald's live webhook host (opt-in only,
   `HERALD_LIVE_WEBHOOK=1`, never in the default gate), scribe's
   Postgres+pgvector cluster (`scribe-pg-up` first), atlas's Chromium/DuckDB/WASM
   pipeline, warden's live OSV-scanner/CISA-KEV/EPSS feeds. Every one already has
@@ -2115,6 +2117,8 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
   agentic-sdlc-autonomy), `jira-github-projects-sync/` (Dream
   `specified`), `secure-live-dashboards/` (Dream `specified` — intake is
   leftover).
+- Five `_bmad-output/` root notes already moved to the archive folder; inbound
+  citations still point at the old paths.
 - Marshal `development-guide.md` says it is **for humans**; agents should
   read `project-context.md` and `SKILL.md`. That split is the same failure
   mode Epic 22's CAP-2 already punished in README vs CLAUDE. The file is
@@ -2136,7 +2140,8 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
 - A newcomer and an agent hit the same tutorial / how-to / reference /
   explanation page for the same fact. Entry points are thin pointers.
 - The three `workflow` legacy specs have become how-tos (or a how-to plus
-  archived husk). The two in-progress files stay until those efforts
+  archived husk). Shipped and superseded Tier-1 files leave the live tree for
+  the archive. The two in-progress files stay until those efforts
   close, then archive.
 - Intake is empty of anything a Dream already specified or absorbed.
   Gist leftovers follow `INDEX.md`.
@@ -2203,6 +2208,8 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
   (`4d3ae19674`): `status: specified` became `archived` with `archived-reason:
   folded-into-station-dream`, and the *Consolidated into* banner was added. New work appends
   to the station Dream.
+- **2026-10-10** — The agentic-sdlc-autonomy Kinship was re-pointed to that intake's
+  archived copy when doctor Story 37.1 retired the legacy `docs/specs/` tier (`c9e4f1539c`).
 - **2026-10-24** — This log added from the file's own text and `git log --follow` (doctor
   Story 30.4); no status change.
 
@@ -3606,8 +3613,9 @@ constitutional rather than cosmetic) · [[pyforge-doctor]] (the station).
 
 ## 2026-12-06 — Doctor's detectors read the v7 ticket tree
 
-*Appended 2026-12-06 as a dated section. The rulings are recorded in full on
-`docs/dreams/pyforge-steward.md`, the entry "The operator rules the shape of the move to BMAD v7"
+*Appended 2026-12-06 as a dated section. It is doctor's part of the estate's move from release 6.12.4
+of BMAD to v7.2.0, which the operator ordered and shaped that day; the rulings are recorded in full
+on `docs/dreams/pyforge-steward.md`, the entry "The operator rules the shape of the move to BMAD v7"
 (rulings (a) to (k)), and are not restated here beyond the two this entry quotes. Status: specced and
 minted the same day (spec-pyforge-doctor CAP-104 to CAP-106 minted, 21 capabilities amended, FR-37 to
 FR-39, Epic 83 with twelve `blocked` Stories). Planning only: no
@@ -3628,7 +3636,10 @@ code moves, and the lead session rendered the initiative ticket on the operator'
   status and marshal writes `done`; (c) tracked Skills CLI installs, with `skills-lock.json` as the record of what is
   installed; (d) one execution pull request carries the whole move; (e) one program, `program-pyforge`, with one
   initiative for each station; (f) upstream's migration converts the store; (g) all of it, finished work included; (k)
-  a tracked script applies the guide's rules. **The inventory, read from the code on 2026-12-06** (string constants
+  a tracked script applies the guide's rules. **What that retires for doctor.** Doctor judges the other stations'
+  planning artifacts, so almost everything it reads is named in ruling (a): the epics file, the tracked sprint ledger
+  and its Tier-3 feed, the Spec file with its memlog, the story spec files, and (by the cleanup of the earlier
+  release) the installer's manifest. **The inventory, read from the code on 2026-12-06** (string constants
   only; comments and docstrings not counted). 23 modules under
   `src/shared/packages/pyforge-doctor/src/pyforge/doctor/` name an artifact or a path of the planning store. By what
   they read: `sources/board.py` (`chain-completeness`, its `--layers` audit) reads `tickets.toml`, each initiative
@@ -3675,11 +3686,13 @@ code moves, and the lead session rendered the initiative ticket on the operator'
   releases it for the execution branch (ruling (d)), and no story spec is minted; no verdict moves, every existing
   `Source` member, check code and exit code stays, and Doctor's findings stay advisory in its own exit domain (0, 2,
   130), never a second PR gate; Doctor converts nothing and builds none of the shared pieces, which it cites by key
-  (`marshal:139.1`, the resolver and reader; `steward:164.4`, the fold, its repair and
-  `docs/foundry/capability-id-map.yaml`; `marshal:139.2`, the `built` status; `marshal:139.6`, the landing and its one
-  write of `done`); a prerequisite counts as met only when `done`, never `built`; each detector is proved on a fixture
+  (`marshal:139.1`, the resolver and reader; `steward:164.3`, the conversion; `steward:164.4`, the fold, its repair
+  and `docs/foundry/capability-id-map.yaml`; `marshal:139.2`, the `built` status; `marshal:139.6`, the landing and its
+  one write of `done`); a prerequisite counts as met only when `done`, never `built`; each detector is proved on a
+  fixture
   tree it passes and one it reds, shown red first; each baseline is stamped once from the converted tree under the
-  operator's approval; no hand edit of an initiative ticket's requirement or invariant lines (they change through
+  operator's approval; no source reads the conversion's archive folder; no hand edit of a Spec file, of an initiative
+  ticket's requirement or invariant lines (after the fold they change through
   `bmad-agent-po`, ruling (n)) or of a Story's status. **Still the operator's:** whether a new coverage gap
   from `ticket-trace` fails a pull request, and whether the source joins `detectors-ci` (the rehearsal's trace of
   warden was not clean: 17 requirement ids with no cover, 59 plans that cover none); whether any `spec-lint` rule
@@ -3791,8 +3804,9 @@ session on the operator's approval.*
   83.13 repairs. Doctor converts nothing and cites the shared pieces by key: `steward:164.4` (the fold, its repair and
   the prefix table), `steward:164.9` (the skills move), `steward:164.10` (the guild's initiative), `steward:165.12`
   (the fresh machine), `steward:165.13` (live citations) and `marshal:139.1` (the resolver, which also hands out the
-  Tier-3 folder). A rewrite Story edits no dated Dream entry and no archive copy. **This plan's readings, not
-  rulings** (each is marked where it is written). The freeze of ruling (o) starts at this change's merge (the text
+  Tier-3 folder). A rewrite Story edits no dated Dream entry and no archive copy. In this change every citation stays
+  in the forms of the day, because the store takes the v7 form only when the move converts it. **This plan's readings,
+  not rulings** (each is marked where it is written). The freeze of ruling (o) starts at this change's merge (the text
   under (t)). The stamp script appends the `Surface reconcile` line itself (the text under (ak)). An unstarted
   ticket's flag block sits in its story file's frontmatter with its surface and difficulty (the text under (ag)).
   `ticket-trace` joins the nine reports for a cover of another initiative's capability, and counts a report whose
@@ -3839,7 +3853,10 @@ session on the operator's approval.*
 
 Story 83.1 (the fixture ticket tree, the store adapter and the guard that names every retired planning path) was built
 in its lane on the converted store and given a separate review. Read the same day, the build and the review leave Epic
-83 these findings. The guard's own files, `test_source_independence.py` and `retired_planning_path_baseline.json`, are
+83 these findings. The guard as built measures 319 hits of a retired planning literal in 280 distinct constants, 212
+in 19 package modules and 107 in 11 scripts, where the Story's Given said "23 modules and 11 scripts": the 23 counted
+modules that hold the retired planning folder's name anywhere in their text, docstrings included. The guard's own
+files, `test_source_independence.py` and `retired_planning_path_baseline.json`, are
 not on the Story's Surface. The adapter, `sources/store.py`, is the one door every later Story reads the store
 through, and the Surfaces of Stories 83.2, 83.4 and 83.11, which extend it, do not name it. The review left Story 83.2
 a list: the adapter raises `StoreUnavailable` where it and core's reader disagree, `entries()` treats an unreadable
@@ -3942,7 +3959,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 2. **The flag gate loads doctor's store adapter by a dynamic import and imports no other station module.** The review
    found that hosting the adapter and not importing a station's package, so no Spec clause moves for it.
 3. **The gate's pass over a store with no story at all goes to the wave 2 integration change**, with exit 2 (unknown)
-   and a test red first.
+   and a test red first. Marshal's dispatch call that passed the gate a path of the earlier store is closed by marshal
+   Story 139.2.
 4. **A module record that cannot be read is a named `bmad-method-manifest-divergence`**, kept, and the installed core is
    the lock-driven reading in doctor. Steward Story 165.3 reads `bmod-core-tools/bmod.toml`; both give 7.2.1, and a
    disagreement surfaces as the divergence.
@@ -3958,6 +3976,9 @@ What stays open, and who owns it:
 
 - The wave 2 integration change: the gate's pass over an empty store, and steward's trigger map, which does not declare
   `skills-lock.json` for doctor's live test of the version check, so a lock edit does not run it in CI (medium each).
+- Doctor Stories 83.2 and 83.3: the flag inventory's join still reads each station's folders of the earlier store, so
+  the generated pages under `docs/governance/flag-inventory/` are the generation from before the move and are
+  regenerated after them (medium).
 - Steward Story 164.16: the descriptions in `pixi.toml` of four tasks (the burn-down audit, the duplicate keys, the flag
   gate and the flag inventory), which still name story specs.
 - A doctor follow-up, no Story named: ten mutants of the version check's readers survive; its installed-core reading
@@ -4003,12 +4024,18 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    review budget was spent, as with the fix of Story 83.9.
 4. **The five status tags read built.** DOCTOR-CAP-9, -73, -75, -78 and -79 each named only this Story. DOCTOR-CAP-73's
    other tag, for Story 83.13, stays. The memlog holds the decision.
+5. **The success sentences wait for the spec-text pass.** The success sentences of DOCTOR-CAP-9, -78 and -79 still read
+   in the earlier store's form (tracked sprint ledgers, that store's re-key maps), and no kept note gives a sentence
+   pair a review judged.
 
 What stays open, and who owns it:
 
-- Doctor, no Story named: five low deferrals in the plan (core's undecodable breakdown, an epic leaving `done` unwatched,
-  `_map_arrival`'s 8 s, the three descriptions that name the sprint ledger, and the speed test at 7.02 s against 5 s);
-  the descriptions are a documentation-currency Story's.
+- The lead session: the spec-text pass of decision 5, and two texts that still name the retired helper as the rule of
+  the earlier store, the team-memory record `a-fix-forward-story-joins-its-done-epic.md` and AD-11 of the architecture
+  companion, near line 662.
+- Doctor, no Story named: five low deferrals in the plan (core's undecodable breakdown, an epic leaving `done`
+  unwatched, `_map_arrival`'s 8 s, the three descriptions that name the sprint ledger, and the speed test at 7.02 s
+  against 5 s); the descriptions are a documentation-currency Story's.
 - The move's merge to `main`, which clears the 1,144 `ledger-direction` WARNs.
 
 No `blocked` key moves and nothing is pushed.
@@ -4030,7 +4057,9 @@ stations keep all six edges, and that list was shown to the operator in chat on 
 
 Story 83.2: `chain-completeness` and `forward-dependency` read the nine initiatives. A capability line is covered when
 a cover names its id verbatim or the trace of a covered requirement line does; a prerequisite is met only when its
-plan reads `done`. On the converted tree they report 429 uncovered capability ids and four forward waits.
+plan reads `done`. On the converted tree they report 429 uncovered capability ids and four forward waits. A cutover
+parity test joins the earlier store's report at the cutover commit to the converted tree's, against 29 written rows of
+expected differences.
 
 Story 83.7: deferred work is read from each plan's `deferred:` list and each initiative's ledger. A plan's deferral with no
 twin fails, a guild plan's deferral can be ingested and cleared, `hunk-survival` follows a ledger the conversion moved, and
@@ -4085,7 +4114,8 @@ ledger's 969 rows. The chain-sprawl baseline is stamped once, its Specs keyed by
 Story 83.4: `spec-surface` and its stamp script read each Spec's surface by slug from the initiative tickets and key a
 Spec as `<initiative>/<spec slug>`. Drift is judged against the Spec's own `Surface reconcile` lines on the initiative
 memlog, and a scoped stamp appends its line first and writes neither line nor baseline when a memlog cannot be
-written.
+written. A cutover parity test joins the 14 keys and 8,369 files the earlier store's reader governed to the 18 keys
+and 8,402 files the converted tree governs.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.

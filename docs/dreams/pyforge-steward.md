@@ -3265,12 +3265,13 @@ The dream has three faces and one owner:
 | `bmad-dashboard` 1.2.2.dev0 | vscode-extension | runnable | Marshal's opt-in dev-machine surface; never the console. |
 | `mybmad-dashboard` 0.1.0.dev0 | vscode-extension (a Next.js app) | runnable | Opt-in operator view only; never into the platform (its own Postgres and auth rival `/console/`). |
 
-**The 6.12 era tail, verified at HEAD `35ddefbbc5`:** 21 deprecated shim dirs installed;
-`installShims: true`; marshal `harness_bmadloop.py:328` and all eight loop-home policies still name
-a deprecated shim; steward's apply has no `--no-shims`; the retired-ID guard lacks one of the shims;
-eight `project-context.md` rulebooks (976 lines) survive with four live readers;
-`architecture-bmad-infra.md` is pinned to 6.11.0; steward's ledger reads `backlog` for Stories
-14.6–14.8 whose code is on main; `spec-bmad-suite-install-class-wiring` and
+**The 6.12 era tail, verified at HEAD `35ddefbbc5`:** 21 deprecated shim dirs installed (20 in the
+shim folder plus the project-context generator, which 6.12 ships as `lifecycle: shim` under `plan/`
+— not orphaned); `installShims: true`; marshal `harness_bmadloop.py:328` and all eight loop-home
+policies still name a deprecated shim; steward's apply has no `--no-shims`; the retired-ID guard
+lacks the checkpoint-preview shim; eight `project-context.md` rulebooks (976 lines) survive with
+four live readers; `architecture-bmad-infra.md` is pinned to 6.11.0; steward's ledger reads
+`backlog` for Stories 14.6–14.8 whose code is on main; `spec-bmad-suite-install-class-wiring` and
 `spec-bmad-suite-metapackage` are shipped in fact but not in status.
 
 **The open register:** 73 distinct open BMAD-METHOD items across the fleet (marshal Epic 30, the
@@ -5742,7 +5743,7 @@ building two worktree systems.
 ## Constraints / Non-goals
 
 Single-repo verbs stay 13.1/13.2's contract; this layers coordination above them. Not a monorepo
-migration.
+migration; not marshal's project-scope guard, which is kin.
 
 ## Realization log
 
@@ -10207,8 +10208,13 @@ the evidence. Nothing here is a new ruling: every choice this section makes beyo
   `cutover_ledger_check.py`, `sprint_ledger_query.py`, `prove_row.py`, `workspace.py`, `marketplace_pages.py` and
   `cli.py`; `estate_realize.py` takes its BMAD target from the locked `bmad-method` version. The upgrade duty has
   release catalogs for 6.11.0, 6.12.0, 6.12.2 and 6.12.4.
-- **The session hook.** The `adhoc-package-install` row of `session_denials` allows `npx skills add` and no other
-  `npx` form, so a frozen restore from the lock is denied in a session.
+- **The three stations with no lane.** Files that name a planning artifact, script or config path of the earlier
+  store: atlas 29 in its package and 8 in its skill and persona; mason 4 and 11; warden 16 and 11.
+- **The session hook.** Four rows of `session_denials` name what the move retires or changes:
+  `direct-write-governed-path` (the Spec file, the sprint ledger file, `implementation-artifacts/`),
+  `chain-write-off-the-writer` (the Spec folders' glob), the row on an unsafe run of the project switch script,
+  and `adhoc-package-install`, which allows `npx skills add` and no other `npx` form, so a frozen restore from the
+  lock is denied in a session.
 - **The Frames.** Each of the eight station Frames names its seed on two `Seed:` lines (the Dream and the station
   Spec's memlog) and its Spec file and `contract.md` on a `Derived:` line (read in the steward Frame and, from the
   rehearsal's list, the warden Frame; the estate Frame states the rule for all eight).
@@ -10247,8 +10253,9 @@ memlog.
 - **CAP-196, a BMAD move on v7 is a change of pinned refs, judged before and after.** The pin and its policy row
   lift in the change that installs v7; the upgrade duty's pre-flight, apply and verification gate read a v7 tree;
   a parked loop home is counted, not failed. Stories 164.5, 165.1, 165.2 and 165.3.
-- **CAP-197, every tracked file names the planning store's own paths.** Steward's duties on the ticket tree, and the
-  tests, skills and persona files of atlas, mason and warden. Stories 165.4, 165.5, 165.6, 165.10 (steward's own
+- **CAP-197, nothing tracked names a planning path of the earlier store outside dated records.** A repository-scope
+  guard with a baseline that only shrinks; steward's own duties on the ticket tree; and the tests, skills and
+  persona files of atlas, mason and warden. Stories 165.4, 165.5, 165.6, 165.10 (steward's own
   skill and persona) and 165.11 (the readers no other Story owned).
 - **CAP-198, the Frames, the foundry seed and the capability ledger name what the v7 store holds.** Story 165.7.
 - **CAP-199, the cutover has an order, and the way back is run before it is needed** (ruling (d)), and, before the
@@ -10481,7 +10488,7 @@ question. None is a ruling.
   (Recommended)" and "Remove until ticket mode": "Lock at released tag (Recommended)". Its text: the plan's
   assumption; they stay installed at bmad-loop 0.13.2's tag, recorded in the lock, unusable while `factory loop` is
   off. Eight files (doctor, steward tests, fleet scripts) name them and need no change; un-parking later is one ref
-  bump.
+  bump. The guard on the earlier store's paths lists them as exemptions.
   (aa) "You ruled 'Several harnesses' for the Skills CLI install. Which harnesses get the v7 skills (real folders
   go to `.agents/skills/`, each harness folder links to it)?", from "claude-code, cursor, antigravity
   (Recommended)", "All seven" and "claude-code and cursor": "All seven". Its text: "claude-code, cursor,
@@ -10609,11 +10616,13 @@ question. None is a ruling.
   (as) "The foundry seed, from which B (python-foundry) is rebuilt, is today a Dream plus the station Spec's memlog.
   The fold appends each Spec memlog into its initiative's memlog. What is the seed after the move?", from "Dream,
   ticket and its memlog (Recommended)" and "Dream and ticket only": "Dream, ticket and its memlog (Recommended)".
-  Its text: the plan's assumption, the Dream plus the station's initiative ticket and that ticket's `.memlog.md`.
-  (at) Asked for the name of the tag on `main` from which Story 165.9 runs the way back before the merge, and
-  whether it joins `protected_refs`, from "`pre-bmad-v7`, protected (Recommended)", "`pre-bmad-v7`, unprotected" and
-  "A dated name, protected": "`pre-bmad-v7`, protected (Recommended)". Its text: "A descriptive name, not a version,
-  so the CalVer tag rule does not apply. In `protected_refs` it cannot be moved or deleted. Creating it and changing
+  Its text: the plan's assumption, the Dream plus the station's initiative ticket and that ticket's `.memlog.md`;
+  the archived Spec files and memlogs stay readable as history, not as seed.
+  (at) Asked for the name of the tag on `main`, at the last commit before the move, from which Story 165.9 runs the
+  way back before the merge, and whether it joins `protected_refs`, from "`pre-bmad-v7`, protected (Recommended)",
+  "`pre-bmad-v7`, unprotected" and "A dated name, protected": "`pre-bmad-v7`, protected (Recommended)". Its text: "A
+  descriptive name, not a version, so the CalVer tag rule does not apply. In `protected_refs` it cannot be moved or
+  deleted. Creating it and changing
   the ruleset stay your acts."
   (au) "You ruled converted history is rewritten until clean under v7 rules (about 2,150 plans and 922 capability
   texts, each requirement line through `bmad-agent-po`). When does that rewrite run, and when do `ticket-trace` and
@@ -11193,7 +11202,8 @@ it. (3) The full gates stay Story 165.9's alone (ruling (p)); Story 165.12 prove
 Tier 3, and Story 165.9 runs them in that fresh clone too. (4) The order is Story 164.1, the install, then Story
 164.9, the move, as the rehearsals ran. (5) Where a Story says a capability text is amended and rendered, the route
 is the one the store has when the Story is built: the memlog and a render before Story 164.4, `bmad-agent-po` after
-it.
+it. (6) Memlogs archived before the move, which the seed includes today, stay in it; the text under (as) speaks of
+the Specs the move archives.
 
 ### Still the operator's
 
@@ -12234,9 +12244,10 @@ repaired it, and the narrow re-review by the same reviewer passed it. Neither St
 
 **Story 164.4** (each station's Specs fold into its initiative, the citations are repaired, and one map joins the
 ids) turns the eight stations' Specs into requirement lines of their initiative tickets. One tracked script folds
-each Spec's capabilities into its initiative's ticket as `- <PREFIX>-CAP-<n>:` lines, rewrites each citation of a
-Spec's capability to its prefixed id, and writes `docs/foundry/capability-id-map.yaml` (939 rows, 20 prefixes). Its
-check judges the fold against the Specs' text, and `--repair` rewrites a citation written after the fold in an
+each Spec's capabilities into its initiative's ticket as `- <PREFIX>-CAP-<n>:` lines, archives the 14 Spec files
+byte for byte in the initiatives' archive folders, rewrites each citation of a Spec's capability to its prefixed
+id, and writes `docs/foundry/capability-id-map.yaml` (939 rows, 20 prefixes). Its check judges the fold against the
+archived text, and `--repair` rewrites a citation written after the fold in an
 unprefixed form; a second run changes nothing. The first review sent it back on one item: the reading of a bare
 `CAP-n` by the file's own Spec ran for every file that names an absorbed Spec, where the Story limits it to a plan,
 so 1,861 bare tokens changed number by provenance, and 25 PRD headings of the form `#### FR-n ... <- CAP-n` pointed
@@ -12307,44 +12318,64 @@ What stays open, and who owns it:
 No harness session, no pull request and no `blocked` key was touched, and nothing is pushed.
 Owner `spec-pyforge-steward` (Epic 164; CAP-194, CAP-195).
 
-## 2026-12-12 — Steward's Stories 165.4 and 165.6 are built and `done`: atlas, mason and warden read the ticket tree
+## 2026-12-12 — Steward's Stories 165.4 and 165.6 are built and `done`: a guard names every planning path of the earlier store, and atlas, mason and warden read the ticket tree
 
 Steward's Stories 165.4 and 165.6 are built and `done` on the execution branch of the move to BMAD v7. Each was sent
 back once by its separate review, by a reviewer in a session apart from the build, and each passed the narrow re-review
-of its fix. Story 165.4 is a repository-scope check that every tracked file names the planning store's own paths; the
-name check, `canonical-names-check`, does that work.
+of its fix.
+
+Story 165.4: a repository-scope detector reads every tracked file outside the dated records and names, by file and
+line, each reference to a path of the earlier store, its epics file, a sprint status file, a Spec file of the store, a
+removed `_bmad/` file or a skill path under a harness folder. A Python file is read through `ast`, so a comment or a
+docstring is no reference, and a path joined from parts is named; a baseline grouped by lane (1,075 files at the fix)
+only shrinks, and a stale entry fails. The review's two findings were a joined path read only when it began from a bare
+name, and a by-name retro rule that hid four live files; both are fixed. The name check, `canonical-names-check`, does
+that work today.
 
 Story 165.6: atlas, mason and warden have no Epic of their own for the move, so steward's Story re-points them. Their
 personas call the v7 resolvers; their contract, catalog, planning-record, proof-map and capability tests read each
 initiative through the one resolver; their tests, skills and briefs name the real tree, `.agents/skills/`; and the
-conda-forge-expert retro v8.110.2 follows. The review's two findings were an atlas test that could not fail on its name
+conda-forge-expert retro v8.110.2 follows. The baseline of the three lanes shrank to entries that each carry a written
+reason. The review's two findings were an atlas test that could not fail on its name
 and a history read that failed in CI's two-commit checkout; both are fixed, with the low items.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
 
-1. **Atlas's factory-status page is a Story of its own.** Its port to the ticket tree changes atlas's source, so it is a
-   new atlas Story, queued for minting on the execution branch. The attended refresh of atlas's nested `AGENTS.md` block
-   and the Skill Forge rebuilds are the operator's list, since the skill asks its user to approve each write and a
-   compile is the operator's.
-2. **Mason's read through the harness link stays.** Steward's trigger-map tests mutate mason's live job around it, and
+1. **A baseline entry needs a written reason, and the guard's closed list grows with its reasons.** Story 165.5's Then
+   is read as 'no entry without a written reason', and the conversion and fold scripts and the locked upstream skills
+   carry the reason that they must name the earlier store or a harness folder to do their work; Story 165.9 reviews
+   each.
+2. **Atlas's factory-status page is a Story of its own.** Its port to the ticket tree changes atlas's source, so it is a
+   new atlas Story, queued for minting on the execution branch; its six baseline entries keep a reason naming it. The
+   attended refresh of atlas's nested `AGENTS.md` block and the Skill Forge rebuilds are the operator's list, since the
+   skill asks its user to approve each write and a compile is the operator's.
+3. **Mason's read through the harness link stays.** Steward's trigger-map tests mutate mason's live job around it, and
    the review found the decision correct.
-3. **Nine capability lines that named `.claude/skills/` take the swap to `.agents/skills/`.** Three of atlas's and six
+4. **Nine capability lines that named `.claude/skills/` take the swap to `.agents/skills/`.** Three of atlas's and six
    of mason's, rendered in the close with a decision line on each memlog; MASON-CAP-29 takes the plain swap in all five
    of its names, because the station skill's `active` link exists and the build's proposal that it does not was false.
+5. **The fold check's missing `DETECTOR` declaration is closed by the lead session's own commit,** so Story 165.4's
+   plan drops that deferral and lists the review's five low ones.
 
 What stays open, and who owns it:
 
-- The lead session: the integration change's regeneration of the detectors page, the atlas live job's root handoff for
+- The lead session: the integration change's regeneration of the detectors page, the surface or allowlist lines for
+  the guard's three files, the oracle-map row for STEWRD-CAP-197, the atlas live job's root handoff for
   the planning-record test, and the owner of the two `test_dashboard_resolve_project` ids (doctor Story 83.10 is not
   established).
+- Steward Story 165.9: three low deferrals of the guard (the removed `_bmad/` list, the forms it does not read, and an
+  epics file's name joined from two strings); herald Story 74.6: two (an attribute docstring and a reason that names
+  it).
+- Steward Stories 165.5, 165.10 and 165.11: the rest of STEWRD-CAP-197; Story 165.5 also owes the same wording change
+  to its Then if it gives a steward-package file a reason.
 - The new atlas Story for the factory-status page, and the planning step for the repo's `bmad-loop` skills test, which
   has no owner.
 - The operator: the attended refresh of atlas's nested `AGENTS.md` block and the Skill Forge rebuilds of the three
-  station skills, with the root `AGENTS.md` SKF rows.
+  station skills and of the skill of atlas's earlier store, with the root `AGENTS.md` SKF rows.
 
 No harness session, no pull request and no `blocked` key was touched, and nothing is pushed. Owner
-`spec-pyforge-steward` (Epic 165).
+`spec-pyforge-steward` (Epic 165; CAP-197).
 
 ## 2026-12-12 — Steward's Stories 164.11, 165.5 and 165.7 are built and `done`: the filters, the duties and the Frames read the real tree and the ticket tree
 
@@ -12674,14 +12705,26 @@ Story 165.9 (Epic 165) is built, reviewed and `done` on its Story branch `bmad-v
 execution branch of the move to BMAD v7 at `9964cfdb92`. It is the move's last Story before the merge (marshal Story
 139.24 and herald Story 74.6 run after it), and Epic 165 is `done`.
 
-**What it built.** One runbook page gives the order around the merge and the way back, every operator step marked
-the operator's. The roster's `protected_refs` gains `refs/tags/pre-bmad-v7`, one exact ref of the new kind
+**What it built.** One how-to page, the cutover runbook, gives the order around the merge (the operator's tag
+`pre-bmad-v7` on `main`, the operator's copy of the Tier-3 folders, the checks on the branch's head, the merge,
+then what each worktree and each parked loop home does next) and the way back (a revert of the merge by pull
+request, the Tier-3 copy restored, the environments installed again from the reverted lock, and one procedure for
+each thing a revert does not restore: setup's answers file, `_bmad/render/`, the skill folders' leftovers, the
+Skills CLI's state, the loop homes and B's pin); every operator step is marked the operator's. Its script checks
+that the Deps read `done` and copies, verifies and restores the Tier-3 folders outside every checkout. The
+roster's `protected_refs` gains `refs/tags/pre-bmad-v7`, one exact ref of the new kind
 `cutover-tag`, and the tracked tag ruleset names it; STEWRD-CAP-165's text is rendered to say so. The dated
-planning-freeze line left `AGENTS.md` in the move's own diff. Three tests close Story 165.12's three low deferrals
-on the fresh-clone proof.
+planning-freeze line left `AGENTS.md` in the move's own diff. The guard of Story 165.4 exits 0 with a written
+reason on every entry of its baseline, after sweeps of marshal's, steward's and scribe's tables and a read of
+every other table; its closed list of removed `_bmad/` paths and its prefilter were widened. Three tests close
+Story 165.12's three low deferrals on the fresh-clone proof.
 
-**The trial of the way back** ran once, before the merge, in a scratch bare origin and clone. It corrected four
-steps of the runbook, and its record is the page's § *The trial record*.
+**The trial of the way back** ran once, before the merge, in a scratch bare origin and clone: the stand-in for
+`main`'s last commit before the move was tagged there only, the execution branch merged as `b243edd345` and its
+revert `0545209251` left `git diff --stat` against the tag empty; the Tier-3 copy (eight folders, 5,984 files)
+verified and restored; the reverted lock installed; a v7 build session ran before the revert and one of the
+earlier release after it; and each procedure ran once. It corrected four steps of the runbook, and its record
+is the page's § *The trial record*.
 
 **Reviews.** Review 1 (lane A and the freeze line's removal) passed, and lane A2 fixed its deferrals now. The trial
 record's review passed every cell. Review 2 (marshal's sweep) found every behaviour change correct and sent back three
@@ -13052,7 +13095,7 @@ The estate refresh of 2026-12-21 left nodejs on the 24 line and Python on 3.14.1
 
 BMAD-METHOD released v7.3.0 on 2026-12-22, the day scribe Story 47.1 landed a card that names 7.2.1. The operator wrote (2026-12-22): "we need to make changes - while we we doing this BMAD 7.3 just got released". Asked how far the change goes, of four scopes the operator chose the full move: upgrade, take the build settings to `bmad-agent-dev`, and move marshal's dispatch to `bmad-agent-dev`. The ruling replaces the ref of ruling (by), v7.2.1, with v7.3.0.
 
-**What 7.3.0 changes.** `bmad-agent-dev` is the skill that builds and reads its own settings; the two build skills beside it are deprecated and still run by name. Two skills retire, and `bmad-distill` is new. A new build writes a result file beside its ticket; an existing plan still resumes. Upstream ships no `spec_lint.py`.
+**What 7.3.0 changes.** `bmad-agent-dev` is the skill that builds and reads its own settings; the two build skills beside it are deprecated and still run by name. The ingest skill and `bmad-qa-generate-e2e-tests` retire, and `bmad-distill` is new. A new build writes a result file beside its ticket; an existing plan still resumes. Upstream ships no `spec_lint.py`.
 
 **Found, in a rehearsal the same day** on a disposable clone of `main` at `989f9e5f`:
 
@@ -13337,7 +13380,7 @@ Four things of steward's stand in the way or were found beside it (read on 2026-
 - The estate's own skills are a closed list, `docs/governance/estate-skills.toml`, and `skill-lock-check` refuses a folder under `.agents/skills/` that is neither locked nor on it. A pack is on neither.
 - The one lane that runs a currency test today, the conda-forge one, starts on `pixi.lock` and `pixi.toml`, not on a snapshot or on `conda_build_config.yaml`. The detectors workflow starts on every pull request, so a check that is a detector runs whatever the change.
 - The estate refresh how-to names no knowledge base and no currency check, so a refresh moves the versions a pack was verified against and tells nobody (*lane*).
-- `.claude/.headroom_wrap_settings.lock` is tracked and empty (*lane*).
+- `.claude/.headroom_wrap_settings.lock` is tracked and empty (*lane*). The path baseline of the move holds a key for the BMAD snapshot's old path.
 
 So:
 

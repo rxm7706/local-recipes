@@ -286,8 +286,10 @@ console and reader had to filter them apart.
 **The rulings (operator, 2026-09-29).**
 
 1. **A retired artifact is removed, and git keeps it** (as amended by the
-   operator's ruling of 2026-12-26 on the archive: "Delete it
-   (Recommended)").
+   operator's ruling of 2026-12-26 on the archive: "Delete it (Recommended)").
+   As ruled on 2026-09-29 it read: one archive home, which mirrors each file's
+   original path; `docs/dreams/archive/` and atlas's `spec-archive/` fold into
+   it; nothing is deleted, since every move is a `git mv`.
 2. **A fold is complete, and carries no banner.** A satellite's whole body
    goes, verbatim, into a dated section of its station Dream, with its
    headings demoted one level. The satellite's file is then removed: a
@@ -390,15 +392,33 @@ shape; stories atlas 44.1, doctor 53.1, herald 48.1, marshal 111.1, mason
 whole body — verbatim, headings demoted one level, the one-chain banner
 left out, never trimmed — is a dated `## 2026-10-26 — <title> (folded from
 <slug>)` section of its station Dream; a body already partly there was
-pasted whole, because §11 asks for the body, not the difference. `docs/dreams/`
-holds 15 live Dreams; `fold-complete` reads 159 complete folds, 6 baselined,
+pasted whole, because §11 asks for the body, not the difference. Then every one
+of the 158 lost its banner (an older `Superseded` or `Absorbed` note is body,
+and stayed) and moved with `git mv` to the archive folder under the same name,
+its frontmatter unchanged. `docs/dreams/` holds 15 live Dreams and the archive
+folder 165; `fold-complete` reads 159 complete folds, 6 baselined,
 none archived in the live tree. The README's 158 interim rows left with their
 files (its Practices and folded-rows tables, now empty, with them), and
 `chain-sprawl`'s baseline shrank from 164 Dream entries to 6 by its own
 `--prune`.
 
-Doctor's `pixi-currency` reads its ledger sections from the archive copy of
+**Readers that still had to follow the move.** Doctor's `dreams-hygiene`
+resolved a Kinship wikilink against `docs/dreams/` alone, and 605 wikilinks in
+the live Dreams name a moved slug (126 distinct); from this change it read the
+archive folder as well, for the wikilink check only, so the links stay as
+written. `deck_facts` read a deck's own Dream in the archive folder when the
+live tree lacked it (the per-deck half of herald 33.1). Doctor's
+`pixi-currency` reads its ledger sections from the archive copy of
 `pixi-candidate-currency`.
+
+**Pointers follow, records do not.** Every live pointer that named a moved
+file was pointed at its archived copy: `AGENTS.md`'s run-state link,
+`pixi.toml` and its how-to, `_bmad-output/PROJECTS.md`, the marshal policy's
+path lists, two PRD frontmatter fields, the three archived decks' fact
+sources, `guild-roster.json`'s comment, `fleet_picture`'s recovery hint,
+steward's `outcome` guard, and the docstrings, comments and package docs in
+atlas, core, doctor, herald, marshal, mason, steward and the platform that
+cited a satellite by path.
 
 The station Specs' `surface:` and `covers-dreams:` entries and the absorbed
 pointer Specs' `owner-dream:` (the 93 folders §11's step 2 will move) are
@@ -479,8 +499,11 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
   `status: absorbed` folder. Each of the 154 sits at `archive/<original
   path>` with its pointer, its memlog and its record companions.
   Each memlog whose folder gave up a companion says where it went.
-- **Intake.** `docs/intake/` holds only its README.
-- Atlas's files sit under `archive/` at their original paths.
+- **Intake and side archives.** `docs/intake/` holds only its README, and its
+  two drops sit in the archive folder. `docs/dreams/archive/` and atlas's
+  `spec-archive/` are gone. Atlas's files sit under `archive/` at their
+  original paths. The topology snapshot folds into the Dream archive under the
+  same name, the path doctor's `fold-complete` baseline already names.
 - **Pointers follow, records do not.** Every live pointer follows its
   file: the code, the tests, the workflows, `AGENTS.md`, the how-tos, the
   deck fact headers, the capability ledger's source paths and the station
