@@ -342,7 +342,7 @@ def test_the_detector_sees_each_known_reader(rel: str) -> None:
     source = path.read_text(encoding="utf-8")
     assert carries_live_tree_mark(ast.parse(source)), f"{rel} reads the live tree and must stay marked live_tree"
     depth = len(path.relative_to(TESTS_DIR.parent).parts)
-    assert root_derivations(source, depth), f"the detector no longer sees how {rel} derives the repository root"
+    assert root_derivations(source, depth), f"the detector does not see how {rel} derives the repository root"
 
 
 _PLANTED_READERS = {

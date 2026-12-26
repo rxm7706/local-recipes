@@ -282,7 +282,7 @@ def skill_file_violations(
 
 
 def pointer_violation(path: Path, skill: str) -> str | None:
-    """A campaign how-to or archived stub that no longer links its skill's SKILL.md."""
+    """A campaign how-to or archived stub that does not link its skill's SKILL.md."""
     if not path.is_file():
         return f"{path}: missing (it must point at .agents/skills/{skill}/SKILL.md)"
     # A page may link the real tree or a harness folder's link to it: the docs pages and the archived stubs keep the

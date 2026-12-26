@@ -43,7 +43,7 @@ def resolve_herald_roles(headers: Mapping[str, str], cookies: Mapping[str, str])
     A browser session's roles are read through the configured claims getter
     (``DJANGO_PYFORGE_IDP_CLAIMS_GETTER``), as every portal view reads them, so
     the live identity-provider re-read applies here too (steward Story 133.4):
-    a role the provider no longer gives is refused at the next request, whatever
+    a role the provider does not give is refused at the next request, whatever
     the session stored at login.
     """
     auth = headers.get("authorization") or headers.get("Authorization")

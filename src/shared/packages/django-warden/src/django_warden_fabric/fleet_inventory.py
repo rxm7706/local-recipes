@@ -340,7 +340,7 @@ def listing_is_complete(listing: OrgReposListingFields) -> bool:
 
 
 def persist_fleet_repos(*, organisation: str, listing: OrgReposListingFields) -> int:
-    """Upsert each listed repo as active; retire the rows a complete listing no longer names.
+    """Upsert each listed repo as active; retire the rows a complete listing does not name.
 
     A retired row is marked inactive, never deleted, so its scans stay; a repo listed
     again is active again. A named skipped entry (an empty repo) still exists upstream,
@@ -391,7 +391,7 @@ def run_fleet_inventory_sync(
     names each one under ``skipped`` with its reason. The export is built (and
     checked) before any row is upserted, so a refused export changes nothing.
     A complete listing (``listing_is_complete``) that lists at least one repo
-    retires the rows it no longer names: inactive, never deleted.
+    retires the rows it does not name: inactive, never deleted.
     """
     listing = listing_client.list_org_repos(organisation)
     document = export_document(listing)
@@ -402,7 +402,7 @@ def run_fleet_inventory_sync(
             len(listing.skipped),
         )
     if retired:
-        logger.info("fleet inventory marked %d repos the listing no longer names inactive", retired)
+        logger.info("fleet inventory marked %d repos the listing does not name inactive", retired)
     destination = export_path if export_path is not None else resolve_fleet_inventory_export_path()
     atomic_write_json(destination, document)
     return document

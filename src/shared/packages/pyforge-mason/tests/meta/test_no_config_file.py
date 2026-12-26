@@ -301,7 +301,7 @@ def test_every_sanctioned_yaml_exception_is_live_and_import_form_scoped():
     for path, banned in sorted(_SANCTIONED_YAML_EXCEPTIONS):
         assert (path, banned) in violators, (
             f"AD-13: the sanctioned carve-out for ({path.name}, {banned}) is "
-            "stale -- that file no longer imports it. Drop the entry rather "
+            "stale -- that file does not import it. Drop the entry rather "
             "than leaving it to re-authorize a future reintroduction."
         )
         tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))

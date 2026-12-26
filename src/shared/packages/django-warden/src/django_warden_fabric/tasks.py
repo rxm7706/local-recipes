@@ -310,7 +310,7 @@ def finalize_fleet_run(self, scan_results: list[object], fleet_run_id: str) -> s
 def run_fleet_run(self, fleet_run_id: str) -> str:
     """Fan out one sub-task per inventoried repo — message carries ids only.
 
-    An inactive row (a repo the inventory no longer lists) is not part of the run."""
+    An inactive row (a repo the inventory does not list) is not part of the run."""
     run = FleetRun.objects.get(pk=fleet_run_id)
     run.status = JobStatus.RUNNING
     run.save(update_fields=["status", "updated_at"])
@@ -473,7 +473,7 @@ def _approval_expiry_reason(proposal: FixProposal) -> str | None:
 
 
 def _vanished_finding_reason(clone_dir: Path, finding_id: str, commit_sha: str) -> str | None:
-    """Re-scan the fresh clone; why the finding no longer holds, or ``None`` (Story 16.7).
+    """Re-scan the fresh clone; why the finding does not hold, or ``None`` (Story 16.7).
 
     The approve acts only on a finding a fresh ``warden scan`` of the clone still
     reports; the stored report may be older than the repo."""
@@ -489,7 +489,7 @@ def _vanished_finding_reason(clone_dir: Path, finding_id: str, commit_sha: str) 
         return None
     return (
         f"refused: finding {finding_id} vanished -- a fresh warden scan of the clone at "
-        f"{commit_sha or 'HEAD'} (exit {exit_code}) no longer reports it"
+        f"{commit_sha or 'HEAD'} (exit {exit_code}) does not report it"
     )
 
 
@@ -550,7 +550,7 @@ def open_fix_proposal(self, proposal_id: str) -> str:
 
     Story 16.7: bounded like ``scan_fleet_repo``; an approval older than the expiry
     setting is refused before the clone, and the fresh clone is re-scanned so a
-    finding it no longer reports is refused -- both as a failed actuation with no
+    finding it does not report is refused -- both as a failed actuation with no
     forge call."""
     proposal = FixProposal.objects.select_related(
         "fleet_repo_scan__fleet_repo",

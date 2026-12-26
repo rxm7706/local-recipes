@@ -375,14 +375,13 @@ def test_run_streamed_forwards_stderr_live_not_buffered_to_completion():
     correct final content (capsys can't observe this: it only offers the
     post-hoc aggregate, never an as-it-happens callback).
 
-    Review pass (2026-08-10): this used to assert "`second-line` is not in
-    the sink *yet*" from the main thread after waiting on an Event. That
-    reads the sink at an arbitrary later moment, so any pause longer than
-    the child's sleep between the Event firing and the assertion running (a
-    loaded CI box, GIL contention, a parallel suite) failed the test with no
-    real defect. The timestamp is captured inside the sink at the moment the
-    line arrives, so the proof no longer depends on when the main thread
-    happens to be scheduled."""
+    The timestamp is captured inside the sink at the moment the line
+    arrives, so the proof does not depend on when the main thread happens to
+    be scheduled. Asserting "`second-line` is not in the sink *yet*" from
+    the main thread after waiting on an Event would read the sink at an
+    arbitrary later moment: any pause longer than the child's sleep between
+    the Event firing and the assertion running (a loaded CI box, GIL
+    contention, a parallel suite) would fail the test with no real defect."""
     child_sleep = 2.0
     script = (
         "import sys, time, json\n"
@@ -646,7 +645,7 @@ def test_run_streamed_broken_stderr_sink_does_not_deadlock_a_noisy_child():
     the exact failure mode this primitive exists to prevent. Verified
     against the pre-fix code: `TimeoutExpired` after the full 5s.
 
-    The reader must keep consuming to EOF and discard what it can no longer
+    The reader must keep consuming to EOF and discard what it cannot
     deliver, so this completes in well under `timeout`."""
 
     class _BrokenSink:
