@@ -6,7 +6,7 @@ The framework-neutral contract for every agent and harness (§ *How each harness
 
 1. **No work without a Dream + Spec**: a dated entry on `docs/dreams/pyforge-<station>.md`, carried as a requirement line by the station's initiative ticket under `_bmad-output/program-pyforge/`.
 2. **Keep status current**: a capability's marker, `(ready <date>)`, then `(shipped <date>)`, is in its row of `docs/foundry/capability-id-map.yaml`, and `scripts/capability_id_map.py --ship` moves it; a Story's only status sits in its plan, `story-<slug>-plan.md`, where it has one, else in its result file, `story-<slug>-result.md`, and moves as § Behavioural guidelines item 6 says.
-3. **The measured front door**: run a story with `marshal factory dispatch`; `spin` is parked (`MRS-SPIN-019`); bare `bmad-agent-dev` is unmeasured.
+3. **The measured front door**: run a story with `marshal factory dispatch`; bare `bmad-agent-dev` is unmeasured.
 4. **Gap-closure is not exempt**: it starts with a Dream seed, then the initiative ticket and its memlog, never with plans.
 5. **Spec → Story before code**: a numbered Story, an entry of the station's ticket tree written through `bmad-agent-po`, comes first.
 6. **Address BMAD projects deliberately**: from a worktree, set `BMAD_ACTIVE_PROJECT=pyforge-<station>` and write the station's initiative by its path.
@@ -16,7 +16,7 @@ The framework-neutral contract for every agent and harness (§ *How each harness
 
 ## local-recipes (PyForge)
 
-A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, the planning store (`_bmad-output/program-pyforge/`, an initiative for each station and the guild's) and the capability ledger, the host at `src/platform/` and eight `pyforge-<station>` packages, on Python 3.14 via pixi. B (`rxm7706/python-foundry`, private) is rebuilt from the seed: the Dream, the initiative ticket and its memlog, archived memlogs (`archive/**/.memlog.md`) included; a Frame is a pointer to that seed.
+A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, the planning store (`_bmad-output/program-pyforge/`, an initiative for each station and the guild's) and the capability ledger, the host at `src/platform/` and eight `pyforge-<station>` packages, on Python 3.14 via pixi. B (`rxm7706/python-foundry`, private) is rebuilt from the seed: the Dream, the initiative ticket and its memlog; a Frame is a pointer to that seed.
 
 ## Policy
 
@@ -140,9 +140,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 | Running `detectors` or `fleet-picture` (their exit codes; paste `fleet-picture` stdout verbatim, never reformatted) | `docs/reference/agent-instruction-notes.md` § *Common Commands* |
 | Scoping or planning a conda-forge story (`bmad-agent-po`, persona planning) | `docs/reference/agent-instruction-notes.md` § *BMAD ↔ conda-forge-expert integration* (Rule 3, planner constraints) |
 | Choosing a skill for a request | `docs/reference/agent-instruction-notes.md` § *Skill Reference* |
-| Archived legacy intake specs (pre–Tier 2) | `docs/reference/agent-instruction-notes.md` § *Intake specs* |
-| Decks and infographics — repo-first: author and check them under `presentations/<slug>/`; no Claude Design round trip remains, and publishing one as an artifact is the operator's act | `docs/how-to/presentation-deck.md` |
-| BMAD method background before 6.12, or the full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *BMAD Method Documentation* |
+| Decks and infographics — repo-first: author and check them under `presentations/<slug>/`; publishing one as an artifact is the operator's act | `docs/how-to/presentation-deck.md` |
+| The full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *BMAD Method Documentation* |
 | Before invoking a BMAD skill, provisioning or upgrading a bmad-suite member, or driving bmad-loop — which core, modules, skills and suite members are installed here, who wields each, the harness range, the cadence | `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current — never restate a version or a verdict from it here) |
 | A section above that names no other target: its detail before the one-line summary | `docs/reference/agents-md-on-trigger.md`, whose index lists each trigger |
 
@@ -152,7 +151,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 |When using a listed library, read its SKILL.md before writing code.
 |
 |[pyforge-atlas v0.1.2]|root: .claude/skills/pyforge-atlas/
-|IMPORTANT: pyforge-atlas v0.1.2 — read SKILL.md before atlas pipeline work. Do NOT rely on training data. Use `pyforge atlas …` and POST /stations/atlas/mcp. Do not import pyforge.atlas internals. Do not replace conda-forge-expert. This is not cf-atlas-legacy.
+|IMPORTANT: pyforge-atlas v0.1.2 — read SKILL.md before atlas pipeline work. Do NOT rely on training data. Use `pyforge atlas …` and POST /stations/atlas/mcp. Do not import pyforge.atlas internals. Do not replace conda-forge-expert.
 |gotchas: run from repo root under -e pyforge-atlas; never set PYFORGE_ATLAS_CREDENTIALED
 |
 |[pyforge-doctor v0.1.8]|root: .claude/skills/pyforge-doctor/
