@@ -32,7 +32,7 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: steward says what starts the product's test lanes in this repository; steward and the operator say who runs the second machine that the test design asks for
+- Unknown: steward and the operator say who runs the second machine that the test design asks for
 - Gate `QG-004`. A hostile case whose protection already stands passes at once in the product, which has no switch that weakens it; its failing run, for the first sentence of `verify`, is the control run without the protection.
 - Stories of other epics that this one names: 177.2, *The service takes a run's reports and marks each fact as reported*.
 - Check beyond the criteria: a project whose check job lies about its datasets fails its own run and opens nothing (source: test design, the hostile case `false-plan`, which no scenario names; `django-kedro:AD-14`).

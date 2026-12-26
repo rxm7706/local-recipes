@@ -117,5 +117,5 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `django-kedro`, the product manager, before release Repeat is revisited: does keeping the last versions remove rows by itself or only on an owner's order, and where is the number set?
 - Open question: `django-kedro`, the product manager with the architect, before release Repeat is revisited: can an owner upload into a store dataset, so that an upload gives a version of rows (lines 4 and 19)?
 - Open question: `django-kedro`, the product manager, before release Repeat is revisited: where does the warning of line 15 show?
-- Open question: `django-kedro`, the architect, before release Repeat is revisited: in which shape does a load of all versions reach a node; how does the store trial try a replay; and which package brings the command line (spine, open questions)?
+- Open question: `django-kedro`, the architect, before release Repeat is revisited: in which shape does a load of all versions reach a node, and how does the store trial try a replay (spine, open questions)?
 - Open question: `django-kedro`, the keeper of the reference project, before release Repeat is revisited: which small dataset moves to the store, so that `E04` has a real user (PRD, decision *Who uses the rows first*)?

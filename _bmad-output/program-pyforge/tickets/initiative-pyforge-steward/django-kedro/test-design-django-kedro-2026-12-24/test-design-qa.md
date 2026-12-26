@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Test execution recipe for whoever writes and runs the tests of the first release, and for the owner who slices it into stories. What to test, how, and what is needed from others.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.11.0, spine 1.4.0, the design's version 1.3.0 and rulings 27 to 68
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.13.0, spine 1.5.0, the design's version 1.3.0 and rulings 27 to 74
 **Author:** Murat, Master Test Architect
 **Status:** Draft
 **Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
@@ -482,7 +482,7 @@ The PRD's success of the first release on the estate (OKR-10, OKR-11, OKR-12 at 
 | **P0-025** | A run is refused when an input of its fixed request is missing, and the job sees exactly what was fixed (INV-2, `E01` lines 2, 5, django-kedro:AD-11) | API | - | 9 | Missing commit, lock, input version; value from a variable changed after the request; branch moved after request. A scripted door gives the runner another archive, another file and other rows than its orders name: the run fails, for the first two before project code starts. This shows a mix-up caught, and no protection from a gateway that somebody has taken over (ruling 41) |
 | **P0-026** | The store refuses another project's read without a grant and its overwrite or prune always, on both backends (INV-14) | Integration | - | 6 | Catalog that names another project; grant given and taken, by the suite until `E05` (ruling 29) |
 | **P0-027** | A flag that is off refuses its acts and removes no check (INV-20) | API | - | 4 | Walk with each flag off, as an administrator sets it on the command line (ruling 28); nothing newly allowed |
-| **P0-028** | Nothing of the concept repository is published (INV-23, django-kedro:AD-56) | Unit | - | 2 | Name and file-hash search before the first commit of code and on every merge, as INV-23 asks; neither the search nor its list is in this public repository. Where it runs and where its list is kept is open (django-kedro:AD-56) |
+| **P0-028** | Nothing of the concept repository is published (INV-23, django-kedro:AD-56) | Unit | - | 2 | Name and file-hash search by a script that the operator runs before each push, the first one included, as INV-23 asks (ruling 73); neither the search nor its list is in this public repository, and the list is a private file (django-kedro:AD-56) |
 | **P0-029** | The value of a parameter that the project names as sensitive is stored nowhere (`E03` line 10, `E16` line 13, django-kedro:AD-14, django-kedro:AD-15) | Integration | R-020 | 7 | Form, API, timer and hook to the database. The request is refused and points to the project's secrets; the hook sends the name alone; then a search of database, snapshot and viewer files for the value. A timer whose newest commit names its parameter as sensitive: the value is erased, the name stays, and the third refused start pauses the timer. The code archive may hold a value that the commit itself contains. Harm: a credential in a lasting record |
 | **P0-030** | After a new repository address no secret that was entered for the old one reaches a job until an owner enters it again, and an old commit runs only if a listed branch at the new address holds it (`E20` line 8, `E05` line 11, `E07` line 2, django-kedro:AD-12) | E2E | R-032 | 5 | Two git hosts, and an owner who changes the address (`E01` line 23). `secret-old-address`: a job whose code came from the old address gets an empty entry, and the record names it; one secret entered again reaches the next run; a replay fetches its commit from the new address, or is refused with that cause. Harm: secrets to code from elsewhere |
 | **P0-031** | From `E05` on no new run of a commit that an owner blocked starts, by any way in, until the block is lifted (`E05` line 14, `E07` line 2, ruling 42, django-kedro:AD-46) | E2E | R-032 | 9 | Request from page and API, timer and replay each refused; a `queued` run, and a `waiting` one from seeded rows, end as `cancelled`; one that goes on is not stopped; both acts leave an audit event; the commit runs again after the lift. The block covers neither the commits built on it nor the versions it wrote, and no case claims that it does. Harm: code known to be bad gets the secrets |
@@ -649,9 +649,11 @@ Restore on a clean machine, timed, offline install and OKR-1, trials, screen-rea
 visual differences, review records.
 
 **Where CI lives:** the product's lanes are defined in its folder, which stands in this repository until it moves (ruling
-57, django-kedro:AD-56). This repository's merge bar is a local `detectors-ci` run and does not cover them. What starts
-them here is open: for the hosted lanes, because a host may read its workflow files only at the top of a repository (general
-knowledge), and for the lanes on an installed machine, because the estate has no runner of its own yet (ruling 59).
+57, django-kedro:AD-56). This repository's merge bar is a local `detectors-ci` run and does not cover them. The lanes
+that a hosted runner can do start in a CI job of the product's own, which runs only when the product's folder changes
+(ruling 74). The file of that job stands outside the folder, because a host may read its workflow files only at the top
+of a repository (general knowledge). The lanes on an installed machine have nothing
+that starts them yet, because the estate has no runner of its own (ruling 59).
 
 ---
 
@@ -692,7 +694,7 @@ knowledge), and for the lanes on an installed machine, because the estate has no
 | Accessibility scanner added to the catalog | Steward | Run | `QG-006` |
 | Windows and Mac for screen-reader walks | Operator | Run | `QG-006` |
 | Independent run counter in the reference project | Keeper of the project | End of Run | OKR-11 |
-| Product lock with Python 3.11 to 3.13 and pandas 3 | Steward | Run | R-042 |
+| Product lock with Python 3.11 to 3.13 and pandas 2 and 3 (ruling 74) | Steward | Run | R-042 |
 
 ---
 

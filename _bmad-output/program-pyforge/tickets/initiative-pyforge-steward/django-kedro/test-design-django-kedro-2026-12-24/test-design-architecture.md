@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Architectural concerns, testability gaps and NFR requirements for the team that will build the first release. It is a contract between test design and engineering on what must exist before test development begins.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.11.0, spine 1.4.0, the design's version 1.3.0 and rulings 27 to 68
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.13.0, spine 1.5.0, the design's version 1.3.0 and rulings 27 to 74
 **Author:** Murat, Master Test Architect
 **Status:** Architecture Review Pending
 **Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
@@ -296,7 +296,7 @@ The rulings moved no score. The spine moved one: R-045.
    - **Current problem**: the client supports Python 3.11 and later (django-kedro:AD-28); every environment of the
      estate resolves Python 3.14 only.
    - **Required change**: the product's own lock (ruling 49, django-kedro:AD-56) carries test environments for 3.11 to 3.13 and
-     pandas 2 and 3.
+     pandas 2 and 3. Ruled (74): it does.
    - **Impact if not fixed**: the client is untested where projects run.
    - **Owner**: Steward. **Timeline**: `E01`.
 
@@ -617,8 +617,8 @@ grants (ruling 29).
 
 #### Assumptions
 
-1. `[ASSUMPTION: the spine, version 1.4.0, is the architecture to be built; its table of differences holds no row on PRD
-   1.11.0 since ruling 52]`
+1. `[ASSUMPTION: the spine, version 1.5.0, is the architecture to be built; its table of differences holds no row on PRD
+   1.13.0 since ruling 52]`
 2. `[ASSUMPTION: every control is planned, not satisfied, because no code exists; a risk is therefore scored from the gap statements and trial rows of the sources]`
 3. `[ASSUMPTION: the product's test lanes are defined in its folder, which stands in this public repository until it moves to the foundry (ruling 57, django-kedro:AD-56)]`
 

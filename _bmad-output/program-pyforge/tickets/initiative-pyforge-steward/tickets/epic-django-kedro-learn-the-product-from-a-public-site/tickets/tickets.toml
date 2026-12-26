@@ -73,7 +73,7 @@ context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/djan
 after = [1]
 hitl = false
 risk = "low"
-unknown = "steward says what starts the product's test lanes in this repository; the product manager says whether a link to another site is a link that PRD `E33` line 7 binds"
+unknown = "the product manager says whether a link to another site is a link that PRD `E33` line 7 binds"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E33: Learn the product from a public site, line 7", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-56`"]
 refine = true
 
@@ -134,7 +134,7 @@ context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/djan
 after = [5, 6, 8]
 hitl = true
 risk = "high"
-unknown = "the operator says on which host and at which one public address the site stands; the operator says what is settled of the road to the public, the address for security reports included; the operator says whether publishing the site is the first offer outside; the operator says whether a trademark search has cleared the product's name"
+unknown = "the operator says on which host and at which one public address the site stands; the operator says what is settled of the road to the public; the operator says whether publishing the site is the first offer outside; the operator says whether a trademark search has cleared the product's name"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E33: Learn the product from a public site, *Delivers*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Deferred decisions and risks, *Decisions someone must take*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-21 and INV-23", "dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), rulings 57, 60, 63 and 65 to 68", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-56`"]
 refine = true
 done_checkpoint = true

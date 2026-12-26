@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the operator says on which host and at which one public address the site stands; the operator says what is settled of the road to the public, the address for security reports included; the operator says whether publishing the site is the first offer outside; the operator says whether a trademark search has cleared the product's name
+- Unknown: the operator says on which host and at which one public address the site stands; the operator says what is settled of the road to the public; the operator says whether publishing the site is the first offer outside; the operator says whether a trademark search has cleared the product's name

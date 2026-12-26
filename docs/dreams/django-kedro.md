@@ -371,8 +371,9 @@ operator's choice between two names.
     free on each. On PyPI the bare name `pyforge` is another author's package.
 
 Rulings 66 to 68 were given the same day, on one card of three questions. Each answer is the operator's choice
-among the options offered. Three things about the name are still not ruled: the name of the client's package, the
-names under which the packages are imported, and a shorter form of the name for a sentence on a page.
+among the options offered. They left three things about the name open: the name of the client's package, the
+names under which the packages are imported, and a shorter form of the name for a sentence on a page. Ruling 71
+gives the first two, and the third is still not ruled.
 
 66. **Folder and release tag.** Asked for every product whether its folder and its release tag carry the prefix
     like the package: "With prefix (Recommended)". This product's folder is
@@ -403,6 +404,24 @@ names under which the packages are imported, and a shorter form of the name for 
     to before the first release. I record your words as a ruling." So the search is due before the first
     release. Story 174.1 is no longer blocked for it. The question was about the first code Story of this
     product: herald's blocks for the same search were not asked about and stay.
+
+Rulings 71 to 74 were given on 2026-12-25 on one card of four questions, asked so that the first code Story can
+be built. Each answer is the operator's choice among the options offered, and each line quoted is that option's
+line.
+
+71. **The client package and the command.** "-client, command in it (Recommended)", line: "Client is
+    pyforge-pipeline-workbench-client, imports pyforge_pipeline_workbench(_client). The command ships with the
+    client, as the spine already says." So the service's package is `pyforge-pipeline-workbench`, imported as
+    `pyforge_pipeline_workbench`, and the client's is `pyforge-pipeline-workbench-client`, imported as
+    `pyforge_pipeline_workbench_client`. The command `pyforge-pipeline-workbench` comes with the client's
+    package.
+72. **Security reports.** "GitHub private reports (Recommended)", line: "Turn on this repository's private
+    vulnerability reporting; no email address needed. Answer within 14 days." The setting is not yet turned on.
+73. **The check for the earlier private proof.** "On your machine (Recommended)", line: "A script you run before
+    each push; the list stays in a private file outside the repository. Nothing private reaches GitHub."
+74. **The product's test lanes.** "Own CI job, yes (Recommended)", line: "A new workflow job that runs only when
+    the product folder changes, and the lock carries those test environments." The environments are those of the
+    question: Python 3.11 to 3.13, and pandas 2 and 3.
 
 Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
 operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
@@ -500,8 +519,10 @@ An agent may propose a description or a term; a person accepts it, and the recor
    there is no tier for products.
 2. Answered by rulings 65 to 68: the package, the folder and the command are `pyforge-pipeline-workbench`, a
    release's tag starts with that name, and in a title and on a page the product is PyForge Pipeline Workbench.
-   The name of the client's package, the names under which the packages are imported and a shorter form for a
-   sentence on a page are not ruled. No trademark register has been searched.
+   The client's package is `pyforge-pipeline-workbench-client`, the two are imported as
+   `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client`, and the command comes with the client's
+   package (ruling 71). A shorter form for a sentence on a page is not ruled. No trademark register has been
+   searched.
 3. Answered in part by rulings 57, 60 and 63: this repository is public and holds the code until the root of
    record moves to the foundry, and the product gets no repository of its own. Where the public source stands
    after that is open. The operator decides it before the root of record moves, because the foundry is private.
@@ -636,3 +657,15 @@ An agent may propose a description or a term; a person accepts it, and the recor
   of the check for the earlier private proof. Steward owes what starts the product's test lanes here, and its
   word on whether the product's lock may carry the test environments. The record of the review lists what each
   file still owes.
+- **2026-12-25, rulings 71 to 74, for the first code.** The client's package is
+  `pyforge-pipeline-workbench-client`, and the command comes with it. The two packages are imported as
+  `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client`. People report a security problem through
+  GitHub's private vulnerability reporting on this repository, and a report is answered within 14 days; the
+  setting is not turned on yet. The check for the earlier private proof is a script that the operator runs
+  before each push, with its list in a private file outside the repository. The product's tests run in a CI job
+  of their own, which starts only when the product's folder changes, and the product's lock carries test
+  environments for Python 3.11 to 3.13 and pandas 2 and 3. PRD 1.13.0, spine 1.5.0, the test design, steward's
+  ticket, Epic 174 and the Stories that waited for these answers carry the rulings. Story 174.1, the first code,
+  keeps one open question: who writes the script, and whether it also runs before a push that an agent or another
+  person makes. Before its code is pushed the operator answers it, turns that setting on and runs the check.
+  Nothing is built. The record of the review lists what each file still owes.

@@ -21,7 +21,7 @@ On every merge a search over the product's source and its release archive fails 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a planted licence key, a planted paid tier and a planted mark pass (this Story's part of `P2-007`); on every merge a search runs over `src/domains/pyforge-pipeline-workbench/` and over the release archive, and a planted licence key, a planted paid tier and a planted mark of another party each fail the build (INV-18, INV-21); no licence key, account tier or paid tier stands in the source or the documentation, and the licence in the folder and in the archive is Apache-2.0; what no search can show, that no feature is held back, is checked as the open question on it was answered, and a written name review with commit, date and result stands before the first public package (INV-21); the scan that INV-23 asks runs on every merge and fails on its planted case where that scan runs, and neither the scan, its list nor that case stands in this repository (`P0-028`, INV-23); the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a planted licence key, a planted paid tier and a planted mark pass (this Story's part of `P2-007`); on every merge a search runs over `src/domains/pyforge-pipeline-workbench/` and over the release archive, and a planted licence key, a planted paid tier and a planted mark of another party each fail the build (INV-18, INV-21); no licence key, account tier or paid tier stands in the source or the documentation, and the licence in the folder and in the archive is Apache-2.0; what no search can show, that no feature is held back, is checked as the open question on it was answered, and a written name review with commit, date and result stands before the first public package (INV-21); the script that INV-23 asks, which the operator runs before each push with its list in a private file outside the repository (ruling 73), fails on its planted case where it runs, and neither the script, its list nor that case stands in this repository (`P0-028`, INV-23); the test lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -30,9 +30,9 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-54`
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-56`
 - test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, rows P0-028 and P2-007, and Invariant coverage map
-- dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 57
+- dream — docs/dreams/django-kedro.md, section Operator rulings, rulings 57 and 73
 
 ## Notes
 
-- Unknown: the product manager says how INV-18, INV-21, INV-23 and INV-31 are checked; the operator, with the architect, says where the check of INV-23 runs and where its list is kept
+- Unknown: the product manager says how INV-18, INV-21, INV-23 and INV-31 are checked
 - New against 174.1, *The product's folder builds, installs and tests its own packages*, which only puts the licence file in place: the search over the source and the archive, on every merge, with a planted case.

@@ -480,5 +480,5 @@ Each round proposed a rule for the names of sibling products. Ruling 65 takes th
 - Trademark registers in the intended markets, for software in particular: the whole name, and the word PyForge by itself. None was searched. The PRD's decision *Name* asks for it before the first code.
 - Domains. None was checked.
 - The bare name `pyforge` on PyPI. It is another author's, so the estate does not hold it there, and whoever installs it by mistake gets that author's package.
-- The name of the client's package, which nobody has chosen, and the import names. The spine asks the architect for them.
+- The name of the client's package and the import names: ruling 71 has since given them, `pyforge-pipeline-workbench-client`, `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client`. The first name was not looked up in a registry.
 - GitHub, and how the name sounds to speakers of other languages.

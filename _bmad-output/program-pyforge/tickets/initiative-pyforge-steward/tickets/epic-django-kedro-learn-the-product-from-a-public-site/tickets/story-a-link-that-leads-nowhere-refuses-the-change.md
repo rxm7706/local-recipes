@@ -30,4 +30,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: steward says what starts the product's test lanes in this repository; the product manager says whether a link to another site is a link that PRD `E33` line 7 binds
+- Unknown: the product manager says whether a link to another site is a link that PRD `E33` line 7 binds

@@ -28,10 +28,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-keep-every-dataset-version/epic-django-kedro-keep-every-dataset-version.md
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E04: Keep every dataset version, line 13
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What the storage specification becomes, requirement 8
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Open questions, the row on the client package and the command
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-28`, the client package and its command
 - test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, `P1-017`
-- dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), ruling 67
-
-## Notes
-
-- Unknown: the architect says which package brings the command `pyforge-pipeline-workbench`, the product's own or the client's, and under which names the two are imported
+- dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), rulings 67 and 71
