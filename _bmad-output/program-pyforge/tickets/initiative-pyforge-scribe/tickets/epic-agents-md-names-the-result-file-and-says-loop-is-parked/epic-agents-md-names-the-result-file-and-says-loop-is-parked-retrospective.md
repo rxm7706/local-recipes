@@ -1,5 +1,5 @@
 ---
-epic: epic-agents-md-names-the-result-file-and-says-spin-is-parked
+epic: epic-agents-md-names-the-result-file-and-says-loop-is-parked
 date: '2026-12-24'
 verdict: accepted-with-open-items
 criteria: declared

@@ -16,7 +16,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-dispatch-applies-ruff-format-to-a-story-s-files-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-dispatch-applies-ruff-s-safe-fixes-before-it-ver-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-a-cross-surface-refusal-gets-the-same-one-fix-tu-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-launch-environment-integrity-no-silent-success-f/tickets/story-a-dispatch-spin-session-s-worktree-is-checkpoint-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-launch-environment-integrity-no-silent-success-f/tickets/story-a-dispatch-loop-session-s-worktree-is-checkpoint-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py

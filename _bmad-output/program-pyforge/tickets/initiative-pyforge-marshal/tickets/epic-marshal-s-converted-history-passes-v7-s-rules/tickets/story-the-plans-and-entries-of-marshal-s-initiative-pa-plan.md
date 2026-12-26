@@ -770,7 +770,7 @@ Entry waits kept as notes by ruling (dr), Story 6.5's by ruling (ec) (entry, `af
 - `story-savings-telemetry-in-journals-and-status-plan.md`
 - `story-the-model-cost-catalog-makes-spend-legible-in-do-plan.md`
 - `story-the-pinned-wrapped-vs-unwrapped-benchmark-plan.md`
-- `story-the-structure-graph-reference-is-wired-for-spin-plan.md`
+- `story-the-structure-graph-reference-is-wired-for-loop-plan.md`
 - `story-verify-fail-terminalization-and-transient-auto-r-plan.md`
 - `story-wire-is-dead-for-cursor-specifically-copilot-is-plan.md`
 - `story-the-7-non-marshal-stations-stop-overriding-conte-plan.md`

@@ -2,7 +2,7 @@
 id: 1
 type: story
 title: "`AGENTS.md` names the result file beside the plan, and says `marshal factory loop` is parked"
-parent: epic-agents-md-names-the-result-file-and-says-spin-is-parked
+parent: epic-agents-md-names-the-result-file-and-says-loop-is-parked
 covers: [SCRIBE-REQ-29, SCRIBE-CAP-27]
 after: []
 refined: false
@@ -23,4 +23,4 @@ Verify: `test_instruction_surface_parity.py` passes; `governance-currency` exits
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-agents-md-names-the-result-file-and-says-spin-is-parked/epic-agents-md-names-the-result-file-and-says-spin-is-parked.md
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-agents-md-names-the-result-file-and-says-loop-is-parked/epic-agents-md-names-the-result-file-and-says-loop-is-parked.md

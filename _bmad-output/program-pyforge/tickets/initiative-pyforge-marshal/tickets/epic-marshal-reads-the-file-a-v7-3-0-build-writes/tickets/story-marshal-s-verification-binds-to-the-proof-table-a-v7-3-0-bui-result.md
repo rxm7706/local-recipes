@@ -150,7 +150,7 @@ not counted, status draft initiative-pyforge-herald/tickets/epic-the-pyforge-pip
 passes, 18 rows, 0 warnings initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-blocked-build-and-a-failed-review-are-read-from-the-v7-3-0-result.md
 passes, 13 rows, 0 warnings initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-result-file-with-no-risk-is-reviewed-in-full-and-its-defer-result.md
 not counted, status in-review initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-marshal-s-verification-binds-to-the-proof-table-a-v7-3-0-bui-result.md
-passes, 7 rows, 0 warnings initiative-pyforge-scribe/tickets/epic-agents-md-names-the-result-file-and-says-spin-is-parked/tickets/story-agents-md-names-the-result-file-beside-the-plan-and-says-spi-result.md
+passes, 7 rows, 0 warnings initiative-pyforge-scribe/tickets/epic-agents-md-names-the-result-file-and-says-loop-is-parked/tickets/story-agents-md-names-the-result-file-beside-the-plan-and-says-loo-result.md
 REFUSED initiative-pyforge-scribe/tickets/epic-every-harness-finds-current-bmad-v7-knowledge/tickets/story-live-bmad-surfaces-read-only-7-3-0-result.md ['the file the build wrote has no `## Verification & AC Proof` section, so it says nothing the build ran']
 passes, 11 rows, 0 warnings initiative-pyforge-steward/tickets/epic-atlas-environments-lock-newest-kedro-and-vizro/tickets/story-the-atlas-member-s-floors-and-the-lock-hold-the-newest-kedro-result.md
 passes, 6 rows, 0 warnings initiative-pyforge-steward/tickets/epic-atlas-environments-lock-newest-kedro-and-vizro/tickets/story-the-upstream-to-do-list-and-the-library-catalog-say-what-wou-result.md

@@ -3443,7 +3443,7 @@ status: open
 
 ### DW-FU-3-2-13: `_journal_fleet_cycle`'s writer id was pid-only (`fleet-drain-{pid}`), so two supervised cycles in one campaign could mint the same `(writer_id, counter=0)` composite id when the OS reused a pid across separate invocations.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-3-of-the-deferral-burn-down-marshal-s-rule/tickets/story-spin-and-the-journal-clean-up-a-failed-launch-an-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-3-of-the-deferral-burn-down-marshal-s-rule/tickets/story-loop-and-the-journal-clean-up-a-failed-launch-an-plan.md`
   summary: Fleet-drain cycle writer ids reused bare pid and could collide across campaign cycles after pid reuse.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   promoted: 2026-10-04 — minted with Story 86.3 (operator Phase 3 ruling; epic row closes this as DW-FU-3-2)
@@ -7316,7 +7316,7 @@ status: open
 
 ### DW-FU-46-7: No detector of doctor's flags a dev session started outside `marshal factory dispatch`. Story 46.7's approach line named one, advisory and never gating.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-session-path-one-substrate-silent-saves-ever/tickets/story-the-docs-name-marshal-dispatch-and-spin-the-exec-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-session-path-one-substrate-silent-saves-ever/tickets/story-the-docs-name-marshal-dispatch-and-loop-the-exec-plan.md`
   summary: No detector of doctor's flags a dev session started outside `marshal factory dispatch`. Story 46.7's approach line named one, advisory and never gating.
   evidence: No acceptance criterion asks for it, `pyforge-doctor` has no signal of a bare skill invocation to extend, and finding one from outside that session's own transcript is a design problem of its own. It belongs to a Story with its own capability.
   location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
@@ -8223,10 +8223,10 @@ status: open
 
 ### DW-FRR-82-7: Follow-up review still recommended for story 82.7
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-of-the-deferral-burn-down-marshal-s-crit/tickets/story-factory-spin-refuses-a-second-live-run-and-repor-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-of-the-deferral-burn-down-marshal-s-crit/tickets/story-factory-loop-refuses-a-second-live-run-and-repor-plan.md`
   summary: Story 82.7 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 82.7 landed on origin/main with its tracked spec reading `status: done` and `followup_review_recommended: true`; dispatch-land finalize carried the recommendation.
-  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-of-the-deferral-burn-down-marshal-s-crit/tickets/story-factory-spin-refuses-a-second-live-run-and-repor-plan.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-of-the-deferral-burn-down-marshal-s-crit/tickets/story-factory-loop-refuses-a-second-live-run-and-repor-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-02 — dispatch-land finalize

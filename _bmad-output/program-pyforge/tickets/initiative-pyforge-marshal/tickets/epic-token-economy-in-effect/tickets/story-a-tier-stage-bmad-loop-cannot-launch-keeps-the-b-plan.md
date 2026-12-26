@@ -9,7 +9,7 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-chain-has-a-challenger-egm-goldfish-reviewer/tickets/story-drift-refuses-a-model-a-spin-session-can-run-on-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-chain-has-a-challenger-egm-goldfish-reviewer/tickets/story-drift-refuses-a-model-a-loop-session-can-run-on-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/tier_routing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
 deferred: []

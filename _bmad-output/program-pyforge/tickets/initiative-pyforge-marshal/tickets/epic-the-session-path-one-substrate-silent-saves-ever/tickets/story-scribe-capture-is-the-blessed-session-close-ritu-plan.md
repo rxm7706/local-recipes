@@ -102,7 +102,7 @@ Contract recovered from `tickets.toml` Story 46.3 (Intent + ACs) so `marshal fac
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md`
   (never `--write-baseline` from this dispatch, per this story's own constraint -- that stamp is a
   separate pass).
-- Prior art: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-session-path-one-substrate-silent-saves-ever/tickets/story-the-docs-name-marshal-dispatch-and-spin-the-exec-plan.md`
+- Prior art: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-session-path-one-substrate-silent-saves-ever/tickets/story-the-docs-name-marshal-dispatch-and-loop-the-exec-plan.md`
   -- sibling story that named the execution front door in the same docs; this story is its
   session-close counterpart and follows the same Code Map / checkpoint-in-place shape.
 

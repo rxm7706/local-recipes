@@ -49,7 +49,7 @@ REPRESENTATIVE_NAVIGATION_PATHS: tuple[str, ...] = (
     "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/model/kit.py",
     "src/shared/packages/pyforge-marshal/tests/unit/test_seed_kit.py",
     (_TOKEN_ECONOMY_TICKETS / "story-the-pinned-wrapped-vs-unwrapped-benchmark-plan.md").as_posix(),
-    (_TOKEN_ECONOMY_TICKETS / "story-the-structure-graph-reference-is-wired-for-spin-plan.md").as_posix(),
+    (_TOKEN_ECONOMY_TICKETS / "story-the-structure-graph-reference-is-wired-for-loop-plan.md").as_posix(),
     (_MARSHAL_INITIATIVE / "pyforge-marshal" / "integration-layers.md").as_posix(),
     "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/token_economy_benchmark.py",
 )

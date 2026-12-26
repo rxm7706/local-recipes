@@ -337,7 +337,7 @@ covers = ["SCRIBE-CAP-45", "SCRIBE-REQ-28"]
 
 [[epic]]
 id = 49
-slug = "epic-agents-md-names-the-result-file-and-says-spin-is-parked"
+slug = "epic-agents-md-names-the-result-file-and-says-loop-is-parked"
 title = "`AGENTS.md` names the result file, and says `marshal factory loop` is parked (SCRIBE-REQ-29)"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"`AGENTS.md` names a Story's result file, and says `spin` is parked\"."
 covers = ["SCRIBE-REQ-29", "SCRIBE-CAP-27"]

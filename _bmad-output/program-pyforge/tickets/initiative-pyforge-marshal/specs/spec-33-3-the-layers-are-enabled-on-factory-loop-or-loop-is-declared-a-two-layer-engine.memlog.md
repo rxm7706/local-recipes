@@ -1,4 +1,4 @@
-# Memlog — spec-33-3-the-layers-are-enabled-on-factory-spin-or-spin-is-declared-a-two-layer-engine
+# Memlog — spec-33-3-the-layers-are-enabled-on-factory-loop-or-loop-is-declared-a-two-layer-engine
 
 ## 2026-09-09 — Story 33.3 implementation ruling
 
