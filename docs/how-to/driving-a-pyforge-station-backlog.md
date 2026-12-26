@@ -31,13 +31,13 @@ Don't assume a story marked `backlog` still needs full work, and don't assume on
 
 ## How do I choose a dispatch mechanism?
 
-Three options, picked by story size and blast radius. The measured way to launch one story is `marshal factory dispatch`, and several are launched with `marshal factory drain`; `marshal factory spin`, which runs `bmad-loop`, is parked (`MRS-SPIN-019`). Invoking a skill bare is allowed but leaves no journal entry or benchmark (`AGENTS.md` § *Dream-first workflow* item 3).
+Three options, picked by story size and blast radius. The measured way to launch one story is `marshal factory dispatch`, and several are launched with `marshal factory drain`: each runs one `bmad-agent-dev` session per story. `marshal factory loop <station>` runs the `bmad-loop` engine over a station's stories in its loop home, and is parked: it refuses with `MRS-LOOP-019` until a released `bmad-loop` passes marshal's check. Invoking a skill bare is allowed but leaves no journal entry or benchmark (`AGENTS.md` § *Dream-first workflow* item 3).
 
 | Mechanism | Use when |
 |---|---|
 | `bmad-agent-dev` | One hand-picked story. Interactive mode for a low-risk change; auto mode (`--set workflow.interactive=false`) when the story writes outside the repo or needs the review pass. |
 | `marshal factory drain` | Several stories from the ticket tree, unattended. Each cycle launches one story per station by default, detached, and a campaign supervisor chains the next once a landing marks the last one `done`. `--mode` is required (`drain_to_zero`, `leave_one` or `skip_on_blocked`), `--station <slug>` keeps it to one station, and `--plan` reports what it would launch and launches nothing. |
-| `bmad-loop` | A genuine unattended multi-story run, when you want a whole epic drained without checking in after each story. Parked with `factory spin`. |
+| `marshal factory loop` | A genuine unattended multi-story run of the `bmad-loop` engine, when you want a whole epic drained without checking in after each story. Parked. |
 
 Defaulting to `bmad-agent-dev` in auto mode for anything that writes outside the repo isn't overcaution. A single-line code fix that also proves itself against a live Design project, for instance, still deserves the review pass, because the risk lives in the external write, not the line count.
 
