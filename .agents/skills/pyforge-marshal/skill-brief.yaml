@@ -6,7 +6,8 @@ source_authority: internal
 language: python
 description: >
   Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch
-  (one story), factory challenge (an EGM chain review), the context layer
+  (one story), factory loop (parked: it refuses while the loop homes are
+  parked), factory challenge (an EGM chain review), the context layer
   (advisory, retrieve), fleet status, loop homes, detector check and Genesis
   seed. Use when running marshal factory / context / status / homes / check /
   seed, or working in src/shared/packages/pyforge-marshal/; for the gate, land
@@ -61,8 +62,9 @@ scope:
     script, personas the pyforge marshal spelling (in
     MANUAL:additional-notes). Factory challenge's prerequisites, paid session,
     exit codes and Tier-3 report path are there too, with the challenger-model
-    rule (no station session model) and the resolve rule: resolve writes the
-    report and nothing else, handing each accepted finding to bmad-agent-po.
+    rule (no station session model; drift also refuses a loop-session model)
+    and the resolve rule: resolve writes the report and nothing else, handing
+    each accepted finding to bmad-agent-po.
     Generated text cites canopy:FR-13, canopy:FR-11,
     spec-pyforge-unifying-strategy:CAP-15 and
     spec-pyforge-unifying-strategy:CAP-16 in qualified form, as the personas do.
@@ -89,11 +91,12 @@ scope:
     cannot be read (MRS-DISP-005). A landing marks that file done through the
     ticket tree and can push the station's deferred-work ledger to origin/main
     in a commit of its own.
-    The loop homes are parked, so factory attach and resume stay listed and
-    refuse with MRS-LOOP-019, told in the words of core/status.py
+    The loop homes are parked, so factory loop, attach and resume stay listed
+    and refuse with MRS-LOOP-019, told in the words of core/status.py
     PARKED_REASON; marshal homes and marshal status show each home as parked,
     marshal refresh still fast-forwards a home and skips its policy render, and
-    marshal preflight reports the parked state.
+    marshal preflight reports the parked state in place of the story-feed
+    check.
     marshal deploy has three verbs, land-story, batch-pr and
     reconcile-completions; marshal status --reconcile-ledger compares the plans
     that read done with the story keys git has durably merged and writes
