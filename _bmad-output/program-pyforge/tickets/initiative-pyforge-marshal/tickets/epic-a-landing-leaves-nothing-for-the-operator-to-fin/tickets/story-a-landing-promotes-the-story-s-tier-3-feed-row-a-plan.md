@@ -59,7 +59,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Acceptance Criteria
 
-- Given a landing whose story's feed row reads `backlog` When finalize promotes the twin Then the feed row reads `done` and a plain `sprint-ledger-sync -- --project <station>` reports `unchanged`
+- Given a landing whose story's feed row reads `backlog` When finalize promotes the twin Then the feed row reads `done` and a plain hand ledger sync reports `unchanged`
 - Given the feed row is already `done`, or is `blocked` When finalize runs Then the row is unchanged
 - Given no feed file, or no row for the key When finalize runs Then it reports a WARN finding naming the path, creates nothing and the landing still completes
 - Given a corroborated landing whose tracked story spec reads `status: backlog` and no Tier-3 twin exists When finalize runs Then the tracked spec reads `done` in the promotion commit
@@ -128,7 +128,7 @@ Type / Effort / Deps: fix / S / —.
 
 - **Trigger:** Verification Gap finding VG1 (with Intent Alignment IA3, the same root cause): finalize's scan reads merge evidence before any fetch, so the corroboration gate that guards both new writes is closed on the normal success path while every stubbed test stays green.
 - **Amended (outside the intent contract):** Tasks (the finalize gate is fed fresh `origin/main` subjects; the Tier-3 corroboration stays as at baseline; WARN paths for an unreadable or absent spec; the token-only status judgement for a commented feed row; additive observation payload fields; the test list now drives the real scan and the sync's own entry point; mutations run on the final tree), Design Notes (the gate, the reading of "the promotion commit", line endings, commented status lines).
-- **Known-bad state avoided:** `corroborated` empty at scan time, so the feed row stays `backlog` and the next plain `sprint-ledger-sync` refuses again, with no signal.
+- **Known-bad state avoided:** `corroborated` empty at scan time, so the feed row stays `backlog` and the next plain hand ledger sync refuses again, with no signal.
 - **KEEP:** `PRE_DONE_SPEC_STATUSES` and `set_spec_status` (the byte-for-byte one-token rewrite that mirrors `read_spec_status`, `ValueError` on a non-token); `story_spec_rel_path` and `spec_text_at_ref` calling it; the feed rewrite through `render_ledger_advancements` and `fs.write_text_atomic`; `_promote_tracked_spec`'s root-then-worktree path resolution, the read at `ORIGIN_MAIN` and its separate publish with a `preflight_skip_reason` naming the story; WARN-never-crash; the gate reading `origin/main`'s ledger so a re-run repairs a feed; the test helpers `_PublishVcs`, `_stub_planned_finalize`, `_journaled_findings_79` and attempt 1's tests. Attempt 1's full diff is saved at `_bmad-output/projects/pyforge-marshal/implementation-artifacts/79-1-attempt-1.patch` (gitignored Tier-3; read it, re-apply what KEEP names).
 
 ## Design Notes
@@ -196,7 +196,7 @@ Minted 2026-10-01 by operator ruling: the deferral burn-down's "stop the inflow"
   - `[medium]` `[patch]` AC 1's "plain sync reports unchanged" is checked through `regressions(...)` on a hand-written twin, not the sync's own verdict -- Tasks now require the sync's own entry point over the tmp feed and a landed-state twin
   - `[medium]` `[bad_spec]` Almost every finalize test stubs the scan, the promotion, the resync and git, so the corroboration gate was never exercised -- the same root cause as VG1; Tasks add tests driving the real scan and the real gate with a fake `VcsPort`
   - `[false]` `[reject]` The feed path is not symlink-resolved -- `implementation-artifacts/` is a directory-level symlink (AGENTS.md); `os.replace` of a same-directory temp file renames inside the target directory, and the feed file itself is not a symlink
-  - `[false]` `[reject]` The feed is read and written under `root`, not the worktree -- it is the exact path `_promote_sprint_ledger` reads and `sprint-ledger-sync` reads, and the worktree's directory is a link to the same store
+  - `[false]` `[reject]` The feed is read and written under `root`, not the worktree -- it is the exact path `_promote_sprint_ledger` reads and the hand ledger sync reads, and the worktree's directory is a link to the same store
   - `[false]` `[reject]` An uncorroborated landing still leaves the twin `done` and the feed `backlog` -- AC 5 requires that, and the twin promotion's unconditionality is pre-existing and outside the contract
   - `[false]` `[reject]` A `blocked` feed row leaves a plain sync refusing -- AC 2 and the Always boundary require `blocked` untouched; the sync's done-to-blocked refusal is its own guard working as designed
 
@@ -245,7 +245,7 @@ Minted 2026-10-01 by operator ruling: the deferral burn-down's "stop the inflow"
 
 Status: done
 
-**Summary.** After a corroborated landing, `dispatch_land_finalize` now writes the landed story's Tier-3 feed row `done` and publishes the story's tracked spec `done` onto `origin/main`, so the next plain `sprint-ledger-sync` has nothing left to refuse and no spec stays at `backlog` on `main`. Both writes sit behind one gate that fetches `origin/main` for itself and judges `corroborated_merged_story_keys` over the fresh history joined with the scan's. Review pass 1 found that the scan reads its merge evidence before finalize's first fetch (reproduced with real git), which would have kept the gate shut on the normal path while every stubbed test stayed green; that routed `bad_spec`, the code was reverted and re-derived from the amended spec, and a second review pass found only patch-class items, applied below.
+**Summary.** After a corroborated landing, `dispatch_land_finalize` now writes the landed story's Tier-3 feed row `done` and publishes the story's tracked spec `done` onto `origin/main`, so the next plain hand ledger sync has nothing left to refuse and no spec stays at `backlog` on `main`. Both writes sit behind one gate that fetches `origin/main` for itself and judges `corroborated_merged_story_keys` over the fresh history joined with the scan's. Review pass 1 found that the scan reads its merge evidence before finalize's first fetch (reproduced with real git), which would have kept the gate shut on the normal path while every stubbed test stayed green; that routed `bad_spec`, the code was reverted and re-derived from the amended spec, and a second review pass found only patch-class items, applied below.
 
 **Files changed** (all under `src/shared/packages/pyforge-marshal/` unless noted):
 - `src/pyforge/marshal/dispatch_land_finalize/__main__.py` -- `_landing_corroboration`, `_promote_tier3_feed_row`, `_promote_tracked_spec`, the three observation fields `landing_corroborated`, `feed_row_promoted`, `tracked_spec_promoted`; the Tier-3 promotion block is untouched.
@@ -288,7 +288,7 @@ Status: done
 
 As the operator after an automatic landing,
 I want the story's Tier-3 feed row and tracked spec at `done` beside the ledger twin,
-So that the next plain `sprint-ledger-sync` reports `unchanged` instead of refusing, and no spec stays at `backlog` on `main`.
+So that the next plain hand ledger sync reports `unchanged` instead of refusing, and no spec stays at `backlog` on `main`.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** MARSHL-CAP-229, MARSHL-CAP-277 (the landing's promotion);
 MARSHL-CAP-261 (b) (Story 53.2); MARSHL-CAP-233 • DW-OPS-2026-10-01-1, DW-FU-53-2-4 **Surface:**

@@ -20,7 +20,7 @@ deferred: []
 
 **Re-scoped 2026-09-28 (operator ruling; MARSHL-CAP-265 amended).** The contract minted on 2026-09-24 had `dispatch_land_finalize` repair feed drift before promoting. Its premise was a misread. Doctor 24.2's and 24.3's automatic finalizes computed the promotion (24.2's journaled INTENT names the key) and died pushing to `main` inside the pre-push hook's `pr-preflight` — MARSHL-CAP-277, Story 68.1. The automatic promotion never depended on the feed: `cli/land._promote_sprint_ledger` reports a feed-sync refusal as an `MRS-LAND-011` WARN and still advances the landed key in the tracked twin directly (`render_ledger_advancements`). Feed drift blocked only the human fallback. The ledger key, the epic and the CAP number are kept; the automated landing path is out of this story.
 
-**Problem:** `pixi run -e pyforge-guild sprint-ledger-sync -- --project <station>` runs `scripts/promote_sprint_status.py::main`. Its per-key guard (`:394-445`) compares the Tier-3 feed with the tracked twin and refuses the whole project when the feed is behind on any key — a `done` or story `blocked` value the feed has lost (`regressions`) or a twin key the feed lacks (`missing`) — even when those keys have nothing to do with the story being promoted. The operator then runs `--repair-feed` (the same pull-forward, `repair_feed`, `:241-285`), hand-flips the one key again and re-syncs; doctor 24.2 and 24.3 each carried the fix in a separate PR (#1578, #1580). And `repair_feed` rewrites the feed as "everything before `development_status:`" plus the sorted map, so a feed whose top-level metadata follows the map loses it (`DW-marshal-repair-feed-drops-trailing-metadata-2026-09-27`; marshal's own feed carries `generated`, `last_updated`, `project`, `project_key`, `tracking_system` and `story_location` after the map).
+**Problem:** the hand ledger sync runs the ledger promotion script's `main`. Its per-key guard (`:394-445`) compares the Tier-3 feed with the tracked twin and refuses the whole project when the feed is behind on any key — a `done` or story `blocked` value the feed has lost (`regressions`) or a twin key the feed lacks (`missing`) — even when those keys have nothing to do with the story being promoted. The operator then runs `--repair-feed` (the same pull-forward, `repair_feed`, `:241-285`), hand-flips the one key again and re-syncs; doctor 24.2 and 24.3 each carried the fix in a separate PR (#1578, #1580). And `repair_feed` rewrites the feed as "everything before `development_status:`" plus the sorted map, so a feed whose top-level metadata follows the map loses it (`DW-marshal-repair-feed-drops-trailing-metadata-2026-09-27`; marshal's own feed carries `generated`, `last_updated`, `project`, `project_key`, `tracking_system` and `story_location` after the map).
 
 **Approach:**
 - On a bare sync, when `regressions` or `missing` is non-empty, `main()` runs the repair itself instead of refusing: `repair_feed(src, statuses, existing)` pulls the twin's values for those keys into the feed, and the sync proceeds with the merged map. This is exactly today's `--repair-feed` branch (`:406-434`), taken by default.
@@ -62,7 +62,7 @@ Type / Effort / Deps: feature / S / —.
 - Do not write a key away from `done`, or rewrite a key the feed advances, without `--allow-regression`.
 - Do not hand-edit the initiative ticket.
 
-Co-governing Specs of `scripts/promote_sprint_status.py` in the spec-surface baseline: `spec-pyforge-marshal` (owner) and `spec-quick-dev-reconciliation` (absorbed into it) — reconcile each one the detector names. AGENTS.md is the cross-tool contract: keep its `sprint-ledger-sync` line one sentence, pointing, not copying (`spec-pyforge-scribe` SCRIBE-CAP-27's parity meta-test).
+Co-governing Specs of the ledger promotion script in the spec-surface baseline: `spec-pyforge-marshal` (owner) and `spec-quick-dev-reconciliation` (absorbed into it) — reconcile each one the detector names. AGENTS.md is the cross-tool contract: keep its hand ledger sync line one sentence, pointing, not copying (`spec-pyforge-scribe` SCRIBE-CAP-27's parity meta-test).
 
 ## I/O & Edge-Case Matrix
 
@@ -89,7 +89,7 @@ Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-265 (FR-211, amended 2
 Ledger key: `54-1-the-landing-repairs-its-own-feed-drift-before-it-gives-up` (kept).
 Ledger status: `backlog` (kept).
 Deferred-work row closed by this story when it lands: `DW-marshal-repair-feed-drops-trailing-metadata-2026-09-27`.
-Policy: `marshal-policy.toml` `[epic_surfaces]` `"54"` admits `scripts/promote_sprint_status.py`, `AGENTS.md` and the two how-to guides beside the default surface.
+Policy: `marshal-policy.toml` `[epic_surfaces]` `"54"` admits the ledger promotion script, `AGENTS.md` and the two how-to guides beside the default surface.
 
 ## Verification
 
@@ -111,16 +111,16 @@ Policy: `marshal-policy.toml` `[epic_surfaces]` `"54"` admits `scripts/promote_s
 
 Status: done
 
-Summary: Bare `sprint-ledger-sync` now runs the same feed repair as the former `--repair-feed` path (unless `--allow-regression`), names each repaired key on stdout, and `repair_feed` keeps trailing YAML metadata after the `development_status:` map.
+Summary: Bare the hand ledger sync now runs the same feed repair as the former `--repair-feed` path (unless `--allow-regression`), names each repaired key on stdout, and `repair_feed` keeps trailing YAML metadata after the `development_status:` map.
 
 Files changed:
-- `scripts/promote_sprint_status.py` — default repair, metadata-preserving feed rewrite, reporting
-- `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py` — AC and matrix coverage
+- The ledger promotion script — default repair, metadata-preserving feed rewrite, reporting
+- The ledger promotion script's regression tests — AC and matrix coverage
 - `AGENTS.md`, `docs/how-to/one-chain-station-ops.md`, `docs/how-to/troubleshoot-bmad-agent-loops.md` — operator wording
 - Spec memlogs: `spec-pyforge-marshal`, `spec-quick-dev-reconciliation`, `spec-pyforge-scribe`
 
 Verification:
-- `pyforge-marshal-test -k promote_sprint_status`: 23 passed
+- `pyforge-marshal-test`, the ledger promotion script's tests: 23 passed
 - `pyforge-deps-test`: 130 passed
 - `pyforge-scribe-test -k instruction_surface`: 32 passed
 - `governance-currency`: ok
@@ -130,7 +130,7 @@ Follow-up review recommendation: false
 
 ## Criteria (Story 54.1)
 
-As an operator promoting a landed story by hand with `sprint-ledger-sync -- --project <station>`,
+As an operator promoting a landed story by hand with the hand ledger sync,
 I want the sync to pull the tracked twin's values forward into a stale Tier-3 feed itself and tell me which keys it repaired,
 So that a feed that is behind on stories I am not touching never blocks the one I am promoting, and never costs a second PR.
 
@@ -138,21 +138,21 @@ So that a feed that is behind on stories I am not touching never blocks the one 
 MARSHL-CAP-234 (the regression guard's property, kept) • `DW-marshal-repair-feed-drops-trailing-metadata-2026-09-27` (fixed by this story)
 **Ledger key (unchanged):** `54-1-the-landing-repairs-its-own-feed-drift-before-it-gives-up`
 **Surface:**
-- `scripts/promote_sprint_status.py`: `main()`'s per-key guard runs the repair on a bare sync (not only under
+- The ledger promotion script: `main()`'s per-key guard runs the repair on a bare sync (not only under
   `--repair-feed`) and prints each repaired key with its feed and twin values; `--allow-regression` skips the repair and
   writes the regression, naming each key; `--repair-feed` stays accepted and means the same as a bare sync;
   `repair_feed` keeps the feed's top-level metadata after the `development_status:` map (split at the block's end, not
   only its start); the module docstring and the `--repair-feed` / `--allow-regression` help text say so.
-- `AGENTS.md` (§ Running and verifying, the `sprint-ledger-sync` line), `docs/how-to/one-chain-station-ops.md` and
+- `AGENTS.md` (§ Running and verifying, the hand ledger sync line), `docs/how-to/one-chain-station-ops.md` and
   `docs/how-to/troubleshoot-bmad-agent-loops.md`: a bare sync repairs and names the repaired keys; `--allow-regression`
   is the one way out of `done`.
-- Tests: `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py`
+- Tests: the ledger promotion script's regression tests
   (`test_main_refuses_missing_twin_key` becomes a repair-and-report test; new cases for the 24.2 replay, trailing
   metadata, `--allow-regression`, an advanced key and a twin-`blocked` key).
 
 **Given** doctor 24.2's hand-sync shape: the Tier-3 feed 13 keys behind the tracked twin on stories the operator is not
 promoting (`done` in the twin; `backlog` or absent in the feed), and the promoted key advanced to `done` in the feed
-**When** `sprint-ledger-sync -- --project <station>` runs with no flag
+**When** the hand ledger sync runs with no flag
 **Then** it exits 0, the twin gains the promoted key `done`, the feed gains the 13 twin values, and stdout names each of
 the 13 repaired keys with its feed and twin values
 **And** a feed whose metadata follows its `development_status:` map keeps it byte-for-byte; `--allow-regression` with a

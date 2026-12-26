@@ -735,13 +735,6 @@ description = "Minted 2026-10-25 from the station Dream's entries of the same da
 covers = ["MARSHL-CAP-293", "MARSHL-CAP-294", "MARSHL-CAP-295", "MARSHL-CAP-296", "MARSHL-REQ-166", "MARSHL-REQ-167", "MARSHL-REQ-168", "MARSHL-REQ-169"]
 
 [[epic]]
-id = 107
-slug = "epic-a-loop-home-refresh-keeps-the-tier-3-feed-on-the"
-title = "A loop-home refresh keeps the Tier-3 feed on the tracked ledger's keys"
-description = "Minted 2026-10-25 from the station Dream's entry of the same date (the refresh writes keys the ledger does not carry), at the operator's direction \"Do this task here: Find what writes truncated slugs into Tier-3 feeds\"."
-covers = ["MARSHL-CAP-265", "MARSHL-CAP-132", "MARSHL-REQ-155", "MARSHL-REQ-156", "MARSHL-REQ-157"]
-
-[[epic]]
 id = 108
 slug = "epic-every-marshal-requirement-derives-from-a-capabil"
 title = "Every marshal requirement derives from a capability, and the harness carries the rule (spec-one-chain-per-station CAP-5 amended; spec-pyforge-marshal CAP-297)"

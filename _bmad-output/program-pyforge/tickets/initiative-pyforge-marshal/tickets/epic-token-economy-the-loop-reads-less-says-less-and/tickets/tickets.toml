@@ -302,18 +302,6 @@ risk = "low"
 ledger_key = "28-25-finalize-escalations-self-clear-past-a-later-success"
 
 [[entry]]
-id = 26
-type = "story"
-title = "CAP-4's own feed-sync guards missing keys too, not just regressions"
-description = "`_promote_sprint_ledger`'s (`cli/land.py`) feed-sync step to refuse a promotion that would drop any twin-only key, not just one moving out of a protected state"
-verify = "the promotion is refused (WARN-named, matching the existing regression-refusal shape) rather than silently written with that key dropped"
-covers = ["MARSHL-CAP-138"]
-after = []
-hitl = false
-risk = "low"
-ledger_key = "28-26-cap-4s-own-feed-sync-guards-missing-keys-too-not-just-regressions"
-
-[[entry]]
 id = 27
 type = "story"
 title = "Planning-graph is proven live for dispatch — extend the win fleet-wide"

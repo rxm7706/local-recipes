@@ -12,14 +12,3 @@ hitl = false
 risk = "low"
 ledger_key = "15-1-one-command-refreshes-the-fleets-homes"
 
-[[entry]]
-id = 2
-type = "story"
-title = "Landing promotes the ledger, and staleness is its own check"
-description = "ledger promotion runs mechanically from the landing"
-verify = "ledger promotion runs mechanically from the landing"
-covers = ["MARSHL-CAP-231", "MARSHL-CAP-232", "MARSHL-REQ-158", "MARSHL-REQ-159", "MARSHL-REQ-160", "MARSHL-REQ-161"]
-after = []
-hitl = false
-risk = "low"
-ledger_key = "15-2-landing-promotes-the-ledger-and-staleness-is-its-own-check"

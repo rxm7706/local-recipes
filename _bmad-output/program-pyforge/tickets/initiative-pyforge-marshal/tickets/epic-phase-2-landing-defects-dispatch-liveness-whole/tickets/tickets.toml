@@ -241,30 +241,6 @@ risk = "low"
 ledger_key = "83-20-landing-finalize-never-promotes-a-tier-3-spec-the-ledger-does-not-list"
 
 [[entry]]
-id = 21
-type = "story"
-title = "Landing finalize writes the epic roll-ups the sync writes"
-description = "the landing finalize to write each epic row through the sync's roll-up"
-verify = "every epic row equals `apply_epic_rollups` of the published statuses"
-covers = []
-after = []
-hitl = false
-risk = "low"
-ledger_key = "83-21-landing-finalize-writes-the-epic-roll-ups-the-sync-writes"
-
-[[entry]]
-id = 22
-type = "story"
-title = "The landing's ledger guard judges the twin it overwrites"
-description = "the guard to judge the ledger text the landing publishes over, read with the sync's own parser"
-verify = "the guard judges `origin/main`'s text and refuses, and a real-git test pins that the guard reads the text it publishes over"
-covers = []
-after = []
-hitl = false
-risk = "low"
-ledger_key = "83-22-the-landing-s-ledger-guard-judges-the-twin-it-overwrites"
-
-[[entry]]
 id = 23
 type = "story"
 title = "Dispatch verification runs the cross-station meta-tests that read the story's station"
