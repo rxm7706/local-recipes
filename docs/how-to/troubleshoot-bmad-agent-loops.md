@@ -5,7 +5,6 @@ sources:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_stale.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_verify_fix.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verification_journal.py
-  - scripts/promote_sprint_status.py
   - scripts/loop_stall_check.py
   - .agents/skills/bmad-loop-resolve/SKILL.md
   - .agents/memory/reference/bmad-loop-escalation-and-landing-traps.md

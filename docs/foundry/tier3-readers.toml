@@ -227,8 +227,8 @@ evidence = "_bmad/custom/config.toml:25 -- forge_data_folder override value; skf
 path = "pixi.toml"
 touch = "inert"
 handling = "inert"
-entry = "pixi tasks deferred-work-check (:1430), sprint-ledger-sync (:1905)"
-evidence = "pixi.toml:1430 -- task description text only; the tasks' cmds are the doctor source and promote_sprint_status.py rows"
+entry = "pixi task deferred-work-check (:1416)"
+evidence = "pixi.toml:1416 -- task description text only; the task's cmd is the doctor source"
 
 [[reader]]
 path = "scripts/ad_citation_check.py"
