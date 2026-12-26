@@ -22,7 +22,7 @@ scratch and no longer exist.
 
 WARDEN — A→B CUTOVER READINESS AUDIT (read-only; nothing run, nothing edited)
 
-Paths relative to /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes. Shorthand: W = src/shared/packages/pyforge-warden, WS = W/src/pyforge/warden, DW = src/shared/packages/django-warden/src/django_warden_fabric, SP = _bmad-output/program-pyforge/tickets/initiative-pyforge-warden, SPEC = SP/specs/spec-pyforge-warden/SPEC.md.
+Paths relative to /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes. Shorthand: W = src/shared/packages/pyforge-warden, WS = W/src/pyforge/warden, DW = src/shared/packages/django-warden/src/django_warden_fabric, SP = _bmad-output/program-pyforge/tickets/initiative-pyforge-warden, SPEC = SP/initiative-pyforge-warden.md.
 
 VERDICT: Not rebuild-ready. Spec resolves against the tree (282 backticked tokens; 0 dead paths, tests, flags or env vars) but omits behaviour the code has, states things the code does not do, and the ledger modes contradict the Spec's own dependencies.
 
@@ -67,7 +67,7 @@ EVIDENCE
 | Finding | Where | V/I | How |
 |---|---|---|---|
 | 9 flags off, Spec silent | src/platform/config/flags.json:378,498,573; WS/actuator.py:650-660; WS/cli.py:1117,1310 | V | json parse; grep `pyforge.warden.` in spec folder = 0 |
-| Fix stories landed | SP/sprint-status-ledger.yaml; bd154aaa17 | V | yaml; `git merge-base --is-ancestor` rc 0 |
+| Fix stories landed | SP's sprint ledger; bd154aaa17 | V | yaml; `git merge-base --is-ancestor` rc 0 |
 | Markers stale | SPEC:132,148,190,215 | V | read |
 | Ledger duplicates and modes | docs/foundry/capability-ledger.yaml | V | yaml: 36 rows, 26 kernel |
 | WARDEN-CAP-26 on retire/A-only code | SPEC:231,280; DW/models.py:10 | V | read |
@@ -77,7 +77,7 @@ EVIDENCE
 | Map has no age | WS/data/conda_pypi_map.json; SPEC:306 | V | 11,858 keys, none meta |
 | MCP tools | DW/mcp_asgi.py:33-52 | V | read; "MCP" in SPEC = 0 |
 | Inbound imports | pyforge-atlas …/universal_sbom/gate.py:118-171,251; pyforge-doctor …/sources/warden.py:84; DW/tasks.py:161-478 | V | grep |
-| Surface gap | SPEC:13-14; spec-pyforge-unifying-strategy/SPEC.md:26 | V | grep |
+| Surface gap | SPEC:13-14; the spec-pyforge-unifying-strategy surface | V | grep |
 | Slow lane not in CI | pixi.toml:2799; .github/ | V | grep = 0 |
 | No live_tree split | pixi.toml:2779-2783 | V | grep warden tests = 0 |
 | Engine ranges | WS/engines.py:172-192; pixi.toml:2255,2773 | V | read; `pixi --version` |

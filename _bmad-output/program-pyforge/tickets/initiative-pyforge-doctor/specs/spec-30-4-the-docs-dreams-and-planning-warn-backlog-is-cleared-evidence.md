@@ -355,9 +355,9 @@ every claim, including those edits.
 - **src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py** (touched 2026-10-02):
   Story 75.1 adds GHE credentials and `keys exec` behind a flag. Encryption still shells out to
   `age` (lines ~490/510). No correction needed.
-- **docs/how-to/one-chain-station-ops.md** (touched 2026-10-08): a bare `sprint-ledger-sync` now
+- **docs/how-to/one-chain-station-ops.md** (touched 2026-10-08): a bare ledger sync now
   repairs feed-behind-twin drift, and `--allow-regression` is the escape. Corrected: the
-  Governed Execution note now gives `sprint-ledger-sync -- --project <station>` and says
+  Governed Execution note now gives the sync with `-- --project <station>` and says
   `bmad-agent-po` runs after a memlog append (AGENTS.md § Policy).
 
 ## docs/explanation/the-detector-framework.md (verified 2026-09-20 → 2026-10-24)
@@ -398,7 +398,7 @@ every claim, including those edits.
 - **AGENTS.md** (touched 2026-10-15):
   - The tier table is now 0 / 2 / 3. The Tier 1 row was removed by doctor 37.1 on 2026-10-10.
   - Story specs are drafted in Tier 3 and promoted to `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` after merge.
-  - The ledger write path is the Tier-3 feed, then `sprint-ledger-sync -- --project <station>`.
+  - The ledger write path is the Tier-3 feed, then the ledger sync with `-- --project <station>`.
 
   Corrected:
   - Tier 1 is rewritten as retired.
@@ -411,7 +411,7 @@ every claim, including those edits.
   report). Nothing else on the page relies on it.
 - **docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md** (touched 2026-09-29): §11, a
   Dream is live or archived, never both. Corrected: added that sentence to Tier 0.
-- **scripts/promote_sprint_status.py** (touched 2026-10-08, marshal 54.1): a bare sync now
+- **The ledger promote script** (touched 2026-10-08, marshal 54.1): a bare sync now
   repairs a feed that is behind the twin, names each repaired key, then promotes.
   `--allow-regression` is the only way out of `done`. Corrected: Tier 3's sync sentence now says
   so.

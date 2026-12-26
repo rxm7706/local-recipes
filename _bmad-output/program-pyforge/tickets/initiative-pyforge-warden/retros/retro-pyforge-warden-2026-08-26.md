@@ -7,7 +7,7 @@ scope: 'Everything that touched src/shared/packages/pyforge-warden (+ the django
 evidence:
   - 'git log --oneline --since=2026-08-08 -- src/shared/packages/pyforge-warden (11 commits, read this pass)'
   - 'git log -- src/shared/packages/django-warden (portal relocation + PortalClient slice)'
-  - 'sprint-status-ledger.yaml (2026-08-26: 41/41 stories done, epics 1-10 done)'
+  - 'the sprint ledger (2026-08-26: 41/41 stories done, epics 1-10 done)'
   - 'deferred-work-ledger.md (open-item status re-checked)'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/technical-warden-dependency-gate-refresh-2026-08-08.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-unifying-strategy/ (the initiative ticket, convergence.md)'
