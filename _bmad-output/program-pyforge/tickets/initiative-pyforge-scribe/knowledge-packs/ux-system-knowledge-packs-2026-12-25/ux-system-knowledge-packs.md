@@ -232,7 +232,7 @@ A refusal writes nothing, prints one sentence on standard error and exits 2.
 | `new` and the pack exists | a pack named `<name>` exists; nothing was written. Pass `--name`, or edit that pack. |
 | The name cannot be formed or is too long | `<tool>` gives no usable name; pass `--name`. |
 | `--name` that the specification's name rule refuses | `<name>` cannot name a pack; nothing was written. Pass at most 64 lower-case letters, digits and hyphens, with no hyphen first, last or twice in a row. |
-| `--snapshot` that holds a folder or `..`, or a name `new` lays itself | `<file>` cannot name a snapshot; nothing was written. Pass a file name that `new` does not write itself. |
+| `--snapshot` that holds a folder or `..`, or a name `new` lays itself | `<file>` cannot name a snapshot; nothing was written. Pass a file name with no folder, and not one that `new` writes itself. |
 | `refresh` and a name that is no pack | `<name>` is no pack under the skills root. Give the name of a pack. |
 | `page` and a name that is no page | `<name>` is no page of this release; pass one of `<names>`. |
 | `skill` and a folder of its name that the product did not lay | `<path>` is not the product's skill; nothing was written. Move it, then run `skill` again. |

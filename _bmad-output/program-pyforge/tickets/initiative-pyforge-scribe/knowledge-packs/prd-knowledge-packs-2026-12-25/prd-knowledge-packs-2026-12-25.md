@@ -1037,12 +1037,18 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | **Which releases get Stories now?** | (a) The first only; later releases get epics. (b) All four | "All four releases" (ruling 26) |
 | **May a person add a known gap after a repository's first adoption?** | (a) Yes, with a reason and a date. (b) Only at adoption | "Yes, with reason (Recommended)" (ruling 27) |
 | **What do stop rules 1 and 2 lead to, now that the offer comes first?** | (a) Accept both rewritten consequences. (b) Note only | "Accept both (Recommended)" (ruling 28) |
-| **Where is a security problem reported?** | (a) GitHub private reports, answered within 14 days. (b) An address the operator gives | "GitHub reports, 14 days (Recommended)" (ruling 36) |
-| **Does the harness evidence move into release Keep?** | (a) It stays in release Prove. (b) `E12` lines 1 and 3 move into Keep | "Leave in release 3 (Recommended)" (ruling 37) |
-| **Is `check` held to under 5 seconds on a lock of 5 MB?** | (a) Yes, with a test. (b) No budget | "Yes, under 5 s (Recommended)" (ruling 38) |
-| **Who runs and signs the rehearsal?** | (a) An agent runs, the operator signs. (b) The operator does all. (c) Someone named | "Agent runs, I sign (Recommended)" (ruling 39) |
-| **Is there a second maintainer?** | (a) The first page says one person carries it. (b) One is named | "Say one person (Recommended)" (ruling 40) |
-| **Are five teams asked first?** | (a) Release Keep counts as the first. (b) Five are asked before publishing | "Release 1 counts first (Recommended)" (ruling 41) |
+
+**Answered after the reviews of release Keep** (rulings 36 to 41). The session that keeps the Dream received the chosen
+labels and the lines they carried.
+
+| Subject | The operator's choice | The line it carried |
+|---|---|---|
+| Security reports | "GitHub reports, 14 days (Recommended)" (ruling 36) | "Private reports on this repository, answered within 14 days. You turn the setting on." |
+| Harness evidence | "Leave in release 3 (Recommended)" (ruling 37) | "Until then, claim outside only what release 1's three watched sessions show." |
+| A time budget for `check` | "Yes, under 5 s (Recommended)" (ruling 38) | "Adds a timed test; slow code fails it." |
+| The rehearsal | "Agent runs, I sign (Recommended)" (ruling 39) | "An agent session writes and runs it; you read six comparisons and sign." |
+| A second maintainer | "Say one person (Recommended)" (ruling 40) | "The product's first page states that one person carries it." |
+| Five interviews | "Release 1 counts first (Recommended)" (ruling 41) | "Publishing release 1 is the first of the five asks." |
 
 ### Decisions someone must take
 

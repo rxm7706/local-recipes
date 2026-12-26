@@ -21,7 +21,9 @@ commit.
 
 ## The first Story
 
-Story 69.1 lays the product's folder. From `marshal factory dispatch --help`, not yet run:
+Story 69.1 lays the product's folder. It waits on one act first: the operator turns on GitHub private vulnerability
+reporting. Its `unknown` says so, and is cleared once the setting reads on. The command, from
+`marshal factory dispatch --help`, not yet run:
 
 ```bash
 pixi run -e pyforge-guild marshal factory dispatch pyforge-scribe 69.1 --hold-landing

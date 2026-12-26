@@ -271,4 +271,3 @@ starts a model or uses the network.
 |---|---|---|
 | The sandbox tool, and what stands in for it on macOS and Windows | First Story | Before `E05` closes |
 | How the estate's local gate learns of the product's lanes, which a workflow of its own starts | Steward | Blocks no Story of the product |
-| A time budget for `check` | Operator, on this document's proposal | Before release Keep |

@@ -8,7 +8,7 @@ invariants: [INV-1, INV-2, INV-5, INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: []
 refined: false
-hitl: false
+hitl: true
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
 ---
@@ -33,6 +33,7 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
+- Unknown: The operator turns on GitHub private vulnerability reporting for this repository before the Story is dispatched (ruling 36).
 - Act owed before this Story: the operator turns on GitHub private vulnerability reporting for this repository.
 - Build it with `marshal factory dispatch pyforge-scribe 69.1 --hold-landing`. The session commits and does not push; the landing opens a draft pull request, on which the product's workflow runs. The lead reads the runs with `gh pr checks`, writes their address into the result file and merges.
 - The manifest is `pyproject.toml` with the pixi tables; confirm pixi reads it, else a `pixi.toml` beside it (`knowledge-packs:AD-1`).
