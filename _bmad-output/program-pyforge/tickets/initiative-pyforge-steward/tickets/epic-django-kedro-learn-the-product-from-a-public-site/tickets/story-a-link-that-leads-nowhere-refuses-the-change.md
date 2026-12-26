@@ -20,7 +20,7 @@ A change that would leave a broken link on the site does not land.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of one broken link to a page and one to a heading pass; continuous integration refuses a change that leaves a link on the site leading nowhere, whether to a page or to a heading (E33-L07); the refusal names the page, the link and the target; a check of links to other sites reaches no host from the test lane; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of one broken link to a page and one to a heading pass; continuous integration refuses a change that leaves a link on the site leading nowhere, whether to a page or to a heading (E33-L07); the refusal names the page, the link and the target; whether a link to another site is checked too is as the answer to the open question on it says, and the test lane reaches no other host; the test lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -30,4 +30,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: steward says what starts the product's test lanes in this repository
+- Unknown: steward says what starts the product's test lanes in this repository; the product manager says whether a link to another site is a link that PRD `E33` line 7 binds

@@ -6,7 +6,7 @@ parent: epic-django-kedro-run-a-pipeline-that-keeps-no-data
 covers: [DJKDRO-CAP-31, DJKDRO-CAP-11, E31-L08]
 invariants: [INV-19, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html]
-after: [3]
+after: [3, '195.2', '198.1']
 refined: false
 hitl: false
 risk: low
@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Needs the typed form of `E03`, the dashboards of `E25` and the exports of `E27`; the store's waits on those epics are added when all releases are joined.
+- Needs the typed form of `E03`, which the wait on Story 192.11 holds, the dashboards of `E25` (Story 198.1) and the exports of `E27` (Story 195.2).

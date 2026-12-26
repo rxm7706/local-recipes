@@ -68,7 +68,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 ## Boundaries
 
 - Non-goal: a dashboard that the product opens (`E25`); a write by a reporting tool; a file taken away from the product (`E27`).
-- Touch point: `pyforge-atlas` — the dataset that the dashboard reads; owner: atlas.
+- Touch point: `pyforge-atlas` — the reference project, only if its keeper has a dataset of it kept as rows for the dashboard of Story 205.6; owner: atlas.
 
 ## References
 

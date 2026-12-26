@@ -6,7 +6,7 @@ parent: epic-django-kedro-run-a-pipeline-in-dagster
 covers: [DJKDRO-CAP-32, DJKDRO-CAP-11, DJKDRO-CAP-10, E23-L04]
 invariants: [INV-17, INV-19, INV-20, INV-30, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html]
-after: [1]
+after: [1, '194.8']
 refined: false
 hitl: false
 risk: medium
@@ -37,4 +37,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Unknown: the architect says how the service signs in to a Dagster that stands behind a gate of its own, and where that token is kept: the design's sketch of turning Dagster on asks for a token and the PRD names none
-- The PRD has the Parts page built with the first part that a team chooses, which in its order is `E10` (`E17`). This Story adds Dagster to that page; the store's wait on the epic that builds it is added when all releases are joined.
+- The PRD has the Parts page built with the first part that a team chooses, which in its order is `E10` (`E17`). This Story adds Dagster to that page, and waits on Story 194.8, which builds it.

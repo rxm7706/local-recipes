@@ -33,4 +33,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Needs the replay and the comparison of `E07`; the store's wait on that epic is added when all releases are joined.
+- Needs the replay and the comparison of `E07`, which the store's wait on Story 192.11 holds.

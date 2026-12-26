@@ -35,4 +35,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
+- Unknown: the architect says how a run made here is told which of Kedro's runners to use; no source says
 - Stories of other epics that this one names: 176.4, *A run's page gives its state, the step that goes on and its stored log*, which records the node that failed and no other node state.

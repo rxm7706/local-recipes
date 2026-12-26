@@ -90,4 +90,5 @@ The rules whose check comes due here. Rule and check stand in the PRD, section I
 - Open question: `django-kedro`, the operator, before release Show is revisited: has a trademark search cleared the product's name? INV-21 wants a written name review before the first public package, and no register had been searched.
 - Open question: `django-kedro`, the architect, before release Show is revisited: which program builds the static pages, held by the product's own lock, given that nothing in the folder reads a path outside it (`django-kedro:AD-56`)?
 - Open question: `django-kedro`, steward, before release Show is revisited: what starts the product's test lanes in this repository (the spine, `django-kedro:AD-56`)? The check of links has continuous integration refuse a change.
+- Open question: `django-kedro`, the product manager, before release Show is revisited: does PRD `E33` line 7 bind a link to another site, and if so how is it checked when the test lane reaches no other host?
 - Open question: `django-kedro`, the designer, before release Show is revisited: what does the public site look like, as the designer's list in these Notes names it?

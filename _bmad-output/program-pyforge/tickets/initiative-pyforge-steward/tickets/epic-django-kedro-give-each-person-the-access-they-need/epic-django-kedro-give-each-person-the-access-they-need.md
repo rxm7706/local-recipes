@@ -66,6 +66,9 @@ A Story that covers a line owes all of what governs for that line or named part,
 - E05-L12 (PRD `E05` line 12): This epic shall meet the line on the limit on run requests as the PRD states it. ← DJKDRO-CAP-3
 - E05-L13 (PRD `E05` line 13): This epic shall meet the line on the audit events of grants as the PRD states it. ← DJKDRO-CAP-4
 - E05-L14 (PRD `E05` line 14): This epic shall meet the line on the block of a commit as the PRD states it. ← DJKDRO-CAP-40
+- E03-L09.2 (PRD `E03` line 9): This epic shall meet the part on a second person as the PRD states it. ← DJKDRO-CAP-3
+- E18-L03.2 (PRD `E18` line 3): This epic shall meet the part on a timer of a provider's user as the PRD states it. ← DJKDRO-CAP-19
+- E21-L04.2 (PRD `E21` line 4): This epic shall meet the part on an identity provider that does not answer as the PRD states it. ← DJKDRO-CAP-19
 - REPEAT-R04 (test design, *Other proofs that come before a stage*): This epic shall meet the part on offline access from the estate's provider as the test design states it. ← DJKDRO-CAP-19
 - REPEAT-R05 (test design, *Interworking & Regression*): This epic shall meet the part on a manual pass against the estate's own identity provider as the test design states it. ← DJKDRO-CAP-19
 

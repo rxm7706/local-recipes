@@ -6,7 +6,7 @@ parent: epic-django-kedro-say-what-the-data-means
 covers: [DJKDRO-CAP-35, E30-L02, E30-L03]
 invariants: [INV-7]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
-after: [1]
+after: [1, '195.6', '195.7']
 refined: false
 hitl: false
 risk: high

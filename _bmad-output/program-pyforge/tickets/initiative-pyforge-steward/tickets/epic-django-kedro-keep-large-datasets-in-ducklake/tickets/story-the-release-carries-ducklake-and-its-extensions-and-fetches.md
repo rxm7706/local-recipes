@@ -6,7 +6,7 @@ parent: epic-django-kedro-keep-large-datasets-in-ducklake
 covers: [DJKDRO-CAP-33]
 invariants: [INV-17, INV-26, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md]
-after: [2]
+after: [2, 5]
 refined: false
 hitl: false
 risk: medium

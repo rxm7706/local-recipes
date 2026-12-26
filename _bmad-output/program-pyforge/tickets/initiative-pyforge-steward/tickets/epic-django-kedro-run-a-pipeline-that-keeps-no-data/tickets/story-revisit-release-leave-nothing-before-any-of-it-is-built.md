@@ -20,7 +20,7 @@ Before anything of release Leave nothing is built, a person reads its epic and i
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test, because it is a person's reading of tickets; it changes tickets and planning documents, and no code. A dated record in the Notes of the release's epic and in the initiative's memlog says whether what the PRD's Releases table says brings the release in holds (`E27` ships one file format, and a live dashboard also needs `E25`); which figures and findings of the releases before it bear on the release; whether the DuckLake spike that the PRD's `E31` needs has been run, here or in the epic of `E15`, and its result; for each Story of the release whether it stands, was written again or was dropped, with the reason; and, for each open question that the Notes set for this revisit, the answer with who gave it and its date, or that it is open and which Story it holds. No other Story of the release is built before that record stands
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test, because it is a person's reading of tickets; it changes tickets and planning documents, and no code. A dated record in the Notes of the release's epic and in the initiative's memlog says whether what the PRD's Releases table says brings the release in holds (`E27` ships one file format, and a live dashboard also needs `E25`); which figures and findings of the releases before it bear on the release; whether the DuckLake spike that the PRD's `E31` needs (Story 201.2, on which Story 204.2 waits too) has been run, and its result; for each Story of the release whether it stands, was written again or was dropped, with the reason; and, for each open question that the Notes set for this revisit, the answer with who gave it and its date, or that it is open and which Story it holds. No other Story of the release is built before that record stands
 
 ## References
 
@@ -32,4 +32,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- The store's wait on the release before (Show) is added when all releases are joined.
+- The store holds no wait on release Show: this Story waits on Story 192.11, the close of release Prove, and the order of the later releases is the operator's.

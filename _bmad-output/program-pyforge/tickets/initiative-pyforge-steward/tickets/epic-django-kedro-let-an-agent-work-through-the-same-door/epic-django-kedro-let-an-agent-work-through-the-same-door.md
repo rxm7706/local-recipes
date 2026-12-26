@@ -16,7 +16,7 @@ risk: high
 
 ## Description
 
-An agent that acts for a named person lists pipelines, reads what a parameter means, requests a run, comes back to it later and compares results, through the Model Context Protocol. It is the PRD's `E10`, the second epic of release Ask. It brings the held page of `E17`, because the agent door is the first part that a team chooses (ruling 28).
+An agent that acts for a named person lists pipelines, reads what a parameter means, requests a run, comes back to it later and compares results, through the Model Context Protocol. It is the PRD's `E10`, the second epic of release Ask. It brings the held page of `E17`, because in the recommended order the agent door is the first part that a team chooses (PRD `E17`; ruling 28).
 
 ## Outcome
 
@@ -77,7 +77,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 ## Done when
 
 - Two different agent clients finish the agent's journey of the PRD, and the record names both the agent and its person.
-- An agent gets nothing that its person may not get, and nothing about a project that is not opened to agents (INV-7).
+- An agent gets nothing that its person may not get (INV-7), and the agent door answers nothing about a project that is not opened to agents (`E10` line 6).
 - No agent approves a run (INV-10).
 - With the agent door off, each of its tools answers `capability_off` and the rest of the product works (INV-20, INV-26).
 - The scan, the keyboard walk and the signed screen-reader walk pass for every page this epic ships (INV-19; gate `QG-006`).
@@ -118,4 +118,6 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: `django-kedro`, the operator, before release Ask is revisited: which two agent clients make the trial of OKR-9, and on whose word are they started?
 - Open question: `django-kedro`, the test architect, before release Ask is revisited: which gates does release Ask pass? The test design puts `P2-010` in no gate of its plan and counts no lines of `E10`.
 - Open question: `django-kedro`, the product owner, before release Ask is revisited: has another part brought the page of `E17` first?
+- Open question: `django-kedro`, the product manager, with the architect, before release Ask is revisited: which acts is an agent's own credential refused, whatever its person may do: saying which runs wait for approval, letting a requester approve, turning the hold of `E10` line 2 off, opening a project to agents, setting a timer, whose runs line 2 does not hold, and making a token or another credential? Does the act that turns the hold off need a fresh sign-in (`django-kedro:AD-43`)?
+- Open question: `django-kedro`, the product manager, with the architect, before release Ask is revisited: does the agent door take a person's API token at all (`E10` lines 2 and 9), and does line 6 bind an agent's own credential at the API?
 - Parked: OKR-3 — no Story of this epic takes its figure; the release's revisit decides where it is counted.

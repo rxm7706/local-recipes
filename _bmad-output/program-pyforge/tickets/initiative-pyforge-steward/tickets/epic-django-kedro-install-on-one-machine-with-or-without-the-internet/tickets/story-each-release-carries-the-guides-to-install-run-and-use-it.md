@@ -6,7 +6,7 @@ parent: epic-django-kedro-install-on-one-machine-with-or-without-the-internet
 covers: [DJKDRO-CAP-23, E06-L08]
 invariants: [INV-12, INV-16]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md]
-after: [2, 5, 7]
+after: [2, 5, 7, '191.7']
 refined: false
 hitl: false
 risk: medium
@@ -21,7 +21,7 @@ Each release publishes three guides, one to install it, one to run it and one to
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests that a release without one of the guides fails to build, and that each command in a guide runs, pass (this Story's part of `P1-028`); each release holds a guide to install it, one to run it and one to use it, in the archive and published with it (E06-L08); the guides hold the list of what isolation does not protect against and what taking over each part of the service gives, as the spine has them (ruling 41); the install guide says how to check the signature before unpacking, against a fingerprint from outside the archive (`django-kedro:AD-54`); the guides say that a database superuser can rewrite the audit chain (INV-16), that a secret which a project prints in another form is not masked (INV-12), and how a reviewer checks a bundle; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests that a release without one of the guides fails to build, and that each command in a guide runs, pass (this Story's part of `P1-028`); the test that runs the commands of a guide, the root step and the installer among them, runs them on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included; each release holds a guide to install it, one to run it and one to use it, in the archive and published with it (E06-L08); the guides hold the list of what isolation does not protect against and what taking over each part of the service gives, as the spine has them (ruling 41); the install guide says how to check the signature before unpacking, against a fingerprint from outside the archive (`django-kedro:AD-54`); the guides say that a database superuser can rewrite the audit chain (INV-16), that a secret which a project prints in another form is not masked (INV-12), and how a reviewer checks a bundle; the test lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

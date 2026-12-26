@@ -32,5 +32,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- It changes tickets and no code. The lead adds its wait on release Run.
-- The Stories of this release are drafts until this act is done (operator 2026-12-25: "we can always edit and enhance as we progress and check / refine with every release").
+- It changes tickets and no code. It waits on release Run through 178.11.
+- The Stories of this release are drafts until this act is done: the lead session's choice under ruling 69 of the Dream.

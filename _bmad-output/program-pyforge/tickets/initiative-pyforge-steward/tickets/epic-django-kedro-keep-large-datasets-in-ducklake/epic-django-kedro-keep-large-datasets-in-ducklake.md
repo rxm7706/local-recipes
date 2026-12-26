@@ -86,7 +86,10 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 - Decision: 2026-12-25 — this epic is cut into Stories as drafts, because the operator asked for all releases to be planned now. Story 204.1 reads each of them again, and no Story of release Grow is built before it.
 - Decision: 2026-12-25 — the PRD gives this epic a trigger of its own, *a dataset that passes the size the JSONB store accepts*. Story 204.1 reads whether it has happened.
+- Decision: 2026-12-25 — the spike that the PRD puts before this epic is Story 201.2, of release Leave nothing: it is the spike's file that *Done when* means, and Story 204.2 waits on it.
+- Open question: the operator, before release Grow is revisited: Story 201.2 waits on the revisit of release Leave nothing (Story 201.1), so is that release revisited first, or does the spike move here?
 - Waits on `E04` and `E17` (release Repeat) because: the rows in PostgreSQL, the checks that run on both backends, the seam for where rows live and its flag come from them.
+- Waits on Story 201.2 (release Leave nothing) because: it is the spike on one dataset of the reference project that the PRD names for `E15`, and no Story of this epic repeats it. If the revisit of Leave nothing drops that Story, this epic cuts the spike itself.
 - Source conflict: the PRD's decision *DuckDB and Ibis* is needed before `E15`, while the spine has the store depend on neither the project's DuckDB nor Ibis and puts that question to the reference run (spine, open questions; `django-kedro:AD-66`).
 - Decision: 2026-12-25 — the entries follow the PRD: Story 204.2 carries the question. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
 - Open question: `django-kedro`, the architect, before release Grow is revisited: do the two sizes of `E04` line 15 hold for a dataset kept in DuckLake, and what does the refusal of a large save then name as its next act? That line names the file as the way out, and a dataset that passes the size is what brings this epic in.

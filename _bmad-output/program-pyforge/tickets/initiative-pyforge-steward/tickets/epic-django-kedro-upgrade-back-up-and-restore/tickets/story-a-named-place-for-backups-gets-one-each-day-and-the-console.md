@@ -6,7 +6,7 @@ parent: epic-django-kedro-upgrade-back-up-and-restore
 covers: [DJKDRO-CAP-17, E21-L09]
 invariants: [INV-16, INV-17]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md]
-after: [1]
+after: [1, 4]
 refined: false
 hitl: false
 risk: medium

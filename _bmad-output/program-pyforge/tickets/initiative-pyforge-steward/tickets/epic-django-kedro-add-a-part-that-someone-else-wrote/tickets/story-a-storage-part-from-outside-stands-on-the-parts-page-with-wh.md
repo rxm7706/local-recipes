@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says what holds back a part from outside that runs inside the store's process, the only writer of the store, and whether INV-17 binds what such a part sends; the product manager says whether the parts page of `E17`, held until a team chooses a part (ruling 28), has been built by then
+- Unknown: the architect says what holds back a part from outside that runs inside the store's process, the only writer of the store, and whether INV-17 binds what such a part sends

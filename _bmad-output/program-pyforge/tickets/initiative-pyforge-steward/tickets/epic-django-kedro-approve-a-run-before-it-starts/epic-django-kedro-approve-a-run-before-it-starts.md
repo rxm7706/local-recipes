@@ -73,7 +73,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 - Non-goal: the agent door and the hold on an agent's request (`E10`).
 - Non-goal: approving several requests at once; a mail or a chat message to an approver (PRD, *Scope and non-goals*).
-- Non-goal: a design that checks an approval against a part of the service that somebody has taken over (ruling 41).
+- Not decided here: how the supervisor checks an approval without trusting `web` (`django-kedro:AD-45`). Ruling 41 accepts a taken-over part for the first release alone, and `E09` comes after it (Notes; Story 193.3).
 - Needs: `E05` of release Repeat and `E08` of release Prove (PRD, `E09`).
 
 ## References

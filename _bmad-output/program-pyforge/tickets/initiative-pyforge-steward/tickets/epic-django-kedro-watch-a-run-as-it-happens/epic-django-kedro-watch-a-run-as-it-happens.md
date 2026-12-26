@@ -103,7 +103,7 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 
 ## Notes
 
-- Decision: 2026-12-25 — release Watch is cut into Stories at draft level (operator, the same day: "we can always edit and enhance as we progress and check / refine with every release"). Story 182.1 revisits it before anything of it is built.
+- Decision: 2026-12-25 — release Watch is cut into Stories at draft level, the lead session's choice under ruling 69 (operator, the same day: "we can always edit and enhance as we progress and check / refine with every release"). Story 182.1 revisits it before anything of it is built.
 - Decision: 2026-12-25 — the PRD's Releases table asks, before release Watch starts, which of Kedro's runners report their nodes. Story 182.2 makes that proof, and every Story of the release that builds anything waits on it, through others where not directly. The spike on Kedro-Viz, 182.3, runs beside it.
 - Source conflict: the spine's deferred table has the choice between the two private places of `django-kedro:AD-20` made when the store trial ends, which comes before `E04` in release Repeat, while `E02` needs it now. Story 182.2 tries both places.
 - Source conflict: PRD `E02` line 9 allows a change of state to be announced at most once in its interval, while `EXPERIENCE.md` (Accessibility Floor) announces a refused, failed, stopped or lost run and a lost connection at once.

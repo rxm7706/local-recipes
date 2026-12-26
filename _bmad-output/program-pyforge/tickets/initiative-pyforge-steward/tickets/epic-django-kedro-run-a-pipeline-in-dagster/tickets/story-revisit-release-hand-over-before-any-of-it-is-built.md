@@ -33,4 +33,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- The store's wait on the release before (Leave nothing) is added when all releases are joined.
+- This Story waits on Story 192.11, the close of release Prove; the one wait of this release on Leave nothing is that of Story 202.4 on Story 201.3.

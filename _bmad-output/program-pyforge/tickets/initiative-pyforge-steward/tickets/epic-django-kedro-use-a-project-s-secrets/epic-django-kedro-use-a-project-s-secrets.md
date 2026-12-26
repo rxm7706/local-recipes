@@ -99,4 +99,4 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 - Deferred by the spine, *Explicitly deferred decisions*, owner `E20`: a credential for a private package index in a build, at the first project whose lock names one; and a secret that is a file, at the first catalog credential that needs one.
 - Decision: 2026-12-25 — where a source is silent or two disagree, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
 - Decision: 2026-12-25 — the sketches that the References name are redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins.
-- Parked: OKR-12 — no Story of this epic takes its figure; the release's revisit decides where it is counted.
+- Parked: OKR-12 — no Story of this epic takes its figure; Stories 185.7 and 185.8 count it.

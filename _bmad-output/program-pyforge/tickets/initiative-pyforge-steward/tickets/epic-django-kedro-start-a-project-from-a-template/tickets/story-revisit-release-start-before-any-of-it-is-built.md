@@ -33,4 +33,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- The store's wait on the release before (Grow) is added when all releases are joined.
+- The store holds no wait on release Grow: this Story waits on Story 192.11, the close of release Prove, and the order of the later releases is the operator's.

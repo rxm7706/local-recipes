@@ -86,7 +86,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 ## Notes
 
 - Decision: 2026-12-25 — this epic is cut into Stories as drafts, on the operator's word: "All of it - I want to reach a point where the entire product and all releases and planning complete - we can always edit and enhance as we progress and check / refine with every release - e.g revisit at run ready". Nothing of it is built before Story 209.1 has read it again, and that reading may write a Story again or drop it.
-- Waits on the epic of `E05` because: the PRD's `E12` needs it. It also uses the private repositories and secrets of `E20` and the typed form of `E03`. Their epics are cut apart from this one, and the store's waits on them are added when all releases are joined. It is brought in by a team without a Kedro project.
+- Waits on the epic of `E05` because: the PRD's `E12` needs it. It also uses the private repositories and secrets of `E20` and the typed form of `E03`. The store holds these waits through Story 192.11, the close of release Prove. It is brought in by a team without a Kedro project.
 - Source conflict: `django-kedro:AD-46` gives each private project a key or a token of its own and the service no identity of its own, while PRD `E12` line 2 opens the pull request with the requesting person's own rights.
 - Decision: 2026-12-25 — in each conflict that these Notes name, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
 - Open question: the architect, before release Start is revisited: how do a person's own rights on a git host reach the service and stay safe there?

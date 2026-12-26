@@ -33,4 +33,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Unknown: the architect says how a person's own rights on a git host reach the service and are kept: `django-kedro:AD-46` gives each project a key or a token and the service no identity of its own, and neither is a person's; the product manager says into which repository and directory a new project goes, since a pull request needs a base branch; the owner of `E12` says which git hosts open pull requests (PRD recommends GitHub first, GitLab next); steward says which git host the tests use
-- Needs the private repositories and secrets of `E20`; the store's wait on that epic is added when all releases are joined.
+- Needs the private repositories and secrets of `E20`, which the wait on Story 192.11 holds.

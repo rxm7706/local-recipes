@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Unknown: the owner of `E12` says what a template is, where it is kept, who adds one and which templates a release ships, which the PRD leaves to this epic; the product manager says who may start a project from one; the designer draws the button and the form, which have no sketch
-- Needs the roles of `E05`; the store's wait on that epic is added when all releases are joined.
+- Needs the roles of `E05`, which the wait on Story 192.11 holds.

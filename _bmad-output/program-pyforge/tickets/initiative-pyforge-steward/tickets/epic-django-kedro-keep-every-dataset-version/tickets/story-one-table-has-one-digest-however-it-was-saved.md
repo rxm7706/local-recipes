@@ -20,7 +20,7 @@ The store computes a version's digest from its columns, its values and their ord
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the digest of rows pass (this Story's part of `P0-006`); one table saved whole and in ten parts has one digest (E04-L16); the digest is taken over the column descriptor and the canonical text of the rows in order (`django-kedro:AD-33`), by one function that knows no backend; two tables that differ in one value, in row order, in column order or in one type have different digests; a digest of rows and a digest of files carry different names, and nothing compares the two; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the digest of rows pass (this Story's part of `P0-006`); one table saved whole and in ten parts has one digest (E04-L16); the digest is taken over the column descriptor and the canonical text of the rows in order (`django-kedro:AD-33`), by one function that knows no backend; the ledger row of a version of rows holds its digest, and the version's page and the API show it (E04-L04); two tables that differ in one value, in row order, in column order or in one type have different digests; a digest of rows and a digest of files carry different names, and nothing compares the two; the test lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

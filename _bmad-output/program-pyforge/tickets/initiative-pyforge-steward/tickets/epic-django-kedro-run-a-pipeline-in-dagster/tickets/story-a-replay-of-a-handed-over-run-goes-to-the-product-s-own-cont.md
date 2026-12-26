@@ -32,4 +32,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Unknown: the architect says what a replay of such a run compares, since a handed-over run saves nothing to the store
-- Needs the replay of `E07`; the store's wait on that epic is added when all releases are joined.
+- Needs the replay of `E07`, which the wait on Story 192.11 holds.

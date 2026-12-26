@@ -1337,7 +1337,7 @@ slug = "epic-django-kedro-use-a-project-s-secrets"
 title = "Use a project's secrets (django-kedro E20; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15)"
 description = "A project owner saves the credential that fetches a private repository and those that its pipelines need, a run gets them, and nobody can read one back."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-15"]
-after = [{ epic = 176, needs = "184.1 waits on 176.2; 184.2 waits on 176.1; 184.5 waits on 176.5; 184.6 waits on 176.17; 184.7 waits on 176.21" }, { epic = 182, needs = "184.1 waits on 182.2; 184.4 waits on 182.7; 184.7 waits on 182.9" }]
+after = [{ epic = 176, needs = "184.1 waits on 176.2; 184.2 waits on 176.1; 184.5 waits on 176.5; 184.6 waits on 176.17; 184.7 waits on 176.21" }, { epic = 182, needs = "184.1 waits on 182.2; 184.3 waits on 182.9; 184.4 waits on 182.7; 184.7 waits on 182.9" }]
 
 [[epic]]
 id = 185
@@ -1345,7 +1345,7 @@ slug = "epic-django-kedro-start-a-pipeline-on-a-timer"
 title = "Start a pipeline on a timer (django-kedro E18; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16)"
 description = "A project owner gives a pipeline one schedule in words, and it requests the same run each time with the rights its setter holds at that moment."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-16"]
-after = [{ epic = 176, needs = "185.4 waits on 176.2" }, { epic = 177, needs = "185.7 waits on 177.10" }, { epic = 182, needs = "185.1 waits on 182.2" }, { epic = 183, needs = "185.1 waits on 183.4; 185.1 waits on 183.6; 185.1 waits on 183.7; 185.4 waits on 183.7" }]
+after = [{ epic = 176, needs = "185.4 waits on 176.2" }, { epic = 177, needs = "185.7 waits on 177.10" }, { epic = 182, needs = "185.1 waits on 182.2" }, { epic = 183, needs = "185.1 waits on 183.4; 185.1 waits on 183.5; 185.1 waits on 183.6; 185.1 waits on 183.7; 185.4 waits on 183.7" }]
 
 [[epic]]
 id = 186
@@ -1353,7 +1353,7 @@ slug = "epic-django-kedro-upgrade-back-up-and-restore"
 title = "Upgrade, back up and restore (django-kedro E21; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17)"
 description = "An administrator upgrades the service, backs it up and restores it, and sees its health, its disk and its own figures on one page."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-17"]
-after = [{ epic = 174, needs = "186.3 waits on 174.9" }, { epic = 175, needs = "186.1 waits on 175.9; 186.6 waits on 175.9" }, { epic = 176, needs = "186.4 waits on 176.10; 186.8 waits on 176.5" }, { epic = 178, needs = "186.1 waits on 178.1" }, { epic = 182, needs = "186.1 waits on 182.2; 186.6 waits on 182.2; 186.8 waits on 182.12; 186.12 waits on 182.13" }, { epic = 183, needs = "186.12 waits on 183.10; 186.12 waits on 183.11; 186.12 waits on 183.5; 186.12 waits on 183.8; 186.12 waits on 183.9" }, { epic = 184, needs = "186.12 waits on 184.6" }, { epic = 185, needs = "186.12 waits on 185.4; 186.12 waits on 185.5; 186.12 waits on 185.6" }]
+after = [{ epic = 174, needs = "186.3 waits on 174.9" }, { epic = 175, needs = "186.1 waits on 175.9; 186.6 waits on 175.9" }, { epic = 176, needs = "186.4 waits on 176.10; 186.8 waits on 176.5" }, { epic = 178, needs = "186.1 waits on 178.1" }, { epic = 182, needs = "186.1 waits on 182.2; 186.6 waits on 182.2; 186.8 waits on 182.12; 186.12 waits on 182.13" }, { epic = 183, needs = "186.12 waits on 183.10; 186.12 waits on 183.11; 186.12 waits on 183.5; 186.12 waits on 183.8; 186.12 waits on 183.9" }, { epic = 184, needs = "186.12 waits on 184.4; 186.12 waits on 184.6" }, { epic = 185, needs = "186.12 waits on 185.4; 186.12 waits on 185.5; 186.12 waits on 185.6" }]
 
 [[epic]]
 id = 187
@@ -1401,7 +1401,7 @@ slug = "epic-django-kedro-install-on-one-machine-with-or-without-the-internet"
 title = "Install on one machine, with or without the internet (django-kedro E06; DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23)"
 description = "A release is one signed archive that a stranger can check, install and run, with its guides, on a machine with or without the internet."
 covers = ["DJKDRO-CAP-7", "DJKDRO-CAP-10", "DJKDRO-CAP-23"]
-after = [{ epic = 174, needs = "192.4 waits on 174.14; 192.6 waits on 174.14" }, { epic = 175, needs = "192.1 waits on 175.9" }, { epic = 176, needs = "192.6 waits on 176.6" }, { epic = 178, needs = "192.11 waits on 178.11" }, { epic = 191, needs = "192.1 waits on 191.1; 192.4 waits on 191.1; 192.6 waits on 191.1; 192.11 waits on 191.12; 192.11 waits on 191.13" }]
+after = [{ epic = 174, needs = "192.4 waits on 174.14; 192.6 waits on 174.14" }, { epic = 175, needs = "192.1 waits on 175.9" }, { epic = 176, needs = "192.6 waits on 176.6" }, { epic = 178, needs = "192.11 waits on 178.11" }, { epic = 191, needs = "192.1 waits on 191.1; 192.4 waits on 191.1; 192.6 waits on 191.1; 192.8 waits on 191.7; 192.11 waits on 191.12; 192.11 waits on 191.13" }]
 
 [[epic]]
 id = 193
@@ -1417,7 +1417,7 @@ slug = "epic-django-kedro-let-an-agent-work-through-the-same-door"
 title = "Let an agent work through the same door (django-kedro E10; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25)"
 description = "An agent that acts for a named person lists pipelines, requests a run, waits for a person's approval, comes back to it and compares results, through the agent door."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-21", "DJKDRO-CAP-24", "DJKDRO-CAP-25"]
-after = [{ epic = 193, needs = "194.1 waits on 193.1; 194.4 waits on 193.3; 194.4 waits on 193.5" }]
+after = [{ epic = 193, needs = "194.1 waits on 193.1; 194.1 waits on 193.3; 194.4 waits on 193.3; 194.4 waits on 193.5" }]
 
 [[epic]]
 id = 195
@@ -1425,7 +1425,7 @@ slug = "epic-django-kedro-take-a-run-away-as-a-workbook-or-a-deck"
 title = "Take a run away as a workbook or a deck (django-kedro E27; DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "A person takes a run, a comparison or a dataset version away as a workbook, a slide deck or a Markdown deck that prints where its figures came from."
 covers = ["DJKDRO-CAP-26", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
-after = [{ epic = 192, needs = "195.1 waits on 192.11" }]
+after = [{ epic = 193, needs = "195.1 waits on 193.10" }, { epic = 194, needs = "195.1 waits on 194.10; 195.1 waits on 194.12" }]
 
 [[epic]]
 id = 196
@@ -1473,7 +1473,7 @@ slug = "epic-django-kedro-run-a-pipeline-that-keeps-no-data"
 title = "Run a pipeline that keeps no data (django-kedro E31; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31)"
 description = "A pipeline marked as one that keeps no data reads its sources, works in a lake that lives only as long as its session, ends in a dashboard or a file, and leaves code, settings and a receipt."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-31"]
-after = [{ epic = 192, needs = "201.1 waits on 192.11" }]
+after = [{ epic = 192, needs = "201.1 waits on 192.11" }, { epic = 195, needs = "201.4 waits on 195.2; 201.10 waits on 195.2; 201.11 waits on 195.2" }, { epic = 198, needs = "201.4 waits on 198.1; 201.10 waits on 198.4" }]
 
 [[epic]]
 id = 202
@@ -1481,7 +1481,7 @@ slug = "epic-django-kedro-run-a-pipeline-in-dagster"
 title = "Run a pipeline in Dagster (django-kedro E23; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)"
 description = "A project owner picks Dagster as the place where the project's runs execute: the product checks and fixes each request, Dagster executes the whole run, the hook reports it, and the record names what Dagster does not give."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-32"]
-after = [{ epic = 192, needs = "202.1 waits on 192.11" }, { epic = 201, needs = "202.4 waits on 201.3" }]
+after = [{ epic = 192, needs = "202.1 waits on 192.11" }, { epic = 193, needs = "202.4 waits on 193.3" }, { epic = 194, needs = "202.2 waits on 194.8" }, { epic = 201, needs = "202.4 waits on 201.3" }]
 
 [[epic]]
 id = 203
@@ -1489,7 +1489,7 @@ slug = "epic-django-kedro-run-a-pipeline-in-airflow"
 title = "Run a pipeline in Airflow (django-kedro E24; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)"
 description = "A team on Airflow 3 picks Airflow as the place where a project's runs execute, with the same hand-over, record and timers as on Dagster."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-32"]
-after = [{ epic = 202, needs = "203.1 waits on 202.4; 203.3 waits on 202.6; 203.3 waits on 202.8" }]
+after = [{ epic = 202, needs = "203.1 waits on 202.4; 203.2 waits on 202.5; 203.3 waits on 202.6; 203.3 waits on 202.8" }]
 
 [[epic]]
 id = 204
@@ -1513,7 +1513,7 @@ slug = "epic-django-kedro-say-what-the-data-means"
 title = "Say what the data means (django-kedro E30; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35)"
 description = "A dataset and its columns get an owner, a description and a classification, the team gets a glossary, and what an agent proposes stays a proposal until a person accepts it."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-35"]
-after = [{ epic = 204, needs = "206.1 waits on 204.1" }]
+after = [{ epic = 194, needs = "206.3 waits on 194.3; 206.6 waits on 194.10" }, { epic = 195, needs = "206.2 waits on 195.6; 206.2 waits on 195.7" }, { epic = 196, needs = "206.1 waits on 196.3" }, { epic = 204, needs = "206.1 waits on 204.1" }]
 
 [[epic]]
 id = 207
@@ -1529,7 +1529,7 @@ slug = "epic-django-kedro-add-a-part-that-someone-else-wrote"
 title = "Add a part that someone else wrote (django-kedro E32; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-37)"
 description = "A developer outside the product writes a part as an installable package, tests it with the product's own suite, and an administrator lists it."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-37"]
-after = [{ epic = 204, needs = "208.1 waits on 204.1" }]
+after = [{ epic = 194, needs = "208.2 waits on 194.8" }, { epic = 204, needs = "208.1 waits on 204.1" }]
 
 [[epic]]
 id = 209

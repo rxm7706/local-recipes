@@ -6,7 +6,7 @@ parent: epic-django-kedro-add-a-part-that-someone-else-wrote
 covers: [DJKDRO-CAP-37, DJKDRO-CAP-10, DJKDRO-CAP-11, E32-L01, E32-L02]
 invariants: [INV-19, INV-26, INV-30, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html]
-after: [1]
+after: [1, '194.8']
 refined: false
 hitl: false
 risk: high

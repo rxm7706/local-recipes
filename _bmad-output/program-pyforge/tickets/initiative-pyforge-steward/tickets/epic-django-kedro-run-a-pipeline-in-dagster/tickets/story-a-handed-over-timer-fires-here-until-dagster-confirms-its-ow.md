@@ -36,4 +36,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Unknown: the architect says how a timer's schedule is made in Dagster (spine, Explicitly deferred decisions); the architect says how a run that Dagster's own schedule starts gets its fixed request, its dispatch id and its permission check
-- Needs the timer of `E18`; the store's wait on that epic is added when all releases are joined.
+- Needs the timer of `E18`, which the wait on Story 192.11 holds.

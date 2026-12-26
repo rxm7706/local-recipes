@@ -5,7 +5,7 @@ title: "Every numbered line of release Watch has a test or a signed review"
 parent: epic-django-kedro-upgrade-back-up-and-restore
 covers: [DJKDRO-CAP-17, WATCH-R01]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md]
-after: [3, 7, 8, 9, 10, '182.13', '183.10', '183.11', '183.5', '183.8', '183.9', '184.6', '185.4', '185.5', '185.6']
+after: [3, 7, 8, 9, 10, '182.13', '183.10', '183.11', '183.5', '183.8', '183.9', '184.4', '184.6', '185.4', '185.5', '185.6']
 refined: false
 hitl: false
 risk: low

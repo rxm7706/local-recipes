@@ -20,7 +20,7 @@ A person reads each epic and Story of release Prove against what releases Run, W
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test: it changes tickets and, where a source changes, the PRD, the spine or the design, and no code; a record with date and commit says that a restore on a clean machine (`E21`) passed, which the PRD's Releases table asks before Prove starts (test design, *Restore on a clean machine*); each epic and each Story of the release carries a mark, kept, updated or dropped, with the reason on the ticket's memlog; each open question in the Notes of the two epics has its answer or a new date, and no Story still carries an `unknown` whose answer was given; each numbered line of the PRD under `E08` and `E06` is still held by a Story, or the PRD says why not; a person has said "continue" before any Story that waits for this one starts
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test: it changes tickets and, where a source changes, the PRD, the spine or the design, and no code; a record with date and commit says that a restore on a clean machine (`E21`) passed, which the PRD's Releases table asks before Prove starts (test design, *Restore on a clean machine*); a record with date says what Started here (OKR-12) has read and whether the stop rule of ruling 43 has fired (the share stayed under Passable for 8 weeks after release Repeat); where it has, no Story of release Prove or of a later release starts; each epic and each Story of the release carries a mark, kept, updated or dropped, with the reason on the ticket's memlog; the test design is looked at again for the release, and the record says what changed (ruling 69); each open question in the Notes of the two epics has its answer or a new date, and no Story still carries an `unknown` whose answer was given; each numbered line of the PRD under `E08` and `E06` is still held by a Story, or the PRD says why not; a person has said "continue" before any Story that waits for this one starts
 
 ## References
 
@@ -34,5 +34,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- The lead adds the wait on release Repeat.
+- The wait on release Repeat is the wait on 190.7, its closing Story.
 - `E08` needs what `E05` and `E07` build, and `E06` needs `E08` and `E21` (PRD, the two epics). The revisit reads what those releases in fact built.

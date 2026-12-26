@@ -36,4 +36,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Unknown: the designer redraws the sketches of the parts page (ruling 46) and says what it shows for a part with no address; the product owner says whether another part has brought this page already
-- Ruling 28 holds the page until the first part that a team chooses, which in the recommended order is the agent door. If another part has brought the page first, this Story and 194.9 are dropped at the revisit.
+- Ruling 28 holds the page until the first part that a team chooses, which in the recommended order is the agent door. If another part has brought the page first, this Story, 194.9 and 194.12 are dropped at the revisit.

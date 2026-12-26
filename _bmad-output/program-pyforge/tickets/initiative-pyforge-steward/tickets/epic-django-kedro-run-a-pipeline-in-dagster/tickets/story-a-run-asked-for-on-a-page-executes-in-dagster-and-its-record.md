@@ -6,7 +6,7 @@ parent: epic-django-kedro-run-a-pipeline-in-dagster
 covers: [DJKDRO-CAP-32, DJKDRO-CAP-10, DJKDRO-CAP-11, E23-R01, E23-R02]
 invariants: [INV-8, INV-24, INV-25, INV-26, INV-30, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, docs/reference/library-llms-full.md]
-after: [2, 3, '201.3']
+after: [2, 3, '193.3', '201.3']
 refined: false
 hitl: false
 risk: high
@@ -37,4 +37,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Unknown: the architect says who writes the Dagster job whose op calls the client's `run` command and how it reaches the team's Dagster; steward says which Dagster versions are supported and tested (spine, Explicitly deferred decisions, `E23`)
-- Needs the approval of `E09`, the roles of `E05` and the seams of `E17`; the store's waits on those epics are added when all releases are joined.
+- Needs the approval of `E09` (Story 193.3), and the roles of `E05` and the seams of `E17`, which the wait on Story 192.11 holds.

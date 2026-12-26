@@ -20,7 +20,7 @@ A person reads each epic and Story of release Ask against what releases Run, Wat
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test: it changes tickets and, where a source changes, the PRD, the spine or the design, and no code; a record with date says that the first release is in use and that the estate's agents start runs that nobody approves, which the PRD's table of later releases says brings Ask in; each epic and each Story of the release carries a mark, kept, updated or dropped, with the reason on the ticket's memlog; each open question in the Notes of the two epics has its answer or a new date, the rows of the spine that wait for `E09` and `E10` included, and no Story still carries an `unknown` whose answer was given; the revision of the Model Context Protocol that line 1 of `E10` names is confirmed or changed in the PRD; each numbered line of the PRD under `E09` and `E10` is still held by a Story, or the PRD says why not; a person has said "continue" before any Story that waits for this one starts
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test: it changes tickets and, where a source changes, the PRD, the spine or the design, and no code; a record with date says that the first release is in use and that the estate's agents start runs that nobody approves, which the PRD's table of later releases says brings Ask in; each epic and each Story of the release carries a mark, kept, updated or dropped, with the reason on the ticket's memlog; the test design is looked at again for the release, and the record says what changed (ruling 69); each open question in the Notes of the two epics has its answer or a new date, the rows of the spine that wait for `E09` and `E10` included, and no Story still carries an `unknown` whose answer was given; the revision of the Model Context Protocol that line 1 of `E10` names is confirmed or changed in the PRD; each numbered line of the PRD under `E09` and `E10` is still held by a Story, or the PRD says why not; a person has said "continue" before any Story that waits for this one starts
 
 ## References
 
@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- The lead adds the wait on release Prove.
+- The wait on release Prove is the wait on 192.11, its closing Story.

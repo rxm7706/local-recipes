@@ -95,13 +95,15 @@ A Story that covers a line owes all of what governs for that line or named part,
 ## Notes
 
 - Decision: 2026-12-25 — this epic is cut into Stories as drafts, on the operator's word: "All of it - I want to reach a point where the entire product and all releases and planning complete - we can always edit and enhance as we progress and check / refine with every release - e.g revisit at run ready". Nothing of it is built before Story 201.1 has read it again, and that reading may write a Story again or drop it.
-- Waits on the epics of `E18`, `E25` and `E27` because: the PRD's `E31` needs them. Their epics are cut apart from this one, and the store's waits on them are added when all releases are joined. It is brought in by `E27` with one file format; a live dashboard also needs `E25`.
+- Waits on the epics of `E18`, `E25` and `E27` because: the PRD's `E31` needs them. The store holds `E25` and `E27` as waits on their Stories; `E18` comes through Story 192.11. It is brought in by `E27` with one file format; a live dashboard also needs `E25`.
 - Waits on the epics of `E03`, `E07` and `E21` because: the form that asks what to make, the replay that such a run does not offer and the backup that must leave its log out come with them.
-- Source conflict: the PRD's `E31` needs the DuckLake spike of `E15`, and its Releases table puts `E15` in release Grow, after this release. Story 201.2 runs the spike here. Where the epic of `E15` cuts the same spike, one of the two is dropped and `E15` waits on the other.
+- Source conflict: the PRD's `E31` needs the DuckLake spike of `E15`, and its Releases table puts `E15` in release Grow, after this release. Story 201.2 runs the spike here. The epic of `E15` cuts no spike of its own: Story 204.2 waits on this one.
 - Source conflict: PRD `E31` line 1 ends a session at the first of three things, and `django-kedro:AD-39` adds a fourth, a run that does not succeed.
 - Source conflict: the check of PRD `E31` line 4 is a pipeline that writes to a store dataset, while `django-kedro:AD-67` has the run save rows and kept files through its door into the private lake.
 - Source conflict: PRD `E31` line 5 has the receipt open with what it cannot do, while the design keeps a receipt's questions in one order and answers this under 'Can it be repeated'.
 - Source conflict: the design's sketches of the form and the session give a session 1 hour and 30 minutes more at a press, and the PRD and the design's text give other times; the design lists these sketches as behind.
+- Source conflict: the spine's *Stack* has DuckLake and its extension files needed for `E15`, of release Grow, while `django-kedro:AD-67` builds the private lake of `E31`, of the release before it, of DuckLake.
+- Source conflict: PRD `E31` line 4 lets an owner allow a write outside the session, while *Done when* has the receipt say that no rows were kept and `django-kedro:AD-41` has one ledger row for each dataset with the state `removed`.
 - Decision: 2026-12-25 — in each conflict that these Notes name, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
 - Open question: the owner of `E31`, before release Leave nothing is revisited: are 15 unused minutes and 2 hours after the run the two ends, which the PRD marks as proposed?
 - Open question: the product manager, with the architect, before release Leave nothing is revisited: does a run that does not succeed end its session at once?
@@ -110,6 +112,9 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Open question: the designer, before release Leave nothing is revisited: where on the receipt does the sentence on what it cannot do stand?
 - Open question: the product manager, before release Leave nothing is revisited: who besides the person who asked may look at a session and end it? The design shows a second person looking, and the PRD says 'its person'.
 - Open question: the keeper of the reference project and the architect, before release Leave nothing is revisited: which DuckDB and DuckLake versions does the trial use?
+- Open question: steward, before release Leave nothing is revisited: who adds DuckLake and its extension files to the library catalog, which lists neither?
+- Open question: the product manager, with the architect, before release Leave nothing is revisited: where an owner allows a run of such a pipeline to write a dataset outside its session, what do the receipt and the ledger say of that dataset, and may it be loaded by tag or by a day?
+- Open question: the architect, before release Leave nothing is revisited: does the daily backup of `E21` hold a file of the tray, which would outlive the 72 hours?
 - Open question: the architect, before release Leave nothing is revisited: does a dataset of a session have a ledger row while the session is open?
 - Open question: steward and the operator, before release Leave nothing is revisited: which accessibility scanner joins the library catalog, and who lends the machines for the screen-reader walks?
 - Parked: OKR-12 — the figure is taken each month from release Watch on; no Story of this epic adds a count.

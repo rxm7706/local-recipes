@@ -6,7 +6,7 @@ parent: epic-django-kedro-let-an-agent-work-through-the-same-door
 covers: [DJKDRO-CAP-25, E10-L05, E10-L07, E10-L09]
 invariants: [INV-7, INV-10, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
-after: ['193.1']
+after: ['193.1', '193.3']
 refined: false
 hitl: false
 risk: high
@@ -21,7 +21,7 @@ A person makes a credential for one agent, under a name of its own, and can end 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of making, listing and ending an agent's credential pass (this Story's part of `P2-010`); a person makes a credential for one agent under a name of its own, which is shown once and stored as a hash (E10-L09); two agents of one person stand apart in the list and in each audit event, each name beside the person's (E10-L05); the credential does no more than its person may (INV-7), and it cannot approve a run (INV-10); once the person ends it, its next call is refused with the reason and one next act, while the person's other agents and their tokens go on (E10-L07); making and ending a credential each leave one audit event; where the registry names a flag for making an agent's credential, that call answers `capability_off` while the flag is off; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of making, listing and ending an agent's credential pass (this Story's part of `P2-010`); a person makes a credential for one agent under a name of its own, which, where it is a token, is shown once and stored as a hash (E10-L09, `django-kedro:AD-44`); two agents of one person stand apart in the list and in each audit event, each name beside the person's (E10-L05); the credential does no more than its person may (INV-7), and it cannot approve a run (INV-10); once the person ends it, its next call is refused with the reason and one next act, while the person's other agents and their tokens go on (E10-L07); making and ending a credential each leave one audit event; where the registry names a flag for making an agent's credential, that call answers `capability_off` while the flag is off; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the architect says what an agent's identity and its credential are, a kind of token or not, with which scopes and which expiry (spine, *Explicitly deferred decisions*); the designer says on which page a person makes, lists and ends one
+- Unknown: the architect says what an agent's identity and its credential are, a kind of token or not, with which scopes and which expiry (spine, *Explicitly deferred decisions*); the designer says on which page a person makes, lists and ends one; the product manager, with the architect, says which acts the credential is refused, those that switch off what holds its runs first

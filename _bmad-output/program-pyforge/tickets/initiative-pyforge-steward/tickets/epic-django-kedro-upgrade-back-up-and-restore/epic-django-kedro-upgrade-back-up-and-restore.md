@@ -105,4 +105,4 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 - Decision: 2026-12-25 — the parts of `E22` line 1 and of `E01` line 12 that release Run left are carried here, as `E22-L01.2` and `E01-L12.2`.
 - Decision: 2026-12-25 — where a source is silent or two disagree, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
 - Decision: 2026-12-25 — the sketches that the References name are redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins.
-- Parked: OKR-12 — no Story of this epic takes its figure; the release's revisit decides where it is counted.
+- Parked: OKR-12 — no Story of this epic takes its figure; Stories 185.7 and 185.8 count it.

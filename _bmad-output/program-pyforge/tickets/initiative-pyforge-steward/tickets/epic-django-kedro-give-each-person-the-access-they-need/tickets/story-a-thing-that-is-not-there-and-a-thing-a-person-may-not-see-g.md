@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A thing that is not there and a thing a person may not see get one answer"
 parent: epic-django-kedro-give-each-person-the-access-they-need
-covers: [DJKDRO-CAP-3, E05-L09]
+covers: [DJKDRO-CAP-3, E05-L09, E03-L09.2]
 invariants: [INV-7, INV-8]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
 after: [3, '175.3']
@@ -21,7 +21,7 @@ Whatever a person asks for, the answer for a thing that does not exist and for o
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the two answers pass (this Story's part of `P0-017`); one walk over the registry asks each operation that takes an object for a missing one and for a hidden one, and the page, the status and the API's answer are one and the same (E05-L09); the same holds for logs, live streams and downloads; an administrator may still see that a project exists and what it is called (INV-7); the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the two answers pass (this Story's part of `P0-017`); one walk over the registry asks each operation that takes an object for a missing one and for a hidden one, and the page, the status and the API's answer are one and the same (E05-L09); the address of a run, of a list of runs and of a log line, sent to a second person who holds a role on the project, opens the same view, and sent to a person who holds none gets that one answer (E03-L09.2); the same holds for logs, live streams and downloads; an administrator may still see that a project exists and what it is called (INV-7); the test lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

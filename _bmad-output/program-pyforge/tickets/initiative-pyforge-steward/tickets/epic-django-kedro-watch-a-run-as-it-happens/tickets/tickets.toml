@@ -10,7 +10,7 @@ after = ["178.11"]
 hitl = true
 risk = "medium"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, the Releases table, the row Watch", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Epic map", "dream — docs/dreams/django-kedro.md, section Operator rulings, rulings 35, 46 and 55", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, Sketches that are behind"]
-notes = ["It changes tickets and no code. The lead adds its wait on release Run.", "The Stories of this release are drafts until this act is done (operator 2026-12-25: \"we can always edit and enhance as we progress and check / refine with every release\")."]
+notes = ["It changes tickets and no code. It waits on release Run through 178.11.", "The Stories of this release are drafts until this act is done: the lead session's choice under ruling 69 of the Dream."]
 refine = true
 done_checkpoint = true
 
@@ -59,6 +59,7 @@ context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/djan
 after = [2, "176.4", "176.9", "176.10"]
 hitl = false
 risk = "high"
+unknown = "the architect says how a run made here is told which of Kedro's runners to use; no source says"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E02: Watch a run as it happens, lines 1 and 5", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-20`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-18`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Contract index, the row on run events and the run record", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section State Patterns, A node", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, row P1-008"]
 notes = ["Stories of other epics that this one names: 176.4, *A run's page gives its state, the step that goes on and its stored log*, which records the node that failed and no other node state."]
 refine = true

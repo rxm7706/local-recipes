@@ -11,7 +11,7 @@ after = ["192.11"]
 hitl = true
 risk = "medium"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, the Releases table of the later releases", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E12: Start a project from a template", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E14: Keep projects current with their template", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Capability map, the rows E12 and E14", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Deferred decisions and risks, Git hosts for pull requests"]
-notes = ["The store's wait on the release before (Grow) is added when all releases are joined."]
+notes = ["The store holds no wait on release Grow: this Story waits on Story 192.11, the close of release Prove, and the order of the later releases is the operator's."]
 refine = true
 done_checkpoint = true
 
@@ -29,7 +29,7 @@ hitl = false
 risk = "medium"
 unknown = "the owner of `E12` says what a template is, where it is kept, who adds one and which templates a release ships, which the PRD leaves to this epic; the product manager says who may start a project from one; the designer draws the button and the form, which have no sketch"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E12: Start a project from a template, Delivers", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Information Architecture, Room kept for later", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Shared nouns and seams", "dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 2"]
-notes = ["Needs the roles of `E05`; the store's wait on that epic is added when all releases are joined."]
+notes = ["Needs the roles of `E05`, which the wait on Story 192.11 holds."]
 refine = true
 
 [[entry]]
@@ -62,7 +62,7 @@ hitl = false
 risk = "high"
 unknown = "the architect says how a person's own rights on a git host reach the service and are kept: `django-kedro:AD-46` gives each project a key or a token and the service no identity of its own, and neither is a person's; the product manager says into which repository and directory a new project goes, since a pull request needs a base branch; the owner of `E12` says which git hosts open pull requests (PRD recommends GitHub first, GitLab next); steward says which git host the tests use"
 references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E12: Start a project from a template, lines 1 and 2", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-46`", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Deferred decisions and risks, Git hosts for pull requests"]
-notes = ["Needs the private repositories and secrets of `E20`; the store's wait on that epic is added when all releases are joined."]
+notes = ["Needs the private repositories and secrets of `E20`, which the wait on Story 192.11 holds."]
 refine = true
 
 [[entry]]
