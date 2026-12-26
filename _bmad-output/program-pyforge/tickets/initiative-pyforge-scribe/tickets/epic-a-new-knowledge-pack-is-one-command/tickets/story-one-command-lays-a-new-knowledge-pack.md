@@ -9,6 +9,7 @@ refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # a pixi task the repository runs on itself; no station command changes
+surface: ["pixi.toml", "pixi.lock", "environment.yaml", "docs/how-to/pixi-tasks.md", "scripts/knowledge_pack_new*.py", "tests/scripts/test_knowledge_pack_new*.py", "tests/scripts/scripts-lib-test.txt", "docs/governance/estate-skills.toml", "docs/governance/knowledge-packs.toml", ".agents/skills/pyforge-knowledge-packs/**", "docs/how-to/refresh-a-knowledge-pack.md", "docs/reference/skills-catalog.md", "docs/reference/bmad-estate-llms-full.md", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # one command lays a new knowledge pack

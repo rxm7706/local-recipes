@@ -8,6 +8,7 @@ after: []
 refined: true
 hitl: true
 risk: low
+surface: ["docs/dreams/pyforge-marshal.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md"]
 ---
 
 # do the EGM plugin's 0.2.0 adapters keep what marshal assumes

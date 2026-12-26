@@ -13532,3 +13532,23 @@ So:
 Out of scope: each product's own documents, which its own session changes; how to remove the waits between products.
 
 Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
+
+## 2026-12-26 — Two rules a Story needs before it can be dispatched
+
+No knowledge-pack Story declared a `surface`, in the product's first release or in the estate's own pack plan, so
+marshal would have refused to dispatch any of them. The workbench session found it and the knowledge-packs session then
+found that a Story which adds a workflow must also name the files that registration changes.
+
+**The operator's words (2026-12-26).** Asked for their word on the shared page's new wording: "merge pr 54". Asked whether
+to add the missing surfaces to the estate's own pack Stories: "Add them here".
+
+So:
+
+- **The shared page gains three rules under Stories**, on surfaces, on paths not created yet and on workflow
+  paths. The wording is the lead
+  session's; asked to approve the three rules, the operator answered "Approve and merge (Recommended)".
+- **The estate's pack tickets gain their surfaces** and each epic its matching policy entry.
+
+Out of scope: changing how marshal reads a surface.
+
+Owner `spec-pyforge-steward` (the Constraints of this station's ticket).

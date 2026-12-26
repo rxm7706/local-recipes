@@ -15,6 +15,7 @@ flag:
   scope: global
   fallback: "marshal seed verifies the dependencies of its manifest as before; it does not verify pyforge-knowledge-packs"
   cleanup: "90 days after the flag is ON in every environment (Q4); marshal files the removal story"
+surface: ["src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/**", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py", "src/shared/packages/pyforge-marshal/tests/unit/**", "src/shared/packages/pyforge-marshal/tests/meta/**", "docs/how-to/adopt-the-operating-model-with-marshal-seed.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "src/shared/packages/pyforge-core/tests/unit/test_flags.py", "src/platform/tests/test_openfeature_file_flags.py", "docs/governance/flag-inventory/pyforge-marshal.md", ".agents/skills/pyforge-marshal/0.1.5/**", ".agents/skills/pyforge-marshal/skill-brief.yaml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # an adopted repository gets the knowledge-pack pattern

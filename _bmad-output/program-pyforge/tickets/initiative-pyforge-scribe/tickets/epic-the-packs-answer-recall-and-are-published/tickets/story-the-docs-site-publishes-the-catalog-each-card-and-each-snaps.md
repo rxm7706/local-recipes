@@ -9,6 +9,7 @@ refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # pages that an installed command writes for the repository itself
+surface: ["docs/governance/knowledge-packs.toml", "scripts/docs_knowledge_pages.py", "docs/reference/knowledge/**", "docs/map.yaml", "docs/MAP.md", "docs/reference/bmad-v7-agent-card.md", "docs/reference/cfe-upstream-agent-card.md", "docs/reference/README.md", "docs/how-to/configure-your-coding-agent.md", "scripts/v6_planning_path_baseline.toml", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the docs site publishes the catalog, each card and each snapshot

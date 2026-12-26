@@ -8,6 +8,7 @@ after: []
 refined: true
 hitl: true
 risk: low
+surface: ["docs/dreams/pyforge-scribe.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md"]
 ---
 
 # what under `.claude/data/` is more than Claude's, and what a move costs

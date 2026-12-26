@@ -9,6 +9,7 @@ refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # two settings in a config file and a line in a how-to
+surface: ["docs/governance/knowledge-packs.toml", "docs/how-to/refresh-a-knowledge-pack.md", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the standard says how knowledge packs grow

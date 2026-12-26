@@ -9,6 +9,7 @@ refined: true
 hitl: false
 risk: low
 severity: P2
+surface: ["scripts/governance_currency_check.py", "tests/scripts/test_governance_currency_check.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # governance currency does not check a cited path under `.agents/`

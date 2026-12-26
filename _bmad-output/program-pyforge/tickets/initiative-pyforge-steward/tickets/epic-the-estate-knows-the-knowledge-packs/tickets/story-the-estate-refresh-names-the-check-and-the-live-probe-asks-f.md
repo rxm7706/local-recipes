@@ -9,6 +9,7 @@ refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # a step in a how-to and one more surface the existing probe lists; no session starts
+surface: ["docs/how-to/refresh-the-estate.md", "scripts/harness_live_probe.py", "tests/scripts/test_harness_live_probe.py", "docs/how-to/configure-your-coding-agent.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the estate refresh names the check, and the live probe asks for the packs

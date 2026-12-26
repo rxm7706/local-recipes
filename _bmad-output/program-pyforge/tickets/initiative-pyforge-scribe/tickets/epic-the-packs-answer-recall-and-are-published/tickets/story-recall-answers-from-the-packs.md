@@ -15,6 +15,7 @@ flag:
   scope: global
   fallback: "the compile reads no knowledge pack, and scribe recall returns no node of one"
   cleanup: "90 days after the flag is ON in every environment (Q4); scribe files the removal story"
+surface: ["src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py", "src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py", "src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py", "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py", "src/shared/packages/pyforge-scribe/tests/unit/**", "src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py", "src/shared/packages/pyforge-scribe/tests/fixtures/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "src/shared/packages/pyforge-core/tests/unit/test_flags.py", "src/platform/tests/test_openfeature_file_flags.py", "docs/governance/flag-inventory/pyforge-scribe.md", ".agents/skills/pyforge-scribe/0.1.4/**", ".agents/skills/pyforge-scribe/skill-brief.yaml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # recall answers from the packs

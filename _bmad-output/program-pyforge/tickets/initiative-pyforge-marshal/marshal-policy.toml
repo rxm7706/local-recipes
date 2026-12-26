@@ -1162,6 +1162,9 @@ verify_commands = [
   "src/shared/packages/pyforge-core/tests/unit/test_flags.py",
   "docs/governance/flag-inventory/pyforge-marshal.md",
   "docs/dreams/pyforge-marshal.md",
+  # The chain has a challenger — EGM goldfish reviewers behind six kill switches (CAP-298..CAP-303) (MARSHL-CAP-298), added 2026-12-26.
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
 ]
 "110" = [  # the CAP-7 retrofit: every pre-rule marshal runtime capability sits behind a kill switch (spec-feature-flag-governance CAP-7), added 2026-10-26.
   "src/shared/packages/pyforge-marshal/**",
@@ -1287,6 +1290,35 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/errors.py",
   "src/shared/packages/pyforge-marshal/tests/meta/test_verdict_reads_the_exit_declaration.py",
+]
+"143" = [  # `marshal seed` lays the knowledge-pack pattern (MARSHL-CAP-315) (MARSHL-CAP-315), added 2026-12-26.
+  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/**",
+  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/**",
+  "src/shared/packages/pyforge-marshal/tests/meta/**",
+  "docs/how-to/adopt-the-operating-model-with-marshal-seed.md",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "src/shared/packages/pyforge-core/tests/unit/test_flags.py",
+  "src/platform/tests/test_openfeature_file_flags.py",
+  "docs/governance/flag-inventory/pyforge-marshal.md",
+  ".agents/skills/pyforge-marshal/0.1.5/**",
+  ".agents/skills/pyforge-marshal/skill-brief.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"32" = [  # The operating model matches its own instruments (MARSHL-CAP-107), added 2026-12-26.
+  "scripts/governance_currency_check.py",
+  "tests/scripts/test_governance_currency_check.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
 ]
 
 [[landing_rules]]
