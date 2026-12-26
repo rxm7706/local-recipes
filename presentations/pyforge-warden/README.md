@@ -51,4 +51,4 @@ pixi run -e pyforge-herald deck-qa pyforge-warden                  # visual QA o
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `Warden Infographic standalone.html` | 30 numbered sections · 6 acts · 26 SVG · 16 tables · facts 158/158 | as of 2026-11-28; page 34040 px at 1240 px wide; Infographic Deck derived from it (54 slides, none overflowing) |
+| `Warden Infographic standalone.html` | 30 numbered sections · 6 acts · 26 SVG · 16 tables · facts 158/158 | as of the tree `facts.yaml` records; page 34062 px at 1240 px wide; Infographic Deck derived from it (53 slides, none overflowing) |
