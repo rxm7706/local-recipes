@@ -4,7 +4,7 @@
 id = 1
 type = "story"
 title = "one command lays a new knowledge pack"
-description = "`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's scaffold, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder."
+description = "`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's `new` with `<pack>` as the tool and as `--name`, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder."
 verify = "in a scratch copy `knowledge-pack-new` lays a pack on which `knowledge-currency-check` and `skill-lock-check` exit 0, and the check lists the draft; a second run with the same name exits 2 and writes nothing; the runbook names the task as the first step of adding a pack"
 unknown = "Is release Keep of pyforge-knowledge-packs published and locked in the estate's environment (scribe Epic 70 publishes it)?"
 covers = ["SCRIBE-CAP-49", "SCRIBE-REQ-35"]

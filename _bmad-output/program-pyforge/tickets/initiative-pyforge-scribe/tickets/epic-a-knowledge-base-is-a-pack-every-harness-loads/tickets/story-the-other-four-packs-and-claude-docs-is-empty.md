@@ -6,7 +6,7 @@ parent: epic-a-knowledge-base-is-a-pack-every-harness-loads
 covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
 after: [1]
 refined: false
-hitl: false
+hitl: true
 risk: medium
 flag-exempt: no-new-user-surface   # four skill folders of documentation, pointers, a guard test and one job's paths; no command changes
 ---
@@ -15,7 +15,7 @@ flag-exempt: no-new-user-surface   # four skill folders of documentation, pointe
 
 ## Description
 
-BMAD v7, conda-forge upstream, Vizro and EGM become packs, the cards of 2026-12-22 and 2026-12-23 become their packs' cards, and every live pointer moves. Each pack is checked with the installed product and gains its rows in the estate's config. `.claude/docs/` holds no tracked file and a test keeps it so.
+BMAD v7, conda-forge upstream, Vizro and EGM become packs, the cards of 2026-12-22 and 2026-12-23 become their packs' cards, and every live pointer moves. Each pack is checked with the installed product and gains its rows in the estate's config. `.claude/docs/` holds no tracked file and a test keeps it so. Where the check finds a version that the tree holds apart from a record, the operator is shown it and either has the page brought up to date or writes a known gap with its reason and date; no agent writes a gap (the product's PRD, INV-14).
 
 ## Requirements
 
@@ -53,7 +53,7 @@ BMAD v7, conda-forge upstream, Vizro and EGM become packs, the cards of 2026-12-
 - Outside the live set, and so left as written: the planning store, Dreams, memlogs, archives, CHANGELOG history, snapshot bodies and the pages generated from them. The guard test and `test_instruction_surface_parity.py` name the old folder to hold it retired, and are outside it too.
 - The Skills CLI command is written, not run: it needs the network.
 - The installed product holds the pack standard. The two card rules and the guard on the old folder stay tests of the estate's.
-- No version moves. A version the tree holds apart from a record is written in the config as a known gap, with its reason and date.
+- No version moves. A version the tree holds apart from a record is shown to the operator, who has the page brought up to date or writes a known gap in the config with its reason and date. No agent writes a gap.
 
 ## Verification
 

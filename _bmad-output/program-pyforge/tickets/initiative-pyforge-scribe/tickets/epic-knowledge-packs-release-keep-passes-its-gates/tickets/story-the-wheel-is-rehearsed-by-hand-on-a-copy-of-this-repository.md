@@ -21,7 +21,7 @@ The wheel, installed outside this repository's environment, runs `check` on a co
 
 ## Requirements
 
-Verify: A signed record holds the commit, the date, each command and its output and the comparison for each of the six kinds: three against what the estate's one currency test reads, three against the files themselves.
+Verify: A signed record holds the commit, the date, each command and its output and the comparison for each of the six kinds: three against what the estate's one currency test reads, three against the files themselves. The rehearsal passes when all six comparisons agree; a difference leaves the Story unfinished and goes to the operator.
 
 ## References
 

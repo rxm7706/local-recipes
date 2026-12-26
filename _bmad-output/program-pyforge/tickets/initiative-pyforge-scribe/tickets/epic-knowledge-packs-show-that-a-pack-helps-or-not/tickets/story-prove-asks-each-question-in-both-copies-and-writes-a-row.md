@@ -21,7 +21,7 @@ The run: two scratch copies of the tracked files outside the repository, each qu
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. With a fixture adapter that replays transcripts, a listing shows that neither copy holds the questions file and the second holds no file of the pack; a question whose transcript shows a read outside its copy counts for neither side and the row says how many; an adapter that cannot limit tools or list opened files is not started; the catalog shows the row and `--check` exits 1 after a row changes; without `--ask` nothing starts and the exit is 2; a draft has no proof.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. With a fixture adapter that replays transcripts, a listing shows that neither copy holds the questions file and the second holds no file of the pack; a question whose transcript shows a read outside its copy counts for neither side and the row says how many; an adapter that cannot limit tools or list opened files is not started; the catalog shows the row and `--check` exits 1 after a row changes; without `--ask` nothing starts and the exit is 2; a draft has no proof. `run.toml` is written before any session; a scratch folder inside the repository, a harness the table does not list and a config with no `proofs-file` each exit 2 with no copy and no session; for a harness with no adapter both copies and the run file are laid, the hand route is printed and the exit is 2.
 
 ## References
 

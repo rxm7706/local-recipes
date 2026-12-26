@@ -4,7 +4,7 @@ type: story
 title: "the docs site publishes the catalog, each card and each snapshot"
 parent: epic-the-packs-answer-recall-and-are-published
 covers: [SCRIBE-CAP-48, SCRIBE-REQ-32]
-after: ['51.1', '51.2']
+after: ["51.1", "51.2", "64.3"]
 refined: false
 hitl: false
 risk: medium

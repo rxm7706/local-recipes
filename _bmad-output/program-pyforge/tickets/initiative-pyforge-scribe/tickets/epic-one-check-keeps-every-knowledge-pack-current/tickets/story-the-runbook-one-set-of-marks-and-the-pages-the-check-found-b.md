@@ -6,7 +6,7 @@ parent: epic-one-check-keeps-every-knowledge-pack-current
 covers: [SCRIBE-CAP-47, SCRIBE-REQ-31]
 after: [1]
 refined: false
-hitl: false
+hitl: true
 risk: medium
 flag-exempt: docs-only   # a how-to, marks and corrections in documentation, and one setting of a config file
 ---
@@ -15,7 +15,7 @@ flag-exempt: docs-only   # a how-to, marks and corrections in documentation, and
 
 ## Description
 
-The estate's runbook keeps its path and shrinks to the estate's own steps and a pointer to the product's page. Every snapshot uses the product's marks, with the estate's two old marks listed as retired. The pages that already differ from the tree are corrected, or their gap is written as a known gap in the config.
+The estate's runbook keeps its path and shrinks to the estate's own steps and a pointer to the product's page. Every snapshot uses the product's marks, with the estate's two old marks listed as retired. The pages that already differ from the tree are corrected, or the operator writes their gap as a known gap in the config.
 
 ## Requirements
 
@@ -30,14 +30,14 @@ The estate's runbook keeps its path and shrinks to the estate's own steps and a 
 - **SCRIBE-CAP-47 — refresh sections:** Each snapshot's own refresh section shall point at the runbook and keep what is specific to its tool.
 - **SCRIBE-CAP-47 — Vizro versions:** The Vizro snapshot shall state the plotly, mcp and pydantic versions that the atlas environments hold.
 - **SCRIBE-CAP-47 — Skill Forge:** The BMAD snapshot shall record, in a dated addendum, the Skill Forge version the module set holds.
-- **SCRIBE-CAP-47 — pandas 3:** WHERE a snapshot says its pandas-backed statements are unverified on pandas 3, the Story shall rerun those checks or name one known gap.
+- **SCRIBE-CAP-47 — pandas 3:** WHERE a snapshot says its pandas-backed statements are unverified on pandas 3, the Story shall rerun those checks or put one known gap before the operator to write.
 - **SCRIBE-CAP-47 — green:** `knowledge-currency-check` shall exit 0 on the tree.
 - **SCRIBE-CAP-47 — questions hold:** WHEN the corrections are made, the installed `check` shall still find each question's heading.
 
 ## Invariants & Boundaries
 
 - Must not change: a version in the lock; a statement of a snapshot beyond its marks and the corrections named here.
-- A version a snapshot cannot state, and a statement that cannot be run, is a known gap in the config.
+- A version a snapshot cannot state, and a statement that cannot be run, is a known gap in the config, which the operator writes.
 - A run of Kedro sets `DO_NOT_TRACK=1` and `KEDRO_DISABLE_TELEMETRY=1` first.
 - A mark is a bracket outside code that begins with a listed mark; a qualifier after the mark stays, and `[str]` is no mark.
 - The general steps, the order that moves a record last among them, stand on the product's page and are not written again here.

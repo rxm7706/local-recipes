@@ -4,9 +4,9 @@ type: story
 title: "one pack proves the form: Kedro's three snapshots are a skill"
 parent: epic-a-knowledge-base-is-a-pack-every-harness-loads
 covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
-after: []
+after: ["70.3"]
 refined: false
-hitl: false
+hitl: true
 risk: medium
 flag-exempt: docs-only   # a skill folder of documentation and one config file; no command and no runtime path changes
 ---
@@ -15,7 +15,7 @@ flag-exempt: docs-only   # a skill folder of documentation and one config file; 
 
 ## Description
 
-Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, laid and checked with the installed product `pyforge-knowledge-packs`, which this Story adds from PyPI to the estate's `pyforge-guild` environment: a card, `pack.toml`, the snapshots under `references/` with a record at each head, and the pack's questions. The estate's config arrives with this pack and holds Kedro's rows. No meta-test of the pack standard is written. Builds after steward Story 181.1, which lets the estate's list name a pack.
+Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, laid and checked with the installed product `pyforge-knowledge-packs`, which this Story adds from PyPI to the estate's `pyforge-guild` environment: a card, `pack.toml`, the snapshots under `references/` with a record at each head, and the pack's questions. The estate's config arrives with this pack and holds Kedro's rows. No meta-test of the pack standard is written. Builds after steward Story 181.1, which lets the estate's list name a pack. The product is also added to the `detectors` feature of `pixi.toml` and to the pip fallback of the detectors workflow, and to every other environment that will run the estate's check. Where the check finds a version that the tree holds apart from a record, the operator is shown it and either has the page brought up to date or writes a known gap with its reason and date; no agent writes a gap (the product's PRD, INV-14).
 
 ## Requirements
 
@@ -50,7 +50,7 @@ Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, lai
 - Builds after steward Story 181.1; this Story adds the pack's name to the group that Story makes.
 - Of the django-kedro draft spine only the lines that name these three files change: three in its frontmatter and three links.
 - The installed product holds the pack standard. This repository writes no test and no script of its own for it.
-- No version moves. A version the tree holds apart from a record is written in the config as a known gap, with its reason and date.
+- No version moves. A version the tree holds apart from a record is shown to the operator, who has the page brought up to date or writes a known gap in the config with its reason and date. No agent writes a gap.
 
 ## Verification
 

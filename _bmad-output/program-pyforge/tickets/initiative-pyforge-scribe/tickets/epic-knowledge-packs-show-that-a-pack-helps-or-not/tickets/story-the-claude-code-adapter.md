@@ -21,7 +21,7 @@ The adapter for Claude Code: how one session starts with one question, the flags
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The adapter passes the run's tests on a transcript recorded in a session on the operator's ask and kept as a fixture with the harness's version; its flags are those the vendor's page lists on that day, with the page and the day in the result file.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The adapter passes the run's tests on a transcript recorded in a session on the operator's ask and kept as a fixture with the harness's version; its flags are those the vendor's page lists on that day, with the page and the day in the result file. The adapter reports the harness's version and the model the session used.
 
 ## References
 

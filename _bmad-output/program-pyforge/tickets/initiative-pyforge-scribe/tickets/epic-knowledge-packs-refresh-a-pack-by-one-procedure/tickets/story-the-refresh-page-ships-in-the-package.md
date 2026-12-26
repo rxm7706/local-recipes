@@ -21,7 +21,7 @@ The page for both refresh modes and for adding a pack, with the eight marks, the
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `page refresh` prints the installed file; a test finds each of the page's five parts by its heading and is shown failing with one removed.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `page refresh` prints the installed file; a test finds, each under its own heading, how to refresh an addendum, how to refresh a rewrite, how to add a pack with the removal of the draft mark as its last step, the eight marks each with its meaning, and when a tool gets a pack of its own or joins a family pack; it also finds the sentence that the record moves last, after the snapshot was read, and never alone; each is shown failing with that part removed.
 
 ## References
 

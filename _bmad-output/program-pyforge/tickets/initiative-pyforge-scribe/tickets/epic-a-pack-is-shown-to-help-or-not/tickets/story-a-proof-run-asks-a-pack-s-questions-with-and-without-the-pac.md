@@ -4,7 +4,7 @@ type: story
 title: "a proof run asks a pack's questions with and without the pack"
 parent: epic-a-pack-is-shown-to-help-or-not
 covers: [SCRIBE-CAP-50, SCRIBE-REQ-37]
-after: ['50.2', '52.3']
+after: ["50.2", "52.3", "67.2"]
 refined: false
 hitl: true
 risk: medium

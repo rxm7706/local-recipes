@@ -6,7 +6,7 @@ parent: epic-marshal-seed-lays-the-knowledge-pack-pattern
 covers: [MARSHL-CAP-315, MARSHL-REQ-271]
 after: []
 refined: false
-hitl: false
+hitl: true
 risk: medium
 flag:
   key: pyforge.marshal.seed_knowledge_packs

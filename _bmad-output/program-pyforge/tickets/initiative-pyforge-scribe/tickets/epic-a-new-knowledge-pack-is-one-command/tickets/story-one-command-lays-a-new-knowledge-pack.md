@@ -15,7 +15,7 @@ flag-exempt: no-new-user-surface   # a pixi task the repository runs on itself; 
 
 ## Description
 
-`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's scaffold, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder.
+`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's `new` with `<pack>` as the tool and as `--name`, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder.
 
 ## Requirements
 

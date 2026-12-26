@@ -9,6 +9,6 @@ verify = "on a scratch repository `marshal seed check` reports the product when 
 unknown = "Is release Keep of pyforge-knowledge-packs published to PyPI, its first channel (scribe Epic 70 publishes it)?"
 covers = ["MARSHL-CAP-315", "MARSHL-REQ-271"]
 after = []
-hitl = false
+hitl = true
 risk = "medium"
 refine = true

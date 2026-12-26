@@ -358,11 +358,138 @@ description = "Minted 2026-12-24 from the station Dream's entry of that date, \"
 covers = ["SCRIBE-REQ-29", "SCRIBE-CAP-27"]
 
 [[epic]]
+id = 53
+slug = "epic-agents-md-reaches-claude-code-in-every-folder"
+title = "`AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)"
+description = "Minted 2026-12-25 from the station Dream's entry of that date, \"`AGENTS.md` reaches Claude Code in every folder, and names no harness's folder\"."
+covers = ["SCRIBE-REQ-33", "SCRIBE-REQ-34", "SCRIBE-CAP-27"]
+
+[[epic]]
+id = 69
+slug = "epic-knowledge-packs-prove-the-thin-path"
+title = "Prove the thin path (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)"
+description = "Before any other work of release Keep, four trials on fixtures and on this repository's own files say whether the product's base holds (spine, *What must be proved first*)."
+covers = ["KNWPCK-CAP-1", "KNWPCK-CAP-2", "KNWPCK-CAP-4", "KNWPCK-CAP-5"]
+
+[[epic]]
+id = 56
+slug = "epic-knowledge-packs-install-and-prepare-a-repository"
+title = "Install the product and prepare a repository (knowledge-packs E01; KNWPCK-CAP-1)"
+description = "A repository installs a released package and is ready for its first pack with one command."
+covers = ["KNWPCK-CAP-1"]
+after = [{ epic = 69, needs = "the thin path's trials" }]
+
+[[epic]]
+id = 57
+slug = "epic-knowledge-packs-hold-every-pack-to-one-standard"
+title = "Hold every pack to one standard (knowledge-packs E02; KNWPCK-CAP-2)"
+description = "Every pack has one shape, and a person knows from one line which rule it breaks."
+covers = ["KNWPCK-CAP-2"]
+after = [{ epic = 69, needs = "the thin path's trials" }, { epic = 56, needs = "the config and the link folders" }]
+
+[[epic]]
+id = 58
+slug = "epic-knowledge-packs-lay-a-new-pack-from-one-command"
+title = "Lay a new pack from one command (knowledge-packs E03; KNWPCK-CAP-3)"
+description = "A person names a tool and has a draft that the standard accepts and that says what it still needs."
+covers = ["KNWPCK-CAP-3"]
+after = [{ epic = 56, needs = "the config and the link folders" }, { epic = 57, needs = "the standard and the `page` command" }]
+
+[[epic]]
+id = 59
+slug = "epic-knowledge-packs-say-where-the-repository-holds-each-version"
+title = "Say where the repository holds each version (knowledge-packs E04; KNWPCK-CAP-4)"
+description = "For any pin, the product says which versions the repository holds and where, or that it cannot read them."
+covers = ["KNWPCK-CAP-4"]
+after = [{ epic = 69, needs = "the thin path's trials" }, { epic = 56, needs = "the config and the link folders" }]
+
+[[epic]]
+id = 60
+slug = "epic-knowledge-packs-fail-when-the-repository-has-moved-past-a-pack"
+title = "Fail when the repository has moved past a pack (knowledge-packs E05; KNWPCK-CAP-5)"
+description = "A pull request that moves a version past a pack goes red with one line that says what to do, and never goes green by not looking."
+covers = ["KNWPCK-CAP-5"]
+after = [{ epic = 56, needs = "the config and the link folders" }, { epic = 57, needs = "the standard and the `page` command" }, { epic = 59, needs = "the readers and places" }]
+
+[[epic]]
+id = 61
+slug = "epic-knowledge-packs-refresh-a-pack-by-one-procedure"
+title = "Refresh a pack by one procedure (knowledge-packs E06; KNWPCK-CAP-6)"
+description = "A person goes from a red check to a green one with the page alone."
+covers = ["KNWPCK-CAP-6"]
+after = [{ epic = 57, needs = "the standard and the `page` command" }, { epic = 60, needs = "the check" }]
+
+[[epic]]
+id = 62
+slug = "epic-knowledge-packs-teach-a-harness-to-use-the-product"
+title = "Teach a harness to use the product (knowledge-packs E07; KNWPCK-CAP-7)"
+description = "An agent in a harness finds the skill and uses the product's commands."
+covers = ["KNWPCK-CAP-7"]
+after = [{ epic = 58, needs = "the scaffold" }, { epic = 60, needs = "the check" }, { epic = 61, needs = "the refresh page and `refresh`" }]
+
+[[epic]]
+id = 70
+slug = "epic-knowledge-packs-release-keep-passes-its-gates"
+title = "Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1)"
+description = "Release Keep is shown to meet its lines and is published from the folder."
+covers = ["KNWPCK-CAP-1"]
+after = [{ epic = 56, needs = "the config and the link folders" }, { epic = 60, needs = "the check" }, { epic = 61, needs = "the refresh page and `refresh`" }, { epic = 62, needs = "the skill and its sightings" }]
+
+[[epic]]
+id = 63
+slug = "epic-knowledge-packs-publish-the-catalog-cards-and-snapshots"
+title = "Publish the catalog, each card and each snapshot as pages (knowledge-packs E08; KNWPCK-CAP-8)"
+description = "A person reads what the repository's packs hold on any site that renders Markdown."
+covers = ["KNWPCK-CAP-8"]
+after = [{ epic = 70, needs = "release Keep's gates" }]
+
+[[epic]]
+id = 64
+slug = "epic-knowledge-packs-say-which-tools-have-no-pack"
+title = "Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)"
+description = "An owner sees which tools have a pack, which have none and which are wanted next."
+covers = ["KNWPCK-CAP-9"]
+after = [{ epic = 63, needs = "the catalog" }]
+
+[[epic]]
+id = 65
+slug = "epic-knowledge-packs-show-that-a-pack-helps-or-not"
+title = "Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)"
+description = "A person has a measure, for one pack on one harness, of whether it carries its answers."
+covers = ["KNWPCK-CAP-10"]
+after = [{ epic = 63, needs = "the catalog" }, { epic = 64, needs = "the coverage lists" }]
+
+[[epic]]
+id = 66
+slug = "epic-knowledge-packs-name-each-upstream-release-no-pack-has-read"
+title = "Name each upstream release no pack has read (knowledge-packs E11; KNWPCK-CAP-11)"
+description = "A person learns of a release a pack has not read, without any build failing."
+covers = ["KNWPCK-CAP-11"]
+after = [{ epic = 65, needs = "the proof" }]
+
+[[epic]]
+id = 67
+slug = "epic-knowledge-packs-say-on-which-harnesses-a-pack-was-seen"
+title = "Say on which harnesses a pack was seen to load (knowledge-packs E12; KNWPCK-CAP-12)"
+description = "A reader knows what each harness claim rests on."
+covers = ["KNWPCK-CAP-12"]
+after = [{ epic = 62, needs = "the skill and its sightings" }, { epic = 65, needs = "the proof" }, { epic = 66, needs = "the watch" }]
+
+[[epic]]
+id = 68
+slug = "epic-knowledge-packs-take-a-pack-from-another-repository"
+title = "Take a pack from another repository (knowledge-packs E13; KNWPCK-CAP-13)"
+description = "A pack made in one repository is held to the versions of another."
+covers = ["KNWPCK-CAP-13"]
+after = [{ epic = 66, needs = "the watch" }]
+
+[[epic]]
 id = 50
 slug = "epic-a-knowledge-base-is-a-pack-every-harness-loads"
 title = "A knowledge base is a pack every harness loads (SCRIBE-CAP-46)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"Knowledge about an upstream tool is a pack every harness loads, and one check keeps every pack current\"."
 covers = ["SCRIBE-CAP-46", "SCRIBE-REQ-30"]
+after = [{ epic = 70, needs = "70.3" }]
 
 [[epic]]
 id = 51
@@ -378,14 +505,7 @@ slug = "epic-the-packs-answer-recall-and-are-published"
 title = "The packs answer recall and are published (SCRIBE-CAP-48)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"Knowledge about an upstream tool is a pack every harness loads, and one check keeps every pack current\"."
 covers = ["SCRIBE-CAP-48", "SCRIBE-REQ-32", "SCRIBE-REQ-36"]
-after = [{ epic = 50, needs = "50.2" }, { epic = 51, needs = "51.1, 51.2" }]
-
-[[epic]]
-id = 53
-slug = "epic-agents-md-reaches-claude-code-in-every-folder"
-title = "`AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)"
-description = "Minted 2026-12-25 from the station Dream's entry of that date, \"`AGENTS.md` reaches Claude Code in every folder, and names no harness's folder\"."
-covers = ["SCRIBE-REQ-33", "SCRIBE-REQ-34", "SCRIBE-CAP-27"]
+after = [{ epic = 50, needs = "50.2" }, { epic = 51, needs = "51.1, 51.2" }, { epic = 64, needs = "64.3" }]
 
 [[epic]]
 id = 54
@@ -401,137 +521,4 @@ slug = "epic-a-pack-is-shown-to-help-or-not"
 title = "A pack is shown to help, or not (SCRIBE-CAP-50)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"A new knowledge pack is one command, and the catalog says what has none\"."
 covers = ["SCRIBE-CAP-50", "SCRIBE-REQ-37"]
-after = [{ epic = 50, needs = "50.2" }, { epic = 52, needs = "52.3" }]
-
-[[epic]]
-id = 69
-slug = "epic-knowledge-packs-prove-the-thin-path"
-title = "Prove the thin path (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)"
-description = "Before any other work of release Keep, four trials on fixtures and on this repository's own files say whether the product's base holds (spine, *What must be proved first*)."
-covers = ["KNWPCK-CAP-1", "KNWPCK-CAP-2", "KNWPCK-CAP-4", "KNWPCK-CAP-5"]
-
-
-[[epic]]
-id = 56
-slug = "epic-knowledge-packs-install-and-prepare-a-repository"
-title = "Install the product and prepare a repository (knowledge-packs E01; KNWPCK-CAP-1)"
-description = "A repository installs a released package and is ready for its first pack with one command."
-covers = ["KNWPCK-CAP-1"]
-after = [{ epic = 69, needs = "the thin path's trials" }]
-
-
-[[epic]]
-id = 57
-slug = "epic-knowledge-packs-hold-every-pack-to-one-standard"
-title = "Hold every pack to one standard (knowledge-packs E02; KNWPCK-CAP-2)"
-description = "Every pack has one shape, and a person knows from one line which rule it breaks."
-covers = ["KNWPCK-CAP-2"]
-after = [{ epic = 69, needs = "the thin path's trials" }, { epic = 56, needs = "the config and the link folders" }]
-
-
-[[epic]]
-id = 58
-slug = "epic-knowledge-packs-lay-a-new-pack-from-one-command"
-title = "Lay a new pack from one command (knowledge-packs E03; KNWPCK-CAP-3)"
-description = "A person names a tool and has a draft that the standard accepts and that says what it still needs."
-covers = ["KNWPCK-CAP-3"]
-after = [{ epic = 56, needs = "the config and the link folders" }, { epic = 57, needs = "the standard and the `page` command" }]
-
-
-[[epic]]
-id = 59
-slug = "epic-knowledge-packs-say-where-the-repository-holds-each-version"
-title = "Say where the repository holds each version (knowledge-packs E04; KNWPCK-CAP-4)"
-description = "For any pin, the product says which versions the repository holds and where, or that it cannot read them."
-covers = ["KNWPCK-CAP-4"]
-after = [{ epic = 69, needs = "the thin path's trials" }, { epic = 56, needs = "the config and the link folders" }]
-
-
-[[epic]]
-id = 60
-slug = "epic-knowledge-packs-fail-when-the-repository-has-moved-past-a-pack"
-title = "Fail when the repository has moved past a pack (knowledge-packs E05; KNWPCK-CAP-5)"
-description = "A pull request that moves a version past a pack goes red with one line that says what to do, and never goes green by not looking."
-covers = ["KNWPCK-CAP-5"]
-after = [{ epic = 56, needs = "the config and the link folders" }, { epic = 57, needs = "the standard and the `page` command" }, { epic = 59, needs = "the readers and places" }]
-
-
-[[epic]]
-id = 61
-slug = "epic-knowledge-packs-refresh-a-pack-by-one-procedure"
-title = "Refresh a pack by one procedure (knowledge-packs E06; KNWPCK-CAP-6)"
-description = "A person goes from a red check to a green one with the page alone."
-covers = ["KNWPCK-CAP-6"]
-after = [{ epic = 57, needs = "the standard and the `page` command" }, { epic = 60, needs = "the check" }]
-
-
-[[epic]]
-id = 62
-slug = "epic-knowledge-packs-teach-a-harness-to-use-the-product"
-title = "Teach a harness to use the product (knowledge-packs E07; KNWPCK-CAP-7)"
-description = "An agent in a harness finds the skill and uses the product's commands."
-covers = ["KNWPCK-CAP-7"]
-after = [{ epic = 58, needs = "the scaffold" }, { epic = 60, needs = "the check" }, { epic = 61, needs = "the refresh page and `refresh`" }]
-
-
-[[epic]]
-id = 70
-slug = "epic-knowledge-packs-release-keep-passes-its-gates"
-title = "Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1)"
-description = "Release Keep is shown to meet its lines and is published from the folder."
-covers = ["KNWPCK-CAP-1"]
-after = [{ epic = 56, needs = "the config and the link folders" }, { epic = 60, needs = "the check" }, { epic = 61, needs = "the refresh page and `refresh`" }, { epic = 62, needs = "the skill and its sightings" }]
-
-
-[[epic]]
-id = 63
-slug = "epic-knowledge-packs-publish-the-catalog-cards-and-snapshots"
-title = "Publish the catalog, each card and each snapshot as pages (knowledge-packs E08; KNWPCK-CAP-8)"
-description = "A person reads what the repository's packs hold on any site that renders Markdown."
-covers = ["KNWPCK-CAP-8"]
-after = [{ epic = 70, needs = "release Keep's gates" }]
-
-
-[[epic]]
-id = 64
-slug = "epic-knowledge-packs-say-which-tools-have-no-pack"
-title = "Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)"
-description = "An owner sees which tools have a pack, which have none and which are wanted next."
-covers = ["KNWPCK-CAP-9"]
-after = [{ epic = 63, needs = "the catalog" }]
-
-
-[[epic]]
-id = 65
-slug = "epic-knowledge-packs-show-that-a-pack-helps-or-not"
-title = "Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)"
-description = "A person has a measure, for one pack on one harness, of whether it carries its answers."
-covers = ["KNWPCK-CAP-10"]
-after = [{ epic = 63, needs = "the catalog" }, { epic = 64, needs = "the coverage lists" }]
-
-
-[[epic]]
-id = 66
-slug = "epic-knowledge-packs-name-each-upstream-release-no-pack-has-read"
-title = "Name each upstream release no pack has read (knowledge-packs E11; KNWPCK-CAP-11)"
-description = "A person learns of a release a pack has not read, without any build failing."
-covers = ["KNWPCK-CAP-11"]
-after = [{ epic = 65, needs = "the proof" }]
-
-
-[[epic]]
-id = 67
-slug = "epic-knowledge-packs-say-on-which-harnesses-a-pack-was-seen"
-title = "Say on which harnesses a pack was seen to load (knowledge-packs E12; KNWPCK-CAP-12)"
-description = "A reader knows what each harness claim rests on."
-covers = ["KNWPCK-CAP-12"]
-after = [{ epic = 62, needs = "the skill and its sightings" }, { epic = 65, needs = "the proof" }, { epic = 66, needs = "the watch" }]
-
-
-[[epic]]
-id = 68
-slug = "epic-knowledge-packs-take-a-pack-from-another-repository"
-title = "Take a pack from another repository (knowledge-packs E13; KNWPCK-CAP-13)"
-description = "A pack made in one repository is held to the versions of another."
-covers = ["KNWPCK-CAP-13"]
-after = [{ epic = 66, needs = "the watch" }]
+after = [{ epic = 50, needs = "50.2" }, { epic = 52, needs = "52.3" }, { epic = 67, needs = "67.2" }]

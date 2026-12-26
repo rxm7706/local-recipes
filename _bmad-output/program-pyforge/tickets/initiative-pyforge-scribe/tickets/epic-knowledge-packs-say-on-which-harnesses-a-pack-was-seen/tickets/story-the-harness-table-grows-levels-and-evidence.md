@@ -21,7 +21,7 @@ Documented, seen and measured, each row with its evidence file, a row read more 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A row with no evidence file stands at documented; an evidence file that does not parse fails the build; a row is not old at 90 days and is old at 91; `init` proposes from the same table; Claude Code, Cursor and Antigravity hold the records of seen, and Copilot and Devin stand as documented; a test fails when a page of the product claims a level above the table's.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A row with no evidence file stands at documented; an evidence file that does not parse fails the build; a row is not old at 90 days and is old at 91; `init` proposes from the same table; Claude Code, Cursor and Antigravity hold the records of seen, and Copilot and Devin stand as documented; a test fails when a page of the product claims a level above the table's. An evidence file of level `measured` with its `proofs` rows reads measured, and one without them fails the build.
 
 ## References
 

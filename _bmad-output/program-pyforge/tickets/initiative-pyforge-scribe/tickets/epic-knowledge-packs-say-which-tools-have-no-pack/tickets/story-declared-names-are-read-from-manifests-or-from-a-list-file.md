@@ -21,7 +21,7 @@ Readers for the names declared in `pixi.toml`, `pyproject.toml` and `package.jso
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Golden name lists for each manifest reader and for a list file with groups and comments; a name held in two groups is listed once.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Golden name lists for each manifest reader and for a list file with groups and comments; a name held in two groups is listed once. Where `tools-list` is set, `manifests` is not read; a name listed in two groups stands in the first.
 
 ## References
 

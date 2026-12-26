@@ -21,7 +21,7 @@ A page for each snapshot with its record as a table and its body unchanged; `pub
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A fixture with the setting writes no snapshot page; the body of a snapshot page equals the snapshot's.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A fixture with the setting writes no snapshot page; the body of a snapshot page equals the snapshot's. With `publish-snapshots = false` a card's link into `references/` is written as its text, and a link to `questions.md` always is.
 
 ## References
 

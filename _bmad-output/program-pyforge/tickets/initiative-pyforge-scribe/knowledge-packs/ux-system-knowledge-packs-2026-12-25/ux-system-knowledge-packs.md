@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the command line and the pages"
 template: ux-system
 label: "System UX Design"
-version: 1.2.0
+version: 1.3.0
 category: ux-product
 status: draft
 created: "2026-12-25"
@@ -64,14 +64,14 @@ because the package and the command are the same word, and a repository that wan
 | `refresh PACK` | Prints what moved since each record | Keep | No | 0, 2 |
 | `links` | Makes or repairs the entries of the link folders | Keep | Yes | 0, 2 |
 | `skill` | Lays the product's own skill | Keep | Yes | 0, 2 |
-| `page refresh`, `page move` | Prints a page that ships in the package | Keep | No | 0, 2 |
+| `page refresh`, `page move`; from Prove `page harnesses` | Prints a page that ships in the package | Keep | No | 0, 2 |
 | `pages` | Writes the catalog, the card pages and the snapshot pages; `--check` compares | Show | Yes | 0, 1, 2 |
 | `watch --ask TEXT` | Names upstream releases no pack has read | Prove | No | 0, 2 |
 | `prove PACK --harness NAME --scratch DIR --ask TEXT`; `prove --grade DIR` | Measures a pack with and without; `--grade` scores recorded transcripts | Prove | Yes | 0, 2 |
 | `adopt PACK` | Takes a pack that is already in the skills root | Share | Yes | 0, 2 |
 
 **Flags every command takes:** `--root DIR`, `--config FILE`, `--format text` or `json`, `--no-color`, `--help`.
-`--version` stands alone and prints one line, `pyforge-knowledge-packs <release> (contract 1, config schema 1)`.
+`--version` is accepted alone or after any command (PRD `E01`, line 6) and prints one line, `pyforge-knowledge-packs <release> (contract 1, config schema 1)`.
 A command that judges nothing never exits 1; `links` exits 2 when it leaves an entry it could not repair.
 
 **Flags of one command:**
@@ -229,6 +229,17 @@ A refusal writes nothing, prints one sentence on standard error and exits 2.
 | The name cannot be formed or is too long | `<tool>` gives no usable name; pass `--name`. |
 | `prove` or `watch` without `--ask` | this step needs a person's ask; pass `--ask "..."`. |
 | `pages` and no `pages-folder` | set `pages-folder` in the config. |
+| `pages` and a `pages-folder` outside the root | `<path>` leaves the repository; nothing was written. |
+| `prove` and no `proofs-file` | set `proofs-file` in the config. |
+| `prove` and a harness the table does not list | `<name>` is not a harness of this release. |
+| `prove` and a scratch folder inside the repository | `<dir>` is inside the repository; pass a folder outside it. |
+| `prove --grade` and a run file that is missing or lacks a field | `<dir>/run.toml` lacks `<field>`; nothing was written. |
+| `adopt` and no config | no config; run `init` first. |
+| `adopt` without `--origin` | `adopt` needs `--origin TEXT`, where the pack came from; nothing was written. |
+| `adopt` and no folder, or a folder with no pack mark | `<name>` is no pack under the skills root; nothing was written. |
+| `adopt` and a card or a record that does not parse | `<path>` does not parse: `<why>`; nothing was written. |
+| `adopt` and a contract number this release does not read | `<name>` names contract `<n>`; see `page move`. Nothing was written. |
+| `adopt` and a block of that name | a block for `<name>` exists; nothing was written. |
 
 A link that cannot be made is no refusal, because `new` has by then written the pack: it prints
 `cannot link <path>; set links = "copy" in the config, then run links.` and exits 2.
@@ -283,7 +294,8 @@ From release Show. Plain Markdown, no front matter the repository did not ask fo
 - **`<pack>.md`:** the card's frontmatter as a table, then its body, with links into `references/` rewritten to the
   snapshot pages.
 - **`<pack>--<snapshot>.md`:** a short table of the record (captured, refresh, verified against), then the snapshot's
-  body unchanged. Where `publish-snapshots = false`, there is none.
+  body unchanged. Where `publish-snapshots = false`, there is none, and a card's link into `references/` is written
+  as its text; a link to `questions.md` always is.
 
 "No date" means no date of generation: a record's `captured` is printed.
 
@@ -312,6 +324,14 @@ results: ../proof/kedro-knowledge-results.json (not in the repository)
 
 Before the sessions it says which harness it will start, how many sessions, and where. It asks for no confirmation: the
 ask on the call is the confirmation. `prove --grade <dir>` prints the same summary line.
+
+For a harness with no adapter, `prove` lays both copies and `run.toml`, starts nothing and exits 2:
+
+```text
+no adapter for cursor. The copies are in ../proof/with and ../proof/without.
+Ask each question of kedro-knowledge/references/questions.md in both copies, write one transcript file for each,
+fill version in ../proof/run.toml, then run: pyforge-knowledge-packs prove --grade ../proof
+```
 
 | Code | Level | Sentence |
 |---|---|---|

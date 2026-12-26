@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the spine under E01 to E13"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.4.0
+version: 1.5.0
 category: delivery
 status: draft
 created: "2026-12-25"
@@ -338,11 +338,15 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   in a snapshot, that resolves outside the pack's folder. Each is a finding. A path written in prose or in code is
   not judged.
 - **`pack.toml`** holds what travels with the pack because it is true of the tool and not of a repository: its
-  upstream sources (`[[upstream]]`: where its releases are listed, the pin a release is compared with, the pattern
-  that finds a version in a tag, and, where upstream has them, the address of its documents and of its `changes`); the packages it covers
+  upstream sources (`[[upstream]]`, below); the packages it covers
   (`[[package]]`: an `ecosystem`, one of `conda`, `pypi`, `npm` or `other`, and a `name`); and `tools`, a list of
   names that no check judges. *The PRD left this place to this document. It is in the pack so that a pack taken by
   another repository arrives whole (`E13`).* The scaffold lays the file and the standard judges its form.
+- **An upstream source.** `[[upstream]]` holds `kind`, `github-tags` or `pypi`; `repo` (`owner/name`) for
+  `github-tags`, or `name` for `pypi`; `pin`, the pin a release is compared with; `pattern`, a regular expression
+  with one group that finds the version in a tag; `compare`, `version` where absent, or `commit` for a pin whose
+  record holds a commit; and `docs` and `changes`, addresses, where upstream has them. An unknown `kind` or
+  `compare`, a missing field, or a `pattern` without exactly one group is `pack-toml-invalid`.
 - **A snapshot's record.** YAML frontmatter: `captured`, a quoted date; `refresh`, `addendum` or `rewrite`; and
   `verified-against`, a map of pin name to quoted version. An unquoted version is refused, because YAML reads `3.10`
   as a number. A pack that is no draft names at least one pin in each record (PRD `E02`, line 4).
@@ -460,8 +464,10 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
      `pack-not-marked`; a marked folder with no block is `pack-not-in-registry`. A card that cannot be parsed and
      whose text holds `knowledge-pack` cannot be judged (`file-unreadable`); one whose text does not is no pack;
   2. a draft is listed as a note, and nothing more of it is judged;
-  3. a snapshot block with no file, and a snapshot file with a record and no block, are findings; a record that
-     cannot be read is `record-invalid`, and its pins are not joined;
+  3. a snapshot block with no file is a finding (`snapshot-missing`); a Markdown file in `references/`, other than
+     `questions.md`, with no snapshot block is a finding (`snapshot-not-in-registry`), whether or not it holds a
+     record; a file with no record, or with a record that cannot be read, is `record-invalid`, and its pins are not
+     joined;
   4. a pin in a record with no block, and a pin block with no entry in the record, are findings;
   5. a pin with `held = false` is listed as a note, and nothing is asked of it; a pin block with no reader is
      `pin-unmapped`;
@@ -570,7 +576,7 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
 - **Binds:** E02, E05, E06.
 - **Rule:** the page that says how to refresh a pack, and the page that says how to move a pack to a newer contract,
-  are Markdown files inside the package. A message names the command that prints the page,
+  are Markdown files inside the package; from `E12` the table of harnesses is a third page, `page harnesses`. A message names the command that prints the page,
   `pyforge-knowledge-packs page <name>`, so that the text a person reads is the text of the release that is
   installed, and no address has to be right. Where the settings give `refresh-page`, the check's message names that
   path of the repository in its place (INV-8). `refresh <pack>` prints, for each record, the pins that moved with
@@ -631,8 +637,9 @@ Written as far as is known today, so that no release starts unplanned. Each rele
 - **Rule:** `pages` writes `index.md` (the catalog), `<pack>.md` (the card) and `<pack>--<snapshot>.md` into the pages
   folder, from the config, the packs, the list of tools and, from `E10` on, the proof rows, and from nothing else. It
   skips a draft (INV-15). Where the settings say `publish-snapshots = false` it writes no snapshot page (PRD `E08`,
-  line 4). Packs and rows are written in the order of their names. No page holds a date of generation, or anything that
-  changes when only a version in a version file moves.
+  line 4). A link of a card into a file that has no page, a snapshot where none is published or `questions.md`, is
+  written as its text, with no link. Packs and rows are written in the order of their names. No page holds a date of
+  generation, or anything that changes when only a version in a version file moves.
 - **What it owns:** a file in the pages folder that carries the generator's first line is its own. `pages` rewrites it,
   and removes it when nothing produces it any more; every other file there it leaves. `--check` compares and writes
   nothing: a page that differs, is missing, or is its own and no longer produced, is the finding `page-stale`.
@@ -644,7 +651,8 @@ Written as far as is known today, so that no release starts unplanned. Each rele
 
 - **Binds:** E09.
 - **Rule:** the tools a repository uses are the names of the **declared**, direct dependencies of the files that
-  `manifests` lists, or the names in the list file that `tools-list` names.
+  `manifests` lists, or the names in the list file that `tools-list` names. Where `tools-list` is set, it stands in
+  place of `manifests` (PRD `E09`, line 1), which is not read.
 
   | Reader | Reads | Ecosystem |
   |---|---|---|
@@ -655,7 +663,8 @@ Written as far as is known today, so that no release starts unplanned. Each rele
   Names compare as PEP 503 has them for `pypi`, and exactly otherwise. A name is listed once per ecosystem, however
   many groups hold it.
 - **The list file:** one name to a line; a line that starts with `#` is ignored; a line in square brackets names the
-  group of the names after it. A name with no group stands first.
+  group of the names after it. A name with no group stands first; a name listed in two groups stands in the first.
+  A name from a manifest has no group.
 - **Matching:** a name is covered by a pack whose `[[package]]` has the same ecosystem and name; a list-file name, which
   has no ecosystem, by a `[[package]]` or a `tools` entry of the same name. A package a pack names that no source holds
   is the note `package-not-used`, never a finding (PRD `E09`, line 2). `[[wanted]]` rows are printed as written.
@@ -666,20 +675,26 @@ Written as far as is known today, so that no release starts unplanned. Each rele
 - **Binds:** E12.
 - **Rule:** the table of knowledge-packs:AD-11 is one TOML file in the package: for each harness its name, folder,
   vendor page and the day it was read, and the evidence files of this release. An **evidence file** is a Markdown file
-  in the product's folder whose frontmatter holds `harness`, `version`, `date`, `by` and `level` (`seen`). A
-  **measured** row names proof rows instead. A harness with no file stands at `documented`. A row's level is computed
+  in the product's folder whose frontmatter holds `harness`, `version`, `date`, `by` and `level` (`seen` or
+  `measured`). A `measured` file also holds `proofs`: the rows of a run that the release's maintainers made, copied
+  as written; without them the release build fails. A row in an adopter's `proofs-file` changes nothing in this
+  table. A harness with no file stands at `documented`. A row's level is computed
   from what it names, never written by hand. A row whose vendor page was read more than 90 days ago, counted on the day
   a release is built, is marked as old (PRD `E12`, line 2); the release build fails on an evidence file that does not
   parse.
-- **Test:** the level of each fixture row, and a build on a row 91 days old.
+- **The last proof** that a catalog shows for a pack is the row of the latest `date` for that pack in the
+  repository's `proofs-file`, the later row in the file where two share a date, with its harness and version.
+- **Test:** the level of each fixture row, a `measured` file with and without `proofs`, and a build on a row 91 days
+  old.
 
 ### knowledge-packs:AD-19 — The proof drives a harness through one small adapter (Prove)
 
 - **Binds:** E10. **Keeps:** INV-3.
-- **Rule:** an adapter has three functions: start one session with one question in a given folder and return its
-  transcript; say which flags limit the session to reading and searching files; and name the files the transcript shows
-  it opened. A harness for which the second or third cannot be written has no adapter, and is proved by hand
-  (PRD `E10`, lines 3 and 5). The first adapter is for Claude Code.
+- **Rule:** an adapter has four functions: start one session with one question in a given folder and return its
+  transcript; say which flags limit the session to reading and searching files; name the files the transcript shows
+  it opened; and report the harness's version and, where the harness names it, the model. A harness for which the
+  second or third cannot be written has no adapter, and is proved by hand (PRD `E10`, lines 3 and 5). The first
+  adapter is for Claude Code.
 - **The scratch copies** are made under the `--scratch` folder, which must lie outside the repository, from the
   repository's tracked files (`git ls-files`, allowed here because this step needs an ask). Neither holds the pack's
   questions file. The second holds no file of the pack: not its folder, its entries in the link folders or its pages
@@ -687,21 +702,29 @@ Written as far as is known today, so that no release starts unplanned. Each rele
   (PRD `E10`, line 8).
 - **A transcript for grading** is one JSON file for each question and arm: `pack`, `question`, `arm` (`with` or
   `without`), `answer`, and `opened` where the capture can tell. A person who captures by hand writes these files.
-- **The row**, appended to the `proofs-file` as TOML: `pack`, `date`, `harness`, `version`, `model` where named,
-  `questions`, `with`, `without`, `set_aside`, `how` (`adapter` or `hand`) and `limited` (whether the tools were). The
-  answers go to a results file under `--scratch`, never into the tree. A pack whose `with` is not above `without` is
-  noted `proof-no-gain`; a set-aside question is noted `read-outside`.
-- **Exit:** 0 when a row was made, 2 otherwise; never 1. `prove --grade` needs no ask.
+- **The run file.** `prove` writes `run.toml` into the scratch folder before any session: `pack`, `date`, `harness`,
+  `version`, `model` (empty where not named), `how` (`adapter` or `hand`) and `limited` (whether the tools were). For a
+  harness with no adapter it lays both copies and the run file, with `how = "hand"` and `limited = false`, says how to
+  go on by hand, starts no session and exits 2; the person fills `version` and writes the transcripts.
+- **The row** holds `pack`, `date`, `harness`, `version`, `model`, `questions`, `with`, `without`, `set_aside`, `how`
+  and `limited`, and is appended to the `proofs-file` as TOML: by `prove` after the sessions of an adapter, and by
+  `prove --grade DIR`, which reads `DIR/run.toml` and the transcripts. A row equal in every field to one the file
+  holds is not appended again. The answers go to a results file under `--scratch`, never into the tree. A pack whose
+  `with` is not above `without` is noted `proof-no-gain`; a set-aside question is noted `read-outside`.
+- **Refusals,** each with nothing written and no session: no `proofs-file` in the config; a harness that the table
+  does not list; and, for `--grade`, a run file that is missing or whose `pack`, `date`, `harness` or `version` is
+  empty.
+- **Exit:** 0 when the row was made or already stands, 2 otherwise; never 1. `prove --grade` needs no ask.
 - **Not fixed here:** the flags of any harness. T4 read them on one day, and the epic reads them again.
 
 ### knowledge-packs:AD-20 — The watch asks public release lists, and nothing else (Prove)
 
 - **Binds:** E11. **Keeps:** INV-3.
-- **Rule:** `watch` asks only the places that the packs' `pack.toml` files name, with the standard library alone, and
-  sends nothing of the repository, and reads no token or credential. An `[[upstream]]` has a `kind`: `github-tags`
-  (`repo`) or `pypi` (`name`); a `pin`; a `pattern` with one group that finds a version in a tag; and `docs` and
-  `changes` where there are any. A release is newer when its version is above the record's as PEP 440 orders them; for
-  a commit pin the newest matching tag's commit is compared (PRD `E11`, line 3).
+- **Rule:** `watch` asks only the places that the `[[upstream]]` sources of the packs name (knowledge-packs:AD-5),
+  with the standard library alone, and sends nothing of the repository, and reads no token or credential. A release is
+  newer when its version is above the record's as PEP 440 orders them; where `compare = "commit"`, the commit of the
+  newest matching tag is compared (PRD `E11`, line 3). A tag that the `pattern` does not match is passed over; where
+  no tag matches, the list is unreadable. A source of an unknown kind is not asked, and is unreadable.
 - **What it reports:** `release-newer` (note) for each pack and pin with a newer release; `upstream-unreadable`
   (`cannot-judge`) where an answer is refused, limited, not parseable or does not come; never "nothing newer" for what
   it did not read. It redirects only to the host it asked.
@@ -712,7 +735,9 @@ Written as far as is known today, so that no release starts unplanned. Each rele
 
 - **Binds:** E13.
 - **Rule:** `adopt <pack>` reads a marked pack that is already under the skills root. It refuses, with nothing written,
-  when the card does not parse, when the contract number is not read, or when a block of that name exists. It adds the
+  when there is no config, when `--origin` is absent, when there is no folder of that name or its card carries no pack
+  mark, when the card or a record does not parse, when the contract number is not read, or when a block of that name
+  exists. It adds the
   `[[pack]]` block with the `origin` the person gives (PRD `E13`, line 3), and one `[[pack.snapshot.pin]]` for each pin
   of each record with no reader, file or lookup. Such a pin is the finding `pin-unmapped` until a person fills it or
   sets `held` to `false`. It makes the pack's entries in the link folders. It downloads nothing.
@@ -854,7 +879,7 @@ epic that needs the contract, so that no epic waits for a later one.
 | The pack, version 1: card, `pack.toml`, record, questions | E02 | Every epic; scribe's recall (the estate's Story 52.1), which reads packs without importing the product |
 | A finding, the list of codes, and the JSON output, schema 1 | The thin path, then E02 | E05, E06, E08, E09, E13; a repository's own tools |
 | A sighting | The thin path, then E04 | E05, E09, E11, E13 |
-| The proof row and the grading transcript | E10 | E10, whose pages show it |
+| The proof row, the run file and the grading transcript | E10 | E10, whose pages show it |
 | The list file of tools | E09 | E09, and the estate's code that writes it |
 | The evidence file of a harness | E12 | E12 |
 | `[[upstream]]` in `pack.toml` | E02, which judges `pack.toml` | E11 |

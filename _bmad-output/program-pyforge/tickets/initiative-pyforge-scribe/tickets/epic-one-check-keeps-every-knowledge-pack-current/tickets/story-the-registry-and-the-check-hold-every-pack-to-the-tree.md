@@ -6,7 +6,7 @@ parent: epic-one-check-keeps-every-knowledge-pack-current
 covers: [SCRIBE-CAP-47, SCRIBE-REQ-31]
 after: ['50.2']
 refined: false
-hitl: false
+hitl: true
 risk: medium
 flag-exempt: detector-or-gate   # the Story wires a check into the gate; a switch would make it a silent green
 ---
@@ -15,7 +15,7 @@ flag-exempt: detector-or-gate   # the Story wires a check into the gate; a switc
 
 ## Description
 
-The estate's config already holds every pack's rows, so this Story adds what is left: a task named `knowledge-currency-check` that runs the installed product's check and joins the estate's detectors. The conda-forge snapshot's test hands over to it. `scripts/knowledge_currency_check.py` only runs the product's check, because `scripts/detectors.py` finds a check by that form of name; it holds no check logic.
+The estate's config already holds every pack's rows, so this Story adds what is left: a task named `knowledge-currency-check` that runs the installed product's check and joins the estate's detectors. The conda-forge snapshot's test hands over to it: in the lane that blocks a pull request today, the test that compared the snapshot with the pin is replaced by one that runs the check and fails where the check fails, so that lane still blocks. The detectors workflow only reports; the local `detectors-ci` is the other blocking place. `scripts/knowledge_currency_check.py` only runs the product's check, because `scripts/detectors.py` finds a check by that form of name; it holds no check logic.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ The estate's config already holds every pack's rows, so this Story adds what is 
 - **SCRIBE-CAP-47 — hand-over, test:** The test under the conda-forge-expert skill shall leave in a `retro(cfe):` commit with its CHANGELOG entry.
 - **SCRIBE-CAP-47 — hand-over, pointers:** Each live pointer to the removed test shall name the check.
 - **SCRIBE-CAP-47 — hand-over, snapshot:** The conda-forge snapshot shall record the hand-over in a dated addendum.
-- **SCRIBE-CAP-47 — gaps of the day:** The Story shall write in the config a known gap for each version the tree holds apart from a record.
+- **SCRIBE-CAP-47 — gaps of the day:** The Story shall show the operator each version the tree holds apart from a record, and shall write no known gap; the operator writes each gap or has the page brought up to date.
 - **SCRIBE-CAP-47 — generated pages:** The Story shall regenerate `docs/reference/detectors.md`, `docs/how-to/pixi-tasks.md` and `environment.yaml`.
 
 ## Invariants & Boundaries
@@ -51,7 +51,7 @@ The estate's config already holds every pack's rows, so this Story adds what is 
 | hand-over | the tree as landed | the old test is gone, its CHANGELOG entry is there and the five pins are judged | a search and the task's output in the Story's proof |
 | red first | each new test with the wiring it guards removed | fail | shown in the Story's proof before the fix |
 
-Verify: `knowledge-currency-check` exits 0 on the tree, 1 on a copy whose record is behind for each kind of pin, naming the pack, the pin and both versions, and 2 on an unreadable config; `scripts/detectors.py` lists it at repo scope; the conda-forge test leaves in a `retro(cfe):` commit and the check judges its five pins
+Verify: `knowledge-currency-check` exits 0 on the tree, 1 on a copy whose record is behind for each kind of pin, naming the pack, the pin and both versions, and 2 on an unreadable config; `scripts/detectors.py` lists it at repo scope; in a `retro(cfe):` commit the conda-forge test is replaced by one that runs the check, shown failing on a moved pin in every environment that runs it, and the check judges the five pins
 
 ## References
 

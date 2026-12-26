@@ -8,7 +8,7 @@ invariants: [INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: ["66.1"]
 refined: false
-hitl: false
+hitl: true
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
 ---
@@ -21,7 +21,7 @@ A marked pack already in the skills root gets a block with its origin and one pi
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Each unmapped pin is the finding `pin-unmapped` until a person fills it or sets `held = false`; a card that does not parse, an unlisted contract number or a block of that name refuses with nothing written; the given origin is recorded; nothing is downloaded and the only writes are the block and the link entries.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Each unmapped pin is the finding `pin-unmapped` until a person fills it or sets `held = false`; a card that does not parse, an unlisted contract number or a block of that name refuses with nothing written; the given origin is recorded; nothing is downloaded and the only writes are the block and the link entries. Each refusal of the design system's table for `adopt` exits 2 with its sentence and writes nothing: no config, no `--origin`, no folder or no pack mark, a card or record that does not parse, an unread contract number and a block of that name.
 
 ## References
 

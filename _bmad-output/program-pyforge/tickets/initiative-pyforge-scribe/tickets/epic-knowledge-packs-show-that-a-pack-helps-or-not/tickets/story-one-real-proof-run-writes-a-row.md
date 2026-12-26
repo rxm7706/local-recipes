@@ -21,7 +21,7 @@ One run on one harness, on the operator's ask.
 
 ## Requirements
 
-Verify: A row in the repository's file holds its fields, and the catalog shows it.
+Verify: A row in this repository's `proofs-file` holds its fields, and the catalog shows it.
 
 ## References
 

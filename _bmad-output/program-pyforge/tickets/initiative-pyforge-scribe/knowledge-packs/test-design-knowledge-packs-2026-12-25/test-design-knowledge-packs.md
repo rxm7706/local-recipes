@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: test design"
 template: test-design
 label: "System Test Design"
-version: 1.2.0
+version: 1.3.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -127,6 +127,9 @@ All P0. None may exit 0.
 | Known gap with places named, a second version appears | 1, the second is judged |
 | Known gap with no place, a second version appears | 2, `pin-ambiguous` |
 | Marked folder with no block | 1, `pack-not-in-registry` |
+| Snapshot file with a record and no block | 1, `snapshot-not-in-registry` |
+| Snapshot file with no record and no block | 2, `record-invalid` and `snapshot-not-in-registry` |
+| Snapshot block with no file | 1, `snapshot-missing` |
 
 ### By epic
 
@@ -175,11 +178,11 @@ Priority as above. Each row is a scenario group; the epic's Stories name their t
 
 | Epic | P0 | P1 | P2 | Cannot be automated |
 |---|---|---|---|---|
-| E08 Pages | Equal bytes across two runs; a lock refresh changes none; drafts have none; `page-stale` for a differing, missing or orphaned page | `publish-snapshots = false`; links into `references/` rewritten; a hand-written file stays | Catalog order; "no gain" shown | A person reads the pages |
+| E08 Pages | Equal bytes across two runs; a lock refresh changes none; drafts have none; `page-stale` for a differing, missing or orphaned page; no write outside the pages folder, no network, no process | `publish-snapshots = false`; links into `references/` rewritten; a hand-written file stays | Catalog order; "no gain" shown | A person reads the pages |
 | E09 Coverage | Each manifest reader's whole answer; a package not used is a note; wanted rows untouched | The list file with groups and comments; PEP 503 matching | A name in two ecosystems | Nothing |
-| E10 The proof | Both copies listed and hold no answer; scratch outside the root; no `--ask`, no session; a read outside sets the question aside | Recorded transcripts graded; the row's fields; `proof-no-gain` | A harness with no adapter refused with the hand route | One real run, on a person's ask |
+| E10 The proof | Both copies listed and hold no answer; a scratch folder inside the root refused; no `--ask`, no session; a read outside sets the question aside | Recorded transcripts graded; the run file and the row's fields; no `proofs-file`, no session; `proof-no-gain` | A harness with no adapter gets the copies, the run file and the hand route | One real run, on a person's ask |
 | E11 The watch | No `--ask`, no connection; refused, limited and cut are exit 2, never "nothing newer"; exit never 1 | Both list kinds; commit pins; a tag that does not match | A redirect to another host refused | A real upstream, on a person's ask |
-| E12 Harness evidence | No level above its evidence; a broken evidence file fails the build | The 90-day mark at 90 and 91 days | `init` proposes from the same table | A person's sighting in each harness |
+| E12 Harness evidence | No level above its evidence; a broken evidence file fails the build; `measured` without its proof rows fails it | The 90-day mark at 90 and 91 days | `init` proposes from the same table | A person's sighting in each harness |
 | E13 Taking a pack | Both ways across `pixi.lock` and `uv.lock`; refusals write nothing | `pin-unmapped` until filled; `held = false`; origin kept | A pack of another contract version refused | Nothing |
 
 Risks of later releases, added to the register: **R-15** a watch reads nothing and says nothing newer (2 x 3 = 6, E11);
@@ -188,7 +191,7 @@ Risks of later releases, added to the register: **R-15** a watch reads nothing a
 ## Fixtures
 
 Small folders under the product's `tests/fixtures/`, each a repository: one for each reader and each format version it
-accepts; one for each message code (52); one for each refusal; one for each false-green way above. No fixture copies a
+accepts; one for each message code (54 in release Keep); one for each refusal; one for each false-green way above. No fixture copies a
 file of this repository (INV-1). A fixture's expected output is the whole text, compared exactly, with the one value
 that comes from the clock, `captured` in a new pack, masked.
 
