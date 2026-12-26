@@ -488,7 +488,7 @@ def _assert_pixi_refusal(result: DutyResult, returncode: int = 1) -> None:
 
 
 def test_plan_refuses_when_pixi_fails_on_the_plain_path(tmp_path: Path) -> None:
-    """DW-steward-119-2: a failed dry run used to read as 'no moves', exit 0."""
+    """DW-steward-119-2: a failed dry run never reads as 'no moves', exit 0."""
     root = _fixture_root(tmp_path)
     result = run_plan(_deps(root, _pixi_fails_runner(101)), json_out=False, due_only=False)
     _assert_pixi_refusal(result, 101)

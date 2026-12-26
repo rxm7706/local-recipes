@@ -1668,10 +1668,9 @@ def _gather_dreams_hygiene(target: Path) -> tuple[Finding, ...]:
 
 # === gather_spec_surface =======================================================
 #
-# Ported from scripts/spec_surface_check.py -- see that script's own module
-# docstring for the full coverage/drift/blindness rationale. The
-# ``--write-baseline`` mutation path is deliberately NOT ported (Boundaries):
-# this gather is read-only judgement only.
+# The read-only verdict on coverage and drift. The ``--write-baseline``
+# mutation lives in scripts/spec_surface_check.py, which reads the surface
+# through this module (Boundaries): this gather is read-only judgement only.
 
 ALLOWLIST_REL = Path("scripts") / "spec_surface_allowlist.txt"
 BASELINE_REL = Path("scripts") / ".spec-surface-baseline.json"
@@ -2388,8 +2387,8 @@ def _stale_surface_findings(specs: dict[str, dict], files: list[str]) -> list[di
     independent of every OTHER Spec's surface, so (like ``stale-allowlist``)
     an unreadable sibling Spec cannot make this a false positive.
 
-    A glob-less trailing-slash entry is NO LONGER among the dead shapes: as
-    of DW-FU-12-4 ``_glob_to_re`` expands ``dir/`` to ``dir/**``, so such an
+    A glob-less trailing-slash entry is NOT among the dead shapes:
+    ``_glob_to_re`` expands ``dir/`` to ``dir/**`` (DW-FU-12-4), so such an
     entry is dead here only when the directory itself holds no tracked file.
     The remedy text below says so."""
     items: list[dict] = []
@@ -2637,13 +2636,12 @@ def _gather_spec_surface(target: Path) -> tuple[Finding, ...]:
 
 # === gather_deferred_work ======================================================
 #
-# Ported from scripts/deferred_work_check.py -- see that script's own module
-# docstring for the full "why this exists" rationale (bmad-loop's damping
-# safety valve writes only to gitignored Tier-3 scratch by default).
+# The verdict scripts/deferred_work_check.py calls (a thin CLI over this
+# gather). Why it exists: bmad-loop's damping safety valve writes only to
+# gitignored Tier-3 scratch by default.
 #
-# Story 7.3 extends the port beyond the original: `_anonymous()` used to run
-# only against the TRACKED ledger. It now also runs against the Tier-3 file
-# itself, sliced against the grandfather baseline `scripts/deferred_work_
+# `_anonymous()` runs against the TRACKED ledger and (Story 7.3) against the
+# Tier-3 file itself, sliced against the grandfather baseline `scripts/deferred_work_
 # baseline.py` stamps (Story 7.2) so the pre-existing backlog does not red
 # every landing pass on day one -- see spec-deferred-work-visibility's CAP-2/
 # CAP-3 and this story's own Design Notes.
@@ -3367,11 +3365,11 @@ def _derive_story_key(source_spec: str) -> str:
     runs, rather than a plain ``raw[0] == "`" and raw[-1] == "`"`` string
     check: (a) a lone leading or trailing backtick with no matching pair is
     stripped rather than left to corrupt the stem, (b) a trailing backtick
-    glued immediately after ``.md`` no longer defeats the ``.md``-suffix
-    check (the un-stripped backtick used to make ``filename.lower().
+    glued immediately after ``.md`` does not defeat the ``.md``-suffix
+    check (an un-stripped backtick makes ``filename.lower().
     endswith(".md")`` false), and (c) trailing prose after a backtick-quoted
-    filename (real live shape, e.g. `` `name.md` (Story E1, FR-11) ``) no
-    longer reaches the derivation at all -- only the quoted span does.
+    filename (real live shape, e.g. `` `name.md` (Story E1, FR-11) ``) never
+    reaches the derivation -- only the quoted span does.
     """
     raw = source_spec.strip()
     if not raw:
@@ -3782,11 +3780,11 @@ class SpecDeferredFinding:
 def _flatten_deferred_scalar(value: object, limit: int) -> str:
     """Collapse ``value`` to one whitespace-normalized line, capped at ``limit``.
 
-    DW-FU-21-8-6 fix: a scalar longer than ``limit`` used to be hard-sliced with no
-    marker, silently corrupting mid-sentence/mid-word (observed on ``summary`` text
-    used verbatim as the ledger's ``###`` heading). Now the head is still capped at
-    ``limit`` chars (unchanged budget, so ledger growth stays bounded), but a
-    truncation IS marked -- and the marker records the untruncated length, so the
+    DW-FU-21-8-6: a hard slice with no marker silently corrupts a scalar longer than
+    ``limit`` mid-sentence/mid-word (observed on ``summary`` text used verbatim as the
+    ledger's ``###`` heading). The head is capped at ``limit`` chars (so ledger growth
+    stays bounded), and a
+    truncation IS marked -- the marker records the untruncated length, so the
     data loss is visible and the original size is recoverable rather than silently
     guessed at.
     """
@@ -4462,7 +4460,7 @@ def _tier3_entry_already_promoted(
        different id entirely.
     3. Its heading ``title`` (``_heading_title``) -- for an
        ``IDENTIFIED_PLAIN`` entry with no ``summary:`` field AND an
-       ``origin:`` fingerprint that no longer matches (checks 1/2 both
+       ``origin:`` fingerprint that does not match (checks 1/2 both
        miss) -- against the tracked summaries, two ways: an exact
        normalized match (a short, untruncated title that IS the whole
        summary), or, only when the title is at least
@@ -5318,7 +5316,7 @@ def _check_project_verified_citations(target: Path, home: DeferredWorkHome, find
 
 # --- Story 77.1: a `resolution:` line written from now on carries its verdict's evidence ----
 #
-# CAP-29, amended 2026-11-29. Story 38.1 holds a `verified:` line to a citation, but nothing read
+# CAP-29. Story 38.1 holds a `verified:` line to a citation, but nothing read
 # a `resolution:` line: the deferral burn-down of PR #2460 wrote 486 of them dated 2026-11-29, and
 # 365 cite neither a path:line nor a commit. This section is the reader. Each verdict needs its own
 # evidence (the gap analysis's section 3, item 1); a line dated before the cutoff is grandfathered
@@ -5330,8 +5328,8 @@ def _check_project_verified_citations(target: Path, home: DeferredWorkHome, find
 #: not a policy knob; moving it is a reviewed act (a unit test pins it).
 RESOLUTION_CITATION_CUTOFF = date(2026, 11, 30)
 
-#: The first day a `resolution:` line a branch writes must cite only what exists (Story 78.1, CAP-29 and CAP-102
-#: amended 2026-11-30): `hunk-survival` judges a line its range writes when the line's own date, or the committer date
+#: The first day a `resolution:` line a branch writes must cite only what exists (Story 78.1, CAP-29 and
+#: CAP-102): `hunk-survival` judges a line its range writes when the line's own date, or the committer date
 #: of the commit that wrote it, is on or after this day, and counts every other line as grandfathered. The day the
 #: rule landed, a zero-padded ISO date compared as text; moving it is a reviewed act (a unit test pins it).
 RESOLUTION_EVIDENCE_CUTOFF = "2026-12-01"
@@ -5445,7 +5443,7 @@ def resolution_line_citations(
     value: str, extensions: Set[str] | None = None, directories: Set[str] | None = None
 ) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
     """``(paths, nodes, shas)``: the citations of a ``resolution:`` value that ``hunk-survival`` resolves in head's
-    tree (Story 78.1, CAP-29 and CAP-102 amended 2026-11-30), each in order and once.
+    tree (Story 78.1, CAP-29 and CAP-102), each in order and once.
 
     - ``paths``: each path with ``:n``, ``:n-m`` or ``::symbol`` that Story 77.1's pattern finds, read on the text
       with every test node taken out. Not a path citation: a token inside a URL (after ``://``, or starting
@@ -5788,7 +5786,7 @@ def _authored_date(target: Path, tracked_path: Path, entry_id: str, cache: _Chur
 
     ``--reverse`` + first line gives the EARLIEST matching commit -- the
     entry's own introduction, not a later edit. ``--follow`` is a no-op
-    unless git detects ``tracked_path`` was renamed somewhere in its
+    unless git detects a rename of ``tracked_path`` somewhere in its
     history, in which case it lets the search see the pre-rename history
     too -- safe to always pass, and closes an otherwise-real gap: without
     it, a ledger rename would truncate the search to only post-rename

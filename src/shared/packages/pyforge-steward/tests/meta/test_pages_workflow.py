@@ -95,7 +95,7 @@ def test_pages_yml_deploy_if_conjoins_skip_conditions() -> None:
 
 
 def test_a_dispatch_bypasses_only_the_pause_switches_of_the_deploy() -> None:
-    """Story 102.3's review (AD-4 as amended 2026-10-14): an equal hash performs zero deploys, a
+    """Story 102.3's review (AD-4): an equal hash performs zero deploys, a
     dispatch included. The dispatch term guards only the pause switches; the job's own condition
     (not a PR, main, a changed tree) is conjoined outside it."""
     deploy_if = " ".join(_load()["jobs"]["deploy"]["if"].split())

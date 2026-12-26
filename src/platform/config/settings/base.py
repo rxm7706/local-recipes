@@ -750,8 +750,9 @@ os.environ["LANGFLOW_KNOWLEDGE_BASES_DIR"] = LANGFLOW_KNOWLEDGE_BASES_DIR
 LANGFLOW_AUTO_LOGIN = False
 os.environ["LANGFLOW_AUTO_LOGIN"] = "False"
 # With auto-login off Langflow's lifespan startup (`setup_superuser`) needs a
-# non-empty LANGFLOW_SUPERUSER_PASSWORD and refuses its legacy default, so the
-# mounted app does not start without one. The credential comes from the
+# non-empty LANGFLOW_SUPERUSER_PASSWORD and refuses the value of its own
+# `LEGACY_DEFAULT_SUPERUSER_PASSWORD`, so the mounted app does not start
+# without one. The credential comes from the
 # environment only (canopy AD-19: a Secret in the chart, an env-file reference in
 # compose, never code, a default or a flag); deployed boots refuse it by name in
 # stage 1 (`config.startup.stage_one.REQUIRED_SETTINGS`). `default=None` means

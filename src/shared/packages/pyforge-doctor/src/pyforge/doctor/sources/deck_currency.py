@@ -137,7 +137,7 @@ def _drift(script: Path, root: str, verdict: str, deck: str, findings: list[dict
         status=DoctorStatus.WARN,
         message=(
             f"{deck}: {count} currency {noun}, first {_describe(findings[0])} "
-            f"(herald's outputs no longer match the tree; {_SCRIPT} --root {root})"
+            f"(herald's outputs do not match the tree; {_SCRIPT} --root {root})"
         ),
         evidence={
             "script": str(script),

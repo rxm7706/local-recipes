@@ -25,15 +25,12 @@ Bounds (stated, not aspirational): AST ``DictComp`` nodes matching this
 EXACT shape only -- a rank table built any other way (a plain ``for`` loop,
 ``dict(zip(order, range(len(order))))``, etc.) is out of scope, matching
 every sibling meta-test's stated static-analysis limitation. Also requires
-the comprehension to be bound to a top-level name spelled EXACTLY ``_RANK``
--- both real pre-Story-14.3 occurrences (warden's and marshal's) used that
-exact name; without this narrowing the bare structural shape also matched
-``marshal/core/status.py``'s ``_PHASE_RANK`` (retired in marshal Story 139.25;
-a same-story-key lifecycle
--phase tie-break, an entirely different primitive that coincidentally
-shares the enumerate-rank idiom -- confirmed by reading its real body, not
-a verdict/exit-code lattice at all, and not named anywhere in this story's
-Boundaries roster). This mirrors ``test_atomic_write_sole_ownership.py``'s
+the comprehension to be bound to a top-level name spelled EXACTLY ``_RANK``:
+without this narrowing the bare structural shape also matches a
+lifecycle-phase tie-break such as a
+``_PHASE_RANK`` (an entirely different primitive that coincidentally
+shares the enumerate-rank idiom, not a verdict/exit-code lattice at
+all). This mirrors ``test_atomic_write_sole_ownership.py``'s
 own precedent of a narrow, name-shaped heuristic (there, "does the
 ``.replace()`` receiver look temp-path-shaped") added specifically to keep
 a structural detector from firing on an unrelated real pattern.

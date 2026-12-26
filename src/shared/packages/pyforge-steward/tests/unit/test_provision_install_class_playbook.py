@@ -296,7 +296,7 @@ def test_the_row_of_a_tool_that_deletes_work_says_so(page: str, piece: str):
     rows = [line for line in _page_text(page).splitlines() if re.match(rf"\|(?: \d+ \|)? [`*]*{piece}[`* |]", line)]
     assert len(rows) == 1, rows
     missing = [word for word in _DELETES[piece] if word not in rows[0]]
-    assert not missing, f"{page}: the {piece} row no longer says {missing}"
+    assert not missing, f"{page}: the {piece} row does not say {missing}"
 
 
 #: Each table of `_bmad/custom/config.toml` that says how its module arrived, with its module-set row and the command

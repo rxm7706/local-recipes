@@ -329,7 +329,7 @@ def _forbidden_texts_for(source: Source) -> tuple[str, ...]:
 def test_every_in_scope_source_is_mapped_to_exactly_one_file():
     # Two-directional-in-spirit: SOURCE_MODULE's keys must equal exactly the
     # in-scope Source set -- a Source with no entry, or a stray entry for a
-    # Source no longer in scope, both fail here rather than passing silently
+    # Source outside the scope, both fail here rather than passing silently
     # (mirrors test_sources_registry.py's own REGISTRY<->Source discipline).
     assert set(SOURCE_MODULE.keys()) == _in_scope_sources()
 
@@ -401,7 +401,7 @@ def test_the_store_adapter_imports_no_station_and_spawns_nothing():
     )
     assert spawning == [], f"sources/store.py imports {spawning}, which can start a process"
     called = _ticket_tree_names(tree)
-    assert called, "sources/store.py no longer reads statuses through pyforge.core.ticket_tree"
+    assert called, "sources/store.py does not read statuses through pyforge.core.ticket_tree"
     assert called <= _TICKET_TREE_READERS, f"sources/store.py uses ticket_tree.{sorted(called - _TICKET_TREE_READERS)}"
 
 

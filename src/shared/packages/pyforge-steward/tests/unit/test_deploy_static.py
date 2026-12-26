@@ -133,9 +133,9 @@ def test_render_static_index_includes_viewport_meta():
 
 def test_render_static_index_handles_a_one_shot_iterable():
     """Review follow-up: `panels` is read twice (duplicate-label scan, then
-    the section render), so a generator used to be exhausted by the first
-    pass and silently render a page with ZERO panels -- wrong output
-    reported as success. Materializing once up front fixes it."""
+    the section render), so a generator read as it comes is exhausted by the
+    first pass and silently renders a page with ZERO panels -- wrong output
+    reported as success. Materializing once up front prevents it."""
     panels = (StaticPanel(label=name, html=f"<div>{name}</div>") for name in ("East", "West"))
 
     text = render_static_index(panels, board="demo")

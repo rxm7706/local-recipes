@@ -1,4 +1,4 @@
-"""Steward Story 117.48 (STEWRD-CAP-159, amended 2026-12-04): which CI jobs run on main and never on a
+"""Steward Story 117.48 (STEWRD-CAP-159): which CI jobs run on main and never on a
 pull request, read from the workflow alone.
 
 ``preflight_ci.main_only_jobs`` is the set the registry's ``trigger: main`` marks are held to (the live comparison is

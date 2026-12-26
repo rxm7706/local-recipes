@@ -425,8 +425,8 @@ def load_config(path: str | Path) -> CatalogConfig:
         raise CatalogConfigError(f"{document_path}: 'catalog.edit_store.kind' = {kind!r}; git is the edit store")
     if "dedicated_repo" in store:
         raise CatalogConfigError(
-            f"{document_path}: 'catalog.edit_store.dedicated_repo' was replaced by "
-            "'mirrors' (a list of {host, repo}). This monorepo hosts the marketplace; "
+            f"{document_path}: 'catalog.edit_store.dedicated_repo' is not a key of the edit store: name each "
+            "mirror under 'mirrors' (a list of {host, repo}). This monorepo hosts the marketplace; "
             "there is no dedicated catalog repository."
         )
     edit_store = EditStore(

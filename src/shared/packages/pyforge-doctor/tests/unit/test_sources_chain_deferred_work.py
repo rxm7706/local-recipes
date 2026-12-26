@@ -262,7 +262,7 @@ def test_tier3_only_plain_entry_with_truncated_title_matching_tracked_prefix_rep
     fingerprint ``81ca01b1f565``): an ``IDENTIFIED_PLAIN`` entry with NO
     ``summary:`` field of its own -- the heading holds the only summary
     text there is, truncated to a fixed character budget -- and whose
-    ``origin:`` fingerprint no longer matches (the underlying spec was
+    ``origin:`` fingerprint does not match (the underlying spec was
     edited after harvest, changing the hash). The LATER promotion
     (``deferred_work_intake.py``, re-reading the spec's current frontmatter)
     carries the full, untruncated text under a fresh fingerprint the old
@@ -674,9 +674,9 @@ def test_unreadable_tier3_directory_is_a_warn_not_a_confident_ok(
 def test_unreadable_tracked_ledger_directory_does_not_claim_the_ledger_is_absent(
     tmp_path: Path,
 ) -> None:
-    """The mirror image: an unreadable initiative folder used to read as
-    "the tracked ledger does not exist", asserting the WHOLE record was
-    gitignored -- and re-flagging every already-promoted id as Tier-3-only --
+    """The mirror image: an unreadable initiative folder must not read as
+    "the tracked ledger does not exist", which asserts the WHOLE record is
+    gitignored -- and re-flags every already-promoted id as Tier-3-only --
     about a project whose ledger is right there."""
     _write_baseline(tmp_path, {})
     _write_tier3(tmp_path, "proj", "## DW-1\nx\n" + "y" * 3000)
@@ -1640,7 +1640,7 @@ def test_mint_id_for_entry_non_mason_bare_already_taken(tmp_path: Path) -> None:
     past: `DW-doctor-10-1-2`. Steward's deferred-work ledger carries the
     pre-ruling `DW-FU-10-1` shape for this same story (proof the "harvest
     prose, not just headings" rule still applies) -- that id is untouched
-    on disk (no retro-rename) and, by construction, no longer shares a
+    on disk (no retro-rename) and, by construction, shares no
     prefix with any new-grammar base, so it cannot suffix-collide with a
     fresh mint; this test's fixture uses the new shape instead to prove the
     suffix-continuation logic still holds under it."""
@@ -2395,8 +2395,8 @@ def test_a_deferred_list_after_a_long_surface_is_still_read(tmp_path: Path) -> N
 
 
 def test_flatten_deferred_scalar_marks_truncation_and_records_original_length() -> None:
-    # DW-FU-21-8-6: a scalar longer than the limit used to be hard-sliced with no
-    # marker (silent, mid-sentence/mid-word data loss). It must now say so, and the
+    # DW-FU-21-8-6: a scalar longer than the limit, hard-sliced with no marker, is
+    # silent mid-sentence/mid-word data loss. The truncation must say so, and the
     # original (untruncated) length must be recoverable from the marker itself.
     long_text = "word " * 200  # 1000 chars, well past the 500-char summary limit
     flat = " ".join(long_text.split())
@@ -3250,7 +3250,7 @@ def test_parse_followup_review_carried_source_specs_matches_marshal_fixture_shap
 
 # --- Story 77.1: a `resolution:` line written from now on carries its verdict's evidence --------
 #
-# CAP-29, amended 2026-11-29. The burn-down of PR #2460 wrote 486 resolution lines dated 2026-11-29;
+# CAP-29. The burn-down of PR #2460 wrote 486 resolution lines dated 2026-11-29;
 # 365 cite neither a path:line nor a commit. The deferred-work source now FAILs a `resolution:` line
 # dated on or after `chain.RESOLUTION_CITATION_CUTOFF` that lacks the evidence its verdict needs, as
 # `resolution-line-uncited`; earlier lines are grandfathered and counted on the OK finding.

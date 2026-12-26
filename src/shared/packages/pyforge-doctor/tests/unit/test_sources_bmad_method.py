@@ -2524,9 +2524,9 @@ def test_suite_package_channel_and_recipe_drift_both_fire(tmp_path: Path, monkey
     # bmad-loop's own installed version (0.11.0) matches its resolved
     # upstream latest (0.11.0) exactly -- its OWN axis is clean, so the
     # pre-existing bmad-suite-upstream-drift OK/summary Finding must still
-    # fire ALONGSIDE the two new WARNs (review pass 2, HIGH regression:
-    # this used to be silently swallowed -- see the dedicated regression
-    # test below for the isolated repro).
+    # fire ALONGSIDE the two new WARNs (review pass 2, HIGH: it is never
+    # silently swallowed -- see the dedicated regression test below for
+    # the isolated repro).
     suite = [f for f in findings if f.check == "bmad-suite-upstream-drift"]
     assert len(suite) == 1
     assert suite[0].status is DoctorStatus.OK
@@ -3461,7 +3461,7 @@ def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_a_member_the_suite_manifest_no_longer_lists_as_active_is_not_watched(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # Story 83.9 Then: a member the suite manifest no longer lists as active is not watched -- not even one a
+    # Story 83.9 Then: a member the suite manifest marks ``deprecated`` is not watched -- not even one a
     # pixi.toml pin names and an environment installs behind upstream (rulings 2026-12-07 (aq) and (ar)).
     _write_pixi(tmp_path, _PIXI_SUITE_THREE.replace(">=7.11.0", ">=7.2.0,<8"))
     _write_installed(tmp_path, "7.2.0")

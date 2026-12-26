@@ -196,7 +196,7 @@ def _branch_derived_shape(branch: str | None, project_slug: str) -> BranchDerive
     """Which project-scoped branch grammar (if any) ``branch`` satisfies.
 
     Two sanctioned shapes, both project-scoped so a cross-station key
-    collision can never classify: the legacy/loop ``<station>/…`` prefix,
+    collision can never classify: the station's ``<station>/…`` prefix,
     and marshal Story 22.9's ``dispatch/<project_slug>/…`` -- the latter
     carrying the FULL slug, which is exactly what makes
     ``dispatch/pyforge-mason/22.9`` unrecognizable to ``pyforge-marshal``.
@@ -345,7 +345,7 @@ def parse_story_direct_commit_subject(
     ``merged_story_keys``: every real direct-commit landing in this repo's
     history also has an independently-scoped companion merge commit reachable
     in the same history, so the aggregate result is unaffected even though
-    the direct commit no longer classifies in isolation.
+    the direct commit does not classify in isolation.
     """
     match = _STORY_DIRECT_COMMIT_SUBJECT_RE.match(subject)
     if match is None:

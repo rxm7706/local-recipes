@@ -48,7 +48,7 @@ def test_the_published_inputs_are_pages_yml_s_filter_less_the_named_exclusions()
     steward's, and this pin names what the source must follow."""
     filter_paths = [path.removesuffix("/**") for path in _pages_push_paths()]
     missing_exclusions = sorted(_NOT_PUBLISHED - set(filter_paths))
-    assert not missing_exclusions, f"named exclusions no longer on pages.yml's filter: {missing_exclusions}"
+    assert not missing_exclusions, f"named exclusions absent from pages.yml's filter: {missing_exclusions}"
     expected = set(filter_paths) - _NOT_PUBLISHED
     inputs = pages_liveness.PUBLISHED_INPUTS
     duplicates = sorted({path for path in inputs if inputs.count(path) > 1})

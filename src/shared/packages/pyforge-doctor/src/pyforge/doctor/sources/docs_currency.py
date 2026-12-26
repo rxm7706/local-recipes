@@ -51,7 +51,7 @@ unstamped page.
   and evidence kind (b) need no history and still FAIL; (b) the page body is scanned for
   backticked ``bmad-*``/
   ``skf-*`` skill names, ``scripts/``/``_bmad/``-rooted ``.py`` paths, and
-  repo-relative paths under a real top-level directory that no longer
+  repo-relative paths under a real top-level directory that do not
   resolve -- mirrors ``scripts/governance_currency_check.py``'s three
   regexes and its ``_resolves_as_identifier``/existence-check logic,
   duplicated here deliberately (``pyforge.doctor`` cannot import from the

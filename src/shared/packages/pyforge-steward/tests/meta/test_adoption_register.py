@@ -607,7 +607,7 @@ _WIRED_NOT_FOUND = frozenset({"unwired", "missing"})
 
 def _section_4_disagreements(root: Path) -> list[tuple[str, str, str, str]]:
     """(member, cell, live, detail) for each § 4 Wired cell that does not agree with the live wired probe, but for a
-    cell with the historical mark on a member the probe no longer finds; an AssertionError when § 4's members are not
+    cell with the historical mark on a member the probe does not find; an AssertionError when § 4's members are not
     the roster's deprecated rows."""
     from pyforge.steward.suite import SUITE_PACKAGES, probe_wired
 
@@ -638,7 +638,7 @@ def test_section_4_holds_the_departed_members_and_each_wired_cell_is_live_or_mar
     """§ 4 holds the seven members outside the suite's active set (Story 164.6): its rows
     are exactly the roster's `deprecated` rows, and each Wired cell either agrees with the live wired probe (local and
     offline, like § 1's test) or begins with `was`, the page's mark of the value the row held then, on a member
-    the probe no longer finds."""
+    the probe does not find."""
     disagreements = _section_4_disagreements(_repo_root())
     assert not disagreements, (
         "adoption-register.md § 4 'Wired' cell(s) disagree with the live wired probe; the historical mark "

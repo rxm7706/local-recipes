@@ -11,7 +11,7 @@ them once on this repository, after control-plane Stories 121.3 and 121.4 and co
 * ``capability-ledger`` reports no FAIL;
 * ``writer-lock`` reports that this checkout is the writer;
 * ``extract_caps`` returns, for each bullet row of the heading-forms table in the capability ledger's ``extract.md``
-  (the one fixture both extractors are held to; since the move to BMAD v7 it sits beside the guild's capability
+  (the one fixture both extractors are held to; it sits beside the guild's capability
   ledger under the steward initiative), the heading that file's normalisation gives the row's example, and for the
   table's one Markdown-heading row (a ``###`` form whose Example cell is prose) the heading its Form cell shows.
 

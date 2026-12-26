@@ -67,8 +67,8 @@ resources:
 #                        (Story 78.1 / CAP-99). Langflow auto-login is forced off,
 #                        so this is the only way into /langflow/. REQUIRED, never
 #                        optional: a Secret without it fails at pod creation
-#                        (fail closed). Langflow refuses an empty value or its
-#                        legacy default password.
+#                        (fail closed). Langflow refuses an empty value and the
+#                        value of its own LEGACY_DEFAULT_SUPERUSER_PASSWORD.
 # Two more keys are wired OPTIONALLY (secretKeyRef optional: true -- their
 # absence never blocks a pod from starting): PYFORGE_ASSERTION_PRIVATE_KEY /
 # PYFORGE_ASSERTION_PUBLIC_KEY, the host's RS256 keypair for signing/verifying
@@ -429,7 +429,7 @@ podDisruptionBudget:
 
 # Story 26.4 / canopy AD-11: FILE flags. The JSON tree is NOT stored here —
 # pass --set-file flags.tree=src/platform/config/flags.json (the only tree).
-# Story 76.1 (canopy AD-11 amended 2026-09-28): the per-environment values are
+# Story 76.1 (canopy AD-11): the per-environment values are
 # the value-only overlay document, passed the same way
 # (--set-file flags.overlays=src/platform/config/flag-overlays.json); the
 # ConfigMap carries the tree rendered for `flags.environment`. The environment

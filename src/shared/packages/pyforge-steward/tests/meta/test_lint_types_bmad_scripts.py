@@ -108,7 +108,7 @@ def test_the_scripts_are_checked_with_the_shared_pyforge_rules() -> None:
 
     marshal = rules(tables["pyforge-marshal"])
     assert marshal == ("py314", 120, ["E", "F", "W", "I"], ["E501"])
-    assert all(rules(table) == marshal for table in tables.values()), "the pyforge-* packages no longer share rules"
+    assert all(rules(table) == marshal for table in tables.values()), "the pyforge-* packages do not share rules"
 
 
 def test_the_lint_and_types_workflow_fires_on_the_scripts_and_the_estate_list() -> None:

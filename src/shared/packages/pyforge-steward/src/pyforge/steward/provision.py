@@ -14,15 +14,12 @@ both the shorthand list form and the explicit `{ features = [...] }` table
 form) and `materialize_environment` (a `pixi install -e <name>` subprocess
 wrap). Wired as `steward provision --env <name>`.
 
-Story 5.1 RETIRED the Story 3.2 slice. `provision --runner bmad-loop` used to
-wrap the LEGACY `scripts/bmad-loop-worktree`; `marshal init` is a strict
-superset (worktree + marker/symlink agreement + the pyforge-marshal:AD-11 never-write proof +
-an idempotent step report), so two stations were shipping two ways to make the
-same thing, one of them the weaker one. `--runner` now REPORTS and points at
-`marshal init <slug>`; it never provisions. `run_bmad_loop_worktree` and its
-stdout parser are deleted rather than left importable — a retirement that
-leaves the old path callable is a deprecation, not a removal.
-`_BMAD_LOOP_WORKTREE_RELATIVE_PATH` survives: `repo_root()` locates the
+`provision --runner bmad-loop` REPORTS and points at `marshal init <slug>`; it
+never provisions (Story 5.1). `marshal init` makes a loop home (the worktree,
+its Tier-3 backlink and its symlink, behind pyforge-marshal:AD-11's write
+boundary, with an idempotent step report), so this station holds no second way
+to make one and no wrapper of `scripts/bmad-loop-worktree`.
+`_BMAD_LOOP_WORKTREE_RELATIVE_PATH` stays: `repo_root()` locates the
 monorepo by finding that script, which is unrelated to running it.
 
 Story 3.3 slice: `format_environments` — read-only text/`--json` rendering
@@ -196,11 +193,10 @@ _SYNC_EXPORT_CMD: tuple[str, ...] = ("pixi", "project", "export", "conda-environ
 
 
 def check_environment_sync(*, cwd: str | Path) -> tuple[bool, str]:
-    """Sync-gate check (Story 3.4 / FR-15; linter workflows retired in 99.7).
+    """Sync-gate check (Story 3.4 / FR-15).
 
     Reads `environment.yaml`, runs `pixi project export conda-environment -e
-    build`, and compares both `.rstrip()`'d — the same recipe the staged-recipes
-    linter used before retirement (AD-1: one comparison, never two).
+    build`, and compares both `.rstrip()`'d (AD-1: one comparison, never two).
 
     Returns `(in_sync, diff_text)`. `diff_text` is empty when in sync,
     otherwise a unified diff (`environment.yaml` vs. the freshly exported
@@ -1073,19 +1069,17 @@ def _run_env(ns: argparse.Namespace) -> DutyResult:
 def _run_runner(ns: argparse.Namespace) -> DutyResult:
     """`provision --runner bmad-loop` — RETIRED (Story 5.1, AD-5).
 
-    This wrapped the *legacy* `scripts/bmad-loop-worktree` while `marshal init`
-    (Marshal Epic 1, 10 shipped stories) is a strict superset: the same worktree
-    plus the marker/symlink agreement invariant, the pyforge-marshal:AD-11 never-write proof, and
-    an idempotent `done | skipped | failed` step report. Two stations shipping
-    two ways to make the same thing, one of them the weaker one.
+    `marshal init` (Marshal Epic 1) makes a loop home: the worktree, its Tier-3
+    backlink and its symlink, behind pyforge-marshal:AD-11's write boundary, with
+    an idempotent `done | skipped | failed` step report. Steward holds no second
+    way to make one.
 
     It REPORTS rather than DELEGATES, deliberately. This station imports nothing
     from `pyforge.marshal` and shells to no `marshal` binary; proxying the front
-    door would create the first cross-station coupling and re-wrap exactly the
-    machinery this story removes. The Marshal/Steward seam puts judgment with the
+    door would create the first cross-station coupling. The Marshal/Steward seam puts judgment with the
     owning station and the front door with Marshal, so Steward points at it.
 
-    Never silently provisions: the legacy path is gone, not deprecated-but-live.
+    Never provisions, silently or otherwise: `--runner` only reports.
     `--env <name>` alone (pixi environments, genuinely Steward's) is untouched.
     """
     runner = ns.runner
@@ -1101,12 +1095,10 @@ def _run_runner(ns: argparse.Namespace) -> DutyResult:
         ok=False,
         summary=(
             f"provision --runner bmad-loop is RETIRED (Story 5.1). Use "
-            f"`marshal init {slug}` — it provisions the same worktree plus the "
-            f"marker/symlink agreement check, the never-write proof and an "
-            f"idempotent step report, none of which the legacy "
-            f"scripts/bmad-loop-worktree this wrapped provides. "
-            f"`steward provision --env {slug}` still materializes the pixi "
-            f"environment, which remains Steward's."
+            f"`marshal init {slug}` — it makes the loop home's worktree, its "
+            f"Tier-3 backlink and its symlink, and reports each step. "
+            f"`steward provision --env {slug}` materializes the pixi "
+            f"environment, which is Steward's."
         ),
     )
 

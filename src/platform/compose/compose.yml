@@ -189,7 +189,8 @@ services:
       # mounted Langflow only starts with a superuser password -- and this is a
       # REFERENCE, never a literal: compose reads it from the env file next to this
       # one (`.env`, git-ignored) or your shell, and refuses to bring the stack up
-      # without it. Langflow itself rejects an empty or its legacy default password.
+      # without it. Langflow itself rejects an empty password and the value of its
+      # own `LEGACY_DEFAULT_SUPERUSER_PASSWORD`.
       LANGFLOW_SUPERUSER_PASSWORD: ${LANGFLOW_SUPERUSER_PASSWORD:?set LANGFLOW_SUPERUSER_PASSWORD in src/platform/compose/.env or your shell}
     depends_on:
       postgres:

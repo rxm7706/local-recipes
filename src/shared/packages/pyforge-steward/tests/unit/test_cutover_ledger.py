@@ -297,7 +297,7 @@ def test_quoted_expiry_and_dates_stay_quoted_strings(tmp_path: Path) -> None:
 def test_retired_marker_remodes_a_row_to_retire(tmp_path: Path) -> None:
     body = (
         "- **CAP-18 — a never-built job.** ← spec-pyforge-atlas CAP-18 (retired 2026-11-10: never built)\n"
-        "- **CAP-19 — RETIRED 2026-09-25 the legacy form.**\n"
+        "- **CAP-19 — RETIRED 2026-09-25 the bare form.**\n"
         "- **CAP-20 — already retired.** (retired 2026-10-10)\n"
     )
     _spec(tmp_path, "pyforge-atlas", "pyforge-atlas", body)

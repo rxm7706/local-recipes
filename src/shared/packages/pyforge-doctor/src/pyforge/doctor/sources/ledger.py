@@ -105,16 +105,16 @@ __all__ = ("gather", "gather_direction")
 #: honoured" row). Kept identical to ``sources/marshal.py``'s own constant.
 _MERGE_SUBJECT_TEMPLATE = "Merge {slug}/{key} into main"
 #: A fold PR's re-key map (doctor Story 25.3 /
-#: CHNSTN-CAP-3(g)), beside the initiative's ticket since the move (Story 83.5). Considered
+#: CHNSTN-CAP-3(g)), beside the initiative's ticket (Story 83.5). Considered
 #: ONLY when present at ``head`` and absent at ``base`` -- i.e. shipped by the range
 #: under judgement. Once merged it is in both revisions and becomes inert
-#: provenance, so a dangling old key (which by then no longer exists anywhere) can
+#: provenance, so a dangling old key (which by then exists nowhere) can
 #: never fire forever.
 #: ``dropped`` is terminal (operator ruling 2026-12-07 (af)): a plan that reads it asks no landing evidence.
 _DROPPED = "dropped"
 
 # A story key is `<id>-<kebab-title>`, where `<id>` is either the canonical
-# `<epic>-<num>[suffix]` or a legacy alias (`a1`, `b10`). The TAIL is what
+# `<epic>-<num>[suffix]` or an alias (`a1`, `b10`). The TAIL is what
 # survives a convention migration, so it is what identifies a story across one.
 _ID_PREFIX_RE = re.compile(r"^(?:\d+-\d+[a-z]?|[a-z]+\d+)-")
 
@@ -372,7 +372,7 @@ def _retire(
                 "count": len(retired),
                 "keys": retired,
                 "maps": by,
-                "detail": f"{len(retired)} `done` plan(s) retired by {', '.join(by)}: {', '.join(retired)}",
+                "detail": f"{len(retired)} `done` plan(s) that {', '.join(by)} lists as retired: {', '.join(retired)}",
             }
         )
     if dangling:
@@ -1005,7 +1005,7 @@ def _merged_ids_for_project(
     is gone — see MARSHL-CAP-247.
 
     Story 27.5 (CAP-80 amended): once the scoped template, GitHub PR-merge,
-    and bmad-loop shapes above all miss, the bare legacy form
+    and bmad-loop shapes above all miss, the bare form
     (``Merge {key} into main``, no station token -- which can never match a
     ``{slug}`` template) is tried once more — attributed to ``project_slug``
     only when ``sha``'s first-parent diff touches this station's own paths
@@ -1069,7 +1069,7 @@ def _base_done_ids(base_plans: dict[str, tuple[str, str]] | None) -> set[str] | 
     ``base_ref`` stood).
 
     This is the authoritative answer to "did this key's promotion land?",
-    and it is why ``done-but-unmerged`` is no longer decided by merge-subject
+    and it is why ``done-but-unmerged`` is not decided by merge-subject
     naming alone. A merge subject only names a story when the branch happened
     to be shaped ``<station>/<epic>-<seq>-…``; the fleet also lands work in
     batched ``chore/``, ``docs/``, ``dispatch/`` and ``maintenance/`` PRs

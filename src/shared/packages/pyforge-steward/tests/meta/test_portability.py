@@ -5,7 +5,7 @@ this checkout (`src/shared/packages`) and which repository this estate is. This 
 other steward source module gains a string constant (docstrings aside) that names either one, or spells
 the station-packages directory out one path segment at a time; when a module imports another station's
 package, statically, relatively or by a computed name (a verdict another station owns is read from that
-station's command by exit code, never by import); when an entry in an exception list no longer applies;
+station's command by exit code, never by import); when an entry in an exception list does not apply;
 and when ``root_layout.py`` stops being assignments only.
 
 It scans the package's own source, located from the imported package, so it runs in the package
@@ -35,14 +35,14 @@ OTHER_STATIONS: frozenset[str] = frozenset({"atlas", "doctor", "herald", "marsha
 #: The package this test holds, as the import path a relative import climbs from.
 STEWARD_PACKAGE: tuple[str, ...] = ("pyforge", "steward")
 #: Steward modules allowed a cross-station import, each with the deferred-work id that tracks its
-#: removal. Empty: Story 123.3 took ``session.py``'s ``pyforge.doctor`` import out (operator ruling
-#: 2026-11-10), so the exception the first plan named no longer exists.
+#: removal. Empty: ``session.py`` holds no ``pyforge.doctor`` import (Story 123.3, operator ruling
+#: 2026-11-10).
 CROSS_STATION_EXCEPTIONS: Mapping[str, str] = {}
 #: Steward modules that still spell the station-packages directory out segment by segment, each with
 #: the deferred-work id that tracks deriving it from ``root_layout.STATION_PACKAGES_DIR``. Empty:
 #: Story 136.1 moved ``five_tier.py`` and ``preflight_suite_reduction.py``, the two Story 123.2 left.
 #: An entry admits segment runs only, never a whole-string literal, and the test fails when an entry
-#: no longer applies.
+#: does not apply.
 LAYOUT_EXCEPTIONS: Mapping[str, str] = {}
 
 _DEFERRED_WORK_ID = re.compile(r"^DW-[A-Za-z0-9.-]+$")
@@ -220,7 +220,7 @@ def _stale_or_unkeyed(exceptions: Mapping[str, str], applies: Mapping[str, bool]
         if not _DEFERRED_WORK_ID.match(deferred_id):
             findings.append(f"exception {relative}: {deferred_id!r} is not a deferred-work id")
         if not applies.get(relative):
-            findings.append(f"exception {relative} ({deferred_id}) no longer applies: no {what} there")
+            findings.append(f"exception {relative} ({deferred_id}) does not apply: no {what} there")
     return findings
 
 
@@ -233,7 +233,7 @@ def scan(
 
     ``exceptions`` admits a module's cross-station imports, ``layout_exceptions`` its segment-by-segment
     station-packages path; each maps a module to the deferred-work id that tracks it, and an entry that
-    no longer applies is itself a finding.
+    does not apply is itself a finding.
     """
     layout_exceptions = layout_exceptions or {}
     findings: list[str] = []
@@ -433,8 +433,8 @@ def test_fires_on_an_exception_entry_that_no_longer_applies(tmp_path: Path) -> N
     package_dir = _plant(tmp_path, {"session.py": "from .upgrade import gate\n"})
     findings = scan(package_dir, {"session.py": "DW-example-1", "gone.py": "DW-example-2"})
     assert findings == [
-        "exception session.py (DW-example-1) no longer applies: no cross-station import there",
-        "exception gone.py (DW-example-2) no longer applies: no cross-station import there",
+        "exception session.py (DW-example-1) does not apply: no cross-station import there",
+        "exception gone.py (DW-example-2) does not apply: no cross-station import there",
     ]
 
 
@@ -509,16 +509,16 @@ def test_a_named_layout_exception_admits_its_segments_only(tmp_path: Path) -> No
     (package_dir / "five_tier.py").write_text('P = "src/shared/packages/pyforge-x"\n', encoding="utf-8")
     assert scan(package_dir, {}, {"five_tier.py": "DW-example-3"}) == [
         "five_tier.py:1: string constant 'src/shared/packages/pyforge-x' names this root; take it from root_layout.py",
-        "exception five_tier.py (DW-example-3) no longer applies: no segment-by-segment station-packages path there",
+        "exception five_tier.py (DW-example-3) does not apply: no segment-by-segment station-packages path there",
     ]
 
 
 def test_fires_on_a_layout_exception_that_no_longer_applies(tmp_path: Path) -> None:
     package_dir = _plant(tmp_path, {"five_tier.py": "from .root_layout import STATION_PACKAGES_DIR\n"})
     assert scan(package_dir, {}, {"five_tier.py": "DW-example-3", "gone.py": "later"}) == [
-        "exception five_tier.py (DW-example-3) no longer applies: no segment-by-segment station-packages path there",
+        "exception five_tier.py (DW-example-3) does not apply: no segment-by-segment station-packages path there",
         "exception gone.py: 'later' is not a deferred-work id",
-        "exception gone.py (later) no longer applies: no segment-by-segment station-packages path there",
+        "exception gone.py (later) does not apply: no segment-by-segment station-packages path there",
     ]
 
 

@@ -10,8 +10,8 @@ further-behind reality, since CAP-1 only ever compares against what
 extension of ``sources/factory.py``'s existing ``BMAD_DRIFT``.** ``BMAD_DRIFT``
 judges a DIFFERENT artifact class entirely -- ``pyforge-marshal``'s own
 project-doc currency (skill version, schema version, MCP tool counts, ...),
-ported from ``bmad_drift_check.py`` and tightly coupled to that script's own
-HARD/DRIFT/INFO severity mapping. This module has no such origin script and
+tightly coupled to ``sources/factory.py``'s own
+HARD/DRIFT/INFO severity mapping. This module has no such mapping and
 a single trivial version comparison: ``pixi.toml`` declares
 ``bmad-method >=X.Y.Z`` in one or more ``[feature.*.dependencies]`` tables,
 and the installed BMAD-METHOD modules are what was actually installed (since
@@ -100,7 +100,7 @@ watched set is now the UNION of steward's tracked
 ``recipes/<name>/recipe.yaml``, including ``mybmad-dashboard``) and every
 ``bmad-*`` pin ``_dependency_tables`` already walks -- deduped, sorted --
 falling back to pixi-only when the manifest is absent (fail-open). Upstream
-resolution is no longer npm-first: ``_resolve_upstream_latest`` reads each
+resolution is registry-first, not npm-first: ``_resolve_upstream_latest`` reads each
 member's ``extra.cfe-upstream-registry`` and queries the authoritative
 registry (``github`` -> GitHub only, ``npm`` -> npm only, ``pypi`` -> PyPI
 only); when the registry is absent/unknown, every applicable source is tried
@@ -451,7 +451,7 @@ def _fetch_latest_upstream_version(
 #: GitHub-only source (no npm release at all) resolves to a 404 on this
 #: helper. Story 15.1 (DW-14-1-1) adds a GitHub releases/tags fallback for
 #: exactly that case (see ``_fetch_latest_github_release``), so such a
-#: package is no longer necessarily invisible -- it stays unchecked only
+#: package is checked too -- it stays unchecked only
 #: when its own ``recipes/<name>/recipe.yaml`` carries no github mapping,
 #: or GitHub itself has neither a Release nor a tag to offer (live
 #: 2026-08-21: 6 of the 10 watched pins, bmad-loop included, were
@@ -552,7 +552,7 @@ def _manifest_suite_members(target: Path) -> tuple[str, ...]:
 
 def _manifest_deprecated_members(target: Path) -> frozenset[str]:
     """Every ``suite-members.yaml`` entry marked ``deprecated`` (doctor Story
-    83.9): a member the manifest no longer lists as active is not watched,
+    83.9): a member the manifest marks ``deprecated`` is not watched,
     whether a ``pixi.toml`` pin or a lock source would otherwise bring it in
     (rulings 2026-12-07 (aq) and (ar); steward Story 164.6 marked seven).
     Empty when the manifest is absent or unreadable."""

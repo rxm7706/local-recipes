@@ -9,7 +9,7 @@ aggregate in ``pixi.toml``. Before that job existed, the four
 ``tests/meta/*_sole_ownership.py`` guards had never run on a PR and six
 violations accumulated unseen (cleared by Story 52.1). Nothing else in the
 repo pins that wiring: deleting the job, dropping the in-loop
-``CORE_CHANGED=true`` (so a station-only diff no longer fires the job), or
+``CORE_CHANGED=true`` (so a station-only diff does not fire the job), or
 removing the pixi leg would each go unnoticed -- the gate would silently
 stop being a gate, exactly the failure that motivated it. This test pins
 each of those, structurally.
@@ -324,9 +324,7 @@ def pixi_leg_problems(pixi_data: dict) -> list[str]:
         )
     preflight = [d if isinstance(d, str) else d["task"] for d in tasks["pr-preflight-lanes"].get("depends-on", [])]
     if "pyforge-station-tests" not in preflight:
-        problems.append(
-            "pr-preflight no longer depends on pyforge-station-tests, so it no longer inherits the core leg"
-        )
+        problems.append("pr-preflight does not depend on pyforge-station-tests, so it does not inherit the core leg")
     task = _core_tasks(pixi_data).get(CORE_TASK, {})
     cmd = task.get("cmd", "")
     if not task.get("depends-on") and (CORE_TESTS not in cmd or _META_FILE.search(cmd)):

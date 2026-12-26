@@ -7,7 +7,7 @@ matrix (``scripts/ci_canary.py``) builds every high-cost one, and the pull-reque
 (``cfe-meta``) runs only on a pull_request. A row that gains ``trigger: main`` without the workflow following, or a job
 that quietly returns to the PR path, reds here.
 
-Steward Story 117.48 (CAP-159, amended 2026-12-04): the mark is held to the workflows both ways. ``preflight_ci``'s
+Steward Story 117.48 (CAP-159): the mark is held to the workflows both ways. ``preflight_ci``'s
 ``main_only_jobs`` reads every job that can run on the push to main and never on a pull request from the workflow files
 alone, and the registry's ``trigger: main`` rows must be exactly that set: a job that leaves the pull-request path
 (``pages.deploy``, the ``kedro-viz-publish`` jobs) is seen whatever its row says.

@@ -351,12 +351,12 @@ def test_audit_retention_rejects_a_days_value_no_cutoff_could_ever_span():
     `purge_expired_entries`, with a bare `OverflowError` -- caught here
     instead, with this module's own named error.
 
-    Review pass 2 corrected the bound: it used to be `timedelta.max.days`
-    (999,999,999), but the operation that actually overflows is
-    `now - timedelta(days=...)`, which is limited by the DATETIME range, not
-    the timedelta range. `AuditRetention(days=timedelta.max.days)` therefore
-    constructed happily and `purge_expired_entries` then raised the exact
-    bare `OverflowError` this guard exists to replace.
+    The bound is not `timedelta.max.days` (999,999,999) (review pass 2): the
+    operation that actually overflows is `now - timedelta(days=...)`, which
+    is limited by the DATETIME range, not the timedelta range. Under that
+    wider bound `AuditRetention(days=timedelta.max.days)` constructs happily
+    and `purge_expired_entries` then raises the exact bare `OverflowError`
+    this guard exists to replace.
     """
     import datetime
 

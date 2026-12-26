@@ -1,13 +1,10 @@
 """`provision --runner bmad-loop` is RETIRED — Story 5.1 (AD-5, Marshal AD-71).
 
-Story 3.2 built `run_bmad_loop_worktree`, a subprocess wrap of the LEGACY
-`scripts/bmad-loop-worktree`. `marshal init` is a strict superset of it, so two
-stations shipped two ways to make the same thing and one was the weaker one.
+`marshal init` makes a loop home, so steward holds no wrapper of
+`scripts/bmad-loop-worktree` and no second way to make one.
 
-This file replaces that story's tests: it no longer proves the wrap works, it
-proves the wrap is GONE and that nothing provisions silently in its place. The
-old tests are deleted rather than skipped — a retirement whose tests still
-assert the old behaviour is a deprecation, not a removal.
+This file proves the wrap is GONE and that nothing provisions silently in its
+place.
 """
 
 from __future__ import annotations
@@ -50,8 +47,8 @@ def test_the_legacy_worktree_wrapper_is_gone_not_merely_unused():
 
 
 def test_runner_reports_and_names_marshal_init_instead_of_provisioning(monkeypatch):
-    """The AC's hard requirement: never silently provisions via the legacy
-    script. It must FAIL and name the supported path."""
+    """The AC's hard requirement: never silently provisions through
+    `scripts/bmad-loop-worktree`. It must FAIL and name the supported path."""
     calls = []
     monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: calls.append(cmd))  # noqa: ARG005
 
@@ -71,8 +68,7 @@ def test_runner_names_the_slug_it_was_given():
 
 
 def test_runner_without_env_reports_rather_than_crashing():
-    """`--runner` with no `--env` used to be a usage error raised before any
-    work happened. It must still report, not raise."""
+    """`--runner` with no `--env` reports too; it does not raise."""
     result = ProvisionDuty().run(_ns(runner="bmad-loop"))
     assert result.ok is False
     assert "marshal init <slug>" in result.summary

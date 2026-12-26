@@ -732,7 +732,7 @@ def _preflight_from_tree(
     installed = _installed_skill_names(repo, rows)
     row_of = {skill: row.name for row in rows for skill in row.skills}
     moved_names = {row.name for row in moved}
-    # A name another row installs is that module's, and a name the target still ships is not retired by it.
+    # A name another row installs is that module's, and a name the target still ships is not one it retires.
     kept_elsewhere = {skill for row in rows if row.name not in moved_names for skill in row.skills}
     shipped = {p.name for base in bases for p in base.iterdir() if (p / "SKILL.md").is_file()}
     retired: list[RetiredSkillFinding] = []
@@ -2487,7 +2487,7 @@ def run_ticket_store_check(repo: Path, *, runner: ProcessPort | None = None) -> 
 def _list_loop_homes(loops_home: Path) -> list[Path]:
     """The folders under a loop-home root. ``estate realize`` reads them for its relay refresh.
 
-    The gate of ``prove-landed`` no longer does (Story 100.14): it takes its homes from ``marshal homes``.
+    The gate of ``prove-landed`` does not (Story 100.14): it takes its homes from ``marshal homes``.
     """
     if not loops_home.is_dir():
         return []
@@ -2535,7 +2535,7 @@ def list_marshal_loop_homes(
     """The loop homes ``marshal homes`` lists, sorted by slug, and why none could be listed.
 
     Marshal owns the loop homes (Story 100.14): the gate takes them from
-    marshal and no longer reads the folder itself. ``marshal homes`` lists
+    marshal and does not read the folder itself. ``marshal homes`` lists
     every ``loop/*`` worktree of the repository wherever it lives and reads no
     root, so ``loops_home`` is applied here: given a root, only the listed
     homes under it are returned. Returns ``(homes, None)``, or ``((), reason)``

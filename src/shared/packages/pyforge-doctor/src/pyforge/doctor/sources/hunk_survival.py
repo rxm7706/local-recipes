@@ -62,7 +62,7 @@ any repository makes ``git apply`` ignore the patch's paths and pass.
 ``test_*.py`` file. Its judged commit may change test paths and planning files only: a test-only row resolved in a
 commit that also changes production code fails, batch or not, since nothing tells its change from the others'.
 
-**Citations (doctor Story 78.1, CAP-29 and CAP-102 amended 2026-11-30).** Each ``resolution:`` line the range writes
+**Citations (doctor Story 78.1, CAP-29 and CAP-102).** Each ``resolution:`` line the range writes
 that still stands on a row resolved at ``head`` (operator ruling D69: a line the branch corrected is judged as
 corrected, written by the first commit in the range that wrote that exact text; the survival pass above keeps reading
 every line the range wrote) is judged once, at ``head``, when its own date or the committer date (``%cs``) of the
@@ -663,7 +663,7 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
     return judged, reopened
 
 
-# --- Story 78.1: a resolution line the range writes cites only what exists (CAP-29 and CAP-102, amended 2026-11-30) ---
+# --- Story 78.1: a resolution line the range writes cites only what exists (CAP-29 and CAP-102) ---
 
 #: One FAIL per line the range writes whose citation does not resolve in head's tree.
 _CHECK_CITATION = f"{_CHECK}-citation"
@@ -881,7 +881,7 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
                 check=_CHECK,
                 status=DoctorStatus.FAIL,
                 message=(
-                    f"{row.project}/{row.ident}: its fix {commit[:_SHORT]} no longer stands at {rng.head_sha[:_SHORT]} "
+                    f"{row.project}/{row.ident}: its fix {commit[:_SHORT]} does not stand at {rng.head_sha[:_SHORT]} "
                     f"in {', '.join(lost)} -- re-cite the row with a resolution line naming the commit that fixes it "
                     f"now, or reopen it"
                 ),

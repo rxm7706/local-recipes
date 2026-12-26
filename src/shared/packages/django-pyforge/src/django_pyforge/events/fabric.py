@@ -435,7 +435,7 @@ class EventFabric:
                     # Trimmed out of the stream (MAXLEN) while still pending:
                     # nothing left to quarantine. Say so before letting go.
                     logger.error(
-                        "pending entry %s no longer in %s; acknowledging without DLQ",
+                        "pending entry %s is not in %s; acknowledging without DLQ",
                         stream_id,
                         STREAM,
                         extra={

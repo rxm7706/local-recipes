@@ -1,4 +1,4 @@
-"""Story 153.2 (STEWRD-CAP-159, amended 2026-11-29): every pull-request CI job with a local twin has a lane.
+"""Story 153.2 (STEWRD-CAP-159): every pull-request CI job with a local twin has a lane.
 
 ``docs/governance/ci-surfaces.yaml`` names a CI job's local twin in its row's ``local_twin`` (the first word is the
 pixi task). ``pr-preflight`` runs a registered twin exactly when CI's own rules would run its job
@@ -13,7 +13,7 @@ Postgres) is declared where the registry already declares it: the rows this guar
 job runs on the push to main, never on a pull request (steward Stories 117.6 / 117.8, ruling D1; the nightly canary
 builds the high-cost ones, ``scripts/ci_canary.py`` reading the same key) -- and the guard below answers for those.
 
-Steward Story 117.48 (CAP-159, amended 2026-12-04): a ``trigger: main`` job is not exempt from being answered for. It
+Steward Story 117.48 (CAP-159): a ``trigger: main`` job is not exempt from being answered for. It
 runs on the push to main after the merge, so a green preflight that never ran it says nothing about what main will run
 (the full CFE net's ``TestReadPixiConfig`` failure sat on main through five pushes, PR #2471). Each such row names a
 ``local_twin`` whose task is in the ``depends-on`` closure of ``pr-preflight-lanes`` -- the full net's ``test-ci`` --
@@ -294,7 +294,7 @@ def test_the_platform_twin_declares_the_test_stage_environments() -> None:
 
 
 def test_a_script_that_installs_another_environment_fails_naming_the_rows() -> None:
-    """Mutation: the script's test stage also installs pyforge-warden -- the declaration no longer matches."""
+    """Mutation: the script's test stage also installs pyforge-warden -- the declaration does not match."""
     text = SCRIPT.read_text(encoding="utf-8")
     drifted = text.replace(
         "test) need+=(platform-ci-test platform-dev) ;;",

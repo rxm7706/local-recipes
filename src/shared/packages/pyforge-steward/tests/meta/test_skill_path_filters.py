@@ -15,7 +15,7 @@ Steward Story 173.4: the two harness folders are twins. A filter that fires on a
 workflow's ``on.<event>`` list is read by GitHub's filter rules and a live-path array by git's pathspec rules, since
 the ``changes`` step hands the array to ``git diff``.
 
-The program store's lines wait on the Stories that own them (``WAITING``); an entry whose file no longer names such a
+The program store's lines wait on the Stories that own them (``WAITING``); an entry whose file names no such
 path fails, so the list only shrinks.
 """
 

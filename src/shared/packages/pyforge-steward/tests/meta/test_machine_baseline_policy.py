@@ -2,7 +2,7 @@
 
 ``docs/governance/machine-baseline.toml`` names, for each allow the repository forbids, where the repository forbids it:
 a row of the roster's ``session_denials``, a phrase of AGENTS.md, a team-memory record, or an entry of the checked-in
-Claude Code settings. A source that no longer resolves would leave a forbidden allow named for a rule nobody can find, so
+Claude Code settings. A source that does not resolve would leave a forbidden allow named for a rule nobody can find, so
 each resolves here; and the policy, run against a fixture machine, reports the three departures the 2026-12-19 audit
 found on a real one. The policy names no machine's home folder.
 """
@@ -36,7 +36,7 @@ def _repo_root() -> Path:
 def _team_memory_root(agents_md: str) -> Path:
     """The folder AGENTS.md says its team-memory index sits in, wherever the layout puts it."""
     match = re.search(r"Read `([^`]*MEMORY\.md)` at session start", agents_md)
-    assert match, "AGENTS.md no longer names its team-memory index in the `Read ... at session start` form"
+    assert match, "AGENTS.md does not name its team-memory index in the `Read ... at session start` form"
     return (_repo_root() / match[1]).parent
 
 

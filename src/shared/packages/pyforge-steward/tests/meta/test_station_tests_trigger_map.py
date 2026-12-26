@@ -3164,7 +3164,7 @@ def test_a_filter_naming_only_the_harness_folder_fails_the_meta_test(workflow_te
 
 @pytest.mark.usefixtures("workflow_changes_bash")
 def test_a_filter_naming_only_the_real_tree_fails_the_meta_test(workflow_text: str) -> None:
-    """Story 164.9: an array that drops the harness folder no longer fires when the link a test reads through changes."""
+    """Story 164.9: an array that drops the harness folder does not fire when the link a test reads through changes."""
     mutant = without_array_entry(workflow_text, "mason_live", ".claude/skills")
     failures = fire_failures(mutant, _targets("mason_live", _CFE_SKILL_READ))
     assert len(failures) == 1
@@ -3319,7 +3319,7 @@ def test_no_trigger_the_workflow_had_before_is_lost(workflow_text: str) -> None:
         if outputs[path].get(job) != "true"
     ]
     lost += [
-        f"{path}: no longer matches on.pull_request.paths"
+        f"{path}: does not match on.pull_request.paths"
         for path in PRESERVED
         if not preflight_ci.filter_matches(patterns, path)
     ]

@@ -194,7 +194,7 @@ def snapshot_chain_sprawl_baseline(target: Path, *, ruling_sha: str) -> dict:
 
 
 def prune_chain_sprawl_baseline(target: Path) -> tuple[dict | None, list[str]]:
-    """Drop baseline entries that no longer exist on disk. Returns the new
+    """Drop baseline entries that are absent from disk. Returns the new
     baseline (or ``None`` when unreadable) and the removed paths. Never adds."""
     path = target / CHAIN_SPRAWL_BASELINE_REL
     data = _read_json(path)
@@ -998,8 +998,8 @@ def snapshot_fr_findings(target: Path) -> dict[str, list[str]]:
 
 
 def prune_fr_baseline(target: Path) -> tuple[dict | None, list[str]]:
-    """Drop ``projects`` ids that are no longer arrowless definitions and
-    ``findings`` keys that no longer fire. Returns the new baseline (or
+    """Drop ``projects`` ids that are not arrowless definitions and
+    ``findings`` keys that do not fire. Returns the new baseline (or
     ``None`` when unreadable) and the removed entries. Never adds; a station
     with an unreadable PRD is left untouched."""
     data = _read_json(target / FR_BASELINE_REL)
@@ -1086,8 +1086,8 @@ def _fr_baseline_growth(base: dict, head: dict) -> list[tuple[str, str, str]]:
 def record_fr_additions(previous: dict | None, data: dict, head: str) -> list[tuple[str, str, str]]:
     """Record, in ``data["forced"]``, each key ``data`` adds over ``previous`` (the
     file ``scripts/fr_baseline.py`` read) with the run's ``head`` -- the one escape
-    ``fr-baseline-grown`` admits -- and drop a record whose key ``data`` no longer
-    holds, so it cannot admit a later hand re-add. Returns the keys it recorded.
+    ``fr-baseline-grown`` admits -- and drop a record whose key ``data`` does not
+    hold, so it cannot admit a later hand re-add. Returns the keys it recorded.
     No previous file, no record: nothing was added to one, and the detector warns
     that the base lacks it. Pure."""
     if previous is None:
@@ -1166,7 +1166,7 @@ def gather_fr_without_cap(target: Path) -> tuple[Finding, ...]:
 
 def _stale(slug: str, kind: str, key: str) -> Finding:
     what = "`projects` id" if kind == "projects" else "`findings` key"
-    why = "now carries an arrow or is no longer defined" if kind == "projects" else "no longer fires"
+    why = "carries an arrow or is not defined" if kind == "projects" else "does not fire"
     return Finding(
         source=Source.FR_WITHOUT_CAP,
         check="fr-baseline-stale",

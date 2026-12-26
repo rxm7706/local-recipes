@@ -295,7 +295,7 @@ def test_archived_repo_skipped(tmp_path: Path, fleet_flags_on: Path) -> None:
 def test_an_inactive_repo_is_left_out_of_the_run(
     tmp_path: Path, fleet_flags_on: Path
 ) -> None:
-    """Story 35.2 (EGM S54): a repo the inventory no longer lists is not scanned."""
+    """Story 35.2 (EGM S54): a repo the inventory marks inactive is not scanned."""
     _seed_inventory(
         tmp_path,
         extra={

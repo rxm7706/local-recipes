@@ -68,7 +68,7 @@ def test_live_repo_the_cited_file_of_no_convention_stays_cited_by_its_record() -
     assert (repo_root / relpath).is_file(), f"{relpath} moved -- update this row"
     basename = relpath.rsplit("/", 1)[1]
     assert basename in (repo_root / citing).read_text(encoding="utf-8"), (
-        f"{citing} no longer cites {basename} -- restore the citation or update this row"
+        f"{citing} does not cite {basename} -- restore the citation or update this row"
     )
     findings = hygiene.gather(repo_root)
     reported = {f.evidence.get("path") for f in findings if f.check == HygieneFindingKind.ORPHAN_FILE.value}

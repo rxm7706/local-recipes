@@ -4,8 +4,8 @@ and 159.4, STEWRD-CAP-188).
 The recipe factory's tasks moved by header rename from `[feature.local-recipes.tasks]` to `[feature.cfe-tasks.tasks]`,
 the Guild-type ones to `guild-tasks` and the Kedro prototype's to `pyforge-atlas`. Two features composed into one
 environment that define the same task name make `pixi run -e <env> <task>` ambiguous; the same name in two features
-no environment composes together (`atlas-phase` in `cfe-tasks` and `vuln-db`) is allowed. The 15 `wiki-*` tasks
-pointed at a `src/sentinel` that did not have most of their modules and were retired with it.
+no environment composes together (`atlas-phase` in `cfe-tasks` and `vuln-db`) is allowed. No `wiki-*` task
+stands: the tree holds no `src/sentinel` for one to run (steward Story 159.4).
 """
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ def test_no_wiki_task_returns() -> None:
         for task in table
         if task.startswith("wiki-")
     ]
-    assert not tasks, f"the `wiki-*` tasks were retired with src/sentinel (steward Story 159.4): {tasks}"
+    assert not tasks, f"a `wiki-*` task has no src/sentinel to run (steward Story 159.4): {tasks}"
 
 
 def test_the_duplicate_check_sees_two_composed_features_and_not_two_separate_ones() -> None:

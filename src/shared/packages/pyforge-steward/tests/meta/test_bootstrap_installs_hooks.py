@@ -1,4 +1,4 @@
-"""Story 155.3 (STEWRD-CAP-154, amended 2026-11-29): every cloud bootstrap installs the git hooks.
+"""Story 155.3 (STEWRD-CAP-154): every cloud bootstrap installs the git hooks.
 
 The three bootstraps -- Claude Code on the web (``.claude/hooks/session-start.sh``), Cursor Cloud Agents
 (``.cursor/environment.json``) and the GitHub Copilot cloud agent (``.github/workflows/copilot-setup-steps.yml``) --

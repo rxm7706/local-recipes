@@ -19,7 +19,7 @@ Supports:
   `pyforge.steward.ledger_query_dossier_export`, read through `pyforge.core.flags.read_boolean`
   (OpenFeature FILE provider when installed). Resolution:
   (1) a caller's `flag_overrides` dict -- the CLI's repeatable `--flag name=value` (short
-  legacy names map to tree keys); (2) the tree via `read_boolean`; (3) the caller's
+  names map to tree keys); (2) the tree via `read_boolean`; (3) the caller's
   `default_value` when the tree cannot be read. Every optional integration sits behind one
   tree key (`FORMATTER_FLAGS`, `FLAG_POSTGRES_SYNC`); a flag left off produces no write.
 - Work Passports: a deterministic UUIDv5 identity per story (`passport_id`) that

@@ -358,11 +358,12 @@ class Source(StrEnum):
     # render of map.yaml; (b) authored-page-stale -- a kind: authored page's
     # own sources:/verified: frontmatter has fallen behind a named source's
     # git last-touch, or the page body cites a backticked skill/script/path
-    # token that no longer resolves; (c) skill-dir-hygiene -- a stray
-    # non-layout file inside a bmad-*/pyforge-*/skf-* skill directory. All
-    # three WARN-only, fail-open (never FAIL; a missing/invalid docs/map.yaml
-    # degrades to one WARN via degrade_on_exception). See
-    # sources/docs_currency.py for the independence rationale.
+    # token that does not resolve; (c) skill-dir-hygiene -- a stray
+    # non-layout file inside a bmad-*/pyforge-*/skf-* skill directory. A
+    # measured defect of (a) or (b) is FAIL; (c), and a check that could not
+    # measure, is WARN (a missing/invalid docs/map.yaml degrades to one WARN
+    # via degrade_on_exception). See sources/docs_currency.py for the
+    # independence rationale.
     DOCS_CURRENCY = "docs-currency"
     # Story 42.1 (DOCTOR-CAP-81 / DOCTOR-CAP-86): a plan or story file
     # must not repeat a frontmatter key -- PyYAML last-wins and marshal's

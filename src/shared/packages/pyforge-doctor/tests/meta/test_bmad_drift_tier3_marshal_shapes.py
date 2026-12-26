@@ -814,7 +814,7 @@ def test_marshal_ast_scan_covers_expected_segments(tmp_path: Path) -> None:
     _assert_scan_covered(hits, _factory_classify(tmp_path / "repo"))
     collected = {hit.segment for hit in hits}
     missing = sorted(_EXPECTED_MARSHAL_SEGMENTS - collected)
-    assert _EXPECTED_MARSHAL_SEGMENTS <= collected, f"scan no longer sees: {missing}"
+    assert _EXPECTED_MARSHAL_SEGMENTS <= collected, f"scan does not see: {missing}"
 
 
 @pytest.mark.parametrize(

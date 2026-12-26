@@ -300,8 +300,8 @@ def test_findings_evidence_project_key_names_its_own_project_via_public_api(
     tmp_path: Path,
 ) -> None:
     _write_tracked(tmp_path, ALPHA, "## DW-1\nstatus: open\n")  # never-verified, due
-    # DW-FU-11-1: a far-future date is no longer "fresh forever" -- it is a
-    # typo and is now due. Today's own date is the time-invariant fresh
+    # DW-FU-11-1: a far-future date is not "fresh forever" -- it is a
+    # typo and is due. Today's own date is the time-invariant fresh
     # fixture for a public-API test that cannot pin `today`.
     _write_tracked(tmp_path, BETA, f"## DW-1\nverified: {date.today().isoformat()}\n")
 

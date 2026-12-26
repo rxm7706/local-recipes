@@ -135,7 +135,7 @@ extension — a runtime role cannot), `:2` creates `scribe_schema.graph_nodes`,
 `:3` grants DML to `platform_app` behind a role-exists precondition, and `:4`
 back-fills the `stale` column onto a table created by a pre-6.3 driver — `:2`'s
 `CREATE TABLE IF NOT EXISTS` is a no-op against such a table, and the runtime
-role can no longer add the column itself.
+role cannot add the column itself.
 
 Two failure modes the driver names rather than leaking: the relation absent
 (`pyforge-scribe:2` has not run) and the schema unreadable. The second is the

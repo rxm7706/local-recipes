@@ -1,4 +1,4 @@
-"""steward Story 158.1 (STEWRD-CAP-165, amended 2026-11-30; rulings D10, D29 and D40): every tracked MCP
+"""steward Story 158.1 (STEWRD-CAP-165; rulings D10, D29 and D40): every tracked MCP
 config holds to one rule, from one table.
 
 A tracked MCP config stays off a harness until that harness's MCP deny hook is live-verified (D10). No harness's config
@@ -66,7 +66,7 @@ CURSOR_FIELDS = frozenset({"type", "command", "args", "env", "envFile", "url", "
 #: Claude Code's documented .mcp.json server fields (https://docs.claude.com/en/docs/claude-code/mcp).
 CLAUDE_FIELDS = frozenset({"type", "command", "args", "env", "url", "headers"})
 #: Antigravity's documented mcp_config.json server fields (agy 1.5.22's bundled agy-customizations/docs/mcp_servers.md:
-#: a stdio command with args and env, or a Streamable HTTP url, `serverUrl` its legacy key; steward Story 158.2).
+#: a stdio command with args and env, or a Streamable HTTP url, under `url` or `serverUrl`; steward Story 158.2).
 ANTIGRAVITY_FIELDS = frozenset({"command", "args", "env", "url", "serverUrl"})
 #: Story 158.5's answer line (its AC5b): `- <date>: Devin CLI <version> imports the root .mcp.json: yes|no, output ...`.
 _DEVIN_ANSWER_RE = re.compile(

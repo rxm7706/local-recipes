@@ -84,7 +84,7 @@ def test_warden_role_upload_is_accepted_and_enqueued_by_key(client, settings, en
 def test_upload_without_a_csrf_token_is_refused_when_checks_are_enforced(
     settings, enqueued
 ):
-    """No longer csrf-exempt: a cross-site POST on a session cannot enqueue a scan."""
+    """Not csrf-exempt: a cross-site POST on a session cannot enqueue a scan."""
     strict = Client(enforce_csrf_checks=True)
     _authed(strict, settings)
     response = strict.post(UPLOAD_URL, {"manifest": _manifest()})
