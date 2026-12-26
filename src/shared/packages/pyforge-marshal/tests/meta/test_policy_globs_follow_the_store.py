@@ -49,7 +49,12 @@ SKILL_PATH_LINES_OF_OTHER_STATIONS: dict[tuple[str, str], str] = {
     ("steward", ".claude/skills/**"): "steward:S-164.11",
 }
 
-# A glob that matches no tracked file yet, with its reason. Shrinks only.
+_PLANNED = (
+    "a path scribe's Story 69.1 makes (the product pyforge-knowledge-packs); that Story's branch removes the line, "
+    "which otherwise reds as stale"
+)
+
+# A glob that matches no tracked file yet, with its reason. Shrinks, but for a path a planned Story makes.
 NOT_YET_MATCHING: dict[tuple[str, str], str] = {
     ("atlas", "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**"): _TIER3,
     ("atlas", "_bmad/custom/bmad-cis-design-thinking.toml"): _GONE,
@@ -92,7 +97,9 @@ NOT_YET_MATCHING: dict[tuple[str, str], str] = {
     ("mason", "recipes/vc/activate.bat"): _GONE,
     ("mason", "recipes/vc/conda_build_config.yaml"): _GONE,
     ("mason", "recipes/vc/vc_repack.py"): _GONE,
+    ("scribe", ".github/workflows/pyforge-knowledge-packs*"): _PLANNED,
     ("scribe", "_bmad-output/projects/pyforge-scribe/implementation-artifacts/**"): _TIER3,
+    ("scribe", "src/domains/pyforge-knowledge-packs/**"): _PLANNED,
     ("scribe", "src/shared/packages/pyforge-scribe/docs/cli-runbooks.md"): _GONE,
     ("steward", ".agents/skills/export-skill-result-*.json"): _TRANSIENT,
     ("steward", ".claude/hooks/post-tool-call.py"): _GONE,
