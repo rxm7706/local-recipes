@@ -151,7 +151,7 @@ jobs:
     if: |
       needs.detect-recipes.outputs.has_recipes == 'true' &&
       (github.event.inputs.platforms == 'both' || github.event.inputs.platforms == 'osx-64' || github.event.inputs.platforms == '')
-    runs-on: macos-15-large  # x86_64 runner (macOS 15 Intel)
+    runs-on: macos-15-intel  # standard x86_64 runner (4 vCPU, 14 GB)
     strategy:
       fail-fast: false
       matrix:
@@ -321,7 +321,7 @@ jobs:
     if: |
       needs.detect-recipes.outputs.has_recipes == 'true' &&
       (github.event.inputs.platforms == 'both' || github.event.inputs.platforms == 'osx-arm64' || github.event.inputs.platforms == '')
-    runs-on: macos-14  # ARM64 runner
+    runs-on: macos-15  # standard arm64 runner (3 vCPU, 7 GB)
     strategy:
       fail-fast: false
       matrix:

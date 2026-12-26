@@ -629,8 +629,7 @@ Drift — orphaned between stations.
   every time it runs, so nothing tracked can go stale; `--write` records a dated snapshot; a new channel build
   shows on the next run with no dependency change; Level 2 evidence lives in `.steward/` and
   [[pyforge-doctor]] reports evidence older than its threshold; the scheduled matrix returns as a `backlog`
-  story blocked on `.github/actions-policy.toml` (`enabled = false` today) and on pixi reaching the macOS and
-  Windows runners.
+  story blocked on pixi reaching the macOS and Windows runners.
 
   **Validation (proving GIL-free, not only installable).** A `cp314t` build only means a package can be installed
   in a free-threaded environment; whether it keeps the GIL off is decided at import time by each extension module.
@@ -689,8 +688,8 @@ Drift — orphaned between stations.
      regenerated file when its results changed, which keeps one reviewable source of truth in git; or the results
      live in a steward or atlas data store and the tracked file keeps only a summary that points at it.
      **Ruled: operator-run, PR-landed.** `--probe` runs natively on the operator's machine and its dated evidence
-     file lands by an ordinary PR; a scheduled matrix is a later story blocked on `.github/actions-policy.toml`
-     (`enabled = false`) and on pixi reaching the macOS and Windows runners.
+     file lands by an ordinary PR; a scheduled matrix is a later story blocked on pixi reaching the macOS
+     and Windows runners.
   3. **Which environments does Level 2 probe?** The proposed subset is `pyforge-core`, `pyforge-testing-kit`,
      `mcp-host` and `pyforge-guild`; confirm it, or name a different list.
      **Ruled: derived, not declared.** Every environment whose Level 1 solve succeeds on that platform, filtered
@@ -800,8 +799,7 @@ Drift — orphaned between stations.
   `python-3.14.7-h6f66cd8_6_cp314t` with `cffi` and `cryptography` as `cp314t` builds, because that feature pins no
   `python` and nothing in `pixi.toml` pins `python-gil` (in the lock since 2026-08-14; the red-team's D-5 of
   2026-09-02 and Story 44.2 are the prior art); (2) no estate reader keeps per-build `python_abi` data, so the
-  metadata match needed a new scraper — the solve probe subsumes it; (3) `.github/actions-policy.toml` has
-  `enabled = false` and no workflow runs pixi on macOS or Windows, so a scheduled matrix cannot run today;
+  metadata match needed a new scraper — the solve probe subsumes it; (3) no workflow runs pixi on macOS or Windows, so a scheduled matrix cannot run today;
   (4) `detectors-ci` is advisory unless a step is dedicated, and the analogous WARN `pixi-env-matrix-stale`
   source is stale on the day; (5) abi3 packages (`_python_abi3_support` depends on `python-gil`; PEP 803 brings
   `abi3t` only in 3.15) can never run on 3.14t — 35 names in the lock, 6 in `pyforge-guild` — so the ladder gains
