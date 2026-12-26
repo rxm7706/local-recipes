@@ -164,8 +164,8 @@ of `skill`, `scripts`, `mcp-server` and `data`), `path`, `mode` (`A-only`),
 Always a quoted string, in one of three forms:
 
 - `"<station>:<E>.<S>"`: the short station key (`steward`, `mason`, ...) and
-  a Story key, resolved against that station's `sprint-status-ledger.yaml`
-  key prefix `<E>-<S>-`. Never bare: an unquoted `44.10` reads as the
+  a Story key, resolved against the status of entry `<E>.<S>` of that station's
+  initiative. Never bare: an unquoted `44.10` reads as the
   number `44.1`.
 - `"YYYY-MM-DD"`.
 - `"flip"`: the row stays on A until the root of record flips to `foundry`.

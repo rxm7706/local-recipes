@@ -1596,7 +1596,7 @@ vendor installer; the register and the suite:AD-9 roster govern both ends. Nothi
 | Register data | one row per member; columns verdict / wielder / provisioning path / hazards / status; the status cell holds pointer keys (story ids) or `—`, never state words; the `Wired` column is derived from `pipeline-truth --json` (suite:AD-6) |
 | Dependencies | `Deps:` carries only same-station `S-<epic>.<n>` tokens; cross-station order = prose + a `blocked` ledger row + an in-story check (suite:AD-10); the drain order lives in `fleet-drain-queue.yaml` |
 | Surfaces | every story that writes a path ships its `[epic_surfaces]` row in the same PR (suite:AD-11) |
-| State & cross-cutting | every chain amendment is a memlog line on the owning Spec **and** a re-render of that SPEC in the same commit (suite:AD-7); ledgers change only via `sprint_plan.py generate` + scoped `sprint-ledger-sync` (join any wrapped `key: value` pair before sync until marshal 31.4 lands); physical paths with `BMAD_ACTIVE_PROJECT`; advisory findings use `warn` at most |
+| State & cross-cutting | every chain amendment is a memlog line on the owning Spec **and** a re-render of that SPEC in the same commit (suite:AD-7); a Story's status is the `status` of its plan (of its result file where it has no plan): a build moves it as far as `built`, marshal's landing marks it `done`, and a ticket's mark goes through `_bmad/method/scripts/tickets.py`; physical paths with `BMAD_ACTIVE_PROJECT`; advisory findings use `warn` at most |
 | Retirement | a deletion story records the equivalence check it passed (suite:AD-5) and glosses history rather than rewriting it |
 
 ### Stack
@@ -2127,7 +2127,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
+and rolled the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this spine. `updated:` bumped to record that the
 check ran.*
 

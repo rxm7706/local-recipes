@@ -146,7 +146,7 @@ Dream statuses follow `docs/dreams/README.md:71` (`specified` requires a Spec at
 | herald/scribe | four Dream/Spec bodies contradicting their own `status:` (herald Dream+Spec, scribe Dream+Spec "3 of 9 stories" under `realized`/`shipped`) | re-ground the bodies; status unchanged. | § 2.4 D1 for the missing detector. |
 | stB | four steward Dreams whose Realization logs stopped while their epics completed (`local-ocp-hybrid-environment`, `ocp-as-a-portability-profile`, `multi-repo-workspaces`, `platform-fifteen-factors`) + `python-agent-platform` ("no `src/platform/` tree") | append dated entries; status unchanged. | `platform-ci.yml:1243` etc. |
 | stA | `cutover-readiness.md` P1/P2/P3/P7/P13 + § G rows G4/G7/G11 | re-derive per the steward-A report § C5 (P3 **NOT satisfied — 8 of 9 spines have a memlog**, warden's does not; P7 pool 11; P13 4 of 11 ungoverned). | verified this session. |
-| stA-D8 | steward ledger `epic-44..49: backlog` while their stories are `done` | epic rollup defect (also atlas `epic-24`, warden `epic-11`) → folded into 48.1 (§ 2.3 C7). | `sprint-status-ledger.yaml:305-360`. |
+| stA-D8 | steward ledger `epic-44..49: backlog` while their stories are `done` | epic rollup defect (also atlas `epic-24`, warden `epic-11`) → folded into 48.1 (§ 2.3 C7). | steward's ledger, its epic rows. |
 
 ### 2.3 Class C — structural decisions (each needs its own yes)
 
@@ -242,13 +242,13 @@ surfaces everywhere — the exact `spec-surface-check` hazard doctor-B8 names).
 - **48.1 widened**: station-agnostic by construction (`STICKY_STATUSES` has no syncer counterpart for
   *any* project, stB-E4) + the **epic-rollup defect** (Class B, stA-D8) + the `AGENTS.md:49`
   `--repair-feed` instruction still live (stA-D3) + the one-line `scratch-worktree-lifecycle` landing
-  ritual (stB-B8). Marshal's `test_promote_sprint_status_regressions.py:55` pins the bug (mars-A-E3).
+  ritual (stB-B8). Marshal's regression test of the syncer pins the bug (mars-A-E3).
 - **48.2 gains a clause**: ASGI thread-pool sized deliberately (`ANYIO_MAX_THREADS` or equivalent)
   against the same measured Langflow RSS (stA-B14).
 - **48.8 Surface widened** (stA-B13, stB-B9): the four `absorbed-into: spec-python-agent-platform`
   pointers (asgi, db-gpt, enterprise-multi-agent, langflow-django-plugin), steward's own spine
   `ARCHITECTURE-SPINE.md:281,617` (parent pointer + `pap:AD-n` form), mason's
-  `spec-django-accelerator-framework/SPEC.md:11,95` (relay). **`pap:` stays a live prefix** (280
+  `spec-django-accelerator-framework` (relay). **`pap:` stays a live prefix** (280
   sites / 60 files / 4 stations; `ad_citation_check.py:123-124` special-cases it).
 - **New 48.9 — OIDC default profile** (stB-B1): Keycloak in-cluster deployed by the Foundry chart
   (state in the existing PostgreSQL → not a lock breach), `COMPONENT_OIDC_*` seam stays the BYO
@@ -346,8 +346,8 @@ adopted" to "adopted at fixture grade (`django-atlas/board.py:17-20`, 5-row fixt
 imports zero steward modules."
 
 **C16 — atlas MinIO reconcile (atlas-B6).** Re-point DW-H1's object-storage half at the infra-kinds
-answer (RWX volume / RWX-capable storage class); edit `spec-wagtail-corporate-brain/SPEC.md:24,135,137`
-and `spec-pyforge-atlas/SPEC.md:571`. Do not re-open the Never (re-affirmed 2026-09-05).
+answer (RWX volume / RWX-capable storage class); edit `spec-wagtail-corporate-brain`
+and `spec-pyforge-atlas`. Do not re-open the Never (re-affirmed 2026-09-05).
 
 **C17 — steward-A residue: `developer-machine-bootstrap` proof → a dedicated CI lane against
 `python-foundry` after 44.3 (stA-B4)**, not podman-in-podman against a repo 44.10 archives.
@@ -388,7 +388,7 @@ and `spec-pyforge-atlas/SPEC.md:571`. Do not re-open the Never (re-affirmed 2026
 
 ## 4. Apply order (after approval — sequential, one station at a time)
 
-No `sprint-ledger-sync` on steward until 48.1 lands; new steward keys are minted with `sprint_plan.py
+No status sync on steward until 48.1 lands; new steward keys are minted with `sprint_plan.py
 generate --set`.
 
 1. **steward** (currently switched): Class A/B steward rows; Epic 48 additions (C7); Epic 49 index
@@ -435,7 +435,7 @@ dropped anywhere (checked key-by-key against `main`).
 | herald / scribe / guild | herald **Epic 19 "Herald in effect"** (19.1 webhook routes on the station seam; 19.2 one real ship, `blocked` foundry-side; 19.3 deck-QA gets a caller; 19.4 one real pptx deck); `DW-FU-15-1` + `DW-14-2-1` resolved; scribe **Epic 8** (8.1 the compile gets an estate-owned trigger — not a GitHub workflow, per `docs/cli-runbooks.md`); Charter memlog: `guild` question surfaced + closed, **Guildhall-referent question minted**, CAP-4 cross-walk ruling; `pyforge-charter` Dream `pitched → specified`; `scribe-mines-raw-session-transcripts` → `realized` | herald +6, scribe +3 |
 
 Ledger shape: the generator had rewritten six twins into its grouped form with six metadata keys (none
-existed at `main`); the lead re-rendered all eight through `promote_sprint_status.render` (canonical
+existed at `main`); the lead re-rendered all eight through the syncer's own renderer (canonical
 header + sorted keys) — parity vs `main`: **+90 keys, 0 removed, 0 changed**; `ledger-regression` and
 `story-status` green. Spec-surface: scoped baselines stamped for doctor's `spec-sibling-dreams-drift`
 (surface gained its test file) and the two new doctor Specs, and for mason's

@@ -27,7 +27,7 @@ and added AF-5..AF-9 — recorded inline below.
 
 | # | Finding | Evidence | Action → owner |
 |---|---|---|---|
-| AF-1 | Ledger epic rollup keys stale: `epic-5/6/7: backlog` with stories 2/2, 3/3, 5/5 done; `epic-8: backlog` despite 1/5 done (`in-progress` exists in the fleet vocabulary) | ledger + Tier-3 feed; cross-check 2026-08-10 | **Fixed this landing**: Tier-3 keys 5/6/7 → `done`, 8 → `in-progress`, then `sprint-ledger-sync` |
+| AF-1 | Ledger epic rollup keys stale: `epic-5/6/7: backlog` with stories 2/2, 3/3, 5/5 done; `epic-8: backlog` despite 1/5 done (`in-progress` exists in the fleet vocabulary) | ledger + Tier-3 feed; cross-check 2026-08-10 | **Fixed this landing**: Tier-3 keys 5/6/7 → `done`, 8 → `in-progress`, then synced to the tracked ledger |
 | AF-2 | tickets.toml `**Status:**` lines: only 15 of 33 stories carry the field (E5–E8), 10 were false; E1–E4's 18 stories cannot express status at all in the file that claims `epics_role: canonical` | grep at HEAD: 14 backlog / 1 done vs 29 done in ledger | **10 corrected this landing** (5.2, 6.1-6.3, 7.1-7.5, 8.1); systemic fix (derive or drop the field) → correct-course at steward re-plan |
 | AF-3 | Epic 8 presumes machinery no story builds (schedule trigger + candidate enumeration) | `tickets.toml:657-658`; no producer story; frozen 8-1 spec defers nothing for the batch premise | Epic-8 preamble note **landed**; producer-story decision → `bmad-agent-po` |
 | AF-4 | Stale Tier-3 `blocked` record for 8-2 predates the AD-5 amendment (blocks on the retired time-based guard) | `implementation-artifacts/bmad-dev-auto-result-8-2-zero-loop-guarantee.md` | Restart hazard: clear/annotate at loop-home preflight; file left untouched (true record of its moment) |

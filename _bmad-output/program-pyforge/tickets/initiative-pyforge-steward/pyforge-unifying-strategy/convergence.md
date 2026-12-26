@@ -47,7 +47,7 @@ Recorded here because acceptance criteria must not be written against a false pr
 1. **Lane 1 / the Guildhall is Marshal's, not Herald's.** Herald's own Spec makes this an explicit
    non-goal: *"Owning the console. The Guildhall is Marshal's ([[factory-console]]); Herald
    supplies its conviction and its look, not its machinery"*
-   (`specs/spec-pyforge-herald/SPEC.md:137`). The live Guildhall is Marshal's static
+   (`spec-pyforge-herald`, Non-goals). The live Guildhall is Marshal's static
    `docs/dashboard/` (`spec-factory-console`, `shipped`). Herald's own web surface is a shipped
    **React + Vite** app at `src/shared/packages/pyforge-herald/web/` (Epic 7 `done`) — not a CMS.
    Any Wagtail Lane 1 work therefore lands against **Marshal's** console ownership.

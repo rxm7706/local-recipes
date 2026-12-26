@@ -141,7 +141,7 @@ is an inference, not a verified fact — § 6 Q1.
 
 | Member | Class | Verdict / wielder | Provisioning |
 |---|---|---|---|
-| bmad-method 6.12.0 | installer-tree | substrate, all stations | `steward upgrade bmad-core` |
+| bmad-method (an earlier build) | installer-tree | substrate, all stations | `steward upgrade bmad-core` |
 | bmad-loop 0.11.1 | runner-home | marshal wraps, never absorbs | `marshal init <slug>` (runner report-only in steward) |
 | bmad-module-skill-forge 2.1.0 | own-installer | all stations (16 `skf-*`) | its own installer; `--module skf` refused |
 | bmad-creative-intelligence-suite 0.3.2 | module | herald, scribe | `steward provision --module cis` |

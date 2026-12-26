@@ -23,7 +23,7 @@ without rediscovering the whole inbox.
 
 **Method.** Live join on `origin/main` at `b13856d281` (#1379): Dream frontmatter,
 the initiative ticket `status:` / `open_questions:`, each station's `tickets.toml` +
-`sprint-status-ledger.yaml`, `DEFERRED_SPECS` in `pyforge.doctor.sources.board`,
+status ledger, `DEFERRED_SPECS` in `pyforge.doctor.sources.board`,
 `docs/intake/`, legacy `docs/specs/` (`bmad_drift_check.py --specs`), scribe
 `later-caps.md`, and the tracked deferred-work ledgers. No blocked ledger key was
 flipped. No intake tree was archived here — that is doctor Story 23.4.

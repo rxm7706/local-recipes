@@ -1827,7 +1827,7 @@ mybmad-dashboard end users (it stays an opt-in local view).
 `bmad-os-changelog` for the notes and the manticore studio for the video; the studio sits outside
 the repo, renders from the deck's speaker notes, and the `.mp4` never enters git.
 
-**UJ-2 — The operator processes bmad-method 6.13.0.** Doctor's drift check warns; the operator
+**UJ-2 — The operator processes a new `bmad-method` release.** Doctor's drift check warns; the operator
 opens `release-cadence.md`, runs the steward pre-flight, applies, proves landed, hands Marshal the
 era round, hands Mason the recipe refresh, flips statuses — nothing improvised, every step owned.
 
@@ -1943,8 +1943,9 @@ STEWRD-CAP-12), steward 14.9 (core-upgrade CAP-9).
   STEWRD-CAP-191.)*
 - **History is glossed, not rewritten.** Decks, `docs/specs/`, `pixi.toml` comments keep old names
   with a gloss; live docs and code lead with live names.
-- **Ledgers and paths.** Physical-path writes with `BMAD_ACTIVE_PROJECT`; ledgers change only via
-  `sprint_plan.py generate` + a scoped `sprint-ledger-sync`.
+- **Statuses and paths.** Physical-path writes with `BMAD_ACTIVE_PROJECT`; a Story's status is the `status` of
+  its plan (of its result file where it has no plan): a build moves it as far as `built`, marshal's landing marks it
+  `done`, and a ticket's mark goes through `_bmad/method/scripts/tickets.py`.
 - **Outward acts need a go.** Upstream PRs, new repos, budget-spending trials.
 
 ### 5. Non-Goals (Explicit)
@@ -2238,7 +2239,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
+and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
 check ran.*
 

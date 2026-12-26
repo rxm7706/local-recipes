@@ -64,7 +64,7 @@ live hazard:
 | 3.1 | PRD conflicts | Done | None. No FR added; the realization gate is a definition-of-done discipline, not a requirement. § 14 gains a dated paragraph (precedent). |
 | 3.2 | Architecture conflicts | Done | None to the canopy/foundry/suite spines. Story 49.1's verified column is a Spec shape, not an AD. If the operator homes the gate on `hub:`, that Spec's own spine carries it. |
 | 3.3 | UI/UX conflicts | N/A | None. |
-| 3.4 | Other artifacts | Done | `scripts/promote_sprint_status.py` + its regression test (48.1); `AGENTS.md:49` via `bmad-project-context` refresh (48.1, managed block); `marshal-policy.toml [epic_surfaces]` "48"/"49"; deferred-work ledger dispositions; `sprint-status-ledger.yaml` **via `sprint_plan.py generate` only — never via sync until 48.1 lands**. |
+| 3.4 | Other artifacts | Done | the status syncer script + its regression test (48.1); `AGENTS.md:49` via `bmad-project-context` refresh (48.1, managed block); `marshal-policy.toml [epic_surfaces]` "48"/"49"; deferred-work ledger dispositions; the Story keys **via `sprint_plan.py generate` only — never via sync until 48.1 lands**. |
 | 4.1 | Option 1 Direct adjustment | Done | **Chosen.** Additive: two epics, one constraint amendment, one residual block, two factual floor fixes. |
 | 4.2 | Option 2 Rollback | Done | Rejected. Nothing shipped is wrong; it is unexercised. |
 | 4.3 | Option 3 MVP review | Done | Rejected. No scope reduction; the opposite — effect becomes part of scope. |
@@ -93,8 +93,8 @@ behind `done` today.
 **Why not fold the six CAPs into 44.2 or the existing epics.** Those epics are `done`. Reopening
 shipped epics for effect work would say the mechanism was wrong; it was not. Effect is new work.
 
-**Effort / risk.** 48.1 S (two guards + a test; the regression test at
-`test_promote_sprint_status_regressions.py:55` pins the bug and is rewritten). 48.2–48.6 M each
+**Effort / risk.** 48.1 S (two guards + a test; marshal's regression test
+of the syncer pins the bug and is rewritten). 48.2–48.6 M each
 (real platform work; 48.6 is a decision story — R-22's own text says "or delete the pillar"). 48.7
 S (mechanical, scoped by satellite range). 48.8 M (copy `pap:CAP-*` text, retarget Epics 10–12,
 supersede the parent — never renaming the pixi env). 49.1 S (docs), 49.2 S (a doctor source
@@ -252,10 +252,10 @@ ruling. Record: `sprint-change-proposal-2026-09-09-currency-review.md`."
 list + `src/platform/**`, `src/shared/packages/django-*/**`, `src/shared/packages/pyforge-marshal/**`,
 `src/shared/packages/pyforge-doctor/**`, `src/shared/packages/pyforge-scribe/**`.
 
-### 4.8 `sprint-status-ledger.yaml`
+### 4.8 Ledger keys
 
 Sixteen story keys + `epic-48`, `epic-49`, two retrospectives, all `backlog` — minted by
-`sprint_plan.py generate` (safe: sticky since `f527e526f0`). **Do not run `sprint-ledger-sync` in
+`sprint_plan.py generate` (safe: sticky since `f527e526f0`). **Do not run a status sync in
 any form until 48.1 lands**; the feed will lag the twin by these keys and that is correct.
 
 ### 4.9 `AGENTS.md:49`
@@ -301,7 +301,7 @@ Unifying now, re-home later; `single-spec-merge-timing` = now, before any 44.x f
 - `deferred-work-ledger.md` — `DW-RT-2026-09-02-2..6` `open → promoted` (→ 48.2–48.6);
   `DW-CC-2026-09-04-1` `open → resolved`.
 - `marshal-policy.toml` — `[epic_surfaces]` "48", "49".
-- `sprint-status-ledger.yaml` — 16 story keys + `epic-48`, `epic-49` + retrospectives via
+- Ledger — 16 story keys + `epic-48`, `epic-49` + retrospectives via
   `sprint_plan.py generate`; **no sync run** (see below).
 - `AGENTS.md:49` — **not** applied here; it is Story 48.1's task through `bmad-project-context`.
 - `implementation-readiness-report-2026-09-09-currency-review.md` — stamped by

@@ -133,4 +133,4 @@ No MUST-FIX that would keep the Spec at `draft`. `lane1-serves-dw-h3` was
 
 Story 18.1 (`django-pyforge` chrome) is the first dispatchable story. S-32.1 may
 run in parallel. S-26.3 and S-27.1 wait on the operator. Scorecard draft is not
-a Canopy story. STEWRD-CAP-18 keys are in each station's `sprint-status-ledger.yaml`.
+a Canopy story. STEWRD-CAP-18 keys are in each station's ledger.

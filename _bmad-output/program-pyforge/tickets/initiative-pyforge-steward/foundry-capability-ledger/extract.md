@@ -25,7 +25,8 @@ This Spec uses the second flow.
 
 A Spec is in the inventory when its initiative ticket sits at
 
-- `docs/governance/spec-<slug>/SPEC.md`,
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/initiative-pyforge-<station>.md`
+  (the guild's, which holds the governance Specs, is `initiative-pyforge-guild/initiative-pyforge-guild.md`),
 
 and is live: its frontmatter `status:` reads `ready` or `in-progress` (a
 trailing `# comment` is ignored, so `status: ready   # note` is `ready`).

@@ -223,6 +223,6 @@ today.
 - Dream `docs/dreams/platform-datastores-consumed-not-self-hosted.md`:
   Realization-log entry, `status: dreamt` → `specified` (§4.2).
 - `tickets.toml`: Epic 51 minted, Stories 51.1-51.3 (§4.3).
-- `sprint-status-ledger.yaml`: `51-1-...`, `51-2-...`, `51-3-...` minted
+- Ledger: `51-1-...`, `51-2-...`, `51-3-...` minted
   `backlog`.
 - Spec-surface baseline re-stamped scoped to the specs whose sources changed.

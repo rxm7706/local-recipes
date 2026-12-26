@@ -120,8 +120,7 @@ Epic 14/15 relays). Both are ambient, warn-only; nothing acts on them without an
 
    **Verified pass (6.12 era, 2026-09-06/09):** owner **steward** |
    memlog `(event)` lines on `spec-bmad-method-core-upgrade`, `spec-bmad-suite-lifecycle`, and
-   station relay Specs; ledger sync via `pixi run -e local-recipes sprint-ledger-sync -- --project
-   pyforge-steward` | exit **0** |
+   station relay Specs; that day's status sync for steward | exit **0** |
    evidence: core-upgrade memlog events 2026-09-06 (STEWRD-CAP-6..9 land); **note:** core-upgrade stays
    `in-progress` until the *next* release applies with zero hand recoveries (AD-7) — this step does
    not flip it on the 6.12 apply alone.

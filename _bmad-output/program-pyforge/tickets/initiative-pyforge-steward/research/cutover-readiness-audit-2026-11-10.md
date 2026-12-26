@@ -24,7 +24,7 @@ scratch and no longer exist.
 
 **Verdict: NOT READY.** The Spec does not describe the code in several load-bearing places, the cutover machinery contradicts its own Spec, and the capability ledger cannot be trusted as a routing map.
 
-Path prefixes: `R/` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/`; `P/` = `R/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`; `SPEC` = `P/specs/spec-pyforge-steward/SPEC.md`; `S/` = `R/src/shared/packages/pyforge-steward/src/pyforge/steward/`; `T/` = `R/src/shared/packages/pyforge-steward/tests/`.
+Path prefixes: `R/` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/`; `P/` = `R/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`; `SPEC` = steward's Spec, `P/initiative-pyforge-steward.md`; `S/` = `R/src/shared/packages/pyforge-steward/src/pyforge/steward/`; `T/` = `R/src/shared/packages/pyforge-steward/tests/`.
 
 ### MUST REFRESH (blocks cutover)
 
@@ -174,7 +174,7 @@ Measured by the session that ran the nine audits, at A `82a2b18828` and B `origi
   `docs/foundry/manifest.*`. `story-status` audits 1,690 stories and checks none ("no run record").
 - `fleet-picture`: 1,690 of 1,720 stories done, 14 blocked; every loop home 380 to 514 commits behind
   `origin/main`; bmad-loop 0.12.0 installed against 0.13.2 upstream (marshal caps `<0.13`);
-  bmad-method 6.12.2 against 6.12.4.
+  an earlier `bmad-method` build installed, behind its upstream.
 - CI on `82a2b188`: station tests, lint and types, detectors and Pages all succeeded.
 
 ### Faults shared by every station Spec

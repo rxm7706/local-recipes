@@ -23,7 +23,7 @@ STEWRD-CAP-18 hook stories `done`) and Dream Grounding dated 2026-08-25 already 
 Type: **misunderstanding of remaining scope** after implementation — not a new product, not a
 rollback.
 
-Evidence: steward `sprint-status-ledger.yaml` 18–32 `done`; peer ledgers (warden 9.1–9.3, mason
+Evidence: steward's ledger 18–32 `done`; peer ledgers (warden 9.1–9.3, mason
 10-1, marshal 26-1, atlas 18-1, doctor 17-1, herald 16-1, scribe 4-1); Dream Grounding drain +
 CRC blocks; `spec-12-1-…-verification-2026-08-25.md`; architecture spine paradigm `modular
 monolith`.
