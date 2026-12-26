@@ -158,7 +158,8 @@ All P0. Story 70.1 shows each one failing.
 | A line or an invariant left out of `gates/lines.toml` | A script compares the list with the PRD it names, in the release workflow and before the tag; a test marked with a line the list does not hold fails the gate |
 | A risk left out of `gates/risks.toml` | The same script, against this register |
 | A risk of score 6 or more that names no test and no record | It counts as open |
-| A lane that collects no test, or that no job runs | The gate, and the workflow script |
+| A test lane that collects no test, or a lane no job runs | The gate, and the workflow script |
+| A vulnerability scan given an empty or partial list | The export must hold every package the built metadata names |
 | A sandbox that confines nothing | A planted command that opens a socket, and one that starts a process, each fail the gate |
 | A product workflow that never ran, so `gh pr checks` reads green | The Story names the jobs, and each is listed as pass |
 | A record anyone wrote with `result: pass` | The author of the record's last commit |
@@ -284,7 +285,8 @@ a record with its commit, date, steps and result. These rules are the workbench 
   PyPI; tag equals version.
 - Scans: `bandit` over `src/` reports no finding of medium severity or higher, and `pip-audit` reports no known
   vulnerability in the runtime dependencies exported from the folder's lock as a requirements file, or a waiver names
-  it. `pip-audit` reads an advisory service, so it is a lane of its own and no test step.
+  it. The export holds every package the built metadata names, or the gate fails. `pip-audit` reads an advisory service,
+  so it is a lane of its own and no test step.
 - Licences: each runtime dependency's installed metadata names MIT, BSD-2-Clause, BSD-3-Clause or Apache-2.0.
 
 **Entry to build an epic:** its fixtures are named in its Stories. **Exit:** its rows above pass and each new test was

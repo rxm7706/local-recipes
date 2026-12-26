@@ -17,9 +17,9 @@ hand, 70.4 writes the folder's README and 70.3 is the publication. Something new
 operator says otherwise.
 
 The operator approved 34 Stories at commit `fa404ab4` (ruling 43 in the product's Dream). After that the operator had
-a list of gaps fixed before building (ruling 45): 16 of those Stories changed and Story 70.4 is new. All 17 read
+a list of gaps fixed before building (ruling 45): 18 of those Stories changed and Story 70.4 is new. All 19 read
 `refined: false` and wait for approval; nothing of release Keep is dispatched before it. Releases Show, Prove and Share
-are not approved: each is revisited first. Before a session dispatches, it reads the seven lines of the page's level 1
+are not approved: each is revisited first. Before a session dispatches, it reads every line of the page's level 1
 again. A Story whose wording has moved since its approval needs a new one.
 
 ## The first Story
@@ -58,7 +58,7 @@ Each act is owed before its Story closes.
 
 ## Open questions
 
-One thing of the operator's stops the building of release Keep: the approval of the 17 Stories above. Story 70.3, the
+One thing of the operator's stops the building of release Keep: the approval of the 19 Stories above. Story 70.3, the
 publication, waits also on the name search and the PyPI project, listed above among the acts. Rulings 36 to 45 answered
 the rest on 2026-12-25; ruling 42 approved the Dream, the research, the press release and the naming study as
 they stood.
@@ -101,6 +101,7 @@ The page's level 1, line 7, asks each to be named.
   None shows a failing test first.
 - Story 70.2 writes the rehearsal record after the gate's Story: only `gate-release`, which runs at publication,
   reads it.
+- A trial record is the builder's: the gate checks that it stands and passes, not who wrote it or when.
 - A signed record is checked by the author of its commit. An agent session on the maintainer's machine commits under the
   same name, so the check cannot tell the two apart (test design, *Quality gates*).
 - The gate holds release Keep's invariants alone: INV-3, INV-11 and the second half of INV-2 cannot hold before a

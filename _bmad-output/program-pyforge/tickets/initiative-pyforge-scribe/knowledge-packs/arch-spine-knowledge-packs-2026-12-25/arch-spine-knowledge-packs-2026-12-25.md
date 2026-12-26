@@ -30,7 +30,7 @@ agents load as skills, holds each pack to one standard, and fails a pull request
 the versions a pack was verified against. Nothing of it is built. This document fixes what several epics share, so
 that each epic can be built by itself. It fixes little else.
 
-The **PRD** is [version 1.7.0](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md); its invariants
+The **PRD** is [version 1.7.1](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md); its invariants
 are cited as INV-1 to INV-18, its epics as `E01` to `E13` and its releases as Keep, Show, Prove and Share. "Ruling
 19" means number 19 of the [Dream's](../../../../../../docs/dreams/knowledge-packs.md) operator rulings. T2 to T5 are
 the research digests, as the PRD cites them. A decision of this document is headed and cited `knowledge-packs:AD-n`,
