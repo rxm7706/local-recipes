@@ -14,7 +14,7 @@ evidence:
   - '.claude/skills/bmad-retrospective/scripts/git_evidence.py --range 34cec70dd2..HEAD --stories 74.1,74.2 (14 commits, 1363 files on the branch, 70 doctor-named files; subjects name 74.1 in 7f7282a814 and 49cd2fd582, 74.2 in 7f7282a814 only)'
   - 'spec-74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture.md and spec-74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire.md (intent, ACs, I/O matrices, Spec Change Logs)'
   - 'initiative-pyforge-doctor.md CAP-101 and CAP-84 (amended 2026-11-28), the CAP-101 Constraint and Assumption; .memlog.md lines 1058-1098'
-  - 'tickets.toml § Epic 74; sprint-status-ledger.yaml rows 215, 216, 368, 369; docs/dreams/pyforge-doctor.md, the 2026-11-28 entry (line 932)'
+  - 'tickets.toml § Epic 74; the tracked ledger, rows 215, 216, 368, 369; docs/dreams/pyforge-doctor.md, the 2026-11-28 entry (line 932)'
   - 'commit message of 34c1da6b84 (the six-reviewer independent adversarial review and its fixes); the reviewers'' own reports are not in the repository'
   - 'retro-time runs on the close-out working tree: deck-currency source exit 0 (OK row); deck-currency unit + generator-trust meta tests 37 passed; pyforge-doctor-test exit 0 (2807 passed); pyforge-doctor-live-test exit 1 (1 failed, 1540 passed); docs-currency-check exit 2 (three docs-currency-generated-stale FAILs); a scratch-repo probe of git 2.53.0 and core.fsmonitor'
 ---
@@ -153,7 +153,7 @@ dispatched); no session logs. Process analysis is limited to what the commits, c
   after the recorded green run: Wave 4's narration, and the review follow-up's own workflow edit. The authored-page
   check is also blind to sources moved but not yet committed (above). Re-run `docs-currency-check` on the final
   committed tree of every round, the follow-up included.
-- **A close-out has two halves.** `sprint-ledger-sync` moves the ledger and nothing moves `tickets.toml`'s `**Status:**`
+- **A close-out has two halves.** The ledger sync moves the ledger and nothing moves `tickets.toml`'s `**Status:**`
   lines. The live-tree test from Story 41.2 catches the mismatch, but only when the live half runs after the flip.
 - **Waves leave thin attribution.** Commit subjects name 74.1 and 74.2 only in 7f7282a814 and 49cd2fd582. Doctor's
   later edits ride integration and review-fix commits (dae92ea079, 34c1da6b84) whose subjects name no Doctor story,
@@ -215,8 +215,7 @@ Headless run: no transition was written.
    item 5).
 2. **Flip `tickets.toml` Story 74.1 and Story 74.2 `**Status:**` lines from `backlog` to `done`** (fix now, blocking).
    Owner: Doctor, in the close-out. Then confirm `pyforge-doctor-live-test` exits 0.
-3. **Move `epic-74-retrospective` from `optional` to `done`** through the Tier-3 feed, then
-   `pixi run -e pyforge-guild sprint-ledger-sync -- --project doctor`, then `story-status-check`. Owner: Doctor, in
+3. **Move `epic-74-retrospective` from `optional` to `done`**, then run `story-status-check`. Owner: Doctor, in
    the close-out. This retro wrote no ledger, by its brief.
 4. **Mint a Doctor story for `cli_bridge.run_git` git hygiene** (defer; a fix to repo tooling needs its own Story
    first: AGENTS.md § Behavioural guidelines 3; a Dream entry, then the Story under the owning Doctor CAP). Owner:
@@ -262,7 +261,7 @@ retrospective (it resumes from this file) or an operator decision moves it.
 ## Assumptions
 
 - The epic was selected by invocation (`-H epic 74`, project `pyforge-doctor`). `detect-epic --epic 74` ran read-only
-  against the tracked `sprint-status-ledger.yaml`; the Tier-3 feed is a symlink into the primary checkout and was not
+  against the tracked ledger; the Tier-3 feed is a symlink into the primary checkout and was not
   used. Result: `story_count: 2`, `pending_stories: []`, `retro_status: optional`.
 - The evidence is the close-out working tree, uncommitted at retro time (ledger flips, story statuses, the initiative ticket
   render, memlog 1097-1098), alongside other stations' in-flight edits. HEAD-only claims are marked as such above.

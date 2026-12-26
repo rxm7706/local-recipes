@@ -61,7 +61,7 @@ the lock spans more than one environment.
 - `extract/lockfiles.py` — environment-scoped package selection + warnings + `conda_source` parsing.
 - `extract/__init__.py` + `cli.py` — wire flags through `extractor_for` / `_run_scan`.
 - fixtures + unit/integration tests — cover I/O matrix and WARDEN-CAP-18 oracle against root `pixi.lock`.
-- `sprint-status-ledger.yaml` — promote story 12.2 to `done`.
+- the sprint ledger — promote story 12.2 to `done`.
 
 **Acceptance Criteria:**
 - Given a multi-environment `pixi.lock`, when the extractor is constructed with `environment` and `platform` and driven by `--pixi-environment` / `--pixi-platform`, then scanning root `pixi.lock` scoped to `python-agent-platform` / `linux-64` yields the same set as that environment's `packages.linux-64` list (count, names, versions) with no other environment's exclusive packages.

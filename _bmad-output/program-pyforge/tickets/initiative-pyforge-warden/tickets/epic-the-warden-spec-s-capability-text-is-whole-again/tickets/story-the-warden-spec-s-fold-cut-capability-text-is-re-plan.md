@@ -23,7 +23,7 @@ context:
 **Problem:** The 2026-09-17 warden fold (`548e907247`) rendered multi-line intent and success bullets as their first source line only (10 cut intent/success bullets rejoined, and the intent/success bullets the fold dropped from WARDEN-CAP-13..WARDEN-CAP-17 added back from the source). A PRD arrow pointing at such a block says less than the Spec once did.
 
 **Approach:**
-- **Memlog first.** A `correction` entry names the fold, the source (`git show 548e907247^:<absorbed Spec>/SPEC.md`; the source memlog's `(capability)` entries where the initiative ticket carried none) and the counts.
+- **Memlog first.** A `correction` entry names the fold, the source (each absorbed Spec's own file at `548e907247^`; the source memlog's `(capability)` entries where the initiative ticket carried none) and the counts.
 - **No CAP minted; no PRD requirement changes.**
 
 Ledger key: `20-1-the-warden-spec-s-fold-cut-capability-text-is-restored`.

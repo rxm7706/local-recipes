@@ -24,7 +24,7 @@ inputDocuments:
 **PRD Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md`
 **ADR Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md`
 
-**Scope note:** pyforge-warden's v1 core (FR1-FR40, 6 epics, 31 stories) plus five post-v1 epics (7-11, 12 more stories) are already `done` in `sprint-status-ledger.yaml` — this is a **retrospective hardening test design** over a shipped, dogfooded system (64 existing test files under `src/shared/packages/pyforge-warden/tests/`), not a pre-implementation gate. "Blockers" below are backlog-worthy CI/process gaps, not build-blocking dependencies. Epic 11 (advisory lenses; stories 11.1/11.2) is the one epic still `blocked`/`backlog`.
+**Scope note:** pyforge-warden's v1 core (FR1-FR40, 6 epics, 31 stories) plus five post-v1 epics (7-11, 12 more stories) are already `done` — this is a **retrospective hardening test design** over a shipped, dogfooded system (64 existing test files under `src/shared/packages/pyforge-warden/tests/`), not a pre-implementation gate. "Blockers" below are backlog-worthy CI/process gaps, not build-blocking dependencies. Epic 11 (advisory lenses; stories 11.1/11.2) is the one epic still `blocked`/`backlog`.
 
 ---
 
@@ -267,7 +267,7 @@ inputDocuments:
 
 1. The waiver/baseline integrity boundary is git + CODEOWNERS (architecture's own "Resolved v1 assumptions") — the tool never authenticates authorship at runtime.
 2. Coverage-floor gating (`--fail-under-coverage`) defaults OFF in v1; this test design does not treat coverage-floor enforcement as a P0 gate.
-3. This is a retrospective/hardening test design over an already-shipped 43-story system (`sprint-status-ledger.yaml`, 2026-09-06) — "blockers" are CI/process gaps, not pre-implementation dependencies.
+3. This is a retrospective/hardening test design over an already-shipped 43-story system (2026-09-06) — "blockers" are CI/process gaps, not pre-implementation dependencies.
 
 #### Dependencies
 

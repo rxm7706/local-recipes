@@ -52,7 +52,7 @@ Type / Effort / Deps: fix / L / —.
 
 27 rows: 12 medium, 15 low.
 
-- `DW-FU-12-4` (medium) — Both surface matchers (`chain.py::_glob_to_re` and `scripts/spec_surface_check.py::glob_to_re`) read a glob-less trailing-slash entry (`dir/`) as that directory's subtree, so `spec-pyforge-marshal/SPEC.md:106`'s `.claude/skills/conda-forge-expert/tests/meta/` governs what it names; every Spec whose governed set grows is reconciled (memlog) and scoped-stamped in the same change.
+- `DW-FU-12-4` (medium) — Both surface matchers (`chain.py::_glob_to_re` and `scripts/spec_surface_check.py::glob_to_re`) read a glob-less trailing-slash entry (`dir/`) as that directory's subtree, so the marshal Spec's surface entry `.claude/skills/conda-forge-expert/tests/meta/` governs what it names; every Spec whose governed set grows is reconciled (memlog) and scoped-stamped in the same change.
 - `DW-12-5-3` (medium) — Every baseline write path (scoped and full stamp) holds the sidecar flock across read, merge and atomic replace, pinned by a two-process test that neither drops the other's entries; two worktrees write two files that git merges, which no lock spans, and the module docstring says so.
 - `DW-FU-6-6-6` (medium) — `_spec_entry` reads a scalar `covers-dreams:` as a one-item list and reports any other non-list value as a named WARN, never iterating a string character by character.
 - `DW-FU-6-6-7` (medium) — `gather_spec_surface` resolves the repository top level and, when `target` is a subdirectory, emits one `spec-surface-unevaluable` WARN naming both paths instead of a storm of `ungoverned` FAILs.

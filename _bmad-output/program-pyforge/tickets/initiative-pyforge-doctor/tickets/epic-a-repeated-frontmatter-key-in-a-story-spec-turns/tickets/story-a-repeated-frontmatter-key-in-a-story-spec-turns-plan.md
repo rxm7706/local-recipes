@@ -116,7 +116,7 @@ The source tests build real temporary git repositories with tracked specs, as
 **Never:**
 - Never edit a story spec to clear a finding here; the cleanup is marshal Story 96.1's.
 - Never change `_frontmatter_parse_text`, `_frontmatter_parse` or any existing source's verdict.
-- Never hand-edit a generated docs page, an initiative ticket or a `sprint-status-ledger.yaml`.
+- Never hand-edit a generated docs page or an initiative ticket.
 
 **Residual risk:**
 - A story spec that `git ls-files` cannot see (a Tier-3 draft) is not read. It is checked once it is promoted into

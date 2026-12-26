@@ -300,8 +300,7 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
   resolution lands in a row's window. Resolve everything in the merge commit itself:
   - an append-only file (a `.memlog.md`, a Dream, a `tickets.toml`, a deferred-work ledger, `docs/map.yaml`'s rows) keeps
     both sides' entries, `main`'s first;
-  - a generated file is regenerated, never merged by hand: each `sprint-status-ledger.yaml` by
-    `pixi run --frozen -e pyforge-guild sprint-ledger-sync -- --project <station>`, each station's
+  - a generated file is regenerated, never merged by hand: each station's sprint ledger by its sync task, each station's
     `test-architecture.md` by `pixi run --frozen -e pyforge-guild tea-playwright-all`, and
     `docs/reference/roadmap.md` by `pixi run --frozen -e pyforge-guild docs-roadmap`, which also re-stamps its
     `docs/map.yaml` row;
@@ -601,7 +600,7 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
 - 2026-11-30: the seventh look at `a68f8a10f1` (M-g). Merging `main` into the branch before this story's preparatory
   commit was stated only in the gitignored gap analysis, with no resolution method. A Boundaries bullet now names the
   timing and the method: append-only files keep both sides' entries, `main`'s first; generated files are regenerated
-  (`sprint-ledger-sync`, `tea-playwright-all`, `docs-roadmap`); the spec-surface baseline takes `main`'s side and each
+  (the ledger sync, `tea-playwright-all`, `docs-roadmap`); the spec-surface baseline takes `main`'s side and each
   Spec the detector then names is re-stamped scoped; four detectors exit 0. A trial `git merge-tree` against
   `origin/main` (`d8c461bffe`) conflicted on 17 files, none `.py`. No AC or CAP text moves. Still `draft`.
 - 2026-11-30: the eighth look at `2629c7dd22` (M1 and the 78.1 Lows) and ruling D68. Rule 6's window now ends at the

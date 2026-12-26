@@ -81,7 +81,7 @@ citations — with no rule joining them, so a PRD can grow a requirement no Spec
 `FR-n` / `NFR-n` heading or list id, subtracts the baseline, and for each new id looks for a
 `← CAP-m` (or `(CAP-m)`) citation on the same line or its first body line **Then** a new FR with
 no CAP citation is `check=fr-without-cap` FAIL naming the PRD, the FR id and the station's Spec
-folder; a new FR citing a `CAP-m` that does not exist in that station's `spec-pyforge-<s>/SPEC.md`
+folder; a new FR citing a `CAP-m` that does not exist in that station's Spec, `spec-pyforge-<s>`
 (or, before the station's fold, in *any* open Spec folder under that station — eventual
 consistency) is `check=fr-cap-unresolved` FAIL; a baseline FR is never a finding **and** the
 baseline is regenerated only by a scoped `--write-baseline --project <s>` at a station's fold PR,

@@ -37,7 +37,7 @@ deferred: []
 
 **Problem:** Stamps are valid only until the next edit of a Spec's surface, so the scoped spec-surface stamps, the baseline prune, the fr-baseline prune, the flag-inventory pages and mason's allowlist lines run once, last on the integration branch, and the PR bar sits here. Data only: every file is written by its own tool, none by hand. The hand-maintained `owners` rows of `docs/governance/fr-baseline.json` are left as they stand (`--prune` carries them unchanged): atlas Story 41.2, the earlier writer of the file, already replaced atlas's rows when it pruned the keys its retitle made stale.
 
-**Approach:** Order: (1) `python scripts/spec_surface_check.py --prune`; (2) `spec-surface-check` lists the drifted Specs; (3) from a clean tree after `git add -A`, `python scripts/spec_surface_check.py --write-baseline --spec <project>/<spec>` once per Spec it names, never bare (a refusal for a path deleted long ago is accepted with `--accept <path>` only when `git log --diff-filter=D -1 -- <path>` shows the deletion on origin/main, each recorded with its commit here; a refusal for a path this PR changed goes back to the unit whose memlog must name it); (4) `python scripts/fr_baseline.py --prune`, which removes only what is still stale at the end of the branch (atlas Story 41.2, the earlier writer, pruned the 22 atlas `findings` keys its retitle made stale and wrote atlas's `owners` row at BUILD-3; no `owners` row is edited here); (5) `pixi run --frozen -e pyforge-guild flag-inventory`; (6) allowlist edits by content; (7) after a fetch, refresh `docs-site/src/content/ci-status.json` and reconcile it on herald's Spec surface; (8) re-stamp any Spec the steps touched last; (9) after the CLOSE-LEDGERS job, promote this story's own key through doctor's Tier-3 feed and `sprint-ledger-sync`; (10) the PR bar on that final head.
+**Approach:** Order: (1) `python scripts/spec_surface_check.py --prune`; (2) `spec-surface-check` lists the drifted Specs; (3) from a clean tree after `git add -A`, `python scripts/spec_surface_check.py --write-baseline --spec <project>/<spec>` once per Spec it names, never bare (a refusal for a path deleted long ago is accepted with `--accept <path>` only when `git log --diff-filter=D -1 -- <path>` shows the deletion on origin/main, each recorded with its commit here; a refusal for a path this PR changed goes back to the unit whose memlog must name it); (4) `python scripts/fr_baseline.py --prune`, which removes only what is still stale at the end of the branch (atlas Story 41.2, the earlier writer, pruned the 22 atlas `findings` keys its retitle made stale and wrote atlas's `owners` row at BUILD-3; no `owners` row is edited here); (5) `pixi run --frozen -e pyforge-guild flag-inventory`; (6) allowlist edits by content; (7) after a fetch, refresh `docs-site/src/content/ci-status.json` and reconcile it on herald's Spec surface; (8) re-stamp any Spec the steps touched last; (9) after the CLOSE-LEDGERS job, promote this story's own key; (10) the PR bar on that final head.
 
 Ledger key: `58-4-the-branch-s-baselines-and-governance-reports-are-refreshed-once-after-every-unit-s-last-edit`.
 Type / Effort / Deps: chore / L / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1, S-57.2, S-57.3, S-58.1, S-58.2, S-58.3; cross-station: every other story of the integration branch (listed in the notes).
@@ -53,7 +53,7 @@ Type / Effort / Deps: chore / L / S-56.1, S-56.2, S-56.3, S-56.4, S-56.5, S-57.1
 - Write each file through its own tool; scripts/.spec-surface-baseline.json only through the DOCTOR-CAP-59 script; docs/governance/fr-baseline.json only through `--prune`, leaving every `owners` row as it stands (atlas's is Story 41.2's, the earlier writer).
 
 **Never:**
-- Never run a bare `--write-baseline`; never use `--allow-regression`; never hand-edit `sprint-status-ledger.yaml`.
+- Never run a bare `--write-baseline`.
 - Never add new behaviour or a kill switch (ruling of 2026-11-10).
 
 ## Acceptance Criteria
@@ -191,7 +191,7 @@ The independent review of the first attempt failed the story on four findings. E
    - Dropping ` + rebuild guard` needs an integrator ruling that widens that content scope.
 4. **Minor. Where: doctor's ledger (`58-4` done, `epic-58` done) and this spec's frontmatter `status: 'done'`.** The spec runs AC10's promotion before the PR bar, so the story and epic read done while AC6, the merge-bar evidence, is red. The done state is not yet earned.
    - Round 1 keeps the promotion, as the reviewer's fix says. Status is not this round's to change.
-   - The PR lands only after AC6 re-runs green on the final head. If a red this story owns remains then, the key rolls back through doctor's Tier-3 feed and `sprint-ledger-sync`, never by hand.
+   - The PR lands only after AC6 re-runs green on the final head. If a red this story owns remains then, the key rolls back, never by hand.
    - None of the reds round 1 found is in this story's files (finding 1).
 
 Where the reviewer is wrong: on substance, nowhere. One correction: the herald gap is two paths, not one (finding 2).
@@ -208,7 +208,7 @@ The integrator stopped the chunk-9 run during fix round 1 and did the items roun
    - The commit also adds a dated unblock note under each of the 31 forward-dependency banners, whose story specs now read `done`.
 2. **Finding 2, mason: done.** Commit df2a292e18 appends a `Surface reconcile` event to spec-pyforge-mason's memlog naming both mason test paths and 124.2's edit. The scoped re-stamp `--write-baseline --spec pyforge-mason/spec-pyforge-mason` then moved only that Spec's memlog hash. The re-stamp sits uncommitted in `scripts/.spec-surface-baseline.json` and rides this story's gate commit with the rest of that file.
 3. **Finding 3: done, uncommitted.** The allowlist header now reads `# --- pixi-version enforcement trio + verdict applier (2026-08-21)`. This ruling widens the story's allowlist scope by that one header line. It rides this story's gate commit.
-4. **Finding 4: unchanged.** The promotion stays. AC6 on the final head decides whether the done state holds. A red this story owns rolls the key back through doctor's Tier-3 feed and `sprint-ledger-sync`.
+4. **Finding 4: unchanged.** The promotion stays. AC6 on the final head decides whether the done state holds. A red this story owns rolls the key back.
 5. **After the integrator's work:** `detectors-ci` exits 0 on the working tree (head df2a292e18 plus this story's staged diff).
 6. **What the retry does.** Keep the work on disk; it is right. Re-run every AC on the current head. AC1 to AC5 and AC7 to AC12 should be no-ops or idempotent re-runs. Run AC6's full pr-preflight once, alone, after the last edit, with TMPDIR off tmpfs. Read every verdict from its exit code. If a lane is red for a cause outside this story's files, name the failing test and the file, and stop; do not edit outside the files this story owns.
 

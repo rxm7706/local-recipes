@@ -42,7 +42,7 @@ Ledger key: `82-1-the-drift-check-classifies-an-attended-smoke-record`. Type / E
 
 **Always:** show the new unit test red before the row exists; classify the operator's file, never delete it; read a verdict from the command's exit code.
 
-**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; change `check_coverage`; add a catch-all that lets an unnamed Tier-3 shape pass.
+**Never:** hand-edit the initiative ticket; change `check_coverage`; add a catch-all that lets an unnamed Tier-3 shape pass.
 
 </intent-contract>
 

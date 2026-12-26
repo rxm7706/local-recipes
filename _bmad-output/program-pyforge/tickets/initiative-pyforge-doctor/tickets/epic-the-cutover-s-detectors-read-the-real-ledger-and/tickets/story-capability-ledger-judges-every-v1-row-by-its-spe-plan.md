@@ -47,7 +47,7 @@ Type / Effort / Deps: fix / M / —; cross-station: marshal:S-117.2, steward:S-1
 ## Boundaries & Constraints
 
 **Always:**
-- Inject the clock; read the ledger, the Specs and each station's `sprint-status-ledger.yaml` as data (AD-1, AD-11).
+- Inject the clock; read the ledger, the Specs and each station's sprint ledger as data (AD-1, AD-11).
 - Compare headings against `extract_caps`' own output (the heading-case table in `spec-foundry-capability-ledger/extract.md` is the one fixture both extractors are tested against).
 - Fixture Specs use made-up project names; the module loses its `live_tree` mark and its tracked-path literals.
 
@@ -76,7 +76,7 @@ Type / Effort / Deps: fix / M / —; cross-station: marshal:S-117.2, steward:S-1
   pixi run --frozen -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/unit/test_capability_ledger.py -q -p no:cacheprovider -k expiry
   ```
 
-- **AC4 — Row truth, governance Specs, cells and the absent ledger.** Expected: exit 0, 9 or more selected; each FAIL carries its own evidence kind, pending is one WARN, a docs/governance/spec-*/SPEC.md row resolves, the two absent cases are single WARNs with evidence['unevaluable'] is True.
+- **AC4 — Row truth, governance Specs, cells and the absent ledger.** Expected: exit 0, 9 or more selected; each FAIL carries its own evidence kind, pending is one WARN, a governance Spec's row resolves, the two absent cases are single WARNs with evidence['unevaluable'] is True.
 
   ```bash
   pixi run --frozen -e pyforge-doctor pytest src/shared/packages/pyforge-doctor/tests/unit/test_capability_ledger.py -q -p no:cacheprovider -k 'heading_drift or archived_spec_row or orphan_row or bad_mode or pending_mode or governance_spec_row or cells_entry or no_ledger_is_unevaluable or no_capabilities_is_unevaluable'
@@ -127,7 +127,7 @@ Type / Effort / Deps: fix / M / —; cross-station: marshal:S-117.2, steward:S-1
 ## Notes
 
 - Code incomplete against rulings 3 and 4, plus a vacuous OK (audit defect).
-- Expiry forms (steward Story 120.2, modes.md Schema v1): a Story expiry is the quoted, qualified `<station>:<E>.<S>` and resolves against that station's `sprint-status-ledger.yaml` key prefix `<E>-<S>-` (`steward:44.8` in steward's, `mason:39.2` in mason's); `YYYY-MM-DD`; `flip`. A `CutoverRootError` is one cannot-evaluate WARN for the flip rows only.
+- Expiry forms (steward Story 120.2, modes.md Schema v1): a Story expiry is the quoted, qualified `<station>:<E>.<S>` and resolves against that station's ledger key prefix `<E>-<S>-` (`steward:44.8` in steward's, `mason:39.2` in mason's); `YYYY-MM-DD`; `flip`. A `CutoverRootError` is one cannot-evaluate WARN for the flip rows only.
 - Governance Spec ids are the folder name minus `spec-` (as `_cite_id` does) unless `extract.md` says otherwise.
 - A heading mismatch and an archived row FAIL at once: steward Story 121.3 regenerates the ledger inside this same PR, so `capability-ledger-check` is red on the branch from this story until 121.3, and its exit 0 is judged at steward Story 121.7 (regeneration after every Spec sweep); until then new CAP ids read `unclassified` by design. The PR bar sits on Story 58.4.
 - The one repo reader (steward's case-list.md through `parents[6]`) moves to `test_live_capability_ledger_case_list.py` (an explicit path, no root hand-off). Qualify bare CAP ids in the module.

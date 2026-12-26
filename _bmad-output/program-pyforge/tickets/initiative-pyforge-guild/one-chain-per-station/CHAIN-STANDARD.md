@@ -161,7 +161,7 @@ such in the memlog), never absent.
 **CAP markers — three, closed** (operator ruling 2 of the 2026-11-10 second addendum,
 `docs/dreams/pyforge-unifying-strategy.md` § Realization log). A capability carries exactly one: `(ready <date>)` until
 its success is met, `(shipped <date>)` once it is, and `(retired <date>[: <reason>])` for a capability whose artifact
-was deleted, whose one-time campaign closed, or which was never built and is carried by no live `blocked` or `backlog`
+is deleted, whose one-time campaign is closed, or which was never built and is carried by no live `blocked` or `backlog`
 Story (ruling 4 of the same addendum). A retired id is never reused, and its line stays in the ticket, so that every
 citation of it resolves. A marker may take qualifiers, each after a semicolon inside the parentheses:
 

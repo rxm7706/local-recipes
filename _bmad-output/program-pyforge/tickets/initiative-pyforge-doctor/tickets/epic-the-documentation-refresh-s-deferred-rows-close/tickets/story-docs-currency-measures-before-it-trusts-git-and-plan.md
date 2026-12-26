@@ -49,7 +49,7 @@ Ledger key: `60-2-docs-currency-measures-before-it-trusts-git-and-the-generators
 - Close the deferred-work row this story names with the commit that resolves it.
 
 **Never:**
-- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, an initiative ticket, a generated page or `sprint-status-ledger.yaml`.
+- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, an initiative ticket or a generated page.
 
 ## Acceptance Criteria
 

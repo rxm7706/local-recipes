@@ -81,7 +81,7 @@ Type / Effort / Deps: chore / L / — (cross-project gate above).
 - marshal 76.1: PR #1691, merge `9db8b2f42b` ("Merge pyforge-marshal/76-1 into main").
 
 The operator ruled the same day (verbatim): "yes flip the six cleared stories and dispatch them". The ledger key moved
-`blocked -> backlog` through a worktree-local Tier-3 feed and `sprint-ledger-sync --project doctor --allow-regression`.
+`blocked -> backlog`.
 This spec is `ready-for-dev`. Task 1's merge check is done here, and the dispatch repeats it.
 
 **Since minting (re-read 2026-10-10).** No AC changes. The Problem's inventory still holds: `docs/specs/` has the same
@@ -126,7 +126,7 @@ five files and `docs/intake/` the same two items besides its README. The text be
   holds only `README.md`
 - Given each moved file When `git log --follow` runs on its new path Then its history is intact (every move is a
   `git mv`)
-- Given `spec-pyforge-mason/SPEC.md` When it is read Then `companions:` names `feedstock-refresh.md`, and the file sits
+- Given the `spec-pyforge-mason` Spec When it is read Then `companions:` names `feedstock-refresh.md`, and the file sits
   beside it
 - Given doctor's sources When `python -m pyforge.doctor.sources bmad-drift` runs Then no `spec-unindexed` or
   `docs-specs-nonmd` finding code exists, and the misfiled-intake remedy names no `docs/specs/` path
@@ -170,7 +170,7 @@ five files and `docs/intake/` the same two items besides its README. The text be
 - Do not rewrite history: `.memlog.md` entries, `CHANGELOG.md` entries, dated sections and `archive/` stay as written.
 - Do not change marshal's seed templates (they teach Tier 1 to other repositories).
 - Do not change a `pixi.toml` dependency; comment edits only.
-- Do not hand-edit `sprint-status-ledger.yaml` or flip a `blocked` row.
+- Do not flip a `blocked` row.
 
 ## I/O & Edge-Case Matrix
 
@@ -190,7 +190,7 @@ five files and `docs/intake/` the same two items besides its README. The text be
 Parent capability: `spec-one-chain-per-station:CHNSTN-CAP-11` (Guild relay; no doctor CAP or FR).
 Dream: `docs/dreams/one-chain-per-station.md` → § *2026-09-29 — One archive home*.
 Ledger key: `37-1-docs-specs-and-docs-intake-empty-and-the-legacy-tier-s-index-and-check-retire`.
-Ledger status at mint: `blocked` (cross-project gate: atlas 26.1, steward 77.1, herald 34.1, marshal 76.1). Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (all four `done`), through the Tier-3 feed and `sprint-ledger-sync --project doctor --allow-regression`.
+Ledger status at mint: `blocked` (cross-project gate: atlas 26.1, steward 77.1, herald 34.1, marshal 76.1). Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (all four `done`).
 Deps: —.
 Flag: none. This is a `chore` (`spec-feature-flag-governance` Q1).
 

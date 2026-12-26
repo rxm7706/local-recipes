@@ -56,7 +56,7 @@ followed by a `- source_spec:` block whose 2-space-indented continuation
 lines are `summary:`, `evidence:`, `promoted: {date} — promoted from
 Tier-3 {relative tier3_path} (legacy {shape} entry, no prior id)`, and
 `status: open` — same shape every real promoted entry already uses, no new
-syntax. Scope per `--project` the same way `sprint-ledger-sync` does
+syntax. Scope per `--project` the same way the ledger sync does
 (default: every project with a Tier-3 file; narrow with repeatable
 `--project`) — a collision in one project's batch must not block another
 project's clean batch.

@@ -61,7 +61,7 @@ is unaffected either way.
   structural change (comment-only touch-up permitted).
 
 **Block If:** (none -- DOCTOR-CAP-14's data-source decision was resolved by the operator on 2026-08-15;
-see `spec-bmad-method-version-drift/SPEC.md`'s `## Capabilities` § DOCTOR-CAP-14, commit `f1a3c28ba8`.
+see the `spec-bmad-method-version-drift` Spec's `## Capabilities` § DOCTOR-CAP-14, commit `f1a3c28ba8`.
 Nothing else in this story requires an unattended-unsafe decision.)
 
 **Never:**

@@ -111,7 +111,7 @@ short note to `CLAUDE.md`'s SKF block explaining Mason's deliberate skill omissi
   - `[false]` `[reject]` Missing standalone test-linux/test-macos dispatch rows — both workflows are `workflow_call` only; direct `gh workflow run` is not valid.
   - `[false]` `[reject]` Missing link to github-workflows.md — out of intent scope (surgical four-fix pass).
   - `[false]` `[reject]` AGENTS.md SKF block lacks Mason note — spec scoped Mason explanation to CLAUDE.md only.
-  - `[low]` `[defer]` Ledger out of sync during review — resolved via Tier-3 feed + `sprint-ledger-sync` before finalize.
+  - `[low]` `[defer]` Ledger out of sync during review — resolved before finalize.
   - `[false]` `[reject]` Omitted workflow_dispatch on detectors/dashboard — partial inventory acceptable; primary goal was correcting false manual-only claim.
 
 ## Auto Run Result
@@ -124,7 +124,7 @@ Status: done
 - `README.md` — workflow section rewrite, tree path fixes, priority-list dedupe, review patches for trigger categorization
 - `CLAUDE.md` — Mason SKF omission note in SKF block
 - `spec-22-2-…md` — status/baseline/review metadata
-- `sprint-status-ledger.yaml` — story 22.2 promoted to `done`
+- the sprint ledger — story 22.2 promoted to `done`
 
 **Review:** 3 patches applied (reusable-workflow wording, trigger categorization, section title); 1 item deferred then resolved (ledger sync); remaining findings rejected as false or out of intent scope.
 

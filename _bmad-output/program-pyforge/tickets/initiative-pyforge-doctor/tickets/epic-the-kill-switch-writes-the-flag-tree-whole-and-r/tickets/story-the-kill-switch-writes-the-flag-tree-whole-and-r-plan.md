@@ -56,7 +56,7 @@ Ledger key: `62-1-the-kill-switch-writes-the-flag-tree-whole-and-reports-its-rea
 **Never:**
 - Never add a second file the actuator writes (a journal, a textfile metric): the flag tree is its one write under DOCTOR-CAP-96 and NFR-1, and a third sanctioned write is a Spec change this story does not carry.
 - Never add an environment variable, a flag, an option or an exit code, and never remove the counter. The named refusal is exit 2, the code `contract.md` already gives a refused actuator.
-- Never hand-edit an initiative ticket, a generated page or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a generated page.
 
 ## Acceptance Criteria
 

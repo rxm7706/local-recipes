@@ -33,7 +33,7 @@ the 41.4 merge. The range also carries other stations' parallel work (369 commit
 is the five first-parent merges above: 22 files under `src/pyforge/doctor/` (+2480/−677) and 30 test files
 (+2895/−157).
 
-**Stories.** All five are `done` in the tracked ledger (`sprint-status-ledger.yaml` rows `41-1-…` to `41-5-…`);
+**Stories.** All five are `done` in the tracked ledger (rows `41-1-…` to `41-5-…`);
 `detect-epic` reported no pending story at retro time.
 
 | Story | Landed | Path to `main` | Review on record |
@@ -127,10 +127,10 @@ reason alone.
    - **Prevention.** Close an epic whose stories touch the package `pyproject.toml` with its retro inside the
      2-day grace window.
 
-8. **`sprint-ledger-sync --repair-feed` drops the feed's `action_items`.** Found while recording this retro.
+8. **The ledger sync's `--repair-feed` drops the feed's `action_items`.** Found while recording this retro.
    - **What happened.** The feed still read `epic-41: in-progress` after the 41.4 landing had rolled the twin to
      `done`, so minting 41.6 refused as an un-finish. `--repair-feed` reconciled that stale row, but
-     `repair_feed` (`scripts/promote_sprint_status.py:282-284`) rewrites everything after
+     `repair_feed` (the ledger promote script, lines 282-284) rewrites everything after
      `development_status:`. It deleted the `action_items` block the retro skill had just appended. The block was
      re-added with the skill's own script.
    - **Disposition.** Defer to marshal, which owns the script (`spec-pyforge-marshal`).
@@ -182,7 +182,7 @@ Proposed unless marked minted. The human decides what executes.
 | 5 | The `detectors.py` summary row names the finding count, not only the last line | doctor | remediation (proposed) |
 | 6 | Render `initiative-pyforge-doctor.md` with `bmad-agent-po` to close `DW-FU-23-6-2` and `DW-FU-30-3` | operator | spec reconciliation |
 | 7 | Rule on `DW-doctor-40-1-2` (high, unverified); schedule `DW-doctor-41-1-1` (medium) | operator | decision |
-| 8 | `sprint-ledger-sync --repair-feed` keeps the feed's `action_items` block | marshal | remediation (proposed) |
+| 8 | The ledger sync's `--repair-feed` keeps the feed's `action_items` block | marshal | remediation (proposed) |
 
 ## Acceptance verdict
 
@@ -212,7 +212,7 @@ Proposed unless marked minted. The human decides what executes.
 - **Verdict.** Rendered on the evidence with no human decision.
 - **Action items.** Each is a proposal. Only item 1 is minted, as the task that produced this retro asked.
 - **Sprint status.** The skill's `sprint_status.py update` set `epic-41-retrospective: done` and appended the eight
-  action items to the Tier-3 feed. `sprint-ledger-sync` carried the retro key to the tracked twin; the twin does not
+  action items to the Tier-3 feed. The ledger sync carried the retro key to the tracked twin; the twin does not
   carry `action_items`.
 - **Format.** No team discussion (Phase 3) ran. `bmad-review` was not re-run over the epic diff; the diff-scope
   lenses lean on each story's own recorded review, and on finding 4 where none exists.

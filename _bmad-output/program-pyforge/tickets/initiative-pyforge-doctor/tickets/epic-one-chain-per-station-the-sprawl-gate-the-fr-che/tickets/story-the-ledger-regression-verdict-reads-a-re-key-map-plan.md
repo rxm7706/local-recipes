@@ -17,7 +17,7 @@ declared_low_risk: false
 
 **Problem:** A fold renumbers every ledger key and fixes slug divergences. ledger-regression's `_tail` continuity survives a numeric-prefix change but not a slug change or an `epic-N` row; story-status confirms a done story by merge subjects naming its OLD id. Each reads as a regression or false green on a rebase — a red the standard says must not exist. (Corrected 2026-09-16: not every row, the slug-changed and epic rows.)
 
-When that file is in the PR diff, ledger-regression applies the map to main's ledger before comparing; promote_sprint_status.py --rekey regenerates the tracked twin through the same map, refusing collisions or dropped done rows; story-status-check reads the same map.
+When that file is in the PR diff, ledger-regression applies the map to main's ledger before comparing; the ledger promote script's --rekey regenerates the tracked twin through the same map, refusing collisions or dropped done rows; story-status-check reads the same map.
 
 ## Boundaries & Constraints
 
@@ -48,7 +48,7 @@ When that file is in the PR diff, ledger-regression applies the map to main's le
 
 Parent Spec capability: `spec-one-chain-per-station CHNSTN-CAP-3(g)`.
 Standard: `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`.
-Surface: doctor sources/ledger.py, pyforge/doctor/rekey.py, scripts/promote_sprint_status.py --rekey, pixi.toml sprint-ledger-sync passthrough, story-status-check, doctor fixture tests.
+Surface: doctor sources/ledger.py, pyforge/doctor/rekey.py, the ledger promote script's --rekey, the ledger sync task's passthrough in pixi.toml, story-status-check, doctor fixture tests.
 Ledger key: `25-3-the-ledger-regression-verdict-reads-a-re-key-map-so-a-rebase-moves-done-rows-as-done`.
 
 ## Auto Run Result

@@ -188,7 +188,7 @@ Type / Effort / Deps: fix / L / S-30.3.
   code after review 2 (3,819 passed, 1 skipped, then the task's second leg 4 passed). The live orphan row's mutation:
   removing the mcp-host readiness report's citation fails it (`no longer cites`); restoring it passes.
   `PYTHONSAFEPATH=1 python scripts/docs_bmad_estate.py --check` exits 0.
-- Promotion: the feed key, `sprint-ledger-sync -- --project doctor` (30-4 done, epic-30 done again), the epic's
+- Promotion: the feed key, the ledger sync for doctor (30-4 done, epic-30 done again), the epic's
   `**Status:** done` and this spec's `status: done`; doctor's `test-architecture.md` names 30.4
   (`tea-playwright-all`, other stations' fingerprint-only drift reverted). Chain currency: the memlog's 2026-10-24
   entries put the spec ahead of the PRD past the two-day window, so doctor's PRD and spine carry a 2026-10-24

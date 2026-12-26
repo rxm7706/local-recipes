@@ -109,7 +109,7 @@ Story 10.3's existing surfaces (`doctor check --bmad-core`, fleet-picture ATTENT
   with its files (Story 10.2's own Auto Run Result documents the red that omission causes).
 
 **Block If:** (none — DOCTOR-CAP-16's data-source and fail-open decisions were made by the operator in
-`spec-bmad-method-version-drift/SPEC.md` on 2026-08-21; registry placement is resolved by the
+the `spec-bmad-method-version-drift` Spec on 2026-08-21; registry placement is resolved by the
 epic's own "extend the existing Source" framing and the parent dispatch.)
 
 **Never:**

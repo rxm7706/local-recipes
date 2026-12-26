@@ -99,7 +99,7 @@ declared_low_risk: false
   - `test_sources_status_body_promissory.py` — unit + live-tier tests
   - `tests/fixtures/status_body/*` — herald and quiet fixtures
   - `spec-21-14*.md` / `.memlog.md` — measurement record and story status
-  - `sprint-status-ledger.yaml` — story 21.14 → `done`
+  - the sprint ledger — story 21.14 → `done`
 - **Review:** 2 medium patches applied; 8 false; 2 deferred (maybe-false).
 - **Follow-up review recommended:** false (0 high patches; 2 medium patches only).
 - **Verification:** `pytest test_sources_status_body_promissory.py` — 9 passed.

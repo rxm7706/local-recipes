@@ -12,7 +12,7 @@ key, variable, exit code, Source, check code, computed site or import adds its r
 
 The guard is `src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py`, a live-tree module (it reads this
 Spec folder and django-doctor). It derives the code side and compares it both ways with the tables below: an item the
-code has and this file lacks fails as *missing*, and a row naming something the code no longer has fails as *stale*.
+code has and this file lacks fails as *missing*, and a row naming something the code does not have fails as *stale*.
 The code side, family by family:
 
 - **Verbs and options:** the parsers `pyforge.doctor.__main__._build_parser()` and
@@ -277,7 +277,7 @@ qualified outcome it mechanizes. Capability ids without a prefix are spec-pyforg
 
 A source that measured nothing reads `unmeasured` on the aggregate: every finding a gather failure (a WARN with
 evidence `unevaluable: true`, a `degrade_on_exception` WARN, the atlas sentinel `doctor.sources.atlas`). A source whose
-subject is absent reports one `<source>-unevaluable` WARN, never an OK or nothing (DOCTOR-CAP-93 as amended 2026-11-10).
+subject is absent reports one `<source>-unevaluable` WARN, never an OK or nothing (DOCTOR-CAP-93).
 
 ## Check codes
 

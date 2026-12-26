@@ -286,7 +286,7 @@ verified: 2026-07-30 — CONFIRMED STILL OPEN — the recommended independent fo
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 1/1 present; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axis-producer-gate-flags exists: `grep -rln 6-3-currency-axis-producer-gate-flags _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` exits 0 naming only sprint-status-ledger.yaml and this ledger, and no tracked story spec carries the slug.
+verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axis-producer-gate-flags exists: `grep -rln 6-3-currency-axis-producer-gate-flags _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` exits 0 naming only the sprint ledger and this ledger, and no tracked story spec carries the slug.
 
 ## DW-6-5-1 — The bundled `data/lts-registry.yaml` carries a fixed `updated:` date (currently `2026-07-06`) an…
 
@@ -638,7 +638,7 @@ verified: 2026-07-30 — CONFIRMED STILL OPEN — same as its 6-3 twin, and by t
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-diagnostics-safe-by-default-posture exists: `grep -rln 5-1-actionable-diagnostics-safe-by-default-posture _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` exits 0 naming only sprint-status-ledger.yaml and this ledger.
+verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-diagnostics-safe-by-default-posture exists: `grep -rln 5-1-actionable-diagnostics-safe-by-default-posture _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` exits 0 naming only the sprint ledger and this ledger.
 
 ## DW-5-2-1 — The new `ThreadPoolExecutor`-based 4-axis engine fan-out in `cli.py`'s `_run_scan` changes SIGIN…
 
@@ -1275,7 +1275,7 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md`; cutover readiness audit 2026-11-10 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/cutover-readiness-audit-2026-11-10.md`)
   summary: `spec-pyforge-warden`'s `surface:` block is the kernel package only, while `django-warden` realizes CAP-16, CAP-17, CAP-29 and the MCP face.
-  evidence: the initiative ticket:13-14 surface is src/shared/packages/pyforge-warden/**; spec-pyforge-unifying-strategy/SPEC.md:26 claims src/shared/packages/django-*/**. A django-warden edit does not ask for a warden memlog line.
+  evidence: the initiative ticket:13-14 surface is src/shared/packages/pyforge-warden/**; the `spec-pyforge-unifying-strategy` surface, in steward's initiative ticket, claims src/shared/packages/django-*/**. A django-warden edit does not ask for a warden memlog line.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md (frontmatter surface:); src/shared/packages/django-warden/
   origin: cutover readiness audit 2026-11-10 (warden Epic 25)
   owner: warden

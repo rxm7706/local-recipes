@@ -52,8 +52,7 @@ origin/main` exits 0 at `2d90c634f3`), and marshal's ledger row
 (`src/shared/packages/pyforge-marshal/tests/meta/test_followup_review_carried.py`), with the two carrying origins and the
 `spec-deferred` negative this story's fixtures mirror. On the same tree `pixi run -e pyforge-guild deferred-work-check`
 exits 0. The operator ruled the same day (verbatim): "yes flip the six cleared stories and dispatch them". The ledger key
-moved `blocked -> backlog` through a worktree-local Tier-3 feed and `sprint-ledger-sync --project doctor
---allow-regression`; this spec is `ready-for-dev`. Re-read for staleness the same day: every path and symbol the story
+moved `blocked -> backlog`; this spec is `ready-for-dev`. Re-read for staleness the same day: every path and symbol the story
 names is still on main (`_check_project_deferred_work`, `discover_spec_frontmatter_deferrals`, `_frontmatter_parse`,
 `_deferred_work_message`, `_gather_deferred_work` in `sources/chain.py`; marshal's
 `core/dispatch_harness_done.followup_review_recommended`; `tests/unit/test_check_speed_budget.py`,
@@ -123,7 +122,7 @@ follow-up review is carried, and Doctor checks it on every PR* and `spec-pyforge
 Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-86 (FR-19).
 Dream: `docs/dreams/pyforge-doctor.md` § Realization log → *2026-09-28 — Proposed: a recommended follow-up review is carried, and Doctor checks it on every PR*.
 Ledger key: `33-1-the-deferred-work-source-reds-a-done-story-whose-recommended-follow-up-review-nothing-carries`.
-Ledger status at mint: `blocked` (cross-project gate: marshal Story 66.2). Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (66.2 `done`), through the Tier-3 feed and `sprint-ledger-sync --project doctor --allow-regression`.
+Ledger status at mint: `blocked` (cross-project gate: marshal Story 66.2). Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (66.2 `done`).
 
 ## Verification
 

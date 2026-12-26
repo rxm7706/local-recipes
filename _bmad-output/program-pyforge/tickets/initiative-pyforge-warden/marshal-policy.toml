@@ -389,9 +389,8 @@ verify_commands = [
 # model_tier_map (FR-51, Story 33.6): difficulty class -> {stage: model}.
 # Must stay LAST in this file (TOML table scoping).
 # context (Story 28.34, token-economy CAP-3): this station declares NO
-# [context] block -- 28.31 (dispatch-cost spike) and 28.33 (loop reference
-# wiring) both landed 2026-09-10/20, so the two layers this file used to
-# hold declared-off (wire, structure-graph) are no longer blocked. Per
+# [context] block: with 28.31 (dispatch-cost spike) and 28.33 (loop reference
+# wiring) landed, nothing blocks the wire and structure-graph layers. Per
 # policy-defaults.toml's own composition rule (declaring ANY part of
 # [context] here wholesale-replaces the 5-layer default for this station),
 # the fix is to declare nothing and inherit the clean repo-wide default:

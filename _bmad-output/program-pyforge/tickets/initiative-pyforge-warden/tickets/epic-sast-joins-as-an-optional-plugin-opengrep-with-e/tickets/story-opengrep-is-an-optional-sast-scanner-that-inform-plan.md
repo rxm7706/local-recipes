@@ -39,7 +39,7 @@ exits 0 at `2d90c634f3`), and mason's ledger row
 `21-4-opengrep-is-repackaged-from-its-release-binaries-as-a-local-only-recipe` reads `done`. `recipes/opengrep/recipe.yaml`
 is on main at version `1.30.2`, built on linux-64; its binary is `opengrep`, and its test checks `opengrep --version`. The
 operator ruled the same day (verbatim): "yes flip the six cleared stories and dispatch them". The ledger key moved
-`blocked -> backlog` through a worktree-local Tier-3 feed and `sprint-ledger-sync --project warden --allow-regression`;
+`blocked -> backlog`;
 this spec is `ready-for-dev`.
 
 **Not yet true on 2026-10-10: the package does not resolve.** The second half of the condition above does not hold.
@@ -125,7 +125,7 @@ Type / Effort / Deps: feature / M / — (cross-station: mason Story 21.4).
 Parent Spec capability: `spec-pyforge-warden` WARDEN-CAP-25 (FR-42).
 Dream: `docs/dreams/pyforge-warden.md` § Realization log → *2026-09-28 (night) — Proposed: the fix-PR actuator finishes the fix, SAST joins as a plugin, and Warden scans the enterprise fleet*.
 Ledger key: `15-1-opengrep-is-an-optional-sast-scanner-that-informs-never-publishes-the-verdict`.
-Ledger status at mint: `blocked` — until mason Story 21.4 (the opengrep conda package) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (21.4 `done`), through the Tier-3 feed and `sprint-ledger-sync --project warden --allow-regression`.
+Ledger status at mint: `blocked` — until mason Story 21.4 (the opengrep conda package) is `done`; the operator flips the row. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (21.4 `done`).
 Deps: — (cross-station: mason Story 21.4).
 
 ## Verification

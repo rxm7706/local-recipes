@@ -53,7 +53,7 @@ baseline_revision: '585d1799199bb7e29c9a3134bc373f13ce5632db'
 **Problem:** Doctor's suite pass (`sources/bmad_method.py`, DOCTOR-CAP-4/Story 15.1) only compares
 INSTALLED bmad packages against upstream. It never checks whether the SelfExplainML anaconda.org
 channel actually serves what `recipes/<name>/recipe.yaml` declares, or whether that recipe itself
-has caught up to upstream -- the channel served a stale `bmad-method 6.3.0` for four months with
+has caught up to upstream -- the channel served a stale, earlier `bmad-method` build for four months with
 no ambient signal (`spec-bmad-suite-channel-product` CAP-5, steward-owned publishing, relayed here
 for detection).
 
@@ -387,8 +387,8 @@ gains two new fail-open, warn-only checks (`bmad-channel-drift`, `bmad-recipe-up
 every package it already watches (CORE `bmad-method` plus every `_suite_packages`-derived pin),
 comparing that package's tracked `recipes/<name>/recipe.yaml`-declared version against what the
 SelfExplainML anaconda.org channel currently serves and against the already-resolved upstream
-latest -- reproduces the historical "bmad-method 6.3.0 relic served for four months with no ambient
-signal" scenario as a WARN. Two review passes ran; pass 1 found and repaired a HIGH-severity
+latest -- reproduces the historical scenario, an earlier `bmad-method` build served for four months with no ambient
+signal, as a WARN. Two review passes ran; pass 1 found and repaired a HIGH-severity
 `bad_spec` (shared-budget starvation of the pre-existing suite-upstream-drift check); pass 2 found
 no `bad_spec`/`intent_gap` but this review session independently confirmed (via direct repro, not
 merely reasoning) a second real HIGH-severity bug -- the new findings were merged into the same list
@@ -460,5 +460,5 @@ pass-through mechanism already covers them structurally).
 **Surface:** `sources/bmad_method.py` (new stages), fleet-picture ATTENTION
 **Given** api.anaconda.org's SelfExplainML listing and `recipes/*/recipe.yaml` versions
 **Then** channel-vs-recipe and recipe-vs-upstream drift are warn-only findings on the
-same surfaces as Stories 10.3/14.1 — a fixture of the bmad-method 6.3.0 relic fires
+same surfaces as Stories 10.3/14.1 — a fixture of the stale earlier `bmad-method` build fires
 channel-drift; offline degrades silently.

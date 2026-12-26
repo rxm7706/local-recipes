@@ -170,7 +170,7 @@ The final list for steward-station's one re-key edit: 17 `test_live_` modules un
 | `test_live_sources_chain_due_for_verification.py` | 2 | `scripts/apply_verification_verdicts.py`; the tracked ledgers and `git ls-files` |
 | `test_live_sources_chain_source_spec_resolution.py` | 1 | root hand-off to `resolve_source_spec` (herald's spec-15-1) |
 | `test_live_sources_chain_spec_surface.py` | 4 | `scripts/spec_surface_check.py` |
-| `test_live_sources_board.py` | 4 | root hand-off to `gather_chain_completeness` / `_spec_status_groups`; `docs/governance/*/SPEC.md` and the project Specs |
+| `test_live_sources_board.py` | 4 | root hand-off to `gather_chain_completeness` / `_spec_status_groups`; the governance Specs and the project Specs |
 | `test_live_sources_board_chain_layers_audit.py` | 11 | `scripts/fleet_scan.py` and `docs/governance/guild-roster.json` (copied into each fixture tree), root hand-off to `_load_dashboard_generate` |
 | `test_live_sources_capability_effect_caller_reach.py` | 1 | root hand-off to `gather_caller_reach` |
 | `test_live_sources_one_chain.py` | 3 | root hand-off to the chain-sprawl and fr-without-cap gathers; `docs/governance/guild-roster.json` |

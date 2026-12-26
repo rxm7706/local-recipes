@@ -189,7 +189,7 @@ gives one OK row. Planted Tier-3 files stay uncommitted, as that helper's docstr
 - Never skip gitignored Tier-3 files wholesale in `check_coverage`, and never add a catch-all rule. Each shape gets its
   own row.
 - Never change marshal's writers. This story teaches the classifier; marshal's paths stay as they are.
-- Never hand-edit an initiative ticket or a `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket.
 
 **Residual risk:**
 - The meta-test sees a path marshal builds in a form it recognizes: a `/` join, an f-string tail, or a literal under

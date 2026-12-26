@@ -18,7 +18,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date, "capability-e
 
 **HARD boundaries:**
 - Every finding stays as it is; the ignored-file reach for Python files, the pruned directories, the side-by-side greps (Story 68.1) and the corpus fallback do not move.
-- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
+- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of the initiative ticket.
 
 ## Outcome
 
