@@ -21,7 +21,7 @@ The card, `pack.toml`, one snapshot with `captured`, `refresh` and an empty `ver
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The laid pack passes the standard as a draft with a note for each missing part; the template is read from the installed package; a fixture with its own template works; a watch of the file system shows only the named writes; `captured` is masked in the test.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The laid pack passes the standard as a draft with a note for each missing part; the template is read from the installed package; a fixture with its own template works; a watch of the file system shows only the named writes; with a link folder that resolves to the skills root, `new` writes no entry there and the pack's files are those of a run without that folder; `captured` is masked in the test.
 
 ## References
 

@@ -21,7 +21,7 @@ The first publication from the folder on the product's tag, by the operator.
 
 ## Requirements
 
-Verify: The tag's workflow run is green; the package installs from PyPI into a clean environment and answers `--version`; the GitHub release is not marked latest; the result file records both addresses.
+Verify: On the tagged commit `pixi run gate-release` exits 0 and the lanes are green; the tag's workflow run is green; the package installs from PyPI into a clean environment and `--version` prints the tag's version; the GitHub release is not marked latest; the result file records both addresses. The folder's `README.md` claims a harness only where a record of Story 62.3 shows it.
 
 ## References
 
@@ -33,4 +33,4 @@ Verify: The tag's workflow run is green; the package installs from PyPI into a c
 
 ## Notes
 
-- Unknown: Has the operator registered the PyPI project and its publisher, and cleared the name (PRD decision table)?
+- Unknown: The operator: is the PyPI project registered with its publisher, and has the name been searched?

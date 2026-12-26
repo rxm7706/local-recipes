@@ -21,7 +21,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A watch of the file system shows only the named writes; a second run writes nothing and exits 2; a fixture of JavaScript alone works; the installed `init` and `--version` run in the sandbox without network or the start of a process and end as they do outside.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A watch of the file system shows only the named writes; a second run writes nothing and exits 2 with the design system's sentence for a config that exists; a fixture of JavaScript alone works; the installed `init` and `--version` run in the sandbox without network or the start of a process and end as they do outside.
 
 ## References
 

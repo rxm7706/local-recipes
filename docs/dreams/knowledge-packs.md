@@ -113,15 +113,28 @@ Each is the operator's own words, or the operator's choice among options the lea
 3. **Scope.** "yes, everything identified joins this effort - this is big one time cleanup making us future
    proof, making it easy to add new knoweldge, keep it current and make it easy to adopt in this repo and for
    others to take from here"
-4. **The form of a pack.** Of the forms offered: "Agent Skills (Recommended)".
+4. **The form of a pack.** Of the forms offered: "Agent Skills (Recommended)". Its line read: "Each pack is a skill
+   under .agents/skills/: SKILL.md is the card, the dated snapshot sits under references/. Devin, Copilot, Codex, Cursor
+   and Gemini CLI load that folder natively; Claude Code gets it through the existing .claude/skills/ links. Adds five
+   names to a skill list of 119."
 5. **How another repository takes it.** Of the routes offered for the first plan: "Skills CLI plus marshal seed
    (Recommended)". Ruling 9 came later and asks for something another repository installs; open question 8
-   asks what the seed does then.
-6. **Publishing.** Of the three offered: "Full snapshots too".
+   asks what the seed does then. Its line read: "Packs are installable as standard skills from this repository, and
+   marshal seed lays the registry, currency check, runbook and a template pack into an adopted repository. Adds work in
+   marshal's seed manifest."
+6. **Publishing.** Of the three offered: "Full snapshots too". Its line read: "Catalog, cards and every snapshot body
+   on the site and in /llms-full.txt."
 7. **Create, update, use.** "we need this standarization and ability to create, update and use knowledge bases
    for everything in this repo and the future.."
 8. **Four more parts.** Asked which of four gaps join: "Scaffold command,Coverage list,Proof a pack helps,Growth
-   rule". And of the numbers for growth: "12 packs, 300 lines (Recommended)".
+   rule". And of the numbers for growth: "12 packs, 300 lines (Recommended)". The five lines read, in that order:
+   "One command lays a new pack: card, snapshot with its record, questions file and registry row. Today creating a pack
+   would be a runbook followed by hand. Adds a verb to scribe's CLI."; "The generated catalog also lists every library
+   and tool of the estate and whether a pack covers it, so the next packs to write are visible. You keep the priority
+   order."; "A Story asks each pack's questions with and without the pack and records the difference. Each run starts
+   model sessions, so each needs your explicit ask."; "The standard says when packs merge into one family pack and how
+   many skill names knowledge may take. Claude Code already cuts the skill list short at 118 names."; and of the
+   numbers, "Five packs today, so seven free. Smallest snapshot today is 798 lines, so none is affected."
 9. **A product.** "i want the knowledge base creation and update to be the same pattern as the django-kedro
    product, built here - and able to be installed / used by another repo - resuable independent product"
 10. **One repository.** Shown an option that gave each product a repository of its own: "ok this is a problem if
@@ -137,14 +150,20 @@ Each is the operator's own words, or the operator's choice among options the lea
     coverage list, the growth rule, the upstream watch, the proof, and a skill that teaches a harness to use
     them; none of this estate's own packs.
 13. **Planning documents.** Of three offered: "Full django-kedro set". A PRD, a press release with its hard
-    questions, a naming study, an architecture spine, a design system, a test design and reviews.
-14. **Licence.** Of two offered: "Apache-2.0, open source (Recommended)".
+    questions, a naming study, an architecture spine, a design system, a test design and reviews. Its line read: "Adds PR/FAQ,
+    naming study and a UX system for the generated pages. More sessions, more of your rulings." The recommended option
+    was "PRD, spine, test design".
+14. **Licence.** Of two offered: "Apache-2.0, open source (Recommended)". Its line read: "Same as django-kedro. Its
+    code is already public here, since this repository is public."
 15. **The first plan's tooling.** Asked what happens to the ten Stories that describe tooling the product
     would hold: "Hold until product Spec (Recommended)". Its line read: each is marked with an open question, which
     blocks its build; the product is built first, and the estate then moves its packs with the installed
     product.
 16. **The owning station.** Asked which station owns this product's Spec unit, steward as the first product's
-    or scribe, whose subject knowledge is: "Scribe".
+    or scribe, whose subject knowledge is: "Scribe". It was one of two buttons, "Scribe" and "Steward", with no option
+    line.
+
+The lines of rulings 4, 5, 6, 8, 13 and 14 were read from the lead session's transcript and added on 2026-12-25.
 
 Rulings 17 to 21 were given on 2026-12-25, after the product's PRD was drafted. Each is the operator's choice among
 options that the session which wrote the PRD offered; the PRD holds every option, in its section *Questions the
@@ -227,6 +246,53 @@ Rulings 30 to 33 answered four questions put to the operator when the planning w
     agents use the product correctly, of two offered: "Yes, add it (Recommended)". Its line read: One step added to the
     estate's first plan.
 
+Rulings 34 and 35 were given on 2026-12-25 in the lead session, which passed them to the session that kept this page.
+The words in quotation marks are as it passed them.
+
+34. **No trademark block.** Asked about the trademark search that held the first product's building, the operator chose
+    "Lift the block", whose line read: "Building may start; the search moves to before first release.", and added:
+    "dont worry about trademark blocks, we can rename later if needed". The lead session reads those words as covering
+    both products. So no Story that builds this product waits on a trademark search, and the search for its name stays an
+    act before the first release.
+35. **Two levels of readiness.** The operator said: "while the whole product needs to be planned, its more important to
+    get to buildable first, and lock down the first release - how do we include this in the bar..". Asked how deep the
+    later releases must be planned before the first release starts building, of three offered: "Outline only". Its line
+    read: "Later epics and shaping decisions now; their Stories at each revisit". This page reads that as: release Keep
+    is what must be ready before building starts, and a later release is finished at its revisit. The Stories already
+    written for later releases stay.
+
+Rulings 36 to 42 were given on 2026-12-25 in the lead session, which asked the questions and passed the chosen labels
+and their lines to the session that kept this page. No note was typed.
+
+36. **Security reports.** Asked "Knowledge-packs product: where does someone report a security problem in it?", the
+    operator chose "GitHub reports, 14 days (Recommended)", whose line read: "Private reports on this repository,
+    answered within 14 days. You turn the setting on." The setting was off when the ruling was given. Later the same day the operator told the
+    lead session "Private vulnerability reporting has been turned on for local-recipes", and the GitHub API read
+    `enabled` as true.
+37. **Harness evidence.** "Leave in release 3 (Recommended)", whose line read: "Until then, claim outside only what
+    release 1's three watched sessions show."
+38. **Speed.** Asked whether `check` must finish in under 5 seconds on a repository with a 5 MB lock file, "Yes, under
+    5 s (Recommended)", whose line read: "Adds a timed test; slow code fails it."
+39. **The rehearsal.** "Agent runs, I sign (Recommended)", whose line read: "An agent session writes and runs it; you
+    read six comparisons and sign."
+40. **The maintainer.** "Say one person (Recommended)", whose line read: "The product's first page states that one
+    person carries it."
+41. **The five interviews.** "Release 1 counts first (Recommended)", whose line read: "Publishing release 1 is the
+    first of the five asks."
+42. **The other documents.** Asked "No approval of yours names the knowledge-packs Dream, research, press release or
+    naming study. You have not read them in this session. Approve them as they stand?", "Approve as they stand
+    (Recommended)", whose line read: "Recorded as your approval of the four; each had at least one fresh review."
+
+Ruling 43 was given on 2026-12-25 in the lead session, which passed it to the session that kept this page. No note was
+typed.
+
+43. **Release Keep approved.** Asked "Approve the wording of the knowledge-packs release 1 (Keep): 34 Stories at commit
+    fa404ab4? You approved them earlier today; 28 of 34 changed since, after three fresh reviews. The last four small
+    fixes had no review. Its first Story also waits for you to turn on GitHub private vulnerability reporting.", the
+    operator chose "Approve at fa404ab4 (Recommended)", whose line read: "Release 1 locks. The session records it, runs
+    the full gate and merges. Releases 2 to 4 stay unapproved until their revisits." The commit is
+    `fa404ab406d4cd9081e657185e3bbc0e0a88dd6c`.
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which
@@ -272,6 +338,8 @@ installed product. It keeps no private copy of the tooling.
 - It follows the estate's pattern for products (ruling 11): where its code sits, how it is released, where its
   plan lives and how it reaches the target repository are in steward's Dream, not here.
 - It is open source under Apache-2.0 (ruling 14).
+- Its package, its folder and its release tag carry the `pyforge-` prefix: the operator's ruling for every product, which
+  steward's Dream holds in its entry *Every product's package, folder and release tag carry the brand's prefix*.
 - A pack is an Agent Skill, so that every harness loads it the way it loads any skill (rulings 1 and 4).
 - Its plan follows the pattern of the first product (ruling 9). The lead session reads that pattern as: a Dream
   of its own, a Spec unit that a station carries (scribe, by ruling 16), and planning documents written by the planning roles of the
@@ -304,9 +372,11 @@ installed product. It keeps no private copy of the tooling.
 7. What becomes of the capabilities minted on 2026-12-25 for the estate's own tooling (the check, the scaffold,
    the proof, the upstream watch, the seed's four files)? The lead session's reading: they become the estate's
    use of the product, and the Spec says which lines stay, which change and which retire. The product's PRD
-   proposes an answer in its section *What the first plan becomes*; the operator has not ruled on it.
+   proposes an answer in its section *What the first plan becomes*; the operator has not ruled on it. The operator
+   answers it; it blocks no product Story of release Keep.
 8. What does `marshal seed` do for an adopting repository once a product can be installed (ruling 5)? The
-   product's PRD proposes that the seed verifies the product as a dependency and lays no copy of it; not ruled.
+   product's PRD proposes that the seed verifies the product as a dependency and lays no copy of it; not ruled. The
+   operator answers it, before marshal Story 143.1 is built.
 9. What does a repository need that holds its versions in another kind of file than this estate does? The
    product's PRD proposes readers, in its epic `E04`; which ones is its architecture spine's to fix.
 10. Answered by rulings 18 and 24: Claude Code, Cursor and Antigravity in the first release; Copilot and Devin

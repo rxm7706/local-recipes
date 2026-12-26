@@ -5,7 +5,7 @@ title: "one pack proves the form: Kedro's three snapshots are a skill"
 parent: epic-a-knowledge-base-is-a-pack-every-harness-loads
 covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
 after: ["70.3"]
-refined: true
+refined: false
 hitl: true
 risk: medium
 flag-exempt: docs-only   # a skill folder of documentation and one config file; no command and no runtime path changes
@@ -62,7 +62,7 @@ Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, lai
 | pointers | a search of live files for the three old paths | no hit outside dated history | a search in the Story's proof |
 | generated pages | the tree as landed | `docs-currency-check` reports nothing on the two regenerated pages | the detector, read from its exit code |
 
-Verify: `pyforge-knowledge-packs check --config docs/governance/knowledge-packs.toml` exits 0 on the tree and does not exit 0 on a scratch copy of the pack with no card, no record or no questions file; `skill-lock-check` exits 0 with the pack; every live pointer to the three files names the pack; the lock of `pyforge-guild` holds a released `pyforge-knowledge-packs` from PyPI The `detectors` and `cfe` environments import the product, and the detectors workflow's pip fallback installs it.
+Verify: `pyforge-knowledge-packs check --config docs/governance/knowledge-packs.toml` exits 0 on the tree and does not exit 0 on a scratch copy of the pack with no card, no record or no questions file; `skill-lock-check` exits 0 with the pack; every live pointer to the three files names the pack; the lock of `pyforge-guild` holds a released `pyforge-knowledge-packs` from PyPI; the `detectors` and `cfe` environments import the product, and the detectors workflow's pip fallback installs it.
 
 ## References
 

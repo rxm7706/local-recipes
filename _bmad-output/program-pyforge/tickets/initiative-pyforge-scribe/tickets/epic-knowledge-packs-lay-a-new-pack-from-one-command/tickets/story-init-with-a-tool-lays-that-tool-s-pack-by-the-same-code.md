@@ -21,7 +21,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The files of `init kedro` and of `init` then `new kedro` are the same.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `init kedro`, and `init` then `new kedro`, each exit 0 and lay the card, the snapshot, the questions and `pack.toml`, and the files of the two ways are the same.
 
 ## References
 

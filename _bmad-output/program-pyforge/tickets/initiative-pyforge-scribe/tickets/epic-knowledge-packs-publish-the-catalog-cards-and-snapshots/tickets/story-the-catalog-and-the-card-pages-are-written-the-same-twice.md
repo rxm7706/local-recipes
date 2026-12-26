@@ -6,8 +6,8 @@ parent: epic-knowledge-packs-publish-the-catalog-cards-and-snapshots
 covers: [KNWPCK-CAP-8, E08-L01, E08-L02, E08-L03]
 invariants: [INV-10, INV-11, INV-15]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
-after: ["70.1"]
-refined: true
+after: ["70.1", "70.3"]
+refined: false
 hitl: true
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Two runs compare equal; a lock refresh changes no page; the catalog names each pack's tools, snapshots, the versions in each record and its known gaps, and says nothing on whether a pack is behind; a draft has no page and counts as no coverage; `--check` exits 1 after a pack or the config changes and writes nothing; without `pages-folder` it refuses; a generated file that nothing produces is removed and a hand-written one stays. A watch of the file system shows no write outside the pages folder; a `pages-folder` outside the root refuses with nothing written; under the sandbox `pages` reaches no network and starts no process; a missing page and a page nothing produces are each `page-stale`.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Two runs compare equal; a lock refresh changes no page; the catalog names each pack's tools, snapshots, the versions in each record and its known gaps, and says nothing on whether a pack is behind; a draft has no page and counts as no coverage; `--check` exits 1 with `page-stale` after a pack or the config changes, and writes nothing; without `pages-folder` it exits 2 with the design system's sentence; a generated file that nothing produces is removed and a hand-written one stays. A watch of the file system shows no write outside the pages folder; a `pages-folder` outside the root exits 2 with its sentence and nothing is written; under the sandbox `pages` reaches no network and starts no process; a missing page and a page nothing produces are each `page-stale`; each generated page has one heading of each level in order and a header row in every table.
 
 ## References
 
@@ -33,4 +33,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: Has this release's plan been revisited against what the earlier releases taught, as the PRD's Scope asks before the first Story of a release?
+- Unknown: The operator, who approves the revisited Stories: has this release's plan been revisited against what the earlier releases taught, as the PRD's Scope asks before the first Story of a release?

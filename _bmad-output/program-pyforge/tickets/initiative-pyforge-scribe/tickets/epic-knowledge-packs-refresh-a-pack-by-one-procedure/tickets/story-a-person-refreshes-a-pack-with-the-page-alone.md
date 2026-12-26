@@ -21,7 +21,7 @@ One watched session on a fixture repository.
 
 ## Requirements
 
-Verify: A signed record holds the commit, the date, each step and the result: red, then green, with the page alone, by a person who has not seen the product.
+Verify: A signed record, a file in the folder's `gates/records/` with `commit`, `date`, `by` and `result` in its frontmatter, holds each step: red, then green, with the page alone, by a person who has not seen the product.
 
 ## References
 

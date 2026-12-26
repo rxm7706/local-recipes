@@ -21,7 +21,7 @@ One skill that says when to lay a pack, how to fill one, how to read a red check
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The laid skill passes the specification's validator and the card rules; a scan finds none of the seven harness names; it carries no contract key and does not count against the pack limit; every command it names is one the installed product has.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The laid skill passes the specification's validator and the card rules; a scan finds none of the seven harness names; it carries no contract key and does not count against the pack limit; every command it names is one the installed product has, and it names `new`, `check`, `refresh` and `page refresh`. `skill` lays the folder under the skills root with an entry in each link folder by the link rules of knowledge-packs:AD-9, and a second run after the laid `SKILL.md` was changed restores the bytes of the first run; a folder of that name whose `metadata` holds no release, in the skills root or in a link folder, is left, and `skill` exits 2 with the design system's sentence and writes nothing; a link folder that resolves to the skills root gets no entry, and the laid folder is byte-equal to that of a run without it; a `skills-root`, `link-folders` value that leaves the root, by `..` or through a link, makes `skill` exit 2 with `path-leaves-root` and write nothing.
 
 ## References
 

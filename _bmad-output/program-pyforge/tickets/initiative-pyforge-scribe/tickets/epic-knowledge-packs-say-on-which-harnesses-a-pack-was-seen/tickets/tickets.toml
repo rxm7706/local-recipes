@@ -5,7 +5,7 @@ id = 1
 type = "story"
 title = "The harness table grows levels and evidence"
 description = "Documented, seen and measured, each row with its evidence file, a row read more than 90 days ago marked as old, `page harnesses` printing the table as one page, and the table still the source of the folder `init` proposes. The evidence file's form is in `contracts/`."
-verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A row with no evidence file stands at documented; an evidence file that does not parse fails the build; a row is not old at 90 days and is old at 91; `init` proposes from the same table; Claude Code, Cursor and Antigravity hold the records of seen, and Copilot and Devin stand as documented; a test fails when a page of the product claims a level above the table's. An evidence file of level `measured` with its `proofs` rows reads measured, and one without them fails the build. `page harnesses` prints the table, one row for each harness with its level."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A row with no evidence file stands at documented; an evidence file that does not parse stops the build, which names that file; a row is not old at 90 days and is old at 91; `init` proposes from the same table; Claude Code, Cursor and Antigravity hold the records of seen, and Copilot and Devin stand as documented; a test fails when a page of the product claims a level above the table's. An evidence file of level `measured` with its `proofs` rows reads measured, and one without them stops the build, which names that file. `page harnesses` prints the table, one row for each harness with its level."
 covers = ["KNWPCK-CAP-12", "E12-L01", "E12-L02", "E12-L03"]
 context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t4-harness-loading.md"]
 after = ["62.3", "65.4"]
@@ -15,15 +15,31 @@ references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-s
 refine = true
 
 [[entry]]
+id = 3
+type = "story"
+title = "Release Prove is rehearsed by hand on a scratch repository"
+description = "The wheel of release Prove, installed outside this repository's environment, prints the harness table, asks one public upstream for its releases and grades a kept run folder, in a scratch repository."
+verify = "A signed record holds the commit, the date, each command and its output. `page harnesses` exits 0 and no row stands above its evidence; `watch --ask` exits 0 and each release it names stands on the upstream's own release page; `prove --grade` on a copy of the fixture run folder exits 0, and a second time appends no row. A difference leaves the Story unfinished and goes to the operator."
+covers = ["KNWPCK-CAP-12"]
+invariants = ["INV-2"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md"]
+after = [1, "66.1"]
+hitl = true
+risk = "medium"
+unknown = "The operator: `watch` reaches the network, so do you ask for this run, and who does it and signs the record?"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section Invariants", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-14`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md"]
+refine = true
+
+[[entry]]
 id = 2
 type = "story"
 title = "Release Prove passes its gates and is published"
 description = "The gates of the test design run over release Prove's lines, and the operator publishes it from the folder."
-verify = "The gate over lines and invariants passes with the lines of `E10`, `E11` and `E12` in scope; the lanes of Epic 70 are green on the release's commit; the tag's workflow run is green; the package installs from PyPI into a clean environment and answers `--version` with the new release; the result file records the address."
+verify = "The gate over lines and invariants passes with the lines of `E10`, `E11` and `E12` in scope; the lanes of Epic 70 are green on the release's commit; the tag's workflow run is green; the package installs from PyPI into a clean environment and answers `--version` with the new release; the GitHub release is not marked latest; the result file records the address."
 covers = ["KNWPCK-CAP-12"]
 invariants = ["INV-2", "INV-6"]
 context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md"]
-after = [1, "66.1"]
+after = [1, "66.1", 3]
 hitl = true
 risk = "medium"
 unknown = "The operator publishes the release."

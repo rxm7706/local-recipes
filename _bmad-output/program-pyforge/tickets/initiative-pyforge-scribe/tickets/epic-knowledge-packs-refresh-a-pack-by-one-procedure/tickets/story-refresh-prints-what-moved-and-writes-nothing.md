@@ -21,7 +21,7 @@ For each moved pin both versions, and the upstream's page of changes where `pack
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A fixture with two moved pins prints two lines; a draft prints none; a watch of the file system shows no write; exit 0 when it could read what it prints, 2 when it could not.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A fixture with two moved pins prints two lines; `refresh` of a pack that is a draft prints no line and exits 0; a watch of the file system shows no write; exit 0 when it could read what it prints; with a lock that cannot be read it exits 2 with `file-unreadable`. `refresh` with a name that is no pack exits 2 with the design system's sentence for it; a pin whose version cannot be read prints its cannot-judge line and exits 2; without a config `refresh` exits 2 with `config-missing`; each printed line is compared whole with the design system's form.
 
 ## References
 

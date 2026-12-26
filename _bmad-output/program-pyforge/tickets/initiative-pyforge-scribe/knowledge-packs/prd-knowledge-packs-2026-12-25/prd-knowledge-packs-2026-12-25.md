@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.6.0
+version: 1.7.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -58,10 +58,11 @@ planning folder. The verbs after the command, such as `check`, are placeholders 
 **For** the people who will design this, slice it into tickets and build it. It builds on four things:
 
 - the Dream, [Any repository gives its agents current knowledge of the tools it uses](../../../../../../docs/dreams/knowledge-packs.md).
-  Its twenty-nine [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
+  Its [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
   are settled, and "ruling 9" here means number 9 there. Rulings 17 to 21 answer the five questions that version
   1.2.0 of this document carried to the operator, rulings 22 to 25 came after the naming study and the press
-  release, and rulings 26 to 29 while the design system, the test design and the tickets were written;
+  release, rulings 26 to 29 while the design system, the test design and the tickets were written, and rulings 30 to 35
+  when the plan was approved and made ready to build;
 - the pattern for products, in [steward's Dream](../../../../../../docs/dreams/pyforge-steward.md), entry of 2026-12-25,
   *A product is built here, stands alone and moves as it is*. It binds this product, and
   [What the pattern fixes](#what-the-pattern-fixes) lists what it settles;
@@ -75,7 +76,8 @@ planning folder. The verbs after the command, such as `check`, are placeholders 
 
 One independent session read version 1.0.0 against the Dream, the pattern and the tree, and a second one checked
 version 1.1.0. [Their findings](../reviews/review-prd-2026-12-25.md), and what became of each, are beside this
-document. The [architecture spine](../arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md)
+document. A later session read the planning set as a whole, and [its review](../reviews/review-planning-2026-12-25.md)
+says what became of each finding. The [architecture spine](../arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md)
 fixes what the epics share; its decisions are cited `knowledge-packs:AD-n`.
 
 The **operator** is the person who commissioned the product. The **estate** is the operator's own repositories; this
@@ -83,9 +85,9 @@ one holds the estate's plans. **Scribe** is the estate's work area for its knowl
 16). A **harness** is a coding agent's host program, such as Claude Code, Copilot, Cursor or Devin. A **tool** is a
 library, a framework or a method that a team works with. **The first plan** is the estate's plan of 2026-12-25 for its
 own knowledge bases, which is on `main` and of which nothing is built. **The Spec** is the list of this product's
-requirements in [scribe's initiative ticket](../../initiative-pyforge-scribe.md). Today it holds the unit
-`knowledge-packs` with one Constraints line and no capability line. This document assigns no capability id, no id
-prefix, no epic ticket and no Story: the ids `OKR-n`, `INV-n` and `E01` to `E13` are this document's own.
+requirements in [scribe's initiative ticket](../../initiative-pyforge-scribe.md). It holds the unit
+`knowledge-packs` with two Constraints lines and thirteen capability lines, `KNWPCK-CAP-1` to `-13`, registered after this document was first written. This document assigns no capability id,
+no id prefix, no epic ticket and no Story: the ids `OKR-n`, `INV-n` and `E01` to `E13` are this document's own.
 
 **What is ruled and what is proposed.** A sentence is ruled where it names a ruling or the Dream's Constraints,
 and only as far as the ruling's own words go. The pattern holds four rulings, and three lines that the sessions of
@@ -247,9 +249,8 @@ The pattern is steward's to state and this document's to keep. For this product 
 - a release carries the tag `<slug>-YYYY.M.D` and builds that folder's own packages (INV-6), and another repository
   installs the built package, never the path (INV-2);
 - the public source is this repository until the cutover, and the folder moves to `python-foundry` as it is;
-- the folder and the tag carry the `pyforge-` prefix, as the package does: the first product's session reports that
-  the operator ruled this for every product on 2026-12-25 and is writing it into steward's record, which did not hold
-  it on `main` when this was written. So the folder is `src/domains/pyforge-knowledge-packs/` and the tag
+- the folder and the tag carry the `pyforge-` prefix, as the package does (the operator's ruling for every product, in
+  steward's record of the pattern). So the folder is `src/domains/pyforge-knowledge-packs/` and the tag
   `pyforge-knowledge-packs-YYYY.M.D`, and the Spec unit keeps its slug;
 - a Story that builds the product carries `flag-exempt: standalone-product`, and the unit's rows in the capability
   ledger get their paragraph in the mode rules when they are minted.
@@ -259,6 +260,8 @@ where the entire product and all releases are planning complete - we can always 
 check / refine with every release - e.g revisit at run ready". So every release has its decisions, its messages, its
 tests and its Stories now, and **before the first Story of a release is built, its plan is revisited** against what the
 earlier releases taught. This document reads "revisit at run ready" as that step; the reading is this document's.
+**Release Keep is what must be ready before building starts** (ruling 35): a later release's Stories and detail are
+finished at its revisit.
 
 **Four releases.** What release Keep holds is ruled (ruling 19, "Keep: E01 to E07 (Recommended)"). The names, what
 the three later releases hold, and their order are *proposed*.
@@ -356,7 +359,8 @@ each title is where the rule comes from; "proposed" means this document.
 - **INV-5 — Licence** (ruling 14): Every file of the package shall be under Apache-2.0. *Check: a licence scan of the
   built package.*
 - **INV-6 — Released from its folder** (the pattern): A release shall carry the tag `<slug>-YYYY.M.D` and build the
-  folder's own package and nothing else of the repository. *Check: the release workflow starts on that tag form only
+  folder's own package and nothing else of the repository. A second release on one day takes a fourth part, as the
+  estate's date rule has it. *Check: the release workflow starts on that tag form only
   and on no bare version tag; the built package holds no file from outside the folder.*
 
 **The checks**
@@ -603,7 +607,8 @@ Saved for this epic:
 
 *Release Keep.*
 
-- **Capabilities:** Pack format and standard, with the growth rule. **Moves:** OKR-1, OKR-2, OKR-4. **Needs:** `E01`.
+- **Capabilities:** Pack format and standard, with the growth rule. **Moves:** OKR-1, OKR-2, OKR-4. **Needs:** `E01`;
+  line 4 also needs the `held` key of the config that `E01` writes (knowledge-packs:AD-4).
 - **Delivers:** `pyforge-knowledge-packs check` judges the form of every pack: the card, the snapshots, the records, the questions, the
   marks and the limits of growth.
 - **Done when:** a fixture pack made by hand fails for each rule, with a message that names the rule, and a fixture
@@ -706,7 +711,7 @@ Saved for this epic:
 3. The check shall hold INV-14 for known gaps, and shall list every known gap in its output, green or red.
 4. The check shall offer its findings in a form a program reads, so that a tool of the repository can show them
    without importing the product. *Check: the output parses, and holds what the message holds.*
-5. The product's pages shall say how to run the check on a pull request: as a step of a workflow, and as a local hook
+5. The product's `README.md` shall say how to run the check on a pull request: as a step of a workflow, and as a local hook
    of pre-commit. pre-commit reads a hook's manifest from the root of the repository it clones (T3). Of the three ways
    T3 found, a manifest at this repository's root would serve one product of several, a mirror repository is a
    repository of the product's own, which ruling 10 refuses, and a local hook is the one left.
@@ -1033,19 +1038,31 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | **May a person add a known gap after a repository's first adoption?** | (a) Yes, with a reason and a date. (b) Only at adoption | "Yes, with reason (Recommended)" (ruling 27) |
 | **What do stop rules 1 and 2 lead to, now that the offer comes first?** | (a) Accept both rewritten consequences. (b) Note only | "Accept both (Recommended)" (ruling 28) |
 
+**Answered after the reviews of release Keep** (rulings 36 to 41). The session that keeps the Dream received the chosen
+labels and the lines they carried.
+
+| Subject | The operator's choice | The line it carried |
+|---|---|---|
+| Security reports | "GitHub reports, 14 days (Recommended)" (ruling 36) | "Private reports on this repository, answered within 14 days. You turn the setting on." |
+| Harness evidence | "Leave in release 3 (Recommended)" (ruling 37) | "Until then, claim outside only what release 1's three watched sessions show." |
+| A time budget for `check` | "Yes, under 5 s (Recommended)" (ruling 38) | "Adds a timed test; slow code fails it." |
+| The rehearsal | "Agent runs, I sign (Recommended)" (ruling 39) | "An agent session writes and runs it; you read six comparisons and sign." |
+| A second maintainer | "Say one person (Recommended)" (ruling 40) | "The product's first page states that one person carries it." |
+| Five interviews | "Release 1 counts first (Recommended)" (ruling 41) | "Publishing release 1 is the first of the five asks." |
+
 ### Decisions someone must take
 
 | Decision | Recommendation | What it costs | Who decides | Needed before |
 |---|---|---|---|---|
 | **Clearing the name** (ruling 22) | Search trademark registers, domains and the web for `pyforge-knowledge-packs` before the first release. The name is free in the four package registries that were asked. A project named `pyforge` stands on PyPI, and whose it is was not looked up | A name that must change after a release renames a package, a command and every install line | Operator | The first release |
-| **The folder and the tag** | They carry the prefix, as [What the pattern fixes](#what-the-pattern-fixes) reports. The Spec unit keeps its slug, `knowledge-packs` | If steward's record lands with other words, the spine's decisions on the folder and on the release change with it | Steward's record of the pattern; the operator has ruled it in the first product's session | The first code |
-| **The import name** | Fixed by the spine (knowledge-packs:AD-2): `pyforge_knowledge_packs`, a top-level package outside the estate's `pyforge` namespace. The estate's own command is `pyforge`, with a station after it; the product's command is the one word `pyforge-knowledge-packs` | The estate's checks that count its `pyforge-<station>` packages must tell a product from a station | Architect; steward for the estate's checks | The first code |
+| **The import name** | Fixed by the spine (knowledge-packs:AD-2): `pyforge_knowledge_packs`, a top-level package outside the estate's `pyforge` namespace. The estate's own command is `pyforge`, with a station after it; the product's command is the one word `pyforge-knowledge-packs` | Closed: the estate's checks that count its `pyforge-<station>` packages read `src/shared/packages/` alone, so none reads the product's folder (read in the tree on 2026-12-25) | Nobody | Blocks nothing |
 | **The PyPI project and its publisher** (ruling 17) | Register `pyforge-knowledge-packs`, with a publisher entry and an environment for this product alone (T3) | A name that PyPI refuses, or that someone takes first, changes the package's name | Operator | The first release |
-| **The id prefix** | Six capitals, registered in the capability id map and in steward's test of the prefix table before the first capability line | None, if it comes first | Product owner | The first capability line |
+| **Watched harness sessions** (rulings 18 and 24) | The operator asks for each, on Claude Code, Cursor and Antigravity (Story 62.3) | Without the three records release Keep is not published | Operator | Release Keep |
+| **The test lanes and the estate's local gate** | A workflow of the product's own, with a path filter on the folder, starts them; steward says how the estate's local gate learns of them | Until then the local gate runs none of them | Steward | Blocks no release |
 | **Where the public source stands after the cutover** (question 14) | Nothing now; it is due before `pyforge.cutover_root` flips | An open-source product whose root of record is private needs a public home | Operator | The cutover |
 | **A measure for the upstream watch** | None yet. A candidate: days between an upstream release of a pinned tool and the day a record or a known gap accounts for it | Ruling 12 puts the watch in the product, and only OKR-2 moves when it ships | Product manager, with the operator | Release Prove |
-| **Supported Python versions and systems** | As [Supported](#supported) proposes | A wide range costs test lanes | Architect | The spine |
-| **The readers of the first release** | As `E04`, line 6 proposes | Each reader is code and a fixture to keep; each one left out is a repository that cannot start | Architect | `E04` |
+| **Supported Python versions and systems** | Fixed by the spine (knowledge-packs:AD-2), as [Supported](#supported) proposed | Closed: a wide range costs test lanes | Nobody | Blocks nothing |
+| **The readers of the first release** | Fixed by the spine (knowledge-packs:AD-6), as `E04`, line 6 proposed | Closed: each reader is code and a fixture to keep, and one that fails its trial leaves only on the operator's word | Nobody | Blocks nothing |
 | **A third rule for a pin** | None until OKR-3 has been measured | An exact pin goes red every time the repository takes a patch release. A floor looks only at the lowest version the repository's manifest allows, so it says nothing when the lock takes a version that breaks what the pack says (knowledge-packs:AD-7) | Architect, after three months of the estate's use | Release Show |
 | **Whether adopters publish snapshots** | Let each repository choose (`E08`, line 4) | A published snapshot can hold another project's text | Each repository; the operator for the estate, who ruled (6) | `E08` |
 

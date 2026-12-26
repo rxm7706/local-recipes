@@ -5,7 +5,7 @@ title: "The wheel is rehearsed by hand on a copy of this repository"
 parent: epic-knowledge-packs-release-keep-passes-its-gates
 covers: [KNWPCK-CAP-1]
 invariants: [INV-2]
-context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t5-estate-prior-art.md]
 after: [1]
 refined: true
 hitl: true
@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The wheel, installed outside this repository's environment, runs `check` on a copy of this repository, and its sightings for the estate's six kinds of source are compared by hand.
+The wheel, installed outside this repository's environment, runs `check` on a copy of this repository with a config and packs written by hand, and the version it reads for each of the estate's six kinds of source is compared by hand.
 
 ## Requirements
 
-Verify: A signed record holds the commit, the date, each command and its output and the comparison for each of the six kinds: three against what the estate's one currency test reads, three against the files themselves. The rehearsal passes when all six comparisons agree; a difference leaves the Story unfinished and goes to the operator.
+Verify: In a copy of this repository an agent session writes a config and one pack for each of the estate's six kinds of source, each with a held pin, the rule `equal` and a record that names a version the source does not hold: `pixi-lock` on `pixi.lock` for the package `conda-forge-pinning`; `toml-key` on `pixi.toml` at `feature.cfe-tasks.activation.env.CFE_CONDA_SMITHY_SPEC`, a requirement; `json-key` on `skills-lock.json` at `skills.bmad.ref`; `toml-key` on `docs/governance/bmad-module-set.toml` at `source[name=skf].ref`; `json-key` on `.claude/settings.json` at `extraKnownMarketplaces.egm.source.ref`; and `yaml-key` on `conda_build_config.yaml` at `python_min[0]`. Then `check` exits 1 and prints `pin-moved` for each of the six, with the version held and the place it was read. A signed record, the file `gates/records/rehearsal.md` in the folder, with `commit`, `date`, `by` and `result` in its frontmatter, where `by` names the operator, who read the six comparisons and signed, holds the commit, the date, the config, the packs, each command and its output and the six comparisons: three against what the estate's one currency test reads, three against the files themselves. The rehearsal passes when all six agree; a difference leaves the Story unfinished and goes to the operator.
 
 ## References
 
@@ -30,3 +30,7 @@ Verify: A signed record holds the commit, the date, each command and its output 
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-6`
 - test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md
+
+## Notes
+
+- Unknown: The operator reads the six comparisons and signs the record.

@@ -21,7 +21,7 @@ The five place keys and their exact match, every listed value having a sighting,
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A pin with one misspelt place among several cannot be judged; a pin with no place on a package at two versions is `pin-ambiguous` and lists them; a sighting with no version beside one with a version cannot be judged; `equal` on a declared range cannot be judged and `floor` on the same range is judged.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A pin with one misspelt place among several is exit 2 with `pin-not-found`; a pin with no place on a package at two versions is exit 2 with `pin-ambiguous` and lists them; a sighting with no version beside one with a version is exit 2 with `version-missing`; `equal` on a declared range is exit 2 with `rule-not-for-kind`, and `floor` on the same range is judged, exit 0 where met and exit 1 with `floor-passed` where passed. Until Story 60.1 builds `check`, these tests call the library and assert the returned items and the exit that the one exit function in `cli` gives for them.
 
 ## References
 

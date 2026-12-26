@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: test design"
 template: test-design
 label: "System Test Design"
-version: 1.3.0
+version: 1.4.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -46,8 +46,8 @@ each in code, and keep it closed: **every way to reach exit 0 without judging a 
 | Harness command lines move | Read on one day (T4) | Keep needs none; the proof's adapter is tested on recorded transcripts |
 | Parse time of a large lock | This repository's `pixi.lock` took 0.4 s with PyYAML's C loader and 2.6 s without (measured 2026-12-25) | A budget test on a generated lock, and the spine asks for the C loader where it exists |
 
-**Gap for the spine or PRD.** Neither states a time budget for `check`. *Proposed:* under 5 seconds on a repository
-whose lock is 5 MB, on the slowest supported runner.
+**The time budget,** ruled (ruling 38): `check` ends in under 5 seconds on a repository whose lock is 5 MB, on the
+slowest supported runner. Story 70.1 tests it.
 
 ## Risk register
 
@@ -56,7 +56,7 @@ Probability and impact 1 to 3; score is the product; 6 and above is high.
 | Id | Risk | Category | P | I | Score | Mitigation and test | Owner |
 |---|---|---|---|---|---|---|---|
 | R-01 | A pin is never judged and the run exits 0 | Data | 3 | 3 | **9** | For each way a pin can be skipped, a fixture that must not exit 0 (see [the false-green set](#the-false-green-set)) | E04, E05 |
-| R-02 | A reader gives wrong versions or places on a real lock | Data | 2 | 3 | **6** | Golden answers on fixtures of each format version; rehearsal on this repository's own lock | E04 |
+| R-02 | A reader gives wrong versions or places on a real lock | Data | 2 | 3 | **6** | Golden answers on fixtures of each format version; the rehearsal on this repository's own lock, checked at publication (Story 70.3) | E04 |
 | R-03 | An error exits 1 or 0, so a crash reads as a judgment | Technical | 2 | 3 | **6** | Fault injection for every module boundary; all must exit 2 (INV-7) | E02, E05 |
 | R-04 | A writing command destroys a person's file or folder | Data | 2 | 3 | **6** | File-system watch on every writing command; foreign folder in a link folder; refusal before first write | E01, E03 |
 | R-05 | Links break on a system or checkout | Technical | 3 | 2 | **6** | Plain-file links fixture; Windows lane; `copy` mode round trip | E01 |
@@ -87,6 +87,7 @@ workbench product's). The install step fetches the two dependencies; no test ste
 | Matrix | Linux, macOS, Windows on the oldest and newest Python | Before a release |
 | Watched session, on a person's ask | A pack seen in the harness's own skill list | Before release Keep, on Claude Code, Cursor and Antigravity (rulings 18 and 24) |
 | Rehearsal by hand | The wheel on a copy of this repository | Before release Keep |
+| Rehearsal by hand | Each later release's own, on scratch repositories (Stories 64.4, 67.3 and 68.4) | Before that release |
 
 Nothing needs a browser, a database or a container in release Keep, and only the watched sessions start a model.
 
@@ -131,6 +132,19 @@ All P0. None may exit 0.
 | Snapshot file with no record and no block | 2, `record-invalid` and `snapshot-not-in-registry` |
 | Snapshot block with no file | 1, `snapshot-missing` |
 
+### Green that judges nothing, by design
+
+These runs exit 0, and a reader could take their green to mean more than it does: no pin was judged, or a
+difference was accepted. Each needs a test that compares the last line whole.
+
+| Run | Expected last line |
+|---|---|
+| Every pack is a draft | `check: no pin was judged (<n> drafts). <notes> Exit 0.` |
+| `--only standard` | `check: form only, no version judged. Exit 0.` |
+| The config lists no pack and there is no skills root | the note `no-packs`, and `check: no pin was judged (no packs). <notes> Exit 0.` |
+| `--only currency` and every pin is `held = false` | `check: no pin was judged (<n> pins not held). <notes> Exit 0.` |
+| A known gap accepts a difference | `check: <n> pins judged, <m> difference accepted as a known gap. <notes> Exit 0.` |
+
 ### By epic
 
 | Epic | P0 | P1 | P2 | P3 | What the P0 set holds |
@@ -144,7 +158,7 @@ All P0. None may exit 0.
 | E07 The skill | 4 | 3 | 2 | 1 | The laid skill passes the validator and names no harness; the three watched sessions |
 | **Total** | **110** | **73** | **33** | **11** | about 230 scenarios |
 
-Also in the epics' rows: text and JSON hold the same items (`E05`); `--help`, `NO_COLOR`, ASCII and the five last lines
+Also in the epics' rows: text and JSON hold the same items (`E05`); `--help`, `NO_COLOR`, ASCII and the six last lines
 (`E05`); the config search order and `--root` (`E01`); the package metadata names exactly PyYAML and `packaging`
 (`E01`); the name refusals (`E03`); a repository with no Python project and the proposed link folders (`E01`); a person
 goes from red to green with the refresh page alone (`E06`, a signed record).
@@ -185,8 +199,24 @@ Priority as above. Each row is a scenario group; the epic's Stories name their t
 | E12 Harness evidence | No level above its evidence; a broken evidence file fails the build; `measured` without its proof rows fails it | The 90-day mark at 90 and 91 days | `init` proposes from the same table | A person's sighting in each harness |
 | E13 Taking a pack | Both ways across `pixi.lock` and `uv.lock`; refusals write nothing | `pin-unmapped` until filled; `held = false`; origin kept | A pack of another contract version refused | Nothing |
 
+Ways to a green result that judged nothing, in the later releases. Each is a row with its own test.
+
+| Command | Way | Expected |
+|---|---|---|
+| `pages --check` | A page that is missing, or one that nothing produces | 1, `page-stale` |
+| `pages --check` | No `pages-folder` | 2, the refusal |
+| `prove` | No `--ask` | 2, the refusal, and no session |
+| `prove` | A question whose transcript shows a read outside its copy | the question counts for neither side, and the row says how many |
+| `prove --grade` | A transcript that is missing | 2, the refusal, and no row |
+| `watch` | A refused, limited, unparseable or cut answer | 2, `upstream-unreadable` |
+| `watch` | A tag pattern that matches no tag, or a source of an unknown kind | 2, `upstream-unreadable` |
+| `adopt`, then `check` | A pin that no one mapped | 1, `pin-unmapped` |
+| `adopt` | A pack of a contract number this release does not read | 2, the refusal |
+
 Risks of later releases, added to the register: **R-15** a watch reads nothing and says nothing newer (2 x 3 = 6, E11);
 **R-16** a proof result is read as proof of real help (3 x 2 = 6, the report says what it measured, E10).
+
+R-14, R-15 and R-16 belong to release Prove, and every other risk to release Keep.
 
 ## Fixtures
 
@@ -203,7 +233,15 @@ a record with its commit, date, steps and result. These rules are the workbench 
 - Every test names the epic line it covers (`E05-L01`) or the invariant (`INV-7`). A gate finds a passing test or a signed
   record for every numbered line of the release's epics and every invariant in scope.
 - P0: all pass. P1 and P2: all pass, or a waiver with a reason, an owner and an expiry.
-- No open risk with score 9. Each score-6 risk has its test passed, or the operator's waiver with an expiry.
+- Of the risks of the release being published: none with score 9 is open, and each with score 6 has its test or its
+  signed record, or the operator's waiver with an expiry.
+- The gate reads only files of the product's folder: `gates/lines.toml`, `gates/risks.toml`, `gates/waivers.toml`
+  and the records under `gates/records/`.
+- A signed record is a Markdown file under `gates/records/` whose frontmatter holds `commit`, `date`, `by` and
+  `result` (`pass` or `fail`), with each step in its body. A harness record also holds `harness`, `version` and `level`
+  (knowledge-packs:AD-18).
+- Release Keep's invariants in scope are 1, the first half of 2, 4 to 10 and 12 to 18. INV-3 and INV-11 belong to
+  later releases, and the second half of INV-2 cannot hold before a release exists.
 - Every code of the spine has a fixture that raises it; a code with no fixture fails the build.
 - Branch coverage of `check`, `readers` and `versions` at 95 percent or more.
 - No test is skipped on a supported system without a written reason in the test. No test sleeps for a fixed time.
@@ -223,7 +261,8 @@ starts a model or uses the network.
 
 - Each Story names the fixtures it adds and the codes it raises.
 - The thin path's four trials come first and each leaves a short result file.
-- `E02` owns the code list's completeness test; `E04` owns the golden answers; `E05` owns the false-green set.
+- Release Keep's gates (Story 70.1) own the code list's completeness test; `E04` owns the golden answers; `E05` owns
+  the false-green set.
 - Two P0 sets depend on a tool nobody has chosen: the sandbox. The first Story of `E01` names it.
 
 ## Open items
@@ -231,5 +270,4 @@ starts a model or uses the network.
 | Item | Who | By when |
 |---|---|---|
 | The sandbox tool, and what stands in for it on macOS and Windows | First Story | Before `E05` closes |
-| A time budget for `check` | Operator, on this document's proposal | Before release Keep |
-| Coverage bar of 95 percent | Operator or station rule | Before release Keep |
+| How the estate's local gate learns of the product's lanes, which a workflow of its own starts | Steward | Blocks no Story of the product |
