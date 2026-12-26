@@ -1,18 +1,6 @@
 # One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
-id = 1
-type = "story"
-title = "The ledger syncer guards blocked and missing keys"
-description = "the twin's `blocked` survives (a `STICKY_STATUSES` set mirroring `sprint_plan.py:77`), and a key present in the twin but absent from the feed is restored or refused — never silently dropped — on the bare path too (`main()` today acts on `missing` only under `--repair-feed`)"
-verify = "the twin's `blocked` survives (a `STICKY_STATUSES` set mirroring `sprint_plan.py:77`), and a key present in the twin but absent from the feed is restored or refused — never silently dropped — on the bare path too (`main()` today acts on `missing` only under `--repair-feed`)"
-covers = []
-after = []
-hitl = false
-risk = "low"
-ledger_key = "48-1-the-ledger-syncer-guards-blocked-and-missing-keys"
-
-[[entry]]
 id = 2
 type = "story"
 title = "R-18 sizing rewrite"

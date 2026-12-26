@@ -36,15 +36,15 @@ operational hazard that the Dream's own instructions route the operator into.
 
 `docs/dreams/pyforge-unifying-strategy.md:485-487` mandates, before any ledger write:
 
-> `sprint-ledger-sync --project steward --repair-feed` … then `story-status-check`.
+a status sync for steward with `--repair-feed`, then `story-status-check`.
 
 Running that today destroys the operator's Epic 44 gate, silently.
 
 | Fact | Evidence |
 |---|---|
-| Tracked twin holds 14 stories at `blocked` | `sprint-status-ledger.yaml:152-166` |
-| The syncer guards only `done` | `scripts/promote_sprint_status.py:91` `TERMINAL = frozenset({"done"})`, with `:88-90` stating `blocked` is "deliberately NOT guarded" |
-| Merge keeps the feed's value | `promote_sprint_status.py`: the 14 rows are neither `lost` (not `done`) nor `missing` (present in the feed), so `merged = dict(incoming)` survives and is written to the twin, with `lost` then set to `[]` so the refusal is bypassed |
+| Tracked twin holds 14 stories at `blocked` | the twin, lines 152-166 |
+| The syncer guards only `done` | the syncer script, line 91: `TERMINAL = frozenset({"done"})`, with lines 88-90 stating `blocked` is "deliberately NOT guarded" |
+| Merge keeps the feed's value | the syncer script: the 14 rows are neither `lost` (not `done`) nor `missing` (present in the feed), so `merged = dict(incoming)` survives and is written to the twin, with `lost` then set to `[]` so the refusal is bypassed |
 
 The three stories un-gated are the outward, irreversible ones: 44.3 creates a GitHub repository,
 44.9 opens external conda-forge PRs, 44.10 archives this repo and disables its CI.
@@ -57,8 +57,8 @@ landed in the generator only.
 `done` in the twin and `blocked` in the feed and `done` is the one guarded status. The
 `--repair-feed` variant the Dream mandates takes the other branch and bypasses that refusal.
 
-**Remedy:** add a sticky set to `promote_sprint_status.py` mirroring `sprint_plan.py:77`, amend
-`test_promote_sprint_status_regressions.py:55` which pins the current behaviour, reconcile the feed,
+**Remedy:** add a sticky set to the syncer script mirroring `sprint_plan.py:77`, amend
+marshal's regression test of it (line 55), which pins the current behaviour, reconcile the feed,
 and only then leave that instruction in the Dream.
 
 ---

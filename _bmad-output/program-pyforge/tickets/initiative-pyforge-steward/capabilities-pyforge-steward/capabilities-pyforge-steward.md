@@ -8,7 +8,7 @@ created: '2026-12-19'
 # pyforge-steward: the former text of each capability line
 
 Companion to `initiative-pyforge-steward.md`. Each capability line of the ticket states its intent as one EARS clause;
-the line's former text, its intent and its `Success:` clause, is kept here byte for byte under the capability's id
+the capability's full text, its intent and its `Success:` clause, is here under the capability's id
 (operator ruling 2026-12-18 (dm), 'Companion file (Recommended)'; steward Story 166.1, spec-pyforge-steward:STEWRD-CAP-200).
 A capability's `verified:` sub-bullets sit in its section after the paragraph. A change to a capability's text goes through
 `bmad-agent-po`, its decision first on the initiative's `.memlog.md`.
@@ -1260,7 +1260,7 @@ The operator can keep one starting contract across two git roots and compare beh
 
 ## CAPBLT-CAP-1
 
-The operator can classify every live capability as `rebuild`, `retire`, `A-only`, or `B-only` in one tracked file, each mode by a written rule. Success: `docs/foundry/capability-ledger.yaml` follows schema `pyforge.capability-ledger/v1` (`modes.md` § Schema v1): derived fields id, spec, station, heading, path; decided fields mode, expiry, state, launch, depends_on (optional), frozen_paths, case_id, pending_on, defaulted, note; a `cells:` list classifies what has no Spec yet (conda-forge-expert). Every extracted `CAP-N` of a live Spec, the guild's initiative ticket and prefixed headings included, has a row; no row sits on an archived Spec; `A-only` has an expiry; there is no `move` key. Every mode follows `modes.md` § The rules of 2026-11-10: a capability never built is `B-only` when a live `blocked` or `backlog` Story carries it and `retire` when none does; `pending` is only a row waiting on a named operator question (`pending_on`). `steward cutover plan --check` (`cutover_ledger_check.py`) refuses a row that contradicts its Spec's marker, a `pending` row with no question and a `rebuild` row nothing built, and `pixi run -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py -q` exits 0. Story 44.1 is retired.
+The operator can classify every live capability as `rebuild`, `retire`, `A-only`, or `B-only` in one tracked file, each mode by a written rule. Success: `docs/foundry/capability-ledger.yaml` follows schema `pyforge.capability-ledger/v1` (`modes.md` § Schema v1): derived fields id, spec, station, heading, path; decided fields mode, expiry, state, launch, depends_on (optional), frozen_paths, case_id, pending_on, defaulted, note; a `cells:` list classifies what has no Spec yet (conda-forge-expert). Every requirement line of a live initiative ticket, the guild's included, has a row keyed by its prefixed id; no row sits on an archived Spec; `A-only` has an expiry; there is no `move` key. Every mode follows `modes.md` § The rules of 2026-11-10: a capability never built is `B-only` when a live `blocked` or `backlog` Story carries it and `retire` when none does; `pending` is only a row waiting on a named operator question (`pending_on`). `steward cutover plan --check` (`cutover_ledger_check.py`) refuses a row that contradicts its Spec's marker, a `pending` row with no question and a `rebuild` row nothing built, and `pixi run -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py -q` exits 0. Story 44.1 is retired.
 
 ## CAPBLT-CAP-2
 
@@ -1350,7 +1350,7 @@ The team's identity provider and each project's owner decide who may see, run an
 
 ## PPLWKB-CAP-20
 
-A person starts a finished run again and sees whether the result matches. Success: a replay of a deterministic pipeline reports every output as equal although newer versions of its inputs exist; a second run with one changed parameter names that parameter and the outputs that differ; a replay is refused, with the cause named, when a stored input was pruned, when its commit may no longer run (`E05` line 11) or when an owner has blocked that commit; and the page says beside every replay that it repeats the ingredients and not necessarily the result. Test design: P0-002, P0-022, P0-030, P0-031. Detail: PRD `E07`, lines 1 to 10.
+A person starts a finished run again and sees whether the result matches. Success: a replay of a deterministic pipeline reports every output as equal although newer versions of its inputs exist; a second run with one changed parameter names that parameter and the outputs that differ; a replay is refused, with the cause named, when a stored input was pruned, when its commit is on none of the branches the project lists (`E05` line 11) or when an owner has blocked that commit; and the page says beside every replay that it repeats the ingredients and not necessarily the result. Test design: P0-002, P0-022, P0-030, P0-031. Detail: PRD `E07`, lines 1 to 10.
 
 ## PPLWKB-CAP-21
 

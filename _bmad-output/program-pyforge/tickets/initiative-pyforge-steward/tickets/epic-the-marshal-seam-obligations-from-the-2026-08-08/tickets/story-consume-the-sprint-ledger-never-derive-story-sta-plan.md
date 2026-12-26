@@ -18,7 +18,7 @@ final_revision: 'c0c66f86daccf383ab628230d7130852c73eba76'
 
 **Problem:** `steward deploy dashboard` (`deploy.py::build_dashboard`) triggers a full
 `docs/dashboard/` rebuild with no precondition on Steward's own tracked
-`sprint-status-ledger.yaml`. Per marshal:AD-71, Marshal produces that ledger and owns its
+status ledger. Per marshal:AD-71, Marshal produces that ledger and owns its
 currency; Steward must only ever publish what it says, never invent a fallback when it
 can't be read — today nothing checks the ledger exists before building, so a missing or
 unreadable ledger is silently invisible rather than a named refusal.
@@ -115,7 +115,7 @@ plus its existing test fixtures; no ambiguity requires a human decision.
   `pending`, `active`, `gated`).
 
 **Acceptance Criteria:**
-- Given a tracked, valid `sprint-status-ledger.yaml`, when `steward deploy dashboard`
+- Given a tracked, valid status ledger, when `steward deploy dashboard`
   runs (bare, `--build`, or `--dry-run`), then it proceeds to `build_dashboard()`
   unchanged from today's behavior.
 - Given the tracked ledger is missing or unreadable, when `steward deploy dashboard`
@@ -186,7 +186,7 @@ write" shape `commit_and_push_dashboard` already uses for a detached HEAD.
 
 - **Summary:** `steward deploy dashboard` now refuses (named `DutyResult(ok=False,
   ...)`, never a silent fallback) before `build_dashboard()` runs, whenever
-  Steward's own tracked `sprint-status-ledger.yaml` is missing, unreadable, or not
+  Steward's own tracked status ledger is missing, unreadable, or not
   shaped like a ledger -- covering the bare, `--build`, and `--dry-run` paths alike.
   `deploy status` is unaffected. `deploy.py` performs zero story-status derivation of
   its own (AD-1); the guard only checks presence/shape via a line-exact
@@ -226,6 +226,11 @@ write" shape `commit_and_push_dashboard` already uses for a detached HEAD.
   out of this story's declared `deploy.py`-only Surface, logged to
   `deferred-work.md`.
 
+## What stands
+
+`deploy.py` derives no story status, and `tests/meta/test_invariants.py::test_deploy_has_no_story_status_derivation`
+holds that. Story 102.3 removed `steward deploy dashboard` and, with it, the guard this Story put in front of the verb.
+
 ## Criteria (Story 5.2)
 
 As the operator,
@@ -243,7 +248,7 @@ was never written down here.
 
 **Acceptance Criteria:**
 
-**Given** a tracked `sprint-status-ledger.yaml`
+**Given** a tracked status ledger
 **When** `steward deploy dashboard` runs
 **Then** it reads story status from the ledger only — never from git subjects, the
 Tier-3 feed, or any re-derivation
