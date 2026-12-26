@@ -281,6 +281,16 @@ and their lines to the session that kept this page. No note was typed.
     naming study. You have not read them in this session. Approve them as they stand?", "Approve as they stand
     (Recommended)", whose line read: "Recorded as your approval of the four; each had at least one fresh review."
 
+Ruling 43 was given on 2026-12-25 in the lead session, which passed it to the session that kept this page. No note was
+typed.
+
+43. **Release Keep approved.** Asked "Approve the wording of the knowledge-packs release 1 (Keep): 34 Stories at commit
+    fa404ab4? You approved them earlier today; 28 of 34 changed since, after three fresh reviews. The last four small
+    fixes had no review. Its first Story also waits for you to turn on GitHub private vulnerability reporting.", the
+    operator chose "Approve at fa404ab4 (Recommended)", whose line read: "Release 1 locks. The session records it, runs
+    the full gate and merges. Releases 2 to 4 stay unapproved until their revisits." The commit is
+    `fa404ab406d4cd9081e657185e3bbc0e0a88dd6c`.
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which

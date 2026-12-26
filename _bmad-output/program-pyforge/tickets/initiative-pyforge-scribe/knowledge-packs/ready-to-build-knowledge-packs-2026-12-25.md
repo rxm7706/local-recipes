@@ -15,9 +15,9 @@ Release Keep is nine epics and 34 Stories, listed in scribe's `tickets.toml` in 
 62, 70. Epic 69 holds the trials that could sink the product. Story 70.1 builds the gates, 70.2 is the rehearsal by
 hand and 70.3 is the publication. Something new goes to a later release unless the operator says otherwise.
 
-Building starts when the seven lines of the page's level 1 hold. Its line 6 asks the operator to approve every Story
-of the release, and the product's Dream records the commit approved. The approval the plan already has, ruling 30, names no
-commit.
+The operator approved the 34 Stories at commit `fa404ab4` (ruling 43 in the product's Dream), and release Keep is
+locked. Releases Show, Prove and Share are not approved: each is revisited first. Before a session dispatches, it reads
+the seven lines of the page's level 1 again. A Story whose wording has moved since that commit needs a new approval.
 
 ## The first Story
 
@@ -30,8 +30,10 @@ pixi run -e pyforge-guild marshal factory dispatch pyforge-scribe 69.1 --hold-la
 ```
 
 The dispatched session commits and does not push. `--hold-landing` opens a draft pull request, on which the product's
-own workflow runs. Story 70.1 is built the same way. The command starts from `origin/main`, so the plan must be merged
-first.
+own workflow runs. Story 70.1 is built the same way. The command starts from `origin/main`.
+
+The lead session reports the operator's ruling that the building session takes one yes for each release and then
+dispatches that release's Stories itself. The operator's words for it are not in this repository.
 
 ## Acts owed during release Keep
 
@@ -46,9 +48,9 @@ first.
 ## Open questions
 
 No question of the operator's stops the building of release Keep. Story 70.3, the publication, waits on the name search
-and the PyPI project, listed above among the acts. The one thing still asked is the approval of the Stories' wording, at
-a commit. Rulings 36 to 42 answered the rest on 2026-12-25; ruling 42 approved the Dream, the research,
-the press release and the naming study as they stood.
+and the PyPI project, listed above among the acts. Rulings 36 to 43
+answered the rest on 2026-12-25; ruling 42 approved the Dream, the research, the press release and the naming study as
+they stood.
 
 The product's Dream holds two questions about the estate's own first plan (its questions 7 and 8). Neither blocks a
 Story of release Keep. The second is due before marshal Story 143.1.
