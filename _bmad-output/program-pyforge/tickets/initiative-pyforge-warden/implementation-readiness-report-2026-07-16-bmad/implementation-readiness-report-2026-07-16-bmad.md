@@ -8,8 +8,8 @@ stepsCompleted:
   - step-06-final-assessment
 documentsIncluded:
   spec: docs/specs/pyforge-warden.md (upstream source of truth, D12)
-  prd: planning-artifacts/prd.md
-  architecture: planning-artifacts/architecture.md
+  prd: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md
+  architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md
   epics: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml
   ux: null (N/A by design — non-interactive CI CLI)
 assessmentScope: BMAD-native go/no-go over the full refinement chain (bmad-agent-pm → bmad-agent-architect → bmad-agent-po, each with reviewer gates) — the verification pass the owner requested over the direct-authored planning set

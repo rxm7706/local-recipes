@@ -54,7 +54,7 @@ When a new story/spec is drafted for an epic, tracked deferred-work entries whos
 
 ## DOCTOR-CAP-11
 
-Success: Re-running `check_coverage` against the live `pyforge-marshal` tree no longer reports `spike-0-copier-api-fit-report.md` (or a future report following the same naming convention) as `uncovered`; `pixi run -e pyforge-guild detectors-ci` is clean for `bmad-drift`.
+Success: `check_coverage` on a tree that holds a spike report, `spike-<n>-<slug>-report/spike-<n>-<slug>-report.md` in an initiative's folder, does not report it as `uncovered`, and `bmad-drift` is clean in `pixi run -e pyforge-guild detectors-ci`.
 
 ## DOCTOR-CAP-12
 
@@ -218,7 +218,7 @@ Do not mint Dream YAML onto gist dumps. Closed one-time campaign: Story 23.4 emp
 
 ## DOCTOR-CAP-52
 
-Closed one-time campaign: Story 23.5 gave the five already-moved files their archive citations. Success: `docs/intake/README.md` and station `specs/README.md` files cite the archive path. No live doc cites the old root path.
+Closed one-time campaign (Story 23.5). Success: no live page cites a path that does not resolve.
 
 ## DOCTOR-CAP-53
 
@@ -298,7 +298,7 @@ periodic shared-title diff (this docs/dreams vs OT mgmt-wf docs/dreams via the o
 
 ## DOCTOR-CAP-72
 
-Report a body matching an "N of M stories/capabilities" (or "N/M") phrase with N < M under `status: realized`/`shipped`/`done`, except a paragraph DOCTOR-CAP-109 skips. Success: Fires on the scribe Dream (`:69`) and its Spec, stays silent across the rest of the tier, and the finding names the line it read.
+Report a body matching an "N of M stories/capabilities" (or "N/M") phrase with N < M under `status: realized`/`shipped`/`done`. Success: Fires on the scribe Dream (`:69`) and its Spec, stays silent across the rest of the tier, and the finding names the line it read.
 
 ## DOCTOR-CAP-73
 
@@ -326,7 +326,7 @@ Doctor's merge-history sources never report a regression that is an artifact of 
 
 ## DOCTOR-CAP-79
 
-A merge subject that names a story by its *pre-rekey* key is attributed to the story's current key before `ledger-direction` judges it, exactly as `gather()` already does (Story 25.3), so a renumbered station never reads its own landed stories as `landed-but-unpromoted`.
+A merge subject that names a story by its *pre-rekey* key is attributed to the story's current key before `ledger-direction` judges it, exactly as `gather()` already does (Story 25.3), so a renumbered station never reads its own landed stories as `landed-but-unpromoted`. Amended 2026-12-06 (Epic 83, the move to BMAD v7): from the cutover a pre-migration key is attributed through the entry's `ledger_key`, beside the rekey maps, which move with the initiative folder (built 2026-12-12; Story 83.5).
 
 ## DOCTOR-CAP-80
 
@@ -448,7 +448,7 @@ Doctor's `chain-completeness` source (INV-A, DOCTOR-CAP-57) does not report a ca
 
 ## DOCTOR-CAP-109
 
-Own text, a dated entry after a fold, and a whole Dream are never skipped. Ruled 2026-12-19 by the operator ("Exempt folded text (Recommended)"). Success: the folded phrases in `docs/dreams/pyforge-doctor.md` and `docs/dreams/pyforge-herald.md` produce no finding, the same phrase in own text still fires, and a folded paragraph not verbatim in its archive still fires.
+Retired 2026-12-26: no folded Dream's copy is kept, so there is nothing to compare a paragraph with. `status-body-consistency` judges every paragraph of a Dream alike.
 
 ## DOCTOR-CAP-110
 

@@ -8,7 +8,7 @@ baseline_revision: 'fbd9c11b1ee55917303a9b5485b6039270a5cdcc'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
+  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-2-context.md'
 warnings: [oversized]
 ---

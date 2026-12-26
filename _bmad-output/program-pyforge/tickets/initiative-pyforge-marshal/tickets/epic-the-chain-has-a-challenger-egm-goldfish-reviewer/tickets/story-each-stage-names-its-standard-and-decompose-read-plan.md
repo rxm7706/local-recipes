@@ -13,8 +13,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
-  - .claude/skills/bmad-agent-po/assets/spec-template.md
-  - .claude/skills/bmad-agent-dev/spec-template.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py
 ---

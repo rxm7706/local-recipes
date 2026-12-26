@@ -54,3 +54,6 @@ Parent Spec capability: `spec-pyforge-herald HERALD-CAP-50`. Ledger key:
 
 ## Criteria (Story 24.3)
 
+## Covers
+
+The entry covers `DOCTOR-CAP-77`.

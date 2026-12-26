@@ -4,7 +4,7 @@ date: 2026-09-10
 project: pyforge-steward
 chain: pyforge-unifying-strategy
 status: approved — Option B, applied 2026-09-10 in the same PR
-trigger: docs/dreams/platform-object-storage-kind.md (seed Dream, 2026-09-10) — the exact scenario the 2026-09-05 proposal named and deferred ("Explicitly not in this proposal: ... any object-storage work (Option B, not chosen)")
+trigger: "docs/dreams/platform-object-storage-kind.md (seed Dream, 2026-09-10) — the exact scenario the 2026-09-05 proposal named and deferred (\"Explicitly not in this proposal: ... any object-storage work (Option B, not chosen)\")"
 mode: batch
 scope: moderate — one dated exception paragraph, one new Epic (three stories), no ledger regression
 operator: Rxm7706

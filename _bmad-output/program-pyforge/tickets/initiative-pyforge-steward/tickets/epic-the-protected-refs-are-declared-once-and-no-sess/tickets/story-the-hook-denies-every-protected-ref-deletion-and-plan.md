@@ -12,7 +12,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-session-hook-refuses-deleting-protected-bran-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04-review.md
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - docs/governance/guild-roster.json
   - tests/scripts/test_pre_shell_hook.py
   - AGENTS.md

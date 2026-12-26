@@ -220,7 +220,7 @@ None is edited here. The closer (Story 116.5 / 58.4) or each file's owner can re
   live half. Story 114.2's AC6 command
   (`pixi run --frozen -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py -q`)
   still names the module and exits 0 (19 passed); the pytest call selects no marker.
-- Still resolve, half changed. Doctor's the initiative ticket MARSHL-CAP-93 success (and `spec-pyforge-doctor/.memlog.md` and
+- Still resolve, half changed. Doctor's initiative ticket MARSHL-CAP-93 success (and `spec-pyforge-doctor/.memlog.md` and
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md`) cites
   `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py` under
   `pyforge-marshal-test` as the guard-retention proof. The refusal tests stay in that module. It is marked

@@ -14,7 +14,7 @@ surface:
   - 'tests/scripts/test_pre_shell_hook.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []

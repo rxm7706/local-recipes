@@ -9,7 +9,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
-  - scripts/promote_sprint_status.py
 deferred: []
 declared_low_risk: false
 ---

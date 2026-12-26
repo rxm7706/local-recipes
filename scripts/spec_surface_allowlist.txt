@@ -7,7 +7,6 @@ docs/intake/**           # intake inbox (triage rules in its README), not code
 docs/campaigns/**        # operator checklists (v1 feedstock trackers), not code; outside the four Diátaxis quadrants so the docs site does not publish them
 docs/foundry/**          # the foundry tracking/contract tree (EPOCH.md, capability-ledger.yaml, frames/*.frame.md, guards/README.md, tracks/*) -- both natural owners (spec-foundry-capability-ledger, spec-foundry-regenerate-not-fold) deliberately declare `surface: []`; same class as docs/dreams/**/docs/governance/** below, not code (found live 2026-09-14, 15 files ungoverned)
 docs/governance/**           # the CONSTITUTIVE governance kernel (Charter §5, precedes stations). Cannot declare a `surface:` — its four Specs folded into the guild initiative (steward Story 164.10), whose ticket's surface does not claim the kernel's data, so this kernel is not a spec to this detector at all. Same class as docs/dreams/**: a contract, not code. Governing it would mean moving it under a station, which is a governance decision, not a detector fix.
-archive/**               # discarded material, retained for history
 recipes/**               # the recipe product line; per-recipe governance is the conda-forge-expert workflow, not a Spec's surface (CHNSTN-CAP-11, mason Story 36.1). recipes/openfeature-*/** and recipes/liquibase/** stay governed by spec-pyforge-unifying-strategy.
 _bmad/**                 # BMAD installer tree (vendor-managed, regenerated)
 _bmad-output/**          # the contracts themselves (bmad-drift-check governs)

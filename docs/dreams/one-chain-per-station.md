@@ -93,7 +93,10 @@ treadmill.** This Dream is the rule first, the fold second.
 
 ## Constraints
 
-- No new machinery beyond one detector and one FR check.
+- No new machinery beyond one detector and one FR check. Every fold mechanism already exists with precedent:
+  in-place banners (14), `covers-dreams:` (chain.py:348), `absorbed` + `absorbed-into:` (5), `superseded` +
+  `superseded_by:` (2), `bmad-agent-po` ID preservation and next-N minting, INV-A range citations, surface-overlap
+  tolerance (Epic 42).
 - **Precedence (operator, 2026-09-16): evergreen standard > historical
   accuracy > current implementation** — here, and in pyforge-foundry on
   cutover. CAPs renumber freely into the station namespace; absorbed folders
@@ -253,7 +256,8 @@ stay `specified`; station Specs stay `ready`. Done ledger rows stay
 
 **Parallel work, shared files serialized.** One worktree per station
 (prefer `pyforge steward workspace start <slug>` from `origin/main`;
-hand-cut the tree if the default dest is unwritable). Serialize writes to
+hand-cut the tree if the default dest is unwritable). A parallel agent sets
+`BMAD_ACTIVE_PROJECT=<slug>` and writes by physical path. Serialize writes to
 shared memlogs, `docs/governance/fr-baseline.json`, and
 `docs/foundry/capability-ledger.yaml`. Land with `gh pr merge --merge`,
 one PR at a time.
@@ -363,7 +367,6 @@ backfills (atlas 41.3, marshal 108.2, mason 33.2, warden 20.2) and the
 satellite renumber (atlas 41.2) minted `backlog` so the baseline has a named
 owner for every row it still carries.
 
-
 ## 2026-10-26 — The archived Dreams leave the live tree
 
 **What was found.** At `97c8211773` (2026-10-26), four weeks after the
@@ -387,10 +390,12 @@ shape; stories atlas 44.1, doctor 53.1, herald 48.1, marshal 111.1, mason
 whole body — verbatim, headings demoted one level, the one-chain banner
 left out, never trimmed — is a dated `## 2026-10-26 — <title> (folded from
 <slug>)` section of its station Dream; a body already partly there was
-pasted whole, because §11 asks for the body, not the difference. The
-README's 158 interim rows left with their files (its Practices and
-folded-rows tables, now empty, with them), and `chain-sprawl`'s baseline
-shrank from 164 Dream entries to 6 by its own `--prune`.
+pasted whole, because §11 asks for the body, not the difference. `docs/dreams/`
+holds 15 live Dreams; `fold-complete` reads 159 complete folds, 6 baselined,
+none archived in the live tree. The README's 158 interim rows left with their
+files (its Practices and folded-rows tables, now empty, with them), and
+`chain-sprawl`'s baseline shrank from 164 Dream entries to 6 by its own
+`--prune`.
 
 Doctor's `pixi-currency` reads its ledger sections from the archive copy of
 `pixi-candidate-currency`.
@@ -420,7 +425,7 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
   under the station `specs/` directories: marshal 56, steward 35, scribe
   16, doctor 14, mason 11, atlas 10, herald 9 and warden 3. No folder reads
   `archived` any more, because steward 113.1 and warden 21.1 moved theirs.
-  The 154 folders hold 379 files: each pointer the initiative ticket, its `.memlog.md`,
+  The 154 folders hold 379 files: each pointer, its `.memlog.md`,
   and 71 companions.
 - **Live companions.** Twelve of the 71 companions are not records.
   Either a program, a test or a workflow opens the file, or an instruction
@@ -472,8 +477,9 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
 
 - **Absorbed folders.** No station `specs/` directory holds a
   `status: absorbed` folder. Each of the 154 sits at `archive/<original
-  path>` with its pointer the initiative ticket, its memlog and its record companions.
+  path>` with its pointer, its memlog and its record companions.
   Each memlog whose folder gave up a companion says where it went.
+- **Intake.** `docs/intake/` holds only its README.
 - Atlas's files sit under `archive/` at their original paths.
 - **Pointers follow, records do not.** Every live pointer follows its
   file: the code, the tests, the workflows, `AGENTS.md`, the how-tos, the
@@ -493,7 +499,7 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
   station whose folders move gets one relay story: atlas 45.1, doctor
   54.1, herald 49.1, marshal 112.1, mason 36.1, scribe 30.1, steward 116.1
   and warden 24.1.
-- the initiative ticket is never hand-edited.
+- The initiative ticket is never hand-edited.
 
 **After the independent review (2026-10-27).** An independent review of
 the diff found four gaps. They are fixed in the same PR.
@@ -545,7 +551,13 @@ the diff found four gaps. They are fixed in the same PR.
 
 ## 2026-12-24 — The chain standard still draws the tree BMAD v7 replaced
 
-The closure check of guild Epic 4 on 2026-12-24 found two covered lines that do not describe the tree. CHNSTN-CAP-6 says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there; under v7 those Specs exist only as archive copies, and their successors, the station initiatives, read `in-progress`. CHNSTN-CAP-8 still says "sharding live", whose mechanism was dropped by ruling (dy). The companion of CHNSTN-CAP-9 promises no `DW-` family named by a topic word after the last fold; the ledgers hold 33.
+The closure check of guild Epic 4 on 2026-12-24 found two covered lines that do not describe the tree. CHNSTN-CAP-6
+says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there; under v7 those Specs exist only as
+archive copies, and their successors, the station initiatives, read `in-progress`. CHNSTN-CAP-9 asks that
+`CHAIN-STANDARD.md` hold the fleet's terms; the page draws a tree and names tools that do not exist, while saying it
+wins over any artifact that disagrees. CHNSTN-CAP-8 still says "sharding live", whose mechanism was dropped by
+ruling (dy). The companion of CHNSTN-CAP-9 promises no `DW-` family named by a topic word after the last fold; the
+ledgers hold 33.
 
 The operator ruled on 2026-12-24 that the epics that could not close are fixed in this effort: "All four now" (the steward Dream's entry of that date).
 

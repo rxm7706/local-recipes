@@ -76,8 +76,10 @@ deferred:
 
 ## Intent
 
-Three readers parsed the breakdown again beside it: marshal's `ticket_notes` (with `_breakdown_tables` and
-`_BREAKDOWN_FILENAME`, DW-marshal-139-5-2), steward's ledger query `_breakdowns` (DW-steward-165-5), and doctor's
+**Problem:** `pyforge.core.ticket_tree.TicketRow` held ref, title, type, `ledger_key`, status, `story` and `plan`, and
+`read_statuses` dropped each entry's `notes`, `after` and `description` although it parses the `tickets.toml` that
+holds them. Three readers parsed the breakdown again beside it: marshal's `ticket_notes` (with `_breakdown_tables`
+and `_BREAKDOWN_FILENAME`, DW-marshal-139-5-2), steward's ledger query `_breakdowns` (DW-steward-165-5), and doctor's
 store adapter, whose dependency and capability sources read `entry.table` for `after` and `description`. The drain
 plan's prose-park scan ran `tickets.py find` for each backlog ticket to get the entry's text.
 

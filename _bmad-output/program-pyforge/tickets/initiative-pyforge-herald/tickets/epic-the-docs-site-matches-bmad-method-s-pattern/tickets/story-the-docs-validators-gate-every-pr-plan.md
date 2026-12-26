@@ -11,7 +11,6 @@ review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/docs-site-bmad-method-pattern-2026-09-20.md
-  - .github/workflows/docsite-check.yml
   - docs/_STYLE_GUIDE.md
 deferred: []
 declared_low_risk: false

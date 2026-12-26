@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4); the date is set when the switch turns ON everywhere"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad/scripts/memlog.py
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md

@@ -129,6 +129,7 @@ Built in two sessions on this lane (the second was the lead's continuation of 20
 - **Refusals before any push.** `execute_dispatch_land` reads the ticket's plan through `ticket_tree` and refuses
   with `MRS-DISP-072` a ticket whose status the 139.11 table does not mark land-only (or one with no plan), and with
   `MRS-DISP-073` one whose plan already reads `done` at `origin/main` (MARSHL-CAP-244).
+- Deploy's orphan scan reads the ticket keys (each ticket's `ledger_key`).
 - **Retired codes**, none of which can fire any more: `MRS-LAND-011`, `MRS-DEPLOY-025`, `MRS-DEPLOY-027`,
   `MRS-DISP-051`.
 - **The narrowed grep clause** (`tests/meta/test_landing_path_names_no_feed_or_ledger.py`): `cli/land.py`,

@@ -14,8 +14,6 @@ context:
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
-  - .github/workflows/dashboard.yml
-  - .github/workflows/docsite-check.yml
   - docs/governance/ci-surfaces.yaml
   - scripts/ci_surface_gates.py
   - scripts/pixi_version_registry.py
@@ -23,7 +21,6 @@ context:
   - src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py
   - src/shared/packages/pyforge-steward/tests/meta/test_invariants.py
   - src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py
-  - docsite/tools/assemble_pages.py
 declared_low_risk: false
 ---
 

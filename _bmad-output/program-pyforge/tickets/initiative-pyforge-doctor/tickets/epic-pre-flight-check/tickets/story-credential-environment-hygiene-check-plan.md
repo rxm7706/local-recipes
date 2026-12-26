@@ -15,7 +15,7 @@ context: [
   '{project-root}/src/shared/packages/pyforge-doctor/tests/meta/test_sources_warden_no_subprocess.py',
   '{project-root}/src/shared/packages/pyforge-warden/src/pyforge/warden/hygiene.py',
   '{project-root}/.claude/skills/conda-forge-expert/scripts/_http.py',
-  '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-doctor-2026-07-25/ARCHITECTURE-SPINE.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md',
   '{project-root}/_bmad-output/implementation-artifacts/deferred-work.md',
 ]
 warnings: ['oversized']

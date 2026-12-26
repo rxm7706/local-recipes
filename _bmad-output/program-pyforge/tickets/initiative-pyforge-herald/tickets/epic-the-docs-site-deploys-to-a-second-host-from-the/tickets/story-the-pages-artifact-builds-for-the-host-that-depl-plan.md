@@ -18,7 +18,6 @@ flag:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-matches-bmad-method-s-pattern/tickets/story-one-pages-artifact-carries-the-docs-site-the-dos-plan.md
-  - .github/workflows/dashboard.yml
   - src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py
 deferred: []
 declared_low_risk: false

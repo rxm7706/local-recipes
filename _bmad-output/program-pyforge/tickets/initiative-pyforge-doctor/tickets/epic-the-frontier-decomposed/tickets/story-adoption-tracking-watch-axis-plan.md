@@ -7,10 +7,9 @@ status: done
 review_loop_iteration: 1
 followup_review_recommended: false
 context: [
-  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md',
   '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md',
   '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/atlas.py',
-  '{project-root}/.claude/tools/conda_forge_server.py',
+  '{project-root}/.agents/mcp/conda_forge_server.py',
   '{project-root}/.claude/skills/conda-forge-expert/scripts/adoption_stage.py',
   '{project-root}/.claude/skills/conda-forge-expert/scripts/version_downloads.py',
 ]

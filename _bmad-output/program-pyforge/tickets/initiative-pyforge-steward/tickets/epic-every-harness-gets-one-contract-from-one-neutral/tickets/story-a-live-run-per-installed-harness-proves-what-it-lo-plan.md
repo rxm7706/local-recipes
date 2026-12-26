@@ -57,7 +57,7 @@ Ledger key: `168-6-a-live-run-per-installed-harness-proves-what-it-loads`. Type 
 3. The harness table of `docs/how-to/configure-your-coding-agent.md` states, per harness, the level a run proved and its date; `docs-currency-check` exits 0.
 4. Any harness-profile change is a verification record a run's excerpt supports; steward's live suite and marshal's suite exit 0.
 5. STEWRD-CAP-207's row in `pyforge-steward/oracle-map.md` names the modules and tests that realize it, replacing the `none` row minted with this Story, or keeps `none` with its reason in Notes; `test_oracle_map.py` passes.
-6. STEWRD-CAP-207's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-207.
+6. STEWRD-CAP-207's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-207.
 
 </intent-contract>
 

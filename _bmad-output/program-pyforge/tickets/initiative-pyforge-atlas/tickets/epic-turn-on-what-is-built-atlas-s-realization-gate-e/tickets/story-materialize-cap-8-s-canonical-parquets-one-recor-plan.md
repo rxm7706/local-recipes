@@ -6,8 +6,7 @@ created: '2026-09-18'
 status: blocked
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/docs/dreams/atlas-kedro-catalog-expansion.md'
+context: []
 warnings: []
 deferred: []
 ---

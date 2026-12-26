@@ -8,8 +8,7 @@ baseline_revision: 'c83924d3563e0aa7c78f6b6798ef41c9e64636be'
 final_revision: '4e308a98d6ec0880e13a6892cdfcde3aec8aab8a'
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/docs/dreams/django-accelerator-framework.md'
+context: []
 warnings: ['oversized']
 difficulty: ''
 ---

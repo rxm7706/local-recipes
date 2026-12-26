@@ -14,7 +14,6 @@ surface: [".claude/docs/bmad-v7-knowledge-base.md", "docs/reference/agents-md-on
 context:
   - skills-lock.json
   - docs/governance/bmad-module-set.toml
-  - src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml
 warnings:
   - >-
     The entry's `after` names Story 44.6, built in this lane and `in-review`, not `done`; the lead session's launch
@@ -213,7 +212,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 
 Landed on the wave's branch by cherry-pick, with Story 44.6's: lane `v7-w2-scribe-f`, `cbfce457da` (this plan, ready for dev) to
 `aa5b20c5bd` (the plan in review), with the fix's commit `f00ea3de41` and the record of the fix in both plans, `c861983900`. At
-landing the lead session read scribe's parity, memory and memlog tests at 219 passed, the citation check, the fold script's
+landing the lead session read scribe's parity, memory and memlog tests at 219 passed, the citation check, the id-map script's
 repair and the trace clean.
 
 Stays open: two deferral entries (both low); the operator's answer to OQ-CAP-38-1 and the archive it allows. No other

@@ -20,7 +20,7 @@ dated entry on the station Dream. The concerns below are recorded with owners an
 
 ## Inventory (what planning exists)
 
-| Artifact | Path (under `planning-artifacts/` unless noted) | Date |
+| Artifact | Path (under the initiative's folder unless noted) | Date |
 |---|---|---|
 | Research | `../research/cutover-readiness-audit-2026-11-10.md` (newest of the station's research) | 2026-11-10 |
 | Brief | `../brief-pyforge-warden-2026-07-25/brief-pyforge-warden-2026-07-25.md` | 2026-11-12 |

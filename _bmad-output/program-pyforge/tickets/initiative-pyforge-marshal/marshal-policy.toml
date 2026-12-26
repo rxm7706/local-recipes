@@ -242,7 +242,7 @@ verify_commands = [
   ".agents/skills/bmad-agent-dev/**",
 ]
 
-"30" = [  # BMAD 6.12 era round (spec-bmad-611-era-alignment CAP-8..12); entry added 2026-09-06 — was missing
+"30" = [
   "src/shared/packages/pyforge-marshal/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",

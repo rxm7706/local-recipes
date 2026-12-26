@@ -126,11 +126,11 @@ table.tbl tr.hi td { background:#fbe4de; }
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Fleet stories</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="fleet_stories_done_total">2381/2856</span> done</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="fleet_stories_done_total">2341/2816</span> done</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Fleet epics</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="fleet_epics_done_total">656/741</span> done</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="fleet_epics_done_total">633/718</span> done</div>
     </div>
     <div style="padding:20px 0 20px 20px;">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Estate shipped</div>
@@ -172,7 +172,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div style="font-size:14px; line-height:1.4; margin-top:8px;">Dreams on Tier 0, in <span class="code">docs/dreams/</span> — each the versioned, human-written origin of a deliverable, not a ticket</div>
       </div>
       <div style="border-left:2px solid var(--color-divider); padding:0 24px;">
-        <div class="bignum"><span data-fact="fleet_stories_done_total">2381/2856</span></div>
+        <div class="bignum"><span data-fact="fleet_stories_done_total">2341/2816</span></div>
         <div style="font-size:14px; line-height:1.4; margin-top:8px;">fleet stories done over stories tracked — the volume of work this model has actually carried from Dream to merge</div>
       </div>
       <div style="border-left:2px solid var(--color-divider); padding:0 0 0 24px;">
@@ -357,7 +357,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <p class="lede">Everyone at the fire is a Smith, whatever they are working — and each masters one craft, not all. Herald works communication, not code; Warden works judgment, not building. <b>Nobody is a generalist, which is exactly why the verdicts mean something.</b> The chips carry each station's initiative in the ticket tree: stories done over stories total, and epics done over epics total, each read from its plan's status and never from a prior poster.</p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;">
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">01 · The Proclaimer</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="herald_stories_done_total">214/219</span> · <span data-fact="herald_epics_done_total">75/76</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">01 · The Proclaimer</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="herald_stories_done_total">209/214</span> · <span data-fact="herald_epics_done_total">71/72</span></span></div>
         <h3>Herald</h3>
         <div class="role">Visual Media Engine &amp; System Messenger</div>
         <div class="motto">"Capture the dream. Illustrate the telemetry. Proclaim the release."</div>
@@ -365,15 +365,15 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">herald deck sync-all · deck currency · deck hand-merge · progress · success · notice · scheduler</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">628/638</span> · <span data-fact="marshal_epics_done_total">134/141</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">611/621</span> · <span data-fact="marshal_epics_done_total">129/136</span></span></div>
         <h3>Marshal</h3>
         <div class="role">Autonomous Build Factory Supervisor &amp; Orchestrator</div>
         <div class="motto">"Enforce the spec. Guard the boundaries. Run the line."</div>
         <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">The one owner of execution. Marshal ingests the Spec, breaks it into isolated instruction blocks, mobilizes sub-agents, and drives gated story loops until the code matches the contract — with ruthless context containment, because a bloated context is how a model starts inventing. Anti-vibe by construction: "close enough" is a corrective iteration, not a merge. Also owns the multi-project machinery, one worktree per concurrent loop, the installer that plants the operating model in another repository, and cross-agent portability — the method is never vendor-locked to the harness that happens to run it.</p>
-        <div class="verbs code">marshal factory dispatch · factory drain · gate evaluate · context retrieve · status · seed check</div>
+        <div class="verbs code">marshal factory dispatch · factory loop · gate evaluate · context retrieve · status · seed check</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">03 · The Navigator</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="atlas_stories_done_total">192/198</span> · <span data-fact="atlas_epics_done_total">54/59</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">03 · The Navigator</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="atlas_stories_done_total">190/196</span> · <span data-fact="atlas_epics_done_total">52/57</span></span></div>
         <h3>Atlas</h3>
         <div class="role">Dependency Mapper &amp; Data Pipeline Architect</div>
         <div class="motto">"Chart the dependencies. Map the world. Define the floor."</div>
@@ -381,7 +381,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">pyforge atlas run --pipelines · MCP: read_atlas_dataset · list_atlas_pipelines</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">04 · The Guardian</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="warden_stories_done_total">105/105</span> · <span data-fact="warden_epics_done_total">39/39</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">04 · The Guardian</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="warden_stories_done_total">102/102</span> · <span data-fact="warden_epics_done_total">36/36</span></span></div>
         <h3>Warden</h3>
         <div class="role">Ecosystem Security &amp; Hygiene Auditor — four axes live, two named</div>
         <div class="motto">"Halt the threat. Clear the axes. Protect the perimeter."</div>
@@ -389,7 +389,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">warden scan · warden scan --self-check · pyforge warden scan</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">05 · The Artisan Builder</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="mason_stories_done_total">151/156</span> · <span data-fact="mason_epics_done_total">49/53</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">05 · The Artisan Builder</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="mason_stories_done_total">149/154</span> · <span data-fact="mason_epics_done_total">47/51</span></span></div>
         <h3>Mason</h3>
         <div class="role">Package &amp; Release Craftsman</div>
         <div class="motto">"We forge the blocks. We bind the environment. We ship the structure."</div>
@@ -397,7 +397,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">mason recipe new · recipe build · recipe submit · package ship · environment lock · self-check</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">06 · The Physician</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="doctor_stories_done_total">268/270</span> · <span data-fact="doctor_epics_done_total">87/89</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">06 · The Physician</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="doctor_stories_done_total">265/267</span> · <span data-fact="doctor_epics_done_total">85/87</span></span></div>
         <h3>Doctor</h3>
         <div class="role">Ecosystem Health &amp; Diagnostics Officer</div>
         <div class="motto">"Check the vitals. Diagnose the fault. Keep the ecosystem alive."</div>
@@ -405,7 +405,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">doctor check · monitor · diagnose · backlog-intake · flags kill-switch</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">07 · The Chronicler</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="scribe_stories_done_total">116/183</span> · <span data-fact="scribe_epics_done_total">48/70</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">07 · The Chronicler</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="scribe_stories_done_total">114/181</span> · <span data-fact="scribe_epics_done_total">46/68</span></span></div>
         <h3>Scribe</h3>
         <div class="role">Knowledge Curator &amp; Team Memory Keeper</div>
         <div class="motto">"Capture the decision. Keep the graph. Answer from memory."</div>
@@ -413,7 +413,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">scribe capture · graph compile · recall</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">670/1050</span> · <span data-fact="steward_epics_done_total">166/210</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">665/1045</span> · <span data-fact="steward_epics_done_total">163/207</span></span></div>
         <h3>Steward</h3>
         <div class="role">Platform, Deployment &amp; Operations Officer</div>
         <div class="motto">"Provision the line. Hold the keys. Keep the lights on."</div>
@@ -421,7 +421,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">steward provision · deploy · keys audit · keys rotate · budget check · workspace start</div>
       </div>
     </div>
-    <div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:24px; align-items:baseline;"><span><b>The whole fleet, from the ticket tree:</b> <span data-fact="fleet_stories_done_total">2381/2856</span> stories and <span data-fact="fleet_epics_done_total">656/741</span> epics done across the <span data-fact="guild_stations">8</span> roster stations — each read from its plan's status by the one ticket-tree reader, never a regex, never a prior poster.</span><span class="muted" style="white-space:nowrap;">bodies outlive rosters</span></div>
+    <div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:24px; align-items:baseline;"><span><b>The whole fleet, from the ticket tree:</b> <span data-fact="fleet_stories_done_total">2341/2816</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done across the <span data-fact="guild_stations">8</span> roster stations — each read from its plan's status by the one ticket-tree reader, never a regex, never a prior poster.</span><span class="muted" style="white-space:nowrap;">bodies outlive rosters</span></div>
   </section>
 
   <!-- 07 · THE TOPOLOGY -->
@@ -564,7 +564,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <div style="border-right:2px solid var(--color-divider); padding:18px 14px 8px 0;"><div class="bignum"><span data-fact="groundtruth_mcp_tools">46</span></div><div style="font-size:13px; line-height:1.4; margin-top:8px;">tools on the packaging MCP server — recipe authoring, intelligence and project scanning, one call surface</div></div>
       <div style="border-right:2px solid var(--color-divider); padding:18px 14px 8px;"><div class="bignum"><span data-fact="groundtruth_atlas_phases">22</span></div><div style="font-size:13px; line-height:1.4; margin-top:8px;">pipeline phases in the intelligence layer, feeding freshness, threat, health and lifecycle signals</div></div>
       <div style="border-right:2px solid var(--color-divider); padding:18px 14px 8px;"><div class="bignum"><span data-fact="groundtruth_pixi_envs">34</span></div><div style="font-size:13px; line-height:1.4; margin-top:8px;">declared environments — one per station plus the shared craft envs, all from one task registry</div></div>
-      <div style="border-right:2px solid var(--color-divider); padding:18px 14px 8px;"><div class="bignum"><span data-fact="groundtruth_schema_version">29</span></div><div style="font-size:13px; line-height:1.4; margin-top:8px;">schema versions shipped by the intelligence database — migrations, never a rewrite</div></div>
+      <div style="border-right:2px solid var(--color-divider); padding:18px 14px 8px;"><div class="bignum"><span data-fact="groundtruth_schema_version">30</span></div><div style="font-size:13px; line-height:1.4; margin-top:8px;">schema versions shipped by the intelligence database — migrations, never a rewrite</div></div>
       <div style="padding:18px 0 8px 14px;"><div class="bignum" style="font-size:40px; padding-top:6px;"><span data-fact="groundtruth_skill_version">8.110.4</span></div><div style="font-size:13px; line-height:1.4; margin-top:8px;">the craft skill's version as the ground-truth probe reports it — the same string the skill's own frontmatter carries</div></div>
     </div>
     <div class="box" style="margin-top:22px;"><b>The compounding-knowledge engine, stated plainly.</b> Identity cannot be shared; equipment can. That asymmetry is the entire reason a retro is mandatory rather than nice: a lesson written into a person is lost when the session ends, and a lesson written into a skill is held by everyone who picks it up afterwards. <span class="muted">Which is why "wielded, never worn" is not a metaphor — it keeps the sword issueable, and confiscatable.</span></div>
@@ -800,7 +800,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <thead><tr><th>Station</th><th>What it ships</th><th>The verb it is reached by</th><th>What it refuses — in its own words</th></tr></thead>
       <tbody>
         <tr><td><b>Herald</b></td><td>the deck family, authored in the repository: posters built to a written standard from per-deck fact ledgers, the refresh run that re-derives them from hashed inputs, the currency check, and the Pages site</td><td><span class="code">pyforge herald …</span></td><td>does not own the content management lane, and never publishes to claude.ai — publishing a deck is the operator's act</td></tr>
-        <tr class="hi"><td><b>Marshal</b></td><td>the loop supervisor, single-story dispatch and the fleet drain, the worktree-per-loop machinery, the policy composition that says how far a run may go, and the seed installer</td><td><span class="code">pyforge marshal …</span></td><td>does not author the verdicts it sequences on, and does not implement the loop's own ingest inside its skill</td></tr>
+        <tr class="hi"><td><b>Marshal</b></td><td>the loop supervisor, single-story dispatch and multi-story loop, the worktree-per-loop machinery, the policy composition that says how far a run may go, and the seed installer</td><td><span class="code">pyforge marshal …</span></td><td>does not author the verdicts it sequences on, and does not implement the loop's own ingest inside its skill</td></tr>
         <tr><td><b>Atlas</b></td><td>the intelligence pipelines and the datasets behind them, plus the read-side MCP tools and the fleet dashboard</td><td><span class="code">pyforge atlas …</span></td><td>does not replace the packaging craft, and does not expose its internals — the pipeline names are the contract</td></tr>
         <tr><td><b>Warden</b></td><td>the compliance engine over four live axes, with a seven-rung status lattice and a frozen report schema</td><td><span class="code">warden scan</span></td><td>the command line is the sole gate; the self-check never exits failing, and it does not replace the packaging craft</td></tr>
         <tr><td><b>Mason</b></td><td>the recipe estate itself — recipes authored, validated, built and submitted; packages built and shipped; environments locked and checked</td><td><span class="code">pyforge mason …</span></td><td>does not replace the packaging craft: recipe knowledge lives in <span class="code">conda-forge-expert</span>, and a ship or submit is a dry run without the operator's yes</td></tr>
@@ -861,7 +861,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <tr><td><b>The harness</b><div class="muted" style="font-size:12px;">loop <span data-fact="bmad_loop_version">0.13.2</span></div></td><td>the unattended supervisor: gates, escalation, deferred work, worktree isolation, run state</td><td>Marshal</td><td>deterministic where determinism wins; and outside the armory on purpose, so governance is never a thing the agent can author</td></tr>
         <tr><td><b>The craft</b><div class="muted" style="font-size:12px;">skill <span data-fact="cfe_skill_version">8.110.4</span></div></td><td>the packaging craft and its accumulated gotchas, plus the tool server that exposes it to any agent</td><td>Mason, wielded by all</td><td>domain knowledge compounds only if it has one home; a second copy would fork the lessons</td></tr>
         <tr><td><b>The environment</b><div class="muted" style="font-size:12px;"><span data-fact="groundtruth_pixi_envs">34</span> envs</div></td><td>one declarative task-and-dependency registry producing every environment the estate uses, locked and reproducible</td><td>Steward</td><td>an environment that cannot be re-created identically is an unreviewable dependency; the lock is the contract</td></tr>
-        <tr><td><b>The intelligence layer</b><div class="muted" style="font-size:12px;">schema <span data-fact="groundtruth_schema_version">29</span></div></td><td>the dependency graph and the signal pipelines over it, plus the read-side surfaces every other station consumes</td><td>Atlas</td><td>every station needs the same facts about the outside world; deriving them once is the difference between one map and a guess per station</td></tr>
+        <tr><td><b>The intelligence layer</b><div class="muted" style="font-size:12px;">schema <span data-fact="groundtruth_schema_version">30</span></div></td><td>the dependency graph and the signal pipelines over it, plus the read-side surfaces every other station consumes</td><td>Atlas</td><td>every station needs the same facts about the outside world; deriving them once is the difference between one map and a guess per station</td></tr>
         <tr><td><b>The tool surface</b><div class="muted" style="font-size:12px;"><span data-fact="groundtruth_mcp_tools">46</span> tools</div></td><td>the protocol-served tools an agent calls instead of shelling out — recipe authoring, intelligence, project scanning</td><td>Mason and Atlas</td><td>a bounded, typed call surface is auditable in a way an arbitrary shell is not; the sandboxed terminal remains for the cases it cannot cover</td></tr>
         <tr class="hi"><td><b>The platform</b></td><td>the host every station portal mounts on, its database and its deployment overlays</td><td>Steward</td><td>a portal per station on one host beats a service per station nobody operates; the host is a mount, not another station</td></tr>
         <tr><td><b>The record</b></td><td>the ticket tree, the governance roster, the Dream tier and the team-memory graph</td><td>Scribe, with the Guild's own roster held in governance</td><td>everything a verdict cites has to survive a worktree teardown, or the audit trail is fiction</td></tr>
@@ -939,7 +939,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <div class="card">
         <div class="k">The engineering leader</div>
         <p>Every merged change walks backward to an aspiration a human wrote down, through a contract with machine-checkable criteria and an independent verdict. "Why is this in the codebase?" stops being an archaeology exercise.</p>
-        <p class="muted" style="font-size:13px;">And the fleet position is a number, not a feeling: <span data-fact="fleet_stories_done_total">2381/2856</span> stories and <span data-fact="fleet_epics_done_total">656/741</span> epics done, read from the plans in the ticket tree.</p>
+        <p class="muted" style="font-size:13px;">And the fleet position is a number, not a feeling: <span data-fact="fleet_stories_done_total">2341/2816</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done, read from the plans in the ticket tree.</p>
       </div>
       <div class="card">
         <div class="k">The platform leader</div>
@@ -1001,7 +1001,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <tr><td>Mason → the estate</td><td>publish</td><td>recipes, lockfiles and artifacts; everything shipped joins the estate the pulse watches</td><td>shipping and watching collapse into one post, and nothing independent notices decay</td></tr>
         <tr class="hi"><td>Herald → the Dream</td><td>render</td><td>decks, posters and executive summaries — plus the fact ledger that makes every number on them re-derivable</td><td>a poster becomes its own source and the numbers drift silently, which is exactly the failure the ledgers exist to end</td></tr>
         <tr><td>Scribe → everyone</td><td>capture, then answer</td><td>decisions and their reasons, compiled into a graph any session can start from</td><td>knowledge stays in sessions, and every new session re-learns what the last one paid for</td></tr>
-        <tr><td>Steward → the line</td><td>provision</td><td>runners, environments, credentials, budgets — present <i>before</i> the pre-flight runs</td><td>the factory discovers its own missing floor mid-build instead of before the run</td></tr>
+        <tr><td>Steward → the line</td><td>provision</td><td>runners, environments, credentials, budgets — present <i>before</i> the pre-flight runs</td><td>the factory discovers its own missing floor mid-build instead of before the spin</td></tr>
       </tbody>
     </table>
   </section>
@@ -1071,7 +1071,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="k">Now — running, and measured</div>
         <ul style="margin:12px 0 0; padding-left:18px; font-size:14px; line-height:1.55;">
           <li><span data-fact="guild_stations">8</span> stations as real packages with real grammars — each with its own environment, station skill, portal and MCP face</li>
-          <li><span data-fact="fleet_stories_done_total">2381/2856</span> stories and <span data-fact="fleet_epics_done_total">656/741</span> epics done, from the ticket tree</li>
+          <li><span data-fact="fleet_stories_done_total">2341/2816</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done, from the ticket tree</li>
           <li><span data-fact="dreams_specified">13</span> Dreams at <span class="code">specified</span> on Tier 0 — one chain per station, a new capability an append</li>
           <li>Unattended, gated story loops as the production ceiling — with escalation instead of guessing</li>
           <li>The whole chain checkable: chain completeness, Dream hygiene, ledger regression, story status, spec-surface drift — and every deck held to the tree by the currency check</li>

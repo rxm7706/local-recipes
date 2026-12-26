@@ -110,6 +110,9 @@ Flag: none (a chore).
    (the next ref, the sibling ids and the `needs:` targets it adds), and all are checked before the first is written. A
    `tickets.py add` that fails part-way (a refusal the checks did not foresee) appends the Dream lines of the Stories
    already minted, so the record matches the store, and exits 1.
+8. **No status, no mark.** `tickets.py add` has no status key; the command refuses a spec that gives `status`,
+   `blocked`, `id`, `ledger_key`, `hitl`, `plan` or `mark`, and never runs `tickets.py mark`: a new entry reads `planned`
+   until the lead marks it.
 9. **The test double.** The tests run `uv run <tickets.py>` with the test interpreter, as `test_drain_reads_the_ticket_tree.py`
    does, through a `PosixProcess` subclass; the production default is `PosixProcess` itself.
 

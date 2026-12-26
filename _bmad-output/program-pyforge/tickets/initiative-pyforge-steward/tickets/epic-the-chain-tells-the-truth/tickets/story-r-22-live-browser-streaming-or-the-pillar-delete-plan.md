@@ -15,7 +15,6 @@ context:
   - src/shared/packages/django-pyforge/src/django_pyforge/events/
   - src/shared/packages/django-pyforge/src/django_pyforge/assertion/
   - src/shared/packages/pyforge-steward/pyproject.toml
-  - docs/dreams/archive/pyforge-unifying-strategy-2026-08-23-topology.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md
 warnings: []
 deferred: []

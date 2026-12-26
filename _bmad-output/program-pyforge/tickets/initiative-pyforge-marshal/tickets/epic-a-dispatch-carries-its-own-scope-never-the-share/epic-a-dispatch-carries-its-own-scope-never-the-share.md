@@ -23,9 +23,9 @@ pinned, and every launcher path is physical. A new epic because Epic 63 is `done
 
 ## Requirements
 
-- MARSHL-CAP-273: a dispatch carries its own scope, never the shared marker
-- MARSHL-REQ-219 (FR-219): `marshal factory dispatch` and every `factory drain` cycle shall carry their own scope and never read the primary checkout's shared marker ← MARSHL-CAP-273
-- MARSHL-REQ-40 (FR-190): Marshal shall resolve each write to the slug the caller asked for, using one shared `verify_scope` primitive ← MARSHL-CAP-75, MARSHL-CAP-76, MARSHL-CAP-77
+- MARSHL-CAP-273: a dispatch carries its own scope
+- MARSHL-REQ-219 (FR-219): `marshal factory dispatch` and every `factory drain` cycle shall carry their own scope, the station the command names ← MARSHL-CAP-273
+- MARSHL-REQ-40 (FR-190): Marshal shall resolve each write to the slug the caller asked for, and refuse a link that names another ← MARSHL-CAP-77
 
 ## Done when
 

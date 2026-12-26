@@ -36,7 +36,9 @@ the host or the source.
 - **In effect, not merely merged:** `warden scan` is the estate's sole PR verdict, and
   `scripts/platform-deploy-verify-promotion.py:31` refuses any digest whose recorded
   verdict is not `clean`.
-- Package at `src/shared/packages/pyforge-warden/`.
+- Spec: `spec-pyforge-warden` (Tier 2, `ready` — living station contract after the 2026-09-17 one-chain fold; its
+  public contract `contract.md` and its proof map `proof-map.md` sit beside the initiative ticket). Package at
+  `src/shared/packages/pyforge-warden/`.
 
 ## Realization log
 
@@ -62,7 +64,10 @@ the host or the source.
   reviews. **Constraints:** advisory only — never a finding, a rung or the exit code; TEA's own
   default (`origin/main`) is upstream's and not changed here. Kinships: `spec-pyforge-steward`
   CAP-158 (steward's `tea-test-review` task passes the same base). Owner: warden.
-- The intake designs a new engine: git objects stored inside PostgreSQL by the `gitgres`
+- **2026-09-28 (night) — Proposed: the fix-PR actuator finishes the fix, SAST joins as a plugin,
+  and Warden scans the enterprise fleet.** Source: the intake "Automated Security Scanning & PR
+  Generation Engine", triaged 2026-09-28 under operator rulings. The intake designs a new
+  engine: git objects stored inside PostgreSQL by the `gitgres`
   extension, `git-pkgs` Go binaries for manifests and PRs, CodeQL, a FastAPI/Celery orchestrator
   with SQLAlchemy, and a push webhook. **Most of it already exists here:**
   - `warden scan` covers four of six axes.
@@ -222,7 +227,7 @@ the host or the source.
   fold skipped them and doctor's `fr-without-cap` cannot see them. **What it looks like when fixed:** FR-11 and FR-12
   read CAP-11, CAP-4; FR33 and FR35 read CAP-5, tunable policy, and keep their spelling. **Constraints:** a chore under
   `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-3 (the station fold procedure); no CAP, no flag, no
-  the initiative ticket change; no detector rule changes; renaming FR33 and FR35 needs its own ruling. Operator ruling, 2026-10-25:
+  initiative ticket change; no detector rule changes; renaming FR33 and FR35 needs its own ruling. Operator ruling, 2026-10-25:
   "Do rows 1-5 in one PR". Owner `spec-pyforge-warden`. → Epic 19 / Story 19.1, specced 2026-10-25. **Amended the same
   day (the independent review; operator ruling "Apply all (Recommended)"):** FR-34 and FR-36 read CAP-4, CAP-11 (their
   cached feeds and snapshot provenance are CAP-11's), and FR35 reads CAP-5, CAP-11 (its freshness precondition).
@@ -237,7 +242,7 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
 - **pyforge-warden-compliance-gates** — already archived as a duplicate (2026-08-02); remains a retirement record.
 
 - **2026-10-26 (every requirement derives from a capability) — Found:** the 2026-09-17 fold cut 10 of the Spec's intent and success bullets at their first line and dropped the bullets of CAP-13..CAP-17 (shipped 2026-08-22) entirely; none of the 23 lettered NFR lines cites a capability, and the detector could not read a lettered id at all (five of them, `NFR-R3a`, `NFR-R3b`, `NFR-P-warm`, `NFR-P-cold`, `NFR-P-concurrency`, are spelled outside the grammar and now surface as `fr-id-malformed`). **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12). **For warden:** the text is restored by script from `548e907247^` with every id stable; the NFR backfill is minted `backlog` as Story 20.2 (ruling (c)) so the detector baseline has an owner for every warden row it carries. Epic 20 / Story 20.1, built in the one-PR effort with the other seven stations; no warden CAP minted, no requirement changes.
-- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** the `status: archived` Spec folder `spec-pyforge-warden-compliance-gates` (retired 2026-08-02 as a duplicate; a retirement record) still sat under the station `specs/` directory, the one warden path the 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no initiative ticket change; the moved files' text is untouched; the Dream `docs/dreams/pyforge-warden-compliance-gates.md` stays where it is (the archived-Dreams move is its own task). Owner `spec-pyforge-warden`. → Epic 21 / Story 21.1, specced 2026-10-26; built in the same PR with steward 113.1 and marshal 109.1.
+- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** the `status: archived` Spec folder `spec-pyforge-warden-compliance-gates` (retired 2026-08-02 as a duplicate; a retirement record) still sat under the station `specs/` directory, the one warden path the 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed. **What it looks like when fixed:** the chain-sprawl baseline shrinks by one, and the station's tree holds the station Spec and its own Stories only. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no initiative ticket change; the moved files' text is untouched; the Dream `docs/dreams/pyforge-warden-compliance-gates.md` stays where it is (the archived-Dreams move is its own task). Owner `spec-pyforge-warden`. → Epic 21 / Story 21.1, specced 2026-10-26; built in the same PR with steward 113.1 and marshal 109.1.
 - **2026-11-01 (the EGM fleet audit) — Found:** the one-time fresh-context audit (marshal Story 113.7,
   spec-pyforge-marshal:CAP-302) read CAP-23..CAP-26 and Epics 13-16: 30 findings, 28 accepted, 2 rejected;
   residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`. The one
@@ -410,7 +415,7 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
 
 ## 2026-10-26 — A web face for the compliance factory — upload a manifest, watch warden and atlas analyze it (folded from compliance-factory-web-face)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1).*
 
 ## A web face for the compliance factory
 
@@ -462,7 +467,7 @@ multi-tenant SaaS on day one. Kin: `spec-pyforge-warden-compliance-gates`,
 
 ## 2026-10-26 — A promotion gate that has never seen what it ships (folded from golden-path-conda-blind-spot)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1).*
 
 ## A promotion gate that has never seen what it ships
 
@@ -623,7 +628,7 @@ check against, and its one consumer never asked what it said.
 
 ## 2026-10-26 — Every package has one provenance trail and one eligibility answer, from any source (folded from package-inventory-eligibility)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1).*
 
 ## Every package has one provenance trail and one eligibility answer, from any source
 
@@ -742,7 +747,9 @@ verdict artifacts)
   `mapping.py`, `inventory.py`, `discovery.py`) rather than assumed from the source dream's own
   framing — found closer structural overlap than expected (`inventory.py`'s `Component` identity
   is nearly the Dream's `PackageIdentity` already) but confirmed the union-eligibility computation
-  and external-source adapter registry are genuinely new.
+  and external-source adapter registry are genuinely new. No specific already-bitten incident
+  motivates this one; captured because the gap is real and the existing infrastructure fit is
+  unusually clean, not because of a documented pain point.
 - **2026-09-09** — Fleet readiness pass (operator-approved batch, `fleet-readiness-decision-batch-2026-09-09.md`
   row warden-B8). Stories 7.1–7.3 `done`; the three genuinely-new pieces this Dream named
   all exist as real modules — `SourceContract` + registry (`sources.py`), the union with
@@ -761,7 +768,7 @@ verdict artifacts)
 
 ## 2026-10-26 — Dream — PyForge Warden: Compliance Gates (folded from pyforge-warden-compliance-gates)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1).*
 
 > **Superseded.** This Dream's six-item "Realization" list maps 1:1 onto capabilities
 > [`docs/dreams/pyforge-warden.md`](pyforge-warden.md) (status: realized) already fully
@@ -829,7 +836,10 @@ Warden is done when:
 
 ## 2026-12-07 — Warden's converted history passes v7's rules
 
-- Warden had no lane in that plan: steward's Stories 165.6 and 165.11 carry warden's readers, and no capability of
+- **2026-12-07 (warden's converted history passes v7's rules) — Ruled for the estate; planned for warden; held:**
+  steward's entry of this date, "The operator answers what the plan of the move to BMAD v7 left open"
+  (`docs/dreams/pyforge-steward.md`), records the operator's rulings (s) to (bf) on that plan. Warden had no lane
+  in that plan: steward's Stories 165.6 and 165.11 carry warden's readers, and no capability of
   `spec-pyforge-warden` moves. This entry is warden's own chain entry for the one part of those rulings that is
   new work in warden's store, the rewrite of its converted history. It plans. It changes no code, no capability
   text, no story spec and no ledger status. **Ruled**, by the labels the operator picked, as steward's entry

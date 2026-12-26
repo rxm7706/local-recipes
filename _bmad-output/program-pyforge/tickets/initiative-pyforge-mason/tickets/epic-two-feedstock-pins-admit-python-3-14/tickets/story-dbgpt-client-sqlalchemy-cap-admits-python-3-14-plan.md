@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-one-interpreter-story-plan.md"
-  - "docs/specs/db-gpt-conda-forge.md"
   - "recipes/db-gpt/recipe.yaml"
   - ".claude/skills/conda-forge-expert/SKILL.md"
 warnings:

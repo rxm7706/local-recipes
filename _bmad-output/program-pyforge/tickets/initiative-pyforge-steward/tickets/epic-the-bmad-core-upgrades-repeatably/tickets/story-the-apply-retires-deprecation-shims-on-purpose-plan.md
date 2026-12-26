@@ -439,3 +439,7 @@ removed — no harness change precedes this story any more (era-alignment STEWRD
 run (Session 2 step 9) executed the same day: `installShims: true -> false`, 21 shim dirs deleted, CAP-7 skf reinstall
 ok, CAP-8 three-way-merged all 8 previously-flagged files cleanly (no `.customization-conflict`), `_bmad/custom/**`
 byte-identical, `prove-landed` verdict PASS 8/8. `pyforge-steward-test`: 1104 passed.
+
+## Covers
+
+The entry covers `STEWRD-CAP-17`.

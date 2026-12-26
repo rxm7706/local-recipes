@@ -148,6 +148,10 @@ and `test_fleet_picture_missing_spec.py` (they seeded a ledger fleet-picture no 
 and `.agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md` with `provenance-map.json` (line anchors moved
 by name, as Story 139.4 did).
 
+**Notes:** a ticket's ref keys a story (`139.18` as `139-18`); on the real tree every ref matches its `ledger_key` but
+six steward tickets moved between epics. fleet-picture imports the one stdlib-only table module by path, as it imports
+pyforge-core; `test_dispatch_branch_candidates_do_not_import_marshal` now allows exactly that import and pins that
+nothing else of marshal loads.
 
 ## Fix after review, 2026-12-12
 

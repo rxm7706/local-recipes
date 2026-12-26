@@ -123,7 +123,14 @@ no plan missing an id or a context path). `tickets.py status` on the guild: 32 t
 - The initiative's Notes gain one `Decision:` line, one `Parked:` line and one `Dropped:` line, each id written out one by
   one, each citing its ruling: `Parked:` `GLDCHR-CAP-1`, `-2`, `-4`, `-5`, `-6`, `-7`, `-8` by (dx); `Dropped:` `CHNSTN-CAP-4`
   by (dy). The initiative's Description no longer says it holds no epic.
-- **Shown red first:**
+- The test `src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py` (a `live_tree`
+  module). `cover_problems` fails an entry that covers a guild id when its text names no `<station> Story N.M`, it has no
+  plan, its plan names another Story, its plan cites no plan of that station, a cited plan is missing or not `done`, or a
+  cited plan is the plan of another Story than the one named (the cited plan's own entry in its folder's `tickets.toml`
+  must carry a `ledger_key` that starts `<N>-<M>-`; the review's finding L3 found an entry naming doctor Story 24.1 whose plan
+  cited doctor Story 24.2's plan passed). The module holds 10 tests: the live check, a clean planted tree, six planted
+  cases and, from L3, two planted cases (the cited plan's entry is another Story's; it has no `ledger_key`).
+  **Shown red first:**
   - The first build stubbed both helpers (`cover_problems` finding nothing, `covered_guild_ids` returning an empty set):
     8 failed, the live check, the clean case and the six planted cases. The review stubbed `cover_problems` alone: 6
     failed (the six planted cases), 2 passed (the clean case and the live case).
@@ -192,6 +199,7 @@ mechanism-building Stories, not every Story whose line names an id).
 
 ### What the evidence is
 
-Nothing is covered on the strength of a Story that merely mentions a Spec: the table lists a Story against an id only
-where its `FR/AD:` line names that id.
+The lane read every such line in all eight stations and mapped each Story to its v7 epic and entry id through the
+entry's `ledger_key`. Nothing is covered on the strength of a Story that merely mentions a Spec: the table lists a
+Story against an id only where its `FR/AD:` line names that id.
 

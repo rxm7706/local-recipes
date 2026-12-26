@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
-  - scripts/promote_sprint_status.py
 warnings: []
 deferred: []
 declared_low_risk: true

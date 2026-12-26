@@ -466,7 +466,7 @@ This ruling binds the implementer and the reviewer. It closes round 3's major in
 items are restored or retired (the reviewer's option a). The absorbed Specs' SPEC-text bullets are tracked, not
 restored.
 
-1. **Herald's own five pre-fold items** (herald's the initiative ticket at `4251c42229^`). Give each item one typed memlog
+1. **Herald's own five pre-fold items** (herald's initiative ticket at `4251c42229^`). Give each item one typed memlog
    entry. Write it with `uv run _bmad/scripts/memlog.py` from the repo root, and cite that provenance in it.
    - Restore the non-goals "Replacing Moment 1" and "Marketing proclamation". Only update their wording to
      today's names.
@@ -542,7 +542,7 @@ round 3 did follows, by ruling item.
    on a scratch HEAD copy outside the worktree writes a file equal to the initiative ticket byte for byte), and a second run
    refuses and writes nothing (on the worktree, and with its own output as the pre-render copy). Against the round-2
    render only `updated:`, the Constraints and Non-goals italic notes and the three added bullets differ; every round-2
-   bullet stands byte for byte. Each of the 12 Constraints and 10 Non-goals bullets of herald's the initiative ticket at
+   bullet stands byte for byte. Each of the 12 Constraints and 10 Non-goals bullets of herald's initiative ticket at
    `4251c42229^` is now rendered, retired by a dated change entry, or was already struck in that text ("Re-specifying
    Moments 2–4", AMENDED 2026-08-02).
 2. **The nine absorbed Specs' SPEC-text items: tracked, not restored.** `DW-herald-50-2-2`'s evidence and fix are

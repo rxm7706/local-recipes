@@ -11,7 +11,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py
-  - .claude/memory/README.md
+  - .agents/memory/README.md
 deferred: []
 declared_low_risk: false
 ---

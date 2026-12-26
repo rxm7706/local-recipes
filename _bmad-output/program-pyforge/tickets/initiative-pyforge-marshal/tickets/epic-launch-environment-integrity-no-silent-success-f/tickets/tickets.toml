@@ -15,7 +15,7 @@ ledger_key = "34-1-factory-spin-refuses-a-second-launch-against-a-live-loop-home
 [[entry]]
 id = 2
 type = "story"
-title = "A dispatch/loop session's worktree is checkpointed before it can be lost to a crash"
+title = "A dispatch or loop session's worktree is checkpointed before it can be lost to a crash"
 description = "it commits a local-only `wip: <story> (auto-checkpoint)` commit in the story's own worktree — never pushed, never opens a PR, purely a local safety net — so a subsequent crash can never lose more than the checkpoint interval's worth of work"
 verify = "it commits a local-only `wip: <story> (auto-checkpoint)` commit in the story's own worktree — never pushed, never opens a PR, purely a local safety net — so a subsequent crash can never lose more than the checkpoint interval's worth of work"
 covers = []

@@ -216,3 +216,6 @@ of the ported two; removing any one check makes its fixture's test fail; the sto
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-55` (FR-55).

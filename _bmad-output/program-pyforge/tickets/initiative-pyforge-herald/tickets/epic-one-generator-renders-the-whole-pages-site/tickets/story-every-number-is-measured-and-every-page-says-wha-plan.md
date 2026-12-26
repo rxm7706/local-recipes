@@ -19,14 +19,8 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-one-generator-renders-the-whole-pages-site/tickets/story-astro-renders-the-dossier-from-dossier-yml-plan.md
-  - docsite/tools/verify_claims.py
-  - docsite/content/dossier.yml
-  - docsite/README.md
-  - docsite/build.py
   - docs-site/src/content.config.ts
   - docs-site/astro.config.mjs
-  - .github/workflows/dashboard.yml
-  - src/shared/packages/pyforge-herald/tests/unit/test_docsite_build.py
 deferred: []
 declared_low_risk: false
 ---

@@ -4,7 +4,7 @@
 
 ## Scene 01 — At a glance
 
-The one-pager as a deck. Marshal, the Commander: the factory line of the Dream-to-Code operating model. Spec in, gated loop, validated code out. A deterministic harness that provisions worktrees, dispatches and supervises story sessions, evaluates gates, lands and drains the Guild's work, and hands the chain to a reviewer that reads it cold. The supervisor is the product; every number on the page is a ledger row.
+The one-pager as a deck. Marshal, the Commander: the factory line of the Dream-to-Code operating model. Spec in, gated loop, validated code out. A deterministic harness that provisions loop homes, dispatches and supervises story sessions, evaluates gates, lands and drains the Guild's work, and hands the chain to a reviewer that reads it cold. The supervisor is the product; every number on the page is a ledger row.
 
 ## Scene 02 — Act I: the problem and the model
 
@@ -44,7 +44,7 @@ One story down the line: the spec, the dispatch into a fresh worktree, an option
 
 ## Scene 11 — Three ways work flows
 
-One story through the measured front door, factory dispatch; a station's queue through factory dispatch with --stories, one story after another; the fleet through factory drain, one story per station in flight. The supervisor publishes run state over one hop, so a run is a fact the estate holds.
+One story through the measured front door, factory dispatch; an epic through a loop home, factory loop, parked until a released bmad-loop reads the ticket tree; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
 
 ## Scene 12 — Graduated autonomy
 
@@ -84,7 +84,7 @@ The method core and its modules, the engine wrapped never absorbed, this harness
 
 ## Scene 21 — Which mode, which verb
 
-The selection guide: init a station's line, preflight before launch, homes to audit isolation, config to see why a value is what it is, dispatch for a story or a station's queue, drain for the fleet, challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown and retire to clean up safely.
+The selection guide: init a station's line, preflight before launch, homes to audit isolation, config to see why a value is what it is, dispatch for a story or a station's stories in order, loop for an epic once its park ends, drain for the fleet, challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown and retire to clean up safely.
 
 ## Scene 22 — Escalation and the ledger
 
@@ -124,4 +124,4 @@ Write the Dream. The factory does the rest. Every artifact traces to an aspirati
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2341/2816</span>

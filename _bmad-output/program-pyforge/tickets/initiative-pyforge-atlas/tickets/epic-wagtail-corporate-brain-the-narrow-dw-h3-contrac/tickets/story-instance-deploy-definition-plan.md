@@ -171,7 +171,7 @@ bring-up; this definition specifies the *required* shape, not a proof it already
     cited this story's own spec via the literal, unresolved template token
     `{implementation_artifacts}/spec-16-1-instance-deploy-definition.md` — replaced it with the
     working relative path `../../../../../implementation-artifacts/spec-16-1-instance-deploy-definition.md`,
-    matching the precedent already established in the same directory's the initiative ticket frontmatter
+    matching the precedent already established in the same directory's initiative ticket frontmatter
     comment. Baseline re-stamped again for `pyforge-atlas/spec-wagtail-corporate-brain` only after
     the fix; `spec_surface_reconcile.py` confirmed clean (`OK: every tracked file governed or
     allowlisted; no drift.`).
@@ -312,7 +312,7 @@ touched.
 
 **Review findings breakdown (repair-diff pass):** 1 patch (low — a `.memlog.md` citation used the
 literal, unresolved template token `{implementation_artifacts}/...` instead of a working relative
-path; fixed to match the precedent already set in the same directory's the initiative ticket), 9 reject (all
+path; fixed to match the precedent already set in the same directory's initiative ticket), 9 reject (all
 low — pre-existing patterns, hypotheses the reviewers' own verification already ruled out, or
 tool-design questions out of scope for a repair pass). Full breakdown in the Review Triage Log
 entry above.

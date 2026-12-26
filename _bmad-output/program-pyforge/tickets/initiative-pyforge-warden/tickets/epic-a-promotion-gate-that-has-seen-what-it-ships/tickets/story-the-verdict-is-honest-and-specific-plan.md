@@ -7,10 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '24580b5420ed04b36aaa32d14cd229d264113196'
-context:
-  - spec-golden-path-conda-blind-spot/SPEC.md
-  - spec-12-3-the-promotion-scans-the-shipped-closure.md
-  - spec-12-4-the-offline-osv-database-is-provisioned-in-ci.md
+context: []
 warnings: []
 ---
 

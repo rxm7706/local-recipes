@@ -30,7 +30,6 @@ surface:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/gate.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/teardown_preserve.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/engine_preserve.py

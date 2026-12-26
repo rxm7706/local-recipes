@@ -15,7 +15,7 @@ context: [
   '{project-root}/src/shared/packages/pyforge-doctor/tests/meta/test_no_warden_import.py',
   '{project-root}/src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py',
   '{project-root}/pixi.toml',
-  '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-doctor-2026-07-25/ARCHITECTURE-SPINE.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md',
 ]
 warnings: ['oversized']
 ---

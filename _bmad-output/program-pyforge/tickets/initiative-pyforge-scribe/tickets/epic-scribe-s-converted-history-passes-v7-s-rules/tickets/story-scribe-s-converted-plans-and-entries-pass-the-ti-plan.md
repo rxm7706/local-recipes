@@ -116,7 +116,7 @@ names an absorbed Spec's capability (`spec-scribe-knowledge-layers` CAP-5 for `S
 `docs/foundry/capability-id-map.yaml` lists it under the scribe id (`cited_as`); `spec-pyforge-scribe` CAP-n and `FR-n (CAP-n)`
 name the id directly. The arrows of the `SCRIBE-REQ-n` lines were not read as evidence.
 
-| Id | Entries that now cover it | Archived line (`archive-v6/epics.md`) |
+| Id | Entries that cover it | Evidence line |
 | --- | --- | --- |
 | `SCRIBE-CAP-1` | 37.3 | 1549 |
 | `SCRIBE-CAP-5` | 17.1 | 665 |

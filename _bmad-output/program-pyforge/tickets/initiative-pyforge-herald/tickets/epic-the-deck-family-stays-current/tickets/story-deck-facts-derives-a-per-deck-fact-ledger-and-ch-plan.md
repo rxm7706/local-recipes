@@ -7,7 +7,7 @@ status: done
 baseline_revision: ac3761abc550fdf25374618235a07793e6a719b3
 review_loop_iteration: 0
 followup_review_recommended: true
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-currency/facts-ledger.md']
+context: []
 warnings: ['oversized']
 deferred:
   - summary: >-

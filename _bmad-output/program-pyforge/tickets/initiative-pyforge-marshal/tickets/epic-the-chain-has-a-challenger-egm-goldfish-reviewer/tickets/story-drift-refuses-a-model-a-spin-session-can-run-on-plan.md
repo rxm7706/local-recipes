@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-chain-has-a-challenger-egm-goldfish-reviewer/tickets/story-a-sonnet-can-challenge-every-station-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
 deferred: []
 declared_low_risk: false
 ---

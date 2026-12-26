@@ -311,7 +311,7 @@ The open-source org at [GitHub bmad-code-org](https://github.com/bmad-code-org):
 ##### Core Framework: `BMAD-METHOD`
 [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) — primary methodology, workflows, templates, agent definitions.
 
-**Specialized Personas**: Mary (`BA-01`, Business Analyst), John (`PM-02`, Product Manager), Sally (`UX-03`, UX Designer), Winston (`SA-04`, System Architect, authors `AD-N` decision records), Amelia (`SE-05`, Senior Software Engineer, drives both `bmad-agent-dev` and `bmad-agent-dev`).
+**Specialized Personas**: Mary (`BA-01`, Business Analyst), John (`PM-02`, Product Manager), Sally (`UX-03`, UX Designer), Winston (`SA-04`, System Architect, authors `AD-N` decision records), Amelia (`SE-05`, Senior Software Engineer, drives both `bmad-agent-dev`).
 
 ##### Autonomous Execution Engine: `bmad-loop`
 [bmad-code-org/bmad-loop](https://github.com/bmad-code-org/bmad-loop) — unattended execution cycles, worktree sandboxing, backlog sweeps.
@@ -455,7 +455,7 @@ stateDiagram-v2
 
 #### Synthesis and Strategic Conclusions
 
-BMad is a fundamental architectural departure from both naive AI code completion and unconstrained autonomous agent frameworks: primacy of the specification, repo-native plain-text state persistence, disciplined three-tiered execution (`bmad-agent-dev`, `bmad-agent-dev`, `bmad-loop`) — a defensible, auditable foundation for scaling AI-native software engineering.
+BMad is a fundamental architectural departure from both naive AI code completion and unconstrained autonomous agent frameworks: primacy of the specification, repo-native plain-text state persistence, disciplined three-tiered execution (`bmad-agent-dev`, `bmad-loop`) — a defensible, auditable foundation for scaling AI-native software engineering.
 
 - **Invest in Front-Loaded Intent** — the highest-leverage contribution occurs before code generation; rigorous specs are the sole defense against codebase degradation.
 - **Select the Appropriate Execution Mode** — interactive (`bmad-agent-dev`) for foundational/pattern-setting work; autonomous workers/loops once architectural patterns have stabilized.

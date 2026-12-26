@@ -13,7 +13,6 @@ surface: ["scripts/fleet_scan.py", "tests/scripts/test_fleet_scan_fold_dating.py
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - scripts/fleet_scan.py
-  - tests/scripts/test_fleet_scan_fold_dating.py
 warnings:
   - >-
     Built on doctor's lane `v7-w3-doctor-a` from the integration branch tip `6211c987f1`, after Story 30.6 in the same

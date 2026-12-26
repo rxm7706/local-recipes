@@ -74,7 +74,7 @@ caveat" (documenting bug #1 as a known limitation) is retired.
   "`bmb` is untouched -- `merge-config.py` still writes `_bmad/config.yaml`
   itself"), so it has no `[modules.bmb]` roster entry to read — its fix is
   an EXPLICIT, COMPLETE five-name allowlist requiring ALL FIVE present
-  (`bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`,
+  (`bmad-toolsmith`,
   `bmad-toolsmith`, `bmad-eval`), directly observing the real
   provisioning artifact (Story 46.4's own copy target) rather than a proxy.
   `tea`/`cis`/`utility-skills` genuinely ARE recorded (in `_bmad/custom/

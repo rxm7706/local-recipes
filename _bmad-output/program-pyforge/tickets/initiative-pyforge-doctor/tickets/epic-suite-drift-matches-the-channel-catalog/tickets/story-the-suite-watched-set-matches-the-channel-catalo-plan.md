@@ -7,7 +7,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - docs/dreams/bmad-suite-channel-product.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-suite-pipeline-s-drift-is-ambient-at-every-s/tickets/story-github-releases-unblind-the-npm-invisible-packag-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-suite-pipeline-s-drift-is-ambient-at-every-s/tickets/story-channel-and-recipe-staleness-are-ambient-finding-plan.md
 warnings: []

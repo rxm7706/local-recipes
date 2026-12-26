@@ -7,10 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '5fc43c0440d31fa7b29bf40218f5257ca734c2fe'
-context:
-  - spec-golden-path-conda-blind-spot/SPEC.md
-  - spec-12-1-regression-test-the-promotion-verifier-s-clean-only-refusal-cannot-be-removed-silently.md
-  - spec-12-5-the-verdict-is-honest-and-specific.md
+context: []
 warnings: []
 ---
 

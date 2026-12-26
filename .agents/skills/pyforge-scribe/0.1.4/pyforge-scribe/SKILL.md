@@ -55,7 +55,7 @@ The station contract is cited at its place in the initiative's ticket tree,
 the v7 sources through the readers `read_lock`, `read_skf`, `read_skills`, `read_records`,
 `read_installed(records, lock)` and `read_help(records, skills)` and the records `LockEntry`,
 `Module`, `LockedSource`, `Skill`, `PhaseRow` and `Estate` (§ *Catalog*, § *Full API Reference*,
-§ *Full Type Definitions*), never a v6 manifest or help table.
+§ *Full Type Definitions*), never an install manifest or a help table.
 Re-anchored in place at 0.1.4 on 2026-12-20 after scribe Story 46.5 (SCRIBE-CAP-43), from the source at
 `75c30616f4` and the tree as it stands: 3 exports moved in `models.py` (by 7 lines: `CaptureRecord`,
 `GraphNode` and `parse_capture_file`), none added or removed, and every citation into that file follows
@@ -125,7 +125,7 @@ read the verb's paragraph there before you run a verb you have not run.
 | `promotion-lag [--source PATH] [--limit N]` | Lists the private auto-memory notes `capture --promote` would propose, with their age in days, oldest first (advisory) [SRC:src/pyforge/scribe/cli.py:L271-L302] | Writes nothing and exits `0` however long a note has waited, or when this clone has no auto-memory folder; an explicit `--source` that is not a directory exits `2`; the pre-push hook runs it after a green `pr-preflight` |
 | `graph compile [--nightly]` | Rebuilds the whole graph from team memory, git history, CHANGELOGs, Herald fact ledgers, transcripts and the planning store as the BMAD v7 ticket tree [SRC:src/pyforge/scribe/cli.py:L414-L441] | Never prompts; an overlapping run against the same store skips with exit `0`; the planning store is reached only through `pyforge.core.planning_store` and `pyforge.core.ticket_tree` [SRC:src/pyforge/scribe/compile.py:L440-L470]; sets `stale: true` by a git-timestamp comparison, no LLM call [SRC:src/pyforge/scribe/compile.py:L61-L73] |
 | `recall <query> [--semantic] [--scope SLUG] [--kind KIND]... [--mode planning\|memory\|code]` | Prints the answer plus `[source: ...]` when grounded, else `no grounded answer found` [SRC:src/pyforge/scribe/cli.py:L444] | Never serves a stale node, and withholds a node whose source gained a commit after the store's `compiled_at` [SRC:src/pyforge/scribe/recall.py:L295-L302]; `--mode` and `--kind` are exclusive; `--scope` takes a `pyforge-<station>` slug and admits that station's initiative [SRC:src/pyforge/scribe/recall.py:L134-L159] |
-| `index build\|report\|refresh [--target PATH]` | The graphify extra's explicit verbs: `build` writes `code`-kind nodes, `report` writes the graph report, `refresh` recomputes both derived artifacts, or skips an unchanged one behind `SCRIBE_COCOINDEX_EXTRA` [SRC:src/pyforge/scribe/cli.py:L535-L555] | Need the `pyforge-scribe[graphify]` extra and exit `2` without it; `index move-list` is retired with spec-pyforge-scribe:CAP-34: do not build on it |
+| `index build\|report\|refresh [--target PATH]` | The graphify extra's explicit verbs: `build` writes `code`-kind nodes, `report` writes the graph report, `refresh` recomputes both derived artifacts, or skips an unchanged one behind `SCRIBE_COCOINDEX_EXTRA` [SRC:src/pyforge/scribe/cli.py:L535-L555] | Need the `pyforge-scribe[graphify]` extra and exit `2` without it; do not build on `index move-list` (spec-pyforge-scribe:CAP-34) |
 | `catalog bmad-estate [--write \| --check]` | Prints, writes or checks the derived BMAD-estate catalog `docs/reference/bmad-estate-llms-full.md` [SRC:src/pyforge/scribe/cli.py:L799-L844] | `--check` is exit `1` on drift and `--write` with `--check` is exit `2`; behind the kill switch `pyforge.scribe.bmad_estate_catalog` [SRC:src/pyforge/scribe/cli.py:L770-L773]; a station skill whose frontmatter `description` moves reds `bmad-estate-check` until the catalog is re-rendered |
 
 <!-- [MANUAL:additional-notes] -->
@@ -195,7 +195,7 @@ The CLI verbs, the only public surface (the functions behind them are internals)
 | `recall_cmd` | `scribe recall` | `query`, `--semantic`, `--scope`, `--kind`, `--mode` |
 | `index_build` | `scribe index build` | `--target` |
 | `index_report` | `scribe index report` | `--target` |
-| `index_move_list` | `scribe index move-list` (retired, spec-pyforge-scribe:CAP-34) | — |
+| `index_move_list` | `scribe index move-list` (not to be built on, spec-pyforge-scribe:CAP-34) | — |
 | `index_refresh` | `scribe index refresh` | `--target`, `--declare` |
 | `catalog_bmad_estate` | `scribe catalog bmad-estate` | `--write`, `--check`, `--root`, `--output`, `--pipeline-truth` |
 

@@ -209,3 +209,6 @@ green
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-55` (FR-55).

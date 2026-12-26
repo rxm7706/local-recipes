@@ -36,8 +36,8 @@ harness count), not marshal's raw ``running`` count.
 
 UNSUPERVISED rows (no Marshal supervisor sidecar) are supervision state, not
 engine liveness — the ATTENTION block names the CAP-2 follow-up before any
-restart (`reference/fleet-landing-pass-liveness.md`). The restart is
-``marshal factory dispatch`` (bmad-agent-dev). Live
+restart (`reference/fleet-landing-pass-liveness.md`). Preferred restart is
+``marshal factory dispatch`` (bmad-agent-dev), not ``factory loop``. Live
 run ops belong on ``marshal watch --fleet`` / ``marshal watch --project``;
 this report stays the ticket board.
 """
@@ -373,9 +373,11 @@ def station_state(*, running: bool, story: str, hstate: str, done: int,
     if running:
         # `dispatch_verification_verdict` is dispatch-specific state that
         # persists on the row until the NEXT dispatch run overwrites it --
-        # it does NOT get cleared when a different engine (bmad-loop) starts
-        # running on the same station, so an old `refused` verdict would
-        # mislabel a healthy running loop as STUCK.
+        # it does NOT get cleared when a different engine (loop) starts
+        # running on the same station. Found live 2026-09-10: a station
+        # whose current live run was a bmad-loop session still carried
+        # a `refused` verdict from an unrelated `factory dispatch` attempt
+        # 10 days earlier, mislabeling a healthy running loop as STUCK.
         # `dispatch_phase` is only ever set while dispatch itself is the
         # live engine (see BUILDING/VERIFY/CHAIN below), so requiring it
         # here scopes the refused verdict to the run it actually describes.
@@ -1219,7 +1221,7 @@ def main() -> int:
         # Same scoping as station_state()'s STUCK label above: a `refused`
         # verdict is dispatch-specific state that outlives the dispatch run
         # it describes, so `run` alone (true for ANY live engine on this
-        # station, including an unrelated spin session) is not enough --
+        # station, including an unrelated loop session) is not enough --
         # require `dispatch_phase` to confirm dispatch is the CURRENT
         # engine, not a stale field from an earlier, unrelated attempt.
         if (
@@ -1366,7 +1368,7 @@ def main() -> int:
     try:
         for slug, branch, n in loop_home_staleness():
             needs.append(f"{slug}: loop home ({branch}) is {n} commit(s) behind "
-                         f"origin/main -- resync the loop home before its next spin")
+                         f"origin/main -- resync the loop home before its next loop run")
     except Exception:
         watch.append("could not check loop-home staleness")
 

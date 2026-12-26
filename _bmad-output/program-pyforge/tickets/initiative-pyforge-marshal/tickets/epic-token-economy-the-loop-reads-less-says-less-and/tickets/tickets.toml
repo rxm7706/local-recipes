@@ -352,7 +352,7 @@ ledger_key = "28-29-wire-is-dead-for-cursor-specifically-copilot-is-a-real-but-u
 [[entry]]
 id = 30
 type = "story"
-title = "Output (caveman) compresses dispatch sessions too, not just spin"
+title = "Output (caveman) compresses dispatch sessions too, not just the loop"
 description = "the caveman skill genesis-seeded into every dispatch worktree and `bmad-agent-dev`'s own skill files to reference it"
 verify = "`<worktree>/.claude/skills/caveman/SKILL.md` is deployed from the same packaged payload `seed/verbs/kit.py` uses, and `bmad-agent-dev`'s own skill files reference it the way `step-01-clarify-and-route.md` already references `derived-context`/`planning-graph` (a new instruction block, same file)"
 covers = ["MARSHL-CAP-176"]
@@ -388,7 +388,7 @@ ledger_key = "28-32-derived-context-and-output-roll-out-fleet-wide"
 [[entry]]
 id = 33
 type = "story"
-title = "The structure-graph reference is wired for spin, unblocking the already-built loop-home index"
+title = "The structure-graph reference is wired for the loop, unblocking the already-built loop-home index"
 description = "`bmad-agent-dev`'s `step-01-clarify-and-route.md` to reference the loop-home `.codegraph/codegraph.db` index the same way it already references `planning-graph`/`derived-context`/`output`"
 verify = "the agent is told to query the index (`codegraph context <task>` / `codegraph explore <query>`) instead of unbounded file reads for that same context-gathering step"
 covers = ["MARSHL-CAP-176"]

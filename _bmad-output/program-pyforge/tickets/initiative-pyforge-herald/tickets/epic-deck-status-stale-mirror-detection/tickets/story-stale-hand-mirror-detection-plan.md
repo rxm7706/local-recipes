@@ -6,7 +6,7 @@ created: '2026-08-07'
 status: done
 review_loop_iteration: 1
 followup_review_recommended: true
-context: ['spec-3-1-herald-deck-status-slug.md']
+context: []
 warnings: []
 ---
 

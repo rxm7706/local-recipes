@@ -6,8 +6,7 @@ created: '2026-09-10'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - sprint-change-proposal-2026-09-10-ad-1-object-storage-exception.md
+context: []
 declared_low_risk: false
 ---
 

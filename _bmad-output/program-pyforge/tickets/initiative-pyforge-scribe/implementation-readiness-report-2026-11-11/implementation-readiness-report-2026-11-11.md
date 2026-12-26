@@ -19,7 +19,7 @@ rulings of 2026-11-10. The concerns below are recorded with owners and do not bl
 
 ## Inventory (what planning exists)
 
-| Artifact | Path (under `planning-artifacts/`) | Date |
+| Artifact | Path (under the initiative's folder) | Date |
 |---|---|---|
 | Dream | `docs/dreams/pyforge-scribe.md` (`status: specified`) | Realization log through 2026-11-11 |
 | Research | `../research/cutover-readiness-audit-2026-11-10.md` (newest of the station's research) | 2026-11-10 |

@@ -39,7 +39,7 @@ ledger_key = "87-3-preserved-work-has-one-grammar-and-one-verb"
 [[entry]]
 id = 4
 type = "story"
-title = "Spin parks every attempt as a preserve tag before bmad-loop can prune it"
+title = "The loop parks every attempt as a preserve tag before bmad-loop can prune it"
 description = "the supervisor to promote every engine preserve and every intent-gap park into a `preserve/` tag"
 verify = "a `preserve/<slug>/<N.M>/bmad-loop-<sha8>` tag exists, its target resolved by `git rev-parse` of the engine ref, and is pushed through the content gate with a `stage-push` journal entry"
 covers = ["MARSHL-CAP-287", "MARSHL-REQ-234", "MARSHL-REQ-39"]
@@ -196,7 +196,7 @@ ledger_key = "87-16-the-orphaned-tips-are-re-preserved-as-local-archive-tags"
 id = 17
 type = "story"
 title = "The legacy promoter reads every commit's bytes"
-description = "`scripts/legacy_preserve_promote.py` to finish its dry run whatever bytes a commit carries"
+description = "the legacy promoter to finish its dry run whatever bytes a commit carries"
 verify = "the dry run writes `legacy-preserve-promote-2026-10-22.json` with a promotion row for each of the 17 dirty refs"
 covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.12"]

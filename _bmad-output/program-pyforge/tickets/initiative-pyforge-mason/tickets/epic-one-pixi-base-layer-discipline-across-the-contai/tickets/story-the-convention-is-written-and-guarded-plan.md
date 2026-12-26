@@ -14,7 +14,6 @@ context:
   - '{project-root}/tests/packaging/test_containerfile_checkout_path.py'
   - '{project-root}/scripts/pixi_version_registry.py'
   - '{project-root}/docs/reference/README.md'
-  - '{project-root}/docs/dreams/pixi-container-image.md'
 warnings: []
 deferred: []
 ---

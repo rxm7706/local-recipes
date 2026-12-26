@@ -157,3 +157,6 @@ both stub filenames (`bmad-drift-check`); `test_mason_skills.py` covers both ski
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-51` (FR-51).

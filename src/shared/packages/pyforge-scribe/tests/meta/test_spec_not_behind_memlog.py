@@ -13,7 +13,7 @@ holds beside them that the resolver does not name fails, naming it. For each tic
 its requirement or invariant lines: the lines under ``## Requirements``, ``## Capabilities`` or ``## Capabilities
 Matrix`` and under ``## Invariants`` or ``## Constraints``, as v7's ``tickets.py`` reads a container; a change to any
 other section is not a change of them. An entry of the working-tree memlog that the memlog at C does not hold, and that
-is not bookkeeping, is behind. Every non-bookkeeping entry is judged, events included. No date is read from an entry's
+is not bookkeeping, is behind; an entry that rewords the one whose place it takes is that entry (``reworded``). Every non-bookkeeping entry is judged, events included. No date is read from an entry's
 text or from frontmatter: git dates everything.
 
 Entries are parsed and classified by ``scripts/fleet_scan.py`` (``_parse_memlog_body`` and
@@ -114,6 +114,38 @@ def same_entry(line: str) -> str:
     return _OLD_REFERENCE.sub(lambda match: f"<old reference {match.group(1) or match.group(2)}>", line.strip())
 
 
+#: How much of the words of the two an entry and the one it rewords share, at least. The sweep of 2026-12-26, which
+#: changed names in some 600 entries, left every pair above 0.8.
+REWORDED = 0.75
+_WORD = re.compile(r"[a-z0-9]+")
+_NUMBER = re.compile(r"\d+")
+
+
+def rewords(new: str, old: str) -> bool:
+    """``new`` is ``old`` in other words: the two share ``REWORDED`` of their words, and ``new`` holds no number (a date,
+    an id, a pull request) that ``old`` lacks."""
+    if not set(_NUMBER.findall(new)) <= set(_NUMBER.findall(old)):
+        return False
+    words, before = set(_WORD.findall(new.lower())), set(_WORD.findall(old.lower()))
+    return len(words & before) >= REWORDED * len(words | before)
+
+
+def reworded(changed: Sequence[tuple[str, str]], gone: Sequence[tuple[str, str]]) -> set[str]:
+    """The lines of ``changed`` that reword an entry of ``gone``, both ``(line, kind)`` in the memlog's order.
+
+    A memlog grows at its end only, so an entry the older memlog holds and the current one lacks was reworded or deleted
+    where it stood. Each changed entry takes the first entry of its kind it rewords after the one before it took."""
+    found: set[str] = set()
+    start = 0
+    for line, kind in changed:
+        for index in range(start, len(gone)):
+            if gone[index][1] == kind and rewords(line, gone[index][0]):
+                found.add(line)
+                start = index + 1
+                break
+    return found
+
+
 def entry_kind(tag: str) -> str:
     """The tag normalised as fleet_scan's classifier reads it: the kind is the text before `` by ``."""
     return tag.split(" by ", 1)[0].strip()
@@ -190,13 +222,16 @@ def behind_entries(root: Path, name: str) -> list[Behind]:
     rendered = ""
     if _git(root, "ls-tree", "--name-only", commit, "--", memlog_rel).strip():
         rendered = _git(root, "show", f"{commit}:{memlog_rel}")
-    old = {same_entry(line) for line, _tag, _text in _parse_memlog_body(rendered)}
-    behind: list[Behind] = []
-    for line, tag, text in _parse_memlog_body(memlog.read_text(encoding="utf-8")):
-        if same_entry(line) in old or _memlog_entry_is_bookkeeping(tag, text):
-            continue
-        behind.append(Behind(name, fingerprint(line), entry_kind(tag), line.strip()))
-    return behind
+    before = [(same_entry(line), entry_kind(tag)) for line, tag, _text in _parse_memlog_body(rendered)]
+    now = [(line, tag, text) for line, tag, text in _parse_memlog_body(memlog.read_text(encoding="utf-8"))]
+    old, held = {line for line, _kind in before}, {same_entry(line) for line, _tag, _text in now}
+    changed = [(line, entry_kind(tag)) for line, tag, _text in now if same_entry(line) not in old]
+    in_place = reworded(changed, [entry for entry in before if entry[0] not in held])
+    return [
+        Behind(name, fingerprint(line), entry_kind(tag), line.strip())
+        for line, tag, text in now
+        if same_entry(line) not in old and line not in in_place and not _memlog_entry_is_bookkeeping(tag, text)
+    ]
 
 
 def collection_problems(root: Path, names: Sequence[str]) -> list[str]:
@@ -474,6 +509,48 @@ def test_fixture_an_entry_reworded_only_by_the_old_reference_ruling_is_the_same_
     store.rewrite_memlog("old PR 1605", "old PR 1999")
     store.commit("another PR number is another entry")
     assert len(judge(store.repo, {}, names=(SCRIBE,))) == 2
+
+
+_REWORDED_FROM = (
+    "- (decision by operator) 2026-01-02 the pull verb reads the ledger twin and names each story by its key",
+    "- (decision by operator) 2026-01-03 the push verb writes the ledger twin and names each story by its key",
+)
+
+
+def test_fixture_an_entry_reworded_in_place_is_no_new_entry(tmp_path: Path) -> None:
+    """A memlog grows at its end only, so an entry that takes another's place rewords it: a sweep that changes one name
+    in many entries adds none. An entry the sweep deletes changes nothing, and one appended beside it is judged."""
+    dropped = "- (change) 2026-01-04 the picture of the old store leaves the page"
+    store = _plant(tmp_path, _CAP_1, *_REWORDED_FROM, dropped)
+    store.rewrite_memlog("the ledger twin", "the ticket tree")
+    store.rewrite_memlog(f"{dropped}\n", "")
+    store.commit("the sweep")
+    assert judge(store.repo, {}, names=(SCRIBE,)) == []
+
+    added = "- (decision by operator) 2026-01-05 the push verb writes the ticket tree and marks each story done"
+    store.append(added)
+    store.commit("a new decision beside the reworded ones")
+    problems = judge(store.repo, {}, names=(SCRIBE,))
+    assert len(problems) == 1 and problems[0].endswith(added), problems
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        pytest.param("2026-01-03 the push verb", "2026-01-09 the push verb", id="another-date"),
+        pytest.param("(decision by operator) 2026-01-03", "(correction) 2026-01-03", id="another-kind"),
+        pytest.param(
+            "the push verb writes the ledger twin and names each story by its key",
+            "no verb writes to a remote store",
+            id="another-text",
+        ),
+    ],
+)
+def test_fixture_an_entry_that_says_something_else_in_its_place_is_judged(tmp_path: Path, old: str, new: str) -> None:
+    store = _plant(tmp_path, _CAP_1, *_REWORDED_FROM)
+    store.rewrite_memlog(old, new)
+    store.commit("an entry replaced")
+    assert len(judge(store.repo, {}, names=(SCRIBE,))) == 1
 
 
 def test_fixture_the_guild_ticket_is_judged_like_a_station_ticket(tmp_path: Path) -> None:

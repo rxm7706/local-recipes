@@ -46,12 +46,13 @@ Minted 2026-10-26 from the station Dream's entry of the same date and the operat
 - MARSHL-CAP-167: The `branch_merged` git fact of MARSHL-CAP-2 shall never be true on ancestry alone
 - MARSHL-CAP-169: A story whose spec is `status: done` shall not enter another review pass unless `followup_review_recommended` is literally `true`, and then only once
 - MARSHL-CAP-174: `EffectivePolicy` shall carry a declared `[context]` block, rendered identically into every launch surface for both engines
-- MARSHL-CAP-229: A story landing shall mechanically trigger `scripts/promote_sprint_status.py`, the `sprint-ledger-sync` task
+- MARSHL-CAP-229: A story landing shall mark the landed ticket's plan `done` through `tickets.py mark`, in one write that reaches `origin/main`
 - MARSHL-CAP-259: `marshal status` shall report a station whose Tier-3 under this checkout carries a dispatch run, even when no `loop/<slug>` worktree exists
 - MARSHL-CAP-263: `cli/watch.py`'s bmad-loop probes, `core/gate.py`'s `platform-ci-local` verify line and `adapters/scribe_cli.py`'s fallback bin dirs shall reach their commands through `-e pyforge-guild`
 - MARSHL-CAP-267: WHEN `marshal refresh` has itself fast-forwarded `loop/<slug>` to `origin/main`, it shall send that proven fast-forward past the pre-push preflight
 - MARSHL-CAP-275: `dispatch_land_finalize` shall carry the follow-up review that a landed `done` spec recommends into the deferred-work ledger
-- MARSHL-CAP-277: `VcsPort.commit_paths_onto_remote_tip` shall publish a landing's bookkeeping onto `origin/main`, including the sprint-ledger promotion
+- MARSHL-CAP-277: `VcsPort.commit_paths_onto_remote_tip` shall publish a landing's bookkeeping onto `origin/main`, the plan's `done` mark included
+- MARSHL-CAP-278: The project switch script shall re-execute itself once under the Guild interpreter when the scope primitive will not load (retired 2026-12-26)
 - MARSHL-CAP-279: `run_check` shall take the project slug and render every manifest entry's `{{ slug }}` path placeholder through the one renderer that `seed init` uses
 - MARSHL-CAP-281: A dispatch whose story's tracked spec reads `done` with `followup_review_recommended` explicitly true at launch shall run as a follow-up review run
 - MARSHL-CAP-282: The dispatch path shall realize the `structure-graph` context layer that policy enables for every station

@@ -14,7 +14,6 @@ context:
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
   - "src/platform/deploy/charts/platform/templates/postgres-statefulset.yaml"
   - "src/platform/deploy/charts/platform/values.yaml"
-  - "src/platform/deploy/README.md"
 warnings: []
 deferred:
   - "Standby replica / CloudNativePG (sizing)."

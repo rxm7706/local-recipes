@@ -146,3 +146,6 @@ So that a recipe's build record is not green, or blocked, because of what a mirr
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

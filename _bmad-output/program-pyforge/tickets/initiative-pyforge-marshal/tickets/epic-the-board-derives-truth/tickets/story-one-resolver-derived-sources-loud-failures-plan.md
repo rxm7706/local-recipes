@@ -8,10 +8,7 @@ baseline_revision: '51262819e76bde4d19c9511b20925e815b1c0503'
 final_revision: '828ec6836c46da308d2377bd55032e5331df05c3'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-dashboard-project-path-derivation/SPEC.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-dashboard-project-path-derivation/.memlog.md',
-]
+context: []
 warnings: ['oversized']
 difficulty: 'heavy'
 ---

@@ -2,7 +2,7 @@
 type: initiative
 title: "pyforge-warden"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md, ../../../../../../docs/dreams/pyforge-warden.md, ../../prds/prd-pyforge-warden-2026-07-14/prd.md, ../../architecture/architecture-pyforge-warden-2026-07-14/ARCHITECTURE-SPINE.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md, docs/dreams/pyforge-warden.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/verdict-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/axes.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/extraction-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/proof-map.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/capabilities-pyforge-warden/capabilities-pyforge-warden.md]
 after: []
 status: in-progress
@@ -14,7 +14,7 @@ surface-drift-exclude:
 owner-dream:
   pyforge-warden: docs/dreams/pyforge-warden.md
 covers-dreams:
-  pyforge-warden: [docs/dreams/pyforge-warden.md, archive/docs/dreams/package-inventory-eligibility.md, archive/docs/dreams/compliance-factory-web-face.md, archive/docs/dreams/golden-path-conda-blind-spot.md, archive/docs/dreams/pyforge-warden-compliance-gates.md]
+  pyforge-warden: [docs/dreams/pyforge-warden.md]
 ---
 
 # pyforge-warden
@@ -108,7 +108,7 @@ covers-dreams:
 - WARDEN-CAP-25: Opengrep shall take the SAST slot on the PR-gate hook book as an optional scanner whose results inform as advisory notes, never publishing a verdict.
 - WARDEN-CAP-26: The warden kernel shall give a fleet run each repo's own `warden scan` verdict, one verdict per repo and no fleet-level pass/fail.
 - WARDEN-CAP-27: Warden shall publish three named PR-gate hook specs on `pyforge.core.hooks`, its own engines the default plugin bundle.
-- WARDEN-CAP-28: Warden shall let a second root rebuild everything a caller of warden can reach from the Spec folder alone.
+- WARDEN-CAP-28: Warden shall let a second root rebuild everything a caller of warden can reach from its initiative folder alone.
 - WARDEN-CAP-29: The `django-warden` portal shall inventory an operator-designated github.com organisation's repos and scan each with `warden scan`, one verdict per repo.
 
 ## Constraints
@@ -137,7 +137,7 @@ covers-dreams:
 - **Engine-input purity and output neutralization:** the synthesized requirements projection is a **pure data projection** — any line beginning with `-`, or carrying a URL, VCS ref, path, or environment marker we did not author, is rejected or neutralized; manifest-derived values are never passed as CLI flags; `shell=True` is banned. Every input-derived string is emitted only through a schema-aware encoder, never string concatenation; purls are canonically percent-encoded; control and escape characters are stripped — so a malicious component string cannot make the tool a confused-deputy injection vector against a downstream SBOM or dashboard consumer.
 - **Scope is the consumption edge — the first of three rings.** Ring 1 (edge) scans what applications actually pull, precisely per project, seeing only what is scanned; ring 2 (registry perimeter) and ring 3 (public upstream) are roadmap and direction. Within the edge there are **two modes, one identity**: *edge mode* — no data estate at runtime, the bundled LTS registry carrying its own age (the bundled conda→pypi map carries none) — is the shipped differentiator; *fleet mode*, estate-backed, is roadmap. Both compose to the same lattice and the same exit codes.
 - **Naming is a contract, and the mismatch is intentional.** *Warden* is the product/brand (display only), `pyforge-warden` the distribution name and project slug, `pyforge.warden` the import package, `warden` the CLI entry point. Product name ≠ distribution name because the bare names are taken upstream and this ships internal-first. Other packages import only the `pyforge.warden` symbols `contract.md` names (WARDEN-CAP-28).
-- **Runtime shape:** Python ≥ 3.14, the package's `requires-python`: its source uses PEP 758's unparenthesised `except A, B:` (22 sites on 2026-11-10); `argparse`, not Click or Typer; stdlib-lean with a small set of targeted, conda-provisioned, safe-API-only runtime dependencies — "lightweight" means runtime footprint, not total cost, and the fixture-maintenance tax on conda selectors and Jinja grammars is real. pixi ≥ 0.80.0, the workspace's `requires-pixi`, is a **build/dev-environment floor**: the tool never invokes pixi at runtime, except the fix-PR actuator's real `--open-fix-prs` path (WARDEN-CAP-24), which runs the estate's solver as a named engine subprocess, under a tested range whose floor is that same `requires-pixi`, in a throwaway copy of the repo, never the scanned tree. Scope is **Python only** — PyPI plus conda-forge — except the lockfile ecosystems osv-scanner parses natively (npm, Go, Cargo, …), opened by WARDEN-CAP-26 on 2026-09-28: the security axis assesses them, and license and currency, which resolve nothing for them, report them unknown, never clean.
+- **Runtime shape:** Python ≥ 3.14, the package's `requires-python`: its source uses PEP 758's unparenthesised `except A, B:`; `argparse`, not Click or Typer; stdlib-lean with a small set of targeted, conda-provisioned, safe-API-only runtime dependencies — "lightweight" means runtime footprint, not total cost, and the fixture-maintenance tax on conda selectors and Jinja grammars is real. pixi ≥ 0.80.0, the workspace's `requires-pixi`, is a **build/dev-environment floor**: the tool never invokes pixi at runtime, except the fix-PR actuator's real `--open-fix-prs` path (WARDEN-CAP-24), which runs the estate's solver as a named engine subprocess, under a tested range whose floor is that same `requires-pixi`, in a throwaway copy of the repo, never the scanned tree. Scope is **Python only** — PyPI plus conda-forge — except the lockfile ecosystems osv-scanner parses natively (npm, Go, Cargo, …), opened by WARDEN-CAP-26 on 2026-09-28: the security axis assesses them, and license and currency, which resolve nothing for them, report them unknown, never clean.
 
 ## Boundaries
 

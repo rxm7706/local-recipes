@@ -15,8 +15,6 @@ context:
   - src/platform/compose/keycloak/realms/platform-realm.json
   - src/platform/deploy/charts/platform/values.yaml
   - src/platform/deploy/charts/platform/templates/_helpers.tpl
-  - src/platform/deploy/README.md
-  - docs/reference/enterprise-deployment.md
 warnings: []
 deferred: []
 declared_low_risk: false

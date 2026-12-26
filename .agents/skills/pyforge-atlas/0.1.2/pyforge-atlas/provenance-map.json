@@ -10,7 +10,7 @@
     "date": "2026-12-16",
     "commit_short": "fadac60cea",
     "station": "atlas",
-    "spec": "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-136-10-six-station-skills-and-their-briefs-cite-the-persona-ids-in-qualified-form.md",
+    "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-rows-a-lapsed-blocker-held-close/tickets/story-six-station-skills-and-their-briefs-cite-the-per-plan.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"
   },
   "entries": [

@@ -12,10 +12,6 @@ context:
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/docs-site-bmad-method-pattern-2026-09-20.md
-  - .github/workflows/dashboard.yml
-  - .github/workflows/docsite-check.yml
-  - docsite/build.py
-  - docsite/README.md
   - docs/dashboard/README.md
 deferred: []
 declared_low_risk: false

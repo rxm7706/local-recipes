@@ -12,8 +12,7 @@ followup_review_recommended: false
 declared_low_risk: false
 surface: [".claude/memory/feedback/", ".claude/memory/reference/", ".claude/memory/hubs/chain-planning.md", ".claude/memory/hubs/landing-ledger.md", ".claude/memory/hubs/reference.md", ".claude/memory/hubs/skills-tooling.md", ".claude/memory/README.md", "docs/reference/agent-memory-lifecycle.md", "src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml", "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py"]
 context:
-  - src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml
-  - .claude/memory/README.md
+  - .agents/memory/README.md
   - scripts/canonical_names_check.py
   - docs/foundry/capability-id-map.yaml
 warnings:

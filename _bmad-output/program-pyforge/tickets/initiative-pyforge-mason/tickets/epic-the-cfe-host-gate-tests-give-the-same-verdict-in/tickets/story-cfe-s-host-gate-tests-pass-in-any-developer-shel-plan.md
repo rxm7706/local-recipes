@@ -215,3 +215,6 @@ entry (v8.91.1); `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-56` (FR-56).

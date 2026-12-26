@@ -1,7 +1,7 @@
 ---
 id: 1
 type: story
-title: "`AGENTS.md` names the result file beside the plan, and says `loop` is parked"
+title: "`AGENTS.md` names the result file beside the plan, and says `marshal factory loop` is parked"
 parent: epic-agents-md-names-the-result-file-and-says-spin-is-parked
 covers: [SCRIBE-REQ-29, SCRIBE-CAP-27]
 after: []
@@ -11,7 +11,7 @@ risk: low
 flag-exempt: docs-only   # instruction and docs text, and the tests that hold it
 ---
 
-# `AGENTS.md` names the result file beside the plan, and says `loop` is parked
+# `AGENTS.md` names the result file beside the plan, and says `marshal factory loop` is parked
 
 ## Description
 

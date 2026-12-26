@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-phase-4-5-of-the-deferral-burn-down-herald-s-ope/tickets/story-the-deck-transport-sync-all-deck-tooling-and-doc-plan.md
-  - docsite/build.py
   - scripts/deck_trio.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py
 deferred: []

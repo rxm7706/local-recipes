@@ -63,7 +63,7 @@ Ledger key: `168-1-one-mcp-manifest-renders-every-harness-s-configuration`. Type
 6. The server answers from its new path: `pixi run --frozen -e cfe python .agents/mcp/mcp_call.py` calling one read-only tool of the server exits 0 (the exact call recorded in the Result).
 7. Steward's two suites, `test-ci-meta`, `governance-currency` and `detectors-ci` exit 0.
 8. STEWRD-CAP-202's row in `pyforge-steward/oracle-map.md` names the modules and tests that realize it, replacing the `none` row minted with this Story, or keeps `none` with its reason in Notes; `test_oracle_map.py` passes.
-9. STEWRD-CAP-202's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-202.
+9. STEWRD-CAP-202's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-202.
 
 </intent-contract>
 
@@ -135,7 +135,7 @@ path filters, the docs, the generated pages (`docs-pixi-tasks`, `docs-github-wor
    `"passed": true` with `rattler_lint_ran: true`.
 7. See the table below.
 8. The CAP-202 row of `oracle-map.md` names `bootstrap.py` and six tests; `meta/test_oracle_map.py` passes (15 passed, exit 0).
-9. Left for the lead, as the brief says: the ledger row by `pyforge steward cutover plan --append` and the id-map row by the fold script's `--append-row`.
+9. Left for the lead, as the brief says: the ledger row by `pyforge steward cutover plan --append` and the id-map row by the id-map script's `--append-row`.
 
 **The gates (final tree).**
 

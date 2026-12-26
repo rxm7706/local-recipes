@@ -65,7 +65,12 @@ nine initiatives (the eight stations and the guild's), and read their statuses, 
 path, parsing the tree or depending on which initiative a checkout calls active (v7's `core.active_initiative` is one
 value for a checkout; this estate selects a station per invocation with `BMAD_ACTIVE_PROJECT`).
 
-A stdlib guard in `tests/scripts/` reds any other Python file that holds the store's names. The tests come first, red.
+**Approach:** two leaf modules in `pyforge-core`. `pyforge.core.planning_store` answers where the store, an
+initiative, the tree's script and a station's Tier-3 folder are, for a checkout root the caller passes, and opens no
+file. `pyforge.core.ticket_tree` reads statuses and `ledger_key`s with the standard library and starts no process, and
+runs `_bmad/method/scripts/tickets.py` through the leaf's process seam for `status`, `next`, `find`, `trace`, `mark` and
+the program's `status`, always with `--project-root` and the folder. A stdlib guard in `tests/scripts/` reds any other
+Python file that holds the store's names. The tests come first, red.
 
 Ledger key: `139-1-one-resolver-and-one-reader-for-the-planning-store-in-pyforge-core`. Type / Effort / Deps: chore /
 L / steward:S-164.2 (done; setup laid `_bmad/method/scripts/tickets.py`), steward:S-164.3 (the program store, for the
@@ -93,8 +98,11 @@ live-tree half; not on this branch). Flag: none (a chore).
    `PyforgeError`). The module binds the six functions and that class, and nothing else public: every constant is
    private. A test pins the seven. *For the lead:* if "six stay six" is meant to count the class, the class moves to
    `pyforge.core.errors` (off this Surface) and the test changes with it.
-5. Each command function takes a keyword-only `runner` (a `ProcessPort`; default the leaf's `PosixProcess`), the seam
-   the fake runner of the Then needs. Every name is in `contract.md`.
+5. **Two public names in the reader beyond the Story's list.** `TicketStoreRefused` and `TicketTreeError` are CORE-CAP-17's.
+   `TicketRow` (a frozen dataclass: `ref`, `title`, `type`, `ledger_key`, `status`) is this build's: CORE-CAP-17 says
+   `read_statuses` returns "one row per entry" with those five values, and a typed row is what doctor's, scribe's and
+   marshal's readers can annotate. Each command function takes a keyword-only `runner` (a `ProcessPort`; default the
+   leaf's `PosixProcess`), the seam the fake runner of the Then needs. Every name is in `contract.md`.
 6. **What `read_statuses` reads.** CORE-CAP-17 names the plan's `status` and the story file's `id`. The installed script
    also reads a story file's own `status` when no plan joins it (`load_folder`, `tickets.py` 7.2.1) and reads a plan
    whose status is not a ticket status as `blocked`; the Then holds that `read_statuses` gives the status the script's
@@ -117,8 +125,12 @@ live-tree half; not on this branch). Flag: none (a chore).
    only, so it runs in `pyforge-ci` with the rest of `tests/scripts` (the loop-home guard's lane), and
    `tests/scripts/scripts-lib-test.txt`, on the Surface, does not change: that file lists the files that need a
    library `pyforge-ci` lacks, and the guard needs none.
-9. The builder is `lane-marshal-a/tools/build_core_fixture.sh` in the build's scratch folder; its commands are in
-   *Result*.
+9. **The fixture store is built by upstream's script.** `tests/fixtures/ticket_store/` was made by `tickets.py` 7.2.1
+   itself (`add` for the four entries, `pull` for two story files, `mark` for a `done` and a `blocked` plan) after the
+   containers were written by hand, since no upstream command makes a program (Story 164.3's Given); `add` refuses a
+   `ledger_key`, so the three keys were added to the entry tables after it, and `status` exits 0 on the program and both
+   initiatives after that. The builder is `lane-marshal-a/tools/build_core_fixture.sh` in the build's scratch folder;
+   its commands are in *Result*.
 10. **Facts that differ from the Story's Given (read at build).** The `site` environment now carries `uv`
     (`.pixi/envs/site/bin/uv` exists after `pixi install --frozen -e site`); it still has no installed `pyforge-core`
     (`importlib.util.find_spec("pyforge")` is `None` there). Nothing depends on it: `read_statuses` starts no process.
@@ -146,6 +158,16 @@ live-tree half; not on this branch). Flag: none (a chore).
 
 ## Acceptance Criteria
 
+**Given** v7 selects an initiative by `core.active_initiative` while this estate selects a station per invocation;
+`tickets.py` takes the folder as an argument; its rows never carry `ledger_key`; herald's scripts run in `site` with no
+installed `pyforge-core`
+**When** `pyforge.core.planning_store` gains its six functions and `pyforge.core.ticket_tree` its reader and its six
+script calls, and a stdlib guard reds any other holder of the store's names
+**Then** `test_planning_store.py` and `test_ticket_tree.py` exit 0 from a copy of the package alone; the by-path
+script exits 0 in `site` and under `python -S -I`; the guard exits 0 on the tree and 1 naming the file on a planted
+literal and on a stale pin; the live-tree test holds the store's statuses (waits on the live store)
+**And** `contract.md` and the README list both modules, their public names and `BMAD_ACTIVE_PROJECT` (`read`); the
+leaf gains no import; `pyforge-core`'s two halves, `scripts-lib-test` and `lint-types` exit 0
 
 **Commands (each verdict read from its exit code):**
 
@@ -182,7 +204,10 @@ package half). Logs and junit reports are in the build's scratch folder, `lane-m
 **Red first.**
 - Both unit modules on stub modules (a scratch copy): 98 failed, 15 errors, 5 passed (`red-139-1-units.log`); the 5
   are shape tests a stub meets (the refusal is a `PyforgeError`, the roster is eight, the seven public names, the
-  module opens no file, the two failures are distinct `PyforgeError`s).
+  module opens no file, the two failures are distinct `PyforgeError`s). Nine mutants of the real modules each red
+  at least one case: a public constant, a read of `config.user.toml`, `guild` accepted as active, the story file's
+  own status dropped, an unknown plan status kept, exit 2 read as exit 1, `--project-root` dropped, a duplicate
+  `ledger_key` passed, `planned` read as `backlog`.
 - The guard: five mutants of its scan each red (hollow scan 4 failed; no stale-pin check, `tests/` scanned, any
   package file scanned, docstrings skipped: 1 failed each). On the live tree, a planted literal in a marshal module
   exits 1 naming `src/shared/packages/pyforge-marshal/src/pyforge/marshal/zz_planted_store.py:5`
@@ -208,6 +233,10 @@ package half). Logs and junit reports are in the build's scratch folder, `lane-m
   them.
 - Marshal, both halves (ruling (p)): package half exit 1, 7 failed, 14085 passed, 17 skipped; live half exit 1,
   27 failed, 503 passed. Each failed list equals the start commit's (0 new, 0 fixed).
+- The reader against the script on two trees beyond the fixture: a scratch store with a plan of unknown status, and
+  the conversion rehearsal's folded warden initiative
+  (`bmad-v7-rehearsal-2-work/rehearsal-1-evidence/postfold-initiative-pyforge-warden`, 101 tickets, all `done`, 101
+  `ledger_key`s): `read_statuses` equals the script's `status or state` for every ticket on both.
 
 **Steward's trigger map.** Steward's live half, run at the session's end, found this Story's by-path test reading
 outside its package and its live test handing the repo root on undeclared; both are fixed in Story 139.3's spec
@@ -253,6 +282,8 @@ keep final gate (Recommended)' (they are not the operator's words):
   attribute; the keyword-only `runner=`; `initiative_dir` refusing `pyforge-guild`, since the name is `guild`;
   `read_statuses` reading a story file's own status where no plan joins, and an unknown plan status as `blocked`, as the
   script does; the guard counting docstrings; the two exemptions by exact path; `install_tickets_script`.
+- The reader rules with no test, and `ledger_keys` keeping an entry with no key under the text "None", went to the fix lane:
+  nine reader-rule tests (`9e94fe3337` on the lane).
 - That `uv` is in neither the core environment nor the CI job, that every exit 2 reads as a refusal, and that the script
   runs with no time limit became the three deferrals of this plan.
 
@@ -279,10 +310,14 @@ As a station that must find its stories after the move,
 I want one function that answers where my initiative is and one module that runs the ticket tree's own script,
 So that no station builds the path, parses the tree or depends on which initiative a checkout calls active.
 
-The interface is what the other lanes' Stories call, so a change to a public name after this Story lands is a change
-to their Stories too; herald's Stories 74.1 to 74.4 read statuses through `read_statuses`, by path, and never through
-the script **Status:** backlog (released by the operator on 2026-12-11; unblocks on `steward:S-164.2` and
-`steward:S-164.3`)
+**Type:** chore • **Effort:** L • **Deps:** steward:S-164.2 (setup lays `_bmad/method/scripts/tickets.py`), steward:S-164.3 (the program store exists, for the live-tree half) • **FR/AD:** spec-pyforge-core:CORE-CAP-16 and spec-pyforge-core:CORE-CAP-17 (minted 2026-12-06; re-derived 2026-12-07); FR-263, FR-264; spec-pyforge-core:CORE-CAP-1, CORE-CAP-6, CORE-CAP-7 and CORE-CAP-12 (realized); AD-66 and AD-68 as written; no AD moves
+**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
+**Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py` (new), `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py` (new), `src/shared/packages/pyforge-core/tests/unit/test_planning_store.py` (new), `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py` (new), `src/shared/packages/pyforge-core/tests/meta/test_public_contract.py`, `src/shared/packages/pyforge-core/README.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md`, `src/shared/packages/pyforge-core/tests/by_path/read_fixture_store.py` (new), `src/shared/packages/pyforge-core/tests/fixtures/ticket_store/` (new), `tests/scripts/test_planning_store_has_one_resolver.py` (new), `tests/scripts/scripts-lib-test.txt`
+**Given** v7 selects an initiative by `core.active_initiative`, one value for a checkout kept in a gitignored personal file, while this estate selects a station per invocation with `BMAD_ACTIVE_PROJECT`; `tickets.py` takes the folder as an argument and, with none, reads the active initiative; its rows never carry `ledger_key` (the script at the rehearsed release never names the key); 50 files under marshal's `src/` alone name the `projects` folder in a path; and herald's page and deck scripts import only the standard library and PyYAML and run in the `site` environment, which has no `uv` and no installed `pyforge-core` (`pixi.toml:1302`), or from a blobless clone (herald's AD-24), while the leaf imports from the tree under `python -S -I` once its `src` is on `sys.path` (run 2026-12-06)
+**When** `pyforge.core.planning_store` gains `store_root`, `initiative_dir`, `initiatives`, `active_station`, `tickets_script` and `execution_dir`, where `initiative_dir` answers each station and `guild`, the ninth initiative, which holds the four governance Specs and is no station (operator rulings 2026-12-07 (ah): 'Move into the store now' and (ai): 'A ninth initiative (Recommended)'; its name `initiative-pyforge-guild` by ruling (bf): 'Confirm all seven (Recommended)'), `initiatives` lists the nine, `active_station` answers a station only, and `execution_dir` answers a station's Tier-3 folder, which stays where it is (operator ruling 2026-12-07 (ae): 'Stays, add fresh-machine Story (Recommended)'), may be absent and is never created by the resolver; and `pyforge.core.ticket_tree` gains `read_statuses`, which reads every ticket's status from the `tickets.toml` files and the plans' frontmatter with the standard library and starts no process, `ledger_keys`, read the same way, and `status`, `next_tickets`, `find`, `trace`, `mark` and `program_status`, each call of the script made through the leaf's process seam with `--project-root` and the folder passed; a stdlib guard in `tests/scripts/` reds any other Python file under `src/shared/packages/*/src/`, `scripts/` or `.claude/hooks/` that holds `program-pyforge`, `initiative-pyforge-` or `method/scripts/tickets.py` outside reasoned pins
+**Then** `test_planning_store.py` and `test_ticket_tree.py` exit 0 from a copy of the package alone, with the cases the two capabilities' success text lists (both spellings of each station, `guild`, the nine names of `initiatives()`, `execution_dir` for a folder that does not exist and for `guild`, an unknown name, the variable in each state, a checkout whose personal file names another initiative, each command's argv on a fake runner, exit 2 as `TicketStoreRefused`, exit 1 and non-JSON output as `TicketTreeError`, a `ledger_key` two entries share, and `read_statuses` on a written tree showing a plan's status, `backlog` and `planned` with no call recorded by the fake runner); `pixi run --frozen -e site python src/shared/packages/pyforge-core/tests/by_path/read_fixture_store.py` exits 0, loading both modules by path with no installed `pyforge-core` and printing the statuses of the fixture tree tracked beside it, and the same script exits 0 under `python -S -I`; the guard exits 0 on the tree and exits 1 naming the file on a planted literal and on a stale pin; a `live_tree` test holds that `program_status` and `status` for each of the nine initiatives exit 0 on the tracked store, that `find` resolves one reference in each initiative that holds an entry, and that for every ticket of every initiative `read_statuses` gives the status the script's `status` row gives
+**And** the guild initiative is in the store once `steward:S-164.10` has folded the four governance Specs; if this Story is built before that Story is on the branch, the live-tree test holds the eight station initiatives, names the guild initiative as not yet folded, and covers nine from then on; whether `BMAD_ACTIVE_PROJECT` may ever name the guild initiative is not decided here (no Story of the move runs a station's automation as the guild), and until a Story needs it the value is refused like any name that is no station; `contract.md` and the README list both modules, their public names and `BMAD_ACTIVE_PROJECT` (`read`); the resolver has no function for the path of a Spec's companions (`contract.md`, `glossary.md` and the rest): where they sit is the rule of `steward:S-164.4`, whose prefix table in `docs/foundry/capability-id-map.yaml` names each Spec's companion folder, and that table is YAML while the leaf loads with the standard library alone, so a reader composes `initiative_dir` with the folder its own read of the table gives and holds no companion path of its own, and the resolver's six public names stay six; the leaf gains no import (`test_leaf_constraint.py` passes unchanged); `pyforge-core`'s two halves, `scripts-lib-test` and `lint-types` exit 0. The interface is what the other lanes' Stories call, so a change to a public name after this Story lands is a change to their Stories too; herald's Stories 74.1 to 74.4 read statuses through `read_statuses`, by path, and never through the script
+**Status:** backlog (released by the operator on 2026-12-11; unblocks on `steward:S-164.2` and `steward:S-164.3`)
 
 ## Covers
 

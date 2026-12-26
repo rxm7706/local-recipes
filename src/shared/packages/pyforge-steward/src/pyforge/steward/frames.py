@@ -76,10 +76,9 @@ REQUIRED_FIELDS: tuple[str, ...] = (
 #: is what the spec forbids, and these files are ours to write.
 SEQUENCE_FIELDS: tuple[str, ...] = ("maintainer", "inherits")
 FRONTMATTER_SPLIT = "---"
-#: Story 165.7 (STEWRD-CAP-198, operator ruling 2026-12-07 (as)): a Frame points at its seed, at what is derived from
-#: it and at its history on these lines, each path in a code span and relative to the repository root; every path
-#: named must exist.
-POINTER_LABELS: tuple[str, ...] = ("Seed", "Derived", "History")
+#: Story 165.7 (STEWRD-CAP-198, operator ruling 2026-12-07 (as)): a Frame points at its seed and at what is derived
+#: from it on these lines, each path in a code span and relative to the repository root; every path named must exist.
+POINTER_LABELS: tuple[str, ...] = ("Seed", "Derived")
 _POINTER_RE = re.compile(r"^[ \t]*[-*][ \t]+(?P<label>" + "|".join(POINTER_LABELS) + r"):(?P<rest>.*)$")
 _CODE_SPAN_RE = re.compile(r"`([^`]+)`")
 
@@ -160,7 +159,7 @@ def _as_inherits_list(value: object) -> list[str]:
 
 
 def pointer_findings(repo_root: Path, doc: FrameDoc) -> list[FrameFinding]:
-    """A ``pointer-missing`` finding for each path a ``Seed:``, ``Derived:`` or ``History:`` line names that does not
+    """A ``pointer-missing`` finding for each path a ``Seed:`` or ``Derived:`` line names that does not
     exist under ``repo_root`` (Story 165.7)."""
     findings: list[FrameFinding] = []
     for line in doc.body.splitlines():

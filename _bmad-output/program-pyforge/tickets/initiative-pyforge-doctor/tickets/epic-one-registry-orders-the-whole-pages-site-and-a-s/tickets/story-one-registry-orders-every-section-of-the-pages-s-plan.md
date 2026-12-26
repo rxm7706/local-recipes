@@ -22,9 +22,6 @@ context:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/cli_bridge.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_map_hygiene.py
   - scripts/docs_map_render.py
-  - docs-site/scripts/sidebar_from_map.py
-  - docsite/content/site.yml
-  - docsite/tools/assemble_pages.py
 declared_low_risk: false
 ---
 

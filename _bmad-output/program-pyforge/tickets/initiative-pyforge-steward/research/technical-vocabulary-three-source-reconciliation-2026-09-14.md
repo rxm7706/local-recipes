@@ -277,7 +277,7 @@ This is the same drift class the Charter named in 2026-08-01 — recurring, not 
 4. **Two disjoint sets with a coupling rule and no shared home.** Dream statuses and Spec
    statuses share no value, yet `specified`-requires-`ready` and `extension-point`→`dreamt`
    couple them — and both rules live in the *Dream* README.
-5. **`Spec` itself is overloaded**: the Lexicon's unit-of-contract, BMAD's the initiative ticket artifact,
+5. **`Spec` itself is overloaded**: the Lexicon's unit-of-contract, BMAD's initiative ticket artifact,
    and the legacy Tier-1 `docs/specs/*.md` files, which CLAUDE.md already marks superseded.
 6. **`Guard`/`Gate` arrive with Hub meanings** next to our existing "verdict"/"gate_mode"/
    detector vocabulary. The Charter named the Cogs/Smith collision; Guard/Gate was not examined.

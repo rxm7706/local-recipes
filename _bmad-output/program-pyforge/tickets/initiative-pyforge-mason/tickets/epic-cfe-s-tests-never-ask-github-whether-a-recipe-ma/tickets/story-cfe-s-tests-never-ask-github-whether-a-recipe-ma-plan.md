@@ -195,3 +195,6 @@ pyforge-mason-test` green
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-56` (FR-56).

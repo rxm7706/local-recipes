@@ -18,12 +18,10 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-one-command-moves-the-library-pins-on-the-policy-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-a-moved-pin-is-realized-not-just-locked-plan.md
-  - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py
   - scripts/sbom_laptop_gate.py
-  - scripts/ensure-local-recipes-env.sh
   - docs/governance/ci-surfaces.yaml
   - pixi.toml
 declared_low_risk: false

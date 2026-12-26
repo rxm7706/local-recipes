@@ -123,11 +123,6 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("MARSHL-CAP-134", "policy.toml", "a loop home's rendered bmad-loop policy, a runtime file never tracked"),
     ("MARSHL-CAP-164", "changes.patch", "a bmad-loop run output, named as the analog dispatch keeps"),
     ("MARSHL-CAP-165", "policy.toml", "a loop home's rendered bmad-loop policy, a runtime file never tracked"),
-    (
-        "MARSHL-CAP-166",
-        ".cursor/pyforge-fleet-drain/",
-        "the interim oracle's coordination kit, retired by scribe Story 42.4; named as history",
-    ),
     ("MARSHL-CAP-171", ".bmad-loop/runs/", "bmad-loop's runtime run directory, gitignored"),
     ("MARSHL-CAP-172", ".bmad-loop/runs/", "bmad-loop's runtime run directory, gitignored"),
     ("MARSHL-CAP-227", ".bmad-loop/runs", "bmad-loop's runtime run directory, the literal the guard matches"),
@@ -152,11 +147,6 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("MARSHL-CAP-298", "tickets.toml", "the ticket tree's table file, one for each container"),
     ("MARSHL-CAP-307", "tickets.toml", "the ticket tree's table file, one for each container"),
     ("MARSHL-CAP-311", "*.user.toml", "BMAD's personal config files, gitignored by design"),
-    (
-        "MARSHL-CAP-74",
-        "briefs/brief-pyforge-marshal-2026-07-25/brief.md",
-        "the destination of the brief this capability moved; it sits in marshal's initiative folder",
-    ),
     (
         "MARSHL-CAP-135",
         "spec-39-4-*.md",

@@ -45,7 +45,7 @@ Claude Code runs, without a hand-maintained fork.
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-bmad-cursor-interactive-routing CAP-2
 **Surface:** a maintained pixi task (and its generator script under the three-place rule),
-emitting `.mdc` for `bmad-agent-dev` and `bmad-agent-dev` from `.claude/skills/bmad-*/SKILL.md`
+emitting `.mdc` for `bmad-agent-dev` from `.claude/skills/bmad-*/SKILL.md`
 frontmatter (`name`, `description`) plus the two-step trigger body.
 **Given** either pilot `SKILL.md` exists
 **When** the pixi task runs

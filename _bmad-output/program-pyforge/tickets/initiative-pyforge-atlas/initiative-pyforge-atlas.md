@@ -2,7 +2,7 @@
 type: initiative
 title: "pyforge-atlas"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md, ../../../../../../docs/dreams/pyforge-atlas.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md, docs/dreams/pyforge-atlas.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/signals.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/degradation-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/gate-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/constitution-provenance.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-sources.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tier-taxonomy.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/complete-export-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/capabilities-pyforge-atlas/capabilities-pyforge-atlas.md]
 after: []
 status: in-progress
@@ -14,7 +14,7 @@ surface-drift-exclude:
 owner-dream:
   pyforge-atlas: docs/dreams/pyforge-atlas.md
 covers-dreams:
-  pyforge-atlas: [docs/dreams/pyforge-atlas.md, archive/docs/dreams/artifactory-download-intelligence.md, archive/docs/dreams/atlas-kedro-catalog-expansion.md, archive/docs/dreams/atlas-query-dashboards.md, archive/docs/dreams/conda-forge-packaging-inventory-operations.md, archive/docs/dreams/enterprise-data-models-and-apis.md, archive/docs/dreams/kedro-org-tooling-adoption.md, archive/docs/dreams/microsoft-org-sweep.md, archive/docs/dreams/pyforge-atlas-intelligence-platform.md, archive/docs/dreams/unity-data-stack.md, archive/docs/dreams/upstream-discovery.md, archive/docs/dreams/wagtail-corporate-brain.md, archive/docs/dreams/wasm-analytics-stack.md]
+  pyforge-atlas: [docs/dreams/pyforge-atlas.md]
 ---
 
 # pyforge-atlas
@@ -159,7 +159,7 @@ covers-dreams:
 - ATLAS-CAP-47: Bokeh and Panel asset URLs shall resolve to locally served or mirrored assets, for static fragments and WebSocket apps alike (retired 2026-09-09)
 - ATLAS-CAP-48: The query plane shall serve its library face behind one pixi-sourced boot script and raise the HTTP face only when the platform stack is up
 - ATLAS-CAP-49: A named downstream plane pipeline shall derive the composed semantic stores that the dashboard pages bind to, leaving the seven closed pipelines sealed
-- ATLAS-CAP-50: Atlas shall complete the Vizro page inventory, porting the remaining 19 of 28 CLI pages BSL-routed once the CIS two-spine specs exist
+- ATLAS-CAP-50: Atlas shall complete the Vizro page inventory, every CLI page routed through the BSL
 - ATLAS-CAP-51: Atlas shall regenerate the packaging inventory on a clean workspace from live indexes and curated feeds materialized as Parquet, with an inspectable ranking
 - ATLAS-CAP-52: Atlas shall give each OT-universe library that lacks an `OT_Issue_URL` one tracking issue, and each ranked row its Mason handoff
 - ATLAS-CAP-53: The dataflow shall ingest GitHub-trending Python repos by HTML scrape with a GitHub Search API fallback, and never fail the pipeline on scrape drift
@@ -182,7 +182,7 @@ covers-dreams:
 - ATLAS-CAP-70: Atlas shall audit every piece of `kedro-skills` guidance, run pinned against the real project, against its AD-invariants before it lands in `.agents/skills/`
 - ATLAS-CAP-71: Atlas shall commit an explicit adopt-or-defer decision on `vscode-kedro`, with its reason, where the next reader finds it
 - ATLAS-CAP-72: An operator or agent shall provision every atlas component from conda-forge through `pixi.toml`, scaffolded by `nebi`, on the Python 3.14 floor, including air-gapped
-- ATLAS-CAP-73: Atlas's Spec folder shall let a reader who has only that folder name everything that atlas exposes
+- ATLAS-CAP-73: Atlas's initiative folder shall let a reader who has only that folder name everything that atlas exposes
 
 ## Constraints
 

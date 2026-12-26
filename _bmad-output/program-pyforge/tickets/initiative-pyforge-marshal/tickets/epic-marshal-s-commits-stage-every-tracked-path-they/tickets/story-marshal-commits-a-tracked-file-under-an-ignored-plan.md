@@ -13,7 +13,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/commit.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/worktree_checkpoint.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/chain_regen.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py
 declared_low_risk: false

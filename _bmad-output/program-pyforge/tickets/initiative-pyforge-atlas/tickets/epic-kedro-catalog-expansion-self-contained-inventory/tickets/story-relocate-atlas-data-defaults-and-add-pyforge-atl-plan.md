@@ -8,8 +8,7 @@ updated: '2026-08-29'
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: dd1454da2afe9be88baf1f2c0ccd518791f74b08
-context:
-  - '{project-root}/docs/dreams/atlas-kedro-catalog-expansion.md'
+context: []
 warnings: []
 ---
 

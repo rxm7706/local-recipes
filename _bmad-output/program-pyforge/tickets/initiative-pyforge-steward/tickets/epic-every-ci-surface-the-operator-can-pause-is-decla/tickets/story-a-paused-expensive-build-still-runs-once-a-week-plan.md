@@ -20,7 +20,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-every-ci-job-carries-its-pause-switch-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-operator-sees-the-pause-state-of-every-ci-su-plan.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/governance/ci-surfaces.yaml
   - .github/workflows/pyforge-station-tests.yml
   - .github/workflows/platform-ci.yml

@@ -141,7 +141,7 @@ checks are sufficient to name.
   - `[medium]` `[patch]` (blind-hunter + edge-case-hunter) R3 names "expected slug" without defining it — evidence: added definition as `~/.bmad-loops/` directory basename with the eight `pyforge-*` station tokens named.
   - `[low]` `[patch]` (blind-hunter) Reconciliation omits that `DW-CC-2026-09-04-1` is `status: resolved` — evidence: ledger row verified `resolved` 2026-09-08; added historiographic note.
   - `[low]` `[patch]` (blind-hunter + edge-case-hunter) R6 cites fleet-wide `marshal status` / bare `bmad-loop status` without per-home scoping — evidence: R6 now names `marshal status --project <slug>` and `bmad-loop status <run_id>`.
-  - `[low]` `[defer]` (blind-hunter) parent the initiative ticket says nine loop homes while companion says eight — evidence: pre-existing the initiative ticket staleness-count text, not introduced by this story's diff; out of Surface.
+  - `[low]` `[defer]` (blind-hunter) parent the initiative ticket says nine loop homes while companion says eight — evidence: pre-existing initiative ticket staleness-count text, not introduced by this story's diff; out of Surface.
   - `[low]` `[defer]` (blind-hunter) R1/R2 lack post-flip expected values (remote URL, foundry project name) — evidence: real operator gap but AC only requires naming checks, not target values; future steward doc can add.
   - `[low]` `[defer]` (blind-hunter) no `_bmad/` readiness row despite Scope listing `_bmad/` per home — evidence: out of original AC's five named facts; Story 44.5 covers estate move separately.
   - `[low]` `[defer]` (blind-hunter) R5 manual `readlink -f` lacks concrete pass predicate — evidence: same class as R1/R2 manual gaps already disclosed in Non-goals.

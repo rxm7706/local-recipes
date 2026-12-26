@@ -4,7 +4,7 @@ part_id: bmad-infra
 display_name: BMAD infrastructure
 project_type_id: infra
 date: 2026-09-06
-source_pin: 'BMAD 6.12.4 / conda-forge-expert v8.109.0'
+source_pin: 'conda-forge-expert v8.109.0'
 type: architecture
 title: "Architecture: BMAD Infrastructure (Part 4)"
 created: '2026-09-06'
@@ -486,10 +486,10 @@ same-line gloss (the CAP-1 guard, `test_no_retired_bmad_skill_ids.py`, still enf
 A separate persona/workflow family (`bmad-cis-*`, module CIS), provisioned by steward Story 46.8
 alongside `_bmad/config.yaml`'s CIS bookkeeping:
 
-`bmad-creative-agent-director`, `bmad-creative-agent-director`,
-`bmad-creative-agent-director`, `bmad-creative-agent-director`,
-`bmad-creative-agent-director`, `bmad-creative-agent-director`, `bmad-creative-agent-director`,
-`bmad-creative-agent-director`, `bmad-creative-agent-director`, `bmad-creative-agent-director`.
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`.
 
 ### Skill Forge — `skf-*` (16)
 

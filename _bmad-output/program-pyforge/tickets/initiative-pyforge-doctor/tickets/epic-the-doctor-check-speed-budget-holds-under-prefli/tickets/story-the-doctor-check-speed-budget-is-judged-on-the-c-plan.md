@@ -10,7 +10,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/checks/env_hygiene.py
-  - .claude/memory/feedback/the-local-pr-preflight-marshal-lane-pyforge-marshal-test-can.md
+  - .agents/memory/feedback/the-local-pr-preflight-marshal-lane-pyforge-marshal-test-can.md
 deferred: []
 declared_low_risk: false
 ---

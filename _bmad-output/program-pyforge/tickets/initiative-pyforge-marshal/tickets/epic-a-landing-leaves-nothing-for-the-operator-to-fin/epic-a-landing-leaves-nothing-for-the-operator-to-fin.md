@@ -29,7 +29,7 @@ Minted 2026-10-01 from the station Dream's entry of the same date and the operat
 
 - MARSHL-CAP-229: promotion runs on landing, not on memory
 - MARSHL-CAP-261: the dispatch landing pays its own surface tax
-- MARSHL-CAP-277: a landing's ledger promotion reaches origin/main, and a failed one is never silent
+- MARSHL-CAP-277: a landing's `done` mark reaches origin/main, and a failed one is never silent
 
 ## Done when
 

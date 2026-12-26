@@ -10,7 +10,7 @@ declared_low_risk: true
 context:
   - AGENTS.md
   - docs/reference/agent-instruction-notes.md
-  - .claude/memory/MEMORY.md
+  - .agents/memory/MEMORY.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md
   - docs/dreams/pyforge-scribe.md

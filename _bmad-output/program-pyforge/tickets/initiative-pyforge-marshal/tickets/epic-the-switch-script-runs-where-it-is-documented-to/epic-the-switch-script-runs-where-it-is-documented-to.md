@@ -26,7 +26,10 @@ at most once and nothing prints before it.
 
 ## Requirements
 
-- MARSHL-CAP-278: the switch script runs where it is documented to run, or says in one line why it cannot
+- MARSHL-CAP-278: the project switch script runs under the Guild interpreter
+- MARSHL-CAP-76: Both scope guards shall consume the one primitive instead of keeping parallel copies (retired 2026-12-26)
+- MARSHL-CAP-77: `marshal init` shall refuse, as `MRS-INIT-003`, a loop home whose `implementation-artifacts` link names another project, and never repoint it
+- MARSHL-REQ-224 (FR-224): WHEN the scope primitive will not load, the project switch script shall re-execute itself once under the Guild environment (retired 2026-12-26) ← MARSHL-CAP-278
 
 ## Done when
 

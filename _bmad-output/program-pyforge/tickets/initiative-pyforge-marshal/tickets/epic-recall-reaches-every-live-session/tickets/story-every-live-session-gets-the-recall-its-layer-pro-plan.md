@@ -21,7 +21,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/recall_feedback.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_recall.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_recall_feedback.py
 declared_low_risk: false

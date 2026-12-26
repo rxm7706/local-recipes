@@ -12,17 +12,9 @@ context:
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
-  - docsite/build.py
-  - docsite/content/dossier.yml
-  - docsite/README.md
-  - docsite/tools/import_artifact.py
-  - docsite/tools/assemble_pages.py
   - docs/index.md
   - docs/reference/github-workflows.md
   - docs/explanation/enterprise-deployment.md
-  - docs/dreams/design-sync-loop.md
-  - src/prototype/packages/pyforge-atlas-kedro-viz/README.md
-  - src/shared/packages/pyforge-herald/tests/unit/test_docsite_build.py
   - src/shared/packages/pyforge-herald/tests/meta/test_pages_artifact.py
 deferred: []
 declared_low_risk: false

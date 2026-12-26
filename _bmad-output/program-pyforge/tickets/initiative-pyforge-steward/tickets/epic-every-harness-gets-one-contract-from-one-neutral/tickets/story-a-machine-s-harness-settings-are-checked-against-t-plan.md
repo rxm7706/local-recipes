@@ -70,7 +70,7 @@ Ledger key: `168-2-a-machine-s-harness-settings-are-checked-against-the-repo`. T
 7. `git diff origin/main...HEAD -- .claude/settings.json .claude/settings.local.json` prints nothing, and no repository file the Story adds names a home-directory path.
 8. Steward's two suites exit 0.
 9. STEWRD-CAP-203's row in `pyforge-steward/oracle-map.md` names the modules and tests that realize it, replacing the `none` row minted with this Story, or keeps `none` with its reason in Notes; `test_oracle_map.py` passes.
-10. STEWRD-CAP-203's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-203.
+10. STEWRD-CAP-203's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-203.
 
 </intent-contract>
 

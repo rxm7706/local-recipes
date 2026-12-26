@@ -17,7 +17,7 @@ context:
   - docs/dreams/pyforge-scribe.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
-  - .claude/memory/README.md
+  - .agents/memory/README.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py
 warnings: []
 deferred:

@@ -4,7 +4,7 @@ type: review
 lens: adversarial
 project: pyforge-marshal
 target: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal/architecture-pyforge-marshal.md § Invariants & Rules (AD-25..AD-39)
-also-checked: planning-artifacts/prd.md (FR-22, FR-50 edits + adjacent FRs), _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml (propagation)
+also-checked: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md (FR-22, FR-50 edits + adjacent FRs), _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml (propagation)
 reviewer-posture: default-skeptical; findings are CONFIRMED-broken unless tagged otherwise
 created: 2026-07-25
 updated: 2026-07-30

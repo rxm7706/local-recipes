@@ -340,11 +340,11 @@ forward. That dream is archived; this one is the real record.
   `deck_viewer` and marshal's `verify_fix_loop` and `preserve_refs` (seven 87.x specs) are shared the same way.
   **What it looks like when fixed:** the `spec → prd` edge reads the Spec's contract date, the initiative ticket and the memlog's
   newest contract entry, so a surface reconcile or a landing record does not move it while a CAP mint, a decision or a
-  re-derived the initiative ticket still does; and for a key that several `done` specs of one station declare, the gate judges the
-  tree against the highest-numbered one, the earlier declarations being history. **Constraints:** fix stories, no new
-  CAP, no flag; the 2-day grace, the rule-date baseline and every other rule stay. Owners `spec-pyforge-doctor`
-  (CAP-20, CAP-21) and `spec-feature-flag-governance` (CAP-2). They go into Epics 6 and 34 and reopen them. → Stories
-  6.13 and 34.6, specced 2026-10-07.
+  re-derived initiative ticket still does; and for a key that several `done` specs of one station declare, the gate
+  judges the tree against the highest-numbered one, the earlier declarations being history. **Constraints:** fix
+  stories, no new CAP, no flag; the 2-day grace, the rule-date baseline and every other rule stay. Owners
+  `spec-pyforge-doctor` (CAP-20, CAP-21) and `spec-feature-flag-governance` (CAP-2). They go into Epics 6 and 34 and
+  reopen them. → Stories 6.13 and 34.6, specced 2026-10-07.
 - **2026-10-06 (rekey dating)** — **Found: `ledger-direction` reads a new story through an old fold's rekey map.**
   `gather_direction` passes every merge-derived story id through every rekey map the station tracks (Story 27.2),
   whenever the merge happened. Atlas's 2026-09-17 fold shifted Epics 12..25 to 11..24, so `rekey-2026-09-17.md` maps
@@ -645,12 +645,24 @@ forward. That dream is archived; this one is the real record.
   code is hard, but because verifying it correct needs a real round-trip
   against something outside the repo (a third-party API, a live browser, a
   service with its own auth and its own drift), and a dev pass's own
-  self-report is never evidence of that, only a live proof is. Shape: one
-  doctor-owned, fleet-wide inventory of these surfaces (station, surface,
-  what a static pass cannot see, how to prove it live, roughly how
-  expensive); a story/PR touching one gets an advisory finding naming it,
-  never gating, matching Doctor's own posture. Not yet a CAP or an Epic —
-  recorded here as the seed; decomposition follows if greenlit.
+  self-report is never evidence of that, only a live proof is. This fleet
+  already has several such surfaces, each documented only in its own station's
+  prose, nowhere aggregated: herald's live webhook host (opt-in only,
+  `HERALD_LIVE_WEBHOOK=1`, never in the default gate), scribe's
+  Postgres+pgvector cluster (`scribe-pg-up` first), atlas's Chromium/DuckDB/WASM
+  pipeline, warden's live OSV-scanner/CISA-KEV/EPSS feeds. Every one already has
+  a real, working live-proof mechanism; what's missing is one place that says
+  *these exist, here's how to actually prove them, and a dev pass's own
+  confidence is not enough evidence on its own.* Motivating incident, same
+  session: herald's mcp SDK transport broke across two separate 2.x changes
+  (`streamablehttp_client` took a different call signature;
+  `CallToolResult.isError` became `.is_error`), caught by neither review nor the
+  test suite nor a dev pass's self-report — only a real live push and read-back
+  surfaced it. Shape: one doctor-owned, fleet-wide inventory of these surfaces
+  (station, surface, what a static pass cannot see, how to prove it live,
+  roughly how expensive); a story/PR touching one gets an advisory finding
+  naming it, never gating, matching Doctor's own posture. Not yet a CAP or an
+  Epic — recorded here as the seed; decomposition follows if greenlit.
 
 - **2026-08-08** — **Doctor took the verdict on the Marshal's own row.** Charter §6
   has said since 2026-07-28 that the Doctor holds it, *"the one station that would
@@ -1143,7 +1155,11 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
   is classified, not deleted; advisory behavior and every other finding stay as they are; no flag (a fix);
   no hand edit of the initiative ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
 
-- The source, `sources/pixi_currency.py` (CAP-69, Story 21.7), watches those four sections, and nothing writes
+- **2026-12-06 (the pixi-currency staleness check retires with the campaigns it watched) — Found and ruled:**
+  `detectors-ci` has printed `pixi-currency-ledger-stale: warn -- external-tracking-ledger is 327 pixi.toml
+  commit(s) behind` for months; all four ledger sections of the pixi-candidate-currency Dream are 300 to 329
+  `pixi.toml` commits behind their last edit (2026-08-30 and 2026-09-06). The source, `sources/pixi_currency.py`
+  (CAP-69, Story 21.7), watches those four sections, and nothing writes
   them: the Dream was archived on its fold, and the four capabilities the ledgers served, CAP-66, CAP-67, CAP-68
   and CAP-70, were retired on 2026-11-10 as closed one-time campaigns ("Accept all, run mint"). The warning can
   only clear if someone hand-edits an archive file, and it would come back about nine days later. Held and
@@ -1173,7 +1189,7 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
 
 ## 2026-10-26 — A spike report is not a corrupt file, and the classifier can't yet tell the difference (folded from bmad-drift-new-artifact-shape)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## A spike report is not a corrupt file, and the classifier can't yet tell the difference
 
@@ -1191,9 +1207,14 @@ fourteen files on 2026-07-28 when the detector was retargeted onto the sharded s
 layout, eleven more shapes on 2026-08-08. The mechanism works exactly as designed: a new
 shape goes red, a human reviews it, a rule is added, the shape is now covered forever.
 
-It falls through every rule to `UNKNOWN` and trips a HARD `uncovered` finding in `pixi run -e local-recipes
-detectors-ci`. The landing agent for that story confirmed the fix belongs in Doctor's classifier, not in a
-marshal-package landing, and left it as CI-red rather than patch code out of scope for that PR.
+On 2026-08-11 (PR #427, Marshal Story 7.6) that mechanism fired a third time.
+`spike-0-copier-api-fit-report.md` — a throwaway design-spike's PASS/FAIL verdict, written straight to the
+root of marshal's planning folder because the story's own `**Surface:**` line said so — is a shape
+`classify()` has never seen: not `spec-*` (the tracked-spec pattern), not under `specs/`, not one of the
+eleven prior one-off carve-outs. It falls through every rule to `UNKNOWN` and trips a HARD `uncovered`
+finding in `pixi run -e local-recipes detectors-ci`. The landing agent for that story confirmed the fix
+belongs in Doctor's classifier, not in a marshal-package landing, and left it as CI-red rather than patch
+code out of scope for that PR.
 
 Running `check_coverage` directly against the live tree confirms the shape is real but
 narrow: exactly one file trips it today. Nothing else under `pyforge-marshal`'s tree —
@@ -1204,6 +1225,11 @@ follow a future Marshal story and repeat the identical shape.
 
 ### What it looks like when real
 
+- `classify()` has a rule for the bare "spike report written to the planning folder's root"
+  shape (however precisely scoped — literally `spike-*-report.md`, or a slightly wider
+  pattern if the Spec's own research finds one — that is a decomposition-time decision, not
+  settled here), so the 2026-08-11 file — and any future Spike-*N* report following the same
+  convention — is covered rather than HARD-failing `detectors-ci`.
 - The fix is exactly what the last two "shapes that landed as uncovered" incidents already
   were: one small, explicit, git-reviewed classification rule, added the same way, in the
   same function, with the same dated-comment convention the file already uses. Nothing about
@@ -1244,27 +1270,41 @@ follow a future Marshal story and repeat the identical shape.
 
 ## 2026-10-26 — Doctor notices when BMAD-METHOD's own installed core falls behind upstream (folded from bmad-method-version-drift)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## Doctor notices when BMAD-METHOD's own installed core falls behind upstream
 
 ### The Dream
 
 Doctor already reports staleness for everything else this fleet depends on — feedstocks
-behind upstream, dependency floors behind CVE fixes, artifacts behind their own baseline.
-An operator finds out only by noticing — the way this Dream's own sibling,
-bmad-method-core-upgrade, got captured: because the user happened to remember to
-check.
+behind upstream, dependency floors behind CVE fixes, artifacts behind their own
+baseline. It says nothing today about BMAD-METHOD itself: whether the fleet's declared
+dependency floor and its actually-installed content agree, or how far behind the latest
+upstream release either one is. An operator finds out only by noticing — the way this
+Dream's own sibling, bmad-method-core-upgrade, got captured: because the user happened
+to remember to check.
 
+The Dream is a standing Finding, wired into Doctor's existing Source/Finding registry the
+same way `behind-upstream` already reports stale feedstocks: `pixi.toml`'s declared
+`bmad-method` floor, the actually-installed core's version, and the latest release upstream
+publishes, diffed and surfaced as one more row in `doctor report` / the fleet-picture
+ATTENTION block — never requiring an operator to think to ask.
 
 ### What is real
 
-Nothing. The dependency floor was bumped without the installed content ever being
+Nothing. Confirmed 2026-08-15, and not hypothetical: `pixi.toml` already declares
+`bmad-method = ">=6.11.0"`, but the actually-installed core still reports `version:
+6.10.0`. The dependency floor was bumped without the installed content ever being
 reconciled, and nothing in the fleet noticed or reported it. This Dream exists to make that
 class of drift visible on its own, the next time it happens.
 
 ### What it looks like when real
 
+- A new read-only Source (mirrors `adoption-stage`'s own wiring, per FR-12's precedent —
+  same Finding shape, no new plumbing invented) reads `pixi.toml`'s declared `bmad-method`
+  floor, the installed core's version, and the latest upstream release (however Doctor's
+  existing upstream-version machinery already answers that question for other
+  dependencies), and reports a Finding whenever any two of the three disagree.
 - Surfaces through Doctor's existing report/verdict shape and `fleet-picture`'s ATTENTION
   block — a `warn`, never a `fail` (matches the PRD's own "an incomplete axis gathers as
   `incomplete`, never overstates confidence" discipline; a version-drift Finding is
@@ -1314,11 +1354,13 @@ Dream's direct precedent for "new read-only Source, same Finding shape").
   mutation-free, matching this half exactly; Steward owns the mutating apply half. No
   precedent exists for a Dream naming more than one owner (checked against all 100 Dreams at
   the time), so rather than co-own one Dream, it was split into two, kept in sync via
-  Kinships.
+  Kinships. Concrete motivating proof, found during the same investigation: `pixi.toml`
+  already requires `bmad-method >=6.11.0` while the installed core still reports `6.10.0` —
+  live drift, right now, that nothing in the fleet currently reports.
 
 ## 2026-10-26 — A capability is not done until something exercises it (folded from capability-effect-check)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## A capability is not done until something exercises it
 
@@ -1435,7 +1477,7 @@ Source).
 
 ## 2026-10-26 — Chain currency sweep — contracts that are re-derived, not decayed (folded from chain-currency-sweep)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## Chain currency sweep — contracts that are re-derived, not decayed
 
@@ -1474,6 +1516,9 @@ Three grounding sources, all mandatory, per artifact touched:
 - A tracked **runbook** (doctor project) encoding the audit's real mechanics — the feeds
   cascade order, the 2-day grace window, the strict `updated:` frontmatter precedence, the
   finding→remedy map — so a sweep is dispatched, not re-reverse-engineered.
+- Each sweep run = eight independent per-station cascades (brief → PRD → arch → epics
+  validation, one commit per station, inside one grace window), dispatched as single-story
+  work with physical paths, never a shared orchestrator.
 - Retros land while they're cheap: any retro-reached station whose code has moved past its
   retro gets one in the same sweep.
 - Worked Examples accumulate per run, timeless-workflow style. Run 1 is the 26-finding
@@ -1501,7 +1546,7 @@ Three grounding sources, all mandatory, per artifact touched:
 
 ## 2026-10-26 — Deferred-work audit completeness (folded from deferred-work-audit-completeness)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## Deferred-work audit completeness
 
@@ -1653,7 +1698,7 @@ run.
 
 ## 2026-10-26 — Deferred-work resolution sweep (folded from deferred-work-resolution-sweep)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## Deferred-work resolution sweep
 
@@ -1874,7 +1919,7 @@ should very likely be scoped as two stories, not one, when this reaches
 
 ## 2026-10-26 — A deferral that nobody can see is a deferral that never happened (folded from deferred-work-visibility)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## A deferral that nobody can see is a deferral that never happened
 
@@ -1909,7 +1954,7 @@ identified entries:
 
 **The mechanism.** `_DW_RE` (`scripts/deferred_work_check.py:71`) harvests `DW-*` ids from the
 Tier-3 file and the tracked ledger and compares those two **sets**. `bmad-agent-dev`'s mandated
-defer format (`.claude/skills/bmad-agent-dev/step-04-review.md`) writes bare `- source_spec:`
+defer format writes bare `- source_spec:`
 bullets with **no id at all**. Anonymous entries therefore appear in neither set and are never
 compared; the identified ones all do have twins, so the comparison passes and the detector
 reports success.
@@ -2013,7 +2058,7 @@ landing. That is a contract, not a patch.
 
 ## 2026-10-26 — One home for leftover docs — fold into Diátaxis, same page for agents and humans (folded from docs-shelf-alignment)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## One home for leftover docs — fold into Diátaxis, same page for agents and humans
 
@@ -2044,7 +2089,8 @@ MAP. The routing is a **repeatable capability**, not a one-session canvas.
 general-docs-consistency is `realized`. Epic 22 (Stories 22.1–22.6) fixed
 identity contradictions, shipped `general_docs_consistency`, designed the
 map, populated tutorials/how-to, and repointed entry files. Its Spec
-`spec-general-docs-consistency` is `shipped`.
+`spec-general-docs-consistency` is `shipped`. CAP-4..6 **explicitly forbade**
+touching the Tier-1 shelf (`docs/specs/`) and the planning tree.
 
 That prohibition is why the leftover shelf is still here. This Dream
 **widens** that non-goal for a second campaign: sunset legacy Tier-1 specs
@@ -2122,6 +2168,7 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
   `_bmad-output/` debris, already campaigned once.
 - secure-live-dashboards — specified; owns the Vizro pattern, not
   the kedro-viz publish tree.
+- agentic-sdlc-autonomy — pitched/specified; owns the `agentic-sdlc/` intake folder.
 - jira-github-projects-sync — specified; owns that intake folder
   until the operator decision.
 - enterprise-airgap — realized; air-gap fold must not invent a
@@ -2161,7 +2208,7 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
 
 ## 2026-10-26 — Fleet hygiene, verification & exemplar-standard program (folded from fleet-hygiene-verification-exemplar-program)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## Fleet hygiene, verification & exemplar-standard program
 
@@ -2316,6 +2363,17 @@ tracked, is this fresh). This category is about *quality* — this fleet
 has already designated several artifacts as the standard other work
 should match.
 
+**The primary one is not a memory entry — it's a real, structured
+document: `EXEMPLAR-STANDARD.md`.** It designates `pyforge-atlas`'s
+planning tree as the single exemplar for the entire 16-stage
+Dream-to-Code chain (Dream · Deck · Spec · Rsch · Brief · PRD · UX ·
+Arch · Context · Epics · Sprint · TEA · Gates · Code · Tested · Retro),
+states five binding invariants (INV-0..INV-5 — one Spec per Dream, one
+build-tree shape, detector self-ownership, one canonical convention
+register), carries an explicit conformance table scoring every other
+station against it, and names doctor's `dream-chain` detector as the
+mechanical arbiter.
+
 This is not aspirational prose — it's the closest thing this repo has to
 Category 5's own answer to "what does 'done and clean' mean," already
 partially mechanically enforced, and it should be the anchor everything
@@ -2377,8 +2435,8 @@ still purely manual above, not just naming the gap:
   canonical reference** (2026-08-02 decision) specifically so the other
   7 stations wouldn't each re-derive their own test strategy — and,
   checked directly while writing this Dream, the fleet-wide rollout
-  actually happened: all 8 stations carry a real
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md` today (Category 3's own
+  actually happened: all 8 stations carry a real `test-architecture.md` beside
+  their initiative ticket today (Category 3's own
   `bmad-output-hygiene` sweep independently confirms this — one of its
   fixes was replacing several stations' *fabricated* test-architecture
   files with real ones). A genuine success case of an exemplar becoming
@@ -2441,7 +2499,7 @@ weeks.
 
 ## 2026-10-26 — General documentation stops contradicting itself, and stays that way (folded from general-docs-consistency)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## General documentation stops contradicting itself, and stays that way
 
@@ -2455,10 +2513,14 @@ the **general, human-facing documentation layer**: `README.md`, `CLAUDE.md`,
 `AGENTS.md`, station `README.md`s, `.claude/skills/*/skill-brief.yaml`, and
 `docs/dreams/*.md`'s own identity claims about what each PyForge station *is*.
 That layer has never had a detector, and a two-pass live audit this session
-(2026-09-11) proved it needs one. That first half still holds for the BMAD
-spec-driven tier specifically (see Non-goals). But "internally coherent" is not
-the same claim as "recognizable to someone arriving with no prior context" — see
-the second finding below, which widens this Dream to cover that gap too.
+(2026-09-11) proved it needs one. The initial framing was that the tree itself is
+fine — `docs/reference/`, `docs/intake/`, `docs/dreams/`, `docs/specs/` are
+internally coherent and deliberately maintained — and only the *content* drifts
+and contradicts itself across files nobody cross-checks. That first half still
+holds for the BMAD spec-driven tier specifically (see Non-goals). But "internally
+coherent" is not the same claim as "recognizable to someone arriving with no
+prior context" — see the second finding below, which widens this Dream to cover
+that gap too.
 
 **Confirmed evidence, this session, each independently verified by direct
 file reads before being trusted:**
@@ -2484,6 +2546,11 @@ file reads before being trusted:**
    false for the 15 it omits, several of which (`staged-recipes-linter.yml`,
    `detectors.yml`, `coverage-gates.yml`, `pyforge-station-tests.yml`,
    `platform-ci.yml`) are the repo's actual automatic PR-gate CI.
+4. **`README.md` contradicts itself within the same file.** Its own "Project
+   structure" tree lists `docs/bmad-setup-plan.md` and `docs/developer-guide.md`
+   — neither exists at those paths (the guide is `docs/reference/developer-guide.md`)
+   — while the SAME file's own prose, fifteen and one hundred lines later
+   respectively, cites the correct paths.
 5. **The active-project-resolution-priority list is duplicated verbatim in
    `README.md` and `CLAUDE.md`,** with `CLAUDE.md`'s copy carrying the
    two-symlink mechanism and the parallel-agents hazard that `README.md`'s
@@ -2517,7 +2584,13 @@ the "Tutorials" (learning-oriented, get-something-running) or "How-to guides"
 across `README.md`'s "Common Commands," `docs/reference/developer-guide.md`,
 and skill-scoped guides instead of living somewhere a newcomer would predict.
 
-Diátaxis's four quadrants apply only to the general/human-facing layer this
+**This is explicitly an *adaptation*, not an import.** The BMAD spec-driven tier
+— `docs/dreams/` (Tier 0), `_bmad-output/program-pyforge/` (Tier 2), gitignored
+`implementation-artifacts/` (Tier 3) — is Diátaxis-orthogonal: it is not
+"documentation" in the sense Diátaxis addresses (explaining a working system to
+its users), it is the spec-and-build pipeline itself, already coherent, and
+explicitly out of scope for restructuring (see Non-goals). Diátaxis's four
+quadrants apply only to the general/human-facing layer this
 Dream already scoped in its first finding.
 
 **What this Dream asks for, now in two parts:**
@@ -2545,6 +2618,11 @@ Dream already scoped in its first finding.
 
 ### Non-goals
 
+- **The BMAD spec-driven tier is out of scope, full stop.** `docs/dreams/`,
+  `_bmad-output/program-pyforge/`, and gitignored `implementation-artifacts/` are
+  not touched, moved, merged, or reorganized by this Dream — they are a different
+  layer (the spec-and-build pipeline, not general documentation) with their own
+  already-coherent convention, documented at length in this repo's own `AGENTS.md`.
 - **Diátaxis is adapted, not imported wholesale.** No generic
   `/docs/getting-started/` + `/docs/guides/` + `/docs/reference/` scaffold
   bolted on regardless of fit — the new structure grows from what's already
@@ -2608,7 +2686,7 @@ Dream already scoped in its first finding.
 
 ## 2026-10-26 — Every pixi.toml dependency — in or out, floor or latest — carries a live reason, not a silent guess (folded from pixi-candidate-currency)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## Every pixi.toml dependency — in or out, floor or latest — carries a live reason, not a silent guess
 
@@ -3319,7 +3397,7 @@ is narrower and repo-local rather than factory-wide)
 
 ## 2026-10-26 — Dream — PyForge Doctor: Dependency Health Diagnostics (folded from pyforge-doctor-dependency-health)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 > **Superseded 2026-08-02.** Created in a bulk commit later found to contain fabricated
 > content elsewhere (a false migration note, boilerplate test-architecture docs invented
@@ -3383,7 +3461,7 @@ Doctor is done when:
 
 ## 2026-10-26 — Sibling dreams directories don't drift silently (folded from sibling-dreams-drift)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## Sibling dreams directories don't drift silently
 
@@ -3425,7 +3503,7 @@ the 2026-08-22 intake report (the demonstrated drift).
 
 ## 2026-10-26 — A document's prose agrees with its own status (folded from status-body-consistency)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1).*
 
 ## A document's prose agrees with its own status
 
@@ -3528,14 +3606,18 @@ constitutional rather than cosmetic) · [[pyforge-doctor]] (the station).
 
 ## 2026-12-06 — Doctor's detectors read the v7 ticket tree
 
-*Appended 2026-12-06 as a dated section. Status: specced and minted the same day (spec-pyforge-doctor CAP-104 to
-CAP-106 minted, 21 capabilities amended, FR-37 to FR-39, Epic 83 with twelve `blocked` Stories). Planning only: no
+*Appended 2026-12-06 as a dated section. The rulings are recorded in full on
+`docs/dreams/pyforge-steward.md`, the entry "The operator rules the shape of the move to BMAD v7"
+(rulings (a) to (k)), and are not restated here beyond the two this entry quotes. Status: specced and
+minted the same day (spec-pyforge-doctor CAP-104 to CAP-106 minted, 21 capabilities amended, FR-37 to
+FR-39, Epic 83 with twelve `blocked` Stories). Planning only: no
 code moves, and the lead session rendered the initiative ticket on the operator's approval in session.*
 
 - **2026-12-06 (doctor's detectors read the v7 ticket tree) — Ruled for the estate; planned for doctor; held:** the
-  operator ruled the planning store the estate runs on after the move. Its text: "The v7 container ticket becomes the
-  Spec too. the initiative ticket and memlogs are archived; the foundry seed and the nine Frames re-point. Closest to
-  upstream, largest rewrite." The rehearsal of the same day showed what upstream's capability fold does to the
+  operator ruled the planning store the estate runs on after the move, ruling (a), from "Split by tier (Recommended)",
+  "Full ticket tree" and "Keep estate chain": "Full ticket tree". By its text the container ticket becomes the Spec
+  too, the foundry seed and the nine Frames re-point, and the choice is the closest to upstream and the largest
+  rewrite. The rehearsal of the same day showed what upstream's capability fold does to the
   estate's ids, and the operator ruled again: (j) "Rehearsal result: upstream's capability fold parses 0 of the
   estate's 922 capability lines, and on warden it rewrote 105 citations of OTHER stations' capabilities into warden's
   own R-ids. How should capability ids be handled in the migration?", from "Migrate, skip the fold (Recommended)" and
@@ -3547,24 +3629,25 @@ code moves, and the lead session rendered the initiative ticket on the operator'
   installed; (d) one execution pull request carries the whole move; (e) one program, `program-pyforge`, with one
   initiative for each station; (f) upstream's migration converts the store; (g) all of it, finished work included; (k)
   a tracked script applies the guide's rules. **The inventory, read from the code on 2026-12-06** (string constants
-  only; comments and docstrings not counted). By what they read: `sources/board.py` (`chain-completeness`, its
-  `--layers` audit) reads `tickets.toml`, each initiative ticket and the ledger twin; `sources/chain.py`
-  (`dream-chain`, `dreams-hygiene`, `spec-surface`, `deferred-work`, `due-for-verification`) reads each Spec's
-  frontmatter and memlog, the story specs and both deferred-work files; `sources/one_chain.py` (`chain-sprawl`,
-  `fr-without-cap`, `fold-complete`) reads the Specs and the PRDs; `sources/ledger.py` (`ledger-regression`,
-  `ledger-direction`) and `sources/marshal.py` (`story-status`, `marshal-durability`) read the ledger twin and the
-  Tier-3 feeds; `sources/deps.py` (`forward-dependency`) reads each `Deps:` field against the ledger;
-  `sources/factory.py` (`bmad-drift`) classifies every file of the store; `sources/bmad_method.py`
-  (`bmad-method-version-drift`) reads the installed version from the manifest; `sources/capability_effect.py`,
-  `sources/capability_ledger.py`, `sources/status_body_consistency.py`, `sources/burn_down_audit.py`,
-  `sources/frontmatter_duplicate_keys.py`, `sources/hunk_survival.py`, `sources/backlog_intake.py`,
-  `sources/hygiene.py` with `hygiene_definitions.py`, `sources/docs_shelf.py`, `sources/live_proof_surfaces.py`,
-  `sources/bmad_config.py`, `bare_merge.py`, `rekey.py` and `__main__.py` read a Spec, a story spec, a ledger or a
-  path constant of the store. Their sources run in `detectors-ci`, except `bmad-method-version-drift` and
-  `due-for-verification`, which are tasks that `fleet-picture` probes, `marshal-durability`, which `doctor check`
-  runs, and `backlog-intake`, which is a verb. Two scripts on this Spec's surface do the same
-  (`scripts/deferred_work_intake.py`, `scripts/docs_station_verify.py`), and so do nine scripts that Doctor's Stories
-  built and no Spec's surface claims, each a line of `scripts/spec_surface_allowlist.txt`:
+  only; comments and docstrings not counted). 23 modules under
+  `src/shared/packages/pyforge-doctor/src/pyforge/doctor/` name an artifact or a path of the planning store. By what
+  they read: `sources/board.py` (`chain-completeness`, its `--layers` audit) reads `tickets.toml`, each initiative
+  ticket and the ledger twin; `sources/chain.py` (`dream-chain`, `dreams-hygiene`, `spec-surface`, `deferred-work`,
+  `due-for-verification`) reads each Spec's frontmatter and memlog, the story specs and both deferred-work files;
+  `sources/one_chain.py` (`chain-sprawl`, `fr-without-cap`, `fold-complete`) reads the Specs and the PRDs;
+  `sources/ledger.py` (`ledger-regression`, `ledger-direction`) and `sources/marshal.py` (`story-status`,
+  `marshal-durability`) read the ledger twin and the Tier-3 feeds; `sources/deps.py` (`forward-dependency`) reads each
+  `Deps:` field against the ledger; `sources/factory.py` (`bmad-drift`) classifies every file of the store;
+  `sources/bmad_method.py` (`bmad-method-version-drift`) reads the installed version from the manifest;
+  `sources/capability_effect.py`, `sources/capability_ledger.py`, `sources/status_body_consistency.py`,
+  `sources/burn_down_audit.py`, `sources/frontmatter_duplicate_keys.py`, `sources/hunk_survival.py`,
+  `sources/backlog_intake.py`, `sources/hygiene.py` with `hygiene_definitions.py`, `sources/docs_shelf.py`,
+  `sources/live_proof_surfaces.py`, `sources/bmad_config.py`, `bare_merge.py`, `rekey.py` and `__main__.py` read a
+  Spec, a story spec, a ledger or a path constant of the store. Their sources run in `detectors-ci`, except
+  `bmad-method-version-drift` and `due-for-verification`, which are tasks that `fleet-picture` probes,
+  `marshal-durability`, which `doctor check` runs, and `backlog-intake`, which is a verb. Two scripts on this Spec's
+  surface do the same (`scripts/deferred_work_intake.py`, `scripts/docs_station_verify.py`), and so do nine scripts
+  that Doctor's Stories built and no Spec's surface claims, each a line of `scripts/spec_surface_allowlist.txt`:
   `scripts/spec_surface_check.py` and `scripts/bmad_drift_check.py` (the stamp and reference halves of two sources),
   `scripts/deferred_work_promote.py`, `scripts/deferred_work_baseline.py`, `scripts/apply_verification_verdicts.py`,
   and the flag gate's four (`scripts/flag_gate_check.py`, `scripts/flag_rule.py`, `scripts/flag_rule_baseline.py`,
@@ -3588,15 +3671,24 @@ code moves, and the lead session rendered the initiative ticket on the operator'
   readers and the id map; 83.4 `spec-surface` and its baseline; 83.5 the ledger and status detectors; 83.6 the story
   spec readers, the flag gate among them; 83.7 deferred work; 83.8 the drift check and the hygiene sweep; 83.9 the
   version-drift check; 83.10 the currency sweep and its runbook; 83.11 the two new sources; 83.12 the contract, the
-  skill, the pages and the guard's empty baseline. **Still the operator's:** whether a new coverage gap from
-  `ticket-trace` fails a pull request, and whether the source joins `detectors-ci` (the rehearsal's trace of warden
-  was not clean: 17 requirement ids with no cover, 59 plans that cover none); whether any `spec-lint` rule gates, and
-  whether carried-over capability lines are rewritten or exempted (208 findings on warden); which id new work cites
-  after the fold, `R<n>` or `CAP-N`; how a governed file's drift is reconciled once the initiative ticket, its memlog
-  and `_bmad/scripts/memlog.py` are gone; which feeds edges chain currency keeps; whether converted `done` plans are
-  judged as `done` story specs are today; and the release of each Story. **Ruled since** (2026-12-06, the steward
-  entry "The operator rules how the move's Stories are built, landed and judged"): the ledger rows of CAP-104 to
-  CAP-106 read `B-only` under `modes.md` rule 7, each carried by its blocked Story (ruling (l), "Follow the rules
+  skill, the pages and the guard's empty baseline. **Constraints:** every Story is `blocked` until the operator
+  releases it for the execution branch (ruling (d)), and no story spec is minted; no verdict moves, every existing
+  `Source` member, check code and exit code stays, and Doctor's findings stay advisory in its own exit domain (0, 2,
+  130), never a second PR gate; Doctor converts nothing and builds none of the shared pieces, which it cites by key
+  (`marshal:139.1`, the resolver and reader; `steward:164.4`, the fold, its repair and
+  `docs/foundry/capability-id-map.yaml`; `marshal:139.2`, the `built` status; `marshal:139.6`, the landing and its one
+  write of `done`); a prerequisite counts as met only when `done`, never `built`; each detector is proved on a fixture
+  tree it passes and one it reds, shown red first; each baseline is stamped once from the converted tree under the
+  operator's approval; no hand edit of an initiative ticket's requirement or invariant lines (they change through
+  `bmad-agent-po`, ruling (n)) or of `sprint-status-ledger.yaml`. **Still the operator's:** whether a new coverage gap
+  from `ticket-trace` fails a pull request, and whether the source joins `detectors-ci` (the rehearsal's trace of
+  warden was not clean: 17 requirement ids with no cover, 59 plans that cover none); whether any `spec-lint` rule
+  gates, and whether carried-over capability lines are rewritten or exempted (208 findings on warden); which id new
+  work cites after the fold, `R<n>` or `CAP-N`; how a governed file's drift is reconciled once the initiative ticket,
+  its memlog and `_bmad/scripts/memlog.py` are gone; which feeds edges chain currency keeps; whether converted `done`
+  plans are judged as `done` story specs are today; and the release of each Story. **Ruled since** (2026-12-06, the
+  steward entry "The operator rules how the move's Stories are built, landed and judged"): the ledger rows of CAP-104
+  to CAP-106 read `B-only` under `modes.md` rule 7, each carried by its blocked Story (ruling (l), "Follow the rules
   (Recommended)"); each Story is built attended on the execution branch (ruling (m)), doctor planning is frozen on
   `main` while the branch is open (ruling (o)), and a Story is done by the one bar (ruling (p)), the full gates being
   steward Story 165.9's. Owner `spec-pyforge-doctor`.
@@ -3776,8 +3868,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 
 5. **Story 83.8**, since the build of marshal's Story 139.15 (the lead session's decision of the same day), takes in
    its Then that a planted drift is reported with the subject's path in its finding line, and that the fourteen
-   `pin-missing` findings the conversion causes for marshal's planning documents clear, so `bmad-drift-check` exits 0
-   on the converted tree.
+   `pin-missing` findings the conversion causes for marshal's planning documents clear, so `bmad-drift-check` exits
+   0 on the converted tree. Its Surface already names `sources/factory.py`.
 
 No `blocked` key moves, no Story is minted, renumbered or moved, and nothing is pushed.
 Owner `spec-pyforge-doctor` (CAP-104; Epic 83).
@@ -3804,7 +3896,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 1. **The review's findings are deferrals with owners, not a send-back.** Nine are added to the plan. Doctor Story
    83.2 owns six of them (the `planned` default for an entry core did not list, the initiative dropped without a
    word, the raw exception for an unreadable file, the aliased-import gap of the independence test, the one-epic
-   fixture and the partial-staleness case).
+   fixture and the partial-staleness case). Story 83.3 owns the requirement grammar, and Story 83.12 owns the
+   glob and split spellings the guard misses and the path the public-contract test names.
 2. **The decisions of the same day stand as recorded** on the entry "Doctor's Epic 83 takes what the build and the
    separate review of Story 83.1 found": the Given's counts, the Surfaces, CAP-104's ninth literal and the switch
    to `TicketRow`'s paths, which is Story 83.2's. The contract's three rows for the adapter landed with the build, so
@@ -3826,9 +3919,12 @@ Doctor's Stories 83.6 and 83.9 are built, reviewed and `done` on the execution b
 **Story 83.6** moves the readers of story specs onto build plans and story files. The store adapter lists every plan
 and story file of each epic of an initiative, in path order (`ticket_files`); `burn-down-audit`,
 `frontmatter-duplicate-keys` and the deferred-work follow-up-review check read them through it, and a ledger row's
-`source_spec:` names the plan's file. One separate review sent it back on two narrow findings: the new test of the
-epic listing could not fail, and the docs-currency detector reds a page the Story adds. A fix session closed both and
-the review's test gaps, and a narrow re-review passed it.
+`source_spec:` names the plan's file. The flag gate, the flag rule and the flag-rule baseline read the planning
+store: a plan that reads `built` is judged as `done` at the gate's landed sites, a plan or story file no entry names
+is judged on its own, and the baseline is stamped once, each row carried to the story the gate judges. One separate
+review sent it back on two narrow findings: the new test of the epic listing could not fail, and the docs-currency
+detector reds a page the Story adds. A fix session closed both and the review's test gaps, and a narrow re-review
+passed it.
 
 **Story 83.9** makes the version-drift check read `skills-lock.json` and the `[bmod]` module records under
 `.agents/skills/`. CAP-1 and CAP-2 compare the oldest ref the lock holds a BMAD-METHOD module's skills at; a lock that is absent, not
@@ -3863,7 +3959,11 @@ What stays open, and who owns it:
 - The wave 2 integration change: the gate's pass over an empty store, and steward's trigger map, which does not declare
   `skills-lock.json` for doctor's live test of the version check, so a lock edit does not run it in CI (medium each).
 - Steward Story 164.16: the descriptions in `pixi.toml` of four tasks (the burn-down audit, the duplicate keys, the flag
-  gate and the flag inventory), which still name story specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/`.
+  gate and the flag inventory), which still name story specs.
+- A doctor follow-up, no Story named: ten mutants of the version check's readers survive; its installed-core reading
+  compares only the oldest ref, so mixed refs above the floor give a silent OK; the follow-up-review check catches a
+  read error with a store that cannot be reached; and doctor's contract holds no computed-site row for `chain.py`'s
+  `unevaluable`.
 - Steward, no Story named: the conversion's placeholder still drops a Story's Flag line.
 - The docs-currency work: the flag-block page and the allowlist row still name `--snapshot`.
 - The lead session's scoped stamp: the spec-surface baseline hashes of three doctor files.
@@ -3879,11 +3979,14 @@ session had five of the findings fixed before landing and accepted the fix by it
 
 `ledger-regression`, `ledger-direction`, `story-status`, `marshal-durability` and `status-body-consistency` now read
 each plan's frontmatter `status` through the store adapter, `sources/store.py`, which gains the plans of a revision
-and of the working tree by one `git grep`, an epic's status and the files beside an initiative's ticket. On the
-converted tree no source fails. At the start commit `ledger-regression` gave 8 FAIL, `ledger-direction`,
-`marshal-durability` and `story-status` one cannot-evaluate WARN each, and `status-body-consistency` read OK.
-`ledger-direction` now reports 1,144 done-but-unmerged WARNs, because `main` holds no plan yet; they clear when the
-move merges. The review took 20 mutants and killed 18.
+and of the working tree by one `git grep`, an epic's status and the files beside an initiative's ticket. A plan that
+moves from `done` to `in-review` fails `done-key-regressed`; one that moves from `built` to `done` passes; a merge
+that names a story whose plan reads `built` is `landed-but-unpromoted`, and its message names the two causes
+marshal's landing can leave, `MRS-DISP-071` and `MRS-DEPLOY-021`; and `marshal-durability` counts `built` apart and
+never among completions. On the converted tree no source fails. At the start commit `ledger-regression` gave 8 FAIL,
+`ledger-direction`, `marshal-durability` and `story-status` one cannot-evaluate WARN each, and
+`status-body-consistency` read OK. `ledger-direction` now reports 1,144 done-but-unmerged WARNs, because `main`
+holds no plan yet; they clear when the move merges. The review took 20 mutants and killed 18.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
@@ -3921,8 +4024,8 @@ Story 83.10: the chain-layers audit reads a station's initiative through the sto
 where both of its ends are files of their own, so an edge one end of which marshal's reader merges into another stage is
 retired and named in the staleness checkpoint and in the sweep's output. The sweep names its runbook when it reds, and the
 runbook is rewritten for the ticket tree's stages and the v7 skills. A fix before review made marshal's
-`scripts/fleet_scan.py` read the fold's own memlog lines as bookkeeping and date a folded Spec by its archived the initiative ticket,
-so the real sweep went from exit 1 with four findings to exit 0 with none, and no PRD or brief was touched. All eight
+`scripts/fleet_scan.py` read the fold's own memlog lines as bookkeeping, so the real sweep went from exit 1 with four
+findings to exit 0 with none, and no PRD or brief was touched. All eight
 stations keep all six edges, and that list was shown to the operator in chat on 2026-12-16.
 
 Story 83.2: `chain-completeness` and `forward-dependency` read the nine initiatives. A capability line is covered when
@@ -3939,6 +4042,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 1. **The fold's dating is not staleness, and it is fixed before the review.** The sweep was red fleet-wide for a reason only
    `scripts/fleet_scan.py` could clear, and no input of any PRD or brief had moved; reconciling three PRDs and a brief
    would have been a stamp without a reconcile. The fix touches marshal's file, which joined Story 83.10's surface.
+2. **The runbook's per-station check is reworded, not deferred.** It reads red on all eight stations until Story 83.3
+   moves the Dream-chain reader onto the initiative tickets, so the runbook names the whole sweep as the bar until then.
 3. **The four forward waits are a planning defect, and there is no baseline.** Marshal 139.20, doctor 83.12, steward 109.4
    and steward 165.9 wait on later entries of their own epics; the lead session reorders them at the wave's close. A ratchet
    baseline would conflict with ruling (an) and Epic 84's hard boundary, and blocking an entry is the operator's.
@@ -4001,6 +4106,9 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 
 What stays open, and who owns it:
 
+- The lead session: the amended wording of DOCTOR-CAP-59, the contract rows and how-to line the review found true for
+  Story 83.4, the text and tag of DOCTOR-CAP-93, MARSHL-CAP-235's `--spec` wording, the root handoffs of the follow-up's
+  live tests, the one scoped stamp, and the integration change's surfaces or allowlist lines for the ungoverned files.
 - No Story named: ten deferrals in Story 83.3's plan (among them the eight misderived requirement lines the fold's repair should
   rewrite, and the live caller-reach test that fails on the wave) and eight in Story 83.4's.
 
@@ -4054,7 +4162,7 @@ Owner `spec-pyforge-doctor` (CAP-11, CAP-42, CAP-73, CAP-93, CAP-105, CAP-106; E
 
 Three Stories join doctor's Epic 83 (`epic-doctor-s-detectors-read-the-v7-ticket-tree`) as `backlog` entries on the execution branch of the move to BMAD v7: Stories 83.15, 83.16 and 83.17. They come from the wave's planning queue, which the lead session checked read-only against the branch tip `a19a4a270c` on 2026-12-17: each open item has its path and line, and no Story of any status owned any of the three. Each reads `planned` in the store (no plan file yet) and is `backlog` until the operator releases it; only the operator releases a Story of the move.
 
-A run on the tip writes eight reports that each read 0 open Specs and 0 capability rows, where the eight checked in were read at `9b91f692e41e` and hold 899 rows. The retired-path guard's baseline keeps six rows for this join (eleven hits); the Story moves the join to the initiative ticket's requirement lines, each entry's `covers` and its plan's `surface` (the way `capability_effect`'s caller-reach check already reads them, `:885-1000`), removes the six rows and regenerates the eight reports. It closes DW-doctor-83-12 (`scripts/flag_inventory.py:666`, "no Story owns" the join). DW-doctor-83-6 (`:680`, every CAP unresolved on the converted tree) asks the same repair under an owner text that names Stories 83.2 and 83.3, both done and neither of which moved this join; the Story's regeneration is what that row needs, and the lead session resolves it on the Story's evidence.
+Story 83.15, "The flag inventory joins capabilities through the initiative ticket's requirement lines, entry `covers` and plan `surface`", covers DOCTOR-CAP-104 and has no `after`. `scripts/flag_inventory.py` joins each station's capabilities (`:237`, `:669`, `:683-690`, `:802`) through `board._canonical_epics` (`board.py:382-395`) and `capability_effect`'s planning root (`capability_effect.py:394-401`), which only the inventory reaches and which find nothing on the converted tree. A run on the tip writes eight reports that each read 0 open Specs and 0 capability rows, where the eight checked in were read at `9b91f692e41e` and hold 899 rows. The retired-path guard's baseline keeps six rows for this join (eleven hits); the Story moves the join to the initiative ticket's requirement lines, each entry's `covers` and its plan's `surface` (the way `capability_effect`'s caller-reach check already reads them, `:885-1000`), removes the six rows and regenerates the eight reports. It closes DW-doctor-83-12 (`scripts/flag_inventory.py:666`, "no Story owns" the join). DW-doctor-83-6 (`:680`, every CAP unresolved on the converted tree) asks the same repair under an owner text that names Stories 83.2 and 83.3, both done and neither of which moved this join; the Story's regeneration is what that row needs, and the lead session resolves it on the Story's evidence.
 
 Story 83.16, "A moved or reordered line is code, not a citation rewrite, in the fleet scan's content dating", covers DOCTOR-CAP-22 and has no `after`. `_is_citation_rewrite` (`scripts/fleet_scan.py:1449-1459`) masks and sorts the lines of a whole commit, so a moved or reordered line, a changed number and a changed qualifier all read as the fold's mechanical rewrite (measured on 2026-12-17 by calling the function on lists). The code stage, a station's `pyproject.toml`, is dated by content (`_CONTENT_DATED`, `:2201`), so such a commit hides a code change from a retro written before it. The Story compares per hunk and in order and compares what the mask hides. It closes DW-doctor-83-10-2 (its location, `:1454`, is now `:1457-1459`) for the cases its plan names, and carries the final review's low item at `:1444-1446` (the qualifier mask), which still stands. Whether a swapped path can be told from the fold's own path rewrite is the Story's to decide, and it defers what it leaves with its reason.
 
@@ -4168,6 +4276,10 @@ These are decisions of the lead session, made on 2026-12-17 under the operator's
 3. **Story 83.16's plan describes one test row's made-up prefix in words,** so the citation check names no capability
    id that the map does not hold.
 
+What stays open, and who owns it: Story 83.16's four low deferrals and Story 83.15's three (doctor's); Story 83.12's
+five lows, among them the two smoke-feed rows and the feed tasks of `pixi.toml`, which go with marshal Story 139.24; the
+rebuild of the compiled doctor skill, the operator's.
+
 Two doctor capability lines still carry `(unbuilt; Story 83.4)` and `(unbuilt; Story 83.9)`, for Stories done in wave
 2; this close renders neither.
 
@@ -4186,7 +4298,7 @@ Owner `spec-pyforge-doctor` (DOCTOR-CAP-104, Epic 84).
 
 ## 2026-12-19 — Folded history is not a progress claim: the realized check skips a dated fold's verbatim text
 
-The realized flip of this Dream and of `pyforge-herald.md` stopped on `status-body-consistency`. No dated note clears them: the checker reads every body line, and `fold-complete` forbids rewording a fold.
+The realized flip of this Dream and of `pyforge-herald.md` stopped on `status-body-consistency`. Its three findings in this file, and the twelve folded hits in herald's, all sit in dated `(folded from X)` sections. No dated note clears them: the checker reads every body line, and `fold-complete` forbids rewording a fold.
 
 Operator ruling, 2026-12-19, on the choice between keeping both Dreams `status: specified`, editing folded text in place, and exempting folded text from the checker. The answer, verbatim: "Exempt folded text (Recommended)". The option it answers: "New doctor Story: status-body-consistency skips paragraphs inside a dated 'folded from' section, since they are history, not a progress claim. Herald's 3 own-text rewordings land with it; both Dreams then flip. Costs a Dream entry, Story and code change in that session."
 

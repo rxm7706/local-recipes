@@ -56,7 +56,7 @@ Ledger key: `86-3-each-agents-md-policy-line-names-its-enforcer`. Type / Effort 
 3. Each of the seven bullets the audit found unenforced has an enforcer or a `prose_only` reason, each traced in the Result by path:line.
 4. `python scripts/detectors.py --list` shows the source at repo scope and `detectors-ci` runs it.
 5. Doctor's two suites and `pyforge-doctor-aggregate-scripts-test` exit 0.
-6. DOCTOR-CAP-112's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for DOCTOR-CAP-112.
+6. DOCTOR-CAP-112's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for DOCTOR-CAP-112.
 
 </intent-contract>
 

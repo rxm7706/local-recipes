@@ -2,7 +2,7 @@
 type: epic
 title: "Marshal runs on the ticket tree (spec-pyforge-core:CAP-16 and spec-pyforge-core:CAP-17; spec-pyforge-marshal:CAP-307 to spec-pyforge-marshal:CAP-312, and spec-pyforge-marshal:CAP-6, CAP-8, CAP-39, CAP-60, CAP-104, CAP-159, CAP-169, CAP-178, CAP-179, CAP-201, CAP-229, CAP-230, CAP-278, CAP-298 and CAP-303 amended, and spec-pyforge-marshal:CAP-102, CAP-103, CAP-105 and CAP-106 retiring through Story 139.22; spec-pyforge-testing-charter:CAP-8, and spec-pyforge-testing-charter:CAP-2 amended)"
 parent: initiative-pyforge-marshal
-covers: [MARSHL-CAP-1, MARSHL-CAP-5, MARSHL-CAP-6, MARSHL-CAP-7, MARSHL-CAP-8, MARSHL-CAP-10, MARSHL-CAP-13, MARSHL-CAP-37, MARSHL-CAP-39, MARSHL-CAP-41, MARSHL-CAP-42, MARSHL-CAP-60, MARSHL-CAP-80, MARSHL-CAP-81, MARSHL-CAP-83, MARSHL-CAP-84, MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-104, MARSHL-CAP-105, MARSHL-CAP-106, MARSHL-CAP-112, MARSHL-CAP-133, MARSHL-CAP-134, MARSHL-CAP-144, MARSHL-CAP-152, MARSHL-CAP-154, MARSHL-CAP-155, MARSHL-CAP-157, MARSHL-CAP-159, MARSHL-CAP-160, MARSHL-CAP-161, MARSHL-CAP-162, MARSHL-CAP-163, MARSHL-CAP-166, MARSHL-CAP-169, MARSHL-CAP-174, MARSHL-CAP-178, MARSHL-CAP-179, MARSHL-CAP-187, MARSHL-CAP-189, MARSHL-CAP-190, MARSHL-CAP-192, MARSHL-CAP-193, MARSHL-CAP-201, MARSHL-CAP-202, MARSHL-CAP-204, MARSHL-CAP-213, MARSHL-CAP-229, MARSHL-CAP-230, MARSHL-CAP-233, MARSHL-CAP-234, MARSHL-CAP-251, MARSHL-CAP-252, MARSHL-CAP-254, MARSHL-CAP-259, MARSHL-CAP-265, MARSHL-CAP-269, MARSHL-CAP-273, MARSHL-CAP-274, MARSHL-CAP-277, MARSHL-CAP-278, MARSHL-CAP-298, MARSHL-CAP-299, MARSHL-CAP-300, MARSHL-CAP-301, MARSHL-CAP-302, MARSHL-CAP-303, MARSHL-CAP-307, MARSHL-CAP-308, MARSHL-CAP-309, MARSHL-CAP-310, MARSHL-CAP-311, MARSHL-CAP-312, CORE-CAP-1, CORE-CAP-12, CORE-CAP-16, CORE-CAP-17, CORE-CAP-6, CORE-CAP-7, MARSHL-REQ-263, MARSHL-REQ-264, MARSHL-REQ-193, MARSHL-REQ-265, TEST-CAP-3, TEST-CAP-6, TEST-CAP-7, TEST-CAP-8, MARSHL-REQ-257, MARSHL-REQ-258, MARSHL-REQ-158, MARSHL-REQ-159, MARSHL-REQ-259, MARSHL-REQ-85, MARSHL-REQ-78, MARSHL-CAP-177, MARSHL-CAP-220, MARSHL-REQ-260, MARSHL-REQ-261, MARSHL-REQ-262, MARSHL-REQ-240, MARSHL-REQ-245, TEST-CAP-1, MARSHL-REQ-151, TEST-CAP-2, TEST-CAP-5, MARSHL-REQ-224, MARSHL-REQ-70, MARSHL-REQ-71, MARSHL-REQ-170, MARSHL-REQ-171, MARSHL-REQ-172, MARSHL-REQ-173, MARSHL-REQ-174, MARSHL-REQ-192, MARSHL-REQ-203, MARSHL-REQ-204, MARSHL-REQ-206]
+covers: [MARSHL-CAP-1, MARSHL-CAP-5, MARSHL-CAP-6, MARSHL-CAP-7, MARSHL-CAP-8, MARSHL-CAP-37, MARSHL-CAP-39, MARSHL-CAP-41, MARSHL-CAP-42, MARSHL-CAP-60, MARSHL-CAP-80, MARSHL-CAP-81, MARSHL-CAP-83, MARSHL-CAP-84, MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-104, MARSHL-CAP-105, MARSHL-CAP-106, MARSHL-CAP-112, MARSHL-CAP-133, MARSHL-CAP-134, MARSHL-CAP-144, MARSHL-CAP-152, MARSHL-CAP-154, MARSHL-CAP-155, MARSHL-CAP-157, MARSHL-CAP-159, MARSHL-CAP-160, MARSHL-CAP-161, MARSHL-CAP-162, MARSHL-CAP-163, MARSHL-CAP-166, MARSHL-CAP-169, MARSHL-CAP-174, MARSHL-CAP-178, MARSHL-CAP-179, MARSHL-CAP-187, MARSHL-CAP-189, MARSHL-CAP-190, MARSHL-CAP-192, MARSHL-CAP-193, MARSHL-CAP-201, MARSHL-CAP-202, MARSHL-CAP-204, MARSHL-CAP-213, MARSHL-CAP-229, MARSHL-CAP-230, MARSHL-CAP-233, MARSHL-CAP-234, MARSHL-CAP-251, MARSHL-CAP-252, MARSHL-CAP-254, MARSHL-CAP-259, MARSHL-CAP-265, MARSHL-CAP-269, MARSHL-CAP-273, MARSHL-CAP-274, MARSHL-CAP-277, MARSHL-CAP-298, MARSHL-CAP-299, MARSHL-CAP-300, MARSHL-CAP-301, MARSHL-CAP-302, MARSHL-CAP-303, MARSHL-CAP-307, MARSHL-CAP-308, MARSHL-CAP-309, MARSHL-CAP-310, MARSHL-CAP-311, MARSHL-CAP-312, CORE-CAP-1, CORE-CAP-12, CORE-CAP-16, CORE-CAP-17, CORE-CAP-6, CORE-CAP-7, MARSHL-REQ-263, MARSHL-REQ-264, MARSHL-REQ-193, MARSHL-REQ-265, TEST-CAP-3, TEST-CAP-6, TEST-CAP-7, TEST-CAP-8, MARSHL-REQ-257, MARSHL-REQ-258, MARSHL-REQ-158, MARSHL-REQ-159, MARSHL-REQ-259, MARSHL-REQ-85, MARSHL-REQ-78, MARSHL-CAP-177, MARSHL-CAP-220, MARSHL-REQ-260, MARSHL-REQ-261, MARSHL-REQ-262, MARSHL-REQ-240, MARSHL-REQ-245, TEST-CAP-1, MARSHL-REQ-151, TEST-CAP-2, TEST-CAP-5, MARSHL-REQ-70, MARSHL-REQ-71, MARSHL-REQ-170, MARSHL-REQ-171, MARSHL-REQ-172, MARSHL-REQ-173, MARSHL-REQ-174, MARSHL-REQ-192, MARSHL-REQ-203, MARSHL-REQ-204, MARSHL-REQ-206]
 sources: []
 companions: []
 after: []
@@ -53,19 +53,17 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-6: Marshal shall let an operator run the method on another agent and hold a dated artifact that proves it
 - MARSHL-CAP-7: Marshal shall turn an operator's memorized operating rules into layered configuration that a machine enforces, with each effective value traceable to its layer
 - MARSHL-CAP-8: Marshal shall ship the way the rest of the Guild ships, with the engine installed alongside it
-- MARSHL-CAP-10: Marshal shall let a maintainer declare the operating model as data, with every artifact in exactly one class
-- MARSHL-CAP-13: Marshal shall let an installed repo prove in CI that it still conforms to the model
 - MARSHL-CAP-37: Marshal shall show `awaiting-operator`, `confirm`, `preserve_ref` and `sweeps_refused` wherever an operator looks
 - MARSHL-CAP-39: Marshal shall describe the 6.11 infra in `architecture-bmad-infra.md` and refresh the 8 per-station `project-context.md` rulebooks
 - MARSHL-CAP-41: Marshal shall ship `persistent_facts` empty and retire the eight station `project-context.md` rulebooks after migrating every consumer
 - MARSHL-CAP-42: Marshal shall re-point CLAUDE.md § BMAD Method Documentation, because `llms.txt` and `llms-full.txt` are discontinued
-- MARSHL-CAP-60: Run journals, sprint feeds and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
+- MARSHL-CAP-60: Run journals, plan statuses and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
 - MARSHL-CAP-80: A single function, `resolve_project()` in `scripts/fleet_scan.py`, shall map a dashboard slug to its real project directory and planning-artifact paths
-- MARSHL-CAP-81: Marshal shall discover the project-to-sprint-status mapping from `_bmad-output/projects/*/` through the resolver, so a new station appears without an edit
+- MARSHL-CAP-81: Marshal shall discover each project's initiative through the resolver, so a new station appears without an edit
 - MARSHL-CAP-83: `resolve_project()` and `check_project_coverage()` shall catch a slug missing from the table, naming it
 - MARSHL-CAP-84: `scan_timing()` shall derive a wall-clock duration for every `done` story whose tracked spec carries a resolvable `baseline_revision` and `final_revision`
 - MARSHL-CAP-102: `marshal planning chain-regenerate` shall run the full planning chain in sequence from a consolidated Dream, each phase feeding the next
-- MARSHL-CAP-103: Regenerating the planning chain shall preserve the Code implementation status recorded in `tickets.toml`
+- MARSHL-CAP-103: Regenerating the planning chain shall preserve the Code implementation status recorded in the ticket tree
 - MARSHL-CAP-104: A verify-only pass shall answer whether a project's 8-layer chain is complete, coherent and free of orphaned or stale artifacts
 - MARSHL-CAP-105: Marshal shall identify artifacts that the regenerated chain no longer references and surface them for human review
 - MARSHL-CAP-106: `marshal planning chain-regenerate` shall accept `project_slug`, `dream_path`, `chain_mode`, `preserve_code_status`, `stage`, `apply_orphans` and `resume`
@@ -88,14 +86,15 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-178: Epic-context and continuity distills shall become incrementally maintained derived artifacts, recomputed only when their planning sources change
 - MARSHL-CAP-179: Story routing shall retrieve the scoped planning context a story binds to, by graph query, instead of loading `tickets.toml` and `prd.md`
 - MARSHL-CAP-187: `factory drain` shall derive dispatch order from each backlog story's `Deps:` line, as a topological sort, when no `--stories` is supplied
-- MARSHL-CAP-189: `policy_surface` resolution shall auto-derive a safe per-station default at `loop` and `dispatch` policy composition
+- MARSHL-CAP-189: `policy_surface` resolution shall auto-derive a safe per-station default at `factory loop` and `factory dispatch` policy composition
 - MARSHL-CAP-190: Marshal shall enforce scope violations per station by a policy-declared mode of `hard`, `warn` or `off`
 - MARSHL-CAP-192: Marshal shall serve every harness from one shared substrate that amortizes understanding once
-- MARSHL-CAP-193: `_bmad-output/policy-defaults.toml` shall carry the repo-default `[context]` block, so both engines, spin and dispatch, gain the harness-agnostic savings
+- MARSHL-CAP-193: `_bmad-output/policy-defaults.toml` shall carry the repo-default `[context]` block, so both engines, `factory loop` and `factory dispatch`, gain the harness-agnostic savings
 - MARSHL-CAP-201: Marshal shall auto-provision, as an absolute symlink back to the main checkout, the gitignored Tier-3 target that a linked worktree lacks
+- MARSHL-CAP-202: `bmad-loop-worktree <slug>` shall create or reuse a worktree on branch `loop/<slug>`, lay its Tier-3 backlink, and print the launch line and the publish line
 - MARSHL-CAP-204: A single verb shall drive a story or epic through bmad-loop, supplying the active project, loop home and policy layers
-- MARSHL-CAP-213: Marshal shall fold a detected non-loop completion into the tracked ledger, advancing the story's key out of `backlog` in `sprint-status-ledger.yaml`
-- MARSHL-CAP-229: A story landing shall mechanically trigger `scripts/promote_sprint_status.py`, the `sprint-ledger-sync` task
+- MARSHL-CAP-213: Marshal shall record a detected non-loop completion on the story's plan in the ticket tree, with its completion path
+- MARSHL-CAP-229: A story landing shall mark the landed ticket's plan `done` through `tickets.py mark`, in one write that reaches `origin/main`
 - MARSHL-CAP-230: A detector shall compare each project's landed reality against its tracked ledger and fail loudly on a landed-but-unpromoted story
 - MARSHL-CAP-233: Promotion shall publish the tracked-twin commit onto `origin/<base>` from a throwaway detached worktree pinned to that remote tip after `fetch`
 - MARSHL-CAP-234: Marshal shall catch any drift away from a tracked `done`, not only `done -> backlog`, before it silently overwrites the ledger
@@ -103,18 +102,18 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-252: A session that ends `blocked` or hollow shall produce no PR and no `done` promotion
 - MARSHL-CAP-254: The watch shall resolve a station's current run from the engine whose journal moved last
 - MARSHL-CAP-259: `marshal status` shall report a station whose Tier-3 under this checkout carries a dispatch run, even when no `loop/<slug>` worktree exists
-- MARSHL-CAP-265: `sprint-ledger-sync -- --project <station>` shall pull the twin's protected values and twin-only keys forward into the Tier-3 feed, then promote, instead of refusing
+- MARSHL-CAP-265: The hand ledger sync shall repair unrelated feed drift itself and name every key it repaired (retired 2026-12-26)
 - MARSHL-CAP-269: WHEN a landing's forge merge fails, `dispatch land` shall fetch `origin/main` and probe `refs/remotes/origin/main`, never the local `main`, for conflicts and ledger texts
-- MARSHL-CAP-273: `marshal factory dispatch` and every `factory drain` cycle shall stop reading the primary checkout's shared active-project marker
+- MARSHL-CAP-273: `marshal factory dispatch` and every `factory drain` cycle shall read their scope from the station the command names and from their own worktree
 - MARSHL-CAP-274: `marshal factory drain --plan` shall compute each station's queue through the same read-only functions that a drain cycle uses
-- MARSHL-CAP-277: `VcsPort.commit_paths_onto_remote_tip` shall publish a landing's bookkeeping onto `origin/main`, including the sprint-ledger promotion
+- MARSHL-CAP-277: `VcsPort.commit_paths_onto_remote_tip` shall publish a landing's bookkeeping onto `origin/main`, the plan's `done` mark included
 - MARSHL-CAP-298: Marshal shall let an operator or harness point one verb at one artifact and get a fresh-context, read-only review of it
 - MARSHL-CAP-299: A station shall turn the challenger on, and choose its stages, reviewers, model, standards and artifact folder, in its own policy file
 - MARSHL-CAP-300: One reviewer reading the story spec cold shall find the gap or contradiction that a dev session would escalate on, before the session exists
 - MARSHL-CAP-301: At epic close, a cold reader shall read the code against the story specs and the Spec's success lines and report where meaning drifted
 - MARSHL-CAP-302: A cold read shall tell the operator, before a chain is minted, which Specs miss their Dream entries and which stories miss their CAPs
 - MARSHL-CAP-303: An accepted finding shall become a memlog line on its owning Spec and a re-derive of that Spec
-- MARSHL-CAP-307: From the cutover to BMAD v7, marshal shall read the stories, their order and their status from a station's initiative in the ticket tree
+- MARSHL-CAP-307: Marshal shall read the stories, their order and their status from a station's initiative in the ticket tree
 - MARSHL-CAP-308: Marshal shall hold back a ticket that depends on a ticket of another initiative, which v7's `after` cannot name
 - MARSHL-CAP-309: From the cutover to BMAD v7, marshal shall launch no bmad-loop run
 - MARSHL-CAP-310: Marshal shall give each behaviour it added by editing the build skill's files one named home, because no local edit survives a v7 install
@@ -131,14 +130,14 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-REQ-263 (FR-263): One module in the leaf shall answer the program folder, a station's initiative folder and the path of `tickets.py` ← spec-pyforge-core:CORE-CAP-16
 - MARSHL-REQ-264 (FR-264): One leaf module shall run the ticket tree's own script to read the tree ← spec-pyforge-core:CORE-CAP-17
 - MARSHL-REQ-193 (FR-193): Marshal shall dispatch a single story through a marshal verb, not through a session's discipline ← MARSHL-CAP-159, MARSHL-CAP-160, MARSHL-CAP-161, MARSHL-CAP-162, MARSHL-CAP-163, MARSHL-CAP-164, MARSHL-CAP-166
-- MARSHL-REQ-265 (FR-265): The testing kit shall write a small v7 store under a directory a test gives, with the statuses, prerequisites and notes it needs ← spec-pyforge-testing-charter:TEST-CAP-8
+- MARSHL-REQ-265 (FR-265): The testing kit shall write a small ticket store under a directory a test gives, with the statuses, prerequisites and notes it needs ← spec-pyforge-testing-charter:TEST-CAP-8
 - TEST-CAP-3: The testing kit shall spare a station author from hand-rolling CLI runner fixtures, DB factories or mocks that another station already wrote
 - TEST-CAP-6: A companion `contract.md` beside this Spec shall name every module of `pyforge.testing_kit` and every public name
 - TEST-CAP-7: The package half of the kit's suite shall import no `django` and no `django_pyforge` and read nothing outside the kit
 - TEST-CAP-8: `pyforge.testing_kit` shall gain a builder, `ticket_store`, that writes a small BMAD v7 store under a directory the test gives
-- MARSHL-REQ-257 (FR-257): From the cutover to BMAD v7, marshal shall read the stories, their order and their status from a station's ticket tree ← MARSHL-CAP-307
+- MARSHL-REQ-257 (FR-257): Marshal shall read the stories, their order and their status from a station's ticket tree ← MARSHL-CAP-307
 - MARSHL-REQ-258 (FR-258): Marshal shall hold back a ticket whose `needs:` line names a ticket of another initiative ← MARSHL-CAP-308
-- MARSHL-REQ-158 (FR-136): Marshal shall trigger ledger promotion mechanically at landing ← MARSHL-CAP-229
+- MARSHL-REQ-158 (FR-136): Marshal shall mark a landed ticket's plan `done` mechanically at landing ← MARSHL-CAP-229
 - MARSHL-REQ-159 (FR-137): A check shall answer whether the tracked ledger is behind git, independently of any run ← MARSHL-CAP-230
 - MARSHL-REQ-259 (FR-259): From the cutover, marshal shall launch no bmad-loop run and `marshal factory loop` refuses by name ← MARSHL-CAP-309
 - MARSHL-REQ-85 (FR-56): Marshal shall be installable as a conda package and as a wheel ← MARSHL-CAP-8
@@ -168,7 +167,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 
 ## Done when
 
-- Every story of this epic is done and requirements MARSHL-CAP-1, MARSHL-CAP-5, MARSHL-CAP-6, MARSHL-CAP-7, MARSHL-CAP-8, MARSHL-CAP-10, MARSHL-CAP-13, MARSHL-CAP-37, MARSHL-CAP-39, MARSHL-CAP-41, MARSHL-CAP-42, MARSHL-CAP-60, MARSHL-CAP-80, MARSHL-CAP-81, MARSHL-CAP-83, MARSHL-CAP-84, MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-104, MARSHL-CAP-105, MARSHL-CAP-106, MARSHL-CAP-112, MARSHL-CAP-133, MARSHL-CAP-134, MARSHL-CAP-144, MARSHL-CAP-152, MARSHL-CAP-154, MARSHL-CAP-155, MARSHL-CAP-157, MARSHL-CAP-159, MARSHL-CAP-160, MARSHL-CAP-161, MARSHL-CAP-162, MARSHL-CAP-163, MARSHL-CAP-166, MARSHL-CAP-169, MARSHL-CAP-174, MARSHL-CAP-178, MARSHL-CAP-179, MARSHL-CAP-187, MARSHL-CAP-189, MARSHL-CAP-190, MARSHL-CAP-192, MARSHL-CAP-193, MARSHL-CAP-201, MARSHL-CAP-202, MARSHL-CAP-204, MARSHL-CAP-213, MARSHL-CAP-229, MARSHL-CAP-230, MARSHL-CAP-233, MARSHL-CAP-234, MARSHL-CAP-251, MARSHL-CAP-252, MARSHL-CAP-254, MARSHL-CAP-259, MARSHL-CAP-265, MARSHL-CAP-269, MARSHL-CAP-273, MARSHL-CAP-274, MARSHL-CAP-277, MARSHL-CAP-278, MARSHL-CAP-298, MARSHL-CAP-299, MARSHL-CAP-300, MARSHL-CAP-301, MARSHL-CAP-302, MARSHL-CAP-303, MARSHL-CAP-307, MARSHL-CAP-308, MARSHL-CAP-309, MARSHL-CAP-310, MARSHL-CAP-311, MARSHL-CAP-312 hold.
+- Every story of this epic is done and requirements MARSHL-CAP-1, MARSHL-CAP-5, MARSHL-CAP-6, MARSHL-CAP-7, MARSHL-CAP-8, MARSHL-CAP-37, MARSHL-CAP-39, MARSHL-CAP-41, MARSHL-CAP-42, MARSHL-CAP-60, MARSHL-CAP-80, MARSHL-CAP-81, MARSHL-CAP-83, MARSHL-CAP-84, MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-104, MARSHL-CAP-105, MARSHL-CAP-106, MARSHL-CAP-112, MARSHL-CAP-133, MARSHL-CAP-134, MARSHL-CAP-144, MARSHL-CAP-152, MARSHL-CAP-154, MARSHL-CAP-155, MARSHL-CAP-157, MARSHL-CAP-159, MARSHL-CAP-160, MARSHL-CAP-161, MARSHL-CAP-162, MARSHL-CAP-163, MARSHL-CAP-166, MARSHL-CAP-169, MARSHL-CAP-174, MARSHL-CAP-178, MARSHL-CAP-179, MARSHL-CAP-187, MARSHL-CAP-189, MARSHL-CAP-190, MARSHL-CAP-192, MARSHL-CAP-193, MARSHL-CAP-201, MARSHL-CAP-202, MARSHL-CAP-204, MARSHL-CAP-213, MARSHL-CAP-229, MARSHL-CAP-230, MARSHL-CAP-233, MARSHL-CAP-234, MARSHL-CAP-251, MARSHL-CAP-252, MARSHL-CAP-254, MARSHL-CAP-259, MARSHL-CAP-265, MARSHL-CAP-269, MARSHL-CAP-273, MARSHL-CAP-274, MARSHL-CAP-277, MARSHL-CAP-298, MARSHL-CAP-299, MARSHL-CAP-300, MARSHL-CAP-301, MARSHL-CAP-302, MARSHL-CAP-303, MARSHL-CAP-307, MARSHL-CAP-308, MARSHL-CAP-309, MARSHL-CAP-310, MARSHL-CAP-311, MARSHL-CAP-312, CORE-CAP-1, CORE-CAP-12, CORE-CAP-16, CORE-CAP-17, CORE-CAP-6, CORE-CAP-7, MARSHL-REQ-263, MARSHL-REQ-264, MARSHL-REQ-193, MARSHL-REQ-265, TEST-CAP-3, TEST-CAP-6, TEST-CAP-7, TEST-CAP-8, MARSHL-REQ-257, MARSHL-REQ-258, MARSHL-REQ-158, MARSHL-REQ-159, MARSHL-REQ-259, MARSHL-REQ-85, MARSHL-REQ-78, MARSHL-CAP-177, MARSHL-CAP-220, MARSHL-REQ-260, MARSHL-REQ-261, MARSHL-REQ-262, MARSHL-REQ-240, MARSHL-REQ-245, TEST-CAP-1, MARSHL-REQ-151, TEST-CAP-2, TEST-CAP-5, MARSHL-REQ-70, MARSHL-REQ-71, MARSHL-REQ-170, MARSHL-REQ-171, MARSHL-REQ-172, MARSHL-REQ-173, MARSHL-REQ-174, MARSHL-REQ-192, MARSHL-REQ-203, MARSHL-REQ-204, MARSHL-REQ-206 hold.
 
 ## References
 
@@ -177,3 +176,4 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 ## Notes
 
 - Validated 2026-12-17 (the chain-currency sweep, arch -> epics) against the architecture of that day, which adds, amends and removes no AD and restates the Part IV row for FR-192: the PRD of that day restates the requirements whose Stories 139.1 to 139.19 and 139.21 to 139.23 read `done`. Story 139.20 has no plan and is not started. AD-23, AD-38 and AD-72 (plans 139.4 and 139.14) and AD-11, AD-12, AD-29, AD-36 and AD-42 (Stories 139.6, 139.10, 139.17 and 139.21) read false against the code and wait for the lead session's spec-text pass. The requirement lines of this epic hold as written. `tickets.py status` on `initiative-pyforge-marshal` exits 0 (616 tickets, 607 done).
+- Parked: MARSHL-CAP-201, MARSHL-CAP-202 — both are built and marshal's own suite holds them; no Story of this epic holds one.

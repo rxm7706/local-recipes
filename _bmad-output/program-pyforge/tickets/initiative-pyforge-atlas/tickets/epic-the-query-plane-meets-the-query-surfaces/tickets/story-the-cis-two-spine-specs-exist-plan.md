@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-atlas/spec-archive/ATLAS-BMAD-SPECS-CONSOLIDATED.md
   - recipes/bmad-creative-intelligence-suite/recipe.yaml
 warnings: []
 deferred:

@@ -12,11 +12,11 @@ surface: [".agents/scripts/**", ".claude/scripts/conda-forge-expert/**", ".gitig
 context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - .claude/settings.json
   - .cursor/hooks.json
   - .agents/hooks.json
-  - .claude/scripts/conda-forge-expert/README.md
+  - .agents/scripts/conda-forge-expert/README.md
   - docs/reference/agent-instruction-notes.md
   - .gitignore
 warnings: []
@@ -61,7 +61,7 @@ Ledger key: `168-5-the-session-guard-and-the-cross-tool-scripts-leave`. Type / E
 4. Each pixi task that ran a wrapper runs from its new path; the conda-forge-expert meta suite (`test-ci-meta`), `mason-cfe-surface-check` and `cfe-rebuild-guard-check` exit 0.
 5. `git apply --check` of the patch on the branch head exits 0; steward's two suites, `governance-currency` and `detectors-ci` exit 0 on the scratch clone with the patch applied.
 6. STEWRD-CAP-206's row in `pyforge-steward/oracle-map.md` names the modules and tests that realize it, replacing the `none` row minted with this Story, or keeps `none` with its reason in Notes; `test_oracle_map.py` passes.
-7. STEWRD-CAP-206's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-206.
+7. STEWRD-CAP-206's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-206.
 
 </intent-contract>
 

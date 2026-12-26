@@ -10,14 +10,8 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - docs/dreams/pyforge-herald.md
-  - docsite/content/site.yml
-  - docsite/templates/shell_page.html.j2
-  - docsite/build.py
-  - docsite/tools/assemble_pages.py
   - docs-site/astro.config.mjs
-  - docs-site/scripts/sidebar_from_map.py
   - docs-site/src/lib/site-url.mjs
-  - .github/workflows/dashboard.yml
 deferred: []
 declared_low_risk: false
 ---

@@ -1,5 +1,5 @@
 ---
-title: 'Research: the docs site matches BMAD-METHOD's pattern'
+title: "Research: the docs site matches BMAD-METHOD's pattern"
 chain: pyforge-herald
 created: 2026-09-20
 updated: 2026-09-20

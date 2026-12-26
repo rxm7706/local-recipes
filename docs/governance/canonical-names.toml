@@ -74,6 +74,10 @@ path = ".agents/skills/conda-forge-expert/tests/data/bom-1.6.schema.json"
 reason = "CycloneDX's published schema, in its publisher's words"
 
 [[check.skip]]
+path = "_bmad/skf"
+reason = "the skill-forge module's installed scripts, byte for byte the copy skills-lock.json pins under .agents/skills/bmod-skf"
+
+[[check.skip]]
 lock = "skills-lock.json"
 reason = "a skill folder this lock pins by content hash is its publisher's text; an edit breaks the hash"
 

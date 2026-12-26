@@ -207,7 +207,7 @@ outside it).
 - Given `pixi run -e pyforge-atlas kedro-catalog-check`, when it runs after this story's changes,
   then `test_no_inline_io_in_package_code` still passes (no `httpx` import anywhere under
   `src/pyforge/atlas/**`).
-- Given the parent SPEC's third open question, when this story's the initiative ticket edit lands, then
+- Given the parent SPEC's third open question, when this story's initiative ticket edit lands, then
   `open_questions` in frontmatter drops to 2 items (items 1-2 unchanged, verbatim) and the prose
   states the rehearsal lives in the default offline gate (no network marker), not a separate
   attended-only checklist alone.

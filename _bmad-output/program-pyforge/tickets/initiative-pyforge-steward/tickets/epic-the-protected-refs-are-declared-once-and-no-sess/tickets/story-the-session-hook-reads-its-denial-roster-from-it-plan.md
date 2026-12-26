@@ -11,7 +11,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-guild-environment-pyforge-guild-is-the-defau/tickets/story-one-deny-list-one-hook-the-guild-session-guardra-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-an-agent-session-never-writes-outside-this-repos-plan.md
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - .claude/settings.json
   - .cursor/hooks.json
   - docs/governance/guild-roster.json

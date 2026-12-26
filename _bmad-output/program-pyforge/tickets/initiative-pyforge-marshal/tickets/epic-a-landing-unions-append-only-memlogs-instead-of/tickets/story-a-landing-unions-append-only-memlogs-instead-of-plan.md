@@ -15,7 +15,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py
-  - _bmad/scripts/memlog.py
 deferred:
   - summary: >-
       The heal reads refs/remotes/origin/main by name for its texts and conflict paths, then merge_ref_resolving resolves it again, so a concurrent fetch between the two makes a resolution stale.

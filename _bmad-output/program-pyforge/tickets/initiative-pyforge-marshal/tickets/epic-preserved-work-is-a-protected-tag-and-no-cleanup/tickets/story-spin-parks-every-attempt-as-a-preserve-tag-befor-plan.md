@@ -1,5 +1,5 @@
 ---
-title: "87.4: Spin parks every attempt as a preserve tag before bmad-loop can prune it"
+title: "87.4: The loop parks every attempt as a preserve tag before bmad-loop can prune it"
 type: feature
 ticket: 4
 created: '2026-10-04'

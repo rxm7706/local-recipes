@@ -3,8 +3,6 @@ epic: epic-policy-control-auditable-waivers-warn-only
 date: '2026-07-25'
 ---
 
-<!-- from v6 retros/epic-3-retro-2026-07-25.md -->
-
 # pyforge-warden — Epic 3 Retrospective
 
 **Epic:** 3 — Policy control + auditable waivers + warn-only · stories 3.1–3.3 (3/3 done)

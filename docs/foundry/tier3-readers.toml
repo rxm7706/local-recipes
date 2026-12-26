@@ -270,6 +270,13 @@ entry = "manual: python scripts/worktree_sweep.py (live_dispatch_branches)"
 evidence = "scripts/worktree_sweep.py:896 -- globs <Tier-3>/dispatch-runs/*/journal.jsonl; a missing dir yields [] (Python 3.14 checked); :64 is docstring usage text"
 
 [[reader]]
+path = "src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py"
+touch = "reads"
+handling = "degrades"
+entry = "the portal's list of loop homes"
+evidence = "src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py:29 -- reads the target of a home's implementation-artifacts link; an absent or other link names no project"
+
+[[reader]]
 path = "src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py"
 touch = "inert"
 handling = "inert"
@@ -289,12 +296,6 @@ touch = "reads"
 handling = "degrades"
 entry = "doctor source deferred-work (pixi deferred-work-check)"
 evidence = "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4366 -- has_tier3 = _is_file(t3_path) (_probe returns None on FileNotFoundError :426) gates every Tier-3 read (:4372); :413,:4351 docstrings, :4836 string test"
-
-[[reader]]
-path = "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py"
-touch = "inert"
-handling = "inert"
-entry = "doctor source docs-shelf-occupancy"
 
 [[reader]]
 path = "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py"

@@ -317,7 +317,7 @@ First independent review, 2026-12-24, by a session that had not built the Story,
 
 Verdict: FAIL
 
-Second independent review, 2026-12-24, by another session, read-only, on `8bb344d1`: PASS, with two minor findings, both corrected in `0c9664c2`. The record said the test reports a name with a line or a function tail, and six shapes the review tried still pass; the page said the initiative tickets hold `Open question:` lines, and five of the nine do. The review measured the two corrected facts on the tree and found them as the page now says, found no rule's meaning moved, found the six new rows' figures and cited lines to hold, and found that a dry run of the fold script's repair step would write a `shipped` marker over the `retired` one of MARSHL-CAP-47.
+Second independent review, 2026-12-24, by another session, read-only, on `8bb344d1`: PASS, with two minor findings, both corrected in `0c9664c2`. The record said the test reports a name with a line or a function tail, and six shapes the review tried still pass; the page said the initiative tickets hold `Open question:` lines, and five of the nine do. The review measured the two corrected facts on the tree and found them as the page now says, found no rule's meaning moved, found the six new rows' figures and cited lines to hold, and found that a dry run of the id-map script's repair step would write a `shipped` marker over the `retired` one of MARSHL-CAP-47.
 
 The row `DW-doctor-89-3-5` said the design for moving a marker was the operator's to rule; the operator ruled on 2026-12-24 (steward Story 179.1), and `0c9664c2` says so in the row.
 

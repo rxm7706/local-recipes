@@ -17,7 +17,6 @@ flag:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/dreams/pyforge-marshal.md
   - docs/governance/ci-surfaces.yaml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py

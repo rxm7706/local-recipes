@@ -20,8 +20,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-skill-forge-moves-to-12-0-0-with-the-core-throug-plan.md
   - docs/dreams/pyforge-steward.md
-  - _bmad/skf/shared/scripts/skf-validate-brief-schema.py
-  - _bmad/skf/shared/scripts/skf-write-skill-brief.py
 warnings: []
 deferred: []
 ---

@@ -292,7 +292,7 @@ the initiative ticket and its memlog (ruling (as)), and fails naming a clause th
 pyforge-guild governance-currency`, as marshal Story 139.19 leaves it, exits 0 on `AGENTS.md` and `CLAUDE.md` **And**
 one grep of the retired names over the three root sections and over `dream-first-workflow.md.j2`, `tiers.md.j2` and
 `portability-contract.md.j2` finds none in either; no line of the root, the card or `CLAUDE.md` names `bmad-agent-po`,
-`bmad-agent-po`, `bmad-agent-po`, `tickets.toml`, `sprint-status-ledger.yaml`, `sprint-ledger-sync` or the Tier-3 feed
+`bmad-agent-po`, `tickets.toml`, `sprint-status-ledger.yaml`, `sprint-ledger-sync` or the Tier-3 feed
 as a step to take; the SKF block is byte-identical unless `skf-export-skill` re-exported it; the block's provenance
 line is re-stamped by the skill; every other station's test that reads `AGENTS.md` is run on the branch head before
 and after this Story, none that passed before fails after, and the Story's evidence names each that was red before

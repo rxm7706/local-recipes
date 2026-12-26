@@ -93,7 +93,7 @@ deferred:
 
 ## Intent
 
-**Problem:** `bmad-builder` 2.2.2 is installed and `_SUPPORTED_MODULES["bmb"]` is registered as a `SetupSkillBackend`, but that backend only drives `bmad-toolsmith`'s config-merge scripts (writing `_bmad/config.yaml` and `_bmad/module-help.csv`) -- it never copies any skill directory into `.claude/skills/` (confirmed live: `.claude/skills/` has zero `bmb`-related entries today, and the share tree has all five: `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-eval` under `share/bmad-builder/skills/`). This is a known, named gap ("adversarial review F-5").
+**Problem:** `bmad-builder` 2.2.2 is installed and `_SUPPORTED_MODULES["bmb"]` is registered as a `SetupSkillBackend`, but that backend only drives `bmad-toolsmith`'s config-merge scripts (writing `_bmad/config.yaml` and `_bmad/module-help.csv`) -- it never copies any skill directory into `.claude/skills/` (confirmed live: `.claude/skills/` has zero `bmb`-related entries today, and the share tree has all five: `bmad-toolsmith`, `bmad-eval` under `share/bmad-builder/skills/`). This is a known, named gap ("adversarial review F-5").
 
 **Approach:** Extend `SetupSkillBackend` with an opt-in skills-copy step (a new `skills_source_dir` field, set only for `bmb`) that copies each of the five skill directories into `.claude/skills/`, gated by the same skill-name-collision check the `CondaInstallBackend` path already uses (reused, not reimplemented) -- checked against the live 16 `skf-*` dirs. Add a unit test proving the extension never introduces a `cleanup-legacy.py`/`--legacy-dir` call (the existing Story 6.1 test already asserts this for the current subprocess calls; confirm it stays valid and sufficient once the new copy step -- a plain file operation, no new subprocess call -- lands). Add the `bmad-agent-steward` routing lines for both pipelines (builder skills for persona/workflow authoring, `skf-*` for domain-skill compilation).
 
@@ -102,10 +102,10 @@ deferred:
 **Always:**
 - `skills_source_dir` on `SetupSkillBackend` is opt-in (`Path | None = None`, unset for any future `SetupSkillBackend` module) -- set only for `bmb`, to `Path("skills")` relative to `backend.skill_dir`'s own parent (i.e. `share/bmad-builder/skills`, confirmed live as the real path containing all five skill dirs plus `module.yaml`/`module-help.csv`, which the copy step must skip -- discover only directories, mirroring `_installer_skill_names`'s own directory-only `iterdir()` filter).
 - The skill-copy step runs the skill-name-collision check first (reusing `_check_skill_name_collisions`, never a second, divergent implementation), then copies each of the five discovered directories into `.claude/skills/<name>` (fresh install: create; re-provision of an already-installed `bmb`: overwrite in place, matching every other backend's own idempotent-overwrite convention).
-- The five landed skill names are exactly: `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-eval` (confirmed live via the share tree's own `skills/` listing).
+- The five landed skill names are exactly: `bmad-toolsmith`, `bmad-eval` (confirmed live via the share tree's own `skills/` listing).
 - `_bmad/config.yaml` still gains the `bmb` section via the existing, untouched `merge-config.py` call (Story 6.1's own mechanism -- `SetupSkillBackend` is explicitly NOT part of the Story 46.2 AD-9 migration to `_bmad/custom/config.toml`, since that migration only touched `CondaInstallBackend`'s `_record_module_manifest` path).
 - The existing unit test at `tests/conformance/test_provision_module.py` asserting no call's argv ever contains `cleanup-legacy.py`/`--legacy-dir` must still pass unmodified after this story's extension -- the new copy step is a plain `shutil.copytree`-class operation, never a subprocess call, so it cannot introduce either forbidden invocation by construction. If this claim turns out false once implemented (i.e. the copy step somehow needs a subprocess), that is a HALT-worthy contradiction of this story's own Never clause below, not something to route around.
-- `bmad-agent-steward`'s persona skill gains routing text (one addition, matching the AD-2 pointer-line convention already established in Stories 46.1/46.2/46.3): persona/workflow authoring routes to the builder skills (`bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-eval`, `bmad-toolsmith`), domain-skill compilation routes to `skf-*` -- two named pipelines, not a single blended line.
+- `bmad-agent-steward`'s persona skill gains routing text (one addition, matching the AD-2 pointer-line convention already established in Stories 46.1/46.2/46.3): persona/workflow authoring routes to the builder skills (`bmad-toolsmith`, `bmad-eval`, `bmad-toolsmith`), domain-skill compilation routes to `skf-*` -- two named pipelines, not a single blended line.
 - The register's own row 7 (`bmad-builder`) already carries this story's key (`46.4`) and its wielder (`steward (module/agent authoring), mason`) -- verify, do not restate or re-decide; only `steward`'s own persona-skill routing text is new work here (`mason`'s side, if any, is that station's own story, not this one).
 
 **Never:**
@@ -128,7 +128,7 @@ deferred:
 
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:344-349` (`SetupSkillBackend`) -- add `skills_source_dir: Path | None = None` (relative to repo root).
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py` `_SUPPORTED_MODULES["bmb"]` -- add `skills_source_dir=Path(".pixi/envs/local-recipes/share/bmad-builder/skills")` (confirmed live: this exact path holds `module.yaml`, `module-help.csv`, and the five skill directories).
-- `.pixi/envs/local-recipes/share/bmad-builder/skills/` -- confirmed live contents: `module.yaml`, `module-help.csv` (both files, must be excluded from the copy), and five directories (`bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-eval`).
+- `.pixi/envs/local-recipes/share/bmad-builder/skills/` -- confirmed live contents: `module.yaml`, `module-help.csv` (both files, must be excluded from the copy), and five directories (`bmad-toolsmith`, `bmad-eval`).
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:568-590` (`_check_skill_name_collisions`) -- reuse verbatim for the new copy step; same signature already used by `_provision_conda_install`.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:469-479` (`_installer_skill_names`) -- the existing directory-only `iterdir()` discovery pattern to mirror for the new bmb skill-name prediction (a small sibling helper or an inline equivalent -- match this file's existing style, don't invent a third discovery convention).
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:809-887` (`_provision_setup_skill`) -- insert the collision-check + copy step. Ordering: collision-check before the subprocess calls (matching `_provision_conda_install`'s own ordering of collision-check-before-install-side-effects); copy the skills either before or after `merge-config.py` runs (no interdependency between the two -- confirm no ordering constraint exists in `bmad-toolsmith`'s own scripts before assuming either order is safe).
@@ -144,7 +144,7 @@ deferred:
 - Re-derive (never assume a stale count from a prior story) the blanket-glob `pixi.toml`-governing spec set IF this story's changes touch `pixi.toml` at all -- if they do not (this story adds no pixi task), skip this step entirely and say so in the Auto Run Result, rather than reconciling specs with nothing to reconcile.
 
 **Acceptance Criteria:**
-- Given `bmad-builder` 2.2.2 in the pixi env, when `steward provision --module bmb --json` runs, then `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-eval` all land under `.claude/skills/`, the wire-time collision check passes against the live 16 `skf-*` dirs, and `_bmad/config.yaml` gains the `bmb` section (unchanged mechanism).
+- Given `bmad-builder` 2.2.2 in the pixi env, when `steward provision --module bmb --json` runs, then `bmad-toolsmith`, `bmad-eval` all land under `.claude/skills/`, the wire-time collision check passes against the live 16 `skf-*` dirs, and `_bmad/config.yaml` gains the `bmb` section (unchanged mechanism).
 - Given a foreign, unrecorded dir already at one of the five predicted skill paths, when `steward provision --module bmb` runs, then it refuses with a named collision error and writes nothing.
 - Given a re-provision of an already-installed `bmb`, when it runs again, then the five skills are overwritten in place (idempotent), no error, no duplication.
 - Given the existing `cleanup-legacy.py`/`--legacy-dir` guard test, when the full `pyforge-steward-test` suite runs after this story's changes, then that test still passes with zero modification to its own assertions.
@@ -216,3 +216,6 @@ Status: done
 
 ## Criteria (Story 46.4)
 
+## Covers
+
+The entry covers `STEWRD-CAP-31`.

@@ -67,7 +67,7 @@ List every story output `detect` names that carries a pre-v7 key. Group the file
 Map each set to one ticket from every exact evidence that holds, checked in this order:
 
 1. Its `storyFile`. When the file still exists inside the ticket tree, pass its container folder and basename to `tickets.py find`. When it no longer exists, look the path up in the method record `{output_folder}/migration-v6-v7/migration-v6-v7.md`, which states what moved where and each story's v7 entry in prose; read the entry it names.
-2. An `[[entry]]` in any `tickets/tickets.toml` under the output folder whose `ledger_key` equals the set's key exactly.
+2. An `[[entry]]` in any `tickets/tickets.toml` under the output folder whose `v6_key` equals the set's key exactly.
 3. The method record's statement of the story's v7 entry, for the set's `storyId`, the story id its H1 heading states (`Story 1.1: ...`), or its key read as a v6 story file name (for a spec-folder story, its original `stories/<id>-<slug>.md`). A title alone is never evidence.
 
 Confirm every mapped ticket with `uv run "{project-root}/_bmad/method/scripts/tickets.py" --project-root "{project-root}" find "<container>" "<ref>"`, always naming the container, so no active initiative is needed, and compute its key from the result by `bmod-tea/contracts/story-identity.md` section 4. Evidence that names no ticket, or pieces of evidence that name different tickets, leave the set unresolved, with each conflicting piece listed in the plan.

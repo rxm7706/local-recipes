@@ -25,8 +25,6 @@ context:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/interfaces.py
   - src/shared/packages/pyforge-steward/tests/unit/test_cli.py
   - src/shared/packages/pyforge-steward/tests/unit/test_restore_duty.py
-  - src/shared/packages/pyforge-steward/tests/unit/test_deploy_status.py
-  - src/shared/packages/pyforge-steward/tests/unit/test_deploy_reconcile.py
   - src/shared/packages/pyforge-steward/tests/unit/test_deploy_static.py
   - .github/workflows/pages.yml
   - .github/workflows/kedro-viz-publish.yml

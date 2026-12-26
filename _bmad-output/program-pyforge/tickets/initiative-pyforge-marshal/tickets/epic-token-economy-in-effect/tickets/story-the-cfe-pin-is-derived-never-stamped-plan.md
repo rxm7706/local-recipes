@@ -8,7 +8,7 @@ review_loop_iteration: 1
 followup_review_recommended: false
 final_revision: ''
 context:
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
 warnings: []
 deferred: []

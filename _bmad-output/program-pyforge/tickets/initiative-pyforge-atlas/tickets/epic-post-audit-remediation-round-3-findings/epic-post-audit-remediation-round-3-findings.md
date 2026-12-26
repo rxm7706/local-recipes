@@ -48,3 +48,4 @@ Added 2026-07-27 by `sprint-change-proposal-2026-07-27.md`, after the migration 
 
 ## Notes
 
+- Parked: ATLAS-REQ-4, ATLAS-REQ-13, ATLAS-REQ-21 — this Epic claims no requirement of its own, none of its entries covers them, and other epics cover them; operator ruling 2026-12-19 (du), 'Parked (Recommended)'.

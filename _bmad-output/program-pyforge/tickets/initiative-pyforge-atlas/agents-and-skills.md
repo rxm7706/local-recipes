@@ -129,7 +129,7 @@ PM (John), UX designer (Sally), architect (Winston), dev (Amelia).
 
 The SM function in this phase is therefore skill-borne, not persona-borne:
 `bmad-agent-po` (Stage 3), `bmad-agent-po` (Stage 4b),
-with `bmad-agent-po` and `bmad-agent-po` available for mid-execution
+with `bmad-agent-po` available for mid-execution
 change management and tracking. Where a persona anchor is wanted for
 story-facing artifacts, the nearest installed persona is Amelia (dev), whose
 persona block (for the record, from `.claude/skills/bmad-agent-dev/customize.toml`) reads:

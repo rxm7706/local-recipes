@@ -50,9 +50,9 @@ The Pages site through one workflow, the pixi estate on one pin policy, the plat
 | --- | --- |
 | Duties behind one CLI and one exit-code owner | **<span data-fact="steward_verbs">30</span>** |
 | Pixi environments in the estate | **<span data-fact="groundtruth_pixi_envs">34</span>** |
-| Capabilities shipped on the Spec | **<span data-fact="caps_shipped">201</span>** |
-| Capabilities ready, next on the Spec | **<span data-fact="caps_ready">13</span>** |
-| Stories done in the ticket tree | **<span data-fact="stories_done_total">670/1050</span>** |
+| Capabilities shipped on the Spec | **<span data-fact="caps_shipped">199</span>** |
+| Capabilities ready, next on the Spec | **<span data-fact="caps_ready">12</span>** |
+| Stories done in the ticket tree | **<span data-fact="stories_done_total">665/1045</span>** |
 
 ---
 
@@ -72,4 +72,4 @@ Steward · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2341/2816</span>

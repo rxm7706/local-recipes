@@ -417,7 +417,7 @@ Everything else in 87.1 stands.
 - **Given** the flag off
   **Then** the verb is listed disabled and refuses with the usage exit code (flag governance Q3).
 
-### Story 87.4 — Spin parks every attempt as a preserve tag before bmad-loop can prune it
+### Story 87.4 — The loop parks every attempt as a preserve tag before bmad-loop can prune it
 
 **Type:** feature (MARSHL-CAP-287, flag) • **Effort:** M • **Deps:** 87.3 • **FR/AD:** FR-234, FR-189, AD-81, AD-74
 
@@ -571,7 +571,7 @@ Everything else in 87.1 stands.
 - `.claude/memory/reference/bmad-loop-escalation-and-landing-traps.md:10-14`, via a `scribe capture` correction, not a hand edit.
 
 **Acceptance criteria:**
-- **Given** the rendered `bmad-agent-dev` and `bmad-agent-dev` skills
+- **Given** the rendered `bmad-agent-dev` skills
   **When** `render_skill.py` resolves their customization
   **Then** the persistent facts say: before any `intent_gap` or `bad_spec` revert, run
   `marshal preserve tag --producer build --story <slug> <N.M> --from .`, and cite the tag in the

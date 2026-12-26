@@ -18,7 +18,7 @@ owner-dream:
   feature-flag-governance: docs/dreams/feature-flag-governance.md
   one-chain-per-station: docs/dreams/one-chain-per-station.md
 covers-dreams:
-  pyforge-charter: [archive/docs/dreams/pyforge-genesis.md]
+  pyforge-charter: []
 fold-exemption:
   feature-flag-governance: governance
 ---
@@ -57,16 +57,16 @@ Each station reads its shared rules from one initiative of the program.
 - FTFLAG-CAP-6: The `_bmad/custom/` overrides `bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml` shall carry the author's, the builder's and TEA's flag mandates.
 - FTFLAG-CAP-7: Doctor shall inventory each station's runtime-reachable capabilities against the flag tree, so each Smith can retrofit one flag per capability.
 - CHNSTN-CAP-1: Each station chain shall take new work as a dated Dream section, memlog append, `CAP-n` and Story, and a new folder only with `fold-exemption:`.
-- CHNSTN-CAP-2: A doctor source shall fail, in `detectors-ci`, any new Dream or Spec folder that lacks a valid `fold-exemption:`, judged against a dated baseline.
+- CHNSTN-CAP-2: A doctor source shall fail, in `detectors-ci`, any new Dream or Spec unit that lacks a valid `fold-exemption:`, judged against a dated baseline.
 - CHNSTN-CAP-3: Each station fold shall rebase its chain to one current state across the four BMAD phases, numbered from 1 with no gaps.
-- CHNSTN-CAP-4: The station Spec's memlog shall be a per-CAP-range shard set that `memlog.py append` routes by CAP.
+- CHNSTN-CAP-4: The station Spec's memlog shall be a per-CAP-range shard set that `memlog.py append` routes by CAP (retired, never built).
 - CHNSTN-CAP-5: Every PRD requirement shall cite one or more defined capabilities, never a Constraint, a Charter clause, an AD or a decision id.
 - CHNSTN-CAP-6: Each of the eight station initiatives shall stay `in-progress`, `done` belonging to its epics, its Stories and its capabilities.
-- CHNSTN-CAP-7: The memlog of `spec-foundry-regenerate-not-fold` shall name the eight folded station Specs and this standard as B's starting five-fields and discipline.
+- CHNSTN-CAP-7: The steward initiative's memlog shall name the eight folded station Specs and this standard as B's starting five-fields and discipline.
 - CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, PRD re-derived.
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.
 - CHNSTN-CAP-10: Any agent shall keep one chain per station by three verbs: lock, exemption and mop.
-- CHNSTN-CAP-11: Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing.
+- CHNSTN-CAP-11: Each fold shall prove that a folded Dream's whole body is in its station Dream before the Dream leaves `docs/dreams/` (retired 2026-12-26).
 
 ## Constraints
 
@@ -137,3 +137,4 @@ Each station reads its shared rules from one initiative of the program.
 - Written by hand (steward Story 164.3, spec-pyforge-steward STEWRD-CAP-194).
 - Decision: 2026-12-19 — operator ruling (dx), 'Guild epics per Spec (Recommended)': the guild holds one epic for each Spec; each entry names the station Story that built a mechanism and its plan cites that Story's plan as evidence, so `tickets.py trace` shows each covered id resting on the work that enforces it (steward Story 166.4).
 - Parked: GLDCHR-CAP-1, GLDCHR-CAP-2, GLDCHR-CAP-4, GLDCHR-CAP-5, GLDCHR-CAP-6, GLDCHR-CAP-7, GLDCHR-CAP-8 — operator ruling 2026-12-19 (dx), 'Guild epics per Spec (Recommended)': no station Story enforces these document-integrity properties of the Charter, doctor Story 21.1 ruled "do not mint a Charter epic", and the Guildhall half of GLDCHR-CAP-7 waits on the Section 7 referent.
+- Dropped: CHNSTN-CAP-4 — operator ruling 2026-12-19 (dy), 'Dropped (Recommended)': `memlog.py` has `init`, `append` and `set` only, and no per-CAP-range shard set exists.

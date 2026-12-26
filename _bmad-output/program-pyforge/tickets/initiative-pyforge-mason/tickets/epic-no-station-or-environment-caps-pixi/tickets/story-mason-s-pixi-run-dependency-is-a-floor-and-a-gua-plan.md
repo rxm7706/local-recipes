@@ -173,3 +173,6 @@ So that no station or environment holds pixi below what the rest of the workspac
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-52` (FR-52).

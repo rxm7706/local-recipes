@@ -100,3 +100,6 @@ So that `reactpy-django`, whose `reactpy` pin can no longer solve, stops recordi
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

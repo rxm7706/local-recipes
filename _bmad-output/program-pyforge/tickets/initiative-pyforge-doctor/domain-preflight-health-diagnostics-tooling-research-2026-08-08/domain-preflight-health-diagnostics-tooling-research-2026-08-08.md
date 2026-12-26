@@ -108,7 +108,7 @@ bedside manner" — is structurally solved: one CLI, three verbs, one schema-ver
 review-hardened benchmark that asserts a minimum findings count so "broken-and-therefore-
 fast" cannot pass — retro §went-well). What is *not yet* demonstrated is the
 adoption half of the domain claim: Marshal running `doctor check` unprompted before every
-factory run (PRD §1's success criterion) is wiring that lives outside Doctor's own
+factory loop-up (PRD §1's success criterion) is wiring that lives outside Doctor's own
 16 stories. Until that lands, Doctor is a shipped instrument awaiting its institutional
 habit — the domain survey's own warning applies (a pre-flight tool only pays off when it
 is invoked by default, as `brew doctor` is by Homebrew's own CI).

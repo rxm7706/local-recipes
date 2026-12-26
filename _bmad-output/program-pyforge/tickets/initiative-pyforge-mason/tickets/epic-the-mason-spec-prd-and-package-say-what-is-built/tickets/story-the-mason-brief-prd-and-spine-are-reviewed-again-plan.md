@@ -182,3 +182,6 @@ So that the chain's requirements, decisions and floor agree with the contract, a
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-63` (FR-63), `MASON-REQ-64` (FR-64).

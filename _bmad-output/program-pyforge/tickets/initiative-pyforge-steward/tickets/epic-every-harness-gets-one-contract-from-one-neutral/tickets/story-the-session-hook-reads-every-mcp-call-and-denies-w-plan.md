@@ -12,13 +12,13 @@ surface: ["tests/scripts/fixtures/**", "docs/how-to/configure-your-coding-agent.
 context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - .claude/settings.json
   - .cursor/hooks.json
   - .agents/hooks.json
   - docs/governance/guild-roster.json
   - tests/scripts/test_pre_shell_hook.py
-  - .claude/memory/project/2026-12-16-open-operator-ask-decide-later-the-session-hook-d.md
+  - .agents/memory/project/2026-12-16-open-operator-ask-decide-later-the-session-hook-d.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-tiers-and-the-session-hook-name-the-v7-store-plan.md
 warnings: []
 ---
@@ -62,7 +62,7 @@ Ledger key: `168-4-the-session-hook-reads-every-mcp-call-and-denies-what-binds`.
 4. `git apply --check` of the patch on the branch head exits 0; on a scratch clone with the patch applied, `pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q` and `test_instruction_surface_parity.py` exit 0.
 5. `git diff origin/main...HEAD --stat -- .claude/hooks .claude/settings.json .claude/settings.local.json docs/governance/guild-roster.json .cursor/hooks.json .agents/hooks.json tests/scripts/test_pre_shell_hook.py` prints nothing.
 6. STEWRD-CAP-205's row in `pyforge-steward/oracle-map.md` names the modules and tests that realize it, replacing the `none` row minted with this Story, or keeps `none` with its reason in Notes; `test_oracle_map.py` passes.
-7. STEWRD-CAP-205's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-205.
+7. STEWRD-CAP-205's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for STEWRD-CAP-205.
 
 </intent-contract>
 
