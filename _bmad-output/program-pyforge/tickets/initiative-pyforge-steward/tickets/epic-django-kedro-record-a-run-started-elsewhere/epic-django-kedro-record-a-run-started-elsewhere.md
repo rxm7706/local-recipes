@@ -8,7 +8,7 @@ invariants: [INV-7, INV-19, INV-24, INV-30, INV-31]
 sources: [docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
 after: []
-refined: false
+refined: true
 risk: medium
 ---
 
@@ -41,6 +41,30 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - INV-30 — Every refusal explains itself: This epic shall keep the rule as the PRD states it.
 - INV-31 — One look: This epic shall keep the rule as the PRD states it.
 
+## Requirements
+
+Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+
+A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 178.11 counts the numbered PRD lines of release Run against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
+
+- DJKDRO-CAP-8: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
+- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E16-L01 (PRD `E16` line 1): This epic shall meet the line on a hook that is not set up as the PRD states it. ← DJKDRO-CAP-8
+- E16-L02 (PRD `E16` line 2): This epic shall meet the line on the reach of a reporting token as the PRD states it. ← DJKDRO-CAP-8
+- E16-L03 (PRD `E16` line 3): This epic shall meet the parts on a silent service and on a run without a record as the PRD states them. ← DJKDRO-CAP-8
+- E16-L03.2 (PRD `E16` line 3): This epic shall meet the part on the gap that the run page shows as the PRD states it. ← DJKDRO-CAP-8
+- E16-L04 (PRD `E16` line 4): This epic shall meet the line on log text and error messages as the PRD states it. ← DJKDRO-CAP-8
+- E16-L05 (PRD `E16` line 5): This epic shall meet the line on a silent run as the PRD states it. ← DJKDRO-CAP-8
+- E16-L06 (PRD `E16` line 6): This epic shall meet the line on several processes of one run as the PRD states it. ← DJKDRO-CAP-8
+- E16-L07 (PRD `E16` line 7): This epic shall meet the line on what a reported run cannot offer as the PRD states it. ← DJKDRO-CAP-8
+- E16-L09 (PRD `E16` line 9): This epic shall meet the line on the versions of the client package as the PRD states it. ← DJKDRO-CAP-8
+- E16-L10 (PRD `E16` line 10): This epic shall meet the line on a project's reporting tokens as the PRD states it. ← DJKDRO-CAP-8
+- E16-L11 (PRD `E16` line 11): This epic shall meet the line on the sign of life as the PRD states it. ← DJKDRO-CAP-8
+- E16-L12 (PRD `E16` line 12): This epic shall meet the line on a late report as the PRD states it. ← DJKDRO-CAP-8
+- E16-L13 (PRD `E16` line 13): This epic shall meet the line on a sensitive parameter as the PRD states it. ← DJKDRO-CAP-8
+- E16-M1 (OKR-11): This epic shall take the figure of OKR-11 as the PRD states it. ← DJKDRO-CAP-8
+
 ## Done when
 
 - The reference project's runs from a terminal, an agent's tool and its weekly job all stand in one list, each marked as reported (INV-24).
@@ -70,4 +94,12 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - Decision: 2026-12-25, later the same day — all five Run epics are cut into Stories together (ruling 55), so the first to be sliced is no longer an answer: Epic 174 stands first in the build order and owns the client package's first form. A Story of this epic that needs the package names a Story of Epic 174 in its `after`, and still waits for no trial. The hook sends small events of the product's own, and the service turns them into OpenLineage for others (ruling 50; `django-kedro:AD-27`). The first pages are built in the design's one direction, and the operator looks again when the first real page of this epic exists, before more pages follow (ruling 47).
 - Decision: 2026-12-25 — the sketch that the References name is redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins, and the design's `ux-system-django-kedro.md` lists what differs under *Sketches that are behind*.
 - Waits on the product's name (ruling 5) because: the PRD's decision *Name* makes it due before the first code, and it stands in the product's folder, packages, commands and tables. The Stories of this epic are cut without it, with `[NAME]` in its place (ruling 56).
-- Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.
+- Source conflict: the design's map gives the place *Runs* to `E03`, in release Watch, while the PRD's `E16`, in release Run, has a reported run stand in the same list as the others.
+- Decision: 2026-12-25 — Story 177.5 follows the PRD and builds the list without the filters of `E03`. This is the product owner's reading; the designer settles the page when the sketch is redrawn (ruling 46).
+- Waits on atlas because: Story 177.10 reads the runs that `pyforge-atlas` reports, and the hook in its lock and its settings is a change of atlas's own, with a Dream entry, a requirement line and a Story in atlas's initiative. None is minted yet.
+- Source conflict: the PRD's `E16` has the hook report the state of each node, in release Run, and the spine's contract index gives the node states of run events to `E02`, in release Watch.
+- Source conflict: PRD `E16` line 9 speaks of the versions of the client package, and `django-kedro:AD-28` of protocol versions.
+- Decision: 2026-12-25 — in each conflict that these Notes name, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
+- Parked: OKR-13 — its watched task needs a page of both kinds of run; `E16-M2` in Epic 176 measures it.
+- Parked: OKR-3 — named only in the measure of OKR-13.
+- Decision: 2026-12-25, later the same day — this epic is cut into Stories. None waits for a trial. Story 177.5 is the first real page of `E16`, and its closing act is the operator's second look (ruling 47). Line 8 of `E16` stands in Epic 176 as `E16-L08`. OKR-13 stays here, as the PRD has it, and is measured in Epic 176 (`E16-M2`). Epic 176 waits on this epic for line 8 and for the pages that show both kinds of run. The risk stays medium in this file. Story 177.3 carries a risk that the test design scores at 9, a secret that reaches a reader, and to raise the epic's risk for it is the operator's to say.

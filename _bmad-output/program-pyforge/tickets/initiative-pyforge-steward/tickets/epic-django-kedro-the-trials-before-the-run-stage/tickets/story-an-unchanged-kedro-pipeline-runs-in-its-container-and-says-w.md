@@ -1,0 +1,37 @@
+---
+id: 18
+type: story
+title: "An unchanged Kedro pipeline runs in its container and says when it has ended"
+parent: epic-django-kedro-the-trials-before-the-run-stage
+covers: [DJKDRO-CAP-1, TRIAL-R16]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, docs/dreams/django-kedro.md]
+after: [17]
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# An unchanged Kedro pipeline runs in its container and says when it has ended
+
+## Description
+
+The runner, a program of the client package, runs a Kedro project that nobody has changed for it, inside the run's container. It tells the service when the pipeline has ended.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the runner on the two releases of Kedro, of its word that the pipeline has ended and of a local package by path pass (this Story's part of `P0-020` and `P1-014`); the sample project that the product ships runs to its end on Kedro 1.9.0 and on the newest 1.x, with no line in it for the product; the word that the pipeline ended comes only after Kedro has finished it, and a node that leaves halfway with exit code zero sends none; Kedro's own usage reporting sends no packet; a credential that the catalog names and nobody has set reaches the project as an empty entry, and the record names it; the record gives the version and digest of the client package that the service brought, beside the digest of the package lock, also when the project's environment holds a copy of its own; `kedro_adapter` is the only module of the client package that imports Kedro, and an import rule holds that; a sample whose lock names a local package by path imports it in a run, and the image holds no installed copy of it (`django-kedro:AD-13`); every sample of this Story that tries to reach a host that nobody listed runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174); the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-the-trials-before-the-run-stage/epic-django-kedro-the-trials-before-the-run-stage.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E01: Run a pipeline from a page, lines 10, 19 and 20
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-12`, `django-kedro:AD-13`, `django-kedro:AD-20`, `django-kedro:AD-28`, `django-kedro:AD-57`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, scenarios `P0-020` and `P1-014`
+- dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), rulings 32 and 33
+
+## Notes
+
+- Operator, ruling 33, on the oldest Kedro: "1.9.0 and later"
+- `kedro_adapter`, the one module that imports Kedro, begins with 174.15, *A check job says what a project holds, and the service loads none of it*; this Story gives it what a run needs.
+- Check beyond the criteria: under Kedro's parallel runner each worker process finds the job's door, because one environment variable holds its path for the whole container (source: `django-kedro:AD-19`).

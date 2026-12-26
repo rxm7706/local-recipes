@@ -1,0 +1,37 @@
+---
+id: 12
+type: story
+title: "A job reaches a listed host through its door, and no other"
+parent: epic-django-kedro-the-trials-before-the-run-stage
+covers: [DJKDRO-CAP-1, TRIAL-R09]
+invariants: [INV-17]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-architecture.md]
+after: [6, 11]
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# A job reaches a listed host through its door, and no other
+
+## Description
+
+A job reaches a host and port that an administrator has listed, through its door, and no other. Every other connection is refused and stands on record.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a job's connection to a listed, an unlisted, a refused and a silent host pass (this Story's part of `P0-013`); a sample that calls one listed and one unlisted host gets the answer of the first, is refused the second, and the record names the second host with its port; a listed host on a port that is not listed is refused; a private, a loopback, a link-local and a service address are each refused, unless that exact address is listed; a name whose answer changes after it was checked leads to no address that was not checked; a host that redirects to another leads on only when both are listed; the log of the test network shows no packet to an address that nobody listed, neither from the job nor from the service (INV-17); each connection is on record with its outcome, the refused ones included, and a listed host that does not answer stands there by name and port as not reached; a run job is refused a host that stands on the list of the install alone; every sample of this Story that tries to reach a host that nobody listed runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included, until the operator says otherwise (the Notes of Epic 174), and every host that it can reach is a sink on a test network; the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-the-trials-before-the-run-stage/epic-django-kedro-the-trials-before-the-run-stage.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E01: Run a pipeline from a page, line 9; and section Invariants, INV-17
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-10`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, scenario `P0-013`; and section QA Infrastructure Setup (Pre-Implementation), *Hostile-project suite*, case `egress`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-architecture.md, section Testability Concerns and Architectural Gaps, *Blockers to Fast Feedback*
+
+## Notes
+
+- Unknown: the architect says whether the spine takes the six testability seams
+- Check beyond the criteria: the same refusals hold over IPv6 and for the address at which a cloud host answers with its metadata (source: the test design, Hostile-project suite, case `egress`).

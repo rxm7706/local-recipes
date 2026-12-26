@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Architectural concerns, testability gaps and NFR requirements for the team that will build the first release. It is a contract between test design and engineering on what must exist before test development begins.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.9.0, spine 1.2.0, the design's version 1.2.0 and rulings 27 to 59
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.10.0, spine 1.3.0, the design's version 1.2.0 and rulings 27 to 64
 **Author:** Murat, Master Test Architect
 **Status:** Architecture Review Pending
 **Project:** django-kedro (working name; the product has no name yet)
@@ -79,7 +79,8 @@ load stands in for it (ruling 35).
 2. **Testability seams** - Add the six seams in [Blockers to Fast Feedback](#1-blockers-to-fast-feedback-what-we-need-from-architecture) to the spine. Without them the time-based, crash-based and network-based rules cannot be tested on purpose (recommended owner: Winston).
 3. **R-044: second machine** - Ruling 48 settles the hosts of the trials: the estate workstation, and a local virtual
    machine set up by the root step. The trials run there by hand, and a runner of the estate's own waits until the
-   product's folder has a private repository (ruling 59). Still open: name who runs the second
+   product's folder has a private repository (ruling 59). Ruling 60 gives the product no repository of its own, so what
+   the runner waits for is open, and the operator decides it. Still open: name who runs the second
    machine that Run needs at its end, and where its lanes run. No stage waits for a host with SELinux: such a host is
    called untested until the containment trial has passed on one (recommended owner: Steward and the operator).
 4. **Missing pass lines** - Set what "size" means in INV-31, and, before release Prove, the run caps that let the
@@ -616,8 +617,8 @@ grants (ruling 29).
 
 #### Assumptions
 
-1. `[ASSUMPTION: the spine, version 1.2.0, is the architecture to be built; its table of differences holds no row on PRD
-   1.9.0 since ruling 52]`
+1. `[ASSUMPTION: the spine, version 1.3.0, is the architecture to be built; its table of differences holds no row on PRD
+   1.10.0 since ruling 52]`
 2. `[ASSUMPTION: every control is planned, not satisfied, because no code exists; a risk is therefore scored from the gap statements and trial rows of the sources]`
 3. `[ASSUMPTION: the product's test lanes are defined in its folder, which stands in this public repository until it moves to the foundry (ruling 57, django-kedro:AD-56)]`
 

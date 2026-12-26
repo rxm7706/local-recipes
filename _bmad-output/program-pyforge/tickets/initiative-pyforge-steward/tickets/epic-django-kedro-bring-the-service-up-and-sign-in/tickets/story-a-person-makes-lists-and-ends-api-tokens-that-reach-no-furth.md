@@ -1,0 +1,42 @@
+---
+id: 13
+type: story
+title: "A person makes, lists and ends API tokens that reach no further than their own rights"
+parent: epic-django-kedro-bring-the-service-up-and-sign-in
+covers: [DJKDRO-CAP-3, DJKDRO-CAP-11, E22-L14]
+invariants: [INV-7, INV-8]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
+after: [6, 8, '174.30']
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# A person makes, lists and ends API tokens that reach no further than their own rights
+
+## Description
+
+A person makes an API token on their own page, sees it once, lists their tokens and ends one. A token does no more than its holder may and lasts a year at most.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of making, listing and ending a person's token, and of what a token may do pass (this Story's part of `P1-029`); on Your page a person makes a token, which is shown once under the words 'Copy it now. `[NAME]` cannot show it again', and the database holds its hash and not the token; the list gives each token's name, what it may do and the day it expires, with 'End it' (E22-L14); a token that asks for more than its holder's grants allow is refused, and so are an expired one and an ended one (INV-7); no token is made that expires later than one year after it is made; a call with a token meets the same permission check and leaves the same audit record as the same act in the console (INV-8); making a token and ending one each leave an audit event; the walk through the registry covers the new operations, and calls with each scope of a token; where the registry names a flag for making a token, that act answers `capability_off` while the flag is off, and whether a token can still be listed and ended then is as the open question on it was answered; the scan of Your page, in both themes, finds nothing; the keyboard walk ends; the page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the eleventh wrong, ended or expired token of a person within one minute from one address is refused by the limit of 175.5 (PRD `E22` line 10); a second person, whom the suite makes, is shown none of the first person's tokens and can end none of them, through every way in (PRD `E22` line 14); the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-bring-the-service-up-and-sign-in/epic-django-kedro-bring-the-service-up-and-sign-in.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E22: Bring the service up and sign in, line 14
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-7 and INV-8
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-44`
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-4`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0 row P0-017 and P1 row P1-029
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, sections People and Agents, Tokens, and Information Architecture, the row Your page
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, section Components
+- dream — docs/dreams/django-kedro.md, section Operator rulings, ruling 47
+
+## Notes
+
+- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47); the architect says which groups of acts have a flag of their own, which act stands in which, and whether a token can still be ended while its group is off
+- No sketch of Your page exists; the design has its epic draw it (EXPERIENCE.md, Information Architecture). Until then the text of EXPERIENCE.md holds.
+- Check beyond the criteria: no token of any scope can import a file (source: `django-kedro:AD-64`; test design, `P0-017`).

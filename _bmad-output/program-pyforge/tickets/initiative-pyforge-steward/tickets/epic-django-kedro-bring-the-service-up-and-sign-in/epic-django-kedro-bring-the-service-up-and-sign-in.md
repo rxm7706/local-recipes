@@ -8,7 +8,7 @@ invariants: [INV-7, INV-8, INV-11, INV-16, INV-18, INV-19, INV-20, INV-21, INV-2
 sources: [docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
 after: []
-refined: false
+refined: true
 risk: high
 ---
 
@@ -47,6 +47,33 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - INV-30 — Every refusal explains itself: This epic shall keep the rule as the PRD states it.
 - INV-31 — One look: This epic shall keep the rule as the PRD states it.
 
+## Requirements
+
+Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+
+A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 178.11 counts the numbered PRD lines of release Run against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
+
+- DJKDRO-CAP-2: WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22)
+- DJKDRO-CAP-3: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
+- DJKDRO-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
+- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- DJKDRO-CAP-12: The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18)
+- E22-L02 (PRD `E22` line 2): This epic shall meet the line on an install without root as the PRD states it. ← DJKDRO-CAP-2
+- E22-L03 (PRD `E22` line 3): This epic shall meet the line on a missing prerequisite as the PRD states it. ← DJKDRO-CAP-2
+- E22-L04 (PRD `E22` line 4): This epic shall meet the line on the secrets of an install as the PRD states it. ← DJKDRO-CAP-2
+- E22-L05 (PRD `E22` line 5): This epic shall meet the line on the first administrator's account as the PRD states it. ← DJKDRO-CAP-2
+- E22-L06 (PRD `E22` line 6): This epic shall meet the line on any other account as the PRD states it. ← DJKDRO-CAP-2
+- E22-L07 (PRD `E22` line 7): This epic shall meet the line on an administrator and somebody else's project as the PRD states it. ← DJKDRO-CAP-3
+- E22-L08 (PRD `E22` line 8): This epic shall meet the line on the address on which the service answers as the PRD states it. ← DJKDRO-CAP-2
+- E22-L09 (PRD `E22` line 9): This epic shall meet the line on the audit events of sign-in and registration as the PRD states it. ← DJKDRO-CAP-4
+- E22-L10 (PRD `E22` line 10): This epic shall meet the line on failed sign-ins and failed tokens as the PRD states it. ← DJKDRO-CAP-2
+- E22-L11 (PRD `E22` line 11): This epic shall meet the line on times and time zones as the PRD states it. ← DJKDRO-CAP-2
+- E22-L12 (PRD `E22` line 12): This epic shall meet the line on who registers a project as the PRD states it. ← DJKDRO-CAP-3
+- E22-L13 (PRD `E22` line 13): This epic shall meet the line on a lost second factor as the PRD states it. ← DJKDRO-CAP-2
+- E22-L14 (PRD `E22` line 14): This epic shall meet the line on a person's own API tokens as the PRD states it. ← DJKDRO-CAP-3
+- E22-M1 (this epic's own, the first part of OKR-1): At each release, a timed script shall record minutes from install command to the signed-in project list on a clean reference machine, downloads included. ← DJKDRO-CAP-2
+
 ## Done when
 
 - A machine that holds only the prerequisites reaches a signed-in, empty list of projects, and shows the same page after a restart; the time taken is on record against the bands of OKR-1.
@@ -77,4 +104,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - Decision: 2026-12-25, later the same day — this epic is cut into Stories before the trials are read (ruling 55). What the line above says of waiting holds for building: lines 2, 3, 7, 13 and 14 of `E22` are not built before then, and a trial's result may rewrite a Story that holds one. Epic 174 stands first in the build order, so it owns the sign-in's first form. The first operation that has a flag comes with this epic, and with it the product's own fixture, which tests each capability with its flag on and off (ruling 54; test design, improvement 6). After the install, root is used for the four things that line 1 lists (ruling 52).
 - Decision: 2026-12-25 — the sketches that the References name are redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins, and the design's `ux-system-django-kedro.md` lists what differs under *Sketches that are behind*.
 - Waits on the product's name (ruling 5) because: the PRD's decision *Name* makes it due before the first code, and it stands in the product's folder, packages, commands and tables. The Stories of this epic are cut without it, with `[NAME]` in its place (ruling 56).
-- Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.
+- Source conflict: PRD `E22` line 2 puts the word on a trial install on each page and each run record, and `django-kedro:AD-54` and the test design (`P1-006`) put it on a health page too, which no line of release Run asks for.
+- Decision: 2026-12-25 — in each conflict that these Notes name, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
+- Decision: 2026-12-25, later the same day — this epic is cut into Stories. Stories 175.1 to 175.8 are what `E16` needs, in the product owner's reading, and are built beside the thin path; 175.9 to 175.15 wait for Story 174.30. Line 1 of `E22` stands in Epic 174 as `E22-L01`. The pages of 175.3, 175.4, 175.6 and 175.7 come before the operator's second look, because the first real page of `E16` cannot be reached without them; those of 175.10 and 175.13 come after it (ruling 47). `E22-M1` ends its clock at the signed-in list of projects, and Epic 176 at a finished sample run. The risk stays high, as that of its Stories.
+- Not carried here: 2026-12-25 — parts of the sources that this epic's lines name come later and are not built here: the sign-in through the provider of line 6 of `E22`, the invitations of line 9, and the widening of line 12.
