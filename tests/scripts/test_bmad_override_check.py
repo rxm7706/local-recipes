@@ -25,7 +25,7 @@ pytest.importorskip("jinja2")
 ROOT = Path(__file__).resolve().parents[2]
 CHECK = ROOT / "scripts" / "bmad_override_check.py"
 TABLE = "docs/governance/bmad-override-dispositions.toml"
-REAL_BMAD = next(p for p in (ROOT / r / "bmad" for r in (".agents/skills", ".claude/skills")) if (p / "SKILL.md").is_file())
+REAL_BMAD = ROOT / ".agents" / "skills" / "bmad"
 
 ROW = '[[row]]\nid = "demo-fact"\nsubject = "the demo rule"\nrule = "a fact"\noverride = "_bmad/custom/demo.toml"\nkey = "workflow.persistent_facts"\n'
 
@@ -90,14 +90,19 @@ def test_a_declared_override_passes_the_check_and_the_render(tmp_path: Path) -> 
     assert "[bmad-override-check] clean: 1 override checked, 1 rendered, 1 disposition row" in result.stdout
 
 
+def test_the_skill_is_read_from_the_real_tree_with_a_harness_link_beside_it(tmp_path: Path) -> None:
+    result = _run(_tree(tmp_path, link_from=".claude/skills"))
+    assert result.returncode == 0, (result.stdout, result.stderr)
+
+
 @pytest.mark.parametrize(
     ("skill_root", "link_from"),
-    [(".claude/skills", None), (".agents/skills", ".claude/skills"), (".claude/skills", ".agents/skills"),
-     ("elsewhere", ".devin/skills")],
+    [(".claude/skills", None), ("elsewhere", ".claude/skills"), ("elsewhere", ".devin/skills")],
 )
-def test_the_skill_is_found_by_name_through_a_link(tmp_path: Path, skill_root: str, link_from: str | None) -> None:
+def test_a_skill_only_a_harness_folder_holds_is_not_installed(tmp_path: Path, skill_root: str,
+                                                              link_from: str | None) -> None:
     result = _run(_tree(tmp_path, skill_root=skill_root, link_from=link_from))
-    assert result.returncode == 0, (result.stdout, result.stderr)
+    _assert_one_finding(result, "_bmad/custom/demo.toml: -: no installed skill named demo")
 
 
 def test_a_planted_undeclared_key_exits_1_naming_the_file_and_the_key(tmp_path: Path) -> None:
