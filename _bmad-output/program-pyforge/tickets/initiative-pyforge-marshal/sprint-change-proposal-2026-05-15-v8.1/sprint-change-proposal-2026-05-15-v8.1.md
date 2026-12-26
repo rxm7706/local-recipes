@@ -12,6 +12,13 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-15
 input_docs:
+  - PRD.md
+  - architecture-conda-forge-atlas.md
+  - architecture-conda-forge-expert.md
+  - architecture-mcp-server.md
+  - the epic list
+  - index.md
+  - project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-atlas-pypi-intelligence.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-atlas-pypi-intelligence-2026-05-15.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md

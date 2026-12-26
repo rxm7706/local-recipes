@@ -12,6 +12,14 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-24
 input_docs:
+  - PRD.md
+  - architecture-conda-forge-atlas.md
+  - architecture-conda-forge-expert.md
+  - architecture.md
+  - the epic list
+  - index.md
+  - project-parts.json
+  - sprint-change-proposal-2026-05-23-v8.5.3.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/deferred-work.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-appthreat-deep-signals-wave-a.md
@@ -206,6 +214,7 @@ NEW: source_pin: 'conda-forge-expert v8.6.0'
 Append `sync_lineage`:
 
 ```yaml
+  - { date: '2026-05-24', via: 'the course-correction skill', from: 'v8.5.3', to: 'v8.6.0', proposal: 'sprint-change-proposal-2026-05-24-v8.6.0.md', spec: 'docs/specs/atlas-appthreat-deep-signals.md', retro: 'implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md', note: '[AppThreat Deep Signals — 3 waves shipped (A+B+D) + Wave C cancelled pre-implementation. Schema v23 → v24 → v25 (round-trip cleanup after Wave C cancellation). +2 side tables (epss_scores, cwe_categories) + 4 packages columns (vuln_max_epss_score, vuln_max_epss_percentile, vuln_cwe_top, vuln_cwe_categories_json). 2 new fetcher CLIs (fetch-epss, fetch-cwe-catalog) + 4 new flags across existing CLIs (staleness-report --by-epss / --has-cwe; my-feedstocks --epss --cwe; cve-watcher --epss-threshold; detail-conda-forge-atlas auto-renders Max-EPSS + Top-CWE). Persona profiles maintainer + admin auto-pull CISA KEV + EPSS + CWE; consumer skips all three (air-gap preserving). 5 parent-spec errors caught pre-implementation: MITRE CWE URL (2000 vs 1000), EPSS URL (Cyentia rebrand), blint PyPI name (404), withdrawn-filter assumption (vdb pre-filters at ingest), Phase U redundancy. Test suite 1,099 → 1,137 (+38). Live verification: 334,683 EPSS rows / 944 CWEs / 213 EPSS-scored + 216 CWE-classified actionable packages. MINOR bump (additive; no FR/NFR scope shift; no breaking CLI or MCP changes). Future-Epic-14-candidate flagged in v8.5.3 sync retired — work absorbed by Epic 8 extensions.]' }
 ```
 
 ### 4.4 project-parts.json
@@ -260,9 +269,11 @@ Pin-only updates (`source_pin: v8.5.3` → `v8.6.0`). architecture-conda-forge-e
 
 **Scope classification:** Minor (MINOR-level documentation sync — direct implementation by `bmad-agent-po` skill, no developer agent handoff required because the code has already shipped).
 
+**Handoff recipient for v8.6.0 artifact edits:** This invocation of the course-correction skill (in progress at proposal authorship time).
 
 **Success criteria:**
 
+- [x] Sprint Change Proposal written to `sprint-change-proposal-2026-05-24-v8.6.0.md` (this document)
 - [ ] PRD `source_pin` flipped to v8.6.0; edit_history entry appended; version v1.4.2 → v1.4.3; §5 conda_forge_atlas reference + F2.1 + F2.10 + §9 DW14/DW15/DW18/DW19/DW20 rows updated
 - [ ] `architecture-conda-forge-atlas.md` pin bumped; schema header v23 → v25 + "13 tables + 3 views" → "15 tables + 3 views"; new v8.6.0 additions subsection; Phase G + G' rows extended with EPSS+CWE callout; v8.6.0 forward-flag in v8.5.3 additions section annotated SHIPPED
 - [ ] `tickets.toml` pin bumped; sync_lineage appended

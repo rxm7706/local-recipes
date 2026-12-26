@@ -3,8 +3,10 @@
 **One day, ten parallel planning chains.** Every pyforge persona and component taken through
 **research → Analyst brief → PRD → architecture → epics+stories** (epics omitted for the two
 far-horizon platforms by design), each persona defined as a REAL installable package (warden
-pattern: dist `pyforge-X` / module `pyforge.X` / CLI `X`). Model tiering: sonnet for
-well-inventoried chains, opus for the four judgment-heavy ones (marshal, mason, unity,
+pattern: dist `pyforge-X` / module `pyforge.X` / CLI `X`). All chains ran **headless and
+parallel** in isolated bmad-loop worktrees (one `loop/<slug>` branch each, with the project
+switch script's state per worktree), merged to `main` as each landed. Model tiering: sonnet
+for well-inventoried chains, opus for the four judgment-heavy ones (marshal, mason, unity,
 genesis); no Fable in the fleet. Live progress published throughout on the program console's
 **Campaign board** (`docs/dashboard/`, added at launch).
 
@@ -42,6 +44,9 @@ wasm-analytics-stack, unity-data-stack, upstream-discovery. (marshal/mason Dream
 
 ## Cross-chain contracts to hold
 
+- **Genesis ↔ Marshal:** Marshal owns the *source* of the project switch script and
+  `bmad-loop-worktree`; Genesis owns *delivery* and never forks (genesis PRD assumption 8;
+  marshal's Option A is consistent).
 - **Doctor ↔ Warden:** doctor depends on warden via an optional extra; exit-code subset
   discipline.
 - **Mason ↔ CFE:** the skill stays canonical for recipe semantics (CLAUDE.md Rules 1&2);

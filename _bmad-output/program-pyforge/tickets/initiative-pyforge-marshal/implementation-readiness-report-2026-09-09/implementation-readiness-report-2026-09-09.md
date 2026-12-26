@@ -6,8 +6,11 @@ created: '2026-09-09'
 
 # Marshal — token-economy enablement readiness (2026-09-09)
 
-> Ledger keys were minted with `sprint_plan.py generate` (dry-run first, diffed, then `--set` for the
-> one `blocked` row); **no hand ledger sync of any form was run.**
+> **Authored by hand at the physical path under the parallel-agents HARD rule; skill not invoked.**
+> The sprint-planning skill was not run — this is one of seven concurrent station applies and the
+> readiness gate resolves through the per-checkout planning link under `_bmad-output/`. Ledger keys
+> were minted with `sprint_plan.py generate` (dry-run first, diffed, then `--set` for the one
+> `blocked` row); **no hand ledger sync of any form was run.**
 
 Gate of `spec-marshal-token-economy` **Epic 33** after the 2026-09-09 correct-course
 (`sprint-change-proposal-2026-09-09-token-economy-enablement.md`, operator-approved as fleet-readiness
@@ -28,6 +31,7 @@ decision batch § 0 rows **C5** and **C6**) bound the Dream's 2026-09-09 addendu
 | `[epic_surfaces] "33"` is declared but the spec-surface baseline is **not** re-stamped | `marshal-policy.toml`; `scripts/.spec-surface-baseline.json` | By instruction. `marshal-policy.toml` is governed by `spec-marshal-parallel-dispatch-fanout`'s `surface:`; the reconciling memlog line is written, the scoped `--write-baseline --spec pyforge-marshal/spec-marshal-parallel-dispatch-fanout` is left to the lead after the `bmad-agent-po` re-derives (batch apply-order step 8). **Expect exactly one `drift` finding on this path until then** |
 | Twelve marshal Specs changed status in this same pass, by memlog only | the `.memlog.md` files listed in § Trace | the initiative ticket is never hand-edited under this rule. Every status flip, capability and closure is a memlog entry, which is the documented input to the lead's `bmad-agent-po` re-derive. Until that re-derive runs, the frontmatter still reads the old value — that is a known, bounded lag, not a contradiction |
 | `spec-marshal-token-economy` has `open_questions: []` and gains CAP-18 without gaining a question | that Spec's frontmatter | Correct: CAP-18 is a *decided* capability (batch C5), not an open question. The Dream's two gates are already closed in its own § Addendum — one answered in the negative (cross-engine comparison is meaningless), one restored as Story 33.1 |
+| The Tier-3 feed now lags the tracked twin by twelve keys | the sprint feed file under `implementation-artifacts/` | By design and fleet-wide today: a bare sync silently drops twin-only keys and un-blocks `blocked` rows (line 91 of the ledger promotion script guards only `done`). **No sync on any project until steward Story 48.1 lands its `STICKY_STATUSES` guard.** Marshal owns the regression test 48.1 rewrites; steward owns the fix — one writer |
 | Story 31.4's scope grew (seven files → eleven) without a new story | `tickets.toml` Story 31.4 | 31.4 is `backlog`, so its AC text is amended rather than re-minted (batch § 2.4 **D9**). No `done` key is touched and no ledger key changes |
 | Epic 33's stories touch six Specs, only one of which is its nominal chain | 33.5–33.9 `FR/AD:` lines | Each names its own Spec and CAP explicitly, and each of those Specs took a memlog decision in this same pass recording that the enablement lands here. The epic's HARD boundary forbids re-minting any of them |
 
@@ -43,8 +47,24 @@ decision batch § 0 rows **C5** and **C6**) bound the Dream's 2026-09-09 addendu
 | Six more stations get a tier map; the retry floor-raise reaches `factory dispatch` | 33.6 | `spec-adaptive-model-tiering` CAP-2 (FR-51, Story 3.12); batch **C6** |
 | Two watchdogs stop greening over an empty plane | 33.7 | baseline-drift CAP-1..3 + intent-gap CAP-1..2; batch **C6** |
 | The first live fan-out wave, on a real `dispatch.max_parallel` key | 33.8 | `spec-marshal-parallel-dispatch-fanout` **CAP-6** (new) + CAP-1..5; `DW-FU-28-2-2`; batch **C6**/**C10** |
+| `verify_scope` guards the one boundary every parallel BMAD write passes through | 33.9 | the Spec of the switch script's scope enforcement, CAP-1/2; batch **C10** |
 | The CFE pin is derived from `SKILL.md:10`, never stamped | 33.10 | batch § 2.4 **D6**; SYNC-RUNBOOK row 84 |
 
+**Spec memlogs written this pass** (the lead's re-derive with the Spec skill reads these):
+`spec-marshal-token-economy` (CAP-18 + the epic decision + the CAP-axis qualification),
+`spec-marshal-parallel-dispatch-fanout` (CAP-6 + oq1/oq2 + `ready → shipped` + residual + the
+`[epic_surfaces]` surface touch), `spec-risk-tiered-review-depth` (`shipped → in-progress` + one new
+open question), `spec-marshal-single-story-dispatch` (all five OQs + the fork Constraint +
+`in-progress → shipped`), `spec-marshal-verify-fail-terminalization`,
+`spec-marshal-drain-self-resolution`, `spec-landing-evidence-grammar`,
+`spec-fleet-consistency-standard`, `spec-agent-tool-surface`, `spec-bmad-loop-liveness-footgun`, the
+Spec of the switch script's scope enforcement, `spec-bmad-cursor-interactive-routing`,
+`spec-agentic-sdlc-autonomy`, `spec-bmad-loop-baseline-drift`,
+`spec-bmad-loop-intent-gap-work-preservation`, `spec-artifact-chain-reconciliation`,
+`spec-dashboard-velocity-captures-hand-driven-work`, `spec-surface-drift-reconciliation`,
+`spec-quick-dev-reconciliation`, `spec-bmad-611-era-alignment`, `spec-factory-console`,
+`spec-pyforge-marshal`, `spec-marshal-land-cross-project-story-key-collision`,
+`spec-marshal-status-harness-run-id-poisoning`.
 
 ## Dispatch order
 
@@ -67,7 +87,8 @@ field on the ten stories parses; ledger diff is **+12 keys, 0 changed, 0 dropped
 `sprint_plan.py generate` reports `epics: 33, stories: 227`, matching the 227 `### Story` headings in
 `tickets.toml` exactly.
 
-`BMAD_ACTIVE_PROJECT=pyforge-marshal` per invocation.
+`BMAD_ACTIVE_PROJECT=pyforge-marshal` per invocation. Physical paths only. The project switch script
+was not run by this apply and must not be run by any parallel agent.
 
 ## Dispatch sequence — operator ruling 2026-09-09
 

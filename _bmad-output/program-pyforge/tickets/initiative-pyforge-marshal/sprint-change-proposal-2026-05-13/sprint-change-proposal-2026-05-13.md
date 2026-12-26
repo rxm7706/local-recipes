@@ -12,6 +12,14 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-13
 input_docs:
+  - PRD.md
+  - architecture.md
+  - architecture-conda-forge-atlas.md
+  - architecture-conda-forge-expert.md
+  - architecture-mcp-server.md
+  - the epic list
+  - source-tree-analysis.md
+  - project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-atlas-pypi-universe-split.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-atlas-pypi-universe-split-2026-05-13.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -61,7 +69,9 @@ shift:
   `pypi_universe LEFT JOIN packages` so the 📋-open admin "what's on PyPI
   but not on conda-forge" catalog row flips to ✅ shipped.
 
-This proposal covers the remaining BMAD planning artifacts.
+PRD was already synced via the PRD skill earlier in the same session (v1.1.0 → v1.1.1,
+source_pin v7.8.1 → v7.9.0, 11 in-place edits + new `edit_history` frontmatter). This
+proposal covers the remaining BMAD planning artifacts.
 
 Evidence:
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` § v7.9.0 — full delta
@@ -94,7 +104,9 @@ obsolete, no new epic is needed. `tickets.toml` only requires:
 
 ### Story Impact
 
-No epic sprint backlog item is touched.
+**None.** v7.9.0 was shipped as a single spec of the interactive build skill
+(`spec-atlas-pypi-universe-split.md`), not an epic story. No epic sprint backlog item is
+touched.
 
 ### Artifact Conflicts
 
@@ -247,6 +259,8 @@ NEW:
 - Frontmatter `source_pin: v7.9.0`.
 - Daily-use CLI table: add `pypi-only-candidates` row.
 - Reference doc list: confirm `reference/atlas-phases-overview.md`
+  + `reference/atlas-actionable-intelligence.md` (which held the name
+    `actionable-intelligence-catalog.md` earlier this session) are listed.
 
 Rationale: this doc is the entry point for "what does the skill do?";
 out-of-date CLI list / reference list misleads downstream readers.
@@ -322,6 +336,9 @@ no additional review needed):
    cross-references in `index.md`).
 
 **Success criteria**:
+- All `source_pin: 'conda-forge-expert v7.8.1'` mentions in the planning folder of
+  `local-recipes` are either (a) bumped to `v7.9.0`, or (b) preserved as historical
+  lineage in `edit_history` / cadence sections.
 - Architecture docs faithfully describe schema v20 + Phase D split +
   Phase H/J/M denominator fixes + new CLI.
 - Tool count (35 → 36) consistent across PRD, architecture-mcp-server,

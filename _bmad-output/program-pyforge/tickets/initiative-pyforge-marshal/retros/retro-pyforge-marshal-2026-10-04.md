@@ -11,6 +11,7 @@ headless: true
 scope: 'Epic 85, Stories 85.1-85.5 (all done at retro time), landed 2026-10-03 to 2026-10-04, plus the first day of the fix turn running ON in dev (spec-pyforge-marshal CAP-286). Written as the reconciler half of the chain-currency sweep: marshal''s code stage moved on 2026-10-04 (Story 83.19''s branch added and reverted a pyproject.toml dependency) and the last retro was 2026-09-26.'
 evidence:
   - 'git log --first-parent origin/main: a0f56650c2 (85.1), 9292a611e6 (85.2), ac992095d7 (85.3, PR #1812), ccf87829dc (85.4), 816ee9734d (85.5, PR #1861)'
+  - 'the story specs 85.1 to 85.5 (intent, ACs, Review Triage Log)'
   - '_bmad-output/projects/pyforge-*/implementation-artifacts/dispatch-runs/*2026100[345]*/journal.jsonl (every dispatch-verify-fix and dispatch-verification record, read with a parser)'
   - 'scripts/chain_currency_sweep_check.py --project pyforge-marshal --json on origin/main f35e2c47ab (one edge: feeds code -> retro, 2026-10-04 vs 2026-09-26)'
 ---

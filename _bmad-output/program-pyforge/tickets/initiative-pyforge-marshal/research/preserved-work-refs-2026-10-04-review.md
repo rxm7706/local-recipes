@@ -97,6 +97,7 @@ The repo is **public** (`gh api repos/rxm7706/local-recipes` → `"visibility":"
 
 - **Evidence:** I re-derived R §2.8 from `gh api repos/…/activity?activity_type=branch_deletion&time_period=day`: 494 events, 464 names, 454 tips; 327 are ancestors of `main`, 29 reachable elsewhere, 98 reachable from nothing. The 98 by family: `bmad-loop/` 37, `attempt-preserve/` 15, `copilot/` 10, top-level 8, `marshal/` 5, `docs/` 5, `dispatch/` 5, `fix/` 4, `feat/` 3, `claude/` 2, `fleet/` 2, and five others. **83 of the 98 are not under any protected prefix.**
 - **What enforces what, as drafted:**
+  - the rulesets protect the heads `loop/**`, `attempt-preserve/**`, `preserve/**`, `heads/archive/**`, `rescue/**`;
   - 85.1 (amended) denies by those names;
   - the in-code guards cover only marshal and steward deleters.
 - **What still passes:** a repeat of the 2026-10-04 cleanup (`git push --delete origin fix/x bmad-loop/…`) passes every layer. R2 ("No operation may make a commit unreachable") and R8 ("one rule for every mode … hand-driven sessions") are claimed but not delivered.
@@ -209,6 +210,7 @@ The repo is **public** (`gh api repos/rxm7706/local-recipes` → `"visibility":"
 
 3. **Archive paths are ambiguous.** "original ref path without `refs/heads/` or `refs/tags/`" maps a branch and a tag of the same short name to one twin. Today a branch `archive/crewai-toolkit-wip-2026` would map to `archive/archive/…`.
    - Use `refs/tags/archive/heads/<branch>` and `refs/tags/archive/tags/<tag>` for new twins; the legacy 45 stay as they are.
+   - Restrict creation of `refs/heads/preserve/**` and `refs/heads/archive/**` with a ruleset, so R12 is enforced and not just stated.
 
 4. **AC quality.**
    - AC-1's meta-test ("No module … matches the string `preserve/`") would fail on today's tree: 7 files and 22 lines already match `attempt-preserve/`. Scope it to `refs/tags/preserve/` or a leading-segment match.
@@ -340,7 +342,9 @@ Expected volume is about 1–2k tags a year, which git and GitHub handle comfort
 7. **New governance ruling A:** a reachability-guarded deletion denial for *every* branch and tag (B3).
 8. **New governance ruling B:** widen the protected-ref denial to tags, `update-ref -d`, prune and mirror forms, and `rm` of homes (M6). 85.1 itself lands as already ruled.
 9. **Server settings (outward):**
+   - create the tag ruleset for `preserve/**` and `tags/archive/**` (and `rescue/**` only after Q1) with `bypass_actors: []`;
    - add `non_fast_forward` to `loop/**`;
+   - restrict creation of `refs/heads/preserve/**` and `refs/heads/archive/**`;
    - enable non-provider secret-scanning patterns?
 10. **Retirement criterion.** Twin only when commits would become unreachable (recommended), or always? Retire preserves by derived state or a tracked ledger (recommended), or by `archive/` twins?
 11. **The 3 `attempt-preserve/*` branches.** Create `preserve/` twins, then drop `refs/heads/attempt-preserve/**` from ruleset 24451573 and from the hook list?

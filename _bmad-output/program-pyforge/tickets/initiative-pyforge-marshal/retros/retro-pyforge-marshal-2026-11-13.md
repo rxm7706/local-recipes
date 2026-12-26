@@ -32,10 +32,15 @@ evidence:
   paths and the marshal planning artifacts.
 - **Stories built and reviewed on the branch:** the 21 named in the evidence block; 116.5 is the story writing this
   document. Each build commit says the story passed an independent review and the wave gate.
-- The tracked ledger reads the same (the tracked ledger lines 114-135: `blocked` or `backlog`;
+- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on the sprint feed file under
+  `implementation-artifacts/`, 2026-11-13): every key of the five epics (Epic 114: 3, Epic 115: 4, Epic 116: 5, Epic
+  117: 8, Epic 118: 2). The tracked ledger reads the same (the tracked ledger lines 114-135: `blocked` or `backlog`;
   `epic-114`..`epic-118` `backlog`). The change's CLOSE-LEDGERS job promotes the built keys after this retro.
-- Missing: the build agents' session logs (not kept in the tree), so process lessons come from the review and gate
-  records only.
+- **Evidence inventory.** Available: the epics and the 22 story specs (`specs/spec-114-*` to `spec-118-*`), the
+  per-story commits, the review and gate records the story specs carry (114.1 § Integrator note, 114.2 § Gate
+  findings, 115.1 § Gate findings, 116.2 and 116.4 § Review findings, 117.7 § Review findings, 117.6 § Verification),
+  the Spec memlogs, the three suites run today. Missing: the build agents' session logs (not kept in the tree), so
+  process lessons come from the review and gate records only.
 
 ## Findings
 
@@ -155,10 +160,11 @@ next one.
 
 ## Previous-retro follow-through
 
-The prior retro, `retro-pyforge-marshal-2026-10-25.md`, left six candidate fix stories, not minted. None is carried
-by Epics 114 to 118, and none is closed by this range's diff (no change to the verify-fix harness profile, the
-follow-up-review hold, the clean-clone lock check, the checkpoint re-lock, `fr-without-cap`'s trace or the
-cheat-sheet environment).
+the sprint feed file under `implementation-artifacts/` carries no `action_items` (read 2026-11-13: zero entries), so
+there was nothing to follow through on by id. The prior retro, `retro-pyforge-marshal-2026-10-25.md`, left six
+candidate fix stories, not minted. None is carried by Epics 114 to 118, and none is closed by this range's diff (no
+change to the verify-fix harness profile, the follow-up-review hold, the clean-clone lock check, the checkpoint
+re-lock, `fr-without-cap`'s trace or the cheat-sheet environment).
 
 ## Action items
 

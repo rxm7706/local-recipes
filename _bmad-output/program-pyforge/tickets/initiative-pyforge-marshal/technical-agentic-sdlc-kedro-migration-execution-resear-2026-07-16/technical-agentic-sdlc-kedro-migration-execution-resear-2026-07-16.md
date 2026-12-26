@@ -3,13 +3,14 @@ stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments:
   - 'docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.2)'
   - 'docs/specs/bmad-loop-adoption.md'
+  - 'domain-conda-forge-atlas-domain-triad-research-2026-07-16.md'
   - '.claude/docs/bmad-method-llms-full.txt (local mirror of https://docs.bmad-method.org/llms-full.txt — user-designated primary BMAD reference)'
   - 'docs/library-llms-full.md (vetted single-env package catalog — the in-stack constraint)'
 workflowType: 'research'
 lastStep: 1
 research_type: 'technical'
 research_topic: 'Executing the cfe-atlas-datapipeline Kedro migration (v5.2) as an autonomous agentic SDLC — bmad-method + bmad-loop + bmad-agent-dev + bmad-ui/dashboards used to the fullest, within the repo tech stack and operating conventions'
-research_goals: 'Deliver an execution-architecture recommendation ready to encode in the spec § 2.5/§ 14 and the Tier-2 planning intake.'
+research_goals: 'Resolve the tension between the migration spec ambitious tech stack (Kedro/Dagster/DuckDB/Ibis-BSL/Vizro, waves 0+A-H, 21 FRs) and maximal use of the adopted autonomous execution machinery (bmad-method 6.10 core+bmm, bmad-loop v0.8.1, the unattended build skill, TEA, bmad-ui dashboards): determine what an autonomous agentic SDLC for THIS effort concretely looks like — which waves/stories are loop-drivable vs attended, what verify-gates the loop needs (tests, drift-check, llms-full-check, parity checks), how the dashboards observe the run, where the CFE Rules 1&2 hooks fire — while staying inside pixi-first / py3.14 / worktree-isolation / spec-first conventions. Deliver an execution-architecture recommendation ready to encode in the spec § 2.5/§ 14 and the Tier-2 planning intake.'
 user_name: 'Rxm7706'
 date: '2026-07-16'
 web_research_enabled: true
@@ -29,6 +30,7 @@ created: '2026-07-16'
 
 ## Research Overview
 
+Technical research (2026-07-16) resolving the tension between the conda_forge_atlas Kedro migration's ambitious tech stack (spec v5.2: Kedro/Dagster/DuckDB/Ibis-BSL/Vizro, waves 0 + A–H, 21 FRs) and maximal use of the repo's adopted autonomous execution machinery (bmad-method 6.10, bmad-loop v0.8.1, the unattended build skill, TEA, the bmad-ui dashboards) — within pixi-first / py3.14 / worktree / spec-first conventions and CLAUDE.md Rules 1–2.
 
 **Conclusion**: the two ambitions compose via **graduated autonomy with verify-first sequencing** — Waves 0/A attended/dev-auto build the deterministic gates, Wave B runs loop-driven under per-story-spec-approval with TEA-generated fixture gates, autonomy relaxes to per-epic through C–E, F–H run mixed. ~19 of 30 stories are loop-drivable; all 4 attended events are schedulable batch boundaries. Verified capability corrections along the way: bmad-loop is sequential-only (`max_parallel = 1`), the dashboards observe artifacts not loop sessions, kedro-mcp is guidance-scoped, and `llms-full.txt` lacks the autonomy docs. Two new risks surfaced and mitigated: the worktree × multi-project-symlink seam (Wave-0 bootstrap + A3 smoke) and worktree pixi-env materialization cost (lean env from A1).
 
@@ -44,6 +46,7 @@ Method: internal grounding (loop policy/hooks, adoption-spec pilot learnings, pi
 
 ## Technical Research Scope Confirmation
 
+**Research Topic:** Executing the cfe-atlas-datapipeline Kedro migration (v5.2) as an autonomous agentic SDLC — bmad-method 6.10 + bmad-loop + the unattended build skill + bmad-ui/dashboards used to the fullest, within the repo tech stack and operating conventions.
 
 **Scope:**
 - **Architecture Analysis** — how the deterministic dev-loop (DEV→VERIFY→REVIEW→VERIFY→COMMIT, tmux + worktrees) composes with a data-pipeline effort (long builds, dataset parity, credentialed phases); bmad-agent-dev vs full loop vs attended; state of the art in agentic-SDLC harnesses.
@@ -65,6 +68,7 @@ Method: internal grounding (loop policy/hooks, adoption-spec pilot learnings, pi
 | Layer | Component | Verified state |
 |---|---|---|
 | Orchestration | `bmad-loop` v0.8.1 (bmad-code-org, official; 2026-07-06) | Deterministic Python loop, "No LLM in the control loop"; tmux sessions; **`max_parallel = 1` — validation clamps to 1, fan-out unbuilt** |
+| Worker | the unattended build skill (BMM 6.10) | Single-iteration unattended worker (clarify → spec → implement → review → terminal status); **no approval checkpoints**; halts `blocked` on unsafe conditions |
 | Method / skills | BMM 6.10 lifecycle + TEA module (9 workflows) | create-story → dev-story → code-review (+ retrospective per epic); TEA `atdd` (red-phase acceptance tests **before** dev) + `test-review` (0–100 scored) |
 | Observation | bmad-loop TUI · `bmad-dashboard` (VS Code) · MyBMAD (Next.js web) | TUI = the only loop-session observer; both dashboards visualize **BMAD artifacts** (sprint/story/epic states), not loop sessions |
 | Verify gates | repo pixi tasks + `.bmad-loop/policy.toml` `[verify]` | Today: one command (pyforge-warden pytest, `--frozen`); rich unused inventory (below) |
@@ -76,7 +80,7 @@ DEV (fresh tmux window) → VERIFY (repo commands) → REVIEW (independent fresh
 
 ### Worker layer — bmad-agent-dev (verified against the official reference page)
 
-*"One unattended development-loop iteration"*: clarify intent → create/resume spec → implement → review → **write terminal status to the spec frontmatter** (`draft / ready-for-dev / in-progress / in-review / done / blocked`). Halts `blocked` on: unclear intent, intent gap, **no subagents**, missing spec before implementation, implementation verification failed, review repair loop > 5. Orchestrator contract: one coherent intent per dispatch; read `status` + `blocking condition` + `followup_review_recommended` from frontmatter, *never* infer success from chat output. **Verification caveat on the user-designated reference: `docs.bmad-method.org/llms-full.txt` contains none of the dev-auto/TEA autonomy material (keyword-probed live 2026-07-16) — the authoritative sources are the `/reference/dev-auto/` page and the TEA doc site; docs lag source, as the adoption spec also found on 2026-07-12.** _Sources: https://docs.bmad-method.org/reference/dev-auto/ ; https://www.bmadcode.com/bmad-method-has-three-flows-now-heres-what-actually-changes-between-them/ ; https://docs.bmad-method.org/llms-full.txt_
+*"One unattended development-loop iteration"*: clarify intent → create/resume spec → implement → review → **write terminal status to the spec frontmatter** (`draft / ready-for-dev / in-progress / in-review / done / blocked`). Halts `blocked` on: unclear intent, intent gap, **no subagents**, missing spec before implementation, implementation verification failed, review repair loop > 5. Orchestrator contract: one coherent intent per dispatch; read `status` + `blocking condition` + `followup_review_recommended` from frontmatter, *never* infer success from chat output. Shares the Quick-Dev spec format line-for-line — the difference is the removal of approval checkpoints. Release 6.10.0 also formally deprecated `bmad-automator` in favor of bmad-loop. **Verification caveat on the user-designated reference: `docs.bmad-method.org/llms-full.txt` contains none of the dev-auto/TEA autonomy material (keyword-probed live 2026-07-16) — the authoritative sources are the `/reference/dev-auto/` page and the TEA doc site; docs lag source, as the adoption spec also found on 2026-07-12.** _Sources: https://docs.bmad-method.org/reference/dev-auto/ ; https://www.bmadcode.com/bmad-method-has-three-flows-now-heres-what-actually-changes-between-them/ ; https://docs.bmad-method.org/llms-full.txt_
 
 ### Method layer — BMM 6.10 + TEA
 
@@ -135,7 +139,7 @@ The pragmatic join is **the artifact tree as the shared bus**: the loop and dev-
 
 ### ⚠️ The worktree × multi-project seam (new risk, surfaced by this research)
 
-The multi-project layout routes all planning/implementation writes through **gitignored repo-root symlinks** (`_bmad-output/{planning,implementation}-artifacts` → `projects/local-recipes/...`), and `implementation-artifacts/` itself is gitignored. The loop now runs `isolation = "worktree"` — and **a fresh git worktree contains neither the gitignored symlinks nor the gitignored implementation-artifacts directory**. The pyforge-warden pilot learnings predate the worktree switch (in-place mode), so this seam is **untested**: a dev-auto session in a worktree that writes its spec via the standard `{implementation_artifacts}` path would either fail or write to a literal new directory that the squash-merge ignores (gitignored) — silently stranding spec/status artifacts the orchestrator's contract depends on. Confidence: the layout facts are HIGH (repo-verified); the failure mode is MEDIUM (reasoned, not yet reproduced) — which is precisely why it needs the smoke test. _Sources: CLAUDE.md multi-project pattern ; .bmad-loop/policy.toml [scm] ; docs/specs/bmad-loop-adoption.md W2/pilot learnings_
+The multi-project layout routes all planning/implementation writes through **gitignored repo-root symlinks** (`_bmad-output/{planning,implementation}-artifacts` → `projects/local-recipes/...`), and `implementation-artifacts/` itself is gitignored. The loop now runs `isolation = "worktree"` — and **a fresh git worktree contains neither the gitignored symlinks nor the gitignored implementation-artifacts directory**. The pyforge-warden pilot learnings predate the worktree switch (in-place mode), so this seam is **untested**: a dev-auto session in a worktree that writes its spec via the standard `{implementation_artifacts}` path would either fail or write to a literal new directory that the squash-merge ignores (gitignored) — silently stranding spec/status artifacts the orchestrator's contract depends on. **Mitigation to validate before Wave 0**: a worktree-bootstrap step (loop hook, `[scm]` hook, or story-spec preamble) that recreates the symlinks + target dirs inside each worktree (the same fix the project switch script applies at repo root), plus one smoke story to prove spec round-trip from a worktree. Confidence: the layout facts are HIGH (repo-verified); the failure mode is MEDIUM (reasoned, not yet reproduced) — which is precisely why it needs the smoke test. _Sources: CLAUDE.md multi-project pattern ; .bmad-loop/policy.toml [scm] ; docs/specs/bmad-loop-adoption.md W2/pilot learnings_
 
 ## Architectural Patterns and Design
 
@@ -179,7 +183,7 @@ Three data domains with different loop-visibility: **(1) artifacts** (`_bmad-out
 
 ### Deployment and Operations Architecture
 
-Operator posture per run: launch via `bmad-loop run` (TUI attached or `tui` separately), desktop-notify + ATTENTION file as the interrupt channel, `bmad-dashboard` (bmad-ui env) for story/sprint state, journals in the run dir as the audit trail. Cadence recommendation: **supervised runs first** (operator present for Wave B's early stories), overnight unattended only after two clean supervised stories in a row; sweeps operator-invoked at wave ends (`auto = never` stays). _Sources for this section: all step-2/3 citations; pilot learnings (adoption spec); Ralph/Claude-Code best-practice docs (cited above)_
+Operator posture per run: launch via `bmad-loop run` (TUI attached or `tui` separately), desktop-notify + ATTENTION file as the interrupt channel, `bmad-dashboard` (bmad-ui env) for story/sprint state, journals in the run dir as the audit trail. Cadence recommendation: **supervised runs first** (operator present for Wave B's early stories), overnight unattended only after two clean supervised stories in a row; sweeps operator-invoked at wave ends (`auto = never` stays). One-time preconditions checklist: hooks approval, the project switch script run for `local-recipes` (symlinks live), worktree-bootstrap smoke, heaviest-story budget review. _Sources for this section: all step-2/3 citations; pilot learnings (adoption spec); Ralph/Claude-Code best-practice docs (cited above)_
 
 ## Implementation Approaches and Technology Adoption
 
@@ -251,6 +255,7 @@ Token: 2M/story ceiling with explicit pre-flight raises for B1/B2/F1 (the keysto
 
 1. **Adopt Option B (graduated autonomy) as the execution architecture** — encode the drivability map's mode column into the Tier-2 epics/stories and the spec's § 14 invocation.
 2. **Make verify-first sequencing explicit in the spec** (§ 2.5): every wave's first deliverable is its gate; the six new pixi verify tasks are story deliverables with named owners (A1/A2/B-harness/C1/D1/G1).
+3. **Run the Wave-0 preconditions checklist before any loop run**: hooks approval; the project switch script run for `local-recipes`; **worktree-bootstrap fix + A3 smoke story** (the symlink seam); heaviest-story budget review; policy.toml wave-B block (`[verify]` additions, B1/B2 budget raises).
 4. **Keep the human surface scheduled, not reactive**: Q-gates drained at wave opens; parity/benchmark/bring-up as named wave-boundary events; PR per wave; Rule-2 retro at closeout.
 5. **File the three upstream requests now** (they mature on bmad-loop's timeline, not ours): resume-on-timeout; retry-seeded-from-preserved-attempt; PR-lifecycle hook at the per-epic gate. Watch `max_parallel` — if fan-out ships, Waves C–E are the safe place to use it first.
 6. **Fold the § 2.5/§ 14 updates into the spec at the next refinement** (with this report as the cited evidence), alongside the § 12.1 candidate-signals batch from the domain research — one consolidated v5.3.

@@ -12,6 +12,14 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-23
 input_docs:
+  - PRD.md
+  - architecture-conda-forge-atlas.md
+  - architecture-conda-forge-expert.md
+  - architecture.md
+  - the epic list
+  - index.md
+  - project-parts.json
+  - sprint-change-proposal-2026-05-23-v8.5.2.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-dw12-dw13-2026-05-23.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/deferred-work.md
   - docs/specs/atlas-appthreat-deep-signals.md
@@ -73,6 +81,7 @@ After v8.5.3 shipped, a separate request to "analyze a prompt for more AppThreat
 | Epic | Stories Affected | Verdict |
 |---|---|---|
 | **Epic 8** (conda_forge_atlas Phase F-N + Backends + TTL Gates) | E8.S11 (Phase G — vdb scan summary) gains the new `_load_kev_cves(conn)` helper + KEV overlay loop. E8.S11/S12 (Phase G' — per-version) gain the same overlay + the new `_phase_g_sync_current_rollup` pure-SQL tail step. Both are extensions of the existing function signatures + acceptance criteria; no new stories required. | No new stories required for v8.5.3. |
+| **Epic candidate: NEW Epic 14 (AppThreat Deep Signals — v8.6.0)** | NEW for v8.6.0 — covers the ~18 stories in 4 waves from `docs/specs/atlas-appthreat-deep-signals.md`. Epic-level placeholder noted in the epic list's sync_lineage; story-level breakdown to be authored during v8.6.0 sprint planning via the epics skill against the spec as input. | Forward declaration only; no story breakdown today. |
 | All other epics | None | No impact. |
 
 ### Artifact Conflicts
@@ -85,6 +94,7 @@ After v8.5.3 shipped, a separate request to "analyze a prompt for more AppThreat
 | `index.md` | `source_pin: v8.5.2` → v8.5.3; doc-set source-pin paragraph; "Document Set Stats" row; new sprint-change-proposal entry; v8.6.0 spec mention. | Pin bump + lineage prose update + new validation-artifact row + new spec entry in "Specs" section. |
 | `project-parts.json` | `source_pin: v8.5.2` → v8.5.3; conda-forge-atlas description stale; schema_versions: 20 → 23; pipeline_phases array missing O/P/Q/R/S (sync-miss from v8.1.0); cli_count likely stale. New `in_flight_spec` top-level pointer to v8.6.0. New `in_flight_phases_for_v8_6_0` for T + U. | Pin bump + description rewrite + phase array sync + JSON-valid additive fields. |
 | `implementation-artifacts/deferred-work.md` | Doesn't yet mention DW12 / DW13 / DW17 or the v8.5.3 / v8.6.0 work. | Append new sections (or new top-level entries) for DW12 SHIPPED, DW13 SHIPPED, DW17 deferred. |
+| **NEW** `sprint-change-proposal-2026-05-23-v8.5.3.md` | Doesn't exist — pattern set by v7.9.0/v8.0.0/v8.1.0/v8.5.2 proposals. | Create this document. |
 | **NEW** `implementation-artifacts/spec-appthreat-deep-signals.md` | Doesn't exist — pattern set by `spec-atlas-pypi-intelligence.md`, `spec-conda-forge-expert-v8.0.md`, etc. Mirror of `docs/specs/atlas-appthreat-deep-signals.md`. | Copy/mirror. |
 | `validation-report-PRD.md` | Last verdict at v8.1.0. v8.5.1, v8.5.2, v8.5.3 are PATCH-bumps — no FR/NFR scope shift. | Append a new verdict_history entry noting "PATCH bumps v8.1.0 → v8.5.3 do not require re-validation; FR/NFR set unchanged." |
 | `architecture-conda-forge-expert.md` | None substantive for v8.5.3 (skill scripts/wrappers count and pixi env list unchanged; no new MCP tools). | Pin-only update if any pin tag is present; otherwise no change required this round. |
@@ -102,6 +112,7 @@ After v8.5.3 shipped, a separate request to "analyze a prompt for more AppThreat
 | Tests | +19 unit tests in `tests/unit/test_cisa_kev_fetcher.py` + 5 in `tests/unit/test_phase_g_rollup_sync.py`; suite 1094 → 1099 passing (no skips added; 1 documented xpassed remains pre-existing). +1 `SCRIPTS` list entry in `tests/meta/test_all_scripts_runnable.py`. |
 | CLI/MCP surface | One new CLI (`fetch-cisa-kev`) — opt-in surface; existing CLIs unchanged. No MCP tool added (the fetcher is operator-invoked maintenance, not a query surface). |
 | Dependencies | None — `requests` / `truststore` / `_http.py` are pre-existing; CISA JSON pull goes through `_http.fetch_with_fallback`. |
+| Documentation | CHANGELOG v8.5.3 entry. Memory `feedback_cfe_new_script_three_places.md` refined to make the "wrapper filename MUST match canonical filename" rule explicit (caught by `test_every_user_script_has_a_pixi_task` after I initially named the wrapper `fetch_cisa_kev.py`; it takes the name `cisa_kev_fetcher.py`). |
 
 ## 3. Recommended Approach — Option 1: Direct Adjustment (Hybrid retroactive + forward intake)
 
@@ -173,6 +184,7 @@ NEW: source_pin: 'conda-forge-expert v8.5.3'
 Append sync_lineage:
 
 ```yaml
+  - { date: '2026-05-23', via: 'the course-correction skill', from: 'v8.5.2', to: 'v8.5.3', proposal: 'sprint-change-proposal-2026-05-23-v8.5.3.md', spec: null, retro: 'implementation-artifacts/retro-dw12-dw13-2026-05-23.md', note: '[same-day emergent DW12+DW13 bundle close-out + v8.6.0 forward reference]' }
 ```
 
 ### 4.4 project-parts.json
@@ -223,10 +235,11 @@ No PRD body changes; no new REVISE findings.
 
 **Handoff recipient for v8.5.3 artifact edits:** This `bmad-agent-po` skill invocation (already in progress at proposal authorship time).
 
-The spec is self-contained (intake-ready); no additional planning round required.
+**Handoff recipient for v8.6.0 implementation (future):** the interactive build skill against `implementation-artifacts/spec-appthreat-deep-signals.md`, scheduled when operator authorizes the v8.6.0 sprint. The spec is self-contained (intake-ready); no additional planning round required.
 
 **Success criteria:**
 
+- [x] Sprint Change Proposal written to `sprint-change-proposal-2026-05-23-v8.5.3.md` (this document)
 - [x] PRD `source_pin` flipped to v8.5.3; edit_history entry appended; version v1.4.1 → v1.4.2
 - [x] `architecture-conda-forge-atlas.md` pin bumped; schema header v21 → v23; Phase G/G' callouts added; v8.5.3 additions subsection; v8.6.0 forward-flag
 - [x] `tickets.toml` pin bumped; sync_lineage appended
@@ -255,7 +268,7 @@ No re-validation required for v8.5.3 — existing PRD validation report remains 
 
 ## 8. Trigger conditions for next bump
 
-- Spec is intake-ready (all open questions resolved within the spec itself). Will be a MINOR bump (v8.5.3 → v8.6.0) and a full re-validation pass on D2 / D7 / D9 / D10.
+- **v8.6.0 implementation sprint** — operator authorizes the interactive build skill against `spec-appthreat-deep-signals.md`. Spec is intake-ready (all open questions resolved within the spec itself). Will be a MINOR bump (v8.5.3 → v8.6.0) and a full re-validation pass on D2 / D7 / D9 / D10.
 - **DW17 (cdxgen scan_project --pixi-lock)** — a small standalone spec scheduled AFTER v8.6.0 ships, not before, to preserve the v8.6.0 release's "atlas-side signals only" narrative.
 - **Future schema bumps** — v24 (v8.6.0 epss_scores/cwe_categories/package_hardening), v25 reserved.
 

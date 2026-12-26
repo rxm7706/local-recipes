@@ -12,6 +12,14 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-06-07
 input_docs:
+  - PRD.md
+  - architecture-conda-forge-expert.md
+  - architecture.md
+  - the epic list
+  - index.md
+  - project-overview.md
+  - source-tree-analysis.md
+  - sprint-change-proposal-2026-05-24-v8.6.0.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-conda-forge-expert-v8.10-2026-05-26.md
   - _bmad-output/projects/local-recipes/project-context.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -126,6 +134,7 @@ For a bundle this small (single frontmatter edit + source_pin bump), `bmad-agent
 
 ### Change 4.1 — PRD frontmatter: source_pin + edit_history bump
 
+**File:** `PRD.md` in the planning folder of `local-recipes`
 
 **OLD (line 5-9):**
 ```yaml
@@ -151,6 +160,7 @@ re_validated: 2026-06-07
 
 **OLD (end of edit_history list):**
 ```yaml
+  - { date: '2026-05-26', via: 'documentation audit', delta: 'v8.6.0 → v8.10.0 bundled sync ...' }
 ```
 
 **NEW: append a new entry:**
@@ -162,6 +172,7 @@ re_validated: 2026-06-07
 
 ### Change 4.2 — Planning-artifact source_pin re-sync
 
+For each of the following 10 files in the planning folder of `local-recipes`, replace the `source_pin:` frontmatter line:
 
 ```
 - architecture.md
@@ -210,6 +221,7 @@ The "Recipe Format Rules" section (line 46) currently references v8.10.0 for the
 
 ### Change 4.4 — Validation report append
 
+**File:** `validation-report-PRD.md` in the planning folder of `local-recipes`
 
 Append a new section at the end:
 
@@ -247,8 +259,10 @@ Append a new section at the end:
 2. Apply Change 4.2 (10 planning-artifact source_pin bumps in parallel; all are mechanical replacements).
 3. Apply Change 4.3 (project-context.md frontmatter).
 4. Apply Change 4.4 (validation report append).
+5. Verify with `grep -l "v8.10.0"` over the planning folder's `*.md` files and `_bmad-output/projects/local-recipes/project-context.md` → expect zero hits (the literal-URL convention reference at project-context.md line 46 is a v8.10.0 attribution, not a pin; it's correctly preserved).
 
 **Success criteria:**
+- `grep -c "v8.11.1"` over the planning folder's `*.md` files shows source_pin updates in all 12 planning-artifact files.
 - PRD `edit_history` ends with the 2026-06-07 entry.
 - `last_synced_skill_version` in project-context.md is v8.11.1.
 - `re_validated` in PRD frontmatter is 2026-06-07.

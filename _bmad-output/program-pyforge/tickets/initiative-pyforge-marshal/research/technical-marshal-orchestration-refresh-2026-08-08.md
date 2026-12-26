@@ -1,7 +1,11 @@
 # Technical research — Marshal orchestration, 2026-08-08 refresh
 
-> Companion docs of the same date:
-> `domain-marshal-orchestration-2026-08-08.md`,
+> **Refreshes** `technical-bmad-ecosystem-verification-research-2026-07-31.md` (whose
+> upstream-verification verdicts are carried, not re-litigated — § 5) and grounds a fresh
+> debt/opportunity survey in the shipped package: `src/shared/packages/pyforge-marshal/` —
+> **34,173 src LOC / 46 modules, 44,616 test LOC / 65 files (1.3× source)**, 14 top-level
+> `marshal` subcommands, all 50 Epic 1–6 stories `done` in the sprint ledger file.
+> Companion docs of the same date: `domain-marshal-orchestration-2026-08-08.md`,
 > `market-marshal-orchestration-refresh-2026-08-08.md`,
 > `technical-pyforge-unification-2026-08-08.md`.
 
