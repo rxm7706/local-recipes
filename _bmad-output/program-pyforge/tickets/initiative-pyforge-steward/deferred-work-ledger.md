@@ -9990,6 +9990,19 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
 
+### DW-steward-165-12-2: factory loop refuses a loop home whose Tier-3 backlink is missing (MRS-LOOP-002); dormant while the homes are parked, it is the one reader that fails on an absent Tier-3 path.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-a-fresh-clone-with-an-empty-tier-3-passes-the-ga-plan.md`
+  summary: factory loop refuses a loop home whose Tier-3 backlink is missing (MRS-LOOP-002); dormant while the homes are parked, it is the one reader that fails on an absent Tier-3 path.
+  evidence: 2026-12-16, steward Story 165.12 build: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` reads the home's Tier-3 backlink and returns MRS-LOOP-002 naming the path when it cannot; `core/status.py` parks the homes (marshal Story 139.7), so `factory loop` refuses before the read. The proof of `factory loop` in one home that ends the park must create or link the backlink; listed as `repaired` in `docs/foundry/tier3-readers.toml`.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
+  origin: spec-deferred 86d092966c6b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-18 — still-open — `factory loop` still refuses with `MRS-LOOP-002` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py read 2026-12-18); marshal's code, not this lane's
+
+
 ### DW-steward-165-4-2: `REMOVED_BMAD` omits `_bmad/render/.gitignore` and fourteen `_bmad/skf/*` files that the cleanup of Story 164.2 also deleted, so a path that comes back there would not be named
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-a-guard-names-every-reference-to-a-v6-planning-p-plan.md`
