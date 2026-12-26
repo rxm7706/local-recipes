@@ -177,8 +177,8 @@ It's 11pm in a SCIF.
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/
 - companion — glossary.md
 - companion — contract.md
-- companion — ../../prds/prd-pyforge-mason-2026-07-25/prd.md
-- companion — ../../architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md
+- companion — prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md
+- companion — architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md
 - companion — feedstock-refresh.md
 - companion — campaign-state.yaml
 - companion — capabilities-pyforge-mason/capabilities-pyforge-mason.md, each capability's former line text, intent and Success

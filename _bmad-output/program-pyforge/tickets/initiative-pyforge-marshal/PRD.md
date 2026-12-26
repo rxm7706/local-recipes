@@ -790,9 +790,9 @@ Primary input documents:
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-mcp-server/architecture-mcp-server.md](./architecture-mcp-server/architecture-mcp-server.md)
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md](./architecture-bmad-infra/architecture-bmad-infra.md)
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/integration-architecture.md](./integration-architecture.md)
-- [project-context.md](../project-context.md)
+- [AGENTS.md](../../../../AGENTS.md)
 
 Supporting:
 - [CLAUDE.md](../../../../CLAUDE.md)
 - [.claude/skills/conda-forge-expert/CHANGELOG.md](../../../../.claude/skills/conda-forge-expert/CHANGELOG.md)
-- [docs/enterprise-deployment.md](../../../../docs/enterprise-deployment.md)
+- [docs/explanation/enterprise-deployment.md](../../../../docs/explanation/enterprise-deployment.md)

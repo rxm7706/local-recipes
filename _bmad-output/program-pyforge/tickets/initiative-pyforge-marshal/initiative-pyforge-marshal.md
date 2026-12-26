@@ -783,8 +783,8 @@ fold-exemption:
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/
 - companion — pyforge-marshal/glossary.md
 - companion — pyforge-marshal/extraction-manifest.md
-- companion — ../../prds/prd-pyforge-marshal-2026-07-25/prd.md
-- companion — ../../architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md
+- companion — prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
+- companion — architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
 - companion — pyforge-marshal/integration-layers.md
 - companion — pyforge-marshal/contract.md
 - companion — pyforge-core/contract.md
