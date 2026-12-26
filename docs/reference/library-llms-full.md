@@ -516,6 +516,8 @@ Office formats:
   (linux-64 / osx-arm64 / win-64), so it is an unconditional `local-recipes` dep.
 - **pptxgenjs** (>=4.0.1) — JavaScript (Node) library for *generating* .pptx decks
   programmatically; used by the deck workflows (`docs/how-to/presentation-deck.md`).
+- **ppt-master** (>=5.1.0) — agent skill that builds PowerPoint presentations from SVG-based templates;
+  `local-recipes` only.
 - **pptxgenjs-plus** (>=4.4.2) — maintained fork of PptxGenJS (`require('pptxgenjs-plus')`).
   SelfExplainML `noarch`; needs `nodejs >=24`. Set `NODE_PATH=$CONDA_PREFIX/lib/node_modules`.
   Does not include the separate `pptxgenjs-plus-jsx` package.
@@ -613,9 +615,8 @@ Knowledge & indexing for agents:
   factory dispatch`'s own `_seed_dispatch_output_layer` both probe
   `caveman-install` with a bare `shutil.which` (no `fallback_bin_dirs`,
   unlike headroom's harness-binary resolution), so it has to be on the SAME
-  env's PATH the dispatch process itself runs in -- previously absent from
-  `pyforge-guild` on the theory that the `output` layer's graceful skip made
-  it safe to omit, but that left every dispatch running unwrapped by default.
+  env's PATH the dispatch process itself runs in; without it a dispatch runs
+  unwrapped.
 
 ---
 
@@ -642,8 +643,8 @@ Agent frameworks:
   multi-agent teams, memory, knowledge stores, structured outputs, monitoring.
 
 Agentic engines (**`python-agent-platform` env only**, CAP-5, Story 10.2 — the
-"one factory-sourced environment" for running these alongside Django on
-`python 3.12`, distinct from the agent-*building* SDKs above):
+"one factory-sourced environment" for running these alongside Django,
+distinct from the agent-*building* SDKs above):
 - **langflow** (>=1.14.1) — visual agent/RAG flow builder + runtime (langflow-suite
   feedstock, `python_min` 3.11). Pulls in `slowapi` transitively via
   `langflow-base`, which resolves to a `SelfExplainML`-channel 0.1.10 build here
