@@ -259,7 +259,8 @@ a record with its commit, date, steps and result. These rules are the workbench 
 - Of the risks of the release being published: none with score 9 is open, and each with score 6 has its test or its
   signed record, or the operator's waiver with an expiry.
 - The gate reads only files of the product's folder: `gates/lines.toml`, `gates/risks.toml`, `gates/waivers.toml`
-  and the records under `gates/records/`.
+  and the records under `gates/records/`. `gate-release` also reads the release workflow, the PRD and this test design
+  at the paths it is given.
 - A signed record is a Markdown file under `gates/records/` whose frontmatter holds `commit`, `date`, `by` and
   `result` (`pass` or `fail`), with each step in its body. A harness record also holds `harness`, `version` and `level`
   (knowledge-packs:AD-18).

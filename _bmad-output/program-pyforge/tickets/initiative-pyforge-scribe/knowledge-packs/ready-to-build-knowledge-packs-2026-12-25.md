@@ -47,6 +47,10 @@ narrows the epic's entry in scribe's `marshal-policy.toml` to the strings that b
 53 Stories of the four releases declare one, and epics 56 to 70 have their entries. A new Story needs a `surface`
 line, and a new path goes in both places. This was checked with marshal's own parsers on 2026-12-26, not by a dispatch.
 
+A Story that adds a workflow or a job also adds its rows to `docs/governance/ci-surfaces.yaml` with each job's pause
+condition, regenerates `docs/reference/github-workflows.md`, registers each `setup-pixi` step in
+`scripts/pixi_version_registry.py` and adds a reconcile line to steward's memlog. The surfaces hold those paths.
+
 ## Acts owed during release Keep
 
 Each act is owed before its Story closes.
@@ -59,7 +63,7 @@ Each act is owed before its Story closes.
 | 70.2 | An agent session runs the rehearsal; the six comparisons are read and the record signed and committed (ruling 39) | The operator |
 | 70.3 | In GitHub, the environment `pypi-pyforge-knowledge-packs` is made with the operator as required reviewer | The operator |
 | 70.3 | In GitHub, a tag ruleset over `refs/tags/pyforge-knowledge-packs-*` refuses moving and deleting | The operator |
-| 70.3 | On PyPI, the project's publisher is registered with this repository, the release workflow and that environment; the name is searched; the tag is made | The operator |
+| 70.3 | On PyPI, the project's publisher is registered with this repository, `pyforge-knowledge-packs-release.yml` and that environment; the name is searched; the tag is made | The operator |
 | 70.3 | Each signed record that the release gate calls stale is made again, or waived in a commit of the operator's | The operator |
 | Any release | A bad release is yanked on PyPI | The operator |
 

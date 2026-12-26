@@ -306,6 +306,10 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   ".github/workflows/pyforge-knowledge-packs*",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml",
   "docs/reference/station-verify-commands.md",
@@ -317,6 +321,10 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   ".github/workflows/pyforge-knowledge-packs*",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 "57" = [
   "src/domains/pyforge-knowledge-packs/**",
@@ -367,6 +375,10 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   ".github/workflows/pyforge-knowledge-packs*",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 "63" = [
   "src/domains/pyforge-knowledge-packs/**",
@@ -382,6 +394,10 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   ".github/workflows/pyforge-knowledge-packs*",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 "65" = [
   "src/domains/pyforge-knowledge-packs/**",
@@ -404,6 +420,10 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   ".github/workflows/pyforge-knowledge-packs*",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 "68" = [
   "src/domains/pyforge-knowledge-packs/**",
@@ -412,6 +432,10 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   ".github/workflows/pyforge-knowledge-packs*",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
 
 [model_tier_map.heavy]
