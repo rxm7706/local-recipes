@@ -1067,6 +1067,10 @@ docs/dashboard/vizro/
 # the Vizro export's staging and swap-aside siblings (.vizro-*, .vizro-old-*), left only by a killed run
 docs/dashboard/.vizro-*/
 
+# No tracked file lives under docsite/. What an older checkout still holds there (__pycache__/, build inputs)
+# stays out of sight in place of showing as untracked files.
+/docsite/
+
 # Story 42.1: the fleet board's build input, written by a Guild step of steward's Pages workflow
 # (docs-site/src/lib/status.ts reads it); a fixture lives under pyforge-herald's tests/fixtures/.
 # Story 43.6 (CAP-61): the changes page's and the runs page's build inputs, written by Guild steps

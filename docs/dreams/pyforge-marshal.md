@@ -4047,7 +4047,7 @@ waits on the operator (steward Epic 14).
 - Paige replacement, "explain this system" — zero upstream implementation
   signal; nothing to align to. (The UX half resolved: 6.12's module registry
   marks WDS deprecated, and the suite retired it 2026-09-05 — see
-  [[bmad-suite-channel-product]].)
+  [[pyforge-steward]].)
 
 ### Kinships
 
@@ -4057,8 +4057,8 @@ detection half, incl. CAP-4 suite coverage) · marshal DW-BL011-1/-2 (the two
 pre-filed gaps this Dream's chain absorbs) · bmad-loop-liveness-footgun /
 marshal Epic 24 (status-truthfulness kin — the 0.11 vocabulary work sits beside
 it) · `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` (the reconciler
-loop whose 6.11 gaps item 5 closes) · bmad-suite-channel-product (steward —
-the suite side of the same era shift; its roster moved 2026-09-05).
+loop whose 6.11 gaps item 5 closes) · the bmad-suite channel product in [[pyforge-steward]] (the suite
+side of the same era shift; its roster moved 2026-09-05).
 
 ### Realization log
 
