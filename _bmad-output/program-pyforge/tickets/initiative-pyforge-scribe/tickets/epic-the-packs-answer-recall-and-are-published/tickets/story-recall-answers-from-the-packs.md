@@ -5,7 +5,7 @@ title: "recall answers from the packs"
 parent: epic-the-packs-answer-recall-and-are-published
 covers: [SCRIBE-CAP-48, SCRIBE-REQ-32]
 after: ['50.2']
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag:

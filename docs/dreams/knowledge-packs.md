@@ -212,6 +212,21 @@ Ruling 29 is the operator's own words, given while the tickets were written.
     complete - we can always edit and enhance as we progress and check / refine with every release - e.g revisit at
     run ready".
 
+Rulings 30 to 33 answered four questions put to the operator when the planning was complete.
+
+30. **Approval of the plan.** Told that the whole plan was written (PRD, architecture, command design, test design and
+    49 Stories across four releases, with the shared how-to) and asked "Do you approve it?", of three offered: "Approve
+    all, merge (Recommended)". Its line read: I mark every Story approved, rerun the gate and merge. Each later release
+    is still revisited before it is built.
+31. **The folder's lock.** Asked which tool locks the product's own folder, of two offered: "pixi lock (Recommended)".
+    Its line read: Same as PyForge Pipeline Workbench and this repository; fits the later conda-forge release.
+32. **Dependencies.** Asked whether the product may depend only on PyYAML and `packaging`, with everything else from
+    Python's standard library, of two offered: "Only those two (Recommended)". Its line read: Small install, little to
+    keep current. A third library needs your yes.
+33. **The product's skill in this repository.** Asked whether a Story should install the product's own skill here, so
+    agents use the product correctly, of two offered: "Yes, add it (Recommended)". Its line read: One step added to the
+    estate's first plan.
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which

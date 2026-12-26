@@ -5,7 +5,7 @@ title: "the registry and the check hold every pack to the tree"
 parent: epic-one-check-keeps-every-knowledge-pack-current
 covers: [SCRIBE-CAP-47, SCRIBE-REQ-31]
 after: ['50.2']
-refined: false
+refined: true
 hitl: true
 risk: medium
 flag-exempt: detector-or-gate   # the Story wires a check into the gate; a switch would make it a silent green

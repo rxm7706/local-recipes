@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-1, E01-L06]
 invariants: [INV-1, INV-2, INV-5, INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: []
-refined: false
+refined: true
 hitl: true
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -35,4 +35,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 - The manifest is `pyproject.toml` with the pixi tables; confirm pixi reads it, else a `pixi.toml` beside it (`knowledge-packs:AD-1`).
 - Name the sandbox tool for the gate and what stands in for it on macOS and Windows.
-- Unknown: Is the folder's lock a pixi lock, and may the product depend on PyYAML and `packaging` and on nothing else (spine, Open questions, both due before the first code)?
+- The folder's lock is a pixi lock (ruling 31), and the product depends on PyYAML and `packaging` only (ruling 32).

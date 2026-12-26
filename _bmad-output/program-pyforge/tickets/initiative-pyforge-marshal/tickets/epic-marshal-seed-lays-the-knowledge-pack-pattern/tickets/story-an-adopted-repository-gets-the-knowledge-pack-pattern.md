@@ -5,7 +5,7 @@ title: "an adopted repository gets the knowledge-pack pattern"
 parent: epic-marshal-seed-lays-the-knowledge-pack-pattern
 covers: [MARSHL-CAP-315, MARSHL-REQ-271]
 after: []
-refined: false
+refined: true
 hitl: true
 risk: medium
 flag:

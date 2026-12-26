@@ -5,7 +5,7 @@ title: "the docs site publishes the catalog, each card and each snapshot"
 parent: epic-the-packs-answer-recall-and-are-published
 covers: [SCRIBE-CAP-48, SCRIBE-REQ-32]
 after: ["51.1", "51.2", "64.3"]
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # pages that an installed command writes for the repository itself

@@ -5,7 +5,7 @@ title: "the standard says how knowledge packs grow"
 parent: epic-a-new-knowledge-pack-is-one-command
 covers: [SCRIBE-REQ-38]
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # two settings in a config file and a line in a how-to

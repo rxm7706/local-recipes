@@ -5,7 +5,7 @@ title: "a watch a person starts names an upstream release no pack has read"
 parent: epic-a-watch-names-an-upstream-release-no-pack-read
 covers: [DOCTOR-CAP-116, DOCTOR-REQ-45]
 after: []
-refined: false
+refined: true
 hitl: true
 risk: low
 flag-exempt: detector-or-gate   # an opt-in source that only warns; it has no entry point a switch could gate

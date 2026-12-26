@@ -5,7 +5,7 @@ title: "one pack proves the form: Kedro's three snapshots are a skill"
 parent: epic-a-knowledge-base-is-a-pack-every-harness-loads
 covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
 after: ["70.3"]
-refined: false
+refined: true
 hitl: true
 risk: medium
 flag-exempt: docs-only   # a skill folder of documentation and one config file; no command and no runtime path changes

@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the spine under E01 to E13"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.5.0
+version: 1.6.0
 category: delivery
 status: draft
 created: "2026-12-25"
@@ -211,7 +211,7 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   steward's record of the pattern; this decision copies none of it.
 - **The folder's name** is `src/domains/pyforge-knowledge-packs/` (*reported*; see
   [Context](#context-and-inherited-invariants)).
-- **The manifest and the lock** (*proposed*). `pyproject.toml` is the one manifest: it holds the package's metadata
+- **The manifest and the lock** (the lock is ruled, ruling 31; the rest *proposed*). `pyproject.toml` is the one manifest: it holds the package's metadata
   and, in its `[tool.pixi]` tables, the folder's own workspace, whose lock is the `pixi.lock` beside it, as the first
   product's folder has a pixi lock. *From memory, pixi reads a workspace from `pyproject.toml`; the first Story
   confirms it on the estate's pixi before it relies on it. If it does not hold, a `pixi.toml` beside the
@@ -233,7 +233,7 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 - **Runs on** (*proposed*): Python 3.11 and every later version that upstream still supports on the day of a
   release; Linux, macOS and Windows. 3.11 is the floor because the product reads TOML with the standard library's
   `tomllib`.
-- **Depends on** (*proposed*): PyYAML and `packaging`, and nothing else at run time. Arguments are parsed with the
+- **Depends on** (ruling 32): PyYAML and `packaging`, and nothing else at run time; a third library needs the operator's yes. Arguments are parsed with the
   standard library. *Why so few: the product is installed as a tool into repositories it does not know, and a
   conda-forge recipe for a pure Python package with two common dependencies is a short one.*
 - **Test:** the built package's metadata names exactly those two requirements.
@@ -934,9 +934,6 @@ knowledge-packs:AD-4 and knowledge-packs:AD-15 bind every epic and are left out 
 
 | Question | Who | By when |
 |---|---|---|
-| Does steward's record of the pattern land with the prefix rule as reported, for the folder and the tag? | The first product's session writes it, and reports that the operator ruled it there | Before the first code |
-| Is the folder's lock a pixi lock, as the first product's is, though the product itself is published to PyPI? | Operator, on this document's proposal | Before the first code |
-| May the product depend on PyYAML and `packaging`, and on nothing else? | Operator, on this document's proposal | Before the first code |
 | Is the name clear to use, and who owns the PyPI project? | Operator (the PRD's decision table) | Before the first release |
 
 ## Assumptions
@@ -945,7 +942,7 @@ Nobody has confirmed these.
 
 - The list of readers, the format versions each accepts, the key path, the two values, and the names and levels of
   the finding codes.
-- Python 3.11 as the floor, the two dependencies, and a pixi lock for the folder.
+- Python 3.11 as the floor.
 - The name and the places of the config file, its keys, and how the repository's root is found.
 - `pack.toml` as the name of the file that travels with a pack, and an ecosystem for each package it names.
 - That the thin path's four trials are enough to start the rest of Keep.

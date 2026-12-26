@@ -5,7 +5,7 @@ title: "one command lays a new knowledge pack"
 parent: epic-a-new-knowledge-pack-is-one-command
 covers: [SCRIBE-CAP-49, SCRIBE-REQ-35]
 after: ['51.1', '51.2']
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # a pixi task the repository runs on itself; no station command changes
@@ -15,7 +15,7 @@ flag-exempt: no-new-user-surface   # a pixi task the repository runs on itself; 
 
 ## Description
 
-`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's `new` with `<pack>` as the tool and as `--name`, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder.
+`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's `new` with `<pack>` as the tool and as `--name`, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder. This Story also lays the product's own skill with `pyforge-knowledge-packs skill` and names it in the estate's skill list, so that agents here use the product (ruling 33).
 
 ## Requirements
 
@@ -47,7 +47,7 @@ flag-exempt: no-new-user-surface   # a pixi task the repository runs on itself; 
 | runbook | the runbook as landed | its first step of adding a pack names the task, and its last removes `draft` | a search in the Story's proof |
 | red first | the tests before the task exists | fail | shown in the Story's proof |
 
-Verify: in a scratch copy `knowledge-pack-new` lays a pack on which `knowledge-currency-check` and `skill-lock-check` exit 0, and the check lists the draft; a second run with the same name exits 2 and writes nothing; the runbook names the task as the first step of adding a pack
+Verify: in a scratch copy `knowledge-pack-new` lays a pack on which `knowledge-currency-check` and `skill-lock-check` exit 0, and the check lists the draft; a second run with the same name exits 2 and writes nothing; the runbook names the task as the first step of adding a pack The product's skill stands in the skills root, the estate's skill list names it, `skill-lock-check` exits 0 with it, and the check reports no `skill-older`.
 
 ## References
 

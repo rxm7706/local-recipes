@@ -5,7 +5,7 @@ title: "the runbook, one set of marks, and the pages the check found behind"
 parent: epic-one-check-keeps-every-knowledge-pack-current
 covers: [SCRIBE-CAP-47, SCRIBE-REQ-31]
 after: [1]
-refined: false
+refined: true
 hitl: true
 risk: medium
 flag-exempt: docs-only   # a how-to, marks and corrections in documentation, and one setting of a config file

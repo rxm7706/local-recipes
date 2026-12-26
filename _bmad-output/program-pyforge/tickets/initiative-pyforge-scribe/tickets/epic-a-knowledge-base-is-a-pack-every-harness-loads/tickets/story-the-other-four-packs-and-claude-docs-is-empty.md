@@ -5,7 +5,7 @@ title: "the other four packs, and `.claude/docs/` is empty"
 parent: epic-a-knowledge-base-is-a-pack-every-harness-loads
 covers: [SCRIBE-CAP-46, SCRIBE-REQ-30]
 after: [1]
-refined: false
+refined: true
 hitl: true
 risk: medium
 flag-exempt: no-new-user-surface   # four skill folders of documentation, pointers, a guard test and one job's paths; no command changes

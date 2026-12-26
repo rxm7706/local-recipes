@@ -5,7 +5,7 @@ title: "the catalog says which tools have no pack"
 parent: epic-the-packs-answer-recall-and-are-published
 covers: [SCRIBE-CAP-48, SCRIBE-REQ-36]
 after: [2]
-refined: false
+refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # rows in two tracked files and more lines of a generated page

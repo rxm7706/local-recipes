@@ -4,8 +4,8 @@
 id = 1
 type = "story"
 title = "one command lays a new knowledge pack"
-description = "`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's `new` with `<pack>` as the tool and as `--name`, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder."
-verify = "in a scratch copy `knowledge-pack-new` lays a pack on which `knowledge-currency-check` and `skill-lock-check` exit 0, and the check lists the draft; a second run with the same name exits 2 and writes nothing; the runbook names the task as the first step of adding a pack"
+description = "`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's `new` with `<pack>` as the tool and as `--name`, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder. This Story also lays the product's own skill with `pyforge-knowledge-packs skill` and names it in the estate's skill list, so that agents here use the product (ruling 33)."
+verify = "in a scratch copy `knowledge-pack-new` lays a pack on which `knowledge-currency-check` and `skill-lock-check` exit 0, and the check lists the draft; a second run with the same name exits 2 and writes nothing; the runbook names the task as the first step of adding a pack The product's skill stands in the skills root, the estate's skill list names it, `skill-lock-check` exits 0 with it, and the check reports no `skill-older`."
 unknown = "Is release Keep of pyforge-knowledge-packs published and locked in the estate's environment (scribe Epic 70 publishes it)?"
 covers = ["SCRIBE-CAP-49", "SCRIBE-REQ-35"]
 after = ["51.1", "51.2"]

@@ -5,7 +5,7 @@ title: "the estate refresh names the check, and the live probe asks for the pack
 parent: epic-the-estate-knows-the-knowledge-packs
 covers: [STEWRD-CAP-216, STEWRD-REQ-89]
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # a step in a how-to and one more surface the existing probe lists; no session starts
