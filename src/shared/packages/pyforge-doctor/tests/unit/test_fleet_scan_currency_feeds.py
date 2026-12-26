@@ -163,6 +163,8 @@ def test_memlog_contract_date_uses_blame_when_trailing_bookkeeping(
         check=True,
         capture_output=True,
     )
+    # A line a root commit wrote has no date, so the contract entry comes with a later commit.
+    subprocess.run(["git", "commit", "--allow-empty", "-m", "root"], cwd=repo, check=True, capture_output=True)
     mem = repo / "spec" / ".memlog.md"
     mem.parent.mkdir(parents=True)
     mem.write_text(
