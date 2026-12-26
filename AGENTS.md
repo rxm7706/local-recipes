@@ -140,9 +140,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 | Running `detectors` or `fleet-picture` (their exit codes; paste `fleet-picture` stdout verbatim, never reformatted) | `docs/reference/agent-instruction-notes.md` § *Common Commands* |
 | Scoping or planning a conda-forge story (`bmad-agent-po`, persona planning) | `docs/reference/agent-instruction-notes.md` § *BMAD ↔ conda-forge-expert integration* (Rule 3, planner constraints) |
 | Choosing a skill for a request | `docs/reference/agent-instruction-notes.md` § *Skill Reference* |
-| Archived legacy intake specs (pre–Tier 2) | `docs/reference/agent-instruction-notes.md` § *Intake specs* |
-| Decks and infographics — repo-first: author and check them under `presentations/<slug>/`; no Claude Design round trip remains, and publishing one as an artifact is the operator's act | `docs/how-to/presentation-deck.md` |
-| BMAD method background before 6.12, or the full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *Multi-Project Pattern* |
+| Decks and infographics — repo-first: author and check them under `presentations/<slug>/`; publishing one as an artifact is the operator's act | `docs/how-to/presentation-deck.md` |
+| The full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *Multi-Project Pattern* |
 | Before invoking a BMAD skill, provisioning or upgrading a bmad-suite member, or driving bmad-loop — which core, modules, skills and suite members are installed here, who wields each, the harness range, the cadence | `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current — never restate a version or a verdict from it here) |
 | A section above that names no other target: its detail before the one-line summary | `docs/reference/agents-md-on-trigger.md`, whose index lists each trigger |
 
