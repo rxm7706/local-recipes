@@ -49,8 +49,8 @@ use = "the new store"
 
 [[term]]
 id = "old-verb"
-pattern = '(?i)factory spin'
-use = "factory dispatch"
+pattern = '(?i)widget spin'
+use = "widget turn"
 exempt = ["recipes/", "docs/one-page.md"]
 """
 
@@ -114,14 +114,14 @@ def test_each_match_is_named_by_path_line_term_and_text(
 ) -> None:
     files = {
         "docs/page.md": "one\nthe old-store and the old store\n",
-        "src/tool.py": '"""Runs Factory Spin."""\n',
+        "src/tool.py": '"""Runs Widget Spin."""\n',
     }
     code, out, _ = _run(_repo(tmp_path, files), capsys)
     assert code == 1
     assert out == [
         "docs/page.md:2: old-store: old-store",
         "docs/page.md:2: old-store: old store",
-        "src/tool.py:1: old-verb: Factory Spin",
+        "src/tool.py:1: old-verb: Widget Spin",
         "old-store: 2",
         "old-verb: 1",
         "canonical-names-check: 3 match(es) in 2 file(s)",
@@ -194,14 +194,14 @@ def test_a_terms_exempt_prefix_covers_that_term_alone(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     files = {
-        "recipes/tool/recipe.yaml": "factory spin, old-store\n",
-        "docs/one-page.md": "factory spin\n",
-        "docs/other.md": "factory spin\n",
+        "recipes/tool/recipe.yaml": "widget spin, old-store\n",
+        "docs/one-page.md": "widget spin\n",
+        "docs/other.md": "widget spin\n",
     }
     code, out, _ = _run(_repo(tmp_path, files), capsys)
     assert code == 1
     assert out[:2] == [
-        "docs/other.md:1: old-verb: factory spin",
+        "docs/other.md:1: old-verb: widget spin",
         "recipes/tool/recipe.yaml:1: old-store: old-store",
     ]
 
@@ -232,7 +232,7 @@ def test_a_skill_folder_the_lock_pins_by_hash_is_not_read(
 def test_summary_prints_the_counts_alone(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    root = _repo(tmp_path, {"docs/page.md": "old-store\nold store\nfactory spin\n"})
+    root = _repo(tmp_path, {"docs/page.md": "old-store\nold store\nwidget spin\n"})
     code, out, _ = _run(root, capsys, "--summary")
     assert (code, out) == (1, ["old-store: 2", "old-verb: 1"])
 
@@ -240,10 +240,10 @@ def test_summary_prints_the_counts_alone(
 def test_term_checks_one_term(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    root = _repo(tmp_path, {"docs/page.md": "old-store\nfactory spin\n"})
+    root = _repo(tmp_path, {"docs/page.md": "old-store\nwidget spin\n"})
     code, out, _ = _run(root, capsys, "--term", "old-verb")
     assert code == 1
-    assert out[:2] == ["docs/page.md:2: old-verb: factory spin", "old-verb: 1"]
+    assert out[:2] == ["docs/page.md:2: old-verb: widget spin", "old-verb: 1"]
     clean = _repo(tmp_path / "clean", {"docs/page.md": "old-store\n"})
     assert _run(clean, capsys, "--term", "old-verb", "--summary")[:2] == (
         0,
