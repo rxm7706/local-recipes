@@ -138,8 +138,8 @@ supported mechanism populating `django_content_type`, `auth_permission` and `dja
 - **`bmad-drift-check` `pin-missing`** and 41 warnings are the pre-2026-08-24 baseline.
 - **Marshal's `spec-factory-console` is absorbed as a correction, not as scope.** UNIFY-CAP-2 supersedes
   the console it specifies, so that spec must be retired — but the *console's own* remaining
-  backlog, if any, is Marshal's and is not pulled into this chain. The correction says "superseded
-  by UNIFY-CAP-2"; it does not adopt Marshal's open work.
+  backlog, if any, is Marshal's and is not pulled into this chain. The correction names UNIFY-CAP-2
+  as what stands in the console's place; it does not adopt Marshal's open work.
 
 ## The residual this Spec binds (for cross-check)
 

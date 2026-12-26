@@ -90,7 +90,7 @@ Epic 14/15 relays). Both are ambient, warn-only; nothing acts on them without an
 
 6. **Marshal — era round.** Open a round of CAPs on `spec-bmad-611-era-alignment` (one round per
    shift, IDs never reused): retired-ID guard follows the new shim roster, `persistent_facts` /
-   customization hooks re-checked, living docs re-grounded (`architecture-bmad-infra.md`
+   customization hooks re-checked, living docs grounded again (`architecture-bmad-infra.md`
    `source_pin`), bmad-loop skill copies re-diffed (meta-test 30.4), policy knobs re-checked.
    Decompose as a new marshal epic; every apply passes `--no-shims` from 2026-09-06 on.
 

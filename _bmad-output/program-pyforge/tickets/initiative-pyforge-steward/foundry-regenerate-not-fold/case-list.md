@@ -72,7 +72,7 @@ every launch-slice step that has an A test.
 | k-herald-usage-2 | herald | `…/test_smoke.py::test_bare_invocation_is_a_usage_error` | pass | — | — |
 | k-herald-deck-help | herald | `…/test_smoke.py::test_deck_help_exits_zero` | pass | — | — |
 | k-herald-deck-usage-2 | herald | `…/test_cli_dispatch.py::test_dispatch_maps_a_deck_usage_error_to_2_and_names_it_on_stderr` | pass | — | — |
-| k-herald-no-retired-code | herald | `…/test_cli_dispatch.py::test_dispatch_never_exits_with_a_retired_conflict_or_transport_code` | pass | — | exit codes 3 and 4 retired with the Design bridge |
+| k-herald-no-retired-code | herald | `…/test_cli_dispatch.py::test_dispatch_never_exits_with_a_retired_conflict_or_transport_code` | pass | — | herald exits with neither 3 (conflict) nor 4 (transport) |
 | k-herald-unmapped-1 | herald | `…/test_cli_dispatch.py::test_dispatch_maps_an_unmapped_herald_error_to_1` | pass | — | — |
 | k-herald-stamp-inputs | herald | `…/test_stamps.py::test_a_stamp_names_input_hashes_and_tools_never_a_commit_or_an_etag` | pass | — | a derived file's stamp names its inputs' hashes |
 | k-launch-mint | launch | `pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py::test_an_entry_whose_plan_file_is_missing_fails_story_without_ledger_key` | pass (Launch) | — | step: mint the story |

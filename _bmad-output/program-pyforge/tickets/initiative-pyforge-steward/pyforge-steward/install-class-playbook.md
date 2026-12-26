@@ -30,8 +30,8 @@ can satisfy. The versions and the present Wired value of each member are in `ado
 | **bmad-dashboard** / **mybmad-dashboard** | build / self-host app | none since steward Story 173.2; the recipes build them | `pixi run -e cfe recipe-build recipes/bmad-dashboard` and `pixi run -e cfe recipe-build recipes/mybmad-dashboard` (matrix): each writes a conda package under `build_artifacts/`, and no environment installs it. mybmad's wielded path was estate Postgres `?schema=mybmad` + `COMPONENT_OIDC_*` (launcher `pg_ctl` + Better Auth is DEV FALLBACK ONLY) | Kedro-Viz via atlas's `viz-publish-stage` and the `kedro-viz-export` workflow artifact (atlas Story 30.1); the operator console is Lane 1 `/console/`. mybmad is a consume sidecar shown from django-pyforge chrome after the same OIDC session — **not** `/console/`, **not** `--module` | its pixi task declared → `runnable`; neither has one now → `missing` |
 | **bmad-module-template** | GitHub template scaffold | none | GitHub **template repo** — "Use this template"; not an installable package (matrix) | authoring tool only; **never** `steward provision --module` into `.claude/skills/` | scaffold → `n/a` |
 
-`bmad-builder` and `bmad-creative-intelligence-suite` have no row here: Toolsmith and Creative, inside BMAD-METHOD, took
-their places at the move to BMAD v7 (`pyforge steward provision --module toolsmith`,
+`bmad-builder` and `bmad-creative-intelligence-suite` have no row here: Toolsmith and Creative, inside BMAD-METHOD, hold
+their places (`pyforge steward provision --module toolsmith`,
 `pyforge steward provision --module creative`).
 
 ## How then (operator path)
@@ -45,7 +45,7 @@ their places at the move to BMAD v7 (`pyforge steward provision --module toolsmi
    (STEWRD-CAP-196). Without `--apply` the command prints the pre-flight report and moves nothing: read that first.
 4. Confirm `wired-or-not` per the class predicate: `pyforge steward suite pipeline-truth` reports it for the six active
    members, over the network. For the seven that left the suite, `adoption-register.md` § 4 holds a Wired cell, which a test
-   compares with the same probe; for a cell that begins with `was` the test asks only that the probe no longer finds the member.
+   compares with the same probe; for a cell that begins with `was` the test asks only that the probe does not find the member.
 
 ## Fresh-clone class-path (STEWRD-CAP-29) — recorded proof
 

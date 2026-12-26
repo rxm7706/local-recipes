@@ -184,15 +184,15 @@ judged by `steward cutover plan --check`, which also refuses any other form.
 
 ### Marker tokens
 
-Before the move to BMAD v7 it sat on the Spec heading line, after the bold
-title. The generator and the check read these forms and no others:
+A capability's marker is in its row of `docs/foundry/capability-id-map.yaml`.
+The generator and the check read these forms and no others:
 
 | Token | Reads as |
 |---|---|
 | `(ready YYYY-MM-DD…)` | the contract binds; its success is not met yet |
 | `(shipped YYYY-MM-DD…)` | its success is met |
 | `(retired YYYY-MM-DD[: <reason>])` | retired; the row is `retire` |
-| `RETIRED YYYY-MM-DD` | the legacy retired form inside the bold title (`fnd:CUTOVR-CAP-7`) |
+| `RETIRED YYYY-MM-DD` | the bare retired form, with no parentheses |
 
 After the date, `CHAIN-STANDARD.md` § 4 (as steward Story 120.3 amends it)
 names three qualifiers that follow a semicolon: `not met: <clause>, DW-<id>`,
