@@ -17,14 +17,14 @@ deferred:
     evidence: |-
       Only the run-launch intent records `limits` (read back by `_launch_limits_for_resume`); the run-resume intent records none. If policy.toml is re-rendered between the launch and the first resume, a story that defers during that resume has counters accrued under the re-rendered ceilings but is judged against the launch's. Unverified: whether `bmad-loop resume` re-reads `.bmad-loop/policy.toml` or reuses the run's own policy snapshot. Settle by reading bmad_loop's resume path, or by a live two-resume run with a ceiling re-rendered between the resumes.
     location: >-
-      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:2240
+      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:2313
     severity: medium (unverified)
   - summary: >-
       `run_loop` still writes the wire-layer profile overlay inside `_resolve_model_tiering`, before the launch intent and the in-flight guard.
     evidence: |-
-      `attempt_spin_wire_layer` runs at the end of `_resolve_model_tiering`, ahead of `mint_run_id`, run-directory creation and the intent append. A failed intent append or a refused spin guard leaves that overlay rewritten with no journal record: the DW-3-12-3 pattern for a different file. Pre-existing, and outside this story's policy.toml scope; moving it after the intent changes when `data["wire"]` is set for the outcome payload, which the wire-layer capability's own contract owns.
+      `attempt_loop_wire_layer` runs at the end of `_resolve_model_tiering`, ahead of `mint_run_id`, run-directory creation and the intent append. A failed intent append or a refused launch guard leaves that overlay rewritten with no journal record: the DW-3-12-3 pattern for a different file. Pre-existing, and outside this story's policy.toml scope; moving it after the intent changes when `data["wire"]` is set for the outcome payload, which the wire-layer capability's own contract owns.
     location: >-
-      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:875
+      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:917
     severity: low
 declared_low_risk: false
 ---

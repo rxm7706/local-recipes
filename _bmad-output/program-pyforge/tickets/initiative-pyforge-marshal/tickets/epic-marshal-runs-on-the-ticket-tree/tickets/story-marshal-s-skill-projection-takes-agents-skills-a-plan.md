@@ -53,10 +53,6 @@ deferred:
       three names the Story builds from segments exact leaf link names, and named this blind spot. No owner is named.
     location: src/shared/packages/pyforge-marshal/tests/meta/test_no_module_keys_on_the_harness_skill_folder.py:35
     severity: low
-  - summary: "The slow integration test of `marshal preflight` fails on the parked finding `MRS-LOOP-019`, which Story 139.7 added; it is outside both suites (marked slow)."
-    evidence: "2026-12-16: `test_preflight_end_to_end_converges_seeds_and_acknowledges` in `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py` asserts `findings:` is absent from preflight's text; the only finding is `MRS-LOOP-019 [warn] the loop homes are parked`. This Story changed only its canonical-tree line (`.agents/skills`). Closes when the test expects the parked finding while `LOOP_HOMES_PARKED` holds, or when the homes un-park."
-    location: "src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py:253"
-    severity: low
 ---
 
 <intent-contract>
