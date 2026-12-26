@@ -473,7 +473,7 @@ class MigrationDetailDataset(_StaleAwareStatusSource):
         Never raises (AD-13).
 
         No names is never a clean sweep: last-good stays, under the marker. After a clean
-        sweep, a partition the names no longer list (a migration that left every list) is
+        sweep, a partition the names do not list (a migration that left every list) is
         removed, so the readiness node classifies only the migrations the bot still lists."""
         fetcher = self._effective_fetcher()
         names = _partition_names(data)

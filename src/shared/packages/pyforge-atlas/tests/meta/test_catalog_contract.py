@@ -88,7 +88,7 @@ def _conftest_literals() -> dict[str, object]:
         if isinstance(target, ast.Name) and target.id in _CONFTEST_LITERALS:
             found[target.id] = ast.literal_eval(value)
     missing = sorted(set(_CONFTEST_LITERALS) - found.keys())
-    assert not missing, f"tests/unit/catalog/conftest.py no longer declares {missing} as literals"
+    assert not missing, f"tests/unit/catalog/conftest.py does not declare {missing} as literals"
     return found
 
 

@@ -1,9 +1,9 @@
 """The 23-atlas-tool audit as PURE DATA (Story B3, Task 3 / AC-4, AD-7).
 
-Maps each of the 23 atlas-relevant legacy MCP tools (reference:
+Maps each of the 23 atlas-relevant MCP tools of conda-forge-expert (reference:
 the live, READ-ONLY ``.agents/mcp/conda_forge_server.py``, whose tools
 wrap the scripts of ``conda-forge-expert``) to its B3
-re-exposure verdict. The legacy tools each COMPUTE a metric/health-card
+re-exposure verdict. Those tools each COMPUTE a metric/health-card
 from conda_forge_atlas.db; under AD-7 the migrated surface must not re-host that
 logic in a tool body, so the re-exposure is structural, not a 23-function
 re-port. Verdict vocabulary:
@@ -54,7 +54,7 @@ ATLAS_TOOL_AUDIT: dict[str, str] = {
 }
 
 # Spec § 5.5 / § 9 AC-4: these stay CLI-only — NO MCP tool wraps them in
-# the new surface (the legacy 23-tool reference already excludes them).
+# the new surface (the 23-tool reference already excludes them).
 CLI_ONLY_TOOLS = (
     "library-futures",
     "add-handoff",
@@ -64,7 +64,7 @@ CLI_ONLY_TOOLS = (
     "lts-registry-gap",
 )
 
-# The NEW capability B3 adds (no legacy equivalent): named-pipeline
+# The NEW capability B3 adds (none of the 23 does this): named-pipeline
 # triggers riding the one Kedro execution plane (AD-23).
 PIPELINE_TRIGGER_TOOLS = (
     "run_core_pipeline",
@@ -77,13 +77,13 @@ PIPELINE_TRIGGER_TOOLS = (
     "run_upstream_discovery_pipeline",  # Story 13.1: GitHub-trending ingest trigger (CAP-1)
 )
 
-# The NL capability D3 adds (no legacy equivalent): the Vizro-AI natural-language interface
+# The NL capability D3 adds (none of the 23 does this): the Vizro-AI natural-language interface
 # over the BSL knowledge graph (FR-9). Its LLM backend routes through repo model-backend
 # config (Q3 §11) and the live NL->chart call is the attended Q3 event (DW-D3); the tool body
 # stays AD-7-thin, delegating to the pyforge.atlas.nl seam.
 NL_INTERFACE_TOOLS = ("query_vizro_ai",)
 
-# The read-side operator surface CAP-3 adds (no legacy equivalent): the trending-
+# The read-side operator surface CAP-3 adds (none of the 23 does this): the trending-
 # candidate query over the CAP-2 classified set (Story 13.3, FR-66). Recorded here
 # rather than in ATLAS_TOOL_AUDIT because that dict is pinned to exactly THE_23 legacy
 # tools; this mirrors NL_INTERFACE_TOOLS' shape for the same reason it exists — a new
@@ -94,7 +94,7 @@ NL_INTERFACE_TOOLS = ("query_vizro_ai",)
 # delegating to the pyforge.atlas.trending_candidates seam.
 TRENDING_SURFACE_TOOLS = ("query_trending_candidates",)
 
-# The GENERIC surface (B3): not a legacy tool each, but the structural read/list
+# The GENERIC surface (B3): not one of the 23 each, but the structural read/list
 # primitives THE_23's `read_dataset:<name>` verdicts above are served BY. Recorded
 # (follow-up review finding, Story 13.3) so this module can state the WHOLE MCP surface
 # and `test_every_registered_server_tool_is_recorded_in_the_audit_surface` can assert the
@@ -125,5 +125,5 @@ def read_dataset_targets() -> set[str]:
 
 
 def deferred_tools() -> set[str]:
-    """The legacy tools recorded as deferred-to-BSL(D1)."""
+    """The tools of the 23 recorded as deferred-to-BSL(D1)."""
     return {tool for tool, verdict in ATLAS_TOOL_AUDIT.items() if verdict == "deferred-to-BSL(D1)"}

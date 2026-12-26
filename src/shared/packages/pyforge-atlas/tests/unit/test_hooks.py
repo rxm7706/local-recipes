@@ -17,7 +17,7 @@ Story 2.4: every call here passes ``parameters`` in the shape Kedro passes it
 Until that Story these tests passed ``parameters={"ttls": ...}``, a shape Kedro never
 passes, and called the method directly, so they passed while no TTL reached a dataset
 on a real session (``DW-atlas-6-3-2``). The Story's review found the test of a broken
-entry had never reached the branch it named; the hook no longer has that branch, and a
+entry had never reached the branch it named; the hook has no such branch, and a
 test holds what it does instead.
 """
 
@@ -215,7 +215,7 @@ def test_only_incremental_entries_are_built(tmp_path, monkeypatch):
 
 def test_an_incremental_entry_that_cannot_be_built_fails_the_build_with_its_own_error(tmp_path):
     """Kedro takes an entry out of the catalog before it builds it. A hook that swallowed the build error would
-    leave a catalog that no longer names the entry, and a later ``catalog["broken"]`` would raise
+    leave a catalog that does not name the entry, and a later ``catalog["broken"]`` would raise
     ``DatasetNotFoundError`` in place of the real error. So the error leaves the hook as it is."""
     conf = _conf(tmp_path, ["ds_a"])
     conf["broken"] = {"type": _INCR, "filepath": str(tmp_path / "broken" / "broken.parquet"), "no_such_argument": 1}

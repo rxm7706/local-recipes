@@ -108,7 +108,7 @@ def test_ac8_the_vizro_job_runs_on_its_own_paths() -> None:
         assert spec in trigger or f"{spec}/**" in trigger, spec
 
 
-# --- Story 37.2 (CAP-63 amended 2026-10-19): the public data build, weekly -----------------------------
+# --- Story 37.2 (CAP-63): the public data build, weekly -----------------------------
 
 
 def test_the_vizro_job_builds_the_public_data_before_it_exports() -> None:

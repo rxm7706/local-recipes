@@ -574,7 +574,7 @@ def _estate_pixi_rows(process: GitProcessPort, repo: Path, repo_full_name: str) 
                 timeout_s=_GIT_TIMEOUT_S,
                 env=_bounded_env(repo),
             )
-            # A non-zero `git show` is the file being absent at that commit (it was deleted).
+            # A non-zero `git show` is the file being absent at that commit (the commit deleted it).
             current = parser(shown.stdout) if shown.returncode == 0 else {}
             if current is None:
                 logger.warning("%s: %s at %s does not parse; revision skipped", repo_full_name, path, sha)
@@ -889,7 +889,7 @@ class RepoDependencyHistoryDataset(AbstractDataset):
         return dest
 
     def _forget(self, full_name: str) -> None:
-        """Drop a repo no longer configured: its partition and Atlas's clone of it."""
+        """Drop a repo the configuration does not name: its partition and Atlas's clone of it."""
         if not _valid_full_name(full_name):
             return  # an invalid name never had a partition or a clone
         self._partition_path(full_name).unlink(missing_ok=True)

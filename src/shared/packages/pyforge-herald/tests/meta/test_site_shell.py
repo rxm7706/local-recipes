@@ -412,7 +412,7 @@ def test_53_3_the_menu_the_door_the_sidebar_and_the_tile_open_the_framed_page(
     overview = (out / "herald" / "index.html").read_text(encoding="utf-8")
     body = overview[overview.index("<main") :]
     assert 'href="pipelines/"' in body and 'href="../dashboard/kedro-viz/"' not in body
-    # the legacy root redirect still lands on the app itself
+    # the root redirect (``kedro-viz/``) lands on the app itself
     assert "dashboard/kedro-viz/" in (out / "kedro-viz/index.html").read_text(encoding="utf-8")
     # the fixture tree carries none of the tracked tree's legacy redirects; what this story adds is judged clean
     findings = pages_check(out, env={"PYFORGE_SITE_SHELL": "1"}, repo_root=root)

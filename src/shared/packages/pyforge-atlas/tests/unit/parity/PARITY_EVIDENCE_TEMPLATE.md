@@ -41,7 +41,7 @@ zero-material-drift + human-signed.
 
 **Sign-off:** `<name>` — `<date>` — signature: `______________________`
 
-Only after this sign-off is recorded may the legacy orchestrator + `phase_state` +
+Only after this sign-off is recorded may conda-forge-expert's orchestrator + `phase_state` +
 `bootstrap-data` be marked for retirement (AD-19). `may_retire_legacy` returns
 `allowed=True` only when a signed, zero-drift, credentialed record exists for
 **every** view above.

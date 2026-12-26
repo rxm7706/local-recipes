@@ -58,10 +58,10 @@ ttls:
   vcs_registry_versions: 604800                 # 7 d (PHASE_L_TTL_DAYS; legacy tracks per-registry *_fetched_at — a B-wave story may split per source)
   vcs_live_health: 86400                        # 1 d (PHASE_N_TTL_DAYS; live signals change fast)
   # -- upstream_discovery
-  trending_candidates: 86400                    # 1 d (daily discovery cadence, no legacy equivalent) [future_consumer: 13.1]
+  trending_candidates: 86400                    # 1 d (daily discovery cadence; no conda-forge-expert TTL to cite) [future_consumer: 13.1]
   # Story 21.4 Tier 1 external-refresh cadences: WEEKLY, matching the sibling
   # vcs_registry_versions / vcs_upstream_versions default for slow-moving
-  # package-catalog sources (no legacy equivalent to cite — documented as such).
+  # package-catalog sources (no conda-forge-expert TTL to cite — documented as such).
   # Keyed by the CATALOG ENTRY name (kedro-catalog-check rejects a ttls key that
   # is not a catalog entry — the trending_candidates precedent). Consumed by the
   # three refresh_* trigger nodes in pipelines/upstream_discovery/nodes.py.
@@ -92,7 +92,7 @@ freshness:
 
 # `refresh_cadences:` — the SCHEDULE cadence (seconds) for the three § 3.4
 # external-refresh assets (Story B5; spine AD-6). DECLARATIVE only: C1 consumes this
-# to emit the Dagster Schedules (DW-B5-2); B5 asserts it == the legacy TTLs as a
+# to emit the Dagster Schedules (DW-B5-2); B5 asserts it == the conda-forge-expert tasks' TTLs as a
 # fixture (pyforge.atlas.datasets.LEGACY_REFRESH_TTLS; schedule-as-fixture, AC-1).
 # `dagster` is NEVER imported in package code (AD-1). Keyed by the catalog store
 # dataset name. NEVER conflate with `ttls:` (row-level fetch TTL) or `freshness:`

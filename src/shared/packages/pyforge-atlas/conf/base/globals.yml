@@ -1,8 +1,8 @@
 # pyforge-atlas — endpoint-base + path globals (Story A2; spine AD-2/AD-13, FR-1).
 #
 # Every external host the pipeline touches resolves through exactly one
-# `<HOST>_BASE_URL`-style setting below — the legacy `resolve_*_urls`
-# convention carried forward as dataset-level endpoint config. Each value
+# `<HOST>_BASE_URL`-style setting below — the `resolve_*_urls` convention of
+# conda-forge-expert's `scripts/_http.py`, as dataset-level endpoint config. Each value
 # is env-var-overridable via the `env_or` resolver registered in
 # src/pyforge/atlas/settings.py (explicit env always beats the public
 # default). Catalog entries reference these via `${globals:...}` and
@@ -13,10 +13,10 @@
 # 19+1+2 STRUCTURE (review-pass P7, extended by Story 21.4): 19 LIVE
 # `resolve_*_urls` helpers (conda-forge-expert's `scripts/_http.py`;
 # spot-verified against the live tree 2026-07-17), the RESERVED 20th, BASILISK_BASE_URL
-# (FR-19 — no legacy helper backed it; Story B8 landed the nodes), plus the
+# (FR-19 — no `resolve_*_urls` helper backs it; Story B8 landed the nodes), plus the
 # 2 Story 21.4 Tier-1 discovery points (ANACONDA_DIST_BASE_URL,
-# AOSS_PREMIUM_BASE_URL — genuinely new v1 work with no legacy helper
-# either way, following this header's own "new sources add exactly one
+# AOSS_PREMIUM_BASE_URL — with no `resolve_*_urls` helper
+# either, following this header's own "new sources add exactly one
 # override point" rule, the same path BASILISK_BASE_URL took). Anaconda
 # main channeldata and Basilisk /v1/packages REUSE existing points
 # (ANACONDA_CHANNEL_BASE_URL / BASILISK_BASE_URL) — no new global.
@@ -130,20 +130,20 @@ fetcher_urls:
 # posix` absolutizes every relative `filepath`/`path` catalog value against
 # its `project_path` — the member dir — never an assumed repo-root CWD.
 # `data_root` (member-relative by design, README "member default") and the
-# three derived store paths already resolve correctly under that real
-# behavior. `seed_root` did not: a live end-to-end bootstrap run (Story
-# 21.8) reproduced the exact `DatasetError` DW-FU-21-2 predicted, so its
-# default below is now the member-dir-relative equivalent (a genuine, still-
-# needed `../../../../` escape to the true repo root — NOT the same class of
-# escape this comment used to disparage, which was about the THREE store
-# paths that no longer need to leave the member dir at all).
+# three derived store paths resolve correctly under that real
+# behavior. `seed_root` needs the climb: a repo-root-relative default raises
+# the `DatasetError` DW-FU-21-2 names in a live bootstrap run (Story
+# 21.8), so its default below is member-dir-relative, a genuine
+# `../../../../` escape to the true repo root. The three store paths are
+# a different case: they sit under `data_root` and never leave the
+# member dir.
 #
 # Story 21.1 (CAP-1, "relocate atlas data defaults"): the three § 3.4
-# external-refresh stores used to default OUTSIDE the member, at the
-# legacy conda-forge-expert homes (`.claude/data/conda-forge-expert/…`),
-# each with its OWN dedicated env override (`VDB_STORE_PATH`, etc.). That
-# made Kedro a passenger on a legacy store a fresh clone doesn't have.
-# They now live UNDER `${paths.data_root}/stores/…` — a plain (non-
+# external-refresh stores default INSIDE the member, not at
+# conda-forge-expert's own homes (`.claude/data/conda-forge-expert/…`),
+# which a fresh clone doesn't have, and carry no dedicated env override
+# of their own (`VDB_STORE_PATH`, etc.).
+# They live UNDER `${paths.data_root}/stores/…` — a plain (non-
 # `env_or`) OmegaConf self-reference to the `data_root` key above, resolved
 # within this SAME globals.yml document before the `${globals:...}`
 # resolver in catalog.yml ever sees it. There is deliberately no dedicated

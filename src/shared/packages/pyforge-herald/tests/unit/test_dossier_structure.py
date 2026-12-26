@@ -10,7 +10,7 @@ read-only, and no claim reads the cutover as flipped or B as a mirror of A.
 Story 55.1 (HERALD-CAP-64): the dossier states the present. Its sections are the A→B cutover, the
 shared spine, the eight stations and § 10, and nothing else; each station section follows one outline; no block's
 text tells of an earlier read of the source; no running text types a line-count-sized figure; and each station stats
-band shows the stories its ledger holds open and blocked. Story 74.2 (CAP-46 amended 2026-12-06 and 2026-12-07): each
+band shows the stories its ledger holds open and blocked. Story 74.2 (CAP-46): each
 band also shows the stories at ``built``, a figure of their own (``check: stories_built``).
 """
 

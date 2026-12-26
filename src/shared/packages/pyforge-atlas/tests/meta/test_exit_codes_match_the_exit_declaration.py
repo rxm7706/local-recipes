@@ -1,5 +1,5 @@
 """Meta test -- atlas's exit codes are the ``atlas`` domain of the one exit-code declaration
-(atlas Story 54.1, STEWRD-CAP-184 as amended 2026-11-26).
+(atlas Story 54.1, STEWRD-CAP-184).
 
 ``pyforge.core.exit_domains`` carries the declaration in process (pyforge-core's own live-tree test
 holds it equal to ``docs/governance/guild-roster.json``), so this test reads no repository file.

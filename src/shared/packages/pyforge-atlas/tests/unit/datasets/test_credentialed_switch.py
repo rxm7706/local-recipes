@@ -338,7 +338,7 @@ def test_a_vcs_host_or_registry_sends_its_credential_only_with_the_flag_off_and_
 
     assert fake_transport.sent
     sent = [{h: r.headers.get(h) for h in _CREDENTIAL_HEADERS if r.headers.get(h)} for r in fake_transport.sent]
-    if switch and not flag:  # the operator opted in on the legacy branch: the catalog pair, never netrc's
+    if switch and not flag:  # the operator opted in on the flag-off branch: the catalog pair, never netrc's
         basic = "Basic " + base64.b64encode(":".join(pair).encode()).decode()
         assert all(headers == {"Authorization": basic} for headers in sent)
     else:

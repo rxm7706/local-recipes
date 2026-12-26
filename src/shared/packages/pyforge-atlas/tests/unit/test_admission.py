@@ -1199,7 +1199,7 @@ def test_a_torn_holder_record_is_rolled_back_too(monkeypatch, tmp_path):
     """``written`` is appended to BEFORE the write, not after: a sidecar write that fails
     part-way must still be unlinked by the rollback, or the failed run leaves a self-named
     corpse on a lock nobody holds — the same false-reclaim noise the rollback was added to
-    remove. (Review pass 4 also made ``_write_holder`` itself atomic, so it no longer AUTHORS
+    remove. (``_write_holder`` itself is atomic, Review pass 4, so it never AUTHORS
     a torn record; this test injects the failure at that boundary, so it pins the rollback's
     ordering independently of how the write is implemented.)"""
     real_write = admission._write_holder

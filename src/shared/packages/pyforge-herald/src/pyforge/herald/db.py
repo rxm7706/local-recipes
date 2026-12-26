@@ -2,15 +2,13 @@
 (Story 13.3, closing Epic 13's LB-1). One database file --
 ``.herald/herald.db`` -- carries all three schemas.
 
-This module owns everything storage-adjacent that used to be an OS advisory
-file lock's job for these three modules: opening a connection (WAL
+This module owns the storage work of these three modules: opening a connection (WAL
 journal mode, a generous ``busy_timeout`` so concurrent writers
 block-and-serialize instead of raising "database is locked"), a
 version-tracked migration runner (embedded SQL, not separate ``.sql``
 files -- avoids a hatchling packaging-data risk with no in-repo precedent),
-a one-time legacy-JSON import, and the ``transaction``/``connection``
-context managers that replace that file lock as the concurrency
-primitive.
+a one-time import of the JSON stores, and the ``transaction``/``connection``
+context managers that are the concurrency primitive.
 
 **Reentrant, ambient transactions.** ``progress.py``/``claims.py``/
 ``notices.py`` each keep the exact call shape Story 13.1 established:
@@ -183,17 +181,17 @@ def _connect(db_path: Path) -> sqlite3.Connection:
 
 
 def _has_legacy_data(db_path: Path, *names: str) -> bool:
-    """Whether any of ``names`` (default: every pre-Story-13.3 JSON store)
-    sits next to ``db_path``, i.e. whether a first connection here would
-    have a legacy import to run.
+    """Whether any of ``names`` (default: every JSON store of
+    ``_LEGACY_FILENAMES``) sits next to ``db_path``, i.e. whether a first
+    connection here would have a JSON import to run.
 
     Uses ``_is_definitely_absent`` rather than ``exists()`` for the reason
-    that helper spells out: a legacy file that is merely un-``stat``-able
-    is not an absent one, and reading it as absent split the read and write
-    answers apart. Verified: with an un-``stat``-able ``progress.json``
-    beside a not-yet-created database, ``read_all`` was served from the
-    empty in-memory database and returned ``[]``, while a write on the same
-    store correctly reported that the legacy file could not be read."""
+    that helper spells out: a JSON store that is merely un-``stat``-able
+    is not an absent one, and reading it as absent splits the read and write
+    answers apart: with an un-``stat``-able ``progress.json`` beside a
+    not-yet-created database, ``read_all`` would be served from the empty
+    in-memory database and return ``[]``, while a write on the same store
+    reports that the JSON store cannot be read."""
     return any(not _is_definitely_absent(db_path.parent / name) for name in (names or _LEGACY_FILENAMES))
 
 
@@ -254,7 +252,7 @@ def _empty_read_connection(db_path: Path) -> sqlite3.Connection:
     Only the STRUCTURAL half runs here, never ``_ensure_schema``/
     ``_import_legacy_v1``. This connection is a throwaway that must not
     touch the filesystem at all: routing it through the full migration
-    runner made a pure read of a not-yet-existing store attempt the legacy
+    runner would make a pure read of a not-yet-existing store attempt the
     JSON import, which is both pointless (``connection()`` only takes this
     path when ``_has_legacy_data`` is false) and wrong under exactly the
     stat failure ``_is_definitely_absent`` exists to catch."""
@@ -278,7 +276,7 @@ def connection(db_path: Path) -> Iterator[sqlite3.Connection]:
     short-lived standalone connection that never takes a write lock (see
     module docstring).
 
-    A read of a store that does not exist yet (and has no legacy JSON
+    A read of a store that does not exist yet (and has no JSON store
     beside it to migrate) is served from an empty in-memory database --
     reads stay side-effect-free, see ``_empty_read_connection``.
 
@@ -471,10 +469,9 @@ def _import_legacy_v1(conn: sqlite3.Connection, db_path: Path) -> None:
     such problem since by the time this runs, every module involved has
     already finished loading.
 
-    Reuses each module's OWN legacy-JSON reader/validator
-    (``_read_legacy_json``/``_read_legacy_index_document`` -- the exact
-    ``read_all``/``_load_index_document`` bodies this story replaces), so a
-    legacy file that fails today's validation raises the identical
+    Reuses each module's OWN JSON reader/validator
+    (``_read_legacy_json``/``_read_legacy_index_document``), so a JSON
+    store that fails validation raises that module's
     ``errors.HeraldError`` here, inside the SAME transaction as the schema
     creation above -- a validation failure partway through rolls back the
     whole migration (nothing partially imported), and the next call retries
@@ -489,7 +486,7 @@ def _import_legacy_v1(conn: sqlite3.Connection, db_path: Path) -> None:
     Relying on the tables' own `PRIMARY KEY`s to catch that -- the previous
     reasoning -- covers `progress`/`notices_index`/`notices_redirects` but
     NOT `claims`, whose `id` is deliberately not a key (see the schema
-    comment above). Verified: restoring such a dump beside a legacy
+    comment above). Verified: restoring such a dump beside a
     `claims.json` silently re-imported every claim a second time, after
     which `revalidate_all` refused permanently with "holds duplicate claim
     ids" and no repair tool. An emptiness check is also the more accurate
@@ -505,17 +502,16 @@ def _import_legacy_v1(conn: sqlite3.Connection, db_path: Path) -> None:
     legacy_dir = db_path.parent
 
     def legacy(name: str) -> Path | None:
-        """``name``'s legacy file, or ``None`` when that name IS the
-        database being migrated.
+        """``name``'s JSON store beside the database, or ``None`` when that
+        name IS the database being migrated.
 
-        ``.herald/progress.json``/``claims.json``/``notices-index.json``
-        were these modules' DOCUMENTED default paths one commit ago, and
-        every public function still accepts an explicit path, so a caller
-        or script that hard-coded one now hands it here as ``db_path``.
-        Without this guard SQLite created the database at that name and
-        the import below then tried to ``json.load`` the file it had just
-        created -- failing permanently, and reporting it as a UTF-8 decode
-        error on a "claims file", which points nowhere near the cause."""
+        Every public function accepts an explicit path, so a caller or
+        script may hand ``.herald/progress.json``, ``claims.json`` or
+        ``notices-index.json`` here as ``db_path``. Without this guard
+        SQLite would create the database at that name and the import below
+        would then ``json.load`` the file it had just created -- failing
+        permanently, and reporting it as a UTF-8 decode error on a
+        "claims file", which points nowhere near the cause."""
         candidate = legacy_dir / name
         if candidate.resolve() == db_path.resolve():
             return None
@@ -565,11 +561,11 @@ def _import_legacy_v1(conn: sqlite3.Connection, db_path: Path) -> None:
 def _schema_v1(conn: sqlite3.Connection) -> None:
     """v1's STRUCTURAL half, with no data migration and no filesystem
     access -- separated from ``_migrate_v1`` so ``_empty_read_connection``
-    can build the current shape without also running the legacy import.
+    can build the current shape without also running the JSON import.
 
     `Connection.executescript` implicitly COMMITs any pending transaction
     before running -- exactly the `BEGIN IMMEDIATE` this migration must
-    stay inside of, so the schema creation and the legacy import roll back
+    stay inside of, so the schema creation and the JSON import roll back
     together on failure. Each statement is run individually through the
     ordinary `execute`, which does not touch the open transaction.
 

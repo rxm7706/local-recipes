@@ -144,7 +144,7 @@ def _health_from_pr_info(
     version_info: dict[str, Any] | None,
     pr_json: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Feedstock bot health, ported from legacy Phase M (``phase_m_feedstock_health``,
+    """Feedstock bot health, read as conda-forge-expert's Phase M does (``phase_m_feedstock_health``,
     CFA:6263): ``pr_info.PRed`` is a list of ``{"PR": {"state"}, "data": {"version"}}``;
     ``bad`` on either record flags the feedstock; ``version_pr_info.new_version_errors``
     counts failed version-update attempts. ``open_prs`` is the open bot-PR count (the
@@ -1041,10 +1041,10 @@ class PyPISimpleIndexDataset(LastGoodFrameDataset):
         return {"parameterization": type(self).__name__, "filepath": str(self._dir) if self._dir else None}
 
 
-# Phase Q cross-channel specs: ``(short_name, channel, subdirs)``. Story 21.4 hardened
-# every channel to a 2-subdir FALLBACK list (the first subdir that yields repodata
+# Phase Q cross-channel specs: ``(short_name, channel, subdirs)``. Story 21.4 gives
+# every channel a 2-subdir FALLBACK list (the first subdir that yields repodata
 # wins — see ``_fetch_channel_repodata``): a channel that publishes under only one of
-# ``noarch``/``linux-64`` no longer reads as "unavailable" just because the first
+# ``noarch``/``linux-64`` does not read as "unavailable" just because the first
 # guess 404s. The ``_REPDATA_FILENAMES`` current_repodata.json -> repodata.json
 # fallback below is the second axis (selfexplainml + robostack-staging publish NO
 # current_repodata.json at all — live-verified 2026-08-30). Order per channel is the

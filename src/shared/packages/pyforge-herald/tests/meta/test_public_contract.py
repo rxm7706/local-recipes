@@ -3,7 +3,7 @@ the code to it.
 
 ``contract.md`` beside the Spec is written by hand from the code. This module derives each surface from the code and
 compares it with that file in both directions: a surface the code has and the contract does not list fails, and so
-does a contract row the code no longer has. The surfaces:
+does a contract row the code does not have. The surfaces:
 
 * the CLI verbs and their arguments, walked from ``pyforge.herald.cli._build_parser()``;
 * the MCP tools of ``POST /stations/herald/mcp``, read from ``django_herald_portal/mcp_asgi.py`` by regex (no Django

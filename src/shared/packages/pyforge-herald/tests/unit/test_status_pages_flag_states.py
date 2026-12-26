@@ -240,7 +240,7 @@ def test_ac3_lane1_is_linked_only_by_an_absolute_url() -> None:
     assert links == [None, None, None, {"href": "https://lane1.example/console/", "label": "Live"}, None]
 
 
-# --- Story 74.2 (CAP-60 amended 2026-12-06 and 2026-12-07): built stories on the board --------------------------------
+# --- Story 74.2 (CAP-60): built stories on the board --------------------------------
 
 
 @needs_node

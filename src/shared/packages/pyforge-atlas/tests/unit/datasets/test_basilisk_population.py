@@ -1,4 +1,4 @@
-"""Story 36.1 (ATLAS-CAP-66, amended 2026-10-18): the Basilisk population runs.
+"""Story 36.1 (ATLAS-CAP-66): the Basilisk population runs.
 
 The public package listing refreshes itself; the advisory and detail drivers send a bearer token
 only under the switch. No network: ``fake_transport`` (root ``conftest.py``) answers and records.

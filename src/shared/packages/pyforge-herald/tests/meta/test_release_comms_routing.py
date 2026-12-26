@@ -144,7 +144,7 @@ def test_adoption_register_combined_row_still_names_herald():
         flags=re.MULTILINE,
     )
     assert match, "adoption-register.md's combined changelog/social row not found"
-    assert "herald" in match.group(0), "combined changelog/social row no longer names herald as wielder"
+    assert "herald" in match.group(0), "combined changelog/social row does not name herald as wielder"
 
 
 # ── (e) CLAUDE.md stays silent on both producer skills (AD-2) ───────────────

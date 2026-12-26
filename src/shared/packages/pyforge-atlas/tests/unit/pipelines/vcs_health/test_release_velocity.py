@@ -253,5 +253,5 @@ def test_output_dataset_is_in_the_frozen_new_signal_exclusion_set():
     assert "vcs_release_velocity" in EXCLUDED_NEW_SIGNAL_DATASETS
     # the frozen set stays len==3 (B9 aligned to an ALREADY-present name; added none).
     assert len(EXCLUDED_NEW_SIGNAL_DATASETS) == 3
-    # never a legacy-surface parity dataset.
+    # never a parity-scoped dataset.
     assert parity_scoped_kedro_datasets() & EXCLUDED_NEW_SIGNAL_DATASETS == set()

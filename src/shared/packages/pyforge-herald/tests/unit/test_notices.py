@@ -20,7 +20,7 @@ def _author(repo_root: Path, *, component: str = "auth-api-v1", **overrides):
         "notice_type": "deprecation",
         "component": component,
         "what": "auth-api-v1 is deprecated",
-        "why": "superseded by auth-api-v2",
+        "why": "auth-api-v2 replaces it",
         "migration": "swap the base URL",
         "deadline": "2026-09-01",
         "reason_link": "https://example.com/rfc",

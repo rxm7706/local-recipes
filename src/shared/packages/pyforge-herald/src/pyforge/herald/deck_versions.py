@@ -235,7 +235,7 @@ def _presentations_dir(root: Path) -> Path | None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m pyforge.herald.deck_versions",
-        description="Print each superseded dated export; exit 1 if there is any, 0 otherwise.",
+        description="Print each dated export that is not the newest of its kind; exit 1 if there is any, 0 otherwise.",
     )
     parser.add_argument(
         "--root",

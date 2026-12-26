@@ -1,5 +1,5 @@
 """``herald deck sync-all`` -- the refresh run's one command
-(HERALD-CAP-36, as amended 2026-11-28): for every deck under ``presentations/``, or one
+(HERALD-CAP-36): for every deck under ``presentations/``, or one
 ``--slug``, re-derive the facts and the derived files from the deck's tracked
 sources, in order, and print a per-deck report.
 
@@ -18,7 +18,7 @@ implementation shells the same pixi task an operator would run by hand
 **Hashed inputs (CAP-66, CAP-33; herald Story 67.5).** Behind the flag
 ``pyforge.herald.deck_refresh`` (``refresh.DECK_REFRESH_FLAG``), the derive step
 runs only for a deck with a stale target (``refresh.stale_steps``: a derived
-file whose stamp no longer records its inputs' hashes and the tool versions),
+file whose stamp does not record its inputs' current hashes and the tool versions),
 and passes the derive only those steps; a deck whose every target is current
 is not derived at all, so a second run on unchanged inputs writes nothing and
 re-exports no pptx. The facts step always runs: ``deck-facts --refresh``
@@ -28,10 +28,10 @@ With the flag off, every step runs on every run, as before (the scripts get
 is read and its artifacts named on the report: the run's hand merge of their
 edits comes first, and publishing the result is the operator's act.
 
-The command has no pull, push or publish leg: the Design bridge (CAP-4) and
-everything built only on it -- the pull sweep (CAP-31), the push-and-prove
-(CAP-34) and the live Design proof (CAP-50) -- retired on 2026-11-28, and
-publishing to claude.ai is the operator's act (herald Story 67.3).
+The command has no pull, push or publish leg: it re-derives from each
+deck's tracked sources, as above, and names on the report the artifacts
+``published.json`` records. Publishing a deck to claude.ai is the
+operator's act (herald Story 67.3).
 
 **Per-deck failure isolation.** One deck's own failure (a broken subprocess
 call, an unreadable export) is caught and recorded on that deck's own

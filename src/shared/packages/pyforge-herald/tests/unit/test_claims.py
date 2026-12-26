@@ -1072,7 +1072,7 @@ def test_publish_does_not_revert_a_concurrently_changed_thesis(tmp_path):
     for the field an operator is most likely to be editing: publishing with
     no ``--thesis`` while a concurrent writer sets a new one republishes the
     stale text AND files the newer text into ``edit_history`` as though it
-    were the superseded version -- inverting the two. Exactly the class of
+    were the prior version -- inverting the two. Exactly the class of
     silent lost update ``DW-1-4-2`` exists to close, on a field the
     evidence-focused fix did not cover."""
     claims_path = tmp_path / "herald.db"
@@ -1099,7 +1099,7 @@ def test_publish_does_not_revert_a_concurrently_changed_thesis(tmp_path):
 
     assert published.thesis == "thesis-new", "published the pre-validation thesis over a concurrent writer's newer one"
     assert [v.thesis for v in published.edit_history] == [], (
-        "filed the NEWER thesis into edit_history as if it were superseded"
+        "filed the NEWER thesis into edit_history as if it were the prior one"
     )
     assert claims.read_all(claims_path)[0].thesis == "thesis-new"
 

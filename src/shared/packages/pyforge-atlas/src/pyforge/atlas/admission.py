@@ -91,8 +91,8 @@ Boundaries — write them down rather than overclaim
   next acquirer creates a FRESH file at the same path, flocks that, and two writers proceed.
   That is a property of ``flock``, not something this module can guard. What it CAN do is
   keep the store out of the way of the one deletion an operator performs routinely, which is
-  what ``DW-AD23-3`` corrected: the store used to be ``<data_root>/.locks`` — inside the tree
-  ``rm -rf data/`` clears — and is now the SIBLING ``<data_root>.locks``, so the routine
+  what ``DW-AD23-3`` settles: the store is never ``<data_root>/.locks`` — inside the tree
+  ``rm -rf data/`` clears — but the SIBLING ``<data_root>.locks``, so the routine
   "force a rebuild" move cannot reach it. Deriving the store from the data root (rather than
   pinning it to the project) is deliberate: two checkouts pointed at one shared
   ``PYFORGE_ATLAS_DATA_ROOT`` must still contend, which a project-pinned store would silently
@@ -760,8 +760,8 @@ class RunAdmissionHooks:
         # kedro-dagster 0.7.x passes the hook manager BY REFERENCE (`translator.py:253,262`
         # -> `self._context._hook_manager`) and the only `deepcopy` in that package is in
         # `datasets/partitioned_dataset.py`, so the Dagster plane runs against THIS object
-        # today. (An earlier revision of this comment asserted the translator deep-copies
-        # `settings.HOOKS`; measured false — say what was measured, which is the whole point
+        # today. (The translator does not deep-copy `settings.HOOKS`: that is the
+        # measurement, and saying what was measured is the whole point
         # of this story.) The contract still earns its place, because whichever of deepcopy
         # or pickle a future translator/multiprocess runner reaches for, configuration must
         # carry over by value while outstanding tickets must NOT: a live filelock handle owns

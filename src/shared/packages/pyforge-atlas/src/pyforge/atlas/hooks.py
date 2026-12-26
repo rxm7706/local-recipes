@@ -115,7 +115,7 @@ class ProjectHooks:
         # which this hook has nothing to give, so they stay lazy. An incremental entry that
         # cannot be built fails the catalog build here, with its own error. Kedro takes an
         # entry out of the catalog before it builds it, so an error swallowed here would
-        # leave a catalog that no longer names the entry, and a later read of it would say
+        # leave a catalog that does not name the entry, and a later read of it would say
         # "not found" (measured by Story 2.4's review).
         for name in catalog.keys():
             if name not in flipped:  # P7: skip before forcing materialization

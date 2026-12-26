@@ -89,7 +89,7 @@ def enumerate_conda_packages(
 
     df = repo.copy()
     # Newest build per package wins latest_version (order by version string is not
-    # semver-correct; the legacy path keys on the repodata timestamp — newest build).
+    # semver-correct, so the repodata timestamp decides — newest build).
     ts = pd.to_numeric(df.get("timestamp"), errors="coerce") if "timestamp" in df else None
     if ts is not None:
         # ms → s boundary normalization (repodata per-build timestamps are ms).
@@ -301,7 +301,7 @@ def compute_downloads(
         # downloads_source label preserves which source the value came from.
         merged["downloads_total"] = merged["downloads_total_s3"].fillna(merged["downloads_total_ana"])
         # Per-row provenance reflects the dataset that ACTUALLY populated
-        # downloads_total (s3 preferred, anaconda fallback) — the legacy contract
+        # downloads_total (s3 preferred, anaconda fallback) — the column's contract
         # is downloads_source ∈ {'s3-parquet', 'anaconda-api'} PER ROW; 'merged'
         # is a run-summary label the schema explicitly NEVER writes per row
         # (CFA:189-193). A both-present package whose value came from s3 is
@@ -346,7 +346,7 @@ def compute_version_download_history(
     core_s3_version_downloads_raw: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     # legacy: Phase I  (promoted from Phase F side-effect: api CFA:2931 / s3 CFA:3402; table CFA:312-316)
-    """Per-version download history as an EXPLICIT declared output (AC-3) — no longer
+    """Per-version download history as an EXPLICIT declared output (AC-3), never
     an unregistered side-effect of Phase F's anaconda-api path. Consumed downstream by
     Phase G', ``version-downloads``, ``release-cadence`` (which resolve it by catalog
     name, AD-3). Input: ``conda_name``, ``version``, ``downloads`` from either source.
@@ -409,7 +409,7 @@ def build_dependency_graph(core_cf_graph_raw: pd.DataFrame) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 
 
-# Story 34.3: the legacy Phase M bot columns ride along additively when the source carries them.
+# Story 34.3: conda-forge-expert's Phase M bot columns ride along additively when the source carries them.
 _FEEDSTOCK_HEALTH_COLUMNS = (
     "feedstock_name",
     "ci_status",

@@ -31,8 +31,8 @@ def test_dispatch_maps_a_deck_usage_error_to_2_and_names_it_on_stderr(capsys):
 
 @pytest.mark.parametrize("error", [PptxTemplateError("no template"), HeraldError("x")])
 def test_dispatch_never_exits_with_a_retired_conflict_or_transport_code(capsys, error):
-    """Exit codes 3 (conflict) and 4 (transport) retired with the Claude
-    Design bridge (HERALD-CAP-4; herald Story 67.3)."""
+    """``dispatch`` never answers 3 or 4: herald has no conflict or transport
+    exit code (herald Story 67.3)."""
 
     def operation() -> None:
         raise error

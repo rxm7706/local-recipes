@@ -108,7 +108,7 @@ class PageDef:
 
     id: str
     title: str
-    cli: str  # the legacy read CLI this page ports (or "factory-status")
+    cli: str  # the read CLI this page ports (or "factory-status")
     # "grounded-data" | "bsl-shell" | "no-bsl-shell" | "factory" | "report-artifact"
     # | "live-scan-artifact" — the latter two added by Story 20.5 (DESIGN.md § 1):
     # report-artifact reads the LATEST cached run of a write-path/per-invocation CLI
