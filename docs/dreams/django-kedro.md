@@ -396,6 +396,14 @@ names under which the packages are imported, and a shorter form of the name for 
     open questions, each with who answers and when. The sketches are still redrawn epic by epic (ruling 46), and
     the test design is looked at again with each release.
 
+70. **The trademark search no longer holds the first code.** Asked by the session that plans the estate's second
+    product how the trademark block on the first Story should be lifted, the operator answered "Lift the block -
+    dont worry about trademark blocks, we can rename later if needed". Asked in this session to confirm, the
+    operator chose "Yes, lift it (Recommended)", whose line read "Building may start; the trademark search moves
+    to before the first release. I record your words as a ruling." So the search is due before the first
+    release. Story 174.1 is no longer blocked for it. The question was about the first code Story of this
+    product: herald's blocks for the same search were not asked about and stay.
+
 Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
 operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
 the study's words from the casting floor and the workshop, the operator answered: "why so much focus on cert and
